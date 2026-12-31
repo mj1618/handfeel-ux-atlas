@@ -3,7 +3,7 @@
 
 The arrival time in large figures beside a map with the truck, the way done and the way to go.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers and warehouses who wait for a load, and dispatchers who are asked about it.
@@ -76,4 +76,5 @@ The map takes the top 40% of the screen, the panel scrolls below it, and the two
 - [Live team map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/live-fleet.md) in Maps and locations: Vans move on the map as they drive. Type an address to see who is closest in minutes.
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - Alternative to [Shipment list with place and arrival](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/all-loads-with-arrival.md) in Logistics and delivery pages: Every load of the day in one table: where it is, when it arrives, and how late that is.
+- Alternative to [Container tracking by milestones](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/container-milestones.md): From gate to empty return: planned and real day of each step, and how many free days are left.
 - Alternative to [Customs clearance status](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/customs-clearance.md): Says why a load is held: which paper is missing, who must act, and what each day costs.

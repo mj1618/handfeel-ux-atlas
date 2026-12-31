@@ -3,7 +3,7 @@
 
 The series is the page. Press play on any episode and it plays in a bar at the foot.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Podcasts, weekly sessions and training series that people come back to and often only listen to

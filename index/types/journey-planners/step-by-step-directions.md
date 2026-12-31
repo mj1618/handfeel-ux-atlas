@@ -3,7 +3,7 @@
 
 One journey as a vertical line: each stop, platform, walk and change in order.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Following a chosen journey, sending it to somebody, or printing it for a visit.
@@ -82,4 +82,5 @@ The same line with narrower columns. The platform goes under the stop name.
 
 - [Live directions with a get-off alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/get-off-alert.md): One instruction at a time. It counts the stops and calls you before yours.
 - [Route list with time bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/route-list-with-time-bars.md): Ways from A to B as coloured bars on one time axis. The first line says when to leave.
-- Alternative to [Airport website, step by step to the gate](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/airport-website-way-to-the-gate.md) in Airline, airport, train and bus websites: Give your flight number: when to be at the airport, then each step to the gate with its time.
+- Alternative to [Send the trip to your phone or car](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/send-the-trip-to-phone-or-car.md): Plan on one screen and start on another. A stop changed on either one changes on both.
+- Alternative to [Where to stand on the platform (coach order)](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/where-to-stand-on-the-platform.md) in Flight and ride status: The train is drawn along the platform, with the letter to wait at for your coach.

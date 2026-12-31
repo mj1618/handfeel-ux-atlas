@@ -4,7 +4,7 @@
 Find the way from A to B, or put places into days and add up what they cost.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: journey planner, route planner, public transport planner, transit planner, directions, timetable search, trip planner, itinerary builder, day planner, holiday planner, travel planner, trip builder, day trip planner, leave now or arrive by, transit route results, connection list, line by line steps, trip details, journey details, itinerary steps, map with sheet, directions map, alternative routes, route on a map, step off alert, GO mode, turn by turn for transit, live navigation, days beside the map, day plan with map route, trip board, add from a link, bucket list planner, trip wishlist, draft made for you, AI trip planner, itinerary generator, draft to adjust, plan together and vote, trip poll, group trip planner, route preferences, route options, avoid tolls, avoid ferries, avoid motorways, step-free route, accessible route, wheelchair accessible route, trip budget, travel budget, trip expenses, split trip costs, metro map, subway map, tube map, transit map, transit network map, line diagram, network map.
+13 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: journey planner, route planner, public transport planner, transit planner, directions, timetable search, trip planner, itinerary builder, day planner, holiday planner, travel planner, trip builder, day trip planner, leave now or arrive by, transit route results, connection list, line by line steps, trip details, journey details, itinerary steps, map with sheet, directions map, alternative routes, route on a map, step off alert, GO mode, turn by turn for transit, live navigation, days beside the map, day plan with map route, trip board, add from a link, bucket list planner, trip wishlist, draft made for you, AI trip planner, itinerary generator, draft to adjust, plan together and vote, trip poll, group trip planner, route preferences, route options, avoid tolls, avoid ferries, avoid motorways, step-free route, accessible route, wheelchair accessible route, trip budget, travel budget, trip expenses, split trip costs, metro map, subway map, tube map, transit map, transit network map, line diagram, network map, send destination to car, send to car, send to phone, live trip in the car app, edit trip from phone, crowding indicator, how full is the train, carriage occupancy, train load.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several people travel and must agree: **Group vote on places** (`group-vote-on-places`). Yes and no from each person decide what goes in, with no long chat.
 - If a group asks what the trip will cost each of them: **Trip budget** (`trip-costs`). One press takes a person out of a cost, and every share follows.
 - If people ask which lines there are, or where there is trouble today: **Map of all lines (metro map)** (`map-of-all-lines`). The whole network is one picture, and late or closed parts are marked on it.
+- If trains are crowded and stop at the same place each time: **How full is each carriage** (`how-full-is-each-carriage`). It says where to stand, or that the next train is worth the wait.
+- If the trip is planned on one device and driven with another: **Send the trip to your phone or car** (`send-the-trip-to-phone-or-car`). Nobody types it again, and a changed stop shows on both screens.
 
 ## Compare
 
@@ -31,9 +33,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Step-by-step directions | What do I do, in order? | One line with stops | None, the way is chosen | Good: saved or printed | Very good | Low, given the journey |
 | Route preferences | Which way can I take? | Arrival, and what it costs | One switch, kept for good | Needs a new search | Good, settings below the ways | High: lifts, steps, tolls per way |
 | Suggested itinerary to adjust | What is a good plan here? | Three full days | Two answers | Needs a connection | Good, days below each other | High: good place data |
+| How full is each carriage | Where do I stand? | A letter, then the train | None | Shows the usual instead | Very good | High: counts per carriage |
 | Live directions with a get-off alert | What now? | One order in large type | One press | Counts by the timetable | Made for it | High: position, alerts, recovery |
 | Trip budget | What does it cost each of us? | Total, then what is left | One cost | List works | Good, one long column | Low: a list and sums |
 | Ideas first, then days | What could we do? | Ideas beside empty days | One link or name | List works | Fair: one column at once | Medium: dragging, reading links |
+| Send the trip to your phone or car | Is it in the car too? | Stops, and the car's screen | One press to send | Waits until both are online | Good: the phone is the planner | High: one trip, two devices |
 | Map of all lines (metro map) | Which lines are there? | The whole network | None | Map works, trouble does not | Good, part of the map | Medium: the map is drawn once |
 | Group vote on places | What do we all want? | One place, yes or no | One press per place | Needs a connection | Very good | Medium: people, rules, reminders |
 
@@ -69,27 +73,37 @@ Switch off stairs, long walks, tolls or ferries once. Every route follows, with 
 You get three planned days at once. Keep what you like and swap the rest. Best for: People who do not know the place, short trips, city and hotel sites. Avoid when: People have a fixed list, or the data on places is thin.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/suggested-itinerary.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/suggested-itinerary.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/suggested-itinerary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/suggested-itinerary.html)
 
-### 7. Live directions with a get-off alert (`get-off-alert`)
+### 7. How full is each carriage (`how-full-is-each-carriage`)
+
+The next trains drawn carriage by carriage with how full each is, and where to stand for a seat. Best for: Trains and metros at busy hours, with carriages that are counted by weight, doors or cameras. Avoid when: Trams and buses with one open room, or when nobody counts and there is no history either.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/how-full-is-each-carriage.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/how-full-is-each-carriage.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/how-full-is-each-carriage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/how-full-is-each-carriage.html)
+
+### 8. Live directions with a get-off alert (`get-off-alert`)
 
 One instruction at a time. It counts the stops and calls you before yours. Best for: Travellers in a city they do not know, long rides, people who read or sleep on the way. Avoid when: The product cannot know the position or the timetable.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/get-off-alert.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/get-off-alert.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/get-off-alert-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/get-off-alert.html)
 
-### 8. Trip budget (`trip-costs`)
+### 9. Trip budget (`trip-costs`)
 
 Costs by kind or day, planned and paid. Press a face to leave somebody out, and shares follow. Best for: Friends, families and clubs who plan together and pay for different things. Avoid when: One person pays for everything, or a firm needs receipts and tax. Use an expense log.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/trip-costs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/trip-costs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/trip-costs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/trip-costs.html)
 
-### 9. Ideas first, then days (`ideas-first-trip-board`)
+### 10. Ideas first, then days (`ideas-first-trip-board`)
 
 Collect places from links in one column. Drag them to a day when you are ready. Best for: Early planning, and people who collect from articles, videos and friends. Avoid when: The order and the hours matter more than the choice.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/ideas-first-trip-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/ideas-first-trip-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/ideas-first-trip-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/ideas-first-trip-board.html)
 
-### 10. Map of all lines (metro map) (`map-of-all-lines`)
+### 11. Send the trip to your phone or car (`send-the-trip-to-phone-or-car`)
+
+Plan on one screen and start on another. A stop changed on either one changes on both. Best for: Cars with their own screen, and people who plan at a desk or on the sofa and leave later. Avoid when: People plan and travel on the same phone, or the two devices have no account in common.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/send-the-trip-to-phone-or-car.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/send-the-trip-to-phone-or-car.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/send-the-trip-to-phone-or-car-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/send-the-trip-to-phone-or-car.html)
+
+### 12. Map of all lines (metro map) (`map-of-all-lines`)
 
 The whole network, not to scale. Press a line for its stops, or two stops for the way. Best for: Transit companies, city guides, campuses and airports with 3 to 20 lines. Avoid when: Hundreds of bus lines, or people who need streets and walking. Use a real map.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/map-of-all-lines.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/map-of-all-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/map-of-all-lines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/map-of-all-lines.html)
 
-### 11. Group vote on places (`group-vote-on-places`)
+### 13. Group vote on places (`group-vote-on-places`)
 
 Everybody says yes or no to each place. What most people want goes in. Best for: Friends, families and teams of 3 to 8 who plan together. Avoid when: One person decides, or the group has fewer than three people.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/group-vote-on-places.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/group-vote-on-places.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/group-vote-on-places-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/group-vote-on-places.html)
@@ -111,9 +125,12 @@ Everybody says yes or no to each place. What most people want goes in. Best for:
 - “Accessible” as one switch. Stairs, long walks and changes are different needs.
 - A network map without a word that it is not to scale. People walk, or ride two stops for 200 metres.
 - A trip budget that divides everything by everybody. Let people skip a part.
+- A stop that is added from afar without a word to the driver. Name who added it and what it costs, and let them leave it out.
+- Crowding as a percentage. People ask "will I sit?", so say seats, standing or full.
+- Showing the usual as if it was counted now.
 
 ## Often used with it
 
-[My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Mileage, petty cash and transaction rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Tickets on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md)
+[My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Mileage, petty cash and transaction rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Parking and car charging](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md), [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Tickets on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md), [Airline, airport, train and bus websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=journey-planners. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.json

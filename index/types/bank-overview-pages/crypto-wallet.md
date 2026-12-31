@@ -87,3 +87,4 @@ The same order. Send and Receive share the width under the total; both open as s
 - [Single account feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
 - [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md): Move money to the right person and know what is really available.
 - [Sending money abroad](https://mj1618.github.io/handfeel-ux-atlas/index/types/international-transfers.md): Send money to another country, knowing what it costs, what arrives and where it is now.
+- Alternative to [Send crypto to an address](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/send-to-a-crypto-address.md) in Sending and asking for money: Paste or scan an address, compare its start and end in large type, and send a small test first.

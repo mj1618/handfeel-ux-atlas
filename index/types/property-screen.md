@@ -3,8 +3,8 @@
 
 Keep homes let, rents paid and repairs moving.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: property-screen/one-lease-on-a-page.
-7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: rental management page, tenant portal, landlord dashboard, property management software, resident portal, owner portal, rent roll, maintenance requests, arrears page, occupancy board, lease calendar, real estate management, lease record, lease details, tenancy details, tenants and leases, rent increase, lease renewal, end of tenancy.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: property-screen/one-lease-on-a-page, property-screen/share-out-water-and-power.
+8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: rental management page, tenant portal, landlord dashboard, property management software, resident portal, owner portal, rent roll, maintenance requests, arrears page, occupancy board, lease calendar, real estate management, lease record, lease details, tenancy details, tenants and leases, rent increase, lease renewal, end of tenancy, submetering, utility bill-back, utility billing to tenants, ratio utility billing, meter readings, service charge split, water bill split.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you look after homes for other owners: **Landlord portal with monthly statement** (`owner-portal`). It starts with what they are paid and asks for a yes only when the cost is over the limit.
 - If empty weeks and renewals decide how well the business does: **Lease and occupancy timeline** (`lease-occupancy-timeline`). Gaps and months in which too many leases end can be seen, not calculated.
 - If somebody renews, raises or ends leases, one tenancy at a time: **Lease record page** (`one-lease-on-a-page`). The dates, rents, deposit and papers of one lease stand under the decision they are needed for. Not tested yet.
+- If one water or power bill has to be shared between tenants: **Share out water and power** (`share-out-water-and-power`). It adds up to the cent, and odd readings and empty homes show before anybody pays. Not tested yet.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Rent arrears list | Whoever chases rent | Whom to contact today | The right next step | Homes that have paid | Very good, tap to ring | Medium: steps, bank data |
 | Landlord portal with monthly statement | The landlord | What arrives in the account | Trust and quick approvals | Daily work | Good, a block per home | Low to medium |
 | Lease and occupancy timeline | Whoever plans leases | Gaps and leases ending soon | Spreading end dates | Daily tasks, small screens | Bars without text, sheet works | High: bars, dates, preview |
+| Share out water and power | Whoever does the rents | The odd reading, then sums | Fair shares of one bill | Anything besides the bill | Good, a card per home | Medium: readings, rounding, local rules |
 
 ## Options
 
@@ -66,6 +68,11 @@ What a landlord gets this month, home by home, and one question that needs a yes
 A row per home across 15 months: who lives there, when it ends, and where it is empty. Best for: Managers with 20 to 200 homes who plan renewals and want few empty weeks. Avoid when: Leases are mostly month to month, or stays are short: for nights and weeks take the booking calendar for rooms. In the test: The year in one look. The dashed bar and the count above it make a choice of months easy to judge.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/lease-occupancy-timeline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/previews/lease-occupancy-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/previews/lease-occupancy-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/lease-occupancy-timeline.html)
 
+### 8. Share out water and power (`share-out-water-and-power`)
+
+One bill for the building becomes a sum per home, by meter, size or people. Odd readings show first. Best for: Buildings with one water, heat or power bill and several tenants who pay their part. Avoid when: Every home has its own contract with the supplier.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/share-out-water-and-power.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/previews/share-out-water-and-power.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/previews/share-out-water-and-power-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/property-screen/share-out-water-and-power.html)
+
 ## Pitfalls
 
 - A reminder for rent goes to somebody who has had no hot water for four days. Show open repairs beside late rent.
@@ -85,6 +92,7 @@ A row per home across 15 months: who lives there, when it ends, and where it is 
 - In a timeline only the thin bar can be pressed, although the whole row lights up.
 - A rent goes up from a day the lease does not allow. Check the day in the form, not in the letter.
 - A renewal is offered, and the page already shows the new end date. Say "offered" until there is a yes.
+- The share of an empty home is spread over the neighbours without a word.
 
 ## Test results
 
@@ -115,6 +123,6 @@ Goals:
 
 ## Often used with it
 
-[List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md)
+[List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [One bill, several payers](https://mj1618.github.io/handfeel-ux-atlas/index/types/split-billing.md), [Utility bills and phone plan usage](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=property-screen. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.json

@@ -2,8 +2,8 @@
   "id": "phone-keys",
   "name": "Unlocking with your phone",
   "section": "calendar-booking",
-  "job": "Open a room, a car or a shared bike with your phone, and lock it again when you are done.",
-  "summary": "Mobile room key, unlock button, car key, shared key, bike map, scan to unlock, ride and park.",
+  "job": "Open a room, a car or a shared bike with your phone or a code, and say who else may.",
+  "summary": "Mobile room key, unlock button, car key, shared key, door codes, bike map, scan to unlock, ride and park.",
   "usefulness": 27,
   "aka": [
     "mobile key",
@@ -21,7 +21,14 @@
     "scan to ride",
     "shared bike hire",
     "micromobility",
-    "shared scooter"
+    "shared scooter",
+    "lock code manager",
+    "keypad codes",
+    "door PIN list",
+    "smart lock users",
+    "access codes",
+    "entry codes",
+    "guest door code"
   ],
   "tags": [
     "key",
@@ -33,7 +40,9 @@
     "hotel",
     "NFC",
     "Bluetooth",
-    "QR code"
+    "QR code",
+    "keypad",
+    "door code"
   ],
   "decide": [
     {
@@ -70,6 +79,11 @@
       "if": "The ride is paid by the minute and must end in the right place",
       "use": "ride-and-park",
       "because": "It shows where parking is allowed before End ride is pressed, and keeps a photo as proof."
+    },
+    {
+      "if": "The door has a keypad and somebody looks after the codes",
+      "use": "door-codes-by-person",
+      "because": "Each person has a code of their own with locks and an end, and it can be stopped alone."
     }
   ],
   "compare": {
@@ -129,6 +143,13 @@
         "Time, cost, where to park",
         "Way to the next rack",
         "High: areas, photo check"
+      ],
+      "door-codes-by-person": [
+        "Typing a code at the door",
+        "No",
+        "Who has which code, until when",
+        "Stop one code, make another",
+        "Medium: codes reach every lock"
       ]
     }
   },
@@ -140,7 +161,8 @@
     "Charge as percent, bars or kilometres",
     "Price by the minute, by day pass or included in a membership",
     "A bell, flashing lights or both when a bike is rung",
-    "The parked photo kept for a week, or only until somebody has checked it"
+    "The parked photo kept for a week, or only until somebody has checked it",
+    "Codes chosen by you, by the person, or from the last digits of their phone number"
   ],
   "pitfalls": [
     "Saying \"Unlocked\" when the command was sent. Say it when the lock has answered, and \"Unlocking\" until then.",
@@ -152,7 +174,8 @@
     "Starting to charge before the lock has opened, or while somebody still looks for a place to park.",
     "Telling people that parking is not allowed only after they press End ride.",
     "A camera as the only way in. Codes are scratched, dark or wet: print a number below and let people type it.",
-    "Bikes with 8% charge that look as good as the others."
+    "Bikes with 8% charge that look as good as the others.",
+    "Leaving codes in a lock that nobody can name. List them and ask."
   ],
   "usedIn": [
     "my-bookings-pages",
@@ -164,7 +187,9 @@
     "device-permission-prompts",
     "countdowns",
     "payment-fields",
-    "small-marks"
+    "small-marks",
+    "door-access-control",
+    "holiday-rental-hosting"
   ],
   "sources": [
     {
@@ -196,6 +221,14 @@
       "url": "https://citibikenyc.com/how-it-works",
       "publisher": "Citi Bike",
       "howUsed": "Scan, ride, and a light that says the bike is really locked at the end. Basis for ride-and-park.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Lock Code Manager",
+      "url": "https://docs2.hubitat.com/en/apps/lock-code-manager",
+      "publisher": "Hubitat",
+      "howUsed": "A list of named users with codes, options such as an end date, and codes already in the lock that are read in without a name; some locks do not give theirs out. Basis for door-codes-by-person.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -949,6 +982,118 @@
         "booking",
         "logistics"
       ]
+    },
+    {
+      "id": "door-codes-by-person",
+      "name": "Door codes by person",
+      "usefulness": 28,
+      "height": 760,
+      "apps": [
+        "booking",
+        "property"
+      ],
+      "idea": "One row per person: their code, which locks it opens, when it works and when it ends.",
+      "bestFor": "Holiday homes, rental houses, small offices and families with a keypad on the door.",
+      "avoidWhen": "Everybody has a phone key or a card, or hundreds of people need doors by group.",
+      "tradeoffs": {
+        "gains": [
+          "Works for people without the app or a phone",
+          "One code can be stopped without changing the others",
+          "Codes from before, that nobody knows any more, come to light"
+        ],
+        "costs": [
+          "A code can be passed on",
+          "Changes must reach every lock, also one that is offline"
+        ]
+      },
+      "seenIn": [
+        "Hubitat Lock Code Manager"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title with the house, and \"New code\"",
+          "Codes without a name that were found in a lock: the code, when it was last used, \"Say whose it is\" and Delete",
+          "A table: person, code behind dots with an eye, one column per lock with a tick, when it works",
+          "Panel at the side: who, code with \"Another\", locks, when (always, from one day to another, on some weekdays with hours), and a sentence that says it all",
+          "After creating: the code in large type and a message to copy"
+        ],
+        "flow": [
+          "Press New code, type the name. A free code is already filled in",
+          "Tick the locks, choose when, read the sentence, create",
+          "Tell them the code or copy the message",
+          "Press a name to change or stop a code. Stopping can be undone for 10 seconds",
+          "For a found code say whose it is: it keeps working and gets locks and an end"
+        ],
+        "behaviour": [
+          "Every code belongs to one person. A code that somebody has already is refused, with their name",
+          "4 to 6 digits. All the same digit or a row such as 1234 is refused",
+          "Codes are hidden until the eye is pressed, one at a time",
+          "A code that ends does so by itself; the row stays grey at the bottom, without the code",
+          "\"Ends today\" is bold",
+          "Lock offline: the codes in it still work, new ones show \"Waiting\" in its column until it is back",
+          "When a lock is added, the codes in it are read and listed without a name. Some locks do not hand them out: say so and set them anew"
+        ],
+        "states": [
+          "Default: two found codes, six people",
+          "New code",
+          "Code taken",
+          "Tell the code",
+          "Name a found code",
+          "Lock offline",
+          "Codes shown",
+          "Empty"
+        ],
+        "keyboard": [
+          "Tab: New code, found codes, then name and eye of each row",
+          "Enter on a name opens the panel, Enter in the panel saves",
+          "Escape closes the panel"
+        ],
+        "phone": "Each person is a block: name, locks in words, when it works, and the code at the right. The panel fills the screen.",
+        "a11y": [
+          "A tick has the text \"Opens Garage\"",
+          "The eye says whose code it shows",
+          "Faults stand at the field and the focus goes to the first one"
+        ],
+        "copy": [
+          "\"Malik Osei can open the front door and the garden flat until Thu 31 Dec, 11 am\"",
+          "\"Stop this code\", not \"Revoke\"",
+          "\"Rosa already has this code. Try another\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list; the code goes out as a message from there"
+        },
+        {
+          "formFactor": "keypad on the door",
+          "ref": "",
+          "how": "A red light and three beeps for a code that has ended"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Who came in through the front door today?\", never the codes aloud"
+        }
+      ],
+      "alternatives": [
+        "phone-keys/share-a-key",
+        "door-access-control/access-groups",
+        "guest-check-in"
+      ],
+      "states": [
+        "default",
+        "new-code",
+        "code-taken",
+        "tell-the-code",
+        "name-a-found-code",
+        "lock-offline",
+        "codes-shown",
+        "empty"
+      ],
+      "origin": "sourced",
+      "width": "full"
     }
   ]
 }

@@ -3,7 +3,7 @@
 
 All pages as small pictures. Change a base page once, and every page that uses it follows.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Booklets, magazines, reports and manuals from about eight pages, in any layout program

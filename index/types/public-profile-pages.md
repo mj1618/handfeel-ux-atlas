@@ -3,8 +3,8 @@
 
 See who somebody is, decide whether to trust them, and follow or contact them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: public-profile-pages/skills-with-proof, public-profile-pages/player-by-season, public-profile-pages/in-memory-of.
-9 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: user profile, member page, social profile, creator page, profile page layout, bio page, member profile, public profile, freelancer profile, seller profile, resume page, link tree, skills section, skill list, skill bars, tech stack, endorsements, skills and experience, player profile, player statistics, athlete profile, player card, athlete card, career stats, player comparison, obituary, memorial page, tribute page, online memorial, funeral page, condolences, guest book, in memory of.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: public-profile-pages/skills-with-proof, public-profile-pages/player-by-season, public-profile-pages/in-memory-of, public-profile-pages/what-i-am-doing-now.
+10 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: user profile, member page, social profile, creator page, profile page layout, bio page, member profile, public profile, freelancer profile, seller profile, resume page, link tree, skills section, skill list, skill bars, tech stack, endorsements, skills and experience, player profile, player statistics, athlete profile, player card, athlete card, career stats, player comparison, obituary, memorial page, tribute page, online memorial, funeral page, condolences, guest book, in memory of, now page, what I’m doing now, personal now page, what I am working on.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If visitors look for one skill and want to know whether it is real: hiring, staffing, consultants: **Skills with proof** (`skills-with-proof`). One press shows the projects, years and clients behind a skill, and what has nothing behind it. Not tested yet.
 - If the person is known for results that are counted: sport, chess, e-sport: **Sports player page** (`player-by-season`). Form, seasons and career stand in one table, and any other player can be put beside it. Not tested yet.
 - If the person has died, and people look for the service or want to remember: **Obituary and memorial page** (`in-memory-of`). Day and place come first, later the memories do. The family reads each one before it shows. Not tested yet.
+- If people keep asking somebody what they are working on and whether they have time: **Now page** (`what-i-am-doing-now`). A dated list answers both, the no included, and says when it is too old. Not tested yet.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Link in bio page | Where to go next | Good for a few links | Weak: a press for each proof | Follow on top, message last | Good: one link is enough | Best: made for it | Medium: links go stale |
 | Sports player page | Three figures, last five games | Good: one table for all | Best for results, silent on character | On top, scroll away | Fair: one row, few games | Good: games become rows | Low: fills from game reports |
 | Obituary and memorial page | Name, dates, the service | Good: service on top | Not the question here | None: candle and memory instead | Fair: asks for the first memory | Good: one column | Medium: family reads memories |
+| Now page | How old, what has their time | Good: three to five lines | Not the question here | Below the list | Best: one line is enough | Best: one short column | Monthly: one press if still right |
 
 ## Options
 
@@ -80,6 +82,11 @@ A player in numbers: last five games, a row per season with the career below, an
 A life in words and a picture, the service with day and place, then memories, candles and a gift. Best for: Funeral homes, newspapers, clubs and firms that lose somebody. Avoid when: The family wants no public page. Then a private message to the guests is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/in-memory-of.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/in-memory-of.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/in-memory-of-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/in-memory-of.html)
 
+### 10. Now page (`what-i-am-doing-now`)
+
+A short dated list of what has somebody’s time at the moment, what they say no to, and how old it is. Best for: Freelancers, founders, writers and anybody who gets the same question again and again: what are you up to?. Avoid when: Visitors want proof of skill, prices or a booking: this page has none of it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/what-i-am-doing-now.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/what-i-am-doing-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/what-i-am-doing-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/what-i-am-doing-now.html)
+
 ## Pitfalls
 
 - The owner cannot see what others see. Give them the same page and a switch, not a preview somewhere in the settings.
@@ -100,6 +107,7 @@ A life in words and a picture, the service with day and place, then memories, ca
 - Skill bars from 1 to 5 that people set themselves. Nobody knows what 4 means. Count projects and years instead.
 - A substitute looks weak next to a regular because only totals are shown. Offer the average per 90 minutes or per game.
 - A memorial page shows a new memory to all before the family has read it.
+- A page about the present has no date, so nobody knows whether it still holds.
 
 ## Test results
 

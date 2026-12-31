@@ -342,7 +342,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Security investigation `security-investigation` | screen | 21 | built | `attacks-and-malware` | 2 of 2 | Linked signals with who, where and when |
 | Site security scan `site-malware` | page | 21 | built | `attacks-and-malware` | 4 of 4 | Threats found on my website, and rules against attacks |
 | Tax exemption `tax-exemption` | flow | 21 | mapped |  | 0 of 2 | Show that our organisation pays no tax |
-| Who got which lead, and why `assignment-history` | screen | 20 | mapped |  | 0 of 0 | Each automatic hand-out with time, person, who was skipped or away, and the rule that decided |
+| Who got which lead, and why `assignment-history` | screen | 20 | built | `lead-handling` | 1 of 1 | Each automatic hand-out with time, person, who was skipped or away, and the rule that decided |
 | Cookie scan results `cookie-scanner` | screen | 20 | built | `site-settings` | 1 of 2 | Which cookies my site sets, by purpose |
 | Default template for new files `default-template-for-new` | element | 20 | mapped |  | 0 of 3 | Choose the file that every new document starts from |
 | Device policy editor `device-policy` | page | 20 | built | `device-access-rules` | 1 of 2 | Settings pushed to groups of devices |
@@ -370,11 +370,11 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Network access per app `app-firewall` | page | 17 | mapped |  | 0 of 3 | Which apps or devices may reach the net |
 | Backup status board `backup-jobs-board` | screen | 17 | mapped |  | 0 of 2 | Every protected thing with last good copy, size, failures and what has none |
 | Data breach assistant `breach-assistant` | flow | 17 | mapped |  | 0 of 2 | Facts, whom to tell and the time left |
-| Right-click menu settings `context-menu-settings` | screen | 17 | mapped |  | 0 of 0 | Choose which actions show in the right-click menu |
+| Right-click menu settings `context-menu-settings` | screen | 17 | built | `menus` | 1 of 1 | Choose which actions show in the right-click menu |
 | Hidden developer options `developer-options` | page | 17 | mapped |  | 0 of 3 | Switches for testing that most people should not see |
 | Legacy contact `legacy-contact` | flow | 17 | mapped |  | 0 of 2 | Who gets my account or data if I die or stay away |
 | Missing updates by device `patch-compliance` | page | 17 | mapped |  | 0 of 2 | Which devices lack updates, by risk |
-| SIM activation `sim-activation` | flow | 17 | mapped |  | 0 of 0 | Scan, keep number, done |
+| SIM activation `sim-activation` | flow | 17 | built | `wifi-and-vpn` | 1 of 1 | Scan, keep number, done |
 | Web filter for children `web-filter-for-children` | screen | 17 | mapped |  | 0 of 3 | Block sites by kind, allow single ones and answer a child's request for a page |
 | Clients on the Wi-Fi `wifi-clients-list` | screen | 17 | mapped |  | 0 of 0 | Every joined device with signal, access point, speed, history and block |
 | DHCP leases and fixed addresses `address-leases-list` | screen | 16 | mapped |  | 0 of 0 | Devices with their network address, until when, and a button to keep it fixed |

@@ -3,7 +3,7 @@
 
 Three mixes in columns: what a bad year costs, what an average year brings, what is in them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who want to choose themselves, pension plans with fixed options, a second look after the questionnaire
@@ -79,4 +79,4 @@ Still three columns. The name of each row stands above its three figures, and th
 - [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
 - Alternative to [Risk questionnaire, one question at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing/risk-questionnaire-steps.md): Six questions, one per screen. The answers give a mix, and say what decided it.
 - Alternative to [Ready-made stock screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-screeners/ready-made-stock-screens.md) in Stock screeners and company figures: Pick an idea such as “Steady dividends”; its rules and companies open beside it.
-- Alternative to [Auto-invest into a basket (pie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/regular-investing/auto-invest-basket.md) in Regular investing and pension saving: One monthly sum is split by percent; a ring and a list show what each fund gets.
+- Alternative to [Workplace pension: your share and your employer’s](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing/workplace-pension-share.md): Move your percentage: a bar shows what your employer adds, a pay slip what lands in your account.

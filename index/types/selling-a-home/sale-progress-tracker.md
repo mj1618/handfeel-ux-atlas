@@ -3,7 +3,7 @@
 
 One sale as six steps, with a headline that says who everybody is waiting for.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sellers and buyers who want to know where they stand without ringing.

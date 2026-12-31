@@ -3,7 +3,7 @@
 
 Expected, inside and left as three lists; reception checks people in with one press.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A staffed reception with more than a few visitors a day.
@@ -78,3 +78,5 @@ Time at the left, name and host in the middle, the button at the right. The two 
 - [Visitor sign-in on a tablet](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/visitor-sign-in.md): Visitors type who they are and who they visit, and watch their badge fill in.
 - [Today's attendance list](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/todays-attendance-list.md) in Attendance and staff activity: Late people stand on top with a Call button; everybody who is in follows as a quiet list.
 - [New patient form at the front desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/front-desk-registration.md) in Patient registration and requests: One page with everything, and a list of what is needed now and what can follow.
+- Alternative to [Door access log](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/who-opened-which-door.md): Every try at every door: who, when, let in or refused and why. Doors left open are on top.
+- Alternative to [Mailroom parcel log](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/parcels-for-people-here.md): Scan the label, the person gets a message, and the parcel leaves with a code or signature.

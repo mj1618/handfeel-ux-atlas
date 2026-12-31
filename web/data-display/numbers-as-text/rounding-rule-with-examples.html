@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rounding rule with examples</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; } .stage h1 { margin: 0 0 24px; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 56px; align-items: start; } .set { display: grid; gap: 24px; } .set fieldset { min-width: 0; } .show { display: grid; gap: 32px; min-width: 0; }
+  .show h2 { margin: 0 0 4px; font-size: var(--fs-16); line-height: 24px; } .set .ui-segment { justify-self: start; }
+  .set legend, .set .ui-label { font-weight: var(--fw-strong); } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .ui-choice__text .ui-small { font-variant-numeric: tabular-nums; }
+  .ui-table td { height: 40px; } .ui-table .is-to { font-weight: var(--fw-strong); } .show .ui-table thead th { white-space: normal; } .why { color: var(--text-muted); } .ui-table tfoot td { border-top: 1px solid var(--line-field); font-weight: var(--fw-strong); } .cut { color: var(--text-muted); } .own .ui-input { width: 120px; margin-left: auto; }
+  .chk { display: flex; gap: 8px; margin: 12px 0 0; } .chk .ui-icon { flex: none; margin-top: 2px; } #own-e { justify-content: flex-end; margin: 4px 0 0; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 640px) { .stage { padding: 16px; } .ui-table :is(th, td) { padding-inline: 4px; } .own .ui-input { width: 104px; } .acts .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1>How fees are rounded</h1>
+  <div class="two">
+    <form class="set" id="f">
+      <div class="ui-alert" id="lock" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Only Imogen and Malik can change this rule.</p></div></div>
+      <div class="ui-field"><span class="ui-label" id="d-l">Decimals</span><span class="ui-segment" role="group" aria-labelledby="d-l" id="dec"><button type="button" data-value="0">0</button><button type="button" data-value="1">1</button><button type="button" data-value="2">2</button><button type="button" data-value="3">3</button><button type="button" data-value="4">4</button></span></div>
+      <fieldset class="ui-choices" id="way"><legend>What is left over</legend></fieldset>
+      <fieldset class="ui-choices" id="sum"><legend>In a total</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="sum" value="end"><span class="ui-choice__text"><span>Add exact figures, then round once</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="sum" value="line"><span class="ui-choice__text"><span>Round each line, then add</span></span></label></fieldset>
+      <div class="acts" id="acts"><button class="ui-btn ui-btn--primary" id="save">Save rule</button><button class="ui-btn" type="button" id="undo">Discard</button></div>
+      <p class="ui-small ui-muted" style="margin:0" id="scope">For fees from now on. The 41 invoices already sent stay as they are.</p>
+    </form>
+    <div class="show" id="show">
+      <section><h2>Awkward values</h2><div class="ui-tablewrap"><table class="ui-table ui-table--compact"><thead><tr><th scope="col" class="is-num">Exact</th><th scope="col" class="is-num">Becomes</th><th scope="col">Why</th></tr></thead><tbody id="tb"></tbody><tbody><tr class="own"><td class="is-num"><input class="ui-input ui-input--num ui-input--sm" id="own" inputmode="decimal" autocomplete="off" aria-label="Your own value" placeholder="Try one"></td><td class="is-num is-to" id="own-to"></td><td class="why" id="own-why">Your own value</td></tr></tbody></table></div></section>
+      <section><h2>A total</h2><div class="ui-tablewrap"><table class="ui-table ui-table--compact"><thead><tr><th scope="col">December, 2.5% of sales</th><th scope="col" class="is-num">Exact</th><th scope="col" class="is-num">Fee</th></tr></thead><tbody id="lb"></tbody><tfoot id="lf"></tfoot></table></div><p class="chk" id="chk" role="status"></p></section>
+    </div>
+  </div>
+</main>
+<script>
+  /* Fees on the same December sales as in every option of this type. All arithmetic is on whole numbers, never on 2.345 as a computer float, which is a little less than 2.345 */
+  const $ = (id) => document.getElementById(id), S = 8n, ONE = 10n ** S;
+  const read = (t) => { const m = /^([-−]?)(\d*)(?:\.(\d*))?$/.exec(t.replace(/[\s,$]/g, '')); if (!m || !(m[2] || m[3]) || (m[3] || '').length > 8 || m[2].length > 12) return null; const n = BigInt(m[2] || 0) * ONE + BigInt((m[3] || '').padEnd(8, '0')); return m[1] ? -n : n; };
+  const write = (n, d) => { const a = n < 0n ? -n : n, i = (a / ONE).toString().replace(/\B(?=(\d{3})+$)/g, ','), f = (a % ONE).toString().padStart(8, '0'), k = d ?? Math.max(2, f.replace(/0+$/, '').length); return `${n < 0n ? '−' : ''}${i}${k ? `.${f.slice(0, k)}` : ''}`; };
+  function round(n, d, way) { const u = 10n ** (S - BigInt(d)), neg = n < 0n, a = neg ? -n : n, low = a / u * u, rest = a - low, half = u / 2n; let up = false, why;
+    if (!rest) why = 'Nothing left over'; else if (way === 'up') { up = !neg; why = up ? 'Something is left over, so up' : 'Up is towards zero below zero'; } else if (way === 'down') { up = neg; why = up ? 'Down is away from zero below zero' : 'Cut off'; }
+    else if (rest !== half) { up = rest > half; why = up ? 'More than half, so up' : 'Less than half, so down'; if (neg) why = up ? 'More than half' : 'Less than half'; }
+    else if (way === 'even') { up = low / u % 2n === 1n; why = `Exactly half: ${(low / u + (up ? 1n : 0n)) % 10n} is even`; } else { up = true; why = neg ? 'Exactly half, away from zero' : 'Exactly half, so up'; }
+    const r = low + (up ? u : 0n); return { v: neg && r ? -r : r, why }; }
+  const WAYS = [['half', 'Nearest, a half goes up', '2.5 to 3, and 3.5 to 4'], ['even', 'Nearest, a half goes to the even digit', '2.5 to 2, and 3.5 to 4. Also called banker’s rounding'], ['up', 'Always up', '2.1 to 3'], ['down', 'Always down', '2.9 to 2']];
+  const LINES = [['Online shop', '1204330.40'], ['Wholesale', '868015'], ['Marketplace', '96480.75'], ['Shop counter', '4218.60'], ['Refunds', '-38902.15']].map(([n, v]) => [n, read(v) * 25n / 1000n]);
+  $('way').insertAdjacentHTML('beforeend', WAYS.map(([k, n, e]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${k}"><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${e}</span></span></label>`).join(''));
+  let R, saved, locked;
+  // the values are awkward for the number of decimals that is set: a half, the next half, just under, a run of nines, almost nothing, below zero
+  const awkward = (d) => { const z = '0'.repeat(Math.max(0, d - 1)), at = (t) => read(t); return (d ? [`2.${z}45`, `2.${z}55`, `2.${z}449`, `9.${'9'.repeat(d)}6`, `0.${'0'.repeat(d)}4`, `-2.${z}45`] : ['2.5', '3.5', '2.49', '9.6', '0.4', '-2.5']).map(at); };
+  const exact = (n, d) => { const t = write(n), i = t.indexOf('.'), k = i < 0 ? t.length : d ? i + 1 + d : i; return `${t.slice(0, k)}<span class="cut">${t.slice(k)}</span>`; };
+  function draw() {
+    const { d, way, sum } = R; $('dec').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === d)); document.querySelectorAll('[name=way]').forEach((r) => { r.checked = r.value === way; }); document.querySelectorAll('[name=sum]').forEach((r) => { r.checked = r.value === sum; });
+    $('tb').innerHTML = awkward(d).map((n) => { const r = round(n, d, way); return `<tr><td class="is-num">${exact(n, d)}</td><td class="is-num is-to">${write(r.v, d)}</td><td class="why">${r.why}</td></tr>`; }).join('');
+    const L = LINES.map(([n, v]) => [n, v, round(v, d, way).v]), all = L.reduce((s, l) => s + l[1], 0n), shown = L.reduce((s, l) => s + l[2], 0n), total = sum === 'line' ? shown : round(all, d, way).v, gap = shown - round(all, d, way).v, off = write(gap < 0n ? -gap : gap, d);
+    $('lb').innerHTML = L.map(([n, v, r]) => `<tr><td>${n}</td><td class="is-num">${exact(v, d)}</td><td class="is-num is-to">${write(r, d)}</td></tr>`).join(''); $('lf').innerHTML = `<tr><td>Total</td><td class="is-num">${exact(all, d)}</td><td class="is-num">${write(total, d)}</td></tr>`;
+    $('chk').innerHTML = !gap ? `${ui.icon('check', 'sm')}<span>The lines add up to the total.</span>` : sum === 'line' ? `${ui.icon('info', 'sm')}<span>The lines add up, but the total is ${off} ${gap > 0n ? 'more' : 'less'} than the exact one.</span>` : `${ui.icon('info', 'sm')}<span>The lines add up to ${write(shown, d)}, ${off} ${gap > 0n ? 'more' : 'less'} than the total. Say so under a table.</span>`;
+    own(); const same = JSON.stringify(R) === JSON.stringify(saved); $('save').disabled = $('undo').disabled = same || locked; $('save').textContent = same && !locked ? 'Saved' : 'Save rule'; $('acts').hidden = locked; $('lock').hidden = !locked; $('scope').hidden = locked; document.querySelectorAll('#dec button, .set input').forEach((x) => { x.disabled = locked; });
+  }
+  function own() { const t = $('own').value.trim(), n = t ? read(t) : null, r = n != null && round(n, R.d, R.way); $('own-to').textContent = r ? write(r.v, R.d) : ''; $('own-why').textContent = r ? r.why : t ? 'Write a number with up to 8 decimals' : 'Your own value'; t && n == null ? $('own').setAttribute('aria-invalid', 'true') : $('own').removeAttribute('aria-invalid'); }
+  $('own').addEventListener('input', own); $('own').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+  $('dec').addEventListener('ui:change', (e) => { R.d = +e.detail.value; draw(); }); $('f').addEventListener('change', (e) => { if (e.target.name === 'way' || e.target.name === 'sum') { R[e.target.name] = e.target.value; draw(); } });
+  $('undo').onclick = () => { R = { ...saved }; draw(); $('dec').querySelector('[aria-pressed=true]').focus(); };
+  $('f').onsubmit = (e) => { e.preventDefault(); const was = saved; saved = { ...R }; draw(); $('dec').querySelector('[aria-pressed=true]').focus(); ui.toast('Rule saved', { kind: 'good', action: 'Undo', onAction() { saved = was; R = { ...was }; draw(); } }); };
+  document.addEventListener('ui:state', () => { const s = ui.state; saved = { d: 2, way: 'half', sum: 'end' }; R = { ...saved, ...{ 'half-to-even': { way: 'even' }, 'each-line-first': { sum: 'line' }, 'no-decimals': { d: 0 } }[s] }; locked = s === 'not-allowed'; $('own').value = s === 'own-value' ? '85.5167' : ''; draw(); });
+</script>
+</body>
+</html>

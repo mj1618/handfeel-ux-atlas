@@ -79,3 +79,4 @@ One column. Gifts by price come after the list.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Gift registry by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries/gift-registry-by-category.md): Gifts as cards under Kitchen, Table and Bedroom; taken ones turn grey and go last.
+- Alternative to [Wedding planner: tasks by months left, with budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/months-left-and-budget.md) in Classes, guest lists and helpers: Tasks in groups by months left, beside what each supplier costs and what is paid.

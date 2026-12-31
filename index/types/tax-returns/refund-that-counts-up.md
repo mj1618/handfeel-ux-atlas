@@ -3,7 +3,7 @@
 
 Questions about your life, one at a time. The refund beside them moves after every answer.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Employees who do their own income tax once a year, mostly to get money back
@@ -87,3 +87,4 @@ The refund stays at the top of the screen in one row with the last change. "How?
 - [Step-by-step tax return](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/step-by-step-return.md): One plain question per page, with your figures under it, and the amount to pay always shown.
 - [Questions and papers from the client](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/questions-for-the-client.md): The client answers short questions, and the list of papers to send grows or shrinks to fit.
 - Alternative to [Tax to set aside (freelancer estimate)](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/set-aside-as-you-earn.md): Each payment that comes in is split: this is yours, this is for tax. The next due sum is beside it.
+- Alternative to [Gains and losses for tax](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/gains-and-losses-on-sales.md): What you sold in a tax year with cost and gain, and beside it what one more sale would change.

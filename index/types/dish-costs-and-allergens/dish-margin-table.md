@@ -3,7 +3,7 @@
 
 All dishes in one table, dearest to make first, with what each one keeps.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weekly look at the menu, before reprinting it

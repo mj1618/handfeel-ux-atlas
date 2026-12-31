@@ -3,7 +3,7 @@
 
 Firms grouped by who looks after them, with people, open deals and last contact.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 2 to 50 who sell to firms and share them out

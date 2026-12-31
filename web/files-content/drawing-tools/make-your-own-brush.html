@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brush editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); } [hidden] { display: none !important; }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); } .ed__top h1 { flex: 1; min-width: 0; margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: 372px minmax(0, 1fr); } .set { min-width: 0; padding: 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; min-height: 584px; } .set .ui-tabs { flex: none; } .set .ui-tab { flex: 1; justify-content: center; }
+  .panel { display: grid; gap: 18px; } .panel[hidden] { display: none; } .dial { display: grid; grid-template-columns: minmax(0, 1fr) 68px; gap: 2px 12px; align-items: center; } .dial label { grid-column: 1 / -1; font-weight: var(--fw-medium); line-height: 20px; } .dial .ui-input { text-align: right; padding-inline: 8px; }
+  .kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .kinds button { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 8px 2px 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 500 13px/18px var(--font-ui); cursor: pointer; } .kinds button:hover { background: var(--wash-1); } .kinds button[aria-pressed="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); } .kinds canvas { width: 48px; height: 40px; }
+  .set .last { margin-top: auto; display: flex; gap: 8px; align-items: flex-end; } .set .last .ui-field { flex: 1; min-width: 0; }
+  .try { min-width: 0; display: flex; flex-direction: column; } .cap { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 16px; font-size: 13px; color: var(--text-muted); } .cap b { color: var(--text); font-weight: var(--fw-medium); }
+  canvas { display: block; } #sample { width: 100%; height: 128px; border-block: 1px solid var(--line); } #pad { width: 100%; height: 360px; min-height: 0; flex: 1 1 360px; border-top: 1px solid var(--line); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; } #pad:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .colours { display: flex; gap: 2px; } .colour { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; } .colour::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--c); } .colour[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--primary); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } .ed__top { padding: 8px 8px 8px 16px; } .two { display: flex; flex-direction: column-reverse; } .set { min-height: 0; border: 0; border-top: 1px solid var(--line); } .try { position: sticky; top: 0; z-index: 3; background: var(--surface); } #sample { height: 76px; } #pad { height: 168px; flex: none; } .cap.is-top { display: none; } #sample { border-top: 0; } .colour { width: 44px; height: 44px; } .set .last { margin-top: 8px; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Brush editor</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom"><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--ghost" id="reset">Start again</button></header>
+  <div class="two">
+    <section class="set" aria-label="Settings">
+      <div class="ui-tabs" role="tablist" aria-label="Settings" id="tabs"><button class="ui-tab" role="tab" aria-controls="p-shape" data-value="shape">Shape</button><button class="ui-tab" role="tab" aria-controls="p-space" data-value="space">Spacing</button><button class="ui-tab" role="tab" aria-controls="p-grain" data-value="grain">Texture</button><button class="ui-tab" role="tab" aria-controls="p-press" data-value="press">Pressure</button></div>
+      <div class="panel" id="p-shape"></div><div class="panel" id="p-space"></div><div class="panel" id="p-grain"></div><div class="panel" id="p-press"></div>
+      <form class="last" id="form"><div class="ui-field"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name" autocomplete="off" aria-describedby="name-e"><p class="ui-error" id="name-e" role="alert" hidden></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save brush</button></form>
+    </section>
+    <section class="try" aria-label="Try it">
+      <div class="cap is-top"><b>Sample</b><span>light, firm, light</span></div><canvas id="sample" role="img" aria-label="Sample stroke with these settings"></canvas>
+      <div class="cap"><b>Try it here</b><span class="ui-row"><span class="colours" id="colours" role="group" aria-label="Colour"></span><button class="ui-btn ui-btn--sm" id="wipe">Clear</button></span></div>
+      <canvas id="pad" tabindex="0" role="application" aria-label="Pad to try the brush" aria-describedby="keys"></canvas>
+    </section>
+  </div>
+  <p class="ui-sr" id="keys">Arrow keys move the brush, with Shift faster. Space puts it down and lifts it.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), rgb = (c, a = 1) => `rgba(${c},${a})`, PAPER = [252, 250, 246];
+/* Paint keeps its colours in every theme. */
+const INKS = { Clay: [178, 92, 62], Blue: [44, 92, 132], Black: [40, 38, 36] };
+/* one row for each setting: group, key, name, least, most, unit */
+const DIALS = [
+  ['shape', 'size', 'Size', 2, 120, ' px'], ['shape', 'hard', 'Hardness', 0, 100, '%'], ['shape', 'flat', 'Flatness', 0, 90, '%'], ['shape', 'angle', 'Angle', 0, 180, '°'],
+  ['space', 'gap', 'Distance between marks', 2, 200, '%'], ['space', 'scatter', 'Scatter', 0, 200, '%'], ['space', 'turn', 'Turn each mark at random', 0, 100, '%'],
+  ['grain', 'depth', 'How much shows', 0, 100, '%'], ['grain', 'coarse', 'Grain', 1, 8, ' px'],
+  ['press', 'pSize', 'Pressure changes size', 0, 100, '%'], ['press', 'pOp', 'Pressure changes strength', 0, 100, '%'], ['press', 'op', 'Strength when pressed firmly', 10, 100, '%'],
+];
+const TIPS = { round: 'Round', square: 'Square', bristle: 'Bristles', leaf: 'Leaf' }, PAPERS = { none: 'None', paper: 'Paper', canvas: 'Canvas', dry: 'Dry' };
+const CHALK = { name: 'Soft chalk', tip: 'round', size: 46, hard: 70, flat: 40, angle: 30, gap: 8, scatter: 6, turn: 0, tex: 'paper', depth: 62, coarse: 2, pSize: 55, pOp: 30, op: 90 };
+const TAKEN = ['Ink', 'Pencil', 'Chalk', 'Marker', 'Watercolour'];
+let b = { ...CHALK }, start = { ...CHALK }, ink = 'Blue', strokes = [], past = [], next = [], tab = 'shape', pen = null, live = null, keyDown = false, saved = null;
+const rnd = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+/* One mark as a small picture */
+const kept = new Map();
+function tip(px, c, o = b) {
+  const key = [o.tip, Math.round(px * 2), o.hard, o.flat, c].join(); if (kept.has(key)) return kept.get(key); if (kept.size > 300) kept.clear();
+  const n = Math.ceil(px) + 4, m = n / 2, r = px / 2, cv = document.createElement('canvas'), x = cv.getContext('2d'), rand = rnd(9), hard = Math.min(.97, o.hard / 100); cv.width = cv.height = n; x.translate(m, m); x.scale(1, 1 - o.flat / 100);
+  if (o.tip === 'bristle') { for (let i = 0; i < 34; i++) { const a = rand() * 6.283, d = Math.sqrt(rand()) * r * .92; x.fillStyle = rgb(c, .3 + rand() * .7); x.beginPath(); x.arc(Math.cos(a) * d, Math.sin(a) * d, Math.max(.5, px * (.02 + rand() * .035) * (1.6 - hard * .8)), 0, 7); x.fill(); } }
+  else { const steps = hard > .94 ? 1 : Math.min(14, Math.max(4, Math.round(r / 2))); for (let i = 0; i < steps; i++) { const f = steps === 1 ? 1 : 1 - (1 - hard) * i / steps; x.fillStyle = rgb(c, steps === 1 ? 1 : 1 / (steps - i) ** .9 * .55 + (i === steps - 1 ? .45 : 0)); x.beginPath(); if (o.tip === 'square') x.rect(-r * f * .88, -r * f * .88, r * f * 1.76, r * f * 1.76); else if (o.tip === 'leaf') { x.moveTo(-r * f, 0); x.quadraticCurveTo(0, -r * f * .95, r * f, 0); x.quadraticCurveTo(0, r * f * .95, -r * f, 0); } else x.arc(0, 0, r * f, 0, 7); x.fill(); } }
+  kept.set(key, cv); return cv;
+}
+/* The texture lies still, like real paper: it is taken out of the finished stroke, not out of each mark. */
+const papers = new Map();
+function paper(x, k, o = b) {
+  const s = Math.max(1, Math.round(o.coarse * k)), key = [o.tex, s, o.depth].join(); if (!papers.has(key)) { if (papers.size > 60) papers.clear(); const N = 96, a = document.createElement('canvas'), c = document.createElement('canvas'), rand = rnd(5), rows = Array.from({ length: N }, rand); a.width = a.height = N; const g = a.getContext('2d'); for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const v = o.tex === 'canvas' ? ((i % 4 < 2) === (j % 4 < 2) ? .25 : .8) + rand() * .2 : o.tex === 'dry' ? rand() * .45 + rows[j] * .65 : rand(), t = Math.max(0, Math.min(1, (v - 1 + o.depth / 100 * 1.15) * 2.2)); if (t) { g.fillStyle = `rgba(0,0,0,${t})`; g.fillRect(i, j, 1, 1); } } c.width = c.height = N * s; c.getContext('2d').drawImage(a, 0, 0, N * s, N * s); papers.set(key, c); }
+  return x.createPattern(papers.get(key), 'repeat');
+}
+const wet = document.createElement('canvas'), wx = wet.getContext('2d');
+/* A whole stroke: marks along the line, then the paper, then onto the sheet with one strength */
+function paint(g, pts, c, k, o = b) {
+  const W = g.canvas.width, H = g.canvas.height; if (wet.width !== W || wet.height !== H) { wet.width = W; wet.height = H; } wx.globalCompositeOperation = 'source-over'; wx.clearRect(0, 0, W, H); const rand = rnd(21); let rest = 0;
+  const dab = (p) => { const w = Math.max(1, o.size * (1 - o.pSize / 100 * (1 - p.p)) * k), t = tip(w, c, o), a = rand() * 6.283, d = (rand() - .5) * o.scatter / 100 * o.size * k; wx.globalAlpha = Math.max(.02, 1 - o.pOp / 100 * (1 - p.p)); wx.save(); wx.translate(p.x * k + Math.cos(a) * d, p.y * k + Math.sin(a) * d * 1.6); wx.rotate((-o.angle + (rand() - .5) * 3.6 * o.turn) * Math.PI / 180); wx.drawImage(t, -t.width / 2, -t.height / 2); wx.restore(); };
+  if (pts.length === 1) dab(pts[0]);
+  for (let i = 1; i < pts.length; i++) { const p = pts[i - 1], q = pts[i], l = Math.hypot(q.x - p.x, q.y - p.y); let d = rest; const step = Math.max(.7 / k, o.size * o.gap / 100); for (; d <= l; d += step) { const f = l ? d / l : 0; dab({ x: p.x + (q.x - p.x) * f, y: p.y + (q.y - p.y) * f, p: p.p + (q.p - p.p) * f }); } rest = d - l; }
+  wx.globalAlpha = 1; if (o.tex !== 'none' && o.depth) { wx.globalCompositeOperation = 'destination-out'; wx.fillStyle = paper(wx, k, o); wx.fillRect(0, 0, W, H); }
+  g.globalAlpha = o.op / 100; g.drawImage(wet, 0, 0); g.globalAlpha = 1;
+}
+const fit = (c) => { const k = Math.min(2, devicePixelRatio || 1), w = Math.round(c.clientWidth * k), h = Math.round(c.clientHeight * k); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const g = c.getContext('2d'); g.fillStyle = rgb(PAPER); g.fillRect(0, 0, w, h); return [g, k, c.clientWidth, c.clientHeight]; };
+const wave = (w, h, x0 = .07, x1 = .93, amp = .24, y = .5) => Array.from({ length: 70 }, (_, i) => { const f = i / 69; return { x: w * (x0 + (x1 - x0) * f), y: h * (y - Math.sin(f * 6.283) * amp), p: .06 + .94 * Math.sin(Math.PI * f) ** .8 }; });
+let base = null;
+function pad(all = true) { const [g, k, w, h] = fit($('pad')); if (all || !base) { strokes.forEach((s) => paint(g, s.pts(w, h), INKS[s.ink], k)); base = document.createElement('canvas'); base.width = g.canvas.width; base.height = g.canvas.height; base.getContext('2d').drawImage(g.canvas, 0, 0); } else g.drawImage(base, 0, 0); if (live) paint(g, live, INKS[ink], k); if (pen && document.activeElement === $('pad') && $('pad').matches(':focus-visible')) { g.strokeStyle = rgb(INKS.Black); g.lineWidth = k; g.beginPath(); g.arc(pen.x * k, pen.y * k, Math.max(4, b.size / 2) * k, 0, 7); g.stroke(); } $('wipe').disabled = !strokes.length; }
+function sample() { const [g, k, w, h] = fit($('sample')); paint(g, wave(w, h), INKS[ink], k, { ...b, size: Math.min(b.size, h * .62) }); }
+function pics() { document.querySelectorAll('[data-tip]').forEach((e) => { const g = e.querySelector('canvas').getContext('2d'); g.clearRect(0, 0, 96, 80); const t = tip(64, INKS.Black, { ...b, tip: e.dataset.tip, flat: 0 }); g.drawImage(t, 48 - t.width / 2, 40 - t.height / 2); e.setAttribute('aria-pressed', e.dataset.tip === b.tip); }); document.querySelectorAll('[data-tex]').forEach((e) => { const c = e.querySelector('canvas'), g = c.getContext('2d'); g.clearRect(0, 0, 96, 80); paint(g, [{ x: 24, y: 20, p: 1 }], INKS.Black, 2, { ...b, tip: 'square', size: 38, hard: 100, flat: 0, angle: 0, scatter: 0, turn: 0, op: 100, tex: e.dataset.tex, depth: 60, coarse: 2 }); e.setAttribute('aria-pressed', e.dataset.tex === b.tex); }); }
+let wait = 0; const draw = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(() => { sample(); pad(); }); };
+const kinds = (list, at, label) => `<div class="kinds" role="group" aria-label="${label}">${Object.entries(list).map(([k, n]) => `<button type="button" data-${at}="${k}"><canvas width="96" height="80" aria-hidden="true"></canvas>${n}</button>`).join('')}</div>`;
+for (const p of ['shape', 'space', 'grain', 'press']) $(`p-${p}`).innerHTML = (p === 'shape' ? kinds(TIPS, 'tip', 'Tip') : p === 'grain' ? kinds(PAPERS, 'tex', 'Texture') : '') + DIALS.filter((d) => d[0] === p).map(([, k, n, lo, hi, u]) => `<div class="dial"><label for="r-${k}">${n}</label><input class="ui-range" type="range" id="r-${k}" data-k="${k}" min="${lo}" max="${hi}"><input class="ui-input ui-input--sm" data-n="${k}" inputmode="numeric" aria-label="${n}, in ${u.trim() === '°' ? 'degrees' : u.trim() === '%' ? 'per cent' : 'px'}" autocomplete="off"></div>`).join('') + (p === 'press' ? '<p class="ui-help">With a mouse or a finger, slow counts as firm and fast as light.</p>' : '');
+const dial = (k) => DIALS.find((d) => d[1] === k), text = (k) => b[k] + dial(k)[5];
+function fields() { DIALS.forEach(([, k]) => { const r = $(`r-${k}`), n = document.querySelector(`[data-n="${k}"]`); if (+r.value !== b[k]) r.value = b[k]; r.setAttribute('aria-valuetext', text(k)); if (document.activeElement !== n) n.value = text(k); const off = b.tex === 'none' && dial(k)[0] === 'grain'; r.disabled = n.disabled = off; }); if (document.activeElement !== $('name')) $('name').value = b.name; $('undo').disabled = !past.length; $('redo').disabled = !next.length; $('reset').disabled = JSON.stringify(b) === JSON.stringify(start); pics(); draw(); }
+/* one step back is one setting, however long the slider was dragged */
+let step = null; const change = (o, key) => { if (step !== key || !key) { past.push({ ...b }); next = []; } step = key; Object.assign(b, o); fields(); };
+document.addEventListener('input', (e) => { const k = e.target.dataset.k; if (k) change({ [k]: +e.target.value }, k); }); document.addEventListener('change', (e) => { if (e.target.dataset.k) step = null; const k = e.target.dataset.n; if (k) { const v = parseFloat(e.target.value), d = dial(k); step = null; if (!isNaN(v) && v !== b[k]) change({ [k]: Math.max(d[3], Math.min(d[4], Math.round(v))) }); e.target.value = text(k); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.n) e.target.blur(); });
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-tip],[data-tex],[data-ink]'); if (!t) return; if (t.dataset.ink) { ink = t.dataset.ink; colours(); draw(); } else { step = null; const o = t.dataset.tip ? { tip: t.dataset.tip } : { tex: t.dataset.tex }; if (b[Object.keys(o)[0]] !== Object.values(o)[0]) change(o); } });
+const back = (a, c) => { if (!a.length) return; c.push({ ...b }); b = a.pop(); step = null; fields(); }; $('undo').onclick = () => back(past, next); $('redo').onclick = () => back(next, past); $('reset').onclick = () => { step = null; change({ ...start }); ui.toast('Back to the brush you started from', { action: 'Undo', onAction: () => back(past, next) }); };
+$('wipe').onclick = () => { const was = strokes; strokes = []; pad(); ui.toast('Pad cleared', { action: 'Undo', onAction() { strokes = [...was, ...strokes]; pad(); } }); };
+$('name').oninput = () => { b.name = $('name').value; bad(''); $('reset').disabled = false; }; const bad = (t) => { $('name-e').hidden = !t; $('name').setAttribute('aria-invalid', !!t); $('name-e').innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; };
+$('form').onsubmit = (e) => { e.preventDefault(); const n = $('name').value.trim(); if (!n) bad('Give it a name'); else if (TAKEN.some((x) => x.toLowerCase() === n.toLowerCase())) bad(`There is a brush called ${ui.escape(n)}. Choose another name`); else { b.name = n; start = { ...b }; saved = n; fields(); ui.toast(`${n} is in your brushes`, { kind: 'good' }); return; } $('name').focus(); };
+/* the pad: what is on it follows every setting, so nobody has to draw it again */
+const P = $('pad'), at = (e) => { const r = P.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }; let sp = .5;
+const add = (p, pr) => { const a = live.at(-1), d = Math.hypot(p.x - a.x, p.y - a.y); if (d < 1) return; sp += ((pr || Math.max(.15, 1.1 - d / 22)) - sp) * .3; live.push({ ...p, p: Math.min(1, sp) }); }, end = () => { if (!live) return; const l = live; live = null; strokes.push({ ink, pts: () => l }); pad(); };
+P.onpointerdown = (e) => { if (e.button || live) return; P.setPointerCapture(e.pointerId); sp = e.pointerType === 'pen' ? e.pressure : .6; pen = at(e); live = [{ ...pen, p: sp }]; pad(false); }; P.onpointermove = (e) => { if (!live || keyDown) return; (e.getCoalescedEvents?.() || []).concat(e).forEach((x) => add(at(x), x.pointerType === 'pen' ? x.pressure : 0)); pen = at(e); pad(false); }; P.onpointerup = P.onpointercancel = () => { if (!keyDown) end(); };
+P.onkeydown = (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; pen ||= { x: P.clientWidth / 2, y: P.clientHeight / 2 }; if (d && !e.metaKey && !e.ctrlKey) { e.preventDefault(); const s = e.shiftKey ? 24 : 8; pen = { x: Math.max(0, Math.min(P.clientWidth, pen.x + d[0] * s)), y: Math.max(0, Math.min(P.clientHeight, pen.y + d[1] * s)) }; if (keyDown) add(pen, .7); pad(false); } if (e.key === ' ') { e.preventDefault(); keyDown = !keyDown; if (keyDown) { sp = .7; live = [{ ...pen, p: .7 }]; pad(false); ui.say('Brush down'); } else { end(); ui.say('Brush up'); } } }; P.onfocus = () => pad(false); P.onblur = () => { if (keyDown) { keyDown = false; end(); } pad(false); };
+const colours = () => { $('colours').innerHTML = Object.keys(INKS).map((n) => `<button class="colour" type="button" data-ink="${n}" aria-pressed="${n === ink}" aria-label="${n}" style="--c:${rgb(INKS[n])}"></button>`).join(''); };
+const S = ui.state; if (S === 'spacing') { tab = 'space'; Object.assign(b, { name: 'Falling leaves', tip: 'leaf', size: 34, hard: 100, flat: 0, gap: 110, scatter: 90, turn: 100, tex: 'none', pSize: 40, pOp: 0, op: 100 }); } if (S === 'texture') { tab = 'grain'; Object.assign(b, { name: 'Dry bristles', tip: 'bristle', size: 64, hard: 60, flat: 20, gap: 4, tex: 'dry', depth: 48, coarse: 3 }); } if (S === 'pressure') { tab = 'press'; Object.assign(b, { name: 'Brush pen', tip: 'round', size: 34, hard: 100, flat: 0, gap: 3, scatter: 0, tex: 'none', pSize: 92, pOp: 0, op: 100 }); } if (S === 'name-taken') b.name = 'Chalk'; start = { ...b };
+strokes = [{ ink: 'Clay', pts: (w, h) => wave(w, h, .08, .5, .16, .36) }, { ink: 'Blue', pts: (w, h) => wave(w, h, .56, .93, -.2, .4) }, { ink: 'Black', pts: (w, h) => Array.from({ length: 40 }, (_, i) => ({ x: w * (.12 + .76 * i / 39), y: h * (.82 - .08 * Math.sin(i / 39 * 3.14)), p: 1 - i / 42 })) }];
+document.querySelector(`#tabs [data-value="${tab}"]`).setAttribute('aria-selected', 'true'); colours(); fields(); if (S === 'name-taken') bad('There is a brush called Chalk. Choose another name'); new ResizeObserver(draw).observe(P);
+</script>
+</body>
+</html>

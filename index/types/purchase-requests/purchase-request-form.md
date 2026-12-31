@@ -3,7 +3,7 @@
 
 Say what you need, why and what it costs; see the budget and who has to agree.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies of 10 to 500 people where anybody can ask and a few decide.
@@ -84,5 +84,6 @@ One column with budget and approvers after the fields. Total, what is left and S
 - [Approved items catalogue](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/approved-items-catalogue.md): Pick from items with agreed prices; under a monthly limit it is ordered at once.
 - [Approval thresholds](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
 - [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
+- Alternative to [Order dates counted back from the day needed](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/order-by-date-on-site.md): Each item has a last day to order, counted back from the day it is needed on site.
 - Alternative to [Request for quotation form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/request-for-quotation-form.md) in Working with suppliers: List what you need, tick who to ask, choose two dates and send one request to all.
 - Alternative to [Shop at the supplier, basket comes back](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/shop-at-the-supplier.md): Open the supplier’s shop with your prices. The basket comes back as a request, not an order.

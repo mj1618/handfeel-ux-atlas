@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Door access log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; } h1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .top { margin-bottom: var(--sp-5); } .look { margin: 0 0 var(--sp-6); display: grid; gap: 8px; } .look li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 14px 16px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--bad) 10%, var(--surface)); } .look b { font-size: 17px; font-weight: 600; } .look .ui-icon { color: var(--bad); } .look .ui-btn .ui-icon { color: inherit; } .look p { font-size: 15px; } .look .act { display: flex; gap: 8px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; } .bar .ui-control { flex: 1 1 220px; max-width: 320px; } .bar .ui-select { width: 200px; }
+  table { table-layout: fixed; } .pn { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; overflow-wrap: anywhere; } .pn:hover { text-decoration-color: currentColor; } .unk { font-weight: 600; }
+  .r { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; line-height: 20px; } .r small { display: block; font-size: 13px; color: var(--text); } .r .ui-icon { width: 18px; height: 18px; margin-top: 1px; color: var(--text-muted); } .r.no b, .r.held b { font-weight: 600; } .r.no .ui-icon, .r.held .ui-icon { color: var(--bad); }
+  .new { display: flex; justify-content: center; margin-bottom: 8px; } .foot { margin-top: 16px; color: var(--text-muted); font-size: 13px; }
+  .way li { position: relative; display: grid; grid-template-columns: 76px 20px minmax(0, 1fr); gap: 10px; padding-bottom: 18px; line-height: 20px; } .way time { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-muted); } .way i { justify-self: center; width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; background: var(--text); } .way li:not(:last-child)::after { content: ""; position: absolute; left: 95px; top: 18px; bottom: -3px; border-left: 2px solid var(--line-press); } .way .no i { background: var(--surface); border: 2.5px solid var(--bad); } .way small { display: block; color: var(--text); font-size: 13px; } .now { margin: 4px 0 20px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .now b { display: block; font-size: 17px; }
+  .ui-dialog__body h3 { margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } h1 { font-size: 24px; } .look li { grid-template-columns: 24px minmax(0, 1fr); } .look .act { grid-column: 1 / -1; } .look .act .ui-btn { flex: 1; } .bar .ui-control { max-width: none; flex-basis: 100%; } .bar .ui-select { flex: 1 1 140px; width: auto; } .bar .ui-segment { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1>Door access</h1><p class="ui-muted">Monday 28 December, 11:12 am</p></div><button class="ui-btn" type="button" id="ex"><i data-ui-icon="download"></i>Export</button></header>
+  <ul class="look" id="look" aria-label="Look at this first"></ul>
+  <div class="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a person or door" placeholder="Person or door"></div><span class="ui-select"><select id="door" aria-label="Door"></select></span><span class="ui-segment" role="group" aria-label="Result" id="seg"><button type="button" aria-pressed="true" data-value="all">All</button><button type="button" aria-pressed="false" data-value="no">Refused</button><button type="button" aria-pressed="false" data-value="held">Left open</button></span></div>
+  <div class="new" id="new" hidden><button class="ui-btn ui-btn--sm" type="button" id="nb"><i data-ui-icon="arrow-up sm"></i>1 new</button></div>
+  <div id="list"></div><p class="foot">Entries are deleted after 90 days.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="dr" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="db"></div></dialog>
+<script>
+const $ = id => document.getElementById(id), clock = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, NOW = 672;
+const P = { im: ['Imogen Kerr', 'Manager'], ma: ['Malik Osei', 'Building and safety'], pr: ['Priya Raghunathan', 'Reception'], ro: ['Rosa Delgado', 'Delgado Cleaning'], ar: ['Aroha Ngata', 'Ngata Lift Services, visitor'], ha: ['Hannah Brandt', 'Brandt Fire Safety, visitor'], be: ['Benedikt Lindqvist-Obermeier', 'Northern Pool Chemicals and Maintenance'], to: ['Tomasz Wieczorek', 'Trainer'], x: ['Unknown card', 'Number ends in 4471'] };
+/* time, person, door, in | out | no | held, reason */
+const SEED = [[671, 'pr', 'Front entrance', 'in'], [669, 'x', 'Pool chemicals store', 'no', 'Card not known'], [668, 'x', 'Pool chemicals store', 'no', 'Card not known'], [667, 'x', 'Pool chemicals store', 'no', 'Card not known'], [666, 'ro', 'Plant room', 'held', 'Open since 11:06 am, limit 1 minute'], [662, 'ar', 'Lift room', 'in'], [660, 'ar', 'Front entrance', 'in'], [658, 'ha', 'Front entrance', 'in'], [651, 'to', 'Studio 2', 'in'], [644, 'be', 'Pool chemicals store', 'no', 'Only with staff of the centre'], [641, 'be', 'Loading dock', 'in'], [612, 'ma', 'Plant room', 'in'], [604, 'ro', 'Studio 2', 'in'], [571, 'im', 'Office', 'in'], [569, 'im', 'Front entrance', 'in'], [545, 'ro', 'Front entrance', 'in'], [521, 'ma', 'Pool chemicals store', 'in'], [498, 'ma', 'Front entrance', 'in'], [492, 'pr', 'Office', 'in'], [489, 'pr', 'Front entrance', 'in'], [364, 'to', 'Front entrance', 'no', 'Card works from 7:00 am'], [421, 'to', 'Front entrance', 'in']].sort((a, b) => b[0] - a[0]);
+let E, res = 'all', heldOpen, seen, pend, timer;
+const FRESH = [672, 'ma', 'Pool chemicals store', 'in'];
+function seed() { const s = ui.state; E = SEED.map(e => [...e]); heldOpen = true; seen = false; res = 'all'; pend = false; $('new').hidden = true; $('q').value = ''; if (s === 'all-quiet') { E = E.filter(e => e[3] === 'in'); heldOpen = false; seen = true; } if (s === 'refused-only') res = 'no'; if (s === 'nothing-found') $('q').value = 'Leila Haddad';
+  $('door').innerHTML = '<option value="">All doors</option>' + [...new Set(SEED.map(e => e[2]))].sort().map(d => `<option>${d}</option>`).join(''); queueMicrotask(() => { [...$('seg').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.value === res)); if (s === 'person-open') person('ro'); }); draw(); clearTimeout(timer); timer = setTimeout(() => { if (E.some(e => e[0] === 672)) return; pend = true; $('new').hidden = false; ui.say('1 new entry'); }, 9000); }
+function look() { const L = []; if (heldOpen) L.push(`<li>${ui.icon('alert')}<div><b>Plant room has been open for 6 minutes</b><p>Rosa Delgado went in at 11:06 am. The limit is 1 minute.</p></div><span class="act"><button class="ui-btn" type="button" data-a="closed">It is closed now</button><button class="ui-btn" type="button" data-a="call">Call Rosa</button></span></li>`); if (!seen) L.push(`<li>${ui.icon('x-circle')}<div><b>An unknown card was refused 3 times</b><p>Pool chemicals store, 11:07 to 11:09 am. The number ends in 4471.</p></div><span class="act"><button class="ui-btn" type="button" data-a="seen">Looked at</button><button class="ui-btn" type="button" data-a="show">Show the 3 tries</button></span></li>`); $('look').innerHTML = L.join(''); $('look').hidden = !L.length; }
+const R = { in: ['check', 'Let in'], no: ['x-circle', 'Refused'], held: ['alert', 'Left open'] };
+const result = e => `<span class="r ${e[3]}">${ui.icon(R[e[3]][0])}<span><b style="${e[3] === 'in' ? 'font-weight:400' : ''}">${e[3] === 'held' && e[5] ? 'Was left open' : R[e[3]][1]}</b>${e[4] ? `<small>${e[4]}</small>` : ''}</span></span>`;
+function draw() { look(); const q = $('q').value, d = $('door').value, f = E.filter(e => (res === 'all' || e[3] === res) && (!d || e[2] === d) && ui.matches(`${P[e[1]].join(' ')} ${e[2]}`, q));
+  $('list').innerHTML = f.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><colgroup><col style="width:100px"><col><col style="width:24%"><col style="width:32%"></colgroup><thead><tr><th>Time</th><th>Person</th><th>Door</th><th>Result</th></tr></thead><tbody>${f.map(e => `<tr><td class="ui-num" data-m="end">${clock(e[0])}</td><td data-m="title">${e[1] === 'x' ? `<span class="unk">${ui.mark(P.x[0], q)}</span><br><small class="ui-muted">${P.x[1]}</small>` : `<button class="pn" type="button" data-p="${e[1]}" aria-label="${P[e[1]][0]}, show the way through the building">${ui.mark(P[e[1]][0], q)}</button><br><small class="ui-muted">${ui.mark(P[e[1]][1], q)}</small>`}</td><td data-m="meta">${ui.mark(e[2], q)}</td><td data-m="status">${result(e)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="ui-empty"><h3>${q ? `Nothing today for “${ui.escape(q)}”` : `No door was ${res === 'held' ? 'left open' : 'refused'} today`}</h3><p>${q ? 'This person or door has no entry with these filters.' : ''}</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="clr">Clear filters</button></div></div>`;
+  if ($('clr')) $('clr').onclick = () => { $('q').value = ''; $('door').value = ''; set('all'); $('q').focus(); }; }
+const set = v => { res = v; [...$('seg').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); draw(); };
+function person(k, by) { const f = E.filter(e => e[1] === k), last = f.find(e => e[3] !== 'no'); $('dt').textContent = P[k][0];
+  $('db').innerHTML = `<p class="ui-muted">${P[k][1]}</p><div class="now" style="margin-top:12px"><span class="ui-muted">Last seen</span><b>${last ? last[2] : 'Not let in today'}</b>${last ? `<span>${clock(last[0])}, ${NOW - last[0]} minutes ago</span>` : ''}</div><h3>Way through the building today</h3><ol class="way">${f.map(e => `<li class="${e[3]}"><time>${clock(e[0])}</time><i></i><span>${e[2]}${e[3] !== 'in' ? `<small><b>${R[e[3]][1]}.</b> ${e[4]}</small>` : ''}</span></li>`).join('')}</ol><p class="ui-small ui-muted">Your name is noted when you open this page of a person.</p>`; ui.open('dr', by); }
+$('list').onclick = e => { const b = e.target.closest('[data-p]'); if (b) person(b.dataset.p, b); };
+$('look').onclick = e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+  if (a === 'call') return ui.toast('Calling Rosa Delgado');
+  if (a === 'show') { $('q').value = 'Unknown card'; set('no'); $('q').focus(); return; }
+  if (a === 'closed') { const h = E.find(x => x[3] === 'held'), was = h[4]; heldOpen = false; h[4] = 'Open for 6 minutes, limit 1 minute'; h[5] = 1; draw(); ui.toast('Plant room: closed, noted with your name', { action: 'Undo', onAction() { heldOpen = true; h[4] = was; h[5] = 0; draw(); } }); }
+  if (a === 'seen') { seen = true; draw(); ui.toast('Noted: you looked at the 3 refused tries', { action: 'Undo', onAction() { seen = false; draw(); } }); }
+  ($('look').querySelector('button') || $('q')).focus(); };
+$('q').oninput = draw; $('door').onchange = draw; $('seg').addEventListener('ui:change', e => set(e.detail.value));
+$('nb').onclick = () => { pend = false; $('new').hidden = true; E.unshift([...FRESH]); draw(); $('list').querySelector('.pn')?.focus({ preventScroll: true }); };
+$('ex').onclick = () => ui.toast(`${$('list').querySelectorAll('tbody tr').length} entries saved as door-access-28-dec.csv`);
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

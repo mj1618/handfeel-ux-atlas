@@ -4,7 +4,7 @@
 See the known weak spots in your software and fix the most dangerous first.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: vulnerabilities, vulnerability list, CVE list, security alerts, CVE backlog, security dashboard, security overview, vulnerability dashboard, security score, container image scan, image layers, penetration test report, findings report, dependency alerts, SBOM, software bill of materials, dependency list, dependency risks, open source licences, license compliance, open source parts, software parts list, dependency graph, SAST results, static analysis findings, code scanning, code scanning alerts, code security findings, static application security testing, data flow, taint analysis, source to sink, autofix.
+10 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: vulnerabilities, vulnerability list, CVE list, security alerts, CVE backlog, security dashboard, security overview, vulnerability dashboard, security score, container image scan, image layers, penetration test report, findings report, dependency alerts, SBOM, software bill of materials, dependency list, dependency risks, open source licences, license compliance, open source parts, software parts list, dependency graph, SAST results, static analysis findings, code scanning, code scanning alerts, code security findings, static application security testing, data flow, taint analysis, source to sink, autofix, secret scanning, leaked secrets, exposed API key, secret and key finder results, hard-coded credentials, rotate a key, revoke a key.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people from outside tested your product and wrote down what they found: **Penetration test report** (`penetration-test-report`). Each finding needs proof, a fix and a second test, which a table row cannot hold
 - If lawyers or customers ask what is inside your product and under which licence: **Software parts list with licences (SBOM)** (`parts-and-licences`). It lists every part, also the harmless ones, and gives the list away as a file.
 - If the weak spot is in code your own team wrote: **Weak lines in your own code (SAST results)** (`weak-lines-in-your-code`). No update cures it. It shows the line, how input gets there and a fix to take over.
+- If a key or password was found in the code: **Leaked keys in the code (secret scanning)** (`leaked-keys-in-code`). No update cures it. It has to be replaced and switched off, and in that order nothing breaks.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Weak lines in your own code (SAST results) | The weak line in its code | One line of code | Developers who wrote it | Parts made by others | Large: must read code |
 | Fixes grouped by update | How much a few updates fix | One update | Clearing a backlog | Weak spots without an update | Medium: needs versions, tests |
 | Security score | A number out of 100 | One step, with points | Owners, small teams | Saying how dangerous it is | Medium: fair points are hard |
+| Leaked keys in the code (secret scanning) | Which keys still work | One key or password | Developers, whoever runs it | Keys no provider can check | Large: links to each provider |
 | Software parts list with licences (SBOM) | How many parts are not allowed | One open source part | Licences, questions from customers | How dangerous a weak spot is | Medium: needs package and licence data |
 | Risk by system | The worst system | One system | Several teams | A single system | Small |
 | Penetration test report | The worst finding, with proof | One finding | Outside testers and their clients | Hundreds of findings | Small |
@@ -60,22 +62,27 @@ Tick updates and see how many weak spots they fix together. Best for: A long bac
 One number out of 100, and the steps that raise it most, each with a button. Best for: Small companies and owners without a security team, and settings that matter as much as code. Avoid when: Specialists who need the real danger of each problem. A number hides it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/security-score.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/previews/security-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/previews/security-score-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/security-score.html)
 
-### 6. Software parts list with licences (SBOM) (`parts-and-licences`)
+### 6. Leaked keys in the code (secret scanning) (`leaked-keys-in-code`)
+
+Each key found in the code: does it still work, what does it open, and four steps in the right order. Best for: Every team whose code uses keys and passwords of other services: payments, mail, maps, databases. Avoid when: The weak spot is in a part made by others. An update mends that; a leaked key it does not.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/leaked-keys-in-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/previews/leaked-keys-in-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/previews/leaked-keys-in-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/leaked-keys-in-code.html)
+
+### 7. Software parts list with licences (SBOM) (`parts-and-licences`)
 
 Every open source part you ship: who brought it in, its licence and age, and a list for customers. Best for: Companies whose customers ask for a parts list, or that must not ship certain licences. Avoid when: People only want to know what to fix today: start with the weak spots.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/parts-and-licences.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/previews/parts-and-licences.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/previews/parts-and-licences-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/parts-and-licences.html)
 
-### 7. Risk by system (`risk-by-system`)
+### 8. Risk by system (`risk-by-system`)
 
 A grid of systems and danger levels. Press a number to see those weak spots. Best for: Several products or teams, and somebody who has to share out the work. Avoid when: You have one system, or more than about 30. Then use a filter.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/risk-by-system.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/previews/risk-by-system.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/previews/risk-by-system-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/risk-by-system.html)
 
-### 8. Penetration test report (`penetration-test-report`)
+### 9. Penetration test report (`penetration-test-report`)
 
 Findings from a security test, each with proof, how to fix it and a second test. Best for: Tests by people from outside, audits, and bug reports from researchers. Avoid when: Automatic scans with hundreds of results. Nobody can write up each one.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/penetration-test-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/previews/penetration-test-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/previews/penetration-test-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/penetration-test-report.html)
 
-### 9. Container image scan by layer (`container-image-scan`)
+### 10. Container image scan by layer (`container-image-scan`)
 
 The layers of an image with their weak spots, base image apart from what you added. Best for: Teams that build and ship container images. Avoid when: You do not build images yourself, or you use tiny ones with a single layer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/container-image-scan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/previews/container-image-scan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/previews/container-image-scan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/security-vulnerabilities/container-image-scan.html)
@@ -90,9 +97,10 @@ The layers of an image with their weak spots, base image apart from what you add
 - Titles made of codes. Say what can happen, and keep the number small beside it
 - A score people chase for its own sake. Show what each point stands for, and let steps be left out openly
 - Showing a password that was found in the code. Show dots: the page would spread it further
+- Deleting the line and thinking the leak is mended. The key stays in every older version, so it has to be switched off.
 
 ## Often used with it
 
-[Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Servers and services](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md), [Code review pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Code package and project pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md), [Attacks and malware](https://mj1618.github.io/handfeel-ux-atlas/index/types/attacks-and-malware.md)
+[Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Servers and services](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md), [Code review pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Code package and project pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md), [Attacks and malware](https://mj1618.github.io/handfeel-ux-atlas/index/types/attacks-and-malware.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=security-vulnerabilities. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.json

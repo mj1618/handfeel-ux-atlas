@@ -3,7 +3,7 @@
 
 Five parts in any order: can you apply, project, budget, files, send. Afterwards the status.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grants.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grants.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Councils, foundations and companies that take applications online.
@@ -93,3 +93,4 @@ The parts fold into one line, 3 of 5: Budget, that opens the list. Amounts stay 
 - [Bid checklist with a deadline, then send](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/bid-checklist.md) in Tenders and answers to them: What is missing stands on top, what is ready below. Send the bid when nothing is missing.
 - [Grant finder with eligibility check](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants/grant-finder-with-eligibility-check.md): Answer five questions and see which open grants you can get, and why the others are not for you.
 - Alternative to [Grant report with receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants/grant-report.md): Planned beside spent, receipts under each line, and what is left. Send it and the grant closes.
+- Alternative to [Grant review by a panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants/score-by-panel.md): Say whom you know, score alone, then see averages, where you differ and how far the money reaches.

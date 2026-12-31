@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose the figures on your run screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 32px 48px; } .wrap h1 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
+.hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; } .hd p { margin-top: 4px; }
+.cols { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 24px 64px; align-items: start; }
+.left { display: grid; gap: 16px; } .pgs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .cnt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.phone { height: 600px; padding: 10px; border: 1px solid var(--line-press); border-radius: 36px; background: var(--surface); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.phone.n1 { grid-template-rows: 1fr; } .phone.n2 { grid-template-rows: repeat(2, minmax(0, 1fr)); } .phone.n3 { grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); } .phone.n4 { grid-template-rows: repeat(2, minmax(0, 1fr)); } .phone.n5 { grid-template-rows: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); }
+.n1 .pl, .n2 .pl, .n3 .pl:first-child, .n5 .pl:first-child { grid-column: 1 / -1; }
+.pl { container-type: size; min-width: 0; border: 1px dashed var(--line-press); border-radius: 26px; background: none; color: inherit; font: inherit; cursor: pointer; display: grid; place-content: center; text-align: center; padding: 0; } .pl:hover { background: var(--wash-1); }
+.pl[aria-pressed="true"] { border: 2px solid var(--accent); background: var(--wash-accent); }
+.pl b { display: block; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.045em; line-height: 1; white-space: nowrap; font-size: min(56cqh, calc(142cqi / var(--n))); } .pl span { display: block; margin-top: 4px; font-size: clamp(14px, 6cqi, 20px); line-height: 1.25; color: var(--text-muted); } .pl[aria-pressed="true"] span { color: var(--text); }
+.pick h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .pick h3 { margin: 20px 0 4px; font-size: var(--fs-13); font-weight: 600; color: var(--text-muted); } .pick .two { columns: 2; column-gap: 40px; } .pick section { break-inside: avoid; } .pick section:first-child h3 { margin-top: 0; } .pick .two { margin-top: 16px; }
+.fig { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 12px; min-height: 48px; padding: 6px 8px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .fig:hover { background: var(--wash-1); } .fig[aria-pressed="true"] { background: var(--wash-accent); font-weight: 600; } .fig small { display: block; font-weight: 400; font-size: var(--fs-13); color: var(--text-muted); } .fig .v { font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; } .fig .ui-icon { color: var(--accent); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 420px); justify-content: center; } .aside { display: none; } .pick .two { columns: 1; margin-top: 0; } }
+@media (max-width: 640px) { .wrap { padding: 16px 16px 32px; } .wrap h1 { font-size: 24px; } .hd { margin-bottom: 16px; } .phone { height: 440px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hd"><div><h1>Your run screens</h1><p class="ui-muted" id="sub"></p></div><div class="ui-row"><button class="ui-btn" type="button" id="undo"><i data-ui-icon="undo sm"></i>Undo</button><button class="ui-btn ui-btn--icon" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More for this page"><i data-ui-icon="more"></i></button></div></header>
+  <div class="cols"><div class="left"><div class="pgs"><span class="ui-segment" role="group" aria-label="Page" id="pgs"></span><button class="ui-btn ui-btn--ghost" type="button" id="add"><i data-ui-icon="plus sm"></i>Add a page</button></div>
+    <div class="phone" id="phone" role="group" aria-label="Preview at real size. Press a place to change it"></div>
+    <div class="cnt"><span id="cl">Figures on this page</span><span class="ui-segment" role="group" aria-labelledby="cl" id="cnt"></span></div></div>
+    <aside class="aside pick" aria-label="Figures"><h2 id="ah"></h2><div class="two" id="al"></div></aside></div>
+</main>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" id="m-first"><i data-ui-icon="arrow-left"></i><span>Show this page first</span></button><button class="ui-menu__item" id="m-came"><i data-ui-icon="refresh"></i><span>Back to how it came</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" id="m-del"><i data-ui-icon="trash"></i><span>Remove this page</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dl" aria-labelledby="dh"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dh"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body pick" id="dlist"></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+/* id: name in the list, value of the example run, words under the figure, note */
+const F = { pace: ['Pace now', '5:31', 'min/km now'], avg: ['Average pace', '5:30', 'min/km average'], kmp: ['Pace of this kilometre', '5:28', 'min/km this km'], dist: ['Distance', '5.30', 'km'], left: ['Distance to go', '2.70', 'km to go', 'Only with a goal'], time: ['Time', '29:11', 'time'], eta: ['Time to go at this pace', '14:53', 'to go', 'Only with a goal'], clock: ['Time of day', '7:21', 'am'], hr: ['Heart rate', '152', 'beats a minute'], zone: ['Heart rate zone', '3', 'zone of 5'], steps: ['Steps a minute', '168', 'steps a minute'], cal: ['Calories', '372', 'calories'], climb: ['Climb so far', '41', 'm climbed'], high: ['Height now', '34', 'm above the sea'] };
+const G = [['Speed', ['pace', 'avg', 'kmp']], ['Distance and time', ['dist', 'left', 'time', 'eta', 'clock']], ['Body', ['hr', 'zone', 'steps', 'cal']], ['Hills', ['climb', 'high']]], NEXT = ['pace', 'dist', 'time', 'hr', 'avg', 'climb'], WORD = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
+const CAME = () => [['pace', 'dist', 'time'], ['hr', 'avg', 'kmp', 'climb']];
+let P, p, at, past, strap; const wide = () => matchMedia('(min-width: 861px)').matches, copy = () => JSON.stringify([P, p, at]);
+const where = (i, n) => n === 1 ? 'the only place' : i === 0 && (n === 3 || n === 5) ? 'the large place on top' : n === 2 ? ['the upper place', 'the lower place'][i] : `place ${i + 1} of ${n}`;
+const need = k => (k === 'hr' || k === 'zone') && !strap, val = k => need(k) ? '–' : F[k][1];
+const list = () => G.map(([t, ks]) => `<section><h3>${t}</h3><ul>${ks.map(k => { const i = P[p].indexOf(k), me = i === at; return `<li><button class="fig" type="button" data-k="${k}" aria-pressed="${me}"><span>${F[k][0]}${me ? '' : i >= 0 ? `<small>On this page, they swap</small>` : need(k) ? '<small>No watch or chest strap found</small>' : F[k][3] ? `<small>${F[k][3]}</small>` : ''}</span><span class="v">${val(k)}</span>${me ? ui.icon('check') : '<span></span>'}</button></li>`; }).join('')}</ul></section>`).join('');
+function draw() { const pg = P[p], n = pg.length; at = Math.min(at, n - 1);
+  $('sub').textContent = `${P.length === 1 ? 'One page' : `${WORD[P.length]} pages, swipe between them while you run`}. Every change is saved.`;
+  $('pgs').innerHTML = P.map((_, i) => `<button type="button" data-value="${i}" aria-pressed="${i === p}">Page ${i + 1}</button>`).join(''); $('add').hidden = P.length > 3; $('undo').disabled = !past.length; $('m-del').disabled = P.length < 2; $('m-first').disabled = !p;
+  $('phone').className = `phone n${n}`; $('phone').innerHTML = pg.map((k, i) => `<button class="pl" type="button" data-i="${i}" aria-pressed="${i === at}" style="--n:${Math.max(2, val(k).length)}"><b>${val(k)}</b><span>${need(k) ? 'no heart rate sensor' : F[k][2]}</span></button>`).join('');
+  $('cnt').innerHTML = [1, 2, 3, 4, 5].map(i => `<button type="button" data-value="${i}" aria-pressed="${i === n}" aria-label="${i} ${i === 1 ? 'figure' : 'figures'}">${i}</button>`).join('');
+  $('ah').textContent = $('dh').textContent = `Figure for ${where(at, n)}`; $('al').innerHTML = list(); if ($('dl').open) $('dlist').innerHTML = list(); }
+const keep = () => { past.push(copy()); }, focus = s => document.querySelector(s)?.focus({ focusVisible: false });
+$('phone').onclick = e => { const b = e.target.closest('.pl'); if (!b) return; at = +b.dataset.i; draw(); focus(`.pl[data-i="${at}"]`); if (!wide()) { $('dlist').innerHTML = list(); ui.open('dl', document.querySelector(`.pl[data-i="${at}"]`)); } };
+function pick(e) { const b = e.target.closest('.fig'); if (!b) return; const k = b.dataset.k, pg = P[p], i = pg.indexOf(k), was = pg[at], sheet = $('dl').open; if (i !== at) { keep(); if (i >= 0) pg[i] = was; pg[at] = k; } if (sheet) ui.close('dl'); draw(); focus(sheet ? `.pl[data-i="${at}"]` : `#al [data-k="${k}"]`); if (sheet) ui.settle($('phone')); ui.say(`${F[k][0]} is in ${where(at, pg.length)}`); }
+$('al').onclick = $('dlist').onclick = pick;
+$('pgs').addEventListener('ui:change', e => { p = +e.detail.value; at = 0; draw(); focus(`#pgs [data-value="${p}"]`); });
+$('cnt').addEventListener('ui:change', e => { const n = +e.detail.value, pg = P[p]; if (n === pg.length) return; keep(); if (n < pg.length) pg.length = n; else for (const k of NEXT) if (pg.length < n && !pg.includes(k)) pg.push(k); draw(); focus(`#cnt [data-value="${n}"]`); });
+$('add').onclick = () => { keep(); P.push([NEXT.find(k => !P.flat().includes(k)) || 'clock']); p = P.length - 1; at = 0; draw(); focus('.pl'); };
+$('undo').onclick = () => { [P, p, at] = JSON.parse(past.pop()); draw(); if ($('undo').disabled) focus('.pl[aria-pressed="true"]'); ui.say('Undone'); };
+$('m-del').onclick = () => { ui.hide($('more')); keep(); P.splice(p, 1); p = Math.max(0, p - 1); at = 0; draw(); ui.toast('Page removed', { action: 'Undo', onAction() { $('undo').click(); } }); };
+$('m-first').onclick = () => { ui.hide($('more')); keep(); P.unshift(P.splice(p, 1)[0]); p = 0; draw(); }; $('m-came').onclick = () => { ui.hide($('more')); keep(); P = CAME(); p = at = 0; draw(); };
+document.addEventListener('ui:state', () => { const s = ui.state; if ($('dl').open) ui.close('dl'); P = CAME(); p = at = 0; past = []; strap = s !== 'no-sensor'; if (s === 'one-figure') P[0] = ['pace']; if (s === 'five-figures') { P[0] = ['pace', 'dist', 'time', 'hr', 'climb']; at = 3; } if (s === 'no-sensor') p = 1; if (s === 'new-page') { P.push(['clock']); p = 2; } draw(); });
+</script>
+</body>
+</html>

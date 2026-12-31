@@ -77,5 +77,5 @@ Next pay first, then what is due, the year with narrow columns, and the pay runs
 
 - [Pay run changes review](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-run-changes-review.md): Shows only who gets a different amount than last time, by how much and why.
 - [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md): See how things are going and where to look next.
-- [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md): See where each figure comes from, set tax aside, lodge in time, and correct what was sent.
+- [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md): See where each figure comes from, lodge and pay in time, and correct what was sent.
 - Alternative to [Contractors paid by invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/contractors-by-invoice.md): The invoice is written from approved hours. The contractor confirms it, and it is paid once all papers are there.

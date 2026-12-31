@@ -3,7 +3,7 @@
 
 One small child’s day: ate, slept, nappies, a photo with what was learned, and what to bring.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nurseries, childminders and after-school care, where the child cannot tell the day itself
@@ -85,3 +85,4 @@ One column: sentence, facts two by two, bring tomorrow, photo, hours, answer. In
 - [School news feed with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/school-news-feed.md): Posts from teachers and the office, with a calendar beside them; each date opens there.
 - [Skills report with comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/skills-report-with-comments.md): Each skill in words with one of four levels; open it for the next step and how to help.
 - [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- Alternative to [Dog walk report](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/walk-report.md) in Pet profiles and vet records: Record a walk on the map, press Wee, Poo or Drink where it happens, and send the owner a report with a photo.

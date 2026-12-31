@@ -3,7 +3,7 @@
 
 About, between, at least or up to: the words show how far a figure can be trusted.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forecasts, delivery times, samples, live counts and anything a model worked out.
@@ -80,3 +80,4 @@ Rebuild it with the product's own components. Not tested yet.
 - [Numbers in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/in-plain-words.md): About 3 in 10, or two weeks of stock, in place of a bare figure.
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - [Full numbers, lined up](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/full-and-lined-up.md): Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
+- Alternative to [Rounding rule with examples](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/rounding-rule-with-examples.md): Set decimals and which way a half goes. A table shows at once what awkward values and a total become.

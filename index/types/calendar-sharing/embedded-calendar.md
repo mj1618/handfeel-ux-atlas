@@ -3,7 +3,7 @@
 
 A month of public dates inside a web page, with buttons to follow it or add one date.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clubs, schools, councils, venues, courses and firms with dates the public should know.

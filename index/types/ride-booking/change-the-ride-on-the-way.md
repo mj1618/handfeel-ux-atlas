@@ -3,7 +3,7 @@
 
 In the car: change where you go, add a stop or pay another way, and see price and arrival before you agree.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Taxi and ride apps, where plans change after the car has left.

@@ -384,7 +384,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Input and output of a step `step-data-panes` | layout | 21 | built | `automation-steps` | 1 of 3 | Data in, settings, data out side by side |
 | Send a review `submit-review` | component | 21 | built | `code-reviews` | 1 of 3 | One verdict and note for all remarks |
 | Delivery figures of a team `team-delivery-metrics` | screen | 21 | built | `turnaround-reports` | 1 of 3 | How often and how safely changes go live |
-| Test version for testers `test-build-invite` | page | 21 | mapped |  | 0 of 2 | Get an early app version and report back |
+| Test version for testers `test-build-invite` | page | 21 | built | `releases` | 1 of 2 | Get an early app version and report back |
 | Read marks on changed files `viewed-files` | element | 21 | built | `code-reviews` | 1 of 3 | Tick files as you read and see what is left |
 | AI companion `ai-companion` | screen | 20 | mapped |  | 0 of 3 | Talk with a made-up person that remembers |
 | Node graph for AI media `ai-media-node-graph` | screen | 20 | mapped |  | 0 of 2 | Wire models, prompts and pictures into a repeatable recipe |
@@ -424,10 +424,10 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Breakpoint `breakpoint` | element | 19 | built | `browser-dev-tools` | 1 of 4 | Mark where a program should stop, and when |
 | Build files list `build-files` | component | 19 | mapped |  | 0 of 1 | Things a build made, to fetch before they expire |
 | Picture of code `code-screenshot` | component | 19 | mapped |  | 0 of 1 | Turn a snippet into a picture to share |
-| Browser support table `compatibility-table` | component | 19 | mapped |  | 0 of 2 | Which versions support a feature |
+| Browser support table `compatibility-table` | component | 19 | built | `docs-pages` | 1 of 2 | Which versions support a feature |
 | Configuration generator `config-generator` | page | 19 | built | `free-tool-pages` | 1 of 3 | Answer questions and get a ready settings file |
 | Confusion matrix `confusion-matrix` | component | 19 | built | `pattern-charts` | 1 of 4 | Which classes a model mixes up |
-| Make a release `create-release` | flow | 19 | mapped |  | 0 of 2 | Name a version, write notes, attach files |
+| Make a release `create-release` | flow | 19 | built | `releases` | 1 of 2 | Name a version, write notes, attach files |
 | Slow queries `database-monitoring` | screen | 19 | mapped |  | 0 of 4 | Which queries cost the most time |
 | Import from a design file `design-import` | flow | 19 | built | `app-builders` | 1 of 2 | Bring frames in and match parts |
 | Differences between environments `environment-diff` | component | 19 | mapped |  | 0 of 2 | What is set here and missing there |
@@ -439,7 +439,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Infrastructure plan `infrastructure-plan` | screen | 19 | mapped |  | 0 of 2 | What will be added, changed or destroyed |
 | Notes inside the code `inline-code-notes` | element | 19 | built | `code-navigation` | 1 of 3 | Small grey facts beside a line: names, uses, last change |
 | Key-value browser `key-value-browser` | screen | 19 | mapped |  | 0 of 0 | Keys as a folder tree with kind and life left |
-| Log patterns `log-patterns` | component | 19 | mapped |  | 0 of 2 | Alike lines counted together |
+| Log patterns `log-patterns` | component | 19 | built | `log-explorers` | 1 of 2 | Alike lines counted together |
 | Loop in a flow `loop-step` | component | 19 | built | `automation-steps` | 1 of 2 | Do the same for each item |
 | App preview on a phone `mobile-app-preview` | component | 19 | built | `app-builders` | 1 of 2 | See the app being built on a real phone |
 | Ports and connecting lines `node-ports-edges` | element | 19 | mapped |  | 0 of 3 | Which outputs fit which inputs |
@@ -451,7 +451,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Remote machine picker `remote-connection-picker` | component | 19 | built | `cloud-workspaces` | 2 of 2 | Choose which machine to work on |
 | Start a run with values `run-pipeline-form` | flow | 19 | mapped |  | 0 of 2 | Choose branch and values, then run |
 | Schema compare `schema-compare` | screen | 19 | mapped |  | 0 of 0 | Differences of two databases with a script |
-| Leaked keys list `secret-scan-results` | screen | 19 | mapped |  | 0 of 1 | Keys found where they should not be, and what to do |
+| Leaked keys list `secret-scan-results` | screen | 19 | built | `security-vulnerabilities` | 1 of 1 | Keys found where they should not be, and what to do |
 | Snippet page `snippet-share-page` | page | 19 | mapped |  | 0 of 2 | One piece of code at an address to share |
 | Scoring that learns from corrections `steerable-scoring` | component | 19 | mapped |  | 0 of 2 | Correct a few scores and the rest follow |
 | Code colour theme picker `syntax-theme-picker` | component | 19 | reviewed | `colour-pickers` | 1 of 3 | Try colour sets on real code |
@@ -469,19 +469,19 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | GraphQL explorer `graphql-explorer` | screen | 18 | mapped |  | 0 of 2 | Tick fields to build a question to an API |
 | Job matrix `job-matrix` | component | 18 | mapped |  | 0 of 2 | Same job over versions and systems |
 | Model routing rules `model-routing` | screen | 18 | mapped |  | 0 of 2 | Which model answers which kind of request, and what if it fails |
-| Operations notebook `operations-notebook` | component | 18 | mapped |  | 0 of 0 | Timed notes with pictures of what the screen showed |
+| Operations notebook `operations-notebook` | component | 18 | built | `work-handovers` | 1 of 1 | Timed notes with pictures of what the screen showed |
 | Open ports and tunnels `port-forwarding` | component | 18 | mapped |  | 0 of 2 | Reach something that runs on another machine, or show yours |
-| Query plan `query-plan` | component | 18 | mapped |  | 0 of 3 | Why a query is slow |
+| Query plan `query-plan` | component | 18 | mapped |  | 0 of 4 | Why a query is slow |
 | Release calendar and freeze `release-calendar` | screen | 18 | mapped |  | 0 of 2 | When releases may go out and when not |
 | Repository insights `repository-insights` | screen | 18 | mapped |  | 0 of 1 | Who works on it, how much, and who visits |
-| Database change review `schema-migration` | component | 18 | mapped |  | 0 of 2 | What a change does to real data before it runs |
+| Database change review `schema-migration` | component | 18 | built | `database-schema` | 1 of 3 | What a change does to real data before it runs |
 | Script library and run `script-library` | screen | 18 | mapped |  | 0 of 0 | Pick a script and machines, see results |
 | App store listing editor `store-listing-editor` | screen | 18 | mapped |  | 0 of 2 | Texts, pictures and languages of an app page |
-| Change that may have caused it `suspect-change` | component | 18 | mapped |  | 0 of 2 | Point from a fault to the likely change |
+| Change that may have caused it `suspect-change` | component | 18 | built | `error-tracking` | 1 of 3 | Point from a fault to the likely change |
 | Variables list `variables-explorer` | component | 18 | mapped |  | 0 of 2 | Names, kinds and values right now |
-| AI pointer on a shared page `ai-pointer-presence` | component | 17 | mapped |  | 0 of 2 | Show where an AI is working among people |
+| AI pointer on a shared page `ai-pointer-presence` | component | 17 | built | `agent-controls` | 1 of 3 | Show where an AI is working among people |
 | Answer drawn as a map of ideas `answer-as-diagram` | component | 17 | mapped |  | 0 of 2 | See a long answer as linked points |
-| Answer time and speed `answer-timing` | element | 17 | mapped |  | 0 of 2 | How long an answer took and how fast it came |
+| Answer time and speed `answer-timing` | element | 17 | built | `ai-run-traces` | 1 of 3 | How long an answer took and how fast it came |
 | Made-up API answers `api-mock-editor` | screen | 17 | mapped |  | 0 of 2 | Work before the real service is there |
 | App size breakdown `app-size-breakdown` | screen | 17 | mapped |  | 0 of 2 | What makes a download large |
 | Autoscaling settings `autoscaling-settings` | component | 17 | mapped |  | 0 of 2 | Lowest and highest size, against real load |
@@ -491,9 +491,9 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Parts a comparison should ignore `comparison-ignore-parts` | component | 17 | mapped |  | 0 of 1 | Leaves out values that differ on every run, such as times and numbers, so that only real changes show up |
 | Component tree inspector `component-tree-inspector` | screen | 17 | mapped |  | 0 of 2 | Parts of a running app with their values |
 | Still there check `confirm-presence` | component | 17 | mapped |  | 0 of 2 | A long run stops unless a person confirms |
-| A tool controls this window `debug-in-control-banner` | component | 17 | mapped |  | 0 of 2 | Say that something else steers the browser, and end it |
-| Fact box from a public dataset `fact-box-from-a-public-dataset` | component | 17 | mapped |  | 0 of 0 | Fills a list from a live feed |
-| Say what a command will do `git-readback` | component | 17 | mapped |  | 0 of 2 | The effect of a risky step in words before it runs |
+| A tool controls this window `debug-in-control-banner` | component | 17 | built | `agent-controls` | 1 of 3 | Say that something else steers the browser, and end it |
+| Fact box from a public dataset `fact-box-from-a-public-dataset` | component | 17 | built | `live-values-in-documents` | 1 of 1 | Fills a list from a live feed |
+| Say what a command will do `git-readback` | component | 17 | built | `dangerous-command-warnings` | 1 of 3 | The effect of a risky step in words before it runs |
 | Graph database explorer `graph-database-explorer` | screen | 17 | mapped |  | 0 of 0 | Query, then open nodes to follow links |
 | JSON as a diagram `json-diagram` | component | 17 | mapped |  | 0 of 2 | See nested data as boxes and lines |
 | Set-up, run and clean-up scripts `lifecycle-scripts` | component | 17 | mapped |  | 0 of 2 | Commands a project runs when a working copy is made, started and removed |
@@ -502,7 +502,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Prompt checker `prompt-linting` | component | 17 | mapped |  | 0 of 2 | Mark unclear parts of a prompt before it is sent |
 | Queries of an app `query-panel` | component | 17 | mapped |  | 0 of 1 | Data calls an app makes, with test and result |
 | Resources of an app `resource-tree` | component | 17 | mapped |  | 0 of 1 | What belongs to an app and what is ill |
-| Robot episode replay `robot-episode-replay` | screen | 17 | mapped |  | 0 of 2 | Plays one robot run: camera views, joints and commands on one time line, to find the fault |
+| Robot episode replay `robot-episode-replay` | screen | 17 | built | `media-players` | 1 of 3 | Plays one robot run: camera views, joints and commands on one time line, to find the fault |
 | Install a shared set-up `shared-setup-install` | flow | 17 | mapped |  | 0 of 3 | Read what a bundle of agents, skills and connections holds, approve risky parts, fill in secrets |
 | Sketch to picture `sketch-to-picture` | component | 17 | mapped |  | 0 of 2 | Turn a rough drawing into finished art |
 | Sub-flow `sub-flow` | component | 17 | mapped |  | 0 of 2 | Fold steps into one reusable box |

@@ -4,7 +4,7 @@
 Choose what a map shows: streets or satellite, which kinds of things, and where there is much or little of something.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: basemap picker, basemap gallery, map type, street or satellite, map style switch, layer list, layer switcher, map layers panel, table of contents, heat map on a map, density map, geo heatmap, location heat map, weather map, rain radar, radar map, storm tracker, map swipe, swipe map, before and after map, map comparison slider, compare layers, split map.
+9 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: basemap picker, basemap gallery, map type, street or satellite, map style switch, layer list, layer switcher, map layers panel, table of contents, heat map on a map, density map, geo heatmap, location heat map, weather map, rain radar, radar map, storm tracker, map swipe, swipe map, before and after map, map comparison slider, compare layers, split map, historic map overlay, old maps, then and now map, map through the years, map timeline, historical imagery, time slider.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If wind, temperature or rain decides over the next day: **Weather map layers** (`weather-layers`). One kind at a time with numbers at the places, and hours to step through.
 - If areas lie over each other and experts compare them: **Layer list with order and opacity** (`layer-order-and-opacity`). Order and strength let two layers be read at the same time.
 - If people want to see what changed at a place, or a plan beside today: **Compare two maps with a line (before and after)** (`compare-with-a-line`). Both maps stay in place, and the line shows one or the other at the same spot.
+- If there are old maps or photos of several years, and people ask what stood here before: **Old maps with a year slider (then and now)** (`one-place-through-the-years`). One slider goes through all of them, and today shining through says where you are.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Compare two maps with a line (before and after) | How much of each map | Exactly two, same place | One drag | A line and two menus | Good, line stays upright | Medium: two maps in step |
 | Weather map layers | Kind and hour | 3 to 6 kinds, a day | One each | Two bars and a legend | Hours scroll sideways | High: a forecast per point |
 | Layer list with order and opacity | What lies on top | 3 to 10 areas | A drag or a slide | A column beside it | Lower half, or a button | High: drag, keys, undo |
+| Old maps with a year slider (then and now) | Which year, how much today | 3 or more years | One drag | A strip below | Sliders below the map | High: old maps fitted by hand |
 
 ## Options
 
@@ -73,6 +75,11 @@ Choose rain, wind or temperature and an hour. Places on the map show the number.
 Drag a layer up to put it on top, and slide to let the one below shine through. Best for: Planning, networks, property, environment: people who compare areas on a map. Avoid when: People only turn pins on and off. Order and strength then get in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/layer-order-and-opacity.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/previews/layer-order-and-opacity.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/previews/layer-order-and-opacity-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/layer-order-and-opacity.html)
 
+### 9. Old maps with a year slider (then and now) (`one-place-through-the-years`)
+
+Slide from year to year of old maps of one place. A second slider lets the map of today shine through. Best for: History of a town, planning, building sites and land, where there are three or more maps or photos of different years. Avoid when: There are only two maps. Then a line between them shows the change more clearly.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/one-place-through-the-years.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/previews/one-place-through-the-years.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/previews/one-place-through-the-years-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/one-place-through-the-years.html)
+
 ## Pitfalls
 
 - A change of style that moves or zooms the map. The place in view has to stay.
@@ -87,6 +94,7 @@ Drag a layer up to put it on top, and slide to let the one below shine through. 
 - A forecast that looks like a measurement. Mark now, and what comes after it.
 - A radar loop that starts by itself, and cannot be stopped.
 - Colour as the only way to read the weather. Put the number at the place.
+- An old map without its edge. Show where it ends, or people read empty paper as empty land.
 
 ## Often used with it
 

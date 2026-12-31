@@ -3,7 +3,7 @@
 
 Tick “Always show Vidlane” once, and every video of theirs loads from then on.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites with many embeds from two or three providers, read by people who come back.

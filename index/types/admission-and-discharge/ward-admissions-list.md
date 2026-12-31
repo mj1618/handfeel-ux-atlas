@@ -3,7 +3,7 @@
 
 Patients coming in on the left, beds on the right. Each has Admit, Transfer or Discharge.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Ward nurses and clerks who move many patients in a shift

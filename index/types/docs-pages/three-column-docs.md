@@ -3,7 +3,7 @@
 
 All pages on the left, the text in the middle, this page's contents on the right.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Product and developer docs of ten to several hundred pages, with guides and reference together

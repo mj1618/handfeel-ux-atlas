@@ -3,7 +3,7 @@
 
 Height is the place, so you see who overtook whom; switch to ribbons as wide as the amounts.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Best sellers, leagues, search positions, regions or teams: 5 to 15 things over 4 to 12 periods

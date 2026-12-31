@@ -3,7 +3,7 @@
 
 Set how many of each, press the first free label on the sheet, and see where every label lands.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Shelf and price labels, address labels, name badges and asset tags on ready-made sticker sheets.
@@ -88,7 +88,7 @@ Notes and the question after printing stand at the top. Then the numbers, then t
 - [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md): Add a product with its pictures, price and versions, keep it right, and stop selling it.
 - Alternative to [QR code with link](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A square code a phone camera opens, with the same link written below.
 - Alternative to [Barcode label set-up with a scan test](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/barcode-label-set-up.md): Choose the kind of code and the label for a group of products, and see if a scanner can still read it.
-- Alternative to [Barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/barcode.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars for a hand scanner, with the number below to type.
+- Alternative to [Label designer with barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/barcode-label-designer.md): Put name, price and barcode on a label with the mouse, and try it with your most awkward products.
 
 ## Tested by agents, not by people
 

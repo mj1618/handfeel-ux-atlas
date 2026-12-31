@@ -3,7 +3,7 @@
 
 Who has what and until when, one booking per row, sorted by the day it is due back.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every hire shop: the main screen for looking up a customer or an item.

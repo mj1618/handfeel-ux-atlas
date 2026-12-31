@@ -4,7 +4,7 @@
 Write amounts, percentages and big numbers so that nobody misreads them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: number format, number formatting, currency format, compact number, abbreviated number, 1.2M, tabular figures, right-aligned numbers, negative numbers, percent change, delta, trend indicator, exchange rate, multi-currency amount, rounding, estimate, range, accounting format, unit switch, metric or imperial, currency switch, per month or year, unit system switch, measurement units, unit converter, kg or lb.
+8 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: number format, number formatting, currency format, compact number, abbreviated number, 1.2M, tabular figures, right-aligned numbers, negative numbers, percent change, delta, trend indicator, exchange rate, multi-currency amount, rounding, estimate, range, accounting format, unit switch, metric or imperial, currency switch, per month or year, unit system switch, measurement units, unit converter, kg or lb, precision and rounding, rounding rule, round half up, banker’s rounding, round half to even, grade rounding, decimal places setting.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the reader is a customer, a patient or a new user, or must act on it: **Numbers in plain words** (`in-plain-words`). "About two weeks left" tells people what to do. 14.2 days of cover does not.
 - If the figure is a forecast, a sample or not finished: **Estimates and ranges** (`estimates-and-ranges`). A guess with cents looks like a fact. "About" and a range say how far to trust it.
 - If readers of the same page think in different units or currencies: **Unit and currency switch** (`in-other-units`). They switch the figures in place, and the recorded one is always one press away.
+- If somebody has to decide how results are rounded: fees, grades, tax: **Rounding rule with examples** (`rounding-rule-with-examples`). Few people know the names of the rules, but everybody sees what happens to 2.045 and to the total.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Estimates and ranges | As exact as it is known | Its own uncertainty | With care | Yes | Forecasts, samples, live counts |
 | Numbers in plain words | Roughly | Everyday measures | No | Yes, without training | Alerts, summaries, public pages |
 | Unit and currency switch | Exact as recorded, else rounded | The same figure, other unit | Within one unit | Yes, in a unit you know | Reports, products, recipes, routes |
+| Rounding rule with examples | As the person sets it | The exact figure | Says if the lines do | Yes, by example | Settings for fees, grades, tax |
 
 ## Options
 
@@ -66,6 +68,11 @@ About 3 in 10, or two weeks of stock, in place of a bare figure. Best for: Alert
 A switch over the figures shows them in other units or currency. Press one to see all. Best for: Reports, products and tools read in several countries or trades. Avoid when: Everybody reads the same unit: set it once in the settings.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/in-other-units.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/in-other-units.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/in-other-units-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/in-other-units.html)
 
+### 8. Rounding rule with examples (`rounding-rule-with-examples`)
+
+Set decimals and which way a half goes. A table shows at once what awkward values and a total become. Best for: Settings where a person decides how results are written: fees, grades, tax, unit prices, lab values. Avoid when: The law or the currency has decided already. Then apply that rule and say which one, instead of asking.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/rounding-rule-with-examples.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/rounding-rule-with-examples.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/rounding-rule-with-examples-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/rounding-rule-with-examples.html)
+
 ## Pitfalls
 
 - Digits of different width, so that columns do not line up: switch on tabular figures
@@ -85,6 +92,6 @@ A switch over the figures shows them in other units or currency. Press one to se
 
 ## Often used with it
 
-[Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Table cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Rates and fees pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages.md), [Share prices and share search](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md)
+[Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Table cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Rates and fees pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages.md), [Share prices and share search](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=numbers-as-text. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.json

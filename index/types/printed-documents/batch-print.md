@@ -3,7 +3,7 @@
 
 Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Packing tables, month-end invoices, school reports: more than about five documents at a time.

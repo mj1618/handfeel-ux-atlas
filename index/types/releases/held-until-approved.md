@@ -3,7 +3,7 @@
 
 The version waits with its checks, open problems and who still has to say yes, on the page or in chat.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payments, health, shops in high season: teams where a second person has to look before customers do.
@@ -90,3 +90,4 @@ The decision comes right below the stages, checks and people follow. Buttons are
 - [Pipeline graph](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/pipeline-graph.md) in Error pages and deployments: Steps from build to live as boxes joined by lines. The one that failed is red and open.
 - [Version list with a Roll back button on each](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/version-list-roll-back.md): Every earlier version has its own Roll back button. One press and it is live.
 - Alternative to [New version against the last one (release health)](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/new-version-against-the-last.md): Crashes, failed payments and new faults of the new version beside the last one, both at the same age.
+- Alternative to [Draft a release with notes and files](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/draft-with-notes-and-files.md): Name a version, start from notes drafted from the changes, add the files, and publish when it is right.

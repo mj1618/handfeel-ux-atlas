@@ -3,7 +3,7 @@
 
 A panel opens beside the page with the questions people have there, then a person.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages where the same few questions come back: bank details, tax settings, imports
@@ -83,3 +83,4 @@ The panel is a sheet from the bottom, up to nine tenths of the height. Pulling i
 - [Help menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-menu.md): A question mark in the bar opens guides, shortcuts, what is new and contact.
 - Alternative to [Help card at the side](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-card-at-the-side.md): A card beside the form with the ways to ask and how long each takes.
 - Alternative to [Personal note before you start](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/personal-note-before-you-start.md): A short note with a face says what is coming, how long it takes and what to have ready.
+- Alternative to [Rule for staff at this step](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/rule-for-staff-at-this-step.md): When the facts of a case call for it, staff see one rule, its source, and say if they followed it.

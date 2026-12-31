@@ -3,7 +3,7 @@
 
 Visits, vaccines, medicines and weights in one line by date, year by year.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Animals with a long history, a change of vet, and owners who note what they see

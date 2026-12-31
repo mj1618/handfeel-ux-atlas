@@ -3,7 +3,7 @@
 
 One habit: today’s button, days in a row, share done, and a calendar you can correct.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page behind a row in a habit tracker: reading, training, practice, medicine.

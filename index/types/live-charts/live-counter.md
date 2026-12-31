@@ -3,7 +3,7 @@
 
 One number for right now, with a dot, or with small bars for the last 30 minutes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Visitors, people in a queue, open chats, orders today: page headers, tiles and wall screens

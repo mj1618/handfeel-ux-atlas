@@ -3,7 +3,7 @@
 
 Car parks as price pins and streets as coloured lines around a goal, priced for your hours.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: City and travel apps, where people compare before they drive off.
@@ -88,3 +88,4 @@ The map takes the top 38%, the list scrolls below. A place replaces the list, wi
 - [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
 - Alternative to [Fuel prices near you, with the way there counted](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/cheapest-fuel-near-you.md): Price pins on a map and a list ranked by what a full tank costs, with the way there.
 - Alternative to [Where I parked](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/where-i-parked.md): Keeps the spot with level, space and photo, and leads you back to the car on foot.
+- Alternative to [Free spaces by level in a car park](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/free-spaces-by-level.md): The levels stacked like the building, each with its free spaces, and the one to drive to now.

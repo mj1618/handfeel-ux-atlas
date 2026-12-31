@@ -4,7 +4,7 @@
 See where your flight or car is now, whether it is late, and what to do next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: flight tracker, flight status, live flight card, flight status card, driver on the way, trip status, ride in progress, ride tracking, inbound plane tracker, share my trip, live activity, gate change, baggage belt, train status, live train tracker, stop list, calling points, route stops, train stops, bus stops on the way, where is my train, school bus tracker, school bus app, bus for parents, student scan, rider check-on, child on the bus, school bus route map, not riding today, where is my bag, bag tracking, baggage tracking, luggage tracker, lost luggage, delayed baggage report, bag tag.
+10 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: flight tracker, flight status, live flight card, flight status card, driver on the way, trip status, ride in progress, ride tracking, inbound plane tracker, share my trip, live activity, gate change, baggage belt, train status, live train tracker, stop list, calling points, route stops, train stops, bus stops on the way, where is my train, school bus tracker, school bus app, bus for parents, student scan, rider check-on, child on the bus, school bus route map, not riding today, where is my bag, bag tracking, baggage tracking, luggage tracker, lost luggage, delayed baggage report, bag tag, train formation, coach order, coach sequence, carriage position, platform zones, where to stand, train crowding.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If parents wait for a school bus, or want to know their child is on it: **School bus with child on or off** (`child-on-the-school-bus`). It follows the child, not only the bus: on, off, or not there.
 - If frequent flyers want to know before the airline says so: **Inbound plane tracker** (`inbound-plane-tracker`). A late plane on its way in means a late flight out.
 - If people gave a bag away and wonder if it comes along: **Where is my bag (bag tracking)** (`where-is-my-bag`). It follows the bag, scan by scan, and lets them report it before they stand at an empty belt.
+- If a long train comes in and people have a seat, a bicycle or a wheelchair: **Where to stand on the platform (coach order)** (`where-to-stand-on-the-platform`). It says one letter on the platform before the train is there, so nobody runs along it.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Where is my bag (bag tracking) | Did my bag come along? | Where it is, then belt | Traveller with checked bags | 0, 1 per bag | High: scans from every airport |
 | Inbound plane tracker | Why will it be late? | Where the plane is | Frequent flyer, hours before | 0 | High: plane positions, estimate |
 | School bus with child on or off | Is my child on it? | Minutes, then each child | Parent, twice a day | 0 | High: scans, position, drivers |
+| Where to stand on the platform (coach order) | Where do I wait? | One letter, then the train | Passenger on the platform | 0, 1 for a bicycle | High: coach order each day |
 
 ## Options
 
@@ -80,6 +82,11 @@ Shows where your plane is now, and what that means for your own departure time. 
 Minutes to your stop, each child as on or off the bus, and a button for “Not riding today”. Best for: Schools, bus companies, day care and holiday camps that carry children. Avoid when: Grown-ups ride by themselves: show the stops or the vehicle instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/child-on-the-school-bus.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/child-on-the-school-bus.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/child-on-the-school-bus-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/child-on-the-school-bus.html)
 
+### 10. Where to stand on the platform (coach order) (`where-to-stand-on-the-platform`)
+
+The train is drawn along the platform, with the letter to wait at for your coach. Best for: Trains with reserved seats, bicycles or many coaches, and busy commuter lines. Avoid when: Short trains that always stop at the same place, or no word about today’s coach order.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/where-to-stand-on-the-platform.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/where-to-stand-on-the-platform.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/where-to-stand-on-the-platform-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/where-to-stand-on-the-platform.html)
+
 ## Pitfalls
 
 - Showing only the new time. Keep the old one beside it, crossed out, or nobody knows how late it is.
@@ -94,9 +101,10 @@ Minutes to your stop, each child as on or off the bus, and a button for “Not r
 - Offering a new flight without saying what happens to the bag and what it costs.
 - Saying “the bus left” when the news is that a child is not on it. Name the child first, and give a number to call.
 - A scan that did not happen shown as “on its way”. Say which step is missing, and what happens next.
+- A coach order from the timetable shown as today’s. When the train is turned round or a coach is missing, say it above everything.
 
 ## Often used with it
 
-[My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Ride booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md), [Parent portals and school reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Tickets on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets.md), [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [Car hire and taxi websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md), [Airline, airport, train and bus websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md), [Delay and lost bag claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-claims.md)
+[My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Ride booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md), [Parent portals and school reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Tickets on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [Car hire and taxi websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md), [Parking and car charging](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md), [Airline, airport, train and bus websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md), [Delay and lost bag claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-claims.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=flight-and-ride-status. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.json

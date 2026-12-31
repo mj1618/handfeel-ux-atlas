@@ -3,7 +3,7 @@
 
 The network’s own post in your page, with today’s likes, replies and Follow.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: News and community pages where the discussion around a post is the story.

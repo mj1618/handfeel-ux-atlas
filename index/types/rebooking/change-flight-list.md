@@ -3,7 +3,7 @@
 
 Pick a day, then a flight; each one shows what it costs more or gives back.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Flights, trains, coaches and ferries where the traveller changes by choice, or picks from all flights after a cancellation.

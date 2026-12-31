@@ -3,7 +3,7 @@
 
 The grid is the page. One bar shows the clue of the word you are in, with arrows to the next.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, small daily crosswords, and people who solve clue after clue
@@ -79,5 +79,6 @@ The clue bar moves under the grid, right above the letters. Grid, clue and lette
 
 - [Crossword with clue lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/crossword-with-clue-lists.md): All clues stand beside the grid as Across and Down. Press one to jump to its squares.
 - [Sudoku grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/sudoku-grid.md): Press a square, then a number. Notes keep small guesses, and equal numbers light up.
+- Alternative to [Puzzles of the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/puzzles-of-the-day.md): Today’s puzzles as cards that say new, begun or solved, with days in a row and earlier days below.
 - Alternative to [Guess the word in six tries](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/word-guess-grid.md): Type a word with five letters. Signs and colours show which letters are right. Six tries.
 - Alternative to [Letter wheel](https://mj1618.github.io/handfeel-ux-atlas/index/types/word-games/letter-wheel.md) in Word games: Swipe over letters in a circle to make words, and fill a small crossword without clues.

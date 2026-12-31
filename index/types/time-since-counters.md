@@ -4,7 +4,7 @@
 See how long you have kept something up, what comes next, and start again kindly after a break.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: days since counter, quit counter, sobriety counter, clean time, smoke-free counter, days without, fasting timer, intermittent fasting tracker, eating window, habit detail, habit stats, streak.
+7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: days since counter, quit counter, sobriety counter, clean time, smoke-free counter, days without, fasting timer, intermittent fasting tracker, eating window, habit detail, habit stats, streak, craving help, urge timer, panic button, craving button, urge surfing, quit smoking help, breathing exercise.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the way is long and people need the next small goal: **Quit milestones timeline** (`milestones`). The next one has a date, and the reached ones show what it already brought.
 - If slips are likely, and going back to zero would make people give up: **Counter that keeps your days after a slip** (`keeps-your-days`). A slip changes one dot. The days before it still count.
 - If people fast to a daily rhythm and only ask when they may eat: **Fasting countdown with an eating window** (`eating-window`). It counts down to the meal and shows the window in the day.
+- If people give up in one hard minute, not over weeks: **Help with a craving right now** (`help-with-a-craving`). One button starts five minutes to wait out, with breathing, reasons and a person to call. Not tested yet.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quit milestones timeline | The next goal and its date | Dates move | Plan a treat | Days to years | What was reached, and when |
 | Counter that keeps your days after a slip | 84 of 86 days | One dot changes | Only note a slip | Weeks to months | Every day as a dot |
 | Fasting countdown with an eating window | Time until you can eat | The window moves | Drag the window | One day | Windows of the last days |
+| Help with a craving right now | A breath and the time left | Days stay on record | Breathe, call, wait | Five minutes | What sets it off |
 
 ## Options
 
@@ -59,6 +61,11 @@ A line of goals: reached ones with a tick, the next one large with its date, lat
 It counts down to your next meal; drag the eating window along the day to move it. Best for: Fasting to the same rhythm each day, such as eating between noon and 8 pm. Avoid when: Fasts run over more than a day, or start at different times.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/eating-window.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/time-since-counters/previews/eating-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/time-since-counters/previews/eating-window-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/time-since-counters/eating-window.html)
 
+### 7. Help with a craving right now (`help-with-a-craving`)
+
+One button starts five minutes to wait out: breathe along, see your reasons, call somebody. Best for: Apps for stopping smoking, drinking, gambling or snacking, beside a counter. Avoid when: Somebody may be in danger. Then show a crisis line first, not a timer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/help-with-a-craving.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/time-since-counters/previews/help-with-a-craving.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/time-since-counters/previews/help-with-a-craving-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/time-since-counters/help-with-a-craving.html)
+
 ## Pitfalls
 
 - Back to zero in red after one slip. Keep the record, say so, and offer to go on.
@@ -71,9 +78,10 @@ It counts down to your next meal; drag the eating window along the day to move i
 - Being ill or away ends a run. Let people skip a day.
 - Seconds as the loudest thing. They make the number restless.
 - Fireworks for every day. Keep them for the milestones that matter.
+- Questions, tips to read or a form while a craving is on. Ask what set it off afterwards.
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Crisis help and safety plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=time-since-counters. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.json

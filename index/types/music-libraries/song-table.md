@@ -3,7 +3,7 @@
 
 Every song is a row with artist, album, date and time. Sort by any column, tick several.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large collections, DJs, radio, libraries for shops and film: anyone who sorts, checks and files many songs.

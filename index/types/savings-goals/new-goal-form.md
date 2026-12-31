@@ -3,7 +3,7 @@
 
 Name, picture, amount and auto-save on one page; a card beside it says when you get there.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Creating a pot or goal in any savings, banking or budgeting app
@@ -79,3 +79,4 @@ One column, pictures three across, the card with the plan under the button.
 - [Savings goal with date forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/date-forecast.md): A date in large type. Slide the monthly amount and see the day you get there move.
 - [Open an account: one question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/open-account-one-question.md) in Sending and asking for money: Seven short screens, one question each, from phone number to a working account number.
 - [Envelope budgeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/envelope-budgeting.md) in Budgets and cash forecasts: Share out the money you have into named envelopes; cover one that is over from another.
+- Alternative to [Round-up savings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/round-up-every-payment.md): Each card payment is rounded up and the difference is saved. See what your last payments would have brought.

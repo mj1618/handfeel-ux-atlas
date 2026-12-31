@@ -3,7 +3,7 @@
 
 One policy: covered on the left, not covered on the right, then papers and dates.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page an agent keeps open during a call, and the client’s own view.

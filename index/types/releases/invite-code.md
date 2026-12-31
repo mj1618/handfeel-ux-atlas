@@ -3,7 +3,7 @@
 
 Type an eight-character code to get in. With the link there is nothing to type.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Closed tests, private launches, letters with an access code, vouchers for a product.
@@ -81,3 +81,4 @@ The same, field with capitals switched on. The code from a message can be pasted
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md): Let someone create an account and start using the product quickly.
 - [Invite testers by email or link](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/tester-invite.md): Paste addresses or share a link with a limit, then see who really uses the test version.
 - Alternative to [Presale code](https://mj1618.github.io/handfeel-ux-atlas/index/types/drops-and-presales/presale-code.md) in Product drops, draws and presales: Type the code from your email, bank or fan club, and the early tickets open on the page.
+- Alternative to [Test version page for testers (beta install)](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/test-version-for-testers.md): The tester scans a code to install, reads what to try and until when, and reports back on the same page.

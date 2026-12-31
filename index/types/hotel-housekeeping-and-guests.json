@@ -1,9 +1,9 @@
 {
  "id": "hotel-housekeeping-and-guests",
- "name": "Housekeeping and guest requests",
+ "name": "Housekeeping, guest requests and check-out",
  "section": "calendar-booking",
- "job": "Get every room clean in time and look after the wishes of the guests who stay.",
- "summary": "Room board, rooms per cleaner, a cleaner’s list, floor plan, guest requests, guest profile, lost and found.",
+ "job": "Get every room clean in time, and look after guests from their wishes to the bill.",
+ "summary": "Room board, cleaning lists, floor plan, guest requests, activities, check-out by phone, guest profile, lost and found.",
  "usefulness": 26,
  "aka": [
   "housekeeping board",
@@ -17,13 +17,27 @@
   "lost and found log",
   "lost and found register",
   "lost property",
-  "found items"
+  "found items",
+  "express checkout",
+  "express check-out",
+  "mobile check-out",
+  "online check-out",
+  "check out by phone",
+  "hotel bill",
+  "guest folio",
+  "spa booking",
+  "resort activities",
+  "hotel activity booking",
+  "concierge booking"
  ],
  "tags": [
   "hotel",
   "cleaning",
   "rooms",
-  "guests"
+  "guests",
+  "check-out",
+  "activities",
+  "spa"
  ],
  "decide": [
   {
@@ -65,6 +79,16 @@
    "if": "Guests call about things they left behind",
    "use": "lost-and-found",
    "because": "What they describe is compared with what is in the store, so the answer comes during the call."
+  },
+  {
+   "if": "Many guests leave between 9 and 11, and queue to pay",
+   "use": "check-out-by-phone",
+   "because": "Bill, payment and invoice are done in the room, and the cleaners hear when it is empty."
+  },
+  {
+   "if": "Guests can book spa, tours and tables by themselves",
+   "use": "activities-by-day-of-the-stay",
+   "because": "They see their days with what is booked, and an overlap shows before they book it."
   }
  ],
  "compare": {
@@ -140,6 +164,22 @@
     "Compare, then send message",
     "Needs every find written down",
     "Guests first, then the store"
+   ],
+   "check-out-by-phone": [
+    "The guest, last morning",
+    "What do I owe?",
+    "The bill by day",
+    "Pay and check out",
+    "Cash and split bills",
+    "Made for it"
+   ],
+   "activities-by-day-of-the-stay": [
+    "The guest",
+    "What can we do Tuesday?",
+    "Days with what is booked",
+    "A time, then book",
+    "Needs live free times",
+    "Days in a row, times below"
    ]
   }
  },
@@ -151,7 +191,8 @@
   "Pictures of the finished room as proof",
   "More or fewer things in the request menu, by time of day",
   "Loyalty level beside the guest's name",
-  "Days that things are kept, and longer for what is worth a lot"
+  "Days that things are kept, and longer for what is worth a lot",
+  "Minibar on the last morning: asked, or left to housekeeping"
  ],
  "pitfalls": [
   "Colour alone for the state. Dirty and out of order look alike to many people: write the word",
@@ -162,7 +203,9 @@
   "Notes about guests that you would not want them to read. They may ask for them",
   "Health facts without who said it and when",
   "Taking a room out of order without telling reception, who has sold it for tonight",
-  "A found thing written down without its place. Give it a number and a shelf at once, or it is lost twice."
+  "A found thing written down without its place. Give it a number and a shelf at once, or it is lost twice.",
+  "A check-out that cannot take a wrong line off. The guest stands at the desk after all.",
+  "Telling the cleaners at check-out that the room is empty. Paid is not gone: ask for the time."
  ],
  "usedIn": [],
  "goesWith": [
@@ -170,7 +213,11 @@
   "guest-check-in",
   "team-schedulers",
   "customer-profiles",
-  "work-requests"
+  "work-requests",
+  "invoice-editors",
+  "pay-invoice-pages",
+  "slot-pickers",
+  "treatment-bookings"
  ],
  "sources": [
   {
@@ -284,9 +331,279 @@
    "howUsed": "Dashboard with place found, place stored and age, a Match button for lost things and Release after that.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "The online check-out journey in the Guest Portal",
+   "url": "https://help.mews.com/s/article/how-does-the-online-check-out-guest-s-journey-look-like",
+   "publisher": "Mews",
+   "howUsed": "Review the bill, pay with a saved or new card, billing details, choose the time of leaving. Basis for check-out-by-phone.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Guest app",
+   "url": "https://www.stay-app.com/guest-app",
+   "publisher": "STAY",
+   "howUsed": "Guests book restaurants, spa treatments and activities from their phones.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
+  {
+   "id": "check-out-by-phone",
+   "name": "Express check-out by phone",
+   "usefulness": 30,
+   "idea": "Read the bill, question a line, pay, get the invoice, and say when the room is empty.",
+   "bestFor": "Hotels where most guests leave in the same two hours, and business guests who need an invoice.",
+   "avoidWhen": "Guests pay everything when they book and nothing is added during the stay.",
+   "tradeoffs": {
+    "gains": [
+     "No queue at the desk in the morning",
+     "A wrong line does not stop the rest",
+     "Cleaners know which room is empty, not only which is paid"
+    ],
+    "costs": [
+     "Charges have to be on the bill before breakfast ends",
+     "Disputed lines need an answer the same day"
+    ]
+   },
+   "seenIn": [
+    "Mews: review bill, pay, billing details, time of leaving",
+    "Cloudbeds: check-out in the front desk system, the other side of it"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Hotel, room, \"Check out, Daniel\"",
+     "Bill by day: each line with its amount, then what was paid in advance, then To pay",
+     "Pay with: the card from arrival is chosen, a saved one, or at the desk",
+     "Invoice: Put a company on it (company, tax number or reference), Send to",
+     "When is the room empty? Now, By 10 am, By 11 am",
+     "One button: \"Pay $690.50 and check out\"",
+     "Afterwards: what was paid, where the invoice goes, how long the key works, and \"We have left the room\""
+    ],
+    "flow": [
+     "A message on the last evening or morning opens the page, without a password",
+     "Press a line that is wrong: it says when and by whom it was noted; choose We did not have this, The amount is wrong or Somebody else pays this",
+     "The line is struck and leaves the total; reception checks it and answers the same day",
+     "Tick the company and write its name; the rest is filled in from the booking",
+     "Pay and check out: a second of waiting, then the last page",
+     "We have left the room: the cleaners see it at once; We are still in the room takes it back"
+    ],
+    "behaviour": [
+     "The button always carries the amount; with nothing to pay it says Check out and the cards are gone",
+     "Checked out is not left: the room turns to \"empty\" at the chosen time or at the press, whichever is first",
+     "The key works until the chosen time",
+     "When the bank says no, nothing is charged, everything typed stays, and another card can be chosen",
+     "A line taken off is not deleted. It stays in view with its reason, and can be put back",
+     "What is charged after check-out is sent as a message before it is taken from the card"
+    ],
+    "states": [
+     "default: three nights, a deposit",
+     "line-wrong: a line is open",
+     "line-questioned: minibar taken off, new total",
+     "company-invoice",
+     "card-refused: nothing was charged",
+     "nothing-to-pay: only Check out",
+     "checked-out: the key still works",
+     "room-is-empty: goodbye"
+    ],
+    "keyboard": [
+     "Tab through the lines, Enter opens one",
+     "Arrow keys choose card and reason",
+     "Enter in a field goes on to pay only when all fields are right; the first wrong one gets the focus"
+    ],
+    "phone": "Made for it: one column, bill first, with the button always at the bottom. On a computer the bill stands left, the choices right.",
+    "a11y": [
+     "Lines are buttons with name and amount",
+     "The new total is read out when a line goes off",
+     "The last page moves the focus to its heading"
+    ],
+    "copy": [
+     "\"Pay $690.50 and check out\", not \"Continue\"",
+     "\"Something wrong? Press the line. You do not pay it now.\"",
+     "\"Your key works until 10:00 am\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The guest’s own, from a link in a message"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "In the lobby: room and name, then the same bill and a slot for the cards"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "On the room’s television: the bill to read, the code for the phone to pay"
+    },
+    {
+     "formFactor": "desk",
+     "ref": "",
+     "how": "Reception sees which rooms are paid, questioned or empty"
+    }
+   ],
+   "alternatives": [
+    "guest-check-in",
+    "pay-invoice-pages",
+    "restaurant-bills",
+    "room-status-board"
+   ],
+   "states": [
+    "default",
+    "line-wrong",
+    "line-questioned",
+    "company-invoice",
+    "card-refused",
+    "nothing-to-pay",
+    "checked-out",
+    "room-is-empty"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "booking",
+    "property"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/hotel-housekeeping-and-guests/check-out-by-phone.html",
+   "preview": "web/calendar-booking/hotel-housekeeping-and-guests/previews/check-out-by-phone.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/calendar-booking/hotel-housekeeping-and-guests/previews/check-out-by-phone-phone.jpg"
+  },
+  {
+   "id": "activities-by-day-of-the-stay",
+   "name": "Hotel activities by day of the stay",
+   "usefulness": 29,
+   "idea": "The days of your stay with what is booked, and below every free time for spa, tours and tables.",
+   "bestFor": "Resorts, spa hotels and city hotels with a restaurant, tours or classes.",
+   "avoidWhen": "Two or three things to offer. Put them into the request menu.",
+   "tradeoffs": {
+    "gains": [
+     "Plans for the whole stay fit on one screen",
+     "Overlaps show before booking, with a time that fits",
+     "No card: it goes on the room"
+    ],
+    "costs": [
+     "All free times have to be live, also those of outside partners",
+     "A long list needs the choice by kind"
+    ]
+   },
+   "seenIn": [
+    "STAY: restaurants, spa and activities booked from the guest’s phone",
+    "Hotel apps with an activity calendar"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Hotel, room, \"What would you like to do?\" and what is on the room so far",
+     "By day or By activity; choice of kind: everything, spa, tours, tables, classes",
+     "The days of the stay in a row, each with what is booked; the last says \"Leave by 11 am\"",
+     "Your Tuesday: time, what, for how many, Cancel",
+     "Still free on Tuesday: name, price each, length and place, with every free time as a button"
+    ],
+    "flow": [
+     "It opens on tomorrow",
+     "Press a time: when it ends, where, how many people, what it costs on the room",
+     "Book: the time stands in the day on top; Undo",
+     "A time that overlaps says so on the button; pressing it names what it overlaps and offers the times that fit",
+     "By activity: one activity with its times on all days, for \"when can we have a massage?\""
+    ],
+    "behaviour": [
+     "Two things overlap when one starts before the other ends. A warning, not a ban: two guests may do different things",
+     "Times that are full or over are left out",
+     "Times after check-out on the last day are shown and marked",
+     "Tables cost nothing to book and say \"Pay for what you eat\"",
+     "The number of people starts at the guests in the room and stops at the places left",
+     "Cancel here until 2 hours before; after that the page shows the phone of the desk",
+     "The amount on the room counts bookings, not what is eaten later"
+    ],
+    "states": [
+     "default: two things booked",
+     "time-chosen: massage at 3 pm",
+     "overlap-warning: massage during the walk",
+     "overlapping: booked all the same, marked in the day",
+     "by-activity: every day of each activity",
+     "last-day: before and after check-out",
+     "nothing-booked"
+    ],
+    "keyboard": [
+     "Left and right change the day",
+     "Tab goes through the times, Enter opens one",
+     "Enter in the window books, Escape closes"
+    ],
+    "phone": "The days stay in a row with a count instead of names; the list of that day follows, then the free times, three in a row.",
+    "a11y": [
+     "Days are buttons; the chosen one is pressed",
+     "A time says its activity, day and overlap: \"Massage, Tuesday 10:00 am, overlaps Harbour walk\"",
+     "Overlap is a word on the button, not only a colour"
+    ],
+    "copy": [
+     "\"Book for 2, $240 on the room\"",
+     "\"Overlaps your harbour walk\", then \"3:00 pm instead\"",
+     "\"Still free on Tuesday\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The guest’s own, from the code in the room"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "A screen in the lobby: today and tomorrow only, room key to book"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "On the room’s television: what is on today, with a code to book"
+    },
+    {
+     "formFactor": "desk",
+     "ref": "",
+     "how": "The concierge books for the guest in the same list"
+    }
+   ],
+   "alternatives": [
+    "guest-request-menu",
+    "treatment-bookings",
+    "slot-pickers",
+    "group-bookings/class-timetable"
+   ],
+   "states": [
+    "default",
+    "time-chosen",
+    "overlap-warning",
+    "overlapping",
+    "by-activity",
+    "last-day",
+    "nothing-booked"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "booking",
+    "property"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/hotel-housekeeping-and-guests/activities-by-day-of-the-stay.html",
+   "preview": "web/calendar-booking/hotel-housekeeping-and-guests/previews/activities-by-day-of-the-stay.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/calendar-booking/hotel-housekeeping-and-guests/previews/activities-by-day-of-the-stay-phone.jpg"
+  },
   {
    "id": "guest-request-menu",
    "name": "Guest request menu",
@@ -402,7 +719,12 @@
     "booking",
     "property"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "hotel-housekeeping-and-guests/activities-by-day-of-the-stay",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/hotel-housekeeping-and-guests/guest-request-menu.html",
    "preview": "web/calendar-booking/hotel-housekeeping-and-guests/previews/guest-request-menu.jpg",
    "previewSize": [
@@ -518,7 +840,12 @@
     "booking",
     "property"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "hotel-housekeeping-and-guests/check-out-by-phone",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/hotel-housekeeping-and-guests/room-status-board.html",
    "preview": "web/calendar-booking/hotel-housekeeping-and-guests/previews/room-status-board.jpg",
    "previewSize": [

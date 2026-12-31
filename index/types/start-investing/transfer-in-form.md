@@ -3,7 +3,7 @@
 
 Find the old provider, give the account number, then move everything or tick what moves.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Brokers, banks and pension funds that want customers to bring what they have

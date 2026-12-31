@@ -3,7 +3,7 @@
 
 Paste a code or a whole error message: what it means, the usual causes in order, and each fix.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: APIs, programs and machines that show a code when something fails.

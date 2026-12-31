@@ -63,6 +63,6 @@ The first payer covers up to a set sum each month; whatever is left goes to the 
 
 ## Often used with it
 
-[Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md)
+[Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=split-billing. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/split-billing.json

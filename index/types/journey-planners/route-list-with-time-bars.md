@@ -3,7 +3,7 @@
 
 Ways from A to B as coloured bars on one time axis. The first line says when to leave.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Transit apps, city sites, venue and office pages that answer "how do I get there?"
@@ -87,5 +87,5 @@ The same order. The time switch fills the width, every second mark on the axis g
 - [Step-by-step directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/step-by-step-directions.md): One journey as a vertical line: each stop, platform, walk and change in order.
 - [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/where-when-who-bar.md) in Travel search forms: Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
 - Alternative to [Route preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/avoid-stairs-or-tolls.md): Switch off stairs, long walks, tolls or ferries once. Every route follows, with the minutes it costs.
+- Alternative to [How full is each carriage](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/how-full-is-each-carriage.md): The next trains drawn carriage by carriage with how full each is, and where to stand for a seat.
 - Alternative to [Map of all lines (metro map)](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/map-of-all-lines.md): The whole network, not to scale. Press a line for its stops, or two stops for the way.
-- Alternative to [Next departures near me](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/next-departures-near-me.md) in Public timetables: The lines close to where you stand, with minutes to go, the walk to the stop and when to leave.

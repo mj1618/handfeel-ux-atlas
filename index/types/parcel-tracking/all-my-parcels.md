@@ -78,3 +78,4 @@ The same list. Time and day stay at the right and wrap when long.
 - [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - [Parcels on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/parcels-on-a-map.md): Every parcel is a numbered pin; press a pin or its row to see where it is and how far.
 - Alternative to [Add parcels from mail, a scan or a paste](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/add-from-mail-scan-or-paste.md): Paste any text with a number, scan the label, or add what was found in your mail.
+- Alternative to [Mailroom parcel log](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/parcels-for-people-here.md) in Checking people in at the door: Scan the label, the person gets a message, and the parcel leaves with a code or signature.

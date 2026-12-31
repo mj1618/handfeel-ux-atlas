@@ -74,3 +74,4 @@ Each patient is a block: bed and level, name, to-dos, Take over. By time: the pa
 
 - [SBAR handover form](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/sbar-handover-form.md): Four fixed parts: situation, background, assessment, recommendation. The next nurse says it back.
 - [Ward list by early warning score](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/ward-list.md) in Patient lists: Everybody on the ward with one score. The sickest is on top, late checks are red.
+- Alternative to [Treatment board by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/tasks-by-the-hour.md) in Ward, bed and theatre boards: Patients down the side, hours across. Tick each task and your initials stay in the box.

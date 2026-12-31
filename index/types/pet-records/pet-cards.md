@@ -3,7 +3,7 @@
 
 One card for each pet with its picture and the next thing it needs, most urgent first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The start page for homes with two or more animals, breeders and foster homes
@@ -70,3 +70,4 @@ Cards lie flat: picture beside the name, the next thing and its button in one li
 
 - [Pet profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/pet-profile.md): One page about a pet: photo, name, what is due next, then the facts line by line.
 - [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
+- Alternative to [Owner with all animals](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/owner-with-all-animals.md): One owner, every animal with what is due. Tick who comes, book one visit, take one payment.

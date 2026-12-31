@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One form, prices from many insurers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .sub { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; } }
+.two { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-12); align-items: start; } .two > * { min-width: 0; }
+form { display: grid; gap: var(--sp-4); } form .ui-fields { gap: var(--sp-4) var(--sp-3); } .ui-field.is-why { border-radius: var(--r-md); box-shadow: 0 0 0 8px color-mix(in oklab, var(--warn) 14%, var(--surface)); background: color-mix(in oklab, var(--warn) 14%, var(--surface)); } form .ui-btn { justify-self: start; } .ui-field .ui-segment { justify-self: start; }
+.res { display: grid; gap: var(--sp-4); } .res.is-old .o { color: var(--text-muted); }
+.st { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 36px; }
+.o { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px var(--sp-5); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .o .nm { min-width: 0; } .o .nm b { font-weight: 600; } .o .nm p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.o .pr { text-align: right; } .o .pr b { display: block; font-size: 20px; line-height: 26px; font-weight: 600; } .o .pr small { color: var(--text-muted); font-size: var(--fs-13); } .o .ui-btn { min-width: 84px; } .o.is-pick { background: var(--wash-accent); margin-inline: -16px; padding-inline: 16px; border-radius: var(--r-md); border-color: transparent; }
+.o--no { grid-template-columns: minmax(0, 1fr) auto; } .o .ask { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 4px; }
+.done { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 8px; } .done p { flex: 1 1 280px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } form .ui-btn { justify-self: stretch; } }
+@media (max-width: 520px) { .o { grid-template-columns: minmax(0, 1fr) auto; } .o .ui-btn { grid-column: 1 / -1; } .o--no .ui-btn { justify-self: start; } .done .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1>Home and contents for Vikram Nair</h1><p class="sub">You answer once. Six insurers get the same answers.</p></header>
+  <div class="two">
+    <form id="f" novalidate><h2>About the house</h2><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="ad">Address</label><input class="ui-input" id="ad" value="8 Creek Lane, Merri" autocomplete="off"></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="yr">Built in</label><input class="ui-input ui-input--num" id="yr" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="cl">Claims, last 5 years</label><span class="ui-select"><select id="cl"><option>0</option><option>1</option><option>2</option><option>3</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="re">Cost to rebuild</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="re" inputmode="numeric" autocomplete="off"></div></div>
+      <div class="ui-field"><label class="ui-label" for="co">Things inside</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="co" inputmode="numeric" autocomplete="off"></div></div>
+      <div class="ui-field"><label class="ui-label" for="ex">He pays first at a claim</label><span class="ui-select"><select id="ex"><option value="500">$500</option><option value="1000">$1,000</option><option value="2000">$2,000</option></select></span></div>
+      <div class="ui-field"><span class="ui-label" id="ri-l">A creek or river within 200 metres?</span><span class="ui-segment" role="group" aria-labelledby="ri-l" id="ri"><button type="button" data-value="no" aria-pressed="false">No</button><button type="button" data-value="yes" aria-pressed="true">Yes</button></span></div>
+    </div><p class="ui-error" id="fe" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></form>
+    <section class="res" id="res" aria-label="Prices"></section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape, N = (id) => +$(id).value.replace(/\D/g, '') || 0, whole = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+/* each insurer: how fast, base price, what is different, what it refuses (field, words) */
+const INS = [
+  { id: 'corran', n: 'Corran & Lowe', ms: 700, k: 1.02, d: (a) => (a.river ? 'Flood is not covered' : 'Flood is covered'), no: (a) => a.claims > 1 && ['cl', `${a.claims} claims in 5 years. They take 1 at most.`] },
+  { id: 'south', n: 'Southgate Mutual', ms: 1200, k: 1.13, d: () => 'Flood is covered', no: (a) => a.claims > 2 && ['cl', '3 claims in 5 years. They take 2 at most.'] },
+  { id: 'harb', n: 'Harbour Home', ms: 1700, k: 1.3, d: () => 'Flood is covered, and things taken outside the home', no: (a) => a.rebuild > 1500000 && ['re', 'They insure houses up to $1,500,000.'] },
+  { id: 'tide', n: 'Tidewater General', ms: 2200, k: .96, d: () => 'Flood is covered', no: (a) => a.year < 1940 && ['yr', `Built in ${a.year}. They take houses from 1940 on.`] },
+  { id: 'fen', n: 'Fenwick Direct', ms: 2700, k: .91, d: (a) => (a.river ? 'Flood is not covered' : 'Flood is covered'), ask: ['Is there a pool?', 'pool'], no: (a) => a.pool === 'yes' && a.river && ['ri', 'A pool and a creek nearby. They do not take both.'] },
+  { id: 'mill', n: 'Millbrook Insurance Company for Homes and Farms', ms: 3300, k: 1.21, d: () => 'Flood is covered', no: (a) => a.river && ['ri', 'A creek within 200 metres. They do not take such houses.'] }];
+let sent, got, silent, pick, run = 0, extra;
+const read = () => ({ year: N('yr'), claims: +$('cl').value, rebuild: N('re'), contents: N('co'), excess: +$('ex').value, river: $('ri').querySelector('[aria-pressed="true"]').dataset.value === 'yes', address: $('ad').value.trim() });
+const price = (i, a) => Math.round((a.rebuild * .0011 + a.contents * .0042 + a.claims * 140 + (a.year < 1960 ? 120 : 0) + (a.river && !/not/.test(i.d(a)) ? 210 : 0) - (a.excess === 1000 ? 110 : a.excess === 2000 ? 230 : 0) + (extra.pool === 'yes' && i.ask ? 45 : 0)) * i.k);
+const state = (i) => { if (!got.has(i.id)) return 'wait'; if (silent === i.id) return 'silent'; if (i.ask && !extra[i.ask[1]]) return 'ask'; return i.no({ ...sent, ...extra }) ? 'no' : 'yes'; };
+const old = () => sent && JSON.stringify(read()) !== JSON.stringify(sent);
+function draw(focus) {
+  const el = $('res'); $('go').textContent = !sent ? 'Get 6 prices' : 'Get new prices'; $('go').classList.toggle('ui-btn--primary', !sent || old()); $('go').disabled = !!sent && !old();
+  if (!sent) { el.innerHTML = '<div class="ui-empty"><i data-ui-icon="shield"></i><h3>No prices yet</h3><p>Answer the questions, then six insurers are asked at once. The first price comes after about a second.</p></div>'; el.classList.remove('is-old'); return; }
+  const o = old(), yes = INS.filter((i) => state(i) === 'yes').sort((a, b) => price(a, sent) - price(b, sent)), rest = ['ask', 'silent', 'no', 'wait'].flatMap((s) => INS.filter((i) => state(i) === s)), wait = INS.filter((i) => state(i) === 'wait').length;
+  el.classList.toggle('is-old', !!o); el.setAttribute('aria-busy', String(!!wait));
+  el.innerHTML = `<div class="st"><h2 id="rh" tabindex="-1" role="status">${wait ? `${6 - wait} of 6 have answered` : yes.length ? `${yes.length} ${yes.length === 1 ? 'price' : 'prices'}, from ${whole(price(yes[0], sent))} a year` : 'Nobody offers a price'}</h2>${wait ? '<span class="ui-spinner" role="img" aria-label="Waiting for the others"></span>' : ''}</div>
+  ${o ? '<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">These prices are for the old answers</p><p>You changed something. Ask again before you tell Vikram a price.</p></div><button class="ui-btn ui-btn--sm" data-new>Get new prices</button></div>' : ''}
+  ${!wait && !yes.length && !INS.some((i) => state(i) === 'ask') ? '<p class="ui-muted">Below is what stands in the way at each. If an answer is right, call Southgate Mutual: they look at single houses by hand.</p>' : ''}
+  <ul>${[...yes, ...rest].map((i) => { const s = state(i);
+    if (s === 'yes') return `<li class="o${pick === i.id ? ' is-pick' : ''}"><div class="nm"><b>${E(i.n)}</b><p>${i.d(sent)}</p></div><div class="pr"><b class="ui-num">${whole(price(i, sent))}</b><small class="ui-num">${whole(price(i, sent) / 12)} a month</small></div><button class="ui-btn${pick === i.id ? ' ui-btn--toggle' : ''}" data-pick="${i.id}" aria-pressed="${pick === i.id}" ${o ? 'disabled' : ''}>${pick === i.id ? 'Chosen' : 'Choose'}<span class="ui-sr"> ${E(i.n)}</span></button>${pick === i.id && !o ? '<div class="done"><p>Vikram gets this offer and the next two prices by email. He has 14 days to say yes.</p><button class="ui-btn ui-btn--primary" data-send>Send to Vikram</button></div>' : ''}</li>`;
+    if (s === 'wait') return `<li class="o o--no"><div class="nm"><b>${E(i.n)}</b><p>Working out the price</p></div><span class="ui-skel" style="width:72px"></span></li>`;
+    if (s === 'silent') return `<li class="o o--no"><div class="nm"><b>${E(i.n)}</b><p>No answer after 30 seconds. That is not a no.</p></div><button class="ui-btn" data-again="${i.id}">Ask again</button></li>`;
+    if (s === 'ask') return `<li class="o o--no"><div class="nm"><b>${E(i.n)}</b><p>Has one more question</p></div><div class="ask"><span id="q-${i.id}">${i.ask[0]}</span><span role="group" aria-labelledby="q-${i.id}" class="ui-row"><button class="ui-btn" data-x="yes">Yes</button><button class="ui-btn" data-x="no">No</button></span></div></li>`;
+    const r = i.no({ ...sent, ...extra }); return `<li class="o o--no"><div class="nm"><b>${E(i.n)}</b> <span class="ui-badge">No offer</span><p style="color:var(--text)">${r[1]}</p></div><button class="ui-btn" data-fix="${r[0]}">Check this answer</button></li>`; }).join('')}</ul>`;
+  if (focus) (typeof focus === 'string' ? el.querySelector(focus) : focus)?.focus();
+}
+function ask() {
+  const a = read(), bad = !a.address ? ['ad', 'Write the address'] : a.year < 1800 || a.year > 2026 ? ['yr', 'Write the year with four digits, such as 1987'] : !a.rebuild ? ['re', 'Write what it costs to build the house again'] : !a.contents ? ['co', 'Write what the things inside are worth'] : null;
+  ['ad', 'yr', 're', 'co'].forEach((i) => $(i).removeAttribute('aria-invalid')); $('fe').hidden = !bad; if (bad) { $('fe').querySelector('span').textContent = bad[1]; $(bad[0]).setAttribute('aria-invalid', 'true'); $(bad[0]).focus(); return; }
+  sent = a; got = new Set(); pick = null; silent = null; clear(); const me = ++run; draw('#rh'); if (matchMedia('(max-width: 860px)').matches) $('res').scrollIntoView({ block: 'start' });
+  INS.forEach((i) => setTimeout(() => { if (me !== run) return; const at = document.activeElement?.closest?.('#res') && document.activeElement, k = at?.dataset; got.add(i.id); draw(k?.pick ? `[data-pick="${k.pick}"]` : k?.fix ? `[data-fix="${k.fix}"]` : at ? '#rh' : null); }, i.ms));
+}
+const clear = () => document.querySelectorAll('.is-why').forEach((x) => x.classList.remove('is-why'));
+const field = (id) => $(id).closest('.ui-field');
+$('f').addEventListener('submit', (e) => { e.preventDefault(); ask(); });
+$('f').addEventListener('input', () => draw()); $('f').addEventListener('ui:change', () => draw());
+$('f').addEventListener('change', (e) => { if (['re', 'co'].includes(e.target.id) && N(e.target.id)) ui.write(e.target, N(e.target.id).toLocaleString('en-AU')); });
+$('res').addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+  if (on('[data-new]')) ask(); if ((x = on('[data-pick]'))) { pick = pick === x.dataset.pick ? null : x.dataset.pick; draw(`[data-pick="${x.dataset.pick}"]`); }
+  if ((x = on('[data-x]'))) { extra.pool = x.dataset.x; draw(state(INS[4]) === 'yes' ? '[data-pick="fen"]' : '#rh'); ui.say(state(INS[4]) === 'yes' ? `Fenwick Direct: ${whole(price(INS[4], sent))} a year` : 'Fenwick Direct makes no offer'); }
+  if ((x = on('[data-fix]'))) { clear(); const id = x.dataset.fix, f = field(id); f.classList.add('is-why'); f.scrollIntoView({ block: 'center' }); (id === 'ri' ? $('ri').querySelector('[aria-pressed="true"]') : $(id)).focus({ preventScroll: true }); }
+  if ((x = on('[data-again]'))) { x.setAttribute('aria-busy', 'true'); setTimeout(() => { silent = null; draw('#rh'); }, 1200); }
+  if ((x = on('[data-send]'))) { x.outerHTML = `<span class="ui-btn ui-btn--done" role="status">${ui.icon('check')}Sent</span>`; ui.toast('Sent to vikram@nair.example. It is on your work list for 4 January.'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; run++; clear(); $('yr').value = '1934'; $('cl').value = s === 'nobody-offers' ? '3' : '1'; $('re').value = s === 'nobody-offers' ? '1,650,000' : '620,000'; $('co').value = '85,000'; $('ex').value = '500'; extra = {}; pick = null; silent = s === 'one-is-silent' ? 'harb' : null;
+  $('ri').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === 'yes')));
+  if (s === 'nobody-offers') extra.pool = 'yes'; sent = s === 'not-asked-yet' ? null : read(); got = new Set((s === 'arriving' ? INS.slice(0, 3) : INS).map((i) => i.id)); if (s === 'chosen') pick = 'south'; if (s === 'answer-changed') $('ex').value = '1000'; draw(); });
+</script>
+</body>
+</html>

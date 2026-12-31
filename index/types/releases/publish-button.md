@@ -3,7 +3,7 @@
 
 One button in the corner. Press it to see what is not live yet, and put it live.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Website builders, content tools, forms, shops and documents that others can see.
@@ -79,3 +79,4 @@ The panel comes up as a sheet; the button stays in the top bar.
 
 - [Deploy a project: source, settings, live](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/deploy-from-repository.md): Choose a repository or drop a folder, check the filled-in settings, deploy, get the address.
 - [Restore previous version](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
+- Alternative to [Draft a release with notes and files](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/draft-with-notes-and-files.md): Name a version, start from notes drafted from the changes, add the files, and publish when it is right.

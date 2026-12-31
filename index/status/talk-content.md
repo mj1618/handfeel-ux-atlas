@@ -619,20 +619,20 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Numbered captions `automatic-captions-with-numbers` | component | 20 | built | `heading-and-figure-numbering` | 4 of 4 | Gives figures and tables a caption whose number stays right when things move |
 | Radio or show schedule `broadcast-schedule` | page | 20 | built | `broadcast-schedules` | 2 of 2 | When each show is on |
 | Call forwarding settings `call-forwarding` | component | 20 | built | `call-forwarding-and-blocking` | 3 of 3 | Send incoming calls to another number: always, when busy or when nobody answers |
-| Embedded chat community `embedded-community` | component | 20 | mapped |  | 0 of 0 | Show who is online in a room elsewhere and join |
+| Embedded chat community `embedded-community` | component | 20 | built | `embeds` | 1 of 1 | Show who is online in a room elsewhere and join |
 | Embedded design file `embedded-design-file` | component | 20 | built | `embeds` | 1 of 1 | A live design file in the page |
 | Drive or camera connected `external-drives` | component | 20 | built | `photo-libraries` | 1 of 1 | Open, import from or eject a device |
 | File check report `file-validation-report` | component | 20 | built | `free-tool-pages` | 1 of 3 | Checks one file against its format and lists what is broken, to read or save |
 | Heading numbering `heading-numbering` | component | 20 | built | `heading-and-figure-numbering` | 2 of 2 | Give each heading level its own number pattern that counts by itself through the document |
 | Help page fault finder `help-page-fault-finder` | page | 20 | built | `content-screen` | 1 of 3 | Lists help pages that are outdated, wrong or incomplete, worst first, with the proof |
 | My teams `live-sport-feed` | page | 20 | built | `sports-fixtures` | 1 of 1 | Scores and news of teams you follow |
-| Highlights reel `match-highlights` | screen | 20 | mapped |  | 0 of 0 | Go through the key moments of a match |
-| Review found details `metadata-match-review` | component | 20 | mapped |  | 0 of 3 | Shows details found online for a book or song beside your own, to take or keep field by field |
+| Highlights reel `match-highlights` | screen | 20 | built | `video-pages` | 1 of 1 | Go through the key moments of a match |
+| Review found details `metadata-match-review` | component | 20 | built | `music-libraries` | 1 of 3 | Shows details found online for a book or song beside your own, to take or keep field by field |
 | Moderator team and rights `moderator-team-list` | screen | 20 | built | `moderator-tools` | 1 of 2 | Who looks after a community, and what each of them may do |
 | Daily quote or card `mood-of-day-card` | component | 20 | mapped |  | 0 of 3 | One small thing a day |
 | Peer review `peer-review` | flow | 20 | built | `marking-with-rubrics` | 1 of 1 | Learners read and mark each other's work |
 | Pick your own roles `pick-your-own-roles` | component | 20 | built | `community-groups` | 1 of 2 | Members choose interests or topics and get the matching label and rooms |
-| Podcast episode manager `podcast-manager` | screen | 20 | mapped |  | 0 of 0 | Upload episodes, write notes, see plays |
+| Podcast episode manager `podcast-manager` | screen | 20 | built | `video-publishing` | 1 of 1 | Upload episodes, write notes, see plays |
 | Proofing language for a text `proofing-language-picker` | element | 20 | built | `writing-help` | 1 of 3 | Say which language a passage is in, so spelling and hyphens follow it |
 | Section break ornament `section-break-ornament` | component | 20 | built | `dividers` | 1 of 1 | Small mark between scenes or parts of a text |
 | Text encoding picker `text-encoding-picker` | component | 20 | built | `imports-exports` | 1 of 3 | Choose the character set when text shows wrong signs |
@@ -648,7 +648,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Parts of a book `book-parts` | layout | 18 | mapped |  | 0 of 4 | Cover, opening pages, chapters and index in order |
 | Summary in cards `book-summary` | screen | 18 | mapped |  | 0 of 1 | The gist of a book in minutes |
 | Comments flying over the video `bullet-comments` | component | 18 | mapped |  | 0 of 2 | Reactions of others pass over the picture at that moment |
-| Classroom tools on a screen `classroom-tools` | component | 18 | mapped |  | 0 of 4 | Timer, noise meter, name picker and groups |
+| Classroom tools on a screen `classroom-tools` | component | 18 | mapped, brief ready |  | 0 of 4 | Timer, noise meter, name picker and groups |
 | Comic reader `comic-reader` | screen | 18 | mapped |  | 0 of 4 | Read panel by panel or in one strip |
 | Applies to these places note `content-notice-region` | element | 18 | mapped |  | 0 of 0 | Say for which region a text holds |
 | Copies of my work found `copies-found-alert` | screen | 18 | mapped |  | 0 of 3 | Shows where a likely copy of a picture or text turned up, beside the original, and what to do |
@@ -658,7 +658,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Match screen and first line `dating-match` | component | 18 | mapped |  | 0 of 3 | Celebrate a mutual yes and start the talk |
 | Embargo notice `embargo` | component | 18 | mapped |  | 0 of 5 | Says that something may not be read, used or published before a set day and hour |
 | Announce to rooms at home `family-announcement` | component | 18 | mapped |  | 0 of 0 | One spoken or written note to every speaker |
-| Fan vote `fan-vote` | flow | 18 | mapped |  | 0 of 0 | Pick one, share |
+| Fan vote `fan-vote` | flow | 18 | built | `polls` | 1 of 1 | Pick one, share |
 | Interpreter on demand `interpreter-on-demand` | screen | 18 | mapped |  | 0 of 2 | Bring a human interpreter into a call within a minute |
 | Large attachment as a link `large-attachment-link` | component | 18 | mapped |  | 0 of 3 | A file too big for mail goes up to the cloud and a link is sent, with rights set |
 | Technical details of a media file `media-information` | component | 18 | mapped |  | 0 of 3 | Shows codec, size, frame rate, sound tracks and live dropped frames |
@@ -666,8 +666,8 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Name pronunciation `name-pronunciation-recording` | component | 18 | mapped |  | 0 of 3 | Hear or record how a person says their own name |
 | People nearby `people-nearby` | screen | 18 | mapped |  | 0 of 3 | See who is around and open to contact |
 | Nudge a person `poke` | element | 18 | mapped |  | 0 of 0 | Get attention without words |
-| Private note on a friend `private-note-on-a-friend` | element | 18 | mapped |  | 0 of 1 | Write down who somebody in my friend list is; the friend never sees it |
-| Random item button `random-article` | element | 18 | mapped |  | 0 of 0 | Open something by chance |
+| Private note on a friend `private-note-on-a-friend` | element | 18 | built | `saved-items-pages` | 1 of 2 | Write down who somebody in my friend list is; the friend never sees it |
+| Random item button `random-article` | element | 18 | built | `single-job-buttons` | 1 of 1 | Open something by chance |
 | Scripture reader `scripture-reader` | screen | 18 | mapped |  | 0 of 3 | Read by book, chapter and verse |
 | Starter pack of people `starter-pack-of-people` | page | 18 | mapped |  | 0 of 2 | A shared list of people and feeds a newcomer can follow in one press |
 | Verse and poem text `verse-and-poem-text` | component | 18 | mapped |  | 0 of 0 | Keeps line breaks as written |

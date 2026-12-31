@@ -3,7 +3,7 @@
 
 Amount, person, then two buttons: Send or Request. Open requests stand beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Money between people who know each other: friends, flatmates, colleagues

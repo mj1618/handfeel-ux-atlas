@@ -3,8 +3,8 @@
  "name": "Insurance agent tools",
  "section": "crm-support",
  "usefulness": 27,
- "job": "Look after insurance clients: see what is due, what a policy covers, and what you earn.",
- "summary": "Two home pages for an agent, two ways to see what a policy covers, and two for commission.",
+ "job": "Look after insurance clients: find a price, see what is due, what a policy covers, and what you earn.",
+ "summary": "Prices from many insurers, two home pages for an agent, two ways to see cover, and two for commission.",
  "aka": [
   "insurance agent dashboard",
   "broker dashboard",
@@ -17,7 +17,13 @@
   "broker pay",
   "payout statement",
   "book of business",
-  "clawback"
+  "clawback",
+  "comparative rater",
+  "insurance rater",
+  "quote comparison for agents",
+  "multi-carrier quoting",
+  "compare insurers",
+  "quoting tool"
  ],
  "tags": [
   "page layout",
@@ -25,7 +31,9 @@
   "policy",
   "commission",
   "renewals",
-  "broker"
+  "broker",
+  "quotes",
+  "prices"
  ],
  "decide": [
   {
@@ -57,6 +65,11 @@
    "if": "Agents weigh a sale, a split or the risk that a client leaves",
    "use": "commission-calculator",
    "because": "It answers before the sale, and shows what would have to be paid back."
+  },
+  {
+   "if": "Agents sell for several insurers and type the same answers on every website",
+   "use": "one-form-many-prices",
+   "because": "One form asks them all, and a refusal names the answer that caused it."
   }
  ],
  "compare": {
@@ -116,6 +129,14 @@
     "Real, paid amounts",
     "Result first, fields below",
     "Low"
+   ],
+   "one-form-many-prices": [
+    "Who takes this client, for how much?",
+    "The lowest price",
+    "Finding cover for a new client",
+    "Rare cases, priced by hand",
+    "Good, form first, prices below",
+    "High: a link to each insurer"
    ]
   }
  },
@@ -126,7 +147,9 @@
   "Paid monthly, weekly or per policy",
   "Renewals 30, 60 or 90 days ahead",
   "Paper named certificate of currency, schedule or declarations page",
-  "Life, health, car or business cover: other limits, same page"
+  "Life, health, car or business cover: other limits, same page",
+  "Prices by year or by month",
+  "Two or three offers side by side before sending"
  ],
  "pitfalls": [
   "The home page opens with charts, and the client whose cover stops on Wednesday is on page three.",
@@ -139,7 +162,10 @@
   "Commission taken back is one negative sum, without policy or reason.",
   "Policies that should have been paid and were not are nowhere to be seen.",
   "The share is shown in percent only, and nobody can follow the sum.",
-  "The calculator shows the best case and not what goes back when a client leaves."
+  "The calculator shows the best case and not what goes back when a client leaves.",
+  "“Declined” without the answer that caused it. The agent then guesses, or gives up.",
+  "Old prices that stay on the screen after an answer was changed.",
+  "Only the price. The cheapest one leaves out the flood, and the client finds out later."
  ],
  "usedIn": [
   "crm-screen"
@@ -149,7 +175,8 @@
   "sales-targets",
   "claims-and-incidents",
   "customer-profiles",
-  "task-lists"
+  "task-lists",
+  "comparisons"
  ],
  "sources": [
   {
@@ -191,10 +218,135 @@
    "howUsed": "A coverage question answered in plain words with the section quoted, limits checked, and unclear cases passed on instead of guessed. Basis for coverage-lookup.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "PL Rating",
+   "url": "https://www.vertafore.com/products/insurance-comparative-rater/pl-rating",
+   "publisher": "Vertafore",
+   "howUsed": "Client details are entered once and prices come from several insurers at the same time. Basis for one-form-many-prices.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "created": "2026-12-31",
  "variants": [
+  {
+   "id": "one-form-many-prices",
+   "name": "One form, prices from many insurers",
+   "usefulness": 28,
+   "idea": "Fill in one form. Prices arrive insurer by insurer, and a refusal says which answer caused it.",
+   "bestFor": "Brokers and independent agents who sell home, car or small business cover for three insurers or more",
+   "avoidWhen": "You sell for one insurer, or every price is worked out by a person",
+   "tradeoffs": {
+    "gains": [
+     "Answers are typed once, not six times",
+     "The first price is there after a second, nobody waits for the slowest",
+     "A refusal is something to check, not a dead end"
+    ],
+    "costs": [
+     "Each insurer needs its own link, and they change",
+     "Questions that only one insurer asks have to fit in somewhere",
+     "People look at the price first, so the difference in cover must stand beside it"
+    ]
+   },
+   "seenIn": [
+    "Vertafore (PL Rating)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the kind of cover and the client",
+     "Left: one form with the six to eight answers that all insurers need, and one button",
+     "Right: a heading that counts, such as “3 prices, from $1,325 a year”",
+     "A row for each price: insurer, the one thing that is different, price a year and a month, Choose",
+     "Then insurers with one more question, those who did not answer, and those with no offer",
+     "No offer: the reason in words and Check this answer"
+    ],
+    "flow": [
+     "Fill in the form and press Get 6 prices",
+     "Rows fill in as each insurer answers. The heading counts: 2 of 6 have answered",
+     "Answer the extra question of one insurer in its row, and its price takes its place in the list",
+     "Press Check this answer at a refusal: the field is marked and has the focus",
+     "Choose a price, then Send to the client from the same row"
+    ],
+    "behaviour": [
+     "Prices sort from low to high at each arrival. The focus stays on the row it was on",
+     "Order of the rest: a question open, no answer, no offer, still waiting",
+     "After 30 seconds an insurer counts as silent. “That is not a no”, with Ask again",
+     "When an answer changes, all prices go grey, cannot be chosen, and one button gets new ones",
+     "The form is checked before anybody is asked",
+     "The offer goes out with the next two prices, so that the client can compare"
+    ],
+    "states": [
+     "Default: 3 prices, 1 question, 2 refusals",
+     "Not asked yet: only the form",
+     "Arriving: 3 of 6",
+     "Answer changed: old prices, greyed",
+     "Chosen: with Send in the row",
+     "One is silent: Ask again",
+     "Nobody offers: every reason, and whom to call"
+    ],
+    "keyboard": [
+     "Enter in the form asks for prices",
+     "Tab goes through the rows, Enter chooses"
+    ],
+    "phone": "The form first, then the prices below it. After the press the page moves to the prices.",
+    "a11y": [
+     "The heading with the count is read out at each arrival",
+     "Choose has the insurer in its name",
+     "Old prices are marked by a message in words, not only by grey"
+    ],
+    "copy": [
+     "The reason with the limit: “Built in 1934. They take houses from 1940 on.”",
+     "“No offer”, not “Declined” or “Error 402”",
+     "“He pays first at a claim”, or excess where everybody knows the word"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same, one column, prices below the form"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Turned to the client at the table: only prices and differences"
+    },
+    {
+     "formFactor": "web",
+     "ref": "insurance-and-loans/insurance-quote-steps",
+     "how": "The client asks for a price without an agent"
+    }
+   ],
+   "alternatives": [
+    "insurance-and-loans/compare-cover-plans",
+    "insurance-and-loans/quick-quote-prefilled",
+    "coverage-lookup"
+   ],
+   "states": [
+    "default",
+    "not-asked-yet",
+    "arriving",
+    "answer-changed",
+    "chosen",
+    "one-is-silent",
+    "nobody-offers"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/crm-support/insurance-agent-tools/one-form-many-prices.html",
+   "preview": "web/crm-support/insurance-agent-tools/previews/one-form-many-prices.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/crm-support/insurance-agent-tools/previews/one-form-many-prices-phone.jpg"
+  },
   {
    "id": "agent-home-work-list",
    "name": "Insurance agent home: work due first",
@@ -722,7 +874,12 @@
     "crm",
     "support"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "insurance-agent-tools/one-form-many-prices",
+     "as": "alternative"
+    }
+   ],
    "path": "web/crm-support/insurance-agent-tools/coverage-lookup.html",
    "preview": "web/crm-support/insurance-agent-tools/previews/coverage-lookup.jpg",
    "previewSize": [

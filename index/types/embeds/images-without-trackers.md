@@ -3,7 +3,7 @@
 
 Pictures are there at once, trackers are taken out, and a small button says how many.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mail services that fetch the pictures for the reader on their own servers.

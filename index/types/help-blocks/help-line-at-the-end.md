@@ -3,7 +3,7 @@
 
 One or two sentences at the end of a page with phone, hours and email.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every page and form of a service, a shop or a public site. Start here.

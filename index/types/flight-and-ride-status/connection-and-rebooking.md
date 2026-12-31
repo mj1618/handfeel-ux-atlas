@@ -3,7 +3,7 @@
 
 Says whether you make the next flight. If not, choose a new one with one press.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines, rail and trip apps with changes on the way.

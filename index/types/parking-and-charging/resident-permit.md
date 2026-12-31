@@ -3,7 +3,7 @@
 
 Type your address to see your zone, send two papers, pay, then add visitors by plate and day.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Towns, housing companies, universities and firms with their own streets or car parks.

@@ -4,7 +4,7 @@
 Put something aside and find it again.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: read later, reading list, saved articles, bookmarks, save for later, archive articles, listen later, listening queue, text to speech playlist, tags for bookmarks, save as, save dialog, save as dialog, export dialog, file save window, starred messages, saved messages, bookmarks in chat, message yourself, note to self, remind me about this message, snooze a message.
+9 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: read later, reading list, saved articles, bookmarks, save for later, archive articles, listen later, listening queue, text to speech playlist, tags for bookmarks, save as, save dialog, save as dialog, export dialog, file save window, starred messages, saved messages, bookmarks in chat, message yourself, note to self, remind me about this message, snooze a message, citation manager, reference manager, reference library, citations library, reference manager library, bibliography maker, reference list, bibliography, works cited, citation style, APA, MLA, Chicago, Vancouver, IEEE.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people send themselves messages already: **Chat with yourself** (`notes-to-self-chat`). Notes, links, files and messages in the place where they write anyway.
 - If people keep articles for months and look them up by subject: **Reading list with tags** (`reading-list-with-tags`). An article can stand under two subjects. A folder allows one.
 - If the list grows because nobody has time to sit and read: **Listen to your reading list** (`listen-to-reading-list`). It plays while they drive or tidy up.
+- If people collect papers for a report or a thesis and must name them at the end: **Papers with a reference list in the right style** (`papers-with-citation-style`). The reference list writes itself in the style that is asked for, and shows what is missing.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Save as window, short | 2: open, Save | Folder and name | No | One file | Folders have no order |
 | Starred messages | 1 | List of stars, all chats | No | Messages | Over 100 stars |
 | Message with a reminder | 2: bell, time | It finds you | Yes, at the time | Messages that need work | Everything gets a reminder |
+| Papers with a reference list in the right style | 1: title, link or DOI | By piece of work | No | Papers with all their facts | Facts are missing or wrong |
 | Save as window with folders | 3 or more | Folder you looked at | No | One file | The window gets small |
 | Chat with yourself | 1 to send on | Scroll, or by kind | No | Notes, links, files, messages | It is used as a task list |
 | Reading list with tags | 2: save, tag | By subject | No | Articles, for years | Tags are never tidied |
@@ -53,22 +55,27 @@ Press the star on a message; it stands in one list for all chats, with the way b
 Press the bell on a message, choose a time, and it comes back then with Done and Later. Best for: Team chat and support, where messages ask for work. Avoid when: There is a real task list next to it: then make a task from the message.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/remind-me-about-message.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/previews/remind-me-about-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/previews/remind-me-about-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/remind-me-about-message.html)
 
-### 5. Save as window with folders (`save-as-with-folders`)
+### 5. Papers with a reference list in the right style (`papers-with-citation-style`)
+
+Collect papers per piece of work, choose the style, and copy a finished reference list. Best for: Students, researchers and anyone who writes reports with sources. Avoid when: There are three links to name: type them by hand.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/papers-with-citation-style.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/previews/papers-with-citation-style.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/previews/papers-with-citation-style-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/papers-with-citation-style.html)
+
+### 6. Save as window with folders (`save-as-with-folders`)
 
 The full window: name on top, places on the left, and the files that are already in the folder. Best for: Shared drives, design and office apps, many folders, versions next to each other. Avoid when: People have one or two folders: the short window is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/save-as-with-folders.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/previews/save-as-with-folders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/previews/save-as-with-folders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/save-as-with-folders.html)
 
-### 6. Chat with yourself (`notes-to-self-chat`)
+### 7. Chat with yourself (`notes-to-self-chat`)
 
 A chat with yourself on top of the list, for notes, links, files and messages from other chats. Best for: Messengers that people use all day, on phone and computer. Avoid when: Notes need order, headings or sharing: that is a notes app.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/notes-to-self-chat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/previews/notes-to-self-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/previews/notes-to-self-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/notes-to-self-chat.html)
 
-### 7. Reading list with tags (`reading-list-with-tags`)
+### 8. Reading list with tags (`reading-list-with-tags`)
 
 Subjects on the left, saved articles on the right. An article can stand under several. Best for: Research, teaching, writing, and anybody who comes back to articles for years. Avoid when: People read once and forget: tags are work for nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/reading-list-with-tags.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/previews/reading-list-with-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/previews/reading-list-with-tags-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/reading-list-with-tags.html)
 
-### 8. Listen to your reading list (`listen-to-reading-list`)
+### 9. Listen to your reading list (`listen-to-reading-list`)
 
 Saved articles are read out one after another, with a player on top and the queue below. Best for: News, learning and long articles for people who drive, cook or walk. Avoid when: Texts with tables, code, prices or many pictures.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/listen-to-reading-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/previews/listen-to-reading-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/previews/listen-to-reading-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/saved-reading/listen-to-reading-list.html)
@@ -85,9 +92,10 @@ Saved articles are read out one after another, with a player on top and the queu
 - A saved message without the way back to its chat
 - A reminder at midnight, or at a time that has passed
 - Tags that must be chosen before anything can be saved
+- A reference list with a gap that nobody sees. Show “year missing” in the list itself, and lead to the field.
 
 ## Often used with it
 
-[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Parts of an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md), [Message actions, replies and read receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions.md), [Search, pins and files of a conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Favourites and pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Meal planners and recipe sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md), [Save from the web and other apps](https://mj1618.github.io/handfeel-ux-atlas/index/types/save-from-the-web.md)
+[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Parts of an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md), [Message actions, replies and read receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions.md), [Search, pins and files of a conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Favourites and pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Duplicate and mixed-up records](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-records.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Meal planners and recipe sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md), [Save from the web and other apps](https://mj1618.github.io/handfeel-ux-atlas/index/types/save-from-the-web.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=saved-reading. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.json

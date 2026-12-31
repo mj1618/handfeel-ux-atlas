@@ -3,7 +3,7 @@
 
 Choose one plan and flight, hotel, car and tour all move together, with one sum.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Airlines and booking sites change one booking at a time and leave the traveller to remember the hotel, the car and the tour. Here one choice moves everything, with one sum and one answer per supplier. Closest are travel agents and package tours, where a person does it. It fails if suppliers do not answer quickly or the trip was booked in different places.

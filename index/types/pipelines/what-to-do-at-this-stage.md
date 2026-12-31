@@ -3,7 +3,7 @@
 
 Beside the open deal: what to ask now, what to send, and what worked on a deal like it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with new sellers, or with a way of selling that should be the same for everybody
@@ -83,3 +83,5 @@ The guidance comes first, under the path in two rows. What we know and History f
 - [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/log-a-call.md) in Customer profiles and duplicates: After a call, press how it went, write a line, and set the next step in one form.
 - [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md): Write the same thing once, and catch a thought in a second.
 - [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md): Know what was decided and who does what by when, without listening to the meeting again.
+- Alternative to [Sales battle card](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/answers-to-one-competitor.md): Type the competitor’s name in a call: what they will say, your answer, where they are better.
+- Alternative to [Rule for staff at this step](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/rule-for-staff-at-this-step.md) in Need help blocks and help menus: When the facts of a case call for it, staff see one rule, its source, and say if they followed it.

@@ -3,7 +3,7 @@
 
 Named groups with how many are in them, how that changed and what uses them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and services that send different emails or discounts to different customers
@@ -83,4 +83,5 @@ Cards with name, rules, size, change and what uses it. The drawer fills the scre
 - [Saved views sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-in-the-sidebar.md) in Saved views and columns: All views are listed on the left with live counts: favourites, mine and shared.
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
 - [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md): Set up a discount that does what you mean, and see what it costs.
+- Alternative to [RFM grid: how recently and how often they buy](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/recent-and-frequent-grid.md): All customers fall into a grid by last order and number of orders. Press a box for its list.
 - Alternative to [New, returning and customer groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/customer-groups-report.md) in Digests and briefings: Sales split into new and returning, then five groups with what to do for each.

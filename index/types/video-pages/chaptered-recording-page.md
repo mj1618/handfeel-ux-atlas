@@ -3,7 +3,7 @@
 
 The recording is a list of named parts with pictures. Press one to play only that.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long webinars, trainings and all-hands meetings that people watch in pieces, or send around in pieces

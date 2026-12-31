@@ -3,7 +3,7 @@
  "name": "Search results pages",
  "section": "page-examples",
  "job": "Find the right thing among everything a search brought back.",
- "summary": "A list, filters, tabs, groups, preview, AI answer, map, near matches, strength of match, register, places in documents.",
+ "summary": "A list, filters, tabs, groups, preview, AI answer, map, near matches, passages, register, court cases.",
  "usefulness": 80,
  "aka": [
   "search results page",
@@ -36,7 +36,13 @@
   "match strength",
   "relevance score",
   "search confidence label",
-  "weak matches"
+  "weak matches",
+  "case law search",
+  "legal research results",
+  "citator",
+  "overruled cases",
+  "citation check",
+  "good law check"
  ],
  "tags": [
   "search",
@@ -104,6 +110,11 @@
    "if": "People type several words, and few results have them all",
    "use": "strength-of-each-match",
    "because": "Each result says what it has and what it lacks, and weak ones stand apart. Not tested yet."
+  },
+  {
+   "if": "A result may be out of date, and relying on it does harm, as with court cases",
+   "use": "court-cases-still-valid",
+   "because": "Each hit says if later cases followed, doubted or overruled it, and by which one. Not tested yet."
   }
  ],
  "compare": {
@@ -203,6 +214,14 @@
     "Mixed, kind named per row",
     "Level above the title",
     "Medium: levels need trying"
+   ],
+   "court-cases-still-valid": [
+    "The case, passage and its mark",
+    "Court, year, leave out overruled",
+    "Passage and mark in the row",
+    "One kind: court cases",
+    "Mark under the passage",
+    "Large: later cases must be read"
    ]
   }
  },
@@ -230,7 +249,8 @@
   "Sorting by date by default. Best match comes first unless people come for the newest.",
   "Showing 'nothing found' when the search itself failed.",
   "Keeping the zoomed-in map for a new search. The results are then outside the picture.",
-  "Showing near matches between the exact ones without a word. Keep them apart and say what each one misses."
+  "Showing near matches between the exact ones without a word. Keep them apart and say what each one misses.",
+  "Showing a rule, case or document that has been replaced like any other. Say by what and when."
  ],
  "goesWith": [
   "search-boxes",
@@ -468,6 +488,22 @@
    "url": "https://learn.microsoft.com/en-us/azure/search/semantic-search-overview",
    "publisher": "Microsoft",
    "howUsed": "A score with a meaning for each level.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Shepard’s Citations",
+   "url": "https://en.wikipedia.org/wiki/Shepard%27s_Citations",
+   "publisher": "Wikipedia",
+   "howUsed": "An icon for the status, plain words such as followed by or overruled, and cases overruled on one point only.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Advanced Search and Query Techniques",
+   "url": "https://www.courtlistener.com/help/search-operators/",
+   "publisher": "Free Law Project",
+   "howUsed": "What lawyers search by: words, court, dates, citation.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1496,6 +1532,10 @@
     {
      "ref": "search-results-pages/strength-of-each-match",
      "as": "alternative"
+    },
+    {
+     "ref": "search-results-pages/court-cases-still-valid",
+     "as": "alternative"
     }
    ],
    "path": "web/page-examples/search-results-pages/matching-passages-inside-documents.html",
@@ -1745,7 +1785,12 @@
     "property",
     "education"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "search-results-pages/court-cases-still-valid",
+     "as": "alternative"
+    }
+   ],
    "path": "web/page-examples/search-results-pages/public-register.html",
    "preview": "web/page-examples/search-results-pages/previews/public-register.jpg",
    "previewSize": [
@@ -1870,6 +1915,122 @@
     697
    ],
    "previewPhone": "web/page-examples/search-results-pages/previews/strength-of-each-match-phone.jpg"
+  },
+  {
+   "id": "court-cases-still-valid",
+   "name": "Court case search with a mark for what still counts",
+   "usefulness": 34,
+   "idea": "Each case shows court, year and passage, and a mark: still counts, doubted or overruled by which case.",
+   "bestFor": "Legal research. Also standards, medical guidelines and rules that later ones replace.",
+   "avoidWhen": "Nobody can say what replaced what. A mark that is not kept up to date is worse than none.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody cites a dead case by mistake",
+     "The case that counts now is one press away",
+     "A case overruled on one point stays usable"
+    ],
+    "costs": [
+     "Somebody has to read and sort all later cases",
+     "Doubted needs a judgement people may not share"
+    ]
+   },
+   "seenIn": [
+    "Shepard’s Citations in Lexis"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Search field for words, a case name or a citation",
+     "Number of cases and the words searched",
+     "Court, year, and a switch: Leave out overruled cases",
+     "A row: name, court, year, citation, the passage with its paragraph and the words found",
+     "At the right the mark: icon, word, year, and the case that did it",
+     "Under a row, when opened: later cases, newest first, each with year, what it did, court and the point"
+    ],
+    "flow": [
+     "Search",
+     "Read passage and mark in the list",
+     "Show later cases: see who followed, doubted or overruled it, and on what point",
+     "Open a case: the mark stands large above the text, with a button to the case that counts now",
+     "Copy citation"
+    ],
+    "behaviour": [
+     "Sorted by match. The worst mark decides which one is shown: overruled, overruled in part, doubted, followed",
+     "Overruled in part says whether the passage found is touched",
+     "Overruled cases stay in the list, because people must know them. The switch leaves them out and says how many",
+     "A copied citation carries the mark, such as “overruled in 2021 by …”",
+     "No later case is its own mark, not the same as still counts",
+     "When later cases cannot be looked up, every row says Not checked",
+     "Only marks that warn have colour"
+    ],
+    "states": [
+     "Default",
+     "Later cases open",
+     "Only what still counts",
+     "An overruled case open",
+     "Later cases not checked",
+     "Nothing found"
+    ],
+    "keyboard": [
+     "Enter searches; the heading with the number gets the focus",
+     "Tab: name, then Show later cases",
+     "Back returns to the same case"
+    ],
+    "phone": "The mark stands under the passage. In later cases year and word share a line, the case stands below.",
+    "a11y": [
+     "The mark is a word with an icon, never colour alone",
+     "The button that opens later cases says for which case and if it is open",
+     "The number of cases is read out after each filter"
+    ],
+    "copy": [
+     "“Overruled in 2021 by Adeyemi v Corran Homes, Supreme Court”",
+     "“Overruled in part, 2023. This passage still counts.”",
+     "“The results are right, but any of them may have been overruled.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list, one case at a time"
+    },
+    {
+     "formFactor": "text editor",
+     "ref": "",
+     "how": "A check of all citations in a letter, with the same marks in the margin"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A message when a case you have cited is overruled"
+    }
+   ],
+   "alternatives": [
+    "matching-passages-inside-documents",
+    "public-register",
+    "simple-results-list"
+   ],
+   "states": [
+    "default",
+    "later-cases-open",
+    "only-what-still-counts",
+    "an-overruled-case",
+    "later-cases-not-checked",
+    "nothing-found"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/search-results-pages/court-cases-still-valid.html",
+   "preview": "web/page-examples/search-results-pages/previews/court-cases-still-valid.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/page-examples/search-results-pages/previews/court-cases-still-valid-phone.jpg"
   }
  ],
  "created": "2026-12-28",

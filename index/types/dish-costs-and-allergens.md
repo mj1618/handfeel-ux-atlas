@@ -4,7 +4,7 @@
 Know what goes into each dish: what it costs to make, what it earns, and who must not eat it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 24 of 100, which is how likely a normal product needs this. Also called: recipe costing, recipe cost sheet, plate cost, food cost calculator, food cost percentage, menu costing, dish margin, allergen matrix, allergen chart, allergy chart, allergen checker, ingredient substitution, sub-recipe, actual vs theoretical food cost, food cost variance, ingredient usage report, theoretical usage, food stock, ingredient stock and usage.
+9 options, most useful first. Usefulness 24 of 100, which is how likely a normal product needs this. Also called: recipe costing, recipe cost sheet, plate cost, food cost calculator, food cost percentage, menu costing, dish margin, allergen matrix, allergen chart, allergy chart, allergen checker, ingredient substitution, sub-recipe, actual vs theoretical food cost, food cost variance, ingredient usage report, theoretical usage, food stock, ingredient stock and usage, nutrition label builder, nutrition label generator, nutrition facts label maker, food label maker, back of pack label, invoice scan for food cost, invoice scanning, scan supplier invoice, bill capture, supplier price update, price jump alert.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,9 +13,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If staff or inspectors need every dish and every allergen on one sheet: **Allergen matrix** (`allergen-matrix`). It is the form kitchens print and hang up, and a gap in the checks is visible.
 - If someone stands at the table and a guest names an allergy: **Allergen check for a guest** (`allergen-check-for-a-guest`). It answers with dishes and changes, so nobody reads a grid under pressure.
 - If the owner asks which dishes to reprice or drop: **Dish margin table** (`dish-margin-table`). All dishes are in one order, the ones over the goal first.
-- If a supplier invoice arrives with a new price: **Ingredient price change** (`ingredient-price-change`). It starts from the ingredient and shows only the dishes it touches.
+- If one ingredient price changed, and you know which one: **Ingredient price change** (`ingredient-price-change`). It starts from the ingredient and shows only the dishes it touches.
 - If the kitchen replaces a product with another brand: **Swap an ingredient** (`swap-an-ingredient`). Money and allergens change together, and the new allergen is seen before the swap.
 - If food costs more than the recipes promise, and nobody knows where it goes: **Used against what the recipes say** (`used-against-recipes`). It puts the ingredient with the dearest gap on top.
+- If a whole supplier bill arrives on paper or as a PDF: **Prices from a photo of the supplier bill** (`prices-from-the-supplier-bill`). Every price is read at once, and only the jumps need a look.
+- If you sell packed food and need a nutrition label: **Nutrition label from a recipe** (`nutrition-label-from-a-recipe`). The recipe is already there. Grams, baked weight and slice are enough for a draft.
 
 ## Compare
 
@@ -25,8 +27,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Allergen matrix | The whole menu | What is in every dish? | All 14, every dish | Kitchen, inspectors, trainers | Fair, scrolls sideways | Medium |
 | Allergen check for a guest | One guest | What can this guest eat? | Only those named | Waiting staff | Made for it | Medium: what can be left out |
 | Dish margin table | The whole menu | Which dishes earn too little? | No | Owner, once a week | Good, rows become cards | Low, needs costed recipes |
+| Prices from a photo of the supplier bill | A photo of a bill | Which prices jumped, what follows? | No | Whoever takes the delivery | Made for it | High: reading and matching lines |
 | Used against what the recipes say | The store and the sales | Where does food go missing? | No | Chef and owner, weekly | Good, a bar per ingredient | High: counts, deliveries, sales |
 | Ingredient price change | One ingredient price | Which dishes does it hurt? | No | Whoever enters invoices | Good | Medium |
+| Nutrition label from a recipe | One recipe, weighed | What goes on the label? | No | Baker or food maker | Good, label below | High: food tables, rounding rules |
 | Swap an ingredient | Two products | What changes if we swap? | Only what changes | Chef or buyer | Good | Medium |
 
 ## Options
@@ -51,17 +55,27 @@ Press what the guest must avoid; the dishes sort into yes, only with a change, a
 All dishes in one table, dearest to make first, with what each one keeps. Best for: The weekly look at the menu, before reprinting it. Avoid when: Recipes are not costed yet: the table would be full of gaps.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/dish-margin-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/dish-margin-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/dish-margin-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/dish-margin-table.html)
 
-### 5. Used against what the recipes say (`used-against-recipes`)
+### 5. Prices from a photo of the supplier bill (`prices-from-the-supplier-bill`)
+
+Photograph the bill. The jumps stand on top, with the dishes they hurt, and one press takes the prices over. Best for: Kitchens that get paper or PDF bills every week and have costed recipes. Avoid when: Suppliers send prices as data already, or only one price changed: then enter that one.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/prices-from-the-supplier-bill.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/prices-from-the-supplier-bill.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/prices-from-the-supplier-bill-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/prices-from-the-supplier-bill.html)
+
+### 6. Used against what the recipes say (`used-against-recipes`)
 
 What left the store in a week beside what the recipes ask for, the dearest gap on top. Best for: Kitchens that count their store every week and know what they sold. Avoid when: Nobody counts the store, or half the dishes have no recipe yet.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/used-against-recipes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/used-against-recipes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/used-against-recipes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/used-against-recipes.html)
 
-### 6. Ingredient price change (`ingredient-price-change`)
+### 7. Ingredient price change (`ingredient-price-change`)
 
 Enter the new price of one ingredient and see which dishes now cost too much. Best for: Kitchens that buy at changing prices and enter invoices by hand. Avoid when: Prices come in by themselves in dozens: show a list of dishes over the goal instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/ingredient-price-change.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/ingredient-price-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/ingredient-price-change-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/ingredient-price-change.html)
 
-### 7. Swap an ingredient (`swap-an-ingredient`)
+### 8. Nutrition label from a recipe (`nutrition-label-from-a-recipe`)
+
+Type the grams, the weight after baking and the slice. The label beside it fills in, rounded by the rules. Best for: Bakeries, cafes and small food makers that sell packed food and need a label. Avoid when: Food goes out on a plate and no label is asked for, or a laboratory measures it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/nutrition-label-from-a-recipe.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/nutrition-label-from-a-recipe.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/nutrition-label-from-a-recipe-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/nutrition-label-from-a-recipe.html)
+
+### 9. Swap an ingredient (`swap-an-ingredient`)
 
 New idea, not seen in a product yet. Compare a replacement: money saved, and allergens it adds to each dish, before you swap. Best for: Chefs and buyers who change brands because of price or a missing delivery. Avoid when: Every product comes from one supplier with checked labels and never changes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/swap-an-ingredient.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/swap-an-ingredient.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/swap-an-ingredient-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/swap-an-ingredient.html)
@@ -78,9 +92,11 @@ New idea, not seen in a product yet. Compare a replacement: money saved, and all
 - Raising menu prices by itself when an ingredient gets dearer. Suggest, and let a person tick.
 - A printed sheet without the date it was checked.
 - Blaming staff for a gap before the count and the recipe are checked.
+- Working out a label from the raw weight. Water leaves in the oven, so every value per 100 g is higher.
+- Taking prices over from a photo without showing the photo.
 
 ## Often used with it
 
-[Food delivery and menu editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Recipe pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Open restaurant bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md)
+[Food delivery and menu editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Recipe pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Ingredients and nutrition](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Barcode and label printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md), [Open restaurant bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=dish-costs-and-allergens. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.json

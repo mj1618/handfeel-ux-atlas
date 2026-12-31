@@ -3,7 +3,7 @@
 
 Choose the version you use. You stay on the same page, and what differs there is marked.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: APIs, libraries and programs of which several versions are in use at the same time.
@@ -85,4 +85,5 @@ The button stays in the header beside the menu for the pages, at full size. The 
 - [Docs that adapt to the reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/pages-that-know-the-reader.md): Signed-in readers see only what their plan and version have, with their own key in the examples.
 - [Three-column docs](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
+- Alternative to [Support table: which version can do it](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/which-version-supports-it.md): One feature against all versions: a verdict on top, a grid of versions, notes for what works partly.
 - Alternative to [Law text as it stood on a date](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/law-as-it-stood.md): Pick a day and read each section as it was then, with changes marked and what is still to come.

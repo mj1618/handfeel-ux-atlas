@@ -3,7 +3,7 @@
  "name": "Freight quotes and load tracking",
  "section": "commerce-admin",
  "job": "Get a price for moving goods, choose a carrier, and follow the load until it arrives.",
- "summary": "Freight quotes, carrier comparison, cheaper-carrier tip, bids, load detail, tracking map and customs clearance.",
+ "summary": "Freight quotes, carriers compared, bids, load detail, tracking map, containers at sea, customs and a load board.",
  "usefulness": 31,
  "aka": [
   "freight quote",
@@ -31,7 +31,24 @@
   "customs documents",
   "demurrage",
   "import entry",
-  "customs broker"
+  "customs broker",
+  "container tracking",
+  "track a container",
+  "ocean freight tracking",
+  "container milestones",
+  "last free day",
+  "free time",
+  "detention",
+  "missed ship",
+  "rolled container",
+  "load board",
+  "freight board",
+  "freight exchange",
+  "find a load",
+  "backhaul",
+  "return load",
+  "empty miles",
+  "deadhead miles"
  ],
  "tags": [
   "freight",
@@ -41,7 +58,11 @@
   "map",
   "logistics",
   "price",
-  "customs"
+  "customs",
+  "container",
+  "ship",
+  "port",
+  "loads"
  ],
  "decide": [
   {
@@ -78,6 +99,16 @@
    "if": "Goods cross a border and wait at the port or airport",
    "use": "customs-clearance",
    "because": "It names the missing paper, who must send it, and what each day of waiting costs."
+  },
+  {
+   "if": "Goods come by ship, and late collection or return costs money",
+   "use": "container-milestones",
+   "because": "It shows the planned and real day of each step, and counts the free days down."
+  },
+  {
+   "if": "You own the truck and look for a load, not a carrier",
+   "use": "load-board",
+   "because": "It sorts by pay for every km driven, so the empty way is counted."
   }
  ],
  "compare": {
@@ -137,6 +168,20 @@
     "Between arrival and collection",
     "Already chosen",
     "Medium: a broker's updates"
+   ],
+   "container-milestones": [
+    "On time, and free until when?",
+    "At once",
+    "From the port to empty return",
+    "Already chosen",
+    "High: news from shipping lines"
+   ],
+   "load-board": [
+    "What can my truck carry home?",
+    "Seconds",
+    "When a truck gets empty",
+    "You are the carrier",
+    "High: needs many loads"
    ]
   }
  },
@@ -158,7 +203,8 @@
   "A dot on the map without its age. An old position shown as live is worse than none.",
   "An arrival time that ignores rest hours and the booked dock slot.",
   "Paying the invoice without the agreed rate beside it.",
-  "\"Held by customs\" with nothing else. Say which paper is missing, who must send it, and what each day costs."
+  "\"Held by customs\" with nothing else. Say which paper is missing, who must send it, and what each day costs.",
+  "Sorting loads by price alone. A high price far away pays less for each km than a small one next door."
  ],
  "usedIn": [
   "logistics-screen",
@@ -171,7 +217,8 @@
   "status-trackers",
   "address-fields",
   "shipments/duties-at-checkout",
-  "uploads"
+  "uploads",
+  "driver-and-courier-work"
  ],
  "sources": [
   {
@@ -243,6 +290,46 @@
    "url": "https://cn.flexport.com/help/30-customs-exams-impact",
    "publisher": "Flexport",
    "howUsed": "Customers are told when customs holds or examines a load, and that containers are picked at random",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Container Tracking Milestones: Origin to Destination, Every Event Explained",
+   "url": "https://www.tradlinx.com/blog/posts/container-tracking-milestones-origin-to-destination-every-event-explained",
+   "publisher": "Tradlinx",
+   "howUsed": "The steps of container-milestones, what a missing \"loaded\" means, and until when each fee runs.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Detention and demurrage optimization",
+   "url": "https://developers.project44.com/guides/shippers/visibility/ocean/detention-and-demurrage-optimization/overview",
+   "publisher": "project44",
+   "howUsed": "The two clocks: days at the port and days with the container, and the last free day.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Deadhead Miles: How AI Weighs Empty Miles in Load Decisions",
+   "url": "https://www.numeo.ai/blog/deadhead-miles-how-ai-factors-empty-miles-into-load-decisions",
+   "publisher": "Numeo",
+   "howUsed": "Pay divided by loaded and empty miles together. Basis for the sort order of load-board.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to avoid deadhead trucking",
+   "url": "https://www.dat.com/resources/how-to-avoid-deadhead-trucking",
+   "publisher": "DAT",
+   "howUsed": "Filters by place, trailer and day, and how fast a broker pays beside the load.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Freight exchange for carriers",
+   "url": "https://www.trans.eu/en/freight-exchange/for-carriers/",
+   "publisher": "Trans.eu",
+   "howUsed": "Filters, messages about new loads, and booking from the phone.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -468,6 +555,10 @@
      "as": "alternative"
     },
     {
+     "ref": "freight-shipping/container-milestones",
+     "as": "alternative"
+    },
+    {
      "ref": "freight-shipping/customs-clearance",
      "as": "alternative"
     }
@@ -581,6 +672,10 @@
    "linkedFrom": [
     {
      "ref": "freight-shipping/freight-quote-form",
+     "as": "alternative"
+    },
+    {
+     "ref": "freight-shipping/load-board",
      "as": "alternative"
     }
    ],
@@ -704,6 +799,119 @@
    "previewPhone": "web/commerce-admin/freight-shipping/previews/load-detail-phone.jpg"
   },
   {
+   "id": "container-milestones",
+   "name": "Container tracking by milestones",
+   "usefulness": 33,
+   "idea": "From gate to empty return: planned and real day of each step, and how many free days are left.",
+   "bestFor": "Importers and forwarders with containers at sea, where late collection costs money every day.",
+   "avoidWhen": "A truck on the road for one day: a map with the arrival time says more.",
+   "tradeoffs": {
+    "gains": [
+     "The next deadline stands on top, with its price",
+     "Late is seen at the step where it began",
+     "Both clocks are there: at the port, and with you"
+    ],
+    "costs": [
+     "News comes from the shipping line and can be hours old",
+     "Free days differ by contract and have to be entered once"
+    ]
+   },
+   "seenIn": [
+    "project44",
+    "Tradlinx"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "List of containers, the next deadline first",
+     "Headline: what to do and by when, with the button",
+     "Two clocks: free days at the port, free days with you",
+     "Steps: gate in, loaded, sailed, changed ship, arrived, picked up, empty back; each planned and real",
+     "Last news, with its age"
+    ],
+    "flow": [
+     "Look at the first container in the list",
+     "Read the deadline",
+     "Book the truck; each time says what it costs in fees",
+     "Later book the return of the empty container"
+    ],
+    "behaviour": [
+     "Done steps are full, the next one is ringed, later ones are open with the expected day",
+     "A delay moves every later expected day",
+     "No \"Loaded\" when the ship has left means it missed the ship: said in the headline, with the next ship",
+     "Fees are added up per day after the last free day",
+     "A booked truck replaces the headline and can be cancelled"
+    ],
+    "states": [
+     "At sea, late or as planned",
+     "Missed its ship",
+     "Collect by, with days left",
+     "Fees running",
+     "Bring the empty back",
+     "Finished, no fees"
+    ],
+    "keyboard": [
+     "Tab through the list, Enter opens",
+     "After booking the focus is on the headline"
+    ],
+    "phone": "List first, then one container with a way back. Planned and real stand below each step.",
+    "a11y": [
+     "The steps are a table; the current one is marked as such",
+     "Days left are words, the small squares are only a picture"
+    ],
+    "copy": [
+     "\"Collect it by tomorrow, 5 pm\", not \"LFD 29/12\"",
+     "\"Free days with you\", with the fee after them"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The list with deadlines; one press calls or books the truck"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "Two days before the last free day, with the button"
+    },
+    {
+     "formFactor": "notification",
+     "ref": "",
+     "how": "\"Unloaded in Melbourne. Collect by Tue 29 Dec.\""
+    }
+   ],
+   "alternatives": [
+    "shipment-tracking-map",
+    "customs-clearance",
+    "status-trackers",
+    "parcel-tracking"
+   ],
+   "states": [
+    "default",
+    "at-sea",
+    "missed-ship",
+    "fees-running",
+    "bring-back",
+    "pick-up-booked",
+    "finished"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/freight-shipping/container-milestones.html",
+   "preview": "web/commerce-admin/freight-shipping/previews/container-milestones.jpg",
+   "previewSize": [
+    1020,
+    680
+   ],
+   "previewPhone": "web/commerce-admin/freight-shipping/previews/container-milestones-phone.jpg"
+  },
+  {
    "id": "cheaper-carrier-alert",
    "name": "Cheaper carrier alert",
    "usefulness": 30,
@@ -808,6 +1016,115 @@
    "previewPhone": "web/commerce-admin/freight-shipping/previews/cheaper-carrier-alert-phone.jpg"
   },
   {
+   "id": "load-board",
+   "name": "Load board",
+   "usefulness": 29,
+   "idea": "Loads near where the truck gets empty, sorted by pay for every km driven, also the empty ones.",
+   "bestFor": "Drivers and small carriers who look for a load home after a delivery.",
+   "avoidWhen": "You have goods to send and look for a carrier: ask for bids instead.",
+   "tradeoffs": {
+    "gains": [
+     "Pay per km counts the empty way, so a high price far away does not win",
+     "Loads that cannot be carried are out of the way, with the reason",
+     "Own cost per km shows which load loses money"
+    ],
+    "costs": [
+     "Needs enough loads to be worth looking",
+     "Good loads are gone in minutes"
+    ]
+   },
+   "seenIn": [
+    "DAT One",
+    "Trans.eu"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Where and when the truck is empty, and what it can carry",
+     "Pick-up within, going to, day, sort, and count the way home",
+     "Table: pick-up with empty km, delivery with loaded km, goods, pay, pay per km driven",
+     "Detail: pay, the trip as a bar of empty and loaded km, times, who pays and how fast, Call and Book",
+     "Folded: loads that do not fit, with the reason"
+    ],
+    "flow": [
+     "Check place and day",
+     "Take the first load, look at the trip",
+     "Call with a question, or book for the price",
+     "See the booking with address and phone number"
+    ],
+    "behaviour": [
+     "Pay per km = pay divided by all km: to the load, with it, and home if that is switched on",
+     "The best pay per km is on top and already open",
+     "Under the cost of the truck: said in words",
+     "A load somebody else took is crossed out and moves to the end; it does not vanish while you read it",
+     "No loads: look wider with one press, or get a message"
+    ],
+    "states": [
+     "None near",
+     "Taken a minute ago",
+     "Booked, with cancel",
+     "Way home not counted"
+    ],
+    "keyboard": [
+     "Tab to a load, Enter opens it in the side box",
+     "After booking the focus is on the headline"
+    ],
+    "phone": "Cards with pay per km on the right. A press opens the trip as a sheet with Call and Book.",
+    "a11y": [
+     "The chosen row is marked as current and read with its pay per km",
+     "The bar has the same figures below it as text"
+    ],
+    "copy": [
+     "\"Book for $2,480\": the amount is in the button",
+     "\"Under your cost\", not \"bad load\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "At the loading dock: cards, call with one press"
+    },
+    {
+     "formFactor": "notification",
+     "ref": "",
+     "how": "\"New: Smithfield to Laverton North, $2.69 a km\""
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "In the cab: \"Best load home tomorrow?\" and the answer in one sentence"
+    }
+   ],
+   "alternatives": [
+    "ask-carriers-for-bids",
+    "carrier-rate-table",
+    "driver-and-courier-work",
+    "map-search-pages"
+   ],
+   "states": [
+    "default",
+    "none-near",
+    "taken",
+    "booked",
+    "way-home-not-counted"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/freight-shipping/load-board.html",
+   "preview": "web/commerce-admin/freight-shipping/previews/load-board.jpg",
+   "previewSize": [
+    1020,
+    646
+   ],
+   "previewPhone": "web/commerce-admin/freight-shipping/previews/load-board-phone.jpg"
+  },
+  {
    "id": "ask-carriers-for-bids",
    "name": "Ask carriers for bids",
    "usefulness": 28,
@@ -904,6 +1221,10 @@
    "linkedFrom": [
     {
      "ref": "freight-shipping/freight-quote-form",
+     "as": "alternative"
+    },
+    {
+     "ref": "freight-shipping/load-board",
      "as": "alternative"
     }
    ],
@@ -1023,6 +1344,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "freight-shipping/container-milestones",
+     "as": "alternative"
+    },
     {
      "ref": "customs-declarations/customs-declaration-form",
      "as": "alternative"

@@ -3,7 +3,7 @@
 
 Deals as rows under each stage. Change stage, value or date in the row.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Long pipelines, sales managers, and anybody who corrects many deals in one go.

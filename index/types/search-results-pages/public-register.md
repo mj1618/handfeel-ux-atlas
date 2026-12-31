@@ -3,7 +3,7 @@
 
 Type a name or number. Exact entries come first with valid, limited or ended, and similar names stand apart.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Registers of licences, professions, companies and charities, where people check somebody before they trust them.
@@ -86,3 +86,4 @@ The status stands under name and number. Proof of this search is a full-width bu
 - [Business and tax number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/tax-number-field.md) in ID, tax, PIN, expiry date and number plate fields: Type a company number and the register shows whose it is and fills the name.
 - [Near matches below exact results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/near-matches-below-exact-results.md): After the exact results come those that miss by one thing, grouped by what you give up.
 - [Patient search box](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/find-patient.md) in Patient records and visit notes: One box takes a name, birth date, phone or number and warns about namesakes.
+- Alternative to [Court case search with a mark for what still counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/court-cases-still-valid.md): Each case shows court, year and passage, and a mark: still counts, doubted or overruled by which case.

@@ -3,7 +3,7 @@
 
 Press a few free times in your week; they become links in a message you paste.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Important or new contacts, job interviews, and people who would not open a booking page.

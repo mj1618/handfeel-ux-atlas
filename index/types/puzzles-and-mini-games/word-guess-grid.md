@@ -3,7 +3,7 @@
 
 Type a word with five letters. Signs and colours show which letters are right. Six tries.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One short puzzle a day that people talk about, on news sites, apps and learning pages
@@ -81,5 +81,6 @@ The grid shrinks so that grid and keyboard are in sight together. The phone’s 
 - [Crossword with a clue bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/crossword-with-clue-bar.md): The grid is the page. One bar shows the clue of the word you are in, with arrows to the next.
 - [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md): See how you are doing in a game and what you have won, then play on or stop.
 - [Days since, fasting and habit counters](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md): See how long you have kept something up, what comes next, and start again kindly after a break.
+- Alternative to [Puzzles of the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/puzzles-of-the-day.md): Today’s puzzles as cards that say new, begun or solved, with days in a row and earlier days below.
 - Alternative to [Word groups puzzle](https://mj1618.github.io/handfeel-ux-atlas/index/types/word-games/word-groups-puzzle.md) in Word games: Sixteen words hide four groups of four. Choose four that belong together. Four mistakes end it.
 - Alternative to [Words from seven letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/word-games/words-from-seven-letters.md) in Word games: Make as many words as you can from seven letters. One letter must be in every word.

@@ -79,3 +79,5 @@ Each row becomes a block: name and amount, office, date and button. Paying is a 
 
 - [Tax returns and due dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/returns-and-due-dates.md) in Tax returns: Every return by due date: what to do next, what is lodged, what is paid, and what to set aside.
 - [Filed for you, with receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payroll-tax/filed-by-the-service.md): "Nothing for you to do", when money is taken next, and a receipt for all that was sent.
+- Alternative to [Tax account: what you owe now](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/what-you-owe-now.md) in Tax returns: One balance, split by year into tax, penalty and interest, with pay all, a part or monthly beside it.
+- Alternative to [Tax held back per supplier, with year-end forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/tax-held-back-per-supplier.md) in Tax returns: A row per supplier over the limit, missing tax numbers on top, and one button that sends all forms.

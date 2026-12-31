@@ -3,7 +3,7 @@
 
 Press the top or bottom of any page and type. It appears on every page, with the right number.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Quotes, contracts, reports and manuals: everything that is stapled, copied or filed.
@@ -78,4 +78,5 @@ Pages under each other. The pressed header grows over the page: three lines, nam
 - [Repeating table header](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/repeating-table-header.md): Column names come back on top of each new page. Drag the line to choose which rows repeat.
 - [Print template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 - [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- Alternative to [Contents page made from the headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/contents-page-from-headings.md): The headings become a contents page with page numbers. It says when it is out of date.
 - Alternative to [Automatic book layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/automatic-book-layout.md) in Page layout and typesetting: Choose a book style and page size. The program sets every page, page numbers and contents.

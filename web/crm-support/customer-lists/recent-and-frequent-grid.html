@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RFM grid: how recently and how often they buy</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .ui-page { gap: var(--sp-5); } .ui-page > * { min-width: 0; }
+  @media (max-width: 860px) { .ui-page { padding-top: var(--sp-4); } }
+  /* this option */
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+  .left { display: grid; gap: var(--sp-4); }
+  .grid { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; margin: 0 -4px; }
+  .grid th { font-weight: 400; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .grid thead th { padding: 0 2px 4px; text-align: center; vertical-align: bottom; } .grid tbody th { width: 84px; text-align: left; padding-right: 4px; } .grid thead th:first-child { width: 84px; }
+  .grid td { padding: 0; height: 84px; }
+  .cell { position: relative; width: 100%; height: 84px; padding: 0; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; display: grid; place-items: end center; } .cell:hover { background: var(--wash-3); }
+  .cell i { display: block; margin-bottom: 7px; border-radius: 4px; background: color-mix(in oklab, var(--accent) 34%, var(--surface)); } .cell b { position: absolute; left: 8px; top: 5px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; line-height: 20px; } .cell small { position: absolute; right: 6px; top: 6px; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .cell small.is-warn { color: var(--warn); font-weight: var(--fw-strong); }
+  .cell.is-on { box-shadow: inset 0 0 0 2px var(--accent); background: var(--wash-accent); } .cell.is-on i { background: var(--primary); } .cell:disabled { cursor: default; background: var(--surface-2); } .cell:disabled b { color: var(--text-muted); font-weight: 400; }
+  .cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: center; } .cap p { color: var(--text-muted); font-size: var(--fs-13); }
+  .side { display: grid; gap: var(--sp-4); } .side .go { display: flex; flex-wrap: wrap; gap: 8px; } .side .big { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; } .side .big b { font: var(--fw-strong) var(--fs-32)/36px var(--font-display); font-variant-numeric: tabular-nums; }
+  .ppl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--line); } .ppl small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .ppl .r { text-align: right; } .ppl li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 1020px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+  @media (max-width: 640px) { .grid { border-spacing: 3px; margin: 0 -3px; } .grid tbody th, .grid thead th:first-child { width: 50px; } .grid th { font-size: var(--fs-12); line-height: 15px; } .grid td, .cell { height: 62px; } .cell b { left: 5px; top: 2px; } .cell small { right: 4px; top: 3px; } .cell i { margin-bottom: 4px; } .cap .ui-segment { width: 100%; } .side .go .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#" aria-current="page">Customers</a><a class="ui-tab" href="#">Companies</a><a class="ui-tab" href="#">Leads</a><a class="ui-tab" href="#">Segments</a><a class="ui-tab" href="#">Reports</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search everything" data-demo><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Customers</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body"><nav aria-label="Main menu"><ul class="ui-nav"><li><a class="ui-nav__item" href="#" aria-current="page"><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#"><i data-ui-icon="building"></i><span>Companies</span></a></li><li><a class="ui-nav__item" href="#"><i data-ui-icon="phone"></i><span>Leads</span></a></li><li><a class="ui-nav__item" href="#"><i data-ui-icon="pie"></i><span>Segments</span></a></li></ul></nav></div></dialog>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Who buys often, and who is leaving</h1></div></header>
+  <div id="full" class="ui-stack ui-stack--lg">
+    <div class="ui-figs" role="tablist" aria-label="Groups" id="figs"></div>
+    <div class="cols">
+      <section class="left" aria-label="Customers by last order and number of orders">
+        <table class="grid"><thead id="th"></thead><tbody id="tb"></tbody></table>
+        <div class="cap"><p id="cap"></p><span class="ui-segment" role="group" aria-label="Size of the boxes" id="by"><button aria-pressed="true" data-value="n">By people</button><button aria-pressed="false" data-value="m">By money spent</button></span></div>
+      </section>
+      <aside class="side" id="side" aria-live="polite" tabindex="-1"></aside>
+    </div>
+  </div>
+  <div id="none"></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, T = ui.date.today(), back = (n) => ui.date.addDays(T, -n);
+  const when = (n) => (n === null ? 'Never' : n === 0 ? 'Today' : n === 1 ? 'Yesterday' : ui.date.text(back(n), back(n).getFullYear() !== T.getFullYear()));
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* Harbour Office sells desks and chairs to firms, schools and clinics. 240 customers, the same in every option. */
+  const FIRST = 'Elspeth Nadia Callum Priyanka Ruth Bao Imani Declan Yusra Tess Marcus Anh Freya Owen Salma Pietro Greta Kofi Lucia Rafe Hana Bridget Emil Noor Theo Asha Colm Vera Idris Maeve'.split(' '), LAST = 'Moray Ferrante Doyle Nair Ashdown Tran Osman Byrne Karim Reeve Lindgren Pryce Aziz Conti Weiss Mensah Marin Tolland Sato Quill Brandt Haddow Vance'.split(' ');
+  const PLACE = ['Melbourne', 'Geelong', 'Ballarat', 'Sydney', 'Hobart', 'Melbourne', 'Bendigo'], TAGS = ['Office', 'School', 'Office', 'Clinic', 'Trade', 'Office'];
+  const FIRM = { Office: ['Architects', 'Accountants', 'Studio', 'Legal'], School: ['Primary School', 'College', 'Kindergarten'], Clinic: ['Dental', 'Physio', 'Medical Centre'], Trade: ['Fitouts', 'Joinery', 'Interiors'] };
+  const CUST = Array.from({ length: 240 }, (_, i) => { const r = (k) => { let x = Math.imul(i * 31 + k * 7919 + 5, 2654435761); x = Math.imul(x ^ (x >>> 15), 2246822507); x ^= x >>> 13; return (x >>> 0) / 2 ** 32; }, first = FIRST[i % 30], last = LAST[(i * 7 + Math.floor(i / 23)) % 23], tag = TAGS[Math.floor(r(1) * 6)], firm = ['Calder', 'Bellbird', 'Northgate', 'Harlow', 'Juniper', 'Wattle Grove', 'Fenwick', 'Tidewater', 'Millbrook', 'Rosella', 'Summit'][Math.floor(r(2) * 11)] + ' ' + FIRM[tag][Math.floor(r(3) * FIRM[tag].length)];
+    const since = Math.floor(12 + r(4) * r(4) * 1900), orders = i % 29 === 7 ? 0 : 1 + Math.floor(r(5) ** 3 * 26), last_ = orders ? Math.min(since, Math.floor(r(6) ** 1.5 * 520)) : null;
+    return { id: i, name: first + ' ' + last, firm: i % 6 === 5 ? '' : firm, city: PLACE[Math.floor(r(7) * 7)], mail: (first + '.' + last).toLowerCase() + '@' + (i % 6 === 5 ? 'post' : firm.toLowerCase().replace(/[^a-z]/g, '')) + '.example', phone: '0491 570 ' + (110 + (i * 13) % 50), orders, spent: Math.round(orders * (180 + r(8) ** 2 * 2600) * 20) / 20, last: last_, since, tag, ok: r(9) > .24 }; });
+  Object.assign(CUST[0], { name: 'Marta Achterberg', firm: 'Lindqvist Dental Group', mail: 'marta@lindqvistdental.example', city: 'Melbourne', orders: 23, spent: 12640, last: 0, since: 2110, tag: 'Clinic', ok: true });
+  Object.assign(CUST[1], { name: 'Maximiliana Featherstonehaugh-Papadopoulos', firm: 'City of Merri Libraries, Building and Property Services', mail: 'maximiliana@merri.example', city: 'Melbourne', orders: 9, spent: 31400, last: 1, since: 960, tag: 'Office', ok: true });
+  /* ---- this option ---- */
+  const COL = [['Over a year', 'over a year ago', 1e9], ['6 to 12 months', '6 to 12 months ago', 365], ['3 to 6 months', '3 to 6 months ago', 180], ['1 to 3 months', '1 to 3 months ago', 90], ['Last 30 days', 'in the last 30 days', 30]];
+  const ROW = [['10 or more', 10], ['5 to 9', 5], ['3 or 4', 3], ['2 orders', 2], ['1 order', 1]];
+  const col = (d) => (d <= 30 ? 4 : d <= 90 ? 3 : d <= 180 ? 2 : d <= 365 ? 1 : 0), row = (n) => ROW.findIndex((r) => n >= r[1]);
+  /* a group is a block of boxes: test(row, column) */
+  const G = { regular: ['Regulars', (r, c) => r < 3 && c > 2, 'Three orders or more, the last within 3 months.'], fresh: ['New or occasional', (r, c) => r > 2 && c > 2, 'One or two orders, the last within 3 months.'], leaving: ['Slipping away', (r, c) => r < 3 && (c === 2 || c === 1), 'They used to order often. The last order is 3 to 12 months ago.'], once: ['Bought once or twice', (r, c) => r > 2 && (c === 2 || c === 1), 'One or two orders, the last 3 to 12 months ago.'], gone: ['Gone', (r, c) => c === 0, 'No order for over a year.'] };
+  let A, by, pick, more;
+  const inBox = (r, c) => A.filter((x) => x.r === r && x.c === c), chosen = () => (pick.g ? A.filter((x) => G[pick.g][1](x.r, x.c)) : inBox(pick.r, pick.c));
+  const isOn = (r, c) => (pick.g ? G[pick.g][1](r, c) : pick.r === r && pick.c === c);
+  const short = (n) => (n >= 1000 ? `$${Math.round(n / 1000)}k` : `$${Math.round(n)}`), sum = (l) => l.reduce((a, x) => a + x.spent, 0);
+  function grid() {
+    const phone = matchMedia('(max-width: 640px)').matches, max = phone ? 32 : 48, cells = ROW.map((_, r) => COL.map((_, c) => inBox(r, c))), val = (l) => (by === 'n' ? l.length : sum(l)), top = Math.max(1, ...cells.flat().map(val));
+    $('#th').innerHTML = `<tr><th scope="col"><span class="ui-sr">Orders</span></th>${COL.map((c) => `<th scope="col">${c[0]}</th>`).join('')}</tr>`;
+    $('#tb').innerHTML = cells.map((line, r) => `<tr><th scope="row">${ROW[r][0]}</th>${line.map((l, c) => { const s = l.length ? Math.max(4, Math.round(Math.sqrt(val(l) / top) * max)) : 0, m = l.filter((x) => x.moved).length, warn = m && r < 3; return `<td><button class="cell${isOn(r, c) && l.length ? ' is-on' : ''}" data-r="${r}" data-c="${c}" ${l.length ? `aria-pressed="${isOn(r, c)}"` : 'disabled'} tabindex="-1" aria-label="${ROW[r][0].replace(/^1 order$/, 'one order')}, last ${COL[c][1]}: ${l.length} customers, ${money(sum(l))}${m ? `, ${m} came in the last 30 days` : ''}"><b>${by === 'n' || !l.length ? l.length : short(sum(l))}</b>${m && by === 'n' ? `<small class="${warn ? 'is-warn' : ''}">+${m}</small>` : ''}<i style="width:${s}px;height:${s}px"></i></button></td>`; }).join('')}</tr>`).join('');
+    const f = $('.cell.is-on') ?? $('.cell:not(:disabled)'); if (f) f.tabIndex = 0;
+    $$('#figs .ui-fig').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.value === pick.g)));
+  }
+  const figs = () => { $('#figs').innerHTML = Object.entries(G).map(([k, g]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-selected="${pick.g === k}"><b>${A.filter((x) => g[1](x.r, x.c)).length}</b><span>${g[0]}</span></button>`).join(''); };
+  const person = (x) => `<li><span>${h(x.name)}<small>${x.firm ? h(x.firm) : 'Private customer'}</small></span><span class="r"><span class="ui-num">${money(x.spent)}</span><small>${when(x.last)}</small></span></li>`;
+  function side() {
+    const l = chosen().sort((a, b) => b.spent - a.spent), came = l.filter((x) => x.moved), rest = l.filter((x) => !x.moved), yes = l.filter((x) => x.ok).length, cap = more ? 1e3 : 5;
+    const title = pick.g ? G[pick.g][0] : `${ROW[pick.r][0].replace(/^(\d.*\d|10 or more)$/, '$1 orders')}, last ${COL[pick.c][1]}`;
+    $('#side').innerHTML = `<div><h2>${title}</h2><div class="big"><b>${l.length}</b><span class="ui-muted">${l.length === 1 ? 'customer' : 'customers'}, ${money(sum(l))} spent</span></div>${pick.g ? `<p class="ui-small ui-muted">${G[pick.g][2]}</p>` : ''}</div>
+      <div class="go"><button class="ui-btn ui-btn--primary" data-mail ${yes ? '' : 'disabled'}>Email ${yes} of them</button><button class="ui-btn" data-keep>Save as segment</button></div>${yes < l.length ? `<p class="ui-small ui-muted">${l.length - yes} did not agree to emails.</p>` : ''}
+      ${came.length ? `<section><h3>Came here in the last 30 days: ${came.length}</h3><ul class="ppl">${came.slice(0, cap).map(person).join('')}</ul></section>` : ''}
+      ${rest.length ? `<section>${came.length ? `<h3>Here for longer: ${rest.length}</h3>` : ''}<ul class="ppl">${rest.slice(0, cap).map(person).join('')}</ul></section>` : ''}
+      ${!more && (came.length > cap || rest.length > cap) ? `<button class="ui-btn" data-more>Show all ${l.length}</button>` : ''}`;
+  }
+  const draw = () => { grid(); side(); };
+  const choose = (p, f) => { pick = p; more = false; draw(); if (f) $(f)?.focus(); };
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if ((x = on('.cell'))) choose({ r: +x.dataset.r, c: +x.dataset.c }, `[data-r="${x.dataset.r}"][data-c="${x.dataset.c}"]`);
+    if (on('[data-more]')) { const n = $$('.ppl li').length; more = true; side(); const l = $$('.ppl li'); if (l[n]) { $('#side').focus({ preventScroll: true }); } }
+    if (on('[data-mail]')) toast(`New email to ${chosen().filter((c) => c.ok).length} customers. Nothing is sent yet.`, { kind: 'info' });
+    if ((x = on('[data-keep]'))) { x.outerHTML = '<span class="ui-btn ui-btn--done" role="status">' + icon('check') + 'Saved as segment</span>'; toast('Customers join and leave this segment by themselves'); } });
+  document.addEventListener('ui:change', (e) => { if (e.target.closest('#by')) { by = e.detail.value; grid(); cap(); } else if (e.target.closest('#figs')) { pick = { g: e.detail.value }; more = false; draw(); } });
+  const cap = () => { const never = CUST.length - A.length; $('#cap').textContent = `${by === 'n' ? 'A larger box holds more customers. +3 means that three came from the box on its right in the last 30 days.' : 'A larger box brought in more money.'}${never && A.length > 100 ? ` ${never} customers never ordered and are not shown.` : ''}`; };
+  /* arrow keys walk over the boxes that hold somebody */
+  $('#tb').addEventListener('keydown', (e) => { const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key], b = e.target.closest('.cell'); if (!d || !b) return; e.preventDefault(); let r = +b.dataset.r + d[0], c = +b.dataset.c + d[1], t; while ((t = $(`[data-r="${r}"][data-c="${c}"]`))) { if (!t.disabled) { b.tabIndex = -1; t.tabIndex = 0; t.focus(); return; } r += d[0]; c += d[1]; } });
+  matchMedia('(max-width: 640px)').addEventListener('change', () => A.length && grid());
+  function start() { const s = ui.state, src = s === 'empty' ? [] : s === 'few-customers' ? CUST.slice(2, 25) : CUST;
+    A = src.filter((x) => x.orders).map((x) => ({ ...x, r: row(x.orders), c: col(x.last), moved: x.last > 30 && col(x.last) < col(Math.max(0, x.last - 30)) }));
+    by = s === 'by-money' ? 'm' : 'n'; more = false; pick = s === 'one-box' ? { r: 1, c: 2 } : { g: s === 'regulars' ? 'regular' : 'leaving' };
+    $$('#by button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === by))); $('#full').hidden = !A.length;
+    $('#none').innerHTML = A.length ? '' : `<div class="ui-empty"><i data-ui-art="people"></i><h3>No orders yet</h3><p>After the first orders every customer finds a box here without any set-up. It starts to say something from about 100 customers.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-demo>Import past orders</button></div></div>`;
+    if (!A.length) return; if (!chosen().length) pick = { g: 'regular' }; figs(); draw(); cap(); if (s === 'few-customers') $('#cap').textContent = `Only ${A.length} customers so far. One order can move somebody two boxes, so look at the names, not at the pattern.`; }
+  document.addEventListener('ui:state', start); addEventListener('load', () => setTimeout(() => A.length && grid()));
+}
+</script>
+</body>
+</html>

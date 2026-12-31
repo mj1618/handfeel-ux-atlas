@@ -3,7 +3,7 @@
 
 Say who it is for; the right parts are ticked and you see exactly what they get.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Holidays, kennels, groomers, and moving to another vet

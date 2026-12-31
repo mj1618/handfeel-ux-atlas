@@ -3,7 +3,7 @@
 
 Pick a day and read each section as it was then, with changes marked and what is still to come.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Laws, regulations, standard terms, policies and price rules, where the day decides which wording counts.

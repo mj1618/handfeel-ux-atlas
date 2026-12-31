@@ -3,7 +3,7 @@
 
 Empty facts are looked up from the web address; you see the source and accept row by row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Firms whose list came from orders and imports, where trade, size and phone are often empty and somebody sorts or calls by them.

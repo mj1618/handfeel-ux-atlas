@@ -3,7 +3,7 @@
   "name": "Running a hire shop",
   "section": "commerce-admin",
   "job": "Rent things out and know what is out, with whom, until when, and what is ready to go again.",
-  "summary": "Hire bookings as list, day and timeline; items with their state; return check and turnaround board.",
+  "summary": "Hire bookings as list, day and timeline; items with their state; car handover, return check and turnaround board.",
   "usefulness": 26,
   "aka": [
     "rental reservations",
@@ -17,7 +17,16 @@
     "pickup and return",
     "check in and check out",
     "rental calendar",
-    "turnaround"
+    "turnaround",
+    "car hire handover",
+    "vehicle handover",
+    "rental car check-out",
+    "rental pick-up inspection",
+    "car rental counter",
+    "hand over the keys",
+    "vehicle condition report",
+    "rental agreement signature",
+    "self-service car pick-up"
   ],
   "tags": [
     "rental",
@@ -25,7 +34,11 @@
     "equipment",
     "deposit",
     "returns",
-    "fleet"
+    "fleet",
+    "car",
+    "vehicle",
+    "damage",
+    "signature"
   ],
   "decide": [
     {
@@ -57,6 +70,11 @@
       "if": "Several people clean, check and repair",
       "use": "ready-again-board",
       "because": "The next booking decides what is done first."
+    },
+    {
+      "if": "You hand over a car or a machine, and damage or fuel is settled at the return",
+      "use": "hand-over-a-hire-car",
+      "because": "Marks, fuel and km are agreed and signed before the key leaves the shop."
     }
   ],
   "compare": {
@@ -109,6 +127,13 @@
         "Items in the shop",
         "Good, one column",
         "Medium"
+      ],
+      "hand-over-a-hire-car": [
+        "Is everything agreed and signed?",
+        "Counter staff, or the driver",
+        "One car",
+        "Very good, one step each",
+        "High: car drawings, signature"
       ]
     }
   },
@@ -130,7 +155,8 @@
     "Late fees and damage worked out by hand while the customer watches.",
     "Allowing no clash at all. The shop then writes the booking on paper.",
     "Asking about damage without showing what was there before.",
-    "A timeline in which bars can only be moved with a mouse."
+    "A timeline in which bars can only be moved with a mouse.",
+    "Giving out the key before the signature. The damage list is then only a claim."
   ],
   "usedIn": [
     "booking-screen",
@@ -143,7 +169,9 @@
     "equipment-service-plans",
     "staff-booking-lists",
     "returns-refunds",
-    "inspections"
+    "inspections",
+    "damage-diagrams",
+    "signature-fields"
   ],
   "sources": [
     {
@@ -197,6 +225,30 @@
       "publisher": "Heavy Vehicle Inspection",
       "product": "Heavy Vehicle Inspection",
       "howUsed": "The return is compared with the record from before the hire, and new damage is charged. Basis for the return check.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to start and finish a booking in the app",
+      "url": "https://www.nyc.gov/assets/dcas/downloads/pdf/fleet/nyc-fleet-how-to-start-and-finish-a-booking-via-fleetster-mobile-app.pdf",
+      "publisher": "NYC Fleet, City of New York",
+      "howUsed": "The driver does it alone: licence, damage report, and the car opens as the last step. Damage nobody reported counts as the driver's.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Mobile vehicle inspection platform",
+      "url": "https://www.autorentalnews.com/news/speed-offers-mobile-vehicle-inspection-platform",
+      "publisher": "Auto Rental News",
+      "howUsed": "At the counter: scan the licence, marks on a drawing of the car, photos and a signature.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "DAMAGE iD",
+      "url": "https://apps.apple.com/us/app/damage-id/id1024284443",
+      "publisher": "DAMAGE iD, App Store",
+      "howUsed": "Fuel level, before and after side by side, and sign-off by the customer.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -784,6 +836,120 @@
         "all-ready"
       ],
       "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "booking",
+        "logistics"
+      ]
+    },
+    {
+      "id": "hand-over-a-hire-car",
+      "name": "Hand over a hire car",
+      "usefulness": 23,
+      "idea": "Driver, damage, fuel, signature, key. The key stays locked until everything before it is done.",
+      "bestFor": "Car, van and machine hire, where damage and fuel are settled when it comes back.",
+      "avoidWhen": "A drill or a tent: \"Handed out\" in the list of the day is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Both sides agree on every scratch before the hire",
+          "Nothing can be left out, because the key comes last",
+          "The return starts from the same marks, fuel and km"
+        ],
+        "costs": [
+          "Three to five minutes per car",
+          "A drawing of each kind of car has to be there"
+        ]
+      },
+      "seenIn": [
+        "Fleetster",
+        "Speed",
+        "DAMAGE iD"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Five steps at the side, each with its result once it is done",
+          "Driver: name, licence and its last day, is it the person in the photo",
+          "Damage: the car from both sides and from above, numbered marks, the list beside it",
+          "Fuel in eighths and the km",
+          "Summary with the signature",
+          "Key: number and hook, locked until signed"
+        ],
+        "flow": [
+          "Read the licence",
+          "Walk round the car, press the drawing where something is new",
+          "Enter fuel and km",
+          "The customer reads the summary and signs",
+          "Hand over the key"
+        ],
+        "behaviour": [
+          "Known marks are there from the start, new ones are filled",
+          "A press on the drawing asks what it is and how large",
+          "Fewer km than last time is refused, far more is asked again",
+          "A change after the signature makes it void: sign again",
+          "An expired licence stops the handover: read another one or cancel",
+          "If the driver does it alone, the same steps are in the app, and the last one opens the car"
+        ],
+        "states": [
+          "Licence expired",
+          "Not the person in the photo",
+          "Ready to sign",
+          "Key free",
+          "The car is out, with Undo",
+          "The driver does it alone in the app"
+        ],
+        "keyboard": [
+          "Add a mark opens the same questions with a list of places",
+          "Fuel is a group of choices: arrow keys",
+          "Type the name instead of drawing the signature"
+        ],
+        "phone": "Steps in one row on top, one step per page, the button stays at the bottom.",
+        "a11y": [
+          "Every mark is also a line in the list, with its place in words",
+          "The signature can be typed",
+          "A locked step says why"
+        ],
+        "copy": [
+          "\"All 3 marks are right\", with the number",
+          "\"Bring it back the same\", beside the fuel"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Walk round the car with it, then turn it for the signature"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The driver alone: own licence, own marks, and the last step opens the car"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "Two copies with drawing, marks and signature"
+        }
+      ],
+      "alternatives": [
+        "return-check",
+        "damage-diagrams",
+        "signature-fields",
+        "inspections/pass-fail-checklist",
+        "trade-in-and-rental"
+      ],
+      "states": [
+        "default",
+        "driver",
+        "licence-expired",
+        "fuel",
+        "sign",
+        "key",
+        "handed-over",
+        "driver-alone"
+      ],
+      "height": 820,
       "width": "full",
       "apps": [
         "commerce",

@@ -3,7 +3,7 @@
 
 Each position with the places it needs. Put applicants and returning staff in, and see what is still open.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hiring many people for a season, a new shop or an event, for several positions at once

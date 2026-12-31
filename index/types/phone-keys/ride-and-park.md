@@ -3,7 +3,7 @@
 
 Time and cost while you ride, racks on the map, then lock, photo and receipt.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rides paid by the minute that must end in an allowed place.

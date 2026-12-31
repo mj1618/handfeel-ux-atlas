@@ -4,7 +4,7 @@
 Ask to buy, get a yes, know the supplier and chase what is late.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: purchase requisition, procurement, ask to buy, vendor list, supplier management, procure to pay, late orders, expediting, supplier portal, purchase request, spend request, PR form, vendors, supplier directory, supplier contacts, procurement and vendor list, chase late orders, overdue purchase orders, expedite orders, supplier claim, late deliveries, budget approval, requisition approval, budget check, approve purchase requests, procurement catalogue, guided buying, internal shop, catalogue request, office supplies order, log of reminders sent, supplier reminders, delivery reminders, chaser history, follow-up log, vendor portal, order acknowledgement, confirm delivery date, vendor collaboration, punch-out catalogue, punchout, punch-out, buy from supplier shop, external catalogue, supplier web shop, cXML, OCI, return cart to requisition.
+11 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: purchase requisition, procurement, ask to buy, vendor list, supplier management, procure to pay, late orders, expediting, supplier portal, purchase request, spend request, PR form, vendors, supplier directory, supplier contacts, procurement and vendor list, chase late orders, overdue purchase orders, expedite orders, supplier claim, late deliveries, budget approval, requisition approval, budget check, approve purchase requests, procurement catalogue, guided buying, internal shop, catalogue request, office supplies order, log of reminders sent, supplier reminders, delivery reminders, chaser history, follow-up log, vendor portal, order acknowledgement, confirm delivery date, vendor collaboration, punch-out catalogue, punchout, punch-out, buy from supplier shop, external catalogue, supplier web shop, cXML, OCI, return cart to requisition, order guide, par levels, par sheet, stock-up order, supplier order guide, foodservice order, blanket order, call-off order, yearly agreement, purchase agreement, framework order, drawdown, procurement log, material order list, long-lead items, order-by date, lead time tracker.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If reminders should go out by themselves and be provable later: **Supplier reminder log** (`reminder-log`). Each order shows what was sent, what came back and what happens next.
 - If suppliers do answer, but by phone and email all over the place: **Supplier confirmation page** (`supplier-confirmation-page`). They give the date themselves through a link, without an account.
 - If one supplier has thousands of items, or items people put together themselves: **Shop at the supplier, basket comes back** (`shop-at-the-supplier`). Their shop stays up to date by itself, and your approval still comes before the order.
+- If the same shelves are filled up every week: **Order guide with par levels** (`fill-up-to-the-level`). You type only what is left; the amount to order follows from the level you set once.
+- If a price is agreed for a whole year's worth: **Draw from a blanket order** (`draw-from-a-yearly-order`). Each order takes from the agreed amount, and it says what is left and until when.
+- If goods must be on site on a fixed day, some with long delivery: **Order dates counted back from the day needed** (`order-by-date-on-site`). It counts back over delivery and approval to the last day to order, and says what is held up.
 
 ## Compare
 
@@ -26,7 +29,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Suppliers list | Buyers and bookkeeping | Who sells us this? | There are 20 or more suppliers | Orders linked to suppliers | Good, as cards | Low |
 | Late orders by supplier | Buyer, once or twice a week | Whom do I write to today? | One supplier has several late | Promised dates on orders | Good | Medium |
 | Approve against the budget | Budget owner | Which of these can we afford? | Requests compete for money | Live figure of money left | Good | Medium |
+| Order guide with par levels | Whoever walks the shelves | How much do we need? | The same shelves empty every week | A level for each item | Best: made for walking | Medium |
+| Order dates counted back from the day needed | Buyer, site or project lead | When must I order this? | Delivery takes weeks | Dates of the work, delivery times | Good, without the time bars | High: dates that move together |
 | Approved items catalogue | Anybody who needs something | What can I just order? | The same items repeat | A kept list of prices | Good, as rows | High: list must stay current |
+| Draw from a blanket order | Buyer or team lead | What is left of the deal? | Prices are agreed for a year | An agreement with amounts | Good | Medium: amounts used and left |
 | Supplier reminder log | Buyer and their stand-in | What was said so far? | Suppliers need several reminders | Automatic emails | Good | Medium |
 | Shop at the supplier, basket comes back | Anybody who needs something | Can I shop there directly? | The supplier sells thousands of items | A link to the supplier’s shop | Fair: their shop decides | High: a link per supplier |
 | Supplier confirmation page | The supplier | When will you deliver? | Many suppliers, many dates | A safe link per supplier | Made for it | Medium |
@@ -53,22 +59,37 @@ Late orders grouped by supplier, with one ready message about all of them. Best 
 Waiting requests under one budget bar; each yes takes its share, so you see what fits. Best for: A team lead or finance person who answers several requests at a time. Avoid when: Requests come one by one from different budgets: an approval page or inbox is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/approve-against-budget.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/approve-against-budget.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/approve-against-budget-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/approve-against-budget.html)
 
-### 5. Approved items catalogue (`approved-items-catalogue`)
+### 5. Order guide with par levels (`fill-up-to-the-level`)
+
+Your usual items in shelf order. Type what is left; it orders the gap up to the level you set. Best for: Kitchens, store rooms, workshops and clinics that fill the same shelves every week. Avoid when: Stock is counted by the system at each sale, or needs change from week to week.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/fill-up-to-the-level.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/fill-up-to-the-level.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/fill-up-to-the-level-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/fill-up-to-the-level.html)
+
+### 6. Order dates counted back from the day needed (`order-by-date-on-site`)
+
+Each item has a last day to order, counted back from the day it is needed on site. Best for: Building, fit-outs, events and installations where some goods take weeks to come. Avoid when: Everything arrives within days, or nothing depends on a date.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/order-by-date-on-site.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/order-by-date-on-site.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/order-by-date-on-site-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/order-by-date-on-site.html)
+
+### 7. Approved items catalogue (`approved-items-catalogue`)
 
 Pick from items with agreed prices; under a monthly limit it is ordered at once. Best for: Desk equipment, supplies and work clothes that many people order again and again. Avoid when: Most requests are one-offs, or nobody has time to keep the list current.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/approved-items-catalogue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/approved-items-catalogue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/approved-items-catalogue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/approved-items-catalogue.html)
 
-### 6. Supplier reminder log (`reminder-log`)
+### 8. Draw from a blanket order (`draw-from-a-yearly-order`)
+
+An amount is agreed for the year. Each order takes from it, and you see used, on the way and left. Best for: Goods or hours bought from one supplier all year at an agreed price. Avoid when: You buy once, or no amount or sum was promised to the supplier.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/draw-from-a-yearly-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/draw-from-a-yearly-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/draw-from-a-yearly-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/draw-from-a-yearly-order.html)
+
+### 9. Supplier reminder log (`reminder-log`)
 
 Each late order shows the reminders sent, the answers, and what happens next. Best for: Teams that share the chasing, or need proof of when they asked. Avoid when: A handful of late orders a month: a message and a note do.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/reminder-log.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/reminder-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/reminder-log-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/reminder-log.html)
 
-### 7. Shop at the supplier, basket comes back (`shop-at-the-supplier`)
+### 10. Shop at the supplier, basket comes back (`shop-at-the-supplier`)
 
 Open the supplier’s shop with your prices. The basket comes back as a request, not an order. Best for: Companies that buy often from a few large suppliers of parts, computers, lab or office goods. Avoid when: You buy a dozen things again and again: keep your own list of items.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/shop-at-the-supplier.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/shop-at-the-supplier.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/shop-at-the-supplier-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/shop-at-the-supplier.html)
 
-### 8. Supplier confirmation page (`supplier-confirmation-page`)
+### 11. Supplier confirmation page (`supplier-confirmation-page`)
 
 The supplier opens a link and confirms the day, gives another one, or says no. Best for: Businesses with many small suppliers who answer by phone and email today. Avoid when: Suppliers are large and send confirmations from their own systems.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/supplier-confirmation-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/supplier-confirmation-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/previews/supplier-confirmation-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/purchase-requests/supplier-confirmation-page.html)
@@ -86,6 +107,9 @@ The supplier opens a link and confirms the day, gives another one, or says no. B
 - Changing a bank account because an email said so. Always call the number you already have.
 - Making suppliers sign up before they can answer one question.
 - A supplier shop that looks as if it ordered. Say on top the whole time that nothing is ordered here.
+- Filling in 0 for a shelf nobody has counted. Then it orders the full level. Not counted is not empty.
+- Showing only what is left of an agreement, without what is ordered but not delivered yet.
+- A list of delivery times without the days it takes to get a yes.
 
 ## Often used with it
 

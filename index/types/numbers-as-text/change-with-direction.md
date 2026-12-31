@@ -3,7 +3,7 @@
 
 An arrow says up or down, then by how much and from what. Colour only marks what needs a look.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Figures people follow over time: sales, visits, costs, waiting times.

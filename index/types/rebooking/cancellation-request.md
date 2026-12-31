@@ -3,7 +3,7 @@
 
 One side asks to cancel. The other agrees, refuses, or corrects the reason in time.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces, freelance work, tutors, private hosts and guides: bookings between two people.

@@ -3,7 +3,7 @@
 
 Choose a person, the days and the doors, and they get a key that ends by itself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Holiday homes, family cars, cleaners, tradespeople and colleagues.
@@ -81,3 +81,4 @@ One column: form first, "Who has a key" below. Doors stand under each other.
 - [Send a ticket to a friend](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/send-to-a-friend.md) in Tickets on the phone: Choose the seats, then the person. They accept, and the ticket is theirs.
 - [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- Alternative to [Door codes by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys/door-codes-by-person.md): One row per person: their code, which locks it opens, when it works and when it ends.

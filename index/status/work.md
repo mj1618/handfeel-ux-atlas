@@ -335,15 +335,15 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Lone worker check-in `lone-worker-check` | component | 21 | built | `visit-check-in` | 1 of 4 | Say you are safe, or an alarm goes |
 | Look-ahead and weekly work plan `lookahead-plan` | screen | 21 | built | `gantt` | 1 of 3 | The next weeks by crew, what is in the way, and how much was kept |
 | Public meeting page `public-meeting-page` | page | 21 | built | `council-websites` | 1 of 4 | Agenda, papers, place and minutes of a council meeting |
-| Event and wedding planner `wedding-planner` | screen | 21 | mapped |  | 0 of 2 | Tasks by months left, with budget, guests and suppliers |
+| Event and wedding planner `wedding-planner` | screen | 21 | built | `group-bookings` | 1 of 2 | Tasks by months left, with budget, guests and suppliers |
 | Embedded board or task `board-embed` | section | 20 | built | `standalone-web-apps` | 1 of 3 | Shows a board or one task inside another page |
 | Crew builder `crew-builder` | component | 20 | built | `team-schedulers` | 1 of 2 | Put people, vehicles, a phone number and an area together as one crew that jobs can be given to |
-| Parenting time schedule `parenting-schedule` | screen | 20 | mapped |  | 0 of 4 | Which parent has the child on which nights, with holidays, swaps and the share of time |
+| Parenting time schedule `parenting-schedule` | screen | 20 | built | `calendar-sharing` | 1 of 4 | Which parent has the child on which nights, with holidays, swaps and the share of time |
 | Pet sitter booking `pet-sitter-booking` | flow | 20 | built | `freelance-hiring` | 1 of 1 | Dates, pet facts and a first meeting |
 | Kitchen prep list `prep-list` | screen | 20 | built | `production-orders` | 1 of 1 | What to prepare by station, from what is there and needed |
-| Booking inside a processing gap `processing-gap` | component | 20 | mapped |  | 0 of 2 | Uses the waiting time in one job to fit in another customer |
+| Booking inside a processing gap `processing-gap` | component | 20 | built | `filling-appointment-gaps` | 1 of 2 | Uses the waiting time in one job to fit in another customer |
 | Research project and supervisor finder `research-project-finder` | page | 20 | mapped |  | 0 of 3 | Find an open research project by field, supervisor and funding |
-| Hotel activity booking `resort-activity-booking` | screen | 20 | mapped |  | 0 of 2 | Guests book spa, tours and tables and charge the room |
+| Hotel activity booking `resort-activity-booking` | screen | 20 | built | `hotel-housekeeping-and-guests` | 1 of 2 | Guests book spa, tours and tables and charge the room |
 | Volunteer rota `serving-rota` | screen | 20 | built | `rosters` | 1 of 2 | Teams by week that people accept or decline |
 | School timetable builder `timetable-builder` | screen | 20 | built | `rosters` | 2 of 2 | Place teachers, rooms and groups with clash marks |
 | Create a habit `create-habit` | flow | 19 | built | `habit-and-fitness-trackers` | 1 of 2 | Name, how often, when and why |
@@ -367,7 +367,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Waiter sections `server-sections` | component | 18 | mapped |  | 0 of 2 | Which waiter has which tables, with even load |
 | Watched folder `watched-folder` | component | 18 | mapped |  | 0 of 2 | Take in every new file that lands in a folder, by set rules |
 | Birthdays and gift ideas `birthday-reminders` | screen | 17 | mapped |  | 0 of 2 | Who is next and what to give |
-| Challenge with friends `friends-challenge` | screen | 17 | mapped |  | 0 of 2 | A shared goal with days left and ranks |
+| Challenge with friends `friends-challenge` | screen | 17 | built | `workout-plans` | 1 of 3 | A shared goal with days left and ranks |
 | Lab worklist `lab-worklist` | screen | 17 | mapped |  | 0 of 1 | Tests due by bench, rush first |
 | Routine player `routine-player` | screen | 17 | mapped |  | 0 of 2 | Leads through a chain of steps with time for each |
 | Shot and asset tracker `shot-tracker` | screen | 17 | mapped |  | 0 of 2 | Scenes or assets by stage with people and pictures |

@@ -3,7 +3,7 @@
 
 Skills hang on lines. What is lit you have, what has a ring you can learn now.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Role-playing and action games with 10 to 40 skills in two to four directions, and courses that unlock lessons in order
@@ -81,5 +81,6 @@ One branch at a time, chosen with three buttons on top. The panel stands at the 
 - [Talent grid with ranks](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/talent-grid-with-ranks.md): Press a card to put a point in, minus to take it out. Deeper rows open after enough points.
 - [Round skill tree with zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/round-skill-tree.md): A map of many small bonuses around you. Press a far one and see the shortest way and its price.
 - [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md): Follow one lesson, try it out, and move on once I have got it.
+- Alternative to [Pick one of three](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/pick-one-of-three.md): At each new level the game stops and offers three chance upgrades. Take one, or swap all three once.
 - Alternative to [Character sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-tabletops/character-sheet.md) in Virtual tabletops for role-playing games: All numbers of a hero on one page. Press a number and it is rolled for you.
 - Alternative to [Technology tree in columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/technology-tree-in-columns.md): Ages stand from left to right. Press a goal far ahead and all steps on the way are lined up.

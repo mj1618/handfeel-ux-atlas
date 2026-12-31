@@ -3,7 +3,7 @@
 
 One good result as the headline, then the route, three figures and a bar for each kilometre.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page after any run, ride or walk, and the same page opened months later.
@@ -84,4 +84,4 @@ The map is a strip of 300 px on top, then headline, figures and kilometres. Pres
 - [Location card with directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
 - Alternative to [Time in heart rate zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones/time-in-heart-rate-zones.md) in Running pace and heart rate zones: Five bars show the minutes in each effort zone, with a mark where the goal was.
 - Alternative to [Activity replay](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/activity-replay.md) in Route makers and recorded tracks: Plays a recorded track on the map with pace and height, from above or as a flyover.
-- Alternative to [Heart rate graph coloured by zone](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones/heart-rate-graph-by-zone.md) in Running pace and heart rate zones: The heart rate over the run as one line that changes colour with the zone.
+- Alternative to [Personal bests by distance or lift](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/personal-bests.md): One row for each distance or lift: your best with its date, the best before it, and the last try.

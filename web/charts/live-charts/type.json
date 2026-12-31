@@ -3,7 +3,7 @@
   "name": "Live charts",
   "section": "charts",
   "job": "Watch figures change now without losing the thread.",
-  "summary": "Live line, scroll back, sweep, counters, live shop view, globe, refresh interval and live switch.",
+  "summary": "Live line, scroll back, sweep, counters, live shop view, globe, election night, refresh interval and live switch.",
   "usefulness": 39,
   "aka": [
     "real-time chart",
@@ -21,7 +21,19 @@
     "visitor globe",
     "refresh interval",
     "auto-refresh",
-    "live toggle"
+    "live toggle",
+    "election results",
+    "election night",
+    "results night",
+    "live election results",
+    "election results map",
+    "vote count",
+    "seats half circle",
+    "hemicycle",
+    "parliament chart",
+    "seat chart",
+    "share of votes counted",
+    "constituency map"
   ],
   "tags": [
     "live",
@@ -35,7 +47,10 @@
     "counter",
     "feed",
     "visitors",
-    "monitoring"
+    "monitoring",
+    "election",
+    "votes",
+    "seats"
   ],
   "decide": [
     {
@@ -77,6 +92,11 @@
       "if": "The same screen is watched for hours and a moving line tires the eyes",
       "use": "sweep-chart",
       "because": "Nothing slides: only one point moves, and the minute before stays for comparison."
+    },
+    {
+      "if": "Votes are counted tonight, district after district",
+      "use": "election-night",
+      "because": "It keeps called and leading apart and shows how far the largest party is from a majority."
     }
   ],
   "compare": {
@@ -143,6 +163,13 @@
         "Not needed",
         "Easy, nothing slides",
         "Half a page wide"
+      ],
+      "election-night": [
+        "Seats, table and map fill up",
+        "Seats last time, at the end",
+        "Pause",
+        "In the table and list",
+        "A whole page"
       ]
     }
   },
@@ -167,7 +194,8 @@
     "Reading every change aloud to people with a screen reader",
     "A page that keeps asking the server in a tab nobody looks at",
     "Red and green for up and down on numbers that jump all the time",
-    "A globe without the list, where the exact figures can be read"
+    "A globe without the list, where the exact figures can be read",
+    "Colouring a district like a winner while it is only leading"
   ],
   "usedIn": [
     "analytics-report-pages",
@@ -180,7 +208,8 @@
     "stat-tiles",
     "chart-cards",
     "sync-presence",
-    "loading"
+    "loading",
+    "data-maps"
   ],
   "sources": [
     {
@@ -244,6 +273,30 @@
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
       "publisher": "W3C Web Accessibility Initiative",
       "howUsed": "What updates by itself must be possible to pause, stop, hide or slow down.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Election results",
+      "url": "https://electionresults.parliament.uk/",
+      "publisher": "UK Parliament",
+      "howUsed": "Results by election, by constituency and by party. Basis for the party table and the list of districts.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How AP uses expected vote instead of precincts reporting when determining a winner",
+      "url": "https://www.wbtv.com/2026/03/02/how-ap-uses-expected-vote-instead-precincts-reporting-when-determining-winner/?outputType=amp",
+      "publisher": "WBTV, from the Associated Press",
+      "howUsed": "Share of the expected vote as the measure of progress, why it can go down, and that a race is called before everything is counted.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Election results reporting at The Inquirer",
+      "url": "https://www.inquirer.com/politics/election/election-results-reporting-philadelphia-inquirer-20241105.html",
+      "publisher": "The Philadelphia Inquirer",
+      "howUsed": "A winner is shown only when the race is called; until then a district is leading.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1046,6 +1099,111 @@
         "analytics",
         "health",
         "logistics"
+      ]
+    },
+    {
+      "id": "election-night",
+      "name": "Election results as they are counted",
+      "usefulness": 25,
+      "idea": "Seats in a half circle, the party table and a map fill up as votes come in. Pale means not certain yet.",
+      "bestFor": "Election nights, council votes and any count where districts report one after another.",
+      "avoidWhen": "The count is over: then a plain table and a still map are quicker to load and easier to quote.",
+      "tradeoffs": {
+        "gains": [
+          "Called and only leading can never be mixed up",
+          "The majority line answers the main question at a glance",
+          "One colour per party in half circle, table and map"
+        ],
+        "costs": [
+          "Needs a rule, or an agency, for when a seat is called",
+          "A map makes large empty districts look important; the half circle has to stand first"
+        ]
+      },
+      "seenIn": [
+        "UK Parliament election results",
+        "AP vote count",
+        "The Philadelphia Inquirer"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Headline in words: who is ahead or has a majority, with Live, the time and Pause",
+          "Progress bar: share of votes counted, and seats called of all",
+          "Half circle: one dot per seat, dashed line at the majority",
+          "Party table: called, leading, seats, share of votes",
+          "Map of districts in the same colours, beside the figures of the chosen one",
+          "List of all districts: All, Still open, Called; closest, latest or by name"
+        ],
+        "flow": [
+          "Read the headline and the half circle",
+          "Press a district on the map or in the list",
+          "Read its votes, its lead and how much is counted",
+          "Pause to talk about one state of the count"
+        ],
+        "behaviour": [
+          "Called is a full dot, leading a pale one with a ring, no votes yet is grey",
+          "A new result arrives every few seconds; the headline changes only when the answer does",
+          "The list does not re-sort while the pointer or the focus is in it",
+          "Share counted is of the votes expected, so it can also go down",
+          "The two largest parties grow from the outside towards the majority line"
+        ],
+        "states": [
+          "Early: a few seats, no headline about a winner",
+          "Majority reached",
+          "All seats called, with changes since last time",
+          "Connection lost: figures stay, with their time"
+        ],
+        "keyboard": [
+          "Tab to Pause, filters, map and list",
+          "Arrow keys move through the districts on the map, Enter chooses"
+        ],
+        "phone": "One column: headline, half circle, table, map, then the list. The map fills the width.",
+        "a11y": [
+          "The half circle and the map each have a text with the same facts",
+          "The party table holds every figure, so colour is never needed",
+          "Only calls and the majority are announced, not every vote"
+        ],
+        "copy": [
+          "\"35% of votes counted, 6 of 45 seats called\"",
+          "\"Leading in 14\", never \"won\" before it is called"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Half circle and headline only, large; districts change by themselves"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Seats of the two largest parties and the majority line"
+        },
+        {
+          "formFactor": "notification",
+          "ref": "",
+          "how": "\"Seat called: Northgate, New Coast\", only for districts somebody follows"
+        }
+      ],
+      "alternatives": [
+        "data-maps",
+        "polls",
+        "live-switch",
+        "bar-share-charts"
+      ],
+      "states": [
+        "default",
+        "early",
+        "majority",
+        "final",
+        "connection-lost"
+      ],
+      "height": 1290,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "content",
+        "any"
       ]
     }
   ],

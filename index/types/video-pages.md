@@ -3,8 +3,8 @@
 
 Watch or listen to a recording, find a moment in it again, and go on to the next one.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: video-pages/watch-together, video-pages/where-to-watch, video-pages/what-is-in-this-film.
-9 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: watch page, video page, video player page, player page, podcast page, episode page, recording page, webinar recording, meeting recording page, audio player page, interactive transcript, video chapters, timestamped comments, video library page, theatre mode, chaptered recording, video review comments, up next queue, watch party, watch together, co-watching, SharePlay, shared viewing, listen together, streaming availability, where to stream, where to watch, rent or buy, listen on buttons, podcast subscribe buttons, age rating, parental rating, parents guide, content warnings, content advisory, maturity rating.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: video-pages/watch-together, video-pages/where-to-watch, video-pages/what-is-in-this-film, video-pages/jump-to-key-moments, video-pages/highlights-of-a-match.
+11 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: watch page, video page, video player page, player page, podcast page, episode page, recording page, webinar recording, meeting recording page, audio player page, interactive transcript, video chapters, timestamped comments, video library page, theatre mode, chaptered recording, video review comments, up next queue, watch party, watch together, co-watching, SharePlay, shared viewing, listen together, streaming availability, where to stream, where to watch, rent or buy, listen on buttons, podcast subscribe buttons, age rating, parental rating, parents guide, content warnings, content advisory, maturity rating, key moments, key plays, jump to goal, goal markers, highlights timeline, hide scores, spoiler-free replay, match replay, full match replay, match highlights, highlights reel, highlight reel, game highlights, clip playlist, clips by player, player highlights, match replay and highlights reel.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If friends or colleagues in different places want to see the same thing at the same time: **Watch together in sync** (`watch-together`). One pause stops it for all, so nobody has to count down on the phone.
 - If you write about films or podcasts but do not play them: **Where to watch it** (`where-to-watch`). It names the service people already pay for first, then free, rent and buy.
 - If parents, or people who avoid some scenes, decide if they start it: **Age rating and what is in it** (`what-is-in-this-film`). An age alone does not say why. Strength and one line for each subject does.
+- If a few moments in a long recording matter, such as goals, and people may want the rest too: **Jump to key moments (goals and highlights)** (`jump-to-key-moments`). One press goes to the next goal, and the result stays hidden until they get there.
+- If people only want the best moments, or those of one player: **Match highlights by player and moment** (`highlights-of-a-match`). The match shrinks to what they chose, and nobody searches a time line.
 
 ## Compare
 
@@ -32,6 +34,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Where to watch it | Services with their prices | Not here | Does not apply | No film, a poster | Very good: a list | Keep prices right every day |
 | Theatre mode page | Nothing | Slow: scroll, open, read | Scroll down, or at the end | Largest | Same as a normal page | Little, but a good film |
 | Age rating and what is in it | Subjects with their strength, below | Only the scenes that matter | Does not apply | Half, before it starts | Very good: a list | Somebody has to watch and write |
+| Jump to key moments (goals and highlights) | All moments, by kind | Not here | Next moment, one press | Two thirds | Good: button and list | Mark each moment and its kind |
+| Match highlights by player and moment | The clips that play | Not here | By itself, clip after clip | Two thirds | Very good: choose, press Play | Mark kind and player |
 
 ## Options
 
@@ -80,6 +84,16 @@ The video fills the whole width on a dark ground. Everything else is below it. B
 Before you press play: the age, and how strong violence, language and other things are. Best for: Films, series, games and books for families, schools and people who avoid some scenes. Avoid when: One picture in a feed is hard to look at. Cover that picture instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/what-is-in-this-film.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/what-is-in-this-film.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/what-is-in-this-film-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/what-is-in-this-film.html)
 
+### 10. Jump to key moments (goals and highlights) (`jump-to-key-moments`)
+
+The whole match, with goals, saves and cards marked on the time line. Press Next to jump to one. Best for: Recordings of sport, meetings of a council, races and games, where long stretches pass between the moments people want. Avoid when: The recording is made of subjects that follow each other. Then use chapters. Or people only want the best minutes: then use highlights-of-a-match.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/jump-to-key-moments.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/jump-to-key-moments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/jump-to-key-moments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/jump-to-key-moments.html)
+
+### 11. Match highlights by player and moment (`highlights-of-a-match`)
+
+Pick goals, saves or one player. Only those moments play, one after another. Best for: Sports clubs, leagues and streaming services, for people who missed the match, players and their families, and coaches. Avoid when: People want to see the whole match, or what led to a goal. Then use jump-to-key-moments.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/highlights-of-a-match.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/highlights-of-a-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/highlights-of-a-match-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/highlights-of-a-match.html)
+
 ## Pitfalls
 
 - Playing by itself when the page opens, with sound. People look for the tab to close.
@@ -97,6 +111,7 @@ Before you press play: the age, and how strong violence, language and other thin
 - Watching together without saying who paused. People think that it is broken.
 - Prices with no date, or a service that no longer has the film. One wrong row, and nobody trusts the list.
 - Warnings that tell the end of the story. Say what is seen, and keep who and why behind a second press.
+- Giving the result away: a count beside Goals, the last score in the title, or a picture of the winners. Hidden has to mean all of it.
 
 ## Test results
 
@@ -127,6 +142,6 @@ Goals:
 
 ## Often used with it
 
-[Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md)
+[Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [Sports fixtures and who can play](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md), [Timeline zoom, ruler and markers](https://mj1618.github.io/handfeel-ux-atlas/index/types/timeline-zoom-and-markers.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=video-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.json

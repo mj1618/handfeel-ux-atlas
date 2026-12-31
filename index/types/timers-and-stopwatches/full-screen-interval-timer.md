@@ -3,7 +3,7 @@
 
 The whole screen is dark for work and light for rest, with the seconds as large as they fit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Interval training with equal rounds, seen from two metres away.
@@ -82,6 +82,6 @@ The same, with the seconds across the full width. The three buttons are at the b
 - [Interval ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/interval-ring.md): Every work and rest is a piece of one ring that fills as the session goes on.
 - [Interval list of exercises](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/interval-list.md): The workout is a list. The current exercise is large and fills up while it runs.
 - [Ring or bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/time-left-ring.md) in Countdowns and time left: A ring or a bar gets shorter as the time runs out, with the number in it or above it.
+- Alternative to [Speaker timer with amber and red](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/speaker-timer.md): You run the clock at the desk. The speaker sees huge digits that turn amber, then red.
 - Alternative to [Scoring console with clock and fouls](https://mj1618.github.io/handfeel-ux-atlas/index/types/score-keeping/basketball-scoring-console.md) in Score keepers and score tickers: Press +1, +2, +3 or Foul for a team, then the shirt number. The clock is in the middle.
 - Alternative to [Voice interval timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/voice-interval-timer.md): A voice says the exercise, halfway and the last seconds; the screen shows the words.
-- Alternative to [Round timer with a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/round-timer-with-picture.md): A picture lights up where to hit or hold, while the time of the round runs above it.

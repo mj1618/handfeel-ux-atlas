@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check album details</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 24px 32px 112px; }
+  .top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 20px; } .top h1 { margin: 0; } .top .ui-progress { width: 140px; margin-left: auto; }
+  .cols { display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 40px; align-items: start; } .cols > * { min-width: 0; }
+  h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: 600; }
+  .cover { position: relative; display: block; flex: none; aspect-ratio: 1; border-radius: var(--r-md); overflow: hidden; } .cover svg.pic { display: block; width: 100%; height: 100%; } .cover--none { display: grid; place-items: center; background: var(--surface-2); color: var(--text-muted); }
+  .list { display: grid; gap: 8px; margin: 12px 0 16px; }
+  .hit { display: flex; gap: 12px; align-items: center; width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .hit:hover { background: var(--wash-1); } .hit[aria-checked=true] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .hit .cover { width: 60px; } .hit > span:last-child { min-width: 0; overflow-wrap: anywhere; } .hit b, .hit small { display: block; } .hit b { font-weight: 600; line-height: 20px; } .hit small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .hit small.fit { color: var(--text); }
+  .row { display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; align-items: stretch; padding: 4px 0; } .row > .l { padding: 10px 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .head { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line-press); padding: 0 0 8px; margin-bottom: 8px; align-items: center; } .head > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; padding-left: 12px; }
+  .c { position: relative; display: flex; align-items: center; min-width: 0; }
+  .p { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 36px 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; line-height: 20px; text-align: left; overflow-wrap: anywhere; cursor: pointer; } .p:hover { background: var(--wash-1); } .p[aria-checked=true] { border-color: var(--accent); background: var(--wash-accent); color: var(--text); font-weight: 500; } .p .cover { width: 88px; }
+  .p .ok { position: absolute; right: 10px; top: 50%; margin-top: -8px; color: var(--accent); visibility: hidden; } .p[aria-checked=true] .ok { visibility: visible; } .p small { display: block; font-size: var(--fs-12); font-weight: 400; color: var(--text-muted); } .p i { font-style: normal; }
+  .pen { flex: none; margin-left: 4px; } .c .ui-input { flex: 1; min-width: 0; }
+  .grp { margin: 20px 0 4px; } .same { margin: 16px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .foot { position: fixed; z-index: 5; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line); } .foot > div { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 12px; } .foot b { margin-right: auto; } html { --bar-bottom: 72px; }
+  .find { display: flex; gap: 8px; } .find .ui-control { flex: 1; min-width: 0; }
+  .end { max-width: 640px; margin: 0 auto; } .end .cover { width: 44px; } .end h1 { margin-bottom: 16px; } .end .ui-btn--primary { margin-top: 20px; }
+  @media (max-width: 860px) {
+    .wrap { padding: 16px 16px 104px; } .top { margin-bottom: 12px; flex-wrap: nowrap; } .top .ui-progress { display: none; } #undo { margin-left: auto; } .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .list { grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; margin: 8px -16px 12px; padding: 2px 16px; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 16px; } .hit { scroll-snap-align: start; }
+    .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 8px; } .row > .l { grid-column: 1 / -1; padding: 6px 0 2px; } .head > .l { display: none; } .head > div { padding-left: 0; display: grid; justify-items: start; } .p { min-height: 48px; padding-right: 32px; } .p .cover { width: 72px; } .pen { position: absolute; right: 0; top: -36px; }
+    .foot > div { padding: 10px 16px; gap: 8px; } }
+  @media (max-width: 480px) { .foot .long { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="work">
+  <div class="top"><h1 class="ui-title">Check album details</h1><span class="ui-muted ui-num" id="pos"></span><progress class="ui-progress" id="prog" max="4" value="0" aria-label="Albums checked"></progress><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button></div>
+  <div class="cols">
+    <section aria-labelledby="hh"><h2 id="hh">Likely matches</h2><div class="list" id="hits" role="radiogroup" aria-labelledby="hh"></div>
+      <form class="find" id="find"><div class="ui-control"><i data-ui-icon="search sm"></i><input class="ui-input" id="q" type="search" aria-label="Search with other words"></div><button class="ui-btn ui-btn--lg">Search</button></form></section>
+    <section id="cmp" aria-label="Compare"></section>
+  </div>
+</main>
+<main class="wrap end" id="end" hidden></main>
+<div class="foot" id="foot" data-ui-foot><div><b id="n" role="status"></b><button class="ui-btn" id="skip">Skip</button><button class="ui-btn ui-btn--primary" id="save" data-ui-tip="Save and go on" data-ui-tip-key="mod+enter" data-ui-key="mod+enter"><span>Save<span class="long"> and next</span></span></button></div></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* covers are drawn for this demo; artists and songs are invented */
+const C = (l, c, h) => `oklch(${l} ${c} ${h})`, svg = (bg, d) => `<svg class="pic" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="400" fill="${bg}"/>${d}</svg>`;
+const ART = {
+  harbour: () => svg(C(.3, .07, 262), `<circle cx="200" cy="170" r="84" fill="${C(.8, .15, 62)}"/><rect y="220" width="400" height="180" fill="${C(.24, .06, 262)}"/>${[0, 1, 2, 3, 4].map((i) => `<rect x="${128 + i * 13}" y="${238 + i * 28}" width="${144 - i * 26}" height="10" rx="5" fill="${C(.8, .15, 62)}"/>`).join('')}`),
+  hills: () => svg(C(.88, .06, 75), `<circle cx="296" cy="106" r="42" fill="${C(.68, .17, 35)}"/><path d="M0 250q100-110 200-30t200-50v230H0z" fill="${C(.62, .09, 165)}"/><path d="M0 320q130-90 230-20t170-30v130H0z" fill="${C(.42, .08, 170)}"/>`),
+  rooms: () => svg(C(.36, .08, 20), [0, 1, 2].map((i) => `<rect x="${60 + i * 34}" y="${60 + i * 34}" width="${280 - i * 68}" height="${340 - i * 34}" fill="${C(.5 + i * .16, .12 - i * .01, 30 + i * 18)}"/>`).join('')),
+  roof: () => svg(C(.62, .09, 235), `<path d="M0 250 200 110l200 140v150H0z" fill="${C(.95, .02, 90)}"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M${20 + i * 60} ${40 + (i * 53) % 70}l-16 44" stroke="${C(.95, .02, 90)}" stroke-width="8" stroke-linecap="round"/>`).join('')}<rect x="164" y="270" width="72" height="130" fill="${C(.62, .16, 40)}"/>`),
+  paper: () => svg(C(.93, .03, 95), `<path d="M70 210 330 90 250 320 190 240z" fill="${C(.6, .15, 25)}"/><path d="M330 90 190 240v70z" fill="${C(.44, .12, 25)}"/>`),
+  waltz: () => svg(C(.9, .05, 85), [[130, 130, 96], [270, 170, 70], [170, 290, 62]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C(.97, .01, 90)}"/><circle cx="${x}" cy="${y}" r="${r * .62}" fill="${C(.5 + i * .1, .12, 45 + i * 60)}"/>`).join('')),
+  blue: () => svg(C(.28, .1, 268), `<circle cx="210" cy="190" r="112" fill="${C(.86, .06, 230)}"/><circle cx="252" cy="164" r="104" fill="${C(.28, .1, 268)}"/>`),
+  monsoon: () => svg(C(.5, .09, 180), [0, 1, 2, 3, 4, 5].map((i) => `<path d="M-20 ${70 + i * 58}q55-46 110 0t110 0 110 0 110 0" fill="none" stroke="${C(.95 - i * .06, .06, 175)}" stroke-width="16"/>`).join('')),
+  shift: () => svg(C(.82, .15, 88), `<path d="M0 0h200v200H0zM200 200h200v200H200z" fill="${C(.3, .05, 300)}"/><circle cx="100" cy="100" r="56" fill="${C(.82, .15, 88)}"/><circle cx="300" cy="300" r="56" fill="${C(.95, .03, 90)}"/>`),
+  cup: () => svg(C(.7, .13, 45), `<path d="M100 150h180v90a90 90 0 0 1-180 0z" fill="${C(.96, .02, 80)}"/><path d="M280 172h24a38 38 0 0 1 0 76h-28" fill="none" stroke="${C(.96, .02, 80)}" stroke-width="20"/><path d="M150 110q-14-24 0-44M190 110q-14-24 0-44M230 110q-14-24 0-44" fill="none" stroke="${C(.96, .02, 80)}" stroke-width="10" stroke-linecap="round"/>`),
+  river: () => svg(C(.9, .02, 230), `<path d="M0 180h400M40 180a80 80 0 0 1 160 0 80 80 0 0 1 160 0" fill="none" stroke="${C(.42, .06, 240)}" stroke-width="18"/><path d="M0 260h400v140H0z" fill="${C(.55, .1, 235)}"/>`),
+  viento: () => svg(C(.62, .17, 32), [0, 1, 2, 3].map((i) => `<path d="M200 200Q${i % 2 ? 330 : 200} ${i % 2 ? 200 : 70} ${[200, 360, 200, 40][i]} ${[40, 200, 360, 200][i]} ${[300, 300, 100, 100][i]} ${[110, 300, 290, 100][i]} 200 200" fill="${C(.95, .04, 80)}"/>`).join('') + `<circle cx="200" cy="200" r="22" fill="${C(.36, .1, 30)}"/>`),
+  under: () => svg(C(.32, .06, 155), [60, 130, 200, 270, 340].map((x, i) => `<path d="M${x} 400V${120 + (i % 3) * 46}" stroke="${C(.78, .12, 135)}" stroke-width="10"/><ellipse cx="${x}" cy="${120 + (i % 3) * 46}" rx="30" ry="58" fill="${C(.6 + (i % 2) * .16, .13, 140)}"/>`).join('')),
+  winter: () => svg(C(.94, .01, 240), [0, 1, 2, 3, 4, 5].flatMap((y) => [0, 1, 2, 3, 4, 5].map((x) => `<circle cx="${50 + x * 60}" cy="${50 + y * 60}" r="${6 + ((x * 7 + y * 5) % 6) * 3.500}" fill="${C(.45, .05, 250)}"/>`)).join('')),
+};
+const cover = (id) => id ? `<span class="cover">${ART[id]()}</span>` : `<span class="cover cover--none">${ui.icon('image')}</span>`;
+const LEN = { harbour: [204, 242, 191, 178, 227, 306], under: [233, 268, 201, 254, 147, 289], paper: [202, 168, 193, 221, 157] };
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const S = { harbour: ['Leave the light on', 'Last ferry home', 'Salt on the window', 'Borrowed coat', 'North pier', 'Harbour lights'], under: ['Moss and mortar', 'Understory', 'Lantern season', 'A map of small roads', 'Fern', 'Quiet machinery'], paper: ['Paper weather', 'Fold here', 'Kite string', 'Ink', 'Origami'] };
+const FIELDS = [['cover', 'Cover'], ['album', 'Album'], ['artist', 'Artist'], ['year', 'Year'], ['genre', 'Genre']];
+const HITS = {
+  harbour: { cover: 'harbour', album: 'Harbour Lights', artist: 'Nina Marsh', year: '2026', genre: 'Singer-songwriter', songs: S.harbour, fit: 'All 6 song lengths fit' },
+  live: { cover: 'rooms', album: 'Harbour Lights (live at the Regent)', artist: 'Nina Marsh', year: '2026', genre: 'Live', songs: ['Leave the light on (live)', 'Last ferry home (live)', 'Salt on the window (live)', 'Borrowed coat (live)', 'North pier (live)', 'Harbour lights (live)'], fit: '1 of 6 song lengths fits' },
+  union: { cover: 'river', album: 'Harbour Light', artist: 'Coldwater Union', year: '2020', genre: 'Folk rock', songs: ['Lock and weir', 'River engineering', 'Bridge 9', 'Concrete swans', 'Low water mark'], fit: 'Has 5 songs, yours has 6' },
+  under: { cover: 'under', album: 'Understory', artist: 'Hollow Pines', year: '2026', genre: 'Ambient', songs: S.under, fit: 'All 6 song lengths fit' },
+  winter: { cover: 'winter', album: 'Winter Index', artist: 'Hollow Pines', year: '2019', genre: 'Ambient', songs: ['Winter index', 'Frost dates', 'Woodpile', 'Long division', 'Thaw'], fit: 'Has 5 songs, yours has 6' },
+  paper: { cover: 'paper', album: 'Paper Weather', artist: 'The Paper Boats', year: '2021', genre: 'Indie', songs: S.paper, fit: 'All 5 song lengths fit' },
+};
+/* `by` lists the fields somebody typed by hand: those are never replaced without being asked */
+const ALBUMS = [
+  { name: 'harbour lights', hits: ['harbour', 'live', 'union'], len: LEN.harbour, by: ['genre'], mine: { cover: '', album: 'harbour lights', artist: 'Nina Marsch', year: '', genre: 'Folk', songs: ['Leave the light on', 'Track 02', 'Track 03', 'Borrowed coat', 'Track 05', 'Harbour lights'] } },
+  { name: 'Understorey', hits: ['under', 'winter'], len: LEN.under, by: [], mine: { cover: 'winter', album: 'Understorey', artist: 'Hollow Pines', year: '2019', genre: 'Ambient', songs: ['01 moss_and_mortar', 'Understory', 'Lantern season', 'A map of small roads', 'Fern', '06 quiet_machinery'] } },
+  { name: 'Tape 3, side A', hits: [], len: [1422], by: ['album'], mine: { cover: '', album: 'Tape 3, side A', artist: '', year: '', genre: '', songs: ['Side A'] } },
+  { name: 'Paper Weather', hits: ['paper'], len: LEN.paper, by: [], mine: { cover: 'paper', album: 'Paper Weather', artist: 'Paper Boats, The', year: '2021', genre: '', songs: S.paper } },
+];
+let at = 0, hit = '', pick = {}, typed = {}, editing = '', past = [], done = [], extra = [];
+const A = () => ALBUMS[at], H = () => HITS[hit], keys = () => [...FIELDS.map((f) => f[0]), ...A().mine.songs.map((_, i) => 's' + i)];
+const get = (o, k) => k[0] === 's' && /^s\d/.test(k) ? o.songs[+k.slice(1)] ?? '' : o[k];
+const mine = (k) => typed[k] ?? get(A().mine, k), found = (k) => H() ? get(H(), k) : '';
+const differs = (k) => !!H() && found(k) !== '' && found(k) !== mine(k) || !H() || k in typed;
+/* what is chosen at the start: the found value, except where yours was typed by hand or nothing was found */
+const first = () => { pick = {}; keys().forEach((k) => { pick[k] = found(k) && !A().by.includes(k) && !(k in typed) ? 'found' : 'mine'; }); };
+const value = (k) => pick[k] === 'found' ? found(k) : mine(k), changed = () => keys().filter((k) => value(k) !== get(A().mine, k));
+const name = (k) => FIELDS.find((f) => f[0] === k)?.[1] ?? `Song ${+k.slice(1) + 1}`;
+const show = (k, v, side) => k === 'cover' ? cover(v) + (v ? '' : '<i>No cover</i>') : v ? `<span>${esc(v)}${side === 'mine' && (A().by.includes(k) || k in typed) ? '<small>You typed this</small>' : ''}</span>` : '<i>Empty</i>';
+const cell = (k, side) => {
+  const v = side === 'mine' ? mine(k) : found(k), on = pick[k] === side, id = `${side}-${k}`;
+  if (side === 'mine' && editing === k) return `<div class="c"><input class="ui-input" id="edit" aria-label="${name(k)}" value="${esc(v)}" autocomplete="off"></div>`;
+  if (side === 'found' && !v) return `<div class="c"><span class="same" style="margin:0;padding-left:12px">Nothing found</span></div>`;
+  return `<div class="c"><button type="button" class="p" role="radio" id="${id}" data-k="${k}" data-side="${side}" ${k === 'cover' ? `aria-label="${!v ? 'No cover' : side === 'mine' ? 'Your cover' : 'The cover that was found'}"` : ''} aria-checked="${on}" tabindex="${on ? 0 : -1}">${show(k, v, side)}${ui.icon('check', 'sm').replace('ui-icon', 'ui-icon ok')}</button>${side === 'mine' && k !== 'cover' ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm pen" data-edit="${k}" aria-label="Type ${name(k).toLowerCase()} yourself">${ui.icon('edit', 'sm')}</button>` : ''}</div>`;
+};
+const row = (k) => `<div class="row" role="radiogroup" aria-label="${name(k)}"><span class="l">${k[0] === 's' && /\d/.test(k) ? `${name(k)}, ${clock(A().len[+k.slice(1)])}` : name(k)}</span>${cell(k, 'mine')}${H() ? cell(k, 'found') : ''}</div>`;
+function draw(focus) {
+  const a = A(), h = H(), all = keys(), diff = all.filter(differs), same = all.filter((k) => !diff.includes(k)), songs = diff.filter((k) => /^s\d/.test(k)), top = diff.filter((k) => !/^s\d/.test(k));
+  $('pos').textContent = `${at + 1} of ${ALBUMS.length}`; $('prog').value = at; $('undo').disabled = !past.length;
+  $('hits').innerHTML = [...a.hits, ...extra].map((id) => { const x = HITS[id]; return `<button type="button" class="hit" role="radio" data-hit="${id}" aria-checked="${id === hit}" tabindex="${id === hit ? 0 : -1}">${cover(x.cover)}<span><b>${esc(x.album)}</b><small>${esc(x.artist)}, ${x.year}</small><small class="fit">${x.fit}</small></span></button>`; }).join('') || `<p class="same" style="margin:0">Nothing fits “${esc(a.mine.album)}”. Try the artist, or one song.</p>`;
+  $('cmp').innerHTML = `<div class="row head"><span class="l"></span><div><h2>In your library</h2>${h ? '<button type="button" class="ui-btn ui-btn--sm" id="keepall">Keep all</button>' : ''}</div>${h ? '<div><h2>Found</h2><button type="button" class="ui-btn ui-btn--sm" id="takeall">Take all</button></div>' : ''}</div>${top.map(row).join('')}${songs.length ? `<h2 class="grp">Songs</h2>${songs.map(row).join('')}` : ''}${same.length ? `<p class="same">The same in both: ${same.map((k) => /^s\d/.test(k) ? esc(mine(k)) : `${name(k).toLowerCase()}${mine(k) && k !== 'cover' ? ` (${esc(mine(k))})` : ''}`).join(', ')}</p>` : ''}`;
+  if (h) { $('keepall').onclick = () => every('mine', 'keepall'); $('takeall').onclick = () => every('found', 'takeall'); }
+  count(); if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
+}
+const count = () => { const n = changed().length; $('n').textContent = n ? plural(n, 'change') : 'No changes'; const last = at === ALBUMS.length - 1; $('save').innerHTML = last ? 'Save' : '<span>Save<span class="long"> and next</span></span>'; };
+const snap = () => past.push(JSON.stringify({ at, hit, pick, typed, done, extra }));
+const back = () => { const p = past.pop(); if (!p) return; ({ at, hit, pick, typed, done, extra } = JSON.parse(p)); editing = ''; page(); draw(); ui.say('Undone'); };
+const every = (side, id) => { snap(); keys().forEach((k) => { if (side === 'mine' || found(k)) pick[k] = side; }); draw(id); };
+const choose = (k, side) => { if (pick[k] === side) return; snap(); pick[k] = side; document.querySelectorAll(`[data-k="${k}"]`).forEach((b) => { const on = b.dataset.side === side; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }); $('undo').disabled = false; count(); };
+function open(i) { at = i; typed = {}; extra = []; editing = ''; hit = A().hits[0] ?? ''; first(); $('q').value = [A().mine.album, A().mine.artist].filter(Boolean).join(' '); page(); draw(); }
+const page = () => { const end = at >= ALBUMS.length; $('work').hidden = $('foot').hidden = end; $('end').hidden = !end; };
+function next(kind) {
+  snap(); const n = changed().length, title = value('album') || A().name; done[at] = { title, cover: value('cover'), kind: kind === 'skip' ? 'Skipped' : n ? plural(n, 'change') : 'Left as it was' };
+  if (at < ALBUMS.length - 1) { open(at + 1); scrollTo(0, 0); ui.settle($('foot')); ui.toast(kind === 'skip' ? `${title} skipped` : `${title} saved`, { action: 'Undo', onAction: back }); ($('hits').querySelector('[aria-checked=true]') ?? $('q')).focus({ preventScroll: true }); } else finish();
+}
+function finish() {
+  at = ALBUMS.length; page(); const s = done.filter((d) => d.kind === 'Skipped').length;
+  $('end').innerHTML = `<h1 class="ui-title" tabindex="-1">${plural(done.length, 'album')} checked</h1><ul class="ui-list">${done.map((d, i) => `<li><button type="button" class="ui-list__row" data-again="${i}" style="width:100%;text-align:left">${cover(d.cover)}<span class="ui-two"><span>${esc(d.title)}</span><small>${d.kind}</small></span><span class="ui-list__end">${ui.icon('chevron-right', 'sm')}</span></button></li>`).join('')}</ul><button class="ui-btn ui-btn--primary" id="over">${s ? `Look at ${s === 1 ? 'the skipped one' : s + ' skipped'}` : 'Back to your library'}</button>`;
+  $('end').querySelector('h1').focus({ preventScroll: true }); $('over').onclick = () => s ? open(done.findIndex((d) => d.kind === 'Skipped')) : ui.toast('Your library opens here'); $('end').querySelectorAll('[data-again]').forEach((b) => { b.onclick = () => open(+b.dataset.again); });
+}
+$('hits').onclick = (e) => { const b = e.target.closest('[data-hit]'); if (b) take(b.dataset.hit); };
+const take = (id) => { if (id === hit) return; snap(); hit = id; first(); draw(); const b = $('hits').querySelector('[aria-checked=true]'); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
+$('hits').onkeydown = (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const l = [...$('hits').children], t = l[l.indexOf(document.activeElement) + d]; if (t) take(t.dataset.hit); };
+$('cmp').addEventListener('click', (e) => { const p = e.target.closest('[data-k]'), x = e.target.closest('[data-edit]'); if (p) { choose(p.dataset.k, p.dataset.side); p.focus({ preventScroll: true }); } if (x) { editing = x.dataset.edit; draw('edit'); const i = $('edit'); i.select(); const end = (ok) => { if (editing !== x.dataset.edit) return; editing = ''; const v = i.value.trim(), k = x.dataset.edit; if (ok && v !== mine(k)) { snap(); typed[k] = v; pick[k] = 'mine'; } setTimeout(() => draw(document.activeElement === document.body || document.activeElement.id === 'edit' ? `mine-${k}` : ''), 0); }; i.onkeydown = (q) => { if (q.key === 'Enter' && !q.metaKey && !q.ctrlKey) { q.preventDefault(); end(true); } if (q.key === 'Escape') end(false); }; i.onblur = () => setTimeout(() => end(true), 200); } });
+/* left keeps yours, right takes the found one, up and down go to the next field */
+$('cmp').addEventListener('keydown', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const side = { ArrowLeft: 'mine', ArrowRight: 'found' }[e.key], d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (side) { e.preventDefault(); const t = document.getElementById(`${side}-${b.dataset.k}`); if (t) { choose(b.dataset.k, side); t.focus(); } } if (d) { e.preventDefault(); const l = [...$('cmp').querySelectorAll('[aria-checked=true]')], t = l[l.indexOf(b) + d]; t?.focus(); } });
+$('find').onsubmit = (e) => { e.preventDefault(); const q = $('q').value.trim(), l = Object.keys(HITS).filter((id) => q && q.toLowerCase().split(/\s+/).some((w) => w.length > 2 && `${HITS[id].album} ${HITS[id].artist} ${HITS[id].songs.join(' ')}`.toLowerCase().includes(w))); const more = l.filter((id) => !A().hits.includes(id)); snap(); extra = more; if (!hit && more.length) { hit = more[0]; first(); } draw(); ui.toast(l.length ? plural(l.length, 'match').replace('matchs', 'matches') : `Nothing found for “${q}”`); };
+$('undo').onclick = back; $('skip').onclick = () => next('skip'); $('save').onclick = () => { if (editing) $('edit')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); next('save'); };
+const s = ui.state; open(s === 'nothing-found' ? 2 : s === 'cover-and-year' ? 1 : 0);
+if (s === 'another-match') { hit = 'live'; first(); draw(); }
+if (s === 'all-checked') { done = [{ title: 'Harbour Lights', cover: 'harbour', kind: '7 changes' }, { title: 'Understory', cover: 'under', kind: '5 changes' }, { title: 'Tape 3, side A', cover: '', kind: 'Skipped' }, { title: 'Paper Weather', cover: 'paper', kind: '2 changes' }]; finish(); }
+</script>
+</body>
+</html>

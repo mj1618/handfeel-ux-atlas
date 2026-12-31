@@ -83,6 +83,6 @@ The same card over the full width. Days are 44 px high. The calendar starts clos
 
 - [Weekly goal streak](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/weekly-goal-streak.md): Pick how many days a week; a ring fills up and whole weeks count in a row.
 - [Habit tracker with a week of ticks](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/habit-tracker.md) in Habit and fitness trackers: A row per habit with the last 7 days; press the large circle to tick today.
+- Alternative to [Puzzles of the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/puzzles-of-the-day.md) in Puzzles and mini games: Today’s puzzles as cards that say new, begun or solved, with days in a row and earlier days below.
 - Alternative to [Goals for today (daily quests)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/small-goals-for-today.md): Three small jobs for today, each with a progress bar, and a chest that opens when all are done.
 - Alternative to [Days since counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/days-since-counter.md) in Days since, fasting and habit counters: One large number counts the days since the last one, with what you have saved below.
-- Alternative to [Daily reward calendar (a gift for each day)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/gift-for-each-day.md): A row of days shows what each one brings; collect today's gift with one press.

@@ -3,7 +3,7 @@
 
 The map asks one yes or no question at a time about places near you.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps used on the way, and maps where many places have not been checked for months.
@@ -76,3 +76,4 @@ The card is at the bottom, with two buttons for the thumb. It is made for a phon
 
 - [Report closed or moved](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/report-closed-or-moved.md): Say what happened from a short list. One more question follows, and the map shows the result.
 - [One check at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/one-check-at-a-time.md) in Inspections and safety checklists: One question fills the screen with three large buttons; Pass moves on by itself.
+- Alternative to [Still there? Asked in passing](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/still-there-in-passing.md): Just after you pass a reported hazard, two large buttons ask if it is still there. Ignore it and it goes.

@@ -3,7 +3,7 @@
 
 Every single item under its kind: ready, out, late, to clean or in repair, and who gets it next.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anyone who has to say what can go out right now.

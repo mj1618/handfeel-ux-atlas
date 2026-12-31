@@ -3,7 +3,7 @@
 
 Type right in the banner, on a picture of your app, then set who sees it and until when.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and admins who tell users about a pause, a problem or something new.

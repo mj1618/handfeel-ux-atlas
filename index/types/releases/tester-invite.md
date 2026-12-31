@@ -3,7 +3,7 @@
 
 Paste addresses or share a link with a limit, then see who really uses the test version.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Private betas, pilots with some customers, test versions of an app.
@@ -75,3 +75,4 @@ The button goes below the field; the state stands under the name.
 - [Staged rollout](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/staged-rollout.md) in A/B tests and feature rollouts: Give a change to 5, 20, 50, then 100% of people, and take it back with one button.
 - [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
 - [Invite code field and invite link](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/invite-code.md): Type an eight-character code to get in. With the link there is nothing to type.
+- Alternative to [Test version page for testers (beta install)](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/test-version-for-testers.md): The tester scans a code to install, reads what to try and until when, and reports back on the same page.

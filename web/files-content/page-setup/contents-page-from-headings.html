@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contents page from headings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--bg); }
+h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+.bar { box-sizing: border-box; min-height: 60px; padding: var(--sp-3) var(--sp-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 6; }
+.bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
+.desk { min-width: 0; padding: var(--sp-6); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-6); align-content: flex-start; }
+.side { box-sizing: border-box; min-height: calc(100vh - 61px); padding: var(--sp-6); background: var(--surface); border-left: 1px solid var(--line); display: grid; gap: var(--sp-5); align-content: start; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+/* paper is always light: bright colours of a dark theme get dark enough to read on it */
+body { --raw-a: var(--accent); --raw-g: var(--good); --raw-b: var(--bad); } .ui-paper.sheet { --accent: oklch(from var(--raw-a) min(l, .45) c h); --good: oklch(from var(--raw-g) min(l, .45) c h); --bad: oklch(from var(--raw-b) min(l, .48) c h); --wash-accent: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+/* A sheet has the real size of the paper. On the screen it is only scaled with zoom, so what you see is what prints. */
+.ui-paper.sheet { zoom: var(--z, .5); transition: none !important; box-sizing: border-box; flex: none; position: relative; max-width: none; margin: 0; padding: 0; width: var(--w); height: var(--h); border-radius: 0; overflow: hidden; font-size: 10pt; line-height: 1.5; }
+.sheet .body { position: absolute; }
+.ui-paper.measure { zoom: 1; position: absolute; left: 0; top: 0; visibility: hidden; height: auto; pointer-events: none; overflow: visible; }
+.sheet .b { display: flow-root; } .sheet h2 { font-size: 20pt; line-height: 1.2; padding: 0 0 5mm; letter-spacing: -.02em; } .sheet h3 { font-size: 13pt; line-height: 1.3; padding: 4mm 0 2mm; } .sheet .b p { padding: 0 0 3mm; }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9pt; line-height: 1.4; } .sheet :is(th, td) { padding: 1.5mm 1.5mm 1.5mm 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .sheet th { font-weight: 600; border-bottom: 1px solid var(--text); } .sheet .n { text-align: right; padding-right: 0; padding-left: 2mm; font-variant-numeric: tabular-nums; } .sheet .grp td { font-weight: 600; padding-top: 3.5mm; }
+@media (max-width: 860px) { .bench { grid-template-columns: minmax(0, 1fr); } .side { min-height: 0; border: 0; border-top: 1px solid var(--line); padding: var(--sp-5) var(--sp-4) var(--sp-8); } .desk { padding: var(--sp-5) var(--sp-4); gap: var(--sp-4); } .bar { padding: var(--sp-3) var(--sp-4); } }
+@media print { @page { size: A4; margin: 0; } @page wide { size: A4 landscape; margin: 0; } .sheet.is-wide { page: wide; } body { background: none; } .bar, .side, .ui-dialog, .screen { display: none !important; } .bench { display: block; } .desk { display: block; padding: 0; } .ui-paper.sheet { zoom: 1; box-shadow: none; break-after: page; height: calc(var(--h) - .4mm); } }
+/* ---- this option ---- */
+[hidden] { display: none !important; }
+.desk { align-items: flex-start; }
+.toc.sheet { cursor: default; font-size: 13pt; } .toc h2 { font-size: 24pt; padding-bottom: 8mm; }
+.toc ol { list-style: none; margin: 0; padding: 0; } .toc a { display: flex; align-items: baseline; gap: 2mm; padding: 2.5mm 1.5mm; margin: 0 -1.5mm; color: inherit; text-decoration: none; border-radius: 1mm; line-height: 1.35; } .toc a:hover { background: var(--wash-accent); } .toc a:focus-visible { outline: .7mm solid var(--accent); }
+.toc .l1 { font-weight: 600; margin-top: 1.6mm; } .toc .l2 { padding-left: 7.5mm; } .toc .l3 { padding-left: 14mm; font-size: .92em; }
+.toc .x { min-width: 0; overflow-wrap: anywhere; } .toc .dots { flex: 1; min-width: 6mm; height: 1em; background: radial-gradient(circle, var(--text-muted) .28mm, transparent .33mm) 0 78% / 1.7mm 1.2mm repeat-x; } .toc .plain { background: none; } .toc .p { font-variant-numeric: tabular-nums; min-width: 5mm; text-align: right; }
+.toc .old .x { color: var(--bad); } .toc .gone .x { text-decoration: line-through; } .toc .old .p { color: var(--bad); } .toc .now { color: var(--bad); font-size: .85em; font-weight: 400; white-space: nowrap; }
+.sheet .hh { cursor: pointer; } .sheet .hh > * { border-radius: 1mm; } .sheet .hh:hover > * { background: color-mix(in oklab, var(--accent) 9%, transparent); } .sheet .hh.is-on > * { background: var(--wash-accent); box-shadow: 0 0 0 1mm var(--wash-accent), 0 0 0 1.6mm var(--accent); } .sheet .hh:focus-visible { outline: 0; }
+.sheet h4 { margin: 0; font-size: 11pt; line-height: 1.35; padding: 3mm 0 1.5mm; } .sheet h5 { margin: 0; font-size: 10pt; font-style: italic; line-height: 1.4; padding: 2mm 0 1mm; }
+.pn { position: absolute; bottom: 8mm; left: 0; right: 0; text-align: center; font-size: 9pt; color: var(--text-muted); }
+.side section + section { border-top: 1px solid var(--line); padding-top: var(--sp-5); } .side section { display: grid; gap: var(--sp-4); } .side h2 { font-size: var(--fs-16); line-height: 24px; } .side .ui-segment { display: flex; } .side .ui-segment button { flex: 1; }
+.st { display: flex; gap: 8px; font-size: 14px; line-height: 20px; } .st svg { flex: none; } .st b { display: block; font-weight: 600; } .st.is-old svg { color: var(--warn); } .sw { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+@media (max-width: 860px) { .bench { display: flex; flex-direction: column; align-items: stretch; } .desk { order: 0; } .desk .toc { zoom: 1; width: 100%; height: auto; font-size: 16px; } .toc .body { position: static; padding: 20px 20px 28px; } .toc h2 { font-size: 22px; padding-bottom: 12px; } .toc a { min-height: 44px; padding: 10px 6px; box-sizing: border-box; gap: 8px; } .toc .l1 { margin-top: 0; } .toc .l2 { padding-left: 22px; } .toc .l3 { padding-left: 38px; } .toc .dots { background: radial-gradient(circle, var(--text-muted) 1px, transparent 1.3px) 0 70% / 6px 5px repeat-x; } .toc .plain { background: none; } .toc .pn { display: none; } .toc .now { white-space: normal; flex: 0 1 auto; max-width: 48%; text-align: right; } .toc .old .dots { display: none; } .toc .old .x { flex: 1; }
+  .side { position: sticky; bottom: 0; z-index: 7; padding: 12px 16px; gap: 12px; box-shadow: var(--shadow); max-height: 56vh; overflow-y: auto; } .side:not(.is-open) .more { display: none; } .side section + section { padding-top: 12px; } html { --bar-bottom: 96px; } }
+@media (min-width: 861px) { #opts { display: none; } .side { position: sticky; top: 61px; } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Office fit-out for Greenhill Dental</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button><button class="ui-btn" id="back" hidden><i data-ui-icon="arrow-left"></i>Contents</button><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print</button></header>
+<div class="bench"><main class="desk" id="desk" aria-label="Document"></main>
+  <aside class="side" id="side" aria-label="Contents page">
+    <section><div class="st" id="st" role="status"></div><button class="ui-btn ui-btn--primary" id="upd">Update contents</button><button class="ui-btn ui-btn--ghost ui-btn--fold" id="opts" aria-expanded="false">Choose what it lists</button></section>
+    <section class="more"><h2>Contents page</h2><div class="ui-field"><span class="ui-label" id="ll">Levels</span><span class="ui-segment" role="group" aria-labelledby="ll" id="lev"><button type="button" data-value="1" aria-pressed="false">1</button><button type="button" data-value="2" aria-pressed="true">1 to 2</button><button type="button" data-value="3" aria-pressed="false">1 to 3</button></span></div>
+      <label class="sw"><span>Page numbers</span><input class="ui-switch" type="checkbox" role="switch" id="nums" checked></label><label class="sw"><span>Dots up to the number</span><input class="ui-switch" type="checkbox" role="switch" id="dots" checked></label><label class="sw"><span>Update by itself</span><input class="ui-switch" type="checkbox" role="switch" id="auto"></label></section>
+    <section class="more" id="hs"></section>
+  </aside></div>
+<dialog class="ui-dialog ui-dialog--sm" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title">The contents are out of date</h2></div><div class="ui-dialog__body"><p id="askt"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="old">Print as it is</button><button class="ui-btn ui-btn--primary" data-ui-close="new" autofocus>Update and print</button></div></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), MM = 96 / 25.4, PAPER = { A5: [148, 210], A4: [210, 297], A3: [297, 420], Letter: [216, 279], Legal: [216, 356] };
+const phone = matchMedia('(max-width: 860px)');
+/* the document: a quote for fitting out a practice */
+const ROOMS = { Reception: [['Counter in oak veneer, 3.2 m', 1, 4850], ['Seating for eight', 1, 2960], ['Acoustic ceiling panels', 24, 85], ['Paint, two coats', 62, 18.5], ['Vinyl floor, welded seams', 38, 74]], 'Treatment room 1': [['Cabinets with stone top', 1, 6900], ['Basin and sensor tap', 1, 1240], ['Vinyl floor, welded seams', 18, 74], ['Glazed door, 920 mm', 1, 1680], ['Paint, two coats', 44, 18.5], ['Power and data points', 8, 145]], 'Treatment room 2': [['Cabinets with stone top', 1, 6900], ['Basin and sensor tap', 1, 1240], ['Vinyl floor, welded seams', 17, 74], ['Glazed door, 920 mm', 1, 1680], ['Paint, two coats', 43, 18.5], ['Power and data points', 8, 145]], 'Treatment room 3': [['Cabinets with stone top', 1, 6900], ['Basin and sensor tap', 1, 1240], ['Vinyl floor, welded seams', 21, 74], ['Glazed door, 920 mm', 1, 1680], ['Paint, two coats', 48, 18.5], ['Power and data points', 10, 145]], 'Cleaning room': [['Stainless steel bench, 2.4 m', 1, 3150], ['Double sink', 1, 980], ['Extractor fan', 1, 760], ['Wall tiles to 2.1 m', 26, 112]], 'Staff kitchen': [['Kitchen units, 3 m', 1, 5200], ['Dishwasher and fridge', 1, 2380], ['Splashback tiles', 4, 128], ['Paint, two coats', 31, 18.5]], 'Whole site': [['Site set-up and protection', 1, 2400], ['Removal of old fittings', 1, 3850], ['Electrical certificate', 1, 620], ['Final clean', 1, 890], ['Project management, weeks', 6, 1450]] };
+const cash = (n) => ui.money(n, ''), COST = { t: 'table', cols: [46, 12, 20, 22], head: ['<tr><th>Item</th><th class="n">Quantity</th><th class="n">Price</th><th class="n">Amount</th></tr>'], rows: Object.entries(ROOMS).flatMap(([g, r]) => [{ g, h: `<tr class="grp"><td colspan="4">${g}</td></tr>` }, ...r.map(([a, q, p]) => ({ g, v: q * p, h: `<tr><td>${a}</td><td class="n">${q}</td><td class="n">${cash(p)}</td><td class="n">${cash(q * p)}</td></tr>` }))]) };
+const PLAN = { t: 'table', wide: true, cols: [17, 10, 10, 10, 10, 10, 10, 10, 13], head: ['<tr><th>Work</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Week 5</th><th>Week 6</th><th>Week 7</th><th>Who</th></tr>'], rows: [['Protection and removal', 'All rooms', '', '', '', '', '', '', 'Site team'], ['Electrical and data', '', 'Rooms 1, 2', 'Room 3', '', '', 'Testing', '', 'Marlow Electrical'], ['Plumbing', '', 'Rooms 1, 2', 'Room 3, cleaning', 'Kitchen', '', '', '', 'Okafor Plumbing'], ['Floors', '', '', 'Rooms 1, 2', 'Room 3', 'Reception', '', '', 'Site team'], ['Cabinets and counter', '', '', '', 'Rooms 1, 2', 'Room 3', 'Reception', '', 'Lindqvist Joinery'], ['Paint', '', '', '', '', 'Rooms', 'Reception', '', 'Site team'], ['Clean and hand over', '', '', '', '', '', '', 'All rooms', 'Imogen Kerr']].map((r) => ({ h: `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>` })) };
+const para = (s) => ({ t: 'p', h: `<p>${s}</p>` }), head = (s) => ({ t: 'h', h: `<h3>${s}</h3>` });
+let N = 0; const H = (lev, s) => ({ t: 'h', lev, s, id: 'h' + N++ }), room = (g) => ({ ...COST, rows: COST.rows.filter((r) => r.g === g && 'v' in r) });
+const DOC = [H(1, 'What you get'), para('Thank you for showing us the rooms at 14 Alder Street. This quote covers the full fit-out: reception, three treatment rooms, a cleaning room and a staff kitchen. The practice can stay open in the old rooms until the last week.'),
+  H(2, 'Included'), para('We take out the old fittings, renew floors, walls, power and water, and build in new cabinets and counters. Everything is ready to use when we hand over. You deal with one person, Imogen Kerr, from the first day to the last.'),
+  H(2, 'Not included'), para('Dental chairs, X-ray equipment and compressors are not part of this quote.'), H(3, 'Connections for dental chairs'), para('We prepare them to the drawings of your supplier, and check them together before the walls are closed.'),
+  H(1, 'Materials'), H(2, 'Floors'), para('Floors are welded vinyl that can be cleaned with every common disinfectant.'), H(2, 'Cabinets and counter tops'), para('Cabinet fronts are laminate with sealed edges. Counter tops in the treatment rooms are stone, 20 mm thick, with a raised edge at the back.'), H(3, 'Samples'), para('We bring samples of all colours before we order. Choices made by 15 January do not change the price or the dates.'),
+  H(1, 'Noise and dust'), para('Drilling happens before 8:30 in the morning and after 5:30 in the afternoon. Dust walls with zip doors stand between the work and your patients. The site is cleaned every evening.'), H(3, 'Loud days'), para('Two days are loud: Tuesday of week 1 and Thursday of week 2. We tell you a week ahead, so that you can plan appointments around them.'),
+  H(1, 'Timetable'), para('Work starts on Monday 1 February and takes seven weeks. The table shows who works where.'), PLAN,
+  H(1, 'Costs'), para('All amounts are in dollars without tax.'), ...Object.keys(ROOMS).flatMap((g) => [H(2, g), room(g)]),
+  H(1, 'Payment'), para('A third is due when you accept, a third when the floors are in, and the rest after we have walked through the finished rooms together.'), H(2, 'Small things still open'), para('They are written down on the last day and done within ten working days.')];
+/* fills page after page with whole blocks and whole rows, measured at real size */
+function table(b, rows, first, o) { const heads = first ? b.head : b.head.slice(0, o.repeat ?? 1); return `<table data-i="${b.i}"><colgroup>${b.cols.map((c) => `<col style="width:${c}%">`).join('')}</colgroup>${heads.length ? `<thead>${heads.join('')}</thead>` : ''}<tbody>${rows.map((r) => r.h).join('')}</tbody></table>`; }
+function paginate(blocks, o = {}) {
+  const pages = [], box = document.createElement('div'); box.className = 'ui-paper sheet measure'; box.setAttribute('aria-hidden', 'true'); document.body.append(box);
+  let land = !!o.land, page = null, room = 0;
+  const open = () => { let [w, h] = o.size || PAPER[o.paper || 'A4']; if (land) [w, h] = [h, w]; const m = o.margins ? o.margins(pages.length + 1) : [20, 20, 20, 20]; page = { w, h, m, land, html: '', from: null }; room = (h - m[0] - m[2]) * MM; pages.push(page); box.style.setProperty('--w', w - m[1] - m[3] + 'mm'); };
+  const size = (html) => { box.innerHTML = html; return box.scrollHeight; }, wrap = (b) => `<div class="b" data-i="${b.i}">${b.h}</div>`; open();
+  blocks.forEach((b, i) => {
+    b = { ...b, i }; if (b.t === 'break' || b.t === 'land' || b.t === 'port') { if (b.t !== 'break') land = b.t === 'land'; if (b.mark) page.html += b.mark(i); if (page.html || b.t === 'break') open(); else { pages.pop(); open(); } return; }
+    if (b.t !== 'table') { const html = wrap(b), h = size(html), nx = blocks[i + 1]; let need = h; if (b.t === 'h' && nx?.h) need += Math.min(size(wrap(nx)), 90); else if (b.t === 'h') need += 90; if (need > room && page.html) open(); page.html += html; room -= h; return; }
+    box.innerHTML = table(b, b.rows, true, o); const hh = [...box.querySelectorAll('thead tr')].map((r) => r.offsetHeight), rh = [...box.querySelectorAll('tbody tr')].map((r) => r.offsetHeight), all = hh.reduce((s, x) => s + x, 0), again = hh.slice(0, o.repeat ?? 1).reduce((s, x) => s + x, 0);
+    let rows = [], first = true; if (room < all + rh[0] + (rh[1] || 0)) open(); room -= all; const flush = () => { page.html += table(b, rows, first, o); first = false; rows = []; };
+    b.rows.forEach((r, k) => { const last = b.rows[k + 1], alone = r.g && !('v' in r) && last ? rh[k + 1] : 0; if (rh[k] + alone > room && rows.length) { flush(); open(); room -= again; if (o.cont && r.g && 'v' in r) { const c = { h: `<tr class="grp"><td colspan="${b.cols.length}">${r.g}, continued</td></tr>` }; rows.push(c); room -= rh[0]; } } rows.push(r); room -= rh[k]; }); flush();
+  });
+  box.remove(); if (pages.length > 1 && !pages.at(-1).html) pages.pop(); return pages;
+}
+const sheet = (p, n, all, extra = '') => `<article class="ui-paper sheet${p.land ? ' is-wide' : ''}" data-n="${n}" aria-label="Page ${n} of ${all}" style="--w:${p.w}mm;--h:${p.h}mm"><div class="body" style="inset:${p.m.map((x) => x + 'mm').join(' ')}">${p.html}</div>${extra}</article>`;
+/* ---- this option: `toc` is what the contents page says, `now` is what the document says ---- */
+let doc = [], toc = [], now = [], on = '', opt = { lev: 2, nums: true, dots: true, auto: false }, past = [];
+const TAG = { 1: 'h3', 2: 'h4', 3: 'h5' }, esc = ui.escape, isH = (b) => b.t === 'h' && b.lev;
+const html = (b) => isH(b) ? { ...b, h: `<div class="hh${b.id === on ? ' is-on' : ''}" data-h="${b.id}" tabindex="0" role="button" aria-label="Heading ${b.lev}: ${esc(b.s)}"><${TAG[b.lev]}>${esc(b.s) || '&nbsp;'}</${TAG[b.lev]}></div>` } : b.t === 'h' ? { t: 'p', h: `<p class="hh${b.id === on ? ' is-on' : ''}" data-h="${b.id}" tabindex="0" role="button">${esc(b.s)}</p>` } : b;
+const lay = () => { const pages = paginate(doc.flatMap((b) => b.brk ? [{ t: 'break' }, html(b)] : [html(b)])); now = []; pages.forEach((p, i) => { for (const m of p.html.matchAll(/data-h="(h\d+)"/g)) { const b = doc.find((x) => x.id === m[1]); if (b.lev && b.s.trim()) now.push({ id: b.id, s: b.s, lev: b.lev, p: i + 2 }); } }); return pages; };
+const listed = (l) => l.filter((x) => x.lev <= opt.lev);
+/* what differs between the contents page and the document */
+const diff = () => { const a = listed(toc), b = listed(now), get = (l, id) => l.find((x) => x.id === id); return { fresh: b.filter((x) => !get(a, x.id)), gone: a.filter((x) => !get(b, x.id)), said: a.filter((x) => { const y = get(b, x.id); return y && (y.s !== x.s || y.lev !== x.lev); }), page: a.filter((x) => { const y = get(b, x.id); return opt.nums && y && y.p !== x.p; }) }; };
+const some = (n, one, many) => n ? [`${n} ${n === 1 ? one : many}`] : [], sayDiff = (d) => [...some(d.fresh.length, 'heading is missing', 'headings are missing'), ...some(d.gone.length, 'is no longer a heading', 'are no longer headings'), ...some(d.said.length, 'has other words', 'have other words'), ...some(d.page.length, 'page number is wrong', 'page numbers are wrong')].join(', ');
+function contents(all) {
+  const d = diff(), has = (l, x) => l.includes(x), line = (x) => { const y = now.find((q) => q.id === x.id), gone = has(d.gone, x), old = gone || has(d.said, x) || has(d.page, x), note = gone ? 'gone' : has(d.said, x) && y.s !== x.s ? `now “${esc(y.s)}”` : has(d.page, x) ? `now ${y.p}` : ''; return `<li><a href="#${x.id}" data-to="${x.id}" class="l${x.lev}${old ? ' old' : ''}${gone ? ' gone' : ''}"><span class="x">${esc(x.s)}</span><span class="dots${opt.dots && opt.nums ? '' : ' plain'}"></span>${note ? `<span class="now ui-noprint">${note}</span>` : ''}${opt.nums ? `<span class="p">${x.p}</span>` : ''}</a></li>`; };
+  const l = listed(toc); return `<article class="ui-paper sheet toc" id="toc" aria-label="Page 1 of ${all}, contents" style="--w:210mm;--h:297mm"><div class="body" style="inset:20mm"><h2>Contents</h2>${l.length ? `<ol>${l.map(line).join('')}</ol>` : '<p>No headings yet. Press a line in the document and give it a level. It turns up here.</p>'}</div><span class="pn">1</span></article>`;
+}
+function draw(side = true) {
+  const p = lay(); if (opt.auto) toc = now.map((x) => ({ ...x })); const f = document.activeElement?.closest?.('#desk') && (document.activeElement.dataset.h ?? document.activeElement.dataset.to);
+  $('desk').innerHTML = contents(p.length + 1) + p.map((x, i) => sheet(x, i + 2, p.length + 1, `<span class="pn">${i + 2}</span>`)).join(''); fit(); if (f) document.querySelector(`#desk [data-h="${f}"], #desk [data-to="${f}"]`)?.focus({ preventScroll: true });
+  const t = sayDiff(diff()), h = `${ui.icon(t ? 'alert' : 'check-circle')}<span><b>${t ? 'Out of date' : 'Up to date'}</b>${t ? t[0].toUpperCase() + t.slice(1) : `${listed(toc).length} headings listed`}</span>`; $('st').className = 'st' + (t ? ' is-old' : ''); if ($('st').innerHTML !== h) $('st').innerHTML = h; $('upd').hidden = !t; $('undo').disabled = !past.length;
+  ['nums', 'dots', 'auto'].forEach((k) => { $(k).checked = opt[k]; }); $('dots').disabled = !opt.nums; $('lev').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === opt.lev)); if (side) heading();
+}
+const fit = () => { const room = $('desk').clientWidth - (phone.matches ? 32 : 48), z = Math.min(.8, phone.matches ? room / 794 : (room - 25) / 1588); document.querySelectorAll('.desk .sheet').forEach((s) => s.style.setProperty('--z', z)); };
+/* the chosen heading: words, level, new page */
+function heading() {
+  const b = doc.find((x) => x.id === on); if (!b) { $('hs').innerHTML = '<h2>Heading</h2><p class="quiet">Press a heading in the document to change its words or its level.</p>'; return; }
+  $('hs').innerHTML = `<h2>Chosen line</h2><div class="ui-field"><label class="ui-label" for="ht">Words</label><input class="ui-input" id="ht" autocomplete="off" value="${esc(b.s)}"></div><div class="ui-field"><label class="ui-label" for="hl">Level</label><span class="ui-select"><select id="hl"><option value="1">Heading 1</option><option value="2">Heading 2</option><option value="3">Heading 3</option><option value="0">Plain text</option></select></span></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="hb" ${b.brk ? 'checked' : ''}><span>Start on a new page</span></label>`; $('hl').value = b.lev;
+  let first = true; $('ht').oninput = () => { if (first) { keep(); first = false; } b.s = $('ht').value; draw(false); }; $('hl').onchange = () => { keep(); b.lev = +$('hl').value; draw(false); }; $('hb').onchange = () => { keep(); b.brk = $('hb').checked; draw(false); go(b.id, false); };
+}
+const keep = () => past.push(JSON.stringify({ doc, toc, opt, on })), undo = () => { const p = past.pop(); if (!p) return; ({ doc, toc, opt, on } = JSON.parse(p)); draw(); ui.say('Undone'); };
+const update = () => { keep(); toc = now.map((x) => ({ ...x })); draw(); ui.toast('Contents updated', { action: 'Undo', onAction: undo }); };
+const el = (id) => document.querySelector(`#desk [data-h="${id}"]`); function go(id, focus = true) { const e = el(id); if (!e) return; const y = e.getBoundingClientRect().top + scrollY - innerHeight * .3; scrollTo({ top: y, behavior: 'smooth' }); if (focus) e.focus({ preventScroll: true }); $('back').hidden = false; }
+function choose(id) { on = id; document.querySelectorAll('.hh').forEach((e) => e.classList.toggle('is-on', e.dataset.h === id)); heading(); if (phone.matches) unfold(true); }
+const unfold = (v) => { $('side').classList.toggle('is-open', v); $('opts').setAttribute('aria-expanded', v); $('opts').textContent = v ? 'Less' : 'Choose what it lists'; };
+$('desk').addEventListener('click', (e) => { const a = e.target.closest('[data-to]'), h = e.target.closest('[data-h]'); if (a) { e.preventDefault(); if (!el(a.dataset.to)) return; choose0(a.dataset.to); go(a.dataset.to); } else if (h) { choose(h.dataset.h); h.focus({ preventScroll: true }); } });
+const choose0 = (id) => { on = id; document.querySelectorAll('.hh').forEach((e) => e.classList.toggle('is-on', e.dataset.h === id)); heading(); };
+$('desk').addEventListener('keydown', (e) => { const h = e.target.closest('[data-h]'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(h.dataset.h); $('ht')?.focus(); } const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], a = e.target.closest('[data-to]'); if (a && d) { e.preventDefault(); const l = [...document.querySelectorAll('#toc a')]; l[l.indexOf(a) + d]?.focus(); } });
+$('back').onclick = () => { scrollTo({ top: 0, behavior: 'smooth' }); $('back').hidden = true; (document.querySelector(`#toc [data-to="${on}"]`) ?? document.querySelector('#toc a'))?.focus({ preventScroll: true }); };
+$('upd').onclick = update; $('undo').onclick = undo; $('opts').onclick = () => unfold(!$('side').classList.contains('is-open'));
+$('lev').addEventListener('ui:change', (e) => { keep(); opt.lev = +e.detail.value; draw(false); }); ['nums', 'dots', 'auto'].forEach((k) => { $(k).onchange = (e) => { const v = e.target.checked; keep(); opt = { ...opt, [k]: v }; draw(false); }; });
+$('print').onclick = () => { const t = sayDiff(diff()); if (!t) return print(); $('askt').textContent = `${t[0].toUpperCase()}${t.slice(1)}.`; ui.open('ask', $('print')); }; $('ask').addEventListener('close', () => { const v = $('ask').returnValue; if (v === 'new') update(); if (v) setTimeout(() => print(), 100); });
+addEventListener('resize', fit);
+function start() {
+  const s = ui.state; doc = DOC.map((b) => ({ ...b })); past = []; on = ''; opt = { lev: s === 'one-level' ? 1 : s === 'three-levels' ? 3 : 2, nums: true, dots: true, auto: false }; if (s === 'no-headings') doc.forEach((b) => { if (b.t === 'h') b.lev = 0; });
+  lay(); toc = now.map((x) => ({ ...x })); if (s === 'out-of-date') { const f = (w) => doc.find((b) => b.s === w); f('Noise and dust').s = 'Noise, dust and access'; f('Timetable').brk = true; f('Not included').lev = 0; doc.splice(doc.indexOf(f('Payment')), 0, { ...H(1, 'Guarantee'), id: 'h99' }, para('Five years on everything we build in, two years on moving parts.')); on = f('Noise, dust and access').id; } draw();
+}
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

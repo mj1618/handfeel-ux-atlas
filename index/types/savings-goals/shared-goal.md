@@ -3,7 +3,7 @@
 
 Several people fill one bar. See who put in what; taking money out needs a second yes.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Couples, families, flatmates and friends saving for one thing
@@ -77,5 +77,6 @@ The same order in one column. A request stands above the total. Dialogs are shee
 
 - [Send or request money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
 - [Savings goals with progress rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/progress-rings.md): One card per goal: a ring with the percentage, the amount, and when you get there.
+- Alternative to [Invite a second owner to an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/invite-a-joint-owner.md) in Sending and asking for money: Invite a person, both read what sharing means, they show an ID, and it is shared after your last yes.
+- Alternative to [Shared pot for the bills of a flat](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/shared-pot-for-the-flat.md): Everybody pays a share each month and the bills leave from it. It says who has not paid in yet.
 - Alternative to [Pocket money and card for a child](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/pocket-money-and-card.md) in Parental controls and child accounts: Weekly pocket money, chores that earn more, what the card may do, and what is saved, on one page.
-- Alternative to [Group challenge with ranking](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/group-challenge.md) in Workout plans and challenges: A month of moving 30 minutes a day. See your place, log today, cheer the others.

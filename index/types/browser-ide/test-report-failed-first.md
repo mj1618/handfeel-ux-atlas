@@ -73,5 +73,6 @@ Expected stands above got. The code scrolls sideways inside its own strip.
 
 - [Test explorer that runs on save](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide/test-explorer-with-watch.md): All tests in a tree. Change the code beside it, and the tests it touches run again.
 - [Code review pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md): Read a change to the code, talk about it and decide if it goes in.
+- Alternative to [Coding test for applicants](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/coding-test.md) in Hiring and performance reviews: Task on the left, code on the right. Run the tests as often as you like before time is up.
 - Alternative to [Code problems panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors/problems-panel.md) in Code hints and errors: All errors and warnings of every file in one list. Press one to go to its line.
 - Alternative to [Commits with checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches/commits-with-checks.md) in Code history and branches: A column for each check shows since which commit it fails, and names that commit on top.

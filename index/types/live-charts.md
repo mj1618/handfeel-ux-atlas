@@ -4,7 +4,7 @@
 Watch figures change now without losing the thread.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: real-time chart, realtime chart, streaming chart, live line chart, strip chart, live counter, live visitors, live metric, people here now, live view, real-time analytics, real-time store analytics, visitor globe, refresh interval, auto-refresh, live toggle.
+9 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: real-time chart, realtime chart, streaming chart, live line chart, strip chart, live counter, live visitors, live metric, people here now, live view, real-time analytics, real-time store analytics, visitor globe, refresh interval, auto-refresh, live toggle, election results, election night, results night, live election results, election results map, vote count, seats half circle, hemicycle, parliament chart, seat chart, share of votes counted, constituency map.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If something happened a few minutes ago and is no longer in view: **Live chart you can scroll back** (`live-chart-scroll-back`). Drag the line back, read it in peace, and return with one press.
 - If it matters where people are, or the screen hangs on a wall: **Live visitor map and globe** (`live-map`). Places are seen at once. The list beside it carries the exact figures.
 - If the same screen is watched for hours and a moving line tires the eyes: **Sweep chart** (`sweep-chart`). Nothing slides: only one point moves, and the minute before stays for comparison.
+- If votes are counted tonight, district after district: **Election results as they are counted** (`election-night`). It keeps called and leading apart and shows how far the largest party is from a majority.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Live chart you can scroll back | The line, until you go back | Last 30 minutes | Drag, or press the strip | Easy once in the past | Half a page, two charts |
 | Live visitor map and globe | Globe turns, dots grow | No | Stop turning | In the list beside it | Half a page, square |
 | Sweep chart | One point, left to right | The pass before | Not needed | Easy, nothing slides | Half a page wide |
+| Election results as they are counted | Seats, table and map fill up | Seats last time, at the end | Pause | In the table and list | A whole page |
 
 ## Options
 
@@ -73,6 +75,11 @@ Dots on a turning globe or a flat map show where visitors are and orders come fr
 The new line runs left to right over the old one; everything else stands still. Best for: Screens watched for hours, and signals that repeat: machines, sensors, heartbeats, load tests. Avoid when: People expect the newest value at the right, or need more than two passes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts/sweep-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/live-charts/previews/sweep-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/live-charts/previews/sweep-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/live-charts/sweep-chart.html)
 
+### 9. Election results as they are counted (`election-night`)
+
+Seats in a half circle, the party table and a map fill up as votes come in. Pale means not certain yet. Best for: Election nights, council votes and any count where districts report one after another. Avoid when: The count is over: then a plain table and a still map are quicker to load and easier to quote.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts/election-night.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/live-charts/previews/election-night.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/live-charts/previews/election-night-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/live-charts/election-night.html)
+
 ## Pitfalls
 
 - No way to stop it: people need to pause, stop or slow down anything that updates by itself
@@ -85,9 +92,10 @@ The new line runs left to right over the old one; everything else stands still. 
 - A page that keeps asking the server in a tab nobody looks at
 - Red and green for up and down on numbers that jump all the time
 - A globe without the list, where the exact figures can be read
+- Colouring a district like a winner while it is only leading
 
 ## Often used with it
 
-[Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [Share prices and share search](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md)
+[Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Hexagon and flow maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [Share prices and share search](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=live-charts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.json

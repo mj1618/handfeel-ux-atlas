@@ -3,7 +3,7 @@
 
 Write one message with fields, and see beside it what the customer gets and by when you answer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small teams that get enquiries from a website and cannot always answer at once.

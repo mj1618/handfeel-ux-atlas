@@ -3,7 +3,7 @@
  "name": "Photo sorting and keywords",
  "section": "files-content",
  "job": "Go through many photos, mark the good ones and write down what they show.",
- "summary": "Keep or reject with keys, rate and filter, compare similar shots, and write titles, keywords and rights.",
+ "summary": "Keep or reject with keys, find the poor ones, rate, compare similar shots, write titles, keywords and rights.",
  "usefulness": 25,
  "aka": [
   "photo culling",
@@ -20,7 +20,14 @@
   "photo tagging",
   "caption editor",
   "survey view",
-  "compare view"
+  "compare view",
+  "photo quality sorter",
+  "image quality scanner",
+  "automatic culling",
+  "blurry photo finder",
+  "find blurred photos",
+  "blur detection",
+  "image quality sorting"
  ],
  "tags": [
   "photos",
@@ -28,7 +35,9 @@
   "keywords",
   "metadata",
   "keyboard",
-  "batch"
+  "batch",
+  "quality",
+  "sharpness"
  ],
  "decide": [
   {
@@ -60,6 +69,11 @@
    "if": "A few keywords have to be spread over a mixed set",
    "use": "keyword-painter",
    "because": "Take one word and drag over the photos it fits."
+  },
+  {
+   "if": "A large set has many blurred, dark or noisy shots in it",
+   "use": "find-the-poor-ones",
+   "because": "The poor ones stand in one group, worst first, and one press rejects them."
   }
  ],
  "compare": {
@@ -119,6 +133,14 @@
     "After sorting",
     "Good, drag sideways",
     "Short"
+   ],
+   "find-the-poor-ones": [
+    "The poor ones first",
+    "Reject or keep, all at once",
+    "Seconds for the clear ones",
+    "Before the first pass",
+    "Good, two photos wide",
+    "Little: three limits"
    ]
   }
  },
@@ -130,7 +152,8 @@
   "Keywords in a tree, such as home > kitchen > mug",
   "Photo and film strip at the side on wide screens",
   "Sorting by stars instead of filtering",
-  "A sound or a short shake after a mark"
+  "A sound or a short shake after a mark",
+  "More things to look for: closed eyes, a tilted horizon, too much compression"
  ],
  "pitfalls": [
   "Rejecting that deletes. A flag only marks; deleting is a separate step, later, with a count.",
@@ -141,7 +164,8 @@
   "An empty box where values differ. People think nothing is there and write over it: say “3 different values”.",
   "Keywords as free text only. Offer the words already in use, or mug, mugs and cup all end up in the list.",
   "Shots compared at different sizes or spots. Zoom and move them together.",
-  "Marks that only a program knows. Write them into the file, so other programs can read them."
+  "Marks that only a program knows. Write them into the file, so other programs can read them.",
+  "Rejecting by measurement alone. A blur can be wanted: show the photos, and let one press keep them."
  ],
  "usedIn": [
   "photo-libraries",
@@ -153,7 +177,9 @@
   "image-labelling",
   "duplicate-files",
   "uploads",
-  "ratings"
+  "ratings",
+  "storage-and-backups",
+  "photo-light-and-colour"
  ],
  "sources": [
   {
@@ -225,6 +251,15 @@
    "product": "Lightroom Classic",
    "publisher": "Julieanne Kost",
    "howUsed": "Sets of nine keywords on number keys, and the painter that puts a word on photos by dragging.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Image Quality Sorter",
+   "url": "https://docs.digikam.org/en/maintenance_tools/maintenance_quality.html",
+   "product": "digiKam",
+   "publisher": "digiKam",
+   "howUsed": "Blur, noise, exposure and compression as measures, limits for rejected, pending and accepted, and that only marks are set.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -334,7 +369,12 @@
     "rejected",
     "done"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "photo-sorting/find-the-poor-ones",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/photo-sorting/stars-flags-and-labels.html",
    "preview": "web/files-content/photo-sorting/previews/stars-flags-and-labels.jpg",
    "previewSize": [
@@ -437,7 +477,12 @@
     "empty",
     "last"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "music-libraries/found-details-field-by-field",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/photo-sorting/metadata-editor.html",
    "preview": "web/files-content/photo-sorting/previews/metadata-editor.jpg",
    "previewSize": [
@@ -661,6 +706,115 @@
    "previewPhone": "web/files-content/photo-sorting/previews/batch-metadata-editor-phone.jpg"
   },
   {
+   "id": "find-the-poor-ones",
+   "name": "Find the poor ones by sharpness, noise and light",
+   "usefulness": 25,
+   "idea": "Every photo is measured. The poor ones stand together, and you say which may go.",
+   "bestFor": "Hundreds of photos from an event or a shoot, before anybody looks at them one by one.",
+   "avoidWhen": "Fewer than about 30 photos, or art where blur and darkness are wanted.",
+   "tradeoffs": {
+    "gains": [
+     "The clear failures are out before the first look",
+     "You see what a limit does while you drag it",
+     "Your own word counts more than the measure"
+    ],
+    "costs": [
+     "Says nothing about whether a photo is good",
+     "Measuring takes time and power in large sets"
+    ]
+   },
+   "seenIn": [
+    "digiKam"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Three rules, each with a tick: sharpness, noise, light",
+     "Each rule as a strip with one mark per photo and a limit to drag",
+     "Group “Marked as poor”, worst first, each with its reason: blurred, noisy, too dark",
+     "Group “Close to the limit”, then the good ones",
+     "Reject and Keep under each photo",
+     "One button: “Reject 9 photos”, and beside it “Nothing is deleted”"
+    ],
+    "flow": [
+     "The set is measured. Results come in while it runs",
+     "Look through the poor ones. Press Keep where the blur is wanted",
+     "Drag a limit when too many or too few are marked",
+     "Look close when in doubt: the photo at full size with its three values",
+     "Reject. The photos are marked, and the rest is ready for the first pass"
+    ],
+    "behaviour": [
+     "A photo is poor if it fails one of the ticked rules",
+     "What you decided stays, wherever the limits go",
+     "The button counts what will be rejected, after your own decisions",
+     "The photo stays where it is until you leave the group, so nothing jumps under the finger",
+     "Rejecting only marks. Undo takes the whole step back"
+    ],
+    "states": [
+     "Default: nine poor, two close",
+     "Checking: results so far",
+     "Strict limits: many marked",
+     "Nothing poor",
+     "Decided by you: kept and rejected by hand",
+     "Rejected: what happened, and what comes next"
+    ],
+    "keyboard": [
+     "X: reject",
+     "P: keep",
+     "Arrow keys on a limit: move it",
+     "Left and right in the large view: next photo",
+     "Ctrl or Cmd and Z: undo"
+    ],
+    "phone": "Two photos wide with the buttons below each. The limits open one at a time.",
+    "a11y": [
+     "A limit is a slider that says its value and how many photos it marks",
+     "The reason is written under the photo, not only shown by colour"
+    ],
+    "copy": [
+     "“Blurred”, “Noisy”, “Too dark”, not “Score 34”",
+     "“Nothing is deleted” beside the button"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Two photos wide, one limit open at a time"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Limits in a row above the photos"
+    }
+   ],
+   "alternatives": [
+    "photo-sorting/stars-flags-and-labels",
+    "photo-sorting/compare-similar-shots",
+    "duplicate-files"
+   ],
+   "states": [
+    "default",
+    "checking",
+    "strict",
+    "nothing-poor",
+    "decided-by-you",
+    "rejected"
+   ],
+   "height": 1200,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/photo-sorting/find-the-poor-ones.html",
+   "preview": "web/files-content/photo-sorting/previews/find-the-poor-ones.jpg",
+   "previewSize": [
+    867,
+    867
+   ],
+   "previewPhone": "web/files-content/photo-sorting/previews/find-the-poor-ones-phone.jpg"
+  },
+  {
    "origin": "sourced",
    "width": "container",
    "apps": [
@@ -760,7 +914,12 @@
     "two-left",
     "done"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "photo-sorting/find-the-poor-ones",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/photo-sorting/compare-similar-shots.html",
    "preview": "web/files-content/photo-sorting/previews/compare-similar-shots.jpg",
    "previewSize": [
@@ -872,7 +1031,7 @@
  "created": "2026-12-31",
  "linkedFrom": [
   "logo-and-card-makers",
-  "photo-light-and-colour"
+  "music-libraries"
  ],
  "path": "web/files-content/photo-sorting",
  "doc": "index/types/photo-sorting.md",

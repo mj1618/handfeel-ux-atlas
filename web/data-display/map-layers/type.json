@@ -3,7 +3,7 @@
   "name": "Map layers and map styles",
   "section": "data-display",
   "job": "Choose what a map shows: streets or satellite, which kinds of things, and where there is much or little of something.",
-  "summary": "Map style picker, satellite switch, layer list, before and after, heat map, rain radar and weather layers.",
+  "summary": "Style picker, satellite, layer list, before and after, old maps by year, heat map, rain radar and weather.",
   "usefulness": 31,
   "aka": [
     "basemap picker",
@@ -28,7 +28,14 @@
     "before and after map",
     "map comparison slider",
     "compare layers",
-    "split map"
+    "split map",
+    "historic map overlay",
+    "old maps",
+    "then and now map",
+    "map through the years",
+    "map timeline",
+    "historical imagery",
+    "time slider"
   ],
   "tags": [
     "map",
@@ -79,6 +86,11 @@
       "if": "People want to see what changed at a place, or a plan beside today",
       "use": "compare-with-a-line",
       "because": "Both maps stay in place, and the line shows one or the other at the same spot."
+    },
+    {
+      "if": "There are old maps or photos of several years, and people ask what stood here before",
+      "use": "one-place-through-the-years",
+      "because": "One slider goes through all of them, and today shining through says where you are."
     }
   ],
   "compare": {
@@ -154,6 +166,14 @@
         "A line and two menus",
         "Good, line stays upright",
         "Medium: two maps in step"
+      ],
+      "one-place-through-the-years": [
+        "Which year, how much today",
+        "3 or more years",
+        "One drag",
+        "A strip below",
+        "Sliders below the map",
+        "High: old maps fitted by hand"
       ]
     }
   },
@@ -165,7 +185,8 @@
     "Heat map with four steps instead of a flowing colour",
     "Speed of the radar loop: half, normal, double",
     "A cone for the likely path of a storm, with the times along its middle. It shows where the centre may go, not how far the damage reaches",
-    "Two maps side by side, moved together, instead of a line through one (see compare-with-a-line)"
+    "Two maps side by side, moved together, instead of a line through one (see compare-with-a-line)",
+    "Today below an old map as a street map or as an aerial photo"
   ],
   "pitfalls": [
     "A change of style that moves or zooms the map. The place in view has to stay.",
@@ -179,7 +200,8 @@
     "A colourful map under a coloured layer. Use the plain style.",
     "A forecast that looks like a measurement. Mark now, and what comes after it.",
     "A radar loop that starts by itself, and cannot be stopped.",
-    "Colour as the only way to read the weather. Put the number at the place."
+    "Colour as the only way to read the weather. Put the number at the place.",
+    "An old map without its edge. Show where it ends, or people read empty paper as empty land."
   ],
   "usedIn": [
     "maps",
@@ -295,6 +317,22 @@
       "url": "https://github.com/maplibre/maplibre-gl-compare",
       "publisher": "MapLibre",
       "howUsed": "Swipe and sync between two maps. Informed keeping both in step.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "View a map over time",
+      "url": "https://support.google.com/earth/answer/148094",
+      "publisher": "Google",
+      "howUsed": "A time slider over the map, with a mark at each date that has a picture. Basis for one-place-through-the-years.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Georeferencer",
+      "url": "https://www.davidrumsey.com/view/georeferencer",
+      "publisher": "David Rumsey Map Collection",
+      "howUsed": "An old map fitted to today’s map with a slider for how much shines through. Basis for one-place-through-the-years.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1129,6 +1167,120 @@
         "plan",
         "at-the-edge",
         "no-photo"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any",
+        "property"
+      ]
+    },
+    {
+      "id": "one-place-through-the-years",
+      "name": "Old maps with a year slider (then and now)",
+      "usefulness": 22,
+      "idea": "Slide from year to year of old maps of one place. A second slider lets the map of today shine through.",
+      "bestFor": "History of a town, planning, building sites and land, where there are three or more maps or photos of different years.",
+      "avoidWhen": "There are only two maps. Then a line between them shows the change more clearly.",
+      "tradeoffs": {
+        "gains": [
+          "Any number of years in one frame",
+          "The streets of today help you find your way on the old map",
+          "Years without a map are visible as gaps on the slider"
+        ],
+        "costs": [
+          "Two maps through each other are hard to read when both are busy",
+          "Every old map has to be fitted to today’s map by hand",
+          "Old maps cover different areas"
+        ]
+      },
+      "seenIn": [
+        "Google Earth",
+        "David Rumsey Map Collection"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The map: the old one on top, today’s below, the place marked with a pin",
+          "Below it the year in large figures, one sentence on what stood here, and which map it is",
+          "A slider for the year, with a mark at each year that has a map",
+          "A slider Today shines through, 0 to 100%",
+          "A list of places"
+        ],
+        "flow": [
+          "It opens on an old map with a third of today shining through",
+          "Drag the year: the map changes at each mark, position and zoom stay",
+          "Pull Today shines through up to see which street this is now",
+          "At the last mark it is the map of today, and the second slider rests"
+        ],
+        "behaviour": [
+          "The marks stand at their true distance in time, so 1885 to 1912 is wider than 1956 to 1974",
+          "The slider always comes to rest on a year that has a map, never between two",
+          "One map fades into the next in a quarter of a second; with less motion it changes at once",
+          "The years are also buttons",
+          "Names are the ones of that year, in the lettering of that map",
+          "An old map ends where it was drawn. Beyond its edge is today’s map, and when the middle of the view is outside, a note says so and offers the next year that covers it",
+          "The chosen strength stays the same from year to year"
+        ],
+        "states": [
+          "An old map with today shining through",
+          "The oldest map, with its edge",
+          "Only the old map: 0%",
+          "Today: the second slider rests",
+          "This place is not on the map of that year, with a button to the next one that has it"
+        ],
+        "keyboard": [
+          "Left and right on the year: the map before or after",
+          "Page up and down: two maps",
+          "Home, End: oldest map, today",
+          "Left and right on the strength: 5% steps",
+          "Arrow keys on the map: move it. Plus and minus: zoom"
+        ],
+        "phone": "The map takes the upper part. Below it year, sentence, and both sliders one under the other at full width, so that the thumb does not cover the map.",
+        "a11y": [
+          "The year slider says the year and the sentence",
+          "The year is written out large, the place of the knob is not the only sign",
+          "Both sliders have a name in words"
+        ],
+        "copy": [
+          "What stood here, in one sentence: Marsh, and fields down to the river",
+          "Today shines through 35%, not Overlay opacity 65%",
+          "The map of 1885 ends here"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same; at the place itself, your position on the old map"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same, for use in a museum or a planning office"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "A large map with one big year slider that anybody can reach"
+        },
+        {
+          "formFactor": "spatial",
+          "ref": "",
+          "how": "The old map lies on the table, with today’s houses standing on it"
+        }
+      ],
+      "alternatives": [
+        "compare-with-a-line",
+        "layer-order-and-opacity",
+        "rain-radar-loop"
+      ],
+      "states": [
+        "default",
+        "oldest",
+        "only-the-old-map",
+        "today",
+        "not-covered"
       ],
       "height": 760,
       "width": "full",

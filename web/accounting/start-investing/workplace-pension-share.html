@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workplace pension: your share and your employer's</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 1040px; margin-inline: auto; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8) var(--sp-12); align-items: start; } .two > * { min-width: 0; } .set { display: grid; gap: var(--sp-6); }
+.pct { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--sp-2) var(--sp-5); align-items: center; } .pct .ui-label, .pct p { grid-column: 1 / -1; } .pct .ui-input { font-size: var(--fs-20); font-weight: var(--fw-strong); }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; } .bar { display: flex; gap: 3px; height: 40px; margin: var(--sp-3) 0; } .bar i { flex: var(--v) 0 0; border-radius: 4px; min-width: 0; } .bar i.z { display: none; } .bar .miss { background: none; border: 1.5px dashed var(--line-field); } .bar .ui-s1, .bar .ui-s2, .bar .ui-s0 { background: var(--sc, var(--c1)); }
+.key { display: grid; gap: 6px; padding: 0; list-style: none; } .key li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center; } .key i { width: 12px; height: 12px; border-radius: 3px; } .key .miss { border: 1.5px dashed var(--line-field); } .key b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.a1 { background: var(--c1); } .a2 { background: color-mix(in oklab, var(--c1) 45%, var(--surface)); } .a3 { background: var(--c2); }
+.pay { display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .pay .ui-totals { width: 100%; max-width: none; } .pay .ui-btn { min-height: 44px; } .in { grid-column: 1 / -1; } .ph { display: none; } #msg:empty { display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .pay { padding: var(--sp-4); } } @media (max-width: 700px) { .ph { display: inline; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1 class="ui-title">Your workplace pension</h1><p class="ui-muted">Harbour Packaging pays in the same as you, up to 6% of your pay.</p></header>
+  <div id="msg"></div>
+  <div class="two">
+    <div class="set">
+      <div class="ui-field pct"><label class="ui-label" for="n">Your share of your pay</label><div class="ui-control"><input class="ui-input ui-input--num" id="n" inputmode="decimal" autocomplete="off" aria-describedby="n-h"><span class="ui-control__affix">%</span></div><input class="ui-range" type="range" id="r" min="0" max="15" step="1" aria-label="Your share in percent"><p class="ui-help" id="n-h"></p></div>
+      <section aria-labelledby="b-h"><h2 id="b-h">Into your pension each month</h2><p class="big" id="sum"></p><div class="bar" id="bar" aria-hidden="true"></div><ul class="key" id="key"></ul></section>
+    </div>
+    <section class="pay" id="pay" aria-label="Your next pay"></section>
+    <section class="in" aria-labelledby="i-h"><div class="ui-heading"><h2 id="i-h">Paid in so far</h2><span class="ui-num ui-strong">$31,860.00</span></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Pay day</th><th>Goes into</th><th class="is-num">You</th><th class="is-num">Harbour Packaging</th><th class="is-num">Together</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+  </div>
+  <p class="ui-small ui-muted">Example data, not financial advice. The rates and rules in this demo are made up.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), I = ui.icon, M = ui.money, W = (n) => M(n).replace(/\.00$/, '');
+/* made-up rules: 30% tax, taken after the pension share; the employer matches up to 6%; at most 15% */
+const PAY = 5200, TAX = .3, TOP = 6, MAX = 15; let now = 4, p = 4, saved = 0;
+const own = (x) => PAY * x / 100, emp = (x) => PAY * Math.min(x, TOP) / 100, cost = (x) => own(x) * (1 - TAX), lands = (x) => (PAY - own(x)) * (1 - TAX), many = (x) => String(+(+x).toFixed(1));
+function draw(from) { const o = own(p), e = emp(p), miss = emp(TOP) - e, c = cost(p);
+  if (from !== 'n') $('n').value = many(p); if (from !== 'r') { $('r').value = p; } $('r').setAttribute('aria-valuetext', `${many(p)}%, ${W(o + e)} a month into your pension`); $('r').style.setProperty('--fill', '');
+  $('n').removeAttribute('aria-invalid'); $('n-h').className = 'ui-help'; $('n-h').textContent = p === now ? `This is what you pay now. You can go up to ${MAX}%.` : `Now it is ${many(now)}%. You can go up to ${MAX}%.`;
+  $('sum').textContent = M(o + e); $('bar').innerHTML = [['a1', c], ['a2', o - c], ['a3', e], ['miss', miss]].map(([k, v]) => `<i class="${k}${v ? '' : ' z'}" style="--v:${v}"></i>`).join('');
+  $('key').innerHTML = `<li><i class="a1"></i><span>From your account</span><b>${M(c)}</b></li><li><i class="a2"></i><span>Tax you do not pay</span><b>${M(o - c)}</b></li><li><i class="a3"></i><span>Harbour Packaging adds</span><b>${M(e)}</b></li>${miss ? `<li><i class="miss"></i><span>They would add this too, from ${TOP}%</span><b>${M(miss)}</b></li>` : ''}`;
+  const d = lands(p) - lands(now), same = p === now;
+  $('pay').innerHTML = `<h2 id="p-h" tabindex="-1">${saved ? 'Changed. Your pay on 15 January' : same ? 'Your next pay, 15 January' : `Your pay on 15 January, with ${many(p)}%`}</h2><dl class="ui-totals"><dt>Pay</dt><dd>${M(PAY)}</dd><dt>Your ${many(p)}%</dt><dd>${M(-o)}</dd><dt>Tax</dt><dd>${M(-(PAY - o) * TAX)}</dd><div class="ui-totals__sum"><dt>In your account</dt><dd>${M(lands(p))}</dd></div></dl>`
+    + (saved ? `<p>You can change it again at any time. It counts from the next pay.</p><button class="ui-btn" type="button" data-undo>Go back to ${many(saved - 1)}%</button>` : same ? (miss ? `<p>With ${TOP}% you get <b>${W(own(TOP) - own(p) + miss)}</b> more in your pension, for <b>${M(cost(TOP) - cost(p))}</b> less in your account.</p><button class="ui-btn ui-btn--primary" type="button" data-top>Try ${TOP}%</button>` : `<p>You get all that Harbour Packaging adds.</p>`)
+      : `<p><b>${M(Math.abs(d))} ${d < 0 ? 'less' : 'more'}</b> in your account, and <b>${M(Math.abs(o + e - own(now) - emp(now)))} ${o > own(now) ? 'more' : 'less'}</b> in your pension each month.</p>${p === 0 ? `<div class="ui-alert ui-alert--warn">${I('alert')}<div class="ui-alert__body"><p>With 0% Harbour Packaging adds nothing either. You give up ${W(emp(now) * 12)} a year from them.</p></div></div>` : ''}<button class="ui-btn ui-btn--primary" type="button" data-save>${p === 0 ? 'Stop paying in' : `Change to ${many(p)}%`}</button><button class="ui-btn" type="button" data-keep>Keep ${many(now)}%</button>`); }
+const ROW = [['15 December', 4], ['15 November', 4], ['15 October', 3]]; $('tb').innerHTML = ROW.map(([d, x]) => `<tr><td data-m="title">${d}</td><td data-m="meta">Balanced mix</td><td class="is-num" data-m="meta-end"><span class="ph">You </span>${M(own(x))}</td><td class="is-num" data-m="status">${M(emp(x))}<span class="ph"> from Harbour Packaging</span></td><td class="is-num" data-m="end">${M(own(x) + emp(x))}</td></tr>`).join('');
+function set(x, from) { p = x; saved = 0; draw(from); }
+$('r').oninput = () => set(+$('r').value, 'r');
+$('n').oninput = () => { const t = $('n').value.replace(',', '.').replace(/[%\s]/g, ''), x = +t; if (t !== '' && x >= 0 && x <= MAX) set(Math.round(x * 10) / 10, 'n'); };
+$('n').onchange = () => { const t = $('n').value.replace(',', '.').replace(/[%\s]/g, ''), x = +t; if (t !== '' && x >= 0 && x <= MAX) return; $('n').setAttribute('aria-invalid', 'true'); $('n-h').className = 'ui-error'; $('n-h').innerHTML = `${I('alert', 'sm')}<span>Write a number from 0 to ${MAX}. More than ${MAX}% is over the yearly limit.</span>`; };
+$('pay').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if ('top' in b.dataset) { set(TOP); $('p-h').focus(); ui.settle($('pay')); } if ('keep' in b.dataset) { set(now); $('n').focus(); } if ('save' in b.dataset) { const was = now; now = p; saved = was + 1; draw(); $('p-h').focus(); ui.settle($('pay')); ui.toast(`${many(p)}% from 15 January`, { kind: 'good' }); } if ('undo' in b.dataset) { now = saved - 1; set(now); $('p-h').focus(); ui.toast(`Back to ${many(now)}%`); } };
+document.addEventListener('ui:state', () => { const s = ui.state; now = 4; p = { 'full-match': 6, 'more-than-matched': 10, 'pay-nothing': 0, changed: 6 }[s] ?? 4; saved = 0; if (s === 'changed') { now = 6; saved = 5; } if (s === 'too-late-for-this-pay') $('msg').innerHTML = `<div class="ui-alert ui-alert--info">${I('info')}<div class="ui-alert__body"><p class="ui-alert__title">The pay on 15 January is already worked out</p><p>What you change now counts from Monday 15 February.</p></div></div>`; draw(); queueMicrotask(() => $('r').dispatchEvent(new Event('input'))); if (s === 'changed') queueMicrotask(() => { saved = 5; draw(); }); if (s === 'over-the-limit') { $('n').value = '20'; $('n').onchange(); queueMicrotask(() => { $('n').value = '20'; $('n').onchange(); }); } });
+</script>
+</body>
+</html>

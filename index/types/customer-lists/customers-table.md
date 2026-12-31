@@ -3,7 +3,7 @@
 
 Name, contact, orders, spent and last order in one table; a row opens the customer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, bookings and services with 50 to 50,000 customers
@@ -93,4 +93,4 @@ Each customer is a card: check box, name, company, email, spent, “Last order: 
 - [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
 - Alternative to [Subscriber list](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/subscriber-table.md) in Subscriber lists: Everybody on the mailing list in a table, with who gets mail and who does not as tabs.
 - Alternative to [Top customers report](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/top-customers-report.md) in Digests and briefings: Customers in a ranked table: orders, spent and last order, best first.
-- Alternative to [Patient list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/patient-table.md) in Patient lists: One row per patient: last visit, next visit and what is due. The latest due one is first.
+- Alternative to [RFM grid: how recently and how often they buy](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/recent-and-frequent-grid.md): All customers fall into a grid by last order and number of orders. Press a box for its list.

@@ -3,7 +3,7 @@
 
 The layers of an image with their weak spots, base image apart from what you added.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that build and ship container images.

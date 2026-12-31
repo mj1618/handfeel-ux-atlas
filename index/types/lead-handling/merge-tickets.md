@@ -3,7 +3,7 @@
 
 Tick the tickets that belong together and see the one thread they become before you merge.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Help desks where one customer writes by email, chat and form about the same thing.

@@ -3,7 +3,7 @@
 
 Shots of the same thing next to each other; zoom one and all show the same spot.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Portraits, products, groups and bursts, where several shots differ only a little.
@@ -80,3 +80,4 @@ Two in a row at the same size, two shots one above the other. The main button is
 - [Stars, flags and colour labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/stars-flags-and-labels.md): One large photo at a time: a key keeps, rejects or rates it, and the next one comes.
 - [Which of two is better](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/pick-the-better-one.md) in Marking places on a picture: Two pictures side by side; press the better one with the left or right arrow.
 - [Duplicate and replaced files](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files.md): Decide which file stays when a copy, or a newer version of the same file, turns up.
+- Alternative to [Find the poor ones by sharpness, noise and light](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/find-the-poor-ones.md): Every photo is measured. The poor ones stand together, and you say which may go.

@@ -3,7 +3,7 @@
 
 Seven short screens, one question each, from phone number to a working account number.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New customers on a phone, who do it in one go
@@ -87,3 +87,4 @@ Made for it: the button stands at the bottom above the keyboard, fields are 52 p
 - [Selfie match with your ID](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/selfie-match.md) in Identity verification (ID and selfie): Look into an oval and turn your head once. It compares you with your ID photo.
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md): Let someone create an account and start using the product quickly.
 - Alternative to [New savings goal form with auto-save](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/new-goal-form.md) in Savings goals: Name, picture, amount and auto-save on one page; a card beside it says when you get there.
+- Alternative to [Move payments from my old bank](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/move-from-my-old-bank.md) in Scheduled payments and direct debits: Wages, direct debits and standing orders come over from another bank: all, or the ones you tick.

@@ -3,7 +3,7 @@
 
 Boxes wide enough for a pen, one letter in each, and a code that opens the same form on the phone.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Counters, waiting rooms, clinics, clubs and sites where people sign up with a pen, and somebody types it in or scans it later.

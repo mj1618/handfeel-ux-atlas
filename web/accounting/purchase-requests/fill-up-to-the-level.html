@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order guide with par levels</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  /* ---- this option ---- */
+  .g { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .g th { padding: 0 12px 8px 0; text-align: left; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); white-space: nowrap; }
+  .g td { padding: 8px 12px 8px 0; border-top: 1px solid var(--line); vertical-align: middle; }
+  .g .pl td { padding: 24px 0 8px; border-top: 0; font-weight: var(--fw-strong); } .g .pl:first-child td { padding-top: 4px; }
+  .g th.r, .g td.r { text-align: right; } .g td:last-child, .g th:last-child { padding-right: 0; }
+  .g .ui-input { width: 72px; } .g .cnt { width: 104px; } .g .lvl { width: 96px; } .g .cost { width: 88px; }
+  .g .cnt { padding-right: 20px !important; } .g .ord { width: 196px; } .ordw { display: flex; align-items: center; gap: 8px; } .ordw span { min-width: 0; }
+  .g .ph { display: none; } .g .is-none .ordw { color: var(--text-muted); } .own { display: block; font-size: var(--fs-13); line-height: 20px; }
+  .side { position: sticky; top: 84px; display: grid; gap: 16px; } .so { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); } .so > div { display: flex; justify-content: space-between; gap: 12px; }
+  .lp { width: 280px; display: grid; gap: 12px; }
+  @media (max-width: 1040px) and (min-width: 861px) { .grid { grid-template-columns: minmax(0, 1fr) 240px; gap: 28px; } .g .cost { display: none; } }
+  @media (max-width: 860px) { .side #go { display: none; } }
+  @media (max-width: 640px) {
+    .g thead { display: none; } .g, .g tbody { display: block; } .g tr { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 4px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+    .g .pl { display: block; padding: 20px 0 8px; border-top: 0; } .g .pl:first-child { padding-top: 0; } .g td, .g .pl td { display: block; padding: 0; border: 0; width: auto !important; text-align: left !important; }
+    .g .nm { grid-column: 1; grid-row: 1; } .g .cnt { grid-column: 2; grid-row: 1; } .g .cnt .ui-input { width: 84px; } .g .cnt::before { content: "Left"; display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-align: right; }
+    .g .lvl { grid-column: 1; grid-row: 2; } .g .lvl .ui-btn { margin-left: -12px; } .g .lvl .ph { display: inline; font-weight: var(--fw-regular); } .g .ord { grid-column: 1 / -1; grid-row: 3; } .g .is-un .ord { display: none; } .ordw::before { content: "Order"; } .g .cost { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><h1>Weekly order</h1><div class="top__end ui-small ui-muted">Goes out today, 4 pm</div></header>
+<main class="wrap">
+  <div class="grid" id="form">
+    <section aria-label="Order guide"><table class="g"><thead><tr><th>Item, in shelf order</th><th class="r">Fill up to</th><th class="r">Left now</th><th>Order</th><th class="r">Cost</th></tr></thead><tbody id="rows"></tbody></table></section>
+    <aside class="side" aria-labelledby="s-h"><h2 class="h" id="s-h">Your order</h2><p class="ui-small ui-muted" id="how" role="status"></p><div id="sum"></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="go"></button></aside>
+  </div>
+  <div class="bar" id="bar"><div><b class="ui-num" id="bar-t"></b><small class="ui-muted" id="bar-n"></small></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go2"></button></div>
+  <section class="done" id="done" hidden></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="lev" popover aria-labelledby="lev-t"><form class="lp" id="lev-f" novalidate><b id="lev-t"></b><div class="ui-field"><label class="ui-label" for="lev-n">Fill up to</label><input class="ui-input ui-input--num" id="lev-n" inputmode="numeric" autocomplete="off" aria-describedby="lev-h"><p class="ui-help" id="lev-h"></p></div><button class="ui-btn ui-btn--primary">Save level</button></form></div>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+
+  /* ---- this option ---- */
+  const SUP = { paper: { name: 'Paperbark Office Supplies', min: 150, fee: 12, here: '2026-12-30' }, kestrel: { name: 'Kestrel Components', min: 100, fee: 15, here: '2027-01-04' } };
+  /* name, supplier, what is counted, how many of them come in one pack, the pack, price of a pack, level, used a week, left in the example */
+  const PLACES = [
+    ['Kitchen', [['Coffee beans, 1 kg', 'paper', 'bag', 1, 'bag', 26, 6, 4, 2], ['Oat milk, 1 litre', 'paper', 'carton', 6, 'case', 21, 12, 9, 5], ['Tea, box of 100', 'paper', 'box', 1, 'box', 7, 4, 1, 4], ['Dishwasher tablets', 'paper', 'tub', 1, 'tub', 18, 2, 1, 1]]],
+    ['Print room', [['Paper, A4', 'paper', 'ream', 5, 'box', 42, 20, 11, 7], ['Printer toner, black', 'paper', 'cartridge', 1, 'cartridge', 128, 3, 1, 3], ['Paper towels', 'paper', 'roll', 6, 'pack', 14, 12, 5, '']]],
+    ['Workshop', [['Network cable, 2 m', 'kestrel', 'cable', 10, 'bag', 38, 40, 18, ''], ['Cable ties, bag of 100', 'kestrel', 'bag', 1, 'bag', 6, 5, 2, ''], ['Memory, 32 GB', 'kestrel', 'piece', 1, 'piece', 164, 4, 1, ''], ['Headset with microphone', 'kestrel', 'headset', 1, 'headset', 119, 4, 1, ''], ['Laptop dock', 'kestrel', 'dock', 1, 'dock', 289, 2, 0.5, '']]]];
+  const many = (n, w) => n === 1 ? w : w === 'box' ? 'boxes' : w + 's';
+  let I = [], cur; const it = (id) => I.find((i) => i.id === id), left = (i) => /^\d+([.,]\d+)?$/.test(i.left.trim()) ? Number(i.left.replace(',', '.')) : null;
+  const need = (i) => left(i) === null ? null : Math.max(0, Math.ceil((i.par - left(i)) / i.pack - 1e-9)), qty = (i) => i.own ?? need(i);
+  function table() {
+    let k = 0; by('rows').innerHTML = PLACES.map(([p]) => `<tr class="pl"><td colspan="5">${p}</td></tr>` + I.filter((i) => i.place === p).map((i) => `<tr data-id="${i.id}"><td class="nm"><span class="ui-two ui-two--wrap"><span>${esc(i.name)}</span><small>${i.pack > 1 ? `${i.packed[0].toUpperCase() + i.packed.slice(1)} of ${i.pack}` : `Per ${i.packed}`}, ${plain(i.price)}</small></span></td>
+      <td class="lvl r"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-num" type="button" data-ui-popover="lev" data-lev></button></td>
+      <td class="cnt r"><input class="ui-input ui-input--num" data-left inputmode="decimal" autocomplete="off" enterkeyhint="next" aria-label="${esc(i.name)}: ${many(2, i.unit)} left" value="${esc(i.left)}"></td>
+      <td class="ord"><div class="ordw"><input class="ui-input ui-input--num" data-own inputmode="numeric" autocomplete="off" aria-label="${esc(i.name)}: order"><span></span></div><small class="own" hidden></small></td><td class="cost r"></td></tr>`).join('')).join(''); I.forEach(row);
+  }
+  const plain = (n) => money(n).replace('.00', '');
+  function row(i) {
+    const tr = $(`[data-id="${i.id}"]`), q = qty(i), n = need(i), bad = i.left.trim() !== '' && left(i) === null, o = $('[data-own]', tr); tr.classList.toggle('is-none', !q); tr.classList.toggle('is-un', q === null);
+    const b = $('[data-lev]', tr); b.innerHTML = `<span><span class="ph">Fill up to </span>${i.par}</span>`; b.setAttribute('aria-label', `${i.name}: fill up to ${i.par}. Change`); $('[data-left]', tr).toggleAttribute('aria-invalid', false); if (bad) $('[data-left]', tr).setAttribute('aria-invalid', 'true');
+    if (o !== document.activeElement) o.value = q === null ? '' : q; $('.ordw span', tr).textContent = bad ? 'Only a number' : q === null ? 'Not counted' : q === 0 ? 'Enough' : many(q, i.packed) + (i.pack > 1 ? ` (${q * i.pack} ${many(2, i.unit)})` : '');
+    const s = $('.own', tr), ch = i.own !== null && i.own !== n; s.hidden = !ch; if (ch) s.innerHTML = n === null ? '<span class="ui-muted">Your own amount</span>' : `<button class="ui-link" type="button" data-back>Back to ${n}</button>`; $('.cost', tr).textContent = q ? cash(q * i.price) : '';
+  }
+  const orders = () => Object.keys(SUP).map((s) => { const l = I.filter((i) => i.sup === s && qty(i)); return { s, l, t: l.reduce((a, i) => a + qty(i) * i.price, 0) }; }).filter((o) => o.l.length);
+  function sum() {
+    const o = orders(), un = I.filter((i) => qty(i) === null).length, t = o.reduce((a, x) => a + x.t, 0);
+    by('how').innerHTML = un === I.length ? 'Walk along the shelves and type what is left. The amount to order fills itself in.' : un ? `${plural(un, 'item')} not counted yet, so not in the order.<br><button class="ui-btn ui-btn--sm" type="button" id="miss" style="margin-top:8px">Go to the next one</button>` : 'Everything is counted.';
+    by('sum').innerHTML = o.map((x) => { const s = SUP[x.s]; return `<div class="so"><div><b>${esc(s.name)}</b><span class="ui-num">${cash(x.t)}</span></div><p class="ui-small ui-muted">${plural(x.l.length, 'item')}, here on ${day(s.here)}</p>${x.t < s.min ? `<p class="ui-small warn">${plain(s.min - x.t)} more and delivery is free. Now it costs ${plain(s.fee)}.</p>` : ''}</div>`; }).join('') + (o.length ? `<dl class="ui-totals"><div class="ui-totals__sum"><dt>Total</dt><dd>${money(t)}</dd></div></dl>` : '');
+    for (const id of ['go', 'go2']) { by(id).disabled = !o.length; by(id).textContent = o.length > 1 ? `Send ${o.length} orders` : 'Send order'; } by('bar-t').textContent = money(t); by('bar-n').textContent = un ? `${un} not counted` : 'All counted';
+  }
+  const id = (e) => it(e.target.closest('tr').dataset.id), counts = () => $$('[data-left]');
+  by('rows').addEventListener('input', (e) => { const i = id(e); if (e.target.matches('[data-left]')) { i.left = e.target.value; i.own = null; } else { const v = e.target.value.trim(); i.own = /^\d+$/.test(v) ? Number(v) : null; } row(i); sum(); });
+  by('rows').addEventListener('focusout', (e) => { if (e.target.matches('[data-own]')) { const i = id(e), q = qty(i); setTimeout(() => { e.target.value = q ?? ''; }); } });
+  by('rows').addEventListener('keydown', (e) => { if (!e.target.matches('[data-left]')) return; const d = { Enter: 1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = counts()[counts().indexOf(e.target) + d]; if (n) { n.focus(); n.select(); n.scrollIntoView({ block: 'nearest' }); } else if (d > 0) (by('bar').offsetHeight ? by('go2') : by('go')).focus(); });
+  by('rows').addEventListener('click', (e) => { if (e.target.closest('[data-back]')) { const i = id(e); i.own = null; row(i); sum(); $(`[data-id="${i.id}"] [data-own]`).focus(); } const l = e.target.closest('[data-lev]'); if (l) cur = id(e); }, true);
+  by('lev').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open' || !cur) return; by('lev-t').textContent = cur.name; by('lev-n').value = cur.par; by('lev-n').removeAttribute('aria-invalid'); by('lev-h').className = 'ui-help'; by('lev-h').textContent = `You use about ${cur.use} a week. The next van after this one comes in 7 days.`; });
+  by('lev').addEventListener('toggle', (e) => { if (e.newState === 'open') setTimeout(() => by('lev-n').select()); });
+  by('lev-f').addEventListener('submit', (e) => { e.preventDefault(); const v = by('lev-n').value.trim(); if (!/^\d+$/.test(v) || !Number(v)) { by('lev-n').setAttribute('aria-invalid', 'true'); by('lev-h').className = 'ui-error'; by('lev-h').textContent = 'Write a whole number, such as 6'; return by('lev-n').focus(); } const i = cur, was = i.par; i.par = Number(v); ui.hide(by('lev')); row(i); sum(); if (was !== i.par) ui.toast(`${i.name}: filled up to ${i.par} from now on`, { action: 'Undo', onAction() { i.par = was; row(i); sum(); } }); });
+  by('how').addEventListener('click', (e) => { if (e.target.id !== 'miss') return; const i = $(`[data-id="${I.find((x) => qty(x) === null).id}"] [data-left]`); i.scrollIntoView({ block: 'center' }); i.focus(); });
+  function sent() { const o = orders(), d = by('done'); by('form').hidden = by('bar').hidden = true; d.hidden = false; scrollTo(0, 0); d.innerHTML = `<div class="done__t">${ui.icon('check-circle')}<h2 class="ui-title">${o.length > 1 ? `${o.length} orders sent` : 'Order sent'}</h2></div><div>${o.map((x) => `<div class="so"><div><b>${esc(SUP[x.s].name)}</b><span class="ui-num">${cash(x.t + (x.t < SUP[x.s].min ? SUP[x.s].fee : 0))}</span></div><p class="ui-small ui-muted">${plural(x.l.length, 'item')}${x.t < SUP[x.s].min ? `, with ${plain(SUP[x.s].fee)} for delivery` : ''}, here on ${day(SUP[x.s].here)}</p></div>`).join('')}</div><p>You can still change them until 4 pm. Next week the guide starts empty, with the same levels.</p><div><button class="ui-btn" type="button" id="edit">Change the orders</button></div>`; ui.settle(d); focusOn($('h2', d)); }
+  for (const x of ['go', 'go2']) by(x).addEventListener('click', sent);
+  by('done').addEventListener('click', (e) => { if (e.target.closest('#edit')) { by('done').hidden = true; by('form').hidden = by('bar').hidden = false; focusOn(by('s-h')); } });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state, rest = [6, 22, 3, 4, 3, 1]; let k = 0;
+    I = PLACES.flatMap(([place, l]) => l.map(([name, sup, unit, pack, packed, price, par, use, lf]) => ({ id: 'i' + k++, place, name, sup, unit, pack, packed, price, par, use, left: s === 'empty' ? '' : String(lf), own: null })));
+    if (['all-counted', 'sent', 'your-own-amount'].includes(s)) I.filter((i) => i.left === '').forEach((i, n) => { i.left = String(rest[n]); });
+    if (s === 'your-own-amount') I[0].own = 8; if (s === 'small-order') I.forEach((i, n) => { i.left = n === 0 ? '4' : String(i.par); });
+    table(); sum(); if (s === 'sent') sent(); if (s === 'change-the-level') { cur = I[4]; setTimeout(() => $('[data-id="i4"] [data-lev]').click(), 60); }
+  });
+}
+</script>
+</body>
+</html>

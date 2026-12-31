@@ -3,7 +3,7 @@
 
 84 of 86 days: each day is a dot, and a slip empties one dot instead of the whole count.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Changes where slips are normal: smoking, drinking, eating, screen time.
@@ -76,3 +76,4 @@ Number and button first, then the months one below the other.
 - [Days since counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/days-since-counter.md): One large number counts the days since the last one, with what you have saved below.
 - [Habit page with run, share and calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/habit-page.md): One habit: today’s button, days in a row, share done, and a calendar you can correct.
 - [Weekly goal streak](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/weekly-goal-streak.md) in Badges, ranks and streaks: Pick how many days a week; a ring fills up and whole weeks count in a row.
+- Alternative to [Help with a craving right now](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/help-with-a-craving.md): One button starts five minutes to wait out: breathe along, see your reasons, call somebody.

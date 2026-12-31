@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text round a picture</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+body { min-height: 100vh; background: var(--surface-2); }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 312px; min-height: 100vh; }
+.desk { padding: 28px 24px; display: grid; justify-items: center; align-content: start; min-width: 0; }
+.page.ui-paper { position: relative; width: 100%; max-width: 640px; margin: 0; padding: 0; border-radius: 0; box-shadow: 0 0 0 1px var(--line), var(--shadow); overflow: hidden; }
+.page h2 { position: absolute; margin: 0; font-size: 32px; line-height: 38px; letter-spacing: -.02em; }
+.ln { position: absolute; margin: 0; font: 15px/22px Georgia, 'Times New Roman', serif; white-space: nowrap; }
+.pic { position: absolute; cursor: move; touch-action: none; } .pic svg { display: block; width: 100%; height: 100%; overflow: visible; } .pic:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pic.is-box::after { content: ''; position: absolute; inset: 0; box-shadow: 0 0 0 1px var(--accent); pointer-events: none; }
+.zone { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; } .zone path { fill: color-mix(in oklab, var(--accent) 9%, transparent); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.h { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; display: grid; place-items: center; touch-action: none; border-radius: 50%; } .h::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--accent); } .h:focus-visible { outline: 2px solid var(--accent); } .h.is-x { cursor: ew-resize; } .h.is-y { cursor: ns-resize; } .h.is-size { cursor: nwse-resize; } .h.is-size::before { border-radius: 2px; background: var(--accent); }
+.side { background: var(--surface); border-left: 1px solid var(--line); padding: 16px 20px 24px; }
+.hd { display: flex; align-items: center; margin-bottom: 14px; } .hd h1 { margin: 0; flex: 1; font-size: var(--fs-16); line-height: var(--lh-16); }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ways button { display: grid; gap: 4px; justify-items: center; padding: 10px 4px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; cursor: pointer; } .ways button:hover { background: var(--wash-1); } .ways button[aria-checked=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); font-weight: 500; } .ways svg { width: 64px; height: 44px; }
+.sec { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; } .sec h2 { margin: 0 0 10px; font-size: var(--fs-14); line-height: 20px; font-weight: 600; }
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; } .four .ui-label { font-weight: 400; color: var(--text-muted); font-size: 13px; } .four .ui-input { min-width: 0; } .link { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+.note { display: flex; gap: 8px; margin: 0; font-size: var(--fs-13); line-height: 20px; } .note svg { flex: none; margin-top: 2px; } .note.w svg { color: var(--warn); } .note + .note { margin-top: 8px; }
+@media (max-width: 860px) {
+  .work { display: block; } .desk { padding: 12px 12px 0; } .page h2 { font-size: 26px; line-height: 32px; }
+  body { padding-bottom: 47vh; } .side { position: fixed; inset: auto 0 0; height: 46vh; box-sizing: border-box; overflow-y: auto; border: 0; border-radius: 16px 16px 0 0; box-shadow: 0 0 0 1px var(--line), var(--shadow); padding: 10px 16px 24px; z-index: 5; } .hd { margin-bottom: 8px; } .ways { grid-template-columns: repeat(4, 1fr); gap: 6px; } .ways svg { width: 48px; height: 34px; } .ways button { font-size: var(--fs-12); } .h { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+}
+</style>
+</head>
+<body>
+<main class="work">
+  <section class="desk" aria-label="Page"><div class="page ui-paper" id="page"></div></section>
+  <aside class="side" id="side">
+    <div class="hd"><h1>Text round the picture</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z"><i data-ui-icon="undo"></i></button></div>
+    <div class="ways" id="ways" role="radiogroup" aria-label="Text round the picture"></div>
+    <div class="sec" id="dsec"><h2 id="dh">Distance</h2><div class="four" id="four"></div><label class="link" id="linkw"><span>Same on all sides</span><input class="ui-switch" type="checkbox" role="switch" id="link"></label></div>
+    <div class="sec" id="ssec"><h2>Text stands</h2><span class="ui-select"><select id="where" aria-label="Text stands"><option value="both">On both sides</option><option value="left">Only on the left</option><option value="right">Only on the right</option><option value="wide">On the wider side</option></select></span></div>
+    <div class="sec" id="notes" role="status"></div>
+  </aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), SVG = (d, box = '0 0 64 44') => `<svg viewBox="${box}" aria-hidden="true">${d}</svg>`;
+const TEXT = ['Your first day starts at nine at the front desk. Priya Raghunathan meets you there, gives you a key card and walks you round both floors. Nobody expects you to remember every name, and there is no test at the end.',
+  'Your computer is ready on your desk, with your email, calendar and chat already set up. If something is missing, the help desk on the first floor is open from eight to five. Bring a photo for your card.',
+  'In the afternoon you sit with your team. They show you the projects you will work on, and you decide together what comes first. The plant by the window is yours to water if you want it.',
+  'Wednesday is for people. You have four short meetings with colleagues from sales, the warehouse, accounts and support. Each takes thirty minutes and has one question: what do you need from us, and what do we need from you?',
+  'On Thursday you start on something real. Your team has picked a small job that can be finished in two days. It will be used, so it matters. Ask as often as you like. Everybody here was new once, and most of us still ask.',
+  'Lunch is at half past twelve in the kitchen on the second floor. Bring your own or join the group that walks to the market. Tell Priya if there is something you cannot eat, so that the team lunch works for you too.',
+  'On Friday at three everybody shows what they made, with cake.'];
+/* the picture: a pot plant, 200 by 240, and the points of its outline */
+const LEAF = [[-150, 96, 24], [-32, 98, 24], [-128, 112, 26], [-54, 112, 26], [-106, 122, 26], [-76, 124, 26], [-90, 128, 27]], ROOT = [100, 158];
+const tone = (p) => `color-mix(in oklab, var(--accent) ${p}%, var(--surface))`;
+const leaf = ([a, l, w], i) => `<g transform="translate(${ROOT}) rotate(${a})"><path d="M0 0C${l * .25} ${-w} ${l * .75} ${-w * .9} ${l} 0Z" fill="${tone(48 + i % 3 * 12)}"/><path d="M0 0C${l * .25} ${w} ${l * .75} ${w * .9} ${l} 0Z" fill="${tone(66 + i % 3 * 12)}"/></g>`;
+const PLANT = `<svg viewBox="0 0 200 240" role="img" aria-label="Plant in a pot">${LEAF.map(leaf).join('')}<path d="M52 152h96l-14 84H66z" fill="${tone(34)}"/><path d="M46 146h108v18H46z" fill="${tone(24)}"/></svg>`;
+const OUT = [...LEAF.flatMap(([a, l, w]) => { const r = a * Math.PI / 180, p = []; for (let t = 0; t <= 1.001; t += .05) { const x = 3 * (1 - t) ** 2 * t * l * .25 + 3 * (1 - t) * t * t * l * .75 + t ** 3 * l, y = 3 * (1 - t) ** 2 * t * w + 3 * (1 - t) * t * t * w * .9; for (const s of [1, -1]) p.push([ROOT[0] + x * Math.cos(r) - s * y * Math.sin(r), ROOT[1] + x * Math.sin(r) + s * y * Math.cos(r)]); } return p; }), ...Array.from({ length: 11 }, (_, i) => [[46, 146 + i * 1.8], [154, 146 + i * 1.8], [52 + i * 1.4, 152 + i * 8.4], [148 - i * 1.4, 152 + i * 8.4], [66 + i * 6.8, 236], [46 + i * 10.8, 146]]).flat()];
+const NAMES = { none: 'No wrap', box: 'Box', outline: 'Outline', jump: 'Jump over' };
+const lines = (f) => [4, 10, 16, 22, 28, 34, 40].map(f).join(''), bar = (a, b, y) => `<path d="M${a} ${y}H${b}" stroke="currentColor" stroke-width="2" opacity=".55"/>`, thing = `<circle cx="32" cy="17" r="8" fill="${tone(70)}"/><path d="M27 25h10l-2 8h-6z" fill="${tone(45)}"/>`;
+const ICON = { none: SVG(lines((y) => bar(2, 62, y)) + thing), box: SVG(lines((y) => y > 6 && y < 36 ? bar(2, 20, y) + bar(44, 62, y) : bar(2, 62, y)) + thing), outline: SVG(lines((y) => { const g = { 10: 10, 16: 12, 22: 10, 28: 8, 34: 6 }[y]; return g ? bar(2, 32 - g, y) + bar(32 + g, 62, y) : bar(2, 62, y); }) + thing), jump: SVG(lines((y) => y > 4 && y < 40 ? '' : bar(2, 62, y)) + thing) };
+$('ways').innerHTML = Object.entries(NAMES).map(([k, n]) => `<button type="button" role="radio" data-way="${k}">${ICON[k]}<span>${n}</span></button>`).join('');
+/* one page, 160 mm wide. x, y and w of the picture are in millimetres from the edge of the paper */
+let W = 640, H = 0, M = 4, cols = 2, S = { way: 'outline', x: 57, y: 52, w: 46, d: { t: 3, r: 3, b: 3, l: 3 }, link: true, where: 'both' }, past = [], active = false;
+const RATIO = 1.2, LH = 22, MIN = 11, ctx = document.createElement('canvas').getContext('2d'); ctx.font = "15px Georgia, 'Times New Roman', serif"; const wide = new Map(), width = (w) => { if (!wide.has(w)) wide.set(w, ctx.measureText(w).width); return wide.get(w); }, SP = width(' ');
+const pic = () => ({ x: S.x * M, y: S.y * M, w: S.w * M, h: S.w * M * RATIO }), dist = () => ({ t: S.d.t * M, r: S.d.r * M, b: S.d.b * M, l: S.d.l * M });
+/** What a line between y0 and y1 may not touch: [from, to], or nothing. */
+function taken(y0, y1) {
+  const p = pic(), d = dist(); if (S.way === 'none') return null;
+  if (S.way === 'outline') { const k = p.w / 200, D = d.r; let a = Infinity, b = -Infinity; for (const [px, py] of OUT) { const x = p.x + px * k, y = p.y + py * k, v = y < y0 ? y0 - y : y > y1 ? y - y1 : 0; if (v > D || (v === 0 && D === 0 && (y < y0 || y > y1))) continue; const q = Math.sqrt(D * D - v * v); a = Math.min(a, x - q); b = Math.max(b, x + q); } return a < b ? [a, b] : null; }
+  if (y1 <= p.y - d.t || y0 >= p.y + p.h + d.b) return null; return S.way === 'jump' ? [-1e4, 1e4] : [p.x - d.l, p.x + p.w + d.r];
+}
+const colsAt = () => { const m = cols === 2 ? 14 * M : 6 * M, gap = 7 * M, top = (cols === 2 ? 14 : 6) * M + 58; return Array.from({ length: cols }, (_, i) => { const w = (W - 2 * m - (cols - 1) * gap) / cols; return { x: m + i * (w + gap), w, y: top, end: H - (cols === 2 ? 14 : 8) * M }; }); };
+/** Fills line after line with whole words, in every free piece of it. */
+function flow() {
+  const words = TEXT.flatMap((t, p) => t.split(' ').map((w, i, a) => ({ w, first: !i && p, last: i === a.length - 1 }))), C = colsAt(); let i = 0, html = '', thin = 0;
+  for (const c of C) for (let y = c.y; y + LH <= c.end && i < words.length; y += LH) {
+    const t = taken(y + 1, y + LH - 1); let free = [[c.x, c.x + c.w]];
+    if (t && t[1] > c.x && t[0] < c.x + c.w) { const L = [c.x, Math.min(t[0], c.x + c.w)], R = [Math.max(t[1], c.x), c.x + c.w], lw = L[1] - L[0], rw = R[1] - R[0]; free = S.where === 'left' ? [L] : S.where === 'right' ? [R] : S.where === 'wide' ? [lw >= rw ? L : R] : [L, R]; if (S.way === 'jump') free = []; free = free.filter(([a, b]) => b - a >= MIN * M); }
+    for (const [a, b] of free) { let x = words[i]?.first ? 14 : 0, n = 0, end = false; const from = i; while (i < words.length && !end) { const w = width(words[i].w); if (n && x + SP + w > b - a || !n && w > b - a) break; if (n && words[i].first) break; x += (n ? SP : 0) + w; n++; end = words[i].last; i++; } if (!n) continue;
+      const line = words.slice(from, i), ind = line[0].first ? 14 : 0, room = b - a - x, add = !end && n > 1 && room / (n - 1) < 16 ? room / (n - 1) : 0; if (n < 3 && !end) thin++; html += `<p class="ln" style="left:${(a + ind).toFixed(1)}px;top:${y}px;word-spacing:${add.toFixed(2)}px">${esc(line.map((q) => q.w).join(' '))}</p>`; if (end && words[i]?.first !== false) { /* the next paragraph starts on its own line */ } if (end) break; }
+  }
+  return { html, thin, left: words.length - i };
+}
+/** The dashed line where the words stop. */
+function zone() {
+  const p = pic(), d = dist(); if (S.way === 'none') return ''; const C = colsAt();
+  if (S.way === 'box') return `M${p.x - d.l} ${p.y - d.t}H${p.x + p.w + d.r}V${p.y + p.h + d.b}H${p.x - d.l}Z`;
+  if (S.way === 'jump') return C.filter((c) => p.x < c.x + c.w && p.x + p.w > c.x || true).map((c) => `M${c.x} ${p.y - d.t}H${c.x + c.w}V${p.y + p.h + d.b}H${c.x}Z`).join('');
+  const L = [], R = []; for (let y = p.y - d.r - 2; y <= p.y + p.h + d.r + 2; y += 3) { const t = taken(y - .5, y + .5); if (t) { L.push([t[0], y]); R.unshift([t[1], y]); } } return L.length ? 'M' + [...L, ...R].map((q) => q.map((v) => v.toFixed(1)).join(' ')).join('L') + 'Z' : '';
+}
+function handles() {
+  const p = pic(), d = dist(), cx = p.x + p.w / 2, cy = p.y + p.h / 2, mid = p.y + p.h * .4, t = S.way === 'outline' ? taken(mid - .5, mid + .5) : null;
+  const l = S.way === 'box' ? [['t', cx, p.y - d.t], ['r', p.x + p.w + d.r, cy], ['b', cx, p.y + p.h + d.b], ['l', p.x - d.l, cy]] : S.way === 'jump' ? [['t', cx, p.y - d.t], ['b', cx, p.y + p.h + d.b]] : S.way === 'outline' ? [['r', t?.[1] ?? p.x + p.w, mid]] : [];
+  return [...l, ['size', p.x + p.w, p.y + p.h]];
+}
+const SIDE = { t: 'above', r: 'right', b: 'below', l: 'left' };
+function draw() {
+  W = $('page').clientWidth; cols = W > 500 ? 2 : 1; M = cols === 2 ? W / 160 : W / 90; H = cols === 2 ? Math.round(W * 1.1) : 1240; const f = flow(), p = pic(), c = colsAt()[0], foc = document.activeElement?.dataset?.h ?? (document.activeElement?.id === 'pic' ? 'pic' : '');
+  $('page').style.height = H + 'px';
+  $('page').innerHTML = `<h2 style="left:${c.x}px;top:${c.y - 58}px">Your first week</h2>${S.way === 'none' ? '' : f.html}<div class="pic ${S.way === 'box' || S.way === 'none' ? 'is-box' : ''}" id="pic" tabindex="0" role="group" aria-roledescription="movable picture" aria-label="Plant in a pot. Arrow keys move it" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px">${PLANT}</div>${S.way === 'none' ? f.html : `<svg class="zone" aria-hidden="true"><path d="${zone()}"/></svg>`}${handles().map(([k, x, y]) => `<span class="h ${k === 'size' ? 'is-size' : /[rl]/.test(k) ? 'is-x' : 'is-y'}" data-h="${k}" role="slider" tabindex="0" aria-label="${k === 'size' ? 'Width of the picture' : S.way === 'outline' ? 'Distance all round' : 'Distance ' + SIDE[k]}" aria-valuemin="${k === 'size' ? 15 : 0}" aria-valuemax="${k === 'size' ? 80 : 20}" aria-valuenow="${k === 'size' ? S.w : S.d[k]}" aria-valuetext="${k === 'size' ? S.w : S.d[k]} millimetres" style="left:${x}px;top:${y}px"></span>`).join('')}`;
+  if (foc) (foc === 'pic' ? $('pic') : $('page').querySelector(`[data-h="${foc}"]`))?.focus({ preventScroll: true });
+  document.querySelectorAll('[data-way]').forEach((b) => { const on = b.dataset.way === S.way; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+  $('dsec').hidden = S.way === 'none'; $('ssec').hidden = !['box', 'outline'].includes(S.way); $('linkw').hidden = S.way !== 'box'; $('link').checked = S.link; $('where').value = S.where; $('undo').disabled = !past.length;
+  const want = S.way === 'outline' ? 'r' : S.way === 'jump' ? 'tb' : 'tblr'; if ($('four').dataset.k !== want) { $('four').dataset.k = want; $('four').innerHTML = [...want].map((k) => `<div class="ui-field"><label class="ui-label" for="d-${k}">${want === 'r' ? 'All round' : SIDE[k][0].toUpperCase() + SIDE[k].slice(1)}</label><div class="ui-control"><input class="ui-input ui-input--num" id="d-${k}" data-d="${k}" inputmode="decimal"><span class="ui-control__affix">mm</span></div></div>`).join(''); }
+  document.querySelectorAll('[data-d]').forEach((i) => { if (!i.dataset.typing) i.value = S.d[i.dataset.d]; });
+  const N = []; if (S.way === 'none') N.push(['w', 'The words run over the picture. Good for a pale background, hard to read on anything else.']); if (f.thin > 2) N.push(['w', `${f.thin} short lines hold only one or two words. Move the picture, or let the text stand on one side.`]); if (f.left) N.push(['w', `${f.left} words do not fit on this page any more.`]); if (!N.length) N.push(['', 'All words fit.']);
+  const h = N.map(([k, t]) => `<p class="note ${k}">${ui.icon(k ? 'alert' : 'check', 'sm')}<span>${t}</span></p>`).join(''); if ($('notes').dataset.h !== h) { $('notes').dataset.h = h; $('notes').innerHTML = h; }
+}
+let lastKey = '', lastAt = 0; const keep = (k = '') => { if (k && k === lastKey && Date.now() - lastAt < 900) { lastAt = Date.now(); return; } past.push(JSON.stringify(S)); lastKey = k; lastAt = Date.now(); };
+const half = (v) => Math.round(v * 2) / 2, setD = (k, v) => { v = clamp(half(v), 0, 20); if (S.way === 'outline' || S.way === 'box' && S.link) S.d = { t: v, r: v, b: v, l: v }; else S.d = { ...S.d, [k]: v }; };
+const hold = () => { S.w = clamp(half(S.w), 15, cols === 2 ? 80 : 66); const pw = W / M, ph = H / M; S.x = clamp(half(S.x), 0, pw - S.w); S.y = clamp(half(S.y), 0, ph - S.w * RATIO); };
+$('page').addEventListener('pointerdown', (e) => {
+  const h = e.target.closest('[data-h]'), p = e.target.closest('#pic'); if (e.button || !h && !p) return; e.preventDefault(); const was = JSON.parse(JSON.stringify(S)), x0 = e.clientX, y0 = e.clientY; let moved = false; (h ?? p).focus({ preventScroll: true });
+  const move = (v) => { if (v.pointerId !== e.pointerId) return; const dx = (v.clientX - x0) / M, dy = (v.clientY - y0) / M; if (!moved) { if (Math.hypot(dx, dy) < .5) return; past.push(JSON.stringify(was)); lastKey = ''; moved = true; } if (h) { const k = h.dataset.h; if (k === 'size') S.w = was.w + dx; else setD(k, was.d[k] + { r: dx, l: -dx, t: -dy, b: dy }[k]); } else { S.x = was.x + dx; S.y = was.y + dy; } hold(); draw(); };
+  const up = (v) => { if (v.pointerId !== e.pointerId) return; removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); }; addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+});
+$('page').addEventListener('keydown', (e) => { const v = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key]; if (!v) return; const k = e.target.dataset.h, n = e.shiftKey ? 5 : 1; e.preventDefault(); keep('k' + (k ?? 'pic')); if (k) { const by = (v[0] - v[1]) * n * (k === 'size' ? 1 : .5); if (k === 'size') S.w += by; else setD(k, S.d[k] + by); } else if (e.target.id === 'pic') { S.x += v[0] * n; S.y += v[1] * n; } hold(); draw(); });
+const way = (k) => { if (k === S.way) return; keep(); S.way = k; draw(); }; $('ways').onclick = (e) => { const b = e.target.closest('[data-way]'); if (b) way(b.dataset.way); };
+$('ways').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const l = Object.keys(NAMES), k = l[(l.indexOf(S.way) + d + 4) % 4]; way(k); $('ways').querySelector(`[data-way="${k}"]`).focus(); };
+$('four').addEventListener('input', (e) => { const i = e.target, n = parseFloat(i.value.replace(',', '.')); if (!Number.isFinite(n)) return; i.dataset.typing = 1; keep('t' + i.dataset.d); setD(i.dataset.d, n); draw(); }); $('four').addEventListener('focusout', (e) => { delete e.target.dataset.typing; e.target.value = S.d[e.target.dataset.d]; });
+$('four').addEventListener('keydown', (e) => { const d = { ArrowUp: .5, ArrowDown: -.5 }[e.key], i = e.target; if (!d) return; e.preventDefault(); delete i.dataset.typing; keep('t' + i.dataset.d); setD(i.dataset.d, S.d[i.dataset.d] + d); draw(); });
+$('link').onchange = () => { keep(); S.link = $('link').checked; if (S.link) setD('r', S.d.r); draw(); }; $('where').onchange = () => { keep(); S.where = $('where').value; draw(); };
+$('undo').onclick = () => { if (!past.length) return; S = JSON.parse(past.pop()); lastKey = ''; draw(); ui.say('Undone'); };
+if (innerWidth <= 860) { S.x = 40; S.y = 34; S.w = 44; S.d = { t: 2, r: 2, b: 2, l: 2 }; }
+const st = ui.state; if (st === 'box') Object.assign(S, { way: 'box' }); if (st === 'jump-over') S.way = 'jump'; if (st === 'no-wrap') S.way = 'none'; if (st === 'short-lines') Object.assign(S, innerWidth > 860 ? { way: 'box', x: 34, w: 40 } : { way: 'box', x: 22 });
+addEventListener('resize', () => { if ($('page').clientWidth !== W) draw(); }); draw();
+</script>
+</body>
+</html>

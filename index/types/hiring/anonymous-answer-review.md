@@ -3,7 +3,7 @@
 
 Everyone’s answers to one question under each other, without names, each scored 1 to 5.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Jobs, grants and courses where applicants answer three to five questions and two or three people score.

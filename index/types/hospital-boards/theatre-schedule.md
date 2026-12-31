@@ -3,7 +3,7 @@
 
 Theatres as rows, the day as a time line. A late case pushes the ones after it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Theatre managers with 2 to 12 rooms and cases of different length

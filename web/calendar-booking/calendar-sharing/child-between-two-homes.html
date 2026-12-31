@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Child between two homes: ready pattern, holidays on top, ask to swap a night</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; } [hidden] { display: none !important; }
+  .pg { max-width: 1120px; margin: 0 auto; padding: 32px 32px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 48px; align-items: start; }
+  .top { grid-column: 1 / -1; } h1 { font-size: var(--fs-24); line-height: 32px; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  #mon:focus { outline: none; } #news { grid-column: 1 / -1; } #news:empty { display: none; }
+  .bar { display: flex; align-items: center; gap: 4px; margin-bottom: 12px; } .bar h2 { font-size: var(--fs-20); line-height: 28px; flex: 1; }
+  .wd, .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .wd { font-size: var(--fs-13); color: var(--text-muted); padding-bottom: 6px; } .wd span { padding-left: 8px; }
+  .n { --h: var(--c1); min-height: 80px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px; border: 1px solid transparent; border-radius: var(--r-md); background: color-mix(in oklab, var(--h) 20%, var(--surface)); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .n.d { --h: var(--c2); background: color-mix(in oklab, var(--h) 24%, var(--surface)); } .n:hover { border-color: var(--h); } .n:disabled { cursor: default; border-color: transparent; }
+  .n i { font-style: normal; font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; } .n b { font-weight: var(--fw-strong); line-height: 20px; } .n small { font-size: var(--fs-12); line-height: 16px; max-width: 100%; overflow-wrap: anywhere; }
+  .n.off { background: none; } .n.off b { font-weight: var(--fw-regular); color: var(--text-muted); } .n.off i { color: var(--text-muted); } .n.now i { background: var(--strong); color: var(--on-strong); border-radius: 9px; padding: 0 6px; margin-left: -4px; }
+  .n.ask { border: 2px dashed var(--text); padding: 7px; }
+  .foot { margin-top: 12px; }
+  .side { display: grid; gap: 28px; } .side section { display: grid; gap: 12px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two b { display: block; font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .two span { font-size: var(--fs-13); color: var(--text-muted); }
+  .share { display: flex; gap: 2px; height: 10px; } .share span { border-radius: 3px; background: var(--c1); } .share span + span { background: var(--c2); }
+  .key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c1); margin-right: 6px; } .key.d { background: var(--c2); }
+  .hol { list-style: none; padding: 0; } .hol li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); } .hol small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .pats { display: grid; gap: 8px; } .pats .ui-choice__text { gap: 6px; } .dots { display: flex; gap: 2px; } .dots i { flex: 1; max-width: 22px; height: 16px; border-radius: 3px; background: color-mix(in oklab, var(--c1) 60%, var(--surface)); } .dots i.d { background: color-mix(in oklab, var(--c2) 60%, var(--surface)); } .dots i:nth-child(7) { margin-right: 8px; }
+  @media (max-width: 960px) { .pg { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { #news .ui-alert { flex-wrap: wrap; } #news .ui-alert__body { flex: 1 1 220px; } #news .ui-row { flex: 1 0 100%; } #news .ui-row .ui-btn { flex: 1; } .pg { padding: 20px 12px 40px; } .wd, .cal { gap: 3px; } .wd span { padding-left: 4px; } .n { min-height: 64px; padding: 5px 4px; } .n.ask { padding: 4px 3px; } .n b { font-size: var(--fs-12); font-weight: var(--fw-medium); } .n small { display: none; } .n.h::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--text); margin-top: 2px; } .n.now i { padding: 0 4px; margin-left: -2px; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="top"><h1>Mia’s nights</h1><p class="ui-muted">Shared by you and Daniel. Each day shows where she sleeps that night.</p></header>
+  <div id="news" aria-live="polite"></div>
+  <section aria-labelledby="mon"><div class="bar"><h2 id="mon"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></div>
+    <div class="wd" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="cal" id="cal" role="group" aria-labelledby="mon"></div>
+    <p class="ui-small ui-muted foot">Press a day to ask for a swap. Handover is at 5 pm, at the home she leaves.</p></section>
+  <aside class="side">
+    <section aria-labelledby="sh"><h2 id="sh">Share of nights in 2027</h2><div class="two" id="two"></div><div class="share" id="share" aria-hidden="true"></div></section>
+    <section aria-labelledby="ph"><div class="ui-heading"><h2 id="ph">Pattern</h2><button class="ui-btn ui-btn--sm" id="change">Change</button></div><div><p class="ui-strong" id="pn"></p><p class="ui-small ui-muted" id="pd"></p></div></section>
+    <section aria-labelledby="hh"><h2 id="hh">Holidays, instead of the pattern</h2><ul class="hol" id="hol"></ul></section>
+  </aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pat" aria-labelledby="pat-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pat-t">Choose a pattern</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="pats" id="pats" role="radiogroup" aria-label="Pattern"></div><div class="ui-field"><span class="ui-label" id="fl">Who starts on Monday 28 December</span><span class="ui-segment" id="first" role="group" aria-labelledby="fl" style="justify-self:start"><button type="button" data-value="I" aria-pressed="true">You</button><button type="button" data-value="D" aria-pressed="false">Daniel</button></span></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="use">Show in the calendar</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="swap" aria-labelledby="sw-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sw-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p id="sw-p"></p><div class="ui-choices ui-choices--list" role="radiogroup" id="sw-l"></div><div class="ui-field"><label class="ui-label" for="why">Reason <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="why" autocomplete="off" placeholder="My sister visits from Perth"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Ask Daniel</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, ready = (f) => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f), { once: true });
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dt = (s) => D.fromIso(s), long = (s) => `${DAY[dt(s).getDay()]} ${dt(s).getDate()} ${MON[dt(s).getMonth()]}`, short = (s) => `${DAY[dt(s).getDay()].slice(0, 3)} ${dt(s).getDate()} ${MON[dt(s).getMonth()].slice(0, 3)}`, add = (s, n) => D.iso(D.addDays(dt(s), n));
+const TODAY = '2026-12-28', NAME = { I: 'You', D: 'Daniel' }, other = (w) => (w === 'I' ? 'D' : 'I');
+// 14 nights from a Monday; A starts
+const PAT = { 223: ['2-2-3', 'AABBAAABBAABBB', 'Two nights, two nights, three nights, then the other way round'], 2255: ['2-2-5-5', 'AABBAAAAABBBBB', 'Weekdays always the same, weekends in turn'], week: ['Week about', 'AAAAAAABBBBBBB', 'Seven nights each, handover on Monday'], wend: ['Every second weekend', 'AAAAAAAAAAABBB', 'One main home, with Friday to Sunday night every other week'] };
+const HOL = () => [['bday', 'Mia’s birthday', '2027-01-19', '2027-01-19', 'I'], ['sum', 'Last week of summer', '2027-01-22', '2027-01-27', 'D'], ['eas', 'Easter', '2027-03-26', '2027-03-29', 'I'], ['mum', 'Mother’s Day', '2027-05-09', '2027-05-09', 'I'], ['dad', 'Father’s Day', '2027-09-05', '2027-09-05', 'D'], ['xmas', 'Christmas', '2027-12-24', '2027-12-26', 'D']].map(([id, n, a, b, who]) => ({ id, n, a, b, who }));
+let plan, agreed, sent, swaps, ask, month, night;
+const copy = (p) => ({ ...p, hol: p.hol.map((h) => ({ ...h })) }), gap = (a, b) => Math.round((dt(b) - dt(a)) / 864e5);
+const holiday = (s) => plan.hol.find((h) => h.who !== 'P' && s >= h.a && s <= h.b);
+const base = (s, p = plan) => { const k = PAT[p.pat][1][((gap(TODAY, s) % 14) + 14) % 14]; return k === 'A' ? p.first : other(p.first); };
+const who = (s) => swaps[s] || holiday(s)?.who || base(s);
+const share = () => { let n = 0; for (let s = '2027-01-01'; s < '2028-01-01'; s = add(s, 1)) if (who(s) === 'I') n++; return n; };
+function draw() {
+  const f = document.activeElement?.dataset?.d, first = `${month}-01`, start = add(first, -((dt(first).getDay() + 6) % 7)), cells = [];
+  $('mon').textContent = `${MON[+month.slice(5) - 1]} ${month.slice(0, 4)}`; $('prev').disabled = month <= '2026-12';
+  for (let i = 0, s = start; i < 42; i++, s = add(s, 1)) { if (i % 7 === 0 && i && s.slice(0, 7) > month) break; const w = who(s), h = holiday(s), out = s < TODAY, a = ask && (s === ask.give || s === ask.take), sw = swaps[s];
+    cells.push(`<button class="n ${w === 'D' ? 'd' : ''} ${out ? 'off' : ''} ${s === TODAY ? 'now' : ''} ${h ? 'h' : ''} ${a ? 'ask' : ''}" data-d="${s}" ${out ? 'disabled' : ''} aria-label="${long(s)}, night with ${w === 'I' ? 'you' : 'Daniel'}${h ? `, ${h.n}` : ''}${a ? ', swap asked' : ''}"><i>${dt(s).getDate()}</i><b>${out && s < '2026-12-28' ? '' : NAME[w]}</b>${a ? '<small>Swap asked</small>' : sw ? '<small>Swapped</small>' : h && (s === h.a || dt(s).getDay() === 1 || i === 0) ? `<small>${h.n}</small>` : ''}</button>`); }
+  $('cal').innerHTML = cells.join(''); if (f) $('cal').querySelector(`[data-d="${f}"]`)?.focus({ preventScroll: true });
+  const n = share(), pc = Math.round(n / 3.65); $('two').innerHTML = `<div><b>${pc}%</b><span><i class="key"></i>You, ${n} nights</span></div><div><b>${100 - pc}%</b><span><i class="key d"></i>Daniel, ${365 - n} nights</span></div>`; $('share').innerHTML = `<span style="flex:${n}"></span><span style="flex:${365 - n}"></span>`;
+  $('pn').textContent = PAT[plan.pat][0]; $('pd').textContent = PAT[plan.pat][2]; news();
+}
+function drawHol() { $('hol').innerHTML = plan.hol.map((h) => `<li><span>${h.n}<small>${h.a === h.b ? short(h.a) : `${short(h.a)} to ${short(h.b)}`}</small></span><span class="ui-select ui-select--sm"><select data-h="${h.id}" aria-label="Who has Mia, ${h.n}">${[['I', 'You'], ['D', 'Daniel'], ['P', 'As pattern']].map(([v, t]) => `<option value="${v}" ${v === h.who ? 'selected' : ''}>${t}</option>`).join('')}</select></span></li>`).join(''); }
+const same = () => JSON.stringify(plan) === JSON.stringify(agreed);
+function news() { let h = '';
+  if (!same() && sent) h = `<div class="ui-alert">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Daniel has the new plan and has not answered yet</p><p>You see the new plan. Until he says yes, the old one counts.</p></div><button class="ui-btn ui-btn--sm" data-a="drop">Take it back</button></div>`;
+  else if (!same()) h = `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">A new plan, not agreed yet</p><p>Daniel sees it when you send it. Until he says yes, the old plan counts.</p></div><span class="ui-row"><button class="ui-btn ui-btn--sm" data-a="drop">Go back</button><button class="ui-btn ui-btn--sm ui-btn--primary" data-a="plan">Send to Daniel</button></span></div>`;
+  else if (ask?.by === 'D') h = `<div class="ui-alert ui-alert--info">${ui.icon('refresh')}<div class="ui-alert__body"><p class="ui-alert__title">Daniel asks to swap: he takes ${short(ask.give)}, you take ${short(ask.take)}</p><p>“My parents are here on Saturday.” The share of nights stays the same.</p></div><span class="ui-row"><button class="ui-btn ui-btn--sm" data-a="no">Decline</button><button class="ui-btn ui-btn--sm ui-btn--primary" data-a="yes">Accept</button></span></div>`;
+  else if (ask) h = `<div class="ui-alert">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Waiting for Daniel: ${ask.text}</p><p>Nothing changes until he says yes. He is asked again tomorrow at 9 am.</p></div><button class="ui-btn ui-btn--sm" data-a="back">Take it back</button></div>`;
+  if ($('news').innerHTML !== h) $('news').innerHTML = h; }
+function openSwap(s) {
+  if (!same()) return ui.toast('First send or drop the new plan'); if (ask) return ui.toast(ask.by === 'D' ? 'Answer Daniel’s request first' : 'One swap at a time. Take the first one back to change it');
+  night = s; const w = who(s), end = (x) => [5, 6].includes(dt(x).getDay()), c = []; for (let k = 1; k < 22 && c.length < 12; k++) for (const x of [add(s, k), add(s, -k)]) if (x > TODAY && who(x) !== w && !holiday(x) && !swaps[x]) c.push(x);
+  const best = [...c.filter((x) => end(x) === end(s)), ...c.filter((x) => end(x) !== end(s))].slice(0, 3).sort();
+  $('sw-t').textContent = long(s); $('sw-p').textContent = w === 'D' ? 'Mia is with Daniel. Ask him for this night, and give him one of yours.' : 'Mia is with you. Ask Daniel to take this night, and take one of his.';
+  $('sw-l').setAttribute('aria-label', 'In return'); $('sw-l').innerHTML = [...best.map((x) => [x, `${w === 'D' ? 'Daniel gets' : 'You get'} ${long(x)}`, 'Share of nights stays the same']), ['', 'Nothing in return', w === 'D' ? 'One night more for you' : 'One night more for Daniel']].map(([v, t, d], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="ret" value="${v}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${d}</span></span></label>`).join('');
+  $('why').value = ''; ui.open('swap'); }
+$('send').onclick = () => { const x = document.querySelector('[name=ret]:checked').value, mine = who(night) === 'I'; ask = { by: 'I', give: night, take: x, text: mine ? `he takes ${short(night)}${x ? `, you take ${short(x)}` : ''}` : `you take ${short(night)}${x ? `, he takes ${short(x)}` : ''}` }; ui.close('swap'); draw(); ui.say('Daniel is asked'); };
+$('news').onclick = (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+  if (a === 'drop') { const old = plan, was = sent; plan = copy(agreed); sent = false; drawHol(); ui.toast('Back to the plan you agreed on', { action: 'Undo', onAction() { plan = old; sent = was; drawHol(); draw(); } }); } if (a === 'plan') { sent = true; ui.say('Sent to Daniel'); }
+  if (a === 'yes') { const q = ask, a1 = other(who(q.give)), b1 = other(who(q.take)); ask = null; swaps[q.give] = a1; swaps[q.take] = b1; ui.toast('Swapped. Daniel has been told', { action: 'Undo', onAction() { delete swaps[q.give]; delete swaps[q.take]; ask = q; draw(); } }); } if (a === 'no') { const q = ask; ask = null; ui.toast('Declined. The calendar stays as it is', { action: 'Undo', onAction() { ask = q; draw(); } }); } if (a === 'back') { ask = null; ui.toast('Taken back. Daniel is not asked any more'); }
+  draw(); $('mon').tabIndex = -1; $('mon').focus({ preventScroll: true }); };
+$('cal').onclick = (e) => { const b = e.target.closest('[data-d]'); if (b) openSwap(b.dataset.d); };
+$('cal').onkeydown = (e) => { const s = e.target.dataset?.d, k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!s || !k) return; e.preventDefault(); const t = add(s, k); if (t < TODAY) return; if (!$('cal').querySelector(`[data-d="${t}"]`)) { month = t.slice(0, 7); draw(); } $('cal').querySelector(`[data-d="${t}"]`)?.focus(); };
+const turn = (n) => { const d = new Date(+month.slice(0, 4), +month.slice(5) - 1 + n, 1); month = D.iso(d).slice(0, 7); draw(); }; $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
+$('hol').onchange = (e) => { const h = plan.hol.find((x) => x.id === e.target.dataset.h); h.who = e.target.value; sent = false; month = h.a.slice(0, 7); draw(); };
+function openPat() { $('pats').innerHTML = Object.entries(PAT).map(([k, p]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="p" value="${k}" ${k === plan.pat ? 'checked' : ''}><span class="ui-choice__text"><b>${p[0]}</b><span class="dots" aria-hidden="true">${[...p[1]].map((c) => `<i class="${c === 'B' ? 'd' : ''}"></i>`).join('')}</span><span class="ui-small ui-muted">${p[2]}. ${[...p[1]].filter((c) => c === 'A').length} and ${[...p[1]].filter((c) => c === 'B').length} of 14 nights.</span></span></label>`).join(''); [...$('first').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === plan.first)); dots(); ui.open('pat'); }
+const dots = () => { const f = $('first').querySelector('[aria-pressed=true]').dataset.value; $('pats').querySelectorAll('.dots').forEach((el, i) => [...el.children].forEach((c, k) => c.classList.toggle('d', (Object.values(PAT)[i][1][k] === 'A' ? f : other(f)) === 'D'))); };
+$('first').addEventListener('ui:change', dots); $('change').onclick = openPat;
+$('use').onclick = () => { plan.pat = document.querySelector('[name=p]:checked').value; plan.first = $('first').querySelector('[aria-pressed=true]').dataset.value; sent = false; ui.close('pat'); draw(); };
+function show(s) { document.querySelectorAll('dialog[open]').forEach((d) => ui.close(d.id)); agreed = { pat: '223', first: 'I', hol: HOL() }; plan = copy(agreed); sent = false; swaps = {}; ask = null; month = '2027-01';
+  if (s === 'every-second-weekend') { agreed.pat = plan.pat = 'wend'; } if (s === 'new-plan') plan.pat = 'week'; if (s === 'waiting') ask = { by: 'I', give: '2027-01-12', take: '2027-01-14', text: 'he takes Tue 12 Jan, you take Thu 14 Jan' }; if (s === 'daniel-asks') ask = { by: 'D', give: '2027-01-16', take: '2027-01-09' }; if (s === 'swapped') swaps = { '2027-01-16': other(base('2027-01-16')), '2027-01-09': other(base('2027-01-09')) };
+  drawHol(); draw(); if (s === 'choose-a-pattern') ready(openPat); if (s === 'ask-to-swap') ready(() => openSwap('2027-01-12')); }
+document.addEventListener('ui:state', () => show(ui.state)); show(ui.state);
+</script>
+</body>
+</html>

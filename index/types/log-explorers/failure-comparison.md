@@ -3,7 +3,7 @@
 
 Choose the bad requests, and see which facts they share that the others do not.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: Faults that hit only some people, when nobody can say which.

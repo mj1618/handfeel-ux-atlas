@@ -3,7 +3,7 @@
 
 All ways drawn on the map with their minutes. Press a grey one to choose it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Driving, cycling and walking, and cities people know by their map.
@@ -81,4 +81,5 @@ Fields on top, map behind, list in a sheet with three heights. No zoom buttons: 
 - [Location card with directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
 - [Route list with time bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/route-list-with-time-bars.md): Ways from A to B as coloured bars on one time axis. The first line says when to leave.
 - Alternative to [Route preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/avoid-stairs-or-tolls.md): Switch off stairs, long walks, tolls or ferries once. Every route follows, with the minutes it costs.
+- Alternative to [Send the trip to your phone or car](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/send-the-trip-to-phone-or-car.md): Plan on one screen and start on another. A stop changed on either one changes on both.
 - Alternative to [Map of all lines (metro map)](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/map-of-all-lines.md): The whole network, not to scale. Press a line for its stops, or two stops for the way.

@@ -3,7 +3,7 @@
 
 Press "Everyone is here", then change the few who are late or away.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Classes, courses, training and shifts with a known list of up to about 40 people.
@@ -79,3 +79,4 @@ The three buttons stand under the name, each a third of the width. The bar stays
 - [Attendance on a seating plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/seating-plan-register.md): Faces sit where the people sit; press a face to mark it away or late.
 - [Scan people in at the door](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/scan-at-the-door.md): Scan a card and the screen says "Come in" in green, or in red why not.
 - [Monthly attendance grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/monthly-attendance-grid.md) in Attendance and staff activity: People down the side, days across; only late, sick, leave and missing days carry a letter.
+- Alternative to [Child drop-off and pick-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/drop-off-and-pick-up.md): Parents type a code, sign their children in or out, and leave a note for the day.

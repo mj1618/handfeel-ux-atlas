@@ -15,13 +15,13 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## CRM: contacts, deals, quotes
 
-- Screens: customer-profiles, support-inboxes, quotes, crm-screen, template-gallery-pages, automation-runs, case-files, insurance-agent-tools
+- Screens: customer-profiles, support-inboxes, quotes, customer-lists, crm-screen, automation-runs, case-files, insurance-agent-tools
 - Parts: pipelines, lead-handling, sales-targets, automation-steps, call-centre, target-accounts, tenders, influencer-and-press-outreach
 
 ## Help desk: inbox, tickets, help centre
 
 - Screens: help-centres, support-inboxes, team-wiki-pages, help-desk-screen, content-moderation, forum-home-pages, community-groups, case-files
-- Parts: kanban, returns-refunds, call-centre, complaints-and-warranty, on-call-schedules, repair-bookings, duplicate-records, damage-diagrams
+- Parts: kanban, returns-refunds, lead-handling, call-centre, complaints-and-warranty, on-call-schedules, duplicate-records, damage-diagrams
 
 ## Projects: tasks, boards, plans
 
@@ -31,7 +31,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Booking: appointments, reservations, calendars
 
 - Screens: local-business-pages, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports, phone-keys, travel-agency-admin
-- Parts: travel-search-forms, ticket-pickers, seat-maps, traveller-details, court-and-equipment-booking, guest-check-in, place-facts-and-photos, treatment-bookings
+- Parts: travel-search-forms, ticket-pickers, seat-maps, traveller-details, court-and-equipment-booking, guest-check-in, treatment-bookings, hotel-housekeeping-and-guests
 
 ## Banking: accounts, payments, cards
 
@@ -50,22 +50,22 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Content: articles, pages, media
 
-- Screens: content-screen, page-builders, media-players, draft-previews, streaming-homes, music-libraries, journals, giving-a-talk
+- Screens: content-screen, page-builders, video-pages, draft-previews, streaming-homes, music-libraries, journals, giving-a-talk
 - Parts: share-dialogs, design-editors, video-editors, rulers-and-guides, sports-fixtures, book-and-film-lists, ai-training-opt-out, storyboards-and-shot-lists
 
 ## Health: patients, records, appointments
 
-- Screens: patient-records, patient-forms, prescriptions, habit-and-fitness-trackers, medicines-and-interactions, health-record-pages, home-health-readings, workout-tracking
-- Parts: health-diaries, vaccinations-allergies, patient-lists, vital-signs, diagnosis-lists, medical-calculators, admission-and-discharge, urgent-results-and-consults
+- Screens: patient-records, patient-forms, prescriptions, habit-and-fitness-trackers, medicines-and-interactions, health-record-pages, hospital-boards, workout-tracking
+- Parts: health-diaries, vaccinations-allergies, patient-lists, vital-signs, medical-calculators, admission-and-discharge, urgent-results-and-consults, clinical-exams
 
 ## Education: courses, lessons, students
 
-- Screens: people-directories, video-pages, media-players, education-screen, course-home-pages, lesson-pages, course-builders, encyclopedia-pages
+- Screens: video-pages, media-players, hiring, education-screen, course-home-pages, lesson-pages, course-builders, encyclopedia-pages
 - Parts: share-dialogs, student-records, parent-portals, practice-exercises, sports-fixtures, vocabulary-and-pronunciation, virtual-instruments, marking-with-rubrics
 
 ## Property: listings, tenants, viewings
 
-- Screens: file-viewers, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
+- Screens: quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen, phone-keys
 - Parts: getting-paid, inspections, job-sheets, letting-a-home, selling-a-home, hotel-housekeeping-and-guests, hotel-rates-and-rooms, subcontractor-bids
 
 ## Logistics: shipments, routes, warehouse

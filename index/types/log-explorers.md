@@ -3,8 +3,8 @@
 
 Find out what went wrong in a system, when it began and whom it hit.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: log-explorers/events-from-my-device.
-8 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: log viewer, log explorer, request log, API log, live tail, tail logs, error tracking, issue list, build log, job output, trace waterfall, distributed tracing, span view, observability, BubbleUp, stack trace, event stream, live events, event debugger, debug view, tracking plan check, test events, event tester, tag debugger.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: log-explorers/events-from-my-device, log-explorers/alike-lines-counted.
+9 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: log viewer, log explorer, request log, API log, live tail, tail logs, error tracking, issue list, build log, job output, trace waterfall, distributed tracing, span view, observability, BubbleUp, stack trace, event stream, live events, event debugger, debug view, tracking plan check, test events, event tester, tag debugger, log patterns, log pattern groups, similar lines, log clustering, log template.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one request is slow and several systems take part in it: **Trace waterfall** (`trace-waterfall`). Bars show which step took the time, with its usual time marked.
 - If only some requests fail and nobody sees the pattern: **What failures have in common** (`failure-comparison`). It checks every field and names the ones the failures share.
 - If you have just built in events or a release changed them: **Event check for your own device** (`events-from-my-device`). It shows only your own clicks and says which event is missing, wrong or sent twice.
+- If there are far too many lines to read, and you want to know what is new or has stopped: **Log patterns: alike lines counted together** (`alike-lines-counted`). A million lines become a page of patterns, and one never seen before stands on top.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Log histogram with drill-in | When did it begin? | Lines, not people | One written line | Medium | Very good, counts are cheap | Good, tap and drag handles | Medium |
 | Job log with folding steps | Where did this run stop? | Yes, orders in this run | One line of output | Medium | One run only | Good | Low |
 | Event check for your own device | Does my site send it right? | No, one device only | One event you caused | Very good: ticks and words | Shows only your own | Good, three views to switch | Medium: list of expected events |
+| Log patterns: alike lines counted together | What is new in here? | No, lines only | Many lines with one shape | Medium | Very good, made for it | Good, as blocks | High: finding the patterns |
 | Trace waterfall | Which step was slow? | No | One step of one request | Medium | One request only | Usable, bars under names | High: every system must report |
 | What failures have in common | What do the failures share? | Requests, not people | One field, chosen against others | Good: the answer is a sentence | Good, on a sample | Good, boxes are fiddly | High: needs rich fields |
 
@@ -63,12 +65,17 @@ The output of one run, folded into its steps. The step that failed is already op
 Click through your site and watch each expected event get a tick or a fault. Only your device is shown. Best for: Setting up analytics, adverts or webhooks, and checking them after each release. Avoid when: You look for a fault that customers have: then you need the log of everybody.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/events-from-my-device.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/events-from-my-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/events-from-my-device-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/events-from-my-device.html)
 
-### 7. Trace waterfall (`trace-waterfall`)
+### 7. Log patterns: alike lines counted together (`alike-lines-counted`)
+
+Lines that differ only in a number or name become one row with a count. New patterns stand on top. Best for: Systems that write far more lines than anybody can read, and the first look after a release: what is new, what has gone silent?. Avoid when: You already know which request you want to see, or the log has only a few hundred lines a day.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/alike-lines-counted.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/alike-lines-counted.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/alike-lines-counted-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/alike-lines-counted.html)
+
+### 8. Trace waterfall (`trace-waterfall`)
 
 Every step of one request as a bar, placed by when it started and how long it took. Best for: One slow or broken request that passes through several systems. Avoid when: You want to know how often it happens, or only one system is involved. In the test: The clearest answer of all to why this one request took so long, and no answer to anything wider.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/trace-waterfall.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/trace-waterfall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/trace-waterfall-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/trace-waterfall.html)
 
-### 8. What failures have in common (`failure-comparison`)
+### 9. What failures have in common (`failure-comparison`)
 
 Choose the bad requests, and see which facts they share that the others do not. Best for: Faults that hit only some people, when nobody can say which. Avoid when: Everything fails, very few requests are concerned, or requests carry few facts. In the test: A bold sentence that nobody else gives you: these three things together. The chart looks harder than it is.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/failure-comparison.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/failure-comparison.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/failure-comparison-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/failure-comparison.html)

@@ -3,7 +3,7 @@
 
 Set price, share and number of policies, then slide to the month the client leaves.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Before a sale, or when two agents agree on a split.

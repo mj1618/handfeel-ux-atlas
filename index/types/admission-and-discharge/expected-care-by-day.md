@@ -3,7 +3,7 @@
 
 What usually happens on each day of this illness. Tick what went as expected, give a reason for what did not.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Common illnesses and operations with a course everybody knows: pneumonia, new hip, birth

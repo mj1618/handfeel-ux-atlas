@@ -3,7 +3,7 @@
 
 Bars for one number, a line for another, on the same months, each with its own named scale.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: An amount and its rate for the same months: sales and margin, orders and average order, hours and cost. Also actual bars with a plan line.

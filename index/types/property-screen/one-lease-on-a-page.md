@@ -3,7 +3,7 @@
 
 One tenancy on a page: how long it runs, what to decide next, rent, deposit, papers, people.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Managers who renew, raise the rent or end a lease, and want the dates and papers of that one lease together.

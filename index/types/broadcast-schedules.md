@@ -81,6 +81,6 @@ Set what happens every week once. Then skip or move single dates in the list vie
 
 ## Often used with it
 
-[Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [Event programme planning](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Online event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/online-events.md), [Publishing a video or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md)
+[Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [Event programme planning](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Online event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/online-events.md), [Publishing a video, podcast or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=broadcast-schedules. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules.json

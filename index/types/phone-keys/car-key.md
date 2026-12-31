@@ -3,7 +3,7 @@
 
 Says "Locked" in large letters, with Lock and Unlock below and open doors drawn on the car.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hire cars, car sharing, pool cars and car makers' own apps.

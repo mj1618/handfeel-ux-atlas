@@ -3,7 +3,7 @@
 
 The vet’s view: animal and warnings on top, visits below, the owner attached at the side.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Vet practices, animal hospitals, shelters and horse vets
@@ -74,3 +74,5 @@ Banner with a smaller head and the button below, then warnings, visits, and the 
 - [Pet health timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/health-timeline.md): Visits, vaccines, medicines and weights in one line by date, year by year.
 - [Patient banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/patient-banner.md) in Patient records and visit notes: A strip that stays on top with name, birth date, number and allergies.
 - [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/sectioned-visit-note.md) in Patient records and visit notes: Four fixed parts: what the patient says, what you find, what you think, the plan.
+- Alternative to [Owner with all animals](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/owner-with-all-animals.md): One owner, every animal with what is due. Tick who comes, book one visit, take one payment.
+- Alternative to [Treatment board by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/tasks-by-the-hour.md) in Ward, bed and theatre boards: Patients down the side, hours across. Tick each task and your initials stay in the box.

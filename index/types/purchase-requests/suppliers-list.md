@@ -3,7 +3,7 @@
 
 A table of who you buy from, with spending, open orders and share on time.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any business with more than a dozen suppliers.

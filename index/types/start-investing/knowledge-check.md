@@ -3,7 +3,7 @@
 
 Four questions with right answers and your past trades decide if the product opens for you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leveraged funds, options, contracts for difference, crypto, wherever a check is required

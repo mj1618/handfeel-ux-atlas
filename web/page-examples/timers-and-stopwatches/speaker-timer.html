@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaker timer with amber and red</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the stage screen has its own fixed colours: it hangs in a dark room, whatever theme the desk uses */
+:root { --st-bg: oklch(.17 .01 230); --st-ink: oklch(.98 0 0); --st-amber: oklch(.82 .16 78); --st-dark: oklch(.17 .01 60); --st-red: oklch(.5 .19 27); }
+body { background: var(--surface); } h1:focus { outline: 0; } p { margin: 0; text-wrap: pretty; } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1240px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 56px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-5) var(--sp-8); align-items: start; } .page > * { min-width: 0; } .top { grid-column: 1 / -1; } h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.stage { container-type: inline-size; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: var(--st-bg); color: var(--st-ink); display: grid; grid-template-rows: auto 1fr auto; padding: 4%; overflow: hidden; } .stage.is-amber { background: var(--st-amber); color: var(--st-dark); } .stage.is-red { background: var(--st-red); }
+.stage p { font-size: clamp(16px, 4.6cqw, 64px); line-height: 1.25; font-weight: 600; text-align: center; min-height: 1.25em; } .stage .dig { align-self: center; text-align: center; font-size: 31cqw; line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .stage .dig.is-long { font-size: 24cqw; } .stage.has-msg .dig { font-size: 15cqw; } .stage .msg { font-size: 11cqw; line-height: 1.1; font-weight: 700; text-align: center; overflow-wrap: anywhere; align-self: center; } .stage.has-msg { grid-template-rows: auto auto 1fr; }
+.scr { display: grid; gap: var(--sp-3); } .desk { display: grid; gap: var(--sp-6); } .desk section { display: grid; gap: var(--sp-3); } .run { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); } .run .ui-btn { padding-inline: var(--sp-2); } .run .big { grid-column: span 2; }
+.msgs { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .own { display: flex; gap: var(--sp-2); align-items: end; } .own .ui-field { flex: 1; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); } .list li { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: 10px var(--sp-2); border-top: 1px solid var(--line); min-height: 52px; } .list li.is-on { background: var(--wash-accent); } .list .ui-num { white-space: nowrap; } .late { color: var(--warn); font-weight: var(--fw-medium); }
+.full { position: fixed; inset: 0; z-index: 20; background: var(--st-bg); } .full .stage { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; } .full .ui-btn { position: absolute; right: 12px; top: 12px; color: inherit; } @media (max-width: 640px) { .full .stage { padding-top: 68px; } } .full .stage .dig { font-size: min(31cqw, 62vh); } .full .stage.has-msg .dig { font-size: min(15cqw, 24vh); }
+@media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4) var(--sp-4) 48px; } .scr { position: sticky; top: 0; z-index: 3; background: var(--surface); padding-block: var(--sp-2); } }
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <header class="top ui-spread"><h1>Customer day, main hall</h1><span class="ui-row"><span id="con"></span><button class="ui-btn" id="fs"><i data-ui-icon="maximize"></i>Full screen for the speaker</button></span></header>
+  <section class="scr" aria-labelledby="s1"><h2 id="s1">What the speaker sees</h2><div class="stage" id="stage"></div></section>
+  <div class="desk">
+    <section aria-labelledby="d1"><h2 id="d1">You run the clock</h2><div class="run"><button class="ui-btn ui-btn--primary ui-btn--xl big" id="play" data-ui-key="s"></button><button class="ui-btn ui-btn--xl" id="less" aria-label="One minute less">−1 min</button><button class="ui-btn ui-btn--xl" id="plus" aria-label="One minute more">+1 min</button></div></section>
+    <section aria-labelledby="d2"><h2 id="d2">Send a message</h2><div class="msgs" id="msgs"></div><form class="own" id="own"><div class="ui-field"><label class="ui-label" for="mt">Your own words</label><input class="ui-input" id="mt" maxlength="40" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Show</button></form></section>
+    <section aria-labelledby="d3"><div class="ui-spread"><h2 id="d3">Speakers</h2><button class="ui-btn ui-btn--sm" id="next">Next speaker</button></div><ol class="list" id="list"></ol></section>
+  </div>
+</main>
+<div class="full" id="full" hidden><div class="stage" id="stage2"></div><button class="ui-btn ui-btn--ghost" id="out">Back to the desk</button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), E = ui.escape, S = ui.state, AMBER = 120;
+const T = [{ n: 'Priya Raghunathan', t: 'What changes in 2027', m: 20, at: 600 }, { n: 'Malik Osei', t: 'Orders without paper', m: 15, at: 620 }, { n: 'Ailsa McKinnon', t: 'Questions from the shops', m: 25, at: 635 }, { n: 'Coffee break', t: '', m: 20, at: 660 }], MS = ['Please wrap up', 'Speak louder', 'Take a question', 'Slow down'];
+let cur = 1, len = 900, base = 0, from = 0, on = false, msg = '', off = S === 'speaker-screen-lost', extra = 0;
+const now = () => Date.now(), used = () => base + (on ? (now() - from) / 1000 : 0), left = () => len - used(), hm = (m) => `${Math.floor(m / 60)}:${String(Math.round(m) % 60).padStart(2, '0')}`;
+const dig = (l) => { const s = l >= 0 ? Math.ceil(l) : Math.floor(-l), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return `${l <= -1 ? '+' : ''}${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(s % 60).padStart(2, '0')}`; };
+const phase = () => { const l = left(); return l <= 0 ? 'red' : l <= AMBER ? 'amber' : 'calm'; }; let was = '';
+function stage() { const l = left(), p = phase(), d = dig(l), line = !on && !base ? 'You can start' : !on ? 'Paused' : p === 'red' ? 'Time is up' : p === 'amber' ? 'Come to the end' : ''; const key = [p, line, msg, d.length, T[cur].n].join('|');
+  for (const s of [$('#stage'), $('#stage2')]) { if (s.dataset.key !== key) { s.dataset.key = key; s.className = `stage is-${p} ${msg ? 'has-msg' : ''}`; s.innerHTML = msg ? `<p>${E(T[cur].n)}</p><div class="dig" role="timer"></div><div class="msg">${E(msg)}</div>` : `<p>${E(T[cur].n)}</p><div class="dig ${d.length > 5 ? 'is-long' : ''}" role="timer"></div><p>${line}</p>`; } const x = $('.dig', s); if (x.textContent !== d) x.textContent = d; }
+  if (was && was !== p) { ui.say(p === 'amber' ? 'Two minutes left' : p === 'red' ? 'Time is up' : ''); } if (was !== p || p === 'red') { was = p; list(); } }
+const over = () => extra + Math.max(0, Math.floor(-left() / 60)); let lk = '';
+function list() { const o = over(), h = T.map((x, i) => { const at = i > cur ? x.at + o : x.at, moved = i > cur && o; return `<li class="${i === cur ? 'is-on' : ''}" ${i === cur ? 'aria-current="true"' : ''}><span class="ui-num ${moved && o > 0 ? 'late' : ''}">${hm(at)}</span><span class="ui-two"><span>${E(x.n)}</span><small>${i < cur ? 'Done' : moved ? `${Math.abs(o)} min ${o > 0 ? 'later' : 'earlier'} than planned` : E(x.t)}</small></span><span class="ui-num ui-muted">${i === cur ? Math.round(len / 60) : x.m} min</span></li>`; }).join(''); if (h !== lk) { lk = h; $('#list').innerHTML = h; } }
+function desk() { const p = $('#play'); p.innerHTML = on ? `${ui.icon('pause')}Pause` : `${ui.icon('play')}${base ? 'Go on' : 'Start'}`; $('#msgs').innerHTML = MS.concat(msg && !MS.includes(msg) ? [msg] : []).map((m) => `<button class="ui-btn ui-btn--toggle" data-m="${E(m)}" aria-pressed="${m === msg}">${E(m)}</button>`).join(''); $('#next').disabled = cur >= T.length - 1; $('#less').disabled = len <= 60;
+  $('#con').innerHTML = off ? `<span class="ui-badge ui-badge--bad">Speaker’s screen is not connected</span>` : '<span class="ui-small ui-muted">Speaker’s screen connected</span>'; list(); stage(); }
+const flip = () => { if (on) { base = used(); on = false; } else { from = now(); on = true; } desk(); ui.say(on ? 'Running' : 'Paused'); }, add = (n) => { if (len + n * 60 < 60) return; len += n * 60; extra += n; desk(); ui.say(`${dig(left())} left`); };
+function show(m) { msg = msg === m ? '' : m; const f = document.activeElement?.dataset?.m; desk(); if (f) [...document.querySelectorAll('[data-m]')].find((b) => b.dataset.m === f)?.focus(); ui.say(msg ? `The speaker sees: ${msg}` : 'Message taken away'); }
+$('#play').onclick = flip; $('#less').onclick = () => add(-1); $('#plus').onclick = () => add(1); $('#msgs').onclick = (e) => { const b = e.target.closest('[data-m]'); if (b) show(b.dataset.m); }; $('#own').onsubmit = (e) => { e.preventDefault(); const v = $('#mt').value.trim(); if (!v) return $('#mt').focus(); msg = ''; show(v); $('#mt').value = ''; };
+$('#next').onclick = () => { const b = { cur, len, base, from, on, extra, msg }, o = over(); T.forEach((x, i) => { if (i > cur) x.at += o; }); cur++; extra = 0; len = T[cur].m * 60; base = 0; on = false; msg = ''; desk(); ui.toast(`${T[cur].n} is next. Press Start.`, { action: 'Undo', onAction() { T.forEach((x, i) => { if (i > b.cur) x.at -= o; }); ({ cur, len, base, from, on, extra, msg } = b); desk(); } }); };
+$('#fs').onclick = () => { $('#full').hidden = false; $('#page').inert = true; $('#out').focus(); }; const back = () => { if ($('#full').hidden) return; $('#full').hidden = true; $('#page').inert = false; $('#fs').focus(); }; $('#out').onclick = back;
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') return back(); if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input')) return; if (e.key === '+' || e.key === '=') add(1); if (e.key === '-') add(-1); });
+const set = (l, run = true) => { base = len - l; from = now(); on = run; }; ({ 'not-started': () => {}, 'plenty-of-time': () => set(462), 'time-is-up': () => set(-72), 'message-shown': () => { set(94); msg = MS[0]; }, 'speaker-screen': () => set(94), paused: () => set(312, false) }[S] ?? (() => set(94)))();
+desk(); if (S === 'speaker-screen') { $('#full').hidden = false; $('#page').inert = true; } setInterval(() => { if (!window.hf?.paused) stage(); }, 200);
+</script>
+</body>
+</html>

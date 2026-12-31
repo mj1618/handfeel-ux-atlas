@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked chart grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-5); } .demo > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; }
+  .share { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 0; margin: 0; border: 0; } .share legend { float: left; padding: 0; margin-right: 4px; display: flex; align-items: center; gap: 6px; color: var(--accent); font-weight: var(--fw-medium); } .share .ui-choice { min-height: 0; }
+  .now { margin: 0; color: var(--text-muted); min-height: 20px; } .now b { color: var(--text); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  .cell { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 12px 16px 12px; display: grid; gap: 10px; align-content: start; } .cell.is-linked { border-color: var(--accent); }
+  .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .pick .ui-select { flex: 1 1 96px; min-width: 0; } .pick .ui-select select { width: 100%; } .pick .it { flex-grow: 1.5; } .pick .it select { font-weight: var(--fw-strong); }
+  .lk[aria-pressed="true"] { color: var(--accent); background: var(--wash-accent); border-color: var(--accent); }
+  .f { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 0; line-height: 28px; font-variant-numeric: tabular-nums; } .f b { font-size: var(--fs-20); font-weight: var(--fw-strong); letter-spacing: -.01em; } .f span { color: var(--text-muted); }
+  .plot { position: relative; height: 190px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .cross { stroke: var(--text); shape-rendering: crispEdges; } .was { stroke-width: 1.5; }
+  .none { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--text-muted); background: var(--surface); } .none p { margin: 0; } .none b { color: var(--text); font-weight: var(--fw-medium); }
+  .cell.follows { animation: follows 1.2s var(--ease-out); } @keyframes follows { from { background: var(--wash-accent); } }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .plot { height: 160px; } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); gap: var(--sp-4); } .cell { padding: 12px; } .pick .it { flex: 1 1 calc(100% - 104px); order: 0; } .pick .lk { order: 1; } .pick .rm { order: 2; } .pick .ui-select:not(.it) { order: 3; flex: 1 1 40%; } .share :is(.ui-choice, legend) { min-height: 44px; align-items: center; } .now { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: 6px 0; } }
+  @media (prefers-reduced-motion: reduce) { .cell.follows { animation: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><h1>Charts side by side</h1>
+    <fieldset class="share"><legend><i data-ui-icon="link sm"></i>Linked charts share</legend><label class="ui-choice"><input class="ui-check" type="checkbox" id="sh-item" checked><span>Item</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="sh-span" checked><span>Period</span></label></fieldset>
+    <button class="ui-btn" id="add"><i data-ui-icon="plus sm"></i>Add a chart</button></header>
+  <p class="now" id="now" role="status"></p>
+  <ul class="grid" id="grid"></ul>
+  <p class="foot">Grey is the year before. Point at one chart and the same week is marked in all of them.</p>
+</main>
+<script>
+  /* An online homewares shop. Net sales by day, 1 January 2024 to 28 December 2026, up to 2:40 pm on the last day.
+     Made by rule so that every option of this type adds up to the same numbers. */
+  const MON = ui.date.MONTHS, DAY1 = ui.date.fromIso('2024-01-01'), LAST = 1092; // LAST is today, still open
+  const dateOf = (i) => ui.date.addDays(DAY1, i), dayNo = (iso) => Math.round((Date.UTC(...iso.split('-').map((n, k) => (k === 1 ? n - 1 : +n))) - Date.UTC(2024, 0, 1)) / 864e5);
+  const CHANNELS = [['Online store', 1380, .17], ['Fitzroy shop', 880, -.03], ['Marketplaces', 330, .38], ['Trade customers', 350, .05], ['Phone orders', 150, -.22]];
+  const SEASON = [.88, .83, .9, .95, 1.02, .93, .9, .92, .97, 1.05, 1.34, 1.42], WEEK = [.92, 1.06, 1, .98, 1, 1.03, 1.01];
+  const daily = (() => {
+    let seed = 20261228; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const E = Object.fromEntries(['2026-05-04', '2026-06-09', '2026-06-11', '2026-07-20', '2026-07-27', '2026-09-01', '2026-10-12'].map((d) => [d, dayNo(d)]));
+    const out = CHANNELS.map(() => []), drift = CHANNELS.map(() => 0);
+    for (let i = 0; i <= LAST; i++) {
+      const d = dateOf(i), m = d.getMonth(), dd = d.getDate(), w = d.getDay(), t = i / 365, k = m + (dd - 15) / 30.4, a = Math.floor(k);
+      let s = SEASON[(a + 12) % 12] * (1 - k + a) + SEASON[(a + 13) % 12] * (k - a);
+      if (m === 11) s *= dd === 25 ? .06 : dd === 24 ? .7 : dd > 26 ? .72 : dd > 20 ? .95 : 1.04; if (m === 0 && dd < 4) s *= .7;
+      const friday = m === 10 && dd >= 23 && dd <= 30 ? (w === 5 ? 2.5 : 1.45) : 1;
+      CHANNELS.forEach(([, base, grow], c) => {
+        drift[c] = drift[c] * .93 + (rnd() - .5) * .05;
+        let v = base * (1 + grow) ** t * s * WEEK[w] * (1 + drift[c] + (rnd() - .5) * .22);
+        if (c < 3) v *= friday; if (c === 3) v *= w % 6 ? 1.4 : .05;
+        if (c === 0) { if (i >= E['2026-05-04']) v *= 1.15; if (i >= E['2026-06-09'] && i <= E['2026-06-11']) v *= .12; if (i >= E['2026-07-20'] && i < E['2026-07-27']) v *= 1.75; if (i >= E['2026-09-01'] && i < E['2026-10-12']) v *= .84; }
+        out[c].push(Math.round(i === LAST ? v * .6 : v));
+      });
+    }
+    return out;
+  })();
+  const total = daily[0].map((_, i) => daily.reduce((t, c) => t + c[i], 0));
+  const sum = (a, from = 0, to = a.length - 1) => { let t = 0; for (let i = from; i <= to; i++) t += a[i]; return t; };
+  /* The same sales by product type instead of by channel: size, yearly growth, how much summer (1) or winter (-1) matters. The parts add up to the total. */
+  const TYPES = [['Kitchenware', 21, .02, 0], ['Furniture', 17, -.1, 0], ['Bedding', 13, .06, -.35], ['Lighting', 11, .16, -.2], ['Garden', 8, .1, .7], ['Rugs', 7, -.24, -.2], ['Storage', 6, .02, .15], ['Candles and scents', 5, .34, -.15], ['Bathroom', 4.4, .03, 0], ['Children’s room', 3.4, -.02, 0], ['Outdoor cooking', 2.4, .22, .85], ['Stationery', 1.8, -.3, .1]];
+  const byType = TYPES.map(() => []);
+  total.forEach((all, i) => {
+    const w = i / 7, sun = Math.cos((i - 5) / 365 * 2 * Math.PI);
+    const part = TYPES.map(([, size, grow, warm], c) => size * (1 + grow) ** (i / 365) * (1 + warm * sun * .8) * (1 + .11 * Math.sin(w * 1.7 + c * 2.3) * Math.sin(w * .61 + c) + .05 * Math.cos(w * 2.9 + c * 5)));
+    const of = sum(part); let up = 0, was = 0; part.forEach((p, c) => { up += p; const r = Math.round(all * up / of); byType[c].push(r - was); was = r; });
+  });
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const n0 = (n) => Math.round(n).toLocaleString('en-AU'), tick = (n, m) => `${m.pre || ''}${n >= 1000 ? `${n / 1000}k` : +n.toFixed(1)}${m.post || ''}`;
+  function scale(hi, parts = 3) { const raw = Math.max(hi, .4) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .82) * m; return { step, top: Math.ceil(hi / step - .001) * step }; }
+  const line = (p) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}` : '');
+  /* Weeks: the last one ends on Sunday 27 December 2026. 155 of them, so that two years have a year before them. */
+  const WEEKS = 155, END = dayNo('2026-12-27'), startOf = (w) => END - (WEEKS - 1 - w) * 7 - 6, weekly = (days) => [...Array(WEEKS)].map((_, w) => sum(days, startOf(w), startOf(w) + 6));
+  const ITEMS = ['All products', ...TYPES.map((t) => t[0])], SALES = [weekly(total), ...byType.map(weekly)], BASKET = [96, 61, 310, 142, 118, 74, 46, 66, 38, 54, 72, 128, 22];
+  const wave = (i, w, k) => Math.sin(w * .47 + i * 1.9 + k) * .5 + Math.sin(w * .19 + i * .7 + k * 2) * .5;
+  const MEAS = [
+    { id: 'sales', name: 'Net sales', pre: '$', of: (i, w) => SALES[i][w], add: true },
+    { id: 'orders', name: 'Orders', of: (i, w) => Math.round(SALES[i][w] / BASKET[i] * (1 + wave(i, w, 1) * .06)), add: true },
+    { id: 'back', name: 'Sent back', post: '%', of: (i, w) => +Math.max(.4, 3.4 + (i * 1.3) % 3 + wave(i, w, 2) * .8 + (ITEMS[i] === 'Rugs' ? 1.6 + 5.6 / (1 + Math.exp((126 - w) / 4)) : 0)).toFixed(1), kind: 'on average' },
+    { id: 'visits', name: 'Page visits', of: (i, w) => Math.round(SALES[i][w] / BASKET[i] * (31 + i % 5 * 4) * (1 + wave(i, w, 3) * .09 + (w > 120 ? .12 : 0))), add: true },
+    { id: 'stock', name: 'In stock', of: (i, w) => (ITEMS[i] === 'Stationery' ? null : Math.round((900 - i * 41) * (.35 + .65 * (1 - ((w + i * 3) % 9) / 9)))), kind: 'pieces now', last: true }];
+  const SPANS = [['3m', '3 months', 13], ['6m', '6 months', 26], ['12m', '12 months', 52], ['2y', '2 years', 103]], M = (c) => MEAS.find((m) => m.id === c.meas), S = (c) => SPANS.find((s) => s[0] === c.span);
+  const rug = ITEMS.indexOf('Rugs'); let share = { item: true, span: true }, seen = null, nextId = 1; const chart = (item, meas, span, link) => ({ id: nextId++, item, meas, span, link });
+  let list = { 'not-linked': () => [chart(rug, 'sales', '12m', false), chart(1, 'sales', '12m', false), chart(4, 'sales', '3m', false), chart(0, 'orders', '2y', false)], 'no-figures': () => [chart(12, 'sales', '12m', true), chart(12, 'orders', '12m', true), chart(12, 'stock', '12m', true), chart(0, 'sales', '12m', false)], six: () => ['sales', 'orders', 'back', 'visits', 'stock'].map((m) => chart(rug, m, '6m', true)).concat(chart(0, 'sales', '2y', false)), 'one-chart': () => [chart(rug, 'sales', '12m', false)] }[ui.state]?.() ?? [chart(rug, 'sales', '12m', true), chart(rug, 'orders', '12m', true), chart(rug, 'back', '12m', true), chart(0, 'sales', '6m', false)];
+  const val = (v, m) => (v === null ? 'No figure' : `${m.pre || ''}${m.post ? v.toFixed(1) : n0(v)}${m.post || ''}`), weekName = (w) => { const d = dateOf(startOf(w)); return `Week of ${d.getDate()} ${MON[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+  const linked = () => list.filter((c) => c.link);
+  const opts = (arr, on) => arr.map(([v, t]) => `<option value="${v}"${String(v) === String(on) ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  function build(focus) {
+    $('#grid').innerHTML = list.map((c, i) => `<li class="cell" data-id="${c.id}" aria-label="Chart ${i + 1}"><div class="pick"><button class="ui-btn ui-btn--sm ui-btn--icon lk" type="button" data-ui-tip=""><i data-ui-icon="link sm"></i></button><span class="ui-select ui-select--sm it"><select data-k="item" aria-label="Item, chart ${i + 1}">${opts(ITEMS.map((t, k) => [k, t]), c.item)}</select></span><span class="ui-select ui-select--sm"><select data-k="meas" aria-label="Measure, chart ${i + 1}">${opts(MEAS.map((m) => [m.id, m.name]), c.meas)}</select></span><span class="ui-select ui-select--sm"><select data-k="span" aria-label="Period, chart ${i + 1}">${opts(SPANS, c.span)}</select></span><button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon rm" type="button" aria-label="Remove chart ${i + 1}"${list.length === 1 ? ' hidden' : ''}><i data-ui-icon="x sm"></i></button></div><p class="f"><b></b><span></span></p><div class="plot" tabindex="0" role="slider" aria-valuemin="1"><svg aria-hidden="true"></svg><div class="none" hidden></div></div></li>`).join('');
+    $('#add').disabled = list.length >= 6; $('#add').title = list.length >= 6 ? 'Six charts at most' : ''; draw(); if (focus) $(`[data-id="${focus}"] select`)?.focus();
+  }
+  function draw() {
+    list.forEach((c) => {
+      const el = $(`[data-id="${c.id}"]`), m = M(c), [, spanName, n] = S(c), from = WEEKS - n, lk = $('.lk', el), box = $('.plot', el), W = box.clientWidth, H = box.clientHeight;
+      el.classList.toggle('is-linked', c.link); lk.setAttribute('aria-pressed', c.link); lk.setAttribute('aria-label', c.link ? 'Linked. Press to let it stand alone' : 'Stands alone. Press to link it'); lk.dataset.uiTip = c.link ? 'Linked' : 'Link it';
+      ['item', 'meas', 'span'].forEach((k) => { const s = $(`[data-k="${k}"]`, el); if (s.value !== String(c[k])) s.value = c[k]; });
+      const v = [...Array(n)].map((_, i) => m.of(c.item, from + i)), b = from >= 52 ? v.map((_, i) => m.of(c.item, from + i - 52)) : null, none = v.every((x) => x === null), at = seen !== null && seen >= from && !none ? seen - from : null;
+      box.setAttribute('role', none ? 'group' : 'slider'); box.setAttribute('aria-label', `${ITEMS[c.item]}, ${m.name}`); none ? box.removeAttribute('tabindex') : box.tabIndex = 0; $('.none', el).hidden = !none; if (none) $('.none', el).innerHTML = `<p><b>No figures for ${esc(ITEMS[c.item])}</b></p><p>Its stock is not counted.</p>`;
+      const all = m.last ? v.at(-1) : m.add ? sum(v) : sum(v) / n, was = b && !m.last ? (m.add ? sum(b) : sum(b) / n) : null, ch = was ? m.post ? all - was : Math.round((all / was - 1) * 100) : null;
+      $('.f b', el).textContent = none ? 'No figure' : val(at !== null ? v[at] : all, m); $('.f span', el).textContent = none ? '' : at !== null ? 'that week' : m.post ? `on average${was ? `, ${was.toFixed(1)}% the year before` : ''}` : m.last ? m.kind : ch === null ? `in ${spanName}` : ch === 0 ? 'same as the year before' : `${Math.abs(ch)}% ${ch > 0 ? 'more' : 'less'} than the year before`;
+      const svg = $('svg', box); if (!W) return; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); if (none) { svg.innerHTML = ''; return; }
+      const { step, top } = scale(Math.max(...v, ...(b || [0]))), L = 44, R = 6, T = 8, B = 22, x = (i) => L + (W - L - R) * i / (n - 1), y = (q) => T + (H - T - B) * (1 - q / top); let g = '';
+      for (let q = 0; q <= top + 1e-9; q += step) g += `<line class="${q ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W}" y1="${y(q)}" y2="${y(q)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(q) + 4}" text-anchor="end">${tick(q, m)}</text>`;
+      let lastX = -99; for (let i = 0; i < n; i++) { const d = dateOf(startOf(from + i)), p = i ? dateOf(startOf(from + i - 1)) : null; if (p && p.getMonth() !== d.getMonth()) { const X = x(i); if (X - lastX > (n > 60 ? 84 : 62) && X < W - 24) { g += `<text class="ui-chart__tick" x="${X}" y="${H - 4}">${MON[d.getMonth()].slice(0, 3)}${n > 60 ? ` ${String(d.getFullYear()).slice(2)}` : ''}</text>`; lastX = X; } } }
+      if (at !== null) g += `<line class="cross" x1="${x(at)}" x2="${x(at)}" y1="${T}" y2="${y(0)}"/>`;
+      if (b && !m.last) g += `<path class="ui-chart__line ui-s0 was" d="${line(b.map((q, i) => [x(i), y(q)]))}"/>`; g += `<path class="ui-chart__line ui-s1" d="${line(v.map((q, i) => [x(i), y(q)]))}"/>`; if (at !== null) g += `<circle class="ui-chart__dot ui-s1" cx="${x(at)}" cy="${y(v[at])}" r="4.5"/>`;
+      svg.innerHTML = g; box.setAttribute('aria-label', `${ITEMS[c.item]}, ${m.name}, ${spanName}`); box.setAttribute('aria-valuemax', n); box.setAttribute('aria-valuenow', (at ?? n - 1) + 1); box.setAttribute('aria-valuetext', `${weekName(from + (at ?? n - 1))}: ${val(v[at ?? n - 1], m)}`); c.x = (px) => clamp(Math.round((px - L) / (W - L - R) * (n - 1)), 0, n - 1) + from;
+    });
+    const g = linked(), a = g[0]; $('#now').setAttribute('aria-live', seen === null ? 'polite' : 'off'); $('#now').innerHTML = seen !== null ? `<b>${weekName(seen)}</b> in every chart` : !g.length ? 'No chart is linked. Press the chain on two charts to change them together.' : g.length === 1 ? 'One chart is linked. Press the chain on another one to change both together.' : `<b>${g.length} linked charts</b> show ${[share.item && esc(ITEMS[a.item]), share.span && S(a)[1]].filter(Boolean).join(', ') || 'nothing in common'}. ${list.length - g.length ? `${list.length - g.length} stand${list.length - g.length === 1 ? 's' : ''} alone.` : ''}`;
+  }
+  const flash = (ids) => ids.forEach((id) => { const el = $(`[data-id="${id}"]`); el.classList.remove('follows'); void el.offsetWidth; el.classList.add('follows'); });
+  function spread(c, k) { if (!c.link || !share[k]) return []; const f = linked().filter((o) => o !== c && o[k] !== c[k]); f.forEach((o) => { o[k] = c[k]; }); return f.map((o) => o.id); }
+  const get = (e) => list.find((c) => c.id === +e.target.closest('.cell')?.dataset.id), grid = $('#grid');
+  grid.addEventListener('change', (e) => { const c = get(e), k = e.target.dataset.k; if (!k) return; c[k] = k === 'item' ? +e.target.value : e.target.value; seen = null; const f = k === 'meas' ? [] : spread(c, k); draw(); flash(f); });
+  grid.addEventListener('click', (e) => { const c = get(e); if (e.target.closest('.lk')) { const o = linked()[0]; c.link = !c.link; if (c.link && o) { if (share.item) c.item = o.item; if (share.span) c.span = o.span; } draw(); if (c.link && o) flash([c.id]); }
+    if (e.target.closest('.rm')) { const at = list.indexOf(c), old = [...list]; list = list.filter((x) => x !== c); build(list[Math.min(at, list.length - 1)].id); ui.toast(`${ITEMS[c.item]}, ${M(c).name.toLowerCase()} removed`, { action: 'Undo', onAction() { list = old; build(c.id); } }); } });
+  ['item', 'span'].forEach((k) => { $(`#sh-${k}`).onchange = (e) => { share[k] = e.target.checked; const a = linked()[0], f = a && e.target.checked ? spread(a, k) : []; draw(); flash(f); }; });
+  $('#add').onclick = () => { const used = list.map((c) => c.meas), a = linked()[0] || list.at(-1), m = (MEAS.find((x) => !used.includes(x.id)) || MEAS[0]).id, c = chart(a.item, m, a.span, a.link); list.push(c); build(c.id); $(`[data-id="${c.id}"]`).scrollIntoView({ block: 'nearest' }); flash([c.id]); };
+  /* One pointer for all charts, by date. */
+  const point = (e) => { const p = e.target.closest?.('.plot'), c = p && get(e), w = c?.x ? c.x(e.clientX - p.getBoundingClientRect().left) : null; if (w !== seen && (p || e.pointerType === 'mouse')) { seen = w; draw(); } };
+  grid.addEventListener('pointermove', point); grid.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') point(e); }); grid.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && seen !== null) { seen = null; draw(); } });
+  document.addEventListener('pointerdown', (e) => { if (seen !== null && !e.target.closest('.plot')) { seen = null; draw(); } });
+  grid.addEventListener('keydown', (e) => { if (!e.target.matches('.plot')) return; const c = get(e), lo = WEEKS - S(c)[2], k = seen ?? WEEKS - 1, to = { ArrowLeft: k - 1, ArrowRight: seen === null ? k : k + 1, PageUp: k + 4, PageDown: k - 4, Home: lo, End: WEEKS - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); seen = clamp(to, lo, WEEKS - 1); draw(); } else if (e.key === 'Escape' && seen !== null) { seen = null; draw(); } });
+  grid.addEventListener('focusout', (e) => { if (e.target.matches('.plot') && seen !== null) { seen = null; draw(); } });
+  build(); new ResizeObserver(draw).observe(grid); if (ui.state === 'week-read') { seen = 145; draw(); }
+</script>
+</body>
+</html>

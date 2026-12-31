@@ -66,6 +66,6 @@ The first paid job, one step at a time, with a tip where people go wrong. Best f
 
 ## Often used with it
 
-[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md)
+[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Freight quotes and load tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=driver-and-courier-work. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/driver-and-courier-work.json

@@ -3,7 +3,7 @@
  "name": "Puzzles and mini games",
  "section": "page-examples",
  "job": "Play a short game or puzzle right inside a page.",
- "summary": "Crossword, guess the word, sudoku, memory, snake, blocks, colouring and dice, for mouse, finger and keys.",
+ "summary": "Puzzles of the day, single games such as crossword, sudoku, memory and snake, dice, and a speed test.",
  "usefulness": 25,
  "aka": [
   "crossword player",
@@ -33,7 +33,16 @@
   "heads or tails",
   "decision maker",
   "dice notation",
-  "virtual dice"
+  "virtual dice",
+  "puzzles page",
+  "games page",
+  "puzzle archive",
+  "daily puzzle hub",
+  "typing test",
+  "typing speed test",
+  "words per minute",
+  "reaction time test",
+  "click speed test"
  ],
  "tags": [
   "game",
@@ -88,6 +97,16 @@
    "if": "The game is on the table and only the dice are missing",
    "use": "dice-and-coin-toss",
    "because": "It throws any dice or a coin, adds up, and keeps the last throws."
+  },
+  {
+   "if": "You offer several puzzles and want people to come back each day",
+   "use": "puzzles-of-the-day",
+   "because": "It shows what is begun or done today, the days in a row, and every earlier puzzle. Not tested yet."
+  },
+  {
+   "if": "People want to know how fast they are, not solve something",
+   "use": "speed-test",
+   "because": "Several tries give one figure, and the last results show if it gets better. Not tested yet."
   }
  ],
  "compare": {
@@ -161,12 +180,26 @@
     "None",
     "None",
     "Very good"
+   ],
+   "puzzles-of-the-day": [
+    "A minute, then a puzzle",
+    "Press a card or day",
+    "None",
+    "New puzzles each day",
+    "Very good"
+   ],
+   "speed-test": [
+    "30 seconds to a minute",
+    "One press, or typing",
+    "High",
+    "A few texts",
+    "Good, compare on one device"
    ]
   }
  },
  "smallVariations": [
   "Size of the grid, number of cards, speed",
-  "A daily puzzle with a streak, see time-since-counters and game-results",
+  "Days in a row on a single puzzle instead of on the page of all puzzles, see badges-and-streaks",
   "A leaderboard among friends",
   "Sounds, with a button to turn them off",
   "Word search, number merging and minesweeper use the same frame: board, state, undo, result",
@@ -183,7 +216,9 @@
   "Losing everything on reload. Keep the state on the device after every move.",
   "Colour as the only sign of a mistake or of a pair. Add a slash, a dot or a tick.",
   "No word when the puzzle is full but wrong. Say how many letters are wrong and offer to show them.",
-  "Marking a repeated letter twice when the word has it once."
+  "Marking a repeated letter twice when the word has it once.",
+  "Letting earlier puzzles repair the days in a row, or not saying that they do not.",
+  "Showing one try as the result of a speed test. Take the middle one of several."
  ],
  "usedIn": [
   "game-screens",
@@ -191,7 +226,8 @@
  ],
  "goesWith": [
   "game-results",
-  "game-setup-screens"
+  "game-setup-screens",
+  "badges-and-streaks"
  ],
  "sources": [
   {
@@ -293,9 +329,154 @@
    "accessed": "2026-12-31",
    "verified": true,
    "product": "Foundry VTT"
+  },
+  {
+   "title": "Games, Puzzles and Crossword",
+   "url": "https://www.latimes.com/games",
+   "publisher": "Los Angeles Times",
+   "howUsed": "One card per puzzle with Play, best time and days in a row for each.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Monkeytype read me",
+   "url": "https://raw.githubusercontent.com/monkeytypegame/monkeytype/master/README.md",
+   "publisher": "Monkeytype",
+   "howUsed": "What a typing test shows: speed, accuracy, live errors, lengths, history.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Words per minute",
+   "url": "https://en.wikipedia.org/wiki/Words_per_minute",
+   "publisher": "Wikipedia",
+   "howUsed": "Five characters count as one word, spaces included.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
+  {
+   "id": "puzzles-of-the-day",
+   "name": "Puzzles of the day",
+   "usefulness": 28,
+   "idea": "Today’s puzzles as cards that say new, begun or solved, with days in a row and earlier days below.",
+   "bestFor": "Newspapers, learning apps and game pages with three to eight small puzzles a day.",
+   "avoidWhen": "There is only one puzzle. Open it at once and show the days in a row after it.",
+   "tradeoffs": {
+    "gains": [
+     "One look says what is left today",
+     "Nothing begun gets lost",
+     "Earlier puzzles are found by date"
+    ],
+    "costs": [
+     "Needs new puzzles every day",
+     "Days in a row can turn into a duty"
+    ]
+   },
+   "seenIn": [
+    "Los Angeles Times games"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title Puzzles, and at the right the days in a row as a large number with one sentence",
+     "Today and the date, and how many are left",
+     "A card per puzzle: picture, name, state, one button",
+     "Earlier puzzles: a month, each day with one small square per puzzle, filled when solved",
+     "An open puzzle: back, name, date, clock, the board"
+    ],
+    "flow": [
+     "Press Go on or Play: the puzzle opens in the same page",
+     "Solve it: the time, the new days in a row, and Next with the name of the next puzzle",
+     "All puzzles goes back to the card that was open",
+     "Press an earlier day: the cards change to that day"
+    ],
+    "behaviour": [
+     "States: about 2 minutes, begun with its time so far, solved with its time",
+     "The filled button is on the begun puzzle, otherwise on the first new one",
+     "Everything typed is kept when you go back",
+     "One solved puzzle is enough for the day. Until then the number of yesterday stays, with “Solve one puzzle today to make it 17”",
+     "Puzzles of earlier days never change the days in a row, and the page says so",
+     "The clock runs from the first move and stops when the page is hidden",
+     "Days to come cannot be pressed"
+    ],
+    "states": [
+     "Default: one solved, one begun, two new",
+     "Nothing solved today",
+     "All solved: new ones at midnight",
+     "An earlier day",
+     "A puzzle open",
+     "A solved puzzle",
+     "First visit: no days in a row yet"
+    ],
+    "keyboard": [
+     "Tab: cards, then month and days",
+     "Enter opens a puzzle or a day",
+     "In a board the arrows move between fields"
+    ],
+    "phone": "Cards turn into rows with a small picture at the left and the button at the right. The month takes the full width.",
+    "a11y": [
+     "A day is read as “Thursday 24 December, 4 of 4 solved”",
+     "After solving, the focus goes to the result",
+     "Buttons carry the name of the puzzle"
+    ],
+    "copy": [
+     "“Today counts already. See you tomorrow.”",
+     "“Earlier puzzles are for fun. They do not change your days in a row.”",
+     "“Go on” for a begun one, “Look” for a solved one"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list, and a home screen tile with what is left today"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Days in a row and “3 left today”"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "One message in the morning with a link to each puzzle"
+    }
+   ],
+   "alternatives": [
+    "word-guess-grid",
+    "crossword-with-clue-bar",
+    "badges-and-streaks/streak-counter"
+   ],
+   "states": [
+    "default",
+    "nothing-solved-yet",
+    "all-solved",
+    "an-earlier-day",
+    "a-puzzle-open",
+    "puzzle-solved",
+    "first-visit"
+   ],
+   "height": 1000,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "puzzles-and-mini-games/speed-test",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/page-examples/puzzles-and-mini-games/puzzles-of-the-day.html",
+   "preview": "web/page-examples/puzzles-and-mini-games/previews/puzzles-of-the-day.jpg",
+   "previewSize": [
+    1200,
+    1000
+   ],
+   "previewPhone": "web/page-examples/puzzles-and-mini-games/previews/puzzles-of-the-day-phone.jpg"
+  },
   {
    "id": "word-guess-grid",
    "name": "Guess the word in six tries",
@@ -401,6 +582,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "puzzles-and-mini-games/puzzles-of-the-day",
+     "as": "alternative"
+    },
     {
      "ref": "word-games/word-groups-puzzle",
      "as": "alternative"
@@ -521,6 +706,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "puzzles-and-mini-games/puzzles-of-the-day",
+     "as": "alternative"
+    },
     {
      "ref": "puzzles-and-mini-games/word-guess-grid",
      "as": "alternative"
@@ -973,7 +1162,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "puzzles-and-mini-games/speed-test",
+     "as": "alternative"
+    }
+   ],
    "path": "web/page-examples/puzzles-and-mini-games/snake-game-in-a-page.html",
    "preview": "web/page-examples/puzzles-and-mini-games/previews/snake-game-in-a-page.jpg",
    "previewSize": [
@@ -1332,6 +1526,115 @@
     760
    ],
    "previewPhone": "web/page-examples/puzzles-and-mini-games/previews/dice-and-coin-toss-phone.jpg"
+  },
+  {
+   "id": "speed-test",
+   "name": "Reaction and typing speed test",
+   "usefulness": 18,
+   "idea": "Press when the field turns green, or type for 30 seconds: one figure, beside your last results.",
+   "bestFor": "Typing courses, game sites and training pages where people want to see themselves get faster.",
+   "avoidWhen": "The result decides something, such as a job or a health check. Screen and device change it.",
+   "tradeoffs": {
+    "gains": [
+     "Over in a minute",
+     "People see if they improve"
+    ],
+    "costs": [
+     "Results differ between devices",
+     "A measure, not a game: little reason to stay"
+    ]
+   },
+   "seenIn": [
+    "Monkeytype"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and a switch: Reaction or Typing",
+     "Reaction: one large field to press, five tries below",
+     "Typing: the text with the word to type marked, a field, the seconds left",
+     "Your last results as a line, with what you usually reach"
+    ],
+    "flow": [
+     "Reaction: press Start, wait, press as soon as the field turns green. Five times",
+     "Typing: the first key starts 30 seconds. Type the marked word and a space",
+     "The figure, how it compares with your last ones, and Test again"
+    ],
+    "behaviour": [
+     "The field turns green after 1.5 to 4 seconds, never at the same moment",
+     "The press counts when the finger or key goes down",
+     "A press before green does not count and is tried again",
+     "The result is the middle one of five tries",
+     "Typing: five characters are one word, spaces included, and only words typed right count",
+     "A wrong word stays marked, and typing goes on",
+     "“Usually” is the middle of the last eight results",
+     "The new result is added to the line"
+    ],
+    "states": [
+     "Default: three of five tries done",
+     "Press now",
+     "Too early",
+     "Reaction result",
+     "Typing, before the first key",
+     "Typing result with the words that went wrong",
+     "First time: no last results"
+    ],
+    "keyboard": [
+     "Space or Enter: start and press",
+     "Typing: Space ends a word"
+    ],
+    "phone": "The field fills the width and is 260 px high. Typing uses the phone’s own keyboard without corrections.",
+    "a11y": [
+     "Green is not the only sign: the word changes from Wait to Press",
+     "Each result is read out",
+     "The seconds are not read out"
+    ],
+    "copy": [
+     "“Too early. That one does not count.”",
+     "“19 ms faster than you usually do.”",
+     "“Lower is faster.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The whole screen is the field"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A tap on the wrist in place of the green field"
+    }
+   ],
+   "alternatives": [
+    "snake-game-in-a-page",
+    "puzzles-of-the-day",
+    "timers-and-stopwatches/stopwatch-with-laps"
+   ],
+   "states": [
+    "default",
+    "press-now",
+    "too-early",
+    "result",
+    "typing",
+    "typing-result",
+    "first-time"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any",
+    "education"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/puzzles-and-mini-games/speed-test.html",
+   "preview": "web/page-examples/puzzles-and-mini-games/previews/speed-test.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/page-examples/puzzles-and-mini-games/previews/speed-test-phone.jpg"
   }
  ],
  "created": "2026-12-31",

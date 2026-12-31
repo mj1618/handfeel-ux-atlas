@@ -3,7 +3,7 @@
 
 Add the extra edge and cut marks a printer needs, and see what will be cut off.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Flyers, cards, posters, book covers and adverts that a printing company cuts to size.

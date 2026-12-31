@@ -3,7 +3,7 @@
 
 Faces sit where the people sit; press a face to mark it away or late.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups with fixed seats, and teachers who do not know all the names yet.

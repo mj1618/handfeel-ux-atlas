@@ -3,7 +3,7 @@
 
 Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables, invoices, statements and reports: wherever figures are compared, added or checked.
@@ -81,3 +81,4 @@ The table stays a table with 3 columns at most: name, one count, the amount. Fur
 - [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
 - Alternative to [Estimates and ranges](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/estimates-and-ranges.md): About, between, at least or up to: the words show how far a figure can be trusted.
 - Alternative to [Number format menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/number-format-menu.md) in Editable tables: Pick currency, percent, date or decimals from a menu that shows each one with your own figure.
+- Alternative to [Rounding rule with examples](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/rounding-rule-with-examples.md): Set decimals and which way a half goes. A table shows at once what awkward values and a total become.

@@ -3,7 +3,7 @@
 
 One narrow column: picture, one line and a short list of large links.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: One address to give to a phone audience: in a social profile, on a poster or behind a code to scan.
@@ -93,6 +93,7 @@ This is a phone page. The column fills the width with 16 px at the sides. The fi
 - [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
 - [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md): Reach the right person and know when they will answer.
 - Alternative to [Digital business card with save button](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/digital-business-card.md) in Staff profile pages: Name, role and ways to reach; one press downloads the contact for your phone.
+- Alternative to [Now page](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/what-i-am-doing-now.md): A short dated list of what has somebody’s time at the moment, what they say no to, and how old it is.
 
 ## Tested by agents, not by people
 

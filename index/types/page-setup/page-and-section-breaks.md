@@ -3,7 +3,7 @@
 
 Put a break into the text to start a new page, or to turn one part to landscape.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports and contracts with chapters, and documents with one wide table or drawing.
@@ -77,3 +77,4 @@ Pages under each other at the width of the screen. The tags stay large enough to
 - [Page setup dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/page-setup-dialog.md): Choose paper, direction and margins in one dialog and watch a page and the page count change.
 - [Show hidden marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/show-hidden-marks.md) in Text and block editors: A ¶ button shows spaces, tabs, line ends and page breaks as faint signs while you write.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
+- Alternative to [Contents page made from the headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/contents-page-from-headings.md): The headings become a contents page with page numbers. It says when it is out of date.

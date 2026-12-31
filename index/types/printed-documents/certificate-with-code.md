@@ -3,7 +3,7 @@
 
 One page with a name, a date and a code. Anybody can scan it and see if it is real.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Course certificates, tickets, permits, vouchers and warranties that are shown to somebody who does not know you.
@@ -87,7 +87,7 @@ The page is shown whole, with the check below it and print at the bottom. For th
 - [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
 - Alternative to [Inspection report with problems first](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/inspection-report.md) in Inspections and safety checklists: A page to send or print: the result and each problem with its photo first, then every check.
-- Alternative to [Watermark across the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/watermark.md) in Page setup and print layout: One pale word behind the text of each page: Draft, Copy, Confidential or your own.
+- Alternative to [Test results certificate (certificate of analysis)](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/test-results-certificate.md): Type what was measured. Each result is held against its limit, then the page is signed and sent.
 
 ## Tested by agents, not by people
 

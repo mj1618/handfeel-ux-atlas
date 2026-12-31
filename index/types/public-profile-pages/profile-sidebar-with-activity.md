@@ -3,7 +3,7 @@
 
 Who they are in a left column, what they did lately beside it, month by month.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Communities where doing counts: open source, forums, freelancers, support, learning together.
@@ -94,6 +94,7 @@ Picture of 72 px beside the name, then line, buttons, counts and people in commo
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Single-column feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/single-column-feed.md) in Feed pages: One post under another, newest first, with a clear end after the new ones.
+- Alternative to [Now page](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/what-i-am-doing-now.md): A short dated list of what has somebody’s time at the moment, what they say no to, and how old it is.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
  "name": "Parking and car charging",
  "section": "calendar-booking",
  "job": "Find or book a place to park, charge or fill up, pay for it, watch the time, and get back to the car.",
- "summary": "Find, book and pay for parking, permits, plates; free chargers, stops on a route, live charge, fuel prices.",
+ "summary": "Find, book, pay; car park levels, permits, plates; chargers, route stops, live charge, schedule, fuel.",
  "usefulness": 31,
  "aka": [
   "pay for parking",
@@ -50,7 +50,20 @@
   "fuel prices",
   "gas prices",
   "petrol prices",
-  "cheapest fuel near me"
+  "cheapest fuel near me",
+  "parking garage occupancy",
+  "bays free",
+  "spaces by level",
+  "car park occupancy",
+  "parking guidance",
+  "EV charge schedule",
+  "charging schedule",
+  "ready by time",
+  "departure time charging",
+  "off-peak charging",
+  "charge network load share",
+  "load balancing",
+  "power sharing"
  ],
  "tags": [
   "parking",
@@ -61,7 +74,9 @@
   "timer",
   "payment",
   "number plate",
-  "booking"
+  "booking",
+  "car park levels",
+  "schedule"
  ],
  "decide": [
   {
@@ -128,6 +143,16 @@
    "if": "People who live there want to park for months",
    "use": "resident-permit",
    "because": "The address says at once if they may have one. Papers and payment come only after that."
+  },
+  {
+   "if": "The driver is at the entrance of a car park with several levels",
+   "use": "free-spaces-by-level",
+   "because": "It names one level, and counts disabled, family and charging spaces apart."
+  },
+  {
+   "if": "The car stands for hours at home or at work",
+   "use": "full-by-the-time-i-leave",
+   "because": "People know when they leave. The cheap hours can be worked out."
   }
  ],
  "compare": {
@@ -229,6 +254,20 @@
     "Wrong or old papers",
     "Yes: web page",
     "Medium: zones, papers, people"
+   ],
+   "free-spaces-by-level": [
+    "Which level",
+    "One level, free spaces each",
+    "A count that is wrong",
+    "Yes: signs at the ramps",
+    "High: counters per level"
+   ],
+   "full-by-the-time-i-leave": [
+    "When they leave, how full",
+    "Percentage, time, cheap hours",
+    "Leaving earlier than planned",
+    "No: the charger must obey",
+    "High: prices, sharing power"
    ]
   }
  },
@@ -237,7 +276,9 @@
   "Filters for plug, network, cost, toilets or food",
   "Price for the whole stay, per hour or per kilowatt hour",
   "Reminder 5, 10 or 15 minutes before the end",
-  "Receipts by email, or collected for a company each month"
+  "Receipts by email, or collected for a company each month",
+  "Levels numbered up or down, or named by colour",
+  "Price, sun or low-carbon hours as the reason to wait"
  ],
  "pitfalls": [
   "Showing the hours but not the clock time at which parking ends. People plan by the clock.",
@@ -252,7 +293,10 @@
   "Calling a street \"free\" when it is only a guess. Say \"usually\" and where that comes from.",
   "Keeping the last plate chosen without showing it on the pay button.",
   "The lowest price a litre as the winner, without the way there or the age of the price.",
-  "Asking for papers before saying whether an address can have a permit at all."
+  "Asking for papers before saying whether an address can have a permit at all.",
+  "One number for the whole car park. 131 free spaces do not help on a full level 1.",
+  "Asking for the hours to charge. People know when they leave, not when power is cheap.",
+  "A shared connection that slows a car down without saying which one will not be full."
  ],
  "usedIn": [
   "map-search-pages",
@@ -266,7 +310,8 @@
   "seat-maps",
   "date-time-fields",
   "uploads",
-  "checkers-calculators"
+  "checkers-calculators",
+  "flight-and-ride-status"
  ],
  "sources": [
   {
@@ -404,6 +449,30 @@
    "howUsed": "Prices from drivers, for the chosen fuel, by distance or on a map.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Parking guidance and information",
+   "url": "https://en.wikipedia.org/wiki/Parking_guidance_and_information",
+   "publisher": "Wikipedia",
+   "howUsed": "Sensors above each space, a light for free, taken or kept for disabled drivers, and signs that lead to free spaces. Used for free-spaces-by-level.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Charge planner",
+   "url": "https://docs.evcc.io/en/features/plans.md",
+   "publisher": "evcc",
+   "howUsed": "Leaving time and target, a preview of the hours, cheapest hours or one block before leaving. Basis for full-by-the-time-i-leave.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Load management",
+   "url": "https://docs.evcc.io/en/features/loadmanagement",
+   "publisher": "evcc",
+   "howUsed": "Several charging points share the limit of one circuit. Used for the cars at work; sharing by leaving time is our choice.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -526,6 +595,10 @@
     },
     {
      "ref": "parking-and-charging/where-i-parked",
+     "as": "alternative"
+    },
+    {
+     "ref": "parking-and-charging/free-spaces-by-level",
      "as": "alternative"
     }
    ],
@@ -658,7 +731,12 @@
     "booking",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "parking-and-charging/free-spaces-by-level",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/parking-and-charging/book-a-space-ahead.html",
    "preview": "web/calendar-booking/parking-and-charging/previews/book-a-space-ahead.jpg",
    "previewSize": [
@@ -1272,6 +1350,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "parking-and-charging/full-by-the-time-i-leave",
+     "as": "alternative"
+    },
+    {
      "ref": "equipment-status/charge-point-status",
      "as": "alternative"
     },
@@ -1745,7 +1827,12 @@
     "booking",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "journey-planners/send-the-trip-to-phone-or-car",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/parking-and-charging/charging-stops-on-route.html",
    "preview": "web/calendar-booking/parking-and-charging/previews/charging-stops-on-route.jpg",
    "previewSize": [
@@ -1867,7 +1954,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "parking-and-charging/free-spaces-by-level",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/parking-and-charging/where-i-parked.html",
    "preview": "web/calendar-booking/parking-and-charging/previews/where-i-parked.jpg",
    "previewSize": [
@@ -2001,6 +2093,236 @@
     760
    ],
    "previewPhone": "web/calendar-booking/parking-and-charging/previews/resident-permit-phone.jpg"
+  },
+  {
+   "id": "full-by-the-time-i-leave",
+   "name": "Full by the time I leave (charging schedule)",
+   "usefulness": 28,
+   "height": 760,
+   "apps": [
+    "any"
+   ],
+   "idea": "Say when you leave and how full. It charges in the cheap hours, and several cars share the power.",
+   "bestFor": "Cars that stand for hours: at home at night, at work by day, small fleets.",
+   "avoidWhen": "People wait beside the charger. Then start at once and show when it is ready.",
+   "tradeoffs": {
+    "gains": [
+     "One time and one percentage, no hours to choose",
+     "Says what waiting saves",
+     "Several cars fit on a connection that is too small for all at once"
+    ],
+    "costs": [
+     "The charger must know how full the car is",
+     "People who leave earlier than they said get less"
+    ]
+   },
+   "seenIn": [
+    "evcc"
+   ],
+   "spec": {
+    "anatomy": [
+     "Headline: \"80% by 7:30 am\", below it the cost and what starting now would cost",
+     "I leave at, and Charge to with a slider",
+     "The night as one bar per half hour: as high as its price, filled where it charges, with a line where you leave",
+     "\"Charge like this\" and \"Charge now instead\"",
+     "At work: one row per car with leaving time, percentage needed, and its share of the power on one time axis"
+    ],
+    "flow": [
+     "Leave the usual time or change it, move the slider: hours and cost follow at once",
+     "Press Charge like this: the button says when it starts",
+     "Plans changed: Charge now instead starts at once and names its cost",
+     "At work each driver sets a time; the hours are shared out again and the headline says who will not be full"
+    ],
+    "behaviour": [
+     "Takes the cheapest half hours before you leave; between equal prices the earlier ones",
+     "If the time is not enough it charges all the way and says how full the car will be, and when the wanted level would be reached",
+     "Hours can be cut in two by a dear stretch",
+     "Several cars: whoever leaves first gets power first, up to what one car can take; the rest goes to the next",
+     "A car that will not reach its level is named with the percentage it leaves with. Nothing is taken from others without a word",
+     "6:30 without am or pm is the morning",
+     "The plan is kept for the next evening"
+    ],
+    "states": [
+     "Default: 34% now, 80% by 7:30 am",
+     "Plan set: starts at 11:00 pm",
+     "Charge now",
+     "Not in time: only 66%",
+     "Not plugged in: what will happen when it is",
+     "Several cars: all ready",
+     "Not enough power: two cars leave with less"
+    ],
+    "keyboard": [
+     "Type the time, such as 630",
+     "Arrow keys on the slider: 5% each",
+     "Tab to the button, Enter"
+    ],
+    "phone": "One column. The bars stay as one night across the width. Each car at work is a block of its own.",
+    "a11y": [
+     "The bars are one picture with a text: \"Charges 11:00 pm to 3:00 am\"",
+     "The headline is read out when it changes",
+     "A car that is short has words, not only red"
+    ],
+    "copy": [
+     "\"80% by 7:30 am\", not \"Schedule active\"",
+     "\"Only 66% by 6:00 am\"",
+     "\"Starting now would cost $12.08\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A question when the plug goes in: \"7:30 as usual?\" with one press"
+    },
+    {
+     "formFactor": "car",
+     "ref": "car/charging-screen-in-car",
+     "how": "The same time and percentage on the charging screen"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Have the car at 80 percent by half past seven\""
+    }
+   ],
+   "alternatives": [
+    "parking-and-charging/charging-session",
+    "parking-and-charging/free-chargers-map"
+   ],
+   "states": [
+    "default",
+    "plan-set",
+    "charge-now",
+    "not-in-time",
+    "not-plugged-in",
+    "several-cars",
+    "not-enough-power"
+   ],
+   "origin": "sourced",
+   "width": "full",
+   "linkedFrom": [],
+   "path": "web/calendar-booking/parking-and-charging/full-by-the-time-i-leave.html",
+   "preview": "web/calendar-booking/parking-and-charging/previews/full-by-the-time-i-leave.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/calendar-booking/parking-and-charging/previews/full-by-the-time-i-leave-phone.jpg"
+  },
+  {
+   "id": "free-spaces-by-level",
+   "name": "Free spaces by level in a car park",
+   "usefulness": 27,
+   "height": 760,
+   "apps": [
+    "any"
+   ],
+   "idea": "The levels stacked like the building, each with its free spaces, and the one to drive to now.",
+   "bestFor": "Car parks with several levels: shopping centres, airports, hospitals, stations, offices.",
+   "avoidWhen": "There is one level, or only the whole car park is counted.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody circles on a full level",
+     "Disabled, family and charging spaces are counted apart",
+     "Warns about the level that will be full on arrival"
+    ],
+    "costs": [
+     "Needs a counter at each ramp or a sensor at each space",
+     "Not for use while driving: the sign at the ramp has to say the same"
+    ]
+   },
+   "seenIn": [
+    "Parking guidance systems at airports and shopping centres"
+   ],
+   "spec": {
+    "anatomy": [
+     "Headline with the order: \"Drive to level 3\", and one line why",
+     "Kind of space: Any, Disabled, Family, Charging",
+     "The levels from the roof down to the entrance: number, a bar of what is taken, free spaces in large type, and the three special kinds as \"2 of 4\"",
+     "The street under level 1 with the time of the count",
+     "Pressed level: its rows with free spaces each"
+    ],
+    "flow": [
+     "Read the headline and drive there",
+     "Or choose a kind of space first: headline, bars and large numbers change to that kind",
+     "Press a level to see which row has space"
+    ],
+    "behaviour": [
+     "For any space it names the lowest level with at least 10 free that is not full within 25 minutes. If there is none, the level with the most",
+     "For a special kind it names the lowest level that has one free, because those stand near the lift",
+     "\"Filling fastest, full about 9:31 am\" stands at one level only, worked out from the cars of the last minutes, and only if that is within the hour",
+     "Numbers change by themselves as cars come and go; the open level and the focus stay",
+     "A level that has none of the chosen kind says so and shows no bar",
+     "A level without a count shows \"?\" and is never recommended"
+    ],
+    "states": [
+     "Default: level 3, level 2 fills up",
+     "Level open: its rows",
+     "Disabled spaces",
+     "No charger free: when the next car should be done",
+     "Nearly full: only the roof",
+     "Full: how long the wait is and the nearest car park with space",
+     "No count: sensor fault",
+     "Level closed"
+    ],
+    "keyboard": [
+     "Tab: kinds, then one stop per level",
+     "Enter opens and closes a level"
+    ],
+    "phone": "Number, bar and free spaces stay. The three small columns go; choose a kind to see its numbers.",
+    "a11y": [
+     "Each level is one button: \"Level 2: 17 of 42 spaces free. Filling fastest\"",
+     "Only the headline is announced, not every car",
+     "\"Full\" is a word, not only a full bar"
+    ],
+    "copy": [
+     "\"Drive to level 3\", an order",
+     "\"Full about 9:31 am\", a time, not \"78% occupied\"",
+     "\"No chargers here\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "sign at the ramp",
+     "ref": "",
+     "how": "One line per level with the number or FULL, and an arrow"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "One line: \"Level 3, 31 free\", read out at the entrance"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Drive to level 3. Level 2 is almost full\""
+    }
+   ],
+   "alternatives": [
+    "parking-and-charging/find-a-free-space",
+    "parking-and-charging/where-i-parked",
+    "parking-and-charging/book-a-space-ahead"
+   ],
+   "states": [
+    "default",
+    "level-open",
+    "disabled-spaces",
+    "no-charger-free",
+    "nearly-full",
+    "full",
+    "no-count",
+    "level-closed"
+   ],
+   "origin": "sourced",
+   "width": "full",
+   "linkedFrom": [],
+   "path": "web/calendar-booking/parking-and-charging/free-spaces-by-level.html",
+   "preview": "web/calendar-booking/parking-and-charging/previews/free-spaces-by-level.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/calendar-booking/parking-and-charging/previews/free-spaces-by-level-phone.jpg"
   }
  ],
  "created": "2026-12-31",

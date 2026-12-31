@@ -4,7 +4,7 @@
 Tell a shared map that a place is missing, has moved or has closed.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: suggest an edit, report a map error, add a missing place, report a closed place, wrong pin location, user contributions, crowdsourced map, report an issue on the map, place moved, wrong opening hours.
+7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: suggest an edit, report a map error, add a missing place, report a closed place, wrong pin location, user contributions, crowdsourced map, report an issue on the map, place moved, wrong opening hours, still there prompt, confirm incident, confirm hazard, hazard report, road hazard, live traffic report.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If drivers or visitors end up at the wrong door: **Move the pin** (`move-the-pin`). The right spot is shown on the map, which no address field can do.
 - If what is wrong does not fit any field, such as a fence or stairs: **Note on the map** (`note-on-the-map`). People say it in their own words, and others can ask back.
 - If nobody reports anything, and you do not know which places are stale: **Quick questions about nearby places** (`quick-questions`). You ask about the places you doubt, and a yes or no takes two seconds.
+- If people drive past what was reported, and a report is only good while it is fresh: **Still there? Asked in passing** (`still-there-in-passing`). Whoever has just passed it knows the answer, and one press is all it takes.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Report closed or moved | Whether it is still there | The person | Low: one or two presses | High: a clear reason | Very good, no typing |
 | Add a missing place | Adds a new place | The person | High: spot, name, kind | Medium: needs proof | Good |
 | Move the pin | Only the spot | The person | Low: one drag | High: distance is shown | Very good, map moves |
+| Still there? Asked in passing | Whether a report still holds | The product, after you pass | Very low: one press, or none | High: many drivers, within minutes | Made for it |
 | Note on the map | Nothing yet, it describes | The person | Medium: one sentence | Low: somebody must read | Good, needs typing |
 | Quick questions about nearby places | One fact at a time | The product | Very low: yes or no | High: several people agree | Made for it |
 
@@ -49,12 +51,17 @@ Press the map where it is, name it and choose its kind. Doubles are caught while
 Drag the pin to the right door. A line shows how far it moved from the old spot. Best for: Deliveries, visits and large sites, where the address is right but the spot is not. Avoid when: The place has a new address: report it as moved.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/move-the-pin.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-corrections/previews/move-the-pin.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-corrections/previews/move-the-pin-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-corrections/move-the-pin.html)
 
-### 5. Note on the map (`note-on-the-map`)
+### 5. Still there? Asked in passing (`still-there-in-passing`)
+
+Just after you pass a reported hazard, two large buttons ask if it is still there. Ignore it and it goes. Best for: Navigation for drivers and riders, where reports of hazards are only worth something while they are fresh. Avoid when: Nobody is on the move, or the fact changes slowly, such as opening hours. Then ask quietly when people have time.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/still-there-in-passing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-corrections/previews/still-there-in-passing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-corrections/previews/still-there-in-passing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-corrections/still-there-in-passing.html)
+
+### 6. Note on the map (`note-on-the-map`)
 
 Leave a sentence on the exact spot. Others can reply and mark it as solved. Best for: Paths, fences, stairs, building sites, and maps kept by a team or a community. Avoid when: A plain fact is wrong: fields are quicker to check and to apply.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/note-on-the-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-corrections/previews/note-on-the-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-corrections/previews/note-on-the-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-corrections/note-on-the-map.html)
 
-### 6. Quick questions about nearby places (`quick-questions`)
+### 7. Quick questions about nearby places (`quick-questions`)
 
 The map asks one yes or no question at a time about places near you. Best for: Apps used on the way, and maps where many places have not been checked for months. Avoid when: People come for something urgent: do not stand in their way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/quick-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-corrections/previews/quick-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-corrections/previews/quick-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-corrections/quick-questions.html)
@@ -70,9 +77,10 @@ The map asks one yes or no question at a time about places near you. Best for: A
 - Hiding the way in at the end of a help page. It belongs under the details that are wrong.
 - Letting one person with a grudge close a competitor. Limit how much one new account can change, and ask a second person.
 - Publishing names or phone numbers that people wrote into a free text.
+- Asking a driver before the hazard, in a turn or again and again. Ask once, just after it, and let silence be an answer.
 
 ## Often used with it
 
-[Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md)
+[Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md), [Hazard, air quality and crime maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=map-corrections. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections.json

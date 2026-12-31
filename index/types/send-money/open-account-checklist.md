@@ -3,7 +3,7 @@
 
 The account works at once, with limits. A list of steps opens the rest, in any order.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that may open a limited account first, and people without their ID at hand
@@ -77,3 +77,4 @@ Account on top, steps under it. The open step uses the full width, its button is
 - [Open an account: one question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/open-account-one-question.md): Seven short screens, one question each, from phone number to a working account number.
 - [Verification pending](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/verification-pending.md) in Identity verification (ID and selfie): Shows since when we check, until when, what you can do now and what waits.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Invite a second owner to an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/invite-a-joint-owner.md): Invite a person, both read what sharing means, they show an ID, and it is shared after your last yes.

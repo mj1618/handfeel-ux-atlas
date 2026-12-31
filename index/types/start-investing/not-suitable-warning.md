@@ -3,7 +3,7 @@
 
 A page that stops the purchase, sets your answers against the fund and makes you wait a day.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Buying a product that clashes with the risk profile or a failed knowledge check

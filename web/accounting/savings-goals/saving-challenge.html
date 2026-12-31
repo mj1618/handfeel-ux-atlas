@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saving challenge, a little more each day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 960px; margin-inline: auto; } h1, h2, p { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .top h1 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .big { display: block; font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .miss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); }
+  .yr { display: grid; gap: 4px; } .mo { display: grid; grid-template-columns: 32px repeat(31, minmax(0, 1fr)) 76px; gap: 4px; align-items: center; font-size: var(--fs-13); line-height: 20px; } .mo > b { font-weight: var(--fw-regular); color: var(--text-muted); } .mo > .s { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; }
+  .d { aspect-ratio: 1; padding: 0; border: 1px solid var(--line-press); border-radius: 4px; background: none; min-width: 0; } .d.is-in { background: var(--primary); border-color: var(--primary); } .d.is-miss { border: 2px solid var(--warn); background: color-mix(in oklab, var(--warn) 14%, var(--surface)); } .d.is-now { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+  .wk { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 8px; } .w { min-height: 52px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; } .w:hover { background: var(--wash-1); } .w[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; } .key li { display: flex; align-items: center; gap: 6px; } .key .d { width: 14px; } .key .is-now { margin: 0 4px; }
+  .set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px 48px; align-items: start; padding-top: 24px; border-top: 1px solid var(--line); } .set fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .set legend { padding: 0 0 6px; font-weight: var(--fw-medium); }
+  .pick .ui-choice { align-items: start; } .pick .ui-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); } .pick .tot { display: block; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin-top: 4px; } .plan { display: grid; gap: 4px; }
+  @media (max-width: 640px) { .mo { grid-template-columns: 28px repeat(16, minmax(0, 1fr)); gap: 3px; padding-bottom: 6px; } .mo > .s { display: none; } .mo > :nth-child(18) { grid-column: 2; } .wk { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .top .acts, .top .acts .ui-btn, .miss .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="run">
+  <div class="top"><div><h1 id="t"></h1><b class="big" id="big" tabindex="-1"></b><p class="ui-muted" id="sub"></p></div><div class="acts" id="acts"></div></div>
+  <div id="note" role="status"></div>
+  <section id="pic" aria-label="Your year"></section>
+  <section class="set" aria-label="Settings" id="set"><fieldset><legend>How much</legend><span class="ui-segment" id="lev" role="group" aria-label="How much"></span><p class="ui-help" id="lev-h" style="margin-top:8px"></p></fieldset><div class="ui-stack ui-stack--sm"><label class="ui-choice" id="autow"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span class="ui-choice__text"><span>Save by itself</span><span class="ui-small ui-muted" id="auto-h"></span></span></label><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" id="pause">Pause</button><button class="ui-btn ui-btn--ghost" type="button" id="new">Choose another challenge</button></div></div></section>
+</main>
+<main class="ui-page page pick" id="choose" hidden>
+  <h1 class="ui-title" id="c-t" tabindex="-1">Start a saving challenge</h1>
+  <div class="ui-cards" role="radiogroup" aria-labelledby="c-t" id="kinds"></div>
+  <fieldset style="margin:0;padding:0;border:0;min-width:0"><legend style="padding:0 0 6px;font-weight:var(--fw-medium)">How much</legend><span class="ui-segment" id="lev2" role="group" aria-label="How much"></span></fieldset>
+  <div class="plan" id="plan" aria-live="polite"></div>
+  <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="start">Start today</button><button class="ui-btn ui-btn--lg" type="button" id="back">Back</button></div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), D = ui.date, r2 = (n) => Math.round(n * 100) / 100, m = (n) => ui.money(n), short = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, long = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  /* two patterns: c is the first amount, n how many times */
+  const K = { day: { name: '1 cent more each day', how: '1 cent on the first day, 2 on the second, up to $3.65', c: 0.01, n: 365, unit: 'day' }, week: { name: '52 boxes, one a week', how: '$1 to $52. Colour the boxes in any order', c: 1, n: 52, unit: 'week' } };
+  let k, lev, start, got, paused, auto, pick, plev; const T = D.today();
+  const amount = (i, l = lev) => r2(K[k].c * i * l), end = (kk, l) => r2(K[kk].c * l * K[kk].n * (K[kk].n + 1) / 2), now = () => k === 'day' ? Math.min(365, Math.round((T - start) / 864e5) + 1) : Math.min(52, Math.floor(Math.round((T - start) / 864e5) / 7) + 1);
+  const saved = () => r2([...got.values()].reduce((a, b) => a + b, 0)), missed = () => { const l = []; for (let i = 1; i < now(); i++) if (!got.has(i)) l.push(i); return l; }, sum = (l) => r2(l.reduce((a, i) => a + amount(i), 0)), rest = () => { let t = saved(); for (let i = 1; i <= K[k].n; i++) if (!got.has(i)) t += amount(i); return r2(t); };
+  const levels = (id, v) => { const c = k === 'day' && id === 'lev' || id === 'lev2' && pick === 'day'; $(id).innerHTML = [1, 2, 4].map((x) => `<button type="button" aria-pressed="${x === v}" data-value="${x}">${c ? `${x} ${x > 1 ? 'cents' : 'cent'}` : '$' + x}</button>`).join(''); };
+  function draw() {
+    const n = K[k].n, i = now(), miss = missed(), all = got.size === n, today = got.has(i); $('run').hidden = false; $('choose').hidden = true;
+    $('t').textContent = K[k].name; $('big').textContent = `${m(saved())} saved`; $('sub').textContent = all ? `All ${n} ${K[k].unit}s done. Take it out, or move it to a goal.` : `${m(rest())} on ${long(D.addDays(start, k === 'day' ? 364 : 363))}, ${k === 'day' ? `day ${i} of 365` : `${got.size} of 52 boxes`}`;
+    $('acts').innerHTML = all ? '<button class="ui-btn ui-btn--primary" type="button" id="out">Move to Family holiday</button>' : k === 'day' ? (today ? '<span class="ui-status ui-status--done">Saved for today</span>' : paused ? '' : `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="put">Save today's ${m(amount(i))}</button>`) : '';
+    const gap = k === 'day' ? miss : miss.slice(0, Math.max(0, i - 1 - got.size)), low = k === 'day' ? sum(miss) : 0;
+    $('note').innerHTML = all ? '' : paused ? `<div class="miss"><p><b>Paused.</b> Nothing is saved until you start again. Days you miss can be caught up.</p><button class="ui-btn" type="button" id="go">Start again</button></div>` : k === 'day' ? (miss.length ? `<div class="miss"><p><b>${plural(miss.length, 'day')} missed</b>, ${short(D.addDays(start, miss[0] - 1))}${miss.length > 1 ? ` to ${short(D.addDays(start, miss.at(-1) - 1))}` : ''}. Without them the year ends ${m(low)} lower.</p><button class="ui-btn" type="button" id="catch">Catch up ${m(low)}</button></div>` : '') : gap.length ? `<div class="miss"><p><b>${plural(gap.length, 'box').replace('boxs', 'boxes')} behind.</b> Colour ${gap.length === 1 ? 'one more' : `${gap.length} more`} this week, a small one will do.</p></div>` : `<p class="ui-muted">Press a box to save that amount. Take a small one in an expensive week.</p>`;
+    $('pic').innerHTML = k === 'day' ? year(i) : `<div class="wk">${Array.from({ length: 52 }, (_, x) => `<button class="w" type="button" data-w="${x + 1}" aria-pressed="${got.has(x + 1)}"${paused ? ' disabled' : ''}>$${amount(x + 1)}</button>`).join('')}</div>`;
+    levels('lev', lev); $('set').hidden = all; $('lev').hidden = false; $('lev-h').textContent = k === 'day' ? `More each day, from tomorrow. The dearest month is the last one: ${m(last())}.` : 'For the first box. What is coloured stays as it is.'; $('autow').hidden = k === 'week'; $('auto').checked = auto; $('auto-h').textContent = auto ? 'Every morning at 8, from Everyday' : 'Off. You press the button each day'; $('pause').hidden = paused;
+  }
+  const last = () => { let t = 0; for (let i = 336; i <= 365; i++) t += amount(i); return r2(t); };
+  /* rows are calendar months, so a year that starts in the middle of one has 13 */
+  function year(now) { let h = ''; const m1 = D.fromIso(D.iso(start).slice(0, 8) + '01'), stop = D.addDays(start, 364); for (let q = 0; D.addMonths(m1, q) <= stop; q++) { const first = D.addMonths(m1, q), len = D.addDays(D.addMonths(first, 1), -1).getDate(), mon = D.MONTHS[first.getMonth()]; let c = '', t = 0; for (let d = 1; d <= len; d++) { const i = Math.round((D.addDays(first, d - 1) - start) / 864e5) + 1; if (i < 1 || i > 365) { c += '<span></span>'; continue; } t += got.get(i) || 0; c += `<span class="d ${got.has(i) ? 'is-in' : i < now ? 'is-miss' : ''}${i === now ? ' is-now' : ''}" title="${d} ${mon}: ${m(got.get(i) ?? amount(i))}"></span>`; } h += `<div class="mo" role="img" aria-label="${mon}: ${m(r2(t))} saved"><b>${mon.slice(0, 3)}</b>${c}<span class="s" style="grid-column:-2">${t ? m(r2(t)) : ''}</span></div>`; } return `<div class="yr">${h}</div><ul class="key" style="margin-top:16px"><li><span class="d is-in"></span>Saved</li><li><span class="d is-miss"></span>Missed</li><li><span class="d is-now"></span>Today</li></ul>`; }
+  function choose() { $('run').hidden = true; $('choose').hidden = false; $('back').hidden = !got.size; $('kinds').innerHTML = Object.entries(K).map(([id, x]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="${id}"${id === pick ? ' checked' : ''}><span class="ui-choice__text"><b>${x.name}</b><span class="ui-small ui-muted">${x.how}</span><span class="tot" data-tot="${id}"></span><span class="ui-small ui-muted">after a year</span></span></label>`).join(''); levels('lev2', plev); plan(); }
+  function plan() { for (const id in K) document.querySelector(`[data-tot="${id}"]`).textContent = m(end(id, id === pick ? plev : 1)); const d = pick === 'day', x = (a, b) => m(r2(K[pick].c * plev * (a + b) * (b - a + 1) / 2)); $('plan').innerHTML = `<p>${d ? `The first 30 days cost ${x(1, 30)}, the last 30 cost <b>${x(336, 365)}</b>.` : `A week costs between ${m(plev)} and <b>${m(52 * plev)}</b>. You choose which box.`}</p><p class="ui-small ui-muted">You can pause, change the amount or stop at any time. The money stays yours.</p>`; }
+  const snap = () => { const g = new Map(got), p = paused, l = lev; return () => { got = g; paused = p; lev = l; draw(); }; }, done = (t, b, f = 'big') => { draw(); $(f)?.focus({ preventScroll: true }); ui.toast(t, b && { action: 'Undo', onAction: b }); };
+  $('acts').onclick = (e) => { if (e.target.closest('#put')) { const b = snap(), i = now(); got.set(i, amount(i)); done(`${m(amount(i))} saved. Tomorrow it is ${m(amount(i + 1))}`, b); } if (e.target.closest('#out')) { e.target.closest('#out').replaceWith(Object.assign(document.createElement('span'), { className: 'ui-status ui-status--done', textContent: 'Moved to Family holiday' })); $('big').focus(); } };
+  $('note').onclick = (e) => { if (e.target.closest('#catch')) { const b = snap(), l = missed(), s = sum(l); l.forEach((i) => got.set(i, amount(i))); done(`${m(s)} saved. No day is missing any more`, b); } if (e.target.closest('#go')) { paused = false; done('Started again'); } };
+  $('pic').onclick = (e) => { const w = e.target.closest('[data-w]'); if (!w) return; const b = snap(), i = +w.dataset.w, on = got.has(i), a = got.get(i) ?? amount(i); on ? got.delete(i) : got.set(i, a); draw(); document.querySelector(`[data-w="${i}"]`).focus({ preventScroll: true }); ui.toast(on ? `${m(a)} goes back to Everyday` : `${m(a)} saved`, { action: 'Undo', onAction: b }); };
+  $('lev').addEventListener('ui:change', (e) => { const b = snap(); lev = +e.detail.value; draw(); document.querySelector(`#lev [data-value="${lev}"]`).focus(); ui.toast(`The year now ends with ${m(rest())}`, { action: 'Undo', onAction: b }); });
+  $('auto').onchange = () => { auto = $('auto').checked; draw(); }; $('pause').onclick = () => { const b = snap(); paused = true; done('Paused', b, 'go'); }; $('new').onclick = () => { pick = k === 'day' ? 'week' : 'day'; plev = 1; choose(); $('c-t').focus(); scrollTo(0, 0); };
+  $('kinds').onchange = (e) => { pick = e.target.value; plev = 1; levels('lev2', plev); plan(); }; $('lev2').addEventListener('ui:change', (e) => { plev = +e.detail.value; plan(); }); $('back').onclick = () => { draw(); $('big').focus(); };
+  $('start').onclick = () => { k = pick; lev = plev; start = T; got = new Map(); paused = false; auto = k === 'day'; draw(); ui.settle($('run')); scrollTo(0, 0); $('big').focus({ preventScroll: true }); };
+  document.addEventListener('ui:state', () => { const s = ui.state; k = ['52-boxes', 'behind'].includes(s) ? 'week' : 'day'; lev = plev = 1; pick = 'day'; paused = s === 'paused'; auto = false; got = new Map(); start = D.fromIso(k === 'week' ? '2026-07-06' : s === 'finished' ? '2025-12-29' : '2026-07-01');
+    if (k === 'day') { if (s !== 'choose') for (let i = 1; i < now() + (s === 'finished' ? 1 : 0); i++) if (!(i >= 165 && i <= 167) || s === 'finished' || s === 'nothing-missed') got.set(i, amount(i)); } else [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 15, 16, 18, 20, 21, 24, 25, 27, 30, 33, 36, ...(s === 'behind' ? [] : [40, 45, 52])].forEach((i) => got.set(i, amount(i)));
+    s === 'choose' ? choose() : draw(); });
+}
+</script>
+</body>
+</html>

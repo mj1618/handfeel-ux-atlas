@@ -3,7 +3,7 @@
 
 A week of days on top, the classes of one day below, each with places left and one button.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Studios, gyms, pools, schools and libraries with fixed classes that people book one by one.

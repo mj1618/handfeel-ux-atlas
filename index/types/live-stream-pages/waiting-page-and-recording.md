@@ -75,7 +75,7 @@ Picture on top, then time, title, what is left and the buttons. In the recording
 - phone: Same page. The time left can stand on the lock screen.
 - watch: Reminder with the time left.
 - tv: Countdown over the picture, starts by itself.
-- Equivalent to [Schedule a live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/schedule-live-stream.md) in Publishing a video or live stream: Set a day and time, share the link now, and start it yourself when people are waiting.
+- Equivalent to [Schedule a live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/schedule-live-stream.md) in Publishing a video, podcast or live stream: Set a day and time, share the link now, and start it yourself when people are waiting.
 
 ## Also consider
 

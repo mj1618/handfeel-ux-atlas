@@ -4,7 +4,7 @@
 Show a video, map, post or whole tool from another company inside your own page.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: two-click embed, click to load embed, embedded third-party content, contextual consent, embed placeholder, facade embed, tweet embed, social media embed, embedded post, page plugin, load external images, remote images blocked, tracking pixel protection, iframe, embedded app, embedded page, app in an iframe, embedded widget, frameset, pages side by side in frames, third-party app panel, app extension.
+9 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: two-click embed, click to load embed, embedded third-party content, contextual consent, embed placeholder, facade embed, tweet embed, social media embed, embedded post, page plugin, load external images, remote images blocked, tracking pixel protection, iframe, embedded app, embedded page, app in an iframe, embedded widget, frameset, pages side by side in frames, third-party app panel, app extension, Discord widget, server widget, community widget, chat community, online members, who is online, join our chat, embedded chat room.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If likes, replies and following are the point of showing the post: **Live embedded post** (`live-social-post`). Only the network itself can keep the numbers true and take a like.
 - If you want visitors to follow your account: **Embedded profile feed** (`profile-feed`). The latest posts give the reason, and Follow stands beside them.
 - If your users need a whole tool of another company while they work in yours: **Another app in a frame** (`other-app-in-a-frame`). They stay in the page, and the head says whose tool it is.
+- If you have a chat community and want visitors to walk in: **Embedded chat community: who is online, and join** (`who-is-online-and-join`). They see who is there now, and one press takes them into the room.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Live embedded post | Should ask first | None, or one | Who reads your page | Yes, numbers too | When blocked or deleted | Low: their code |
 | Embedded profile feed | Should ask first | None, or one | Who reads your page | Yes, newest first | When blocked or logged out | Low: their code |
 | Another app in a frame | Once, when it is added | None | What the open record allows | Yes | When they are slow or signed out | Medium: height, sign-in, messages |
+| Embedded chat community: who is online, and join | Should ask first | None, or one | Who reads your page | Yes, this very moment | When blocked or down | Medium: rooms, guests, rules |
 
 ## Options
 
@@ -73,6 +75,11 @@ A box with your account, a Follow button and your latest posts to scroll. Best f
 A whole tool runs inside your page. The head says whose it is; the frame grows or scrolls. Best for: Admin tools, CRM and help desks that other companies add apps to; booking, payment and report tools on a record. Avoid when: You need only one or two facts from the other tool: fetch and show them yourself.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/other-app-in-a-frame.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/embeds/previews/other-app-in-a-frame.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/embeds/previews/other-app-in-a-frame-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/embeds/other-app-in-a-frame.html)
 
+### 9. Embedded chat community: who is online, and join (`who-is-online-and-join`)
+
+A box shows who is there and which rooms are active now. One press and you are in the room. Best for: Products with a lively chat community: games, makers, open source, courses, fan sites. Avoid when: The rooms are often empty. A box that says “2 online” sends people away.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/who-is-online-and-join.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/embeds/previews/who-is-online-and-join.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/embeds/previews/who-is-online-and-join-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/embeds/who-is-online-and-join.html)
+
 ## Pitfalls
 
 - Loading the preview picture from the provider. That already sends the reader’s IP address before they agreed. Keep the still on your own server.
@@ -87,9 +94,10 @@ A whole tool runs inside your page. The head says whose it is; the frame grows o
 - Numbers in a static card, such as 248 likes, which are wrong the next day.
 - A frame with its own scroll in the middle of a phone page. The finger gets stuck in it.
 - An embedded app without its name. People blame you when it fails, and do not know who gets their details.
+- A community box that says “1 online”. Show the last message and the next meeting instead.
 
 ## Often used with it
 
-[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Social posts and likes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Parts of an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Defaults, layouts and shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md), [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md), [Blocked by the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/blocked-by-the-browser.md), [Web apps without the browser around them](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps.md), [Extensions and add-ons inside another app](https://mj1618.github.io/handfeel-ux-atlas/index/types/extension-and-add-on-panels.md)
+[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Social posts and likes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Parts of an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Search, pins and files of a conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md), [Defaults, layouts and shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md), [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md), [Blocked by the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/blocked-by-the-browser.md), [Web apps without the browser around them](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps.md), [Extensions and add-ons inside another app](https://mj1618.github.io/handfeel-ux-atlas/index/types/extension-and-add-on-panels.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=embeds. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.json

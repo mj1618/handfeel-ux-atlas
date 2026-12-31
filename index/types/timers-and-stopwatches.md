@@ -4,7 +4,7 @@
 Measure how long something takes, or be told when a time or a round is over.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: stopwatch, lap timer, chronometer, interval timer, HIIT timer, tabata timer, round timer, boxing timer, workout timer, hangboard timer, fingerboard repeaters, EMOM timer, elapsed time, duration timer, split timer, multi-person stopwatch, circuit timer.
+9 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: stopwatch, lap timer, chronometer, interval timer, HIIT timer, tabata timer, round timer, boxing timer, workout timer, hangboard timer, fingerboard repeaters, EMOM timer, elapsed time, duration timer, split timer, multi-person stopwatch, circuit timer, stage timer, speaker timer, presentation timer, speaker countdown, conference timer, confidence monitor, remote controlled timer, debate timer.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,11 +17,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one person times several people who start together: **Group stopwatch** (`group-stopwatch`). One clock runs, and each name is a large button to press at the line.
 - If where to hit or hold matters as much as when: **Round timer with a picture** (`round-timer-with-picture`). The pads or the board light up at the right place.
 - If people pace themselves against the full minute, as swimmers do: **Analogue stopwatch** (`analogue-stopwatch`). The place of the hand is read without reading digits, and laps stay on the rim.
+- If somebody else keeps the time for a person who talks: **Speaker timer with amber and red** (`speaker-timer`). The desk runs the clock and sends short messages; the speaker sees time and colour. Not tested yet.
 
 ## Compare
 
 | Option | Counts | What the eye finds first | Presses while it runs | Works without looking | Time to set up |
 |---|---|---|---|---|---|
+| Speaker timer with amber and red | Down, then over | Time left and the colour | None by the speaker | No, but seen from afar | Names and minutes |
 | Stopwatch with laps | Up | The time, very large | One per lap | No | None |
 | Full-screen interval timer | Down, by round | Colour, then seconds | None | Beeps | Three numbers |
 | Interval list of exercises | Down, by exercise | The exercise and its seconds | None, or a row | Beeps | A name and time each |
@@ -33,42 +35,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Stopwatch with laps (`stopwatch-with-laps`)
+### 1. Speaker timer with amber and red (`speaker-timer`)
+
+You run the clock at the desk. The speaker sees huge digits that turn amber, then red. Best for: Conferences, town halls, debates, lessons and online talks with a helper. Avoid when: The speaker is alone. A timer that starts by itself is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/speaker-timer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/speaker-timer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/speaker-timer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/speaker-timer.html)
+
+### 2. Stopwatch with laps (`stopwatch-with-laps`)
 
 Press Start and large digits count up. Lap writes each round into a list. Best for: Timing one thing: a run, a test, a talk, a step of work. Avoid when: Work and rest take turns, or several people are timed at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/stopwatch-with-laps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/stopwatch-with-laps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/stopwatch-with-laps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/stopwatch-with-laps.html)
 
-### 2. Full-screen interval timer (`full-screen-interval-timer`)
+### 3. Full-screen interval timer (`full-screen-interval-timer`)
 
 The whole screen is dark for work and light for rest, with the seconds as large as they fit. Best for: Interval training with equal rounds, seen from two metres away. Avoid when: Each round is a different exercise, or the screen is out of sight.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/full-screen-interval-timer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/full-screen-interval-timer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/full-screen-interval-timer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/full-screen-interval-timer.html)
 
-### 3. Interval list of exercises (`interval-list`)
+### 4. Interval list of exercises (`interval-list`)
 
 The workout is a list. The current exercise is large and fills up while it runs. Best for: Circuits, physiotherapy, stretching, a class, or any sequence of named steps. Avoid when: Every round is the same: a list of eight times Work says nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/interval-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/interval-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/interval-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/interval-list.html)
 
-### 4. Voice interval timer (`voice-interval-timer`)
+### 5. Voice interval timer (`voice-interval-timer`)
 
 A voice says the exercise, halfway and the last seconds; the screen shows the words. Best for: Running, yoga, floor exercises, a phone in a pocket, and people who do not see the screen well. Avoid when: Noisy rooms, open offices, or several people with different timers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/voice-interval-timer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/voice-interval-timer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/voice-interval-timer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/voice-interval-timer.html)
 
-### 5. Interval ring (`interval-ring`)
+### 6. Interval ring (`interval-ring`)
 
 Every work and rest is a piece of one ring that fills as the session goes on. Best for: Sessions where people want to see how far they are and change the plan on the way. Avoid when: More than about 15 rounds: the pieces get too small.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/interval-ring.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/interval-ring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/interval-ring-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/interval-ring.html)
 
-### 6. Group stopwatch (`group-stopwatch`)
+### 7. Group stopwatch (`group-stopwatch`)
 
 One clock for all. Press a person’s name each time they pass, and their lap is saved. Best for: Coaches, teachers and race helpers who time up to about ten people from one start. Avoid when: People start at different times, or more than ten pass close together: use chips or a camera.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/group-stopwatch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/group-stopwatch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/group-stopwatch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/group-stopwatch.html)
 
-### 7. Round timer with a picture (`round-timer-with-picture`)
+### 8. Round timer with a picture (`round-timer-with-picture`)
 
 A picture lights up where to hit or hold, while the time of the round runs above it. Best for: Boxing pad combinations, fingerboard hangs, piano or drum practice, physiotherapy positions. Avoid when: The movement is the same all the time: the picture then says nothing new.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/round-timer-with-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/round-timer-with-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/round-timer-with-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/round-timer-with-picture.html)
 
-### 8. Analogue stopwatch (`analogue-stopwatch`)
+### 9. Analogue stopwatch (`analogue-stopwatch`)
 
 A hand goes round once a minute, and each lap leaves its number on the rim. Best for: Swimming and rowing sets on the minute, classrooms, and wall screens. Avoid when: Exact times matter while it runs, or space is small.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/analogue-stopwatch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/analogue-stopwatch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/previews/analogue-stopwatch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/timers-and-stopwatches/analogue-stopwatch.html)
@@ -88,6 +95,6 @@ A hand goes round once a minute, and each lap leaves its number on the rim. Best
 
 ## Often used with it
 
-[Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Workout plans and challenges](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Lists of books and films](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md), [Health readings taken at home](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md), [Baby trackers and growth charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md), [Touch controls and ability buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls.md), [Follow-along workouts and meditation](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md)
+[Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Workout plans and challenges](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Event programme planning](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Lists of books and films](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md), [Health readings taken at home](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md), [Baby trackers and growth charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md), [Touch controls and ability buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls.md), [Follow-along workouts and meditation](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=timers-and-stopwatches. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.json

@@ -3,7 +3,7 @@
 
 The new flight is already booked for you. Keep it, choose another, or take the money.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cancelled flights, trains and appointments where you know a good replacement and can hold it.

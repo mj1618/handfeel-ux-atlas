@@ -3,7 +3,7 @@
 
 Set when the patient leaves. Every task gets a latest time, and the next one stands on top.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Checklists say what is left, and boards say who leaves when. None we found counts back from the leaving time through the hours of the pharmacy and transport, or offers the earliest time that still works. Closest: milestones with a due time before an expected discharge (Connect Care). It fails when the hours it counts with are not true, or when leaving times are only a wish.
@@ -77,3 +77,4 @@ The box first with a full-width button, then the line with the time at the left.
 
 - [Discharge planning checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/discharge-checklist.md): Tasks before a patient can leave, open ones first, each with its owner. The heading counts them.
 - [Beds by discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/beds-by-discharge.md) in Ward, bed and theatre boards: Who leaves when, and what they still wait for. The heading says when there are enough beds.
+- Alternative to [Equipment for home: order, fit, return](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/equipment-for-home.md): Each bed or frame has its size, who pays, delivery and pick-up. What comes too late is red.

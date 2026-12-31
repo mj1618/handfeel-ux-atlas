@@ -79,4 +79,4 @@ The same list. The date goes away, the button stays large at the right edge.
 
 - [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guest-list-with-counts.md) in Classes, guest lists and helpers: Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
 - [Ticket scanner with a full-screen yes or no](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/scanner-with-full-screen-answer.md): Hold up a ticket: the whole screen turns green, red or amber, with two words and a sound.
-- Alternative to [Guest profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/guest-profile.md) in Housekeeping and guest requests: Flags on top, then what to prepare for this stay, taken from what the guest liked before.
+- Alternative to [Guest profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/guest-profile.md) in Housekeeping, guest requests and check-out: Flags on top, then what to prepare for this stay, taken from what the guest liked before.

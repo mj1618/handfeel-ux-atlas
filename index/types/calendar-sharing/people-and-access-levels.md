@@ -3,7 +3,7 @@
 
 Add people, choose what each may see, and look at your calendar through their eyes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with calendars: teams, families, clinics, and clients who need to know when you are away.
@@ -83,3 +83,4 @@ One column. The level stands under the name. The preview opens under the pressed
 - [Calendar delegate](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing/calendar-delegate.md): A colleague you name accepts and declines invitations for you, in both your names.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
 - [View as another user](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
+- Alternative to [Child between two homes (custody calendar)](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing/child-between-two-homes.md): A month where every night names the parent: ready pattern, holidays on top, swaps by asking.

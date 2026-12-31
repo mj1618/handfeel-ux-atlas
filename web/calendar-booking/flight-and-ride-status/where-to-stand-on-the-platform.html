@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where to stand on the platform: the train drawn along it, with your coach marked</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; } [hidden] { display: none !important; }
+  .pg { max-width: 1080px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 24px; }
+  .line { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; } h1 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } h1 b { color: var(--accent); } .sub { margin-top: 4px; font-size: var(--fs-16); line-height: 24px; }
+  .modes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .plat { position: relative; height: 262px; --L: calc(var(--p) * 1%); }
+  .at { position: absolute; left: calc(var(--p) * 1%); width: calc(var(--w) * 1%); }
+  .track { position: absolute; inset: 0 0 auto; height: 104px; border-bottom: 3px solid var(--line-field); }
+  .coach { top: 12px; height: 80px; padding: 0 2px; } .coach button { width: 100%; height: 100%; display: grid; align-content: center; gap: 4px; justify-items: center; padding: 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; cursor: pointer; } .coach.head button { border-radius: var(--r-md) 40px 40px var(--r-md); } .coach button:hover { background: var(--wash-1); } .coach button[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .coach b { font-size: var(--fs-20); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .coach .full { font-size: var(--fs-13); line-height: 16px; } .coach .ic { display: flex; gap: 4px; height: 18px; } .coach .ic svg { width: 18px; height: 18px; }
+  .floor { position: absolute; inset: 107px 0 0; background: var(--surface-2); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  .sec { top: 200px; height: 62px; border-left: 1px solid var(--line-press); display: grid; place-items: center; font-size: var(--fs-20); font-weight: var(--fw-strong); color: var(--text-muted); } .sec:first-of-type { border-left: 0; } .sec.on { color: var(--accent); }
+  .spot { top: 118px; width: 0; } .spot > span { position: absolute; transform: translateX(-50%); display: grid; justify-items: center; white-space: nowrap; gap: 2px; font-weight: var(--fw-strong); color: var(--accent); } .spot .pin { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; }
+  .spot.near em { margin-top: 20px; } .spot em { font-style: normal; }
+  .way { top: 131px; height: 0; border-top: 3px dotted var(--accent); }
+  .thing { top: 118px; width: 0; } .thing > span { position: absolute; transform: translateX(-50%); display: grid; justify-items: center; gap: 2px; white-space: nowrap; font-size: var(--fs-13); color: var(--text); } .thing .box { width: 28px; height: 28px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); display: grid; place-items: center; }
+  .dir { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); } .dir span { display: inline-flex; gap: 6px; align-items: center; }
+  .more { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; border-top: 1px solid var(--line); padding-top: 20px; }
+  .guess .coach button { border-style: dashed; }
+  @media (max-width: 760px) { .pg { padding: 20px 16px 40px; gap: 20px; } h1 { font-size: 28px; line-height: 34px; }
+    .plat { height: 600px; } .spot.near em { margin-top: 0; } .at { left: auto; width: auto; bottom: calc(var(--p) * 1%); height: calc(var(--w) * 1%); }
+    .track { inset: 0 auto 0 0; width: 142px; height: auto; border-bottom: 0; border-right: 3px solid var(--line-field); } .coach { top: auto; left: 0; width: 132px; height: calc(var(--w) * 1%); padding: 2px 0; } .coach.head button { border-radius: 36px 36px var(--r-md) var(--r-md); }
+    .floor { inset: 0 0 0 145px; border-radius: 0 var(--r-lg) var(--r-lg) 0; } .sec { top: auto; right: 0; width: 56px; height: calc(var(--w) * 1%); border-left: 0; border-bottom: 1px solid var(--line-press); }
+    .spot, .thing { top: auto; left: 176px; height: 0; } .spot > span, .thing > span { transform: translateY(-50%); grid-auto-flow: column; align-items: center; gap: 8px; } .spot > span { margin-left: -14px; } .thing > span { margin-left: -14px; }
+    .way { top: auto; left: 175px; width: 0; height: calc(var(--w) * 1%); border-top: 0; border-left: 3px dotted var(--accent); } .dir { display: none; } .more { grid-template-columns: minmax(0, 1fr); } .hint-v { display: block !important; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <div class="line"><span class="ui-strong">8:12 am train to Bendigo, platform 2</span><span class="ui-muted" id="when"></span></div>
+  <div id="note" aria-live="polite"></div>
+  <header><h1 id="h" aria-live="polite"></h1><p class="sub" id="sub"></p></header>
+  <div class="modes" id="modes" role="group" aria-label="What matters to you"></div>
+  <section aria-label="The train along platform 2"><p class="ui-small ui-muted hint-v" hidden style="display:none;margin-bottom:8px">Front of the train, to Bendigo</p><div class="plat" id="plat"></div><p class="dir" style="margin-top:8px"><span>Back of the train</span><span>Front, to Bendigo<i data-ui-icon="arrow-right sm"></i></span></p></section>
+  <div class="more"><p id="det"></p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="tell" checked><span>Tell me if my place changes</span></label></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), svg = (p) => `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I = { bike: svg('<circle cx="5" cy="13" r="3"/><circle cx="15" cy="13" r="3"/><path d="M5 13l3.500-6h4.500l2 6M8.500 7L11 13H5M12 4.500h2"/>'), wheel: svg('<circle cx="9" cy="13" r="4"/><circle cx="9" cy="4" r="1.200"/><path d="M9 7v4h4l2 5M9 8.500h3.500"/>'), quiet: ui.icon('bell-off'), stairs: svg('<path d="M3 16h4v-4h4V8h4V4h2"/>'), lift: svg('<rect x="4" y="3" width="12" height="14" rx="1"/><path d="M10 3v14M6 9l1-1.500L8 9M12 10.500l1 1.500 1-1.500"/>') };
+// platform 240 m in six parts; positions in per cent from the back of the train
+const M = 2.4, STAIRS = 40, LIFT = 24, W = 14, SEC = 'ABCDEF';
+const C = { 1: ['First class', 'Few people', []], 2: ['Quiet coach', 'Half full', ['quiet']], 3: ['', 'Full', []], 4: ['Drinks and snacks', 'Half full', []], 5: ['', 'Half full', ['bike', 'wheel']], 6: ['', 'Few people', []] };
+const MODES = { seat: ['My seat', 'user'], empty: ['Emptier coach', 'users'], bike: ['Bicycle', ''], wheel: ['Wheelchair', ''], exit: ['Near the exit', 'logout'] };
+let order, start, mode, pick, st, seat;
+const mid = (n) => start + order.indexOf(n) * W + W / 2, sec = (p) => SEC[Math.min(5, Math.floor(p / (100 / 6)))];
+const target = () => ({ seat, empty: 6, bike: 5, wheel: 5, exit: 2, coach: pick })[mode];
+function reason(n) { return { seat: seat === 3 ? 'Seat 14, at the window.' : 'Your seat 14 is now seat 22, at the window.', empty: 'The emptiest coach with your ticket. About 8 in 10 seats are free.', bike: '2 of 6 bicycle places are free. Use the wide door in the middle.', wheel: 'The ramp is at the middle door. Staff know you are coming.', exit: 'It stops beside the stairs at Castlemaine, where you get off.', coach: [C[n][0], `${C[n][1]}${n === seat ? ', your seat 14 is here' : ''}`].filter(Boolean).join('. ') + '.' }[mode]; }
+function walk(n) { const from = mode === 'wheel' ? LIFT : STAIRS, d = Math.round((mid(n) - from) * M / 5) * 5; return `${Math.abs(d) < 10 ? `Right where the ${mode === 'wheel' ? 'lift' : 'stairs'} come${mode === 'wheel' ? 's' : ''} up.` : `From the ${mode === 'wheel' ? 'lift' : 'stairs'} walk ${Math.abs(d)} m towards the ${d > 0 ? 'front' : 'back'} of the train.`}`; }
+function draw() {
+  const n = target(), p = mid(n), from = mode === 'wheel' ? LIFT : STAIRS, f = document.activeElement?.dataset, key = f?.c ? `[data-c="${f.c}"]` : f?.m ? `[data-m="${f.m}"]` : '', guess = st === 'not-known';
+  $('h').innerHTML = guess ? `Coach ${n} is usually at <b>${sec(p)}</b>` : `Stand at <b>${sec(p)}</b> for coach ${n}`; $('sub').textContent = `${reason(n)} ${guess ? '' : walk(n)}`;
+  $('modes').innerHTML = Object.entries(MODES).map(([k, m]) => `<button class="ui-btn ui-btn--toggle" data-m="${k}" aria-pressed="${k === mode}">${m[1] ? ui.icon(m[1]) : I[k]}${m[0]}</button>`).join('');
+  const lo = Math.min(p, from), hi = Math.max(p, from);
+  $('plat').className = `plat ${guess ? 'guess' : ''}`; $('plat').innerHTML = `<div class="track"></div><div class="floor"></div>${[...SEC].map((s, i) => `<div class="at sec ${s === sec(p) ? 'on' : ''}" style="--p:${i * 100 / 6};--w:${100 / 6}" aria-hidden="true">${s}</div>`).join('')}
+  ${order.map((c, i) => `<div class="at coach ${i === order.length - 1 ? 'head' : ''}" style="--p:${start + i * W};--w:${W}"><button data-c="${c}" aria-pressed="${c === n}" aria-label="Coach ${c}, stops at ${sec(mid(c))}, ${C[c][1].toLowerCase()}${C[c][0] ? `, ${C[c][0].toLowerCase()}` : ''}${C[c][2].includes('bike') ? ', bicycles and wheelchairs' : ''}"><b>${c}</b><span class="ic">${C[c][2].map((k) => I[k]).join('')}</span><span class="full">${guess ? '' : C[c][1]}</span></button></div>`).join('')}
+  ${guess || hi - lo < 5 ? '' : `<div class="at way" style="--p:${lo};--w:${hi - lo}"></div>`}
+  <div class="at thing" style="--p:${LIFT}"><span><span class="box">${I.lift}</span>Lift</span></div>${Math.abs(p - STAIRS) < 5 ? '' : `<div class="at thing" style="--p:${STAIRS}"><span><span class="box">${I.stairs}</span>Stairs</span></div>`}
+  <div class="at spot ${[STAIRS, LIFT].some((x) => Math.abs(p - x) < 11) ? 'near' : ''}" style="--p:${p}"><span><span class="pin">${ui.icon('user', 'sm')}</span><em>${guess ? 'Usually here' : 'Stand here'}</em></span></div>`;
+  $('det').innerHTML = 'Press a coach to see where it stops and what is in it.';
+  if (key) document.querySelector(key)?.focus({ preventScroll: true });
+}
+$('modes').onclick = (e) => { const b = e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; draw(); } };
+$('plat').onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { pick = +b.dataset.c; mode = pick === seat ? 'seat' : 'coach'; draw(); } };
+$('plat').onkeydown = (e) => { const c = +e.target.dataset?.c, k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!c || !k) return; e.preventDefault(); const n = order[order.indexOf(c) + k]; if (n) $('plat').querySelector(`[data-c="${n}"]`).focus(); };
+$('tell').onchange = () => ui.toast($('tell').checked ? 'You get a message if your place changes' : 'No message when your place changes', { replace: true });
+const alert = (k, t, d) => `<div class="ui-alert ui-alert--${k}">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${t}</p><p>${d}</p></div></div>`;
+function show(s) { st = s; order = [6, 5, 4, 3, 2, 1]; start = 10; mode = { 'emptier-coach': 'empty', bicycle: 'bike', wheelchair: 'wheel' }[s] || 'seat'; pick = null; seat = 3; $('note').innerHTML = ''; $('when').textContent = s === 'train-is-in' ? 'On the platform, leaves in 2 min' : 'On time, in 9 min';
+  if (s === 'other-way-round') { order.reverse(); $('note').innerHTML = alert('warn', 'The train comes the other way round today', 'Coach 6 is in front. Stand at C, not at D.'); }
+  if (s === 'coach-missing') { order = [6, 5, 4, 2, 1]; start = 24; seat = 4; $('note').innerHTML = alert('warn', 'Coach 3 is missing today', 'Your seat has moved to coach 4. The new number is on your ticket.'); }
+  if (s === 'not-known') $('note').innerHTML = alert('info', 'We do not know yet how the train stops today', 'This is how it stood on the last ten days. Look at the sign on the platform.');
+  if (s === 'train-is-in') $('note').innerHTML = alert('info', 'The train is here, doors close at 8:11 am', 'If it gets late, step in at any door and walk through inside.');
+  $('note').hidden = !$('note').innerHTML; draw(); }
+document.addEventListener('ui:state', () => show(ui.state)); show(ui.state);
+</script>
+</body>
+</html>

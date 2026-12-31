@@ -3,7 +3,7 @@
 
 A list of clients to call, the one who loses cover first on top. Each row has its one button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agents who look after clients all day. The page to open in the morning.

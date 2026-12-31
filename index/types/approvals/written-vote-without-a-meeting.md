@@ -88,3 +88,4 @@ Text, vote and signature come first, the bar and the voters below. In the signed
 - [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md): Ask a group one question, or find a time, and see what most of them want or think.
 - [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md): Get a document signed by the right people, in the right order, and see where it is stuck.
 - [Proposal from draft to decision (RFC)](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/proposal-from-draft-to-decision.md): A numbered draft is discussed and changed in the open. Then one person decides and writes why.
+- Alternative to [Grant review by a panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants/score-by-panel.md) in Grant applications and tracking: Say whom you know, score alone, then see averages, where you differ and how far the money reaches.

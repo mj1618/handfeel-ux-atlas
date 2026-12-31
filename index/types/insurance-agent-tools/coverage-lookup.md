@@ -3,7 +3,7 @@
 
 Type what happened and get “Covered” or “Not covered”, with the page of the policy.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone calls: “a pipe burst, am I covered?”
@@ -79,3 +79,4 @@ The verdict and the actions fill the first screen, the clause is below. Buttons 
 - [Policy page](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools/policy-page.md): One policy: covered on the left, not covered on the right, then papers and dates.
 - [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [One form, prices from many insurers](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools/one-form-many-prices.md): Fill in one form. Prices arrive insurer by insurer, and a refusal says which answer caused it.

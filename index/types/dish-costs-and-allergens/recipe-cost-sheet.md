@@ -3,7 +3,7 @@
 
 List the ingredients with amounts; the cost of one portion and its share of the price follow.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Kitchens, bakeries and caterers that write their own recipes
@@ -85,3 +85,4 @@ The cost block comes first, then the ingredients, each on two lines. When the bl
 - [Assembly estimate by room](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/assembly-estimate.md) in Job costing and estimates: Type the size of a room, choose the work, and quantities, hours and materials follow.
 - [Recipe pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md): Cook from a page with wet hands and never lose your place.
 - Alternative to [Used against what the recipes say](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/used-against-recipes.md): What left the store in a week beside what the recipes ask for, the dearest gap on top.
+- Alternative to [Nutrition label from a recipe](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/nutrition-label-from-a-recipe.md): Type the grams, the weight after baking and the slice. The label beside it fills in, rounded by the rules.

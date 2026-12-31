@@ -3,7 +3,7 @@
 
 Every open source part you ship: who brought it in, its licence and age, and a list for customers.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies whose customers ask for a parts list, or that must not ship certain licences.

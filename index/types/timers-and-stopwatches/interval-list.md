@@ -3,7 +3,7 @@
 
 The workout is a list. The current exercise is large and fills up while it runs.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Circuits, physiotherapy, stretching, a class, or any sequence of named steps.
@@ -77,7 +77,7 @@ Full width. The current row stays in view above the bar. In Edit each name has i
 ## Also consider
 
 - [Voice interval timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/voice-interval-timer.md): A voice says the exercise, halfway and the last seconds; the screen shows the words.
-- [Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md): Choose a run or workout, read your figures while you move, and see how it went.
+- [Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md): Choose a run or workout, read your figures while you move, and see how it went against earlier ones.
 - [Workout with one exercise at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/one-exercise-at-a-time.md) in Habit and fitness trackers: The current set fills the screen; one big button, then the rest counts down.
 - Alternative to [Follow-along workout video](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/trainer-video-workout.md) in Follow-along workouts and meditation: Copy the trainer on film, with a huge countdown and the next move shown before it starts.
 - Alternative to [Full-screen interval timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/full-screen-interval-timer.md): The whole screen is dark for work and light for rest, with the seconds as large as they fit.

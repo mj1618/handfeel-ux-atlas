@@ -3,7 +3,7 @@
 
 Ask a question: a short written answer with its sources stands above the list.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Help centres, handbooks and policies, where people ask full questions and the text holds the answer

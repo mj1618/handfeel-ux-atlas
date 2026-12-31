@@ -176,14 +176,14 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Battery level `battery-level` | element | 21 | built | `small-marks` | 1 of 1 | Charge left, and a saver mode |
 | Timed out page `timed-out-page` | page | 21 | built | `sign-in-messages` | 1 of 3 | The visit has ended; says what was kept |
 | Buffering indicator `buffering` | element | 20 | built | `media-players` | 1 of 3 | Film or sound waits for data |
-| Emergency alert to the public `emergency-alert-to-the-public` | screen | 20 | mapped |  | 0 of 0 | Who, how, words, map area |
+| Emergency alert to the public `emergency-alert-to-the-public` | screen | 20 | built | `push-campaigns` | 1 of 1 | Who, how, words, map area |
 | Global status bar `global-status-bar` | section | 20 | built | `toolbars` | 1 of 1 | State of all systems, clock and user in one bar |
 | Uninstall or repair a program `uninstall-flow` | flow | 20 | built | `plugin-managers` | 1 of 4 | Take a program off or mend it, and say what happens to your files and settings |
 | Unverified app warning `unverified-app-warning` | component | 20 | built | `browser-warning-pages` | 1 of 3 | Stops a program from an unknown maker before its first start, with a deliberate way on |
 | Private feedback to the platform `private-feedback-to-platform` | component | 19 | built | `review-management` | 1 of 2 | After a stay or job, tell only the company what felt wrong; the other person never sees it |
 | Error shake `rejected-shake` | element | 19 | built | `press-feedback` | 1 of 4 | A field or key pad shakes when the answer is wrong |
 | Risky download warning `risky-download-warning` | component | 18 | mapped |  | 0 of 3 | Holds a file that may do harm: delete it, scan it or keep it all the same |
-| Send a test message `test-notification` | component | 18 | mapped |  | 0 of 3 | Checks that alerts really arrive |
+| Send a test message `test-notification` | component | 18 | built | `notification-preferences` | 1 of 4 | Checks that alerts really arrive |
 | Download countdown `download-wait` | component | 17 | mapped |  | 0 of 2 | Waits some seconds before a file starts |
 | League result `league-move` | screen | 17 | mapped |  | 0 of 2 | Shows your new place after a round |
 | Waking up page `cold-start` | page | 16 | mapped |  | 0 of 2 | The app was asleep and is starting |

@@ -89,6 +89,7 @@ The version column becomes a menu that stays under the header and always shows t
 - [Single-page manual](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/single-page-manual.md) in Documentation pages: The whole manual on one page, with a contents list and a search inside it.
 - Alternative to [Release page](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/release-page.md) in Code package and project pages: One version: what it brings in plain words, and the right file for your computer.
 - Alternative to [Version list with downloads](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/versions-list.md) in Code package and project pages: All versions by main number, each with its state, its downloads and its own Copy button.
+- Alternative to [Draft a release with notes and files](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/draft-with-notes-and-files.md) in Releases, rollbacks and test versions: Name a version, start from notes drafted from the changes, add the files, and publish when it is right.
 
 ## Tested by agents, not by people
 

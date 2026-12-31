@@ -3,7 +3,7 @@
 
 Closed deals: reasons for won and lost side by side. Press one to see its deals.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and sales leads who look back once a month or quarter and want to change something: price, speed, or who takes which deal.
@@ -83,3 +83,4 @@ Won stands above lost, then the two tables without their last column, then the d
 - [Pipeline changes this week](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/what-changed.md): A chart from last week's total to today's. Press a step to see its deals.
 - [Required fields per stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/asks-at-the-door.md): Pick the next stage and fill in only what it needs. Losing a deal asks why.
 - [Forecast by person: sure, likely, possible](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/sure-likely-possible.md): One row per seller with three sums that add up. Drag a deal to likely or sure.
+- Alternative to [Sales battle card](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/answers-to-one-competitor.md): Type the competitor’s name in a call: what they will say, your answer, where they are better.

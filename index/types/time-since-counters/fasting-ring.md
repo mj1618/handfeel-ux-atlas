@@ -3,7 +3,7 @@
 
 A ring closes towards your goal; the time fasted is in the middle, the stages along it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fasts of 14 hours and more that people start and end themselves.

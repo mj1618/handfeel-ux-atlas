@@ -2,8 +2,8 @@
  "id": "lead-handling",
  "name": "Leads and new enquiries",
  "section": "crm-support",
- "job": "Answer a new enquiry fast, and turn it into a customer and a deal.",
- "summary": "Automatic and AI first replies, convert a lead, the new-deal wizard, and merging tickets.",
+ "job": "Answer a new enquiry fast, get it to the right person, and turn it into a customer and a deal.",
+ "summary": "Automatic and AI first replies, convert a lead, the new-deal wizard, merging tickets, and who got which lead.",
  "usefulness": 38,
  "aka": [
   "lead management",
@@ -23,7 +23,14 @@
   "create deal wizard",
   "merge tickets",
   "combine cases",
-  "merge conversations"
+  "merge conversations",
+  "lead assignment log",
+  "lead assignment history",
+  "round robin log",
+  "round robin report",
+  "lead distribution report",
+  "lead routing log",
+  "who got the lead"
  ],
  "tags": [
   "crm",
@@ -34,7 +41,10 @@
   "deals",
   "tickets",
   "wizard",
-  "ai"
+  "ai",
+  "routing",
+  "round robin",
+  "log"
  ],
  "decide": [
   {
@@ -66,6 +76,11 @@
    "if": "Enquiries come by phone, form and marketplace, at all hours",
    "use": "replies-by-source-and-hours",
    "because": "A table shows every case at once, and the empty ones stand out."
+  },
+  {
+   "if": "Leads are handed out by rules, and people ask why somebody else got one",
+   "use": "who-got-which-lead-and-why",
+   "because": "Each row names the rule and who was skipped, and the lead can be given to somebody else there."
   }
  ],
  "compare": {
@@ -125,6 +140,14 @@
     "Many texts to keep fresh",
     "Switch off one case",
     "Medium: every channel"
+   ],
+   "who-got-which-lead-and-why": [
+    "After it was handed out",
+    "Nobody, a lead when it is wrong",
+    "Rows with person and reason",
+    "A log that nobody opens",
+    "Give it back, undo",
+    "Medium: keep each decision"
    ]
   }
  },
@@ -135,7 +158,8 @@
   "Fields in the message shown as coloured tokens",
   "Three or five steps, or a chance in percent for the forecast",
   "Merge from the ticket list by ticking rows",
-  "A daily list of enquiries that got no answer in time"
+  "A daily list of enquiries that got no answer in time",
+  "The log as an export for the monthly meeting"
  ],
  "pitfalls": [
   "Promising “within one hour” at nine in the evening. Work the time out from the opening hours.",
@@ -148,7 +172,9 @@
   "Hiding who must agree to a discount until the quote is refused. Say it while the number is typed.",
   "Merging tickets of two people without a warning. Each then gets the other’s mail.",
   "A merge that cannot be undone, in a screen that invites quick presses.",
-  "AI that guesses. Without a source it hands over, and says when a person will answer."
+  "AI that guesses. Without a source it hands over, and says when a person will answer.",
+  "Handing out leads without saying why. People then think that somebody is favoured.",
+  "A lead that fits no rule and lies there. Show it in red, and say which rule left it out."
  ],
  "usedIn": [
   "crm-screen",
@@ -229,6 +255,22 @@
    "url": "https://support.freshdesk.com/support/solutions/articles/235775-how-to-undo-ticket-merging-",
    "publisher": "Freshworks",
    "howUsed": "Merging cannot be undone there. The reason why merge-tickets keeps the parts and can separate them.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Round Robin Reports",
+   "url": "https://help.autoraptor.com/round-robin-reports",
+   "publisher": "AutoRaptor",
+   "howUsed": "A list of events with who got which lead and who was added or taken out, counts by turn and by hand, and who is eligible. Basis for who-got-which-lead-and-why.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Assign leads to users via round robin",
+   "url": "https://help.close.com/docs/new-assign-leads-to-users-via-round-robin.md",
+   "publisher": "Close",
+   "howUsed": "An activity log with lead, person, group and time of each assignment, with filters.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -956,7 +998,12 @@
     "support",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "lead-handling/who-got-which-lead-and-why",
+     "as": "alternative"
+    }
+   ],
    "path": "web/crm-support/lead-handling/replies-by-source-and-hours.html",
    "preview": "web/crm-support/lead-handling/previews/replies-by-source-and-hours.jpg",
    "previewSize": [
@@ -964,6 +1011,123 @@
     760
    ],
    "previewPhone": "web/crm-support/lead-handling/previews/replies-by-source-and-hours-phone.jpg"
+  },
+  {
+   "id": "who-got-which-lead-and-why",
+   "name": "Who got which lead, and why",
+   "usefulness": 32,
+   "idea": "Each automatic hand-out with time, person and reason. Open one to see who was skipped and why.",
+   "bestFor": "Sales teams of three or more whose leads are handed out by turn, place or kind of customer",
+   "avoidWhen": "One person gets all leads, or people pick them from a list themselves",
+   "tradeoffs": {
+    "gains": [
+     "Ends the question why somebody else got it",
+     "A lead that nobody got is seen the same day",
+     "Shows which rule to change"
+    ],
+    "costs": [
+     "Every decision has to be kept with what was true at that moment",
+     "Everybody sees who was away or full",
+     "It looks back: it does not make the rules fair"
+    ]
+   },
+   "seenIn": [
+    "AutoRaptor (Round Robin events)",
+    "Close (Robin activity log)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and one line",
+     "Figures that filter: Everybody, Nobody got it, then each person with “full” or “away”",
+     "Rows by day, newest first: time, lead with company and way in, the person, the reason in one sentence",
+     "An open row: the steps in order. The rule that was looked at, who was skipped and why, who got it",
+     "Give to somebody else, and a link to the rules"
+    ],
+    "flow": [
+     "Read down the reasons. Most questions end there",
+     "Open a row to see each step of the decision",
+     "Press Give to somebody else, and choose. Each name shows whether the person is working and how many leads are open",
+     "The row changes, the step is added below, and both people get a message. Undo for 10 seconds",
+     "Press Nobody got it to see only those, and give each to somebody"
+    ],
+    "behaviour": [
+     "The reason is one sentence of up to about 60 characters, made from the last step: “By turn. Priya is away, Tess is full.”",
+     "Each step keeps what was true then: 10 of 10 open leads, away until 4 January",
+     "Giving it away by hand is a step too, with who did it and when. Nothing is deleted",
+     "Nobody got it is red as long as there is one",
+     "You can give a lead to somebody who is away. The message then says so",
+     "Two days at first, older ones by the month"
+    ],
+    "states": [
+     "Default: the newest row open",
+     "Nobody got it: the rule that left it out, and Give to somebody as the main button",
+     "Handed on: a lead that changed hands",
+     "Somebody away: no leads, and how often she was skipped",
+     "Empty: nothing handed out yet"
+    ],
+    "keyboard": [
+     "Left and right move between the figures",
+     "Enter opens and closes a row",
+     "Arrow keys and first letters in the list of people"
+    ],
+    "phone": "Each row becomes a card: lead and person on top, reason and time below. The list of people comes up from the bottom.",
+    "a11y": [
+     "A row is one button that reads time, lead, person and reason",
+     "Skipped and got it are words, not only icons",
+     "After giving a lead away the focus is back on its row"
+    ],
+    "copy": [
+     "“By turn”, not “Round robin”",
+     "“Tess is full”, with 10 of 10 in the open row",
+     "“Nobody got it”, not “Unassigned: no match”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same as cards, and a message to the person: you got this one, because"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "A line in the team channel at each hand-out, with the reason"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "Once a week: how many each person got, and those nobody got"
+    }
+   ],
+   "alternatives": [
+    "support-inboxes/routing-rules",
+    "support-inboxes/auto-assigned-next-ticket",
+    "rule-builders/test-on-past",
+    "replies-by-source-and-hours"
+   ],
+   "states": [
+    "default",
+    "nobody-got-it",
+    "handed-on",
+    "somebody-away",
+    "empty"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "crm",
+    "support",
+    "property"
+   ],
+   "linkedFrom": [],
+   "path": "web/crm-support/lead-handling/who-got-which-lead-and-why.html",
+   "preview": "web/crm-support/lead-handling/previews/who-got-which-lead-and-why.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/crm-support/lead-handling/previews/who-got-which-lead-and-why-phone.jpg"
   }
  ],
  "created": "2026-12-31",

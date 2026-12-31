@@ -3,7 +3,7 @@
 
 A tab per child: what needs your answer on top, then dates, marks and news.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Schools with families of several children, and parents who come for a bit of everything
@@ -85,3 +85,4 @@ One column in the same order. Yes and No share the width, the panel for messages
 - [School news feed with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/school-news-feed.md): Posts from teachers and the office, with a calendar beside them; each date opens there.
 - [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
 - Alternative to [Report an absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/report-an-absence.md): Who, when, how long and why as big buttons; the send button says it all in one sentence.
+- Alternative to [Child drop-off and pick-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/drop-off-and-pick-up.md) in Checking people in at the door: Parents type a code, sign their children in or out, and leave a note for the day.

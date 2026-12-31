@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-03">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School lunch for the week</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, ul, fieldset { margin: 0; } ul { padding: 0; list-style: none; }
+.site { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .brand { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; color: var(--text); font-size: 17px; font-weight: 600; text-decoration: none; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.top { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: flex-end; } h1 { font-size: clamp(26px, 3vw, 34px); font-weight: 600; line-height: 1.18; letter-spacing: -.02em; outline: 0; } .top .sub { margin-top: 6px; font-size: 17px; line-height: 1.45; }
+.bal { display: flex; gap: 16px; align-items: center; } .bal b { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; display: block; } .bal span { font-size: 15px; line-height: 1.4; } .bal .low { color: var(--bad); font-weight: 500; }
+.mid { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; } .mid .ui-tabs { flex: 1 1 260px; }
+.week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } .d { min-width: 0; border: 0; padding: 0; display: grid; gap: 8px; align-content: start; } .d legend { padding: 0; margin-bottom: 8px; font-size: 16px; font-weight: 600; width: 100%; } .d legend small { display: block; font-size: 14px; font-weight: 400; color: var(--text-muted); } .d legend .open { color: var(--bad); font-weight: 500; }
+.m { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-content: start; min-height: 92px; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); font-size: 15px; line-height: 1.35; cursor: pointer; } .m input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; } .m b { font-weight: 600; overflow-wrap: anywhere; } .m small { grid-column: 1 / -1; font-size: 13px; line-height: 1.35; color: var(--text-muted); } .m .p { font-variant-numeric: tabular-nums; } .m svg { display: none; } .m:hover { background: var(--wash-1); }
+.m:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .m:has(:checked) .p { display: none; } .m:has(:checked) svg.ok { display: block; color: var(--accent); } .m:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.m.no { border-style: dashed; cursor: not-allowed; color: var(--text-muted); background: var(--surface-2); } .m.no svg.lk { display: block; color: var(--text-muted); } .m.no small { color: var(--text); font-weight: 500; } .m.none { min-height: 0; } .m.none b { font-weight: 400; }
+.off { padding: 14px 12px; border-radius: var(--r-lg); background: var(--surface-2); font-size: 15px; line-height: 1.45; }
+.bar { position: sticky; bottom: 0; z-index: 3; background: var(--surface); border-top: 1px solid var(--line-press); } .bar > div { max-width: 1200px; margin: 0 auto; padding: 14px var(--sp-8); display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; } .bar p { flex: 1 1 280px; font-size: 16px; line-height: 1.4; } .bar p span { color: var(--text-muted); }
+.done { display: flex; gap: 10px; align-items: center; } .done svg { color: var(--good); flex: none; }
+@media (max-width: 860px) { .site { min-height: 56px; padding: 0 var(--sp-4); } .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .bal { width: 100%; justify-content: space-between; } .week { grid-template-columns: minmax(0, 1fr); gap: 28px; } .d { gap: 6px; } .m { min-height: 0; } .bar > div { padding: 10px var(--sp-4) 12px; } .bar p { flex-basis: 100%; font-size: 15px; } .bar .ui-btn { width: 100%; } .mid .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="#top">Harlow Park School</a><span class="ui-avatar" role="img" aria-label="Sofia Marchetti">SM</span></header>
+<main class="wrap" id="top">
+  <div class="top"><div><h1 id="h" tabindex="-1">Lunch, 7 to 11 December</h1><p class="sub" id="sub"></p></div><div class="bal" id="bal"></div></div>
+  <div class="mid"><div class="ui-tabs" role="tablist" aria-label="Child" id="kids"><button class="ui-tab" role="tab" aria-controls="week" data-value="noah">Noah <span class="ui-tab__n" data-n="noah"></span></button><button class="ui-tab" role="tab" aria-controls="week" data-value="mia">Mia <span class="ui-tab__n" data-n="mia"></span></button></div><button class="ui-btn" id="same"><i data-ui-icon="history"></i><span id="sl">Fill in the same as last week</span></button></div>
+  <form class="week" id="week"></form>
+  <p class="ui-small ui-muted">Peanuts and milk are what the school knows about your children. A kitchen can never rule out traces. Example data, not medical advice.</p>
+</main>
+<div class="bar" data-ui-foot><div id="bar"></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="top-up"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Top up the lunch account</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="tf"><div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Amount" id="amts"></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span class="ui-choice__text"><span>Top up by itself</span><span class="ui-small ui-muted">$50 from the same card when less than $15 is left. You get a message each time.</span></span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="tb"></button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), M = (n) => ui.money(n);
+/* Thursday 3 December, 10 am. One account for both children. [dish, what is in it, price, what it breaks] */
+const DAYS = [['Monday', '7 Dec'], ['Tuesday', '8 Dec'], ['Wednesday', '9 Dec'], ['Thursday', '10 Dec'], ['Friday', '11 Dec']];
+const MENU = [
+  [['Pasta with tomato sauce', 'Wheat', 6.5, ''], ['Chicken satay with rice', 'Peanut sauce, soy', 7.5, 'nuts'], ['Cheese and salad roll', 'Wheat, milk', 5.5, 'milk']],
+  [['Beef burrito bowl', 'Rice, beans, corn', 7.5, ''], ['Vegetable fried rice', 'Egg, soy', 6.5, ''], ['Macaroni cheese', 'Wheat, milk', 6.5, 'milk']],
+  [['Baked potato with beans', 'No common allergens', 6, ''], ['Fish fingers and peas', 'Fish, wheat', 7, ''], ['Peanut noodle salad', 'Peanuts, wheat', 6.5, 'nuts']],
+  [['Chicken wrap', 'Wheat', 7, ''], ['Lentil soup and bread', 'Wheat', 5.5, ''], ['Cream of pumpkin soup', 'Milk', 5.5, 'milk']],
+  [['Pizza margherita', 'Wheat, milk', 7, 'milk'], ['Sushi, 8 pieces', 'Fish, soy', 7.5, ''], ['Turkey sandwich', 'Wheat', 6, '']]];
+const KID = { noah: { n: 'Noah', y: 'Year 8', bad: 'nuts', why: 'peanuts', last: [0, 0, 1, 0, 0] }, mia: { n: 'Mia', y: 'Year 5', bad: 'milk', why: 'milk', last: [0, 1, 0, 1, 1], off: { 4: 'Class picnic. Everybody brings their own lunch.' } } };
+let at = 'noah', P, bal, auto, paid, ordered;
+const live = (k) => [0, 1, 2, 3, 4].filter((d) => !KID[k].off?.[d]), left = (k) => live(k).filter((d) => P[k][d] == null), dish = (k, d) => (P[k][d] >= 0 ? MENU[d][P[k][d]] : null);
+const cost = (d) => ['noah', 'mia'].reduce((s, k) => s + (dish(k, d)?.[2] || 0), 0), total = () => [0, 1, 2, 3, 4].reduce((s, d) => s + cost(d), 0), count = () => ['noah', 'mia'].reduce((s, k) => s + live(k).filter((d) => dish(k, d)).length, 0);
+const names = (l) => l.map((d) => DAYS[d][0]).join(', ').replace(/, ([^,]*)$/, ' and $1');
+/* how far the money goes: the first day it no longer covers */
+const lasts = () => { let b = bal; for (let d = 0; d < 5; d++) { b -= cost(d); if (b < -.001) return d; } return 5; };
+const same = () => JSON.stringify(P) === ordered;
+function week() {
+  const k = KID[at];
+  $('week').innerHTML = DAYS.map((d, i) => `<fieldset class="d"><legend>${d[0]}<small data-lg="${i}"></small></legend>${k.off?.[i] ? `<p class="off">${k.off[i]}</p>` : MENU[i].map((m, j) => m[3] === k.bad ? `<div class="m no"><b>${m[0]}</b>${ui.icon('lock', 'sm').replace('ui-icon', 'ui-icon lk')}<small>Has ${k.why}. ${k.n} cannot have it</small></div>` : `<label class="m"><input type="radio" name="d${i}" value="${j}" ${P[at][i] === j ? 'checked' : ''}><b>${m[0]}</b><span class="p">${M(m[2])}</span>${ui.icon('check', 'sm').replace('ui-icon', 'ui-icon ok')}<small>${m[1]}</small></label>`).join('') + `<label class="m none"><input type="radio" name="d${i}" value="-1" ${P[at][i] === -1 ? 'checked' : ''}><b>Brings lunch</b><span></span>${ui.icon('check', 'sm').replace('ui-icon', 'ui-icon ok')}</label>`}</fieldset>`).join('');
+}
+function rest() {
+  const k = KID[at], l = left(at), z = lasts(), t = total(), n = count(), done = same();
+  DAYS.forEach((d, i) => { const e = document.querySelector(`[data-lg="${i}"]`), o = l.includes(i); e.textContent = o ? `${d[1]}, not chosen` : d[1]; e.className = o ? 'open' : ''; });
+  $('sub').textContent = l.length ? `${names(l)} ${l.length > 1 ? 'are' : 'is'} still open for ${k.n}.` : `${k.n} has a lunch for every day.`;
+  for (const c of ['noah', 'mia']) { const e = document.querySelector(`[data-n="${c}"]`), q = left(c).length; e.textContent = q || ''; e.hidden = !q; }
+  $('bal').innerHTML = `<span><b>${M(bal)}</b>${z === 5 ? `pays for the whole week${auto ? ', then tops up by itself' : ''}` : z === 0 ? '<span class="low">does not pay for Monday</span>' : `<span class="low">lasts until ${DAYS[z - 1][0]}</span>`}</span><button class="ui-btn" type="button" id="tu">Top up</button>`;
+  $('tu').onclick = (e) => topUp(e.currentTarget);
+  $('same').hidden = !l.length; $('sl').textContent = l.length === live(at).length ? 'Same as last week' : 'Fill the open days as last week';
+  const short = t - bal;
+  $('bar').innerHTML = done && n ? `<p class="done">${ui.icon('check-circle')}<span style="color:inherit">${n} lunches ordered, ${M(t)}. You can change each one until 8 am on its day.</span></p><button class="ui-btn ui-btn--lg" type="button" disabled>Ordered</button>` : `<p><b style="font-weight:600">${n} ${n === 1 ? 'lunch' : 'lunches'} for Noah and Mia, ${M(t)}</b><br><span>${short > 0 && !auto ? `The account is ${M(short)} short. Nobody goes without lunch, but you owe it.` : 'Taken from the account each day, not today.'}</span></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go" ${n ? '' : 'disabled'}>${ordered ? 'Save the change' : `Order ${n} ${n === 1 ? 'lunch' : 'lunches'}`}</button>`;
+  if ($('go')) $('go').onclick = () => { const open = left('noah').length + left('mia').length; ordered = JSON.stringify(P); rest(); $('h').focus({ preventScroll: true }); ui.toast(open ? `Ordered. ${open} ${open === 1 ? 'day is' : 'days are'} still open` : 'Ordered for the whole week', { kind: 'good' }); };
+}
+const draw = () => { week(); rest(); };
+$('week').addEventListener('change', (e) => { P[at][+e.target.name[1]] = +e.target.value; rest(); });
+$('week').onsubmit = (e) => e.preventDefault();
+$('kids').addEventListener('ui:change', (e) => { at = e.detail.value; draw(); });
+$('same').onclick = () => { const was = [...P[at]], k = at; left(at).forEach((d) => { P[k][d] = KID[k].last[d]; }); draw(); $('h').focus({ preventScroll: true }); ui.toast(`Filled in for ${KID[k].n}`, { action: 'Undo', onAction() { P[k] = was; draw(); } }); };
+function topUp(by) { const need = Math.max(0, total() - bal), pick = need > 30 ? 50 : need > 0 ? 30 : 50; $('amts').innerHTML = [30, 50, 100].map((a) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="${a}" ${a === pick ? 'checked' : ''}><span class="ui-choice__text"><span>$${a}</span><span class="ui-small ui-muted">About ${Math.floor((bal + a) / 13)} school days for both</span></span></label>`).join(''); $('auto').checked = auto; $('tb').textContent = `Pay $${pick} by card ending 4471`; ui.open('top-up', by); }
+$('amts').onchange = () => { $('tb').textContent = `Pay $${new FormData($('tf')).get('a')} by card ending 4471`; };
+$('tf').onsubmit = (e) => { e.preventDefault(); const a = +new FormData($('tf')).get('a'); bal += a; auto = $('auto').checked; ui.close('top-up'); rest(); $('tu').focus({ preventScroll: true }); ui.toast(`$${a} added`, { kind: 'good' }); };
+function start() { const s = ui.state; if ($('top-up').open) ui.close('top-up'); at = s === 'other-child' ? 'mia' : 'noah'; auto = false; bal = s === 'balance-low' ? 14.5 : 62.4; ordered = '';
+  P = { noah: [0, 0, null, 0, null], mia: [0, 0, 1, null, null] }; if (s === 'nothing-chosen') P = { noah: Array(5).fill(null), mia: Array(5).fill(null) }; if (s === 'ordered') { P = { noah: [0, 0, 1, 0, 1], mia: [0, 0, 1, 0, null] }; bal = 80; ordered = JSON.stringify(P); auto = true; }
+  $('kids').querySelectorAll('.ui-tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.value === at))); draw(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

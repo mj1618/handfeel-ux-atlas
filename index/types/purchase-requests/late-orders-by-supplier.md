@@ -3,7 +3,7 @@
 
 Late orders grouped by supplier, with one ready message about all of them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A buyer who goes through late orders once or twice a week.
@@ -82,3 +82,4 @@ Cards below each other. Write to them goes to the message under the list. The ne
 - [Supplier confirmation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/supplier-confirmation-page.md): The supplier opens a link and confirms the day, gives another one, or says no.
 - [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
 - [Reorder suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/order-before-it-runs-out.md) in Stock and receiving: See when each product runs out and send a ready-made order to each supplier.
+- Alternative to [Order dates counted back from the day needed](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/order-by-date-on-site.md): Each item has a last day to order, counted back from the day it is needed on site.

@@ -3,7 +3,7 @@
 
 Press a card to put a point in, minus to take it out. Deeper rows open after enough points.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games with levels inside each talent, and people who like to try combinations before they decide
@@ -75,4 +75,5 @@ Cards become rows of full width with "2/3" and a 44 px minus at the right. The t
 
 - [Skill tree with branches](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/skill-tree-with-branches.md): Skills hang on lines. What is lit you have, what has a ring you can learn now.
 - [Plans and prices setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md): Tell the billing system what is sold and how it is charged.
+- Alternative to [Pick one of three](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/pick-one-of-three.md): At each new level the game stops and offers three chance upgrades. Take one, or swap all three once.
 - Alternative to [Ability with charges](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls/cooldown-charges.md) in Touch controls and ability buttons: Dots show how many uses are left, and a ring around the button fills up the next one.

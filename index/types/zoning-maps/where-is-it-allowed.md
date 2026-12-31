@@ -77,3 +77,4 @@ The question stays on top, the map takes 44% of the height, the list scrolls bel
 - [Zoning map](https://mj1618.github.io/handfeel-ux-atlas/index/types/zoning-maps/zoning-map.md): Every plot has the colour of its zone. Press one to read what is allowed there.
 - [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
 - [Choropleth map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/areas-by-value.md) in Maps and locations: Districts are shaded by a figure, and a ranking beside the map says the same.
+- Alternative to [Which permits do I need](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/which-permits-you-need.md) in Checkers and calculators: Seven answers about the project give a list of permits in order, with cost, weeks and office.

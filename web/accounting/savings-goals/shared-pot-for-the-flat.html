@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared pot for the bills of a flat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 960px; margin-inline: auto; } h1, h2, p { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .top h1 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .big { display: block; font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; } .hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin-bottom: 8px; }
+  .l { list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; } .l li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line); } .l .ui-two { flex: 1 1 130px; } .l .e { text-align: right; white-space: nowrap; } .l .is-late { color: var(--warn); font-weight: var(--fw-medium); } .l .lack { color: var(--bad); font-weight: var(--fw-medium); }
+  .l .do { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 0 100%; padding-left: 44px; } .dt { flex: none; width: 48px; color: var(--text-muted); } .l .ui-status { flex: none; } .foot { padding-top: 12px; border-top: 1px solid var(--line); }
+  .sh { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 12px; align-items: center; padding: 8px 0; } .ui-help:empty { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <div class="top"><div><h1>Flat 4 bills, January</h1><b class="big" id="big" tabindex="-1"></b><p class="ui-muted" id="sub"></p></div><div id="mine"></div></div>
+  <div id="say" role="status"></div>
+  <div class="two">
+    <section aria-labelledby="p-h"><div class="hd"><h2 id="p-h">Who has paid in</h2><button class="ui-btn ui-btn--sm" type="button" data-ui-dialog="shares">Change shares</button></div><ul class="l" id="ppl"></ul></section>
+    <section aria-labelledby="b-h"><div class="hd"><h2 id="b-h">What goes out</h2><button class="ui-btn ui-btn--sm" type="button" data-ui-dialog="add">Add a bill</button></div><ul class="l" id="bills"></ul><p class="ui-small ui-muted foot" id="end"></p></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="shares" aria-labelledby="sh-t"><button class="ui-sheet__grip" type="button"></button><form id="sh-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sh-t">Who pays how much a month?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div id="sh"></div><p id="sh-s" class="ui-help" aria-live="polite"></p></div><div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="equal">All the same</button><button class="ui-btn ui-btn--primary">Save shares</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="add" aria-labelledby="ad-t"><button class="ui-sheet__grip" type="button"></button><form id="ad-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ad-t">Add a bill</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="bn">What for</label><input class="ui-input" id="bn" autocomplete="off" autofocus placeholder="Such as gas" aria-describedby="bn-e"><p class="ui-error" id="bn-e" hidden></p></div><div class="ui-field"><label class="ui-label" for="ba">Amount each month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="ba" inputmode="decimal" autocomplete="off" aria-describedby="ba-h"></div><p class="ui-help" id="ba-h"></p></div><div class="ui-field"><label class="ui-label" for="bd">Leaves on the</label><span class="ui-select"><select id="bd"></select></span></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add bill</button></div></form></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), r2 = (n) => Math.round(n * 100) / 100, m = (n) => ui.money(n).replace(/\.00$/, ''), esc = ui.escape, num = (t) => { t = String(t).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? r2(+t) : NaN; };
+  let P, B;
+  const need = () => r2(B.reduce((t, b) => t + b.a, 0)), inn = () => r2(P.reduce((t, p) => t + p.in, 0)), owes = () => P.filter((p) => p.in < p.share), first = (p) => p.id === 'me' ? 'You' : p.n.split(' ')[0];
+  const and = (l) => l.length < 2 ? l[0] : l.slice(0, -1).join(', ') + ' and ' + l.at(-1);
+  function flow() { let left = inn(), lack = null; const rows = [...B].sort((a, b) => a.d - b.d).map((b) => { left = r2(left - b.a); const x = { ...b, short: left < 0 ? Math.min(b.a, -left) : 0 }; if (x.short && !lack) lack = { ...x, miss: -left }; return x; }); return { rows, left, lack }; }
+  function draw() {
+    const f = flow(), o = owes(), me = P[0], n = need(), i = inn(), share = r2(P.reduce((t, p) => t + p.share, 0));
+    $('big').textContent = `${m(i)} of ${m(n)}`; $('sub').textContent = o.length ? `paid in. ${and(o.map(first))} ${o.length === 1 && o[0].id !== 'me' ? 'has' : 'have'} still to pay.` : `paid in. Everybody has paid.`;
+    $('mine').innerHTML = me.in < me.share ? `<button class="ui-btn ui-btn--primary" type="button" data-pay>Pay your ${m(r2(me.share - me.in))}</button>` : '';
+    $('say').innerHTML = f.lack ? `<div class="ui-alert ui-alert--${o.length === P.length ? 'warn' : 'bad'}">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(f.lack.n)} on ${f.lack.d} January is ${m(f.lack.short)} short</p><p>${o.length ? `It is covered as soon as ${o.length === P.length ? 'everybody pays' : `${and(o.map((p) => first(p).replace('You', 'you')))} ${o.length === 1 && o[0].id !== 'me' ? 'pays' : 'pay'}`}.` : `The shares come to ${m(share)}, the bills to ${m(n)}. Change the shares.`}</p></div></div>` : `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Every bill in January is covered</p></div></div>`;
+    $('ppl').innerHTML = P.map((p, k) => { const late = p.in < p.share, you = p.id === 'me'; return `<li data-id="${p.id}"><span class="ui-avatar ui-avatar--sm ui-avatar--${k + 1}">${you ? 'SE' : p.n.split(' ').map((x) => x[0]).join('')}</span><span class="ui-two ui-two--wrap"><span>${you ? 'You' : esc(p.n)}</span><small>${late ? `<span class="is-late">${p.in ? `${m(r2(p.share - p.in))} more, the share went up` : 'Not paid yet, due 31 Dec'}</span>` : p.by ? `Paid by you for now. ${first(p)} owes you ${m(p.by)}` : `Paid ${p.on}`}</small></span><span class="e">${m(p.share)}</span>${late && !you ? `<span class="do">${p.told ? '<span class="ui-status ui-status--done">Reminded today</span>' : `<button class="ui-btn ui-btn--sm" type="button" data-tell>Remind ${first(p)}</button>`}<button class="ui-btn ui-btn--sm" type="button" data-cover>Pay it for now</button></span>` : ''}</li>`; }).join('');
+    $('bills').innerHTML = f.rows.map((b) => `<li><span class="dt">${b.d} Jan</span><span class="ui-two ui-two--wrap"><span>${esc(b.n)}</span><small>${b.short ? (b.n === f.lack.n ? `<span class="lack">${m(b.short)} short</span>` : 'Not covered yet') : b.note || 'Direct debit'}</small></span><span class="e">${b.about ? 'about ' : ''}${m(b.a)}</span></li>`).join('');
+    $('end').textContent = f.left > 0 ? `${m(f.left)} stays in the pot for next month.` : 'If electricity is more or less than thought, the difference goes into February.';
+  }
+  const snap = () => { const p = P.map((x) => ({ ...x })), b = B.map((x) => ({ ...x })); return () => { P = p; B = b; draw(); }; }, done = (t, back) => { draw(); $('big').focus({ preventScroll: true }); ui.toast(t, { action: 'Undo', onAction: back }); };
+  $('mine').onclick = (e) => { if (!e.target.closest('[data-pay]')) return; const b = snap(), me = P[0], a = r2(me.share - me.in); me.in = me.share; me.on = 'today'; done(`${m(a)} paid in. The others see it`, b); };
+  $('ppl').onclick = (e) => { const p = P.find((x) => x.id === e.target.closest('li')?.dataset.id); if (e.target.closest('[data-tell]')) { p.told = true; draw(); document.querySelector(`[data-id="${p.id}"] [data-cover]`).focus(); ui.toast(`${first(p)} gets a message: "Your ${m(r2(p.share - p.in))} for the January bills is missing."`); } if (e.target.closest('[data-cover]')) { const b = snap(), a = r2(p.share - p.in); p.in = p.share; p.by = a; done(`You paid ${first(p)}'s ${m(a)}. ${first(p)} is told and owes it to you`, b); } };
+  /* shares */
+  const boxes = () => [...$('sh').querySelectorAll('input')], total = () => { const l = boxes().map((i) => num(i.value)), bad = l.some((n) => !(n >= 0)), t = r2(l.reduce((a, b) => a + b, 0)), d = r2(need() - t); return { l, bad, d }; };
+  function check(hard) { const { bad, d } = total(), ok = !bad && !d, s = $('sh-s'); s.className = !ok && hard ? 'ui-error' : 'ui-help'; s.textContent = bad ? 'Write an amount for each person, 0 if somebody pays nothing.' : d > 0 ? `${m(d)} of the ${m(need())} is not shared out yet.` : d < 0 ? `${m(-d)} more than the bills need.` : `Together ${m(need())}, exactly what the bills need.`; return ok; }
+  $('shares').addEventListener('ui:open', () => { $('sh').innerHTML = P.map((p) => `<div class="sh"><label for="s-${p.id}">${p.id === 'me' ? 'You' : esc(p.n)}</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="s-${p.id}" inputmode="decimal" autocomplete="off" value="${ui.money(p.share, '').replace('.00', '').replace(',', '')}"></div></div>`).join(''); if (ui.state === 'different-shares') { [900, 780, 600, 600].forEach((n, k) => { boxes()[k].value = n; }); } check(); });
+  $('sh').oninput = () => check(); $('equal').onclick = () => { const n = need(), e = Math.floor(n / P.length * 100) / 100; boxes().forEach((b, k) => { ui.write(b, String(k ? e : r2(n - e * (P.length - 1)))); }); check(); };
+  $('sh-f').onsubmit = (e) => { e.preventDefault(); if (!check(true)) return boxes()[0].focus(); const b = snap(), { l } = total(); P.forEach((p, k) => { p.share = l[k]; }); ui.close('shares'); done('New shares saved. Everybody is told', b); };
+  /* a new bill: everybody pays the same part more */
+  const more = () => { const a = num($('ba').value); $('ba-h').className = 'ui-help'; $('ba').removeAttribute('aria-invalid'); $('ba-h').textContent = a > 0 ? `${m(r2(a / P.length))} more for each of the ${P.length} of you` : ''; };
+  $('bd').innerHTML = Array.from({ length: 28 }, (_, i) => `<option value="${i + 1}"${i === 14 ? ' selected' : ''}>${i + 1}${[, 'st', 'nd', 'rd'][(i + 1) % 100 > 10 && (i + 1) < 14 ? 0 : (i + 1) % 10] || 'th'}</option>`).join('');
+  $('ba').oninput = more; $('bn').oninput = () => { $('bn-e').hidden = true; $('bn').removeAttribute('aria-invalid'); };
+  $('ad-f').onsubmit = (e) => { e.preventDefault(); const n = $('bn').value.trim(), a = num($('ba').value); if (!n) { $('bn-e').hidden = false; $('bn-e').textContent = 'Say what it is for'; $('bn').setAttribute('aria-invalid', 'true'); return $('bn').focus(); } if (!(a > 0)) { $('ba-h').className = 'ui-error'; $('ba-h').textContent = 'Write an amount, such as 60'; $('ba').setAttribute('aria-invalid', 'true'); return $('ba').focus(); } const b = snap(), e1 = Math.floor(a / P.length * 100) / 100; B.push({ n, a, d: +$('bd').value }); P.forEach((p, k) => { p.share = r2(p.share + (k ? e1 : a - e1 * (P.length - 1))); }); $('bn').value = $('ba').value = ''; more(); ui.close('add'); done(`${n} added, ${m(e1)} more for each`, b); };
+  document.addEventListener('ui:state', () => { const s = ui.state; B = [{ n: 'Rent', a: 2400, d: 1, note: 'Standing order to Marlow Property' }, { n: 'Internet', a: 79, d: 5 }, { n: 'Electricity', a: 189, d: 12, about: true, note: 'Last month $181' }, { n: 'Water', a: 92, d: 18 }, { n: 'Cleaner', a: 120, d: 22, note: 'Standing order to Rosa Lindqvist' }];
+    P = [['me', 'Sam Ellery', '27 Dec'], ['pr', 'Priya Raghunathan', '23 Dec'], ['ai', 'Aisha Mbeki', '28 Dec'], ['tw', 'Tom Whitlock', '']].map(([id, n, on]) => ({ id, n, on, share: 720, in: s === 'nobody-yet' ? 0 : on ? 720 : 0 })); if (s === 'everybody-paid') { P[3].in = 720; P[3].on = 'today'; } if (s === 'paid-for-tom') { P[3].in = P[3].by = 720; } if (s === 'your-turn') P[0].in = 0; draw(); if (s === 'different-shares') setTimeout(() => ui.open('shares')); if (s === 'new-bill') setTimeout(() => { ui.open('add'); $('bn').value = 'Gas'; $('ba').value = '60'; more(); }); });
+}
+</script>
+</body>
+</html>

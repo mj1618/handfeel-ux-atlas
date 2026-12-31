@@ -4,7 +4,7 @@
 Let the right people in and know who is there.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: visitor sign-in, reception sign-in, roll call, class register, take attendance, member card, access pass, waiver signing, check-in.
+11 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: visitor sign-in, reception sign-in, roll call, class register, take attendance, member card, access pass, waiver signing, check-in, site induction, contractor induction, contractor sign-in, site entry, safety quiz, door access log, access control events, badge events, mailroom log, package check-in, package room, package pickup, parcel room log, parent sign-in and out, child drop-off, school pick-up, childcare check-in kiosk.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people do something risky, or bring children: **Liability waiver with a guardian** (`liability-waiver`). It works out who may sign from the date of birth.
 - If members should get in without a plastic card: **Membership card on the phone** (`membership-card`). The code, the photo and the end date are on one phone screen.
 - If a teacher has a new group with fixed seats: **Attendance on a seating plan** (`seating-plan-register`). An empty chair in the room is the same place on the screen.
+- If contractors must know the site rules before they may work: **Site induction, then sign in** (`learn-then-sign-in`). The gate stays closed until rules, quiz and licence are done, and the pass then lasts.
+- If doors open by card or phone and somebody asks who went in: **Door access log** (`who-opened-which-door`). Every try is listed with its reason, and doors left open stand on top.
+- If the front desk also takes in parcels for staff or residents: **Mailroom parcel log** (`parcels-for-people-here`). The label finds the person, tells them, and the code proves who took it.
+- If parents bring and collect children: **Child drop-off and pick-up** (`drop-off-and-pick-up`). The parent signs, and only people on the list can take a child home.
 
 ## Compare
 
@@ -28,6 +32,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Liability waiver with a guardian | The guest, a guardian | 2 minutes, once a year | Risk accepted, by whom | Send it before | Own phone |
 | Membership card on the phone | The member | 2 seconds | Membership is valid | Very good | Own phone |
 | Attendance on a seating plan | Teacher | 1 press for exceptions | Who sat where | Very good | Tablet or laptop |
+| Site induction, then sign in | The contractor | 3 minutes once, then 1 press | Rules known, licence valid | Slow, do it before | Own phone or tablet |
+| Door access log | Nobody, doors report it | None | Which door, when, refused why | Very good | Desktop |
+| Mailroom parcel log | Front desk or mailroom | 10 seconds a parcel | Who took the parcel | Good, one after another | Phone or barcode reader |
+| Child drop-off and pick-up | The parent | About 20 seconds | Who brought and took the child | Fair, use two tablets | Tablet on a stand |
 
 ## Options
 
@@ -66,6 +74,26 @@ Photo, a code that changes and the end date; press the code to fill the screen. 
 Faces sit where the people sit; press a face to mark it away or late. Best for: Groups with fixed seats, and teachers who do not know all the names yet. Avoid when: Free seating, or a hall with people standing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/seating-plan-register.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/seating-plan-register.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/seating-plan-register-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/seating-plan-register.html)
 
+### 8. Site induction, then sign in (`learn-then-sign-in`)
+
+Read the site rules, pass a short quiz and show your licence. Then the gate opens. Best for: Building sites, plants and technical rooms where outside workers must know the rules first. Avoid when: Visitors only come for a meeting. A line of rules in the visitor sign-in is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/learn-then-sign-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/learn-then-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/learn-then-sign-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/learn-then-sign-in.html)
+
+### 9. Door access log (`who-opened-which-door`)
+
+Every try at every door: who, when, let in or refused and why. Doors left open are on top. Best for: Buildings with card or phone locks, where security or the manager looks into what happened. Avoid when: You want to know who is inside now. Use the front desk list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/who-opened-which-door.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/who-opened-which-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/who-opened-which-door-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/who-opened-which-door.html)
+
+### 10. Mailroom parcel log (`parcels-for-people-here`)
+
+Scan the label, the person gets a message, and the parcel leaves with a code or signature. Best for: Offices, blocks of flats and campuses where the desk takes in parcels for many people. Avoid when: A few parcels a week. A shelf and a call do the job.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/parcels-for-people-here.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/parcels-for-people-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/parcels-for-people-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/parcels-for-people-here.html)
+
+### 11. Child drop-off and pick-up (`drop-off-and-pick-up`)
+
+Parents type a code, sign their children in or out, and leave a note for the day. Best for: Crèches, preschools, holiday care and clubs where an adult must hand the child over. Avoid when: Children come and go alone. A register by the teacher is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/drop-off-and-pick-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/drop-off-and-pick-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/drop-off-and-pick-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/drop-off-and-pick-up.html)
+
 ## Pitfalls
 
 - A list of earlier visitors on the tablet. Everybody at the door can read it.
@@ -78,9 +106,13 @@ Faces sit where the people sit; press a face to mark it away or late. Best for: 
 - No way to sign out, so the evacuation list is wrong.
 - Photos kept for ever. Delete them when the person signs out, and say so.
 - A tablet that keeps the name of the last visitor. Clear it after a minute.
+- An induction that starts again at every visit. Keep the pass until its date, and ask only for what has run out.
+- A door log where refusals drown between hundreds of normal entries.
+- Telling a person at the crèche door that they are not on the list. Ask them to wait and send staff.
+- Reading everything on a parcel label as the name. Let staff see the label beside the match.
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Loyalty and membership cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Digital ID and insurance cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-id-cards.md), [Door access control](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Loyalty and membership cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Parcel tracking and missing parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md), [Parent portals and school reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Digital ID and insurance cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-id-cards.md), [Door access control](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=door-check-in. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.json

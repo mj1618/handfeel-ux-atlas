@@ -3,7 +3,7 @@
 
 Drop in a PDF, see it in the envelope, choose postage, and it is printed and posted for you.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reminders, contracts, notices and statements for people who do not read email, or where paper is asked for.

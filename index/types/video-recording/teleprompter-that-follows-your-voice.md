@@ -3,7 +3,7 @@
 
 The text moves when you speak and waits when you stop.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One person alone in front of the camera, who pauses, repeats and adds things. The best first choice for a script.
@@ -80,4 +80,4 @@ Text about 28 px over the full width, your picture small in the corner, Record a
 
 - [Teleprompter](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/teleprompter.md): Your script rolls past at a speed you set while the camera records you.
 - [Record scene by scene](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/record-scene-by-scene.md): The script is cut into scenes; record each one, and repeat only the one that went wrong.
-- [Broadcast studio with scenes and guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/broadcast-studio.md) in Publishing a video or live stream: Guests wait off stage; press a scene or a person to change what viewers see.
+- [Broadcast studio with scenes and guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/broadcast-studio.md) in Publishing a video, podcast or live stream: Guests wait off stage; press a scene or a person to change what viewers see.

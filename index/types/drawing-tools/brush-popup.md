@@ -3,7 +3,7 @@
 
 Right-click or hold a finger: eight brushes and six colours open in a ring around the pen.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large screens and tablets, and people who go back and forth between a few brushes.

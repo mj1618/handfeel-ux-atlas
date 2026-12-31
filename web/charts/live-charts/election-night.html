@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Election results as they are counted</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 28px 32px 56px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; gap: 8px 24px; justify-content: space-between; align-items: start; } .head > div { min-width: 0; flex: 1; }
+.head h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; text-wrap: balance; margin-top: 2px; }
+.live { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .live.is-off i { background: var(--text-muted); } .live b { color: var(--text); }
+.count { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; } .count b { font-weight: var(--fw-strong); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: start; } .two > * { min-width: 0; display: grid; gap: 16px; }
+.half { position: relative; } .half svg, .map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.half circle, .map path { fill: var(--_f, var(--surface-2)); stroke: var(--_k, var(--line-press)); stroke-width: 1.25; cursor: pointer; transition: fill var(--dur-3); }
+.is-called { --_f: var(--_p); --_k: var(--_p); } .is-lead { --_f: color-mix(in oklab, var(--_p) 26%, var(--surface)); --_k: var(--_p); }
+.map path { stroke: var(--surface); stroke-width: 1.5; } .map .sel { fill: none; stroke: var(--text); stroke-width: 2.5; pointer-events: none; stroke-linejoin: round; } .half .sel { fill: none; stroke: var(--text); stroke-width: 2; pointer-events: none; }
+.half .maj { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 3 3; } .half text { fill: var(--text); font-size: 13px; font-weight: 600; text-anchor: middle; }
+.par { width: 100%; border-collapse: collapse; } .par :is(th, td) { padding: 8px 0 8px 12px; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; font-weight: 400; } .par thead th { font-size: var(--fs-13); color: var(--text-muted); padding-block: 4px; } .par :is(th, td):first-child { text-align: left; padding-left: 0; } .par b { font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: var(--_p); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 6px; } .key i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line-press); background: var(--surface-2); } .key .is-called, .key .is-lead { --_p: var(--text-muted); background: var(--_f); border-color: var(--_k); }
+.one { border-top: 1px solid var(--line-press); padding-top: 12px; display: grid; gap: 8px; min-height: 176px; align-content: start; } .one h2 { font-size: var(--fs-16); } .one p { color: var(--text-muted); font-size: var(--fs-13); }
+.bars li { display: grid; grid-template-columns: minmax(96px, 116px) minmax(0, 1fr) 100px; gap: 12px; align-items: center; line-height: 24px; } .bars .t { height: 10px; border-radius: 2px; background: var(--surface-2); overflow: hidden; } .bars .t span { display: block; height: 100%; background: var(--_p); transition: width var(--dur-3); } .bars .ui-num { text-align: right; } .bars small { color: var(--text-muted); font-size: var(--fs-13); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; } .tools h2 { font-size: var(--fs-16); flex: 1 1 100%; }
+.rowb { background: none; border: 0; padding: 0; font: inherit; color: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .rowb:hover { text-decoration: underline; text-underline-offset: 3px; }
+#rows tr[aria-current] td { background: var(--wash-accent); } #rows tr.new td { animation: new 1.6s var(--ease-out); } @keyframes new { from { background: var(--wash-3); } }
+.st { display: inline-flex; align-items: center; } .st .sw { border: 1.5px solid var(--_k); background: var(--_f); } .foot { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 641px) { .ph { display: none; } }
+@media (max-width: 640px) { .count { grid-template-columns: minmax(0, 1fr); } .ph { font-size: var(--fs-13); color: var(--text-muted); } .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1 { font-size: 22px; line-height: 28px; } .par :is(th, td) { padding-left: 6px; } .rowb { min-height: 32px; } .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; padding-inline: 4px; } }
+@media (prefers-reduced-motion: reduce) { #rows tr.new td { animation: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><p class="live" id="live"></p><h1 id="h"></h1><p class="ui-muted" id="lead"></p></div><button class="ui-btn" id="pause" aria-pressed="false"></button></header>
+  <div class="count"><progress class="ui-progress" id="bar" max="100" aria-labelledby="cnt"></progress><span id="cnt"></span></div>
+  <div class="two">
+    <section aria-label="Seats"><div class="half"><svg id="half" viewBox="0 0 480 262" aria-hidden="true"></svg></div>
+      <table class="par"><thead><tr><th scope="col">Party</th><th scope="col">Called</th><th scope="col">Leading</th><th scope="col">Seats</th><th scope="col">Votes</th></tr></thead><tbody id="par"></tbody></table></section>
+    <section aria-label="Districts on the map"><div class="map"><svg id="map" viewBox="0 0 520 330" aria-hidden="true"></svg></div><ul class="key"><li><i class="is-called"></i>Called</li><li><i class="is-lead"></i>Leading</li><li><i></i>No votes yet</li></ul><div class="one" id="one"></div></section>
+  </div>
+  <section class="ui-stack"><div class="tools"><h2>All districts</h2><span class="ui-segment" id="show" role="group" aria-label="Show"><button data-value="all" aria-pressed="true">All</button><button data-value="open" aria-pressed="false">Still open</button><button data-value="called" aria-pressed="false">Called</button></span><span class="ui-select ui-select--sm"><select id="sort" aria-label="Sort by"><option value="close">Closest first</option><option value="late">Latest news first</option><option value="name">Name</option></select></span></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr><th>District</th><th>Now</th><th class="is-num">Lead</th><th class="is-num">Counted</th><th class="is-num">Last news</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div><button class="ui-btn" id="more"></button></div></section>
+  <p class="foot">Called means the election office’s own desk is sure. Leading can still change. Northmere, its parties and all figures are invented.</p>
+</main>
+<script>
+/* An invented state with 45 seats. Counts come in from 8 pm; everything follows from the minute T. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, SEATS = 45, MAJ = 23, n0 = (n) => Math.round(n).toLocaleString('en-AU');
+const P = [['Civic Union', '--c1'], ['New Coast', '--c2'], ['Common Ground', '--c3'], ['Rural Voice', '--c4']].map(([name, c]) => ({ name, c: `var(${c})` }));
+const NAMES = 'Port Merrow,Harbour East,Harbour West,Old Quay,Kingsford,Alder Park,Mill Lane,Stanmoor,Bellbird,Northgate,Fairmount,Eastwick,Ridgeway,Holloway,Ashgrove,Linden,Carrow Bay,Saltmarsh,Tern Head,Whitcombe,Dunmore,Lower Dunmore,Hartley,Upper Hartley and the Lakes,Brackenfield,Cold Spring,Marlowe,Oakline,Pellrowe,Quarry Hill,Redwater,Sandon,Three Rivers,Tamsin Valley,Umber Plains,Vale of Orrin,Wetherby,Yarrow,Kestrel Ridge,Long Reach,Ironbark,Juniper Flat,Emberton,Greyfell,Far North'.split(',');
+let seed = 10; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+/* Districts: every point of the land belongs to its nearest centre; centres are closer together near the city. */
+const LAND = [[14, 96], [60, 62], [96, 70], [128, 34], [186, 18], [240, 30], [276, 12], [340, 22], [380, 8], [440, 34], [486, 30], [508, 84], [490, 128], [506, 176], [470, 214], [452, 262], [404, 286], [376, 318], [330, 300], [296, 312], [262, 282], [214, 296], [176, 322], [120, 306], [96, 270], [52, 262], [30, 214], [44, 170], [18, 140]], CITY = [286, 226];
+const inside = ([x, y]) => LAND.reduce((c, [ax, ay], i) => { const [bx, by] = LAND[(i || LAND.length) - 1]; return (ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax ? !c : c; }, false);
+const cell = (pts, k) => pts.reduce((poly, q, j) => { if (j === k || !poly.length) return poly; const p = pts[k], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = q[0] - p[0], dy = q[1] - p[1], s = ([x, y]) => (x - mx) * dx + (y - my) * dy, out = []; poly.forEach((a, i) => { const b = poly[(i + 1) % poly.length], sa = s(a), sb = s(b); if (sa <= 0) out.push(a); if ((sa < 0 && sb > 0) || (sa > 0 && sb < 0)) { const t = sa / (sa - sb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } }); return out; }, LAND);
+const mid = (poly) => { let A = 0, x = 0, y = 0; poly.forEach(([ax, ay], i) => { const [bx, by] = poly[(i + 1) % poly.length], f = ax * by - bx * ay; A += f; x += (ax + bx) * f; y += (ay + by) * f; }); return [x / 3 / A, y / 3 / A]; };
+let pts = []; while (pts.length < SEATS) { const p = pts.length < 17 ? [CITY[0] + (rnd() - .5) * 170, CITY[1] + (rnd() - .5) * 110] : [rnd() * 520, rnd() * 330]; if (inside(p) && pts.every((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) > (pts.length < 17 ? 23 : 34))) pts.push(p); else if (rnd() < .0004) break; } for (let k = 0; k < 5; k++) pts = pts.map((_, i) => mid(cell(pts, i)));
+pts.sort((a, b) => Math.hypot(a[0] - CITY[0], a[1] - CITY[1]) - Math.hypot(b[0] - CITY[0], b[1] - CITY[1]));
+const D = pts.map((p, i) => { const far = Math.min(1, Math.hypot(p[0] - CITY[0], p[1] - CITY[1]) / 250), west = 1 - p[0] / 520;
+  let v = [.43 - far * .15 + west * .08, .31 + (1 - west) * .12, .15 - far * .08 + (far < .5 && rnd() < .22 ? .3 : 0), .04 + far * .24 + (far > .55 && rnd() < .3 ? .24 : 0)].map((x) => Math.max(.02, x + (rnd() - .5) * .09)); const s = v.reduce((a, b) => a + b, 0); v = v.map((x) => x / s);
+  const lean = (rnd() - .4) * .09; return { i, name: NAMES[i], poly: cell(pts, i), v, bias: [-lean, lean, 0, 0], all: 14000 + Math.round(rnd() * 9000), from: 24 + far * 96 + rnd() * 60, len: 90 + rnd() * 110 }; });
+const clock = (t) => { const m = Math.floor(t) % 60, h = 8 + Math.floor(t / 60); return `${h > 12 ? h - 12 : h}:${String(m).padStart(2, '0')} ${h >= 12 ? 'am' : 'pm'}`; };
+function stand(d, t) { // results come in batches, every 6 to 12 minutes in each district
+  const step = 6 + d.i % 7, at = Math.floor((t - d.from) / step) * step; if (at < 0) return { d, part: 0, votes: [0, 0, 0, 0], lead: null, by: 0, last: null, called: false };
+  const f = (a) => { const part = Math.min(1, .06 + .94 * a / d.len), votes = d.v.map((x, k) => Math.round(Math.max(.01, x + d.bias[k] * (1 - part)) * d.all * part)), o = [0, 1, 2, 3].sort((x, y) => votes[y] - votes[x]); return { part, votes, lead: o[0], by: votes[o[0]] - votes[o[1]] }; };
+  let called = false; const wins = f(d.len).lead; for (let a = 0; a <= at && !called; a += step) { const r = f(a); called = r.lead === wins && (r.part === 1 || r.by > d.all * (1 - r.part) * .06 + 150 && r.part > .2); }
+  const r = f(at); return { d, ...r, last: Math.min(d.from + at, d.from + Math.ceil(d.len / step) * step), called };
+}
+const START = { default: 155, early: 12, majority: 310, final: 380, 'connection-lost': 155 }; let T = START[ui.state] ?? 155, on = !['early', 'final', 'connection-lost'].includes(ui.state), all, sel = null, picked = false, show = 'all', sort = 'close', open = false, order = [], old = {};
+/* Seats of the half circle, from left to right. */
+const SPOT = (() => { const R = [118, 146, 174, 202], tot = R.reduce((a, b) => a + b), n = R.map((r) => Math.round(SEATS * r / tot)); n[3] += SEATS - n.reduce((a, b) => a + b); return R.flatMap((r, k) => [...Array(n[k])].map((_, i) => { const a = Math.PI * (1 - i / (n[k] - 1)); return { a, x: 240 + r * Math.cos(a), y: 232 - r * Math.sin(a) }; })).sort((a, b) => b.a - a.a || a.y - b.y); })();
+const cls = (s) => (s.lead === null ? '' : s.called ? 'is-called' : 'is-lead'), col = (s) => (s.lead === null ? '' : `--_p:${P[s.lead].c}`);
+const says = (s) => (s.lead === null ? 'No votes yet' : s.part === 1 && s.called ? `${P[s.lead].name} won` : s.called ? `Called for ${P[s.lead].name}` : `${P[s.lead].name} leads`);
+const pcts = (part) => `${part > 0 && part < .01 ? '<1' : Math.floor(part * 100)}%`;
+function build() {
+  $('map').innerHTML = D.map((d) => `<path data-d="${d.i}" d="M${d.poly.map((p) => p.map((x) => x.toFixed(1)).join(' ')).join('L')}Z"><title>${esc(d.name)}</title></path>`).join('') + '<path class="sel" id="msel"/>';
+  $('half').innerHTML = `<line class="maj" x1="240" x2="240" y1="16" y2="124"/><text x="240" y="10">${MAJ} seats for a majority</text>` + SPOT.map((s, i) => `<circle data-s="${i}" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="11"/>`).join('') + '<circle class="sel" id="hsel" r="14.5"/><text id="big" x="240" y="206" style="font-size:40px"></text><text id="bigs" x="240" y="230" style="font-weight:400"></text>';
+}
+function draw(news) {
+  all = D.map((d) => stand(d, T)); const tot = P.map((p, k) => ({ p, k, called: all.filter((s) => s.lead === k && s.called).length, lead: all.filter((s) => s.lead === k && !s.called).length, votes: all.reduce((a, s) => a + s.votes[k], 0) })).map((x) => ({ ...x, sum: x.called + x.lead })), best = [...tot].sort((a, b) => b.sum - a.sum || b.votes - a.votes), a = best[0], votes = tot.reduce((x, y) => x + y.votes, 0), counted = votes / D.reduce((x, d) => x + d.all, 0), called = all.filter((s) => s.called).length, end = called === SEATS && counted > .999;
+  const lost = ui.state === 'connection-lost', L = $('live'); L.className = `live ${on ? '' : 'is-off'}`; L.innerHTML = `<i></i><span>${lost ? '<b>Not live.</b> Trying again' : end ? '<b>Count finished</b>' : on ? '<b>Live</b>' : '<b>Paused</b>'}, ${lost ? 'last figures' : 'figures of'} ${clock(T)}</span>`;
+  $('pause').hidden = end || lost; const w = on ? 'Pause' : 'Go on'; if ($('pause').textContent !== w) $('pause').innerHTML = `${ui.icon(on ? 'pause' : 'play', 'sm')}${w}`;
+  $('h').textContent = !votes ? 'Polls are closed. First results at about 8:25 pm' : a.called >= MAJ ? `${a.p.name} ${end ? 'wins' : 'has'} a majority` : end ? `No majority. ${a.p.name} is the largest party` : a.sum >= MAJ ? `${a.p.name} is ahead in enough seats for a majority` : `${a.p.name} is ahead, but short of a majority`;
+  $('lead').textContent = !votes ? `45 seats. A party needs ${MAJ} for a majority.` : a.called >= MAJ ? `${a.called} of ${SEATS} seats called for it, ${MAJ} needed.` : `${a.called} seats called and ${a.lead} leading. It needs ${MAJ}.`;
+  $('bar').value = counted * 100; $('cnt').innerHTML = `<b class="ui-num">${pcts(counted)}</b> of votes counted, <b class="ui-num">${called}</b> of ${SEATS} seats called`;
+  /* The two largest grow from the outside towards the line, the small ones and the open seats stand between them. */
+  const big = [0, 1], pick = (k, c) => all.filter((s) => s.lead === k && s.called === c).sort((x, y) => y.by - x.by), row = [...pick(big[0], true), ...pick(big[0], false), ...pick(2, true), ...pick(2, false), ...all.filter((s) => s.lead === null), ...pick(3, false).reverse(), ...pick(3, true).reverse(), ...pick(big[1], false).reverse(), ...pick(big[1], true).reverse()];
+  if (sel === null || !picked) { const o = all.filter((s) => s.lead !== null && !s.called).sort((x, y) => x.by - y.by)[0]; if (sel === null || (o && all[sel].called)) sel = o ? o.d.i : all.filter((s) => s.lead !== null).sort((x, y) => x.by - y.by)[0]?.d.i ?? 0; }
+  $('half').querySelectorAll('[data-s]').forEach((c, i) => { const s = row[i]; c.setAttribute('class', cls(s)); c.style.cssText = col(s); c.dataset.d = s.d.i; if (s.d.i === sel) { $('hsel').setAttribute('cx', SPOT[i].x); $('hsel').setAttribute('cy', SPOT[i].y); } });
+  $('big').textContent = votes ? a.sum : '0'; $('bigs').textContent = votes ? a.p.name : 'seats with results';
+  $('map').querySelectorAll('[data-d]').forEach((p) => { const s = all[p.dataset.d]; p.setAttribute('class', cls(s)); p.style.cssText = col(s); }); $('msel').setAttribute('d', $('map').querySelector(`[data-d="${sel}"]`).getAttribute('d'));
+  $('par').innerHTML = best.map((x) => `<tr><th scope="row"><span class="sw" style="--_p:${x.p.c}"></span>${x.p.name}</th><td>${x.called}</td><td>${x.lead}</td><td><b>${x.sum}</b></td><td>${votes ? (x.votes / votes * 100).toFixed(1) : '0.0'}%</td></tr>`).join('');
+  one(); rows(news);
+}
+function one() { const s = all[sel], sum = s.votes.reduce((a, b) => a + b, 0);
+  $('one').innerHTML = `<div><h2>${esc(s.d.name)}</h2><p>${s.lead === null ? 'No votes yet.' : `${picked ? '' : s.called ? '' : 'Closest now. '}${says(s)}${s.called && s.part === 1 ? '' : ','} by ${n0(s.by)} votes. ${pcts(s.part)} counted, last news ${clock(s.last)}.`}</p></div><ul class="bars">${P.map((p, k) => ({ p, k, v: s.votes[k] })).sort((a, b) => b.v - a.v).map(({ p, v }) => `<li style="--_p:${p.c}"><span>${p.name}</span><span class="t"><span style="width:${sum ? v / sum * 100 : 0}%"></span></span><span class="ui-num">${sum ? (v / sum * 100).toFixed(1) : '0.0'}% <small>${n0(v)}</small></span></li>`).join('')}</ul>`; }
+const SORT = { close: (a, b) => (a.lead === null) - (b.lead === null) || a.called - b.called || a.by - b.by, late: (a, b) => (b.last ?? -1) - (a.last ?? -1), name: (a, b) => a.d.name.localeCompare(b.d.name) };
+function rows(news, again) {
+  const box = $('wrap'), held = news && (box.matches(':hover') || box.contains(document.activeElement)); // rows keep their places while somebody is in the table
+  if (!held || again) order = all.filter((s) => show === 'all' || (show === 'called') === s.called).sort(SORT[sort]).map((s) => s.d.i);
+  const list = open ? order : order.slice(0, 8), foc = document.activeElement?.dataset?.go;
+  $('rows').innerHTML = list.map((i) => { const s = all[i], k = `${s.part}${s.called}`, isNew = news && old[i] !== undefined && old[i] !== k; return `<tr class="${isNew ? 'new' : ''}"${i === sel ? ' aria-current="true"' : ''}><td data-m="title"><button class="rowb" data-go="${i}">${esc(s.d.name)}</button></td><td data-m="meta"><span class="st ${cls(s)}" style="${col(s)}">${s.lead === null ? '' : '<span class="sw"></span>'}${says(s)}</span></td><td class="is-num" data-m="end">${s.lead === null ? '' : `${n0(s.by)}<span class="ph"> votes ahead</span>`}</td><td class="is-num" data-m="status-end">${pcts(s.part)}<span class="ph"> counted</span></td><td class="is-num ui-muted">${s.last === null ? '' : clock(s.last)}</td></tr>`; }).join('') || '<tr><td colspan="5" data-m="title">None yet</td></tr>';
+  all.forEach((s) => { old[s.d.i] = `${s.part}${s.called}`; }); if (foc) $('rows').querySelector(`[data-go="${foc}"]`)?.focus({ preventScroll: true });
+  $('more').hidden = order.length <= 8; const w = open ? 'Show 8' : `Show all ${order.length}`; if ($('more').textContent !== w) $('more').textContent = w;
+}
+const choose = (i) => { sel = +i; picked = true; draw(); ui.say(`${all[sel].d.name}: ${says(all[sel])}`); };
+document.addEventListener('click', (e) => { const x = e.target.closest('[data-d]'), g = e.target.closest('[data-go]'); if (x) choose(x.dataset.d); if (g) { choose(g.dataset.go); if (innerWidth < 860) $('one').scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
+$('show').addEventListener('ui:change', (e) => { show = e.detail.value; rows(false, true); }); $('sort').onchange = (e) => { sort = e.target.value; rows(false, true); }; $('more').onclick = () => { open = !open; rows(false, true); };
+$('pause').onclick = () => { on = !on; draw(); ui.say(on ? 'Live again' : 'Paused'); };
+build(); draw(); let tellAt = 0;
+setInterval(() => { if (!on || document.hidden || window.hf?.paused) return; const was = $('h').textContent; T += 2; draw(true); if ($('h').textContent !== was) ui.say($('h').textContent); if (all.every((s) => s.part === 1)) { on = false; draw(); } }, 4000);
+if (ui.state === 'early') { on = true; draw(); }
+</script>
+</body>
+</html>

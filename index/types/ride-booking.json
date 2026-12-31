@@ -3,7 +3,7 @@
  "name": "Ride booking",
  "section": "calendar-booking",
  "job": "Get from here to there: by car with a driver, in somebody’s car, or on a shared bike.",
- "summary": "Taxi by goal, pin, price or time, changed on the way or bargained; a seat in a car; bikes and scooters nearby.",
+ "summary": "Taxi by goal, pin, price or time; the right car at the kerb; changes on the way; shared seats, bikes, scooters.",
  "usefulness": 37,
  "aka": [
   "ride hailing",
@@ -60,7 +60,14 @@
   "trip edit",
   "add a stop",
   "switch payment during ride",
-  "mid-trip fare"
+  "mid-trip fare",
+  "ride PIN",
+  "PIN match",
+  "verify my ride",
+  "ride code check",
+  "right car check",
+  "driver code",
+  "car light colour"
  ],
  "tags": [
   "taxi",
@@ -71,7 +78,9 @@
   "live",
   "bike",
   "scooter",
-  "carpool"
+  "carpool",
+  "safety",
+  "code"
  ],
  "decide": [
   {
@@ -118,6 +127,11 @@
    "if": "The ride is under way and plans change",
    "use": "change-the-ride-on-the-way",
    "because": "Price and arrival are known before the driver hears of it."
+  },
+  {
+   "if": "Several cars wait and riders must be sure which is theirs",
+   "use": "is-this-the-right-car",
+   "because": "The plate or light finds the car, and the ride cannot start without the code."
   }
  ],
  "compare": {
@@ -201,6 +215,14 @@
     "New fixed price to accept",
     "Very good",
     "High: new prices while driving"
+   ],
+   "is-this-the-right-car": [
+    "Is this my car?",
+    "Already booked: plate, code, light",
+    "Already ordered",
+    "No change",
+    "Very good, one screen",
+    "Low; a lamp costs more"
    ]
   }
  },
@@ -209,9 +231,10 @@
   "Car drawings or photos of the real car",
   "Tip and stars after the ride",
   "Payment card shown in the button row",
-  "A code, a colour or a number plate to find the right car",
   "Add a stop",
-  "Ride for somebody else: their name and phone"
+  "Ride for somebody else: their name and phone",
+  "Code of four digits, a word or a picture",
+  "A photo of the driver beside the plate"
  ],
  "pitfalls": [
   "A price that rises after booking. If it can change, say when before the button.",
@@ -226,7 +249,8 @@
   "An offer that runs out while somebody reads it. Show the time left, and let them ask again.",
   "Telling riders about no-parking areas only when they want to stop. Show them before the ride.",
   "Refusing to end a ride without saying where it works. Give the distance and the way.",
-  "Showing a driver’s home address or plate to everybody who looks at the trip."
+  "Showing a driver’s home address or plate to everybody who looks at the trip.",
+  "A code that the driver can see before typing it. Then it proves nothing."
  ],
  "usedIn": [
   "my-bookings-pages",
@@ -238,7 +262,8 @@
   "status-trackers",
   "date-time-fields",
   "parking-and-charging",
-  "payment-fields"
+  "payment-fields",
+  "flight-and-ride-status"
  ],
  "sources": [
   {
@@ -318,6 +343,30 @@
    "url": "https://www.uber.com/ie/en/blog/ireland-upfront-fare/",
    "publisher": "Uber",
    "howUsed": "A change on the way shows a new fare that the rider has to accept; saying no keeps the first one.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Extra peace of mind before you ride",
+   "url": "https://www.uber.com/en-AU/newsroom/pinanz",
+   "publisher": "Uber",
+   "howUsed": "Four digits on the rider's phone, said or shown to the driver, who must type them before the trip can start. Basis for is-this-the-right-car.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "PIN verification for drivers",
+   "url": "https://www.uber.com/us/en/blog/pin-verification-drivers",
+   "publisher": "Uber",
+   "howUsed": "The driver has 5 attempts. Used for the wrong code states.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Uber Beacon colored lights",
+   "url": "https://www.engadget.com/2016/12/15/uber-beacon-colored-lights",
+   "publisher": "Engadget",
+   "howUsed": "The rider chooses a colour and the lamp in the windscreen shows it. Used for the light.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -838,6 +887,126 @@
     800
    ],
    "previewPhone": "web/calendar-booking/ride-booking/previews/scooter-or-bike-near-you-phone.jpg"
+  },
+  {
+   "id": "is-this-the-right-car",
+   "name": "Is this the right car? Code check",
+   "usefulness": 45,
+   "height": 780,
+   "apps": [
+    "any",
+    "booking"
+   ],
+   "idea": "At the kerb: the plate in huge type, a coloured light to look for, and a code the driver must type.",
+   "bestFor": "Pick-ups at stations, events and at night, where several similar cars wait.",
+   "avoidWhen": "The driver is known, such as a company car or a school run with the same person.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody gets into a stranger's car",
+     "The driver cannot start with the wrong rider",
+     "The light is seen from across the street"
+    ],
+    "costs": [
+     "Ten seconds more at the kerb",
+     "The light needs a lamp in every car; the code does not"
+    ]
+   },
+   "seenIn": [
+    "Uber PIN verification",
+    "Uber Beacon"
+   ],
+   "spec": {
+    "anatomy": [
+     "\"Look for this plate\" and the plate across the whole width",
+     "Colour and kind of the car, the driver's name, call and message",
+     "\"Tell Dana this code\": four large digits, and that the ride starts only when they are typed",
+     "\"The light in the window is teal\": four colours to choose from",
+     "Driver's phone: \"Ask Imogen for the code\", one field, Start the ride"
+    ],
+    "flow": [
+     "The car comes: plate, code and light are already there",
+     "Find the car by plate or light",
+     "Say the code before you get in. The driver types it",
+     "Right: both phones say so, \"This is your car. Get in\"",
+     "Wrong: the driver sees which code was wrong and how many tries are left"
+    ],
+    "behaviour": [
+     "A new code for every ride; it is shown only to the rider",
+     "The ride cannot start without the code",
+     "Five tries, then the ride ends, the rider reads \"Do not get in\", pays nothing and can ask for another driver or the safety team",
+     "The rider may pick the colour; the lamp in the car changes at once, and cars beside it get another one",
+     "The colour helps to find the car. Only the code proves it",
+     "Without a lamp the block with the light is left out"
+    ],
+    "states": [
+     "Default: cars at the kerb",
+     "Driver coming: plate and code already there",
+     "Wrong car pressed",
+     "Code asked",
+     "Wrong code: tries left",
+     "Right car",
+     "No tries left",
+     "At night: the light shines"
+    ],
+    "keyboard": [
+     "Tab: call, message, colours, cars",
+     "Arrow keys change the colour",
+     "Driver: type four digits, Enter"
+    ],
+    "phone": "The plate, code and light fill one screen without scrolling. The demo shows the kerb and the driver's phone below.",
+    "a11y": [
+     "Plate and code are read letter by letter",
+     "Each colour has its name in words, also in the sentence above",
+     "\"This is your car\" and \"Do not get in\" are read out at once"
+    ],
+    "copy": [
+     "\"Tell Dana this code\", never \"Enter PIN\"",
+     "\"Do not get in\", first and in large type",
+     "\"4812 is not the code. 4 tries left\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Plate and code on two screens, a buzz when the code was right"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "The driver's screen with one field and large keys"
+    },
+    {
+     "formFactor": "lock screen",
+     "ref": "",
+     "how": "Plate and code stay on the locked phone until the ride starts"
+    }
+   ],
+   "alternatives": [
+    "ride-booking/where-to-first",
+    "flight-and-ride-status/ride-in-progress",
+    "flight-and-ride-status/lock-screen-live-card"
+   ],
+   "states": [
+    "default",
+    "driver-coming",
+    "wrong-car",
+    "code-asked",
+    "wrong-code",
+    "right-car",
+    "no-tries-left",
+    "at-night"
+   ],
+   "origin": "sourced",
+   "width": "full",
+   "linkedFrom": [],
+   "path": "web/calendar-booking/ride-booking/is-this-the-right-car.html",
+   "preview": "web/calendar-booking/ride-booking/previews/is-this-the-right-car.jpg",
+   "previewSize": [
+    1200,
+    780
+   ],
+   "previewPhone": "web/calendar-booking/ride-booking/previews/is-this-the-right-car-phone.jpg"
   },
   {
    "id": "fixed-price-or-meter",
@@ -1445,7 +1614,6 @@
  "created": "2026-12-31",
  "linkedFrom": [
   "job-sheets",
-  "flight-and-ride-status",
   "car-hire-and-taxi-websites",
   "location-sharing"
  ],

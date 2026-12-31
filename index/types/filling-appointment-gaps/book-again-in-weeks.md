@@ -3,7 +3,7 @@
 
 The customer picks how many weeks to wait; the date and a free time come with it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Receipt pages, booking apps and tablets at the desk, where customers book themselves.

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant review by a panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: var(--sp-8); display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+.top > :first-child { flex: 1 1 260px; min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-4); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* this option */
+#pane { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); } #pane:focus { outline: 0; }
+.rank { list-style: none; margin: 0; padding: 0; }
+.r { display: grid; grid-template-columns: 28px minmax(0, 1.5fr) 64px minmax(150px, 1fr) 96px 28px; gap: 2px var(--sp-5); align-items: center; }
+.r--head { font-size: var(--fs-13); color: var(--text-muted); padding: 0 0 var(--sp-2); } .r--head :nth-child(3), .r--head :nth-child(5), .r .m { text-align: right; }
+.rank > li { border-top: 1px solid var(--line); } .rank button.r { width: 100%; min-height: 58px; padding: 8px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .rank button.r:hover { background: var(--wash-1); }
+.r .no { color: var(--text-muted); } .r .av { font-size: 18px; font-weight: var(--fw-strong); text-align: right; } .r .t { min-width: 0; overflow-wrap: anywhere; } .r .t b { font-weight: var(--fw-medium); } .r .t small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.is-out .av, .is-out .t b, .is-out .m { color: var(--text-muted); }
+.dots { position: relative; display: block; height: 24px; } .dots::before { content: ""; position: absolute; inset: 11px 0 auto; height: 2px; background: var(--line); } .dots s { position: absolute; top: 10px; height: 4px; border-radius: 2px; background: var(--line-press); } .dots s.is-wide { background: var(--warn); } .dots i { position: absolute; top: 5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--text-muted); } .dots i.me { background: var(--primary); box-shadow: 0 0 0 2px var(--surface); }
+.line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 10px 0; border-top: 2px solid var(--text); font-weight: var(--fw-strong); } .rank > .line + li { border-top: 0; }
+.open { padding: 4px 0 var(--sp-6) 48px; display: grid; gap: var(--sp-4); } .marks { border-collapse: collapse; width: 100%; max-width: 760px; } .marks :is(th, td) { padding: 8px 0 8px 12px; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; } .marks thead th { border: 0; color: var(--text-muted); font-size: var(--fs-13); } .marks :is(th, td):first-child { text-align: left; padding-left: 0; } .marks .gap td, .marks .gap th { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .marks .sum :is(th, td) { font-weight: var(--fw-strong); border-top-color: var(--line-press); }
+.say { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; max-width: 760px; }
+.keys { display: flex; flex-wrap: wrap; gap: 4px 20px; } .keys span { display: inline-flex; align-items: center; gap: 8px; } .keys i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--text-muted); } .keys .me { background: var(--primary); box-shadow: none; }
+.know { list-style: none; margin: 0; padding: 0; max-width: 820px; } .know li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; padding: 12px 0; border-top: 1px solid var(--line); align-items: center; } .know .why { grid-column: 1 / -1; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp-12); align-items: start; } .two > * { min-width: 0; display: grid; gap: var(--sp-4); } .two dl { margin: 0; }
+.crit { border: 0; margin: 0; padding: var(--sp-3) 0; border-top: 1px solid var(--line); min-width: 0; } .crit legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; } .crit legend b { font-weight: var(--fw-strong); } .crit legend small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.five { clear: both; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } .five label { position: relative; display: grid; place-items: center; min-height: 40px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; font-variant-numeric: tabular-nums; } .five label:hover { background: var(--wash-1); } .five input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .five label:has(:checked) { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: var(--fw-strong); } .five label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ends { display: flex; justify-content: space-between; gap: 16px; margin-top: 4px; } .ends span { font-size: var(--fs-12); color: var(--text-muted); }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.prog { display: grid; gap: 6px; max-width: 420px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } }
+@media (max-width: 760px) { .r--head { display: none; } .r { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 2px 10px; } .rank button.r { padding: 12px 0; } .r .dots { grid-column: 2; grid-row: 2; } .r .m { grid-column: 3; grid-row: 2; align-self: center; } .r .ar { display: none; } .open { padding-left: 0; } .marks :is(th, td) { padding-left: 6px; } .five label { min-height: 44px; } .go .ui-btn { flex: 1 1 auto; } .know li { grid-template-columns: minmax(0, 1fr); } .know .ui-segment { justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1">Community Grants, round 2</h1><p class="p ui-muted">Harbour City Council, $60,000 to give</p></div><p class="quiet" id="who"></p></header>
+  <div class="ui-tabs" role="tablist" aria-label="Review" id="tabs"><button class="ui-tab" role="tab" aria-controls="pane" data-value="know">Who you know</button><button class="ui-tab" role="tab" aria-controls="pane" data-value="mine">Your scores <span class="ui-tab__n" id="n"></span></button><button class="ui-tab" role="tab" aria-controls="pane" data-value="panel">The panel</button></div>
+  <section id="pane" tabindex="-1"></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const dollars = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const POT = 60000, CR = [['Need', 'Is there a real need in Harbour City?', 'No need shown', 'Urgent, with proof'], ['Plan', 'Can this group do it in the time?', 'Not thought through', 'Every step is clear'], ['People reached', 'How many gain, and how much?', 'Few, a little', 'Many, a lot'], ['Money', 'Do the costs fit the work?', 'Costs unexplained', 'Every cost has a quote']];
+/* name, group, asks for, summary, scores of Dana, scores of Owen, words of Dana, words of Owen */
+const APP = [
+  ['Homework club at Northside', 'Northside Youth Centre', 19500, 'Free help with homework on two afternoons a week, with a snack and a quiet room. Two paid tutors and eight volunteers, for about 60 young people aged 11 to 16.', [5, 4, 4, 4], [5, 5, 4, 4], 'The school says 60 are waiting.', 'Tutors are named already.'],
+  ['Ramp and rails for the bowling club', 'Merri Bowling Club', 14800, 'A ramp and handrails at the front door and a wider door to the toilets. The builder can start in March.', [4, 5, 3, 5], [4, 5, 4, 5], 'Three quotes, all clear.', 'Ready to build.'],
+  ['Community kitchen on Fridays', 'Harbour City Neighbourhood House', 12600, 'A warm meal every Friday for 80 people, cooked by volunteers with a paid cook.', [5, 3, 5, 3], [4, 4, 5, 4], 'Who cooks when the cook is ill?', 'Good reach for the money.'],
+  ['Repair café with tools to borrow', 'Fix It Together Inc.', 9900, 'A monthly repair morning and a shelf of 120 tools that people can take home for a week.', [2, 3, 3, 4], [5, 4, 4, 4], 'Two others do this in the city already.', 'The tools are new, nobody lends them.'],
+  ['Swimming lessons for new arrivals', 'Harbour City Settlement and Multicultural Services Association', 17200, 'Twelve weeks of lessons for 40 adults and 40 children, with women-only times.', [4, 3, 4, 3], [4, 3, 3, 3], 'Pool times are not confirmed.', 'Good, but the pool has to say yes.'],
+  ['Mural on the station wall', 'Eastside Traders', 11000, 'A 30-metre mural by two artists and a school class.', [2, 4, 2, 3], [3, 3, 2, 3], 'Nice, but not a need.', 'The railway has not agreed.'],
+  ['New uniforms for the under-12s', 'Harbour City Football Club', 6400, 'Shirts, shorts and socks for five teams.', [2, 4, 2, 4], [2, 4, 2, 3], 'Parents could be asked first.', 'Few gain.']];
+const MINE = [[4, 5, 4, 4], [4, 4, 4, 5], [5, 4, 4, 4], [3, 4, 3, 4], [4, 4, 4, 3], [2, 3, 3, 3], null];
+let s, at;
+const sum = (a) => a.reduce((x, y) => x + y, 0), full = (a) => a && a.filter(Boolean).length === 4, todo = () => APP.map((_, i) => i).filter((i) => s.know[i] !== 'yes');
+const left = () => todo().filter((i) => !full(s.mine[i])).length, marks = (i) => [['You', s.know[i] === 'yes' ? null : s.mine[i]], ['Dana', APP[i][4]], ['Owen', s.owen ? APP[i][5] : null]];
+const avg = (i) => { const l = marks(i).filter((m) => full(m[1])); return sum(l.map((m) => sum(m[1]))) / l.length; }, spread = (i) => { const l = marks(i).filter((m) => full(m[1])).map((m) => sum(m[1])); return [Math.min(...l), Math.max(...l)]; };
+const differ = (i) => CR.map((_, k) => { const v = marks(i).filter((m) => full(m[1])).map((m) => m[1][k]); return Math.max(...v) - Math.min(...v); });
+const pct = (v) => `${((v - 4) / 16) * 100}%`;
+function know() { return `<div><h2 class="h2">Do you know anybody in these groups?</h2><p class="quiet">Family, friends, work, or a member yourself. You then do not score that one, and nobody thinks less of you.</p></div>
+  <ul class="know">${APP.map((a, i) => `<li data-i="${i}"><span class="ui-two ui-two--wrap"><span id="k${i}">${esc(a[1])}</span><small>${esc(a[0])}</small></span><span class="ui-segment" role="group" aria-labelledby="k${i}"><button aria-pressed="${s.know[i] === 'no'}" data-value="no">No</button><button aria-pressed="${s.know[i] === 'yes'}" data-value="yes">Yes</button></span>${s.know[i] === 'yes' ? '<p class="why quiet">Dana and Owen score this one without you. The record says that you stood aside.</p>' : ''}</li>`).join('')}</ul>
+  <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-to="mine">Next: score ${todo().length} applications</button><p class="ui-error" id="ke" role="alert" hidden>${ui.icon('alert', 'sm')}<span></span></p></div>`; }
+function mine() {
+  const l = todo(); if (!l.includes(s.i)) s.i = l.find((i) => !full(s.mine[i])) ?? l[0]; const i = s.i, a = APP[i], m = s.mine[i] || [], k = l.indexOf(i), ok = full(m), open = left();
+  return `<div class="two"><div><div><p class="quiet">${k + 1} of ${l.length}</p><h2 class="h2" id="ah" tabindex="-1">${esc(a[0])}</h2><p class="p ui-muted">${esc(a[1])}</p></div><p class="p">${esc(a[3])}</p><dl class="ui-dl ui-dl--rows"><div><dt>Asks for</dt><dd class="ui-num">${dollars(a[2])}</dd></div><div><dt>Files</dt><dd><button class="ui-link" data-files>Budget and 3 files</button></dd></div></dl></div>
+  <form id="f"><p class="quiet">${s.sent ? 'You handed in. Changing a score is written down, with the old one.' : 'Nobody sees your scores until you hand them in, and you do not see theirs.'}</p>${CR.map((c, n) => `<fieldset class="crit"><legend><b>${c[0]}</b><small>${c[1]}</small></legend><div class="five">${[1, 2, 3, 4, 5].map((v) => `<label><input type="radio" name="c${n}" value="${v}" ${m[n] === v ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div><div class="ends"><span>${c[2]}</span><span>${c[3]}</span></div></fieldset>`).join('')}
+  <div class="ui-field"><label class="ui-label" for="why">Why, in one sentence <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="why" autocomplete="off" value="${esc(s.why[i] || '')}"></div>
+  <div class="go">${k ? '<button type="button" class="ui-btn ui-btn--lg" data-step="-1">Back</button>' : ''}${s.sent ? '<button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-to="panel">Back to the panel</button>' : !open ? '<button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-hand>Hand in your scores</button>' : ''}${k < l.length - 1 ? `<button type="button" class="ui-btn ${s.sent || !open ? '' : 'ui-btn--primary'} ui-btn--lg" data-step="1">Next application</button>` : ''}<b class="ui-num" id="tot">${sum(m.filter(Boolean))} of 20</b></div><p class="ui-error" id="fe" role="alert" ${!ok && open && k === l.length - 1 ? '' : 'hidden'}>${ui.icon('info', 'sm')}<span>${open} still to score</span></p></form></div>`; }
+function panel() {
+  if (!s.sent) { const l = todo(), n = l.length - left(); return `<div class="ui-empty"><i data-ui-icon="lock"></i><h3>You see the panel after you hand in</h3><p>So that nobody’s score pulls yours. You scored ${n} of ${l.length}.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-to="mine">Score the rest</button></div></div>`; }
+  const o = APP.map((_, i) => i).sort((a, b) => avg(b) - avg(a) || APP[a][2] - APP[b][2]); let run = 0, cut = o.length; for (let k = 0; k < o.length; k++) { if (run + APP[o[k]][2] > POT) { cut = k; break; } run += APP[o[k]][2]; }
+  const talk = o.filter((i) => Math.max(...differ(i)) > 2);
+  return `${s.owen ? '' : `<div class="ui-alert ui-alert--info"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">Owen has not handed in yet</p><p>The order can still change. He has until 8 January.</p></div><button class="ui-btn ui-btn--sm" data-remind>Remind him</button></div>`}
+  <div class="top"><div><h2 class="h2">${cut} of ${APP.length} can be paid${talk.length ? `, ${talk.length} to talk about` : ''}</h2></div><div class="keys quiet"><span><i class="me"></i>You</span><span><i></i>Dana${s.owen ? ', Owen' : ''}</span></div></div>
+  <div><div class="r r--head" aria-hidden="true"><span></span><span>Application</span><span>Average</span><span>Each score, 4 to 20</span><span>Asks for</span><span></span></div>
+  <ol class="rank">${o.map((i, k) => { const [lo, hi] = spread(i), t = talk.includes(i), open = s.open === i, ms = marks(i), wide = differ(i);
+    return `${k === cut ? `<li class="line"><span>The money ends here</span><span class="ui-num">${dollars(run)} given, ${dollars(POT - run)} left</span></li>` : ''}<li class="${k >= cut ? 'is-out' : ''}"><button class="r" aria-expanded="${open}" data-open="${i}"><span class="no ui-num">${k + 1}</span><span class="t"><b>${esc(APP[i][0])}</b><small>${t ? '<span class="ui-badge ui-badge--warn">Talk about it</span> ' : ''}${s.know[i] === 'yes' ? 'You stood aside' : esc(APP[i][1])}</small></span><span class="av ui-num"><span class="ui-sr">Average </span>${avg(i).toFixed(1)}</span><span class="dots" role="img" aria-label="${ms.filter((m) => full(m[1])).map((m) => `${m[0]} ${sum(m[1])}`).join(', ')}"><s class="${t ? 'is-wide' : ''}" style="left:${pct(lo)};width:${((hi - lo) / 16) * 100}%"></s>${ms.filter((m) => full(m[1])).map((m, n, l) => { const same = l.filter((x) => sum(x[1]) === sum(m[1])), at = same.indexOf(m) - (same.length - 1) / 2; return `<i class="${m[0] === 'You' ? 'me' : ''}" style="left:calc(${pct(sum(m[1]))} + ${at * 11}px)"></i>`; }).join('')}</span><span class="m ui-num">${dollars(APP[i][2])}</span><span class="ar">${ui.icon(open ? 'chevron-up' : 'chevron-down', 'sm')}</span></button>
+    ${open ? `<div class="open"><table class="marks"><thead><tr><th scope="col"><span class="ui-sr">Criterion</span></th>${ms.map((m) => `<th scope="col">${m[0]}</th>`).join('')}</tr></thead><tbody>${CR.map((c, n) => `<tr class="${wide[n] > 2 ? 'gap' : ''}"><th scope="row">${c[0]}${wide[n] > 2 ? ` <span class="ui-small">${wide[n]} apart</span>` : ''}</th>${ms.map((m) => `<td class="ui-num">${full(m[1]) ? m[1][n] : '–'}</td>`).join('')}</tr>`).join('')}<tr class="sum"><th scope="row">Of 20</th>${ms.map((m) => `<td class="ui-num">${full(m[1]) ? sum(m[1]) : '–'}</td>`).join('')}</tr></tbody></table><ul class="say">${s.why[i] && s.know[i] !== 'yes' ? `<li><b>You:</b> ${esc(s.why[i])}</li>` : ''}<li><b>Dana:</b> ${APP[i][6]}</li>${s.owen ? `<li><b>Owen:</b> ${APP[i][7]}</li>` : ''}</ul>${s.log[i] ? `<p class="quiet">${s.log[i]}</p>` : ''}${s.know[i] === 'yes' ? '' : `<div><button class="ui-btn" data-change="${i}">Change your score</button></div>`}</div>` : ''}</li>`; }).join('')}</ol></div>
+  <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-pass ${s.owen ? '' : 'disabled'}>Send this order to the council</button><span class="quiet">${s.owen ? 'The scores and your sentences go with it.' : 'When all three have handed in.'}</span></div>`; }
+const VIEW = { know, mine, panel };
+function draw(focus) { $('#pane').innerHTML = VIEW[at](); $('#n').textContent = `${todo().length - left()}/${todo().length}`; $('#who').textContent = s.sent ? 'You, Dana Whitlock, Owen Park' : 'Hand in by 8 January'; if (focus) { const f = $(focus); f?.focus({ preventScroll: focus === '#pane' }); if (focus === '#pane' || focus === '#ah') scrollTo(0, 0); } }
+function go(t, focus = '#pane') { at = t; $$('#tabs [role=tab]').forEach((b) => { const on = b.dataset.value === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; }); draw(focus); }
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#tabs')) { at = e.detail.value; draw(); } const li = e.target.closest('.know li'); if (li) { const i = +li.dataset.i; s.know[i] = e.detail.value; draw(`[data-i="${i}"] [data-value="${e.detail.value}"]`); } });
+document.addEventListener('change', (e) => { const el = e.target; if (/^c\d$/.test(el.name)) { const i = s.i, was = s.mine[i] ? sum(s.mine[i].filter(Boolean)) : 0, m = s.mine[i] = [...(s.mine[i] || [0, 0, 0, 0])]; m[+el.name[1]] = +el.value; if (s.sent) { s.first[i] ??= was; s.log[i] = `You changed your score from ${s.first[i]} to ${sum(m)} today, after handing in.`; } const id = [el.name, el.value]; draw(`[name=${id[0]}][value="${id[1]}"]`); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'why') s.why[s.i] = e.target.value; });
+document.addEventListener('submit', (e) => e.preventDefault());
+document.addEventListener('click', (e) => { const on = (q) => e.target.closest(q); let x;
+  if ((x = on('[data-to]'))) { const no = s.know.filter((k) => !k).length; if (at === 'know' && no) { $('#ke').hidden = false; $('#ke span').textContent = `${no} still to answer`; $(`[data-i="${s.know.indexOf('')}"] button`).focus(); return; } go(x.dataset.to); ui.settle($('#pane')); }
+  if ((x = on('[data-step]'))) { const l = todo(); s.i = l[l.indexOf(s.i) + +x.dataset.step]; draw('#ah'); }
+  if (on('[data-hand]')) { s.sent = true; go('panel'); ui.settle($('#pane')); ui.toast('Handed in. Now you see the others.', { action: 'Undo', onAction() { s.sent = false; go('mine'); } }); }
+  if ((x = on('[data-open]'))) { const i = +x.dataset.open; s.open = s.open === i ? null : i; draw(`[data-open="${i}"]`); }
+  if ((x = on('[data-change]'))) { s.i = +x.dataset.change; go('mine', '#ah'); }
+  if ((x = on('[data-remind]'))) { x.outerHTML = '<span class="ui-btn ui-btn--sm ui-btn--done" role="status">Reminded</span>'; }
+  if (on('[data-files]')) ui.toast('The files are not part of this demo', { kind: 'info' });
+  if ((x = on('[data-pass]'))) { x.outerHTML = `<span class="ui-btn ui-btn--done ui-btn--lg" role="status">${ui.icon('check')}Sent to the council</span>`; } });
+document.addEventListener('ui:state', () => { const st = ui.state, d = ['default', 'one-has-not-scored', 'they-differ'].includes(st);
+  s = { know: APP.map((_, i) => (i === 6 && st !== 'who-you-know' ? 'yes' : st === 'who-you-know' ? '' : 'no')), mine: MINE.map((m, i) => (st === 'who-you-know' || (!d && i > (st === 'locked' ? 2 : 1)) ? null : m && [...m])), why: d ? { 3: 'Useful, but a small group.', 1: 'Cheap for what it changes.' } : {}, sent: d, owen: st !== 'one-has-not-scored', open: st === 'they-differ' ? 3 : null, i: st === 'scoring' ? 2 : 0, log: {}, first: {} };
+  if (st === 'scoring') s.mine[2] = [5, 4, 0, 0]; at = { 'who-you-know': 'know', scoring: 'mine' }[st] || 'panel'; const t = () => go(at, null); t(); if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(t), { once: true }); });
+</script>
+</body>
+</html>

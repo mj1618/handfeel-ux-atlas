@@ -3,7 +3,7 @@
 
 One column per stage with its total. Drag a deal to the next column.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams with three to six clear stages and up to about 60 open deals, who want to see the whole pipeline together.

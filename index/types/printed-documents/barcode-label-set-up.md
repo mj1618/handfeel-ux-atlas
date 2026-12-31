@@ -3,7 +3,7 @@
 
 Choose the kind of code and the label for a group of products, and see if a scanner can still read it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and storerooms that print their own labels and want each group of products to have the right one.
@@ -77,3 +77,4 @@ Sample and verdict come first, the settings below. The camera takes the place of
 
 - [Label sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/label-sheet.md): Set how many of each, press the first free label on the sheet, and see where every label lands.
 - [Barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/barcode.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars for a hand scanner, with the number below to type.
+- Alternative to [Label designer with barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/barcode-label-designer.md): Put name, price and barcode on a label with the mouse, and try it with your most awkward products.

@@ -3,7 +3,7 @@
 
 Six points days before surgery: fit, tests, medicines, fasting, consent, going home. An open one holds the date.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planned surgery, days or weeks ahead, with a nurse, an anaesthetist and a surgeon who each answer for a part

@@ -3,7 +3,7 @@
 
 Add everybody who takes part; for children a parent signs, once for all.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Climbing, trampolines, tours, hire and clubs, on the guest’s own phone before the visit.
@@ -82,3 +82,4 @@ One column, the signature over the full width, the button 48 px high at the end.
 - [Consent form with signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.
 - [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-type-or-upload.md) in Signature fields: Three tabs above one field: draw it, type your name, or add a picture.
 - [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md): Get a document signed by the right people, in the right order, and see where it is stuck.
+- Alternative to [Site induction, then sign in](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/learn-then-sign-in.md): Read the site rules, pass a short quiz and show your licence. Then the gate opens.

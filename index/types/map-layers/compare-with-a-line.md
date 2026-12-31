@@ -3,7 +3,7 @@
 
 Two maps of the same place in one frame. Drag the line to see more of one or the other.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Before and after: building work, floods, forests, plans beside today
@@ -78,3 +78,4 @@ The same, with the line still upright. The two menus share the top, and the hand
 - [Map and satellite switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/map-satellite-switch.md): Two words on the map: press Satellite to see the same place from above.
 - Alternative to [Skin photo log](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/photos-of-the-same-spot.md) in Food, mood and health diaries: Spots marked on a body; each has its photos by date, two of them side by side or under a slider.
 - Alternative to [Small multiple maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/small-multiple-maps.md) in Making and printing maps: One small map for each year or group, all with the same legend, side by side.
+- Alternative to [Old maps with a year slider (then and now)](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/one-place-through-the-years.md): Slide from year to year of old maps of one place. A second slider lets the map of today shine through.

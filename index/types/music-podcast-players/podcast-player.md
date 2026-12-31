@@ -79,6 +79,7 @@ One column: cover, name, buttons, then the tabs. The list goes on down the page.
 - car: Play, 15 back, 30 on, and the next chapter; no list while driving. See [Car now playing](https://mj1618.github.io/handfeel-ux-atlas/components/car/car-now-playing/component.json): Cover, title and five very large buttons: like, previous, play, next and what comes up next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/car-now-playing/)
 - watch: Play, back and on, chapters as a list turned with the crown.
 - voice: “Next chapter”, “go back 30 seconds”, “stop in 15 minutes”.
+- Equivalent to [Podcast episode: upload, notes and plays](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/podcast-episode.md) in Publishing a video, podcast or live stream: Upload the sound, write notes and chapters. Each episode shows which apps have it and its plays.
 
 ## Also consider
 
@@ -87,4 +88,3 @@ One column: cover, name, buttons, then the tabs. The list goes on down the page.
 - [Two-row video controls with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/two-row-controls.md) in Audio and video players: The time line has its own full-width row, cut into chapters, with the buttons below it.
 - Alternative to [Now playing screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/now-playing.md): A large cover, the song under it and the controls. The queue opens beside or behind it.
 - Alternative to [Live radio with saved stations](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/live-radio-stations.md): Press a saved station and it plays at once, live. Go back up to 30 minutes, then return to live.
-- Alternative to [Audio tour by stop number or place](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/audio-tour-by-stop.md): Type the number on the sign, or walk near a stop on the map, and its story plays.

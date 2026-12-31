@@ -76,7 +76,7 @@ The list first, then one enquiry with Back. The buttons stick to the bottom.
 
 ## Also consider
 
-- [Leads and new enquiries](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md): Answer a new enquiry fast, and turn it into a customer and a deal.
+- [Leads and new enquiries](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md): Answer a new enquiry fast, get it to the right person, and turn it into a customer and a deal.
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
 - [Action preview and approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
 - [Legal intake form](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/legal-intake-form.md): One question at a time; the answers decide the next one and whether you can be helped.

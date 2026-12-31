@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knitting chart with row counter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); } [hidden] { display: none !important; } h2, p { margin: 0; }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); } .ed__top .ui-select { flex: 0 1 250px; min-width: 0; } .ed__top h1 { flex: 1 1 0; } .ed__top .ui-segment { margin-left: auto; }
+  .work { display: grid; grid-template-columns: 196px minmax(0, 1fr) 272px; } .side { padding: 16px; min-width: 0; } .side h2 { font-size: 13px; line-height: 20px; margin-bottom: 8px; } .mid { display: grid; place-items: center; min-width: 0; padding: 16px 12px; border-inline: 1px solid var(--line); background: var(--bg); }
+  .signs { display: grid; gap: 2px; } .sign { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 4px 8px 4px 4px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; line-height: 18px; text-align: left; } button.sign { cursor: pointer; } button.sign:hover { background: var(--wash-1); } .sign[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--primary); } .sign svg { flex: none; width: 30px; height: 30px; } .sign small { display: block; color: var(--text-muted); font-size: 12px; line-height: 16px; } .sign > span { min-width: 0; }
+  #chart { display: block; width: min(100%, 580px); height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; outline-offset: 2px; cursor: pointer; } #chart.is-draw { touch-action: none; cursor: crosshair; } #chart:focus-visible { outline: 3px solid var(--accent); } #chart text { font: 500 10px var(--font-ui); font-variant-numeric: tabular-nums; fill: var(--text-muted); } #chart .on { fill: var(--text); font-weight: 700; font-size: 12px; } #chart .bad { fill: var(--bad); font-weight: 700; }
+  .count { display: grid; gap: 14px; } .no { display: flex; align-items: baseline; gap: 10px; } .no b { font-size: 80px; line-height: 80px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .no span { color: var(--text-muted); line-height: 20px; } .say { font-size: 18px; line-height: 27px; min-height: 108px; } .say small { display: block; margin-bottom: 2px; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+  .go { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; } .go .ui-btn { height: 56px; } .go #back { width: 56px; } .rep { display: grid; gap: 6px; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+  .make { display: grid; gap: 18px; align-content: start; } .make .ui-stepper { width: 148px; } .faults { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; line-height: 20px; } .faults li { display: flex; gap: 8px; } .faults svg { flex: none; } .faults .bad svg { color: var(--bad); }
+  @media (max-width: 980px) { .work { grid-template-columns: 160px minmax(0, 1fr) 228px; } .side { padding: 12px; } .no b { font-size: 64px; line-height: 64px; } }
+  @media (max-width: 760px) { body { padding: 0; background: var(--surface); } html { --bar-bottom: 210px; } .ed { border: 0; border-radius: 0; overflow: visible; } .ed__top { padding: 8px 12px; } .ed__top .ui-segment { margin-left: 0; flex: 1; } .ed__top .ui-segment button { flex: 1; } .ed__top .ui-select { flex: 1 1 100%; } .work { display: flex; flex-direction: column; } .mid { order: 1; border: 0; padding: 10px 8px; } .side.key { order: 3; } .side.right { order: 2; }
+    .signs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; } .is-drawing .side.key { order: 2; } .is-knit { padding-bottom: 200px; } .is-knit .side.right { position: fixed; inset: auto 0 0; z-index: 5; padding: 10px 12px 14px; background: var(--surface); border-top: 1px solid var(--line); } .count { gap: 8px 14px; grid-template-columns: auto minmax(0, 1fr); align-items: center; } .no { display: grid; gap: 0; } .no b { font-size: 48px; line-height: 48px; } .no span { font-size: 13px; line-height: 16px; } .say { font-size: 16px; line-height: 22px; min-height: 66px; } .say small { margin: 0; line-height: 18px; } .go { grid-column: 1 / -1; } .rep { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); align-items: center; } }
+</style>
+</head>
+<body>
+<main class="ed" id="ed">
+  <header class="ed__top"><h1 class="ui-sr">Stitch chart</h1><span class="ui-select"><select id="which" aria-label="Chart"><option value="knit">Leaf scarf, knitting</option><option value="cross">Red cup, cross-stitch</option></select></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom"><i data-ui-icon="redo"></i></button><span class="ui-segment" role="group" aria-label="What to do" id="mode"><button aria-pressed="false" data-value="draw">Draw</button><button aria-pressed="true" data-value="knit">Follow</button></span></header>
+  <div class="work">
+    <section class="side key" aria-labelledby="k-h"><h2 id="k-h">Signs</h2><div class="signs" id="signs"></div></section>
+    <div class="mid"><svg id="chart" tabindex="0" role="application" aria-describedby="keys"></svg></div>
+    <section class="side right">
+      <div class="count" id="count"><div class="no"><b id="no"></b><span id="of"></span></div><p class="say" id="say" aria-live="polite"></p><div class="go"><button class="ui-btn ui-btn--lg" id="back" aria-label="One row back"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Row done</button></div><div class="rep"><span id="rep"></span><progress class="ui-progress" id="bar" aria-label="All rows"></progress></div></div>
+      <div class="make" id="make" hidden><div class="ui-field"><label class="ui-label" for="cols">Stitches across</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One stitch fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="cols" type="number" min="5" max="30"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One stitch more"><i data-ui-icon="plus sm"></i></button></div></div><div class="ui-field"><label class="ui-label" for="rowsn">Rows</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One row fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="rowsn" type="number" min="2" max="40"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One row more"><i data-ui-icon="plus sm"></i></button></div></div><div><h2>Check</h2><ul class="faults" id="faults"></ul></div></div>
+    </section>
+  </div>
+  <p class="ui-sr" id="keys">Arrow keys go from square to square, and Space puts the sign there. When you follow the chart, right arrow means row done and left arrow one row back.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), pen = 'fill="none" stroke="#2f2c2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+/* A sign: name, how it is written on the right side and on the wrong side, how many stitches it adds or takes, and its drawing in a box of 20 */
+const KIT = {
+  knit: { empty: 'k', wide: '', signs: {
+    k: ['Knit', 'k', 'p', 0, ''], p: ['Purl', 'p', 'k', 0, '<circle cx="10" cy="10" r="2.800" fill="#2f2c2a"/>'], o: ['Yarn over', 'yo', 'yo', 1, `<circle cx="10" cy="10" r="5.500" ${pen}/>`], '/': ['Knit 2 together', 'k2tog', 'p2tog', -1, `<path d="M5 16L15 4M10 10l5 6" ${pen}/>`], '\\': ['Slip, slip, knit', 'ssk', 'ssp', -1, `<path d="M15 16L5 4M10 10l-5 6" ${pen}/>`], A: ['Knit 3 together', 'k3tog', 'p3tog', -2, `<path d="M4 16L10 4l6 12M10 4v12" ${pen}/>`] } },
+  cross: { empty: '.', signs: {
+    '.': ['Empty', 'empty', 'empty', 0, ''], k: ['Dark', 'dark', '', 0, `<path d="M5 5l10 10M15 5L5 15" ${pen}/>`, '#a8a29c'], r: ['Red', 'red', '', 0, `<circle cx="10" cy="10" r="4.500" ${pen}/>`, '#ec9a86'], d: ['Dark red', 'dark red', '', 0, `<path d="M10 4l5 11H5z" ${pen}/>`, '#cf7f71'], w: ['White', 'white', '', 0, `<path d="M5 10h10" ${pen}/>`, '#ffffff'], s: ['Grey', 'grey', '', 0, `<path d="M10 5v10M5 10h10" ${pen}/>`, '#d5d2cc'] } },
+};
+/* Leaf lace: each right-side row has as many yarn overs as stitches knitted together. Rows from the bottom up. */
+const lace = () => Array.from({ length: 16 }, (_, r) => { const a = Array(17).fill('k'); a[0] = a[16] = 'p'; const d = r % 2 ? 0 : [1, 2, 3, 4, 5, 6, 2, 1][r / 2]; if (d === 1) { a[7] = a[9] = 'o'; a[8] = 'A'; } else if (d) { a[8 - d] = a[8 + d] = 'o'; a[9 - d] = '\\'; a[7 + d] = '/'; } return a; });
+const CUP = ['....s...s.......', '...s...s........', '...s...s........', '....s...s.......', '....s...s.......', '..kkkkkkkkkk....', '.krrrrrrrrrrk...', '.kwrrrrrrrrdkkk.', '.kwrrrrrrrrdk..k', '.kwrrrrrrrrdk..k', '.krrrrrrrrrdk..k', '.krrrrrrrrrdkkk.', '.krrrrrrrrddk...', '..kddddddddk....', '...kkkkkkkk.....', '................'];
+const fresh = () => ({ knit: { g: lace(), row: 7, rep: 2, of: 6 }, cross: { g: CUP.map((r) => [...r]).reverse(), row: 7, rep: 1, of: 1 } });
+let kind = 'knit', mode = 'knit', all = fresh(), sign = 'o', past = [], next = [], cur = [8, 6], stroke = null, warned = false;
+const K = () => KIT[kind], D = () => all[kind], rows = () => D().g.length, cols = () => D().g[0].length, copy = (o) => JSON.parse(JSON.stringify(o));
+/* Knitting starts at the bottom, cross-stitch at the top. g[0] is always the lowest row. */
+const index = (n) => (kind === 'knit' ? n - 1 : rows() - n), number = (i) => (kind === 'knit' ? i + 1 : rows() - i), right = (n) => kind !== 'knit' || n % 2 === 1;
+/* A row in words, in the order in which it is worked */
+function words(n) {
+  const side = right(n), r = [...D().g[index(n)]], list = kind === 'knit' && side ? r.reverse() : r, out = []; for (const c of list) { const w = K().signs[c][side ? 1 : 2]; if (out.at(-1)?.[0] === w) out.at(-1)[1]++; else out.push([w, 1]); }
+  return out.map(([w, x]) => (kind === 'cross' ? `${x} ${w}` : /^[kp]$/.test(w) ? w + x : x > 1 ? `${w} ×${x}` : w)).join(', ');
+}
+const extra = (i) => D().g[i].reduce((a, c) => a + K().signs[c][3], 0);
+const U = 20, edge = 24;
+function chart() {
+  const R = rows(), C = cols(), d = D(), now = index(d.row), y = (i) => (R - 1 - i) * U, s = [], knit = mode === 'knit'; $('chart').setAttribute('viewBox', `0 0 ${C * U + edge * 2} ${R * U + 6}`);
+  for (let i = 0; i < R; i++) for (let j = 0; j < C; j++) { const q = K().signs[d.g[i][j]]; s.push(`<g transform="translate(${edge + j * U} ${3 + y(i)})"><rect width="20" height="20" fill="${q[5] || '#fffdf8'}" stroke="#b9b4aa" stroke-width=".8"/>${q[4]}</g>`); }
+  /* a stronger line after every fifth stitch and row, counted from where work starts */
+  for (let j = 5; j < C; j += 5) { const x = edge + (kind === 'knit' ? C - j : j) * U; s.push(`<path d="M${x} 3V${3 + R * U}" stroke="#7d786f" stroke-width="1.200"/>`); } for (let n = 5; n < R; n += 5) { const v = 3 + (kind === 'knit' ? R - n : n) * U; s.push(`<path d="M${edge} ${v}H${edge + C * U}" stroke="#7d786f" stroke-width="1.200"/>`); }
+  if (knit) { const h = y(now); const [a, b] = kind === 'knit' ? [h + U, R * U] : [0, h]; if (b > a) s.push(`<rect x="${edge}" y="${3 + a}" width="${C * U}" height="${b - a}" fill="var(--surface)" fill-opacity=".62"/>`); s.push(`<rect x="${edge - 1}" y="${2 + h}" width="${C * U + 2}" height="${U + 2}" fill="none" stroke="var(--primary)" stroke-width="3"/>`); }
+  for (let i = 0; i < R; i++) { const n = number(i), on = knit && i === now, bad = !knit && kind === 'knit' && extra(i), at = right(n) && kind === 'knit'; s.push(`<text x="${at ? edge + C * U + 6 : edge - 6}" y="${3 + y(i) + 14}" text-anchor="${at ? 'start' : 'end'}" class="${on ? 'on' : ''}${bad ? ' bad' : ''}">${n}${bad ? '!' : ''}</text>`); }
+  if (!knit && document.activeElement === $('chart') && $('chart').matches(':focus-visible')) s.push(`<rect x="${edge + cur[0] * U}" y="${3 + y(cur[1])}" width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="3"/>`);
+  $('chart').innerHTML = s.join(''); $('chart').classList.toggle('is-draw', !knit); $('chart').setAttribute('aria-label', `Chart, ${C} stitches by ${R} rows`);
+}
+function draw() {
+  const d = D(), knit = mode === 'knit', total = rows() * d.of, finished = d.rep > d.of, seen = new Set(D().g[index(Math.min(d.row, rows()))]); $('ed').className = `ed ${knit ? 'is-knit' : 'is-drawing'}`; chart(); $('undo').disabled = !past.length; $('redo').disabled = !next.length; $('undo').hidden = $('redo').hidden = knit; $('count').hidden = !knit; $('make').hidden = knit;
+  const pic = (q) => `<svg viewBox="0 0 20 20" aria-hidden="true"><rect x=".5" y=".5" width="19" height="19" fill="${q[5] || '#fffdf8'}" stroke="#b9b4aa"/>${q[4]}</svg>`; $('k-h').textContent = knit ? 'What the signs mean' : 'Signs';
+  $('signs').innerHTML = Object.entries(K().signs).filter(([k]) => !knit || D().g.some((r) => r.includes(k))).map(([k, q]) => { const t = `${pic(q)}<span>${seen.has(k) && knit ? `<b>${q[0]}</b>` : q[0]}${kind === 'knit' ? `<small>${knit ? (right(d.row) ? q[1] : `${q[2]} on this side`) : q[1]}</small>` : ''}</span>`; return knit ? `<div class="sign">${t}</div>` : `<button class="sign" data-sign="${ui.escape(k)}" aria-pressed="${k === sign}">${t}</button>`; }).join('');
+  if (knit) { $('no').textContent = finished ? '✓' : d.row; $('of').textContent = finished ? 'All rows done' : `of ${rows()}`; $('say').innerHTML = finished ? `<small>Finished</small>${total} rows in all.` : `<small>${kind === 'knit' ? (right(d.row) ? 'Right side, read from right to left' : 'Wrong side, read from left to right') : 'Read from left to right'}</small>${words(d.row)}`; $('next').textContent = finished ? 'Start again' : 'Row done'; $('back').disabled = d.row === 1 && d.rep === 1; $('rep').textContent = finished ? '' : d.of > 1 ? `Repeat ${d.rep} of ${d.of}` : `${d.row - 1} of ${rows()} rows done`; $('bar').max = total; $('bar').value = finished ? total : (d.rep - 1) * rows() + d.row - 1; }
+  else { if (document.activeElement !== $('cols')) $('cols').value = cols(); if (document.activeElement !== $('rowsn')) $('rowsn').value = rows(); const bad = kind === 'knit' ? D().g.map((_, i) => [number(i), extra(i)]).filter((x) => x[1]) : []; $('faults').innerHTML = bad.length ? bad.map(([n, e]) => `<li class="bad">${ui.icon('alert')}<span><b>Row ${n}</b> ends with ${Math.abs(e)} ${Math.abs(e) === 1 ? 'stitch' : 'stitches'} ${e > 0 ? 'more' : 'fewer'}</span></li>`).join('') : `<li>${ui.icon('check')}<span>${kind === 'knit' ? 'Every row keeps its number of stitches' : `${D().g.flat().filter((c) => c !== '.').length} stitches in ${Object.keys(K().signs).length - 1} colours`}</span></li>`; }
+}
+const store = 'harrow-row-counter', keep = () => { if (ui.state !== 'default') return; try { localStorage.setItem(store, JSON.stringify(['knit', 'cross'].map((k) => [all[k].row, all[k].rep]))); } catch { /* private window: the row is simply not kept */ } };
+function done() { const d = D(); if (d.rep > d.of) { d.row = d.rep = 1; } else if (d.row < rows()) d.row++; else { d.rep++; d.row = 1; } keep(); draw(); }
+function back() { const d = D(); if (d.row > 1) d.row--; else if (d.rep > 1) { d.rep--; d.row = rows(); } keep(); draw(); }
+$('next').onclick = done; $('back').onclick = () => { back(); if ($('back').disabled) $('next').focus(); };
+/* drawing: one step back is one stroke */
+const change = (was) => { past.push(was); next = []; }, put = ([x, y], c) => { if (D().g[y]?.[x] !== undefined) D().g[y][x] = c; };
+const cell = (e) => { const r = $('chart').getBoundingClientRect(), k = (cols() * U + edge * 2) / r.width; return [Math.floor(((e.clientX - r.left) * k - edge) / U), rows() - 1 - Math.floor(((e.clientY - r.top) * k - 3) / U)]; };
+$('chart').onpointerdown = (e) => { if (e.button) return; const p = cell(e); if (mode === 'knit') return; if (D().g[p[1]]?.[p[0]] === undefined) return; $('chart').setPointerCapture(e.pointerId); cur = p; stroke = { was: copy(D().g), c: D().g[p[1]][p[0]] === sign ? K().empty : sign, last: p }; put(p, stroke.c); draw(); };
+$('chart').onpointermove = (e) => { if (!stroke) return; for (const q of [...(e.getCoalescedEvents?.() || []), e]) { const p = cell(q), n = Math.max(1, Math.abs(p[0] - stroke.last[0]), Math.abs(p[1] - stroke.last[1])); for (let i = 1; i <= n; i++) put([Math.round(stroke.last[0] + (p[0] - stroke.last[0]) * i / n), Math.round(stroke.last[1] + (p[1] - stroke.last[1]) * i / n)], stroke.c); stroke.last = p; } draw(); }; $('chart').onpointerup = $('chart').onpointercancel = () => { if (stroke) { change(stroke.was); stroke = null; draw(); } };
+$('chart').onclick = (e) => { if (mode !== 'knit') return; const i = cell(e)[1]; if (i < 0 || i >= rows()) return; const d = D(), was = [d.row, d.rep]; if (d.rep > d.of) d.rep = d.of; if (number(i) === d.row) return; d.row = number(i); keep(); draw(); ui.toast(`You are at row ${d.row}`, { action: 'Undo', onAction() { [d.row, d.rep] = was; keep(); draw(); } }); };
+$('chart').onfocus = $('chart').onblur = () => { if (mode === 'draw') chart(); }; /* drawing it again under a press would lose the press */
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT/.test(e.target.tagName) || e.target.closest('.ui-segment')) return; const a = e.target === $('chart');
+  if (mode === 'knit') { if (e.key === 'ArrowRight' || (a && (e.key === ' ' || e.key === 'Enter'))) { e.preventDefault(); if (D().rep <= D().of) done(); } if (e.key === 'ArrowLeft') { e.preventDefault(); back(); } return; }
+  const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (a && m) { e.preventDefault(); cur = [Math.max(0, Math.min(cols() - 1, cur[0] + m[0])), Math.max(0, Math.min(rows() - 1, cur[1] + m[1]))]; chart(); ui.say(`Row ${number(cur[1])}, ${K().signs[D().g[cur[1]][cur[0]]][0]}`); } if (a && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); const was = copy(D().g), c = was[cur[1]][cur[0]] === sign ? K().empty : sign; put(cur, c); change(was); draw(); ui.say(K().signs[c][0]); }
+  const k = Object.keys(K().signs)[+e.key - 1]; if (k) { sign = k; draw(); }
+});
+$('signs').onclick = (e) => { const b = e.target.closest('[data-sign]'); if (b) { sign = b.dataset.sign; draw(); document.querySelector('.sign[aria-pressed="true"]').focus(); } };
+const step = (a, b) => { if (!a.length) return; b.push(copy(D().g)); D().g = a.pop(); D().row = Math.min(D().row, rows()); draw(); }; $('undo').onclick = () => step(past, next); $('redo').onclick = () => step(next, past);
+for (const id of ['cols', 'rowsn']) $(id).addEventListener('input', () => { const n = Math.round(+$(id).value), [lo, hi] = id === 'cols' ? [5, 30] : [2, 40]; if (!(n >= lo && n <= hi) || n === (id === 'cols' ? cols() : rows())) return; const was = copy(D().g), g = D().g; if (id === 'cols') D().g = g.map((r) => { const q = [...r]; while (q.length > n) q.shift(); while (q.length < n) q.unshift(K().empty); return q; }); else { while (g.length > n) g.pop(); while (g.length < n) g.push(Array(cols()).fill(K().empty)); } change(was); D().row = Math.min(D().row, rows()); draw(); });
+const setMode = (m) => { mode = m; document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === m)); draw(); }; $('mode').addEventListener('ui:change', (e) => setMode(e.detail.value));
+const setKind = (k) => { kind = k; $('which').value = k; past = []; next = []; sign = k === 'knit' ? 'o' : 'r'; cur = [8, 6]; draw(); }; $('which').onchange = (e) => setKind(e.target.value);
+document.addEventListener('ui:state', () => { const s = ui.state; all = fresh(); setKind(s === 'cross-stitch' ? 'cross' : 'knit'); if (s === 'default') try { (JSON.parse(localStorage.getItem(store)) || []).forEach(([r, p], i) => { const d = all[['knit', 'cross'][i]]; d.row = r; d.rep = p; }); } catch { /* nothing kept */ } if (s === 'wrong-side') D().row = 8; if (s === 'finished') { D().rep = 7; D().row = 1; } if (s === 'does-not-add-up') { D().g[8][6] = 'k'; } setMode(['draw', 'does-not-add-up'].includes(s) ? 'draw' : 'knit'); });
+/* the screen stays on while somebody knits */
+let lock = null; const awake = async () => { try { if (mode === 'knit' && !lock) { lock = await navigator.wakeLock?.request('screen'); lock?.addEventListener('release', () => { lock = null; }); } } catch { /* not allowed here */ } }; document.addEventListener('pointerdown', awake);
+</script>
+</body>
+</html>

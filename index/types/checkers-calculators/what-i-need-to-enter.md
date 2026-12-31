@@ -3,7 +3,7 @@
 
 Give passport, route and dates. Each traveller gets a list of visa, papers and vaccines by last day.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines, travel agents, tour companies and staff travel, where people hold different papers.
@@ -86,3 +86,4 @@ Trip on top, then what comes first, then one traveller at a time. The state stan
 - [Eligibility checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checklist.md): Every requirement in one list; answer each in its row and see which one is not met.
 - [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md): Name places and people the way a carrier needs them, without mistakes that cost money.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Which permits do I need](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/which-permits-you-need.md): Seven answers about the project give a list of permits in order, with cost, weeks and office.

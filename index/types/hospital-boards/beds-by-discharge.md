@@ -3,7 +3,7 @@
 
 Who leaves when, and what they still wait for. The heading says when there are enough beds.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Full hospitals, and the morning meeting about who can go home

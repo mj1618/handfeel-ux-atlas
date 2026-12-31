@@ -3,7 +3,7 @@
 
 Regular charges picked out of past payments, with the yearly cost, price rises and a way to cancel.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bank and budgeting apps that see a year of payments, and firms that look at what software costs them.

@@ -3,7 +3,7 @@
 
 Send one load to several carriers. Their prices arrive until a set time, and you accept one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Loads that are too tall, heavy, urgent or unusual for a price list.
@@ -74,3 +74,4 @@ Amount first, carrier under it, then the two buttons across the width. Time left
 - [Carrier rate comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/carrier-rate-table.md): Carriers in rows with arrival, record of being on time and price. Late ones stand below a line.
 - [Compare supplier quotes](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/compare-supplier-quotes.md) in Working with suppliers: Suppliers in columns, items in rows. Take one supplier, or the best price per item.
 - Alternative to [Freight quote form](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/freight-quote-form.md): Say from, to, size and weight. The price and the arrival day stand beside the form.
+- Alternative to [Load board](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/load-board.md): Loads near where the truck gets empty, sorted by pay for every km driven, also the empty ones.

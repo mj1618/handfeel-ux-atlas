@@ -3,7 +3,7 @@
 
 Keeps the spot with level, space and photo, and leads you back to the car on foot.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large car parks, airports, malls, trade fairs and strange cities.
@@ -85,3 +85,4 @@ The map takes the top 30%, the spot is below, the main button is at the bottom u
 - [Parking finder with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/find-a-free-space.md): Car parks as price pins and streets as coloured lines around a goal, priced for your hours.
 - [Start and stop parking](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/start-and-stop.md): Press start when you park and stop when you leave. You pay for the minutes between.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- Alternative to [Free spaces by level in a car park](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/free-spaces-by-level.md): The levels stacked like the building, each with its free spaces, and the one to drive to now.

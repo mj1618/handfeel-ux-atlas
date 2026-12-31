@@ -499,7 +499,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Franchise page `franchise-page` | page | 20 | built | `partner-pages` | 1 of 2 | Costs, support and steps to open a branch under a brand |
 | Children's party and entertainer website `kids-party-website` | page | 20 | built | `wedding-and-catering-websites` | 1 of 2 | Whole site: shows, packages, date enquiry |
 | Mobile app shell for a site `mobile-app-shell-for-a-site` | page | 20 | mapped |  | 0 of 0 | A shop or site as an own app |
-| Now page `now-page` | page | 20 | mapped |  | 0 of 1 | What a person is busy with at this moment |
+| Now page `now-page` | page | 20 | built | `public-profile-pages` | 1 of 1 | What a person is busy with at this moment |
 | Outdoor and fishing guide website `outdoor-guide-website` | page | 20 | built | `boat-golf-and-riding-websites` | 1 of 2 | Whole site: trips, seasons, gear, booking |
 | Placeholder content while building `placeholder-content-while-building` | component | 20 | reviewed | `text-editors` | 1 of 1 | Stands in for a part not made yet |
 | Stream schedule `stream-schedule` | section | 20 | built | `broadcast-schedules` | 2 of 2 | When somebody goes live |
@@ -519,7 +519,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | App clip card `app-clip-card` | component | 18 | mapped |  | 0 of 3 | Small part of an app opened from a code |
 | Couple and love story section `couple-section` | section | 18 | mapped |  | 0 of 2 | The two people of a wedding and how they met |
 | Crypto project website `crypto-website` | page | 18 | mapped |  | 0 of 2 | What it is, supply, plan, papers |
-| Food safety grade `food-safety-grade` | element | 18 | mapped |  | 0 of 2 | Inspection score of a kitchen, with date |
+| Food safety grade `food-safety-grade` | element | 18 | built | `official-ratings` | 1 of 3 | Inspection score of a kitchen, with date |
 | Live giving day page `giving-day-page` | page | 18 | mapped |  | 0 of 2 | One day of giving with totals, matches and clock |
 | Guestbook `guestbook` | page | 18 | mapped |  | 0 of 2 | Visitors leave a short message on a site |
 | Moving type hero `kinetic-type-hero` (for show) | section | 18 | mapped |  | 0 of 3 | A huge headline that moves with time or scroll |

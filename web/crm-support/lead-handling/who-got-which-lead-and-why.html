@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who got which lead, and why</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+  .top { display: grid; gap: 4px; } .top p { color: var(--text-muted); max-width: 64ch; }
+  @media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+  /* this option */
+  .ui-page > * { min-width: 0; } .day { padding: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .log > li { border-top: 1px solid var(--line); }
+  .r { display: grid; grid-template-columns: 76px minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1.3fr) 20px; gap: 2px var(--sp-5); align-items: center; width: 100%; min-height: 60px; padding: 8px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .r:hover { background: var(--wash-1); }
+  .r time { color: var(--text-muted); font-variant-numeric: tabular-nums; } .r .lead { min-width: 0; overflow-wrap: anywhere; } .r .lead b { font-weight: var(--fw-medium); } .r .lead small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .r .to { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); min-width: 0; } .r .to .ui-avatar { flex: none; } .r .is-bad { color: var(--bad); } .r .why { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .open { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); align-items: start; margin: 0 0 var(--sp-5) 96px; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+  .steps { display: grid; gap: var(--sp-3); } .steps li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; } .steps .ui-icon { margin-top: 2px; color: var(--text-muted); } .steps .got .ui-icon { color: var(--text); } .steps small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .steps .rule { padding-bottom: 2px; }
+  .open .foot button { min-height: 24px; } .open .foot { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 760px) { .r { grid-template-columns: minmax(0, 1fr) auto 16px; gap: 2px 12px; padding: 12px 0; } .r .lead { grid-column: 1; grid-row: 1; } .r .to { grid-column: 2; grid-row: 1; align-self: start; } .r .ar { grid-column: 3; grid-row: 1; } .r .why { grid-column: 1; grid-row: 2; } .r time { grid-column: 2 / -1; grid-row: 2; text-align: right; font-size: var(--fs-13); align-self: start; } .open { margin-left: 0; padding: var(--sp-4); grid-template-columns: minmax(0, 1fr); } .open .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page">
+  <header class="top"><h1>Who got which lead</h1><p>New enquiries are handed out by your rules, day and night.</p></header>
+  <div class="ui-figs" role="tablist" aria-label="Show leads of" id="figs"></div>
+  <section id="list" aria-label="Leads"></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="give" popover><div class="ui-menu__label" id="give-t"></div><div id="give-l"></div></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same in every option of this type */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  /* this option */
+  const P = { malik: ['Malik Osei', 'MO', 2, 'Working, 7 of 10 open leads'], priya: ['Priya Raghunathan', 'PR', 1, 'Away until 4 January'], tess: ['Tess Holloway', 'TH', 4, 'Working, 10 of 10 open leads'], sam: ['Sam Adeyemi', 'SA', 5, 'Working, 3 of 10 open leads'] };
+  /* steps: [kind, person or '', words, detail]; kind is rule, skip or got */
+  const TURN = ['rule', '', 'No special rule fitted, so it went by turn', 'The turn is Priya, Tess, Sam, Malik'];
+  const LOG = () => [
+    { id: 1, d: 'Today', t: '2:41 pm', n: 'Nadia Ferreira', f: 'Brightwater Physio, website form', to: 'sam', why: 'By turn. Priya is away, Tess is full.', s: [TURN, ['skip', 'priya', 'skipped', 'Away until 4 January, she set it herself'], ['skip', 'tess', 'skipped', 'Had 10 of 10 open leads'], ['got', 'sam', 'got it', 'Working, had 2 open leads. Told by app and email in the same minute']] },
+    { id: 2, d: 'Today', t: '1:15 pm', n: 'Colm Haddow', f: 'Haddow Joinery, missed call', to: 'malik', why: 'He is a customer of Malik’s.', s: [['rule', '', 'Rule 1 fitted: known customers go to their own person', 'Matched by phone number'], ['got', 'malik', 'got it', 'Looks after Haddow Joinery since March 2024']] },
+    { id: 3, d: 'Today', t: '11:52 am', n: 'Hana Sato', f: 'Huon Valley Medical Centre, Tasmania, marketplace', to: null, why: 'No rule fits Tasmania, and it is left out of the turn.', s: [['rule', '', 'Rule 2 looked at the state: Tasmania is on nobody’s list', 'Jonas had it. He left on 18 December'], ['skip', '', 'Leads from Tasmania do not go by turn', 'Set in rule 2 on 3 February']] },
+    { id: 4, d: 'Today', t: '9:20 am', n: 'Maximiliana Featherstonehaugh', f: 'City of Merri Libraries, email', to: 'tess', why: 'Public bodies go to Tess.', s: [['rule', '', 'Rule 3 fitted: public bodies go to Tess', 'Found by the word “City of” in the company'], ['got', 'tess', 'got it', 'Had 9 open leads, so this was her last free place']] },
+    { id: 5, d: 'Yesterday', t: '7:48 pm', n: 'Declan Byrne', f: 'Harlow Freight, website chat', to: 'malik', why: 'By turn. Sam’s day was over.', s: [TURN, ['skip', 'priya', 'skipped', 'Away until 4 January'], ['skip', 'sam', 'skipped', 'Works until 5 pm on Sundays'], ['got', 'malik', 'got it', 'On call until 9 pm']] },
+    { id: 6, d: 'Yesterday', t: '10:05 am', n: 'Rosa Whitlam', f: 'Whitlam Florist, website form', to: 'sam', why: 'Tess handed it on by herself.', s: [TURN, ['got', 'tess', 'got it first', 'At 10:05 am'], ['got', 'sam', 'has it now', 'Handed on by Tess at 10:31 am: “Sam knows florists”']] }];
+  let L, who, open, giving;
+  const face = (p) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${P[p][2]}" aria-hidden="true">${P[p][1]}</span>`, first = (p) => P[p][0].split(' ')[0];
+  const fits = (l, k) => k === 'all' || (k === 'none' ? !l.to : l.to === k);
+  const figs = () => { $('#figs').innerHTML = [['all', 'Everybody'], ['none', 'Nobody got it'], ['sam', 'Sam'], ['malik', 'Malik'], ['tess', 'Tess, full'], ['priya', 'Priya, away']].map(([k, t]) => { const n = L.filter((l) => fits(l, k)).length; return `<button class="ui-fig${k === 'none' && n ? ' ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-selected="${who === k}"><b>${n}</b><span>${t}</span></button>`; }).join(''); };
+  const row = (l) => `<li><button class="r" data-open="${l.id}" aria-expanded="${open === l.id}"><time>${l.t}</time><span class="lead"><b>${h(l.n)}</b><small>${h(l.f)}</small></span><span class="to${l.to ? '' : ' is-bad'}">${l.to ? face(l.to) + first(l.to) : icon('alert', 'sm') + 'Nobody'}</span><span class="why">${l.why}</span><span class="ar">${icon(open === l.id ? 'chevron-up' : 'chevron-down', 'sm')}</span></button>
+    ${open === l.id ? `<div class="open"><ol class="steps">${l.s.map(([k, p, w, d]) => `<li class="${k}">${icon(k === 'rule' ? 'layers' : k === 'got' ? 'check' : 'minus')}<span>${p ? `<b>${P[p][0]}</b> ` : ''}${w}<small>${h(d)}</small></span></li>`).join('')}</ol><button class="ui-btn${l.to ? '' : ' ui-btn--primary'}" data-ui-menu="give" data-ui-align="end" data-give="${l.id}">${l.to ? 'Give to somebody else' : 'Give to somebody'}<i data-ui-icon="chevron-down sm"></i></button>${l.s[0][2].startsWith('No special') || l.id === 3 ? `<p class="foot"><button class="ui-link" data-rules>${l.id === 3 ? 'Change rule 2, so that it does not happen again' : 'See the rules'}</button></p>` : ''}</div>` : ''}</li>`;
+  function draw(focus) {
+    const l = L.filter((x) => fits(x, who)), days = [...new Set(l.map((x) => x.d))]; figs();
+    $('#list').innerHTML = !L.length ? `<div class="ui-empty"><i data-ui-art="people"></i><h3>Nothing handed out yet</h3><p>The next enquiry shows here who got it, who was skipped, and which rule decided.</p></div>` : !l.length ? `<div class="ui-empty"><h3>${who === 'priya' ? 'Priya got no leads' : who === 'none' ? 'Every lead has somebody' : 'No leads here'}</h3><p>${who === 'priya' ? 'She is away until 4 January and was skipped 2 times in the last two days.' : 'In the last two days.'}</p><div class="ui-empty__actions"><button class="ui-btn" data-all>Show everybody</button></div></div>` : days.map((d) => `<h2 class="day">${d}</h2><ol class="log">${l.filter((x) => x.d === d).map(row).join('')}</ol>`).join('');
+    if (focus) $(focus)?.focus();
+  }
+  function menu(l) { giving = l; $('#give-t').textContent = l.n; $('#give-l').innerHTML = Object.keys(P).filter((p) => p !== l.to).map((p) => `<button class="ui-menu__item" data-p="${p}">${face(p)}<span class="ui-two"><span>${P[p][0]}</span><small>${P[p][3]}</small></span></button>`).join(''); }
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if ((x = on('[data-give]'))) menu(L.find((l) => l.id === +x.dataset.give));
+    if ((x = on('[data-open]'))) { const i = +x.dataset.open; open = open === i ? null : i; draw(`[data-open="${i}"]`); }
+    if ((x = on('[data-p]'))) { const l = giving, p = x.dataset.p, was = { to: l.to, why: l.why, s: l.s }; ui.hide($('#give')); l.s = [...l.s, ['got', p, 'has it now', `Handed on by you, just now`]]; l.to = p; l.why = 'You handed it on.'; if (!fits(l, who)) who = 'all'; draw(`[data-open="${l.id}"]`); toast(`${P[p][0]} has ${l.n} now and gets a message${p === 'priya' ? '. She is away until 4 January' : ''}`, { kind: p === 'priya' ? 'warn' : undefined, action: 'Undo', ms: 10000, onAction() { Object.assign(l, was); draw(`[data-open="${l.id}"]`); } }); }
+    if (on('[data-all]')) { who = 'all'; draw('#figs [data-value=all]'); } if (on('[data-rules]')) toast('The rules are not part of this demo', { kind: 'info' }); });
+  document.addEventListener('ui:change', (e) => { if (e.target.closest('#figs')) { who = e.detail.value; if (!L.some((l) => l.id === open && fits(l, who))) open = null; draw(`#figs [data-value="${who}"]`); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; L = s === 'empty' ? [] : LOG(); who = s === 'somebody-away' ? 'priya' : 'all'; open = { default: 1, 'nobody-got-it': 3, 'handed-on': 6 }[s] ?? null; draw(); });
+}
+</script>
+</body>
+</html>

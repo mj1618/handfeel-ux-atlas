@@ -4,7 +4,7 @@
 Fill the places of a class or event, find helpers, and know who is coming.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: class booking, reserve a spot, group class, class sign-up, gym timetable, class schedule, waitlist, attendee list, guest management, participants, RSVP tracker, RSVP list, VIP list, seating plan, event builder, ticket setup, publish event, event setup wizard, duplicate event, volunteer sign-up, sign-up sheet, helper list, volunteer shifts, volunteer slots, shift sign-up, bring and help list, table plan, wedding seating chart, gala seating, seating chart, table seating planner, who sits with whom, keep apart.
+12 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: class booking, reserve a spot, group class, class sign-up, gym timetable, class schedule, waitlist, attendee list, guest management, participants, RSVP tracker, RSVP list, VIP list, seating plan, event builder, ticket setup, publish event, event setup wizard, duplicate event, volunteer sign-up, sign-up sheet, helper list, volunteer shifts, volunteer slots, shift sign-up, bring and help list, table plan, wedding seating chart, gala seating, seating chart, table seating planner, who sits with whom, keep apart, wedding planner, wedding checklist, party planner, event budget, wedding budget, room block, group block, group booking block, rooming list, rooming list upload, group guest list, cut-off date.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody sells an event for the first time: **Create an event in steps, with a preview** (`event-setup-steps`). Four short steps, with the public page growing beside them.
 - If the same event comes back every year or month: **Copy last year’s event** (`copy-past-event`). Only what is different needs a look: date, prices and old dates in the text.
 - If you need helpers for several jobs over a few hours: **Volunteer sign-up: pick a job and an hour** (`volunteer-jobs-and-hours`). They see where hands are missing, and sign up without an account.
+- If hosts plan one large event over many months, with suppliers to pay: **Wedding planner: tasks by months left, with budget** (`months-left-and-budget`). What to do now, what is late and what is still to pay stand on one page, and move with the date.
+- If guests from far away need rooms at one hotel: **Group room block and rooming list** (`rooms-held-for-a-group`). Taken against held is seen for each night, before the rest goes back on sale.
 
 ## Compare
 
@@ -34,6 +36,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Guest list by table, with plus ones | Organiser | 20 to 200 guests | 2 for each party | Says which tables fit | Slow with many tables |
 | Seating plan with who sits together | Organiser | 20 to 200 guests | 1, then small changes | Says which rules cannot be met | Rules that contradict each other |
 | Volunteer sign-up: pick a job and an hour | Helper | 4 to 12 jobs, one day | 1 each, then 1 | Leave a number | Easy jobs go first |
+| Wedding planner: tasks by months left, with budget | The hosts | One event, 3 to 18 months | 1 to tick, 2 to pay | Food follows the guests | A long list that scares |
+| Group room block and rooming list | Organiser, hotel | 5 to 100 rooms | 1 for a name | Says which night is full | Release date missed |
 
 ## Options
 
@@ -87,6 +91,16 @@ Say who sits together and who must not. It suggests the tables and marks every c
 Jobs down, hours across, and how many hands are still needed. Pick one, leave your name. Best for: School fairs, club dinners, food banks and moving days with several jobs over a few hours. Avoid when: The same people work every week. Use a rota.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/volunteer-jobs-and-hours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/volunteer-jobs-and-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/volunteer-jobs-and-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/volunteer-jobs-and-hours.html)
 
+### 11. Wedding planner: tasks by months left, with budget (`months-left-and-budget`)
+
+Tasks in groups by months left, beside what each supplier costs and what is paid. Best for: Weddings, large birthdays, anniversaries and yearly events with several suppliers. Avoid when: A dinner in three weeks. A guest list and a short task list are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/months-left-and-budget.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/months-left-and-budget.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/months-left-and-budget-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/months-left-and-budget.html)
+
+### 12. Group room block and rooming list (`rooms-held-for-a-group`)
+
+For each night: rooms taken of rooms held, until a release date. Below, who sleeps where. Best for: Weddings, conferences, sports teams and tours with 5 to 100 rooms in one hotel. Avoid when: A family needs two or three rooms. An ordinary booking with several rooms does it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/rooms-held-for-a-group.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/rooms-held-for-a-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/rooms-held-for-a-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/rooms-held-for-a-group.html)
+
 ## Pitfalls
 
 - A timetable that hides full classes. People then think the class is not on: keep it, with the waiting list.
@@ -102,9 +116,11 @@ Jobs down, hours across, and how many hands are still needed. Pick one, leave yo
 - An account before somebody may help. Name and mobile are enough.
 - A sign-up sheet that shows who has signed up, but not where hands are still missing.
 - A suggested plan that moves people you had placed, and does not say so. Keep them unless a rule breaks, and say how many moved.
+- Tasks with fixed dates that stay behind when the event moves. Count them from the day of the event.
+- One total for a room block. Friday can be empty while Saturday is full: show each night.
 
 ## Often used with it
 
-[Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Checking guests in](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in.md), [Wedding, party and catering websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites.md)
+[Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Gift registries](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md), [Hotel room types, rates and channels](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Checking guests in](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in.md), [Wedding, party and catering websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=group-bookings. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.json

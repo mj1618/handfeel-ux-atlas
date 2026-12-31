@@ -4,7 +4,7 @@
   "section": "accounting",
   "usefulness": 37,
   "job": "See what leaves the account next, stop or move it, and choose who gets paid.",
-  "summary": "Upcoming payments as list, calendar or by type, subscriptions found for you, and three ways to pick a payee.",
+  "summary": "Upcoming payments by date, calendar or type, subscriptions found, bank switch, and three ways to pick a payee.",
   "aka": [
     "standing orders list",
     "standing orders and direct debits",
@@ -28,13 +28,24 @@
     "subscription manager",
     "subscriptions finder",
     "recurring charges",
-    "cancel subscriptions"
+    "cancel subscriptions",
+    "switch bank accounts",
+    "current account switch",
+    "bank switch",
+    "change banks",
+    "direct debit transfer",
+    "move direct debits",
+    "payment switching",
+    "move salary",
+    "account switching service"
   ],
   "tags": [
     "money",
     "banking",
     "recurring",
-    "payees"
+    "payees",
+    "switching",
+    "direct debits"
   ],
   "decide": [
     {
@@ -71,6 +82,11 @@
       "if": "People have lost track of what they pay for every month",
       "use": "subscriptions-found",
       "because": "It finds them in past payments, shows the yearly cost and leads to cancelling."
+    },
+    {
+      "if": "Somebody has just opened an account here and still pays from another bank",
+      "use": "move-from-my-old-bank",
+      "because": "It finds wages, direct debits and standing orders there and moves them on one day."
     }
   ],
   "compare": {
@@ -138,6 +154,14 @@
         "Paying for forgotten things",
         "Good: one column",
         "High: finding charges, cancelling"
+      ],
+      "move-from-my-old-bank": [
+        "Bring payments over",
+        "Move everything, or tick some",
+        "About 40 payments",
+        "Bills left behind",
+        "Good: list, then day",
+        "High: a switching service or bank"
       ]
     }
   },
@@ -162,7 +186,9 @@
     "The name check is a green tick for \"could not check\"",
     "The recent list changes order while somebody is about to press",
     "A list of subscriptions that ends at the list. Say how to cancel each one, and watch if they charge again.",
-    "Calling every repeated payment a subscription. Let people take one off the list."
+    "Calling every repeated payment a subscription. Let people take one off the list.",
+    "Saying \"all moved\" while card subscriptions still charge the old card",
+    "A moving day without saying which payments still leave the old account before it"
   ],
   "usedIn": [
     "banking-screen",
@@ -172,7 +198,8 @@
     "send-money",
     "savings-goals",
     "transaction-history-pages",
-    "confirmations"
+    "confirmations",
+    "switching-providers"
   ],
   "sources": [
     {
@@ -244,6 +271,30 @@
       "url": "https://copilot.money/",
       "publisher": "Copilot Money",
       "howUsed": "Finds recurring payments in bank data and shows them beside the budget.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Current Account Switch Service",
+      "url": "https://www.currentaccountswitch.co.uk/",
+      "publisher": "Pay.UK",
+      "howUsed": "The new bank moves the payments and the balance, the old bank closes the account, you choose the day. Basis for move-from-my-old-bank.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Current Account Switch Service: how it works",
+      "url": "https://www.wearepay.uk/what-we-do/switching-services/current-account-switch-service/",
+      "publisher": "Pay.UK",
+      "howUsed": "Seven working days, and payments to the old account redirected for at least three years",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Ways to switch your current account",
+      "url": "https://www.nationwide.co.uk/current-accounts/help/switch-nationwide-current-account",
+      "publisher": "Nationwide",
+      "howUsed": "Full switch: 7 working days, a day up to 28 days ahead, old account closed. Partial switch: up to 20 working days, no choice of day, wages not redirected, old account stays open",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -999,6 +1050,114 @@
         "cannot-check",
         "missing-digits",
         "saved"
+      ]
+    },
+    {
+      "id": "move-from-my-old-bank",
+      "name": "Move payments from my old bank",
+      "usefulness": 34,
+      "idea": "Wages, direct debits and standing orders come over from another bank: all, or the ones you tick.",
+      "bestFor": "Banks and budgeting accounts, right after somebody opens an account.",
+      "avoidWhen": "No switching service or bank link exists: then offer ready letters for each company.",
+      "tradeoffs": {
+        "gains": [
+          "No company forgotten",
+          "One day for everything, and it is known what still leaves the old account",
+          "Shows what only the person can move"
+        ],
+        "costs": [
+          "Depends on how fast the old bank and companies answer",
+          "A full move closes the old account, so it needs a clear choice"
+        ]
+      },
+      "seenIn": [
+        "Current Account Switch Service",
+        "Nationwide"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Old account: number and permission to look the payments up",
+          "Everything or Only what I tick, each with what happens to the old account",
+          "Found payments in groups: comes in, direct debits, standing orders, on your old card",
+          "Beside it: moving day, and what happens until, on and after it",
+          "After starting: what needs you first, then the state of each payment, and the move day by day"
+        ],
+        "flow": [
+          "Give the old account and allow the search",
+          "Choose everything, or tick",
+          "Choose the day and start",
+          "Follow each payment: Asked, Ready, Moved, or Needs you",
+          "Tell the few companies only you can tell, with a ready message"
+        ],
+        "behaviour": [
+          "Everything: earliest day is 7 working days ahead, the latest 28 days; no weekends",
+          "Each payment shows the first date it runs from the new account, worked out from the moving day",
+          "It adds up what the old account still pays before that day, and warns when its balance is too small",
+          "Only some: up to 20 working days, no moving day, wages are not redirected, the old account stays open",
+          "Payments by card never move by themselves: they are listed as yours to do",
+          "The day can be changed and the move stopped until the day before",
+          "After it, money sent to the old account is passed on for at least 3 years"
+        ],
+        "states": [
+          "Old account, with errors beside the field",
+          "Everything",
+          "Only some",
+          "On the way, with one company that did not answer",
+          "Moved",
+          "No regular payments found"
+        ],
+        "keyboard": [
+          "Left and right between everything and some",
+          "Space ticks a payment",
+          "A date can be typed"
+        ],
+        "phone": "One column: choice, payments, then the day and the button. While it runs, what needs you comes first.",
+        "a11y": [
+          "State is a word, not only a mark",
+          "The sums beside the day are read out when it changes",
+          "Stopping asks first, with Keep going chosen"
+        ],
+        "copy": [
+          "\"Until 11 January your old account pays as usual: 4 payments, $2,279.40. There is enough in it.\"",
+          "\"Did not answer your old bank\"",
+          "\"Move on 11 January\", never \"Submit\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Scan the old card to fill in the account; a notice when a payment is ready or needs you"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "On the day before: what moves tomorrow and what to leave in the old account"
+        },
+        {
+          "formFactor": "branch",
+          "ref": "",
+          "how": "The same steps with a person, and a printed list to sign"
+        }
+      ],
+      "alternatives": [
+        "switching-providers/supplier-switch-tracker",
+        "scheduled-payments/by-type",
+        "send-money/open-account-one-question"
+      ],
+      "states": [
+        "default",
+        "only-some",
+        "old-account",
+        "nothing-found",
+        "on-the-way",
+        "moved"
+      ],
+      "height": 1000,
+      "width": "full",
+      "apps": [
+        "banking"
       ]
     }
   ],

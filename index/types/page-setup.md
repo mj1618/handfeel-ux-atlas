@@ -4,7 +4,7 @@
 Get a long or large document onto paper the way it should look.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: page setup, print layout, margins, landscape, page break, section break, header and footer, page numbers, watermark, paid stamp, print titles, tiled PDF, poster printing.
+8 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: page setup, print layout, margins, landscape, page break, section break, header and footer, page numbers, watermark, paid stamp, print titles, tiled PDF, poster printing, table of contents, contents page, TOC, index maker, update table of contents, table of contents generator, heading levels.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,11 +16,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody could mistake a draft or a copy for the real thing: **Watermark across the page** (`watermark`). It is on every page and cannot be cut off.
 - If an invoice or order has a state that the reader has to see: **Paid stamp in the corner** (`status-stamp`). The state comes from the record, so the paper never says something else than the screen.
 - If a plan, a pattern or a poster is larger than the printer: **Print large across several sheets** (`print-across-several-sheets`). It shows every sheet before it is printed, and marks how they join.
+- If a report, quote or handbook of more than about five pages has headings: **Contents page made from the headings** (`contents-page-from-headings`). The contents page is made from them, with the right page numbers, and says when it is out of date.
 
 ## Compare
 
 | Option | Answers | Where it is set | Applies to | Changes by itself | Seen before printing |
 |---|---|---|---|---|---|
+| Contents page made from the headings | What is on which page? | On the contents page | The whole document | If you want, or by button | The contents and every page |
 | Page setup dialog | How large, which way up? | In a dialog | Document or one part | No | One page and the count |
 | Header, footer and page numbers | Which paper, which page? | In the margin of any page | Every page | Numbers, headings, date | Top and bottom of every page |
 | Repeating table header | What is in this column? | On the table | Each page of the table | Yes, on every new page | Every page |
@@ -31,37 +33,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Page setup dialog (`page-setup-dialog`)
+### 1. Contents page made from the headings (`contents-page-from-headings`)
+
+The headings become a contents page with page numbers. It says when it is out of date. Best for: Reports, quotes, handbooks and theses that are printed or sent as a PDF. Avoid when: The text is only read on a screen: a list of headings beside the text does more.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/contents-page-from-headings.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/contents-page-from-headings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/contents-page-from-headings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/contents-page-from-headings.html)
+
+### 2. Page setup dialog (`page-setup-dialog`)
 
 Choose paper, direction and margins in one dialog and watch a page and the page count change. Best for: Documents, reports and sheets that people print or save as PDF. Avoid when: The system knows the right paper, as with labels or receipts. Then set it once in the settings.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/page-setup-dialog.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/page-setup-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/page-setup-dialog-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/page-setup-dialog.html)
 
-### 2. Header, footer and page numbers (`header-and-page-numbers`)
+### 3. Header, footer and page numbers (`header-and-page-numbers`)
 
 Press the top or bottom of any page and type. It appears on every page, with the right number. Best for: Quotes, contracts, reports and manuals: everything that is stapled, copied or filed. Avoid when: One page. Then a header repeats what the title already says.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/header-and-page-numbers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/header-and-page-numbers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/header-and-page-numbers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/header-and-page-numbers.html)
 
-### 3. Repeating table header (`repeating-table-header`)
+### 4. Repeating table header (`repeating-table-header`)
 
 Column names come back on top of each new page. Drag the line to choose which rows repeat. Best for: Price lists, costs, registers, time sheets: tables longer than a page. Avoid when: The table fits on one page, or it is read on a screen. There a header that stays in view does the job.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/repeating-table-header.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/repeating-table-header.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/repeating-table-header-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/repeating-table-header.html)
 
-### 4. Page and section breaks (`page-and-section-breaks`)
+### 5. Page and section breaks (`page-and-section-breaks`)
 
 Put a break into the text to start a new page, or to turn one part to landscape. Best for: Reports and contracts with chapters, and documents with one wide table or drawing. Avoid when: Every chapter starts on a new page. Make that part of the heading style, so that nobody sets it by hand.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/page-and-section-breaks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/page-and-section-breaks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/page-and-section-breaks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/page-and-section-breaks.html)
 
-### 5. Paid stamp in the corner (`status-stamp`)
+### 6. Paid stamp in the corner (`status-stamp`)
 
 Record the payment and the invoice gets a Paid stamp with the date, in a free corner. Best for: Invoices, orders, delivery notes and permits whose state matters to whoever holds the paper. Avoid when: The paper has gone out and the state will change. An old print would then say the wrong thing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/status-stamp.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/status-stamp.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/status-stamp-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/status-stamp.html)
 
-### 6. Watermark across the page (`watermark`)
+### 7. Watermark across the page (`watermark`)
 
 One pale word behind the text of each page: Draft, Copy, Confidential or your own. Best for: Drafts, samples, confidential papers and copies of an original. Avoid when: The state changes with a payment or an approval. Use a stamp that follows the record.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/watermark.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/watermark.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/watermark-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/watermark.html)
 
-### 7. Print large across several sheets (`print-across-several-sheets`)
+### 8. Print large across several sheets (`print-across-several-sheets`)
 
 See a large plan cut into sheets of A4, with overlap and marks to join them, before it prints. Best for: Floor plans, sewing patterns, posters, wall charts and long timelines on an office printer. Avoid when: There are more than about 30 sheets. A print shop is cheaper than the evening with the glue.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/print-across-several-sheets.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/print-across-several-sheets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/print-across-several-sheets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/print-across-several-sheets.html)
@@ -75,9 +82,10 @@ See a large plan cut into sheets of A4, with overlap and marks to join them, bef
 - Page 3 without the number of pages: nobody knows whether one is missing
 - A watermark so dark that the text cannot be read, or one that goes to the customer by mistake
 - Large prints without a line to measure: the print window shrinks the page a little and nobody notices
+- A contents page typed by hand, or one that is printed out of date. Check it before printing and say what is wrong.
 
 ## Often used with it
 
-[Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Table borders and styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Page layout and typesetting](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md), [Practise, give and hand out a talk](https://mj1618.github.io/handfeel-ux-atlas/index/types/giving-a-talk.md), [Colours for print](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-colours.md), [Numbered headings, figures and tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/heading-and-figure-numbering.md)
+[Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Table borders and styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Numbered headings, figures and tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/heading-and-figure-numbering.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Page layout and typesetting](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md), [Practise, give and hand out a talk](https://mj1618.github.io/handfeel-ux-atlas/index/types/giving-a-talk.md), [Colours for print](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-colours.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=page-setup. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.json

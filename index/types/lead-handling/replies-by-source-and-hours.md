@@ -3,7 +3,7 @@
 
 A table of ways in by open or closed. Each cell holds the message that goes out.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses that get calls, forms and marketplace enquiries, and are closed at night.
@@ -81,3 +81,4 @@ No table: each way in is a heading with two messages under it, marked Open and C
 - [Automatic first reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling/automatic-first-reply.md): Write one message with fields, and see beside it what the customer gets and by when you answer.
 - [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 - [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md): Let a business say when it is open and when people can book.
+- Alternative to [Who got which lead, and why](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling/who-got-which-lead-and-why.md): Each automatic hand-out with time, person and reason. Open one to see who was skipped and why.

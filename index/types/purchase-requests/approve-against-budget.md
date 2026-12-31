@@ -3,7 +3,7 @@
 
 Waiting requests under one budget bar; each yes takes its share, so you see what fits.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A team lead or finance person who answers several requests at a time.
@@ -79,5 +79,6 @@ The bar stays on top. Each request is a block with the three answers in one row 
 - [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Approval thresholds](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
+- Alternative to [Draw from a blanket order](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/draw-from-a-yearly-order.md): An amount is agreed for the year. Each order takes from it, and you see used, on the way and left.
 - Alternative to [Shop at the supplier, basket comes back](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/shop-at-the-supplier.md): Open the supplier’s shop with your prices. The basket comes back as a request, not an order.
 - Alternative to [Open-to-buy by month](https://mj1618.github.io/handfeel-ux-atlas/index/types/assortment-planning/open-to-buy-by-month.md) in Assortment and buying plan: What you may still order for each month, after sales, stock and orders already placed.

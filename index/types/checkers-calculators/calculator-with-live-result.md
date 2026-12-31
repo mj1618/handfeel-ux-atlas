@@ -3,7 +3,7 @@
 
 Fields start with typical values; the answer beside them changes as you type or drag.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Public pages for loans, savings, energy, prices and returns, where people try values to get a feel for the answer.

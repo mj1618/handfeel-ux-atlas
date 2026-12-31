@@ -3,7 +3,7 @@
 
 The explanation on the left, the matching request and response on the right.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: APIs and tools with many calls, for people who know what they want and need the exact form
@@ -97,7 +97,7 @@ Under 1,100 px the example moves between the text and the list of parameters, so
 - [API key manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
 - Alternative to [Error code reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/error-code-pages.md): Paste a code or a whole error message: what it means, the usual causes in order, and each fix.
 - Alternative to [Docs that adapt to the reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/pages-that-know-the-reader.md): Signed-in readers see only what their plan and version have, with their own key in the examples.
-- Alternative to [Developer quickstart](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/developer-quickstart.md) in First-run questions and templates: Copy three short steps with your key filled in; the page shows when your first request arrives.
+- Alternative to [Support table: which version can do it](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/which-version-supports-it.md): One feature against all versions: a verdict on top, a grid of versions, notes for what works partly.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page before the listing on any site for homes, rooms, holiday stays, offices or vehicles, with twenty to many thousands of them

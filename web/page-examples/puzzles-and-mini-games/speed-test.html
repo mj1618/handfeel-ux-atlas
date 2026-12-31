@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction and typing speed test</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p { margin: 0; text-wrap: pretty; } h1:focus, h2:focus, #rh:focus { outline: 0; }
+.page { max-width: 800px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); } .page > *, .two > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.pad { width: 100%; min-height: 300px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-2); color: var(--text); font: inherit; display: grid; place-items: center; align-content: center; gap: var(--sp-2); padding: var(--sp-5); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.pad b { font-size: 72px; line-height: 80px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .pad span { font-size: var(--fs-16); line-height: 24px; } .pad.is-now { background: var(--good); border-color: var(--good); color: var(--surface); } .pad.is-early b { font-size: 48px; line-height: 56px; }
+.tries { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--line); } .tries li { padding: var(--sp-3) var(--sp-2); text-align: center; display: grid; gap: 2px; } .tries li + li { border-left: 1px solid var(--line); } .tries b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .tries small { font-size: var(--fs-12); color: var(--text-muted); } .tries .is-next { background: var(--wash-accent); }
+.res { display: grid; gap: var(--sp-4); justify-items: start; } .fig { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; } .fig b { font-size: 88px; line-height: 92px; letter-spacing: -.04em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .fig span { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.past { border-top: 1px solid var(--line); padding-top: var(--sp-5); } .past .ui-chart { margin: var(--sp-3) 0 var(--sp-2); }
+.text { font-size: 26px; line-height: 44px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5) var(--sp-6); height: 176px; overflow: hidden; position: relative; } .text span { padding: 2px 3px; border-radius: var(--r-sm); } .text .ok { color: var(--text-muted); } .text .bad { color: var(--bad); text-decoration: line-through; } .text .at { background: var(--wash-accent); outline: 2px solid var(--accent); } .text .at.off { outline-color: var(--bad); }
+.ty { display: grid; gap: var(--sp-4); } .ty .ui-field { flex: 1 1 240px; } .live { display: flex; gap: var(--sp-6); align-items: end; flex-wrap: wrap; } .live output { font-size: 40px; line-height: 44px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; min-width: 3ch; } .miss { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+@media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) 48px; gap: var(--sp-5); } .pad { min-height: 260px; } .pad b { font-size: 60px; } .pad.is-early b { font-size: 36px; line-height: 44px; } .tries li { padding: var(--sp-3) 2px; } .tries b { font-size: var(--fs-16); } .text { font-size: 22px; line-height: 40px; padding: var(--sp-4); height: 154px; } .fig b { font-size: 72px; line-height: 76px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="ui-spread"><h1>Speed test</h1><span class="ui-segment" role="group" aria-label="What to measure" id="kind"><button aria-pressed="true" data-value="reaction">Reaction</button><button aria-pressed="false" data-value="typing">Typing</button></span></header>
+  <div id="test" class="ty"></div>
+  <section class="past"><div class="ui-spread"><h2 id="ph"></h2><span class="ui-muted" id="pu"></span></div><figure class="ui-chart" id="ch"><figcaption class="ui-sr">Your last results</figcaption></figure><p class="ui-small ui-muted" id="pn"></p></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], S = ui.state, box = $('#test');
+const mid = (a) => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : Math.round((b[m - 1] + b[m]) / 2); }, NOW = 'Today';
+const P = { reaction: { d: ['9 Dec', '12 Dec', '15 Dec', '18 Dec', '20 Dec', '22 Dec', '24 Dec', '27 Dec'], v: [312, 298, 305, 284, 291, 276, 288, 279], u: 'ms', less: true }, typing: { d: ['6 Dec', '10 Dec', '13 Dec', '17 Dec', '19 Dec', '21 Dec', '23 Dec', '26 Dec'], v: [38, 41, 40, 43, 42, 46, 44, 47], u: 'words a minute' } };
+if (S === 'first-time') for (const p of Object.values(P)) { p.d = []; p.v = []; }
+let kind = S.startsWith('typing') ? 'typing' : 'reaction', tries = [], st = 'ready', timer, t0, last = 0;
+function past() { const p = P[kind], none = p.v.length < 2; $('#ph').textContent = 'Your last results'; $('#pu').textContent = p.v.length ? `Usually ${mid(p.v.slice(-8))} ${p.u}` : ''; $('#ch').hidden = none; if (!none) ui.chart($('#ch'), { type: 'line', zero: false, height: 150, labels: p.d.slice(-8), series: [{ name: kind === 'reaction' ? 'Milliseconds' : 'Words a minute', values: p.v.slice(-8), colour: 1 }] });
+  $('#pn').textContent = none ? 'After two tests you see here whether you get faster.' : kind === 'reaction' ? 'Lower is faster. Screen and mouse add a little time, so compare results from the same device only.' : 'Five characters count as one word, spaces included. Only words typed right are counted.'; }
+const versus = (v) => { const p = P[kind], a = p.v; if (!a.length) return 'Your first result. Do it again another day and you see the difference.'; const u = mid(a.slice(-8)), d = Math.abs(u - v), best = p.less ? Math.min(...a) : Math.max(...a); if (p.less ? v < best : v > best) return `Your best so far. Before that it was ${best}.`; return d < (p.less ? 5 : 1) ? 'As fast as you usually are.' : `${d} ${p.less ? 'ms' : d === 1 ? 'word' : 'words'} ${(p.less ? v < u : v > u) ? `${p.less ? 'faster' : 'more'} than you usually do` : `${p.less ? 'slower' : 'fewer'} than you usually do`}.`; };
+/* ---- reaction ---- */
+const strip = () => `<ol class="tries" aria-label="Five tries">${[0, 1, 2, 3, 4].map((i) => `<li class="${i === tries.length && st !== 'done' ? 'is-next' : ''}"><small>Try ${i + 1}</small><b>${tries[i] ?? '–'}</b></li>`).join('')}</ol>`;
+const PAD = { ready: () => tries.length ? [`${tries.at(-1)} ms`, `Press for try ${tries.length + 1} of 5`] : ['Start', 'Then press as soon as the field turns green'], wait: () => ['Wait', 'Not yet'], now: () => ['Press', 'Now'], early: () => ['Too early', 'That one does not count. Press to try again'] };
+function pad() { const p = $('#pad'); if (!p) return; const [a, b] = PAD[st](); $('b', p).textContent = a; $('span', p).textContent = b; p.className = `pad is-${st}`; }
+function reaction() { box.innerHTML = `<button class="pad" id="pad" type="button"><b></b><span></span></button><div id="strip">${strip()}</div>`; pad();
+  const p = $('#pad'), hit = (at) => { if (at - last < 180) return; last = at; if (st === 'ready' || st === 'early') { st = 'wait'; pad(); timer = setTimeout(() => { st = 'now'; pad(); requestAnimationFrame((t) => { t0 = performance.now(); }); t0 = performance.now(); }, 1500 + Math.random() * 2500); } else if (st === 'wait') { clearTimeout(timer); st = 'early'; pad(); ui.say('Too early'); } else if (st === 'now') { tries.push(Math.max(1, Math.round(at - t0))); st = tries.length === 5 ? 'done' : 'ready'; if (st === 'done') return finish(mid(tries)); pad(); $('#strip').innerHTML = strip(); ui.say(`${tries.at(-1)} milliseconds`); } };
+  p.addEventListener('pointerdown', (e) => { if (e.button) return; hit(performance.now()); }); p.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (!e.repeat) hit(performance.now()); } }); p.addEventListener('click', (e) => { if (!e.detail && e.isTrusted) hit(performance.now()); }); }
+function finish(v, more = '') { const p = P[kind], line = versus(v); p.d.push(NOW); p.v.push(v); box.innerHTML = `<section class="res"><div class="fig"><b>${v}</b><span id="rh" tabindex="-1">${kind === 'reaction' ? 'milliseconds' : 'words a minute'}</span></div><p class="ui-strong">${line}</p>${more || '<p class="ui-muted">The middle one of your five tries, so one slip does not spoil it.</p>'}</section>${kind === 'reaction' ? strip() : ''}<div><button class="ui-btn ui-btn--primary ui-btn--lg" id="again">Test again</button></div>`; ui.settle(box); $('#rh').focus(); ui.say(`${v} ${p.u}. ${line}`); past(); }
+/* ---- typing ---- */
+const TEXT = ['please send the new price list to all customers before friday and ask them to answer by monday the order for the green chairs is ready and the driver comes at nine', 'the meeting about the summer plan starts at ten in the large room bring your notes and the numbers from last month we also talk about the new office and who moves first'];
+let words, at, okC, allC, miss, left, going, round = 0;
+function typing() { words = `${TEXT[round % 2]} ${TEXT[(round + 1) % 2]}`.split(' '); round++; at = okC = allC = 0; miss = []; left = 30; going = false; clearInterval(timer);
+  box.innerHTML = `<div class="text" id="tx" aria-label="Text to type">${words.map((w) => `<span>${w}</span>`).join(' ')}</div><div class="live"><div class="ui-field"><label class="ui-label" for="ti">Type the marked word, then a space</label><input class="ui-input ui-input--xl" id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div><div><output id="cl" aria-label="Seconds left">30</output> <span class="ui-muted">seconds, from your first key</span></div></div>`; mark(); const i = $('#ti');
+  i.oninput = () => { if (!going) { going = true; const end = Date.now() + left * 1000; timer = setInterval(() => { if (!i.isConnected) return clearInterval(timer); left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); $('#cl').textContent = left; if (!left) { clearInterval(timer); endTyping(); } }, 200); }
+    while (/\s/.test(i.value)) { const w = i.value.trimStart(), cut = w.search(/\s/); if (cut < 0) { i.value = w; break; } word(w.slice(0, cut)); i.value = w.slice(cut + 1); } $('.at')?.classList.toggle('off', !words[at].startsWith(i.value)); }; }
+function word(w) { const s = $$('#tx span')[at], good = w === words[at]; allC += w.length + 1; if (good) okC += w.length + 1; else miss.push([words[at], w]); s.className = good ? 'ok' : 'bad'; at++; if (at >= words.length) return endTyping(); mark(); }
+function mark() { const s = $$('#tx span')[at]; if (!s) return; s.classList.add('at'); $('#tx').scrollTop = Math.max(0, s.offsetTop - $('#tx').clientHeight / 2 + 10); }
+function endTyping() { clearInterval(timer); const part = $('#ti')?.value ?? ''; if (part && words[at]?.startsWith(part)) { okC += part.length; allC += part.length; } result(Math.round(okC / 5 / ((30 - left || 30) / 60)), allC ? Math.round(okC / allC * 100) : 0, miss); }
+const result = (v, acc, m) => finish(v, `<p>${acc}% typed right.${m.length ? ' These went wrong:' : ''}</p>${m.length ? `<ul class="miss">${m.slice(0, 8).map(([a, b]) => `<li class="ui-badge ui-badge--outline">${ui.escape(b)}, not ${a}</li>`).join('')}</ul>` : ''}`);
+function start(focus) { clearTimeout(timer); clearInterval(timer); st = 'ready'; tries = []; kind === 'reaction' ? reaction() : typing(); past(); if (focus) $(kind === 'reaction' ? '#pad' : '#ti').focus(); }
+$('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; start(); });
+box.addEventListener('click', (e) => { if (e.target.closest('#again')) { start(true); ui.settle(box, 300); } });
+if (kind === 'typing') $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'typing'));
+start();
+if (['default', 'too-early'].includes(S)) { tries = [284, 271, 268]; st = S === 'default' ? 'ready' : 'early'; pad(); $('#strip').innerHTML = strip(); }
+if (S === 'press-now') { tries = [284, 271, 268]; st = 'now'; t0 = performance.now(); pad(); $('#strip').innerHTML = strip(); }
+if (S === 'result') { tries = [284, 271, 268, 402, 262]; st = 'done'; finish(271); }
+if (S === 'typing-result') result(49, 96, [['customers', 'custmers']]);
+</script>
+</body>
+</html>

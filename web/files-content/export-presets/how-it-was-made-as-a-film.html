@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time-lapse of a drawing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 40px; display: grid; gap: var(--sp-5); } .head h1 { font-size: 24px; line-height: 32px; letter-spacing: -.018em; } .head p { color: var(--text-muted); line-height: 20px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-10); align-items: start; } .left, .side { display: grid; gap: var(--sp-4); min-width: 0; } .side { gap: var(--sp-6); }
+.stage { display: grid; place-items: center; height: 460px; border-radius: var(--r-md); background: var(--surface-2); overflow: hidden; } .stage canvas { display: block; max-width: 100%; max-height: 100%; }
+.play { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; } .play .ui-num { min-width: 84px; text-align: right; font-size: 13px; color: var(--text-muted); }
+.strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; } .strip button { padding: 0; border: 2px solid transparent; border-radius: var(--r-md); background: none; overflow: hidden; cursor: pointer; } .strip canvas { display: block; width: 100%; } .strip button:hover { border-color: var(--line-press); } .strip [aria-current="true"] { border-color: var(--primary); }
+.group { display: grid; gap: 8px; } .group h2, .group > label { font-size: 14px; line-height: 20px; font-weight: var(--fw-medium); } .group .ui-segment { display: flex; } .group .ui-segment button { flex: 1; padding-inline: 4px; } .own { display: flex; align-items: center; gap: 8px; } .own .ui-control { width: 130px; }
+.sum { display: grid; gap: 2px; } .sum b { font-size: 20px; line-height: 28px; } .sum p { color: var(--text-muted); line-height: 20px; } .none { max-width: 480px; margin: 40px auto; display: grid; gap: 16px; } .none h2 { font-size: 20px; line-height: 28px; } .run { display: grid; gap: 10px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } } @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 100px; } .head h1 { font-size: 22px; line-height: 28px; } .stage { height: 270px; } .strip { grid-template-columns: repeat(6, minmax(0, 1fr)); } .strip button { min-height: 44px; } .strip button:is(:nth-child(2), :nth-child(4)) { display: none; } .foot { position: fixed; z-index: 4; inset: auto 0 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } html { --bar-bottom: 80px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1>Film of how it was made</h1><p id="about"></p></header>
+  <div class="two" id="two">
+    <section class="left" aria-label="Film"><div class="stage" id="stage"><canvas id="cv" role="img"></canvas></div>
+      <div class="play"><button class="ui-btn ui-btn--icon ui-btn--lg" id="play" data-ui-key="k"></button><input class="ui-range" type="range" id="pos" min="0" max="1000" aria-label="Place in the film"><span class="ui-num" id="time"></span></div>
+      <div class="strip" id="strip" role="group" aria-label="Jump to"></div></section>
+    <section class="side" aria-label="Settings">
+      <div class="group"><h2>Length</h2><span class="ui-segment" role="group" aria-label="Length" id="len"><button data-value="15">15 s</button><button data-value="30">30 s</button><button data-value="60">1 min</button><button data-value="own">Other</button></span><div class="own" id="own" hidden><div class="ui-control"><input class="ui-input ui-input--num" id="secs" inputmode="numeric" autocomplete="off" aria-label="Length in seconds" aria-describedby="secs-e"><span class="ui-control__affix">s</span></div></div><p class="ui-error" id="secs-e" role="alert" hidden></p></div>
+      <div class="group"><h2>Shape</h2><span class="ui-segment" role="group" aria-label="Shape" id="shape"><button data-value="own">As drawn</button><button data-value="square">Square</button><button data-value="tall">Upright</button><button data-value="wide">Wide</button></span></div>
+      <div class="group"><label class="ui-choice"><input class="ui-check" type="checkbox" id="clean"><span class="ui-choice__text"><span>Leave out what was undone</span><span class="ui-small ui-muted" id="gone"></span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="first"><span>Show the finished picture first, 1 s</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="stay"><span>Hold the finished picture at the end, 3 s</span></label></div>
+      <div class="sum" id="sum" aria-live="polite"></div>
+      <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go">Save film</button></div><div class="run" id="run" hidden></div>
+    </section>
+  </div>
+  <section class="none" id="none" hidden><h2>This picture was not recorded</h2><p>A film needs every stroke, and they are kept only while recording is on. It cannot be made afterwards.</p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="rec"><span class="ui-choice__text"><span>Record my drawings from now on</span><span class="ui-small ui-muted">About 20 MB for each hour, kept with the picture</span></span></label></section>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), cv = $('cv'), W = 1200, H = 900;
+  /* The colours belong to the picture and stay the same in every theme. */
+  const C = { paper: 'oklch(0.985 0.008 90)', pencil: 'oklch(0.55 0.02 60)', wall: 'oklch(0.9 0.035 85)', wall2: 'oklch(0.94 0.028 88)', floor: 'oklch(0.8 0.05 70)', floor2: 'oklch(0.74 0.055 66)', deep: 'oklch(0.48 0.105 42)', seat: 'oklch(0.58 0.115 45)', light: 'oklch(0.67 0.11 50)', wood: 'oklch(0.4 0.05 55)', brass: 'oklch(0.66 0.09 82)', shade: 'oklch(0.97 0.045 95)', leaf: 'oklch(0.5 0.08 150)', leaf2: 'oklch(0.6 0.09 145)', pot: 'oklch(0.96 0.012 90)', red: 'oklch(0.6 0.14 25)', shadow: 'oklch(0.62 0.05 60 / 0.55)' };
+  const rr = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+  let seed = 4; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  /* what was drawn, in order. fill: a shape painted with many slanted strokes that stay inside it. line: strokes along points */
+  const S = [], line = (c, w, pts, off) => S.push({ c, w, pts, off }), fill = (c, w, d, [x, y, bw, bh], off, tilt = -.35) => { const clip = new Path2D(d), n = Math.ceil((bw + bh * Math.abs(tilt)) / (w * .62)); for (let i = 0; i <= n; i++) { const u = x - (tilt < 0 ? 0 : 0) + i * w * .62 + (rnd() - .5) * w * .3, a = [u, y - w * .3], b = [u + bh * tilt, y + bh + w * .3]; S.push({ c, w, clip, off, pts: i % 2 ? [b, [(a[0] + b[0]) / 2 + (rnd() - .5) * 14, (a[1] + b[1]) / 2], a] : [a, [(a[0] + b[0]) / 2 + (rnd() - .5) * 14, (a[1] + b[1]) / 2], b] }); } };
+  const box = (x, y, w, h) => { const o = [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]]; for (let i = 0; i < 4; i++) line(C.pencil, 4, [[o[i][0] + (rnd() - .5) * 10, o[i][1] + (rnd() - .5) * 10], [(o[i][0] + o[i + 1][0]) / 2, (o[i][1] + o[i + 1][1]) / 2 + (rnd() - .5) * 6], o[i + 1]]); };
+  line(C.pencil, 4, [[40, 662], [600, 656], [1160, 664]]); box(420, 250, 400, 330); box(350, 430, 110, 230); box(780, 430, 110, 230); box(450, 500, 340, 110); line(C.pencil, 4, [[1010, 220], [1010, 500], [1010, 760]]); box(930, 110, 160, 130); box(120, 560, 210, 20);
+  line(C.red, 5, [[200, 200], [330, 190], [340, 330], [190, 340], [200, 200]], 1); line(C.red, 5, [[265, 195], [262, 335]], 1); fill(C.red, 34, rr(195, 195, 145, 140, 6), [195, 195, 145, 140], 1);
+  fill(C.wall, 74, `M0 0H${W}V662H0z`, [0, 0, W + 230, 662]); fill(C.wall2, 60, 'M0 0H470L250 662H0z', [0, 0, 640, 662]); fill(C.floor, 62, `M0 660H${W}V${H}H0z`, [0, 660, W + 90, 240]); fill(C.floor2, 26, `M0 780H${W}V${H}H0z`, [0, 780, W + 40, 120]); fill(C.shadow, 22, 'M330 770a290 34 0 1 0 580 0a290 34 0 1 0 -580 0z', [330, 734, 600, 70]);
+  fill(C.deep, 44, rr(420, 240, 400, 380, 110), [420, 240, 520, 380]); fill(C.wood, 14, 'M452 680L424 790H446L480 680zM788 680L816 790H794L760 680z', [420, 680, 420, 110]); fill(C.leaf, 30, rr(700, 90, 120, 120, 50), [700, 90, 160, 120], 1); fill(C.deep, 30, rr(420, 600, 400, 84, 26), [420, 600, 430, 84]); fill(C.seat, 34, rr(446, 500, 350, 124, 44), [446, 500, 390, 124]); fill(C.seat, 32, rr(356, 426, 116, 250, 52), [356, 426, 200, 250]); fill(C.seat, 32, rr(768, 426, 116, 250, 52), [768, 426, 200, 250]);
+  fill(C.light, 12, rr(466, 508, 306, 30, 14), [466, 508, 310, 30]); fill(C.light, 12, rr(370, 436, 84, 34, 16), [370, 436, 90, 34]); fill(C.light, 12, rr(784, 436, 84, 34, 16), [784, 436, 90, 34]); for (const x of [530, 620, 710]) line(C.light, 7, [[x, 290], [x + 2, 390], [x, 486]]);
+  line(C.brass, 14, [[1010, 236], [1012, 500], [1010, 756]]); fill(C.wood, 14, 'M936 768a74 16 0 1 0 148 0a74 16 0 1 0 -148 0z', [936, 752, 150, 32]); fill(C.shade, 24, 'M956 96H1064L1116 246H904z', [904, 96, 270, 150]); line(C.brass, 6, [[956, 96], [1064, 96], [1116, 246], [904, 246], [956, 96]]);
+  line(C.wood, 20, [[110, 566], [220, 564], [330, 566]]); line(C.wood, 13, [[220, 570], [222, 680], [220, 770]]); line(C.wood, 13, [[150, 790], [220, 764], [290, 790]]); fill(C.pot, 18, 'M178 496H262L250 558H190z', [178, 496, 110, 62]); fill(C.leaf, 18, 'M220 500C210 420 160 380 116 376C116 450 156 496 220 500z', [116, 376, 150, 124]); fill(C.leaf2, 18, 'M220 500C224 400 270 350 326 330C338 420 296 484 220 500z', [220, 330, 170, 170]); fill(C.leaf, 18, 'M220 500C196 420 200 350 228 290C258 350 258 440 220 500z', [196, 290, 130, 210]);
+  for (const x of [240, 520, 860]) line(C.floor2, 6, [[x - 60, 720], [x + 40, 718], [x + 150, 722]]); line(C.shade, 5, [[1000, 262], [960, 300], [930, 350]]); line(C.shade, 5, [[1020, 262], [1066, 300], [1100, 350]]);
+  const LONG = S.map((o) => (o.w > 50 ? .4 : 1) * (60 + o.pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - o.pts[i][0], p[1] - o.pts[i][1]), 0))), REAL = 8040, ALL = 1268, OFF = S.filter((o) => o.off).length;
+  const SHAPES = { own: 4 / 3, square: 1, tall: 9 / 16, wide: 16 / 9 };
+  let s, plan = [], raf = 0;
+  /* The film as a list: at which part of the drawing time each stroke begins and ends. Undone strokes appear and go again. */
+  function cut() { let t = 0; plan = []; S.forEach((o, i) => { if (o.off && s.clean) return; plan.push({ o, a: t, b: t += LONG[i] }); if (o.off && !S[i + 1]?.off) { const from = plan.findLastIndex((p) => !p.o?.off) + 1; for (let j = plan.length - 1; j >= from; j--) plan[j].end = t += 40; } }); plan.forEach((p) => { p.a /= t; p.b /= t; if (p.end) p.end /= t; }); }
+  const stroke = (x, o, f) => { const p = o.pts, n = p.length - 1; x.save(); if (o.clip) x.clip(o.clip); x.strokeStyle = o.c; x.lineWidth = o.w; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(...p[0]); if (f >= 1 && n === 2 && o.clip) x.quadraticCurveTo(p[1][0], p[1][1], p[2][0], p[2][1]); else for (let i = 0; i < n; i++) { const g = Math.max(0, Math.min(1, f * n - i)); if (!g) break; x.lineTo(p[i][0] + (p[i + 1][0] - p[i][0]) * g, p[i][1] + (p[i + 1][1] - p[i][1]) * g); } x.stroke(); x.restore(); };
+  function picture(x, at) { x.fillStyle = C.paper; x.fillRect(0, 0, W, H); for (const p of plan) { if (p.a >= at) break; if (p.end && p.end <= at) continue; stroke(x, p.o, Math.min(1, (at - p.a) / (p.b - p.a))); } }
+  const length = () => s.secs, lead = () => (s.first ? 1 : 0), tail = () => (s.stay ? 3 : 0), full = () => length() + lead() + tail(), part = (sec) => (sec < lead() ? 1 : Math.min(1, (sec - lead()) / length()));
+  const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  function paint() {
+    const r = SHAPES[s.shape], box = $('stage'), bw = box.clientWidth, bh = box.clientHeight; if (!bw) return; const w = Math.min(bw, bh * r), h = w / r, k = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(w * k) || cv.height !== Math.round(h * k)) { cv.width = Math.round(w * k); cv.height = Math.round(h * k); cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
+    const x = cv.getContext('2d'), z = Math.min(cv.width / W, cv.height / H), at = part(s.at); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = C.paper; x.fillRect(0, 0, cv.width, cv.height); x.setTransform(z, 0, 0, z, (cv.width - W * z) / 2, (cv.height - H * z) / 2); x.save(); x.beginPath(); x.rect(0, 0, W, H); x.clip(); picture(x, at); x.restore();
+    cv.setAttribute('aria-label', `The drawing, ${Math.round(at * 100)}% done`); $('time').textContent = `${clock(s.at)} of ${clock(full())}`; $('pos').value = s.at / full() * 1000; $('pos').setAttribute('aria-valuetext', $('time').textContent); const now = Math.min(7, Math.floor(s.at / full() * 8)); [...$('strip').children].forEach((b, i) => { if (i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  function strip() { $('strip').innerHTML = Array.from({ length: 8 }, (_, i) => `<button type="button" data-at="${i}" aria-label="Go to ${clock(full() * (i + .5) / 8)}"><canvas width="200" height="150"></canvas></button>`).join(''); [...$('strip').querySelectorAll('canvas')].forEach((c, i) => { const x = c.getContext('2d'); x.scale(200 / W, 150 / H); picture(x, part(full() * (i + .5) / 8)); }); }
+  function text() {
+    const busy = s.st !== 'set', bad = s.bad, el = $('secs-e'); $('about').textContent = `January sale picture. Drawn in 2 h 14 min on three days, ${ALL.toLocaleString('en-AU')} strokes.`;
+    $('sum').innerHTML = bad ? '' : `<b>${clock(full())} film</b><p>${Math.round(REAL / length()).toLocaleString('en-AU')} times as fast as it was drawn. No sound, about ${Math.max(1, Math.round(full() * .42))} MB.</p>`; el.hidden = !bad; el.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${bad}</span>` : ''; $('secs').setAttribute('aria-invalid', !!bad); $('own').hidden = !s.other; $('gone').textContent = s.clean ? '38 strokes that were taken back' : 'Mistakes appear and go again';
+    for (const [id, v] of [['len', s.other ? 'own' : String(s.secs)], ['shape', s.shape]]) document.querySelectorAll(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); $('go').disabled = !!bad; $('go').parentNode.hidden = busy; $('run').hidden = !busy; document.querySelectorAll('.side .group :is(button,input)').forEach((b) => { b.disabled = s.st === 'run'; });
+    if (busy) $('run').innerHTML = s.st === 'done' ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-act="get">${ui.icon('download')}Download film</button><p class="ui-small ui-muted">drawing-${s.shape === 'own' ? 'as-drawn' : s.shape}-${full()}s.mp4. The recording stays with the picture.</p>` : `<progress class="ui-progress ui-progress--thick" id="bar" max="100" value="${s.pct}" aria-label="Making the film"></progress><div class="ui-spread"><span class="ui-num" id="pct"></span><button class="ui-btn" data-act="stop">Cancel</button></div>`; if (s.st === 'run') $('pct').textContent = `${Math.floor(s.pct)}%`;
+  }
+  const btn = () => { $('play').innerHTML = ui.icon(s.play ? 'pause' : 'play'); $('play').setAttribute('aria-label', s.play ? 'Pause' : 'Play'); };
+  function stop() { cancelAnimationFrame(raf); s.play = false; btn(); } function play() { if (s.at >= full() - .05) s.at = 0; s.play = true; btn(); let last = performance.now(); (function step(now) { if (!s.play) return; s.at = Math.min(full(), s.at + Math.max(0, now - last) / 1000); last = now; paint(); if (s.at >= full()) stop(); else raf = requestAnimationFrame(step); })(last); }
+  /* every setting keeps the place in the drawing, not the second */
+  function change(o) { const f = s.at / full(); Object.assign(s, o); if (s.st === 'done') s.st = 'set'; if ('clean' in o) cut(); s.at = f * full(); if ('clean' in o || 'first' in o || 'stay' in o) strip(); text(); paint(); }
+  $('play').onclick = () => (s.play ? stop() : play()); $('pos').oninput = (e) => { stop(); s.at = e.target.value / 1000 * full(); paint(); }; $('strip').onclick = (e) => { const b = e.target.closest('[data-at]'); if (b) { stop(); s.at = full() * (+b.dataset.at + .5) / 8; paint(); } };
+  $('len').addEventListener('ui:change', (e) => { const v = e.detail.value; if (v === 'own') { change({ other: true }); $('secs').value = s.secs; $('secs').focus(); $('secs').select(); } else change({ other: false, secs: +v, bad: '' }); }); $('secs').oninput = () => { const n = Math.round(parseFloat($('secs').value)); if (!(n >= 5 && n <= 600)) change({ bad: n < 5 ? 'Nobody can follow less than 5 seconds' : n > 600 ? 'At most 600 seconds, 10 minutes' : 'Enter seconds, such as 45' }); else change({ secs: n, bad: '' }); };
+  $('shape').addEventListener('ui:change', (e) => change({ shape: e.detail.value })); for (const k of ['clean', 'first', 'stay']) $(k).onchange = (e) => change({ [k]: e.target.checked });
+  $('go').onclick = () => { stop(); s.st = 'run'; s.pct = 0; text(); $('run').querySelector('button').focus(); }; $('run').onclick = (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (a === 'get') ui.toast('Film saved to Downloads', { kind: 'good' }); if (a === 'stop') { s.st = 'set'; text(); $('go').focus(); ui.toast('Stopped. Nothing was saved.'); } };
+  setInterval(() => { if (!s || s.st !== 'run' || s.hold || hf.paused) return; s.pct += 2.5; if (s.pct >= 100) { s.st = 'done'; text(); $('run').querySelector('button').focus(); ui.say('The film is ready'); } else { $('bar').value = s.pct; $('pct').textContent = `${Math.floor(s.pct)}%`; } }, 90);
+  $('rec').onchange = (e) => ui.toast(e.target.checked ? 'New drawings are recorded' : 'New drawings are not recorded');
+  document.addEventListener('ui:state', () => { const k = ui.state; cancelAnimationFrame(raf); s = { secs: 30, other: false, bad: '', shape: 'own', clean: true, first: false, stay: true, at: 0, st: 'set', pct: 0, play: false }; if (k === 'with-mistakes') s.clean = false; if (k === 'upright') s.shape = 'tall'; if (k === 'other-length') Object.assign(s, { other: true, secs: 45 }); if (k === 'making') Object.assign(s, { st: 'run', pct: 42, hold: true }); if (k === 'ready') s.st = 'done'; const no = k === 'not-recorded'; $('two').hidden = no; $('none').hidden = !no;
+    for (const c of ['clean', 'first', 'stay']) $(c).checked = s[c]; $('secs').value = s.secs; cut(); s.at = k === 'with-mistakes' ? plan.findLast((p) => p.o.off && p.o.c === C.red).b * s.secs : full() * (k === 'ready' ? 1 : .66); btn(); text(); if (no) $('about').textContent = 'January sale picture'; strip(); paint(); });
+  new ResizeObserver(() => { if (s) paint(); }).observe($('stage'));
+}
+</script>
+</body>
+</html>

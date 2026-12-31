@@ -3,7 +3,7 @@
 
 The same fault is one line, with how many people it hit, since when, and who has it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that decide every day what to repair first, and want to know when a repaired fault returns.
@@ -89,8 +89,8 @@ Each error is a card: title, place, trend, people hit, since and owner. On the p
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 - Alternative to [Error page with stack trace](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/stack-trace.md) in Error pages and deployments: The failing line of code with its values, who was hit, and the change it came from.
+- Alternative to [Log patterns: alike lines counted together](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/alike-lines-counted.md): Lines that differ only in a number or name become one row with a count. New patterns stand on top.
 - Alternative to [Sandbox with test scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/test-scenarios.md) in API explorers: Pick the result you want to see, such as a declined card, and run the request that causes it.
-- Alternative to [Developer toolbar on the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/developer-toolbar.md) in Browser developer tools: A small bar on the page that only your team sees: speed, queries, errors and comments.
 
 ## Tested by agents, not by people
 

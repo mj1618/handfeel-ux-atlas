@@ -3,7 +3,7 @@
 
 Subjects on the left, saved articles on the right. An article can stand under several.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Research, teaching, writing, and anybody who comes back to articles for years
@@ -79,4 +79,5 @@ Tags become a row of pills to swipe above the list. The boxes come up as a sheet
 - [Tags sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/tags-sidebar.md) in Notes: All tags with their number of notes on the left. Press one to see its notes, then narrow down.
 - [Favourites menu with folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites/favourite-folders.md) in Favourites and pins: The star saves the page in a folder you choose. A menu shows your folders.
 - Alternative to [Web clipper (browser button)](https://mj1618.github.io/handfeel-ux-atlas/index/types/save-from-the-web/web-clipper-popup.md) in Save from the web and other apps: Press the button in the browser. A small form keeps the page in a collection, with tags.
+- Alternative to [Papers with a reference list in the right style](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/papers-with-citation-style.md): Collect papers per piece of work, choose the style, and copy a finished reference list.
 - Alternative to [Clip part of a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/save-from-the-web/clip-part-of-page.md) in Save from the web and other apps: Press the parts of a page you want: a picture, a table, a price. The rest is left out.

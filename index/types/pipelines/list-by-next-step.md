@@ -3,7 +3,7 @@
 
 Deals listed by what to do next and when: overdue, today, nothing planned, later.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Sellers with 10 to 80 deals of their own who call, write and meet people all day.

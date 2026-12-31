@@ -3,7 +3,7 @@
 
 Comments hang at their second: faces on the time line, the talk beside the video.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Screen recordings for colleagues, review of a video before it goes out, training where people ask questions

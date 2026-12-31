@@ -3,7 +3,7 @@
 
 A date in large type. Slide the monthly amount and see the day you get there move.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Goals with a date that matters: a trip, a wedding, a deposit, a tax bill
@@ -78,5 +78,5 @@ Title in two lines, chart 180 px high, then the amount with its slider, then the
 - [Affordability check](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/affordability-check.md) in Budgets and cash forecasts: Type what something costs; it says yes, no, or the first day you can pay for it.
 - [Cash flow forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
 - Alternative to [Interest earned](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/interest-earned.md): Interest so far this month, the rate for each part of the balance, and the next payment.
+- Alternative to [Round-up savings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/round-up-every-payment.md): Each card payment is rounded up and the difference is saved. See what your last payments would have brought.
 - Alternative to [Locked savings pot until a date](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/locked-until-date.md): A lock and a date. Money goes in any time and comes out only on that day.
-- Alternative to [Debt payoff planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/which-debt-first.md) in Loans, card debt and credit scores: All debts in the order you pay them, and one debt-free month that moves as you add more.

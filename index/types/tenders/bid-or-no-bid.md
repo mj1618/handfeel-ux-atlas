@@ -74,7 +74,8 @@ The verdict and both buttons stay in a bar at the bottom. The three choices fill
 ## Also consider
 
 - [Tender notice with lots to choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/tender-notice-with-lots.md): One notice: tick the lots you want, see dates and papers, start the bid beside it.
-- [Leads and new enquiries](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md): Answer a new enquiry fast, and turn it into a customer and a deal.
+- [Leads and new enquiries](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md): Answer a new enquiry fast, get it to the right person, and turn it into a customer and a deal.
 - [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
 - [Pros and cons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/pros-and-cons.md) in Comparisons: Good points in one list, bad points in the other, for one thing at a time.
 - Alternative to [Bid board by stage and due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/bids-by-due-date.md): All your bids as cards by stage, and above them the weeks in which they close.
+- Alternative to [Grant review by a panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants/score-by-panel.md) in Grant applications and tracking: Say whom you know, score alone, then see averages, where you differ and how far the money reaches.

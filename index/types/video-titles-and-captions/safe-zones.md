@@ -83,4 +83,4 @@ One picture under the other, the upright one first. The main button is above the
 
 - [Title editor on the video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/title-editor.md): Type on the film, drag the words to their place, and pull a bar to set how long they stay.
 - [Responsive preview switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/responsive-preview.md) in Draft previews and checks: Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width.
-- [Publishing a video or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md): Give a video or live stream a title, a picture and an audience, check it, and put it out.
+- [Publishing a video, podcast or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md): Give a video, podcast or live stream a title, a picture and an audience, check it, and put it out.

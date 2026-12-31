@@ -3,7 +3,7 @@
   "name": "Push messages and announcements",
   "section": "crm-support",
   "job": "Write a short message, see it as people will, and send it to the right ones.",
-  "summary": "Push composer with phone preview, in-app announcements, notices of faults, who gets them, and A/B tests.",
+  "summary": "Push composer, in-app announcements, notices of faults, who gets them, A/B tests, and warnings for an area.",
   "usefulness": 39,
   "aka": [
     "push notification composer",
@@ -27,7 +27,15 @@
     "incident notification",
     "proactive message",
     "proactive support",
-    "service disruption message"
+    "service disruption message",
+    "emergency alert composer",
+    "emergency warning",
+    "mass notification",
+    "public warning",
+    "emergency announcement",
+    "crisis message",
+    "phone warning",
+    "geo-targeted alert"
   ],
   "tags": [
     "push",
@@ -36,7 +44,10 @@
     "audience",
     "preview",
     "schedule",
-    "a/b test"
+    "a/b test",
+    "emergency",
+    "map",
+    "approval"
   ],
   "decide": [
     {
@@ -68,6 +79,11 @@
       "if": "Something is broken or late, and it hits only some customers",
       "use": "notice-to-those-affected",
       "because": "It finds exactly those, says what happened to each, and keeps you to the next update."
+    },
+    {
+      "if": "People in one area are in danger and must hear it within minutes",
+      "use": "warning-for-an-area",
+      "because": "The area on the map decides who gets it, the text is ready, and a second person stops mistakes."
     }
   ],
   "compare": {
@@ -120,6 +136,13 @@
         "For 10 seconds",
         "A wrong rule for who",
         "High: faults linked to customers"
+      ],
+      "warning-for-an-area": [
+        "Every phone in the area",
+        "The map, with the number",
+        "No, only “it is over”",
+        "Wrong area, or test sent real",
+        "High: map, channels, two people"
       ]
     }
   },
@@ -129,7 +152,8 @@
     "Third form of an announcement: a card on the home page",
     "Two languages as tabs over the words",
     "Lock screen or a phone in use as the preview",
-    "Colour of the banner chosen freely instead of by kind"
+    "Colour of the banner chosen freely instead of by kind",
+    "Ready areas for a school, a building or a river, saved by name"
   ],
   "pitfalls": [
     "A button that says only Send. Put the number of people on it.",
@@ -141,7 +165,9 @@
     "“Closed” read as “understood”. It only means that somebody wanted it gone.",
     "A push for what only concerns people in the product, such as a pause at night. They turn all messages off.",
     "A winner named after 40 people have opened. Say that there is no real difference.",
-    "A notice of a fault that ends with “we will keep you posted”. Name the time of the next message, and keep it."
+    "A notice of a fault that ends with “we will keep you posted”. Name the time of the next message, and keep it.",
+    "Practice and real that look the same. Give each its own colour, words and button.",
+    "A warning without an end. Plan “it is over” from the start, to the same people."
   ],
   "usedIn": [
     "settings-pages"
@@ -153,7 +179,9 @@
     "journey-builders",
     "subscriber-lists",
     "device-permission-prompts",
-    "status-pages"
+    "status-pages",
+    "maps",
+    "approvals"
   ],
   "sources": [
     {
@@ -249,6 +277,38 @@
       "url": "https://sparkly.zendesk.com/hc/en-001/articles/4413107630993-Notify-customers-in-bulk-of-service-outage",
       "publisher": "Sparkly",
       "howUsed": "A list of affected users is imported and gets a message from a template. The finding of people is what notice-to-those-affected adds.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How emergency alerts work",
+      "url": "https://www.gov.uk/alerts/how-alerts-work",
+      "publisher": "GOV.UK",
+      "howUsed": "Masts in an area reach every phone in range, without numbers or sign-up. Basis for warning-for-an-area.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Emergency Alerts admin, view of one alert",
+      "url": "https://raw.githubusercontent.com/alphagov/emergency-alerts-admin/main/app/templates/views/broadcast/view-message.html",
+      "publisher": "Alphagov, on GitHub",
+      "howUsed": "An alert waits for approval by another person, can be rejected or returned with a reason, shows its area and the number of phones, and has a training mode that sends nothing.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Emergency alert of 7 September 2025",
+      "url": "https://www.gov.uk/alerts/7-sep-2025",
+      "publisher": "GOV.UK",
+      "howUsed": "A public test that says first that it is a test and that nothing has to be done.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "K-12 School Mass Notification System",
+      "url": "https://www.parentsquare.com/platform/mass-notifications/",
+      "publisher": "ParentSquare",
+      "howUsed": "Emergency messages to families by several channels at once.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -880,6 +940,122 @@
         "fixed"
       ],
       "height": 860,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "warning-for-an-area",
+      "name": "Emergency warning for an area",
+      "usefulness": 24,
+      "idea": "Draw the area on a map, take a ready text, choose the channels, and a second person agrees.",
+      "bestFor": "Councils, emergency services, schools with several sites, and works with neighbours",
+      "avoidWhen": "It is about your product, not about a place. Use a notice to those affected",
+      "tradeoffs": {
+        "gains": [
+          "Reaches people you have no address for",
+          "Place and text come from the same map, so they agree",
+          "Two pairs of eyes, and practice that cannot be mistaken"
+        ],
+        "costs": [
+          "The second person costs minutes, so somebody has to be on call",
+          "Phones just outside the line sound too",
+          "Too many warnings, and people switch them off"
+        ]
+      },
+      "seenIn": [
+        "GOV.UK Emergency Alerts",
+        "ParentSquare (school emergencies)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "A bar over the whole width: red with “Real. Every phone in the area sounds”, or white with a dashed line and “Practice”. The switch is in the bar",
+          "Left: Draw a new area, or a whole place from a list. The map with the area, a round handle at each corner, homes inside it dark. Under it the number of phones and the names of the places",
+          "Right: ready text, the time, the words, the ways it goes out with a number for each, and the button",
+          "Second person: the same map, the message as phones show it, the numbers, Agree and warn 1,920 phones, Send back",
+          "Afterwards: how many were reached by each way, Tell people it is over, Send an update"
+        ],
+        "flow": [
+          "Draw: press the map at each corner, then the first corner again or Done. Or choose a whole place",
+          "Pull a corner to correct it. The number of phones and the places in the text follow at once",
+          "Choose the ready text and the time. Change words if you must",
+          "Press Ask Owen Park to agree. His phone rings, and after 2 minutes the next person is asked",
+          "He agrees and it goes out, or he sends it back with a reason that stays on the screen",
+          "When the danger is over, one press writes All clear for the same area"
+        ],
+        "behaviour": [
+          "A new warning starts as practice. Real is chosen on purpose",
+          "Practice goes to the team only, needs no second person, and has “PRACTICE. Do nothing.” in front",
+          "Nobody can agree to their own warning",
+          "The ready text takes the names of the places and the time by itself, until somebody changes the words",
+          "Another ready text replaces changed words, with Undo",
+          "Places count when more than a few homes in them are inside the area",
+          "It is refused with a reason when there is no area, no text or no way to send",
+          "It ends at the time in the text. Phones that come into the area before that get it too"
+        ],
+        "states": [
+          "Default: a real flood warning, ready to be agreed",
+          "Practice: dashed line, grey area, blue button",
+          "Drawing: four corners, not closed",
+          "Waiting: for the second person",
+          "Second person: what Owen sees",
+          "Warning out: reached so far, and what comes next"
+        ],
+        "keyboard": [
+          "Tab goes to each corner, arrow keys move it by 8, Delete removes it",
+          "The list of places does the same without drawing"
+        ],
+        "phone": "The bar, the map, the number, then the text and the button. Corners have a target of about 40 px. The second person usually agrees on a phone.",
+        "a11y": [
+          "Real and practice are said in words and announced at the switch",
+          "Each corner is a button with its number and what the keys do",
+          "The number of phones is read out after a change"
+        ],
+        "copy": [
+          "Where, what to do, until when, in this order",
+          "“Leave now”, not “Residents are advised to evacuate”",
+          "The number stands on the last button: Agree and warn 1,920 phones"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The second person looks at map and text and agrees"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Drawing with a finger or pen in the control room"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The warning over the programme, with the place first"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Read out when the car enters the area"
+        }
+      ],
+      "alternatives": [
+        "notice-to-those-affected",
+        "maps/draw-and-edit-on-the-map",
+        "setting-changes/second-admin-approval",
+        "alert-watch/takes-over-the-screen"
+      ],
+      "states": [
+        "default",
+        "practice",
+        "drawing",
+        "waiting",
+        "second-person",
+        "warning-out"
+      ],
+      "height": 800,
       "width": "full",
       "apps": [
         "any"

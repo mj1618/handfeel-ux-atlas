@@ -3,7 +3,7 @@
 
 Give arrival, departure and plate, compare price with the walk, and pick the space on a plan.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stations, airports, events and city trips, planned days before.
@@ -87,3 +87,4 @@ One column of fields, the list below, the bar with price and button stays at the
 - [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Zone, plate and time form](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/zone-plate-and-time.md): Zone number, number plate, and six times that each say when they end and what they cost.
+- Alternative to [Free spaces by level in a car park](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/free-spaces-by-level.md): The levels stacked like the building, each with its free spaces, and the one to drive to now.

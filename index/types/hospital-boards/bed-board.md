@@ -3,7 +3,7 @@
 
 All beds as tiles. Pick a waiting patient and only the beds that fit stay lit.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bed managers who place patients on several wards

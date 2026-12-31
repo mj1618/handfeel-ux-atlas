@@ -3,7 +3,7 @@
 
 Press the map where it is, name it and choose its kind. Doubles are caught while you type.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Young or local maps, new shops, club rooms, collection points, and customer or store maps kept by a team.

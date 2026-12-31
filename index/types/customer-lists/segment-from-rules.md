@@ -3,7 +3,7 @@
 
 Add rules such as “Spent more than $2,000” and see the number and ten people change.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketing and shop staff who make groups themselves, without a query language
@@ -91,4 +91,5 @@ The parts of a rule stand under each other, with the cross beside the first. A b
 - [Natural-language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
 - [Customer segments list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/segments-with-size.md): Named groups with how many are in them, how that changed and what uses them.
 - Alternative to [Segments by rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/segments.md) in Subscriber lists: Set rules such as last order or city, and see at once how many people get the mail.
+- Alternative to [RFM grid: how recently and how often they buy](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/recent-and-frequent-grid.md): All customers fall into a grid by last order and number of orders. Press a box for its list.
 - Alternative to [Ideal customer profile (ICP) finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/ideal-customer-profile.md) in Target companies and buying signs: Describe your best customer; see how many companies fit and how many of your customers it finds.

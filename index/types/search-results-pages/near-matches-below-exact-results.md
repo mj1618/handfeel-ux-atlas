@@ -3,7 +3,7 @@
 
 After the exact results come those that miss by one thing, grouped by what you give up.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, rentals, jobs, venues and stock searches where people set several limits and often get only a few results

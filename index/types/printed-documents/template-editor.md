@@ -3,7 +3,7 @@
 
 Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where each business sends its own invoices, quotes or slips and wants its own words and columns.

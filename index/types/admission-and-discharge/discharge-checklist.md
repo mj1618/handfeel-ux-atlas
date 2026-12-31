@@ -3,7 +3,7 @@
 
 Tasks before a patient can leave, open ones first, each with its owner. The heading counts them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every ward: one patient and several people who each do a part
@@ -80,3 +80,4 @@ Discharge is a bar at the foot. The button of a task stands under its words.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - Alternative to [Pre-op assessment checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/ready-for-surgery.md): Six points days before surgery: fit, tests, medicines, fasting, consent, going home. An open one holds the date.
 - Alternative to [Care pathway, day by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/expected-care-by-day.md): What usually happens on each day of this illness. Tick what went as expected, give a reason for what did not.
+- Alternative to [Equipment for home: order, fit, return](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/equipment-for-home.md): Each bed or frame has its size, who pays, delivery and pick-up. What comes too late is red.

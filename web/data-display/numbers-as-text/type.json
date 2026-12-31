@@ -3,7 +3,7 @@
   "name": "Numbers, money and changes as text",
   "section": "data-display",
   "job": "Write amounts, percentages and big numbers so that nobody misreads them.",
-  "summary": "Seven ways: lined up, short with exact, with currency, with arrow, plain words, ranges, in other units.",
+  "summary": "Eight ways: lined up, short, with currency, with arrow, plain words, ranges, other units, a rounding rule.",
   "usefulness": 70,
   "aka": [
     "number format",
@@ -31,7 +31,14 @@
     "unit system switch",
     "measurement units",
     "unit converter",
-    "kg or lb"
+    "kg or lb",
+    "precision and rounding",
+    "rounding rule",
+    "round half up",
+    "banker’s rounding",
+    "round half to even",
+    "grade rounding",
+    "decimal places setting"
   ],
   "tags": [
     "money",
@@ -76,6 +83,11 @@
       "if": "Readers of the same page think in different units or currencies",
       "use": "in-other-units",
       "because": "They switch the figures in place, and the recorded one is always one press away."
+    },
+    {
+      "if": "Somebody has to decide how results are rounded: fees, grades, tax",
+      "use": "rounding-rule-with-examples",
+      "because": "Few people know the names of the rules, but everybody sees what happens to 2.045 and to the total."
     }
   ],
   "compare": {
@@ -135,6 +147,13 @@
         "Within one unit",
         "Yes, in a unit you know",
         "Reports, products, recipes, routes"
+      ],
+      "rounding-rule-with-examples": [
+        "As the person sets it",
+        "The exact figure",
+        "Says if the lines do",
+        "Yes, by example",
+        "Settings for fees, grades, tax"
       ]
     }
   },
@@ -180,7 +199,8 @@
     "description-lists",
     "number-fields",
     "segmented-controls",
-    "price-displays"
+    "price-displays",
+    "settings-pages"
   ],
   "sources": [
     {
@@ -276,6 +296,30 @@
       "url": "https://support.google.com/analytics/answer/9796179",
       "publisher": "Google",
       "howUsed": "Tells the local currency of a transaction from the reporting currency that figures are shown in. Informed in-other-units.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Rounding and Precision",
+      "url": "https://igradeplus.com/help?id=12.05.01",
+      "publisher": "iGradePlus",
+      "howUsed": "Decimals and half, up or down for grades, explained with a table of one sample value instead of words. Basis for rounding-rule-with-examples.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tax rates: rounding",
+      "url": "https://docs.stripe.com/tax/tax-rates",
+      "publisher": "Stripe",
+      "howUsed": "Rounding each line or once for the whole invoice, and that the two can differ. Basis for the total in rounding-rule-with-examples.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "decimal: decimal fixed-point and floating-point arithmetic",
+      "url": "https://docs.python.org/3/library/decimal.html",
+      "publisher": "Python",
+      "howUsed": "The rounding ways with their exact meaning for halves and for values below zero.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1054,6 +1098,117 @@
         "logistics",
         "health",
         "any"
+      ]
+    },
+    {
+      "id": "rounding-rule-with-examples",
+      "name": "Rounding rule with examples",
+      "usefulness": 38,
+      "idea": "Set decimals and which way a half goes. A table shows at once what awkward values and a total become.",
+      "bestFor": "Settings where a person decides how results are written: fees, grades, tax, unit prices, lab values.",
+      "avoidWhen": "The law or the currency has decided already. Then apply that rule and say which one, instead of asking.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody has to know what half to even means",
+          "Shows the one-cent gap between lines and total before a customer finds it",
+          "People can try a value they had trouble with"
+        ],
+        "costs": [
+          "One more setting that most people never touch",
+          "Changing it later makes old and new figures hard to compare"
+        ]
+      },
+      "seenIn": [
+        "iGradePlus",
+        "Stripe"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Decimals: 0 to 4, one press",
+          "What is left over: nearest with a half up, nearest with a half to the even digit, always up, always down, each with a tiny example",
+          "In a total: add exact figures and round once, or round each line and add",
+          "Save rule and Discard, and a line that says what it applies to",
+          "Table of awkward values: exact, becomes, why. The last row is for your own value",
+          "A real total: lines with exact and rounded figure, the sum, and a sentence whether the lines add up"
+        ],
+        "flow": [
+          "Change a setting: both tables follow at once, nothing is saved yet",
+          "Read the reason in the last column",
+          "Type a value of your own into the last row",
+          "Look at the sentence below the total",
+          "Save. Undo is offered in the message"
+        ],
+        "behaviour": [
+          "The awkward values follow the decimals: with 2 decimals 2.045, 2.055, 2.0449, 9.996, 0.004 and -2.045. They are two halves, just under a half, a run of nines, almost nothing, and a minus",
+          "Digits that are cut off are grey in the exact figure",
+          "Nearest treats plus and minus alike, away from zero. Up and down go by size: up from -2.045 is -2.04",
+          "Work with whole numbers or decimals, never with computer floats: 2.675 is stored as slightly less and goes the wrong way",
+          "Exact figures are kept; only what is shown or charged is rounded",
+          "The rule is for new figures. What was sent or graded stays as it was, and the page says how many",
+          "If the rounded lines and the total differ, the sentence gives the difference"
+        ],
+        "states": [
+          "The usual rule: 2 decimals, a half goes up",
+          "A half to the even digit",
+          "Round each line first: the total no longer matches the exact one",
+          "No decimals",
+          "Your own value",
+          "Not allowed to change it: who can"
+        ],
+        "keyboard": [
+          "Tab: decimals, rule, total, save, own value",
+          "Arrow keys: change the rule",
+          "Enter in the form: save. In the own value it does nothing"
+        ],
+        "phone": "Settings first, the tables below. All three columns still fit; the reason wraps.",
+        "a11y": [
+          "Rules are ordinary radio buttons with their example as part of the name",
+          "The sentence under the total is read out when it changes",
+          "The grey digits are still readable text"
+        ],
+        "copy": [
+          "Nearest, a half goes up, with 2.5 to 3. Not ROUND_HALF_UP",
+          "Give the known name as an extra: Also called banker’s rounding",
+          "The lines add up to 53,353.58, 0.01 more than the total"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page; for a quick look only the decimals and the table"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A panel in a spreadsheet, with the marked cells as the examples"
+        },
+        {
+          "formFactor": "api",
+          "ref": "",
+          "how": "The rule as two named fields, decimals and way, sent back with each result"
+        }
+      ],
+      "alternatives": [
+        "full-and-lined-up",
+        "estimates-and-ranges",
+        "number-fields/number-input"
+      ],
+      "states": [
+        "default",
+        "half-to-even",
+        "each-line-first",
+        "no-decimals",
+        "own-value",
+        "not-allowed"
+      ],
+      "height": 840,
+      "width": "container",
+      "apps": [
+        "any",
+        "accounting",
+        "education"
       ]
     }
   ],

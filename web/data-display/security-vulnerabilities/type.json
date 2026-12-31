@@ -3,7 +3,7 @@
   "name": "Security weak spots",
   "section": "data-display",
   "job": "See the known weak spots in your software and fix the most dangerous first.",
-  "summary": "Vulnerability list, weak lines in your code, fixes by update, dashboard, score, image scan, test report, parts.",
+  "summary": "Vulnerability list, weak lines, leaked keys, fixes by update, dashboard, score, image scan, test report, parts.",
   "usefulness": 30,
   "aka": [
     "vulnerabilities",
@@ -38,7 +38,14 @@
     "data flow",
     "taint analysis",
     "source to sink",
-    "autofix"
+    "autofix",
+    "secret scanning",
+    "leaked secrets",
+    "exposed API key",
+    "secret and key finder results",
+    "hard-coded credentials",
+    "rotate a key",
+    "revoke a key"
   ],
   "tags": [
     "security",
@@ -94,6 +101,11 @@
       "if": "The weak spot is in code your own team wrote",
       "use": "weak-lines-in-your-code",
       "because": "No update cures it. It shows the line, how input gets there and a fix to take over."
+    },
+    {
+      "if": "A key or password was found in the code",
+      "use": "leaked-keys-in-code",
+      "because": "No update cures it. It has to be replaced and switched off, and in that order nothing breaks."
     }
   ],
   "compare": {
@@ -167,6 +179,13 @@
         "Developers who wrote it",
         "Parts made by others",
         "Large: must read code"
+      ],
+      "leaked-keys-in-code": [
+        "Which keys still work",
+        "One key or password",
+        "Developers, whoever runs it",
+        "Keys no provider can check",
+        "Large: links to each provider"
       ]
     }
   },
@@ -186,7 +205,8 @@
     "Closing without a reason. Later nobody knows whether it was a false alarm or a risk somebody accepted",
     "Titles made of codes. Say what can happen, and keep the number small beside it",
     "A score people chase for its own sake. Show what each point stands for, and let steps be left out openly",
-    "Showing a password that was found in the code. Show dots: the page would spread it further"
+    "Showing a password that was found in the code. Show dots: the page would spread it further",
+    "Deleting the line and thinking the leak is mended. The key stays in every older version, so it has to be switched off."
   ],
   "usedIn": [
     "admin-panels",
@@ -204,7 +224,8 @@
     "drawers",
     "approvals",
     "contracts",
-    "code-reviews"
+    "code-reviews",
+    "integrations"
   ],
   "sources": [
     {
@@ -390,6 +411,30 @@
       "url": "https://cwe.mitre.org/data/definitions/209.html",
       "publisher": "MITRE",
       "howUsed": "Number and name of the rule used in the demo of weak-lines-in-your-code.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Evaluating alerts from secret scanning",
+      "url": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/evaluating-alerts",
+      "publisher": "GitHub",
+      "howUsed": "Whether a secret is active, inactive or unknown, and working ones first. Basis for leaked-keys-in-code.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Resolving alerts from secret scanning",
+      "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/resolving-alerts",
+      "publisher": "GitHub",
+      "howUsed": "Replace the key first so that nothing breaks, then close the alert with a reason.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Removing sensitive data from a repository",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+      "publisher": "GitHub",
+      "howUsed": "A key that is switched off may stay in the old versions; rewriting them is usually not needed.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1352,6 +1397,117 @@
       ],
       "height": 900,
       "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "leaked-keys-in-code",
+      "name": "Leaked keys in the code (secret scanning)",
+      "usefulness": 29,
+      "idea": "Each key found in the code: does it still work, what does it open, and four steps in the right order.",
+      "bestFor": "Every team whose code uses keys and passwords of other services: payments, mail, maps, databases.",
+      "avoidWhen": "The weak spot is in a part made by others. An update mends that; a leaked key it does not.",
+      "tradeoffs": {
+        "gains": [
+          "Whether it still works says at once which one is urgent",
+          "The order protects from switching off a key that is still needed",
+          "One step is open at a time, with one button"
+        ],
+        "costs": [
+          "Not every provider says whether a key works",
+          "Making and switching off keys from here needs a link to each provider",
+          "Test keys and examples are found too"
+        ]
+      },
+      "seenIn": [
+        "GitHub secret scanning"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title: how many keys, how many still work. When and what was read, older versions included",
+          "List: kind of key, Still works, Not known or Switched off, file and line",
+          "The chosen key: what it opens, when it was last used and by whom, the line with the key as dots and its last characters",
+          "Four numbered steps: make a new key, use it everywhere, switch the old one off, take it out of the code",
+          "This is no leak, with a reason"
+        ],
+        "flow": [
+          "The key that works and opens the most is chosen",
+          "Make a new key: it goes into the secret store without being shown",
+          "Move what reads the old key to the new one",
+          "Switch the old key off. If something of ours still used it in the last minutes, the step says what, and offers to move that first",
+          "Take the line out of the code with a ready change",
+          "The finding closes and moves to Closed"
+        ],
+        "behaviour": [
+          "Order: working, not known, switched off; the row keeps its place while you work on it",
+          "The full key is never shown, copied or put into a message",
+          "A step opens when the one before is done. Done steps shrink to one line",
+          "If somebody unknown used the key, Switch the old one off now is offered at the first step. It names what stops working and asks once more. The step is then ticked and the others follow",
+          "Switching off cannot be undone, so it is the only red filled button",
+          "Older versions of the code keep the dead key. The page says how many and that this is all right",
+          "A key that was off already starts at the last step"
+        ],
+        "states": [
+          "A working key, step 1",
+          "The old key is still in use: warning at step 3",
+          "All four steps done, under Closed",
+          "Not known whether it works: treated as working",
+          "Already off: only the code is left",
+          "Nothing found"
+        ],
+        "keyboard": [
+          "Tab: list, then the steps",
+          "Enter on a row: open the key, the focus goes to its title",
+          "After each step the focus goes to the title of the next one",
+          "In the question Keep it on has the focus"
+        ],
+        "phone": "List first, one key on its own page with a way back. The steps stay in one column, buttons take the full width.",
+        "a11y": [
+          "The open step is marked as the current one",
+          "The state of a key is a word in a badge, not only a colour",
+          "New key made and Old key is off are read out"
+        ],
+        "copy": [
+          "It opens: Take payments and give refunds. Not Scope: payments.write",
+          "Still works and Switched off, not Active and Revoked",
+          "Nightly report still uses the old key. It would stop working."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The alert with what it opens, and Switch it off now for an emergency; the rest at a desk"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "A private note to whoever wrote the line, never into a shared channel"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The change is held back before it leaves the computer: file, line and what to do instead"
+        }
+      ],
+      "alternatives": [
+        "weak-lines-in-your-code",
+        "vulnerability-list",
+        "integrations/keys-shown-once",
+        "integrations/connection-expired"
+      ],
+      "states": [
+        "default",
+        "old-key-in-use",
+        "not-known",
+        "already-off",
+        "all-done",
+        "nothing-found"
+      ],
+      "height": 820,
+      "width": "container",
       "apps": [
         "any"
       ]

@@ -81,5 +81,5 @@ The list of homes first. A home opens over it with All homes to go back. The bar
 ## Also consider
 
 - [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md): Go through the same checks on the spot, record what is wrong with proof, and get it put right.
-- [Cleaner's own room list](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/cleaner-room-list.md) in Housekeeping and guest requests: One room fills the screen: what to do, by when, and one button. The next rooms stand below.
+- [Cleaner's own room list](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/cleaner-room-list.md) in Housekeeping, guest requests and check-out: One room fills the screen: what to do, by when, and one button. The next rooms stand below.
 - [Messages around a stay](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/messages-around-a-stay.md): All messages to one guest on a line around arrival and departure: sent, next, or stopped, and why.

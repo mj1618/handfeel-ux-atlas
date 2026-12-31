@@ -3,7 +3,7 @@
 
 Three groups: what you set up, what companies take, what your card pays. Each says what you can do.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings and tidying up: ending contracts, changing the rent, finding old subscriptions
@@ -76,3 +76,4 @@ Name and amount on one line, the buttons under them.
 - [Upcoming payments list](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/upcoming-payments-list.md): Payments by date, with the day your money runs short marked. Press one to skip, move or stop it.
 - [Transactions by merchant](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transactions-by-merchant.md) in Transaction history pages: One line per payee: how often, usual amount, twelve small bars and what comes next.
 - Alternative to [Subscriptions found for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/subscriptions-found.md): Regular charges picked out of past payments, with the yearly cost, price rises and a way to cancel.
+- Alternative to [Move payments from my old bank](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/move-from-my-old-bank.md): Wages, direct debits and standing orders come over from another bank: all, or the ones you tick.

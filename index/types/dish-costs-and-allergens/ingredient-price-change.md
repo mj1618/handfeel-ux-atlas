@@ -3,7 +3,7 @@
 
 Enter the new price of one ingredient and see which dishes now cost too much.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Kitchens that buy at changing prices and enter invoices by hand
@@ -73,3 +73,4 @@ One column. Each dish takes three lines: name, before and after, the box. The bu
 - [Dish margin table](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/dish-margin-table.md): All dishes in one table, dearest to make first, with what each one keeps.
 - [Swap an ingredient](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/swap-an-ingredient.md): Compare a replacement: money saved, and allergens it adds to each dish, before you swap.
 - [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md): Set prices by customer group, amount and date.
+- Alternative to [Prices from a photo of the supplier bill](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/prices-from-the-supplier-bill.md): Photograph the bill. The jumps stand on top, with the dishes they hurt, and one press takes the prices over.

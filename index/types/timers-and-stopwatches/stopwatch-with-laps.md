@@ -3,7 +3,7 @@
 
 Press Start and large digits count up. Lap writes each round into a list.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Timing one thing: a run, a test, a talk, a step of work.
@@ -75,4 +75,6 @@ The same column. The digits take the full width, the buttons sit under them, abo
 - [Analogue stopwatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/analogue-stopwatch.md): A hand goes round once a minute, and each lap leaves its number on the rim.
 - [Group stopwatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/group-stopwatch.md): One clock for all. Press a person’s name each time they pass, and their lap is saved.
 - [Timer with idle correction](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/timer-that-forgives.md) in Time tracking and timesheets: Press Start and Stop. If it ran too long, it asks when you really stopped.
+- Alternative to [Speaker timer with amber and red](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/speaker-timer.md): You run the clock at the desk. The speaker sees huge digits that turn amber, then red.
 - Alternative to [Reading timer and goal for the year](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/reading-timer-and-year-goal.md) in Lists of books and films: Time your reading, type the page you reached, and see if your goal for the year holds.
+- Alternative to [Reaction and typing speed test](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/speed-test.md) in Puzzles and mini games: Press when the field turns green, or type for 30 seconds: one figure, beside your last results.

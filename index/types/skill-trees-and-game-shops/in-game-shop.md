@@ -3,7 +3,7 @@
 
 Cards with a price and what gets better. The dialog shows your coins before and after.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every game with money that is earned by playing
@@ -77,4 +77,5 @@ Two cards beside each other. The dialog comes up from the bottom with its button
 - [Premium currency store with real prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/premium-currency-store.md): Shows the thing you want in real money and sells exactly the gems that are missing.
 - [Shop categories: menu and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md): Get shoppers from a broad category to the right shelf.
 - [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
+- Alternative to [Pick one of three](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/pick-one-of-three.md): At each new level the game stops and offers three chance upgrades. Take one, or swap all three once.
 - Alternative to [Item details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/item-details-panel.md): Choose a thing on the left. The panel on the right shows it large, with bars and its actions.

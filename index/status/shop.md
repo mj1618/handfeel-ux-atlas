@@ -445,7 +445,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Travel with a pet request `travel-with-pet-request` | flow | 22 | built | `traveller-details` | 1 of 3 | Ask for a place for an animal: kind, weight, carrier and papers |
 | View from seat preview `view-from-seat` | component | 22 | built | `seat-maps` | 1 of 3 | What you see of the stage or field from there |
 | Ask for a later delivery date `ask-for-later-delivery` | component | 21 | built | `order-handling` | 1 of 2 | The seller proposes more days with a reason; the buyer agrees or refuses before a deadline |
-| Meal account and pre-order `school-lunch` | screen | 21 | mapped |  | 0 of 3 | Choose meals for days ahead and top up the balance |
+| Meal account and pre-order `school-lunch` | screen | 21 | built | `parent-portals` | 1 of 3 | Choose meals for days ahead and top up the balance |
 | Tap list `tap-list` | component | 21 | built | `drinks-menus` | 3 of 3 | Beers on now with style, strength, glass sizes, price and how full the keg is |
 | Award chart `award-chart` | section | 20 | built | `booking-with-points` | 3 of 3 | Table of what a reward costs in points by distance, zone or class |
 | Barcode maker `barcode-generator` | component | 20 | reviewed | `printed-documents` | 1 of 2 | Give products codes and print them |
@@ -459,14 +459,14 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Book with points `points-booking` | flow | 20 | built | `booking-with-points` | 4 of 4 | Pay for travel or stays with points |
 | Prepaid dinner ticket `prepaid-dining` | flow | 20 | built | `ticket-pickers` | 1 of 2 | Buy a seat at a set menu, paid ahead |
 | Range and buying plan `range-planning` | screen | 20 | built | `assortment-planning` | 4 of 4 | Decide what each shop sells and how much money is left to buy |
-| Ride code check `ride-code-check` | component | 20 | mapped |  | 0 of 2 | Prove it is the right car |
+| Ride code check `ride-code-check` | component | 20 | built | `ride-booking` | 1 of 2 | Prove it is the right car |
 | Sample order `sample-order` | flow | 20 | built | `buying-choices` | 1 of 3 | Order fabric, paint or paper samples first |
 | Sell own art on products `sell-art-on-products` | flow | 20 | built | `selling-forms` | 1 of 3 | Turns a picture into prints, shirts or mugs made on order: products, crop, share of the price |
 | Shopping challenges `shopping-challenges` | section | 20 | mapped |  | 0 of 2 | Do a few things in a month for extra points |
 | Product sourcing finder `sourcing-finder` | page | 20 | built | `assortment-planning` | 2 of 2 | Find goods to sell without holding stock |
 | Sponsor a child or animal `sponsor-someone` | flow | 20 | built | `ways-to-give` | 1 of 3 | Monthly support for one person, animal or place with letters back |
 | Weigh at the till `till-scale` | component | 20 | built | `point-of-sale` | 1 of 3 | Price by weight from a scale |
-| Train carriage position `train-formation` | component | 20 | mapped |  | 0 of 2 | Where to stand for your seat, bikes or a quiet car |
+| Train carriage position `train-formation` | component | 20 | built | `flight-and-ride-status` | 1 of 2 | Where to stand for your seat, bikes or a quiet car |
 | Virtual currency shop `virtual-currency` | screen | 20 | built | `skill-trees-and-game-shops` | 1 of 4 | Buy packs of coins or credits used inside an app |
 | Cancel a shipping label `void-shipping-label` | component | 20 | built | `shipments` | 1 of 4 | Label made but not used: cancel in time and get the money back |
 | Wardrobe and outfit planner `wardrobe-planner` | screen | 20 | built | `home-inventory` | 1 of 3 | Keep pictures of your clothes and put outfits together |
@@ -488,7 +488,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Parametric part search `parametric-part-search` | page | 18 | mapped |  | 0 of 3 | Narrow thousands of parts by many measured values, picked in lists side by side |
 | Price match request `price-match` | flow | 18 | mapped |  | 0 of 2 | Ask a shop to meet a lower price elsewhere |
 | Digital product passport `product-passport` | page | 18 | mapped |  | 0 of 3 | Where a thing came from, what is in it and how to repair or resell it |
-| Supplier shop inside a buying system `punchout` | flow | 18 | mapped |  | 0 of 2 | Shop at a supplier, then bring the cart back for approval |
+| Supplier shop inside a buying system `punchout` | flow | 18 | built | `purchase-requests` | 1 of 3 | Shop at a supplier, then bring the cart back for approval |
 | Scan a receipt for points `receipt-scan-points` | flow | 18 | mapped |  | 0 of 2 | Photograph a paper receipt to get points or cash back |
 | Business or private seller notice `seller-trader-status` | component | 18 | mapped |  | 0 of 3 | Says if a seller is a firm or a private person, who they are and which rights follow |
 | Shelf plan and check `shelf-planogram` | screen | 18 | mapped |  | 0 of 3 | Where each product stands on a shelf, and if it does |

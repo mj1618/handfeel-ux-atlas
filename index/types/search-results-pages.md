@@ -3,8 +3,8 @@
 
 Find the right thing among everything a search brought back.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: search-results-pages/public-register, search-results-pages/strength-of-each-match.
-11 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: search results page, SERP, global search, site search, search page, results list, faceted search, federated search, universal search, enterprise search, no results page, search listing page, AI overview, two-pane search, near matches, partial matches, filter relaxation, search inside documents, full-text search, public register search, company register, register lookup, licence check, license lookup, professional register, verify a professional, match quality, match strength, relevance score, search confidence label, weak matches.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: search-results-pages/public-register, search-results-pages/strength-of-each-match, search-results-pages/court-cases-still-valid.
+12 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: search results page, SERP, global search, site search, search page, results list, faceted search, federated search, universal search, enterprise search, no results page, search listing page, AI overview, two-pane search, near matches, partial matches, filter relaxation, search inside documents, full-text search, public register search, company register, register lookup, licence check, license lookup, professional register, verify a professional, match quality, match strength, relevance score, search confidence label, weak matches, case law search, legal research results, citator, overruled cases, citation check, good law check.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If results are long texts, and people look for one sentence in them: **Matching passages inside each document** (`matching-passages-inside-documents`). The sentence stands on the results page, and a press opens the document there instead of on page 1.
 - If people check whether a person or firm is licensed, before they trust them: **Public register with status of each entry** (`public-register`). The status is in the row, similar names stand apart, and the search can be proved. Not tested yet.
 - If people type several words, and few results have them all: **Strength of each match** (`strength-of-each-match`). Each result says what it has and what it lacks, and weak ones stand apart. Not tested yet.
+- If a result may be out of date, and relying on it does harm, as with court cases: **Court case search with a mark for what still counts** (`court-cases-still-valid`). Each hit says if later cases followed, doubted or overruled it, and by which one. Not tested yet.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Results on a map | Where the results are | Press a pin, move or zoom | Open one, then Next four times | No address: kept off the map | Map or list, one button | Large, needs a map service |
 | Public register with status of each entry | Exact names with their status | Type the number instead | Status in the row, open none | One kind: entries | Status under the name | Medium, plus true data |
 | Strength of each match | Results that have every word | Strong only, one press | Words that fit are named | Mixed, kind named per row | Level above the title | Medium: levels need trying |
+| Court case search with a mark for what still counts | The case, passage and its mark | Court, year, leave out overruled | Passage and mark in the row | One kind: court cases | Mark under the passage | Large: later cases must be read |
 
 ## Options
 
@@ -94,6 +96,11 @@ Type a name or number. Exact entries come first with valid, limited or ended, an
 Each result says strong, partly or weak, and which words it has. Weak ones stand apart below. Best for: Searches with several words where few results have them all: documents, parts, candidates, cases. Avoid when: Short searches, where every result has the word, or records found by number.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/strength-of-each-match.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/strength-of-each-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/strength-of-each-match-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/strength-of-each-match.html)
 
+### 12. Court case search with a mark for what still counts (`court-cases-still-valid`)
+
+Each case shows court, year and passage, and a mark: still counts, doubted or overruled by which case. Best for: Legal research. Also standards, medical guidelines and rules that later ones replace. Avoid when: Nobody can say what replaced what. A mark that is not kept up to date is worse than none.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/court-cases-still-valid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/court-cases-still-valid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/court-cases-still-valid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/court-cases-still-valid.html)
+
 ## Pitfalls
 
 - An empty search field on the results page. Keep the words in it, so they can be changed.
@@ -110,6 +117,7 @@ Each result says strong, partly or weak, and which words it has. Weak ones stand
 - Showing 'nothing found' when the search itself failed.
 - Keeping the zoomed-in map for a new search. The results are then outside the picture.
 - Showing near matches between the exact ones without a word. Keep them apart and say what each one misses.
+- Showing a rule, case or document that has been replaced like any other. Say by what and when.
 
 ## Test results
 

@@ -3,7 +3,7 @@
 
 Before you press play: the age, and how strong violence, language and other things are.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Films, series, games and books for families, schools and people who avoid some scenes.

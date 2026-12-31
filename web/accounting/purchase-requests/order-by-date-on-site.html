@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order dates counted back from the day needed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  /* ---- this option ---- */
+  .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; } .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; } .key li { display: flex; align-items: center; gap: 6px; } .key i { width: 16px; height: 8px; border-radius: 2px; }
+  .r, .scale { display: grid; grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1.5fr) 116px; gap: 4px 20px; align-items: center; }
+  .scale { padding-bottom: 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .tk { position: relative; height: 20px; } .tk span { position: absolute; left: var(--x); white-space: nowrap; padding-left: 4px; border-left: 1px solid var(--line); }
+  .it { border-top: 1px solid var(--line); } .r { min-height: 68px; padding: 10px 0; } .by b { display: block; font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; } .by small, .nm small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .by .bad, .nm .bad { color: var(--bad); } .by .warn { color: var(--warn); }
+  .nm { display: grid; min-width: 0; } .nm button { justify-self: start; min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; display: flex; gap: 4px; align-items: center; } .nm button:hover { text-decoration: underline; text-underline-offset: 3px; } .nm button .ui-icon { flex: none; transition: transform var(--dur-2); } .nm [aria-expanded=true] .ui-icon { transform: rotate(90deg); }
+  .ln { position: relative; height: 32px; background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat; } .ln i { position: absolute; left: var(--x); width: var(--w); top: 11px; height: 10px; } .ap, .key .ap { background: var(--text-muted); } .de, .key .de { background: color-mix(in oklab, var(--text-muted) 42%, var(--surface)); } .la, .key .la { background: var(--bad); }
+  .ln .ap { border-radius: 3px 0 0 3px; } .ln .de { border-radius: 0 3px 3px 0; } .ln .la { border-radius: 0 3px 3px 0; } .ln .now { top: 0; width: 2px; height: 32px; background: var(--primary); } .ln .fl { top: 2px; width: 2px; height: 28px; background: var(--text); } .ln .fl::after { content: ""; position: absolute; left: 2px; top: 0; border: 5px solid transparent; border-left: 8px solid var(--text); border-right: 0; }
+  .key .now { width: 2px; height: 14px; background: var(--primary); } .key .fl { width: 2px; height: 14px; background: var(--text); }
+  .go { display: flex; justify-content: end; } .ex { display: grid; gap: 16px; padding: 4px 0 20px 124px; } .ex .f { display: flex; flex-wrap: wrap; gap: 12px 16px; } .ex .f .ui-field { flex: 0 1 150px; min-width: 0; } .ex .f .ui-field:first-child { flex-basis: 190px; } .sumup { padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); }
+  .gr { padding: 24px 0 8px; font-weight: var(--fw-strong); } .gr:first-child { padding-top: 0; }
+  @media (max-width: 980px) { .r, .scale { grid-template-columns: 96px minmax(0, 1fr) 116px; } .scale { display: none; } .ln { grid-column: 2 / -1; grid-row: 2; } .ex { padding-left: 0; } }
+  @media (max-width: 560px) { .r { grid-template-columns: 84px minmax(0, 1fr); gap: 4px 12px; } .go { grid-column: 2; justify-content: start; } .ln { display: none; } .ex .f .ui-field, .ex .f .ui-field:first-child { flex: 1 1 130px; } .ex .f .ui-field:first-child { flex-basis: 100%; } .key { display: none; } .nm button { min-height: 32px; } }
+</style>
+</head>
+<body>
+<header class="top"><h1>What to order when</h1><div class="top__end ui-small ui-muted">Hartwell Dental, job 2231</div></header>
+<main class="wrap" id="main">
+  <div class="hd"><p id="say" tabindex="-1" role="status"></p><ul class="key" id="key"><li><i class="ap"></i>Getting a yes</li><li><i class="de"></i>Delivery</li><li><i class="la"></i>Too late</li><li><i class="now"></i>Today</li><li><i class="fl"></i>Needed on site</li></ul></div>
+  <div class="scale" id="scale" aria-hidden="true"><span>Order by</span><span>Item</span><div class="tk" id="tk"></div><span></span></div>
+  <div id="list"></div>
+</main>
+<div class="wrap" id="none" hidden><div class="ui-empty"><i data-ui-art="calendar"></i><h3>Nothing to order for this job yet</h3><p>Add what the job needs and the day it has to be on site. You then see the last day to order each item.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="fill">Bring items over from the quote</button></div></div></div>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+
+  /* ---- this option ---- */
+  const WORK = { cab: 'Cabling', ceil: 'Ceiling work', scr: 'Screens', move: 'Moving in' }, START = { cab: '2027-01-18', ceil: '2027-01-27', scr: '2027-02-08', move: '2027-02-15' };
+  /* item, supplier, work it is for, days to get a yes, days to deliver, spare days, price, state, ordered on, arrives */
+  const ITEMS = [['Backup battery for the server room', 'Ashgrove Electrical', 'cab', 3, 24, 3, 2180], ['Door reader and lock', 'Kestrel Components', 'ceil', 5, 21, 2, 940], ['Wi-Fi points, 8', 'Kestrel Components', 'ceil', 2, 14, 2, 1592], ['Network cable, 600 m', 'Ashgrove Electrical', 'cab', 0, 5, 2, 390], ['Laptops, 6', 'Kestrel Components', 'move', 3, 18, 3, 11340], ['Reception screen, 55 inch', 'Kestrel Components', 'scr', 2, 10, 2, 1290], ['Desk phones, 12', 'Kestrel Components', 'move', 0, 0, 2, 1740, 'way', '2026-12-14', '2027-01-20'], ['Patch panels, 4', 'Ashgrove Electrical', 'cab', 0, 0, 2, 312, 'here', '2026-12-01', '2026-12-18']];
+  const TODAY = '2026-12-28', T0 = D.fromIso('2026-12-14'), SPAN = 70, add = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5), x = (iso) => Math.max(0, Math.min(100, (D.fromIso(iso) - T0) / 864e5 / SPAN * 100)) + '%', w = (n, from = '2027-01-01') => Math.max(0, n - Math.max(0, gap(from, '2026-12-14'))) / SPAN * 100 + '%';
+  const plain = (n) => money(n).replace('.00', '');
+  let I = [], S = {}, open = '';
+  /* nobody orders on a Saturday, a Sunday or 1 January: the last working day before counts */
+  const back = (iso) => { while ([0, 6].includes(D.fromIso(iso).getDay()) || iso === '2027-01-01') iso = add(iso, -1); return iso; };
+  function calc(i) { const need = S[i.work], by = back(add(need, -(i.yes + i.del + i.spare))), left = gap(TODAY, by), arrive = i.state ? i.arrive : add(TODAY, i.yes + i.del), late = gap(need, arrive); return { need, by, left, arrive, late: late > 0 ? late : 0 }; }
+  const words = (i, c) => i.state === 'here' ? 'On site since ' + day(i.arrive) : i.state === 'way' ? `Here on ${day(i.arrive)}` : c.left < 0 ? `${plural(-c.left, 'day')} ${c.late ? 'too late' : 'ago'}` : c.left === 0 ? 'Today' : c.left === 1 ? 'Tomorrow' : `in ${c.left} days`;
+  function row(i) {
+    const c = calc(i), on = open === i.id, from = i.state ? i.on : c.left < 0 ? TODAY : c.by, a = i.state ? 0 : i.yes, dl = i.state ? gap(i.on, i.arrive) : i.del, ok = c.late ? gap(add(from, a), c.need) : dl;
+    return `<div class="it" data-id="${i.id}"><div class="r"><div class="by"><b>${i.state ? 'Ordered' : day(c.by)}</b><small class="${i.state ? '' : c.late ? 'bad' : c.left < 4 ? 'warn' : ''}">${words(i, c)}</small></div>
+      <div class="nm"><button type="button" data-open aria-expanded="${on}">${esc(i.name)}${ui.icon('chevron-right', 'sm')}</button><small>${c.late ? `<span class="bad">Here on ${day(c.arrive)}. Holds up ${WORK[i.work].toLowerCase()} by ${plural(c.late, 'day')}</span>` : `For ${WORK[i.work].toLowerCase()}, ${day(c.need)}`}</small></div>
+      <div class="ln" role="img" aria-label="${i.state ? `Ordered ${day(i.on)}` : `Order by ${day(c.by)}`}, arrives ${day(i.state || c.late || c.left < 0 ? c.arrive : add(c.by, i.yes + i.del))}, needed ${day(c.need)}">${a ? `<i class="ap" style="--x:${x(from)};--w:${w(a)}"></i>` : ''}<i class="de" style="--x:${x(add(from, a))};--w:${w(Math.min(dl, ok), add(from, a))}"></i>${c.late ? `<i class="la" style="--x:${x(c.need)};--w:${w(c.late)}"></i>` : ''}<i class="now" style="--x:${x(TODAY)}"></i><i class="fl" style="--x:${x(c.need)}"></i></div>
+      <div class="go">${i.state ? '' : `<button class="ui-btn${i.id === lead() ? ' ui-btn--primary' : ''}" type="button" data-order aria-label="${i.yes ? 'Ask to buy' : 'Order'}: ${esc(i.name)}">${i.yes ? 'Ask to buy' : 'Order'}</button>`}</div></div>${on ? more(i, c) : ''}</div>`;
+  }
+  const num = (id, label, v, dis) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-control"><input class="ui-input ui-input--num" id="${id}" inputmode="numeric" autocomplete="off" value="${v}"${dis ? ' readonly' : ''}><span class="ui-control__affix">days</span></div></div>`;
+  function more(i, c) {
+    return `<div class="ex"><div class="f"><div class="ui-field"><label class="ui-label" for="st">${WORK[i.work]} starts</label><div class="ui-control" data-ui-date><input class="ui-input" id="st" data-value="${c.need}" data-min="${TODAY}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>${i.state ? '' : num('spare', 'Spare days', i.spare) + num('del', 'Delivery', i.del) + num('yes', 'Getting a yes', i.yes)}</div><p class="sumup" id="why" aria-live="polite">${why(i, c)}</p>${c.late && !i.state ? `<div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" data-fast>Express, ${Math.ceil(i.del / 3)} days, ${plain(Math.round(i.price * 0.06 / 5) * 5)} more</button><button class="ui-btn" type="button" data-move>Move ${WORK[i.work].toLowerCase()} to ${day(monday(c.arrive))}</button></div>` : ''}</div>`;
+  }
+  const monday = (iso) => { while ([0, 6].includes(D.fromIso(iso).getDay())) iso = add(iso, 1); return iso; };
+  const why = (i, c) => { const o = I.filter((k) => k.work === i.work && k !== i).length, also = o ? ` ${plural(o, 'other item')} on this list ${o === 1 ? 'is' : 'are'} for the same work.` : ''; return i.state ? `${i.state === 'here' ? 'On site' : 'Here'} ${plural(Math.max(0, gap(i.arrive, c.need)), 'day')} before it is needed.${also}` : `${day(c.need)}, less ${plural(i.spare, 'spare day')}, ${i.del} for delivery and ${i.yes} for the yes: order by <b>${day(c.by)}</b>.${also}`; };
+  const todo = () => I.filter((i) => !i.state).sort((a, b) => calc(a).by.localeCompare(calc(b).by)), lead = () => todo()[0]?.id;
+  function draw(focus) {
+    const t = todo(), done = I.filter((i) => i.state).sort((a, b) => b.arrive.localeCompare(a.arrive)), late = t.filter((i) => calc(i).late).length, tight = t.filter((i) => !calc(i).late && calc(i).left < 7).length;
+    by('main').hidden = !I.length; by('none').hidden = !!I.length;
+    by('say').innerHTML = !t.length ? '<b>Everything is ordered.</b>' : `${late ? `<b class="bad">${late} ${late === 1 ? 'item holds' : 'items hold'} up the work.</b> ` : '<b>Nothing holds up the work.</b> '}${tight ? `${tight} more to order this week.` : `The next order is due on ${day(calc(t.find((i) => !calc(i).late) || t[0]).by)}.`}`;
+    by('tk').innerHTML = ['2026-12-14', '2027-01-01', '2027-02-01'].map((d) => `<span style="--x:${x(d)}">${D.MONTHS[D.fromIso(d).getMonth()].slice(0, 3)}</span>`).join('');
+    by('list').innerHTML = t.map(row).join('') + (done.length ? `<h2 class="gr">Ordered</h2>${done.map(row).join('')}` : ''); if (focus) focusOn($(focus) || by('say'));
+  }
+  const item = (e) => I.find((i) => i.id === e.target.closest('.it').dataset.id);
+  const undoable = (text, change) => { const was = { S: { ...S }, I: I.map((i) => ({ ...i })) }; change(); draw('#say'); ui.toast(text, { action: 'Undo', ms: 10000, onAction() { S = was.S; I = was.I; draw('#say'); } }); };
+  by('list').addEventListener('click', (e) => {
+    if (e.target.closest('[data-open]')) { const i = item(e); open = open === i.id ? '' : i.id; return draw(`[data-id="${i.id}"] [data-open]`); }
+    if (e.target.closest('[data-order]')) { const i = item(e); return undoable(i.yes ? `Imogen is asked about: ${i.name}. It is ordered as soon as she says yes.` : `Ordered: ${i.name}`, () => { i.state = 'way'; i.on = TODAY; i.arrive = add(TODAY, i.yes + i.del); if (open === i.id) open = ''; }); }
+    if (e.target.closest('[data-fast]')) { const i = item(e); return undoable(`Express for ${i.name}`, () => { i.del = Math.ceil(i.del / 3); }); }
+    if (e.target.closest('[data-move]')) { const i = item(e), d = monday(calc(i).arrive); undoable(`${WORK[i.work]} now starts on ${day(d)}`, () => { S[i.work] = d; }); }
+  });
+  by('list').addEventListener('change', (e) => { if (!['spare', 'del', 'yes'].includes(e.target.id)) return; const i = item(e), v = e.target.value.trim(), k = e.target.id; if (!/^\d{1,3}$/.test(v)) { e.target.value = i[k]; return; } i[k] = Number(v); setTimeout(() => { const f = document.activeElement?.id; draw(f && by(f) ? '#' + f : ''); }); });
+  by('list').addEventListener('ui:change', (e) => { const v = e.detail.value; if (!e.target.closest('.ex') || !v) return; const i = item(e); if (S[i.work] === v) return; if (v < TODAY) { const f = e.target.closest('.ui-field'); $('.ui-error', f)?.remove(); f.insertAdjacentHTML('beforeend', '<p class="ui-error" role="alert">Choose today or later</p>'); return; } undoable(`${WORK[i.work]} now starts on ${day(v)}`, () => { S[i.work] = v; }); });
+  const load = () => { I = ITEMS.map(([name, from, work, yes, del, spare, price, state, on, arrive], n) => ({ id: 'n' + n, name, from, work, yes, del, spare, price, state, on, arrive })); S = { ...START }; };
+  by('fill').addEventListener('click', () => { load(); draw('#say'); });
+  document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'empty') I = []; else load(); if (s === 'late-item-open') open = 'n0'; if (s === 'work-moved') S.cab = '2027-02-01'; if (s === 'all-ordered') I.forEach((i) => { if (!i.state) { i.state = 'way'; i.on = '2026-12-0' + (i.id === 'n0' ? 3 : 8); i.arrive = add(i.on, i.yes + i.del); } }); draw(); });
+}
+</script>
+</body>
+</html>

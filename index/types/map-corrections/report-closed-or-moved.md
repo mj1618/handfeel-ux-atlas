@@ -3,7 +3,7 @@
 
 Say what happened from a short list. One more question follows, and the map shows the result.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, offices and restaurants that close, move or are on the map twice.
@@ -80,4 +80,5 @@ The same list below a strip of map. The follow-up scrolls into view. The new spo
 - [Suggest an edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/suggest-an-edit.md): The details of a place become a form. Change what is wrong, and the old value stays beside it.
 - [Move the pin](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/move-the-pin.md): Drag the pin to the right door. A line shows how far it moved from the old spot.
 - [Report form, type first](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/type-first-report.md) in Reporting a problem and putting it right: Choose what is wrong from six tiles, then only say where it is.
+- Alternative to [Still there? Asked in passing](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/still-there-in-passing.md): Just after you pass a reported hazard, two large buttons ask if it is still there. Ignore it and it goes.
 - Alternative to [Quick questions about nearby places](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/quick-questions.md): The map asks one yes or no question at a time about places near you.

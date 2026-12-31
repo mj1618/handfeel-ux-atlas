@@ -3,7 +3,7 @@
 
 Say who sits together and who must not. It suggests the tables and marks every clash.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weddings, gala dinners, sponsor tables, training groups and school classes.

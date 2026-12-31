@@ -90,3 +90,4 @@ Text first, library below it. After Put it in the text scrolls into view with th
 - [Text shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/text-shortcuts.md): Type a short code such as ;pay and the whole text takes its place.
 - [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
 - [Text with merge fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/text-with-merge-fields.md) in Message and email templates: Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
+- Alternative to [Sales battle card](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/answers-to-one-competitor.md) in Sales pipelines: Type the competitor’s name in a call: what they will say, your answer, where they are better.

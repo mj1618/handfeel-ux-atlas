@@ -3,7 +3,7 @@
 
 The line you wrote, how unsafe input gets there in steps, and a fix to take over.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that write their own code and have it read for weak spots at every change.
@@ -93,3 +93,4 @@ First only the list. A press opens the finding over the full width with “All w
 - [Fixes grouped by update](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/fixes-by-update.md): Tick updates and see how many weak spots they fix together.
 - [Penetration test report](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/penetration-test-report.md): Findings from a security test, each with proof, how to fix it and a second test.
 - [Code review pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md): Read a change to the code, talk about it and decide if it goes in.
+- Alternative to [Leaked keys in the code (secret scanning)](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/leaked-keys-in-code.md): Each key found in the code: does it still work, what does it open, and four steps in the right order.

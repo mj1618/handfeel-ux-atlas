@@ -3,7 +3,7 @@
 
 Sold homes as prices on a map and as cards. Tick the ones most like yours.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sitting with the seller and choosing homes together.
@@ -73,3 +73,4 @@ Price, map 300 px high, then the cards. A press on the map changes the price abo
 - [Comparable sales adjustment grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home/comparable-sales-adjustment-grid.md): Sold homes side by side. Each difference has an amount, and the price adds up below.
 - [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - [Suggested price range for sellers](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/suggested-price-range.md) in Price history and price advice: Type your price and a marker shows where it lies among what others really got.
+- Alternative to [Property report: owner, sales and risks](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home/property-history-report.md): All that is known of one address: owner, sales, loans, lot and risks, each with source and date.

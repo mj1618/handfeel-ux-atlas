@@ -3,7 +3,7 @@
 
 Minutes to your stop, each child as on or off the bus, and a button for “Not riding today”.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Schools, bus companies, day care and holiday camps that carry children.
@@ -83,3 +83,4 @@ Headline and children first, the map below them at 300 px, then Today and the me
 - [Report an absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/report-an-absence.md) in Parent portals and school reports: Who, when, how long and why as big buttons; the send button says it all in one sentence.
 - [Ride in progress with safety button](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/ride-in-progress.md): Minutes and number plate over a live map, with call, message, share and safety below.
 - [All stops with the train’s position](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/every-stop-with-live-position.md): Every stop on one line with planned and real time and platform. The train moves down the line.
+- Alternative to [Child drop-off and pick-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/drop-off-and-pick-up.md) in Checking people in at the door: Parents type a code, sign their children in or out, and leave a note for the day.

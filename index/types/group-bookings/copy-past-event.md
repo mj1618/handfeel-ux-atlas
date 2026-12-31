@@ -3,7 +3,7 @@
 
 Last time beside this time: choose the new date, check the prices and the old dates in the text.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Yearly dinners, monthly workshops, open days, tours: anything that ran before.

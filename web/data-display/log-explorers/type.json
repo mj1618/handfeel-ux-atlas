@@ -3,7 +3,7 @@
   "name": "Logs, errors and traces",
   "section": "data-display",
   "job": "Find out what went wrong in a system, when it began and whom it hit.",
-  "summary": "Request log, live stream, histogram, grouped errors, job log, trace, comparison, and a check of your own events.",
+  "summary": "Request log, live stream, histogram, grouped errors, patterns, job log, trace, comparison, and your own events.",
   "usefulness": 44,
   "aka": [
     "log viewer",
@@ -29,7 +29,12 @@
     "tracking plan check",
     "test events",
     "event tester",
-    "tag debugger"
+    "tag debugger",
+    "log patterns",
+    "log pattern groups",
+    "similar lines",
+    "log clustering",
+    "log template"
   ],
   "tags": [
     "logs",
@@ -82,6 +87,11 @@
       "if": "You have just built in events or a release changed them",
       "use": "events-from-my-device",
       "because": "It shows only your own clicks and says which event is missing, wrong or sent twice."
+    },
+    {
+      "if": "There are far too many lines to read, and you want to know what is new or has stopped",
+      "use": "alike-lines-counted",
+      "because": "A million lines become a page of patterns, and one never seen before stands on top."
     }
   ],
   "compare": {
@@ -166,6 +176,15 @@
         "Shows only your own",
         "Good, three views to switch",
         "Medium: list of expected events"
+      ],
+      "alike-lines-counted": [
+        "What is new in here?",
+        "No, lines only",
+        "Many lines with one shape",
+        "Medium",
+        "Very good, made for it",
+        "Good, as blocks",
+        "High: finding the patterns"
       ]
     }
   },
@@ -178,7 +197,8 @@
     "Filters as chips, as a side panel with counts, or typed as field:value",
     "Saved searches, and an alert made from a search",
     "Trace as a flame chart or as a list of steps by total time, beside the waterfall",
-    "Light or dark log area"
+    "Light or dark log area",
+    "How a gap looks in a pattern: a tinted word, a star or a box"
   ],
   "pitfalls": [
     "A list that moves while somebody reads it. Hold new lines back behind \"Show 12 new\", and stop following on the first scroll up.",
@@ -354,6 +374,22 @@
       "url": "https://www.twilio.com/docs/segment/connections/sources/debugger",
       "publisher": "Twilio Segment",
       "howUsed": "A live stream of up to 500 sampled events to confirm that calls arrive in the right form. Informed events-from-my-device.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Log patterns",
+      "url": "https://grafana.com/docs/grafana/latest/visualizations/simplified-exploration/logs/patterns/",
+      "publisher": "Grafana Labs",
+      "howUsed": "Fixed words stay and changing values become placeholders, volume over time for each pattern, include or hide a pattern. Basis for alike-lines-counted.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Discover value in log data with patterns",
+      "url": "https://docs.newrelic.com/docs/logs/ui-data/find-unusual-logs-log-patterns/",
+      "publisher": "New Relic",
+      "howUsed": "Variables shown as wildcards, and noticing what is unusual in known patterns. Basis for alike-lines-counted.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1270,6 +1306,120 @@
       "apps": [
         "analytics",
         "commerce",
+        "any"
+      ]
+    },
+    {
+      "id": "alike-lines-counted",
+      "name": "Log patterns: alike lines counted together",
+      "usefulness": 34,
+      "idea": "Lines that differ only in a number or name become one row with a count. New patterns stand on top.",
+      "bestFor": "Systems that write far more lines than anybody can read, and the first look after a release: what is new, what has gone silent?",
+      "avoidWhen": "You already know which request you want to see, or the log has only a few hundred lines a day.",
+      "tradeoffs": {
+        "gains": [
+          "A million lines fit on one page",
+          "A line never seen before stands out, even when it is not an error",
+          "Shows what stopped coming, which no search can find",
+          "No words to guess for a search"
+        ],
+        "costs": [
+          "Rare lines and free text do not fold well",
+          "Patterns change when somebody rewords a message, and then look new",
+          "The story of one request is lost: go to the lines for that"
+        ]
+      },
+      "seenIn": [
+        "Grafana Logs Drilldown",
+        "Datadog Log Patterns",
+        "New Relic log patterns"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, and a sentence: how many lines, of which time, folded into how many patterns",
+          "Search in the fixed words, order (New first, Most lines), level (All, Warnings, Errors)",
+          "Groups: New since yesterday, Gone silent, Seen before, each with its number of patterns",
+          "One row for each pattern: the text with a tinted word for each gap, level and system, bars for 24 hours, lines, lines the day before",
+          "An open row: what stood in the gaps, the last lines with the changing parts marked, and what can be done"
+        ],
+        "flow": [
+          "Read the new patterns first: errors, then warnings, then the rest",
+          "Press a row: it opens below itself",
+          "See that a gap was always the same value, or that all come from one place",
+          "Press Count each apart beside a gap with few values: the pattern becomes one row for each value",
+          "Hide a pattern that is only noise"
+        ],
+        "behaviour": [
+          "A gap is what differs between lines that are otherwise the same: numbers, ids, names, times, amounts",
+          "New means not one line in the 14 days before. Gone silent means it came every hour and has been missing for 20 minutes or more",
+          "In New first the order inside a group is errors, warnings, information, then most lines. Most lines is one plain list",
+          "Search looks at the fixed words and the system, not at the values in the gaps",
+          "Five lines are shown, 20 more on each press",
+          "Count each apart is offered for gaps with up to 5 values. The parts add up to the whole, and Count together again brings it back",
+          "Hiding is for you alone. The foot says how many lines are hidden and brings them back"
+        ],
+        "states": [
+          "New patterns on top",
+          "Most lines first",
+          "A pattern open",
+          "One gap counted apart",
+          "Nothing new since yesterday, said in words",
+          "Some patterns hidden, with their number of lines",
+          "No pattern has this word: says what was searched"
+        ],
+        "keyboard": [
+          "/: search",
+          "Tab: from control to control, then row to row",
+          "Up and down on a row: next or previous pattern",
+          "Enter or Space: open or close the pattern"
+        ],
+        "phone": "Each pattern is a small block: text on top, bars on the left, lines and the day before in words on the right. The opened part uses the full width and the lines scroll sideways.",
+        "a11y": [
+          "Each row is a button that says whether it is open",
+          "The bars have a short text, such as Only in the last hour",
+          "Level is a word, not only a colour"
+        ],
+        "copy": [
+          "Name a gap by what it holds: product, amount, number. Not a star or <*>",
+          "Say Silent since 7:40 pm, not minus 100%",
+          "New since yesterday, with the time it was first seen"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The new and silent patterns only, sent as a message after a release"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "A post one hour after each release: 3 new patterns, 1 silent, with links"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A command that folds a log file into patterns with a count, most lines first"
+        }
+      ],
+      "alternatives": [
+        "log-histogram",
+        "grouped-errors",
+        "live-log-stream"
+      ],
+      "states": [
+        "default",
+        "most-lines",
+        "pattern-open",
+        "counted-apart",
+        "nothing-new",
+        "patterns-hidden",
+        "no-match"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
         "any"
       ]
     }

@@ -89,4 +89,5 @@ One column: question, rules, picture, buttons. While recording the rules go away
 
 - [Interview self-scheduling page](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/interview-self-scheduling.md): The candidate opens a link, presses a time that suits, and it is booked for everybody.
 - [Interview guide with questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/questions-for-the-interview.md): Open during the talk: one question in large type, what a good answer has, and room for notes.
-- [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md): Record yourself or a talk on camera so that little has to be repaired afterwards.
+- [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md): Record yourself, a talk or what happens in front of a camera, so that little has to be repaired or searched afterwards.
+- Alternative to [Coding test for applicants](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/coding-test.md) in Hiring and performance reviews: Task on the left, code on the right. Run the tests as often as you like before time is up.

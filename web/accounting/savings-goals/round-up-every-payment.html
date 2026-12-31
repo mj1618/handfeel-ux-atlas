@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round-up savings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 960px; margin-inline: auto; } h1, h2, p { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; } .top h1 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .big { display: block; font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .two { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; } .set { display: grid; gap: 20px; } .set fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .set legend { padding: 0 0 6px; font-weight: var(--fw-medium); } .set .ui-segment { display: flex; } .set .ui-segment button { flex: 1; } .lim { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 8px 12px; align-items: center; }
+  .pay { list-style: none; margin: 12px 0 0; padding: 0; font-variant-numeric: tabular-nums; } .pay li { display: grid; grid-template-columns: minmax(0, 1fr) 72px 20px 72px 80px; gap: 4px 8px; align-items: center; min-height: 48px; padding: 6px 0; border-top: 1px solid var(--line); } .pay .n { text-align: right; } .pay .to { color: var(--text-muted); display: grid; place-items: center; } .pay .up { text-align: right; font-weight: var(--fw-strong); } .pay .up.is-0 { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .pay .hd { min-height: 0; padding: 0 0 6px; border: 0; font-size: var(--fs-13); color: var(--text-muted); } .pay .hd .up { font-weight: var(--fw-regular); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } .set { max-width: 480px; } }
+  .ph { display: none; } @media (max-width: 560px) { .ph { display: inline; } .top .acts { width: 100%; } .top .acts .ui-btn { flex: 1; } .pay li { grid-template-columns: minmax(0, 1fr) auto; } .pay .n, .pay .to { display: none; } .pay .hd { display: none; } .big { font-size: 32px; line-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <div class="top"><div><h1 id="t"></h1><b class="big" id="sum" tabindex="-1"></b><p class="ui-muted" id="sub" aria-live="polite"></p></div><div class="acts" id="acts"></div></div>
+  <div id="note"></div>
+  <div class="two">
+    <section class="set" aria-label="Settings">
+      <fieldset><legend>Round each payment up to the next</legend><span class="ui-segment" role="group" aria-label="Round up to the next" id="unit"></span></fieldset>
+      <fieldset><legend>Save the difference</legend><span class="ui-segment" role="group" aria-label="Save the difference" id="times"></span></fieldset>
+      <div class="ui-field"><label class="ui-label" for="goal">Into</label><span class="ui-select"><select id="goal"><option>Family holiday</option><option>New laptop</option><option>Emergency money</option></select></span></div>
+      <fieldset><legend>Limits</legend><div class="lim"><label for="cap">At most a month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="cap" inputmode="numeric" autocomplete="off" placeholder="None"></div><label for="low">Stop when Everyday is under</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="low" inputmode="numeric" autocomplete="off" value="200"></div></div></fieldset>
+      <button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go"></button>
+    </section>
+    <section aria-labelledby="l-h"><h2 id="l-h"></h2><ul class="pay" id="pay"></ul><button class="ui-btn ui-btn--ghost" type="button" id="more" style="margin:8px 0 0 -12px"></button><div class="ui-empty" id="none" hidden><i data-ui-icon="card"></i><h3>No card payments yet</h3><p>As soon as you pay with your card, each payment shows here with what it saves.</p></div></section>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="stop" popover><div class="ui-menu__label">Pause round-ups</div><button class="ui-menu__item" type="button" data-until="3 January"><span>For a week</span><span class="ui-menu__end">until 3 Jan</span></button><button class="ui-menu__item" type="button" data-until="payday, 14 January"><span>Until payday</span><span class="ui-menu__end">until 14 Jan</span></button><button class="ui-menu__item" type="button" data-until=""><span>Until I start them again</span></button></div>
+<script>
+{
+  const $ = (id) => document.getElementById(id), D = ui.date, r2 = (n) => Math.round(n * 100) / 100, m = (n) => ui.money(n), short = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+  /* 64 card payments of December, newest first: always the same ones */
+  const SHOPS = [['Corner Bakehouse', 3.2, 9], ['Northside Grocer', 14, 82], ['City Transit', 2.9, 5.6], ['Pine Street Pharmacy', 6, 31], ['Lunchbox Noodles', 11, 19], ['Orchard Fuel', 38, 76], ['Page and Post Books', 12, 44], ['Kiosk at Platform 2', 2.5, 7]];
+  const CENTS = [60, 0, 35, 85, 20, 45, 90, 10, 55, 30, 75, 5, 65, 40, 95, 25]; let seed = 11; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const ALL = Array.from({ length: 64 }, (_, i) => { const s = SHOPS[i % 3 === 0 ? 0 : Math.floor(rnd() * SHOPS.length)], a = Math.floor(s[1] + rnd() * (s[2] - s[1])) + CENTS[(i * 7 + (i >> 3)) % 16] / 100; return { n: s[0], a, d: D.addDays(D.today(), -Math.floor(i * 28 / 64)) }; });
+  let P, v, live, on, pause, open, bal;
+  const up = (a, x) => r2((Math.ceil(r2(a / x.unit)) * x.unit - a) * x.times);
+  /* oldest first, so the limit is reached at the right payment */
+  const run = (x) => { let t = 0; const rows = [...P].reverse().map((p) => { let c = up(p.a, x), cut = false; if (x.cap && t + c > x.cap) { cut = c > 0; c = r2(x.cap - t); } t = r2(t + c); return { ...p, c, cut }; }).reverse(); return { rows, t }; };
+  const same = () => live && ['unit', 'times', 'goal', 'cap', 'low'].every((k) => v[k] === live[k]);
+  const seg = (id, l, now) => { $(id).innerHTML = l.map(([k, t]) => `<button type="button" aria-pressed="${k === now}" data-value="${k}">${t}</button>`).join(''); };
+  function draw() {
+    const x = run(v), was = live && run(live), n = P.length, low = on && bal < live.low;
+    $('t').textContent = on ? `Round-ups into ${live.goal}, December` : 'Round-ups'; $('sum').textContent = m(on ? was.t : x.t);
+    $('sub').innerHTML = !n ? 'Nothing to round up yet.' : on ? (same() ? `From ${n} card payments. About ${m(Math.round(was.t * 12)).replace('.00', '')} a year.` : `With what you chose now it would have been <b>${m(x.t)}</b>.`) : `is what your ${n} card payments in December would have saved. About ${m(Math.round(x.t * 12)).replace('.00', '')} a year.`;
+    $('acts').innerHTML = !on ? '' : pause !== null ? '' : `<button class="ui-btn" type="button" data-ui-menu="stop">${ui.icon('pause')}Pause</button><button class="ui-btn" type="button" id="off">Turn off</button>`;
+    const alert = (k, i, t, b, a) => `<div class="ui-alert ui-alert--${k}">${ui.icon(i)}<div class="ui-alert__body"><p class="ui-alert__title">${t}</p><p>${b}</p></div>${a || ''}</div>`;
+    $('note').hidden = !on || !(pause !== null || low || (was.t === live.cap)); $('note').innerHTML = $('note').hidden ? '' : pause !== null ? alert('info', 'pause', `Paused${pause ? ` until ${pause}` : ''}`, `Your card payments go through as usual. What is saved stays in ${live.goal}.`, '<button class="ui-btn ui-btn--sm" type="button" id="again">Start again</button>') : low ? alert('warn', 'alert', `Resting, because Everyday has ${m(bal)}`, `Round-ups start again by themselves when it is over ${m(live.low).replace('.00', '')}. Nothing is taken later for the payments in between.`) : alert('info', 'info', `Your limit of ${m(live.cap).replace('.00', '')} for December is reached`, 'Round-ups go on by themselves on 1 January.');
+    $('l-h').textContent = on && same() ? 'Your last card payments' : 'On your own last payments'; $('go').hidden = on && same(); $('go').textContent = on ? 'Use from the next payment' : 'Turn on round-ups';
+    $('pay').innerHTML = !n ? '' : '<li class="hd" aria-hidden="true"><span></span><span class="n">Paid</span><span></span><span class="n">Rounded</span><span class="up">Saved</span></li>' + x.rows.slice(0, open ? 99 : 8).map((p) => { const to = r2(Math.ceil(r2(p.a / v.unit)) * v.unit); return `<li><span class="ui-two ui-two--wrap"><span>${p.n}</span><small>${short(p.d)}<span class="ph">, ${m(p.a)}</span></small></span><span class="n">${ui.money(p.a, '')}</span><span class="to">${ui.icon('arrow-right', 'sm')}</span><span class="n">${ui.money(to, '')}</span><span class="up${p.c ? '' : ' is-0'}">${p.c ? '+' + m(p.c) : p.cut ? 'Limit' : m(0)}</span></li>`; }).join('');
+    $('more').hidden = n <= 8; $('more').textContent = open ? 'Show fewer' : `Show all ${n}`; $('none').hidden = !!n;
+  }
+  const whole = (el) => { const t = el.value.replace(/[$,\s]/g, ''); return /^\d+$/.test(t) ? Number(t) : 0; };
+  $('unit').addEventListener('ui:change', (e) => { v.unit = Number(e.detail.value); draw(); }); $('times').addEventListener('ui:change', (e) => { v.times = Number(e.detail.value); draw(); });
+  $('goal').onchange = () => { v.goal = $('goal').value; draw(); }; $('cap').oninput = () => { v.cap = whole($('cap')); draw(); }; $('low').oninput = () => { v.low = whole($('low')); draw(); };
+  for (const k of ['cap', 'low']) $(k).onchange = () => { $(k).value = v[k] || ''; };
+  $('go').onclick = () => { const was = { live, on, pause }; const first = !on; live = { ...v }; on = true; pause = null; draw(); $('sum').focus({ preventScroll: true }); scrollTo(0, 0); ui.toast(first ? 'Round-ups are on, from the next card payment' : 'Saved, from the next card payment', { action: 'Undo', onAction() { ({ live, on, pause } = was); draw(); } }); };
+  $('acts').addEventListener('click', (e) => { if (!e.target.closest('#off')) return; const was = live; on = false; live = null; draw(); $('sum').focus({ preventScroll: true }); ui.toast(`Round-ups are off. What is saved stays in ${was.goal}`, { action: 'Undo', onAction() { live = was; on = true; draw(); } }); });
+  $('stop').addEventListener('click', (e) => { const b = e.target.closest('[data-until]'); if (!b) return; ui.hide($('stop')); pause = b.dataset.until; draw(); $('again').focus({ preventScroll: true }); });
+  $('note').addEventListener('click', (e) => { if (!e.target.closest('#again')) return; pause = null; draw(); $('sum').focus({ preventScroll: true }); ui.toast('Round-ups are on again'); });
+  $('more').onclick = () => { open = !open; draw(); };
+  document.addEventListener('ui:state', () => { const s = ui.state; P = s === 'no-payments' ? [] : ALL; open = false; pause = s === 'paused' ? 'payday, 14 January' : null; bal = s === 'balance-low' ? 164.2 : 842; on = ['on', 'paused', 'limit-reached', 'balance-low'].includes(s); v = { unit: s === 'next-5-dollars' ? 5 : 1, times: s === 'five-times' ? 5 : s === 'limit-reached' ? 2 : 1, goal: 'Family holiday', cap: s === 'limit-reached' ? 50 : 0, low: 200 }; live = on ? { ...v } : null; seg('unit', [[1, '$1'], [2, '$2'], [5, '$5'], [10, '$10']], v.unit); seg('times', [[1, 'Once'], [2, '2 times'], [5, '5 times']], v.times); $('goal').value = v.goal; $('cap').value = v.cap || ''; $('low').value = v.low; draw(); });
+}
+</script>
+</body>
+</html>

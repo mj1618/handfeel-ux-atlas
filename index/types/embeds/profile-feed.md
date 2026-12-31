@@ -3,7 +3,7 @@
 
 A box with your account, a Follow button and your latest posts to scroll.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clubs, shops and venues that post every few days and hardly touch their website.
@@ -72,3 +72,4 @@ Full width and 560 px high at most, so that there is page to scroll beside it. B
 - [Static post card](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/static-post-card.md): A saved copy of the post in your own look, with a link to the original.
 - [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people, groups and websites I follow have posted, answer, and know when I am up to date.
 - [Live embedded post](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/live-social-post.md): The network’s own post in your page, with today’s likes, replies and Follow.
+- Alternative to [Embedded chat community: who is online, and join](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/who-is-online-and-join.md): A box shows who is there and which rooms are active now. One press and you are in the room.

@@ -3,7 +3,7 @@
 
 The sum that goes back and by when; each deduction with a photo before and after and its cost.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The end of a lease, when a bond or deposit is held and something has to be paid from it.
@@ -82,3 +82,4 @@ The two photos fill the width above each line, name and cost under them, the but
 
 - [Unit availability list](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/unit-availability-list.md): Homes to let in three groups: ready, being made ready, leaving. Each row says what is missing.
 - [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
+- Alternative to [Rent deposit dispute](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/deposit-dispute.md): Only the sum in dispute is held. Both add proof by a day, may make one offer, then someone neutral decides.

@@ -3,7 +3,7 @@
 
 Type one thing, such as a power bank, and read yes, no or only if for each kind of bag.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A long list of things under fixed rules: luggage, parcels, bins and recycling, expenses, food in pregnancy, what a policy covers.
@@ -87,3 +87,4 @@ The two panels stand under each other, cabin bag first. Each row has the name on
 - [Eligibility checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checker.md): Answer one question per page, then read yes or no, why, and what to do now.
 - [Works with your device](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/works-with-mine.md): Choose your model; its row comes to the top of the full table with what works and what does not.
 - [Search-first help centre](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
+- Alternative to [Which permits do I need](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/which-permits-you-need.md): Seven answers about the project give a list of permits in order, with cost, weeks and office.

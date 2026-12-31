@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode label designer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--bg); } [hidden] { display: none !important; }
+.bar0 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 24px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar0 h1 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; } .bar0 .ui-select { margin-right: auto; }
+.work { display: grid; grid-template-columns: 208px minmax(0, 1fr) 280px; min-height: calc(100dvh - 57px); } .work > * { min-width: 0; }
+.add, .side { background: var(--surface); padding: 20px 16px; } .add { border-right: 1px solid var(--line); } .side { border-left: 1px solid var(--line); padding: 20px; }
+h2 { margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; } .add h2 { padding: 0 8px; } .add h2 + div + h2 { margin-top: 20px; }
+.add button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-size: 14px; text-align: left; cursor: pointer; } .add button:hover { background: var(--wash-1); } .add button .ui-icon { color: var(--text-muted); } .add button .on { margin-left: auto; }
+.mid { padding: 24px; display: grid; gap: 28px; align-content: start; }
+.bench { position: relative; margin: 0 auto; padding: 22px 0 0 22px; touch-action: pan-y; } .rul { position: absolute; color: var(--text-muted); font-size: 10px; overflow: visible; } .rul path { stroke: var(--line-field); stroke-width: 1; } .rul text { fill: currentColor; font-variant-numeric: tabular-nums; }
+.lab.ui-paper { position: relative; box-sizing: border-box; margin: 0; padding: 0; max-width: none; border-radius: 6px; overflow: hidden; line-height: 1.18; font-family: var(--font-ui); } #big { overflow: visible; box-shadow: 0 0 0 1px var(--line-press), var(--shadow); }
+.edge { position: absolute; border: 1px dashed var(--line-press); border-radius: 3px; pointer-events: none; }
+.e { position: absolute; box-sizing: border-box; } .e .tx { position: absolute; inset: 0; overflow: hidden; white-space: pre; } .e svg.bar, .e svg.qr { display: block; } .e .no { display: block; white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: .04em; line-height: 1; } .e hr { margin: 0; border: 0; background: currentColor; }
+#big .e { cursor: move; touch-action: none; } #big .e:hover { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 50%, transparent); } #big .e:focus-visible { outline: 0; } #big .e.is-on { box-shadow: 0 0 0 2px var(--accent); z-index: 2; } #big .e.is-bad:not(.is-on) { box-shadow: 0 0 0 2px var(--bad); }
+.sz { position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; display: grid; place-items: center; cursor: nwse-resize; touch-action: none; } .sz::before { content: ''; width: 12px; height: 12px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); }
+.gl { position: absolute; background: var(--accent-2, var(--accent)); z-index: 3; pointer-events: none; } .gl.v { width: 1px; top: -10px; bottom: -10px; } .gl.h { height: 1px; left: -10px; right: -10px; }
+.trys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .try { display: grid; gap: 8px; align-content: start; padding: 8px; border: 1px solid transparent; border-radius: var(--r-lg); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; } .try:hover { background: var(--wash-1); } .try[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); } .lab0 { overflow: hidden; } .lab0 .lab { transform-origin: 0 0; border-radius: 14px; } .try .lab0 { border-radius: 4px; box-shadow: 0 0 0 1px var(--line); } .try b { display: block; font-size: 13px; line-height: 18px; font-weight: 500; } .try small { display: flex; gap: 4px; font-size: 13px; line-height: 18px; color: var(--text-muted); } .try small svg { flex: none; margin-top: 1px; } .try .bad { color: var(--bad); }
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; } .four .ui-label { font-weight: 400; color: var(--text-muted); font-size: 13px; } .four .ui-input { min-width: 0; } .side .grp { display: grid; gap: 14px; } .side .ui-choices { margin: 0; } .side h2 { font-size: 16px; line-height: 24px; } .msg { display: flex; gap: 8px; margin: 0; font-size: 13px; line-height: 20px; } .msg svg { flex: none; margin-top: 2px; } .msg.b { color: var(--bad); }
+#ink { display: none; }
+@media (max-width: 1080px) { .work { grid-template-columns: 176px minmax(0, 1fr) 248px; } .trys { grid-template-columns: 1fr 1fr; } .add { padding-inline: 8px; } }
+@media (max-width: 860px) { .bar0 { padding: 8px 16px; } .bar0 .ui-select { order: 5; flex: 1 1 100%; margin: 0; } .bar0 h1 { margin-right: auto; } .work { display: flex; flex-direction: column; background: var(--surface); padding-bottom: 88px; } .mid { display: contents; } .bench { order: 1; padding: 0; margin: 20px 16px 16px; } .rul { display: none; } .side { order: 2; border: 0; border-top: 1px solid var(--line); padding: 16px; } .side.is-none { display: none; } .add { order: 3; border: 0; border-top: 1px solid var(--line); padding: 16px; } .add h2 { padding: 0; } .add > div { display: flex; flex-wrap: wrap; gap: 8px; } .add button { width: auto; min-height: 44px; border: 1px solid var(--line-press); padding: 0 12px; } .tryw { order: 4; border-top: 1px solid var(--line); padding: 16px; } .trys { grid-template-columns: 1fr 1fr; gap: 8px; } #save { position: fixed; z-index: 4; left: 16px; right: 16px; bottom: 12px; min-height: 48px; } html { --bar-bottom: 72px; } .sz { width: 44px; height: 44px; right: -22px; bottom: -22px; } }
+@media print { @page { margin: 0; } body > :not(#ink) { display: none !important; } #ink { display: block; } #ink .lab { box-shadow: none; } }
+</style>
+</head>
+<body>
+<header class="bar0"><h1>Shelf label</h1><span class="ui-select ui-select--sm"><select id="size" aria-label="Label size"><option value="a">63.5 x 38.1 mm</option><option value="b">50 x 25 mm</option><option value="c">100 x 50 mm</option></select></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-key="mod+shift+z" data-ui-tip-side="bottom"><i data-ui-icon="redo"></i></button><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print one</button><button class="ui-btn ui-btn--primary" id="save">Save label</button></header>
+<main class="work">
+  <section class="add" aria-label="Put on the label"><h2>From the product</h2><div id="fields"></div><h2>Always the same</h2><div id="fixed"></div></section>
+  <section class="mid" aria-label="Label"><div class="bench" id="bench"><svg class="rul" id="rx" aria-hidden="true"></svg><svg class="rul" id="ry" aria-hidden="true"></svg><div class="ui-paper lab" id="big" role="group" aria-label="Label"></div></div>
+    <div class="tryw"><h2>Try it with</h2><div class="trys" id="trys"></div></div></section>
+  <aside class="side" id="side" aria-label="Chosen part"></aside>
+</main>
+<div id="ink" aria-hidden="true"></div>
+<script>
+/* ---------- Codes: a QR code (versions 1 to 4, level M) and Code 128, drawn as SVG so that they print sharp ---------- */
+function qr(text) {
+  const bytes = [...new TextEncoder().encode(text)], V = [[16, 10, 1], [28, 16, 1], [44, 26, 1], [32, 18, 2]];
+  const v = V.findIndex(([d, , b]) => bytes.length <= d * b - 2) + 1, [dl, el, nb] = V[v - 1], total = dl * nb, N = 17 + 4 * v;
+  const bits = []; const put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push((x >> i) & 1); };
+  put(4, 4); put(bytes.length, 8); bytes.forEach((b) => put(b, 8)); put(0, Math.min(4, total * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 0; data.length < total; p++) data.push(p % 2 ? 17 : 236);
+  const exp = [], log = []; for (let i = 0, x = 1; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x > 255) x ^= 285; }
+  const mul = (a, b) => (a && b ? exp[(log[a] + log[b]) % 255] : 0);
+  let gen = [1]; for (let i = 0; i < el; i++) { const g = [...gen, 0]; gen.forEach((c, k) => { g[k + 1] ^= mul(c, exp[i]); }); gen = g; }
+  const ecc = (d) => { const r = [...d, ...Array(el).fill(0)]; for (let i = 0; i < d.length; i++) { const f = r[i]; if (f) gen.forEach((c, k) => { r[i + k] ^= mul(c, f); }); } return r.slice(d.length); };
+  const blocks = Array.from({ length: nb }, (_, i) => data.slice(i * dl, (i + 1) * dl)), eccs = blocks.map(ecc), out = [];
+  for (let i = 0; i < dl; i++) blocks.forEach((b) => out.push(b[i])); for (let i = 0; i < el; i++) eccs.forEach((b) => out.push(b[i]));
+  const m = Array.from({ length: N }, () => Array(N).fill(null)), set = (r, c, x) => { if (r >= 0 && c >= 0 && r < N && c < N) m[r][c] = x; };
+  [[0, 0], [0, N - 7], [N - 7, 0]].forEach(([r, c]) => { for (let i = -1; i < 8; i++) for (let k = -1; k < 8; k++) set(r + i, c + k, +((i >= 0 && i < 7 && (k === 0 || k === 6)) || (k >= 0 && k < 7 && (i === 0 || i === 6)) || (i > 1 && i < 5 && k > 1 && k < 5))); });
+  for (let i = 8; i < N - 8; i++) { m[6][i] = m[i][6] = +(i % 2 === 0); }
+  if (v > 1) for (let i = -2; i < 3; i++) for (let k = -2; k < 3; k++) set(N - 7 + i, N - 7 + k, +(Math.max(Math.abs(i), Math.abs(k)) !== 1));
+  const bit = (i) => (0x5412 >> i) & 1; // the format bits for level M with mask 0
+  for (let i = 0; i < 15; i++) { const a = i < 6 ? i : i < 8 ? i + 1 : N - 15 + i; set(a, 8, bit(i)); const b = i < 8 ? N - 1 - i : i < 9 ? 7 : 14 - i; set(8, b, bit(i)); }
+  set(N - 8, 8, 1);
+  const stream = out.flatMap((b) => Array.from({ length: 8 }, (_, i) => (b >> (7 - i)) & 1)); let at = 0, up = true;
+  for (let c = N - 1; c > 0; c -= 2) { if (c === 6) c--; for (let i = 0; i < N; i++) { const r = up ? N - 1 - i : i; for (const k of [c, c - 1]) if (m[r][k] === null) m[r][k] = (stream[at++] ?? 0) ^ +((r + k) % 2 === 0); } up = !up; }
+  let d = ''; m.forEach((row, r) => { for (let c = 0; c < N; c++) if (row[c]) { let w = 1; while (row[c + w]) w++; d += `M${c + 4} ${r + 4}h${w}v1h-${w}z`; c += w; } });
+  return `<svg class="qr" viewBox="0 0 ${N + 8} ${N + 8}" role="img" aria-label="QR code: ${esc(text)}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/></svg>`;
+}
+const C128 = '212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232';
+function code128(text) {
+  const v = [104, ...[...text].map((c) => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, x, i) => s + x * (i || 1), 0) % 103);
+  let x = 10, d = ''; for (const w of [...v.map((k) => C128.slice(k * 6, k * 6 + 6)), '2331112']) [...w].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 0h${n}v10h-${n}z`; x += +n; });
+  return `<svg class="bar" viewBox="0 0 ${x + 10} 10" preserveAspectRatio="none" role="img" aria-label="Barcode ${esc(text)}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/></svg>`;
+}
+const $ = (id) => document.getElementById(id), esc = ui.escape, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), half = (v) => Math.round(v * 2) / 2, PT = .3528;
+const L = Array.from({ length: 10 }, (_, d) => [3211, 2221, 2122, 1411, 1132, 1231, 1114, 1312, 1213, 3112][d]).map(String), PAR = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'];
+/** An EAN-13 as bars, 95 modules, with its quiet zones of 11 on the left and 7 on the right. */
+function ean13(s) { let w = '111'; for (let i = 1; i < 7; i++) { const c = L[s[i]]; w += PAR[s[0]][i - 1] === 'L' ? c : [...c].reverse().join(''); } w += '11111'; for (let i = 7; i < 13; i++) w += L[s[i]]; w += '111'; let x = 11, d = '', dark = false; [...w].forEach((n, i) => { dark = i < 3 ? i % 2 === 0 : i < 27 ? (i - 3) % 2 === 1 : i < 32 ? (i - 27) % 2 === 1 : i < 56 ? (i - 32) % 2 === 0 : (i - 56) % 2 === 0; if (dark) d += `M${x} 0h${n}v10h-${n}z`; x += +n; }); return `<svg class="bar" viewBox="0 0 113 10" preserveAspectRatio="none" role="img" aria-label="Barcode ${s}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/></svg>`; }
+const ean = (n) => { const s = '200' + String(n).padStart(9, '0'); return s + (10 - [...s].reduce((a, c, i) => a + +c * (i % 2 ? 3 : 1), 0) % 10) % 10; };
+const SIZES = { a: [63.5, 38.1], b: [50, 25], c: [100, 50] };
+/* the products the label is tried with: the awkward ones, found in the catalogue */
+const TRY = [
+  { why: 'A usual one', name: 'First aid kit, workplace', detail: 'Up to 25 people, wall case', price: 97.9, sku: 'FA-110', use: '', ean: ean(4110) },
+  { why: 'Longest name', name: 'Resuscitation face shield with one-way valve and key ring pouch, pack of 10', detail: 'Single use, in a sealed bag', price: 58.3, sku: 'FA-171-10', use: 'Use by 09/2028', ean: ean(4171) },
+  { why: 'Highest price', name: 'Rescue stretcher, folding', detail: 'Aluminium, up to 159 kg, with four straps', price: 1289.5, sku: 'RS-900', use: '', ean: ean(9900) },
+  { why: 'No shop number', name: 'Sign: Fire exit, arrow left', detail: '450 x 150 mm, self-adhesive', price: 23.87, sku: 'SG-501', use: '', ean: '' },
+];
+const F = { name: ['Name', 'tag'], detail: ['Details', 'list'], price: ['Price', 'wallet'], sku: ['Product number', 'hash'], use: ['Use by', 'calendar'], ean: ['Barcode', 'barcode'], qr: ['QR code', 'grid'] }, FIX = { text: ['Own text', 'edit'], line: ['Line', 'minus'] };
+const START = () => [
+  { id: 1, f: 'name', x: 3, y: 2.5, w: 57.5, h: 10.5, pt: 12, bold: true, al: 'left', long: 'shrink' },
+  { id: 2, f: 'detail', x: 3, y: 13.5, w: 57.5, h: 4, pt: 8, al: 'left', long: 'shrink' },
+  { id: 3, f: 'price', x: 3, y: 26, w: 23, h: 9, pt: 17, bold: true, al: 'left', long: 'shrink' },
+  { id: 4, f: 'ean', x: 27, y: 20, w: 33.5, h: 15.5, no: true },
+];
+let S = { size: 'a', els: START(), n: 4 }, on = null, prod = 0, past = [], next = [];
+const say = (el, p) => el.f === 'price' ? ui.money(p.price) : el.f === 'text' ? el.text : p[el.f] ?? '', nameOf = (el) => (F[el.f] ?? FIX[el.f])[0];
+const cx = document.createElement('canvas').getContext('2d'), fam = getComputedStyle(document.body).fontFamily, wide = (t, b) => { cx.font = `${b ? 700 : 400} 30px ${fam}`; return cx.measureText(t).width / 30 * 1.04; };
+/** Breaks a text into lines for a box in millimetres; shrinks it, or cuts it off. */
+function fit(el, t) {
+  const at = (pt) => { const lh = pt * PT * 1.18, max = Math.max(1, Math.floor((el.h + .15) / lh)), w = el.w / (pt * PT), lines = ['']; let ok = true; for (const word of t.split(' ')) { const now = lines.at(-1), try1 = now ? `${now} ${word}` : word; if (wide(try1, el.bold) <= w) lines[lines.length - 1] = try1; else if (!now) { ok = false; lines[lines.length - 1] = word; } else { lines.push(word); if (wide(word, el.bold) > w) ok = false; } } return { pt, lines, max, ok: ok && lines.length <= max && (lh <= el.h + .3) }; };
+  let r = at(el.pt); if (r.ok) return r; if (el.long === 'shrink') for (let p = el.pt - .5; p >= 5; p -= .5) { const q = at(p); if (q.ok) return { ...q, small: true }; r = q; }
+  let last = r.lines.slice(0, r.max); let z = last.at(-1); while (z.length > 1 && wide(z + '…', el.bold) > el.w / (r.pt * PT)) z = z.slice(0, -1); last[last.length - 1] = z.trimEnd() + '…'; return { ...r, lines: last, cut: true };
+}
+function code(el, p) { if (el.f === 'qr') { const svg = qr(`https://brightwell.example/p/${p.sku.toLowerCase()}`); return { svg, full: +svg.match(/viewBox="0 0 (\d+)/)[1], min: .35, below: p.sku, k: 'qr' }; } if (p.ean) return { svg: ean13(p.ean), full: 113, min: .264, below: p.ean.replace(/^(.)(.{6})/, '$1 $2 '), k: 'ean' }; const svg = code128(p.sku); return { svg, full: +svg.match(/viewBox="0 0 (\d+)/)[1], min: .264, below: p.sku, k: 'c128' }; }
+/** What is wrong with one part of the label for one product. */
+function judge(el, p) {
+  const [w, h] = SIZES[S.size]; if (el.x < 0 || el.y < 0 || el.x + el.w > w + .1 || el.y + (el.f === 'qr' ? el.w : el.h) > h + .1) return { bad: true, t: `${nameOf(el)} goes over the edge` };
+  if (el.f === 'ean' || el.f === 'qr') { const c = code(el, p), mod = el.w / c.full; if (mod < c.min - .0005) return { bad: true, t: `${nameOf(el)} is too narrow to scan`, need: c.full * c.min }; if (el.f === 'ean' && !p.ean) return { t: 'Own number instead' }; return null; }
+  if (el.f === 'line') return null; const t = say(el, p); if (!t) return null; const r = fit(el, t); return r.cut ? { bad: true, t: `${nameOf(el)} is cut off` } : r.small ? { t: `${nameOf(el)} shrinks to ${r.pt} pt` } : null;
+}
+function face(el, p, k) {
+  const box = `left:${el.x * k}px;top:${el.y * k}px;width:${el.w * k}px;height:${(el.f === 'qr' ? el.w : el.h) * k}px`; let inside = '';
+  if (el.f === 'line') inside = `<hr style="height:${Math.max(1, .35 * k)}px;margin-top:${el.h / 2 * k}px">`;
+  else if (el.f === 'ean' || el.f === 'qr') { const c = code(el, p), no = el.no && el.f === 'ean' ? 2.9 : 0; inside = c.svg.replace('<svg ', `<svg style="width:${el.w * k}px;height:${(el.f === 'qr' ? el.w : el.h - no) * k}px" `) + (no ? `<span class="no" style="font-size:${7 * PT * k}px;padding-top:${.5 * k}px">${c.below}</span>` : ''); }
+  else { const t = say(el, p), r = t && fit(el, t); inside = r ? `<span class="tx" style="font-size:${r.pt * PT * k}px;font-weight:${el.bold ? 700 : 400};text-align:${el.al}">${r.lines.map(esc).join('\n')}</span>` : ''; }
+  return [box, inside];
+}
+const lab = (p, k) => { const [w, h] = SIZES[S.size]; return `<div class="lab0" style="width:${w * k}px;height:${h * k}px"><div class="ui-paper lab" style="width:${w * 8}px;height:${h * 8}px;transform:scale(${k / 8})">${S.els.map((el) => { const [b, i] = face(el, p, 8); return `<div class="e" style="${b}">${i}</div>`; }).join('')}</div></div>`; };
+let K = 8, guides = [];
+function drawBig() {
+  const [w, h] = SIZES[S.size], phone = innerWidth <= 860, room = phone ? innerWidth - 32 : $('bench').parentElement.clientWidth - 48 - 22; K = Math.min(room / w, 380 / h); const p = TRY[prod], f = document.activeElement?.closest?.('#big') && document.activeElement.dataset.id;
+  $('bench').style.width = w * K + 'px'; $('big').style.cssText = `width:${w * K}px;height:${h * K}px`;
+  $('big').innerHTML = `<div class="edge" style="inset:${2 * K}px"></div>` + S.els.map((el) => { const [b, i] = face(el, p, K), j = judge(el, p), sel = el.id === on, empty = !['ean', 'qr', 'line'].includes(el.f) && !say(el, p); return `<div class="e${sel ? ' is-on' : ''}${j?.bad ? ' is-bad' : ''}" data-id="${el.id}" tabindex="0" role="group" aria-roledescription="movable part" aria-label="${nameOf(el)}, ${el.x} from the left, ${el.y} from the top${j ? '. ' + j.t : ''}" style="${b}">${i}${empty ? `<span class="tx ui-muted" style="font-size:${7 * PT * K}px">No ${nameOf(el).toLowerCase()}</span>` : ''}${sel ? '<span class="sz" data-size aria-hidden="true"></span>' : ''}</div>`; }).join('') + guides.map(([d, v]) => `<i class="gl ${d}" style="${d === 'v' ? 'left' : 'top'}:${v * K}px"></i>`).join('');
+  if (f) $('big').querySelector(`[data-id="${f}"]`)?.focus({ preventScroll: true });
+  const tick = (len, dir) => { let d = '', t = ''; for (let i = 0; i <= len; i++) { const big = i % 10 === 0, l = big ? 8 : i % 5 === 0 ? 5 : 3; if (K < 5 && i % 5) continue; d += dir ? `M${i * K} 18v${-l}` : `M18 ${i * K}h${-l}`; if (big && i * K < len * K - 14) t += dir ? `<text x="${i * K + 3}" y="9">${i}</text>` : `<text x="0" y="${i * K + 11}">${i}</text>`; } return `<path d="${d}"/>${t}`; };
+  $('rx').style.cssText = `left:22px;top:0;width:${w * K}px;height:20px`; $('rx').innerHTML = tick(w, true); $('ry').style.cssText = `left:0;top:22px;width:20px;height:${h * K}px`; $('ry').innerHTML = tick(h, false);
+}
+function drawTry() {
+  const w0 = ($('trys').clientWidth - (getComputedStyle($('trys')).gridTemplateColumns.split(' ').length - 1) * 12) / getComputedStyle($('trys')).gridTemplateColumns.split(' ').length - 20, [w, h] = SIZES[S.size], k = Math.min(w0 / w, 130 / h), f = document.activeElement?.dataset?.try;
+  $('trys').innerHTML = TRY.map((p, i) => { const js = S.els.map((el) => judge(el, p)).filter(Boolean), bad = js.filter((j) => j.bad), m = bad[0] ?? js[0]; return `<button type="button" class="try" data-try="${i}" aria-pressed="${i === prod}">${lab(p, k)}<span><b>${p.why}</b><small class="${bad.length ? 'bad' : ''}">${S.els.length ? ui.icon(bad.length ? 'alert' : 'check', 'sm') : ''}<span>${m ? m.t : S.els.length ? 'Fits' : 'Nothing on it yet'}${bad.length > 1 ? `, and ${bad.length - 1} more` : ''}</span></small></span></button>`; }).join(''); if (f) $('trys').querySelector(`[data-try="${f}"]`)?.focus({ preventScroll: true });
+}
+const cur = () => S.els.find((e) => e.id === on);
+function drawSide() {
+  const el = cur(), s = $('side'); s.classList.toggle('is-none', !el); if (!el) { s.innerHTML = '<h2>Nothing chosen</h2><p class="ui-small ui-muted" style="margin:0">Press a part of the label to move it, or add one from the left.</p>'; return; }
+  const txt = !['ean', 'qr', 'line'].includes(el.f), num = (k, l, u = 'mm') => `<div class="ui-field"><label class="ui-label" for="p-${k}">${l}</label><div class="ui-control"><input class="ui-input ui-input--num" id="p-${k}" data-p="${k}" inputmode="decimal" value="${el[k]}"><span class="ui-control__affix">${u}</span></div></div>`;
+  s.innerHTML = `<div class="grp"><div class="ui-spread" style="flex-wrap:nowrap"><h2 style="margin:0">${nameOf(el)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="del" data-ui-tip="Take off the label" data-ui-tip-key="delete"><i data-ui-icon="trash"></i></button></div><p class="msg" id="msg" role="status"></p>
+    ${el.f === 'text' ? `<div class="ui-field"><label class="ui-label" for="own">Text</label><input class="ui-input" id="own" value="${esc(el.text)}" autocomplete="off"></div>` : ''}
+    ${txt ? `<div class="four">${num('pt', 'Size', 'pt')}<div class="ui-field"><span class="ui-label">Weight</span><button type="button" class="ui-btn ui-btn--toggle ui-btn--lg" id="bold" aria-pressed="${!!el.bold}"><i data-ui-icon="bold"></i>Bold</button></div></div><span class="ui-segment" role="group" aria-label="Alignment" id="al">${['left', 'center', 'right'].map((v) => `<button type="button" data-value="${v}" aria-pressed="${el.al === v}">${{ left: 'Left', center: 'Centre', right: 'Right' }[v]}</button>`).join('')}</span><fieldset class="ui-choices" id="long"><legend>When it is too long</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="lg" value="shrink" ${el.long === 'shrink' ? 'checked' : ''}><span>Make the letters smaller</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="lg" value="cut" ${el.long === 'cut' ? 'checked' : ''}><span>Cut it off</span></label></fieldset>` : ''}
+    ${el.f === 'ean' ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="no" ${el.no ? 'checked' : ''}><span>Number below the bars</span></label>` : ''}<div class="four">${num('x', 'From left')}${num('y', 'From top')}${num('w', 'Width')}${el.f === 'qr' ? '' : num('h', 'Height')}</div></div>`; note();
+}
+const note = () => { const el = cur(); if (!el || !$('msg')) return; const j = judge(el, TRY[prod]); $('msg').hidden = !j; $('msg').className = 'msg' + (j?.bad ? ' b' : ''); const h = j ? `${ui.icon(j.bad ? 'alert' : 'info', 'sm')}<span>${j.t}${j.need ? `. It needs ${j.need.toFixed(1)} mm` : ''}</span>` : ''; if ($('msg').innerHTML !== h) $('msg').innerHTML = h; document.querySelectorAll('[data-p]').forEach((i) => { if (!i.dataset.typing) i.value = el[i.dataset.p]; }); };
+const palette = () => { const row = ([k, [n, i]]) => { const has = S.els.some((e) => e.f === k); return `<button type="button" data-add="${k}">${ui.icon(i, 'sm')}<span>${n}</span>${has && k !== 'text' && k !== 'line' ? ui.icon('check', 'sm').replace('ui-icon', 'ui-icon on') + '<span class="ui-sr">On the label</span>' : ''}</button>`; }; $('fields').innerHTML = Object.entries(F).map(row).join(''); $('fixed').innerHTML = Object.entries(FIX).map(row).join(''); };
+const light = () => { drawBig(); drawTry(); note(); $('undo').disabled = !past.length; $('redo').disabled = !next.length; $('size').value = S.size; }, draw = () => { const f = document.activeElement?.dataset?.add; palette(); if (f) document.querySelector(`[data-add="${f}"]`)?.focus({ preventScroll: true }); light(); drawSide(); };
+let lk = '', lt = 0; const keep = (k = '') => { if (k && k === lk && Date.now() - lt < 900) { lt = Date.now(); return; } past.push(JSON.stringify(S)); next = []; lk = k; lt = Date.now(); };
+const jump = (from, to) => { if (!from.length) return; to.push(JSON.stringify(S)); S = JSON.parse(from.pop()); lk = ''; if (!cur()) on = null; draw(); }; $('undo').onclick = () => jump(past, next); $('redo').onclick = () => jump(next, past);
+const choose = (id) => { if (on === id) return; on = id; drawBig(); drawSide(); };
+/** Holds on to edges, the middle and other parts when it comes close. */
+function snap(el, x, y) { const [W, H] = SIZES[S.size], h = el.f === 'qr' ? el.w : el.h, o = S.els.filter((e) => e !== el && e.id !== el.id), near = (v, size, list) => { let best = null; for (const t of list) for (const off of [0, size / 2, size]) { const d = Math.abs(v + off - t); if (d < .6 && (!best || d < best.d)) best = { d, v: t - off, t }; } return best; }; const a = near(x, el.w, [2, W / 2, W - 2, ...o.flatMap((e) => [e.x, e.x + e.w])]), b = near(y, h, [2, H / 2, H - 2, ...o.flatMap((e) => [e.y, e.y + (e.f === 'qr' ? e.w : e.h)])]); guides = [...(a ? [['v', a.t]] : []), ...(b ? [['h', b.t]] : [])]; return [a ? a.v : half(x), b ? b.v : half(y)]; }
+const r1 = (v) => Math.round(v * 10) / 10;
+$('big').addEventListener('pointerdown', (e) => {
+  const box = e.target.closest('.e'); if (e.button) return; if (!box) { on = null; drawBig(); drawSide(); return; } e.preventDefault(); const size = !!e.target.closest('[data-size]'), id = +box.dataset.id; choose(id); $('big').querySelector(`[data-id="${id}"]`).focus({ preventScroll: true }); const el = cur(), was = { ...el }, x0 = e.clientX, y0 = e.clientY; let moved = false;
+  const move = (v) => { if (v.pointerId !== e.pointerId) return; const dx = (v.clientX - x0) / K, dy = (v.clientY - y0) / K, el = cur(); if (!moved) { if (Math.hypot(dx, dy) < .4) return; keep(); moved = true; } if (size) { el.w = Math.max(4, half(was.w + dx)); el.h = Math.max(1, half(was.h + dy)); } else { const [W, H] = SIZES[S.size]; let [x, y] = snap(el, was.x + dx, was.y + dy); el.x = r1(clamp(x, -el.w / 2, W - el.w / 2)); el.y = r1(clamp(y, -el.h / 2, H - el.h / 2)); } light(); };
+  const up = (v) => { if (v.pointerId !== e.pointerId) return; removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); guides = []; if (moved) light(); }; addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+});
+$('big').addEventListener('focusin', (e) => { const b = e.target.closest('.e'); if (b && +b.dataset.id !== on) choose(+b.dataset.id); });
+const off = () => { const el = cur(); if (!el) return; keep(); S.els = S.els.filter((x) => x !== el); on = null; draw(); ui.toast(`${nameOf(el)} taken off`, { action: 'Undo', onAction: () => $('undo').click() }); };
+$('big').addEventListener('keydown', (e) => { const v = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key], el = cur(); if (!el) return; if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); off(); return; } if (e.key === 'Escape') { on = null; document.activeElement.blur(); drawBig(); drawSide(); return; } if (!v) return; e.preventDefault(); const n = e.shiftKey ? 5 : .5; keep('k' + e.altKey); if (e.altKey) { el.w = Math.max(4, el.w + v[0] * n); el.h = Math.max(1, el.h + v[1] * n); } else { el.x = r1(el.x + v[0] * n); el.y = r1(el.y + v[1] * n); } light(); ui.say(`${el.x} from the left, ${el.y} from the top`); });
+document.querySelector('.add').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; const k = b.dataset.add, has = S.els.find((x) => x.f === k); if (has && k !== 'text' && k !== 'line') { choose(has.id); return; } keep(); const [W, H] = SIZES[S.size], code = k === 'ean' || k === 'qr', el = { id: ++S.n, f: k, x: 3, y: r1(H / 2 - 2), w: code ? (k === 'qr' ? 12 : 33.5) : Math.min(30, W - 6), h: k === 'ean' ? 12 : k === 'line' ? 1 : 4, pt: 8, al: 'left', long: 'shrink', no: true, ...(k === 'text' ? { text: 'Brightwell Safety Supply' } : {}) }; const hit = (y) => S.els.some((o) => o.x < el.x + el.w && o.x + o.w > el.x && o.y < y + (k === 'qr' ? el.w : el.h) && o.y + (o.f === 'qr' ? o.w : o.h) > y); for (let y = 2; y < H - el.h - 1; y += .5) if (!hit(y)) { el.y = y; break; } S.els.push(el); on = el.id; draw(); ui.say(`${nameOf(el)} added`); });
+$('trys').onclick = (e) => { const b = e.target.closest('[data-try]'); if (b) { prod = +b.dataset.try; light(); } };
+$('side').addEventListener('input', (e) => { const i = e.target, el = cur(); if (i.id === 'own') { keep('own'); el.text = i.value; light(); } if (!i.dataset.p) return; const n = parseFloat(i.value.replace(',', '.')); if (!Number.isFinite(n) || (/[wh]|pt/.test(i.dataset.p) && n <= 0)) return; i.dataset.typing = 1; keep('p' + i.dataset.p); el[i.dataset.p] = i.dataset.p === 'pt' ? clamp(n, 5, 60) : n; light(); });
+$('side').addEventListener('focusout', (e) => { if (e.target.dataset?.p) { delete e.target.dataset.typing; note(); } });
+$('side').addEventListener('change', (e) => { const el = cur(); if (e.target.name === 'lg') { keep(); el.long = e.target.value; light(); } if (e.target.id === 'no') { keep(); el.no = e.target.checked; light(); } });
+$('side').addEventListener('ui:change', (e) => { if (e.target.closest('#al')) { keep(); cur().al = e.detail.value; light(); } });
+$('side').addEventListener('click', (e) => { if (e.target.closest('#del')) off(); const b = e.target.closest('#bold'); if (b) { keep(); cur().bold = !cur().bold; b.setAttribute('aria-pressed', cur().bold); light(); } });
+$('size').onchange = () => { const to = $('size').value; keep(); const [a, b] = SIZES[S.size], [c, d] = SIZES[to], kx = c / a, ky = d / b, k = Math.min(kx, ky); S.size = to; S.els.forEach((el) => { el.x = half(el.x * kx); el.y = half(el.y * ky); el.w = half(el.w * (el.f === 'qr' ? k : kx)); el.h = Math.max(1, half(el.h * ky)); el.pt = clamp(half(el.pt * k), 5, 60); }); draw(); ui.toast('Everything moved to the new size', { action: 'Undo', onAction: () => $('undo').click() }); };
+const bad = () => TRY.filter((p) => S.els.some((el) => judge(el, p)?.bad));
+$('save').onclick = () => { const b = bad(); if (b.length) { prod = TRY.indexOf(b[0]); on = S.els.find((el) => judge(el, b[0])?.bad).id; draw(); ui.toast(`Saved, but it does not fit: ${b.map((p) => p.why.toLowerCase()).join(', ')}`, { kind: 'warn' }); } else ui.toast('Label saved. It fits all 412 products.', { kind: 'good' }); };
+$('print').onclick = () => { $('ink').innerHTML = lab(TRY[prod], 96 / 25.4); print(); };
+const s = ui.state; if (s === 'default' && innerWidth > 860) on = 1; if (s === 'name-cut-off') { S.els[0].h = 5.5; S.els[0].long = 'cut'; on = 1; prod = 1; } if (s === 'code-too-narrow') { S.els[3].w = 24; S.els[3].x = 36.5; on = 4; } if (s === 'with-qr-code') { S.els = [{ ...S.els[0], w: 57.5 }, { ...S.els[1] }, { ...S.els[2], x: 3 }, { id: 4, f: 'qr', x: 43.5, y: 18.5, w: 17 }]; on = 4; prod = 3; } if (s === 'empty') S.els = [];
+let ww = 0; new ResizeObserver(() => { if (innerWidth !== ww) { ww = innerWidth; drawBig(); drawTry(); } }).observe(document.body); draw();
+</script>
+</body>
+</html>

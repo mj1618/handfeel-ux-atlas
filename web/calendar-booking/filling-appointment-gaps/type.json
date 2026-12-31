@@ -3,7 +3,7 @@
   "name": "Filling empty appointments",
   "section": "calendar-booking",
   "job": "Get the next visit booked, and offer times that open up to people who want them.",
-  "summary": "Short-notice list, text offer to several people, next visit prompt at checkout, book again in weeks, due back list.",
+  "summary": "Short-notice list, text offer, next visit prompt, book again in weeks, due back list, waiting time inside a visit.",
   "usefulness": 33,
   "aka": [
     "ASAP list",
@@ -15,7 +15,12 @@
     "book again",
     "repeat visit",
     "rebooking prompt",
-    "recall list"
+    "recall list",
+    "processing time",
+    "processing gap",
+    "gap time",
+    "double booking gap",
+    "book during colour"
   ],
   "tags": [
     "appointments",
@@ -23,7 +28,8 @@
     "cancellation",
     "rebooking",
     "salon",
-    "clinic"
+    "clinic",
+    "double booking"
   ],
   "decide": [
     {
@@ -50,6 +56,11 @@
       "if": "Next week has many holes and nobody is on a waiting list",
       "use": "due-back-list",
       "because": "It starts from people who are late for their usual visit, not from who asked."
+    },
+    {
+      "if": "A service has waiting time in the middle, such as while colour works",
+      "use": "inside-the-waiting-time",
+      "because": "The same hour earns twice, and only what fits into it is offered."
     }
   ],
   "compare": {
@@ -95,6 +106,13 @@
         "Days",
         "Partly",
         "It feels like advertising"
+      ],
+      "inside-the-waiting-time": [
+        "A wait inside a visit",
+        "Staff, or customers online",
+        "Three presses",
+        "If opened online",
+        "The second visit runs late"
       ]
     }
   },
@@ -102,7 +120,8 @@
     "Calls, texts or emails as the way to ask",
     "Days or months instead of weeks between visits",
     "A deposit for the next visit",
-    "Grouping by person who does the work, room or branch"
+    "Grouping by person who does the work, room or branch",
+    "Some minutes kept free before the first customer needs you again"
   ],
   "pitfalls": [
     "Showing the whole waiting list and leaving the matching to staff. Leave out who cannot come, and say why",
@@ -110,7 +129,8 @@
     "Giving up the old booking before the new one is certain",
     "Forgetting that a moved appointment leaves a new gap behind",
     "Asking \"Do you want to book again?\" without a date. A real time is easier to say yes to",
-    "Writing to people who said no to messages"
+    "Writing to people who said no to messages",
+    "Blocking the whole length of a service that has waiting time in it. Split it: work, wait, work."
   ],
   "usedIn": [
     "staff-booking-lists",
@@ -120,7 +140,8 @@
   "goesWith": [
     "slot-pickers",
     "staff-booking-lists",
-    "my-bookings-pages"
+    "my-bookings-pages",
+    "treatment-bookings"
   ],
   "sources": [
     {
@@ -184,6 +205,22 @@
       "url": "https://uthscsa.edu/physicians/news/get-appointment-sooner-fast-pass",
       "publisher": "UT Health San Antonio",
       "howUsed": "The old visit is only given up once the earlier one is accepted.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Reach more clients with Square Appointments’ processing time",
+      "url": "https://www.salontoday.com/articles/reach-more-clients-with-square-appointments-processing-time",
+      "publisher": "Salon Today",
+      "howUsed": "Customers can book into the wait of another service, also online. Basis for inside-the-waiting-time.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "12 strategies to optimize your salon calendar",
+      "url": "https://glossgenius.com/blog/12-strategies-to-optimize-your-salon-calendar",
+      "publisher": "GlossGenius",
+      "howUsed": "Which short services fit into twenty or thirty minutes of processing.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -663,6 +700,117 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "inside-the-waiting-time",
+      "name": "Book inside the waiting time (processing gap)",
+      "usefulness": 20,
+      "idea": "While colour works, the gap stays open inside the appointment and takes only what fits.",
+      "bestFor": "Hair colour, treatments that need to take effect, and any job with a wait in the middle.",
+      "avoidWhen": "The person who works must stay with the first customer, or there is no second chair.",
+      "tradeoffs": {
+        "gains": [
+          "An hour that is paid for is used twice",
+          "Nobody can book something too long",
+          "The gap is seen where it is, not in a list"
+        ],
+        "costs": [
+          "A late start now makes two people wait",
+          "Service times have to be split and kept true"
+        ]
+      },
+      "seenIn": [
+        "Square Appointments: processing time that others can book",
+        "GlossGenius: processing gaps in the calendar",
+        "Vagaro: gap and processing time during a service"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Day with a column per person who works",
+          "An appointment with waiting time in three parts: work, wait, work. A narrow strip at the side joins them, so it stays one appointment",
+          "In the wait: a dashed button with the minutes free and the times, or the second customer in another colour",
+          "A wait too short for any service: grey line \"10 min, too short to book\", no button",
+          "List of all open waits of the day, longest first",
+          "Form beside the gap: who is waiting, what fits with its minutes, customer, start, Book"
+        ],
+        "flow": [
+          "Press the gap, or its line in the list",
+          "The form shows only services short enough, the longest chosen; what is too long is named in one line",
+          "Choose a customer: those waiting for a time stand first, and choosing one also chooses what they want",
+          "A shorter service offers the first, a middle and the last possible start",
+          "Book: the visit stands inside the first one; a text goes out; Undo",
+          "Press the first appointment to change its three lengths, or to let customers book the wait online"
+        ],
+        "behaviour": [
+          "A service fits when it starts and ends inside the wait of the same person",
+          "The end of the second visit is never later than the time the first customer needs them again",
+          "Lengths change in steps of 5 minutes",
+          "A wait cannot be made shorter than the visit inside it: the message names the person and the time",
+          "An appointment cannot grow into the next one",
+          "One second visit per wait",
+          "Online, customers see the wait as a normal free time, without a word about the other customer"
+        ],
+        "states": [
+          "default: three open waits",
+          "gap-open: the form with what fits",
+          "booked: a cut inside the highlights",
+          "all-used: no wait is left",
+          "change-the-times: work, wait, work",
+          "somebody-is-in-the-gap: the wait cannot be made shorter"
+        ],
+        "keyboard": [
+          "Tab goes through the day from top to bottom, column by column",
+          "Enter opens the gap; arrow keys choose the service",
+          "Escape closes and the focus goes back to the gap"
+        ],
+        "phone": "The open waits stand first as a list, then one person’s day with a switch between people. The form comes from the bottom.",
+        "a11y": [
+          "The gap is a button: \"60 min free, 1:45 to 2:45 pm\"",
+          "The appointment is read with its whole length",
+          "Errors are announced and name the way out"
+        ],
+        "copy": [
+          "\"60 min free\", not \"processing time\"",
+          "\"Priya is back with Charlotte at 2:45 pm\"",
+          "The button says all: \"Book cut, 1:45 to 2:30 pm\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "List of open waits first, one person at a time"
+        },
+        {
+          "formFactor": "customer phone",
+          "ref": "slot-pickers",
+          "how": "An ordinary free time; nobody hears that it lies inside another visit"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "On the wall of the salon: the day, with the open waits marked"
+        }
+      ],
+      "alternatives": [
+        "short-notice-list",
+        "staff-booking-lists",
+        "treatment-bookings/several-services-in-one-visit"
+      ],
+      "states": [
+        "default",
+        "gap-open",
+        "booked",
+        "all-used",
+        "change-the-times",
+        "somebody-is-in-the-gap"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "booking"
       ]
     }
   ],

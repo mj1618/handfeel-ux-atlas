@@ -3,7 +3,7 @@
 
 A table of everybody in the emergency room. Who is over the time limit is on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Emergency departments and walk-in clinics with triage

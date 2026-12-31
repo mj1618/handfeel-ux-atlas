@@ -3,7 +3,7 @@
 
 A line of goals: reached ones with a tick, the next one large with its date, later ones below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long changes with known effects: stopping smoking, recovery after an operation, saving.

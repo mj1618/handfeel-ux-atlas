@@ -3,7 +3,7 @@
 
 Start from the fault: it finds who is hit, tells each what happened, and promises the next update.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A payment fault, a late delivery run or a delayed feed that hits some hundred of your customers, not all.
@@ -84,3 +84,4 @@ One column: fault, people, words, then the preview and Send at the end. What eac
 - [Write a status update (editor)](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/write-an-update.md) in Service status pages: For the team: choose the stage, adapt the ready text, and see the page as readers will.
 - [Announcement composer with preview in place](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/announcement-composer.md): Type right in the banner, on a picture of your app, then set who sees it and until when.
 - [Audience by plan and role](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/audience-by-plan-and-role.md): A table of plans and roles with the number of people in each; press the groups that get it.
+- Alternative to [Emergency warning for an area](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/warning-for-an-area.md): Draw the area on a map, take a ready text, choose the channels, and a second person agrees.

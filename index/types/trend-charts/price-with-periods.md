@@ -3,7 +3,7 @@
 
 The price and its gain stand on top; period buttons change them, and a drag measures between two days.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shares, funds, currencies, energy and raw materials: a price that moves all the time

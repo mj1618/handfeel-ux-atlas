@@ -3,7 +3,7 @@
 
 A grid of brushes, each shown as a painted stroke. Search by name or narrow it by tag.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Painting and drawing products with ten brushes or more.
@@ -80,4 +80,5 @@ The sheet of paper fills the screen. Below it a button shows the stroke and name
 - [Brush pop-up at the pen](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/brush-popup.md): Right-click or hold a finger: eight brushes and six colours open in a ring around the pen.
 - [Brush size and hardness sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/size-and-hardness-sliders.md): Two sliders beside the picture. While one moves, the brush appears at its real size.
 - [Drawing canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/drawing-canvas.md) in Canvas, whiteboard and drawing editors: A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.
+- Alternative to [Brush editor: make your own brush](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/make-your-own-brush.md): Set shape, spacing, texture and pressure, and see the strokes on a pad beside it change at once.
 - Alternative to [Tool presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/presets-and-copied-settings/tool-presets.md) in Presets and copied settings: A tool with its width, strength and colour is saved under a name and comes back with one press.

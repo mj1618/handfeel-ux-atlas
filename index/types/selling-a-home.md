@@ -4,7 +4,7 @@
 Find the right price for a home, choose an offer, then follow the sale until the keys change hands.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: comparable sales, comps, CMA, comparative market analysis, home valuation, sale progression, sales progression, transaction checklist, closing checklist, transaction timeline, sale to closing, settlement tracker, property chain, make an offer, property offer, offer comparison, multiple offers, counter offer, offer submission, offer on a house.
+8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: comparable sales, comps, CMA, comparative market analysis, home valuation, sale progression, sales progression, transaction checklist, closing checklist, transaction timeline, sale to closing, settlement tracker, property chain, make an offer, property offer, offer comparison, multiple offers, counter offer, offer submission, offer on a house, property report, property history, property facts, property intelligence, owner lookup, title search, land register extract, flood risk report.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If six people each owe something before the keys: **Closing checklist by person** (`closing-checklist-by-person`). One list per person, and one reminder with everything they owe.
 - If buyers must sell their own home first: **Property chain** (`property-chain`). The slowest home sets the date for all, and it is marked.
 - If a buyer wants to name a price, or a seller has several offers: **Make an offer on a home** (`make-an-offer`). Both sides use the same few rows, so price, proof, conditions and dates can be compared.
+- If somebody wants to know all about one address before signing: **Property report: owner, sales and risks** (`property-history-report`). Owner, sales, loans, lot and risks stand on one page, each with its source and date. Not tested yet.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Sales in progress list | Which sale needs me? | Agent, office | Sales that need a call | Many sales at once | Explaining one sale | Good, one block each |
 | Comparable sales on a map with cards | Which homes sold nearby? | Agent with seller | Price, then map | Choosing the right homes | Showing each amount | Map above, cards below |
 | Closing checklist by person | Who owes what? | Agent, coordinator | Who is late | Chasing with one message | Order of the steps | Good, person by person |
+| Property report: owner, sales and risks | What is known of this home? | Buyer, agent, bank | What to look at first | Hidden loans, permits, risks | Saying what it is worth | Good, one fact per block |
 | Property chain | Which home delays all? | Agent, all sellers | The slowest home | Several linked sales | A sale without a chain | Good, top to bottom |
 
 ## Options
@@ -61,7 +63,12 @@ Sold homes as prices on a map and as cards. Tick the ones most like yours. Best 
 One list per person with what they still owe. One press reminds them of all of it. Best for: The agent or coordinator who chases six people for one sale. Avoid when: Buyer or seller only want to know where the sale stands.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home/closing-checklist-by-person.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/selling-a-home/previews/closing-checklist-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/selling-a-home/previews/closing-checklist-by-person-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/selling-a-home/closing-checklist-by-person.html)
 
-### 7. Property chain (`property-chain`)
+### 7. Property report: owner, sales and risks (`property-history-report`)
+
+All that is known of one address: owner, sales, loans, lot and risks, each with source and date. Best for: Buyers before they sign, agents who take on a home, banks and insurers. Avoid when: The question is the price. Then compare it with homes sold nearby.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home/property-history-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/selling-a-home/previews/property-history-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/selling-a-home/previews/property-history-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/selling-a-home/property-history-report.html)
+
+### 8. Property chain (`property-chain`)
 
 Linked sales in a row. The slowest home is marked, because it sets the date for all. Best for: Places where people sell one home to buy the next. Avoid when: The buyer has no home to sell.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home/property-chain.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/selling-a-home/previews/property-chain.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/selling-a-home/previews/property-chain-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/selling-a-home/property-chain.html)
@@ -81,6 +88,8 @@ Linked sales in a row. The slowest home is marked, because it sets the date for 
 - In a chain everybody sees only their own sale.
 - Offers are sorted by price alone, and the seller finds out later that the highest one needs three other things to happen.
 - An offer without an end time, so the buyer waits for days.
+- A report without source and date, so nobody knows that the soil check is from 2018.
+- A register that does not answer shown as “no loan”.
 
 ## Often used with it
 

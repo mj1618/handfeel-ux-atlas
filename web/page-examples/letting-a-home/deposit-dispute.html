@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent deposit dispute</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+.hdr { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; } h1 { font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
+.sum { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 40px; } .sum div { display: grid; gap: 4px; } .sum dt { font-size: 15px; color: var(--text-muted); order: 2; } .sum dd { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; } .sum .is-main { margin-right: auto; } .sum .is-main dd { font-size: 64px; letter-spacing: -.045em; } .sum .is-main dt { font-size: 18px; color: var(--text); }
+.way { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .way li { display: grid; gap: 2px; align-content: start; padding-top: 12px; border-top: 4px solid var(--line); font-size: 15px; line-height: 1.4; color: var(--text-muted); } .way b { font-weight: 600; font-size: 16px; } .way .is-done { border-color: var(--text-muted); } .way [aria-current] { border-color: var(--accent); color: var(--text); }
+.hd { padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: 16px; font-weight: 600; }
+.x { padding: 20px 0 24px; border-bottom: 1px solid var(--line); display: grid; gap: 16px; } .x .t { display: flex; flex-wrap: wrap; gap: 2px 24px; justify-content: space-between; align-items: baseline; } .x h3 { font-size: 18px; font-weight: 600; } .x .t p { font-size: 15px; color: var(--text-muted); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; } .side { display: grid; gap: 10px; align-content: start; } .side h4 { margin: 0; font-size: 15px; font-weight: 600; } .side h4 span { font-variant-numeric: tabular-nums; } .side .q { font-size: 15px; line-height: 1.5; }
+.pf li { display: flex; gap: 10px; align-items: center; min-height: 40px; font-size: 15px; line-height: 1.35; } .pf li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .pf small { color: var(--text-muted); font-size: 13px; display: block; } .pf svg { flex: none; color: var(--text-muted); } .pf .gap, .pf .gap svg { color: var(--bad); font-weight: 500; }
+.side .ui-btn { justify-self: start; }
+.ver { padding: 14px 18px; border-radius: var(--r-lg); background: var(--surface-2); font-size: 15px; line-height: 1.5; } .ver b { font-weight: 600; }
+.offer { display: grid; gap: 14px; padding: 20px 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .offer h2 { font-size: 18px; font-weight: 600; } .offer p { font-size: 15px; line-height: 1.5; } .offer .f { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; } .offer .f .ui-field { width: 160px; } .offer output { flex: 1 1 220px; font-size: 15px; line-height: 1.45; min-height: 44px; display: flex; align-items: center; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.bot { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; } .bot p { flex: 1 1 300px; font-size: 15px; line-height: 1.45; }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); gap: var(--sp-6); } .sum { gap: 16px 28px; } .sum .is-main { flex-basis: 100%; } .sum .is-main dd { font-size: 54px; } .sum dd { font-size: 22px; } .way { grid-template-columns: minmax(0, 1fr); gap: 0; } .way li { border-top: 0; border-left: 4px solid var(--line); padding: 4px 0 10px 14px; } .two { grid-template-columns: minmax(0, 1fr); } .bot .ui-btn { width: 100%; } .offer { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<dialog class="ui-dialog" id="lock"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Close your side?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p id="lk"></p><p>Afterwards you can add nothing more. Leah and Tom still have until 11 January.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Close my side</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="at"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="af" novalidate><div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="aw">What does it show?</label><input class="ui-input" id="aw" autocomplete="off" autofocus placeholder="For example: receipt from Brightside"></div>
+    <label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b id="fn">Add a photo, receipt or letter</b><input type="file" id="ff" aria-label="Add a photo, receipt or letter"></label>
+    <p class="ui-error" id="ae" hidden></p><p class="ui-small ui-muted">Leah and Tom see it too, and can answer it.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add proof</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape, money = (n) => ui.money(n).replace(/\.00$/, '');
+/* The same home as in the other options. $2,460 held: $2,100 went back, $125 both agree on, $235 is in dispute. */
+const HELD = 2460, BACK = 2100, AGREED = 125, OPEN = 235;
+const seed = () => [
+  { id: 1, name: 'Oven not cleaned', part: 145, what: 'You ask for $145, they would pay nothing', mine: ['Two hours of cleaning, $145. The oven was clean when they moved in.', [['image', 'Oven, 6 January 2025', 'Report signed by both sides'], ['image', 'Oven, 20 December 2026', '2:15 pm']], 'No receipt for the $145 yet'], theirs: ['“We cleaned it on the last day. The photo shows the tray, not the oven.”', [['image', 'Oven after cleaning', '19 December 2026, 6:40 pm'], ['receipt', 'Oven cleaner, $11.90', '18 December 2026']]], won: 70, why: 'The tray and the door were dirty, the inside was not. Half of the cleaning is fair.' },
+  { id: 2, name: 'Burn mark on the worktop', part: 90, what: 'You ask for $180, they would pay $90', mine: ['One board had to be replaced, $180.', [['image', 'Worktop, 6 January 2025', 'Report signed by both sides'], ['image', 'Worktop, 20 December 2026', '2:09 pm'], ['receipt', 'Loomis Joinery, $180', '23 December 2026']], ''], theirs: ['“The mark is ours. But the worktop was nine years old, so not a new one at our cost.”', [['chat', 'Message about the worktop’s age', '14 June 2025']]], won: 30, why: 'The burn is not disputed. A worktop of this age has lost part of its value.' }];
+let X, st, mine, theirs, cur, file, by;
+const mineWon = () => X.reduce((s, x) => s + x.won, 0), over = () => st === 'settled' || st === 'decided';
+const locked = () => st !== 'proof', gapOf = (x) => x.mine[2];
+const proof = (l, gap) => `<ul class="pf">${l.map((p) => `<li>${ui.icon(p[0])}<span>${E(p[1])}<small>${E(p[2])}</small></span></li>`).join('')}${gap && !over() ? `<li class="gap">${ui.icon('alert')}<span>${gap}</span></li>` : ''}</ul>`;
+function item(x) {
+  return `<li class="x" id="x${x.id}"><div class="t"><h3>${x.name}</h3><p>${x.what}</p></div><div class="two">
+  <div class="side"><h4>You</h4><p class="q">${x.mine[0]}</p>${proof(x.mine[1], gapOf(x))}${locked() ? '' : `<button class="ui-btn ui-btn--sm" data-add="${x.id}" aria-label="Add proof: ${x.name}">${ui.icon('plus', 'sm')}Add proof</button>`}</div>
+  <div class="side"><h4>Leah and Tom</h4><p class="q">${x.theirs[0]}</p>${proof(x.theirs[1])}</div></div>
+  ${st === 'decided' ? `<p class="ver"><b>Decided: ${money(x.won)} for you, ${money(x.part - x.won)} for Leah and Tom.</b> ${x.why}</p>` : ''}</li>`;
+}
+const splitText = (n) => `You get ${money(n)}. Leah and Tom get ${money(OPEN - n)}.`;
+function offer() {
+  if (st !== 'proof') return '';
+  if (theirs) return `<section class="offer"><h2>Leah and Tom offer: ${money(theirs)} for you, ${money(OPEN - theirs)} for them</h2><p>Accept, and it is over today. Say no, and the neutral person decides on the proof. They never see the offers.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="yes">Accept ${money(theirs)}</button><button class="ui-btn" id="no">No, let it be decided</button></div></section>`;
+  if (mine) return `<section class="offer"><h2>Your offer is with Leah and Tom</h2><p>${splitText(mine)} They can answer until 11 January. Proof can still be added.</p><div class="acts"><button class="ui-btn" id="pull">Take it back</button></div></section>`;
+  return `<section class="offer"><h2>Or settle it now, with one offer</h2><p>Each side can make one. If they accept, nobody has to decide.</p><form class="f" id="of" novalidate><div class="ui-field"><label class="ui-label" for="oa">You would take</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="oa" inputmode="decimal" value="120" autocomplete="off" aria-describedby="oo"></div></div><output id="oo" for="oa">${splitText(120)}</output><button class="ui-btn ui-btn--lg">Send the offer</button></form></section>`;
+}
+const amount = () => { const n = parseFloat($('oa').value.replace(/[^\d.]/g, '')); return n > 0 && n < OPEN ? Math.round(n * 100) / 100 : 0; };
+function draw() {
+  const s = st === 'settled' ? by : mineWon(), g = X.filter(gapOf);
+  const big = over() ? [money(s), st === 'decided' ? 'of $235 is yours, decided on 4 February' : 'of $235 is yours. You both agreed today'] : ['$235', 'in dispute, and only this is held back'];
+  const step = st === 'proof' || st === 'waiting' ? 0 : st === 'decider' ? 1 : 2, steps = [['Both add proof, or make one offer', st === 'waiting' ? 'your side is closed, theirs is open until 11 January' : 'until 11 January, 14 days left', 'closed on 11 January'], ['A neutral person decides', 'by 8 February, on the proof alone', st === 'settled' ? 'not needed' : 'on 4 February'], ['The money is paid', 'within 5 days', st === 'settled' ? 'to both sides, today' : 'to both sides, on 5 February']];
+  $('app').innerHTML = `<div class="hdr"><h1 tabindex="-1" id="h" style="outline:0">Deposit dispute, 302 Kestrel Court</h1><p class="ui-muted">Leah and Tom Brandt, moved out on 20 December</p></div>
+  <dl class="sum"><div class="is-main"><dd>${big[0]}</dd><dt>${big[1]}</dt></div><div><dd>${money(BACK + (over() ? OPEN - s : 0))}</dd><dt>${over() ? 'back to them in all' : 'already back with them'}</dt></div><div><dd>${money(AGREED + (over() ? s : 0))}</dd><dt>${over() ? 'to you in all' : 'you both agreed on'}</dt></div></dl>
+  <ol class="way">${steps.map((q, i) => `<li${i < step ? ' class="is-done"' : i === step ? ' aria-current="step"' : ''}><b>${q[0]}</b><span>${i < step || (over() && i === 2) ? (st === 'settled' && i === 0 ? 'ended early by an offer' : q[2]) : q[1]}</span></li>`).join('')}</ol>
+  ${st === 'waiting' ? '<p class="ver"><b>Nothing to do for you.</b> Leah and Tom can still add proof until 11 January. You see it here the moment they do. Then Dr Ruth Amadi reads both sides.</p>' : st === 'decider' ? '<p class="ver"><b>Nothing to do for you.</b> The proof is closed, and Dr Ruth Amadi reads it. She knows neither side. You both get her decision with the reasons.</p>' : ''}
+  ${theirs ? offer() : ''}
+  <section><h2 class="hd">What you do not agree on</h2><ul>${X.map(item).join('')}</ul></section>
+  ${theirs ? '' : offer()}
+  ${st === 'proof' ? `<div class="bot"><p class="ui-muted">On 11 January the proof closes by itself, with whatever is there. Close your side earlier if you have everything.</p><button class="ui-btn ${theirs ? '' : 'ui-btn--primary'} ui-btn--lg" id="done">I have added everything</button></div>` : st === 'decided' ? '<p class="ui-muted" style="font-size:15px">The decision is final for the deposit office. A court is still open to both sides.</p>' : ''}
+  <p class="ui-small ui-muted">Example data. How many days each step has is set by the deposit office where the home is.</p>`;
+  const a = $('oa'); if (a) { a.oninput = () => { const n = amount(); $('oo').textContent = n ? splitText(n) : 'Write an amount between $1 and $234'; a.removeAttribute('aria-invalid'); }; $('of').onsubmit = (e) => { e.preventDefault(); const n = amount(); if (!n) { a.setAttribute('aria-invalid', 'true'); a.focus(); ui.say('Write an amount between $1 and $234'); return; } mine = n; draw(); $('pull').focus({ preventScroll: true }); ui.toast('Offer sent to Leah and Tom'); }; }
+}
+const top1 = () => { $('h').focus({ preventScroll: true }); scrollTo(0, 0); };
+$('app').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.add) { cur = X.find((x) => x.id === +b.dataset.add); file = ''; $('af').reset(); $('ae').hidden = true; $('fn').textContent = 'Add a photo, receipt or letter'; $('at').textContent = `Proof: ${cur.name.toLowerCase()}`; ui.open('add', b); }
+  if (b.id === 'pull') { mine = 0; draw(); $('oa').focus({ preventScroll: true }); }
+  if (b.id === 'yes') { by = theirs; theirs = 0; st = 'settled'; draw(); top1(); ui.toast('Settled. Both sides get their money', { kind: 'good' }); }
+  if (b.id === 'no') { const was = theirs; theirs = 0; draw(); $('h').focus({ preventScroll: true }); ui.toast('Offer turned down', { action: 'Undo', onAction() { theirs = was; draw(); $('yes').focus(); } }); }
+  if (b.id === 'done') { const g = X.filter(gapOf); $('lk').textContent = g.length ? `${g[0].name}: ${gapOf(g[0]).toLowerCase()}. Without one the cost is hard to prove.` : 'Every point has its proof.'; ui.open('lock', b); } });
+$('lock').addEventListener('close', () => { if ($('lock').returnValue !== 'yes') return; $('lock').returnValue = ''; st = 'waiting'; mine = theirs = 0; draw(); top1(); });
+$('ff').closest('label').addEventListener('ui:files', (e) => { file = e.detail.files[0]?.name || 'photo'; $('fn').textContent = `${file} added. Choose another`; $('ae').hidden = true; });
+$('af').onsubmit = (e) => { e.preventDefault(); const w = $('aw').value.trim(), bad = (t, el) => { $('ae').hidden = false; $('ae').innerHTML = `${ui.icon('alert', 'sm')}<span>${t}</span>`; el.focus(); }; if (!w) return bad('Say in a few words what it shows', $('aw')); if (!file) return bad('Choose the photo or paper', $('ff'));
+  const x = cur; x.mine[1].push([/receipt|invoice|\$/i.test(w) ? 'receipt' : 'image', w, 'Added today']); if (/receipt|invoice/i.test(w)) x.mine[2] = ''; ui.close('add'); draw(); const f = document.querySelector(`[data-add="${x.id}"]`); f.focus(); f.scrollIntoView({ block: 'nearest' }); ui.say('Proof added'); };
+function start() { const s = ui.state; ['lock', 'add'].forEach((d) => $(d).open && ui.close(d)); X = seed(); st = 'proof'; mine = theirs = by = 0;
+  if (s === 'offer-sent') mine = 120; if (s === 'their-offer') theirs = 100; if (s === 'with-the-decider') { st = 'decider'; X[0].mine[2] = ''; X[0].mine[1].push(['receipt', 'Brightside, $145', 'Added 4 January']); } if (s === 'decided') { st = 'decided'; X[0].mine[2] = ''; X[0].mine[1].push(['receipt', 'Brightside, $145', 'Added 4 January']); } if (s === 'settled') { st = 'settled'; by = 100; } draw(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

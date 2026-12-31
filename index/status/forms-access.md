@@ -231,12 +231,12 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Guest mode on a device `guest-mode-device` | flow | 20 | built | `entry-gates` | 1 of 2 | Let someone use a device for now and wipe it after |
 | Tree of forms `hierarchical-form` | section | 20 | built | `form-layouts` | 1 of 2 | Move through a tree of parts, each with its own form |
 | Browser login box `http-auth-box` | component | 20 | built | `sign-in` | 1 of 2 | Plain system box that asks for a name and password |
-| Rounding rule for results `result-rounding-rule` | element | 20 | mapped |  | 0 of 1 | Set how many decimals a result keeps and whether it goes half, up or down, with examples |
+| Rounding rule for results `result-rounding-rule` | element | 20 | built | `numbers-as-text` | 1 of 1 | Set how many decimals a result keeps and whether it goes half, up or down, with examples |
 | Aptitude test `aptitude-test` | flow | 19 | mapped |  | 0 of 3 | Timed puzzles with shapes, numbers and words, with a practice round first |
 | Card sorting `card-sort-question` | component | 18 | mapped |  | 0 of 3 | Let people put cards into groups to learn how they think |
 | Typed in twice by two people `double-data-entry` | flow | 18 | mapped |  | 0 of 2 | Catch typing mistakes in important records by entering them twice |
 | Emergency access `emergency-access` | flow | 18 | mapped |  | 0 of 3 | Get into a system or record in an emergency, with a reason and a trace |
-| Limited photo access `limited-photo-access` | component | 18 | mapped |  | 0 of 2 | Let an app see only the pictures you choose |
+| Limited photo access `limited-photo-access` | component | 18 | built | `photo-libraries` | 1 of 3 | Let an app see only the pictures you choose |
 | One more press to go on `link-scanner-check` | page | 18 | mapped |  | 0 of 2 | Stop mail scanners from using up a sign-in link |
 | Live scene description `live-scene-description` | screen | 18 | mapped |  | 0 of 0 | The camera names doors, people and text aloud |
 | Move to a new phone or computer `move-to-new-device` | flow | 18 | mapped |  | 0 of 3 | Copy apps, chats and settings from the old device |

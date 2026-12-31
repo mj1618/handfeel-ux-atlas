@@ -4,7 +4,7 @@
 See what leaves the account next, stop or move it, and choose who gets paid.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: standing orders list, standing orders and direct debits, direct debit list, scheduled payment, scheduled and standing payments, mandates, standing order, upcoming bills, recurring payments, autopay, PayTo agreements, bill calendar, payee picker, recent people, recipient list, beneficiaries, add payee, confirmation of payee, subscription tracker, subscription manager, subscriptions finder, recurring charges, cancel subscriptions.
+8 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: standing orders list, standing orders and direct debits, direct debit list, scheduled payment, scheduled and standing payments, mandates, standing order, upcoming bills, recurring payments, autopay, PayTo agreements, bill calendar, payee picker, recent people, recipient list, beneficiaries, add payee, confirmation of payee, subscription tracker, subscription manager, subscriptions finder, recurring charges, cancel subscriptions, switch bank accounts, current account switch, bank switch, change banks, direct debit transfer, move direct debits, payment switching, move salary, account switching service.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there are more than about fifteen payees: **Payee search with A to Z list** (`payee-search`). Finds by name, account number or what it was for.
 - If somebody is paid for the first time: **New payee form with name check** (`new-payee-form`). The name is checked with the bank before the money can go wrong.
 - If people have lost track of what they pay for every month: **Subscriptions found for you** (`subscriptions-found`). It finds them in past payments, shows the yearly cost and leads to cancelling.
+- If somebody has just opened an account here and still pays from another bank: **Move payments from my old bank** (`move-from-my-old-bank`). It finds wages, direct debits and standing orders there and moves them on one day.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Payee search with A to Z list | Find one of many | A search field | Hundreds | Paying a similar name | Good: list fills screen | Medium: search |
 | Payments calendar | Spread payments over days | The red days | About 30 a month | Bills piling up | Fair: small squares | High: dragging, balance per day |
 | New payee form with name check | Add somebody new | Three fields | One at a time | Money to a wrong account | Good: one column | High: bank name check |
+| Move payments from my old bank | Bring payments over | Move everything, or tick some | About 40 payments | Bills left behind | Good: list, then day | High: a switching service or bank |
 
 ## Options
 
@@ -66,6 +68,11 @@ A month with each payment on its day. Red days are short; drag a payment to a la
 Name, BSB, account number. The bank says if the name matches before you save. Best for: Any bank or payment app that adds accounts by number. Avoid when: Payees come from phone numbers, contacts or a company register: pick instead of type.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/new-payee-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/new-payee-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/new-payee-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/new-payee-form.html)
 
+### 8. Move payments from my old bank (`move-from-my-old-bank`)
+
+Wages, direct debits and standing orders come over from another bank: all, or the ones you tick. Best for: Banks and budgeting accounts, right after somebody opens an account. Avoid when: No switching service or bank link exists: then offer ready letters for each company.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/move-from-my-old-bank.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/move-from-my-old-bank.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/move-from-my-old-bank-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/move-from-my-old-bank.html)
+
 ## Pitfalls
 
 - Skip once and stop for good look alike
@@ -78,9 +85,11 @@ Name, BSB, account number. The bank says if the name matches before you save. Be
 - The recent list changes order while somebody is about to press
 - A list of subscriptions that ends at the list. Say how to cancel each one, and watch if they charge again.
 - Calling every repeated payment a subscription. Let people take one off the list.
+- Saying "all moved" while card subscriptions still charge the old card
+- A moving day without saying which payments still leave the old account before it
 
 ## Often used with it
 
-[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Payroll tax and booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/payroll-tax.md), [Sending money abroad](https://mj1618.github.io/handfeel-ux-atlas/index/types/international-transfers.md), [Loans, card debt and credit scores](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md), [Cheques: write, print and pay in](https://mj1618.github.io/handfeel-ux-atlas/index/types/cheques.md), [Payday setup and automatic money rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup.md), [Regular investing and pension saving](https://mj1618.github.io/handfeel-ux-atlas/index/types/regular-investing.md)
+[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Switch or move energy, internet and phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/switching-providers.md), [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md), [Payroll tax and booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/payroll-tax.md), [Sending money abroad](https://mj1618.github.io/handfeel-ux-atlas/index/types/international-transfers.md), [Loans, card debt and credit scores](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md), [Cheques: write, print and pay in](https://mj1618.github.io/handfeel-ux-atlas/index/types/cheques.md), [Payday setup and automatic money rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=scheduled-payments. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.json

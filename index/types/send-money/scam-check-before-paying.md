@@ -3,7 +3,7 @@
 
 Two questions before a risky payment, then advice that fits, and a button to hold it for a day.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, wallets and marketplaces, for the few payments that look unusual: a new account, a large sum, a changed bank account
@@ -90,5 +90,5 @@ One column: payment, questions, then the box right under the last answer. A stop
 - [Latest scam alerts by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/scam-alerts.md) in Product support and safety pages: A dated list of current scams, each shown as the real message with its signs marked.
 - [Supplier approval and changed bank details](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-approval.md) in Working with suppliers: Check a new supplier, or a new bank account of a known one. The call to a number you trust comes first.
 - Alternative to [Who really sent it](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/who-really-sent-it.md) in Conversations and threads: The real address under the name, the checks behind it, and a warning when something is off.
+- Alternative to [Get a sent transfer back](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/get-a-sent-transfer-back.md): Pick the transfer: cancel it while it waits, or ask the other bank, with steps, days and chances.
 - Alternative to [Sign a wallet transaction, in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/transaction-in-plain-words.md) in Allow an app to use your account (OAuth consent): Says what leaves your wallet and what comes in, after a test run, before you sign.
-- Alternative to [Claim back a transfer to a scammer](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/claim-back-a-tricked-transfer.md) in Claims, disputes and incident reports: Hold the money first, explain after. Then both banks’ steps, the last day for an answer and what came back.

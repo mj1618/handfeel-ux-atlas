@@ -3,7 +3,7 @@
 
 One switch turns updates on or off; the list also holds still while you are in it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rankings, queues and tables that change places while people work in them
@@ -74,3 +74,4 @@ Bars go away, name, number and button stay. A touch holds the list for 4 seconds
 - [Refresh button with interval menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts/refresh-interval-menu.md): Refresh now, or choose in the menu beside it how often it happens by itself.
 - [Show new updates button](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/show-new-updates.md) in Offline, sync and live presence: The list stays still. “Show 7 updates” brings in what others changed, and marks it.
 - [Live line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts/live-line-chart.md): The line slides to the left as time passes; point at it and it holds still.
+- Alternative to [Election results as they are counted](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts/election-night.md): Seats in a half circle, the party table and a map fill up as votes come in. Pale means not certain yet.

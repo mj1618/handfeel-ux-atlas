@@ -3,7 +3,7 @@
 
 Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dinners, openings, trainings, customer events and weddings with invited people.

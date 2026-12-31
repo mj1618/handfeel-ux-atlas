@@ -3,7 +3,7 @@
   "name": "Flight and ride status",
   "section": "calendar-booking",
   "job": "See where your flight or car is now, whether it is late, and what to do next.",
-  "summary": "Flight status, bag tracking, driver, train stops, school bus, inbound plane, connections, shared trip, lock screen.",
+  "summary": "Flight status, bags, driver, train stops, where to stand, school bus, inbound plane, connections, shared trip.",
   "usefulness": 35,
   "aka": [
     "flight tracker",
@@ -41,7 +41,14 @@
     "luggage tracker",
     "lost luggage",
     "delayed baggage report",
-    "bag tag"
+    "bag tag",
+    "train formation",
+    "coach order",
+    "coach sequence",
+    "carriage position",
+    "platform zones",
+    "where to stand",
+    "train crowding"
   ],
   "tags": [
     "flight",
@@ -54,7 +61,8 @@
     "bus",
     "stops",
     "school",
-    "children"
+    "children",
+    "platform"
   ],
   "decide": [
     {
@@ -101,6 +109,11 @@
       "if": "People gave a bag away and wonder if it comes along",
       "use": "where-is-my-bag",
       "because": "It follows the bag, scan by scan, and lets them report it before they stand at an empty belt."
+    },
+    {
+      "if": "A long train comes in and people have a seat, a bicycle or a wheelchair",
+      "use": "where-to-stand-on-the-platform",
+      "because": "It says one letter on the platform before the train is there, so nobody runs along it."
     }
   ],
   "compare": {
@@ -174,6 +187,13 @@
         "Traveller with checked bags",
         "0, 1 per bag",
         "High: scans from every airport"
+      ],
+      "where-to-stand-on-the-platform": [
+        "Where do I wait?",
+        "One letter, then the train",
+        "Passenger on the platform",
+        "0, 1 for a bicycle",
+        "High: coach order each day"
       ]
     }
   },
@@ -186,7 +206,8 @@
     "Photo of the driver beside the number plate",
     "Tip and stars after the ride",
     "Weather at the destination",
-    "The bag drawn, as a photo the traveller took, or only its tag number"
+    "The bag drawn, as a photo the traveller took, or only its tag number",
+    "How full a coach is: a word, small figures or a bar"
   ],
   "pitfalls": [
     "Showing only the new time. Keep the old one beside it, crossed out, or nobody knows how late it is.",
@@ -200,7 +221,8 @@
     "A shared link that goes on after arrival.",
     "Offering a new flight without saying what happens to the bag and what it costs.",
     "Saying “the bus left” when the news is that a child is not on it. Name the child first, and give a number to call.",
-    "A scan that did not happen shown as “on its way”. Say which step is missing, and what happens next."
+    "A scan that did not happen shown as “on its way”. Say which step is missing, and what happens next.",
+    "A coach order from the timetable shown as today’s. When the train is turned round or a coach is missing, say it above everything."
   ],
   "usedIn": [
     "my-bookings-pages",
@@ -215,7 +237,8 @@
     "maps",
     "notification-centres",
     "mobile-tickets",
-    "parent-portals"
+    "parent-portals",
+    "seat-maps"
   ],
   "sources": [
     {
@@ -311,6 +334,22 @@
       "url": "https://thepointsguy.com/news/southwest-baggage-tracker-tool/",
       "publisher": "The Points Guy",
       "howUsed": "Steps people get to see: tag printed, loaded, unloaded, for each bag.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Find the right coach faster with the coach sequence",
+      "url": "https://www.bahnhof.de/en/discover/coach-sequence",
+      "publisher": "DB InfraGO",
+      "howUsed": "Stop position, order of the coaches and what is in each, on the day of travel. Basis for where-to-stand-on-the-platform.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Crowding on board",
+      "url": "https://www.transilien.com/en/page-deplacements/affluence",
+      "publisher": "Transilien",
+      "howUsed": "How full each carriage of the next train is, so people can stand where there is room.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1357,6 +1396,126 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "where-to-stand-on-the-platform",
+      "name": "Where to stand on the platform (coach order)",
+      "usefulness": 29,
+      "idea": "The train is drawn along the platform, with the letter to wait at for your coach.",
+      "bestFor": "Trains with reserved seats, bicycles or many coaches, and busy commuter lines.",
+      "avoidWhen": "Short trains that always stop at the same place, or no word about today’s coach order.",
+      "tradeoffs": {
+        "gains": [
+          "One letter is easy to remember and stands on the signs",
+          "People with bicycles or wheelchairs go straight to the right door",
+          "Fuller and emptier coaches fill more evenly"
+        ],
+        "costs": [
+          "Needs the coach order of today, not of the timetable",
+          "Wrong once, and people stop trusting it"
+        ]
+      },
+      "seenIn": [
+        "DB coach sequence: stop position, order and equipment",
+        "Transilien: how full each carriage of the next train is",
+        "SNCF Connect: composition of trains"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Train, platform and minutes until it leaves",
+          "Heading: \"Stand at D for coach 3\"",
+          "One line: why this coach, and how far from the stairs and towards which end",
+          "What matters: My seat, Emptier coach, Bicycle, Wheelchair, Near the exit",
+          "The train along the platform: coaches in today’s order with number, what is in them and how full they are; the front is rounded",
+          "The platform below with stairs, lift, the letters A to F, a dotted way and the mark \"Stand here\"",
+          "Switch: tell me if my place changes"
+        ],
+        "flow": [
+          "It opens with the coach of your seat; without a reservation with the emptiest one",
+          "Press Bicycle: another coach is marked, the letter and the way change",
+          "Press any coach: where it stops, what is in it, how full it is",
+          "The order changes: a warning above says what is different and names the old and the new letter"
+        ],
+        "behaviour": [
+          "The letter is the part of the platform in which the middle of the coach stops",
+          "Distance counts from the stairs, for wheelchairs from the lift, rounded to 5 m; under 10 m it says \"right where the stairs come up\"",
+          "Direction is \"towards the front\" or \"towards the back\", never left or right",
+          "Fullness is a word: Few people, Half full, Full",
+          "Near the exit means the exit at the station where you get off",
+          "Without today’s order it shows the usual one with dashed coaches and says \"usually\"",
+          "Two minutes before it leaves: any door will do"
+        ],
+        "states": [
+          "default: my seat",
+          "emptier-coach",
+          "bicycle",
+          "wheelchair: way from the lift",
+          "other-way-round: the order is reversed, new letter",
+          "coach-missing: the seat has moved",
+          "not-known: usual order, marked as such",
+          "train-is-in: a line on top says any door will do"
+        ],
+        "keyboard": [
+          "Tab to the choices, then to the coaches",
+          "Left and right move from coach to coach",
+          "Enter marks it"
+        ],
+        "phone": "The train stands upright, front at the top, with the platform beside it. Letters, stairs and the way run down the screen.",
+        "a11y": [
+          "The heading says everything and is read out when it changes",
+          "Each coach is a button: \"Coach 5, stops at B, half full, bicycles and wheelchairs\"",
+          "The marked coach is filled and also has the mark on the platform"
+        ],
+        "copy": [
+          "Letter first: \"Stand at B for coach 5\"",
+          "\"Stand at C, not at D\" when it changes",
+          "\"Coach 3 is missing today\", then what happens to the seat"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Upright, held in the hand on the platform"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "One letter, large, and the coach"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The sign on the platform: the train with the letters above it"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Coach 3 stops at D, towards the front\""
+        }
+      ],
+      "alternatives": [
+        "every-stop-with-live-position",
+        "seat-maps",
+        "journey-planners/step-by-step-directions"
+      ],
+      "states": [
+        "default",
+        "emptier-coach",
+        "bicycle",
+        "wheelchair",
+        "other-way-round",
+        "coach-missing",
+        "not-known",
+        "train-is-in"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "booking",
+        "logistics"
       ]
     }
   ]

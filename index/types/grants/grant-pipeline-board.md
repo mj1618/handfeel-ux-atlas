@@ -3,7 +3,7 @@
 
 Cards move from looking at it to running. Each column shows how much money is in it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grants.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grants.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that go through applications together, and people who think in stages.

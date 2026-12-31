@@ -3,7 +3,7 @@
 
 A player in numbers: last five games, a row per season with the career below, and another player beside.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leagues, clubs, sports news and fantasy games

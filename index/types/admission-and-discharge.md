@@ -4,7 +4,7 @@
 Take a patient in, move them between wards and send them home with nothing forgotten.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: ADT, admit discharge transfer, patient admission, ward transfer, bed transfer, patient discharge, discharge planning, discharge readiness, discharge milestones, medication reconciliation, medicines reconciliation, med rec, medicines comparison, medicine check, inpatient record, preoperative assessment, pre-op checklist, ready for surgery check, fit for surgery, pre-admission clinic, surgical consent, fasting before surgery, clinical pathway, care pathway, expected care day by day, protocol checklist, variance tracking.
+9 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: ADT, admit discharge transfer, patient admission, ward transfer, bed transfer, patient discharge, discharge planning, discharge readiness, discharge milestones, medication reconciliation, medicines reconciliation, med rec, medicines comparison, medicine check, inpatient record, preoperative assessment, pre-op checklist, ready for surgery check, fit for surgery, pre-admission clinic, surgical consent, fasting before surgery, clinical pathway, care pathway, expected care day by day, protocol checklist, variance tracking, medical equipment loan, DME order, durable medical equipment, equipment for home, home hospital bed, walking aids, community equipment, loan store.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the question is where a patient was and when, or a move was entered wrongly: **Stay timeline** (`stay-timeline`). The whole stay is one line, and each time can be corrected in its place.
 - If somebody comes in for planned surgery and the date must be safe: **Pre-op assessment checklist** (`ready-for-surgery`). One open point holds the date, and the patient gets a plan with days and hours.
 - If most patients with this illness take the same course: **Care pathway, day by day** (`expected-care-by-day`). Each day has its expected steps, and only what differs needs a reason.
+- If the patient needs a bed, a frame or other aids at home: **Equipment for home: order, fit, return** (`equipment-for-home`). It compares the delivery with the leaving time, and gets the things back later.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Discharge countdown | What must happen by when? | Next step and its time | Discharge nurse | A task with latest time | A late start | Good |
 | Stay timeline | Where was she, and when? | The place she is now | Ward clerk, records, billing | A stretch in one place | Wrong times and beds | Line turns upright |
 | Care pathway, day by day | Is she where she should be? | Today’s column | Ward nurse, each shift | A kind of care | A day falling behind | One day at a time |
+| Equipment for home: order, fit, return | Is what she needs at home? | What is not ready | Ward nurse, physio, loan store | A thing with four facts | A bed that comes too late | Good, facts under each other |
 
 ## Options
 
@@ -73,6 +75,11 @@ The stay as one line: each ward and bed with its time. Move, discharge or correc
 What usually happens on each day of this illness. Tick what went as expected, give a reason for what did not. Best for: Common illnesses and operations with a course everybody knows: pneumonia, new hip, birth. Avoid when: Patients with several serious illnesses at once: nearly every square would differ.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/expected-care-by-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/expected-care-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/expected-care-by-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/expected-care-by-day.html)
 
+### 9. Equipment for home: order, fit, return (`equipment-for-home`)
+
+Each bed or frame has its size, who pays, delivery and pick-up. What comes too late is red. Best for: Hospital wards, physiotherapists and loan stores that send people home with aids. Avoid when: Nothing has to be ordered or measured. One line in the discharge checklist is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/equipment-for-home.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/equipment-for-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/equipment-for-home-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/equipment-for-home.html)
+
 ## Pitfalls
 
 - A free bed that does not fit the patient can be chosen. Show it, say why not, and do not let it be pressed.
@@ -87,6 +94,7 @@ What usually happens on each day of this illness. Tick what went as expected, gi
 - A bed that shows as free before it is clean
 - A new surgery date while the patient still holds the old days for her medicines
 - A pathway that wants a reason for every tick. Ask only where something differs.
+- Equipment ticked as ordered, and the bed comes the day after the patient
 
 ## Often used with it
 

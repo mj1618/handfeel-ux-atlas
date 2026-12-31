@@ -3,7 +3,7 @@
 
 A frame for any letter: sender, address in the window of the envelope, a lighter second page.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any letter with your own words in it: a reply, a notice, a reference, a cover note.

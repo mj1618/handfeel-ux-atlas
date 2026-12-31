@@ -77,6 +77,7 @@ Only the current step keeps its name. The price and Choose a start date stay in 
 - phone: One question group per screen, price in a bar at the bottom.
 - tablet: Same as the desktop, answers below the price.
 - voice: A person or an assistant asks the same questions in the same order and reads the price.
+- Equivalent to [One form, prices from many insurers](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools/one-form-many-prices.md) in Insurance agent tools: Fill in one form. Prices arrive insurer by insurer, and a refusal says which answer caused it.
 
 ## Also consider
 
@@ -85,4 +86,3 @@ Only the current step keeps its name. The price and Choose a start date stay in 
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - Alternative to [Insurance website, quote first](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites/insurance-website-quote-first.md) in Bank and insurance websites: Pick the kind of insurance, answer two questions and see the price on the start page.
 - Alternative to [Compare cover plans with an excess slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/compare-cover-plans.md): Three levels of cover side by side. One slider moves all three prices.
-- Alternative to [Chat insurance quote](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/insurance-quote-chat.md): One question at a time in a chat, with answers to press and a price at the end.

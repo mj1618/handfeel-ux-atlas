@@ -4,7 +4,7 @@
 Keep the facts and health history of an animal together, for its owner and the vet.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 24 of 100, which is how likely a normal product needs this. Also called: pet profile, animal details, pet card, pet health record, pet passport, vaccination card, pet chart, veterinary patient record, animal patient record, vet practice software, pet care app.
+8 options, most useful first. Usefulness 24 of 100, which is how likely a normal product needs this. Also called: pet profile, animal details, pet card, pet health record, pet passport, vaccination card, pet chart, veterinary patient record, animal patient record, vet practice software, pet care app, client with patients, owner and pets view, client record, pet owner account, dog walk tracker, dog walking app, walk report card, walk map, pet sitter report, visit report.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If homes have more than one animal: **Card per pet** (`pet-cards`). You see at once who needs something today.
 - If owners want to look back or tell a story to a new vet: **Pet health timeline** (`health-timeline`). Visits, vaccines, medicines and weights stand in one order.
 - If sitters, kennels or another vet need part of the record: **Share a pet record** (`share-pet-record`). Each gets only what they need, and you see it before sending.
+- If the front desk talks to one owner about several animals: **Owner with all animals** (`owner-with-all-animals`). What is due, one visit and one bill for all of them stand on one page.
+- If somebody else walks the dog, and the owner wants to know how it went: **Dog walk report** (`walk-report`). It is written during the walk with one press each, and the owner gets map, photo and note.
 
 ## Compare
 
@@ -25,7 +27,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Vaccination record | Owner, kennel, groomer | The next vaccine due | Vaccines only | No, one at a time | Good, prints as well | Low |
 | Card per pet | Homes with several pets | Who needs something today | None | Made for it | Very good | Low |
 | Pet health timeline | Owner, new vet | The last visit | Everything, by date | No, one at a time | Good | Medium |
+| Owner with all animals | Front desk of the vet | What is due, per animal | None | Made for it, up to dozens | Good, visit below the bill | Medium: times, bill per animal |
 | Share a pet record | Sitter, kennel, another vet | What they will see | If you tick it | No, one at a time | Fair, preview is below | Medium |
+| Dog walk report | Dog walker, then the owner | The way on the map | This walk only | No, one dog a walk | Made for it | High: position, offline, photos |
 
 ## Options
 
@@ -54,10 +58,20 @@ One card for each pet with its picture and the next thing it needs, most urgent 
 Visits, vaccines, medicines and weights in one line by date, year by year. Best for: Animals with a long history, a change of vet, and owners who note what they see. Avoid when: People only want to know what is next: show that instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/health-timeline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/pet-records/previews/health-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/pet-records/previews/health-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/pet-records/health-timeline.html)
 
-### 6. Share a pet record (`share-pet-record`)
+### 6. Owner with all animals (`owner-with-all-animals`)
+
+One owner, every animal with what is due. Tick who comes, book one visit, take one payment. Best for: The front desk of a vet, groomer or kennel, when somebody rings about “the dogs”. Avoid when: The vet is treating: then one animal has to fill the page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/owner-with-all-animals.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/pet-records/previews/owner-with-all-animals.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/pet-records/previews/owner-with-all-animals-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/pet-records/owner-with-all-animals.html)
+
+### 7. Share a pet record (`share-pet-record`)
 
 Say who it is for; the right parts are ticked and you see exactly what they get. Best for: Holidays, kennels, groomers, and moving to another vet. Avoid when: The other vet uses the same system: give access there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/share-pet-record.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/pet-records/previews/share-pet-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/pet-records/previews/share-pet-record-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/pet-records/share-pet-record.html)
+
+### 8. Dog walk report (`walk-report`)
+
+Record a walk on the map, press Wee, Poo or Drink where it happens, and send the owner a report with a photo. Best for: Dog walkers and sitters who owe the owner proof of a visit. Avoid when: People walk their own dog and only want the distance: a route recorder does that.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/walk-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/pet-records/previews/walk-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/pet-records/previews/walk-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/pet-records/walk-report.html)
 
 ## Pitfalls
 
@@ -70,9 +84,11 @@ Say who it is for; the right parts are ticked and you see exactly what they get.
 - Typing 184 instead of 18.4 kg. Compare a weight with the last one and ask.
 - Showing only the last vaccine and not when the next one is due.
 - Sharing the whole record when a sitter needs the food and a phone number.
+- Three animals, three visits, three reminders and three bills for one person. Offer one of each.
+- A form at the end of a walk. Nobody remembers when and where: let them press while it happens.
 
 ## Often used with it
 
-[Clinic, hospital, vet and pharmacy websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Salon, spa and treatment bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Hiring a freelancer: bids and safe payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md)
+[Clinic, hospital, vet and pharmacy websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Salon, spa and treatment bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Route makers and recorded tracks](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers.md), [Ward, bed and theatre boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md), [Hiring a freelancer: bids and safe payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=pet-records. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.json

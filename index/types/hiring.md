@@ -4,7 +4,7 @@
 Judge applicants and colleagues fairly, decide, and tell them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: applicant tracking, ATS, recruiting pipeline, candidate pipeline, application review, resume screening, CV screening, interview scorecard, interview feedback, blind hiring, anonymous recruitment, performance review, appraisal, self review, annual review, recruitment dashboard, hiring dashboard, job board dashboard, recruiting report, time to hire, time to fill, open positions report, staffing plan, staff placement, places to fill by position, position slots, headcount plan, season hiring plan, seasonal hiring.
+8 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: applicant tracking, ATS, recruiting pipeline, candidate pipeline, application review, resume screening, CV screening, interview scorecard, interview feedback, blind hiring, anonymous recruitment, performance review, appraisal, self review, annual review, recruitment dashboard, hiring dashboard, job board dashboard, recruiting report, time to hire, time to fill, open positions report, staffing plan, staff placement, places to fill by position, position slots, headcount plan, season hiring plan, seasonal hiring, coding test, coding challenge, skills test, technical assessment, take-home task, programming test, code screening.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an employee and their manager look back and agree on aims: **Two-sided performance review** (`two-sided-performance-review`). Both write first, then see both answers side by side. It is the only one here for people who already work with you.
 - If several jobs are open and somebody asks how it is going: **Recruitment dashboard** (`openings-and-time-to-hire`). One line per job with its steps, stuck ones first. From there you go to the board of one job.
 - If you need many people for several positions, some of them back from last year: **Staffing plan by position** (`places-to-fill-by-position`). It starts from the number needed, so you see what is still open and who could fill it.
+- If the job is about writing code or another skill you can try out: **Coding test for applicants** (`coding-test`). You see the person’s work instead of what they say about it.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Two-sided performance review | One colleague | Two answers per question | Both, in a talk | Both write before reading | One review, each half-year | Answers under each other |
 | Recruitment dashboard | Nobody: it shows jobs | All open jobs, as numbers | Nobody, it points | Nothing built in | 3 to 50 open jobs | Good: one block per job |
 | Blind interview scorecards | One candidate after interviews | Every interviewer, by criterion | The lead, after a talk | Scores hidden until yours | 2 to 6 interviewers | Good: write it straight after |
+| Coding test for applicants | One applicant, by their work | Task, editor and tests | Tests first, then two people | Same task for everybody | 1 to 3 tasks, under an hour | Read there, write on computer |
 | Staffing plan by position | Nobody: you place people | All places, by position | Whoever plans the team | Nothing built in | 10 to 100 places, seasonal | Good: tap an open place |
 | Anonymous answer review | Applicants without names | All answers to one question | The average of reviewers | No names, order shuffled | 8 to 100 applicants | Works, with much reading |
 
@@ -56,12 +58,17 @@ All open jobs in one table: how many people at each step, how long it takes, and
 Each interviewer scores alone; the others’ scores show only after yours is in. Best for: Two to six people who interviewed the same candidate and have to decide together. Avoid when: One person interviews and decides, or nobody has agreed on what the job needs.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/blind-interview-scorecards.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/blind-interview-scorecards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/blind-interview-scorecards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/blind-interview-scorecards.html)
 
-### 6. Staffing plan by position (`places-to-fill-by-position`)
+### 6. Coding test for applicants (`coding-test`)
+
+Task on the left, code on the right. Run the tests as often as you like before time is up. Best for: Jobs where the work itself can be tried out in under an hour: developers, analysts, support engineers. Avoid when: Early in hiring for jobs without code, or when a talk about past work tells you enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/coding-test.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/coding-test.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/coding-test-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/coding-test.html)
+
+### 7. Staffing plan by position (`places-to-fill-by-position`)
 
 Each position with the places it needs. Put applicants and returning staff in, and see what is still open. Best for: Hiring many people for a season, a new shop or an event, for several positions at once. Avoid when: One job with one place: use the candidate board.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/places-to-fill-by-position.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/places-to-fill-by-position.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/places-to-fill-by-position-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/places-to-fill-by-position.html)
 
-### 7. Anonymous answer review (`anonymous-answer-review`)
+### 8. Anonymous answer review (`anonymous-answer-review`)
 
 Everyone’s answers to one question under each other, without names, each scored 1 to 5. Best for: Jobs, grants and courses where applicants answer three to five questions and two or three people score. Avoid when: Applicants only send a CV, or the job has to be filled this week.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/anonymous-answer-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/anonymous-answer-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/previews/anonymous-answer-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hiring/anonymous-answer-review.html)
@@ -82,9 +89,12 @@ Everyone’s answers to one question under each other, without names, each score
 - A signature that reads like agreement. Say that it only confirms the talk.
 - “Time to hire” without saying from when to when. From the first contact and from the opening of the job differ by weeks.
 - A planned place that looks like a promise. Show planned, offered and hired apart, and say when nobody has been told.
+- A test that says only “3 of 4 failed”. Show the input, the expected answer and what the code gave.
+- Tests that nobody mentions. Say that more tests run after handing in, and how many.
+- Losing work when the time or the connection ends. Save at every pause and hand in what is there.
 
 ## Often used with it
 
-[HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Job board and careers pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Posting a job](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md)
+[HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Job board and careers pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Posting a job](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Coding in the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide.md), [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=hiring. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.json

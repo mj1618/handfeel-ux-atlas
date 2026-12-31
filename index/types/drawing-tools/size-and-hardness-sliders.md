@@ -3,7 +3,7 @@
 
 Two sliders beside the picture. While one moves, the brush appears at its real size.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with a brush: photo retouching, masks, painting, marking.
@@ -79,3 +79,4 @@ The panel moves below the sheet as two level rows: name, track, number. The fing
 - [Background remover](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/background-remover.md) in Image editors: One press cuts the product out. Brush what went wrong, then choose a new background.
 - Alternative to [Brush library](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/brush-library.md): A grid of brushes, each shown as a painted stroke. Search by name or narrow it by tag.
 - Alternative to [Eraser: whole line or only a part](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/whole-line-or-part-eraser.md): Touch a line and all of it goes, or rub out only what lies under the eraser.
+- Alternative to [Brush editor: make your own brush](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/make-your-own-brush.md): Set shape, spacing, texture and pressure, and see the strokes on a pad beside it change at once.

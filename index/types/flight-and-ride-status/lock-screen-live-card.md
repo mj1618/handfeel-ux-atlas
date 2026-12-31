@@ -3,7 +3,7 @@
 
 One card on the locked phone that shows the one fact you need now, and changes by itself.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Travel and ride apps whose people walk, carry bags and look for one number.
@@ -84,3 +84,4 @@ This is the phone. In the demo the list of moments stands below the phone instea
 - [Flight status card](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/flight-status-card.md): On time or late, gate, boarding time and seat, then the day of the flight on one line.
 - [Ride in progress with safety button](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/ride-in-progress.md): Minutes and number plate over a live map, with call, message, share and safety below.
 - [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md): Show people what is new, and take them to it.
+- Alternative to [Is this the right car? Code check](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/is-this-the-right-car.md) in Ride booking: At the kerb: the plate in huge type, a coloured light to look for, and a code the driver must type.

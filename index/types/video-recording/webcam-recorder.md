@@ -3,7 +3,7 @@
 
 Press Record, talk, and step back a few seconds when you slip.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One person who records a message or a short lesson in one go: support, sales, teaching, team updates.
@@ -82,7 +82,7 @@ The picture is upright, 4:5, edge to edge. Record sits in the middle above the t
 
 - [Record scene by scene](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/record-scene-by-scene.md): The script is cut into scenes; record each one, and repeat only the one that went wrong.
 - [Teleprompter](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/teleprompter.md): Your script rolls past at a speed you set while the camera records you.
-- [Go live with preview and checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/go-live-with-checks.md) in Publishing a video or live stream: See and hear yourself first, with ticks for camera, sound and connection, then go live.
+- [Go live with preview and checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/go-live-with-checks.md) in Publishing a video, podcast or live stream: See and hear yourself first, with ticks for camera, sound and connection, then go live.
 - Alternative to [Camera mode carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/camera-mode-carousel.md) in Camera controls: Photo, video and other modes in a strip under the picture. Swipe or press to change.
 - Alternative to [Multi-camera recorder](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/multi-camera-recorder.md): Phones join by QR code and film together with your screen and webcam, all in step.
 - Alternative to [Recording level check](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/recording-level-check.md) in Sound levels and mixers: Speak, and it says whether you are too quiet or too loud. One button sets the level for you.

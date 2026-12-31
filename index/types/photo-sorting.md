@@ -4,7 +4,7 @@
 Go through many photos, mark the good ones and write down what they show.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: photo culling, culling, star rating for photos, rating strip, pick and reject, flag photos, colour label, metadata editor, EXIF and IPTC panel, IPTC template, keywording, photo tagging, caption editor, survey view, compare view.
+7 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: photo culling, culling, star rating for photos, rating strip, pick and reject, flag photos, colour label, metadata editor, EXIF and IPTC panel, IPTC template, keywording, photo tagging, caption editor, survey view, compare view, photo quality sorter, image quality scanner, automatic culling, blurry photo finder, find blurred photos, blur detection, image quality sorting.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If many photos share a creator, a copyright notice or a keyword: **Metadata for many photos at once** (`batch-metadata-editor`). Only ticked fields change, and differing values are shown first.
 - If there are several shots of the same thing: **Compare similar shots side by side** (`compare-similar-shots`). Sharpness and small differences only show side by side at the same spot.
 - If a few keywords have to be spread over a mixed set: **Keyword painter** (`keyword-painter`). Take one word and drag over the photos it fits.
+- If a large set has many blurred, dark or noisy shots in it: **Find the poor ones by sharpness, noise and light** (`find-the-poor-ones`). The poor ones stand in one group, worst first, and one press rejects them.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Metadata editor for one photo | One photo and a form | Title, text, keywords | A minute each | Before publishing | Good | None: a form |
 | Rate and filter in a grid | All, or from a rating up | Stars, for one or many | Fast in groups | Second pass | Good | Short |
 | Metadata for many photos at once | Chosen photos and a form | Any field, all at once | Seconds for the lot | Right after import | Fair, long form | Some: ticks matter |
+| Find the poor ones by sharpness, noise and light | The poor ones first | Reject or keep, all at once | Seconds for the clear ones | Before the first pass | Good, two photos wide | Little: three limits |
 | Compare similar shots side by side | One group, same spot | Keep the best, reject the rest | Slow and sure | Between the passes | Good, small pictures | None |
 | Keyword painter | The whole set | One keyword at a time | Very fast per word | After sorting | Good, drag sideways | Short |
 
@@ -49,12 +51,17 @@ All photos with stars under them; mark several at once and show only those from 
 Tick the fields to change, see where the photos differ, and change all of them in one go. Best for: Rights, creator and shared keywords after an import, and tidying old sets. Avoid when: Each photo needs its own words.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/batch-metadata-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-sorting/previews/batch-metadata-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-sorting/previews/batch-metadata-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-sorting/batch-metadata-editor.html)
 
-### 5. Compare similar shots side by side (`compare-similar-shots`)
+### 5. Find the poor ones by sharpness, noise and light (`find-the-poor-ones`)
+
+Every photo is measured. The poor ones stand together, and you say which may go. Best for: Hundreds of photos from an event or a shoot, before anybody looks at them one by one. Avoid when: Fewer than about 30 photos, or art where blur and darkness are wanted.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/find-the-poor-ones.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-sorting/previews/find-the-poor-ones.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-sorting/previews/find-the-poor-ones-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-sorting/find-the-poor-ones.html)
+
+### 6. Compare similar shots side by side (`compare-similar-shots`)
 
 Shots of the same thing next to each other; zoom one and all show the same spot. Best for: Portraits, products, groups and bursts, where several shots differ only a little. Avoid when: Photos show different things: go through them one by one.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/compare-similar-shots.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-sorting/previews/compare-similar-shots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-sorting/previews/compare-similar-shots-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-sorting/compare-similar-shots.html)
 
-### 6. Keyword painter (`keyword-painter`)
+### 7. Keyword painter (`keyword-painter`)
 
 Take one keyword, then press or drag over every photo it fits. Best for: Spreading a dozen known keywords over a mixed set, and checking who has them. Avoid when: Each photo needs its own, rare words.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/keyword-painter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-sorting/previews/keyword-painter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-sorting/previews/keyword-painter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-sorting/keyword-painter.html)
@@ -70,9 +77,10 @@ Take one keyword, then press or drag over every photo it fits. Best for: Spreadi
 - Keywords as free text only. Offer the words already in use, or mug, mugs and cup all end up in the list.
 - Shots compared at different sizes or spots. Zoom and move them together.
 - Marks that only a program knows. Write them into the file, so other programs can read them.
+- Rejecting by measurement alone. A blur can be wanted: show the photos, and let one press keep them.
 
 ## Often used with it
 
-[Personal photo libraries](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Marking places on a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md), [Duplicate and replaced files](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md), [Photo light, colour and focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md)
+[Personal photo libraries](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Marking places on a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md), [Duplicate and replaced files](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md), [Photo light, colour and focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md), [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md), [Music libraries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=photo-sorting. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.json

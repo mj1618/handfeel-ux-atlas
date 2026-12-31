@@ -3,7 +3,7 @@
 
 One card for each bed with the next thing to do. Press Done and the next one appears.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nurses and doctors with 4 to 12 patients on one ward
@@ -70,7 +70,6 @@ One card under the other, Done at the thumb side. The round is a sheet with Next
 - tablet: On the medicine trolley, two cards beside each other.
 - watch: The next task with bed number, and Done.
 - voice: "Bed 5 turned" marks the task as done.
-- Equivalent to [Care pathway, day by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/expected-care-by-day.md) in Admission, transfer and discharge: What usually happens on each day of this illness. Tick what went as expected, give a reason for what did not.
 
 ## Also consider
 
@@ -78,4 +77,5 @@ One card under the other, Done at the thumb side. The round is a sheet with Next
 - [Bed board](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/bed-board.md): All beds as tiles. Pick a waiting patient and only the beds that fit stay lit.
 - [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md): Write down a patient’s readings and fluids, see what is getting worse, and tell the next shift.
 - Alternative to [Beds by discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/beds-by-discharge.md): Who leaves when, and what they still wait for. The heading says when there are enough beds.
-- Alternative to [Stay timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/stay-timeline.md) in Admission, transfer and discharge: The stay as one line: each ward and bed with its time. Move, discharge or correct it there.
+- Alternative to [Treatment board by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/tasks-by-the-hour.md): Patients down the side, hours across. Tick each task and your initials stay in the box.
+- Alternative to [Isolation list with what to wear](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/who-is-isolated.md): Who is isolated, why, for how long, what to put on at the door, and which test ends it.

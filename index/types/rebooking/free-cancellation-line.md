@@ -3,7 +3,7 @@
 
 One line by the price says until when it is free. Press it for the steps after that.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every price of something booked ahead: rooms, cars, tickets, appointments, courses.

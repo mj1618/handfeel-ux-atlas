@@ -3,7 +3,7 @@
 
 Choose the charger number, plug in and start. Then see the battery and when it is ready.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Operators of public chargers, and car makers with an app.
@@ -80,5 +80,6 @@ The same column. Numbers are four in a row and large enough for a cold thumb.
 - [Map of free chargers](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/free-chargers-map.md): Each pin says how many chargers are free. The list puts the nearest free ones first.
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
 - [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
+- Alternative to [Full by the time I leave (charging schedule)](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/full-by-the-time-i-leave.md): Say when you leave and how full. It charges in the cheap hours, and several cars share the power.
 - Alternative to [Charge point status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/charge-point-status.md) in Equipment and machine status: Bays by site: free, in use, broken or not reachable, with power, and restart beside the broken one.
 - Alternative to [Scan the code to unlock](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys/scan-to-unlock.md) in Unlocking with your phone: Point the camera at the code on the handlebar, or type its number, then press Unlock.

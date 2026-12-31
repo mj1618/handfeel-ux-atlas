@@ -3,7 +3,7 @@
 
 The whole manual on one page, with a contents list and a search inside it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and middle-sized tools of up to about 20 parts, command references, house rules, anything read offline

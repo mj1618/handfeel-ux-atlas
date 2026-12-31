@@ -3,7 +3,7 @@
 
 All questions and results are drawn at once. Press an answer and the way to it lights up.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three to six questions with a handful of results, for people who advise others or want to see the alternatives: staff guides, which form, which loan.

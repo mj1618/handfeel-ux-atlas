@@ -4,7 +4,7 @@
 Let others see when you are free, and book a time with you.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: calendar permissions, calendar access, share calendar, free/busy sharing, public calendar link, delegate access, calendar delegate, embedded calendar, shared calendar page, subscribe to calendar, iCal feed, scheduling link, booking link, copy availability, one-off meeting, single-use link, round robin booking, collective meeting, team scheduling, routing form.
+8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: calendar permissions, calendar access, share calendar, free/busy sharing, public calendar link, delegate access, calendar delegate, embedded calendar, shared calendar page, subscribe to calendar, iCal feed, scheduling link, booking link, copy availability, one-off meeting, single-use link, round robin booking, collective meeting, team scheduling, routing form, custody calendar, co-parenting calendar, two homes schedule, parenting time schedule, custody schedule, 2-2-3 schedule.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If which person is right depends on the customer’s question: **Routing form before booking** (`routing-form`). Two questions bring them to the right person, or to an answer without a meeting.
 - If the public should know your events or opening days: **Embedded calendar on a website** (`embedded-calendar`). It stands on your website, and visitors can take the dates with them.
 - If an assistant or stand-in answers invitations for somebody: **Calendar delegate** (`calendar-delegate`). They reply in that person’s name, for as long as it was agreed.
+- If two parents share a child who lives in two homes: **Child between two homes (custody calendar)** (`child-between-two-homes`). It answers where the child sleeps each night, and every change is asked for and agreed.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Send chosen times in a message | One person you write to | Book one of your times | Only the times you pick | A new pick each time | Good, times as buttons |
 | Routing form before booking | Customers with different questions | Book the right person | Only that person’s free times | Questions and rules | Good, answers first |
 | Calendar delegate | One colleague you trust | Answer and change for you | Nearly everything | A person and their rights | Good, two large buttons |
+| Child between two homes (custody calendar) | Two parents of one child | See nights, ask to swap | Where the child sleeps | A ready pattern, then holidays | Good, names in every day |
 
 ## Options
 
@@ -66,6 +68,11 @@ Two short questions decide who you meet, or show that you need no meeting. Best 
 A colleague you name accepts and declines invitations for you, in both your names. Best for: Managers with assistants, practices with a front desk, and cover for leave. Avoid when: Somebody only needs to see your calendar, or to move a shared appointment.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing/calendar-delegate.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-sharing/previews/calendar-delegate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-sharing/previews/calendar-delegate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-sharing/calendar-delegate.html)
 
+### 8. Child between two homes (custody calendar) (`child-between-two-homes`)
+
+A month where every night names the parent: ready pattern, holidays on top, swaps by asking. Best for: Separated parents, and family apps, mediators or lawyers who plan with them. Avoid when: The adults only need each other’s free time. Share a calendar instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing/child-between-two-homes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-sharing/previews/child-between-two-homes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-sharing/previews/child-between-two-homes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-sharing/child-between-two-homes.html)
+
 ## Pitfalls
 
 - Giving every detail from the start. Begin with “Only busy or free” and let people raise it.
@@ -78,9 +85,10 @@ A colleague you name accepts and declines invitations for you, in both your name
 - A squeezed month grid on a phone. Under 640 px show a list of days with events.
 - A reply from a delegate that looks as if the owner wrote it. Name both.
 - Too many questions before a customer may book. Two that really decide are enough.
+- A swap that changes the calendar before the other parent has said yes. Show it as asked until then.
 
 ## Often used with it
 
-[Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Calendar helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-helpers.md), [Sports fixtures and who can play](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md), [Planning a meet-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md)
+[Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Calendar helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-helpers.md), [Sports fixtures and who can play](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md), [Planning a meet-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=calendar-sharing. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.json

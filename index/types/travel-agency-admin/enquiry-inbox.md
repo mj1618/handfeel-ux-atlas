@@ -76,6 +76,6 @@ First the list, then the message in full with a way back at the top. The brief s
 ## Also consider
 
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
-- [Leads and new enquiries](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md): Answer a new enquiry fast, and turn it into a customer and a deal.
+- [Leads and new enquiries](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md): Answer a new enquiry fast, get it to the right person, and turn it into a customer and a deal.
 - [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
 - Alternative to [Travel agent dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin/travel-agent-dashboard.md): What cannot wait today as a list with one button each, then trips away now and guides.

@@ -3,7 +3,7 @@
 
 One link for a whole team: the next person in turn takes it, or all of them come.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales, support, recruiting, clinics and practices where customers do not care whom they meet first.

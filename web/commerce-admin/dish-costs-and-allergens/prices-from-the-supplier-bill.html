@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prices from a photo of the supplier bill</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } h1:focus { outline: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > * { min-width: 0; }
+.head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+.two { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 32px 48px; align-items: start; } .two > * { min-width: 0; }
+.photo { position: sticky; top: 24px; background: var(--surface-2); border-radius: var(--r-lg); padding: 26px 22px; overflow: hidden; }
+.bill { background: #fff; color: #1b1b1b; padding: 20px 14px 22px; rotate: -1.1deg; box-shadow: var(--shadow); font: 12px/18px var(--font-mono); position: relative; } .bill h3 { font-size: 14px; } .bill .top { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0 10px; } .bill li button { display: grid; grid-template-columns: minmax(0, 1fr) 24px 62px; gap: 4px; width: 100%; padding: 3px 6px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 3px; } .bill li button span:nth-child(n + 2) { text-align: right; } .bill li button:hover, .bill li.on button { background: #ffe9a8; } .bill .sum { display: flex; justify-content: space-between; border-top: 1px solid #1b1b1b; margin: 8px 6px 0; padding-top: 6px; font-weight: 700; } .bill .smudge { filter: blur(2.4px); }
+.bill.is-reading::after { content: ""; position: absolute; left: 0; right: 0; height: 48px; top: 0; background: color-mix(in oklab, var(--accent) 22%, transparent); border-bottom: 2px solid var(--accent); animation: read 1.3s linear infinite alternate; } @keyframes read { to { top: calc(100% - 48px); } } .bill.is-blur { filter: blur(3px); }
+.res { display: grid; gap: 28px; } .res h2 { font-size: var(--fs-16); }
+.jump { border-top: 1px solid var(--line-press); margin-top: 8px; } .jump > li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+.top1 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; } .top1 b { font-size: var(--fs-16); } .top1 small, .on-bill { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.px { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; } .px b { font-size: var(--fs-20); } .px .up { color: var(--bad); font-weight: var(--fw-strong); } .px .ui-icon { align-self: center; color: var(--text-muted); }
+.hits li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 4px 0; } .hits .ov { color: var(--bad); font-weight: var(--fw-strong); } .hits .ui-num { color: var(--text-muted); }
+.ask { display: grid; gap: 10px; padding: 14px 0; border-block: 1px solid var(--line); margin-top: 8px; } .ask .ui-row { flex-wrap: wrap; } .ask .ui-select { width: 200px; }
+.rest summary { cursor: pointer; font-weight: var(--fw-strong); font-size: var(--fs-16); min-height: 32px; display: flex; gap: 8px; align-items: center; list-style: none; } .rest summary::-webkit-details-marker { display: none; } .rest[open] summary .ui-icon { rotate: 180deg; }
+.rest li { display: grid; grid-template-columns: minmax(0, 1fr) auto 128px; gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid var(--line); align-items: center; } .rest li > span:nth-child(n + 2) { text-align: right; } .rest li:hover, .rest li.on, .jump > li.on { background: var(--wash-1); }
+.go { position: sticky; bottom: 0; background: var(--surface); padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.start { max-width: 560px; } .fin { max-width: 640px; display: grid; gap: 20px; } .fin h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+.see { display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .photo { display: none; } .see { display: inline-flex; } .is-reading-now .photo { display: block; position: static; } }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 24px; gap: 20px; } .head h1 { font-size: 22px; } .top1 { grid-template-columns: minmax(0, 1fr); } .rest li { grid-template-columns: minmax(0, 1fr) auto; } .rest li .on-bill { display: none; } .go .ui-btn { width: 100%; } .hits li { gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { .bill.is-reading::after { animation: none; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="main">
+<div class="start ui-stack" id="start" hidden><h1 class="ui-title">Photograph the bill</h1><p class="ui-muted">Every line in the picture, no shadow on the prices. Prices change only after you have looked at them.</p><div class="ui-alert ui-alert--bad" id="blur" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">This photo cannot be read</p><p>It is blurred. Put the bill flat on the table and hold still, or choose the PDF from the mail.</p></div></div><label class="ui-drop" id="drop"><i data-ui-icon="image"></i><b>Take a photo or drop the bill here</b><span>Photo or PDF, up to 20 MB</span><input type="file" accept="image/*,.pdf" aria-label="Photo of the bill"></label><button class="ui-btn" id="sample">Use the example bill</button></div>
+<div id="review" class="ui-stack ui-stack--lg" hidden><header class="head"><div><h1 id="h" tabindex="-1"></h1><p id="sub"></p></div><button class="ui-btn see" data-ui-dialog="big" id="see"><i data-ui-icon="image"></i>Show the bill</button></header>
+<div class="ui-alert ui-alert--warn" id="off" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The lines do not add up to the total</p><p id="offp"></p></div></div>
+<div class="two" id="two"><figure class="photo" aria-label="The bill"><div class="bill" id="bill"></div></figure><div class="res" id="res"></div></div></div>
+<div class="fin" id="fin" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--full" id="big" aria-labelledby="bigT"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bigT">Bill 88214</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="bill" id="bill2" style="rotate:0deg"></div></div></dialog>
+<script>
+/* ==== One kitchen, the same in every option. Prices are before tax. ==== */
+const $ = (id) => document.getElementById(id), esc = ui.escape, gbp = (n) => ui.money(n, '£'), pct = (n) => `${(n * 100).toFixed(1)}%`;
+const TARGET = 0.3; // the kitchen's own goal: at most 30% of the price goes on ingredients
+const ALLERGENS = [['gluten', 'Gluten'], ['milk', 'Milk'], ['eggs', 'Eggs'], ['fish', 'Fish'], ['crus', 'Crustaceans'], ['moll', 'Molluscs'], ['nuts', 'Tree nuts'], ['pea', 'Peanuts'], ['ses', 'Sesame'], ['soy', 'Soya'], ['mus', 'Mustard'], ['cel', 'Celery'], ['sul', 'Sulphites'], ['lup', 'Lupin']];
+const AL = Object.fromEntries(ALLERGENS);
+// id: name, price per unit, unit, usable share, contains, may contain
+const ING = Object.fromEntries([
+  ['salmon', 'Salmon fillet', 19.8, 'kg', 0.92, 'fish'], ['prawn', 'Raw prawns, shell on', 17.5, 'kg', 0.75, 'crus'], ['chicken', 'Chicken thigh, boneless', 7.2, 'kg', 0.9, ''], ['beef', 'Beef mince', 9.4, 'kg', 1, ''],
+  ['mussel', 'Mussels', 6.9, 'kg', 0.9, 'moll'], ['bun', 'Brioche bun', 0.42, 'each', 1, 'gluten milk eggs', 'nuts'], ['flat', 'Flatbread', 0.38, 'each', 1, 'gluten', 'milk'], ['linguine', 'Linguine', 2.3, 'kg', 1, 'gluten', 'mus'],
+  ['cream', 'Double cream', 4.6, 'litre', 1, 'milk'], ['butter', 'Butter', 8.2, 'kg', 1, 'milk'], ['parm', 'Parmesan', 18.9, 'kg', 0.95, 'milk'], ['pesto', 'Basil pesto', 14.5, 'kg', 1, 'milk nuts'], ['hummus', 'Hummus', 4.2, 'kg', 1, 'ses'],
+  ['mayo', 'Mayonnaise', 4.4, 'kg', 1, 'eggs mus'], ['potato', 'Potatoes', 1.1, 'kg', 0.8, ''], ['leaves', 'Salad leaves', 8.5, 'kg', 0.85, ''], ['tomato', 'Tomatoes', 3.2, 'kg', 0.95, ''], ['lemon', 'Lemon', 0.28, 'each', 1, ''],
+  ['rice', 'Jasmine rice', 2.4, 'kg', 1, ''], ['coco', 'Coconut milk', 3.1, 'litre', 1, ''], ['curry', 'Green curry paste', 11.8, 'kg', 1, 'crus fish'], ['satay', 'Peanut sauce', 7.9, 'kg', 1, 'pea soy gluten'], ['stock', 'Vegetable stock', 1.2, 'litre', 1, 'cel'],
+  ['wine', 'White wine', 6.2, 'litre', 1, 'sul'], ['choc', 'Dark chocolate', 11.5, 'kg', 1, 'soy', 'milk nuts'], ['egg', 'Egg', 0.26, 'each', 1, 'eggs'], ['almond', 'Ground almonds', 10.4, 'kg', 1, 'nuts'], ['sugar', 'Sugar', 1.3, 'kg', 1, ''], ['oil', 'Olive oil', 9.5, 'litre', 1, ''], ['garlic', 'Garlic', 6.4, 'kg', 0.85, ''],
+  ['sauce', 'Tomato sauce', 3.94, 'kg', 1, 'cel'],
+].map(([id, name, price, unit, use, has, may = '']) => [id, { id, name, price, unit, use, has: has.split(' ').filter(Boolean), may: may.split(' ').filter(Boolean) }]));
+// one portion of each dish: amounts in kg, litres or pieces, ready to use. "kitchen" is what the place adds: a shared fryer or board
+const DISHES = [
+  ['salmon', 'Salmon, crushed potatoes and lemon butter', 'Mains', 19.5, 46, { salmon: .18, potato: .22, butter: .03, lemon: .5, leaves: .02 }],
+  ['prawns', 'Prawn linguine', 'Mains', 15.5, 71, { prawn: .16, linguine: .12, sauce: .14, butter: .015, garlic: .006, oil: .012, lemon: .25 }],
+  ['burger', 'House burger and chips', 'Mains', 13.5, 118, { beef: .18, bun: 1, potato: .28, mayo: .03, leaves: .015, tomato: .04 }, { gluten: 'Shared fryer', fish: 'Shared fryer' }],
+  ['chburger', 'Grilled chicken burger and chips', 'Mains', 11.5, 64, { chicken: .19, bun: 1, potato: .28, mayo: .03, leaves: .015, tomato: .04 }, { gluten: 'Shared fryer', fish: 'Shared fryer' }],
+  ['curry', 'Green chicken curry with rice', 'Mains', 12, 83, { chicken: .21, curry: .05, coco: .2, rice: .1, leaves: .02, lemon: .25 }],
+  ['mussels', 'Mussels in white wine and cream', 'Mains', 14.5, 39, { mussel: .5, wine: .08, cream: .06, garlic: .006, butter: .01, flat: 1 }],
+  ['satay', 'Chicken satay salad', 'Mains', 11.5, 57, { chicken: .18, satay: .08, leaves: .08, tomato: .06, rice: .06, lemon: .25 }],
+  ['pesto', 'Basil pesto linguine', 'Mains', 12, 52, { linguine: .13, pesto: .09, parm: .02, tomato: .06, oil: .01 }],
+  ['soup', 'Slow-roasted tomato and celery soup with grilled flatbread and butter', 'Starters', 6.5, 44, { tomato: .3, stock: .2, cream: .03, flat: 1, butter: .015, garlic: .004 }],
+  ['hummus', 'Hummus, olive oil and flatbread', 'Starters', 6.5, 66, { hummus: .14, flat: 1, oil: .015, lemon: .25 }],
+  ['chips', 'Chips', 'Sides', 4, 142, { potato: .35, mayo: .04 }, { gluten: 'Shared fryer', fish: 'Shared fryer' }],
+  ['cake', 'Flourless chocolate and almond cake', 'Desserts', 7, 61, { choc: .06, almond: .05, egg: 1, butter: .04, sugar: .05, cream: .03 }],
+].map(([id, name, part, price, sold, uses, kitchen = {}]) => ({ id, name, part, price, sold, uses, kitchen }));
+const lineCost = (id, qty, price = ING[id].price) => qty / ING[id].use * price;
+const costOf = (dish, prices = {}) => Object.entries(dish.uses).reduce((s, [id, q]) => s + lineCost(id, q, prices[id]), 0);
+const share = (dish, prices, price = dish.price) => costOf(dish, prices) / price;
+const priceFor = (cost, t = TARGET) => Math.ceil(cost / t * 10 - 1e-9) / 10; // up to the next 10p
+const amount = (id, q) => ({ kg: `${Math.round(q * 1000)} g`, litre: `${Math.round(q * 1000)} ml` }[ING[id].unit] || `${q === .5 ? '½' : q === .25 ? '¼' : q}`);
+// why a dish is marked for an allergen: { sure: [names], may: [names] }
+const why = (dish, a, ings = ING) => { const ids = Object.keys(dish.uses); return { sure: ids.filter((i) => ings[i].has.includes(a)).map((i) => ings[i].name), may: [...ids.filter((i) => ings[i].may.includes(a)).map((i) => ings[i].name), ...(dish.kitchen[a] ? [dish.kitchen[a]] : [])], ids: ids.filter((i) => ings[i].has.includes(a)) }; };
+const mark = (dish, a, ings) => { const w = why(dish, a, ings); return w.sure.length ? 'yes' : w.may.length ? 'may' : 'no'; };
+const listed = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`, low = (s) => s.toLowerCase();
+
+/* ==== This option ==== */
+const JUMP = .05, S = ui.state; // a price that moves by more than 5% has to be looked at
+// words on the bill, how many, amount, ingredient, what one of them holds in kg, litres or pieces
+const LINES = [['CHKN THIGH BNLS 2X5KG', 1, 96, 'chicken', 10], ['PRAWNS S/ON 4X2KG', 1, 140, 'prawn', 8], ['BUTTER UNSLT 40X250G', 1, 91, 'butter', 10], ['LINGUINE 12X500G', 1, 13.8, 'linguine', 6], ['DBL CREAM 6X2L', 1, 54, 'cream', 12], ['POTATO WHITE 20KG', 1, 21.6, 'potato', 20], ['LEMONS BOX 80', 1, 23.2, 'lemon', 80], ['PARM WEDGE 2KG', 1, 37.8, 'parm', 2], ['OLIVE OIL 5L', 2, 94, 'oil', 5], ['BRI BUN 48S', 1, 20.16, 'bun', 48], ['SLD MIX 5KG', 1, 44, null, 5, 'leaves'], ['DELIVERY', 1, 6, 'none', 1]].map(([t, n, sum, id, holds, guess], i) => ({ i, t, n, sum, id, holds, guess }));
+if (S === 'nothing-jumped') { LINES[0].sum = 72; LINES[2].sum = 82; LINES[10].id = 'leaves'; } if (S === 'does-not-add-up') LINES[7].sum = 87.8;
+const TOTAL = S === 'nothing-jumped' ? 608.56 : 641.56, per = (l) => l.sum / l.n / l.holds, move = (l) => per(l) / ING[l.id].price - 1, unit = (id) => ING[id].unit === 'each' ? 'each' : `a ${ING[id].unit}`, food = (l) => l.id && l.id !== 'none';
+let off = new Set(), view = 'review', open = false, back = null;
+const news = () => Object.fromEntries(LINES.filter((l) => food(l) && !off.has(l.i)).map((l) => [l.id, per(l)])), added = () => LINES.reduce((s, l) => s + l.sum, 0), pack = (l) => { const u = ING[l.id].unit; return `${l.n > 1 ? `${l.n} × ` : ''}${l.holds} ${u === 'each' ? 'pieces' : u === 'litre' ? 'litres' : u} for ${gbp(l.sum)}`; };
+function bill(el) { el.innerHTML = `<h3>SOUTHBANK PROVISIONS</h3><div class="top"><span>BILL 88214</span><span>28.12.26</span></div><ul>${LINES.map((l) => `<li data-l="${l.i}"><button type="button" tabindex="-1"><span>${l.t}</span><span>${l.n}</span><span class="${S === 'does-not-add-up' && l.i === 7 ? 'smudge' : ''}">${l.sum.toFixed(2)}</span></button></li>`).join('')}</ul><div class="sum"><span>TOTAL</span><span>${TOTAL.toFixed(2)}</span></div>`; }
+function draw() {
+  const wrong = Math.abs(added() - TOTAL) > .005, q = LINES.filter((l) => !l.id), known = LINES.filter(food), jumps = known.filter((l) => Math.abs(move(l)) > JUMP && !(wrong && l.i === 7)).sort((a, b) => Math.abs(move(b)) - Math.abs(move(a))), rest = known.filter((l) => !jumps.includes(l) && !(wrong && l.i === 7)), P = news(), n = known.filter((l) => !off.has(l.i)).length;
+  $('h').textContent = jumps.length ? `${jumps.length} ${jumps.length === 1 ? 'price' : 'prices'} jumped on this bill` : 'No price jumped on this bill'; $('sub').textContent = `Southbank Provisions, bill 88214, Mon 28 Dec, ${gbp(TOTAL)}`;
+  $('off').hidden = !wrong; if (wrong) $('offp').innerHTML = `They make ${gbp(added())}, the bill says ${gbp(TOTAL)}. This figure was hard to read: <b>PARM WEDGE 2KG</b><span class="ui-row" style="margin-top:8px"><span class="ui-control ui-control--sm" style="width:120px"><span class="ui-control__affix">£</span><input class="ui-input ui-input--num" id="fix" aria-label="Amount for PARM WEDGE 2KG" inputmode="decimal" value="87.80"></span><button class="ui-btn ui-btn--sm" id="fixb">Correct it</button></span>`;
+  $('res').innerHTML = (jumps.length ? `<section><h2>Look at these</h2><ul class="jump">${jumps.map((l) => { const g = ING[l.id], m = move(l), hits = DISHES.filter((d) => d.uses[l.id]).map((d) => ({ d, a: share(d), b: share(d, { [l.id]: per(l) }) })).sort((x, y) => (y.b > TARGET && y.a <= TARGET) - (x.b > TARGET && x.a <= TARGET) || Math.abs(y.b - y.a) - Math.abs(x.b - x.a)); return `<li data-l="${l.i}"><div class="top1"><span><b>${esc(g.name)}</b><br><small>${pack(l)}</small></span><span class="px"><span class="ui-muted">${gbp(g.price)}</span>${ui.icon('arrow-right', 'sm')}<b>${gbp(per(l))}</b><span>${unit(l.id)}</span><span class="${m > 0 ? 'up' : ''}">${m > 0 ? '+' : '−'}${Math.abs(m * 100).toFixed(0)}%</span></span></div><ul class="hits" aria-label="Dishes it hits">${hits.slice(0, 3).map(({ d, a, b }) => `<li><span>${esc(d.name)}</span><span class="ui-num">${pct(a)} to <span class="${b > TARGET ? 'ov' : ''}">${pct(b)}</span></span></li>`).join('')}${hits.length > 3 ? `<li><span class="ui-muted ui-small">and ${hits.length - 3} more with a smaller change</span></li>` : ''}</ul><label class="ui-choice"><input class="ui-check" type="checkbox" data-use="${l.i}" ${off.has(l.i) ? '' : 'checked'}><span>Use the new price</span></label></li>`; }).join('')}</ul></section>` : '')
+    + (q.length ? `<section><h2>${q.length} line to match</h2>${q.map((l) => `<div class="ask" data-l="${l.i}"><span><b>${l.t}</b>, ${gbp(l.sum)}. Is this ${esc(low(ING[l.guess].name))}?</span><div class="ui-row"><button class="ui-btn" data-yes="${l.i}">Yes, ${esc(low(ING[l.guess].name))}</button><span class="ui-select"><select data-pick="${l.i}" aria-label="What ${l.t} is"><option value="">Something else</option><option value="none">Not an ingredient</option>${Object.values(ING).filter((g) => g.unit === 'kg').sort((a, b) => a.name.localeCompare(b.name)).map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select></span></div><p class="on-bill">Next time it is matched by itself.</p></div>`).join('')}</section>` : '')
+    + `<details class="rest" ${open || !jumps.length ? 'open' : ''}><summary>${ui.icon('chevron-down', 'sm')}${rest.length} prices the same or nearly</summary><ul>${rest.map((l) => { const m = Math.round(move(l) * 1000) / 10; return `<li data-l="${l.i}"><span>${esc(ING[l.id].name)}</span><span class="on-bill">${pack(l)}</span><span class="ui-num">${gbp(per(l))} <span class="ui-muted">${m ? `${m > 0 ? '+' : '−'}${Math.abs(m).toFixed(1)}%` : 'same'}</span></span></li>`; }).join('')}${LINES.filter((l) => l.id === 'none').map((l) => `<li data-l="${l.i}"><span class="ui-muted">${l.t[0]}${low(l.t.slice(1))}</span><span class="on-bill">Not an ingredient</span><span class="ui-num ui-muted">${gbp(l.sum)}</span></li>`).join('')}</ul></details><div class="go" data-ui-foot><button class="ui-btn ui-btn--primary" id="take"${wrong || !n ? ' disabled' : ''}>Take over ${n} ${n === 1 ? 'price' : 'prices'}</button><span class="ui-muted ui-small">${wrong ? 'Correct the amount first.' : q.length ? `${q.length} line is not matched and stays out.` : 'Menu prices stay as they are.'}</span></div>`;
+  $('res').querySelector('.rest').ontoggle = (e) => { open = e.target.open; }; [$('bill'), $('bill2')].forEach(bill);
+}
+function show(v) { view = v; $('start').hidden = v !== 'start'; $('review').hidden = !['review', 'reading'].includes(v); $('fin').hidden = v !== 'fin'; $('two').classList.toggle('is-reading-now', v === 'reading'); if (v !== 'reading') $('bill').classList.remove('is-reading'); }
+function read() { show('reading'); draw(); $('bill').classList.add('is-reading'); $('off').hidden = true; $('see').style.visibility = 'hidden'; $('h').textContent = 'Reading the bill'; $('sub').textContent = 'A few seconds. You can go on with something else.'; $('res').innerHTML = [70, 90, 60, 80, 50].map((w) => `<span class="ui-skel" style="width:${w}%;height:20px"></span>`).join(''); ui.say('Reading the bill'); if (S !== 'reading') setTimeout(() => { $('see').style.visibility = ''; show('review'); draw(); $('h').focus({ preventScroll: true }); ui.settle($('res')); }, 2200); }
+function take() {
+  const P = news(), was = Object.fromEntries(Object.keys(P).map((k) => [k, ING[k].price])), before = DISHES.filter((d) => share(d) > TARGET).map((d) => d.id); Object.entries(P).forEach(([k, p]) => { ING[k].price = p; }); const over = DISHES.filter((d) => share(d) > TARGET).sort((a, b) => share(b) - share(a)), fresh = over.filter((d) => !before.includes(d.id)), n = Object.keys(P).length;
+  $('fin').innerHTML = `<div><h1 id="fh" tabindex="-1">${n} ${n === 1 ? 'price' : 'prices'} taken over</h1><p class="ui-muted" style="margin-top:4px">Every recipe is worked out again. The bill is kept with them.</p></div>${fresh.length ? `<section class="res" style="gap:8px"><h2>${fresh.length} ${fresh.length === 1 ? 'dish now costs' : 'dishes now cost'} more than 30% of the price</h2><ul class="hits">${fresh.map((d) => `<li><span>${esc(d.name)}</span><span class="ui-num">${gbp(d.price)}, <span class="ov">${pct(share(d))}</span></span></li>`).join('')}</ul></section>` : '<p>No dish went over your goal of 30%.</p>'}<div class="ui-row ui-row--wrap">${fresh.length ? '<button class="ui-btn ui-btn--primary" id="menu">Look at menu prices</button>' : ''}<button class="ui-btn" id="next">Next bill</button><button class="ui-btn ui-btn--ghost" id="undo">Undo</button></div>`;
+  show('fin'); $('fh').focus({ preventScroll: true }); ui.settle($('fin')); scrollTo(0, 0); $('undo').onclick = () => { Object.entries(was).forEach(([k, p]) => { ING[k].price = p; }); show('review'); draw(); $('take').focus(); ui.toast('Old prices are back'); }; $('next').onclick = () => { show('start'); $('drop').querySelector('input').focus(); }; if ($('menu')) $('menu').onclick = () => ui.toast('Opens the dishes, with a price for each to come back to 30%');
+}
+const light = (i, on) => document.querySelectorAll(`[data-l="${i}"]`).forEach((x) => x.classList.toggle('on', on));
+['pointerover', 'focusin'].forEach((t) => document.addEventListener(t, (e) => { const l = e.target.closest?.('[data-l]')?.dataset.l; document.querySelectorAll('[data-l].on').forEach((x) => x.classList.remove('on')); if (l !== undefined) light(l, true); }));
+document.addEventListener('click', (e) => { const b = e.target.closest('.bill [data-l]'); if (b) { if ($('big').open) ui.close('big'); const l = b.dataset.l, r = $('res').querySelector('.rest'); if (r?.querySelector(`[data-l="${l}"]`)) r.open = true; const x = $('res').querySelector(`[data-l="${l}"]`); x?.scrollIntoView({ block: 'center', behavior: 'smooth' }); light(l, true); }
+  const y = e.target.closest('[data-yes]'); if (y) match(+y.dataset.yes, LINES[y.dataset.yes].guess); if (e.target.closest('#take')) take();
+  if (e.target.closest('#fixb')) { const v = parseFloat($('fix').value.replace(/[£,]/g, '')); if (!(v > 0)) return $('fix').setAttribute('aria-invalid', 'true'); LINES[7].sum = v; draw(); if (Math.abs(added() - TOTAL) < .005) { ui.toast('Now it adds up', { kind: 'good' }); $('take').focus(); } else { $('fix').value = v.toFixed(2); $('fix').focus(); } } });
+function match(i, id) { LINES[i].id = id; const was = LINES[i]; draw(); $('take').focus({ preventScroll: true }); ui.toast(id === 'none' ? `${was.t} is not an ingredient` : `${was.t} is ${low(ING[id].name)}, ${gbp(per(was))} ${unit(id)}`, { action: 'Undo', onAction() { LINES[i].id = null; draw(); $('res').querySelector('[data-yes]')?.focus(); } }); }
+document.addEventListener('change', (e) => { const u = e.target.dataset.use, p = e.target.dataset.pick; if (u !== undefined) { off[e.target.checked ? 'delete' : 'add'](+u); draw(); $('res').querySelector(`[data-use="${u}"]`).focus(); } if (p !== undefined && e.target.value) match(+p, e.target.value); });
+$('drop').addEventListener('ui:files', () => { $('blur').hidden = true; read(); }); $('sample').onclick = () => { $('blur').hidden = true; read(); };
+draw(); if (S === 'start' || S === 'blurred') { show('start'); $('blur').hidden = S !== 'blurred'; } else if (S === 'reading') read(); else show('review'); if (S === 'taken-over') { match(10, 'leaves'); ui.toast.clear(); take(); }
+</script>
+</body>
+</html>

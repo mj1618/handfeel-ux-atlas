@@ -3,7 +3,7 @@
 
 Free viewing times stand beside the picture: pick one, and it is booked.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Selling homes, long lets, used cars: whatever nobody takes without having seen it

@@ -3,7 +3,7 @@
 
 Closing dates, reports and your own draft dates in six weeks, or the whole year at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grants.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grants.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planning who writes what, and seeing months where three things fall due.

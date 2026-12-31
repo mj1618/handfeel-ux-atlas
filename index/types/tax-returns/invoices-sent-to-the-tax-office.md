@@ -3,7 +3,7 @@
 
 Every invoice with the answer of the tax office. Refused ones are on top, with the reason and a fix.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Countries where each invoice is reported or cleared by the tax office or goes through an official network
@@ -85,4 +85,5 @@ The figures scroll sideways, lines become cards: number and customer, total and 
 
 - [Checks before lodging](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/checks-before-lodging.md): Only the entries that look wrong, each with proof, a fix and what it does to the tax.
 - [Tax returns and due dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/returns-and-due-dates.md): Every return by due date: what to do next, what is lodged, what is paid, and what to set aside.
+- Alternative to [Tax held back per supplier, with year-end forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/tax-held-back-per-supplier.md): A row per supplier over the limit, missing tax numbers on top, and one button that sends all forms.
 - Alternative to [Filed for you, with receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payroll-tax/filed-by-the-service.md) in Payroll tax and booking: "Nothing for you to do", when money is taken next, and a receipt for all that was sent.

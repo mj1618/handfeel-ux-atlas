@@ -271,7 +271,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Broken axis `broken-axis` | element | 20 | built | `chart-parts` | 1 of 3 | Keeps small bars readable beside a giant one |
 | Budget explorer `budget-explorer` | screen | 20 | built | `official-statistics` | 3 of 3 | Where public or company money goes, down to each line |
 | Business canvas `business-canvas` | layout | 20 | built | `business-plans` | 2 of 2 | A plan on one page in fixed boxes |
-| Carbon footprint page `carbon-footprint-page` | screen | 20 | mapped |  | 0 of 2 | Emissions by habit or activity, and ways to cut |
+| Carbon footprint page `carbon-footprint-page` | screen | 20 | built | `checkers-calculators` | 1 of 2 | Emissions by habit or activity, and ways to cut |
 | Cash runway chart `cash-runway-chart` | component | 20 | built | `business-plans` | 2 of 2 | How many months the money lasts at this pace |
 | Change point marker `change-point-marker` | element | 20 | built | `chart-tools` | 1 of 1 | Marks where a trend became another one |
 | Draggable chart point `draggable-chart-point` | element | 20 | built | `chart-controls` | 1 of 3 | Change a plan by moving the marks |
@@ -294,7 +294,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Population pyramid `population-pyramid` | component | 20 | built | `relationship-charts` | 1 of 4 | Age bands of two groups back to back |
 | Pyramid diagram `pyramid-diagram` | component | 20 | built | `cycle-and-pyramid-diagrams` | 2 of 2 | Levels stacked from base to top |
 | Rain in the next hour `rain-in-the-next-hour` | component | 20 | built | `weather-forecasts` | 1 of 2 | Minutes until rain starts or stops |
-| RFM grid `rfm-grid` | component | 20 | mapped |  | 0 of 2 | Customers in boxes by how recent, often and much they buy |
+| RFM grid `rfm-grid` | component | 20 | built | `customer-lists` | 1 of 2 | Customers in boxes by how recent, often and much they buy |
 | Risk score scale `risk-score-scale` | component | 20 | built | `start-investing` | 1 of 3 | Puts a score on a low to high line, with what it means |
 | Run chart `run-chart` | component | 20 | built | `chart-tools` | 1 of 1 | A measure in time order around its median |
 | Sample size calculator `sample-size-calculator` | component | 20 | built | `experiments-rollouts` | 1 of 2 | How many people a test needs and how long it takes |
@@ -311,23 +311,23 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Learning curve `learning-curve` | component | 19 | reviewed | `trend-charts` | 1 of 3 | A model's error by training step |
 | Live visitor map `live-visitor-map` | component | 19 | built | `live-charts` | 1 of 6 | Where people are right now on a map or globe |
 | Monte Carlo forecast chart `monte-carlo-forecast-chart` | component | 19 | mapped |  | 0 of 3 | Many possible futures, and in how many the money lasts |
-| Multi-chart grid `multi-chart-grid` | layout | 19 | mapped |  | 0 of 2 | Several charts side by side that share symbol or period |
+| Multi-chart grid `multi-chart-grid` | layout | 19 | built | `trend-charts` | 1 of 2 | Several charts side by side that share symbol or period |
 | Sensor graph in step with video `sensor-graph-with-video` | component | 19 | built | `media-players` | 1 of 2 | Measured values as lines under a film, with one marker moving through both |
 | Arrival forecast `arrival-forecast` | component | 18 | mapped |  | 0 of 2 | When it will arrive, and how sure that is |
 | Battery level chart `battery-level-chart` | component | 18 | mapped |  | 0 of 2 | Charge through the day and what used it |
 | Blood glucose day chart `blood-glucose-day-chart` | component | 18 | mapped |  | 0 of 3 | Sugar over the day with target band, meals and doses |
 | Blood pressure chart `blood-pressure-chart` | component | 18 | mapped |  | 0 of 3 | Upper and lower values over time by zone |
 | Bubble chart over time `bubble-chart-over-time` | component | 18 | mapped |  | 0 of 2 | Dots that move as the years play |
-| Calories left ring `calories-left-ring` | component | 18 | mapped |  | 0 of 3 | Eaten, burned and left for the day |
+| Calories left ring `calories-left-ring` | component | 18 | built | `health-diaries` | 1 of 4 | Eaten, burned and left for the day |
 | Capability map `capability-map` | component | 18 | mapped |  | 0 of 2 | What a business can do, in boxes, coloured by state |
 | Customer lifetime value chart `customer-lifetime-value-chart` | component | 18 | mapped |  | 0 of 2 | What a customer brings in as months pass, by starting group |
-| Cycle ring `cycle-ring` | component | 18 | mapped |  | 0 of 2 | Day of the cycle and phase on a circle |
-| Data flow diagram `data-flow-diagram` | component | 18 | mapped |  | 0 of 3 | Where data goes and what changes it |
+| Cycle ring `cycle-ring` | component | 18 | built | `health-diaries` | 1 of 3 | Day of the cycle and phase on a circle |
+| Data flow diagram `data-flow-diagram` | component | 18 | built | `data-catalogues` | 1 of 4 | Where data goes and what changes it |
 | Listening and watching stats `listening-and-watching-stats` | screen | 18 | mapped |  | 0 of 2 | Top songs, shows and minutes of a person |
-| Macro bars `macro-bars` | component | 18 | mapped |  | 0 of 3 | Protein, carbs and fat against goals |
-| Map of where reports gather `map-of-where-reports-gather` | screen | 18 | mapped |  | 0 of 3 | Shades a map by how many reports or events happened there |
+| Macro bars `macro-bars` | component | 18 | built | `health-diaries` | 1 of 4 | Protein, carbs and fat against goals |
+| Map of where reports gather `map-of-where-reports-gather` | screen | 18 | built | `map-layers` | 1 of 4 | Shades a map by how many reports or events happened there |
 | Marimekko chart `marimekko-chart` | component | 18 | mapped |  | 0 of 2 | Parts of a whole where width and height both count |
-| Match statistics `match-statistics` | component | 18 | mapped |  | 0 of 3 | Two sides' numbers facing each other |
+| Match statistics `match-statistics` | component | 18 | built | `status-trackers` | 1 of 4 | Two sides' numbers facing each other |
 | Model explanation chart `model-explanation-chart` | component | 18 | mapped |  | 0 of 2 | How each input pushed one prediction up or down |
 | Parallel coordinates `parallel-coordinates` | component | 18 | mapped |  | 0 of 2 | Many measures per item as lines across several scales |
 | Process mining map `process-mining-map` | screen | 18 | mapped |  | 0 of 2 | The real paths of cases through a process, with count and time |
@@ -343,7 +343,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Contour plot `contour-plot` | component | 17 | mapped |  | 0 of 2 | Lines of equal value over two scales |
 | Cumulative distribution curve `cumulative-distribution-curve` | component | 17 | mapped |  | 0 of 3 | Share of items at or below each value |
 | ECG viewer `ecg-viewer` | component | 17 | mapped |  | 0 of 5 | ECG on gridded paper with measuring lines |
-| Machine state strip `machine-state-strip` | component | 17 | mapped |  | 0 of 2 | Running, stopped and waiting over a shift |
+| Machine state strip `machine-state-strip` | component | 17 | built | `equipment-status` | 1 of 3 | Running, stopped and waiting over a shift |
 | Prerequisite map `prerequisite-map` | component | 17 | mapped |  | 0 of 3 | Which courses must come before which, and which are open to you now |
 | Proportional area chart `proportional-area-chart` | component | 17 | mapped |  | 0 of 3 | Compare amounts by size of circles or squares |
 | Ridgeline chart `ridgeline-chart` | component | 17 | mapped |  | 0 of 2 | Many spreads, one behind the other |

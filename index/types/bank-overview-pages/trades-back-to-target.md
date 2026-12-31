@@ -88,3 +88,4 @@ Trades first with fee and tax below the name, then the sum and Review, then the 
 - [Open orders (working orders)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/open-orders.md): Orders to buy or sell that still wait: limit, part filled, how far the price is. Change or cancel.
 - [Bar chart with targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Gains and losses for tax](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/gains-and-losses-on-sales.md) in Tax returns: What you sold in a tax year with cost and gain, and beside it what one more sale would change.

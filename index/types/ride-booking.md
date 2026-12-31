@@ -4,7 +4,7 @@
 Get from here to there: by car with a driver, in somebody’s car, or on a shared bike.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: ride hailing, taxi booking, request a ride, cab app, book a taxi, ride booking in maps, scheduled ride, shared ride, car service, transfer booking, taxi app, choose a ride, driver on the way, map first, pickup pin, set pickup location, drag map to pick up, price for sure or range, upfront price, fare estimate, taxi fare calculator, book for later, schedule a ride, pre-book taxi, reserve a ride, airport transfer, carpool ride, ride pooling, ride share, shared taxi, bid for a ride, offer your fare, name your fare, fare bidding, carpool, carpooling, lift share, car share with colleagues, offer a ride, commute sharing, bike share, scooter share, e-scooter map, micromobility, city bikes, rental scooter, unlock a bike, geofenced parking, change destination during a ride, edit destination during trip, change drop-off, trip edit, add a stop, switch payment during ride, mid-trip fare.
+10 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: ride hailing, taxi booking, request a ride, cab app, book a taxi, ride booking in maps, scheduled ride, shared ride, car service, transfer booking, taxi app, choose a ride, driver on the way, map first, pickup pin, set pickup location, drag map to pick up, price for sure or range, upfront price, fare estimate, taxi fare calculator, book for later, schedule a ride, pre-book taxi, reserve a ride, airport transfer, carpool ride, ride pooling, ride share, shared taxi, bid for a ride, offer your fare, name your fare, fare bidding, carpool, carpooling, lift share, car share with colleagues, offer a ride, commute sharing, bike share, scooter share, e-scooter map, micromobility, city bikes, rental scooter, unlock a bike, geofenced parking, change destination during a ride, edit destination during trip, change drop-off, trip edit, add a stop, switch payment during ride, mid-trip fare, ride PIN, PIN match, verify my ride, ride code check, right car check, driver code, car light colour.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people ride themselves and the vehicles stand in the street: **Bike and scooter share map** (`scooter-or-bike-near-you`). The map shows charge, walk and where parking is allowed.
 - If the same people go the same way every day: **Seat in somebody's car** (`seat-in-somebodys-car`). They see who drives, ask once, and share the fuel.
 - If the ride is under way and plans change: **Change the ride on the way** (`change-the-ride-on-the-way`). Price and arrival are known before the driver hears of it.
+- If several cars wait and riders must be sure which is theirs: **Is this the right car? Code check** (`is-this-the-right-car`). The plate or light finds the car, and the ride cannot start without the code.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ride for later | When? | Pick-up window, arrival, price | 1 when places are set | Fixed early | Good, a short form | Medium: times, changes, reminders |
 | Set the pick-up on the map | Where are you? | Exact door, then price | 3 | Fixed | Very good, map fills it | High: map, streets, stops |
 | Bike and scooter share map | Which one near you? | Walk, charge, price per minute | 2, plus the walk | Per minute | Very good, map first | High: vehicles, zones, locks |
+| Is this the right car? Code check | Is this my car? | Already booked: plate, code, light | Already ordered | No change | Very good, one screen | Low; a lamp costs more |
 | Fixed price or by the meter | How to pay? | Best and worst price | 1 when places are set | Fixed, limited or open | Good | Medium: estimates must be honest |
 | Seat in somebody's car | Which day? | Who drives, time, price | 2, then wait for a yes | Fixed, a share of fuel | Good | Medium: trust, answers |
 | Shared ride | Alone or shared? | Saving, latest arrival | 1 when places are set | Fixed, lower | Good | High: matching people |
@@ -55,27 +57,32 @@ Move the map under the pin until it stands at the right door. Then say where to.
 Walk to a free scooter or bike, see its charge, unlock it, and end the ride only at an allowed spot. Best for: City bikes, scooters and shared cars that people drive themselves. Avoid when: Somebody has to be picked up at the door.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/scooter-or-bike-near-you.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/scooter-or-bike-near-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/scooter-or-bike-near-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/scooter-or-bike-near-you.html)
 
-### 5. Fixed price or by the meter (`fixed-price-or-meter`)
+### 5. Is this the right car? Code check (`is-this-the-right-car`)
+
+At the kerb: the plate in huge type, a coloured light to look for, and a code the driver must type. Best for: Pick-ups at stations, events and at night, where several similar cars wait. Avoid when: The driver is known, such as a company car or a school run with the same person.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/is-this-the-right-car.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/is-this-the-right-car.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/is-this-the-right-car-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/is-this-the-right-car.html)
+
+### 6. Fixed price or by the meter (`fixed-price-or-meter`)
 
 Fixed, metered with a limit, or by the meter: three prices on one scale. Best for: Taxi companies and cities where the meter is normal. Avoid when: There is only one kind of price.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/fixed-price-or-meter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/fixed-price-or-meter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/fixed-price-or-meter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/fixed-price-or-meter.html)
 
-### 6. Seat in somebody's car (`seat-in-somebodys-car`)
+### 7. Seat in somebody's car (`seat-in-somebodys-car`)
 
 Private people who drive anyway: find a trip by day and time, ask for a seat, or offer your own. Best for: Commutes, companies, campuses, events and trips between towns. Avoid when: People must leave within minutes, or cannot depend on a stranger.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/seat-in-somebodys-car.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/seat-in-somebodys-car.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/seat-in-somebodys-car-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/seat-in-somebodys-car.html)
 
-### 7. Shared ride (`shared-ride`)
+### 8. Shared ride (`shared-ride`)
 
 Shared or just you: what you save, and between when and when you arrive. Best for: Commutes, students, late evenings, and services that fill vans. Avoid when: Luggage, groups, or an appointment to the minute.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/shared-ride.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/shared-ride.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/shared-ride-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/shared-ride.html)
 
-### 8. Change the ride on the way (`change-the-ride-on-the-way`)
+### 9. Change the ride on the way (`change-the-ride-on-the-way`)
 
 In the car: change where you go, add a stop or pay another way, and see price and arrival before you agree. Best for: Taxi and ride apps, where plans change after the car has left. Avoid when: The ride is a fixed transfer or shared with others who would lose time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/change-the-ride-on-the-way.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/change-the-ride-on-the-way.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/change-the-ride-on-the-way-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/change-the-ride-on-the-way.html)
 
-### 9. Name your price (`name-your-price`)
+### 10. Name your price (`name-your-price`)
 
 Offer an amount. Drivers accept or ask for more, and you choose one. Best for: Markets where fares are bargained, long trips, moving things, night rides. Avoid when: People are in a hurry or dislike bargaining.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/name-your-price.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/name-your-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/previews/name-your-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ride-booking/name-your-price.html)
@@ -95,9 +102,10 @@ Offer an amount. Drivers accept or ask for more, and you choose one. Best for: M
 - Telling riders about no-parking areas only when they want to stop. Show them before the ride.
 - Refusing to end a ride without saying where it works. Give the distance and the way.
 - Showing a driver’s home address or plate to everybody who looks at the trip.
+- A code that the driver can see before typing it. Then it proves nothing.
 
 ## Often used with it
 
-[My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Parking and car charging](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md), [Car hire and taxi websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md)
+[My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Parking and car charging](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Car hire and taxi websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=ride-booking. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.json

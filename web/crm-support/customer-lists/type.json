@@ -3,7 +3,7 @@
   "name": "Customer, company and lead lists",
   "section": "crm-support",
   "job": "Find a customer, company or lead, or pick the group you want to work with.",
-  "summary": "Customers table, companies by owner, leads by score, segments and their builder, and filling in missing facts.",
+  "summary": "Customers table, companies by owner, leads by score, segments and their builder, RFM grid, missing facts.",
   "usefulness": 58,
   "aka": [
     "customers page",
@@ -26,7 +26,14 @@
     "enrich contacts",
     "company autocomplete",
     "fill in company facts",
-    "missing data"
+    "missing data",
+    "RFM grid",
+    "RFM analysis",
+    "RFM segmentation",
+    "recency frequency monetary",
+    "customer segment grid",
+    "recency frequency chart",
+    "at-risk customers"
   ],
   "tags": [
     "customers",
@@ -35,7 +42,10 @@
     "segments",
     "score",
     "crm",
-    "audience"
+    "audience",
+    "rfm",
+    "recency",
+    "frequency"
   ],
   "decide": [
     {
@@ -67,6 +77,11 @@
       "if": "Company records have holes: no trade, no size, no phone number",
       "use": "fill-in-missing-facts",
       "because": "It looks them up from the web address, and you accept what is right row by row."
+    },
+    {
+      "if": "You want to see who used to buy often and has gone quiet, without writing rules",
+      "use": "recent-and-frequent-grid",
+      "because": "All customers sort themselves by last order and number of orders, and each box opens its list."
     }
   ],
   "compare": {
@@ -119,6 +134,13 @@
         "As the list, gaps only",
         "Good, one block each",
         "High: lookup service, matching"
+      ],
+      "recent-and-frequent-grid": [
+        "A box of customers",
+        "See who is leaving",
+        "Last order across, orders up",
+        "Good, list below the grid",
+        "Medium: fixed limits, one count"
       ]
     }
   },
@@ -133,7 +155,9 @@
     "Tags as filters above the table",
     "Segments with a small line of their growth in the row",
     "Which facts are looked up: trade, size, phone, address, company number",
-    "Looking up as somebody types a new company’s name, instead of a list of gaps"
+    "Looking up as somebody types a new company’s name, instead of a list of gaps",
+    "Three, four or five steps in each direction of the grid",
+    "Limits in days and orders set by hand, or five equal parts of your customers"
   ],
   "pitfalls": [
     "Search that wants the exact name. People type part of it, a phone number with spaces, or the company.",
@@ -149,7 +173,9 @@
     "Never ordered shown as an old date or as zero days. Say Never.",
     "Companies whose owner left. Put those with nobody on top.",
     "Overwriting what a colleague typed with something from a website. Tick only what fills a gap, and show both values where they differ.",
-    "A found fact without its source. Nobody can check it, so nobody trusts it."
+    "A found fact without its source. Nobody can check it, so nobody trusts it.",
+    "A grid in which “recent” means the same for coffee and for desks. Take the steps from how often your customers come back.",
+    "Scores such as 5-1-4 in place of words. Write the days and the orders at the edges."
   ],
   "usedIn": [
     "crm-screen",
@@ -166,7 +192,8 @@
     "campaigns",
     "imports-exports",
     "discounts",
-    "rule-builders"
+    "rule-builders",
+    "funnel-retention-charts"
   ],
   "sources": [
     {
@@ -238,6 +265,30 @@
       "url": "https://www.odoo.com/documentation/18.0/applications/sales/crm/optimize/partner_autocomplete.html",
       "publisher": "Odoo",
       "howUsed": "Suggests companies while a name is typed and fills in phone, email, tax number and address. Only companies, not people, and one credit per lookup.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Customers reports",
+      "url": "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/customers-reports",
+      "publisher": "Shopify",
+      "howUsed": "Has an RFM customer analysis and an RFM customer list among its reports. Basis for recent-and-frequent-grid.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Customer Grid to visualize how customer segments are behaving",
+      "url": "https://www.littlestreamsoftware.com/articles/customer-grids/",
+      "publisher": "Little Stream Software",
+      "howUsed": "A grid of recency by frequency with 25 places, named groups over them, a list of customers for each and a comparison with earlier months.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Recency, Frequency, Monetary (RFM) Analysis",
+      "url": "https://experienceleague.adobe.com/en/docs/commerce-business-intelligence/mbi/analyze/customers/rfm-analysis",
+      "publisher": "Adobe",
+      "howUsed": "Segments customers by how recent, how often and how much they buy.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -963,6 +1014,120 @@
         "accounting",
         "logistics",
         "support"
+      ]
+    },
+    {
+      "id": "recent-and-frequent-grid",
+      "name": "RFM grid: how recently and how often they buy",
+      "usefulness": 38,
+      "idea": "All customers fall into a grid by last order and number of orders. Press a box for its list.",
+      "bestFor": "Shops and suppliers whose customers should come back, with 100 customers or more and nobody who writes segment rules",
+      "avoidWhen": "People buy once and never again, such as houses or weddings, or there are fewer than about 50 customers",
+      "tradeoffs": {
+        "gains": [
+          "Works without any set-up: every customer has a box from the first order",
+          "Good customers who go quiet stand out while there is time",
+          "A box or a named group becomes an email or a segment in one press"
+        ],
+        "costs": [
+          "The steps in days have to fit how often people buy from you",
+          "It says that somebody went quiet, not why",
+          "Money is a second view, because the grid has only two directions"
+        ]
+      },
+      "seenIn": [
+        "Shopify (RFM customer analysis report)",
+        "Repeat Customer Insights (Customer Grids)",
+        "Adobe Commerce Intelligence (RFM dashboard)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, then five named groups as figures that are also the filter: Regulars, New or occasional, Slipping away, Bought once or twice, Gone",
+          "Grid, five by five. Across: last order, from over a year ago at the left to the last 30 days at the right. Up: 1 order, 2 orders, 3 or 4, 5 to 9, 10 or more",
+          "In each box: the number of customers, a filled square sized by that number, and +3 for those who came from the box on the right in the last 30 days",
+          "Under the grid: one line that explains size and +3, and a switch By people or By money spent",
+          "At the side: the name of what is chosen, how many, money spent, Email, Save as segment, then the list"
+        ],
+        "flow": [
+          "The page opens on Slipping away: its six boxes are marked and the list is beside them",
+          "Press a box: only that box is marked, and the side shows its people",
+          "Press a group above: all its boxes are marked together",
+          "Email opens a new email to those who agreed to emails. Save as segment keeps the rule, so people join and leave by themselves",
+          "Switch to money: the squares and the numbers show what each box has spent, the places stay"
+        ],
+        "behaviour": [
+          "Steps for the last order: 30, 90, 180 and 365 days. Steps for orders: 1, 2, 3, 5, 10. Set them once for the business",
+          "The area of the square, not its side, follows the number. The largest is 48 px, the smallest 4 px",
+          "Groups: Regulars is 3 orders or more within 90 days, Slipping away is 3 or more and 91 to 365 days, New or occasional is 1 or 2 within 90 days, Bought once or twice is 1 or 2 and 91 to 365 days, Gone is over a year",
+          "+3 has colour only in the rows with 3 orders or more. That is the movement that costs money",
+          "The list puts those who came in the last 30 days first, then the others, both by money spent. Five of each, then Show all",
+          "Customers without an order are not in the grid. The line below says how many they are",
+          "Empty boxes show 0 and cannot be pressed"
+        ],
+        "states": [
+          "Default: Slipping away is chosen",
+          "Regulars: another group",
+          "One box: 5 to 9 orders, 3 to 6 months ago",
+          "By money: squares by money spent, without the +3",
+          "Few customers: a line says to look at names, not at the pattern",
+          "Empty: no orders yet, with an offer to import past ones"
+        ],
+        "keyboard": [
+          "Tab reaches the groups, then the grid as one stop",
+          "Arrow keys move between boxes that hold somebody, Enter or Space chooses",
+          "Left and right move between the groups"
+        ],
+        "phone": "The groups scroll sideways. The grid stays five by five with 62 px boxes and fits the width, and the list follows below it.",
+        "a11y": [
+          "Each box is a button that says it all: orders, last order, customers, money and how many came",
+          "Rows and columns have real table headers",
+          "The list at the side is read out when it changes"
+        ],
+        "copy": [
+          "Days and orders in words, never scores such as R5 F1",
+          "“Slipping away”, not “At risk” or “Hibernating”",
+          "Email 46 of them: the number who may be emailed, not all 62"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same grid at full width, the list below it"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Grid at the left, list at the right, as on a desktop"
+        },
+        {
+          "formFactor": "email",
+          "ref": "digests/weekly-email-digest",
+          "how": "Once a week: who moved to Slipping away, with names"
+        }
+      ],
+      "alternatives": [
+        "segments-with-size",
+        "segment-from-rules",
+        "customers-table",
+        "funnel-retention-charts"
+      ],
+      "states": [
+        "default",
+        "regulars",
+        "one-box",
+        "by-money",
+        "few-customers",
+        "empty"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "booking",
+        "crm",
+        "analytics"
       ]
     }
   ]

@@ -3,7 +3,7 @@
  "name": "Map corrections",
  "section": "data-display",
  "job": "Tell a shared map that a place is missing, has moved or has closed.",
- "summary": "Suggest an edit, report a closed or moved place, add a missing one, move the pin, or leave a note.",
+ "summary": "Suggest an edit, report closed or moved, add a place, move the pin, leave a note, answer a quick question.",
  "usefulness": 26,
  "aka": [
   "suggest an edit",
@@ -15,7 +15,13 @@
   "crowdsourced map",
   "report an issue on the map",
   "place moved",
-  "wrong opening hours"
+  "wrong opening hours",
+  "still there prompt",
+  "confirm incident",
+  "confirm hazard",
+  "hazard report",
+  "road hazard",
+  "live traffic report"
  ],
  "tags": [
   "map",
@@ -54,6 +60,11 @@
    "if": "Nobody reports anything, and you do not know which places are stale",
    "use": "quick-questions",
    "because": "You ask about the places you doubt, and a yes or no takes two seconds."
+  },
+  {
+   "if": "People drive past what was reported, and a report is only good while it is fresh",
+   "use": "still-there-in-passing",
+   "because": "Whoever has just passed it knows the answer, and one press is all it takes."
   }
  ],
  "compare": {
@@ -106,6 +117,13 @@
     "Very low: yes or no",
     "High: several people agree",
     "Made for it"
+   ],
+   "still-there-in-passing": [
+    "Whether a report still holds",
+    "The product, after you pass",
+    "Very low: one press, or none",
+    "High: many drivers, within minutes",
+    "Made for it"
    ]
   }
  },
@@ -127,7 +145,8 @@
   "“Closed” as the only choice. Moved, closed for the holidays and never there need different fixes.",
   "Hiding the way in at the end of a help page. It belongs under the details that are wrong.",
   "Letting one person with a grudge close a competitor. Limit how much one new account can change, and ask a second person.",
-  "Publishing names or phone numbers that people wrote into a free text."
+  "Publishing names or phone numbers that people wrote into a free text.",
+  "Asking a driver before the hazard, in a turn or again and again. Ask once, just after it, and let silence be an answer."
  ],
  "usedIn": [
   "maps",
@@ -138,7 +157,9 @@
   "map-parts",
   "maps",
   "address-fields",
-  "feedback-forms"
+  "feedback-forms",
+  "hazard-and-crime-maps",
+  "journey-planners"
  ],
  "sources": [
   {
@@ -178,6 +199,22 @@
    "url": "https://wiki.openstreetmap.org/wiki/StreetComplete",
    "publisher": "OpenStreetMap",
    "howUsed": "Pins on the map ask one simple question each about a place nearby, and answers can be sent later when offline. Basis for quick-questions.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Google Maps app showing incident reports from Waze",
+   "url": "https://9to5google.com/2024/11/30/google-maps-waze-reports/",
+   "publisher": "9to5Google",
+   "howUsed": "A question whether a report is still there, large Yes and No, and a countdown after which the panel goes by itself. Basis for still-there-in-passing.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "See and respond to navigation alerts",
+   "url": "https://developer.android.com/design/ui/cars/guides/app-types/navigation-alerts",
+   "publisher": "Google",
+   "howUsed": "An alert stands where the arrival time is, does not cover the way, and shows the time until it goes. Basis for still-there-in-passing.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -404,6 +441,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "map-corrections/still-there-in-passing",
+     "as": "alternative"
+    },
+    {
      "ref": "map-corrections/quick-questions",
      "as": "alternative"
     }
@@ -629,6 +670,121 @@
    "previewPhone": "web/data-display/map-corrections/previews/move-the-pin-phone.jpg"
   },
   {
+   "id": "still-there-in-passing",
+   "name": "Still there? Asked in passing",
+   "usefulness": 21,
+   "idea": "Just after you pass a reported hazard, two large buttons ask if it is still there. Ignore it and it goes.",
+   "bestFor": "Navigation for drivers and riders, where reports of hazards are only worth something while they are fresh.",
+   "avoidWhen": "Nobody is on the move, or the fact changes slowly, such as opening hours. Then ask quietly when people have time.",
+   "tradeoffs": {
+    "gains": [
+     "The answer comes from somebody who has just seen it",
+     "One press, or none at all",
+     "Old reports disappear within minutes",
+     "Never covers the road ahead"
+    ],
+    "costs": [
+     "Takes a glance away from the road, so it has to be rare",
+     "Only works for things that can be seen in passing",
+     "Useless with few drivers on the road"
+    ]
+   },
+   "seenIn": [
+    "Google Maps, with reports from Waze"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The next turn, always on top and never covered",
+     "The map with the way, and a round sign on each report",
+     "At the bottom the arrival time. The question takes exactly this place",
+     "The question: what it is about, who reported it and when, two buttons at least 92 px high, a thin line that runs out"
+    ],
+    "flow": [
+     "A report ahead is named beside the arrival time: Stopped truck in 150 m",
+     "About 30 m after it the question comes up",
+     "Yes or No: thanks and Undo for 4 seconds, then the arrival time is back",
+     "No press: after 10 seconds the arrival time is back, nothing is sent"
+    ],
+    "behaviour": [
+     "Asked after passing, never before: only then has the driver seen it",
+     "Never within 80 m before a turn. The question waits until the turn is done",
+     "The buttons are always in the same place: No on the left, Yes on the right",
+     "The time stands still while a finger is on the question or the keyboard focus is in it",
+     "The line is quiet: no blinking, no last-second alarm",
+     "Three questions ignored in a row: no more on this trip, with Ask me again beside the arrival time",
+     "Yes keeps the report on the map. No counts against it, and two drivers in a row take it off",
+     "No thanks page, no points, no second question"
+    ],
+    "states": [
+     "The question, with the time running out",
+     "Before the report: its distance, no question yet",
+     "Before a turn: the question is held back",
+     "Answered, with Undo",
+     "Questions are off for this trip"
+    ],
+    "keyboard": [
+     "Y: yes, still there",
+     "N: no, gone",
+     "Escape: away with the question",
+     "Tab: to the two buttons, and the time stands still"
+    ],
+    "phone": "Made for a phone in a holder. The question is as wide as the screen, buttons 104 px high for a thumb at arm’s length. On a wide screen it stands in the lower left corner.",
+    "a11y": [
+     "The question is read out but does not take the focus",
+     "A sign and a word on each button, not colour alone",
+     "With less motion the map moves in steps instead of gliding"
+    ],
+    "copy": [
+     "Name the thing: Is the truck still there? Not Confirm incident",
+     "At most five or six words, readable in one glance",
+     "The answers can stand alone: No, gone. Yes, still there"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "car",
+     "ref": "heads-up-notification-in-car",
+     "how": "The same question in place of the arrival time on the car’s screen, answered with a press or by saying yes or no"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A tap on the wrist for cyclists and walkers, with Yes and No"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Is the truck still there?” Yes, no, or silence"
+    }
+   ],
+   "alternatives": [
+    "quick-questions",
+    "report-closed-or-moved",
+    "hazard-and-crime-maps/local-incident-map"
+   ],
+   "states": [
+    "default",
+    "ahead",
+    "before-a-turn",
+    "answered",
+    "questions-off"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/map-corrections/still-there-in-passing.html",
+   "preview": "web/data-display/map-corrections/previews/still-there-in-passing.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/data-display/map-corrections/previews/still-there-in-passing-phone.jpg"
+  },
+  {
    "id": "note-on-the-map",
    "name": "Note on the map",
    "usefulness": 20,
@@ -837,7 +993,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "map-corrections/still-there-in-passing",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/map-corrections/quick-questions.html",
    "preview": "web/data-display/map-corrections/previews/quick-questions.jpg",
    "previewSize": [

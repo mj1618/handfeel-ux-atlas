@@ -4,7 +4,7 @@
 See where every patient is, what each one waits for, and which bed or theatre is free next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: bed management, bed board, bed allocation, ward map, ward board, ward view, nurse dashboard, inpatient list, emergency department tracker, ED tracking board, triage queue, patient status board, whiteboard, operating room schedule, OR board, surgery board, surgery scheduling, theatre list, discharge board, patient flow.
+8 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: bed management, bed board, bed allocation, ward map, ward board, ward view, nurse dashboard, inpatient list, emergency department tracker, ED tracking board, triage queue, patient status board, whiteboard, operating room schedule, OR board, surgery board, surgery scheduling, theatre list, discharge board, patient flow, treatment board, treatment sheet, hourly flowsheet, veterinary treatment sheet, veterinary whiteboard, animal hospital board, inpatient whiteboard, hospital whiteboard, medication round, isolation list, infection control board, infection control list, isolation precautions, PPE at the door, door sign.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you run two or more operating theatres: **Operating theatre schedule** (`theatre-schedule`). A delay pushes the later cases at once, so you see at 10:40 that a room will end late.
 - If all beds are full and the question is who leaves when: **Beds by discharge** (`beds-by-discharge`). It says what each patient still waits for, and by when there are enough beds.
 - If staff walk to the patient, and rooms matter more than order: **Floor map of the emergency department** (`emergency-floor-map`). Rooms are where they are in the building, so nobody looks up a number.
+- If many patients need something every hour, also in an animal hospital: **Treatment board by the hour** (`tasks-by-the-hour`). One grid shows what is late, who did what, and which hour gets busy.
+- If staff must know who is isolated and what to put on: **Isolation list with what to wear** (`who-is-isolated`). It shows the clothing at each door, and which result ends the isolation.
 
 ## Compare
 
@@ -25,7 +27,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ward view with a card per bed | What do I do next? | Late tasks in red | Ward nurse or doctor | A bed with its next task | 6 to 12 beds | Very good |
 | Operating theatre schedule | Does the day still fit? | The theatre that ends late | Theatre manager | A case on a time line | 4 to 6 theatres | One theatre at a time |
 | Beds by discharge | When do we have enough beds? | A time in the heading | Bed manager, discharge nurse | A patient leaving | About 10 patients | Good |
+| Treatment board by the hour | What is due, for everybody? | Late tasks in red | Ward team, vet nurses | A patient across the hours | 8 to 12 patients | One hour at a time |
 | Floor map of the emergency department | Where is she, and which room is free? | Red rooms | Everybody at the desk | A room in its real place | One department | Fits, names cut short |
+| Isolation list with what to wear | Who is isolated, until when? | Who can come out today | Infection control, ward staff | An isolated patient | About 6 patients | Good, as blocks |
 
 ## Options
 
@@ -54,10 +58,20 @@ Theatres as rows, the day as a time line. A late case pushes the ones after it. 
 Who leaves when, and what they still wait for. The heading says when there are enough beds. Best for: Full hospitals, and the morning meeting about who can go home. Avoid when: Free beds are common, or wards do not keep leaving times up to date.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/beds-by-discharge.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hospital-boards/previews/beds-by-discharge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hospital-boards/previews/beds-by-discharge-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hospital-boards/beds-by-discharge.html)
 
-### 6. Floor map of the emergency department (`emergency-floor-map`)
+### 6. Treatment board by the hour (`tasks-by-the-hour`)
+
+Patients down the side, hours across. Tick each task and your initials stay in the box. Best for: Wards and animal hospitals where a team shares 5 to 15 patients with tasks every few hours. Avoid when: One nurse looks after a few patients. Ward cards with the next task are calmer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/tasks-by-the-hour.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hospital-boards/previews/tasks-by-the-hour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hospital-boards/previews/tasks-by-the-hour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hospital-boards/tasks-by-the-hour.html)
+
+### 7. Floor map of the emergency department (`emergency-floor-map`)
 
 Rooms where they really are. Red ones need somebody, green ones are free. Best for: The desk in the middle of a department with 8 to 30 rooms. Avoid when: Many patients sit in one waiting room, or the plan of the building changes often.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/emergency-floor-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hospital-boards/previews/emergency-floor-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hospital-boards/previews/emergency-floor-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hospital-boards/emergency-floor-map.html)
+
+### 8. Isolation list with what to wear (`who-is-isolated`)
+
+Who is isolated, why, for how long, what to put on at the door, and which test ends it. Best for: Infection control and ward staff in hospitals and care homes. Avoid when: Nobody is isolated for longer than a day. A mark on the bed board does it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/who-is-isolated.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hospital-boards/previews/who-is-isolated.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hospital-boards/previews/who-is-isolated-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/hospital-boards/who-is-isolated.html)
 
 ## Pitfalls
 
@@ -71,9 +85,12 @@ Rooms where they really are. Red ones need somebody, green ones are free. Best f
 - Full names and diagnoses on a screen that visitors can see.
 - Dragging as the only way. Hands wear gloves and many screens are touched: give a button too.
 - A change without a trace. Keep who and when, and offer Undo.
+- A tick without a name. On a ward the question is always who did it, and when.
+- A task that was not done and simply stays late. Offer "Not done" with a reason.
+- The illness on the door sign. Visitors read it: show only what to wear.
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Admission, transfer and discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md), [Clinic and restaurant dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards.md), [Urgent results and consult requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md), [Admission, transfer and discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md), [Urgent results and consult requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults.md), [Clinic and restaurant dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=hospital-boards. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.json

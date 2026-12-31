@@ -3,7 +3,7 @@
 
 One savings account split into named bars. Share out what has no goal yet, all at once.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One real account that pays for many things: yearly bills, repairs, trips, a buffer

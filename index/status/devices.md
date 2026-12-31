@@ -467,17 +467,17 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Cast portrait card `cast-portrait-card` | element | 21 | mapped |  | 0 of 0 | Round portrait or initials for cast lists |
 | Cast receiver idle screen `cast-receiver-idle-screen` | screen | 21 | mapped |  | 0 of 0 | Shows device name while waiting for a phone |
 | Command blocks `command-blocks` | component | 21 | built | `browser-ide` | 1 of 3 | Each command and result as a card |
-| Data field layout editor `data-field-layout-editor` | screen | 21 | mapped |  | 0 of 0 | Pick how many fields and which value goes where |
+| Data field layout editor `data-field-layout-editor` | screen | 21 | built | `workout-tracking` | 1 of 1 | Pick how many fields and which value goes where |
 | Digital camera shooting screen `digital-camera-shooting-screen` | screen | 21 | mapped |  | 0 of 2 | Shutter, aperture, level, histogram |
-| Door codes by person `door-codes-by-person` | screen | 21 | mapped |  | 0 of 3 | Who has a code to which lock, when each code works and when it ends |
+| Door codes by person `door-codes-by-person` | screen | 21 | built | `phone-keys` | 1 of 3 | Who has a code to which lock, when each code works and when it ends |
 | Double tap gesture action `double-tap-gesture-action` | component | 21 | mapped |  | 0 of 0 | Pinch fingers to press the main button without touching |
-| Hazard still there `hazard-still-there` | component | 21 | mapped |  | 0 of 0 | Timed yes or no asked after passing a report |
+| Hazard still there `hazard-still-there` | component | 21 | built | `map-corrections` | 1 of 1 | Timed yes or no asked after passing a report |
 | Headset confirm dialog `headset-confirm-dialog` | component | 21 | reviewed | `confirmations-on-spatial` | 0 of 0 | The window steps back and the question comes forward |
 | Headset home `headset-home` | page | 21 | mapped |  | 0 of 0 | Launcher dock with recent apps and room |
 | Hotel TV welcome `hotel-tv-welcome` | page | 21 | mapped |  | 0 of 0 | Guest name, hotel services, bill and casting code |
 | Interview or form on a shared touch screen `interview-or-form-on-a-shared-touch-screen` | layout | 21 | built | `surveys` | 1 of 1 | Bigger targets and auto reset for public devices |
 | Intruder alarm keypad `intruder-alarm-keypad` | screen | 21 | mapped |  | 0 of 0 | Code, set, zones open, chime |
-| Key plays jump `key-plays-jump` | component | 21 | mapped |  | 0 of 0 | Marks goals on the timeline so you can jump to them |
+| Key plays jump `key-plays-jump` | component | 21 | built | `video-pages` | 1 of 1 | Marks goals on the timeline so you can jump to them |
 | Leak or smoke alert `leak-or-smoke-alert` | screen | 21 | mapped |  | 0 of 0 | Where, how bad, silence, call |
 | LED status language `led-status-language` | component | 21 | mapped |  | 0 of 4 | Colour and rhythm mean state |
 | Live sports hub on TV `live-sports-hub-on-tv` | screen | 21 | mapped |  | 0 of 0 | Games on now, soon and finished, with where to watch |
@@ -532,14 +532,14 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Parcel locker drop-off `parcel-locker-drop-off` | flow | 20 | built | `sending-parcels` | 1 of 1 | Size, label, door, close, receipt |
 | Permit then operate `permit-then-operate` | flow | 20 | reviewed | `confirmations-on-panel` | 0 of 0 | Choose device, then command, in two acts |
 | Phone key entry in a call `phone-key-entry-in-a-call` | component | 20 | mapped |  | 0 of 0 | Enter an account number or date with the phone keys, ended by hash |
-| Phone trip sent to the car `phone-trip-sent-to-car` | flow | 20 | mapped |  | 0 of 2 | Plan, start or change a trip on the phone and the car screen follows it |
+| Phone trip sent to the car `phone-trip-sent-to-car` | flow | 20 | built | `journey-planners` | 1 of 2 | Plan, start or change a trip on the phone and the car screen follows it |
 | Quick settings side panel on TV `quick-settings-side-panel-on-tv` | component | 20 | mapped |  | 0 of 0 | Side sheet with network, sound, sleep and accounts |
 | Remove card prompt `remove-card-prompt` | component | 20 | mapped |  | 0 of 0 | Tells when to leave and take the card |
 | Rendered markdown in terminal `rendered-markdown-in-terminal` | component | 20 | mapped |  | 0 of 0 | Headings, code and lists styled |
 | Seven-segment display `seven-segment-display` | element | 20 | mapped |  | 0 of 1 | Numbers only, few letters |
 | Smart display widget `smart-display-widget` | component | 20 | mapped |  | 0 of 0 | Small live panel pinned to the display |
 | Speed camera and danger zone alert `speed-camera-and-danger-zone-alert` | component | 20 | mapped |  | 0 of 0 | Distance to the camera, the limit and whether you are over it |
-| Stage timer `stage-timer` | screen | 20 | mapped |  | 0 of 0 | Big time, amber, red |
+| Stage timer `stage-timer` | screen | 20 | built | `timers-and-stopwatches` | 1 of 1 | Big time, amber, red |
 | Tap card to start charging `tap-card-to-start-charging` | component | 20 | mapped |  | 0 of 0 | Present card, wait, accepted or not |
 | Terminal file picker `terminal-file-picker` | component | 20 | mapped |  | 0 of 0 | Move folders and choose a file |
 | Terminal tabs in an app `terminal-tabs-in-an-app` | component | 20 | mapped |  | 0 of 0 | Row of names switched by keys |
@@ -595,10 +595,10 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Wi-Fi setup on small screen `wi-fi-setup-on-small-screen` | flow | 19 | mapped |  | 0 of 3 | Network list and slow typing, or phone help |
 | AirPlay code prompt `airplay-code-prompt` | component | 18 | mapped |  | 0 of 0 | TV shows four digits to type on the phone |
 | Alarm priority banner `alarm-priority-banner` | component | 18 | mapped |  | 0 of 0 | Colour, flash and tone by urgency |
-| Alarm roster `alarm-roster` | screen | 18 | mapped |  | 0 of 0 | Who gets alarms and in what order |
+| Alarm roster `alarm-roster` | screen | 18 | built | `on-call-schedules` | 1 of 1 | Who gets alarms and in what order |
 | Andon board `andon-board` | page | 18 | mapped |  | 0 of 3 | Stations with calls for help and counts |
 | Announced notifications `announced-notifications` | component | 18 | mapped |  | 0 of 0 | Reads messages in your ear and takes a reply |
-| AR scan the floor guide `ar-scan-the-floor-guide` | component | 18 | mapped |  | 0 of 0 | Move the phone to find a surface |
+| AR scan the floor guide `ar-scan-the-floor-guide` | component | 18 | built | `augmented-reality` | 1 of 1 | Move the phone to find a surface |
 | ATM account choice `atm-account-choice` | screen | 18 | mapped |  | 0 of 0 | Which account to take from |
 | ATM choose notes `atm-choose-notes` | screen | 18 | reviewed | `banknote-mix-picker` | 0 of 3 | Set how many of each note |
 | ATM talking mode `atm-talking-mode` | component | 18 | mapped |  | 0 of 0 | Spoken steps and blank screen when plugged in |
@@ -611,7 +611,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Cast and trivia while paused `cast-and-trivia-while-paused` | component | 18 | mapped |  | 0 of 0 | Shows actors and music in the current scene |
 | Channel zap banner `channel-zap-banner` | component | 18 | mapped |  | 0 of 0 | Shows channel and programme for a few seconds after switching |
 | Character LCD menu `character-lcd-menu` | screen | 18 | mapped |  | 0 of 0 | Settings on a tiny text screen with few keys |
-| Charger connector states `charger-connector-states` | component | 18 | mapped |  | 0 of 0 | State of each cable by light and word |
+| Charger connector states `charger-connector-states` | component | 18 | built | `equipment-status` | 1 of 1 | State of each cable by light and word |
 | Comfort settings `comfort-settings` | screen | 18 | mapped |  | 0 of 0 | Seated, turning, vignette and brightness |
 | Database client in terminal `database-client-in-terminal` | page | 18 | mapped |  | 0 of 0 | Tables, query, result grid |
 | Date picker on e-ink `date-picker-on-e-ink` | component | 18 | reviewed | `date-time-fields-on-eink` | 0 of 0 | Many weeks on one still page; the chosen day turns black |
@@ -623,24 +623,24 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Fan speed control `fan-speed-control` | component | 18 | mapped |  | 0 of 0 | Stepped arc or bar for fan strength |
 | Floor plan control `floor-plan-control` | screen | 18 | mapped |  | 0 of 0 | Devices placed on a drawing of the house |
 | Forklift terminal `forklift-terminal` | screen | 18 | mapped |  | 0 of 0 | One big instruction at a time for gloves |
-| Gym check-in kiosk `gym-check-in-kiosk` | flow | 18 | mapped |  | 0 of 0 | Code, photo, green or red |
+| Gym check-in kiosk `gym-check-in-kiosk` | flow | 18 | built | `door-check-in` | 1 of 1 | Code, photo, green or red |
 | Hand menu `hand-menu` | component | 18 | reviewed | `palm-up-hand-menu` | 0 of 2 | Menu that appears when you show your palm |
 | Handheld quick settings `handheld-quick-settings` | component | 18 | mapped |  | 0 of 0 | Speed, battery, brightness in game |
 | Hearing aid app control `hearing-aid-app-control` | screen | 18 | mapped |  | 0 of 1 | Left, right, both, noise setting |
 | Share a library to TVs at home `home-media-server` | component | 18 | mapped |  | 0 of 0 | Offer chosen albums to TVs and players on the home network |
-| Indicator lamp `indicator-lamp` | element | 18 | mapped |  | 0 of 0 | On, off or fault light with word |
+| Indicator lamp `indicator-lamp` | element | 18 | reviewed | `status-labels` | 1 of 1 | On, off or fault light with word |
 | Ink and toner levels `ink-and-toner-levels` | component | 18 | mapped |  | 0 of 0 | Bars by colour with order link |
 | Intercom and drop in `intercom-and-drop-in` | flow | 18 | mapped |  | 0 of 0 | Speak to one room or all |
 | JSON viewer in a terminal `json-viewer-in-a-terminal` | screen | 18 | mapped |  | 0 of 0 | Fold, filter and copy the path of nested data |
 | Junction view `junction-view` | component | 18 | mapped |  | 0 of 0 | Drawn picture of the exit or fork ahead |
 | Laundry machine status `laundry-machine-status` | component | 18 | mapped |  | 0 of 0 | Time left per machine |
 | Library self-issue `library-self-issue` | flow | 18 | mapped |  | 0 of 0 | Card, stack of books, due dates |
-| Limited contacts access `limited-contacts-access` | component | 18 | mapped |  | 0 of 3 | Let an app see only certain people or groups from the address book, and nothing of the rest |
+| Limited contacts access `limited-contacts-access` | component | 18 | built | `people-and-gif-pickers` | 1 of 4 | Let an app see only certain people or groups from the address book, and nothing of the rest |
 | Microwave keypad `microwave-keypad` | screen | 18 | mapped |  | 0 of 3 | Time, power and quick keys |
-| Museum audio guide `museum-audio-guide` | screen | 18 | mapped |  | 0 of 0 | Type number, play |
+| Museum audio guide `museum-audio-guide` | screen | 18 | built | `music-podcast-players` | 1 of 1 | Type number, play |
 | Night sound and clear speech `night-sound-and-clear-speech` | component | 18 | mapped |  | 0 of 3 | Softens loud scenes and lifts voices when watching TV |
 | Operator messages `operator-messages` | component | 18 | reviewed | `mail-inbox-on-panel` | 0 of 0 | Notes for this machine, open until answered with one large key |
-| Operator work step screen `operator-work-step-screen` | screen | 18 | mapped |  | 0 of 0 | Picture, step, check, next at the bench |
+| Operator work step screen `operator-work-step-screen` | screen | 18 | built | `production-orders` | 1 of 1 | Picture, step, check, next at the bench |
 | Pace guide on the wrist `pace-guide-on-the-wrist` | component | 18 | mapped |  | 0 of 0 | Seconds ahead of or behind the planned pace or a past run |
 | Pause the internet for a person `pause-internet-for-person` | component | 18 | mapped |  | 0 of 3 | Groups the devices of one person on the home network to pause or limit them at once |
 | Photo print kiosk `photo-print-kiosk` | flow | 18 | mapped |  | 0 of 0 | Connect phone, choose, size, pay, wait |
@@ -669,7 +669,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | USSD menu `ussd-menu` | flow | 18 | mapped |  | 0 of 2 | Numbered text choices after a short code on any phone, a few lines at a time |
 | Virtual desktop screen `virtual-desktop-screen` | screen | 18 | mapped |  | 0 of 6 | PC monitor in space |
 | Voice hand over to a person `voice-hand-over-to-a-person` | flow | 18 | mapped |  | 0 of 0 | The bot says it passes you on and what it already told them |
-| Voice persona and style choice `voice-persona-and-style-choice` | screen | 18 | mapped |  | 0 of 0 | Listen to voices and pick |
+| Voice persona and style choice `voice-persona-and-style-choice` | screen | 18 | built | `sound-and-voice-settings` | 1 of 1 | Listen to voices and pick |
 | Watch camera remote `watch-camera-remote` | screen | 18 | mapped |  | 0 of 0 | See and fire the phone camera from the watch |
 | Watch sleep mode screen `watch-sleep-mode-screen` | screen | 18 | mapped |  | 0 of 2 | Dim clock with taps locked until morning |
 | Watch tile manager `watch-tile-manager` | screen | 18 | mapped |  | 0 of 2 | Add, remove and reorder tiles |
@@ -693,7 +693,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Command in progress state `command-in-progress-state` | component | 17 | mapped |  | 0 of 0 | Asked state and real state shown apart |
 | Currency choice on terminal `currency-choice-on-terminal` | screen | 17 | mapped |  | 0 of 0 | Two amounts with rate and mark-up |
 | Curved text on a round screen `curved-text-on-a-round-screen` | element | 17 | mapped |  | 0 of 0 | Text that follows the round edge of the screen |
-| Disk use browser `disk-use-browser` | screen | 17 | mapped |  | 0 of 0 | Folders by size with bars |
+| Disk use browser `disk-use-browser` | screen | 17 | built | `storage-and-backups` | 1 of 1 | Folders by size with bars |
 | Dog mode and camp mode `dog-mode-and-camp-mode` | screen | 17 | mapped |  | 0 of 1 | Keeps the cabin comfortable while parked and tells people outside |
 | E-ink wall calendar `e-ink-wall-calendar` | screen | 17 | mapped |  | 0 of 0 | Day's events updated few times a day |
 | Emergency stop state `emergency-stop-state` | screen | 17 | mapped |  | 0 of 0 | What is stopped and how to reset |
@@ -718,7 +718,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Play area setup `play-area-setup` | flow | 17 | mapped |  | 0 of 3 | Paint the safe floor area with a pointer |
 | Prescription pick-up machine `prescription-pick-up-machine` | flow | 17 | mapped |  | 0 of 0 | Code or ID, check the name, pay, take the bag |
 | Price checker `price-checker` | screen | 17 | mapped |  | 0 of 0 | Scan and see price for few seconds |
-| Process stage strip `process-stage-strip` | component | 17 | mapped |  | 0 of 0 | Stages with done, warning, open |
+| Process stage strip `process-stage-strip` | component | 17 | built | `status-trackers` | 1 of 1 | Stages with done, warning, open |
 | Pupil distance measure `pupil-distance-measure` | flow | 17 | mapped |  | 0 of 6 | A card held to the face gives the scale; drag marks on the pupils |
 | Quick food order in car `quick-food-order-in-car` | flow | 17 | mapped |  | 0 of 0 | Reorder a usual meal in few taps |
 | Robotaxi passenger screen `robotaxi-passenger-screen` | screen | 17 | mapped |  | 0 of 0 | Start the ride, see what the car sees, change stop, pull over, get help |
@@ -732,7 +732,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Terminal app header `terminal-app-header` | component | 17 | mapped |  | 0 of 0 | App name, clock and subtitle |
 | Terminal menu bar `terminal-menu-bar` | component | 17 | mapped |  | 0 of 0 | File and edit menus with underlined letters |
 | Terminal session picker `terminal-session-picker` | component | 17 | mapped |  | 0 of 0 | List of running sessions |
-| Thermometer and blood pressure result `thermometer-and-blood-pressure-result` | screen | 17 | mapped |  | 0 of 0 | Value, colour band, memory |
+| Thermometer and blood pressure result `thermometer-and-blood-pressure-result` | screen | 17 | built | `home-health-readings` | 1 of 1 | Value, colour band, memory |
 | TV rating template `tv-rating-template` | screen | 17 | mapped |  | 0 of 2 | Give stars or thumbs with the remote |
 | TV recent apps switcher `tv-recent-apps-switcher` | component | 17 | mapped |  | 0 of 0 | Jump to an open app or close it with the remote |
 | Visual IVR `visual-ivr` | screen | 17 | mapped |  | 0 of 0 | The phone menu shown as tappable list |

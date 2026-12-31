@@ -3,7 +3,7 @@
 
 A grid: dishes down the side, 14 allergens across, a mark where a dish contains one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The sheet behind the counter, training, and visits by the food inspector
@@ -75,4 +75,5 @@ Stays a grid. The dish names keep to the left at 148 px, five allergens show, th
 
 - [Allergen check for a guest](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/allergen-check-for-a-guest.md): Press what the guest must avoid; the dishes sort into yes, only with a change, and no.
 - [Menu with an allergen filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/hide-what-i-cannot-eat.md) in Restaurant menus and dish options: Tick what you do not eat once; each dish then says yes, no and why, or yes with a change.
+- Alternative to [Nutrition label from a recipe](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/nutrition-label-from-a-recipe.md): Type the grams, the weight after baking and the slice. The label beside it fills in, rounded by the rules.
 - Alternative to [Swap an ingredient](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/swap-an-ingredient.md): Compare a replacement: money saved, and allergens it adds to each dish, before you swap.

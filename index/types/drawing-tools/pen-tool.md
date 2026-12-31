@@ -3,7 +3,7 @@
 
 Click for a corner, drag for a curve, and press the first point to close the outline.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Logos, icons, letters and clean cut-outs, where curves have to be exact.

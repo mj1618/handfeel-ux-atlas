@@ -3,7 +3,7 @@
 
 A still picture and a button stand in for the video, map or post until you press.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, help pages and contact pages with one or a few things from elsewhere.
@@ -81,4 +81,4 @@ The same, full width. The line and the link wrap under the picture.
 - [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
 - Alternative to [Live embedded post](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/live-social-post.md): The network’s own post in your page, with today’s likes, replies and Follow.
 - Alternative to [Another app in a frame](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/other-app-in-a-frame.md): A whole tool runs inside your page. The head says whose it is; the frame grows or scrolls.
-- Alternative to [Blocked part with another way](https://mj1618.github.io/handfeel-ux-atlas/index/types/blocked-by-the-browser/part-did-not-load.md) in Blocked by the browser: Where the card form should be, the page says it was blocked and offers another way.
+- Alternative to [Embedded chat community: who is online, and join](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/who-is-online-and-join.md): A box shows who is there and which rooms are active now. One press and you are in the room.

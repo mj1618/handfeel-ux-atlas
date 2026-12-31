@@ -3,7 +3,7 @@
 
 Each bag’s way from desk to belt with times. If a scan is missing, say where to bring it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines, airports and trip apps, most of all for trips with a change.

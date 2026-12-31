@@ -4,7 +4,7 @@
 Draw an exact outline or a painted stroke, with the pen or brush that suits it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: pen tool, bezier tool, path drawing, vector editing, vector drawing canvas, clipping path, brush picker, brush presets, brush settings, brush slider, brush cursor, size ring, bracket keys, spline, pencil tool, path tool, vector pen, curvature tool, spline tool, spiro, b-spline, lasso drawing, side sliders, brush hud, pop-up palette, radial menu, pie menu, eraser, stroke eraser, pixel eraser, segment eraser, object eraser, rubber, eraser modes, pixel art, pixel editor, pixel art editor, sprite editor, icon editor, onion skinning, favicon editor.
+12 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: pen tool, bezier tool, path drawing, vector editing, vector drawing canvas, clipping path, brush picker, brush presets, brush settings, brush slider, brush cursor, size ring, bracket keys, spline, pencil tool, path tool, vector pen, curvature tool, spline tool, spiro, b-spline, lasso drawing, side sliders, brush hud, pop-up palette, radial menu, pie menu, eraser, stroke eraser, pixel eraser, segment eraser, object eraser, rubber, eraser modes, pixel art, pixel editor, pixel art editor, sprite editor, icon editor, onion skinning, favicon editor, brush editor, brush studio, brush engine, custom brush, create a brush, brush dynamics, brush spacing, brush texture, pen pressure, kids drawing, drawing for children, children’s paint program, stamp tool, rubber stamps, stickers, toddler mode, knitting chart, knitting pattern editor, cross-stitch chart, stitch chart, crochet chart, row counter, craft chart, pattern grid, bead pattern.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people go back and forth between a few brushes and colours: **Brush pop-up at the pen** (`brush-popup`). Eight brushes open where the pen already is.
 - If people draw or write, and make mistakes: **Eraser: whole line or only a part** (`whole-line-or-part-eraser`). One touch takes a wrong line, and the other way mends its end.
 - If the picture is tiny and every single dot counts: **Pixel art editor** (`pixel-by-pixel`). Squares cannot be blurred, and the real size stands beside them.
+- If people want a brush that the library does not have: **Brush editor: make your own brush** (`make-your-own-brush`). They see each setting in real strokes, and the finished brush goes into the library.
+- If children draw who cannot read yet: **Drawing board for children, with stamps** (`stamps-and-big-tools-for-children`). Large pictures instead of words, and nothing they press can lose a drawing.
+- If the squares are stitches, and somebody will work from the chart: **Knitting and cross-stitch chart with row counter** (`craft-chart-with-row-counter`). It keeps the row, writes it in words and finds rows that do not add up.
 
 ## Compare
 
@@ -30,8 +33,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Curvature pen | Outline, by clicking | Easy: click along the edge | Medium, more points | Good | Medium |
 | Freehand pencil | Outline, in one movement | None | Fast, then corrections | Very good | High: fitting the curve |
 | Eraser: whole line or only a part | What goes again | None: both ways are shown | Fast for whole lines | Very good for whole lines | Medium: cutting lines |
+| Brush editor: make your own brush | How a brush behaves | Medium: twelve settings to try | Slow, but done once | Good, pressure only guessed | High: a brush engine |
 | Brush pop-up at the pen | Brush and colour | Must be told once | Very fast | Good: hold a finger | Medium |
 | Pixel art editor | Every single square | None | Slow, square by square | Good up to 16 squares | Medium |
+| Drawing board for children, with stamps | Fun, line or stamp | None: a three-year-old can start | Not meant for them | Best: several fingers at once | Medium: stamps must be drawn |
+| Knitting and cross-stitch chart with row counter | Which stitch, and which row | Signs must be known | Fast: one key per row | Following good, drawing tight | Medium, rules for each craft |
 
 ## Options
 
@@ -70,15 +76,30 @@ Draw the outline in one movement, smooth it afterwards, and draw over any part a
 Touch a line and all of it goes, or rub out only what lies under the eraser. Best for: Every sheet people write or draw on: notes, sketches, whiteboards, marks on a photo. Avoid when: The picture is made of painted pixels. Then there are no lines, and only the part way works.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/whole-line-or-part-eraser.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/whole-line-or-part-eraser.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/whole-line-or-part-eraser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/whole-line-or-part-eraser.html)
 
-### 8. Brush pop-up at the pen (`brush-popup`)
+### 8. Brush editor: make your own brush (`make-your-own-brush`)
+
+Set shape, spacing, texture and pressure, and see the strokes on a pad beside it change at once. Best for: Painting and illustration programs whose people spend hours with their brushes. Avoid when: People only mark, mask or sign. Size and hardness are enough there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/make-your-own-brush.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/make-your-own-brush.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/make-your-own-brush-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/make-your-own-brush.html)
+
+### 9. Brush pop-up at the pen (`brush-popup`)
 
 Right-click or hold a finger: eight brushes and six colours open in a ring around the pen. Best for: Large screens and tablets, and people who go back and forth between a few brushes. Avoid when: There are many brushes and none is a favourite, or the right button already has a menu.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/brush-popup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/brush-popup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/brush-popup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/brush-popup.html)
 
-### 9. Pixel art editor (`pixel-by-pixel`)
+### 10. Pixel art editor (`pixel-by-pixel`)
 
 Colour single squares from a small palette, see the real size beside it, and step through frames. Best for: Small icons, game figures, favicons, badges and short loops. Avoid when: The picture will be shown at many sizes. Draw it with lines.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/pixel-by-pixel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/pixel-by-pixel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/pixel-by-pixel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/pixel-by-pixel.html)
+
+### 11. Drawing board for children, with stamps (`stamps-and-big-tools-for-children`)
+
+Four large tools, twelve stamps or colours, no words, and nothing a child can lose by accident. Best for: Children from about three, on a tablet: learning apps, waiting rooms, museums, a corner of a family product. Avoid when: People are old enough to name and file their pictures, or need exact lines.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/stamps-and-big-tools-for-children.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/stamps-and-big-tools-for-children.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/stamps-and-big-tools-for-children-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/stamps-and-big-tools-for-children.html)
+
+### 12. Knitting and cross-stitch chart with row counter (`craft-chart-with-row-counter`)
+
+Squares hold stitch signs; then the chart is followed row by row, with the row written out in words. Best for: Patterns for knitting, crochet, cross-stitch, weaving and beads, drawn and worked from in one place. Avoid when: Only the picture counts. A pixel art editor has fewer rules.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/craft-chart-with-row-counter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/craft-chart-with-row-counter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/craft-chart-with-row-counter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/craft-chart-with-row-counter.html)
 
 ## Pitfalls
 
@@ -94,6 +115,9 @@ Colour single squares from a small palette, see the real size beside it, and ste
 - Shortcuts without a visible way to the same thing. Touch and new people never find them.
 - An eraser that takes whole lines without a warning. Mark the line before it goes.
 - A pixel sheet without its real size. What looks clear at 500 px is a blot at 16.
+- A brush editor that shows its settings on one fixed sample only. People need to draw their own line with it.
+- Asking a child “Do you want to save?”. Keep everything, and let nothing be cleared.
+- A stitch chart that is still open for drawing while somebody knits. One touch with the wool in hand changes the pattern.
 
 ## Often used with it
 

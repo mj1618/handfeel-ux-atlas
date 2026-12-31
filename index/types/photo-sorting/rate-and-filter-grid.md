@@ -3,7 +3,7 @@
 
 All photos with stars under them; mark several at once and show only those from three stars up.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The second pass, small sets, and going back to photos sorted earlier.

@@ -3,7 +3,7 @@
 
 Click through your site and watch each expected event get a tick or a fault. Only your device is shown.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Setting up analytics, adverts or webhooks, and checking them after each release

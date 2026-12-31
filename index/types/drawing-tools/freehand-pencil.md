@@ -3,7 +3,7 @@
 
 Draw the outline in one movement, smooth it afterwards, and draw over any part again.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stylus and touch, organic shapes, and people who have never used a pen tool.

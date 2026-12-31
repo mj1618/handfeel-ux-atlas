@@ -3,7 +3,7 @@
 
 A map of many small bonuses around you. Press a far one and see the shortest way and its price.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games for people who like to plan, with 40 to 1,500 small bonuses and many ways to the same goal

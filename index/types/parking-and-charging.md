@@ -4,7 +4,7 @@
 Find or book a place to park, charge or fill up, pay for it, watch the time, and get back to the car.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-13 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: pay for parking, parking session, parking meter app, find parking, parking finder, parking time left, extend parking, EV charger map, charger finder, charging map, charging station, charger status, EV charge options, electric vehicle charging station, fuel price map, EV route planner, plan charging stops, parking spot finder, street parking map, cheap parking near me, parking prices, reserve parking, car park booking, pre-book parking, parking reservation, airport parking, choose parking space, number plate manager, licence plate, license plate, saved vehicles, my vehicles, default car, find my car, parked car location, save parking spot, parking permit, resident permit, parking permit application, visitor parking, residents parking zone, fuel prices, gas prices, petrol prices, cheapest fuel near me.
+15 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: pay for parking, parking session, parking meter app, find parking, parking finder, parking time left, extend parking, EV charger map, charger finder, charging map, charging station, charger status, EV charge options, electric vehicle charging station, fuel price map, EV route planner, plan charging stops, parking spot finder, street parking map, cheap parking near me, parking prices, reserve parking, car park booking, pre-book parking, parking reservation, airport parking, choose parking space, number plate manager, licence plate, license plate, saved vehicles, my vehicles, default car, find my car, parked car location, save parking spot, parking permit, resident permit, parking permit application, visitor parking, residents parking zone, fuel prices, gas prices, petrol prices, cheapest fuel near me, parking garage occupancy, bays free, spaces by level, car park occupancy, parking guidance, EV charge schedule, charging schedule, ready by time, departure time charging, off-peak charging, charge network load share, load balancing, power sharing.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the car stands in a large car park and people come back hours later: **Where I parked** (`where-i-parked`). Level and photo are kept, which no map knows.
 - If drivers want to fill up and ask where it is cheapest: **Fuel prices near you, with the way there counted** (`cheapest-fuel-near-you`). It ranks by what their tank costs with the way there, not by the lowest sign.
 - If people who live there want to park for months: **Parking permit for residents and visitors** (`resident-permit`). The address says at once if they may have one. Papers and payment come only after that.
+- If the driver is at the entrance of a car park with several levels: **Free spaces by level in a car park** (`free-spaces-by-level`). It names one level, and counts disabled, family and charging spaces apart.
+- If the car stands for hours at home or at work: **Full by the time I leave (charging schedule)** (`full-by-the-time-i-leave`). People know when they leave. The cheap hours can be worked out.
 
 ## Compare
 
@@ -40,6 +42,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Charging stops on a route | Where to stop on a trip | Total time, list of stops | Wrong battery estimate | Yes: web page | High: route and battery |
 | Where I parked | Nothing: it is kept | Level, space and photo | Forgetting to save | No: needs the phone | Low |
 | Parking permit for residents and visitors | Whether they may, how long | Zone of the address | Wrong or old papers | Yes: web page | Medium: zones, papers, people |
+| Full by the time I leave (charging schedule) | When they leave, how full | Percentage, time, cheap hours | Leaving earlier than planned | No: the charger must obey | High: prices, sharing power |
+| Free spaces by level in a car park | Which level | One level, free spaces each | A count that is wrong | Yes: signs at the ramps | High: counters per level |
 
 ## Options
 
@@ -108,6 +112,16 @@ Keeps the spot with level, space and photo, and leads you back to the car on foo
 Type your address to see your zone, send two papers, pay, then add visitors by plate and day. Best for: Towns, housing companies, universities and firms with their own streets or car parks. Avoid when: Everybody who applies gets one. Then ask for the plate and take the money.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/resident-permit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/parking-and-charging/previews/resident-permit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/parking-and-charging/previews/resident-permit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/parking-and-charging/resident-permit.html)
 
+### 14. Full by the time I leave (charging schedule) (`full-by-the-time-i-leave`)
+
+Say when you leave and how full. It charges in the cheap hours, and several cars share the power. Best for: Cars that stand for hours: at home at night, at work by day, small fleets. Avoid when: People wait beside the charger. Then start at once and show when it is ready.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/full-by-the-time-i-leave.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/parking-and-charging/previews/full-by-the-time-i-leave.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/parking-and-charging/previews/full-by-the-time-i-leave-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/parking-and-charging/full-by-the-time-i-leave.html)
+
+### 15. Free spaces by level in a car park (`free-spaces-by-level`)
+
+The levels stacked like the building, each with its free spaces, and the one to drive to now. Best for: Car parks with several levels: shopping centres, airports, hospitals, stations, offices. Avoid when: There is one level, or only the whole car park is counted.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/free-spaces-by-level.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/parking-and-charging/previews/free-spaces-by-level.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/parking-and-charging/previews/free-spaces-by-level-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/parking-and-charging/free-spaces-by-level.html)
+
 ## Pitfalls
 
 - Showing the hours but not the clock time at which parking ends. People plan by the clock.
@@ -123,9 +137,12 @@ Type your address to see your zone, send two papers, pay, then add visitors by p
 - Keeping the last plate chosen without showing it on the pay button.
 - The lowest price a litre as the winner, without the way there or the age of the price.
 - Asking for papers before saying whether an address can have a permit at all.
+- One number for the whole car park. 131 free spaces do not help on a full level 1.
+- Asking for the hours to charge. People know when they leave, not when power is cheap.
+- A shared connection that slows a car down without saying which one will not be full.
 
 ## Often used with it
 
-[Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Push messages and announcements](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Ride booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md), [Trade fair and conference guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-fair-guides.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md)
+[Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Push messages and announcements](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md), [Ride booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md), [Trade fair and conference guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-fair-guides.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=parking-and-charging. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.json

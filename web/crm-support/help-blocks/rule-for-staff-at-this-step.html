@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule for staff at this step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p, ul { margin: 0; } p { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: none; }
+  .demo { max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-6); } .demo > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .head p { color: var(--text-muted); margin-top: 2px; } .ui-form { max-width: none; }
+  .rule { border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--surface)); padding: var(--sp-5); display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); }
+  .rule > .ui-icon { margin-top: 3px; } .rule__in { display: grid; gap: var(--sp-4); min-width: 0; } .rule h2 { margin: 0 0 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .rule .say { font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); letter-spacing: -.008em; } .rule .why + .say { margin-top: var(--sp-4); } .rule .why { margin-top: 4px; }
+  .rule .src { font-size: var(--fs-13); } .rule .src button { text-align: left; min-height: 24px; } .rule blockquote { margin: 0; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-radius: var(--r-md); font-size: var(--fs-13); line-height: 20px; }
+  .rule form { display: grid; gap: var(--sp-3); } .go { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .kept { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .kept p { flex: 1 1 280px; } .kept .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 6px; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } .rule { padding: var(--sp-4); grid-template-columns: minmax(0, 1fr); } .rule > .ui-icon { display: none; } .rule .go .ui-btn, .ui-form__actions .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><h1>Change the bank account</h1><p>Case 20418, Kestrel Joinery Pty Ltd</p></header>
+  <div id="slot"></div>
+  <form class="ui-form" id="form" novalidate><div class="ui-fields">
+    <div class="ui-field is-half"><label class="ui-label" for="by">The request came by</label><span class="ui-select"><select id="by"><option value="mail">Email</option><option value="phone">Phone</option><option value="in">Signed in, by the customer</option></select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="an">New account name</label><input class="ui-input" id="an" autocomplete="off"></div>
+    <div class="ui-field is-half"><label class="ui-label" for="bsb">BSB</label><input class="ui-input" id="bsb" inputmode="numeric" value="082-140" autocomplete="off"></div>
+    <div class="ui-field is-half"><label class="ui-label" for="num">Account number</label><input class="ui-input" id="num" inputmode="numeric" value="4471 0028" autocomplete="off"></div></div>
+    <div class="ui-form__actions"><button class="ui-btn ui-btn--primary" id="go">Save bank account</button></div>
+    <p class="ui-error" id="err" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></form>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), h = ui.escape, NAME = 'Kestrel Joinery Pty Ltd';
+  /* A rule speaks up only when its test is true for this case. */
+  const RULES = [
+    { id: 'call', test: () => by !== 'in', say: 'Call the customer on the number in the file before you change the account.', why: () => `This request came by ${by === 'mail' ? 'email' : 'phone'}. Do not use a number from the ${by === 'mail' ? 'email' : 'call'}.`, src: 'Payments handbook 4.2', at: 'changed 3 November', text: 'A change of bank account that does not come from the signed-in customer is confirmed by calling the number in the customer file. The person who calls writes down who confirmed it, and when.', done: 'Who confirmed it?', ph: 'Name of the person you spoke to' },
+    { id: 'name', test: () => norm(name) !== norm(NAME) && name.trim() !== '', say: 'Ask for a bank statement: the account is in another name.', why: () => `The customer is ${NAME}.`, src: 'Payments handbook 4.5', at: 'changed 12 May', text: 'Payouts go to an account in the name of the business or its owner. For any other name we keep a bank statement in the case.', done: 'Which statement?', ph: 'Such as: December, page 1' }];
+  const norm = (t) => t.toLowerCase().replace(/pty|ltd|[^a-z]/g, ''); let by, name, ans, mode, src, saved, shown = '';
+  const due = () => RULES.filter((r) => r.test()), key = () => due().map((r) => r.id).join();
+  function draw(focus) {
+    const l = due(), a = ans[key()]; if (key() !== shown) { if (shown !== '' || l.length) ui.say(l.length ? 'Rule for staff: ' + l.map((r) => r.say).join(' ') : 'No special rule for this case'); shown = key(); }
+    $('slot').hidden = !l.length;
+    $('slot').innerHTML = !l.length ? '' : a ? `<div class="kept" id="box" tabindex="-1"><p>${ui.icon(a.ok ? 'check' : 'alert', 'sm')}<b>${a.ok ? 'Rule followed' : 'Rule not followed'}.</b> ${h(a.note)}<span class="ui-small ui-muted" style="display:block">${l.map((r) => r.src).join(' and ')}. By you, today at 10:20 am${a.ok ? '' : '. Dana Whitfield sees it today'}</span></p>${saved ? '' : '<button class="ui-btn ui-btn--sm" type="button" data-undo>Change</button>'}</div>`
+      : `<section class="rule" id="box" tabindex="-1" aria-labelledby="rt">${ui.icon('shield')}<div class="rule__in"><div><h2 id="rt">For staff only, before you save</h2>${l.map((r) => `<p class="say">${r.say}</p><p class="why">${h(r.why())}</p>`).join('')}</div>
+        <div class="src">${l.map((r) => `<button class="ui-link" type="button" data-src="${r.id}" aria-expanded="${src === r.id}">${r.src}</button>, ${r.at}`).join('<br>')}</div>${src && l.some((r) => r.id === src) ? `<blockquote>${RULES.find((r) => r.id === src).text}</blockquote>` : ''}
+        ${mode ? `<form id="af" novalidate><div class="ui-field"><label class="ui-label" for="note">${mode === 'yes' ? l[0].done : 'Why not?'}</label><input class="ui-input" id="note" autocomplete="off" placeholder="${mode === 'yes' ? l[0].ph : ''}" aria-describedby="ne${mode === 'no' ? ' nh' : ''}">${mode === 'no' ? '<p class="ui-help" id="nh">Your team lead reads it today. You can go on.</p>' : ''}<p class="ui-error" id="ne" hidden>${ui.icon('alert', 'sm')}<span>${mode === 'yes' ? 'Write a name or a note' : 'Give a reason, one sentence is enough'}</span></p></div><div class="go"><button class="ui-btn">Keep in the case</button><button class="ui-btn ui-btn--ghost" type="button" data-mode="">Cancel</button></div></form>`
+          : `<div class="go"><button class="ui-btn" type="button" data-mode="yes">${l.length > 1 ? 'I did both' : 'I did this'}</button><button class="ui-btn ui-btn--ghost" type="button" data-mode="no">Not possible</button></div>`}</div></section>`;
+    $('go').textContent = saved ? 'Saved' : 'Save bank account'; $('go').classList.toggle('ui-btn--primary', !saved); $('go').classList.toggle('ui-btn--done', saved);
+    if (focus) document.querySelector(focus)?.focus();
+  }
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if ((x = on('[data-mode]'))) { const was = mode; mode = x.dataset.mode; draw(mode ? '#note' : `[data-mode="${was}"]`); }
+    if ((x = on('[data-src]'))) { const i = x.dataset.src; src = src === i ? null : i; const v = $('note')?.value; draw(`[data-src="${i}"]`); if (v) $('note').value = v; }
+    if (on('[data-undo]')) { mode = ans[key()].ok ? 'yes' : 'no'; const v = ans[key()].note; delete ans[key()]; draw('#note'); $('note').value = v; } });
+  document.addEventListener('submit', (e) => { e.preventDefault();
+    if (e.target.id === 'af') { const v = $('note').value.trim(); if (!v) { $('ne').hidden = false; $('note').setAttribute('aria-invalid', 'true'); return $('note').focus(); } ans[key()] = { ok: mode === 'yes', note: v }; mode = ''; $('err').hidden = true; draw('#go'); return; }
+    if (saved) return; if (due().length && !ans[key()]) { $('err').hidden = false; $('err').querySelector('span').textContent = 'Say first whether you followed the rule above'; const b = document.querySelector('[data-mode="yes"]') || $('note'); b.focus({ preventScroll: true }); $('box').scrollIntoView({ block: 'nearest' }); return; }
+    $('err').hidden = true; saved = true; draw(); ui.toast('Bank account saved. The customer gets an email about it.', { kind: 'good' }); });
+  const facts = () => { by = $('by').value; name = $('an').value; const k = shown; if (key() !== k) { mode = ''; src = null; } $('err').hidden = true; saved = false; if (key() !== k || !$('slot').innerHTML) draw(); };
+  $('by').addEventListener('change', () => { facts(); draw(); }); $('an').addEventListener('change', facts); $('form').addEventListener('input', () => { if (saved) { saved = false; draw(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; $('by').value = s === 'no-rule-needed' ? 'in' : 'mail'; $('an').value = s === 'two-rules' ? 'M. Corran' : NAME; by = $('by').value; name = $('an').value; ans = {}; mode = s === 'not-possible' ? 'no' : ''; src = s === 'rule-text-open' ? 'call' : null; saved = false; if (s === 'followed') ans.call = { ok: true, note: 'Sam Corran confirmed it on 02 5550 0148.' }; draw(); });
+}
+</script>
+</body>
+</html>

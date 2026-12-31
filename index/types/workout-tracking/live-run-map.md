@@ -3,7 +3,7 @@
 
 The map follows you and shows the next turn. Pace, distance and time sit in a sheet below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New routes, trails, long rides, holidays.
@@ -80,4 +80,4 @@ The normal case. On a desktop or tablet the sheet is a panel of 440 px at the lo
 - [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md): Find the way from A to B, or put places into days and add up what they cost.
 - [Route planner with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
 - Alternative to [Start screen with one big button](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/big-start-button.md): A map shows you are found, a row of sports swipes sideways, and one round button starts.
-- Alternative to [Follow a way by sound](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/follow-by-sound.md) in Route makers and recorded tracks: A sound comes from the side you have to turn to and gets faster when you are near.
+- Alternative to [Choose your workout figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/choose-your-figures.md): A run screen at real size. Press a place, then the figure that goes there, one to five per page.

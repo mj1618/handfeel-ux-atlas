@@ -3,7 +3,7 @@
  "name": "Dish costs and allergens",
  "section": "commerce-admin",
  "job": "Know what goes into each dish: what it costs to make, what it earns, and who must not eat it.",
- "summary": "Recipe costs, dish margins, use against recipes, price changes, allergen matrix, allergen check and ingredient swaps.",
+ "summary": "Recipe costs, margins, use against recipes, prices from a bill, allergen matrix and check, swaps, nutrition label.",
  "usefulness": 24,
  "aka": [
   "recipe costing",
@@ -24,14 +24,29 @@
   "ingredient usage report",
   "theoretical usage",
   "food stock",
-  "ingredient stock and usage"
+  "ingredient stock and usage",
+  "nutrition label builder",
+  "nutrition label generator",
+  "nutrition facts label maker",
+  "food label maker",
+  "back of pack label",
+  "invoice scan for food cost",
+  "invoice scanning",
+  "scan supplier invoice",
+  "bill capture",
+  "supplier price update",
+  "price jump alert"
  ],
  "tags": [
   "restaurant",
   "kitchen",
   "food",
   "margin",
-  "allergens"
+  "allergens",
+  "nutrition",
+  "label",
+  "invoice",
+  "photo"
  ],
  "decide": [
   {
@@ -55,7 +70,7 @@
    "because": "All dishes are in one order, the ones over the goal first."
   },
   {
-   "if": "A supplier invoice arrives with a new price",
+   "if": "One ingredient price changed, and you know which one",
    "use": "ingredient-price-change",
    "because": "It starts from the ingredient and shows only the dishes it touches."
   },
@@ -68,6 +83,16 @@
    "if": "Food costs more than the recipes promise, and nobody knows where it goes",
    "use": "used-against-recipes",
    "because": "It puts the ingredient with the dearest gap on top."
+  },
+  {
+   "if": "A whole supplier bill arrives on paper or as a PDF",
+   "use": "prices-from-the-supplier-bill",
+   "because": "Every price is read at once, and only the jumps need a look."
+  },
+  {
+   "if": "You sell packed food and need a nutrition label",
+   "use": "nutrition-label-from-a-recipe",
+   "because": "The recipe is already there. Grams, baked weight and slice are enough for a draft."
   }
  ],
  "compare": {
@@ -135,6 +160,22 @@
     "Chef and owner, weekly",
     "Good, a bar per ingredient",
     "High: counts, deliveries, sales"
+   ],
+   "prices-from-the-supplier-bill": [
+    "A photo of a bill",
+    "Which prices jumped, what follows?",
+    "No",
+    "Whoever takes the delivery",
+    "Made for it",
+    "High: reading and matching lines"
+   ],
+   "nutrition-label-from-a-recipe": [
+    "One recipe, weighed",
+    "What goes on the label?",
+    "No",
+    "Baker or food maker",
+    "Good, label below",
+    "High: food tables, rounding rules"
    ]
   }
  },
@@ -157,7 +198,9 @@
   "Telling a guest a dish is \"safe\" or \"free from\". Say what is in the recipe, and what may be in it.",
   "Raising menu prices by itself when an ingredient gets dearer. Suggest, and let a person tick.",
   "A printed sheet without the date it was checked.",
-  "Blaming staff for a gap before the count and the recipe are checked."
+  "Blaming staff for a gap before the count and the recipe are checked.",
+  "Working out a label from the raw weight. Water leaves in the oven, so every value per 100 g is higher.",
+  "Taking prices over from a photo without showing the photo."
  ],
  "usedIn": [
   "food-delivery",
@@ -169,7 +212,10 @@
   "stock-control",
   "recipe-pages",
   "data-tables",
-  "pattern-charts"
+  "pattern-charts",
+  "ingredients-and-nutrition",
+  "uploads",
+  "label-printing"
  ],
  "sources": [
   {
@@ -209,6 +255,62 @@
    "url": "https://www.marketman.com/blog/actual-vs-theoretical-food-cost",
    "publisher": "MarketMan",
    "howUsed": "How both numbers are made, why to look every week, and that some gap is normal.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Invoice status",
+   "url": "https://support.toasttab.com/en/article/xtraCHEF-Invoice-Status",
+   "publisher": "Toast",
+   "howUsed": "What happens to a photographed bill: read, needs action, approved, or refused because the picture cannot be read. Basis for the states of prices-from-the-supplier-bill.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Keep recipe costs current with supplier prices",
+   "url": "https://supy.io/blog/learn-keep-recipe-costs-current-supplier-price-sync",
+   "publisher": "Supy",
+   "howUsed": "An approved bill changes the ingredient price, and every recipe with it is worked out again.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "21 CFR 101.9, Nutrition labeling of food",
+   "url": "https://www.law.cornell.edu/cfr/text/21/101.9",
+   "publisher": "Legal Information Institute, Cornell",
+   "howUsed": "US label: rounding of each nutrient, daily values, the vitamins and minerals that must be named, and the footnote.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "EU Guidance on Tolerance",
+   "url": "https://assets.publishing.service.gov.uk/media/5a7cc3eced915d63cc65cb79/EU-Guidance-on-Tolerance.pdf",
+   "publisher": "European Commission, on GOV.UK",
+   "howUsed": "Table 3: how each value is rounded on the UK label.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Technical guidance on nutrition labelling",
+   "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/595961/Nutrition_Technical_Guidance.pdf",
+   "publisher": "Department of Health, GOV.UK",
+   "howUsed": "Order of the nutrients, and per 100 g with per portion beside it.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Accounting for food loss in nutrition labels",
+   "url": "https://intercom.help/getmeez/en/articles/13851221-accounting-for-food-loss-in-nutrition-labels",
+   "publisher": "meez",
+   "howUsed": "Why the weight after cooking must be entered.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Accurate recipe yield adjustment software for food labels",
+   "url": "https://foodlabelmaker.com/features/recipe-yield-adjustment/",
+   "publisher": "Food Label Maker",
+   "howUsed": "Water lost in the oven raises every value per 100 g.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -320,6 +422,10 @@
     {
      "ref": "dish-costs-and-allergens/used-against-recipes",
      "as": "alternative"
+    },
+    {
+     "ref": "dish-costs-and-allergens/nutrition-label-from-a-recipe",
+     "as": "alternative"
     }
    ],
    "path": "web/commerce-admin/dish-costs-and-allergens/recipe-cost-sheet.html",
@@ -425,6 +531,10 @@
     "health"
    ],
    "linkedFrom": [
+    {
+     "ref": "dish-costs-and-allergens/nutrition-label-from-a-recipe",
+     "as": "alternative"
+    },
     {
      "ref": "dish-costs-and-allergens/swap-an-ingredient",
      "as": "alternative"
@@ -657,6 +767,121 @@
    "previewPhone": "web/commerce-admin/dish-costs-and-allergens/previews/dish-margin-table-phone.jpg"
   },
   {
+   "id": "prices-from-the-supplier-bill",
+   "name": "Prices from a photo of the supplier bill",
+   "usefulness": 47,
+   "idea": "Photograph the bill. The jumps stand on top, with the dishes they hurt, and one press takes the prices over.",
+   "bestFor": "Kitchens that get paper or PDF bills every week and have costed recipes.",
+   "avoidWhen": "Suppliers send prices as data already, or only one price changed: then enter that one.",
+   "tradeoffs": {
+    "gains": [
+     "No typing, and every price is up to date",
+     "Only jumps need attention; the rest is folded away",
+     "The effect on each dish is seen before anything changes"
+    ],
+    "costs": [
+     "A photo is read wrongly now and then, so the bill must stay in view",
+     "Lines have to be matched to an ingredient the first time"
+    ]
+   },
+   "seenIn": [
+    "xtraCHEF by Toast",
+    "Supy"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: the photo of the bill, with the line that belongs to the result marked",
+     "Jumped: ingredient, price was and now per unit, percent, dishes with their food cost before and after, tick to use it",
+     "To match: a line nobody knows yet, with the likeliest ingredient",
+     "The same or nearly: folded, with the count",
+     "Button with the number of prices"
+    ],
+    "flow": [
+     "Take or choose a photo",
+     "Look at the jumps, untick a price that is wrong",
+     "Match the new line",
+     "Press \"Take over 10 prices\"",
+     "See which dishes are now over the goal"
+    ],
+    "behaviour": [
+     "Prices are turned into the unit of the recipe: a 5 kg box becomes a price per kg",
+     "A jump is more than 5%, up or down",
+     "A match is remembered for the next bill",
+     "If the lines do not add up to the total, the page says by how much before anything is taken over",
+     "Menu prices never change by themselves",
+     "Undo brings all old prices back"
+    ],
+    "states": [
+     "Start",
+     "Reading",
+     "Blurred: which part cannot be read, and take it again",
+     "Does not add up",
+     "Nothing jumped",
+     "Taken over"
+    ],
+    "keyboard": [
+     "Tab goes through jumps, matches and the button",
+     "Focus on a result marks its line on the bill"
+    ],
+    "phone": "Results first. \"Show the bill\" opens the photo at the right line.",
+    "a11y": [
+     "The bill lines are also text, not only a picture",
+     "Was and now are words, not only colour"
+    ],
+    "copy": [
+     "\"Butter: £8.20 was, £9.10 now, a kg\"",
+     "\"Take over 10 prices\", with the number"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Photo at the back door, then only the jumps"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "Forward the PDF bill; the answer lists the jumps"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Bill left, results right"
+    }
+   ],
+   "alternatives": [
+    "ingredient-price-change",
+    "uploads",
+    "bills-expenses",
+    "working-with-suppliers"
+   ],
+   "states": [
+    "default",
+    "start",
+    "blurred",
+    "reading",
+    "does-not-add-up",
+    "nothing-jumped",
+    "taken-over"
+   ],
+   "height": 970,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/dish-costs-and-allergens/prices-from-the-supplier-bill.html",
+   "preview": "web/commerce-admin/dish-costs-and-allergens/previews/prices-from-the-supplier-bill.jpg",
+   "previewSize": [
+    1020,
+    825
+   ],
+   "previewPhone": "web/commerce-admin/dish-costs-and-allergens/previews/prices-from-the-supplier-bill-phone.jpg"
+  },
+  {
    "id": "used-against-recipes",
    "name": "Used against what the recipes say",
    "usefulness": 45,
@@ -854,7 +1079,12 @@
    "apps": [
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "dish-costs-and-allergens/prices-from-the-supplier-bill",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/dish-costs-and-allergens/ingredient-price-change.html",
    "preview": "web/commerce-admin/dish-costs-and-allergens/previews/ingredient-price-change.jpg",
    "previewSize": [
@@ -862,6 +1092,115 @@
     640
    ],
    "previewPhone": "web/commerce-admin/dish-costs-and-allergens/previews/ingredient-price-change-phone.jpg"
+  },
+  {
+   "id": "nutrition-label-from-a-recipe",
+   "name": "Nutrition label from a recipe",
+   "usefulness": 40,
+   "idea": "Type the grams, the weight after baking and the slice. The label beside it fills in, rounded by the rules.",
+   "bestFor": "Bakeries, cafes and small food makers that sell packed food and need a label.",
+   "avoidWhen": "Food goes out on a plate and no label is asked for, or a laboratory measures it.",
+   "tradeoffs": {
+    "gains": [
+     "A label in minutes, and it follows every change of the recipe",
+     "Weight lost in the oven is counted, which most sums by hand forget",
+     "A missing figure stops the label instead of counting as nothing"
+    ],
+    "costs": [
+     "Figures from tables are averages, not a measurement",
+     "Rules differ by country and change"
+    ]
+   },
+   "seenIn": [
+    "meez",
+    "Food Label Maker"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Ingredients with grams, and Add ingredient",
+     "Weight before and after baking, with the loss in percent",
+     "Weight of a slice, and how many it gives",
+     "Label: UK, or US Nutrition Facts",
+     "How it was rounded: the exact figure beside the printed one"
+    ],
+    "flow": [
+     "Choose the label",
+     "Enter grams, weight after baking and slice",
+     "Fill a gap from the pack of the ingredient",
+     "Print the label"
+    ],
+    "behaviour": [
+     "UK: per 100 g and per slice. US: per serving, with percent of the daily value",
+     "Each nutrient is rounded by its own rule",
+     "Ingredient without figures: the label is marked as a draft, names what is missing, and cannot be printed",
+     "Figures from a pack are checked: sugars cannot be more than carbohydrate"
+    ],
+    "states": [
+     "UK label",
+     "US label",
+     "Gap: an ingredient without figures",
+     "Entering figures from the pack",
+     "Rounding shown"
+    ],
+    "keyboard": [
+     "Enter in the last row goes to Add ingredient",
+     "The label is not in the tab order, its buttons are"
+    ],
+    "phone": "Recipe first, label below; a line on top says whether it can be printed.",
+    "a11y": [
+     "The label is a real table with headings",
+     "The draft state is said in words"
+    ],
+    "copy": [
+     "\"After baking 986 g, 12% lost as water\"",
+     "\"Draft: no figures for almond paste\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "Labels on a roll, in the size of the pack"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Recipe and label below each other"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Recipe left, label right"
+    }
+   ],
+   "alternatives": [
+    "ingredients-and-nutrition",
+    "recipe-cost-sheet",
+    "label-printing",
+    "allergen-matrix"
+   ],
+   "states": [
+    "default",
+    "united-states",
+    "gap",
+    "from-the-pack",
+    "rounding"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/dish-costs-and-allergens/nutrition-label-from-a-recipe.html",
+   "preview": "web/commerce-admin/dish-costs-and-allergens/previews/nutrition-label-from-a-recipe.jpg",
+   "previewSize": [
+    1020,
+    646
+   ],
+   "previewPhone": "web/commerce-admin/dish-costs-and-allergens/previews/nutrition-label-from-a-recipe-phone.jpg"
   },
   {
    "id": "swap-an-ingredient",

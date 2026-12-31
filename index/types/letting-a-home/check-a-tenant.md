@@ -3,7 +3,7 @@
 
 Income, evictions, debts and score, each held against your own rule: pass, or look closer.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Letting teams and owners who get a report on an applicant and have to decide, and explain it.

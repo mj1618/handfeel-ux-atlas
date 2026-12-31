@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw from a blanket order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  /* ---- this option ---- */
+  .wrap { display: grid; gap: 32px; } .wrap > * { min-width: 0; }
+  .ag { display: grid; gap: 12px; } .ag__t { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; } .big { display: block; font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .use { position: relative; display: flex; height: 16px; border-radius: 8px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; } .use i { flex: none; width: var(--v); } .u1 { background: var(--text-muted); } .u2 { background: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .u3 { background: var(--primary); } .u3.is-over { background: var(--bad); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .key li { display: flex; align-items: center; gap: 6px; } .key i { width: 10px; height: 10px; border-radius: 3px; } .key .u0 { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-field); }
+  .ln { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 132px; gap: 6px 24px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .ln .use { height: 8px; } .ln .lf { display: grid; gap: 6px; } .ln .ui-stepper { width: 132px; } .ln .msg { grid-column: 1 / -1; } .old { text-decoration: line-through; }
+  .side { position: sticky; top: 84px; display: grid; gap: 16px; } .bl { list-style: none; margin: 0; padding: 0; } .bl li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); } .calls { margin-top: 12px; }
+  @media (max-width: 860px) { .side #go { display: none; } }
+  @media (max-width: 560px) { .ln { grid-template-columns: minmax(0, 1fr) 132px; } .ln .lf { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<header class="top"><h1>Order from a yearly agreement</h1></header>
+<main class="wrap" id="main">
+  <div class="ui-field" style="max-width:420px"><label class="ui-label" for="which">Agreement</label><span class="ui-select"><select id="which"><option value="kestrel">Kestrel Components, computers</option><option value="ash">Ashgrove Electrical, electrical work</option></select></span></div>
+  <section class="ag" id="ag" aria-live="polite"></section>
+  <div class="grid" id="form"><section aria-labelledby="l-h"><h2 class="h" id="l-h" style="margin-bottom:12px"></h2><div id="lines"></div></section>
+    <aside class="side" aria-labelledby="c-h"><h2 class="h" id="c-h" tabindex="-1">This order</h2><div id="list"></div><div class="ui-field"><label class="ui-label" for="when">Needed on</label><div class="ui-control" data-ui-date><input class="ui-input" id="when" data-value="2027-01-11" data-min="2026-12-29" aria-describedby="when-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="when-h"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="go">Order</button><p class="ui-small ui-muted">The price is agreed, so nobody has to approve it.</p></aside></div>
+  <section aria-labelledby="h-h"><h2 class="h" id="h-h">Ordered so far</h2><div class="ui-tablewrap calls"><table class="ui-table ui-table--reflow"><thead><tr><th>Order</th><th>What</th><th>State</th><th class="is-num">Amount</th></tr></thead><tbody id="calls"></tbody></table></div></section>
+  <div class="bar" id="bar"><div><b class="ui-num" id="bar-t"></b><small class="ui-muted" id="bar-n"></small></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go2">Order</button></div>
+</main>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+
+  /* ---- this option ---- */
+  const plain = (n) => money(n).replace('.00', '');
+  /* lines: name, unit, agreed price, usual price, agreed amount, delivered, on the way */
+  const make = () => ({
+    kestrel: { id: 'BO-014', name: 'Kestrel Components', by: 'amount', end: '2027-06-30', n: 419, lines: [['Laptop, 14 inch', 1690, 1890, 30, 14, 4], ['Laptop dock', 245, 289, 30, 10, 4], ['Monitor, 27 inch', 399, 449, 40, 30, 2], ['Memory, 32 GB', 149, 164, 20, 0, 10]], calls: [['PO-0427', '10 × Memory, 32 GB', 'Late, promised 23 Dec', 'bad', 1490], ['PO-0419', '4 × Laptop dock', 'Late, promised 18 Dec', 'bad', 980], ['PO-0415', '2 × Monitor, 27 inch', 'Here by 5 Jan', '', 798], ['PO-0412', '4 × Laptop, 14 inch', 'Late, promised 14 Dec', 'bad', 6760], ['PO-0377', '14 × Laptop, 10 × dock, 30 × monitor', 'Delivered 3 Aug', 'done', 38080]] },
+    ash: { id: 'BO-011', name: 'Ashgrove Electrical', by: 'sum', end: '2027-06-30', total: 20000, used: 11210, way: 1850, lines: [['Electrician, per hour', 105, 118], ['Network cabinet, 12 units', 590, 640], ['Data point with cable', 135, 160]], calls: [['PO-0424', 'Cabinet and 12 hours', 'Here by 14 Jan', '', 1850], ['PO-0391', '46 data points', 'Done 9 Nov', 'done', 6210], ['PO-0366', 'Meeting room, power and light', 'Done 18 Aug', 'done', 5000]] } });
+  let A, a, want, next; const ended = () => ui.state === 'ended' && a === A.kestrel;
+  const L = () => a.lines.map(([name, price, usual, max, got, way], i) => ({ i, name, price, usual, max, got, way, left: max - got - way, w: want[i] || 0 })), sum = () => L().reduce((t, l) => t + l.w * l.price, 0);
+  const figures = () => a.by === 'sum' ? { total: a.total, used: a.used, way: a.way } : L().reduce((t, l) => ({ total: t.total + l.max * l.price, used: t.used + l.got * l.price, way: t.way + l.way * l.price }), { total: 0, used: 0, way: 0 });
+  const over = () => a.by === 'sum' ? Math.max(0, sum() - (a.total - a.used - a.way)) : L().some((l) => l.w > l.left);
+  /* half the year is over: what is used up before the end if it goes on like this */
+  function pace() { if (a.by === 'sum') return ''; const l = L().map((l) => ({ ...l, mo: l.left / ((l.got + l.way) / 6) })).filter((l) => l.mo < 5.5).sort((x, y) => x.mo - y.mo); return l.length ? `<p class="ui-small ui-muted">Half the year is over. At this pace ${l.map((l) => `${l.name.split(',')[0].toLowerCase()}s run out in ${D.MONTHS[D.addDays(D.today(), Math.round(l.mo * 30.4)).getMonth()]}`).join(' and ')}.</p>` : ''; }
+  function top() {
+    const f = figures(), s = sum(), left = f.total - f.used - f.way - s, p = (n) => Math.max(0, n) / f.total * 100 + '%', o = over();
+    by('ag').innerHTML = `<div class="ag__t"><div><p class="ui-muted">${ended() ? 'Not used when it ended' : `Left until 30 June 2027${s ? ', after this order' : ''}`}</p><b class="big${left < 0 ? ' bad' : ''}">${plain(left)}</b></div><p class="ui-muted">${a.by === 'sum' ? `${plain(f.total)} agreed for the year` : `${plain(f.total)} of goods agreed for the year`}, ${a.id}</p></div>
+      <div class="use" role="img" aria-label="${plain(f.used)} delivered, ${plain(f.way)} on the way, ${plain(s)} in this order, ${plain(left)} left"><i class="u1" style="--v:${p(f.used)}"></i><i class="u2" style="--v:${p(f.way)}"></i><i class="u3${o ? ' is-over' : ''}" style="--v:${p(Math.min(s, f.total - f.used - f.way))}"></i></div>
+      <ul class="key"><li><i class="u1"></i>Delivered ${plain(f.used)}</li><li><i class="u2"></i>On the way ${plain(f.way)}</li><li><i class="u3"></i>This order ${plain(s)}</li><li><i class="u0"></i>Left ${plain(Math.max(0, left))}</li></ul>
+      ${ended() ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This agreement ended on 15 December</p><p>Goods now cost the usual price. What is on the way still comes at the agreed one.</p></div><button class="ui-btn ui-btn--sm" type="button" id="renew">Ask for a new one</button></div>` : pace()}`;
+  }
+  const meter = (l) => `<div class="use" aria-hidden="true"><i class="u1" style="--v:${l.got / l.max * 100}%"></i><i class="u2" style="--v:${l.way / l.max * 100}%"></i><i class="u3${l.w > l.left ? ' is-over' : ''}" style="--v:${Math.min(l.w, l.left) / l.max * 100}%"></i></div><span class="ui-small ui-num${l.w > l.left ? ' bad' : ''}">${l.w > l.left ? `Only ${l.left} left` : `${l.left - l.w} of ${l.max} left`}</span>`;
+  function lines() { by('l-h').textContent = a.by === 'sum' ? 'Agreed prices' : 'Agreed amounts and prices'; by('lines').innerHTML = L().map((l) => `<div class="ln" data-i="${l.i}"><span class="ui-two ui-two--wrap"><span>${esc(l.name)}</span><small>${ended() ? `${plain(l.usual)}, was ${plain(l.price)}` : `${plain(l.price)} instead of ${plain(l.usual)}`}</small></span><div class="lf">${l.max ? meter(l) : ''}</div><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"${ended() ? ' disabled' : ''}><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" min="0" max="999" value="${l.w}" aria-label="Order: ${esc(l.name)}"${ended() ? ' disabled' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"${ended() ? ' disabled' : ''}><i data-ui-icon="plus sm"></i></button></div><div class="msg" hidden></div></div>`).join(''); L().forEach(msg); }
+  function msg(l) { const n = $(`[data-i="${l.i}"]`), m = $('.msg', n), bad = l.max && l.w > l.left; if (l.max) $('.lf', n).innerHTML = meter(l); m.hidden = !bad; if (bad) m.innerHTML = `<div class="ui-row ui-row--wrap"><span class="ui-small">${plural(l.w - l.left, 'piece')} more than agreed.</span><button class="ui-btn ui-btn--sm" type="button" data-take="${l.left}">Take ${l.left}</button><button class="ui-btn ui-btn--sm" type="button" data-ask>Ask Kestrel for more</button></div>`; }
+  function side() {
+    const w = L().filter((l) => l.w), s = sum(), o = over(), save = w.reduce((t, l) => t + l.w * (l.usual - l.price), 0);
+    by('list').innerHTML = w.length ? `<ul class="bl">${w.map((l) => `<li><span>${l.w} × ${esc(l.name)}</span><span class="ui-num">${cash(l.w * l.price)}</span></li>`).join('')}</ul><dl class="ui-totals"><div class="ui-totals__sum"><dt>Total</dt><dd>${money(s)}</dd></div></dl><p class="ui-small ui-muted" style="margin-top:8px">${plain(save)} less than the usual price</p>${o && a.by === 'sum' ? `<p class="ui-small bad" style="margin-top:8px">${plain(o)} more than is left. Order less, or ask Ashgrove for a higher sum.</p>` : ''}` : `<p class="ui-muted">${ended() ? 'Nothing can be ordered from it any more.' : 'Choose how many you need now. Only that is delivered and paid.'}</p>`;
+    for (const id of ['go', 'go2']) by(id).disabled = !w.length || !!o; by('bar-t').textContent = money(s); by('bar-n').textContent = o ? 'More than agreed' : w.length ? `${plural(w.length, 'item')} at agreed prices` : 'Nothing chosen'; by('bar').hidden = ended(); for (const x of [by('when').closest('.ui-field'), by('go'), by('go').nextElementSibling]) x.hidden = ended();
+  }
+  const calls = () => { by('calls').innerHTML = a.calls.map(([po, what, st, k, n]) => `<tr><td data-m="meta">${po}</td><td data-m="title">${esc(what)}</td><td data-m="status">${k === 'bad' ? `<span class="ui-badge ui-badge--bad">${st}</span>` : `<span class="ui-status${k === 'done' ? ' ui-status--done' : ''}">${st}</span>`}</td><td class="is-num" data-m="end">${cash(n)}</td></tr>`).join(''); };
+  const wrong = (d) => !d ? 'Choose the day you need it, such as 11 Jan.' : d > a.end ? 'After the agreement has ended. Choose a day up to 30 June 2027.' : d < '2026-12-29' ? 'That day is over. Tomorrow is the earliest.' : '';
+  const help = (t) => { by('when-h').className = t ? 'ui-error' : 'ui-help'; by('when-h').textContent = t || 'The last day of this agreement is 30 June 2027'; };
+  function draw() { top(); lines(); side(); calls(); }
+  by('lines').addEventListener('input', (e) => { const i = e.target.closest('.ln').dataset.i, n = parseInt(e.target.value, 10); want[i] = n > 0 ? n : 0; msg(L()[i]); top(); side(); });
+  by('lines').addEventListener('change', (e) => { if (e.target.value === '') e.target.value = 0; });
+  by('lines').addEventListener('click', (e) => { const n = e.target.closest('.ln'), t = e.target.closest('[data-take]'); if (t) { want[n.dataset.i] = Number(t.dataset.take); $('input', n).value = t.dataset.take; msg(L()[n.dataset.i]); top(); side(); $('input', n).focus(); } if (e.target.closest('[data-ask]')) { const l = L()[n.dataset.i]; ui.toast(`Kestrel is asked for ${l.w - l.left} more at ${plain(l.price)}. You can order the ${l.left} now.`); } });
+  by('which').addEventListener('change', () => { a = A[by('which').value]; want = {}; draw(); });
+  by('when').closest('[data-ui-date]').addEventListener('ui:change', (e) => help(wrong(e.detail.value)));
+  by('ag').addEventListener('click', (e) => { if (e.target.closest('#renew')) { e.target.closest('#renew').replaceWith(Object.assign(document.createElement('span'), { className: 'ui-status ui-status--done', textContent: 'Asked today' })); focusOn(by('c-h')); } });
+  function order(quiet) {
+    const box = by('when').closest('[data-ui-date]'), d = quiet ? '2027-01-11' : box.uiValue; if (wrong(d)) { help(wrong(d)); return by('when').focus(); }
+    const w = L().filter((l) => l.w), s = sum(), was = { want: { ...want }, a, way: a.way, lines: a.lines.map((l) => [...l]), calls: [...a.calls] }, po = `PO-0${++next}`;
+    if (a.by === 'sum') a.way += s; else w.forEach((l) => { a.lines[l.i][5] += l.w; }); a.calls.unshift([po, w.map((l) => `${l.w} × ${l.name}`).join(', '), `Ordered today, here by ${day(d)}`, '', s]); want = {}; draw();
+    if (quiet) return; by('h-h').scrollIntoView({ block: 'center' }); focusOn(by('h-h')); ui.toast(`${po} sent to ${a.name}`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { Object.assign(was.a, { way: was.way, lines: was.lines, calls: was.calls }); a = was.a; want = was.want; draw(); } });
+  }
+  for (const x of ['go', 'go2']) by(x).addEventListener('click', () => order());
+  document.addEventListener('ui:state', () => { const s = ui.state; A = make(); next = 430; a = s === 'agreed-sum' ? A.ash : A.kestrel; by('which').value = s === 'agreed-sum' ? 'ash' : 'kestrel'; want = { default: { 0: 3, 1: 3 }, 'more-than-agreed': { 2: 12 }, 'agreed-sum': { 0: 16, 2: 8 }, ordered: { 0: 3, 1: 3 } }[s] || {}; help(''); draw(); if (s === 'ordered') order(true); });
+}
+</script>
+</body>
+</html>

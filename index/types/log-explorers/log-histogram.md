@@ -3,7 +3,7 @@
 
 Bars show lines per minute. Drag over the peak to read just those, and what was new.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: Finding when a problem began, and what changed at that moment.
@@ -87,6 +87,7 @@ The bars keep the full width with fewer labels. A tap chooses a minute, and hand
 - [What failures have in common](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/failure-comparison.md): Choose the bad requests, and see which facts they share that the others do not.
 - [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 - [Annotated line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
+- Alternative to [Log patterns: alike lines counted together](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/alike-lines-counted.md): Lines that differ only in a number or name become one row with a count. New patterns stand on top.
 
 ## Tested by agents, not by people
 

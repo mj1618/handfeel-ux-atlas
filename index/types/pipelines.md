@@ -3,8 +3,8 @@
 
 See every open deal, what it needs next, and what will come in.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: pipelines/sure-likely-possible, pipelines/why-won-or-lost, pipelines/what-to-do-at-this-stage.
-9 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: deal board, sales kanban, opportunity pipeline, sales funnel, crm pipeline, deal tracker, opportunities list, sales forecast, revenue projection, lead board, recruiting pipeline, pipeline review, pipeline waterfall, lost reasons, stage gates, win loss analysis, win and loss report, win rate, closed lost reasons, loss reasons report, sales forecast board, forecast report, forecast categories, commit and best case, forecast by rep, sales playbook, guided selling, playbook guidance, guidance for success, sales script, sales coaching, battle card, stage guidance.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: pipelines/sure-likely-possible, pipelines/why-won-or-lost, pipelines/answers-to-one-competitor, pipelines/what-to-do-at-this-stage.
+10 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: deal board, sales kanban, opportunity pipeline, sales funnel, crm pipeline, deal tracker, opportunities list, sales forecast, revenue projection, lead board, recruiting pipeline, pipeline review, pipeline waterfall, lost reasons, stage gates, win loss analysis, win and loss report, win rate, closed lost reasons, loss reasons report, sales forecast board, forecast report, forecast categories, commit and best case, forecast by rep, sales playbook, guided selling, playbook guidance, guidance for success, sales script, sales coaching, battle card, stage guidance, sales battle card, battlecard, competitor card, competitive intelligence, objection handling, kill sheet.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a sales lead has to give one number for the team and stand by it: **Forecast by person: sure, likely, possible** (`sure-likely-possible`). Three sums per person show how firm it is, and your own figure stands beside them.
 - If a team meets every week to go through the pipeline: **Pipeline changes this week** (`what-changed`). The two totals and every step between them are on the first screen, with the deals behind each.
 - If you want to know what loses deals, and whose or which size: **Win and loss report by reason** (`why-won-or-lost`). Reasons for won and lost stand side by side, with the deals behind each.
+- If customers name a competitor on the phone, and sellers have no answer ready: **Sales battle card** (`answers-to-one-competitor`). Type the name or what was said, and a short true answer is there before the customer has finished.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Forecast by person: sure, likely, possible | How firm is the number? | Those of one opened person | Drag, menu or keys | No | Good, a block per person | High: sums, own figures, history |
 | Win and loss report by reason | Why do we win or lose? | None open, only closed ones | Add a missing reason | No, it looks back | Good, reasons above each other | Medium: needs reasons kept |
 | Pipeline changes this week | What moved since last week? | Only those that changed | Open the deal | Lists deals that stood still | Good, bars lie flat | High: needs a history |
+| Sales battle card | What do I say about them? | None, the rival | Note the rival on it | No | Made for it, one column | Low to medium: words per rival |
 | What to do at this stage | What do I ask and send? | One | Answer, send, move | No, but the aim is clear | Good, questions come first | Low to medium: words per stage |
 
 ## Options
@@ -75,7 +77,12 @@ Closed deals: reasons for won and lost side by side. Press one to see its deals.
 A chart from last week's total to today's. Press a step to see its deals. Best for: Weekly sales meetings and managers who look after several sellers. Avoid when: One person sells, or the product keeps no history of changes. In the test: The only one that knows last week. The answer is there before the first press, and one press shows the deals behind it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/what-changed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/what-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/what-changed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/what-changed.html)
 
-### 9. What to do at this stage (`what-to-do-at-this-stage`)
+### 9. Sales battle card (`answers-to-one-competitor`)
+
+Type the competitor’s name in a call: what they will say, your answer, where they are better. Best for: Teams that meet the same two to ten competitors again and again. Avoid when: Every deal has another rival, or nobody will check the cards every few months.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/answers-to-one-competitor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/answers-to-one-competitor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/answers-to-one-competitor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/answers-to-one-competitor.html)
+
+### 10. What to do at this stage (`what-to-do-at-this-stage`)
 
 Beside the open deal: what to ask now, what to send, and what worked on a deal like it. Best for: Teams with new sellers, or with a way of selling that should be the same for everybody. Avoid when: Two people sell and both know what to do, or nobody will keep the questions up to date.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/what-to-do-at-this-stage.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/what-to-do-at-this-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/what-to-do-at-this-stage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/what-to-do-at-this-stage.html)
@@ -96,6 +103,8 @@ Beside the open deal: what to ask now, what to send, and what worked on a deal l
 - A win rate of 100% from two deals. Write 2 of 2 until there are enough.
 - Letting the sum overwrite the figure the lead wrote. Keep both, and say which is which.
 - Guidance of two pages per stage. Nobody reads it during a call: one aim, up to five questions, one example.
+- A battle card that only praises you. Say where they are better, or sellers get caught out.
+- A battle card without a date. Prices of a rival from last spring do harm.
 
 ## Test results
 
@@ -128,6 +137,6 @@ Goals:
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Categories, tags and statuses](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md)
+[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Categories, tags and statuses](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Funnels and retention](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=pipelines. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.json

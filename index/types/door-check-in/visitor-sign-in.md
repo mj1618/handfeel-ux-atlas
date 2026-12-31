@@ -3,7 +3,7 @@
 
 Visitors type who they are and who they visit, and watch their badge fill in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offices, schools and workshops where visitors arrive one by one.
@@ -81,3 +81,4 @@ Opened from a code on the wall: one column, the badge becomes a small card under
 
 - [Front desk visitor list](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/front-desk-visitor-list.md): Expected, inside and left as three lists; reception checks people in with one press.
 - [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/registration-by-link.md) in Patient registration and requests: One topic per page on your own phone, saved as you go, checked at the end.
+- Alternative to [Site induction, then sign in](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/learn-then-sign-in.md): Read the site rules, pass a short quiz and show your licence. Then the gate opens.

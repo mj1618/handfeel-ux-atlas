@@ -44,6 +44,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - home-health-readings (blood pressure log; HBPM): trend-charts, reminders, number-fields, stat-tiles, timers-and-stopwatches
 - standalone-web-apps (Web apps without the browser around them; PWA window): back-and-history, share-dialogs
 - workout-tracking (Start, follow and finish a workout; run tracker): maps, year-in-review, social-posts
+- puzzles-and-mini-games (crossword player; crossword and sudoku board): game-setup-screens, badges-and-streaks
 - browser-warning-pages (Connection error, unsafe site and unsafe program warnings; this site can't be reached): in-between-pages, saving-changes, blocked-by-the-browser, sync-presence
 - game-maps (world map; minimap): pan-and-zoom, touch-game-controls, skill-trees-and-game-shops
 - extension-and-add-on-panels (Extensions and add-ons inside another app; content script UI): side-panels, plugin-managers, connected-app-access, integrations
@@ -154,7 +155,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - content-screen (CMS page; content management system): text-editors, comments, versions-suggestions, page-builders, calendars, kanban, index-pages, media-library-pages
 - page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering, data-tables, rule-builders, article-cards
 - article-parts (post header; featured image): scroll-areas, text-styles, names-ids-in-text, images, comments, notes-apps, share-dialogs
-- video-pages (watch page; player page): comments, search-boxes, polls
+- video-pages (watch page; player page): comments, search-boxes, polls, sports-fixtures, timeline-zoom-and-markers
 - media-players (Audio and video players; player controls): menus, dialogs
 - site-settings (Website settings and menus; menu management): trees-reordering, connect-and-verify, editable-grids
 - draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, design-editors, colour-pickers, share-dialogs
@@ -167,21 +168,23 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - brand-kits (style guide; styleguide): colour-pickers, font-pickers, icons-logos, share-dialogs
 - course-builders (curriculum builder; lesson editor): quizzes, trees-reordering, text-editors
 - glossary-pages (dictionary; A to Z of terms): names-ids-in-text, search-boxes, shared-lists, trees-reordering
-- embeds (Embedded content and consent; two-click embed): social-posts, proof-sections, integrations
+- embeds (Embedded content and consent; two-click embed): social-posts, proof-sections, integrations, conversation-tools
 - support-and-safety-pages (manuals and downloads; serial number lookup): help-blocks, post-composers, complaints-and-warranty
 - translations (Translated pages and texts; translate this): language-region-pickers, message-kinds
 - magazine-and-member-websites (online magazine site; membership website): article-cards, plan-pickers, locked-features, enquiry-forms
 - pull-requests (pull request list; merge box): table-filters, comments, status-trackers
-- music-libraries (album grid; song library): music-podcast-players, trees-reordering, bulk-actions, voice-input-fields, menus
+- page-setup (Page setup and print layout; margins): wayfinding, printed-documents, table-borders-and-styles, model-and-plan-viewers, imports-exports, heading-and-figure-numbering, text-editors
+- export-presets (Export in many sizes and formats; slices): imports-exports, design-editors, video-publishing, icons-logos, model-and-plan-viewers, long-jobs, share-dialogs
+- music-libraries (album grid; song library): music-podcast-players, trees-reordering, bulk-actions, voice-input-fields, duplicate-files, imports-exports, photo-sorting, menus
 - save-from-the-web (bookmarklet; browser extension): saved-reading, comboboxes, share-dialogs
 - screenshot-tools (Screenshots and drawing on the; snipping tool): toolbars, image-editors
 - code-package-pages (npm page; library page): code-blocks, security-vulnerabilities, tabs
 - journals (diary; journal): photo-libraries, text-editors, calendars
 - code-navigation (Find your way in code; source browser): code-history-and-branches, code-hints-and-errors, search-boxes, trees-reordering, code-editors
 - design-system-sites (component docs; component library site): component-previews, design-tokens-and-styles, colour-pickers
-- page-layout-and-typesetting (desktop publishing; DTP): font-pickers, page-setup, rulers-and-guides, paragraph-formatting, printed-documents, export-presets, design-tokens-and-styles, trees-reordering
+- page-layout-and-typesetting (desktop publishing; DTP): font-pickers, rulers-and-guides, paragraph-formatting, printed-documents, design-tokens-and-styles, trees-reordering, text-editors, picture-frame-makers
 - encyclopedia-pages (reference entry; species page): pan-and-zoom, library-catalogues, sync-presence
-- giving-a-talk (Practise, give and hand out a talk; rehearse timings): printed-documents, page-setup, export-presets, video-recording
+- giving-a-talk (Practise, give and hand out a talk; rehearse timings): printed-documents, video-recording
 - licence-and-certificate-checks (verify a document; license lookup): search-boxes, identity-checks, connect-and-verify, signature-requests, status-labels, imports-exports
 
 ## Forms
@@ -236,7 +239,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - help-desk-screen (support inbox; ticket page): support-inboxes, message-threads, message-composers, customer-profiles, triage-queues, returns-refunds, dashboards, chat-widgets
 - review-management (Answering the reviews you receive; customer reviews inbox): ratings, triage-queues, transactional-emails, campaigns, problem-reports
 - case-files (matter management; benefit case file): timelines, kanban, multi-step-forms, enquiry-forms, contracts, team-schedulers, permissions
-- insurance-agent-tools (broker dashboard; agency home): insurance-and-loans, sales-targets, claims-and-incidents
+- insurance-agent-tools (broker dashboard; agency home): insurance-and-loans, sales-targets, claims-and-incidents, comparisons
 
 ## Calendar and booking
 
@@ -251,10 +254,10 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - patient-forms (Patient registration and requests; new patient form): queues-check-in, signature-fields, multi-step-forms, camera-capture
 - event-discovery-pages (what’s on; events page): date-time-fields, date-ranges, search-boxes
 - health-screen (clinic software; EHR): health-record-pages, booking-screen, record-pages, timelines, form-layouts, multi-step-forms, slot-pickers, message-threads
-- calendar-sharing (Sharing calendars and booking links; free/busy sharing): booking-forms, working-hours, calendars, share-dialogs
+- calendar-sharing (Sharing calendars and booking links; free/busy sharing): booking-forms, working-hours, calendars, rosters, share-dialogs
 - venue-hire (Venue hire, linked bookings and event tickets; hall booking): repeat-rules, ticket-pickers, seat-maps, discounts, food-menus, comparisons
 - online-events (virtual event platform; virtual stage lobby): polls, message-threads
-- phone-keys (Unlocking with your phone; mobile key): maps, device-permission-prompts, payment-fields, small-marks
+- phone-keys (Unlocking with your phone; mobile key): maps, device-permission-prompts, payment-fields, small-marks, door-access-control, holiday-rental-hosting
 - travel-agency-admin (travel agent dashboard; tour operator software): pipelines, lead-handling, team-schedulers, traveller-details
 - broadcast-schedules (Schedules for radio, streams and public; programme schedule): event-programme-planning, repeat-rules, video-publishing
 
@@ -287,11 +290,11 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - people-directories (Staff directories and org charts; employee directory): list-and-detail, avatars, search-boxes, table-filters, stacked-lists, description-lists, trees-reordering, leave
 - patient-records (clinical note; consultation notes): search-boxes, voice-input-fields, description-lists, on-call-schedules, vaccinations-allergies, work-handovers, visit-check-in, inline-messages
 - pay-runs (payroll; payslip): time-tracking, leave, editable-grids, rosters, status-trackers, stat-tiles, tax-returns, confirmations
-- hiring (Hiring and performance reviews; applicant tracking): triage-queues, kanban, comments, multi-step-forms, stat-tiles, job-posting, rosters
+- hiring (Hiring and performance reviews; applicant tracking): triage-queues, kanban, comments, multi-step-forms, stat-tiles, job-posting, rosters, quizzes
 - job-board-pages (careers page; open positions): list-and-detail, table-filters, stacked-lists, multi-step-forms, form-validation, ratings
 - hr-screen (HR dashboard; HR portal): leave, rosters, people-directories, approvals, time-tracking, attention-insights, setup-checklists, permissions
 - candidate-pages (Candidates and job offers; applicant profile): signature-requests, signature-fields, event-editors, comments, video-recording, visa-applications
 - prescriptions (e-prescribing; eRx): vaccinations-allergies, health-diaries, signature-fields, timelines, comboboxes, number-fields, reminders, triage-queues
 - attendance (Attendance and staff activity; who's in today): leave, rosters, time-tracking, table-filters, sales-targets
 - medicines-and-interactions (Medicines and interaction warnings; medicine leaflet): vaccinations-allergies, comboboxes, repeat-rules, reminders, health-diaries, trend-charts, store-finders, dialogs
-- hospital-boards (Ward, bed and theatre boards; nurse dashboard): patient-lists, vital-signs, rosters, status-labels
+- hospital-boards (Ward, bed and theatre boards; nurse dashboard): patient-lists, vital-signs, rosters, status-labels, pet-records, admission-and-discharge, urgent-results-and-consults

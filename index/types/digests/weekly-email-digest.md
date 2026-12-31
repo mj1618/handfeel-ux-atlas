@@ -74,8 +74,8 @@ The same mail in one column. Figure 34 px, bars stay seven across, the button is
 - watch: One line: Sales $18,460, down 16% after Christmas.
 - chat: A post in a channel each Monday with the same three changes.
 - Equivalent to [Written report with live figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/report-with-live-figures.md) in Data stories and written reports: Plain sentences with figures inside that follow the month you choose.
+- Equivalent to [RFM grid: how recently and how often they buy](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/recent-and-frequent-grid.md) in Customer, company and lead lists: All customers fall into a grid by last order and number of orders. Press a box for its list.
 - Equivalent to [Full-screen cards to tap through](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/story-cards.md) in Year in review: One figure fills the screen; tap for the next card, and share any of them.
-- Equivalent to [One long page](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/one-long-page.md) in Year in review: The year as an article: headings that say the answer, each with its chart, down to every run.
 
 ## Also consider
 

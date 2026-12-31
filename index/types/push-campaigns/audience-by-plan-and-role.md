@@ -3,7 +3,7 @@
 
 A table of plans and roles with the number of people in each; press the groups that get it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Audience pickers are lists of rules joined by and or or, and people do not see which groups they missed. Here every group is in view with its size. Closest: rules by role or plan with an estimated total. It fails when more than two facts matter.

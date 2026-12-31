@@ -3,7 +3,7 @@
 
 Say how large the file may be, or slide the quality. See size, time and a sample first.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sending or uploading a film where the size is limited, saving space, video compressors and converters
@@ -93,3 +93,4 @@ Picture on top, the size under it, then the settings. The button stays at the bo
 - [Export for social platforms](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/export-for-platform.md): Tick where it will be shown. Size, format and crop follow, and you see each one.
 - [Export progress, then share](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/export-and-share.md) in Video editors: Shows how far the film is. Copy the link or address the email while you wait.
 - Alternative to [One archive file with everything inside](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/one-archive-file.md) in Linked files of a project: Everything in one file. A bar shows what makes it large and whether it still fits in an email.
+- Alternative to [Time-lapse of a drawing (how it was made)](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/how-it-was-made-as-a-film.md): Every stroke was kept while drawing. Choose a length and get a short film of how the picture came about.

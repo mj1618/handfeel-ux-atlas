@@ -3,7 +3,7 @@
   "name": "Purchase requests and suppliers",
   "section": "accounting",
   "job": "Ask to buy, get a yes, know the supplier and chase what is late.",
-  "summary": "Request form, item catalogue, the supplier’s own shop, budget approval, suppliers list and late orders.",
+  "summary": "Ways to ask, order from a list or agreement, order in time, approve, know suppliers and chase late orders.",
   "usefulness": 46,
   "aka": [
     "purchase requisition",
@@ -53,7 +53,24 @@
     "supplier web shop",
     "cXML",
     "OCI",
-    "return cart to requisition"
+    "return cart to requisition",
+    "order guide",
+    "par levels",
+    "par sheet",
+    "stock-up order",
+    "supplier order guide",
+    "foodservice order",
+    "blanket order",
+    "call-off order",
+    "yearly agreement",
+    "purchase agreement",
+    "framework order",
+    "drawdown",
+    "procurement log",
+    "material order list",
+    "long-lead items",
+    "order-by date",
+    "lead time tracker"
   ],
   "tags": [
     "purchasing",
@@ -64,7 +81,10 @@
     "reminders",
     "delivery dates",
     "punch-out",
-    "catalogue"
+    "catalogue",
+    "par level",
+    "blanket order",
+    "lead times"
   ],
   "decide": [
     {
@@ -106,6 +126,21 @@
       "if": "One supplier has thousands of items, or items people put together themselves",
       "use": "shop-at-the-supplier",
       "because": "Their shop stays up to date by itself, and your approval still comes before the order."
+    },
+    {
+      "if": "The same shelves are filled up every week",
+      "use": "fill-up-to-the-level",
+      "because": "You type only what is left; the amount to order follows from the level you set once."
+    },
+    {
+      "if": "A price is agreed for a whole year's worth",
+      "use": "draw-from-a-yearly-order",
+      "because": "Each order takes from the agreed amount, and it says what is left and until when."
+    },
+    {
+      "if": "Goods must be on site on a fixed day, some with long delivery",
+      "use": "order-by-date-on-site",
+      "because": "It counts back over delivery and approval to the last day to order, and says what is held up."
     }
   ],
   "compare": {
@@ -181,6 +216,30 @@
         "A link to the supplier’s shop",
         "Fair: their shop decides",
         "High: a link per supplier"
+      ],
+      "fill-up-to-the-level": [
+        "Whoever walks the shelves",
+        "How much do we need?",
+        "The same shelves empty every week",
+        "A level for each item",
+        "Best: made for walking",
+        "Medium"
+      ],
+      "draw-from-a-yearly-order": [
+        "Buyer or team lead",
+        "What is left of the deal?",
+        "Prices are agreed for a year",
+        "An agreement with amounts",
+        "Good",
+        "Medium: amounts used and left"
+      ],
+      "order-by-date-on-site": [
+        "Buyer, site or project lead",
+        "When must I order this?",
+        "Delivery takes weeks",
+        "Dates of the work, delivery times",
+        "Good, without the time bars",
+        "High: dates that move together"
       ]
     }
   },
@@ -204,7 +263,10 @@
     "A supplier entered twice under slightly different names.",
     "Changing a bank account because an email said so. Always call the number you already have.",
     "Making suppliers sign up before they can answer one question.",
-    "A supplier shop that looks as if it ordered. Say on top the whole time that nothing is ordered here."
+    "A supplier shop that looks as if it ordered. Say on top the whole time that nothing is ordered here.",
+    "Filling in 0 for a shelf nobody has counted. Then it orders the full level. Not counted is not empty.",
+    "Showing only what is left of an agreement, without what is ordered but not delivered yet.",
+    "A list of delivery times without the days it takes to get a yes."
   ],
   "usedIn": [
     "accounting-screen",
@@ -316,6 +378,46 @@
       "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/set-up-external-catalog-for-punchout",
       "publisher": "Microsoft",
       "howUsed": "From the requisition to the vendor’s site and back with the basket; no order is placed there",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "What is a par level?",
+      "url": "https://merchants.doordash.com/en-us/blog/par-level",
+      "publisher": "DoorDash",
+      "howUsed": "Level less what is on the shelf is the order; list in shelf order; count in the unit you buy; skip what is at its level. Basis for fill-up-to-the-level.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Blanket orders",
+      "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/purchase/manage_deals/blanket_orders.html",
+      "publisher": "Odoo",
+      "howUsed": "Agreement with supplier, validity, amounts and prices per product; new orders are made from it and the ordered amount counts up. Basis for draw-from-a-yearly-order.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Purchase agreements",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-agreements",
+      "publisher": "Microsoft",
+      "howUsed": "Agreements by quantity or by sum, the maximum can be enforced, delivery must fall in the validity period, what remains is shown.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Construction procurement log",
+      "url": "https://www.procore.com/library/construction-procurement-log-template",
+      "publisher": "Procore",
+      "howUsed": "Fields of the log: needed on site, delivery time, latest order date, approvals, actual order and delivery dates. Basis for order-by-date-on-site.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Construction procurement visibility",
+      "url": "https://www.getplot.com/latest-news/construction-procurement-visibility-what-plot-tracks-and-why-it-matters",
+      "publisher": "PLOT",
+      "howUsed": "What is past due, what is due within seven days, and deliveries that come after the day needed on site.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1174,6 +1276,323 @@
         "sent"
       ],
       "height": 800
+    },
+    {
+      "id": "fill-up-to-the-level",
+      "name": "Order guide with par levels",
+      "usefulness": 38,
+      "idea": "Your usual items in shelf order. Type what is left; it orders the gap up to the level you set.",
+      "bestFor": "Kitchens, store rooms, workshops and clinics that fill the same shelves every week.",
+      "avoidWhen": "Stock is counted by the system at each sale, or needs change from week to week.",
+      "tradeoffs": {
+        "gains": [
+          "One number per item, no sums in your head",
+          "The list follows the walk along the shelves",
+          "Nothing forgotten: what is not counted is named"
+        ],
+        "costs": [
+          "Somebody sets the levels and looks at them now and then",
+          "A miscount orders too much or too little"
+        ]
+      },
+      "seenIn": [
+        "Par sheets and order guides in restaurants"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: Weekly order, and until when it goes out today",
+          "One table, grouped by place in walking order: Kitchen, Print room, Workshop",
+          "Row: item with pack size and price; level (press to change); Left now; Order with pack word; cost",
+          "Side: how many are not counted, one block per supplier with amount and arrival day, total, Send"
+        ],
+        "flow": [
+          "Walk along the shelves and type what is left",
+          "Enter goes to the next item; the order amount fills itself in",
+          "Change an order amount by hand where you know better",
+          "Send: one order goes to each supplier"
+        ],
+        "behaviour": [
+          "Order = level less what is left, rounded up to whole packs, never below 0",
+          "An empty Left field means not counted: nothing is ordered, and it is not the same as 0",
+          "Counted in the unit on the shelf, ordered in packs: \"2 cases (12 cartons)\"",
+          "An amount of your own stays until you count that item again; a link goes back to the worked-out one",
+          "Changing a level holds for every coming week; the box shows how much is used a week",
+          "Below the supplier's free delivery amount it says how much is missing and what delivery costs; you can still send",
+          "Sending with items not counted is allowed; they are left out",
+          "Half packs can be typed as 0.5"
+        ],
+        "states": [
+          "Nothing counted: one line on how it works, Send off",
+          "Partly counted: how many are missing, with a button to the next one",
+          "At or over the level: 0 and \"Enough\"",
+          "Changed by hand: \"Back to 4\"",
+          "Small order: delivery fee",
+          "Sent: both orders, and until when they can be changed"
+        ],
+        "keyboard": [
+          "Enter or down: next item",
+          "Up: the one before",
+          "Tab: to the order amount"
+        ],
+        "phone": "One item per block: name and Left on one line, level and order amount below. The total and Send stay at the bottom edge.",
+        "a11y": [
+          "Each field names its item and unit",
+          "How many are not counted is read out",
+          "Enough and Not counted are words, not only grey"
+        ],
+        "copy": [
+          "\"Left now\", \"Fill up to\", \"Enough\", \"Not counted\"",
+          "\"$38 more and delivery is free. Now it costs $12.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same guide in the hand along the shelves; scanning a shelf label jumps to its item"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "On the wall of the store room, with large number keys"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Coffee, two left. Oat milk, five.\" while both hands are busy"
+        }
+      ],
+      "alternatives": [
+        "purchase-requests/approved-items-catalogue",
+        "stock-control/order-before-it-runs-out",
+        "order-entry/order-sheet"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "all-counted",
+        "your-own-amount",
+        "change-the-level",
+        "small-order",
+        "sent"
+      ],
+      "height": 960,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "logistics",
+        "health"
+      ]
+    },
+    {
+      "id": "order-by-date-on-site",
+      "name": "Order dates counted back from the day needed",
+      "usefulness": 37,
+      "idea": "Each item has a last day to order, counted back from the day it is needed on site.",
+      "bestFor": "Building, fit-outs, events and installations where some goods take weeks to come.",
+      "avoidWhen": "Everything arrives within days, or nothing depends on a date.",
+      "tradeoffs": {
+        "gains": [
+          "The most urgent order is always on top",
+          "Says which work is held up, and by how long",
+          "Moving the work moves every order date for it"
+        ],
+        "costs": [
+          "Only as good as the delivery times typed in",
+          "Needs a date for each piece of work"
+        ]
+      },
+      "seenIn": [
+        "Procore",
+        "PLOT"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "One sentence: how many items hold up the work, how many to order this week",
+          "Row: Order by, with days to go; item and what it is for; a bar in time; Ask to buy or Order",
+          "The bar: getting a yes, delivery, then what comes too late; a line for today and a flag for the day needed",
+          "Opened row: start of the work, spare days, delivery, getting a yes, and the sum in words",
+          "Below: what is ordered, with the day it comes"
+        ],
+        "flow": [
+          "Order from the top",
+          "Open a late item and choose express delivery, or move the work",
+          "Or change the days; the order date follows at once"
+        ],
+        "behaviour": [
+          "Order by = day needed, less spare days, less delivery, less the days for a yes",
+          "On a weekend or public holiday the working day before counts",
+          "Sorted by order date; ordered items go to a group of their own",
+          "Past the order date: the bar starts today and shows when it would come",
+          "Late only when it comes after the day needed; if only the spare days are used up it says \"2 days ago\" in amber",
+          "Up to 3 days ahead is amber",
+          "A changed start of work moves all items for that work and offers Undo",
+          "Items that need no approval say Order, all others Ask to buy"
+        ],
+        "states": [
+          "Something is late: red sentence, and which work it holds up",
+          "All in time: when the next order is due",
+          "Everything ordered",
+          "Nothing on the list yet: bring items over from the quote"
+        ],
+        "keyboard": [
+          "Tab: item, then its button",
+          "Enter on an item opens and closes it"
+        ],
+        "phone": "No bars. Date at the left, item, work and button at the right; an opened item shows all fields.",
+        "a11y": [
+          "Each bar has its dates as text",
+          "Late is said in words",
+          "The sum is read out when a number changes"
+        ],
+        "copy": [
+          "\"Holds up cabling by 6 days\"",
+          "\"18 Jan, less 3 spare days, 24 for delivery and 3 for the yes: order by 18 Dec.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notice on the last day to order, with Order on it"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "On site, beside the plan of the week"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Every Monday: what to order this week"
+        }
+      ],
+      "alternatives": [
+        "purchase-requests/late-orders-by-supplier",
+        "stock-control/order-before-it-runs-out",
+        "purchase-requests/purchase-request-form"
+      ],
+      "states": [
+        "default",
+        "late-item-open",
+        "work-moved",
+        "all-ordered",
+        "empty"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "projects",
+        "property",
+        "logistics"
+      ]
+    },
+    {
+      "id": "draw-from-a-yearly-order",
+      "name": "Draw from a blanket order",
+      "usefulness": 35,
+      "idea": "An amount is agreed for the year. Each order takes from it, and you see used, on the way and left.",
+      "bestFor": "Goods or hours bought from one supplier all year at an agreed price.",
+      "avoidWhen": "You buy once, or no amount or sum was promised to the supplier.",
+      "tradeoffs": {
+        "gains": [
+          "No price talks and no approval for each order",
+          "What is left is never a guess",
+          "Shows early what runs out or is left over"
+        ],
+        "costs": [
+          "An agreement has to be made first",
+          "You may be bound to an amount you do not need"
+        ]
+      },
+      "seenIn": [
+        "Odoo",
+        "Dynamics 365 Supply Chain Management"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Choice of agreement",
+          "What is left until the end date in large type, and a bar: delivered, on the way, this order, left",
+          "One line on the pace: what runs out before the end",
+          "Lines: item, agreed and usual price, small bar with what is left, amount",
+          "This order: items, total, day needed, Order",
+          "Ordered so far: every order from it with its state"
+        ],
+        "flow": [
+          "Choose the agreement",
+          "Set how many you need now; the bars follow",
+          "Choose the day",
+          "Order: it takes from the agreement and is first in the list"
+        ],
+        "behaviour": [
+          "Left = agreed, less delivered, less on the way, less this order",
+          "By amount: each item has its own limit. By sum: only the total counts, for example electrician hours",
+          "More than is left cannot be ordered at the agreed price: take what is left, or ask the supplier for more",
+          "The day needed must be within the agreement",
+          "The price is agreed, so no approval",
+          "Undo gives the amount back",
+          "Pace = used so far, spread over the months gone; only what runs out early is named"
+        ],
+        "states": [
+          "By amount",
+          "By sum",
+          "More than agreed: red bar, two ways on, Order off",
+          "Ended: usual prices, ask for a new one; what is on the way still comes",
+          "Ordered"
+        ],
+        "keyboard": [
+          "Up and down in an amount change it by one"
+        ],
+        "phone": "One column. The bar of each item goes below its name; total and Order stay at the bottom edge.",
+        "a11y": [
+          "The bar says all four figures as text",
+          "What is left is read out after a change"
+        ],
+        "copy": [
+          "\"Left until 30 June 2027, after this order\"",
+          "\"Only 8 left\"",
+          "\"$1,690 instead of $1,890\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Pick the agreement, type the amount, order"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the site office: call off hours or goods for the week"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A note when three quarters are used, or two months before the end"
+        }
+      ],
+      "alternatives": [
+        "purchase-requests/approved-items-catalogue",
+        "purchase-requests/approve-against-budget",
+        "budgets-forecasts"
+      ],
+      "states": [
+        "default",
+        "more-than-agreed",
+        "agreed-sum",
+        "ended",
+        "ordered"
+      ],
+      "height": 1120,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "property",
+        "logistics"
+      ]
     }
   ],
   "created": "2026-12-29"

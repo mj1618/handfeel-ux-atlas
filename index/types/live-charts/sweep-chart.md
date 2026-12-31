@@ -3,7 +3,7 @@
 
 The new line runs left to right over the old one; everything else stands still.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Screens watched for hours, and signals that repeat: machines, sensors, heartbeats, load tests

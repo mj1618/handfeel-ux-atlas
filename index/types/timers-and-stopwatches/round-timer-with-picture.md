@@ -3,7 +3,7 @@
 
 A picture lights up where to hit or hold, while the time of the round runs above it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Boxing pad combinations, fingerboard hangs, piano or drum practice, physiotherapy positions.

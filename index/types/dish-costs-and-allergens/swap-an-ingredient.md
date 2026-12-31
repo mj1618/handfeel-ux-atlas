@@ -3,7 +3,7 @@
 
 Compare a replacement: money saved, and allergens it adds to each dish, before you swap.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Cost tools show the money and allergen tools show the grid, so a cheaper bun with sesame gets into the kitchen as a price change. The closest things are cost tools with a snapshot before a change, and guidance that says to hold back products with another label until the chef has checked them. Here both effects stand in one answer before the swap. It fails when the new label is typed in wrongly, or when people tick the box without telling anyone.

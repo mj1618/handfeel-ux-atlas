@@ -3,7 +3,7 @@
 
 One big button opens the door in front of you, then counts down until it locks again.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Holiday flats, offices, gates and garages with smart locks and no phone reader.

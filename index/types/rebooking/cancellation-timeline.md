@@ -3,7 +3,7 @@
 
 A bar of dates shows when all, part or nothing comes back. Slide to any day.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stays, rentals, tours and events with a refund that falls in steps, and rates with different rules.
@@ -77,3 +77,4 @@ The bar stays level and its words get shorter; the rows below hold dates and sum
 - ["Free cancellation until" line](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking/free-cancellation-line.md): One line by the price says until when it is free. Press it for the steps after that.
 - [Cancellation and no-show policy settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/cancellation-policy-editor.md) in Booking payment, extras and rules: Set fee steps by time before, and a card or deposit. Beside it stands what clients will read.
 - [Fare and room rate table](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/room-and-rate-table.md) in Travel and availability results pages: Flights or rooms down, rates across: press the price with the conditions you want.
+- Alternative to [Cancel a policy and see the refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking/end-a-policy-with-refund.md): Move the last day of an insurance and the refund follows. Days without cover are named.

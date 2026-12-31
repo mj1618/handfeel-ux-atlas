@@ -3,7 +3,7 @@
 
 Copy one link; whoever gets it picks a free time. It can work always, or only once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Advisers, sales, support, recruiters, teachers: anybody who meets people from outside.

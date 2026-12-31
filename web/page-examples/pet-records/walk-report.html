@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog walk with a report to the owner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, dl, dd, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.walk { display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: 100vh; } .map { position: sticky; top: 0; height: 100vh; background: var(--surface-2); overflow: hidden; } .map > svg { width: 100%; height: 100%; display: block; }
+.g { fill: color-mix(in oklab, var(--good) 13%, var(--surface)); } .land { fill: color-mix(in oklab, var(--text) 5%, var(--surface)); } .rd { stroke: var(--surface); stroke-width: 22; fill: none; stroke-linecap: round; } .pa { stroke: color-mix(in oklab, var(--text) 16%, var(--surface)); stroke-width: 5; fill: none; stroke-dasharray: 2 9; stroke-linecap: round; } .wa { fill: color-mix(in oklab, var(--c1) 26%, var(--surface)); } .tr { fill: color-mix(in oklab, var(--good) 32%, var(--surface)); } .ho { fill: color-mix(in oklab, var(--text) 12%, var(--surface)); } .map text { font: 500 15px var(--font-ui); fill: var(--text-muted); }
+.way { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; } .way.gap { stroke-dasharray: 1 13; } .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 4; } .halo { fill: var(--accent); opacity: .18; }
+.pin circle { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; } .pin path { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.side { padding: 28px 28px 32px; display: grid; gap: 22px; align-content: start; min-width: 0; } .dog { display: flex; gap: 14px; align-items: center; } h1 { font-size: 24px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; outline: 0; } .dog p { font-size: 15px; color: var(--text-muted); margin-top: 2px; }
+.fig { display: flex; gap: 32px; } .fig div { display: grid; gap: 4px; } .fig dd { font-size: 40px; font-weight: 600; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; } .fig dt { order: 2; font-size: 14px; color: var(--text-muted); }
+.warn { display: flex; gap: 10px; font-size: 15px; line-height: 1.45; } .warn svg { flex: none; color: var(--warn); }
+.press { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .press button { display: flex; gap: 12px; align-items: center; justify-content: center; min-height: 72px; padding: 8px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: 600 18px var(--font-ui); cursor: pointer; } .press button:hover { background: var(--wash-1); } .press button:active { background: var(--wash-3); } .press svg, .log svg.k { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+h2 { font-size: 16px; font-weight: 600; } .log { border-top: 1px solid var(--line-press); } .log li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 16px; } .log time { color: var(--text-muted); font-size: 14px; } .log .ui-segment { grid-column: 2 / -1; justify-self: start; }
+.pic { border-radius: var(--r-lg); overflow: hidden; display: block; } .pic svg { display: block; width: 100%; } .one { font-size: 18px; line-height: 1.5; } .q { font-size: 17px; line-height: 1.55; padding: 14px 18px; border-radius: var(--r-lg); background: var(--surface-2); } .ends { display: grid; gap: 8px; } .ends .ui-btn { width: 100%; }
+@media (max-width: 860px) { html { --bar-bottom: 84px; } .walk { grid-template-columns: minmax(0, 1fr); min-height: 0; } .map { position: relative; height: 30vh; min-height: 200px; } .side { padding: 18px 16px 24px; gap: 18px; } .fig dd { font-size: 34px; } .press button { min-height: 64px; } .ends { position: sticky; bottom: 0; margin: 0 -16px -24px; padding: 10px 16px 14px; background: var(--surface); border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main class="walk"><div class="map" id="map" role="img"></div><section class="side" id="side"></section></main>
+<script>
+/* ==== One household and its vet, the same in every option. ==== */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = (iso) => ui.date.fromIso(iso), TODAY = ui.date.today();
+const day = (iso, year = true) => { const d = D(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+const away = (iso) => Math.round((D(iso) - TODAY) / 864e5), inDays = (iso) => { const n = away(iso), a = Math.abs(n); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n > 0 ? (n < 60 ? `in ${n} days` : `in ${Math.round(n / 30.4)} months`) : `${a} ${a === 1 ? 'day' : 'days'} late`; };
+const age = (iso) => { const b = D(iso); let m = (TODAY.getFullYear() - b.getFullYear()) * 12 + TODAY.getMonth() - b.getMonth(); if (TODAY.getDate() < b.getDate()) m--; const y = Math.floor(m / 12); return y ? `${y} ${y === 1 ? 'year' : 'years'}` : `${m} ${m === 1 ? 'month' : 'months'}`; };
+// drawn portraits: a head in a circle
+const HEAD = {
+  dog: (a, b) => `<path d="M24 34 14 20q-4 22 6 36zM72 34l10-14q4 22-6 36z" fill="${a}"/><path d="M48 20c-20 0-30 14-29 32 1 20 14 34 29 34s28-14 29-34c1-18-9-32-29-32z" fill="${a}"/><path d="M48 20c-6 0-8 12-8 22 0 8-12 12-12 24 0 13 10 20 20 20s20-7 20-20c0-12-12-16-12-24 0-10-2-22-8-22z" fill="${b}"/><path d="M41 62q7-4 14 0-1 8-7 8t-7-8z" fill="oklch(.25 .01 60)"/><path d="M48 70v5m-7 2q4 3 7-2 3 5 7 2" fill="none" stroke="oklch(.25 .01 60)" stroke-width="2" stroke-linecap="round"/>`,
+  cat: (a, b) => `<path d="M20 48 18 16l20 14zM76 48l2-32-20 14z" fill="${a}"/><path d="M26 34l-2-10 9 7zM70 34l2-10-9 7z" fill="oklch(.82 .06 30)"/><ellipse cx="48" cy="54" rx="31" ry="29" fill="${a}"/><path d="M48 26v12M39 28l2 9M57 28l-2 9M18 54l9 2M78 54l-9 2" stroke="oklch(.55 .13 50)" stroke-width="3" stroke-linecap="round"/><ellipse cx="48" cy="67" rx="15" ry="12" fill="${b}"/><path d="M44 61h8l-4 5z" fill="oklch(.6 .12 25)"/><path d="M48 66v3m-6 3q4 2 6-3 2 5 6 3M30 66l-14-2M30 70l-13 4M66 66l14-2M66 70l13 4" fill="none" stroke="oklch(.4 .05 50)" stroke-width="1.6" stroke-linecap="round"/>`,
+  rabbit: (a, b) => `<path d="M34 28C14 20 6 44 12 74c2 9 14 8 16-2 2-14 2-26 6-44zM62 28c20-8 28 16 22 46-2 9-14 8-16-2-2-14-2-26-6-44z" fill="${a}"/><ellipse cx="48" cy="54" rx="25" ry="30" fill="${a}"/><ellipse cx="48" cy="69" rx="14" ry="12" fill="${b}"/><path d="M44 62h8l-4 4z" fill="oklch(.6 .1 20)"/><path d="M48 66v4m-5 2q3 2 5-2 2 4 5 2" fill="none" stroke="oklch(.35 .02 60)" stroke-width="1.8" stroke-linecap="round"/>`,
+  other: () => '<g fill="oklch(.6 .02 240)"><ellipse cx="48" cy="60" rx="15" ry="12"/><circle cx="28" cy="46" r="7"/><circle cx="40" cy="33" r="7"/><circle cx="56" cy="33" r="7"/><circle cx="68" cy="46" r="7"/></g>',
+};
+const COAT = { black: ['oklch(.32 .015 260)', 'oklch(.97 .005 80)', 'oklch(.88 .05 150)'], ginger: ['oklch(.74 .13 62)', 'oklch(.96 .02 80)', 'oklch(.88 .045 230)'], grey: ['oklch(.66 .015 260)', 'oklch(.93 .005 80)', 'oklch(.9 .05 90)'], brown: ['oklch(.52 .08 55)', 'oklch(.9 .04 75)', 'oklch(.9 .035 20)'], white: ['oklch(.94 .01 80)', 'oklch(.99 0 0)', 'oklch(.82 .05 250)'] };
+const portrait = (p, size = 96) => p.photo ? `<img class="face" src="${p.photo}" alt="" style="width:${size}px;height:${size}px">` : `<svg class="face" viewBox="0 0 96 96" width="${size}" height="${size}" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="${COAT[p.coat][2]}"/><g transform="translate(6 9) scale(.875)">${HEAD[p.kind](...COAT[p.coat])}${p.kind === 'other' ? '' : '<circle cx="36" cy="50" r="3.6" fill="oklch(.2 .01 60)"/><circle cx="60" cy="50" r="3.6" fill="oklch(.2 .01 60)"/>'}</g></svg>`;
+document.head.append(Object.assign(document.createElement('style'), { textContent: '.face { display: block; border-radius: 50%; flex: none; object-fit: cover; }' }));
+const PETS = [
+  { id: 'mabel', name: 'Mabel', kind: 'dog', coat: 'black', breed: 'Border collie cross', sex: 'Female, spayed', born: '2021-03-14', chip: '956000004817220', allergy: 'Chicken', due: ['Kennel cough vaccine', '2027-01-09', 'Book'], weights: [['2025-07-01', 17.2], ['2026-01-09', 17.6], ['2026-07-03', 17.9], ['2026-09-22', 18.1], ['2026-12-09', 18.4]] },
+  { id: 'otis', name: 'Otis', kind: 'cat', coat: 'ginger', breed: 'Domestic shorthair', sex: 'Male, neutered', born: '2017-06-02', chip: '956000002290618', allergy: '', due: ['Worming tablet', '2026-12-28', 'Given'], weights: [['2026-02-11', 5.4], ['2026-08-19', 5.1]] },
+  { id: 'pip', name: 'Pip', kind: 'rabbit', coat: 'grey', breed: 'Mini lop', sex: 'Male, neutered', born: '2024-10-20', chip: '', allergy: '', due: ['Calicivirus vaccine', '2026-12-22', 'Book'], weights: [['2026-06-22', 1.9]] },
+];
+const OWNER = { name: 'Priya Raghunathan', phone: '0491 570 156', mail: 'priya@raghunathan.example' }, VET = { name: 'Elm Street Vets', phone: '(03) 5550 0142' };
+const chipText = (c) => c.replace(/(\d{3})(?=\d)/g, '$1 '), kg = (n) => `${n} kg`;
+// Mabel's history, newest first: date, kind, title, note, who
+const LOG = [
+  ['2026-12-09', 'visit', 'Limping on the left front leg', 'Sprained, nothing broken. Rest and short walks on a lead for two weeks. Come back if she still limps.', 'Dr Hana Whitlock'],
+  ['2026-12-09', 'medicine', 'Pain relief for 5 days', 'Finished on 14 December.', 'Dr Hana Whitlock'],
+  ['2026-12-09', 'weight', '18.4 kg', 'Up 0.3 kg since September.', 'Elm Street Vets'],
+  ['2026-09-22', 'weight', '18.1 kg', 'Weighed at the front desk.', 'Elm Street Vets'],
+  ['2026-07-03', 'visit', 'Yearly check', 'Heart, ears and joints are fine. Some tartar on the back teeth: brush twice a week, look again next year.', 'Dr Hana Whitlock'],
+  ['2026-07-03', 'vaccine', 'Distemper, hepatitis and parvo', 'Booster. Batch PV-7731.', 'Dr Hana Whitlock'],
+  ['2026-01-09', 'vaccine', 'Kennel cough', 'Into the nose. Batch KC-2098.', 'Nurse Teo Lind'],
+  ['2025-05-18', 'visit', 'Ate chocolate, stayed overnight', 'About 60 g of milk chocolate. Watched until morning and sent home well.', 'Northside Animal Emergency'],
+  ['2025-01-14', 'vaccine', 'Kennel cough', 'Into the nose. Batch KC-1840.', 'Nurse Teo Lind'],
+  ['2024-08-26', 'visit', 'Itchy skin and red ears', 'Went away after chicken was taken out of her food. Marked as allergic to chicken.', 'Dr Hana Whitlock'],
+  ['2023-07-10', 'vaccine', 'Distemper, hepatitis and parvo', 'Booster. Batch PV-5120.', 'Dr Hana Whitlock'],
+  ['2021-10-12', 'visit', 'Spayed', 'Operation without problems. Stitches out on 22 October.', 'Dr Marguerite Oyelaran-Hastings'],
+  ['2021-05-20', 'visit', 'First visit and microchip', 'Healthy puppy, 10 weeks old. Chip put in between the shoulders.', 'Dr Hana Whitlock'],
+].map(([date, kind, title, text, who], i) => ({ id: i, date, kind, title, text, who }));
+
+
+/* ==== This option ==== */
+const DOG = PETS[0], WALKER = 'Dario Venn';
+/* the way of this walk on a drawn map of 800 by 640 */
+const WAYPTS = [[96, 560], [96, 470], [230, 470], [262, 420], [300, 352], [372, 300], [410, 226], [500, 184], [598, 204], [648, 280], [628, 366], [548, 420], [448, 436], [372, 470], [262, 474], [96, 474], [96, 556]];
+const SEG = WAYPTS.slice(1).map((p, i) => Math.hypot(p[0] - WAYPTS[i][0], p[1] - WAYPTS[i][1])), LEN = SEG.reduce((a, b) => a + b, 0), FULL = 38 * 60, KM = 2.1;
+const spot = (f) => { let d = Math.min(1, f) * LEN; for (let i = 0; i < SEG.length; i++) { if (d <= SEG[i]) { const t = d / SEG[i], a = WAYPTS[i], b = WAYPTS[i + 1]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, i]; } d -= SEG[i]; } return [...WAYPTS.at(-1), SEG.length - 1]; };
+const line = (a, b) => { const p = spot(a), q = spot(b); return `M${p[0]} ${p[1]}${WAYPTS.slice(p[2] + 1, q[2] + 1).map((x) => `L${x[0]} ${x[1]}`).join('')}L${q[0]} ${q[1]}`; };
+const SIGN = { wee: 'M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3z', poo: 'M12 3c1.500 1.600 1.300 2.900.3 3.900 3 .1 4.700 1.500 4.700 3.300 0 .8-.3 1.500-.8 2 2.300.3 3.800 1.700 3.800 3.600 0 2.200-1.700 3.700-4 3.700H8c-2.300 0-4-1.500-4-3.700 0-1.900 1.500-3.300 3.800-3.600-.5-.5-.8-1.200-.8-2 0-1.600 1.300-2.500 2.800-3.200C11.300 6.200 12 5 12 3zM8 12.200h6M8 15.800h8', drink: 'M4 11.500h16l-2 7.500H6zM6 7c1.300-1.500 2.700-1.500 4 0s2.700 1.500 4 0 2.700-1.500 4 0', photo: 'M4 8h4l1.500-2.500h5L16 8h4v11H4zM12 10a3.200 3.200 0 1 0 0 6.400 3.200 3.200 0 0 0 0-6.400z' };
+const NAME = { wee: 'Wee', poo: 'Poo', drink: 'Drink', photo: 'Photo' }, sign = (k) => `<svg class="k" viewBox="0 0 24 24" aria-hidden="true"><path d="${SIGN[k]}"/></svg>`;
+const tree = (x, y, r) => `<circle class="tr" cx="${x}" cy="${y}" r="${r}"/>`;
+const LAND = `<rect class="land" x="-400" y="-300" width="1600" height="1240"/><path class="g" d="M196 60h560v440H290l-94-60z"/><path class="rd" d="M96 -300v1240M-400 474h662M-400 590h1600M96 20h1100"/><path class="pa" d="M230 470 300 352 372 300 410 226 500 184 598 204 648 280 628 366 548 420 448 436 372 470H262M410 226 330 120M648 280h100"/><path class="wa" d="M468 262c40-26 112-18 122 28 8 40-46 74-92 62-50-12-72-62-30-90z"/>${[[300, 200, 24], [250, 262, 20], [340, 172, 17], [690, 130, 28], [728, 190, 20], [704, 420, 24], [664, 456, 18], [440, 130, 18], [260, 130, 26], [560, 116, 20], [350, 400, 16], [716, 330, 18]].map((t) => tree(...t)).join('')}${[[14, 120], [14, 210], [14, 300], [14, 390], [124, 380], [124, 290], [180, 510], [240, 520], [320, 520], [400, 520], [480, 520], [560, 520], [640, 520]].map((h) => `<rect class="ho" x="${h[0]}" y="${h[1]}" width="${h[0] > 170 ? 60 : 46}" height="${h[0] > 170 ? 46 : 56}" rx="4"/>`).join('')}<text x="496" y="312" style="fill:var(--text)">Pond</text><text x="560" y="80">Elm Park</text><text x="330" y="595">Rowan Street</text>`;
+const SHOT = `<svg viewBox="0 0 364 220" role="img" aria-label="Mabel in front of the pond"><rect width="364" height="220" fill="oklch(.88 .045 230)"/><path d="M0 96c60-30 120-22 180-10s120 6 184-12v146H0z" fill="oklch(.72 .08 150)"/><path d="M0 128c80-16 150-8 220-4s110-2 144-10v40H0z" fill="oklch(.76 .06 235)"/><path d="M0 158c90-14 200-10 364-4v66H0z" fill="oklch(.66 .1 145)"/><path d="M42 40c22-10 44 6 40 30s-40 26-48 8 0-34 8-38zM54 84h10v40H54z" fill="oklch(.48 .08 150)"/><path d="M196 214c-14-30-8-58 16-58h34c26 0 34 28 22 58z" fill="oklch(.32 .015 260)"/><path d="M216 214c-2-22 4-36 14-36s16 14 14 36z" fill="oklch(.97 .005 80)"/><g transform="translate(180 60) scale(1.08)">${HEAD.dog(...COAT.black)}<circle cx="36" cy="50" r="3.6" fill="oklch(.2 .01 60)"/><circle cx="60" cy="50" r="3.6" fill="oklch(.2 .01 60)"/></g></svg>`;
+document.documentElement.dataset.uiToasts = 'left'; /* over the map, never over End the walk */
+let st, sec, L, nid, note, limp, timer;
+const clock = (s) => { const m = 9 * 60 + 2 + Math.floor(s / 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} am`; }, mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, km = (s) => (s / FULL * KM).toFixed(1), num = (n, w) => (n ? `${n === 1 ? 'one' : n === 2 ? 'two' : n === 3 ? 'three' : n} ${n === 1 ? w : `${w}s`}` : '');
+const many = (k) => L.filter((x) => x.k === k).length, and = (l) => l.filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1');
+const sum = () => and([num(many('wee'), 'wee'), num(many('poo'), 'poo'), num(many('drink'), 'drink')]) || 'nothing to report';
+function map() {
+  const f = sec / FULL, p = spot(f), lost = ui.state === 'no-signal' && st === 'on';
+  $('map').innerHTML = `<svg viewBox="-28 0 800 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${LAND}${sec ? (lost ? `<path class="way" d="${line(0, .5)}"/><path class="way gap" d="${line(.5, f)}"/>` : `<path class="way" id="wy" d="${line(0, f)}"/>`) : ''}${st === 'on' || st === 'before' ? `<circle class="halo" cx="${p[0]}" cy="${p[1]}" r="24"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="11"/>` : ''}${L.map((x) => { const q = spot(x.s / FULL); return `<g class="pin" transform="translate(${q[0]} ${q[1]})"><circle r="17"/><path transform="translate(-10 -10.500) scale(.84)" d="${SIGN[x.k]}"/></g>`; }).join('')}</svg>`;
+  $('map').setAttribute('aria-label', `Map of Elm Park with the way so far, ${km(sec)} km, and ${L.length} marked places`);
+}
+const log = (edit) => (L.length ? `<ul class="log">${[...L].reverse().map((x) => `<li>${sign(x.k)}<span>${NAME[x.k]}${!edit && x.soft ? ', soft' : ''} <time>${clock(x.s)}</time></span>${edit ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-del="${x.id}" aria-label="Remove: ${NAME[x.k]}, ${clock(x.s)}">Remove</button>` : '<span></span>'}${edit && x.k === 'poo' ? `<span class="ui-segment" role="group" aria-label="How was it, ${clock(x.s)}" data-poo="${x.id}"><button aria-pressed="${!x.soft}" data-value="ok">Normal</button><button aria-pressed="${!!x.soft}" data-value="soft">Soft</button></span>` : ''}</li>`).join('')}</ul>` : '<p class="ui-muted" style="font-size:15px">Press a button when it happens. The place and the time are kept with it.</p>');
+function side() {
+  const head = (t, s) => `<div class="dog">${portrait(DOG, 56)}<div><h1 id="h" tabindex="-1">${t}</h1><p>${s}</p></div></div>`, leg = `<p class="warn">${ui.icon('alert')}<span>Keep her on the lead. She sprained her left front leg on 9 December.</span></p>`;
+  const fig = `<dl class="fig"><div><dd id="tm">${mmss(sec)}</dd><dt>minutes</dt></div><div><dd id="kmv">${km(sec)}</dd><dt>km</dt></div></dl>`;
+  if (st === 'before') $('side').innerHTML = `${head('Walk with Mabel', 'For Priya Raghunathan, 30 to 40 minutes')}${leg}<p style="font-size:16px;line-height:1.55">The key is in the box at the side door. Her lead hangs behind it. Bring her back before 10 am.</p><div class="ends" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Start the walk</button></div>`;
+  if (st === 'on') $('side').innerHTML = `${head('Mabel is on a walk', `Since ${clock(0)}. Priya can follow`)}${fig}${ui.state === 'no-signal' ? `<p class="warn">${ui.icon('offline')}<span><b style="font-weight:600">No signal since 9:21 am.</b> Go on as before. All is kept on this phone, and Priya gets it later.</span></p>` : leg}
+    <div class="press" role="group" aria-label="It happened here">${Object.keys(SIGN).map((k) => `<button type="button" data-k="${k}">${sign(k)}${NAME[k]}</button>`).join('')}</div><div class="ui-stack ui-stack--sm"><h2>So far</h2><div id="lg">${log(true)}</div></div><div class="ends" data-ui-foot><button class="ui-btn ui-btn--xl" id="end">End the walk</button></div>`;
+  if (st === 'report') $('side').innerHTML = `${head('Report for Priya', `Mabel, ${clock(0)} to ${clock(sec)}`)}${many('photo') ? `<span class="pic">${SHOT}</span>` : '<p class="ui-muted" style="font-size:15px">No photo this time.</p>'}<p class="one"><b style="font-weight:600">${Math.round(sec / 60)} minutes, ${km(sec)} km:</b> ${sum()}.</p>
+    <div class="ui-field"><label class="ui-label" for="nt">How was she?</label><textarea class="ui-textarea" id="nt" rows="3"></textarea></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="lm" ${limp ? 'checked' : ''}><span class="ui-choice__text"><span>She limped</span><span class="ui-small ui-muted">Goes on top of the report and into her health record</span></span></label><div class="ends" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--xl" id="send">Send to Priya</button><button class="ui-btn ui-btn--ghost" id="on">The walk is not over</button></div>`;
+  if (st === 'sent') $('side').innerHTML = `${head('Mabel is home', `Walked by ${WALKER}, today at ${clock(0)}`)}${limp ? `<p class="warn">${ui.icon('alert')}<span><b style="font-weight:600">She limped.</b> Saved in her health record. <a class="ui-link" href="tel:0355500142">Call ${VET.name}</a></span></p>` : ''}${many('photo') ? `<span class="pic">${SHOT}</span>` : ''}<p class="one"><b style="font-weight:600">${Math.round(sec / 60)} minutes, ${km(sec)} km:</b> ${sum()}.</p>${note ? `<p class="q">${esc(note)}</p>` : ''}${log(false)}<p class="note ui-small ui-muted">This is what Priya sees. Example data, not medical advice.</p>`;
+  if ($('nt')) { $('nt').value = note; $('nt').oninput = (e) => { note = e.target.value; }; $('lm').onchange = (e) => { limp = e.target.checked; }; }
+}
+const draw = () => { map(); side(); clearInterval(timer); if (st === 'on') timer = setInterval(tick, 1000); };
+function tick() { if (sec >= FULL) return; sec++; $('tm').textContent = mmss(sec); $('kmv').textContent = km(sec); const p = spot(sec / FULL); document.querySelectorAll('.dot, .halo').forEach((c) => { c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); }); $('wy')?.setAttribute('d', line(0, sec / FULL)); }
+const relog = () => { map(); $('lg').innerHTML = log(true); };
+$('side').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.k) { const x = { id: nid++, k: d.k, s: sec }; L.push(x); relog(); ui.toast(`${NAME[d.k]}, ${clock(sec)}`, { action: 'Undo', onAction() { L = L.filter((y) => y !== x); if (st === 'on') relog(); } }); }
+  if (d.del) { const i = L.findIndex((x) => x.id === +d.del), x = L[i]; L.splice(i, 1); relog(); document.querySelector(`[data-k="${x.k}"]`).focus({ preventScroll: true }); ui.toast(`${NAME[x.k]} removed`, { action: 'Undo', onAction() { L.splice(i, 0, x); if (st === 'on') relog(); } }); }
+  if (b.id === 'go') { st = 'on'; sec = 0; draw(); focus1(); } if (b.id === 'end') { st = 'report'; ui.toast.clear(); draw(); focus1(); } if (b.id === 'on') { st = 'on'; draw(); $('end').focus({ preventScroll: true }); } if (b.id === 'send') { st = 'sent'; draw(); focus1(); ui.toast('Priya has the report', { kind: 'good' }); } });
+$('side').addEventListener('ui:change', (e) => { const g = e.target.closest('[data-poo]'); if (g) L.find((x) => x.id === +g.dataset.poo).soft = e.detail.value === 'soft'; });
+const focus1 = () => { scrollTo(0, 0); $('h').focus({ preventScroll: true }); };
+function start() { const s = ui.state; nid = 9; limp = false; note = ''; L = [{ id: 1, k: 'wee', s: 250 }, { id: 2, k: 'poo', s: 640 }, { id: 3, k: 'wee', s: 900 }, { id: 4, k: 'drink', s: 1130 }]; sec = 1450; st = 'on';
+  if (s === 'before-the-walk') { st = 'before'; sec = 0; L = []; } if (s === 'report' || s === 'sent' || s === 'she-limped') { sec = 38 * 60; L.push({ id: 5, k: 'photo', s: 1320 }); st = s === 'report' ? 'report' : 'sent'; note = s === 'she-limped' ? 'She did well until the pond. On the way back she put little weight on the left front leg, so we went slowly.' : 'Good mood, no pulling. She walked evenly on all four legs and slept as soon as we were home.'; limp = s === 'she-limped'; }
+  L.sort((a, b) => a.s - b.s); draw(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

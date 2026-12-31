@@ -3,7 +3,7 @@
 
 The script is cut into scenes; record each one, and repeat only the one that went wrong.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lessons, product videos and anything over a minute, by people who are not used to the camera.

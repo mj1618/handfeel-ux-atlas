@@ -3,7 +3,7 @@
 
 Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything with lines and a sum that goes to somebody outside: invoice, quote, order confirmation, credit note, receipt.

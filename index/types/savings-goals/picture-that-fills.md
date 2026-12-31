@@ -3,7 +3,7 @@
 
 Your own photo turns from grey to colour, from the bottom up, as you save.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One goal people care about: a holiday, a first car, a child's savings
@@ -76,3 +76,4 @@ The photo runs across the page, name and amounts under it, the three buttons in 
 - [Savings goals with progress rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/progress-rings.md): One card per goal: a ring with the percentage, the amount, and when you get there.
 - [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md): Show how far goals and projects are, what they cost, and what is in danger.
 - [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/bar-with-limit.md) in Meters and gauges: A bar fills towards a limit, words say how much is left, and it changes before it is full.
+- Alternative to [Saving challenge, a little more each day](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/saving-challenge.md): Save 1 cent more each day, or colour one box a week. Missed days show and can be caught up.

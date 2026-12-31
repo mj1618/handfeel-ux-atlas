@@ -3,7 +3,7 @@
 
 Column names come back on top of each new page. Drag the line to choose which rows repeat.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Price lists, costs, registers, time sheets: tables longer than a page.

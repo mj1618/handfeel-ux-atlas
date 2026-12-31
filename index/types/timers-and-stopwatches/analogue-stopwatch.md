@@ -3,7 +3,7 @@
 
 A hand goes round once a minute, and each lap leaves its number on the rim.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Swimming and rowing sets on the minute, classrooms, and wall screens.

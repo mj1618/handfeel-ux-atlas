@@ -3,7 +3,7 @@
 
 Say when to be picked up, or when you must be there. The price is fixed now.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airports, early mornings, clinics, hotels and offices that book for guests.

@@ -3,7 +3,7 @@
 
 Buttons for 1 month to all, and two boxes beside them for any other dates.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One number with a long history: sales, visits, a price, a balance, energy use

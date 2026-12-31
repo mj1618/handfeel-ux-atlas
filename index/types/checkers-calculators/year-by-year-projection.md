@@ -3,7 +3,7 @@
 
 A chart and a table spread the sum over years; pick a year to read where you stand.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Loans, savings, pensions, depreciation and pay-back time, above all when small extra payments add up.

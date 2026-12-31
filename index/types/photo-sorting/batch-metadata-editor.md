@@ -3,7 +3,7 @@
 
 Tick the fields to change, see where the photos differ, and change all of them in one go.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rights, creator and shared keywords after an import, and tidying old sets.

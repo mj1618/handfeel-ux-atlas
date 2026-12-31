@@ -82,3 +82,4 @@ The tile takes a little over half the width, so that copies show on both sides. 
 
 - [Repeat in rows, a circle or along a line](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/repeat-along-a-grid-or-line.md): Make one, get many: in rows and columns, round a circle or along a line. Change one, all change.
 - [Pixel art editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/pixel-by-pixel.md) in Pen and brush tools: Colour single squares from a small palette, see the real size beside it, and step through frames.
+- Alternative to [Knitting and cross-stitch chart with row counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/craft-chart-with-row-counter.md) in Pen and brush tools: Squares hold stitch signs; then the chart is followed row by row, with the row written out in words.

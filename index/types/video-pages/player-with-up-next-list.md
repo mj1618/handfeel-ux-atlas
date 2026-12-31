@@ -3,7 +3,7 @@
 
 The player and its facts on the left, a list of what to watch next on the right.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Libraries where people watch one thing after another: webinars, product tutorials, a video channel, training clips

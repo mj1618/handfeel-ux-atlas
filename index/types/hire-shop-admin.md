@@ -4,7 +4,7 @@
 Rent things out and know what is out, with whom, until when, and what is ready to go again.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: rental reservations, rental management, rental fleet admin, equipment rental software, tool hire, hire bookings admin, hire items admin, rental inventory, pickup and return, check in and check out, rental calendar, turnaround.
+7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: rental reservations, rental management, rental fleet admin, equipment rental software, tool hire, hire bookings admin, hire items admin, rental inventory, pickup and return, check in and check out, rental calendar, turnaround, car hire handover, vehicle handover, rental car check-out, rental pick-up inspection, car rental counter, hand over the keys, vehicle condition report, rental agreement signature, self-service car pick-up.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If staff at the counter hand out and take back all day: **Pick-ups and returns by day** (`pickups-and-returns-today`). Next customer on top, checks in the row, nothing else.
 - If you hold deposits or charge for damage: **Return check with deposit** (`return-check`). The amount follows from four answers, and the customer can watch.
 - If several people clean, check and repair: **Turnaround board from return to ready** (`ready-again-board`). The next booking decides what is done first.
+- If you hand over a car or a machine, and damage or fuel is settled at the return: **Hand over a hire car** (`hand-over-a-hire-car`). Marks, fuel and km are agreed and signed before the key leaves the shop.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Hire timeline by item | When is it free? | Whoever takes bookings | 14 days, all items | Fair, six days | High: dragging and clashes |
 | Hire items list with status | What is ready now? | Shop manager | Every item | Good, a long list | Medium |
 | Pick-ups and returns by day | Who comes next? | Counter staff | One day | Very good | Low |
+| Hand over a hire car | Is everything agreed and signed? | Counter staff, or the driver | One car | Very good, one step each | High: car drawings, signature |
 | Return check with deposit | How much goes back? | Counter staff | One item | Very good | Medium |
 | Turnaround board from return to ready | What do I clean first? | Workshop | Items in the shop | Good, one column | Medium |
 
@@ -49,12 +51,17 @@ Every single item under its kind: ready, out, late, to clean or in repair, and w
 Two columns for one day: what goes out and what comes back, by time. Best for: The counter: whoever stands there sees who comes next. Avoid when: You look for a certain customer or plan next week.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/pickups-and-returns-today.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/pickups-and-returns-today.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/pickups-and-returns-today-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/pickups-and-returns-today.html)
 
-### 5. Return check with deposit (`return-check`)
+### 5. Hand over a hire car (`hand-over-a-hire-car`)
+
+Driver, damage, fuel, signature, key. The key stays locked until everything before it is done. Best for: Car, van and machine hire, where damage and fuel are settled when it comes back. Avoid when: A drill or a tent: "Handed out" in the list of the day is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/hand-over-a-hire-car.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/hand-over-a-hire-car.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/hand-over-a-hire-car-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/hand-over-a-hire-car.html)
+
+### 6. Return check with deposit (`return-check`)
 
 Four yes-or-no checks. The deposit to give back and where the item goes follow from them. Best for: Items that come back dirty, broken or late, and shops that hold a deposit. Avoid when: Cheap things without a deposit: one press on Take back is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/return-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/return-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/return-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/return-check.html)
 
-### 6. Turnaround board from return to ready (`ready-again-board`)
+### 7. Turnaround board from return to ready (`ready-again-board`)
 
 To clean, to check, in repair, ready: each item moves on, the one needed first on top. Best for: Workshops where several people clean, check and repair between hires. Avoid when: One person does it all while the customer waits.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/ready-again-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/ready-again-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/ready-again-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/ready-again-board.html)
@@ -70,9 +77,10 @@ To clean, to check, in repair, ready: each item moves on, the one needed first o
 - Allowing no clash at all. The shop then writes the booking on paper.
 - Asking about damage without showing what was there before.
 - A timeline in which bars can only be moved with a mouse.
+- Giving out the key before the signature. The damage list is then only a claim.
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Customer equipment and service agreements](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans.md), [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Customer equipment and service agreements](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans.md), [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Damage diagrams](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=hire-shop-admin. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.json

@@ -80,4 +80,5 @@ Each row takes two lines: account and what it gets, then amount and unit. Save a
 - [If-then money rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup/if-then-money-rules.md): Rules read as sentences: when this happens, move that much there.
 - [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md): Pay everybody the right amount on time, and explain each amount.
 - Alternative to [Direct deposit form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup/direct-deposit-form.md): Copy your account numbers, or send payroll a form that is already filled in.
+- Alternative to [Workplace pension: your share and your employer’s](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing/workplace-pension-share.md) in Starting to invest: Move your percentage: a bar shows what your employer adds, a pay slip what lands in your account.
 - Alternative to [Recurring transfers](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup/recurring-transfers.md): The same amount moves on fixed days, listed by the day it leaves next.

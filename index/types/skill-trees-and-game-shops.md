@@ -4,7 +4,7 @@
 Make your game character stronger: compare things, open skills and buy what is missing.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: talent tree, perk tree, technology tree, tech tree, research tree, passive tree, skill points, item card, stats popup, item tooltip and rarity, loot card, rarity badge, item inspect, game inventory, in-game store, game store, premium currency store, gem packs, in-game purchase dialog, purchase dialog.
+9 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: talent tree, perk tree, technology tree, tech tree, research tree, passive tree, skill points, item card, stats popup, item tooltip and rarity, loot card, rarity badge, item inspect, game inventory, in-game store, game store, premium currency store, gem packs, in-game purchase dialog, purchase dialog, choose one of three, upgrade choice, level up choice, perk picker, perk cards, card reward, roguelike upgrade, draft pick, reroll.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,11 +17,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it is played on a phone or with a controller, or a thing has several actions: **Item details panel** (`item-details-panel`). Nothing depends on hovering, and Wear and Sell have a place.
 - If things are bought with money earned in the game: **In-game shop with coins** (`in-game-shop`). Each card says what gets better, and what is missing if the coins do not reach.
 - If game money is sold for real money: **Premium currency store with real prices** (`premium-currency-store`). It shows the real price of the thing and sells exactly what is missing.
+- If a round lasts minutes and should differ each time: **Pick one of three** (`pick-one-of-three`). Three chance upgrades at each level, chosen in seconds and without a plan. Not tested yet.
 
 ## Compare
 
 | Option | What you decide | Seen without a press | How many fit | Changing your mind | On a phone | Work to build |
 |---|---|---|---|---|---|---|
+| Pick one of three | One of three, now | Three upgrades, with numbers | 3 at a time | For three seconds after | Three rows, thumb reach | Low; balance is the work |
 | Skill tree with branches | Which skill next | What is open now | 10 to 40 | Take back single skills | One branch at a time | Medium |
 | In-game shop with coins | Is it worth my coins? | Price and what improves | 6 to 60 | Give it back, full price | Two columns, sheet | Medium |
 | Item tooltip on hover | Is this better? | Pictures and rarity only | Hundreds | Nothing to undo | Tap opens a sheet | Medium: placing and pinning |
@@ -33,42 +35,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Skill tree with branches (`skill-tree-with-branches`)
+### 1. Pick one of three (`pick-one-of-three`)
+
+At each new level the game stops and offers three chance upgrades. Take one, or swap all three once. Best for: Games in short rounds where every round should go another way. Avoid when: People want to plan a character for weeks. Give them a tree.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/pick-one-of-three.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/pick-one-of-three.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/pick-one-of-three-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/pick-one-of-three.html)
+
+### 2. Skill tree with branches (`skill-tree-with-branches`)
 
 Skills hang on lines. What is lit you have, what has a ring you can learn now. Best for: Role-playing and action games with 10 to 40 skills in two to four directions, and courses that unlock lessons in order. Avoid when: Skills do not depend on each other: a plain list is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/skill-tree-with-branches.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/skill-tree-with-branches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/skill-tree-with-branches-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/skill-tree-with-branches.html)
 
-### 2. In-game shop with coins (`in-game-shop`)
+### 3. In-game shop with coins (`in-game-shop`)
 
 Cards with a price and what gets better. The dialog shows your coins before and after. Best for: Every game with money that is earned by playing. Avoid when: The money costs real money: use the premium currency store for that part.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/in-game-shop.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/in-game-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/in-game-shop-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/in-game-shop.html)
 
-### 3. Item tooltip on hover (`item-tooltip-on-hover`)
+### 4. Item tooltip on hover (`item-tooltip-on-hover`)
 
 Point at a thing: name, rarity and numbers appear, with the difference to what you wear. Best for: Games with a mouse and many things to look through: bags, chests, traders, loot on the ground. Avoid when: Most people play by touch or with a controller, or need to press buttons inside.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/item-tooltip-on-hover.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/item-tooltip-on-hover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/item-tooltip-on-hover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/item-tooltip-on-hover.html)
 
-### 4. Premium currency store with real prices (`premium-currency-store`)
+### 5. Premium currency store with real prices (`premium-currency-store`)
 
 Shows the thing you want in real money and sells exactly the gems that are missing. Best for: Games that sell their own money for real money. Avoid when: You can sell the thing itself for real money: do that, it is clearer still.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/premium-currency-store.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/premium-currency-store.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/premium-currency-store-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/premium-currency-store.html)
 
-### 5. Item details panel (`item-details-panel`)
+### 6. Item details panel (`item-details-panel`)
 
 Choose a thing on the left. The panel on the right shows it large, with bars and its actions. Best for: Touch and controller games, and things with several actions such as wear, use, sell. Avoid when: People only need a quick look at dozens of things.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/item-details-panel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/item-details-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/item-details-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/item-details-panel.html)
 
-### 6. Talent grid with ranks (`talent-grid-with-ranks`)
+### 7. Talent grid with ranks (`talent-grid-with-ranks`)
 
 Press a card to put a point in, minus to take it out. Deeper rows open after enough points. Best for: Games with levels inside each talent, and people who like to try combinations before they decide. Avoid when: Each skill does something entirely new: a tree explains that better.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/talent-grid-with-ranks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/talent-grid-with-ranks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/talent-grid-with-ranks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/talent-grid-with-ranks.html)
 
-### 7. Technology tree in columns (`technology-tree-in-columns`)
+### 8. Technology tree in columns (`technology-tree-in-columns`)
 
 Ages stand from left to right. Press a goal far ahead and all steps on the way are lined up. Best for: Strategy and building games, product or learning plans in which steps take time and depend on several others. Avoid when: Choices close off other choices for good, or there is no order in time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/technology-tree-in-columns.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/technology-tree-in-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/technology-tree-in-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/technology-tree-in-columns.html)
 
-### 8. Round skill tree with zoom (`round-skill-tree`)
+### 9. Round skill tree with zoom (`round-skill-tree`)
 
 A map of many small bonuses around you. Press a far one and see the shortest way and its price. Best for: Games for people who like to plan, with 40 to 1,500 small bonuses and many ways to the same goal. Avoid when: New players must choose within seconds: the size frightens them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/round-skill-tree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/round-skill-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/round-skill-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/round-skill-tree.html)
@@ -85,6 +92,7 @@ A map of many small bonuses around you. Press a far one and see the shortest way
 - Greyed-out things without the reason. Say how many coins or which level is missing.
 - Countdowns and "only today" that push people, above all children, into paying.
 - Doing something for good on the first press, with no way back.
+- Upgrade cards that appear under a finger that is still fighting. Take no press for half a second.
 
 ## Often used with it
 
