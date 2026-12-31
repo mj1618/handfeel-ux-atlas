@@ -3,7 +3,7 @@
  "name": "Pay runs and payslips",
  "section": "people-hr",
  "job": "Pay everybody the right amount on time, and explain each amount.",
- "summary": "Payroll table, changes review, guided pay run, payslip, pay correction and staff preview.",
+ "summary": "Payroll overview, payroll table, changes review, guided pay run, payslip, pay correction and staff preview.",
  "usefulness": 48,
  "aka": [
   "payroll",
@@ -18,7 +18,12 @@
   "payroll variance",
   "pay correction",
   "gross to net",
-  "wage run"
+  "wage run",
+  "payroll dashboard",
+  "payroll report",
+  "payroll overview",
+  "payroll home",
+  "payroll cost by month"
  ],
  "tags": [
   "payroll",
@@ -27,7 +32,9 @@
   "employees",
   "table",
   "compare",
-  "deadline"
+  "deadline",
+  "dashboard",
+  "report"
  ],
  "decide": [
   {
@@ -64,6 +71,11 @@
    "if": "You build a whole payroll product",
    "use": "pay-run-changes-review",
    "because": "Start with it as the last step after the table. Then add the payslip and the correction."
+  },
+  {
+   "if": "People open payroll and ask: when is the next pay, is it ready, what did we spend?",
+   "use": "next-run-and-year-so-far",
+   "because": "It answers the three in that order and leads into the pay run. It does not replace the review."
   }
  ],
  "compare": {
@@ -123,6 +135,14 @@
     "Asking the person who knows",
     "Any: everybody checks one",
     "Made for it"
+   ],
+   "next-run-and-year-so-far": [
+    "Payroll and the owner",
+    "Next pay, then the year",
+    "Any day",
+    "Naming what is missing",
+    "Any: it shows sums",
+    "Good: next pay comes first"
    ]
   }
  },
@@ -150,7 +170,8 @@
   "Taking back an overpayment without asking. In many places the employee has to agree, and to the instalments too.",
   "A payslip that starts with codes and gross figures. People look for one number: what arrives in the account.",
   "“N/A” or an empty field without a reason. Say why somebody cannot have overtime.",
-  "Sending the payslip or details of pay in the text of an email or a lock screen notice."
+  "Sending the payslip or details of pay in the text of an email or a lock screen notice.",
+  "A month that costs half as much again and nobody says why. Name the third payday."
  ],
  "usedIn": [
   "hr-screen",
@@ -164,7 +185,10 @@
   "rosters",
   "confirmations",
   "status-trackers",
-  "people-directories"
+  "people-directories",
+  "dashboards",
+  "stat-tiles",
+  "tax-returns"
  ],
  "sources": [
   {
@@ -262,6 +286,30 @@
    "publisher": "Paycom",
    "howUsed": "Employees see how their pay is made up, are told about missing clock times, fix them and approve their own pay before it is final. They cannot change their rate. Basis for pay-preview-before-payday.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Payroll hub page",
+   "url": "https://docs.restaurant365.com/docs/payroll-hub-page",
+   "publisher": "Restaurant365",
+   "howUsed": "Payday, last moment to send, likely amount, what is not ready, and earlier runs.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "SmartHR: payroll dashboard",
+   "url": "https://smarthr.dreamstechnologies.com/html/payroll-dashboard.html",
+   "publisher": "Dreams Technologies",
+   "howUsed": "The ordinary look of such a page in an admin template.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Payroll",
+   "url": "https://www.odoo.com/documentation/18.0/applications/hr/payroll.html",
+   "publisher": "Odoo",
+   "howUsed": "Warnings, pay runs and cost on the first page of payroll.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -521,6 +569,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "pay-runs/next-run-and-year-so-far",
+     "as": "alternative"
+    },
+    {
      "ref": "pay-runs/step-by-step-pay-run",
      "as": "alternative"
     }
@@ -672,6 +724,119 @@
     902
    ],
    "previewPhone": "web/people-hr/pay-runs/previews/explained-payslip-phone.jpg"
+  },
+  {
+   "id": "next-run-and-year-so-far",
+   "name": "Payroll dashboard",
+   "usefulness": 43,
+   "idea": "The next pay with its deadline and what is missing, then the cost of each month and its pay runs.",
+   "bestFor": "The first page of a payroll product, and owners who ask what staff cost.",
+   "avoidWhen": "Payroll is one press a month for five people: the pay run itself is enough.",
+   "tradeoffs": {
+    "gains": [
+     "What stops the next pay is named, with a button to fix it",
+     "Explains the months that cost more: three paydays"
+    ],
+    "costs": [
+     "Not a place to change pay: that is one press further",
+     "The amount is only likely until it is approved"
+    ]
+   },
+   "seenIn": [
+    "Restaurant365",
+    "Odoo",
+    "SmartHR"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Next pay: day, period, people, likely amount and the difference to last time",
+     "What is missing, one line each with a button",
+     "One main button and the last moment to approve",
+     "What is due after that: health fund, tax, super, next pay",
+     "Cost of the year, a column per month in three parts",
+     "The pay runs of the chosen month"
+    ],
+    "flow": [
+     "Read whether something is missing",
+     "Fix it from its line, or open the pay run",
+     "Look at what leaves the account in the next weeks",
+     "Press a month: its pay runs appear below, with people, tax and cost"
+    ],
+    "behaviour": [
+     "Blockers first and red, things that only wait are amber",
+     "“Likely” stands by every amount that is not approved",
+     "The month that is not finished is paler",
+     "A month with three paydays says so",
+     "After approval the main button turns quiet and the page says until when it can be taken back"
+    ],
+    "states": [
+     "Default: 3 things missing",
+     "Nothing missing",
+     "Approved",
+     "Too late: when the money arrives now",
+     "Another month",
+     "First year: nothing to compare with"
+    ],
+    "keyboard": [
+     "Tab: missing things, the button, months, pay runs",
+     "Left and Right: between months, Enter: choose"
+    ],
+    "phone": "Next pay first, then what is due, the year with narrow columns, and the pay runs as blocks with the cost.",
+    "a11y": [
+     "Each column is a button that says month, cost and number of paydays",
+     "The table below has the same figures as the columns"
+    ],
+    "copy": [
+     "“Approve by tomorrow, Tue 29 December, 4 pm”",
+     "“$485 less than on 17 December”",
+     "“3 things are missing”, not “3 exceptions”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Next pay and what is missing; the year below"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A reminder the day before the last moment"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "“Approve by 4 pm, 2 things missing”"
+    }
+   ],
+   "alternatives": [
+    "pay-run-changes-review",
+    "dashboards",
+    "tax-returns"
+   ],
+   "states": [
+    "default",
+    "nothing-missing",
+    "approved",
+    "too-late",
+    "other-month",
+    "first-year"
+   ],
+   "height": 1000,
+   "width": "full",
+   "apps": [
+    "hr",
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/people-hr/pay-runs/next-run-and-year-so-far.html",
+   "preview": "web/people-hr/pay-runs/previews/next-run-and-year-so-far.jpg",
+   "previewSize": [
+    1020,
+    850
+   ],
+   "previewPhone": "web/people-hr/pay-runs/previews/next-run-and-year-so-far-phone.jpg"
   },
   {
    "id": "step-by-step-pay-run",

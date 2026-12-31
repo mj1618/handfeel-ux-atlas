@@ -3,7 +3,7 @@
 
 The owner’s photo beside a visitor’s photo of the same corner, with both dates.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels, holiday homes and venues that are booked and paid before anybody sees them.

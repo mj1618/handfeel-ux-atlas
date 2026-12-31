@@ -3,7 +3,7 @@
 
 A page full of work pictures, with the person in one slim line on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Photographers, illustrators, makers, architects, and anybody whose work can be judged by eye.
@@ -94,6 +94,7 @@ Name and line on top, then Follow, Message and About in one row. The filters scr
 - [Bento grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
 - [Storefront with product grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-storefront-with-product-grid.md) in Seller pages in a marketplace: A slim header with the seller, then all their products with kinds beside them.
 - [Link in bio page](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/link-in-bio-page.md): One narrow column: picture, one line and a short list of large links.
+- Alternative to [Skills with proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/skills-with-proof.md): Press a skill to see the projects, years, reviews and people that back it up.
 
 ## Tested by agents, not by people
 

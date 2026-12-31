@@ -3,7 +3,7 @@
 
 The agenda is the page. Everybody writes notes, decisions and tasks under the topic at hand.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team meetings with several topics, and companies where recording is not allowed.
@@ -82,3 +82,4 @@ One column. The writing box stays at the bottom of the screen above the keyboard
 - [Action items and decisions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/action-items-and-decisions.md): Two short lists: what was decided, and who does what by when. One press sends the tasks on.
 - [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
 - Alternative to [Stand-up that walks the board](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins/walk-the-board-standup.md) in Team check-ins: The board shows one person’s cards at a time, with a two-minute clock and a Next button.
+- Alternative to [Notes by kind of meeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/notes-by-kind-of-meeting.md): Each kind of meeting has its own parts and things to listen for; the calendar title picks the kind.

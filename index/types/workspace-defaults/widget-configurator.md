@@ -3,7 +3,7 @@
 
 Settings on the left, the working widget on the right, then one code to paste.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chat, booking, form and review widgets that customers put on their own website.

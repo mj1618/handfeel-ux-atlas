@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steps across many pages</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ol, ul { margin: 0; } ol, ul { padding: 0; list-style: none; } :is(h1, h2)[tabindex]:focus { outline: 0; } [hidden] { display: none !important; }
+  .skip { position: absolute; left: 8px; top: 8px; z-index: 30; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); transform: translateY(-80px); } .skip:focus { transform: none; }
+  .site { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .site a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; font-weight: var(--fw-strong); }
+  .cols { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-16); align-items: start; } .one { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { font-size: 32px; line-height: 40px; letter-spacing: -.022em; font-weight: var(--fw-strong); text-wrap: balance; } .from { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin-bottom: 4px; } .lead { margin-top: var(--sp-2); font-size: var(--fs-16); line-height: 26px; color: var(--text-muted); max-width: 60ch; }
+  .prose { margin-top: var(--sp-5); font-size: var(--fs-16); line-height: 26px; max-width: 62ch; } .prose p { margin-bottom: var(--sp-3); } .prose .ui-btn { margin: var(--sp-2) 0 var(--sp-3); }
+  .next { margin-top: var(--sp-8); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .next p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .next a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--accent); }
+  .partof > h2 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .journey + .journey { margin-top: var(--sp-6); } .jname { display: inline-block; padding: 2px 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); color: var(--accent); text-underline-offset: 3px; } .journey .ui-btn--link { font-size: var(--fs-13); }
+  /* Stops on a line. The line runs from the first number to the last. */
+  .stops { margin-top: var(--sp-3); } .stop { position: relative; padding-left: 44px; } .stop::before { content: ""; position: absolute; left: 13px; top: 24px; bottom: -14px; width: 2px; background: var(--line-press); } .stop:last-child::before { display: none; }
+  .no { position: absolute; left: 0; top: 8px; z-index: 1; display: grid; place-items: center; box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line-field); background: var(--surface); font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .is-here > .no { background: var(--text); border-color: var(--text); color: var(--surface); }
+  .head { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; line-height: 22px; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .stop:last-child .head[aria-expanded="false"] { border-bottom-color: transparent; } .is-here > h3 .head { font-weight: var(--fw-strong); } .head:hover span { text-decoration: underline; text-underline-offset: 3px; } .head span { flex: 1; min-width: 0; } .head .ui-icon { color: var(--text-muted); transition: rotate var(--dur-1); } .head[aria-expanded="true"] .ui-icon { rotate: 180deg; } .head[aria-expanded="true"] { border-color: transparent; } .stop h3 { font: inherit; }
+  .in { padding: 0 0 var(--sp-4); border-bottom: 1px solid var(--line); } .stop:last-child .in { border: 0; } .in p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin-bottom: 4px; } .in a { display: block; padding: 6px 0; line-height: 22px; color: var(--accent); text-underline-offset: 3px; } .in a[aria-current] { position: relative; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; } .in a[aria-current]::before { content: ""; position: absolute; left: -35px; top: 12px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 4px var(--surface); } .in small { display: inline-block; width: 100%; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); } .or { color: var(--text-muted); font-size: var(--fs-13); }
+  .big .stop { padding-left: 52px; } .big .head { min-height: 56px; font-size: var(--fs-16); } .big .no { top: 14px; } .big .stop::before { top: 30px; bottom: -20px; }
+  .bar { display: none; }
+  @media (max-width: 860px) {
+    .site { padding: 0 var(--sp-4); } .cols { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4) var(--sp-12); gap: var(--sp-8); } .one { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 26px; line-height: 32px; } .in a { padding: 11px 0; } .in a[aria-current]::before { top: 17px; } .jname { padding: 10px 0; } .next a { min-height: 44px; }
+    .bar { display: block; border-bottom: 1px solid var(--line); background: var(--bg); } .bar button { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 60px; padding: 8px var(--sp-4); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .bar .no { position: static; flex: none; background: var(--text); border-color: var(--text); color: var(--surface); } .bar .ui-two { flex: 1; min-width: 0; } .bar .ui-two > span { font-weight: var(--fw-strong); } .cols > aside { border-top: 1px solid var(--line); padding-top: var(--sp-6); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to the page</a>
+<header class="site"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><a href="#hire">Staff pages</a></header>
+<div class="bar" id="bar"></div>
+<main id="main" tabindex="-1" style="outline:0"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="steps" aria-label="All steps"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="steps-in"></div></dialog>
+<script>
+  const $ = (s, r = document) => r.querySelector(s), I = ui.icon;
+  /* The pages exist already and belong to different teams. A journey only puts them in order. */
+  const PAGES = {
+    'ask-for-a-role': ['Ask for a new role', 'Finance', 'Say what the person will do and what it costs a year. Your director answers within five working days.', 'You need this before you talk to anybody, also when you replace somebody who left.', 'Ask for a role'],
+    'pay-bands': ['Pay bands', 'People team', 'Every role has a band with a lowest and a highest salary. Start in the lower half, so there is room to grow.', 'Ask us before you promise more than the band allows.'],
+    'job-ad': ['How to write a job ad', 'People team', 'Say in the first lines what the person will do on an ordinary Tuesday. Then the pay, the place and the hours.', 'Ask for no more than five things. Long lists keep good people away.'],
+    'publish-ad': ['Publish a job ad', 'Marketing', 'Send us the text by noon and it is on the careers page the next morning.', 'An ad stays up for three weeks. You can end it earlier.', 'Send the ad'],
+    'interviews': ['Plan the interviews', 'People team', 'Two talks are enough: one about the work, one with the team. Give everybody the same questions.', 'Tell people within three days, also when the answer is no.'],
+    'references': ['Ask for references', 'People team', 'Ask the person first, then call two people they worked with. Ten minutes each.', 'Write down what you heard and send it to us. We keep it for six months.'],
+    'offer': ['Send an offer', 'People team', 'We write the letter and the contract. Tell us the pay, the first day and the manager.', 'The person has a week to answer. Do not order anything before they sign.', 'Ask for the letter'],
+    'laptop': ['Order a laptop', 'IT', 'Choose the light one for office work or the strong one for design and video. It takes about ten working days to arrive.', 'IT sets it up and puts it on the desk the day before. For somebody at home, give us their address.', 'Order a laptop'],
+    'accounts': ['Ask for accounts', 'IT', 'Tell us the first day and which programs the person needs. Email and calendar are always included.', 'The first password goes to the manager, on paper.', 'Ask for accounts'],
+    'first-week': ['Your first week', 'Employee handbook', 'On the first morning there is a laptop, a buddy and a tour. By Friday you agree the goals for the first month.', 'Send this page to the new person a few days before they start.'],
+    'buddy': ['Be a buddy', 'Employee handbook', 'You answer the small questions for the first month: where, who and how. Plan lunch on the first day.', 'You need no training. Fifteen minutes a day is enough.'],
+    'return': ['Return old equipment', 'IT', 'Bring the old laptop and its charger to the IT desk. We wipe it and give you a receipt.', 'Copy nothing yourself: your files are on the server.'],
+    'damage': ['Report a fault', 'IT', 'Tell us what happened and since when. A photo helps.', 'We answer the same day and lend you another one if you cannot work.', 'Report a fault'],
+  };
+  const JOURNEYS = {
+    hire: { name: 'Hire somebody', lead: 'From the first idea to the first week, in the order that works. It takes about ten weeks.', steps: [['Get the role agreed', 'Before you tell anybody about it.', 'ask-for-a-role', 'pay-bands'], ['Find people', '', 'job-ad', 'publish-ad'], ['Choose one', 'About three weeks after the ad.', 'interviews', 'references'], ['Make the offer', '', 'offer'], ['Prepare the first day', 'Two weeks before, once the contract is signed.', 'laptop', 'accounts'], ['Welcome them', '', 'first-week', 'buddy']] },
+    replace: { name: 'Replace broken equipment', lead: 'From the fault to a new one on your desk.', steps: [['Say what is wrong', '', 'damage'], ['Get a new one', 'Only after IT says it cannot be repaired.', 'laptop'], ['Bring back the old one', '', 'return']] },
+  };
+  /* What a person opened stays open while they move from page to page, for this visit. */
+  const open = { hire: new Set(), replace: new Set() }; let came = 'hire', last = null;
+  const stepOf = (j, id) => JOURNEYS[j].steps.findIndex((s) => s.slice(2).includes(id)), inJ = (id) => Object.keys(JOURNEYS).filter((j) => stepOf(j, id) >= 0);
+  const stops = (j, id, where) => `<ol class="stops">${JOURNEYS[j].steps.map(([name, note, ...pages], n) => { const o = open[j].has(n), here = id && stepOf(j, id) === n, key = `${where}-${j}-${n}`; return `<li class="stop${here ? ' is-here' : ''}"><span class="no" aria-hidden="true">${n + 1}</span><h3><button class="head" aria-expanded="${o}" aria-controls="${key}" data-j="${j}" data-n="${n}"><span><span class="ui-sr">Step ${n + 1}: </span>${name}${here ? '<span class="ui-sr">, you are in this step</span>' : ''}</span>${I('chevron-down', 'sm')}</button></h3><div class="in" id="${key}"${o ? '' : ' hidden'}>${note ? `<p>${note}</p>` : ''}${pages.map((p) => `<a href="#${p}" data-j="${j}"${p === id ? ' aria-current="page"' : ''}>${PAGES[p][0]}<small>${PAGES[p][1]}</small></a>`).join('')}</div></li>`; }).join('')}</ol>`;
+  const all = (j) => { const every = open[j].size === JOURNEYS[j].steps.length; return `<button class="ui-btn ui-btn--link" data-all="${j}" aria-expanded="${every}">${every ? 'Hide all steps' : 'Show all steps'}</button>`; };
+  const journey = (j, id, where) => `<section class="journey" data-box="${where}-${j}"><a class="jname" href="#${j}">${JOURNEYS[j].name}: step by step</a>${stops(j, id, where)}</section>`;
+  const partOf = (id, where) => { const l = inJ(id).sort((a, b) => (b === came) - (a === came)); return `<div class="partof"><h2>${l.length > 1 && !came ? 'Part of two journeys' : 'Part of'}</h2>${journey(l[0], id, where)}${l[1] ? `<section class="journey"><h2 class="ui-small ui-muted" style="font-weight:400">Also part of</h2><a class="jname" href="#${l[1]}">${JOURNEYS[l[1]].name}: step by step</a></section>` : ''}</div>`; };
+  function draw(moved) {
+    const id = location.hash.slice(1) || 'laptop', J = JOURNEYS[id], fresh = id !== last; last = id;
+    if (J) { came = id; document.title = `${J.name}: step by step`; $('#bar').innerHTML = ''; $('#main').innerHTML = `<div class="one"><h1 tabindex="-1">${J.name}: step by step</h1><p class="lead">${J.lead}</p><div class="big" style="margin-top:20px">${all(id)}${stops(id, null, 'o')}</div></div>`; }
+    else if (PAGES[id]) {
+      const [name, team, a, b, act] = PAGES[id], l = inJ(id); if (!l.includes(came)) came = l[0]; const S = JOURNEYS[came].steps, n = stepOf(came, id); if (fresh) open[came].add(n); document.title = `${name}, ${team}`;
+      const row = S.flatMap((s, i) => s.slice(2).map((p) => [p, i])), after = row[row.findIndex((x) => x[0] === id) + 1];
+      $('#bar').innerHTML = `<button data-ui-dialog="steps"><span class="no" aria-hidden="true">${n + 1}</span><span class="ui-two"><span>${JOURNEYS[came].name}</span><small>Step ${n + 1} of ${S.length}: ${S[n][0]}</small></span>${I('chevron-down')}</button>`;
+      $('#main').innerHTML = `<div class="cols"><article><p class="from">${team}</p><h1 tabindex="-1">${name}</h1><div class="prose"><p>${a}</p><p>${b}</p>${act ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-act>${act}</button>` : ''}</div>
+        <div class="next">${after ? `<p>${after[1] === n ? `Also in step ${n + 1}` : `Next, step ${after[1] + 1}: ${S[after[1]][0]}`}</p><a href="#${after[0]}">${PAGES[after[0]][0]}${I('arrow-right', 'sm')}</a>` : `<p>This was the last step of ${JOURNEYS[came].name}</p><a href="#${came}">See all steps${I('arrow-right', 'sm')}</a>`}</div></article><aside aria-label="Step by step">${partOf(id, 's')}</aside></div>`;
+    }
+    if (moved) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); }
+  }
+  const sheet = $('#steps'); sheet.addEventListener('ui:open', () => { $('#steps-in').innerHTML = partOf(last, 'p'); });
+  document.addEventListener('click', (e) => {
+    const h = e.target.closest('.head'), a = e.target.closest('[data-all]'), l = e.target.closest('a[href^="#"]');
+    if (h) { const s = open[h.dataset.j], n = +h.dataset.n, on = !s.has(n); on ? s.add(n) : s.delete(n); document.querySelectorAll(`.head[data-j="${h.dataset.j}"][data-n="${n}"]`).forEach((x) => { x.setAttribute('aria-expanded', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); const b = $(`[data-all="${h.dataset.j}"]`); if (b) b.outerHTML = all(h.dataset.j); }
+    if (a) { const j = a.dataset.all, s = open[j], every = s.size === JOURNEYS[j].steps.length; s.clear(); if (!every) JOURNEYS[j].steps.forEach((_, n) => s.add(n)); draw(); $(`[data-all="${j}"]`).focus(); }
+    if (l && l.id !== 'skip') { if (l.dataset.j) came = l.dataset.j; if (sheet.open) { sheet.close(); if (l.hash === location.hash || (!location.hash && l.hash === '#laptop')) $('h1').focus(); } }
+    if (e.target.closest('[data-act]')) ui.toast('The form opens here. It is the same one as before, only the steps beside it are new.');
+  });
+  $('#skip').addEventListener('click', (e) => { e.preventDefault(); $('#main').focus(); });
+  addEventListener('hashchange', () => draw(true));
+  document.addEventListener('ui:state', () => { const s = ui.state, to = { 'all-steps': 'hire', 'other-journey': 'laptop', 'last-step': 'buddy' }[s]; open.hire.clear(); open.replace.clear(); came = s === 'other-journey' ? 'replace' : 'hire'; last = null; if (s === 'all-steps') open.hire.add(0); if (to) history.replaceState(null, '', '#' + to); draw(); });
+</script>
+</body>
+</html>

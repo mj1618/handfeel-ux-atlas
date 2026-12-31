@@ -3,7 +3,7 @@
 
 Tick what you want, see the size and the time, and get an email when the file is ready.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product with accounts. It answers most requests for a copy without a person in between.

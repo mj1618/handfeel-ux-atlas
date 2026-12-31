@@ -4,7 +4,7 @@
 See what you have earned or saved, use it, and invite friends for a reward.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: loyalty program, rewards page, points balance, refer a friend, referral program, invite friends, membership tiers, VIP levels, stamp card, punch card, redeem points, rewards account, customer loyalty, give and get, delivery pass, delivery subscription, free shipping membership, delivery saver, paid membership, free delivery subscription, free delivery plan, seasonal tiers, season levels, rewards club, levels that reset, loyalty season, seller club, loyalty challenges, quarterly tiers.
+10 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: loyalty program, rewards page, points balance, refer a friend, referral program, invite friends, membership tiers, VIP levels, stamp card, punch card, redeem points, rewards account, customer loyalty, give and get, delivery pass, delivery subscription, free shipping membership, delivery saver, paid membership, free delivery subscription, free delivery plan, seasonal tiers, season levels, rewards club, levels that reset, loyalty season, seller club, loyalty challenges, quarterly tiers, points calculator, rewards calculator, miles calculator, status points calculator, how many points will I earn, earn estimator.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If points can end, or people ask where theirs went: **Points history with expiry dates** (`points-history`). Every change has a reason and a date, so nobody has to write to support.
 - If you are building the side where the shop sets the rules: **Loyalty program setup with a cost preview** (`program-setup`). It shows the cost on real orders before anybody is promised anything.
 - If customers come often, and you want a fresh goal every few months: **Levels that start again each season** (`levels-by-season`). Everybody starts at zero with a few clear tasks, and the last day is always in view.
+- If people ask what joining would bring them, before they buy: **Points you would earn** (`points-you-would-earn`). They type what they spend, and see the points, what these buy, and each level side by side.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Points history with expiry dates | Where did my points go? | Nothing: it explains | People with a doubt | Medium: a statement | Medium: which points go first |
 | Levels that start again each season | What is left this season? | Tasks within three months | Every member | Medium: a restart needs explaining | High: tasks, seasons, returns |
 | Loyalty program setup with a cost preview | What will this cost us? | Does not apply | The shop owner | Medium | High: runs on past orders |
+| Points you would earn | What would I earn? | Spending, worked out ahead | Anybody, before joining | High: one amount in | Low: rates and one sum |
 
 ## Options
 
@@ -80,6 +82,11 @@ A few tasks lift you a level with its own reward, and every season starts at zer
 New idea, not seen in a product yet. Set points and rewards; beside them, what last month's orders would have cost you. Best for: Shop and booking software whose customers run their own loyalty program. Avoid when: You run one program yourself and have an analyst: a spreadsheet does the job.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/program-setup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/rewards-referrals/previews/program-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/rewards-referrals/previews/program-setup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/rewards-referrals/program-setup.html)
 
+### 10. Points you would earn (`points-you-would-earn`)
+
+Type what you spend in a year, or choose one order, and compare the points at each level. Best for: Shops, airlines and hotels whose levels earn at different rates, on the page about joining. Avoid when: Everybody earns the same: one sentence says it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-you-would-earn.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/rewards-referrals/previews/points-you-would-earn.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/rewards-referrals/previews/points-you-would-earn-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/rewards-referrals/points-you-would-earn.html)
+
 ## Pitfalls
 
 - A balance with no word about what it is worth
@@ -95,9 +102,10 @@ New idea, not seen in a product yet. Set points and rewards; beside them, what l
 - Changing the value of points people already have
 - A free trial that turns into a payment without a word. Say the date and the amount at the button, and write three days before.
 - Selling a delivery pass to somebody who orders twice a year. They leave angry, and ask for the money back.
+- A calculator that shows only the points of the highest level. Start with the level people have, and say from which month it goes up.
 
 ## Often used with it
 
-[My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Loyalty and membership cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards.md), [Partner, sponsor and referral pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md), [Quiz and campaign pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md), [Praise, birthdays and work anniversaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-recognition.md)
+[My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Loyalty and membership cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards.md), [Partner, sponsor and referral pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md), [Quiz and campaign pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md), [Praise, birthdays and work anniversaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-recognition.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=rewards-referrals. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.json

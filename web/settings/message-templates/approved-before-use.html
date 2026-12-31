@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat templates that must be approved</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; } .page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  .panes { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+  .tpl { width: 100%; font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; } .tpl:hover { background: var(--wash-1); } .tpl[aria-current="true"] { background: var(--wash-2); } .tpl .ui-status { white-space: normal; font-size: var(--fs-13); }
+  .one { display: grid; gap: var(--sp-6); } .one__head { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; } .one__head > div { flex: 1; min-width: 200px; } .one h2 { font-size: var(--fs-20); line-height: 28px; } .one h3 { font-size: var(--fs-14); line-height: 20px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); } .ver { display: grid; grid-template-rows: auto 1fr; gap: var(--sp-2); min-width: 0; } .ver p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .chat { padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); align-self: stretch; } .say { max-width: 360px; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: var(--surface); border: 1px solid var(--line); line-height: 22px; white-space: pre-line; overflow-wrap: anywhere; } .say b { font-weight: var(--fw-strong); } .say mark { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); color: inherit; border-radius: 3px; padding: 0 2px; text-decoration: none; }
+  .say--wait { border-style: dashed; border-color: var(--line-press); }
+  .ed { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; } #txt { min-height: 176px; line-height: 24px; } .flds { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chk { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .chk li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; color: var(--text-muted); } .chk li .ui-icon { margin-top: 2px; } .chk .is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .back.ui-btn { display: none; } .demo { justify-content: center; }
+  @media (max-width: 860px) { .panes, .ed { grid-template-columns: minmax(0, 1fr); } .panes[data-show=one] .list, .panes[data-show=list] .one { display: none; } .back.ui-btn { display: inline-flex; justify-self: start; margin-left: -8px; } .ed { gap: var(--sp-5); } }
+  @media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); } .chat { padding: var(--sp-3); } .one__head .ui-btn { flex: 1; } }
+@media (max-width: 640px) { .page { padding-bottom: 104px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Messages</a></li></ol></nav><div class="ui-pagehead__title"><h1>Chat templates</h1></div><p class="ui-pagehead__lead">The chat service checks each text before you may send it, usually within a day.</p></header>
+  <div class="panes" id="panes" data-show="list"><nav class="list" aria-label="Templates"><ul class="ui-list" id="list"></ul></nav><section class="one" id="one" aria-label="Template"></section></div>
+</main>
+<script>
+/* Coburn Heating and Cooling, an invented business, as in the other options. It is Monday 28 December, 2:30 pm. The chat service is not named. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const EX = { 'First name': 'Priya', Day: 'Wednesday 30 December', 'Time window': '8 to 10 am', Service: 'yearly heater service', Technician: 'Malik', 'Our phone': '03 5550 0177' }, TOKEN = /\{([^{}\n]*)\}/g;
+const DATA = () => [
+  { id: 'reminder', n: 'Booking reminder', when: '2 days before the visit', live: ['Hi {First name}, {Technician} comes on {Day}, {Time window}, for your {Service}. Reply here if you need another day.', 'approved 3 December'], next: ['Hi {First name}, {Technician} comes on {Day}, {Time window}, for your {Service}. Please keep the space around the heater clear. Reply here if you need another day.', 'sent today, 10:20 am'], st: 'wait' },
+  { id: 'way', n: 'Technician on the way', when: 'When driving starts', live: ['Hi {First name}, {Technician} is on the way and arrives in about 20 minutes.', 'approved 3 December'], st: 'ok' },
+  { id: 'yearly', n: 'Yearly service due', when: '11 months after the last one', live: ['Hi {First name}, your last {Service} was 11 months ago. Would you like a new appointment?', 'approved 12 November'], next: ['Hi {First name}, your {Service} is due. Book this week and WIN a free filter!!! Call {Our phone}', 'refused today, 9:05 am'], st: 'no', why: ['It reads like advertising, but was sent in as a service message.', 'WIN a free filter!!!', 'Take the offer out, or send it in as marketing. Customers have to agree to marketing first.'] },
+  { id: 'late', n: 'Invoice late', when: '3 days after the due day', live: null, next: ['Hi {First name}, we have not seen your payment for {Service} yet. Have you paid already? Then ignore this message.', 'sent today, 1:52 pm'], st: 'new' },
+  { id: 'review', n: 'Ask for a review', when: '1 day after the job', live: ['Hi {First name}, how did it go with {Technician} yesterday? Tell us in one sentence.', 'approved 20 October'], st: 'paused' }];
+const SAYS = { ok: ['ui-status--done', 'Approved'], wait: ['ui-status--part', 'New text waiting, old one runs'], no: ['ui-status--stopped ui-status--bad', 'New text refused, old one runs'], new: ['ui-status--part', 'Waiting, not sent yet'], paused: ['ui-status--stopped ui-status--warn', 'Paused by the chat service'], none: ['ui-status--stopped ui-status--bad', 'Refused, not sent'] };
+let T, cur, editing, draft, kind, run = 0;
+function start(s) { run++; T = DATA(); editing = false; cur = { refused: 'yearly', 'first-text-waiting': 'late', paused: 'review', approved: 'way', editing: 'yearly' }[s] || 'reminder'; if (s === 'editing') edit(); else draw(); $('panes').dataset.show = s === 'default' ? 'list' : 'one'; }
+const t = () => T.find((x) => x.id === cur);
+const filled = (x, hot) => { let h = esc(x).replace(TOKEN, (a, f) => (EX[f] ? `<b>${esc(EX[f])}</b>` : esc(a))); if (hot) h = h.replace(esc(hot), `<mark>${esc(hot)}</mark>`); return h; };
+const ver = (title, sub, text, cls = '', hot) => `<div class="ver"><div><h3>${title}</h3><p>${sub}</p></div><div class="chat"><div class="say ${cls}">${filled(text, hot)}</div></div></div>`;
+function list() { $('list').innerHTML = T.map((x) => `<li><button class="ui-list__row tpl" data-t="${x.id}" ${x.id === cur ? 'aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span>${x.n}</span><span class="ui-status ${SAYS[x.st][0]}">${SAYS[x.st][1]}</span></span></button></li>`).join(''); }
+function draw(focus) {
+  list(); const x = t(), can = !editing;
+  const note = x.st === 'no' || x.st === 'none' ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">${x.why[0]}</p><p>${x.why[2]}</p></div></div>`
+    : x.st === 'paused' ? '<div class="ui-alert ui-alert--warn"><i data-ui-icon="pause"></i><div class="ui-alert__body"><p class="ui-alert__title">Paused until 5:30 pm, because several customers blocked it</p><p>It starts again by itself. After a third pause it is switched off for good, so change the words now.</p></div></div>'
+    : x.st === 'new' ? '<div class="ui-alert ui-alert--info"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p>Nothing goes out by chat yet. Until it is approved, customers get the email.</p></div></div>' : '';
+  const acts = x.st === 'wait' || x.st === 'new' ? '<button class="ui-btn" data-pull>Take it back</button>' : x.st === 'no' || x.st === 'none' ? '<button class="ui-btn" data-again>Ask for another look</button><button class="ui-btn ui-btn--primary" data-edit>Change the words</button>' : `<button class="ui-btn${x.st === 'paused' ? ' ui-btn--primary' : ''}" data-edit>Change the words</button>`;
+  $('one').innerHTML = `<button class="ui-btn ui-btn--ghost back" data-list>${ui.icon('arrow-left')}All templates</button><div class="one__head"><div><h2 tabindex="-1">${x.n}</h2><p class="ui-muted">${x.when}</p></div>${acts}</div>${note}
+    <div class="pair">${x.live ? ver(x.st === 'paused' ? 'Not sent for now' : 'Customers get now', `Version ${x.id === 'reminder' ? 2 : 1}, ${x.live[1]}`, x.live[0]) : ''}${x.next ? ver({ wait: 'Waiting for approval', new: 'Waiting for approval' }[x.st] || 'Refused', `Version ${x.id === 'reminder' ? 3 : x.live ? 2 : 1}, ${x.next[1]}`, x.next[0], 'say--wait', x.why?.[1]) : ''}</div>
+    ${x.st === 'wait' ? '<p>As soon as it is approved, it takes the place of the old one by itself.</p>' : ''}${x.st === 'wait' || x.st === 'new' ? '<div class="ui-row ui-row--wrap demo"><span class="ui-small ui-muted">Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-yes>It is approved</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-no>It is refused</button></div>' : ''}`;
+  ui.enhance($('one')); if (focus) { $('one').querySelector('h2').focus({ preventScroll: true }); if (innerWidth <= 860) scrollTo(0, 0); }
+}
+/* ---- Changing the words: the service’s own rules are checked before it is sent in ---- */
+const RULES = [
+  ['No field at the very beginning or end', (s) => !/^\s*\{[^}]*\}|\{[^}]*\}\s*$/.test(s)], ['Words between two fields', (s) => !/\}\s*\{/.test(s)], ['Only fields that exist', (s) => [...s.matchAll(TOKEN)].every((m) => EX[m[1]]) && !/\{[^}]*$/.test(s)],
+  ['No capitals and exclamation marks in a row', (s) => !/!!|\b[A-Z]{3,}\b/.test(s)], ['Different from the text in use', (s) => s.trim() !== (t().live?.[0] || '') && s.trim() !== '']];
+function edit() {
+  editing = true; const x = t(); list(); draft = (x.next || x.live)[0]; kind = 'service';
+  $('one').innerHTML = `<button class="ui-btn ui-btn--ghost back" data-stop>${ui.icon('arrow-left')}Back</button><div class="one__head"><div><h2 tabindex="-1">${x.n}</h2><p class="ui-muted">${x.live && x.st !== 'paused' ? 'The old text runs until this one is approved.' : 'Nothing is sent by chat until this one is approved.'}</p></div></div>
+    <div class="ed"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="txt">New text</label><textarea class="ui-textarea" id="txt" rows="7" aria-describedby="chk">${esc(draft)}</textarea><div class="flds" role="group" aria-label="Put in a field">${Object.keys(EX).map((f) => `<button class="ui-btn ui-btn--sm" type="button" data-f="${f}">${f}</button>`).join('')}</div></div>
+      <fieldset class="ui-choices"><legend>What is it?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="service" checked><span class="ui-choice__text"><span>Service</span><span class="ui-small ui-muted">About a booking or an invoice they have</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="marketing"><span class="ui-choice__text"><span>Marketing</span><span class="ui-small ui-muted">Offers and news, only to those who agreed</span></span></label></fieldset></div>
+    <div class="ui-stack"><h3>With example values</h3><div class="chat"><div class="say" id="pv"></div></div><p class="ui-small ui-muted">The service sees these examples too.</p><h3>Often refused for</h3><ul class="chk" id="chk" aria-live="polite"></ul></div></div>
+    <div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" data-send><span>Send for approval</span></button><button class="ui-btn ui-btn--lg" data-stop>Cancel</button></div>`; ui.enhance($('one')); pv();
+}
+function pv() { draft = $('txt').value; $('pv').innerHTML = filled(draft) || '<span class="ui-muted">Nothing yet</span>'; const bad = RULES.map(([n, ok]) => [n, ok(draft)]), h = bad.map(([n, ok]) => `<li class="${ok ? '' : 'is-bad'}">${ui.icon(ok ? 'check' : 'alert', 'sm')}<span>${n}<span class="ui-sr">${ok ? ', fine' : ', to change'}</span></span></li>`).join(''); if ($('chk').innerHTML !== h) $('chk').innerHTML = h; return bad.every((b) => b[1]); }
+document.addEventListener('input', (e) => { if (e.target.id === 'txt') pv(); }); document.addEventListener('change', (e) => { if (e.target.name === 'k') kind = e.target.value; });
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button, a'); if (!b) return; const d = b.dataset, x = t();
+  if (b.matches('a[href="#x"]')) e.preventDefault(); if (d.t) { if (editing && draft !== (x.next || x.live)[0] && d.t !== cur) { const keep = draft, was = cur; ui.toast('Your new text was not sent', { action: 'Bring it back', onAction() { cur = was; edit(); $('txt').value = keep; pv(); $('panes').dataset.show = 'one'; } }); } cur = d.t; editing = false; $('panes').dataset.show = 'one'; draw(true); }
+  if ('list' in d) { $('panes').dataset.show = 'list'; $('list').querySelector('[aria-current="true"]').focus(); }
+  if ('edit' in d) { edit(); $('one').querySelector('h2').focus({ preventScroll: true }); $('txt').focus(); } if ('stop' in d) { editing = false; draw(true); }
+  if (d.f) { $('txt').focus(); document.execCommand('insertText', false, `{${d.f}}`); pv(); }
+  if ('send' in d) { if (b.getAttribute('aria-busy')) return; if (!pv()) { $('txt').focus(); return ui.toast('Change what is marked first. It would be refused', { kind: 'bad', replace: true }); } const mine = run; b.setAttribute('aria-busy', 'true'); await wait(700); if (mine !== run || cur !== x.id || !editing) return; x.next = [draft.trim(), 'sent just now']; delete x.why; x.st = x.live && x.st !== 'paused' ? 'wait' : 'new'; if (x.st === 'new') x.live = null; editing = false; draw(true); ui.toast('Sent. We email you when the answer is there'); }
+  if ('pull' in d) { const old = structuredClone(x); x.next = null; x.st = x.live ? 'ok' : 'none'; if (!x.live) { T.splice(T.indexOf(x), 1); cur = T[0].id; } draw(true); ui.toast('Taken back', { action: 'Undo', onAction() { const i = T.findIndex((y) => y.id === old.id); if (i < 0) T.splice(3, 0, old); else T[i] = old; cur = old.id; draw(); } }); }
+  if ('yes' in d) { x.live = [x.next[0], 'approved just now']; x.next = null; x.st = 'ok'; draw(true); ui.toast(`Approved. ${x.n} goes out with the new text`, { kind: 'good' }); }
+  if ('no' in d) { x.st = x.live ? 'no' : 'none'; x.next[1] = 'refused just now'; x.why = ['The service cannot tell what the message is about.', x.next[0].split('. ').pop(), 'Say in one sentence what the customer booked or bought.']; draw(true); }
+  if ('again' in d) { x.st = x.live ? 'wait' : 'new'; x.next[1] = 'sent again just now'; delete x.why; draw(true); ui.toast('A person at the chat service looks at it again, usually within a day'); }
+});
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

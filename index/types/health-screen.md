@@ -4,7 +4,7 @@
 Prepare a patient visit, write it down, and make sure the next step happens.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: clinic software, EHR, EMR, electronic health record, patient record page, patient portal, clinic screen, medical dashboard, practice management, healthcare UI, doctor dashboard.
+6 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: clinic software, EHR, EMR, electronic health record, patient record page, patient portal, clinic screen, medical dashboard, practice management, healthcare UI, doctor dashboard, clinic day list, today's patients, doctor's day, unsigned notes, open charts, appointments list for a clinic.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If visits start with questions on medicines, allergies and reasons for coming: **Pre-visit check-in form** (`pre-visit-check-in`). Patients confirm what is already known instead of filling in the same form again, and the doctor starts informed.
 - If results come in all day and somebody has to act on each one: **Test results inbox** (`test-results-inbox`). No unusual value can be signed without a next step, and tests that never came back have a list of their own.
 - If the visit is recorded and an AI writes the note: **AI visit note review** (`ai-visit-note-review`). It sends the eye to the few sentences that do not match what was said, instead of asking people to reread everything.
+- If notes stay open after the visits and doctors finish them in the evening: **Today's patients with open notes** (`day-list-with-open-notes`). It counts what is left, names the missing part, and leads from one note to the next.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Clinical visit workspace | Doctors, nurses, therapists | What must I know now? | The whole visit | Allergy check, open points before signing | Works, one part at a time | High: note, orders, record |
 | Patient portal home | Patients and carers | Do I have to do something? | A minute | Says who has read it | Made for it | Medium: mostly reading |
 | Pre-visit check-in form | Patients before a visit | Is this still right? | Three to five minutes | Every medicine answered one by one | Made for it | Low: a form with memory |
+| Today's patients with open notes | The doctor, all day | What is left to write? | Seconds, then the evening round | No signature with empty parts | Good: one block a visit | Medium: rules for complete notes |
 | Test results inbox | Whoever ordered the tests | Which result needs me first? | Seconds for each result | No signing without a next step | Good: list, then result | High: lab links, matching |
 | AI visit note review | Clinicians who record visits | Where may the draft be wrong? | One or two minutes | Doubtful sentences block signing | Works, talk in a sheet | High: speech, AI, checks |
 
@@ -42,12 +44,17 @@ The patient’s start page: new result in the doctor’s words, what to do, next
 Before the visit, patients confirm or correct what the clinic knows, one part at a time. Best for: Any clinic with returning patients, filled in at home or in the waiting room, mostly on a phone. Avoid when: First visits with nothing on file, or long questionnaires: use multi-step-forms/one-question-at-a-time. To book the visit itself use booking-screen/public-booking-page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/pre-visit-check-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/pre-visit-check-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/pre-visit-check-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/pre-visit-check-in.html)
 
-### 4. Test results inbox (`test-results-inbox`)
+### 4. Today's patients with open notes (`day-list-with-open-notes`)
+
+The doctor’s day in order; each visit says what is still missing in its note, with a button to finish it. Best for: Doctors, therapists and vets who see many patients and write part of the notes later. Avoid when: Reception needs to see who has arrived. That is a front desk, not this list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/day-list-with-open-notes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/day-list-with-open-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/day-list-with-open-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/day-list-with-open-notes.html)
+
+### 5. Test results inbox (`test-results-inbox`)
 
 Results sorted by how unusual they are; none can be signed without saying what happens next. Best for: Clinics where each doctor or team reads 10 to 100 results, letters and reports a day. Avoid when: Patients read their own results: use health-record-pages. For one patient over years use health-record-pages/results-table-by-date.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/test-results-inbox.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/test-results-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/test-results-inbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/test-results-inbox.html)
 
-### 5. AI visit note review (`ai-visit-note-review`)
+### 6. AI visit note review (`ai-visit-note-review`)
 
 An AI drafts the note from the recording; press a sentence to see the words it came from. Best for: Clinicians who record visits with an AI scribe. Also interviews, advice and inspections that end in a signed report. Avoid when: Patients do not want to be recorded, or notes are two lines long: use clinical-visit-workspace.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/ai-visit-note-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/ai-visit-note-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/previews/ai-visit-note-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-screen/ai-visit-note-review.html)

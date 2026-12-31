@@ -3,8 +3,8 @@
 
 Answer customers in time, without missing one or answering twice.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: help desk UI, support inbox page, ticket page, ticket detail page, agent desktop, agent workspace, customer service console, support dashboard, service desk, ticketing system screen, contact centre screen, call centre screen, ticket tabs, tickets in tabs, several tickets open, multiple open tickets.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: help-desk-screen/calls-waiting-now.
+7 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: help desk UI, support inbox page, ticket page, ticket detail page, agent desktop, agent workspace, customer service console, support dashboard, service desk, ticketing system screen, contact centre screen, call centre screen, ticket tabs, tickets in tabs, several tickets open, multiple open tickets, call centre dashboard, contact center wallboard, call queue board, live queue wallboard, queue analytics.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an AI writes answers and a person must approve them: **AI draft approval queue** (`ai-draft-approval-queue`). Message, draft and sources stand side by side. A good draft took one press to send, a refund two.
 - If customers ring you: **Phone support call screen** (`phone-support-call-screen`). Nobody can scroll through a history while talking. It shows one likely reason and what to say.
 - If people jump between several open tickets in the middle of an answer: **Ticket workspace with tabs** (`support-inboxes/tickets-in-tabs`). Each ticket is a tab that keeps its draft and shows new messages. It is built under support inboxes.
+- If somebody leads a phone team with more than one queue: **Calls waiting and who is free** (`calls-waiting-now`). It shows who waits now and who is free, and moves people between queues.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Support manager dashboard | 47 tickets as figures and lists | Team leads | A look every hour | No, and no single replies | Late tickets with an absent person | Good: late ones first | Medium: live sums that agree |
 | Live chat console | Up to 4 whole conversations | Agents on chat duty | Seconds | Small: one order in a dialog | A customer waiting out of sight | Fair: one chat, others as tabs | High: live messages, limits |
 | AI draft approval queue | One message, its draft and sources | Agents who check | 20 to 60 seconds each | Prepared: two presses to refund | Sending something the AI made up | Good: message, then draft | High: every claim needs a source |
+| Calls waiting and who is free | All queues, everybody’s state | Shift leads, the room | Changes every second | No | Callers waiting while others idle | Good: queues as rows | High: live phone figures |
 | Phone support call screen | Caller, likely reason, notes | Agents on the phone | While somebody talks | Three buttons, after a check | A spoken promise nobody wrote down | Good: controls at the bottom | High: phone system, caller lookup |
 
 ## Options
@@ -55,7 +57,12 @@ Up to four chats side by side, each with its own reply box and a clock for who w
 The AI has written the answers; you check each one beside its message and sources, then send. Best for: Teams with many similar questions who want AI answers but not without a person. Avoid when: Few or very different messages, or no clean help articles: the drafts will be wrong too often. In the test: Fast on good drafts, and it stops you where the AI guessed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/ai-draft-approval-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/ai-draft-approval-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/ai-draft-approval-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/ai-draft-approval-queue.html)
 
-### 6. Phone support call screen (`phone-support-call-screen`)
+### 6. Calls waiting and who is free (`calls-waiting-now`)
+
+Per queue: how many wait, the longest wait and who is free; move somebody to another queue in two presses. Best for: Phone teams from about five people with more than one queue, and somebody who leads the shift. Avoid when: One queue and three people. The number of waiting calls in the top bar is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/calls-waiting-now.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/calls-waiting-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/calls-waiting-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/calls-waiting-now.html)
+
+### 7. Phone support call screen (`phone-support-call-screen`)
 
 Who is calling, why they probably call, what to say, and notes to type while you talk. Best for: Shops, clinics, utilities and trades where customers ring and expect an answer in the call. Avoid when: A call or two a day: a note in the ticket will do. For calling people yourself use a call queue. In the test: Reassuring in a live call: the reason, a sentence to say and three things to do.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/phone-support-call-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/phone-support-call-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/previews/phone-support-call-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/help-desk-screen/phone-support-call-screen.html)
@@ -74,6 +81,7 @@ Who is calling, why they probably call, what to say, and notes to type while you
 - Moving to the next ticket at once after Send. A double-click then lands on the next customer. Hold still, or ignore presses for a moment.
 - Refunding a caller because the number matched. Numbers are shared and faked. Ask for one fact first.
 - A shared answer that also goes to somebody a colleague is writing to at that moment. Leave those people out as well.
+- A wall of averages of the day. For calls, show who waits this minute and who is free.
 
 ## Test results
 

@@ -3,7 +3,7 @@
 
 A row per home across 15 months: who lives there, when it ends, and where it is empty.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Managers with 20 to 200 homes who plan renewals and want few empty weeks
@@ -95,6 +95,7 @@ The names move above the bars, with the end written on the right (“Ends 31 Jan
 - [Property list with detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/property-list-with-detail.md): Every home in one list, the ones that need something on top, and one home open beside it.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - Alternative to [Room by room, compared with last time](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/room-by-room.md) in Inspections and safety checklists: Pick a room on the plan; each check shows last time's answer and photo beside today's.
+- Alternative to [Lease record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/one-lease-on-a-page.md): One tenancy on a page: how long it runs, what to decide next, rent, deposit, papers, people.
 
 ## Tested by agents, not by people
 

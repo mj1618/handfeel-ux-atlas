@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payroll dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all pay run options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 72px; }
+  .wrap--mid { max-width: 1120px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .lead { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-4) var(--sp-4) 104px; } .h1 { font-size: 22px; line-height: 29px; } }
+
+  /* ---- this option ---- */
+  .wrap { max-width: 1160px; } .wrap > .h1 { margin-bottom: var(--sp-5); }
+  .next { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 0 var(--sp-10); align-items: start; }
+  .now { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5) var(--sp-6); display: grid; gap: var(--sp-5); } .now > * { min-width: 0; }
+  .when { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-8); } .when > div { min-width: 0; }
+  .big { margin: 2px 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .sum { text-align: right; }
+  .miss { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .miss li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: 8px 0; border-top: 1px solid var(--line); } .miss .ui-icon { color: var(--bad); } .miss .is-warn > .ui-icon { color: var(--warn); } .miss .is-ok > .ui-icon { color: var(--good); }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+  .dues { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .dues li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 10px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; } .dues small { font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .dues li > :nth-child(2) { text-align: right; font-weight: var(--fw-medium); }
+  .year { margin-top: var(--sp-10); } .yh { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-2) var(--sp-8); } .yh .big { font-size: var(--fs-24); line-height: 32px; }
+  .bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin-top: var(--sp-5); border-bottom: 1px solid var(--line); }
+  .m { position: relative; display: grid; grid-template-rows: 20px 168px 30px; justify-items: center; padding: 0; border: 0; border-radius: var(--r-sm) var(--r-sm) 0 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); cursor: pointer; } .m:hover { background: var(--wash-1); } .m[aria-pressed="true"] { color: var(--text); font-weight: var(--fw-strong); background: var(--wash-2); box-shadow: inset 0 -2px var(--text); } .m > span:not(.col) { align-self: center; } .m .v { font-size: 12px; font-variant-numeric: tabular-nums; }
+  .m > :last-child { grid-row: 3; } .m .col { grid-row: 2; align-self: end; display: flex; flex-direction: column; width: min(40px, 70%); gap: 1px; } .col i { display: block; } .col i:first-child { border-radius: 3px 3px 0 0; } .c1 { background: var(--c1); } .c2 { background: var(--c2); } .c3 { background: var(--c3); } .col.is-likely i { opacity: .55; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); margin: var(--sp-3) 0 0; } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i { width: 12px; height: 12px; border-radius: 3px; }
+  .runs { margin-top: var(--sp-8); } .runs .ui-tablewrap { margin-top: var(--sp-2); } .runs td b { font-weight: var(--fw-strong); } .last { margin-top: var(--sp-8); }
+  @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .now { padding: var(--sp-4); } .sum { text-align: left; } .miss li { grid-template-columns: 20px minmax(0, 1fr); } .miss li .ui-btn { grid-column: 2; justify-self: start; } .go .ui-btn { width: 100%; } }
+  @media (max-width: 640px) { .bars { gap: 1px; } .m .v { display: none; } .m { grid-template-rows: 4px 150px 44px; font-size: 12px; } .m .long { display: none; } .col { width: 72%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 class="h1">Payroll</h1>
+  <div class="next"><section class="now" id="now" aria-labelledby="nt"></section><section aria-labelledby="dt"><h2 class="h2" id="dt">To pay after that</h2><ul class="dues" id="dues"></ul></section></div>
+  <section class="year" id="year" aria-labelledby="yt"></section>
+  <section class="runs" id="runs" aria-labelledby="mt"></section>
+  <p class="quiet last">Example amounts and dates, not tax advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, S = ui.state, ic = ui.icon, M = D.MONTHS, m0 = (n) => ui.money(Math.round(n)).replace('.00', '');
+const long = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${M[d.getMonth()]}`; }, day = (iso) => D.fromIso(iso).toLocaleDateString('en-AU', { weekday: 'long' });
+/* One row for each pay run: payday, people, paid into accounts, tax, super and other deductions. The one of 31 December is not paid yet. */
+const RUNS = [['01-15', 33, 70212.4, 16480, 12590.1], ['01-29', 33, 70580.15, 16602, 12655.3], ['02-12', 34, 72104.6, 16955, 12930.45], ['02-26', 34, 72011.2, 16930, 12911.8], ['03-12', 34, 72390.75, 17020, 12980.2], ['03-26', 35, 74118.3, 17466, 13290.6], ['04-09', 35, 74660.9, 17590, 13381.15], ['04-23', 35, 74102.55, 17460, 13288.4], ['05-07', 35, 74390.1, 17522, 13340.9], ['05-21', 36, 75980.65, 17944, 13624.75], ['06-04', 36, 76120.4, 17980, 13650.3], ['06-18', 36, 79844.2, 19120, 14316.9], ['07-02', 36, 78012.85, 18410, 13990.6], ['07-16', 36, 77940.3, 18390, 13977.7], ['07-30', 37, 79210.75, 18712, 14204.55], ['08-13', 37, 79004.2, 18660, 14168.1], ['08-27', 37, 79318.95, 18740, 14224.4], ['09-10', 37, 79122.6, 18690, 14189.2], ['09-24', 37, 79410.35, 18765, 14240.8], ['10-08', 37, 80022.1, 18920, 14350.5], ['10-22', 38, 81010.45, 19168, 14527.7], ['11-05', 38, 80766.2, 19102, 14483.9], ['11-19', 38, 81204.7, 19214, 14562.55], ['12-03', 38, 80948.3, 19150, 14516.6], ['12-17', 38, 81919.4, 19804, 14690.75], ['12-31', 38, 81434.8, 19388, 14647.02]].map(([d, n, net, tax, rest]) => ({ d: `2026-${d}`, n, net, tax, rest, all: net + tax + rest, likely: d === '12-31' }));
+const first = S === 'first-year', runs = first ? RUNS.slice(-3) : RUNS, nx = RUNS.at(-1), prev = RUNS.at(-2);
+let fixed = S === 'nothing-missing' || S === 'approved' ? 3 : 0, done = S === 'approved', month = S === 'other-month' ? 6 : 11; const late = S === 'too-late';
+const MISS = [['Grace Nakamura has no bank details', 'Her $1,225.00 has nowhere to go', 'Add', 1], ['Ben Fairley would get less than nothing', 'An advance of $1,380.00 comes off a pay of $1,101.00', 'Decide', 1], ['4 h of overtime for Silas wait for a yes', 'Malik has not looked at them yet', 'Ask Malik', 0]];
+const by = (k) => RUNS.slice(-3).reduce((a, r) => a + r[k], 0);
+function draw() {
+  const left = fixed ? 0 : MISS.length, diff = nx.net - prev.net;
+  $('now').innerHTML = `<div class="when"><div><h2 class="h2" id="nt">Next pay</h2><p class="big" style="font-size:24px;line-height:32px">Thursday 31 December</p><p class="quiet">For 14 to 27 December, 38 people</p></div><div class="sum"><p class="quiet">${done ? 'Leaves the account on 30 December' : 'Likely to be paid out'}</p><p class="big">${ui.money(nx.net)}</p><p class="quiet">${m0(Math.abs(diff))} ${diff < 0 ? 'less' : 'more'} than on 17 December</p></div></div>
+    ${done ? `<div class="ui-alert ui-alert--good">${ic('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Approved by Imogen today at 9:40 am</p><p>You can take it back until tomorrow, 4 pm.</p></div></div>` : late ? `<div class="ui-alert ui-alert--bad" role="alert">${ic('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The time to approve is over</p><p>It ended at 4 pm. If you approve now, the money arrives on Monday 4 January.</p></div></div>` : ''}
+    ${left ? `<div><h3 class="h2">3 things are missing</h3><ul class="miss">${MISS.map(([a, b, c, bad], i) => `<li class="${bad ? '' : 'is-warn'}">${ic(bad ? 'x-circle' : 'alert')}<span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><button class="ui-btn ui-btn--sm" data-miss="${i}" aria-label="${c}: ${a}">${c}</button></li>`).join('')}</ul></div>` : done ? '' : `<ul class="miss" style="margin:0"><li class="is-ok">${ic('check-circle')}<span>Hours, leave and bank details are complete</span></li></ul>`}
+    <div class="go"><button class="ui-btn${done ? '' : ' ui-btn--primary'}" id="open">${done ? 'See this pay run' : left ? 'Open this pay run' : 'Check and approve'}</button>${done || late ? '' : `<span>Approve by <b>tomorrow, Tue 29 December, 4 pm</b></span>`}</div>`;
+  $('dues').innerHTML = [['Health fund and union', '2026-01-05', 'Tue 5 January', 7014], ['Tax for December', '', 'Thu 21 January', by('tax')], ['Super, October to December', '', 'Thu 28 January', first ? 37017.45 : 86322.1]].map(([a, , d, n]) => `<li><span>${a}<br><small>${d}</small></span><span>${m0(n)}<br><small>${done ? '' : 'likely'}</small></span></li>`).join('') + '<li><span>Next pay after this<br><small>Thu 14 January, approve by 12 January</small></span><span></span></li>';
+  const tot = runs.reduce((a, r) => a + r.all, 0), sums = M.map((_, i) => { const l = runs.filter((r) => D.fromIso(r.d).getMonth() === i); return { l, net: l.reduce((a, r) => a + r.net, 0), tax: l.reduce((a, r) => a + r.tax, 0), rest: l.reduce((a, r) => a + r.rest, 0), all: l.reduce((a, r) => a + r.all, 0) }; }), max = Math.max(...sums.map((s) => s.all));
+  $('year').innerHTML = `<div class="yh"><div><h2 class="h2" id="yt">Cost in 2026</h2><p class="big">${m0(tot)}</p></div><p class="quiet">${first ? 'You started here in December. Next year you can compare.' : '$2,512,300 in 2025. Five more people since January.'}</p></div>
+    <div class="bars" role="group" aria-label="Choose a month">${sums.map((s, i) => `<button class="m" data-m="${i}" aria-pressed="${i === month}" aria-label="${M[i]}, ${s.all ? `${m0(s.all)}, ${s.l.length} paydays` : 'nothing paid'}"${s.all ? '' : ' disabled'}><span class="v">${s.all ? `${Math.round(s.all / 1000)}k` : ''}</span><span class="col${i === 11 && !done ? ' is-likely' : ''}" aria-hidden="true">${s.all ? ['rest:c3', 'tax:c2', 'net:c1'].map((x) => { const [k, c] = x.split(':'); return `<i class="${c}" style="height:${s[k] / max * 166}px"></i>`; }).join('') : ''}</span><span aria-hidden="true">${M[i].slice(0, 1)}<span class="long">${M[i].slice(1, 3)}</span></span></button>`).join('')}</div>
+    <p class="quiet key"><span><i class="c1"></i>Paid to people</span><span><i class="c2"></i>Tax</span><span><i class="c3"></i>Super and deductions</span></p>`;
+  const s = sums[month];
+  $('runs').innerHTML = `<h2 class="h2" id="mt">${M[month]}: ${s.l.length} ${s.l.length === 1 ? 'payday' : 'paydays'}, ${m0(s.all)}</h2>${s.l.length === 3 ? '<p class="quiet">One more payday than most months, so it costs about half as much again.</p>' : ''}<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Payday</th><th>State</th><th class="is-num">People</th><th class="is-num">Paid to people</th><th class="is-num">Tax</th><th class="is-num">Super, deductions</th><th class="is-num">Cost</th></tr></thead><tbody>${[...s.l].reverse().map((r) => `<tr><td data-m="title"><button class="ui-link" data-run="${long(r.d)}" style="border:0;padding:0;background:none;font:inherit;min-height:24px;cursor:pointer">${day(r.d).slice(0, 3)} ${long(r.d)}</button></td><td data-m="status">${r.likely ? done ? '<span class="ui-status ui-status--part">Approved</span>' : '<span class="ui-status">Open</span>' : '<span class="ui-status ui-status--done">Paid</span>'}</td><td class="is-num">${r.n}</td><td class="is-num">${ui.money(r.net, '')}</td><td class="is-num">${ui.money(r.tax, '')}</td><td class="is-num">${ui.money(r.rest, '')}</td><td class="is-num" data-m="end"><b>${ui.money(r.all, '')}</b></td></tr>`).join('')}</tbody></table></div>`;
+}
+document.addEventListener('click', (e) => { const m = e.target.closest('[data-m].m'), x = e.target.closest('[data-miss]'), r = e.target.closest('[data-run]');
+  if (m) { month = Number(m.dataset.m); draw(); document.querySelector(`.m[data-m="${month}"]`).focus(); ui.say($('mt').textContent); }
+  if (x) ui.toast(['Her bank details open here, on the pay run', 'His pay opens here, with both ways to settle it', 'Malik gets a message with the 4 hours and two buttons'][x.dataset.miss]);
+  if (r) ui.toast(`The pay run of ${r.dataset.run} opens here`); if (e.target.closest('#open')) ui.toast('The pay run of 31 December opens here'); });
+document.addEventListener('keydown', (e) => { const b = e.target.closest?.('.m'), d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!b || !d) return; const l = [...document.querySelectorAll('.m:not(:disabled)')]; e.preventDefault(); l[(l.indexOf(b) + d + l.length) % l.length].focus(); });
+draw();
+</script>
+</body>
+</html>

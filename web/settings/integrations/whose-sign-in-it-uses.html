@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal or shared connection</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, dl { margin: 0; }
+.page { max-width: 1072px; margin-inline: auto; width: 100%; } #pick { max-width: 824px; }
+.mark { background: var(--surface-2); color: var(--text); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.way { position: relative; display: grid; gap: var(--sp-4); align-content: start; padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .way:hover { background: var(--wash-1); } .way:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .way:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .way:has(:disabled) { cursor: default; background: var(--surface-2); } .way input:focus-visible { outline: 0; }
+.way__head { display: flex; gap: var(--sp-3); align-items: center; font-size: var(--fs-16); font-weight: var(--fw-strong); } .way ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); } .way li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-2); } .way li .ui-icon { color: var(--text-muted); margin-top: 1px; } .way small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; }
+.foot { display: flex; gap: var(--sp-3); } .set { max-width: 404px; }
+td .ui-person { min-width: 0; } .small { display: none; } @container (max-width: 639px) { .small { display: inline; } .small + .ui-person { display: none; } } .risk { white-space: normal; }
+.over { display: grid; gap: 0; } .over > div { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .over > div:last-child { border-bottom: 1px solid var(--line); }
+.demo { justify-content: center; }
+@media (max-width: 640px) { .two { grid-template-columns: minmax(0, 1fr); } .way { padding: var(--sp-4); } .foot .ui-btn { flex: 1; } .foot .ui-btn--primary { order: -1; flex: 2; white-space: normal; } .set { max-width: none; } .over > div { grid-template-columns: minmax(0, 1fr); } .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert > .ui-alert__body { flex-basis: 70%; } .ui-alert > .ui-btn { margin-left: 30px; } }
+@media (max-width: 640px) { .page { padding-bottom: 104px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="pick">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#list">Connections</a></li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1">Connect Bramble Books</h1></div><p class="ui-pagehead__lead">Whose sign-in should it use?</p></header>
+  <form class="ui-stack ui-stack--lg" id="f">
+    <div class="two" role="radiogroup" aria-label="Whose sign-in">
+      <label class="way"><span class="way__head"><input class="ui-radio" type="radio" name="way" value="company"><span>One for the company</span></span><ul><li><i data-ui-icon="building"></i><span>Acts as Larkfield Supplies<small>Signs in as accounts@larkfield.example</small></span></li><li><i data-ui-icon="users"></i><span>The people you choose can use it</span></li><li><i data-ui-icon="check"></i><span>Keeps working when somebody leaves</span></li></ul></label>
+      <label class="way"><span class="way__head"><input class="ui-radio" type="radio" name="way" value="mine"><span>My own</span></span><ul><li><i data-ui-icon="user"></i><span>Acts as you, Isobel Tan<small>Signs in as isobel.tan@larkfield.example</small></span></li><li><i data-ui-icon="lock"></i><span>Only you can use it, until you share it</span></li><li><i data-ui-icon="alert"></i><span>Stops when you leave or lose access</span></li></ul></label></div>
+    <div class="ui-alert ui-alert--info" id="no" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Only admins can connect for the company. Ask Amira Haddad, or use your own for now. It can be handed over later.</p></div></div>
+    <div class="ui-field set" id="who-f"><label class="ui-label" for="who">Who may use it</label><span class="ui-select"><select id="who"></select></span><p class="ui-help" id="who-h"></p></div>
+    <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><span>Sign in to Bramble Books</span></button><button class="ui-btn ui-btn--lg" type="button" id="cancel">Cancel</button></div></form>
+</main>
+<main class="ui-page page" id="all" hidden>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Connections</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add a connection</button></div></header>
+  <div id="note"></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th>Connection</th><th>Uses the sign-in of</th><th>Who may use it</th><th>If that person leaves</th><th><span class="ui-sr">Change</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-row demo" id="demo" hidden><span class="ui-small ui-muted">Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="signs">Amira signs in</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="d"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="d-p"></p><div class="over" id="over"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="d-go"></button></div></dialog>
+<script>
+/* Larkfield Supplies, an invented office supplier, as in the other options. You are Isobel Tan. It is Monday 28 December, 2:40 pm. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const P = { company: ['Larkfield Supplies', 'LS', 0], marcus: ['Marcus Webb', 'MW', 2], isobel: ['Isobel Tan', 'IT', 1], amira: ['Amira Haddad', 'AH', 4], chloe: ['Chloe Nguyen', 'CN', 5] };
+const mark = (n) => `<span class="ui-avatar ui-avatar--square mark" aria-hidden="true">${n.split(' ').slice(0, 2).map((w) => w[0]).join('')}</span>`;
+const LIST = () => [
+  { n: 'Shelfright', k: 'Online shop', by: 'company', mail: 'shop@larkfield.example', who: 'Everybody', stops: '' },
+  { n: 'Cashwell', k: 'Card payments', by: 'company', mail: 'accounts@larkfield.example', who: 'Accounts, 4 people', stops: '' },
+  { n: 'Northline Couriers', k: 'Shipping', by: 'marcus', mail: 'marcus.webb@larkfield.example', who: 'Warehouse, 6 people', stops: 'No labels for 6 people', next: 'company' },
+  { n: 'Cabinet', k: 'Files', by: 'marcus', mail: 'marcus.webb@larkfield.example', who: 'Only Marcus', stops: 'Invoices are not saved', next: 'amira' },
+  { n: 'Postbox Mail', k: 'Newsletter', by: 'chloe', mail: 'chloe.nguyen@larkfield.example', who: 'Only Chloe', stops: 'New customers get no news', next: 'company' }];
+let list, way, admin, gone, asked, sel = [], run = 0;
+function start(s) {
+  run++; if ($('d').open) ui.close('d'); list = LIST(); admin = s !== 'not-allowed'; way = s === 'my-own' || !admin ? 'mine' : 'company'; gone = s === 'person-left'; $('go').removeAttribute('aria-busy');
+  if (gone) list.forEach((c) => { if (c.by === 'marcus') c.dead = true; });
+  const onList = ['connections', 'hand-over', 'person-left'].includes(s); page(onList ? 'all' : 'pick'); if (s === 'hand-over') queueMicrotask(() => over(list.filter((c) => c.by === 'marcus')));
+}
+function page(p, focus) { $('pick').hidden = p !== 'pick'; $('all').hidden = p !== 'all'; p === 'pick' ? pick() : draw(); if (focus) { scrollTo(0, 0); $(p).querySelector('h1').focus(); ui.settle($(p)); } }
+function pick() {
+  document.querySelectorAll('[name=way]').forEach((r) => { r.checked = r.value === way; r.disabled = r.value === 'company' && !admin; }); $('no').hidden = admin;
+  $('who').innerHTML = (way === 'company' ? ['Accounts, 4 people', 'Admins, 2 people', 'Everybody, 8 people'] : ['Only me', 'Accounts, 4 people', 'Everybody, 8 people']).map((o) => `<option>${o}</option>`).join(''); hint();
+}
+function hint() { const v = $('who').value; $('who-h').textContent = way === 'company' ? 'Nobody sees the password.' : v === 'Only me' ? 'Others see that it exists, but cannot use it.' : 'What they send from here goes out in your name.'; }
+document.querySelectorAll('[name=way]').forEach((r) => r.addEventListener('change', () => { way = r.value; pick(); })); $('who').onchange = hint;
+$('f').onsubmit = async (e) => {
+  e.preventDefault(); if ($('go').getAttribute('aria-busy')) return; const mine = run; $('go').setAttribute('aria-busy', 'true'); await wait(900); if (mine !== run) return; $('go').removeAttribute('aria-busy');
+  const co = way === 'company'; list = list.filter((c) => c.n !== 'Bramble Books'); list.unshift({ n: 'Bramble Books', k: 'Accounting', by: co ? 'company' : 'isobel', mail: co ? 'accounts@larkfield.example' : 'isobel.tan@larkfield.example', who: $('who').value === 'Only me' ? 'Only you' : $('who').value, stops: co ? '' : 'No invoices are sent', next: 'company' }); page('all', true); ui.toast('Bramble Books is connected', { kind: 'good' });
+};
+const person = (c) => { const [n, i, col] = P[c.by]; return `<span class="ui-person"><span class="ui-avatar ${col ? `ui-avatar--${col}` : 'ui-avatar--square mark'}" aria-hidden="true">${i}</span><span class="ui-two"><span>${n}${c.by === 'isobel' ? ' (you)' : ''}</span><small>${c.mail}</small></span></span>`; };
+const risk = (c) => c.wait ? `<span class="ui-status ui-status--part">Waiting for ${P[c.wait][0]}</span>` : c.dead ? '<span class="ui-status ui-status--stopped ui-status--bad">Stopped 24 December</span>' : c.stops ? c.stops : '<span class="ui-muted">Nothing stops</span>';
+function draw() {
+  const his = list.filter((c) => c.by === 'marcus' && !c.wait), waits = list.filter((c) => c.wait);
+  $('note').innerHTML = his.length ? `<div class="ui-alert ui-alert--${gone ? 'bad' : 'warn'}"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${gone ? 'Marcus Webb left, and ' + (his.length === 1 ? 'a connection' : his.length + ' connections') + ' stopped' : 'Marcus Webb leaves on Friday 8 January'}</p><p>${gone ? '11 labels and 23 invoices wait. They go through as soon as somebody else signs in.' : `${his.length === 1 ? 'One connection runs' : `${his.length} connections run`} on his sign-in and would stop that day.`}</p></div><button class="ui-btn ui-btn--sm" id="hand">Hand ${his.length === 1 ? 'it' : 'them'} over</button></div>`
+    : waits.length ? `<div class="ui-alert ui-alert--info"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p>We emailed ${[...new Set(waits.map((c) => P[c.wait][0]))].join(' and ')}. ${gone ? 'It starts again with the new sign-in.' : 'Marcus’s sign-in is used until then, so nothing stops.'}</p></div></div>` : '';
+  $('rows').innerHTML = list.map((c, i) => `<tr><td data-m="title"><span class="ui-person">${mark(c.n)}<span class="ui-two"><span>${c.n}</span><small>${c.k}</small></span></span></td><td data-m="meta"><span class="small">Sign-in of ${P[c.by][0]}. ${c.who}</span>${person(c)}</td><td>${c.who}</td><td class="risk" data-m="status">${risk(c)}</td><td class="is-num" data-m="end">${c.by === 'company' || c.wait ? '' : `<button class="ui-btn ui-btn--sm" data-over="${i}" aria-label="Hand over ${c.n}">Hand over</button>`}</td></tr>`).join('');
+  $('demo').hidden = !waits.length; if (waits.length) $('signs').textContent = `${P[waits[0].wait][0].split(' ')[0]} signs in`; ui.enhance($('all'));
+}
+function over(cs, by) {
+  sel = cs; const n = P[cs[0].by][0].split(' ')[0], one = cs.length === 1; $('d-t').textContent = one ? `Hand over ${cs[0].n}` : `Hand over ${cs.length} connections`;
+  $('d-p').textContent = `Settings, rules and history stay. The new person has to sign in once, because ${n}’s password cannot be passed on.`;
+  $('over').innerHTML = cs.map((c, i) => `<div><label for="o${i}" class="ui-person">${mark(c.n)}<span class="ui-two ui-two--wrap"><span>${c.n}</span><small>${c.who}</small></span></label><span class="ui-select"><select id="o${i}">${[['company', 'The company sign-in'], ['isobel', 'Me, Isobel Tan'], ['amira', 'Amira Haddad'], ['chloe', 'Chloe Nguyen']].filter(([k]) => k !== c.by).map(([k, t]) => `<option value="${k}" ${k === c.next ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>`).join('');
+  $('over').onchange = label; label(); ui.open('d', by);
+}
+const label = () => { const o = sel.map((c, i) => $(`o${i}`).value), others = [...new Set(o.filter((v) => v === 'amira' || v === 'chloe'))]; $('d-go').textContent = others.length === 0 ? 'Sign in now' : others.length < new Set(o).size ? `Sign in, and ask ${others.map((k) => P[k][0].split(' ')[0]).join(' and ')}` : `Ask ${others.map((k) => P[k][0].split(' ')[0]).join(' and ')} to sign in`; };
+function take(c, k) { c.by = k; c.wait = null; c.dead = false; const own = c.who.startsWith('Only'); if (k === 'company') { c.mail = c.n === 'Northline Couriers' ? 'dispatch@larkfield.example' : 'accounts@larkfield.example'; c.stops = ''; if (own) c.who = 'Admins, 2 people'; } else { c.mail = `${P[k][0].toLowerCase().replace(' ', '.')}@larkfield.example`; if (own) c.who = k === 'isobel' ? 'Only you' : `Only ${P[k][0].split(' ')[0]}`; } }
+$('d').addEventListener('close', () => { if ($('d').returnValue !== 'yes') return; sel.forEach((c, i) => { const v = $(`o${i}`).value; if (v === 'company' || v === 'isobel') take(c, v); else c.wait = v; }); draw(); $('all').querySelector('h1').focus({ preventScroll: true }); ui.toast(sel.some((c) => c.wait) ? 'Handed over. One sign-in is still missing' : 'Handed over. Nothing was interrupted'.replace('Nothing was interrupted', gone ? 'What waited is on its way' : 'Nothing was interrupted')); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return;
+  if (b.matches('a[href="#list"]')) { e.preventDefault(); page('all', true); } if (b.id === 'cancel') page('all', true); if (b.id === 'add') { way = admin ? 'company' : 'mine'; page('pick', true); }
+  if (b.id === 'hand') over(list.filter((c) => c.by === 'marcus' && !c.wait), b); if (b.dataset.over) over([list[b.dataset.over]], b);
+  if (b.id === 'signs') { const c = list.find((x) => x.wait), k = c.wait; take(c, k); draw(); $('all').querySelector('h1').focus({ preventScroll: true }); ui.toast(`${P[k][0]} signed in. ${c.n} is ${P[k][0].split(' ')[0]}’s now`, { kind: 'good' }); } });
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

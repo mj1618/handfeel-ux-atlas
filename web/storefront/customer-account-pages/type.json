@@ -3,8 +3,8 @@
   "name": "My account pages",
   "section": "storefront",
   "usefulness": 70,
-  "job": "Let customers track orders, change their details and manage a subscription.",
-  "summary": "The page a customer sees after signing in to a shop: orders, addresses, cards, details and subscription.",
+  "job": "Let customers track orders, change their details, manage a subscription, and say who buys for a company.",
+  "summary": "The pages customers see after signing in: orders, addresses, cards, details, subscription and company buyers.",
   "aka": [
     "my account",
     "customer portal",
@@ -15,14 +15,23 @@
     "account overview",
     "order tracking page",
     "manage subscription",
-    "subscription portal"
+    "subscription portal",
+    "company account",
+    "B2B account",
+    "buyer roles",
+    "company buyers",
+    "spending limits",
+    "purchase approval",
+    "buyer permissions"
   ],
   "tags": [
     "account",
     "orders",
     "subscription",
     "self-service",
-    "customer"
+    "customer",
+    "b2b",
+    "approval"
   ],
   "decide": [
     {
@@ -49,6 +58,11 @@
       "if": "The product is a repeat delivery, such as a meal box or refills",
       "use": "subscription-control-page",
       "because": "Skip, swap, reschedule and pause are all in sight next to the price, so cancelling is not the only way out."
+    },
+    {
+      "if": "The account belongs to a company and several people order",
+      "use": "buyers-and-limits",
+      "because": "Each buyer has places, a limit and somebody who says yes, on one page the company keeps itself."
     }
   ],
   "compare": {
@@ -100,6 +114,14 @@
         "2",
         "Weak: built for one job",
         "Good: delivery, price, then buttons"
+      ],
+      "buyers-and-limits": [
+        "Buyers, limits, the waiting order",
+        "1, in the menu",
+        "Not here",
+        "1, in the menu",
+        "Good: one row per buyer",
+        "Cards, panel fills the screen"
       ]
     }
   },
@@ -126,7 +148,8 @@
     "An edit form for a saved card. Nobody can edit a card number: call it Replace, and carry everything it pays for over to the new one.",
     "After signing in, sending everybody to the overview. Take them to the page they asked for.",
     "Adverts and offers between the parts of the account. People take them for part of it.",
-    "\"You have no orders\" while the orders are still loading or could not be loaded."
+    "\"You have no orders\" while the orders are still loading or could not be loaded.",
+    "A buyer who learns about the limit only when the order is refused. Say it beside the total."
   ],
   "usedIn": [
     "storefront-screen"
@@ -142,7 +165,10 @@
     "returns-refunds",
     "sign-in",
     "accordions",
-    "faq-pages"
+    "faq-pages",
+    "approvals",
+    "checkouts",
+    "team-members"
   ],
   "sources": [
     {
@@ -223,6 +249,30 @@
       "publisher": "HelloFresh",
       "howUsed": "A repeating delivery with a stated cut-off before each box, and skipping several weeks ahead.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Adding and managing B2B customers",
+      "url": "https://help.shopify.com/en/manual/b2b/customers/adding-customers",
+      "publisher": "Shopify",
+      "howUsed": "People belong to a company and to one or more of its locations. Some only order, some also manage the location.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Purchase order approval rules",
+      "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/b2b/purchase-orders/account-dashboard-approval-rules",
+      "publisher": "Adobe Commerce",
+      "howUsed": "Rules by order total, for certain roles, with the people whose yes is needed.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Buying policies overview",
+      "url": "https://help.vtex.com/en/docs/tutorials/buying-policies-overview",
+      "publisher": "VTEX",
+      "howUsed": "Limits per order send it to a manual yes, on one or more levels.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -876,6 +926,117 @@
         "commerce",
         "health",
         "education"
+      ]
+    },
+    {
+      "id": "buyers-and-limits",
+      "name": "Company buyers and limits",
+      "usefulness": 45,
+      "idea": "Who may buy for which branch, up to how much without asking, and who says yes above it.",
+      "bestFor": "Shops and wholesalers that sell to companies, schools and offices with several people who order.",
+      "avoidWhen": "One person orders for the whole company. Then a normal account with an invoice address is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Small orders go through, large ones wait for the right person",
+          "The rule is said in one sentence before you save it",
+          "Buyers see their own limit and stop guessing"
+        ],
+        "costs": [
+          "Somebody has to keep the list when people join or leave",
+          "An approver on holiday stops orders"
+        ]
+      },
+      "seenIn": [
+        "Shopify B2B: customers per company location",
+        "Adobe Commerce: approval rules for purchase orders"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The account’s menu with “Buyers” in it",
+          "Title and “Invite a buyer”",
+          "On top, when there is one: the order that waits for you, with Approve and Decline",
+          "Places as a filter, when there is more than one",
+          "A row for each buyer: name, buys for, without asking per order, and who says yes above that",
+          "For every order: ask for an order number, how it is paid, and the credit left",
+          "Panel for one buyer: places, limit, who says yes, and a sentence that says what it means"
+        ],
+        "flow": [
+          "Press a buyer: the panel opens",
+          "Tick the places, then choose: every order is asked, up to an amount, or any amount",
+          "The sentence changes as you type: “An order of $80 goes straight to the shop. One of $81 waits: Priya is asked first.”",
+          "Save: it counts from the next order",
+          "A buyer above the limit can still send the order. It waits, and the right person gets a message with Approve and Decline"
+        ],
+        "behaviour": [
+          "The limit is per order, with tax and delivery. An order of exactly the limit goes through",
+          "Nobody says yes to their own order. The person who manages the account needs no yes",
+          "Only people who may order that much themselves can be chosen to say yes",
+          "When somebody leaves, everybody who asked that person is named on top until a new one is chosen",
+          "Orders already waiting go to the new person",
+          "Prices hold while an order waits, for 14 days in the demo",
+          "Removing a buyer can be undone for a few seconds. Old orders stay in the account",
+          "A buyer sees only their own limit, places and waiting orders, not the list"
+        ],
+        "states": [
+          "Default: five buyers and one order that waits for you",
+          "Editing: the panel for one buyer",
+          "Invite: the panel with an email field",
+          "Nobody approves: the person who said yes has left",
+          "As a buyer: what you may buy, and what waits",
+          "Only you: no other buyers yet"
+        ],
+        "keyboard": [
+          "Tab goes from buyer to buyer, Enter opens the panel",
+          "Enter saves, Escape closes the panel and goes back to the buyer"
+        ],
+        "phone": "Each buyer becomes a small card: name, limit at the right, place, and “Above that: Priya says yes”. The panel fills the screen.",
+        "a11y": [
+          "The name is the button. The row is only a larger place to press",
+          "The sentence in the panel is read out when it changes",
+          "The missing approver is said in words in the row and on top"
+        ],
+        "copy": [
+          "“Without asking, up to $80”, not “Spending threshold”",
+          "“Priya says yes”, not “Approver: P. Raghunathan”",
+          "“Asks every time” for a limit of zero"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "approvals/yes-no-or-ask",
+          "how": "The waiting order as a message with Approve and Decline"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "confirmations-on-watch",
+          "how": "Who, what, how much, and two buttons"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Approve or decline from the message, without signing in for small sums"
+        }
+      ],
+      "alternatives": [
+        "approvals/limits-decide-who",
+        "checkouts/on-account",
+        "team-members",
+        "company-cards"
+      ],
+      "states": [
+        "default",
+        "editing",
+        "invite",
+        "nobody-approves",
+        "as-a-buyer",
+        "only-you"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "commerce"
       ]
     }
   ],

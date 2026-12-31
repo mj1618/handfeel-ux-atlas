@@ -3,7 +3,7 @@
 
 Activity in the wide column, editable details in a sidebar next to it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers, cases, orders and jobs that several people come back to over days or weeks.

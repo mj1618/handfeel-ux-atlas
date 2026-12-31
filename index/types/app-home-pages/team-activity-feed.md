@@ -86,7 +86,7 @@ One column, the faces stay. In a question the link stands on a line of its own a
 - [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
 - [Written daily summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
-- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people, groups and websites I follow have posted, answer, and know when I am up to date.
 - Alternative to [Three-column social layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/three-column-social-layout.md) in Feed pages: Groups at the left, the feed in the middle, events and people at the right.
 
 ## Tested by agents, not by people

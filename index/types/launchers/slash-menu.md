@@ -3,7 +3,7 @@
 
 Type / while writing to insert a heading, a fact or saved text.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Letters, notes, replies and documents where the same blocks, facts or sentences are needed again and again.

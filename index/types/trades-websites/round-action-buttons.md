@@ -77,4 +77,4 @@ The row fills the width of the card. Sheets come from below.
 
 - [One main button, the others below](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/one-main-button-others-below.md): One wide button for the main thing. Call, directions and website are rows with their answer.
 - [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md): Keep the quickest way to reach a firm, or to get its app, in sight without being in the way.
-- [Edit on the public profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/edit-on-the-profile.md) in Business profile editors: The page looks as customers see it. Press any part to change it right there.
+- [Edit on the public profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/edit-on-the-profile.md) in Business profiles and listings: The page looks as customers see it. Press any part to change it right there.

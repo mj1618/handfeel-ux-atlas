@@ -4,7 +4,7 @@
 Look into the tables of a database and change rows with care.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-4 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: database browser, table editor, database admin, table viewer, database GUI, record browser, data editor, data studio, foreign key navigation, bulk update, staged changes.
+5 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: database browser, table editor, database admin, table viewer, database GUI, record browser, data editor, data studio, foreign key navigation, bulk update, staged changes, data model editor, custom objects, object manager, schema builder, content types, record types, custom record types, object relationships, associations.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several edits belong together, or it is the live database: **Staged edits with review** (`staged-edits`). Nothing is written until you have seen old and new, and all of it is saved or none.
 - If the question runs through several tables: customer, invoice, payment: **Linked rows side by side** (`linked-rows`). Each link opens beside the last row, so nobody copies ids from table to table.
 - If the same change goes to many rows: **Bulk update with preview** (`bulk-update`). You see the exact rows and values before anything is written.
+- If an admin adds a kind of record of their own, such as deliveries, or links two kinds: **Record types and data model editor** (`record-types-and-links`). It edits what is behind the rows, in words, and a diagram shows how all of it hangs together.
 
 ## Compare
 
@@ -21,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Table editor | Looking up, one edit | When you save the row | 25 to a page | Medium, with Undo | No | Good: rows, then a form |
 | Staged edits with review | Several edits together | After a review, all at once | Many, edited in place | High | No, SQL can be shown | Usable, sideways scrolling |
 | Linked rows side by side | Following one case | Never, it only reads | One row per table | Very high | No | Very good, step by step |
+| Record types and data model editor | Shaping what is stored | At once, with Undo | None, only counts | High: warns with numbers | No | Good as a list, diagram scrolls |
 | Bulk update with preview | Same change, many rows | On one press, after preview | All that will change | High | A little: where and set | Good, as cards |
 
 ## Options
@@ -40,7 +42,12 @@ Edit cells in place. Changes are only marked until you review and save them toge
 Open a row and press a link: the linked row opens beside it, column after column. Best for: Support and debugging: from a customer to an invoice to its payment. Avoid when: Comparing many rows of one table, or editing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/linked-rows.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/database-browsers/previews/linked-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/database-browsers/previews/linked-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/database-browsers/linked-rows.html)
 
-### 4. Bulk update with preview (`bulk-update`)
+### 4. Record types and data model editor (`record-types-and-links`)
+
+Add kinds of record, give them fields and link them in plain sentences. See it all as a diagram. Best for: Admins of a CRM, shop or no-code tool who keep something the product does not know yet: deliveries, contracts, pets. Avoid when: Developers design a database with keys and indexes (take the table designer), or people only need one more field on a form.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/record-types-and-links.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/database-browsers/previews/record-types-and-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/database-browsers/previews/record-types-and-links-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/database-browsers/record-types-and-links.html)
+
+### 5. Bulk update with preview (`bulk-update`)
 
 Say where and what to set. See every row with old and new value, then run it. Best for: The same change in dozens or thousands of rows, by people who should not type UPDATE. Avoid when: Each row needs a different value.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/bulk-update.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/database-browsers/previews/bulk-update.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/database-browsers/previews/bulk-update-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/database-browsers/bulk-update.html)
@@ -60,6 +67,6 @@ Say where and what to set. See every row with old and new value, then run it. Be
 
 ## Often used with it
 
-[Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md), [Database tables and how they link](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md)
+[Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Database tables and how they link](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md), [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=database-browsers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.json

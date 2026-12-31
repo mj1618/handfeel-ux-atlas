@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hint that there is more below</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p { margin: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); height: 60px; padding: 0 var(--sp-8); } .top b { flex: 1; min-width: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-inline: var(--sp-8); }
+  /* The first screen. Its height decides what people see of the next part. */
+  .first { position: relative; display: grid; align-content: center; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); padding-block: var(--sp-6) 88px; box-sizing: border-box; } .is-peek .first { min-height: calc(100svh - 60px - 168px); padding-bottom: var(--sp-6); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-12); align-items: center; } h1 { font-size: 44px; line-height: 50px; letter-spacing: -.028em; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+  .lead { margin: var(--sp-4) 0 var(--sp-6); font-size: 18px; line-height: 28px; color: var(--text-muted); text-wrap: pretty; } .art { width: 100%; height: auto; max-height: 46vh; }
+  .art .a { fill: var(--surface-2); } .art .b { fill: var(--surface); stroke: var(--text-muted); stroke-width: 2; } .art .c { fill: color-mix(in oklab, var(--accent) 18%, var(--surface)); stroke: var(--accent); stroke-width: 2; } .art .d { fill: none; stroke: var(--text-muted); stroke-width: 2; }
+  /* The hint: words that name what comes, and an arrow. */
+  .hint { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; transition: opacity var(--dur-2); } .hint .ui-btn { border-radius: 99px; padding-inline: 18px 14px; } .hint.is-gone { opacity: 0; visibility: hidden; transition: opacity var(--dur-2), visibility 0s var(--dur-2); }
+  .hint--stay { position: fixed; z-index: 5; } .hint--stay .ui-btn { box-shadow: var(--shadow); }
+  @media (prefers-reduced-motion: no-preference) { .hint.is-nod .ui-icon { animation: nod .7s var(--ease-out) 2; } @keyframes nod { 50% { translate: 0 5px; } } }
+  .part { padding-block: var(--sp-10) var(--sp-12); border-top: 1px solid var(--line); scroll-margin-top: 0; } .part h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); margin-top: var(--sp-6); } .three h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .three p { margin-top: 4px; color: var(--text-muted); }
+  .done { max-width: 520px; margin: 0 auto; text-align: center; display: grid; justify-items: center; gap: var(--sp-3); } .done h1 { font-size: 32px; line-height: 40px; } .done > .ui-icon { width: 44px; height: 44px; color: var(--good); } .done p { color: var(--text-muted); }
+  .when { max-width: 560px; margin-inline: auto; } .when .ui-choices { margin: var(--sp-5) 0; }
+  @media (max-width: 760px) { .top { padding: 0 var(--sp-4); } .wrap { padding-inline: var(--sp-4); } .hero { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .art { order: -1; max-height: 26vh; } h1 { font-size: 32px; line-height: 38px; } .lead { font-size: 16px; line-height: 26px; } .three { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } }
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">P</span><b class="ui-truncate">Pennant Office Supplies</b><button class="ui-btn">Sign in</button></header>
+<main id="main"></main>
+<script>
+  const $ = (s) => document.querySelector(s), I = ui.icon, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const ART = `<svg class="art" viewBox="0 0 440 320" role="img" aria-label="Shelves with cartons"><rect class="a" x="10" y="20" width="420" height="280" rx="14"/>${[[50, 62, 92, 68, 'b'], [152, 78, 70, 52, 'c'], [246, 50, 64, 80, 'b'], [320, 74, 70, 56, 'b'], [60, 168, 70, 72, 'c'], [142, 184, 96, 56, 'b'], [252, 160, 56, 80, 'b'], [318, 178, 74, 62, 'c']].map(([x, y, w, h, c]) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><path class="d" d="M${x + w / 2 - 8} ${y}v16h16v-16"/>`).join('')}<path class="d" d="M34 131h372M34 241h372M44 44v240M396 44v240"/></svg>`;
+  const three = (l) => `<div class="three">${l.map(([a, b]) => `<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>`;
+  const PARTS = [['What you get', [['30 days to pay', 'One invoice at the end of the month, for all your orders.'], ['Your own prices', '5% off everything from the first order, 8% above $2,000 a month.'], ['Two free returns', 'We collect them from your door, every month.']]],
+    ['How it works', [['Apply in two minutes', 'Your business name, its number and where we deliver.'], ['We answer the same day', 'Before 4:30 pm on weekdays.'], ['Order straight away', 'Invite the people who may order, each with a limit.']]],
+    ['Questions people ask', [['Does it cost anything?', 'No. There is no fee and no smallest order.'], ['Can I still pay by card?', 'Yes, choose it at the checkout.'], ['We are a new business', 'You start with a limit of $1,000, and it grows with your orders.']]]];
+  const pill = (words, extra = '') => `<div class="hint ${extra}" id="hint"><a class="ui-btn ui-btn--lg" href="#next">${words}${I('arrow-down', 'sm')}</a></div>`;
+  let chosen = '', gone = false, timer;
+  function draw() {
+    const s = ui.state, fits = s === 'nothing-below', order = s === 'task-below'; clearTimeout(timer); gone = false; chosen = ''; $('#main').className = s === 'next-part-peeks-in' ? 'is-peek' : '';
+    if (order) $('#main').innerHTML = `<section class="wrap first"><div class="done">${I('check-circle')}<h1 tabindex="-1">Order #4183 is placed</h1><p>We sent the receipt to accounts@harbour.example. 14 items, $1,805.60, to pay by 27 January.</p></div>${pill('Choose a delivery time', 'hint--stay')}</section>
+      <section class="wrap part"><div class="when"><h2 id="next" tabindex="-1">When shall we deliver?</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="next">${['Tomorrow, 7 am to 12 noon', 'Tomorrow, 12 noon to 6 pm', 'Wednesday, 7 am to 12 noon', 'Wednesday, 12 noon to 6 pm'].map((t) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="${t}"><span>${t}</span></label>`).join('')}</div><p class="ui-muted" id="said" role="status">If you do not choose, we come tomorrow before 6 pm.</p></div></section>`;
+    else $('#main').innerHTML = `<section class="wrap first"><div class="hero"><div><h1 tabindex="-1">Order now, pay at the end of the month</h1><p class="lead">A trade account for shops, schools and offices. Free, and open the same day.</p><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Open a trade account</button></div>${ART}</div>${s === 'next-part-peeks-in' || fits ? '' : pill('See what you get')}</section>
+      ${fits ? '' : PARTS.map(([h, l], i) => `<section class="wrap part"><h2 ${i ? '' : 'id="next" '}tabindex="-1">${h}</h2>${three(l)}</section>`).join('')}`;
+    scrollTo(0, s === 'after-first-scroll' ? innerHeight * .45 : 0); look();
+    /* Nobody has moved for three seconds: the arrow nods twice, once in a visit. */
+    if (!hf.preview && !calm.matches && $('#hint')) timer = setTimeout(() => $('#hint')?.classList.add('is-nod'), 3000);
+  }
+  function look() {
+    const h = $('#hint'); if (!h) return; const next = $('#next').getBoundingClientRect().top;
+    if (h.classList.contains('hint--stay')) h.classList.toggle('is-gone', !!chosen || next < innerHeight - 90); /* a task: back again until it is done */
+    else if (scrollY > 40) gone = true; if (gone) h.classList.add('is-gone');
+  }
+  addEventListener('scroll', look, { passive: true }); addEventListener('resize', look);
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#hint a')) { e.preventDefault(); const n = $('#next'); scrollTo({ top: n.closest('.part').getBoundingClientRect().top + scrollY, behavior: calm.matches ? 'auto' : 'smooth' }); n.focus({ preventScroll: true }); }
+    if (e.target.closest('#go')) ui.toast('The application form opens here.');
+  });
+  document.addEventListener('change', (e) => { if (e.target.name !== 't') return; chosen = e.target.value; $('#said').textContent = `We deliver ${chosen[0].toLowerCase() + chosen.slice(1)}. You can change it until 5 pm today.`; look(); });
+  document.addEventListener('ui:state', draw);
+</script>
+</body>
+</html>

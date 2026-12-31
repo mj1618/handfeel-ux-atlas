@@ -89,6 +89,7 @@ The tabs become a strip that scrolls sideways and is cut in the middle of a word
 - [Account overview with sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/account-overview-with-side-menu.md) in My account pages: A sidebar lists the sections. The overview shows the current order and subscription.
 - [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - Alternative to [Project timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/project-timeline-portal.md): All steps from start to finish, with dates, photos, today, and what each step needs.
+- Alternative to [Retainer hours left](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/bought-hours-left.md) in Hours reports and unbilled work: Hours bought for the month: how many are left, the day they run out, and what moves on.
 
 ## Tested by agents, not by people
 

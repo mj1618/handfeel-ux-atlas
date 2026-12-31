@@ -3,7 +3,7 @@
 
 From, Copy, To: tick the parts and the workspaces, and read what each one loses.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies, groups and franchises with several workspaces, shops or projects
@@ -73,3 +73,4 @@ The three lists stand below each other in the same order, then the sentences and
 - [Export and import settings file](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/export-and-import-settings-file.md): Save your settings as a file; when you bring one in, see each change before it is made.
 - [Numbering, currency and unit settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md): Set the defaults that show up everywhere, and see what they do first.
 - [Bulk edit branches](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/bulk-edit-branches.md) in Organisation and branch settings: Pick a setting, tick branches, and see now and after before you apply.
+- Alternative to [Settings presets: ready sets to start from](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/ready-sets-to-start-from.md) in Settings pages: Choose a ready set, see which settings it changes, adjust a few, and keep it as your own set.

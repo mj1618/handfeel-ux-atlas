@@ -3,7 +3,7 @@
 
 Every message sent to another system: open it, read the answer, send it again.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Developers and support staff who have to find out why something did not arrive.
@@ -92,8 +92,8 @@ First the list only, with nothing marked as open. A message opens in its place w
 - [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 - [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - Alternative to [Automation run history](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
+- Alternative to [Forwarding address (email to record)](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/address-that-makes-records.md): Copy an address and forward a mail to it. You see the email beside the record it became.
 - Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
-- Alternative to [Request log with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/request-log.md) in Logs, errors and traces: One line per request. Press one to see beside it what was sent, what came back and why.
 
 ## Tested by agents, not by people
 

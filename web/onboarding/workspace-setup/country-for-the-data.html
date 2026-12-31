@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data residency choice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.one { max-width: 1000px; margin-inline: auto; width: 100%; padding: var(--sp-10) var(--sp-6) var(--sp-12); display: grid; gap: var(--sp-6); }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); } .brand b { color: var(--text); font-size: var(--fs-16); }
+h1 { outline: 0; margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .lead { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+.where .ui-choice { min-height: 60px; } .where .ui-choice > .ui-badge, .where .ui-choice > .ui-btn { margin-left: auto; flex: none; } .plan { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; color: var(--text-muted); font-size: var(--fs-13); } .plan span { flex: 1; }
+.what h2, .set h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .what section + section { margin-top: var(--sp-5); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .what ul { margin: var(--sp-2) 0 0; padding: 0; list-style: none; } .what li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 6px 0; } .what li span:last-child { color: var(--text-muted); text-align: right; } .what p { margin: var(--sp-2) 0 0; color: var(--text-muted); }
+.go { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); } .go p { margin: 0; flex: 1 1 260px; } .set { max-width: 640px; width: 100%; margin-inline: auto; } .set .ui-alert { margin-bottom: var(--sp-5); } .set .ui-dl { margin-top: var(--sp-3); } .plain { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+@media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } } @media (max-width: 640px) { .one { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="one">
+  <div class="brand"><b>Daybook</b><span class="ui-truncate">priya@marlowe.example</span></div>
+  <form id="form" class="ui-stack ui-stack--lg">
+    <header><h1 tabindex="-1">Where should your data be kept?</h1><p class="lead">For Marlowe Office Supplies. This is hard to change later, so take a moment.</p></header>
+    <div class="two"><div><div class="ui-choices ui-choices--list where" role="radiogroup" aria-label="Country for the data" id="where"></div><div class="plan"><span>Switzerland and Japan need the Business plan.</span><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" id="plans">See plans</button></div></div>
+      <div class="what" id="what" aria-live="polite"></div></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><p class="ui-small ui-muted">Not sure? Ask whoever looks after contracts or privacy in your company. <button class="ui-btn ui-btn--link" type="button" id="link">Copy this page as a link</button></p></div>
+  </form>
+  <section class="set" id="set" hidden></section>
+</main>
+<dialog class="ui-dialog" id="move" aria-labelledby="move-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="move-t">Move the data to another country</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="to">Move to</label><span class="ui-select"><select id="to"></select></span></div><div class="ui-field"><label class="ui-label" for="when">When</label><span class="ui-select"><select id="when"><option>Saturday 2 January, 10 pm</option><option>Saturday 9 January, 10 pm</option><option>Saturday 16 January, 10 pm</option></select></span></div>
+    <ul class="plain"><li>Nobody can work in Daybook for about 3 hours.</li><li>Old copies are deleted after 30 days. Until then the data is in both countries.</li><li>Links and sign-ins stay the same.</li><li>You can move again after 6 months.</li></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" id="plan-it">Plan the move</button></div></dialog>
+<script>
+const el = (i) => document.getElementById(i);
+/* An invented product: these places and rules are examples */
+const PLACES = { au: ['Australia', 'Sydney'], eu: ['Germany', 'Frankfurt'], uk: ['United Kingdom', 'London'], us: ['United States', 'Ohio'], ca: ['Canada', 'Montreal'] }, HOME = 'au', full = (k) => k === 'us' || k === 'uk' ? `the ${PLACES[k][0]}` : PLACES[k][0];
+let pick = HOME, move = null;
+el('where').innerHTML = Object.entries(PLACES).map(([k, [c, t]]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="c" value="${k}"><span class="ui-choice__text"><span>${c}</span><span class="ui-small ui-muted">${t}</span></span>${k === HOME ? '<span class="ui-badge ui-badge--plain">Your company is here</span>' : ''}</label>`).join('');
+function what() {
+  const row = (a, b) => `<li><span>${a}</span><span>${b}</span></li>`;
+  el('what').innerHTML = `<section><h2>Kept in ${full(pick)}</h2><ul>${['Customers, invoices and bills', 'Files and photos', 'Comments and messages', 'Backups, for 30 days'].map((x) => row(x, PLACES[pick][1])).join('')}</ul></section>
+    <section><h2>${pick === 'us' ? 'Also in the United States' : 'Kept elsewhere, whatever you choose'}</h2><ul>${row('Names and emails for signing in', 'United States')}${row('Emails we send for you', 'United States')}${row('What you write to our support', 'Ireland')}</ul></section>
+    <section><h2>If you move later</h2><p>An owner can plan it in Settings. Daybook is closed for about 3 hours, and it is possible once in 6 months.${pick === HOME ? '' : ` Your team in Australia may notice slower pages than with Sydney.`}</p></section>`;
+  el('go').textContent = `Keep it in ${full(pick)}`;
+}
+el('where').addEventListener('change', (e) => { pick = e.target.value; what(); });
+function settings(fresh) {
+  el('form').hidden = true; const s = el('set'); s.hidden = false; const [c, t] = PLACES[pick];
+  s.innerHTML = `${move ? `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Moving to ${full(move.to)} on ${move.when}</p><p>Daybook is closed for about 3 hours. Everybody gets an email on Thursday.</p></div><button class="ui-btn ui-btn--sm" type="button" id="unplan">Cancel the move</button></div>` : fresh ? `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Marlowe Office Supplies is ready</p><p>Its data is kept in ${full(pick)}. Every owner sees this in Settings.</p></div></div>` : ''}
+    <h2 tabindex="-1" id="set-t" style="outline:0">Where the data is kept</h2><dl class="ui-dl ui-dl--rows"><div><dt>Country</dt><dd>${c}, ${t}</dd><button class="ui-btn ui-btn--sm" type="button" id="other" ${move ? 'disabled' : ''}>Move</button></div><div><dt>Since</dt><dd>28 December 2026</dd></div><div><dt>Kept elsewhere</dt><dd>Sign-in names, sent emails, support messages</dd><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" id="list">See all</button></div><div><dt>For your files</dt><dd>A signed statement about the place, as PDF</dd><button class="ui-btn ui-btn--sm" type="button" id="pdf">Download</button></div></dl>`;
+}
+function plan() { el('to').innerHTML = Object.entries(PLACES).filter(([k]) => k !== pick).map(([k, [c, t]]) => `<option value="${k}">${c}, ${t}</option>`).join(''); ui.open('move', el('other')); }
+el('form').onsubmit = (e) => { e.preventDefault(); const g = el('go'); if (g.getAttribute('aria-busy')) return; g.setAttribute('aria-busy', 'true'); setTimeout(() => { g.removeAttribute('aria-busy'); settings(true); el('set-t').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(el('set')); }, 900); };
+el('set').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'other') plan(); if (id === 'unplan') { move = null; settings(); el('other').focus(); ui.toast('The move is cancelled'); } if (id === 'list') { el('set').hidden = true; el('form').hidden = false; el('form').querySelector('h1').focus(); } if (id === 'pdf') ui.toast('This would download the statement'); });
+el('plan-it').onclick = () => { move = { to: el('to').value, when: el('when').value }; ui.close('move'); settings(); el('set-t').focus({ preventScroll: true }); ui.say('The move is planned'); };
+el('plans').onclick = () => ui.toast('This would open the plans'); el('link').onclick = () => ui.toast('Link copied');
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; move = null; pick = s === 'far-away' ? 'uk' : HOME; el('where').querySelector(`[value="${pick}"]`).checked = true; el('form').hidden = false; el('set').hidden = true; what(); if (s === 'kept') settings(true); if (s === 'move-later') { settings(); plan(); } if (s === 'move-planned') { move = { to: 'eu', when: 'Saturday 2 January, 10 pm' }; settings(); } }));
+</script>
+</body>
+</html>

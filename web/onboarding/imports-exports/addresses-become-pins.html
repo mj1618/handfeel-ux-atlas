@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addresses become map pins</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The import page: a head that says where you are, the work, and a foot with the one main button */
+  .imp { display: flex; flex-direction: column; min-height: 100dvh; background: var(--surface); }
+  .imp__head { display: flex; align-items: center; gap: var(--sp-6); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); }
+  .imp__head h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); white-space: nowrap; } .imp__head .ui-steps { flex: 0 1 600px; margin: 0 auto; white-space: nowrap; }
+  .imp__body { flex: 1; width: 100%; max-width: 1104px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); } .imp__body h2 { margin: 0; } .imp__lead { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+  html { scroll-padding-bottom: 80px; } .ui-toasts { bottom: 76px; }
+  .imp__foot { position: sticky; z-index: 5; bottom: 0; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-top: 1px solid var(--line); background: var(--surface); } .imp__foot p { flex: 1; min-width: 0; margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 639px) {
+    .imp__head { flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); } .imp__head h1 { flex: 1; white-space: normal; } .imp__head .ui-steps { order: 3; flex: 1 0 100%; margin: 0; } .imp__head .ui-steps > li:not([aria-current]) { flex: 0 1 40px !important; }
+    .imp__body { padding: var(--sp-5) var(--sp-4) var(--sp-8); } html { scroll-padding-bottom: 150px; } .ui-toasts { bottom: 132px; }
+    .imp__foot { flex-wrap: wrap; padding: var(--sp-3) var(--sp-4); } .imp__foot p { flex: 1 0 100%; } .imp__foot .ui-btn--primary { flex: 1; }
+  }
+  .imp__body { max-width: none; padding: 0; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); } .side { padding: var(--sp-6) var(--sp-6) var(--sp-8) var(--sp-8); }
+  .mapbox { position: sticky; top: 0; height: calc(100dvh - 126px); min-height: 320px; border-left: 1px solid var(--line); overflow: hidden; background: var(--surface-2); }
+  .mapbox svg.map { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; } .mapbox svg.map:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; } .is-placing svg.map { cursor: crosshair; }
+  .water { fill: color-mix(in oklab, var(--info) 22%, var(--surface)); } .river { fill: none; stroke: color-mix(in oklab, var(--info) 22%, var(--surface)); stroke-width: 16; } .park { fill: color-mix(in oklab, var(--good) 14%, var(--surface)); } .road { fill: none; stroke: var(--surface-float); stroke-width: 5; stroke-linecap: round; } .main { stroke-width: 9; } .edge { fill: none; stroke: var(--line-press); stroke-width: 6.4; stroke-linecap: round; } .edge.main { stroke-width: 10.4; }
+  .map text { font-family: var(--font-ui); fill: var(--text); } .map .st { fill: var(--text-muted); font-size: 11px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; } .map .sub { font-size: 15px; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+  .pin { cursor: pointer; } .pin circle { fill: var(--text); stroke: var(--surface-float); stroke-width: 2; } .pin.is-on circle { fill: var(--accent); } .big path { fill: var(--primary); stroke: var(--surface-float); stroke-width: 2; } .big text { fill: var(--on-primary); font-size: 14px; font-weight: 600; text-anchor: middle; } .big { cursor: pointer; }
+  .tag { position: absolute; left: 50%; top: var(--sp-3); translate: -50% 0; max-width: calc(100% - 24px); padding: 8px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); } .zoom { position: absolute; right: var(--sp-3); bottom: var(--sp-3); display: grid; gap: var(--sp-1); } .zoom .ui-btn { background: var(--surface-float); }
+  .side h2 { margin: 0; } .side h3 { margin: var(--sp-6) 0 0; font-size: var(--fs-14); font-weight: var(--fw-strong); } .rows { margin: var(--sp-2) 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); } .rows > li { border-top: 1px solid var(--line); }
+  .rowb { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 56px; padding: var(--sp-2) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .rowb:hover .ui-two > span { text-decoration: underline; text-underline-offset: 3px; } .rowb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .rowb .ui-two { flex: 1; min-width: 0; } .rowb .ok { color: var(--good); }
+  .job { padding: 0 0 var(--sp-4); display: grid; gap: var(--sp-3); } .job p { margin: 0; } .cand { display: grid; gap: var(--sp-2); } .cand .ui-btn { justify-content: flex-start; height: auto; min-height: 44px; text-align: left; white-space: normal; } .let { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: var(--fs-13); font-weight: var(--fw-strong); }
+  .try { display: flex; gap: var(--sp-2); } .try .ui-input { flex: 1; min-width: 0; } .all { margin-top: var(--sp-5); } .end { grid-column: 1 / -1; width: min(480px, 100% - 32px); margin: 12vh auto 0; outline: 0; }
+  @media (max-width: 859px) { .imp__body { display: flex; flex-direction: column; } .side { width: 100%; } .mapbox { order: -1; flex: none; height: 250px; min-height: 0; z-index: 4; border: 0; border-bottom: 1px solid var(--line); } .side { padding: var(--sp-4); } .zoom { grid-auto-flow: column; } html { scroll-padding-top: 260px; } }
+</style>
+</head>
+<body>
+<div class="imp">
+  <header class="imp__head"><h1>Import customers</h1><ol class="ui-steps" id="steps"></ol><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="leave" aria-label="Leave the import"><i data-ui-icon="x"></i></button></header>
+  <main class="imp__body">
+    <section class="side" id="side"><h2 class="ui-title" id="title"></h2><p class="imp__lead" id="lead"></p><h3>To settle</h3><ul class="rows" id="jobs"></ul>
+      <details class="ui-accordion all" id="all"><summary id="all-t"></summary><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find a customer or street" aria-label="Find a customer or street"></div><ul class="rows" id="found"></ul></details></section>
+    <section class="mapbox" id="mapbox" aria-label="Map"><svg class="map" id="map" tabindex="-1" role="application" aria-label="Map of the customers"></svg><div class="tag" id="tag" hidden role="status"></div><div class="zoom"><button class="ui-btn ui-btn--icon" type="button" data-zoom="0.6" aria-label="Closer"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--icon" type="button" data-zoom="1.6" aria-label="Further away"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--icon" type="button" data-zoom="all" aria-label="Show all pins"><i data-ui-icon="maximize"></i></button></div></section>
+    <section class="end" id="end" hidden tabindex="-1"></section>
+  </main>
+  <footer class="imp__foot" id="foot"><p id="says" role="status"></p><button class="ui-btn" type="button" id="before">Back</button><button class="ui-btn ui-btn--primary" type="button" id="go">Import 48 customers</button></footer>
+</div>
+<script>
+const el = (i) => document.getElementById(i), esc = ui.escape;
+/* ---------- An invented town: four suburbs, each with six streets. A house number is a place along its street ---------- */
+const TOWN = { Northfield: [205, 140, ['Mill Lane', 'Station Street', 'Orchard Road', 'Wattle Street', 'King Street', 'Garden Street']], Eastport: [585, 165, ['Harbour Street', 'Church Street', 'Pier Road', 'Customs Lane', 'Market Street', 'Rope Street']], Millbrook: [225, 420, ['Station Street', 'Quarry Road', 'Bridge Street', 'Elm Street', 'School Lane', 'Park Road']], Westhaven: [590, 440, ['Church Street', 'Long Street', 'Beacon Road', 'Hill Street', 'Dairy Lane', 'Fern Street']] };
+const STREETS = Object.entries(TOWN).flatMap(([sub, [x, y, names]]) => names.map((name, i) => i < 3 ? { sub, name, a: [x - 105, y - 58 + i * 58], b: [x + 105, y - 62 + i * 60] } : { sub, name, a: [x - 70 + (i - 3) * 70, y - 92], b: [x - 66 + (i - 3) * 68, y + 92] }));
+const spot = (s, n) => { const f = .04 + Math.min(n, 120) / 120 * .92; return [s.a[0] + (s.b[0] - s.a[0]) * f + (n % 2 ? 4 : -4), s.a[1] + (s.b[1] - s.a[1]) * f + (n % 2 ? 4 : -4)]; };
+const far = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 0; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
+/** Finds an address: places that fit, and how sure it is. */
+function locate(text) {
+  const m = text.match(/^(?:(\d+)[a-z]?\s+)?([^,\d]+?)(?:,\s*([a-z ]+?))?(?:\s+\d{4})?\s*$/i); if (!m) return { hits: [], how: 'none' };
+  const n = +m[1] || 0, st = m[2].trim().toLowerCase(), sub = (m[3] || '').trim().toLowerCase(), here = STREETS.filter((s) => !sub || s.sub.toLowerCase() === sub); let how = 'sure', s = here.filter((x) => x.name.toLowerCase() === st);
+  if (!s.length) { const near = here.map((x) => [x, far(x.name.toLowerCase(), st)]).sort((a, b) => a[1] - b[1]); if (near[0] && near[0][1] <= 3) { s = [near[0][0]]; how = 'spelling'; } }
+  return { how: !s.length ? 'none' : how === 'spelling' ? how : !n ? 'rough' : s.length > 1 ? 'two' : 'sure', hits: s.map((x) => ({ at: spot(x, n || 60), text: `${n ? `${n} ` : ''}${x.name}, ${x.sub}`, sub: x.sub })) };
+}
+/* ---------- The 48 customers ---------- */
+const NAMES = "Hartley Nguyen Raghunathan Webb Castellano O’Brien Fischer Haddad Okafor Campbell Lin Whitfield Rahman Morgan Sutherland Larsen Bennett Petrov Gallagher Kerr Aziz Marsh".split(' '), TRADES = ['Joinery', 'Interiors', 'Plumbing', 'Landscapes', 'Property Group', 'Electrical', 'Kitchens', 'Primary School', 'Roofing', 'Cafe'];
+const HARD = [['Bennett Physiotherapy and Sports Rehabilitation Centre', '14 Station Street'], ['Okafor Interiors', '8 Church Street'], ['Lin Kitchens', '27 Harbuor Stret, Eastport'], ['Marsh Building Co', 'Shed 4, old wool store'], ['Petrov Electrical', 'PO Box 118, Northfield'], ['Kerr Roofing', 'Quarry Road, Millbrook']];
+const makeJobs = () => HARD.map(([name, was]) => { const po = /^PO Box/i.test(was), r = po ? { hits: [], how: 'none' } : locate(was); return { name, was, po, now: r.how === 'none' ? was : was, r, done: null }; });
+const FOUND = Array.from({ length: 42 }, (_, i) => { const s = STREETS[(i * 7) % 24], n = 3 + (i * 37) % 112; return { name: `${NAMES[i % 22]} ${TRADES[(i * 3) % 10]}`, text: `${n} ${s.name}, ${s.sub}`, at: spot(s, n) }; });
+const WHY = { two: 'Two places have this address', spelling: 'Not found. A street with nearly this name exists', none: 'Not found', rough: 'No house number' };
+let jobs = [], on = -1, placing = false, hand = null, picked = -1, word = '';
+/* ---------- The map ---------- */
+const map = el('map'), ALL = { x: 60, y: 20, w: 690 }; let view = { ...ALL }, raf = 0;
+const ratio = () => map.clientHeight / map.clientWidth || .8, full = () => { const w = Math.max(690, 540 / ratio()); return { x: 400 - w / 2, y: 285 - w * ratio() / 2, w }; };
+const PATH = 'M0 0C-4 -8 -14 -14 -14 -25a14 14 0 0 1 28 0C14 -14 4 -8 0 0Z';
+function drawMap() {
+  const h = view.w * ratio(), k = view.w / (map.clientWidth || 800), j = jobs[on]; map.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${h}`);
+  const line = (s, c) => `<path class="${c}" d="M${s.a}L${s.b}"/>`, g = ([x, y], c, inner, data = '') => `<g class="${c}" ${data} transform="translate(${x} ${y}) scale(${k})">${inner}</g>`;
+  const roads = ['M205 -400V1000', 'M-400 290C150 300 300 280 590 295S900 300 1300 290', 'M590 -400V1000'];
+  let out = `<path class="water" d="M735 -400C715 60 700 130 742 220S712 380 752 480 730 700 760 1000H2000V-400Z"/><path class="river" d="M-400 330C80 350 180 250 400 330S600 350 745 330"/><rect class="park" x="345" y="70" width="100" height="120" rx="14"/><rect class="park" x="372" y="400" width="90" height="100" rx="14"/>${roads.map((d) => `<path class="edge main" d="${d}"/>`).join('')}${STREETS.map((s) => line(s, 'edge')).join('')}${roads.map((d) => `<path class="road main" d="${d}"/>`).join('')}${STREETS.map((s) => line(s, 'road')).join('')}`;
+  if (k < .62) out += STREETS.map((s) => { const f = s.a[1] === s.b[1] || Math.abs(s.a[0] - s.b[0]) > 100; return `<g transform="translate(${s.a[0] + (s.b[0] - s.a[0]) * .27} ${s.a[1] + (s.b[1] - s.a[1]) * .27}) scale(${k})${f ? '' : ' rotate(90)'}"><text class="st" text-anchor="middle" dy="4">${s.name}</text></g>`; }).join('');
+  out += Object.entries(TOWN).map(([n, [x, y]]) => g([x, y - 104], '', `<text class="sub" text-anchor="middle">${n}</text>`)).join('');
+  out += FOUND.map((f, i) => g(f.at, `pin${i === picked ? ' is-on' : ''}`, '<circle r="14" style="fill:transparent;stroke:none"/><circle r="5.5"/>', `data-pin="${i}"`)).join('') + jobs.filter((x) => x.done?.at).map((x) => g(x.done.at, 'pin', '<circle r="5.5"/>')).join('');
+  if (picked >= 0) out += g(FOUND[picked].at, 'big', `<path d="${PATH}"/>`);
+  if (j && !j.done && !placing) out += j.r.hits.map((c, i) => g(c.at, 'big', `<path d="${PATH}"/><text y="-21">${j.r.hits.length > 1 ? 'AB'[i] : ''}</text>`, `data-cand="${i}"`)).join('');
+  if (placing && hand) out += g(hand, 'big', `<path d="${PATH}"/>`);
+  map.innerHTML = out;
+}
+function fly(to) { cancelAnimationFrame(raf); const from = { ...view }, t0 = performance.now(); if (hf.reducedMotion || hf.preview) { view = to; drawMap(); return; } const go = (t) => { const f = Math.min(1, (t - t0) / 420), e = 1 - (1 - f) ** 3; for (const a of ['x', 'y', 'w']) view[a] = from[a] + (to[a] - from[a]) * e; drawMap(); if (f < 1) raf = requestAnimationFrame(go); }; raf = requestAnimationFrame(go); }
+function around(pts) { const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), w = Math.max(330, Math.max(...xs) - Math.min(...xs) + 190, (Math.max(...ys) - Math.min(...ys) + 170) / ratio()); return { w, x: (Math.max(...xs) + Math.min(...xs)) / 2 - w / 2, y: (Math.max(...ys) + Math.min(...ys)) / 2 - w * ratio() / 2 - 10 }; }
+const look = () => { const j = jobs[on]; fly(picked >= 0 ? around([FOUND[picked].at]) : j && !j.done && j.r.hits.length ? around(j.r.hits.map((c) => c.at)) : full()); };
+/* ---------- The list ---------- */
+function jobBody(j) {
+  const h = j.r.hits, how = j.r.how, buttons = h.map((c, i) => `<button class="ui-btn" type="button" data-use="${i}"><span class="let">${h.length > 1 ? 'AB'[i] : ui.icon('map-pin', 'sm')}</span><span>${how === 'rough' ? `Middle of ${esc(c.text)}` : esc(c.text)}</span></button>`).join('');
+  if (placing) return `<p>${hand ? 'Is this the place? Press the map again to move the pin.' : 'Press the place on the map. With the keyboard: arrow keys, then Enter.'}</p><div class="ui-row ui-row--wrap">${hand ? '<button class="ui-btn ui-btn--soft" type="button" data-keep>Keep this place</button>' : ''}<button class="ui-btn" type="button" data-stop>Cancel</button></div>`;
+  return `${h.length ? `<div class="cand">${buttons}</div>` : j.po ? '<p class="ui-small ui-muted">A post box is not a place to visit.</p>' : ''}<form class="ui-field" data-try><label class="ui-label" for="addr">${h.length ? 'Or correct the address' : 'Correct the address'}</label><div class="try"><input class="ui-input" id="addr" value="${esc(j.was)}" autocomplete="off" aria-describedby="addr-e"><button class="ui-btn ui-btn--lg">Find</button></div><p class="ui-error" id="addr-e" hidden></p></form><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" type="button" data-place><i data-ui-icon="map-pin sm"></i>Place it by hand</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-none>Save without a pin</button></div>`;
+}
+function draw() {
+  const pins = 42 + jobs.filter((j) => j.done?.at).length, left = jobs.filter((j) => !j.done).length;
+  el('title').textContent = `${pins} of 48 addresses are on the map`; el('lead').textContent = left ? `${left} need a look. The map shows each one while you settle it.` : 'All of them are settled.';
+  el('jobs').innerHTML = jobs.map((j, i) => `<li><button class="rowb" type="button" data-job="${i}" aria-expanded="${i === on}"><span class="ui-two ui-two--wrap"><span>${esc(j.name)}</span><small>${j.done ? esc(j.done.text) : `${esc(j.was)}. ${WHY[j.po ? 'none' : j.r.how]}`}</small></span>${j.done ? `<span class="ok">${ui.icon('check')}</span>` : ui.icon(i === on ? 'chevron-up' : 'chevron-down', 'sm')}</button>${i === on ? `<div class="job">${j.done ? '<div><button class="ui-btn ui-btn--sm" type="button" data-again>Change</button></div>' : jobBody(j)}</div>` : ''}</li>`).join('');
+  drawFound(); const t = el('tag'); t.hidden = !(picked >= 0 || placing); t.textContent = placing ? (hand ? 'Placed by hand' : 'Press the place') : picked >= 0 ? `${FOUND[picked].name}, ${FOUND[picked].text}` : ''; el('mapbox').classList.toggle('is-placing', placing); map.tabIndex = placing ? 0 : -1;
+  el('says').textContent = left ? `${left} ${left === 1 ? 'customer has' : 'customers have'} no pin yet. They are imported all the same.` : `${pins} pins, ${48 - pins} without a pin.`; drawMap();
+}
+function drawFound() { const hits = FOUND.map((f, i) => [f, i]).filter(([f]) => ui.matches(`${f.name} ${f.text}`, word)); el('all-t').textContent = '42 found without help'; el('found').innerHTML = hits.map(([f, i]) => `<li><button class="rowb" type="button" data-found="${i}" aria-pressed="${i === picked}"><span class="ui-two"><span>${esc(f.name)}</span><small>${esc(f.text)}</small></span></button></li>`).join('') || '<li class="ui-muted" style="padding:var(--sp-4) 0">No customer or street like that</li>'; }
+const focusOn = (s) => el('side').querySelector(s)?.focus();
+function open(i, focus) { on = i; picked = -1; placing = false; hand = null; draw(); look(); if (focus) focusOn(`[data-job="${Math.max(i, 0)}"]`); }
+function settle(done) { const j = jobs[on]; j.done = done; ui.say(`${j.name}: ${done.text}`); const n = [...jobs.keys()].slice(on + 1).concat([...jobs.keys()]).find((i) => !jobs[i].done); if (n === undefined) { open(-1); el('go').focus(); } else { open(n, true); el('jobs').querySelector(`[data-job="${n}"]`).scrollIntoView({ block: 'nearest' }); ui.settle(el('jobs').querySelector('.job')); } }
+const use = (i) => { const j = jobs[on], c = j.r.hits[i]; settle({ at: c.at, text: j.r.how === 'rough' ? `Middle of ${c.text}` : c.text }); };
+el('side').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, j = jobs[on];
+  if (d.job !== undefined) open(on === +d.job ? -1 : +d.job, true); else if (d.use !== undefined) use(+d.use);
+  else if (d.place !== undefined) { placing = true; hand = null; draw(); fly(full()); map.focus({ preventScroll: true }); el('jobs').querySelector('.job').scrollIntoView({ block: 'nearest' }); } else if (d.stop !== undefined) { placing = false; draw(); look(); focusOn('[data-place]'); }
+  else if (d.keep !== undefined) settle({ at: hand, text: 'Placed by hand' }); else if (d.none !== undefined) settle({ text: 'No pin' }); else if (d.again !== undefined) { j.done = null; draw(); look(); focusOn('#addr'); }
+  else if (d.found !== undefined) { const i = +d.found; on = -1; placing = false; picked = picked === i ? -1 : i; draw(); look(); focusOn(`[data-found="${i}"]`); }
+});
+el('side').addEventListener('submit', (e) => { e.preventDefault(); const j = jobs[on], v = el('addr').value.trim(), r = locate(v); if (r.how === 'sure') { settle({ at: r.hits[0].at, text: r.hits[0].text }); return; } if (r.how === 'none') { const x = el('addr-e'); x.hidden = false; x.innerHTML = `${ui.icon('alert', 'sm')}<span>Still not found. Write number, street and suburb, or place it by hand.</span>`; el('addr').setAttribute('aria-invalid', 'true'); el('addr').focus(); return; } j.r = r; j.was = v; j.po = false; draw(); look(); focusOn('[data-use]'); });
+el('find').addEventListener('input', (e) => { word = e.target.value; drawFound(); });
+/* ---------- Hands on the map ---------- */
+const toMap = (e) => { const b = map.getBoundingClientRect(); return [view.x + (e.clientX - b.left) / b.width * view.w, view.y + (e.clientY - b.top) / b.height * view.w * ratio()]; };
+let drag = null; map.addEventListener('pointerdown', (e) => { cancelAnimationFrame(raf); drag = { x: e.clientX, y: e.clientY, v: { ...view }, hit: e.target.closest('[data-pin], [data-cand]'), moved: false }; map.setPointerCapture(e.pointerId); });
+map.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.moved && Math.hypot(dx, dy) < 6) return; drag.moved = true; const k = view.w / map.clientWidth; view.x = drag.v.x - dx * k; view.y = drag.v.y - dy * k; drawMap(); });
+map.addEventListener('pointercancel', () => { drag = null; }); map.addEventListener('pointerup', (e) => { const d = drag; drag = null; if (!d || d.moved) return; if (placing) { hand = toMap(e); draw(); return; } if (d.hit?.dataset.cand) { use(+d.hit.dataset.cand); return; } if (d.hit?.dataset.pin) { on = -1; picked = +d.hit.dataset.pin; draw(); } else if (picked >= 0) { picked = -1; draw(); } });
+map.addEventListener('keydown', (e) => { if (!placing) return; const s = view.w / 40, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key]; if (m) { e.preventDefault(); hand ??= [view.x + view.w / 2, view.y + view.w * ratio() / 2]; hand = [hand[0] + m[0], hand[1] + m[1]]; draw(); } if (e.key === 'Enter' && hand) { e.preventDefault(); focusOn('[data-keep]'); } if (e.key === 'Escape') { placing = false; draw(); look(); focusOn('[data-place]'); } });
+el('mapbox').addEventListener('click', (e) => { const z = e.target.closest('[data-zoom]')?.dataset.zoom; if (!z) return; if (z === 'all') { fly(full()); return; } const w = Math.min(1100, Math.max(160, view.w * z)), r = ratio(); fly({ w, x: view.x + (view.w - w) / 2, y: view.y + (view.w - w) * r / 2 }); });
+new ResizeObserver(() => { if (jobs.length) look(); }).observe(map);
+/* ---------- The end ---------- */
+const steps = (n) => { el('steps').innerHTML = ['Upload', 'Match columns', 'Addresses', 'Import'].map((s, i) => `<li ${i < n ? 'class="is-done"' : i === n ? 'aria-current="step"' : ''}>${s}</li>`).join(''); };
+function finish() { const pins = 42 + jobs.filter((j) => j.done?.at).length; el('side').hidden = el('mapbox').hidden = el('foot').hidden = true; steps(3); const e = el('end'); e.hidden = false; e.innerHTML = `<h2 class="ui-title">48 customers imported</h2><p class="imp__lead">${pins} are on the map.${pins < 48 ? ` ${48 - pins === 1 ? 'One has' : `${48 - pins} have`} no pin. The list has a filter “No pin”, and you can add one any time.` : ''}</p><p style="margin-top:var(--sp-5)"><button class="ui-btn" type="button" id="again">Back to the map</button></p>`; e.focus({ preventScroll: true }); ui.settle(e); el('again').onclick = () => { back(); open(on); el('go').focus(); }; }
+function back() { el('side').hidden = el('mapbox').hidden = el('foot').hidden = false; el('end').hidden = true; steps(2); }
+el('go').onclick = finish; el('leave').onclick = el('before').onclick = () => ui.toast('This would leave the page. What you settled is kept.', { kind: 'info' });
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; jobs = makeJobs(); word = ''; back(); picked = -1; placing = false; hand = null; on = { 'not-found': 2, 'by-hand': 3 }[s] ?? 0;
+  if (s === 'by-hand') { placing = true; hand = [398, 300]; } if (s === 'settled' || s === 'done') { jobs.slice(0, 3).concat(jobs[5]).forEach((j) => { j.done = { at: j.r.hits[0].at, text: j.r.hits[0].text }; }); jobs[3].done = { at: [398, 300], text: 'Placed by hand' }; jobs[4].done = { text: 'No pin' }; on = -1; }
+  draw(); view = full(); if (s === 'by-hand') { drawMap(); if (innerWidth < 860) el('jobs').querySelector('.job').scrollIntoView({ block: 'center' }); } else look(); if (s === 'done') finish(); }));
+</script>
+</body>
+</html>

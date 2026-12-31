@@ -3,7 +3,7 @@
 
 Person, time and text, cut after six lines, with like, comment and share below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team news, communities, questions and tips: anything where the words are the content.
@@ -86,4 +86,5 @@ The same card at the full width less 16 px at each side. Every action is at leas
 - [Link preview and quoted post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/link-or-quoted-post.md): A page, or another person's post, stands as a card inside the post.
 - [Compact headline feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/compact-headline-feed.md) in Feed pages: One text line per post with votes and answers, about 22 on a screen.
 - [Comment thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- Alternative to [Figures under my own post (post insights)](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/figures-under-my-post.md): Only the writer sees a line with views, saves and shares. A press shows where readers came from.
 - Alternative to [Static post card](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/static-post-card.md) in Embedded content and consent: A saved copy of the post in your own look, with a link to the original.

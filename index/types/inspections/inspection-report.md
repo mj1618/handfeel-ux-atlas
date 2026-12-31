@@ -3,7 +3,7 @@
 
 A page to send or print: the result and each problem with its photo first, then every check.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners, tenants, customers and authorities who were not there.
@@ -80,3 +80,4 @@ Send stands on top with one line that says to whom and with what; it opens to ch
 - [Read-only and disabled forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md): Show a form to someone who may see it but not change it, and say why.
 - [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-type-or-upload.md) in Signature fields: Three tabs above one field: draw it, type your name, or add a picture.
 - Alternative to [Service report with customer signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/customer-sign-off.md) in Job sheets: A clean report for the customer: what was done, photos, price, and a box to sign beside it.
+- Alternative to [Photo report from site](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/photo-report.md): Take many photos first, then sort them by area, draw on them, add a note. The report is ready.

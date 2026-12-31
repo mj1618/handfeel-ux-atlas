@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan while you walk through the shop</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== Shared by all options of this type: the shop's bar, the lines, the summary, the drawings ==== */
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; text-wrap: pretty; } ul, ol { padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  :is(h1, h2, main):focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+  .bar { border-bottom: 1px solid var(--line); background: var(--surface); }
+  .bar > div { display: flex; align-items: center; gap: var(--sp-6); min-height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; }
+  .brand svg { width: 24px; height: 24px; flex: none; color: var(--accent); }
+  .bar nav { display: flex; gap: var(--sp-1); min-width: 0; } .bar nav a { padding: 8px 10px; border-radius: var(--r-md); color: var(--text); text-decoration: none; } .bar nav a:hover { background: var(--wash-1); }
+  .bar__end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-1); }
+  .tocart { gap: 8px; }
+  .link { flex: none; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); cursor: pointer; min-height: 24px; border-radius: 2px; }
+  .link:hover { text-decoration-color: currentColor; } .link--quiet { color: var(--text); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .good { color: var(--good); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+  .withicon { display: flex; align-items: flex-start; gap: 6px; } .withicon .ui-icon { flex: none; margin-top: 2px; }
+  .top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px var(--sp-3); }
+  .page { padding: var(--sp-8) 0 var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--sp-5) 64px; align-items: start; }
+  .page > header { grid-column: 1 / -1; } .page > div { min-width: 0; }
+  /* one line of the cart */
+  .line { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: var(--sp-5) 0; border-top: 1px solid var(--line); }
+  .pic { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); }
+  .line__main { min-width: 0; display: grid; gap: 2px; align-content: start; } .line__name { font-weight: var(--fw-medium); }
+  .line__end { text-align: right; font-variant-numeric: tabular-nums; } .line__end b { display: block; font-weight: var(--fw-strong); }
+  .line__acts { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-2); }
+  .line--out { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; color: var(--text-muted); } .line--out p { min-width: 0; }
+  .line .ui-stepper > .ui-input.ui-input { width: 44px; }
+  /* what it costs */
+  .side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); padding: var(--sp-5) var(--sp-6) var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); }
+  .side .ui-btn--primary:disabled { background: color-mix(in oklab, var(--text) 9%, var(--surface-2)); color: color-mix(in oklab, var(--text) 72%, var(--surface-2)); }
+  .side .ui-totals dt { min-width: 0; } .side .ui-totals dt small { display: block; font-size: var(--fs-13); line-height: 20px; }
+  .side .ui-progress, .side .ui-progress::-webkit-progress-bar { background: color-mix(in oklab, var(--text) 14%, var(--surface-2)); }
+  .ui-totals__sum { border-top-color: var(--line-press); border-bottom: 0; padding: var(--sp-3) 0 0; margin-top: var(--sp-1); }
+  .ui-totals__sum dt small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .paybar { display: none; }
+  /* the shop's own page, for options that answer there */
+  .shop { padding: var(--sp-8) 0 var(--sp-16); display: grid; gap: var(--sp-6); } .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-5); }
+  .prod { display: grid; grid-template-rows: auto 1fr auto; gap: var(--sp-3); min-width: 0; } .prod .pic { border-radius: var(--r-lg); }
+  .prod h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); letter-spacing: 0; } .prod__price { margin-top: 4px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .prod__foot { display: grid; gap: 4px; } .prod__in { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 8px; min-height: 24px; }
+  @media (max-width: 1000px) { .page { gap: var(--sp-5) var(--sp-8); grid-template-columns: minmax(0, 1fr) 300px; } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 860px) {
+    .bar nav { display: none; } .page { grid-template-columns: minmax(0, 1fr); padding-top: var(--sp-5); } .side { position: static; }
+    .has-paybar { padding-bottom: 96px; } .has-paybar .side > .ui-btn--lg { display: none; } /* the bar has this button */
+    .has-paybar + .paybar { position: fixed; z-index: 5; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+    .paybar p { min-width: 0; font-variant-numeric: tabular-nums; } .paybar b { display: block; font-size: var(--fs-16); line-height: 22px; } .paybar .ui-btn { min-width: 132px; flex: none; }
+    /* a toast sits above the bar with the total, never on it */
+    body:has(.has-paybar) .ui-toasts { bottom: 84px; }
+    html:has(.has-paybar) { --bar-bottom: 68px; scroll-padding-bottom: 80px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { width: calc(100% - 32px); } h1 { font-size: 22px; line-height: 28px; } .bar > div { gap: var(--sp-2); min-height: 56px; }
+    .line { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: var(--sp-4) 0; } .link { display: inline-flex; align-items: center; min-height: 44px; } .line__main .link { margin-block: -2px; } dt .link { position: relative; display: inline; min-height: 0; } dt .link::after { content: ""; position: absolute; inset: -12px -6px; }
+    /* the buttons of a line may use the room under its price */
+    .line { --col: 2; } .line__main { display: contents; } .line__main > * { grid-column: var(--col); min-width: 0; } .line__main > .line__acts { grid-column: var(--col) / -1; } .line > .pic { grid-row: 1 / span 5; } .line > .line__end { grid-column: -2 / -1; grid-row: 1 / span 2; }
+    .line .ui-stepper > .ui-input.ui-input { width: 40px; } .line__acts { gap: 4px var(--sp-4); }
+    .shop { padding-top: var(--sp-5); gap: var(--sp-4); } .prod__in { min-height: 44px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-3); }
+  }
+  /* drawings: flat, coloured from the theme */
+  symbol .k { fill: color-mix(in oklab, var(--text) 78%, var(--surface-2)); } symbol .m { fill: color-mix(in oklab, var(--text) 38%, var(--surface-2)); } symbol .l { fill: var(--surface); } symbol .q { fill: color-mix(in oklab, var(--text) 16%, var(--surface-2)); }
+  symbol .v { fill: var(--v, color-mix(in oklab, var(--text) 38%, var(--surface-2))); } symbol .a { fill: color-mix(in oklab, var(--c1) 82%, var(--surface)); } symbol .b { fill: color-mix(in oklab, var(--c2) 78%, var(--surface)); } symbol .y { fill: color-mix(in oklab, var(--c4) 72%, var(--surface)); } symbol .g { fill: color-mix(in oklab, var(--c6) 72%, var(--surface)); }
+  symbol [data-l] { fill: none; stroke: color-mix(in oklab, var(--text) 78%, var(--surface-2)); stroke-linecap: round; stroke-linejoin: round; } symbol [data-l="v"] { stroke: var(--v, color-mix(in oklab, var(--text) 38%, var(--surface-2))); }
+  /* ==== This option ==== */
+  .app { max-width: 1040px; margin-inline: auto; padding: var(--sp-5) var(--sp-6) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5) 48px; align-items: start; } .app > * { min-width: 0; }
+  .strip { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+  .cam { position: relative; overflow: hidden; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 10%, var(--surface-2)); } .camside .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 14px 10px 6px; } .shelf button { position: relative; display: grid; justify-items: center; gap: 0; padding: 6px 4px 0; border: 0; background: none; font: inherit; color: var(--text); cursor: pointer; }
+  .shelf .pic { width: 74%; background: none; } .tag { width: 100%; min-height: 62px; padding: 5px 4px 6px; border-top: 6px solid color-mix(in oklab, var(--text) 38%, var(--surface-2)); font-size: var(--fs-12); line-height: 16px; font-variant-numeric: tabular-nums; } .codebar { display: block; width: 62px; height: 20px; margin: 4px auto 0; background: repeating-linear-gradient(90deg, var(--text) 0 2px, transparent 2px 3px, var(--text) 3px 4px, transparent 4px 7px, var(--text) 7px 10px, transparent 10px 12px); }
+  .aim { position: absolute; width: 92px; height: 32px; border: 3px solid var(--surface); border-radius: 8px; box-shadow: 0 0 0 2px var(--text); translate: -50% -50%; left: 50%; top: 50%; transition: left var(--dur-3) var(--ease-out), top var(--dur-3) var(--ease-out); pointer-events: none; } .aim.is-ok { border-color: var(--good); }
+  .shelf button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 8px; } .under { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); } .type { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; } .type > :is(.ui-label, .ui-error) { grid-column: 1 / -1; margin: 0; }
+  .bagh { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line-press); } .bag .line:first-child { border-top: 0; } .line { padding: var(--sp-3) 0; } .line.is-new { background: var(--wash-accent); box-shadow: -8px 0 0 var(--wash-accent), 8px 0 0 var(--wash-accent); }
+  .payrow { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .payrow b { display: block; font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } html:has(.payrow) { --bar-bottom: 76px; }
+  .exit { grid-column: 1 / -1; max-width: 420px; width: 100%; margin: var(--sp-4) auto 0; display: grid; gap: var(--sp-4); justify-items: center; text-align: center; } .exit > .ui-alert { width: 100%; text-align: left; } .qr { width: 220px; height: 220px; padding: 16px; border-radius: var(--r-lg); background: oklch(1 0 0); border: 1px solid var(--line-press); }
+  @media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); padding: var(--sp-3) var(--sp-4) var(--sp-8); } .camside { position: static; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-stand" viewBox="0 0 64 64"><rect class="k" x="14" y="9" width="36" height="25" rx="2"/><rect class="a" x="16.5" y="11.5" width="31" height="20" rx="1"/><path class="k" d="M10 35h44l-1.5 3h-41z"/><path class="v" d="M12 38.500h40V41H12zM18 41h5l-3.5 11h-5zM41 41h5l3.5 11h-5z"/><path class="v" d="M12 51.500h40V55H12z"/></symbol>
+  <symbol id="p-mouse" viewBox="0 0 64 64"><rect class="k" x="20" y="12" width="24" height="40" rx="12"/><path class="m" d="M31.3 12h1.400v15h-1.400z"/><rect class="q" x="30" y="17" width="4" height="8" rx="2"/><path class="m" d="M20 27h24v1.200H20z"/></symbol>
+  <symbol id="p-books" viewBox="0 0 64 64"><rect class="b" x="11" y="41" width="42" height="9" rx="1.5"/><path class="l" d="M15 47.500h38v1.300H15z"/><rect class="a" x="13" y="31" width="40" height="9" rx="1.5"/><path class="l" d="M17 37.500h36v1.300H17z"/><g transform="rotate(-6 32 24)"><rect class="y" x="12" y="19" width="40" height="9" rx="1.5"/><path class="l" d="M16 25.500h36v1.300H16z"/><path class="k" d="M44 19h2.500v9H44z"/></g></symbol>
+  <symbol id="p-pens" viewBox="0 0 64 64"><g transform="rotate(-9 24 30)"><rect class="a" x="21" y="11" width="5" height="30" rx="2"/><rect class="k" x="21" y="11" width="5" height="9" rx="2"/></g><rect class="a" x="30" y="8" width="5" height="32" rx="2"/><rect class="k" x="30" y="8" width="5" height="9" rx="2"/><g transform="rotate(10 41 30)"><rect class="a" x="38" y="11" width="5" height="30" rx="2"/><rect class="k" x="38" y="11" width="5" height="9" rx="2"/></g><path class="m" d="M18 31h28l-2.5 23h-23z"/><path class="l" d="M23 37h18l-.7 7H23.700z"/></symbol>
+  <symbol id="p-lamp" viewBox="0 0 64 64"><rect class="k" x="14" y="51" width="24" height="4" rx="2"/><path data-l="k" stroke-width="3" d="M26 51 18 32l19-15"/><circle class="m" cx="18" cy="32" r="3"/><path class="k" d="m33 15 7-6 14 12-15 7z"/><path class="y" d="m39 28 15-7-.5 5-9.5 5z"/></symbol>
+  <symbol id="p-headset" viewBox="0 0 64 64"><path data-l="k" stroke-width="4" d="M15 35v-4a17 17 0 0 1 34 0v4"/><rect class="k" x="11" y="32" width="10" height="17" rx="4.5"/><rect class="k" x="43" y="32" width="10" height="17" rx="4.5"/><rect class="m" x="18" y="34" width="4" height="13" rx="2"/><rect class="m" x="42" y="34" width="4" height="13" rx="2"/><path data-l="k" stroke-width="2" d="M48 49c0 5-5 6-11 6"/><rect class="b" x="31" y="52.5" width="8" height="5" rx="2.5"/></symbol>
+  <symbol id="p-mat" viewBox="0 0 64 64"><rect class="m" x="6" y="19" width="52" height="28" rx="3"/><rect class="l" x="12" y="27" width="28" height="12" rx="1.5"/><path class="q" d="M14 29h24v2H14zM14 32h24v2H14zM18 35h16v2H18z"/><rect class="k" x="46" y="27" width="7" height="12" rx="3.5"/></symbol>
+  <symbol id="p-paper" viewBox="0 0 64 64"><path class="y" d="M12 24h40v29H12z"/><path class="q" d="M12 24l5-8h30l5 8z"/><path class="l" d="M18 13h28v11H18z"/><path class="q" d="M18 16h28v1H18zM18 19h28v1H18z"/><rect class="l" x="24" y="33" width="16" height="9" rx="1"/></symbol>
+  <symbol id="p-screen" viewBox="0 0 64 64"><rect class="k" x="7" y="12" width="50" height="32" rx="2.5"/><rect class="a" x="9.5" y="14.5" width="45" height="27" rx="1"/><path class="m" d="M28 44h8l1.5 8h-11z"/><rect class="k" x="20" y="51" width="24" height="3" rx="1.5"/></symbol>
+</svg>
+<header class="bar"><div class="wrap"><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M8 5.500v13M8 6.500h9l-3 3.500 3 3.500H8" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Pennant Office</span><div class="bar__end"><button class="ui-btn" id="help"><i data-ui-icon="bell"></i>Call staff</button></div></div></header>
+<main id="main" class="app" tabindex="-1"></main>
+<script>
+/* ==== Shared by all options of this type: the shop's products, the cart and its sums ==== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, money = ui.money, esc = ui.escape;
+const BLACK = 'color-mix(in oklab, var(--text) 72%, var(--surface-2))';
+const P = {
+  stand: { name: 'Laptop stand', note: 'Aluminium, silver', price: 59, stock: 40, pic: 'stand' },
+  stand2: { name: 'Laptop stand', note: 'Aluminium, black', price: 59, stock: 24, pic: 'stand', v: BLACK },
+  mouse: { name: 'Wireless mouse', note: 'Black, rechargeable', price: 39, stock: 60, pic: 'mouse' },
+  books: { name: 'A5 notebooks, pack of 3', note: 'Dotted, assorted colours', price: 24, stock: 5, pic: 'books' },
+  pens: { name: 'Gel pens, pack of 12', note: 'Blue, 0.5 mm', price: 18.5, stock: 90, pic: 'pens' },
+  lamp: { name: 'LED desk lamp', note: 'Black, dimmable', price: 79, stock: 18, pic: 'lamp' },
+  headset: { name: 'Wireless headset', note: 'With charging stand', price: 149, stock: 12, pic: 'headset' },
+  mat: { name: 'Felt desk mat', note: 'Grey, 80 × 30 cm', price: 35, stock: 30, pic: 'mat' },
+  paper: { name: 'Copy paper, box of 5 reams', note: 'A4, 80 gsm, recycled', price: 42, stock: 200, pic: 'paper' },
+  screen: { name: '27-inch monitor', note: '4K, height-adjustable', price: 389, stock: 7, pic: 'screen' } };
+const pic = (id) => `<svg class="pic" viewBox="0 0 64 64" aria-hidden="true"${P[id].v ? ` style="--v:${P[id].v}"` : ''}><use href="#p-${P[id].pic}"/></svg>`;
+const put = (id, q = 1, more = {}) => ({ id, q, ...more });
+let cart = [put('stand'), put('mouse'), put('books', 2)];
+const FREE = 150, SHIP = 9.5, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const live = () => cart.filter((l) => !l.out), at = (id) => cart.find((l) => l.id === id), each = (l) => l.at ?? P[l.id].price;
+const count = () => live().reduce((n, l) => n + l.q, 0), goods = () => live().reduce((n, l) => n + l.q * each(l), 0);
+const ship = (g) => g === 0 || g >= FREE ? 0 : SHIP, gst = (t) => money(t / 11);
+/* ==== This option ==== */
+Object.assign(P.headset, { tagged: true }); const CODE = { stand: '20417', mouse: '20433', pens: '31102', books: '31150', headset: '20498', paper: '31007' }, SHELF = ['stand', 'mouse', 'headset', 'books', 'pens', 'paper'], S = ui.state;
+let bag = S === 'just-started' ? [] : [['books', 2], ['mouse', 1], ['stand', 1]], fresh = '', view = { 'paid': 'exit', 'bag-check': 'check' }[S] || 'scan', unread = S === 'not-read', typed = '', err = '', asked = S === 'security-tag', freed = false;
+if (asked) bag.unshift(['headset', 1]);
+const main = $('#main'), sum = () => bag.reduce((n, [id, q]) => n + P[id].price * q, 0), items = () => bag.reduce((n, [, q]) => n + q, 0), held = () => bag.some(([id]) => P[id].tagged) && !freed;
+/* a made-up pattern, not a real code */
+const QR = (() => { let s = '', n = 7; const eye = (x, y) => `<path d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z" fill-rule="evenodd"/><path d="M${x + 2} ${y + 2}h3v3h-3z"/>`; for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) { n = (n * 73 + 41) % 1009; if ((x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16)) continue; if (n % 2) s += `M${x} ${y}h1v1h-1z`; } return `<svg class="qr" viewBox="0 0 25 25" role="img" aria-label="Exit code 4 7 1 9" fill="oklch(.2 0 0)"><path d="${s}"/>${eye(0, 0)}${eye(18, 0)}${eye(0, 18)}</svg>`; })();
+const step2 = (id, q) => `<div class="ui-stepper" role="group" aria-label="Quantity, ${P[id].name}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-act="less:${id}" id="less-${id}" aria-label="${q === 1 ? 'Put back' : 'One fewer'}">${icon(q === 1 ? 'trash' : 'minus', 'sm')}</button><output class="ui-input" style="display:grid;place-items:center">${q}</output><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-act="more:${id}" id="more-${id}" aria-label="One more">${icon('plus', 'sm')}</button></div>`;
+function bagHtml() { return `<div class="bagh"><h1 id="h" tabindex="-1">Your bag</h1><span class="ui-muted">${many(items(), 'item')}</span></div>${bag.length ? `<ul class="bag">${bag.map(([id, q]) => `<li class="line${id === fresh ? ' is-new' : ''}">${pic(id)}<div class="line__main"><span class="line__name">${P[id].name}</span><span class="fine">${P[id].note}</span>${P[id].tagged ? `<p class="fine withicon${freed ? '' : ' warn'}">${icon(freed ? 'check' : 'lock', 'sm')}<span>${freed ? 'Tag taken off' : asked ? 'Staff are coming to take the tag off' : 'Has a security tag. Staff take it off.'}</span></p>` : ''}<div class="line__acts">${step2(id, q)}</div></div><div class="line__end"><b>${money(P[id].price * q)}</b>${q > 1 ? `<span class="fine">${money(P[id].price)} each</span>` : ''}</div></li>`).join('')}</ul><div class="payrow" data-ui-foot><p><b>${money(sum())}</b><span class="fine">Includes GST of ${gst(sum())}</span></p>${held() ? `<button class="ui-btn ui-btn--primary ui-btn--xl" data-act="tag" id="pay"${asked ? ' aria-disabled="true"' : ''}>${asked ? 'Staff are coming' : 'Call staff for the tag'}</button>` : `<button class="ui-btn ui-btn--primary ui-btn--xl" data-act="pay" id="pay">Pay ${money(sum())}</button>`}</div>` : '<p style="padding:20px 0" class="ui-muted">Point the camera at a price tag. What you scan goes into your own bag, and you never unpack it.</p>'}`; }
+const under = () => `${unread || err ? `<form class="type" id="type" novalidate><label class="ui-label" for="code">${unread ? 'Code not readable. Type its 5 numbers' : 'The 5 numbers under the code'}</label><input class="ui-input" id="code" inputmode="numeric" maxlength="5" autocomplete="off" value="${esc(typed)}"${err ? ' aria-invalid="true"' : ''}><button class="ui-btn ui-btn--lg">Add</button>${err ? `<p class="ui-error">${icon('alert', 'sm')}<span>${err}</span></p>` : ''}</form>` : `<div class="ui-spread"><span class="fine" id="hint">Press a product to point at its code</span><button class="link" type="button" data-act="type" id="totype">Type the number</button></div>`}`;
+function draw(focus) {
+  if (view === 'exit' || view === 'check') { main.innerHTML = `<section class="exit"><h1 id="h" tabindex="-1">${view === 'check' ? 'Show Sam your bag' : 'Paid. Hold this at the gate'}</h1>${view === 'check' ? `<div class="ui-alert ui-alert--info">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">A quick look at 3 things</p><p>We check one bag in twenty, by chance. Sam is beside the gate.</p></div></div><button class="ui-btn ui-btn--primary ui-btn--xl" data-act="checked" id="next">Sam has checked it</button>` : `${QR}<p><b>Or type 4719</b><br><span class="ui-muted">Good until 2:55 pm today</span></p><button class="ui-btn" data-act="receipt">See the receipt, ${money(sum())}</button>`}</section>`; if (focus) document.getElementById(focus)?.focus(); return; }
+  main.innerHTML = `<div class="strip"><span>Shopping at <b>Harbour Street</b></span><span class="fine">Pack as you go</span></div><section class="camside" aria-label="Camera"><div class="cam"><div class="shelf">${SHELF.map(id => `<button type="button" data-act="scan:${id}" id="s-${id}" aria-label="Scan ${P[id].name}, ${money(P[id].price)}">${pic(id)}<span class="tag">${money(P[id].price)}<span class="codebar"></span></span></button>`).join('')}</div><span class="aim" id="aim"></span></div><div class="under" id="under">${under()}</div></section><section aria-label="Your bag" id="bag">${bagHtml()}</section>`;
+  if (focus) document.getElementById(focus)?.focus();
+}
+const part = (focus) => { $('#bag').innerHTML = bagHtml(); $('#under').innerHTML = under(); if (focus) document.getElementById(focus)?.focus(); };
+const aimAt = (id, quiet) => { const b = $('#s-' + id + ' .codebar').getBoundingClientRect(), c = $('.cam').getBoundingClientRect(), a = $('#aim'); a.style.left = b.left - c.left + b.width / 2 + 'px'; a.style.top = b.top - c.top + b.height / 2 + 'px'; if (quiet) return; a.classList.add('is-ok'); setTimeout(() => a.classList.remove('is-ok'), 700); };
+function add(id) { const l = bag.find(x => x[0] === id); if (l) { l[1]++; bag = [l, ...bag.filter(x => x !== l)]; } else bag.unshift([id, 1]); fresh = id; unread = false; err = typed = ''; navigator.vibrate?.(20); if (P[id].tagged) freed = asked = false; ui.say(`${P[id].name}, ${money(P[id].price)}. Total ${money(sum())}`); }
+let last = -1e4;
+document.addEventListener('click', e => { if (e.target.closest('#help')) { ui.toast('Staff are coming to you'); return; } const b = e.target.closest('[data-act]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const [k, id] = b.dataset.act.split(':'), l = bag.find(x => x[0] === id);
+  if (k === 'scan') { if (e.timeStamp - last < 600) return; last = e.timeStamp; aimAt(id); add(id); part(); const h = $('#hint'); if (h) h.innerHTML = `<b>${P[id].name}</b> added`; }
+  if (k === 'more') { l[1]++; part('more-' + id); } if (k === 'less') { const was = bag.map(x => [...x]); if (--l[1] < 1) { bag = bag.filter(x => x !== l); part('h'); ui.toast(`${P[id].name} is out. Put it back on a shelf.`, { action: 'Undo', onAction() { bag = was; part(); } }); } else part('less-' + id); }
+  if (k === 'type') { err = ' '; part('code'); $('.type .ui-error')?.remove(); $('#code').removeAttribute('aria-invalid'); }
+  if (k === 'tag') { asked = true; part('pay'); setTimeout(() => { freed = true; asked = false; if (view === 'scan') { part(); ui.toast('The tag is off. You can pay.', { kind: 'good' }); } }, 3000); }
+  if (k === 'pay') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { view = 'exit'; draw('h'); ui.settle(main); }, 900); } if (k === 'checked') { view = 'exit'; draw('h'); ui.settle(main); } if (k === 'receipt') ui.toast('The receipt is in your account and your email'); });
+document.addEventListener('submit', e => { e.preventDefault(); typed = $('#code').value.trim(); const id = Object.keys(CODE).find(x => CODE[x] === typed); if (id) { aimAt(id); add(id); part('totype'); return; } err = typed.length < 5 ? 'Write all 5 numbers, such as 31102' : 'We do not have that number. Look again, or call staff'; part('code'); });
+draw(); if (view === 'scan') aimAt('mouse', true);
+</script>
+</body>
+</html>

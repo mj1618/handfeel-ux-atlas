@@ -3,7 +3,7 @@
 
 Each day is a strip of time; missing and double hours are marked and fixed with one press.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who are paid or billed by the hour and log with a start and an end.

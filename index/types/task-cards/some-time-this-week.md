@@ -3,7 +3,7 @@
 
 A task gets a week, not a day; it waits on top of the week until a day is settled.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things that matter this week but on no certain day: calls, thank-you notes, small jobs. People who give everything a Friday date and then move it.

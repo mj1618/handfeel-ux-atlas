@@ -3,7 +3,7 @@
 
 Everybody on the mailing list in a table, with who gets mail and who does not as tabs.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newsletters and offers of any business: who gets them, and may they?
@@ -89,3 +89,4 @@ The figures scroll sideways. Rows are cards: name, email, date and source, last 
 - [Segments by rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/segments.md): Set rules such as last order or city, and see at once how many people get the mail.
 - [Customers table](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/customers-table.md) in Customer, company and lead lists: Name, contact, orders, spent and last order in one table; a row opens the customer.
 - [Blocked addresses](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/blocked-addresses.md): Type an address to hear whether mail reaches it, and unblock it if not.
+- Alternative to [Check addresses before sending (email verifier)](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/check-addresses-first.md): Paste a list and see which addresses are good, doubtful or bad, and why. Typing errors are corrected.

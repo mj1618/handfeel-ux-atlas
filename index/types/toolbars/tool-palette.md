@@ -3,7 +3,7 @@
 
 Pick a tool from a strip at the side, then press or drag on the page to use it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Marking up PDFs, plans and photos, whiteboards, floor plans, page and image design.
@@ -89,6 +89,7 @@ The strip is a row at the bottom with seven tools. Above it stand the hint at th
 - [Contextual toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
 - [Basic toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/basic-toolbar.md): One row of grouped tools above the content. All of them are always in sight.
 - [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- Alternative to [Tool group flyout](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/tools-that-share-a-button.md): Similar tools share one button. It shows the last one used; hold it to see the others.
 
 ## Tested by agents, not by people
 

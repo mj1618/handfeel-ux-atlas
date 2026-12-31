@@ -3,7 +3,7 @@
 
 When set-up is done, see which plan has what you asked for: try it free, or go on with Free.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a free version and one paid plan that suits most, where set-up questions tell what people need
@@ -87,3 +87,4 @@ One column: the table without its second lines, then the offer. Both buttons ful
 - [Start free trial page](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/start-trial-page.md) in Trial status and trial end: A short form beside the dates: what is free, until when, and what happens on that day.
 - [Trial bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-bar.md) in Trial status and trial end: A line across the top says how many days are left, with a button to choose a plan.
 - [Step-by-step sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/step-by-step.md) in Sign-up and joining: One question per screen: account, company, then plan, with Back and what is left.
+- Alternative to [Personal plan after the questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/your-plan-is-being-made.md): Steps tick off with your own answers in them, then your plan opens, with what to expect by when.

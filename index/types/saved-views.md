@@ -3,8 +3,8 @@
 
 Come back to the same way of looking at a list, with only the columns you need.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: custom views, saved filters, view tabs, list views, column chooser, column picker, edit columns, show and hide columns, reorder columns, freeze columns, pin columns, resize columns, table settings, display options, view options, saved searches, filter presets, freeze panes, recent filters, new since last visit, what changed in this list, compare list with a past date.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: saved-views/tell-me-when-it-changes.
+9 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: custom views, saved filters, view tabs, list views, column chooser, column picker, edit columns, show and hide columns, reorder columns, freeze columns, pin columns, resize columns, table settings, display options, view options, saved searches, filter presets, freeze panes, recent filters, new since last visit, what changed in this list, compare list with a past date, saved search alert, subscribe to a view, view alerts, notify me when a list changes, filter subscription, threshold alert.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people arrange columns as they do in a spreadsheet: **Column header menu** (`from-the-column-itself`). They act on the column they are looking at. Give them a panel too if there are many hidden columns.
 - If people keep rebuilding the same filters and never save them: **Recent views history** (`recent-views`). It keeps every arrangement without asking. Use it beside tabs or a menu, as it shares nothing.
 - If people open the same view every morning to see what is different: **Changes since you last opened the view** (`changes-since-last-opened`). New and changed rows were marked on arrival, and one press named what was gone. The dropdown and recent views could not show it. Put it on top of tabs, a menu or a sidebar.
+- If people open a view only to check whether something has turned up, or worry that they miss it: **Alert on a saved view** (`tell-me-when-it-changes`). The view comes to them. Offer it on top of any way to switch views. If they work in the list daily anyway, mark the changes there instead.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Display options menu | Grouping, sorting, fields | 2 | A dot when changed | Up to about 25 columns | As the default | Sheet with large buttons |
 | Changes since you last opened the view | Seeing what is different | 2 | What is new, changed, gone | Up to about 15 changes | No, marks are personal | Line on top, cards marked |
 | Column header menu | Changing one column | 2, or a drag | Column names, hidden marks | Up to about 15 columns | No, personal layout | Table scrolls, menu from below |
+| Alert on a saved view | Hearing about changes while away | 2 to turn on | Whether an alert is on | About 10 alerts per person | No, only you | Sheet, and a phone message |
 | Saved views sidebar | Switching between queues | 1 | All views and counts | 8 to 40 views | Yes, per view | Sheet behind the title |
 | Recent views history | Finding a view never saved | 2 | Nothing | 30 days of use | No, only you | Sheet with search |
 
@@ -63,12 +65,17 @@ A line says what is new, changed or gone since your last visit, and marks each r
 Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize. Best for: People who know spreadsheets and change one column at a time. Avoid when: People must find columns they have never seen, or mostly use a phone. In the test: Like a spreadsheet: you point at the column you mean. Exact, but one column at a time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/from-the-column-itself.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/from-the-column-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/from-the-column-itself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/from-the-column-itself.html)
 
-### 7. Saved views sidebar (`views-in-the-sidebar`)
+### 7. Alert on a saved view (`tell-me-when-it-changes`)
+
+A message comes when a row enters or leaves the view: at once, daily or above a number. Best for: Lists that must not be missed but are quiet for hours: overdue invoices, large orders, urgent tickets, low stock. Avoid when: The view changes all day, or people have it open anyway. Then mark changes in the list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/tell-me-when-it-changes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/tell-me-when-it-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/tell-me-when-it-changes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/tell-me-when-it-changes.html)
+
+### 8. Saved views sidebar (`views-in-the-sidebar`)
 
 All views are listed on the left with live counts: favourites, mine and shared. Best for: Help desks, approvals and sales teams that work through queues all day on a wide screen. Avoid when: The product already has a wide sidebar, or the table needs every pixel. In the test: The fastest for jumping between many lists. You pay for it with a quarter of the width.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-in-the-sidebar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/views-in-the-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/views-in-the-sidebar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/views-in-the-sidebar.html)
 
-### 8. Recent views history (`recent-views`)
+### 9. Recent views history (`recent-views`)
 
 New idea, not seen in a product yet. Every filter and layout you use is kept by itself. Pick one to go back, or pin it. Best for: People who look into many different things and rarely think of saving a view first. Avoid when: A team needs shared, named views: use tabs or a menu, and add this beside them. In the test: It had kept what I would never have thought of saving. Good company for tabs, no replacement.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/recent-views.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/recent-views.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/previews/recent-views-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/saved-views/recent-views.html)
@@ -87,6 +94,9 @@ New idea, not seen in a product yet. Every filter and layout you use is kept by 
 - Offering saved views without a way to order columns, or a column chooser without saved views. They solve different halves of the job; large tables need one of each.
 - Counting what is new in a view without saying which rows, or letting rows drop out of a filter without a word.
 - Clearing the marks of what is new when the page is loaded again, before anybody has read them.
+- An alert on a busy view that sends 20 messages a day, so people switch off all of them. Say how many it would have sent, before it is turned on
+- A digest that comes every day although nothing changed
+- An alert that fires for a hundred rows because somebody edited the filters of the view
 
 ## Test results
 
@@ -123,6 +133,6 @@ Goals:
 
 ## Often used with it
 
-[List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Toolbars over tables and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars.md), [Sorting a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md)
+[List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Toolbars over tables and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars.md), [Sorting a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=saved-views. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.json

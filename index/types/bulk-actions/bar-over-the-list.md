@@ -3,7 +3,7 @@
 
 Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Almost every table where people act on rows: orders, contacts, tickets, files.

@@ -3,8 +3,8 @@
 
 Open a project and see what it is for, how it is going and where everything is.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 65 of 100, which is how likely a normal product needs this. Also called: project overview, project dashboard, project page, project summary, workspace page, team page, repository page, project hub.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: project-home-pages/building-site-overview.
+7 options, most useful first. Usefulness 65 of 100, which is how likely a normal product needs this. Also called: project overview, project dashboard, project page, project summary, workspace page, team page, repository page, project hub, site dashboard, construction dashboard, building site overview, construction project home, job overview, site project home.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If clients or people new to such tools share it with the team: **Project tool tiles** (`project-tool-tiles`). Named boxes explain themselves, and no question took more than one press, on a phone as well.
 - If a lead answers for dates and money, and the records are kept up to date: **Key figures overview** (`project-figures-overview`). Late work, moved dates and money open from their own figure. Own tasks and files are far down.
 - If the files are the result: code, research, designs, contracts: **Files with a readme** (`readme-and-files`). The newest version is one press away on a desktop, two on a phone, and the readme says which one counts.
+- If the project is a building site: **Building site overview** (`building-site-overview`). What stops work today comes first, and photos say more than a percentage.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Project tool tiles | Six boxes, latest lines | Good: every tool has a name | Best: 1 press, no scrolling | Good: the status tile is first | None | Tiles stack, two lines each |
 | Key figures overview | Four figures | Fair: one line, then numbers | Scroll, 1 press, phone: 3 | Best for dates, late work, money | Tasks, dates and money, always | Two by two, details below |
 | Files with a readme | Folders and files | Good, if the readme is written | Scroll, 1 press, phone: 3 | Weak: low at the side | The readme | Files first, then the readme |
+| Building site overview | Weather and what stops today | Good: photos show it | Not here: questions, not tasks | Best for weather, answers, money | Photos and one log a day | Weather, photos, then questions |
 
 ## Options
 
@@ -58,6 +60,11 @@ Four big figures: done, late, launch date, budget. Press one to see what is behi
 
 Folders and files come first, and the readme below them explains where to start. Best for: Code, research, design and contract work, where the files are what the project produces. Avoid when: Most of the work is tasks and talk, or visitors want to know how it is going. In the test: Like opening a well kept folder. Good for finding things, poor for hearing how it goes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages/readme-and-files.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/project-home-pages/previews/readme-and-files.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/project-home-pages/previews/readme-and-files-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/project-home-pages/readme-and-files.html)
+
+### 7. Building site overview (`building-site-overview`)
+
+Opens on the site today: weather that stops work, newest photos, open questions, people, money. Best for: Builders, site managers and owners who look at one site every morning, often on a phone. Avoid when: The work happens at desks. Weather and people on site say nothing there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages/building-site-overview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/project-home-pages/previews/building-site-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/project-home-pages/previews/building-site-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/project-home-pages/building-site-overview.html)
 
 ## Pitfalls
 

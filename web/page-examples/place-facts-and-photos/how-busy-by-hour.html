@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popular times: how busy by hour, and now</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1104px; margin-inline: auto; padding: 32px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 2px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 20px; } .head h1 { font-size: 22px; } }
+/* this option */
+.wrap { max-width: 824px; }
+.now { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; } .now h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .now p { flex-basis: 100%; color: var(--text-muted); } .crowd { display: inline-flex; gap: 2px; } .crowd .ui-icon { color: color-mix(in oklab, var(--text) 26%, var(--surface)); } .crowd .is-on { color: var(--accent); }
+.days .ui-tab { min-width: 28px; }
+.bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; height: 216px; border-bottom: 1px solid var(--line-press); }
+.bar { position: relative; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--r-md) var(--r-md) 0 0; } .bar:hover { background: var(--wash-1); } .bar[aria-checked="true"] { background: var(--wash-2); }
+.bar i { position: absolute; inset: auto 0 0; height: var(--v); border-radius: var(--r-sm) var(--r-sm) 0 0; background: color-mix(in oklab, var(--accent) 34%, var(--surface)); } .bar .live { inset-inline: 22%; background: var(--accent); }
+.bar .tag { position: absolute; bottom: calc(var(--top) + 6px); left: 50%; translate: -50% 0; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); color: var(--accent); white-space: nowrap; }
+.hours { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: 6px; font-size: var(--fs-13); color: var(--text-muted); text-align: center; font-variant-numeric: tabular-nums; } .hours b { color: var(--text); white-space: nowrap; }
+.under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 14px; } .hour { min-height: 22px; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; } .legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--fs-13); color: var(--text-muted); } .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: color-mix(in oklab, var(--accent) 34%, var(--surface)); } .legend .live { background: var(--accent); }
+.week { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; } .week th { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); text-align: center; } .week th:first-child { width: 52px; text-align: left; } .week td { height: 36px; padding: 0; border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) var(--v), var(--surface)); box-shadow: inset 0 0 0 1px var(--line); text-align: center; } .week td.is-now { box-shadow: inset 0 0 0 2px var(--text); } .week td.is-shut { background: none; }
+.best { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 4px; } .best h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+@media (max-width: 640px) { .bars { height: 200px; } .hour { min-height: 66px; align-content: start; } .bars, .hours { gap: 3px; } .hours { font-size: var(--fs-12); } .week { border-spacing: 2px; } .week th:first-child { width: 36px; } .ui-tabs.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; } .days .ui-tab { width: 100%; padding-inline: 0; justify-content: center; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1>How busy is Marlow Street Cafe?</h1><p id="open"></p></div><span class="ui-segment" role="group" aria-label="Show" id="kind"><button data-value="day" aria-pressed="true">Day</button><button data-value="week" aria-pressed="false">Week</button></span></header>
+  <section class="now" id="now" role="status"></section>
+  <div id="day"><div class="ui-tabs days" role="tablist" aria-label="Day" id="days"></div><div id="panel" style="padding-top:20px"><div class="bars" role="radiogroup" id="bars"></div><div class="hours" id="hours" aria-hidden="true"></div><div class="under"><p class="hour" id="hour" aria-live="polite"></p><p class="legend" id="legend"></p></div></div></div>
+  <div id="week" hidden></div>
+  <section class="best"><h2 id="best-h"></h2><p id="best"></p><p class="ui-small ui-muted" id="from"></p></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = (n, s) => String(ui.icon(n, s)), st = ui.state;
+/* 7 am to 4 pm, one number an hour: part of the busiest hour of the week, in percent */
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], FROM = 7;
+const W = [[22, 38, 52, 66, 70, 74, 58, 34, 18], [20, 36, 48, 60, 64, 72, 56, 32, 16], [22, 38, 50, 62, 66, 74, 58, 36, 18], [24, 40, 52, 64, 70, 78, 62, 38, 20], [26, 44, 58, 70, 76, 84, 70, 46, 26], [0, 46, 78, 100, 98, 92, 80, 56, 30], [0, 40, 72, 94, 96, 88, 74, 48, 24]];
+const TODAY = 0, HOUR = 3, h12 = (h) => `${(h + 11) % 12 + 1} ${h < 12 ? 'am' : 'pm'}`, shut = st === 'closed-now', few = st === 'too-few-visits';
+const live = { default: 42, 'busier-than-usual': 92 }[st] ?? (['no-live-count', 'closed-now', 'too-few-visits'].includes(st) ? null : 42);
+let day = st === 'saturday' ? 5 : shut ? 1 : TODAY, at = null, kind = st === 'week' ? 'week' : 'day';
+const word = (v) => (!v ? 'Closed' : v < 30 ? 'Quiet' : v < 60 ? 'A little busy' : v < 85 ? 'Busy' : 'As busy as it gets'), wait = (v) => (v < 60 ? 'no wait for a table' : v < 85 ? 'about 10 minutes for a table' : 'about 20 minutes for a table');
+const crowd = (v) => { const n = v < 30 ? 1 : v < 60 ? 2 : v < 85 ? 3 : 4; return `<span class="crowd" aria-hidden="true">${[1, 2, 3, 4].map((i) => icon('user').replace('class="ui-icon', `class="${i <= n ? 'is-on ' : ''}ui-icon`)).join('')}</span>`; };
+/* the quiet stretches, in words: hours under 45 that hang together */
+function quiet(d) { const out = []; W[d].forEach((v, i) => { if (!v || v >= 50) return; const l = out.at(-1); l && l[1] === i ? l[1] = i + 1 : out.push([i, i + 1]); }); return out.map(([a, b]) => (!a || !W[d][a - 1] ? `before ${h12(b + FROM)}` : b === 9 ? `after ${h12(a + FROM)}` : `${h12(a + FROM)} to ${h12(b + FROM)}`)).join(' and '); }
+function nowBox() { const u = W[TODAY][HOUR];
+  $('#open').textContent = shut ? 'Closed now, opens tomorrow at 7 am' : 'Open now, until 4 pm';
+  $('#now').innerHTML = shut ? '<h2>Closed now</h2><p>These are the usual times for tomorrow, Tuesday.</p>' : few ? '<h2>Not known yet</h2><p>Too few people have been counted here.</p>' : live === null ? `${crowd(u)}<h2>Usually busy at this hour</h2><p>No live count right now. This is what a Monday at 10 am is like.</p>` : live > u + 10 ? `${crowd(live)}<h2>Now: busier than usual</h2><p>About 37 of 40 seats are taken. Expect ${wait(live)}. Counted 4 minutes ago.</p>` : `${crowd(live)}<h2>Now: ${live < u - 10 ? 'quieter than usual' : 'as busy as usual'}</h2><p>About 17 of 40 seats are taken, ${wait(live)}. Counted 4 minutes ago.</p>`; }
+function say(i) { const v = W[day][i], cur = day === TODAY && i === HOUR && !shut; $('#hour').innerHTML = v ? `<b>${LONG[day]}, ${h12(i + FROM)} to ${h12(i + FROM + 1)}</b><span>Usually ${word(v).toLowerCase()}, ${wait(v)}${cur && live !== null ? `. Now ${word(live).toLowerCase()}` : ''}</span>` : `<b>${LONG[day]}, ${h12(i + FROM)}</b><span>Closed. Opens at 8 am</span>`; }
+function bars() { if (at === null) at = day === TODAY && !shut ? HOUR : W[day].findIndex((v) => v);
+  $('#bars').setAttribute('aria-label', `${LONG[day]}, by hour`);
+  $('#bars').innerHTML = W[day].map((v, i) => { const cur = day === TODAY && i === HOUR && live !== null; return `<button class="bar" role="radio" aria-checked="${i === at}" tabindex="${i === at ? 0 : -1}" data-i="${i}" style="--top:${Math.max(v, cur ? live : 0) * .88}%" aria-label="${h12(i + FROM)}: ${word(v)}${cur ? `. Now: ${word(live)}` : ''}"><i style="--v:${v * .88}%"></i>${cur ? `<i class="live" style="--v:${live * .88}%"></i><span class="tag">Now</span>` : ''}</button>`; }).join('');
+  $('#hours').innerHTML = W[day].map((v, i) => { const t = h12(i + FROM); return i === at ? `<b>${t}</b>` : `<span>${t.replace(/ [ap]m/, (m) => (i === 0 || i === 5 ? m : ''))}</span>`; }).join(''); say(at);
+  $('#legend').innerHTML = `<span><i></i>Usual</span>${day === TODAY && live !== null ? '<span><i class="live"></i>Now</span>' : ''}`;
+  $('#best-h').textContent = `Quietest on ${LONG[day]}: ${quiet(day)}`; $('#best').textContent = day > 4 ? `Before 9 am you nearly always get a table. From 10 am to 1 pm people wait at the door.` : 'From 10 am to 1 pm it is hard to talk quietly or work. Tables for five or more can be booked.'; }
+function week() { const all = W.map((r, d) => `<tr><th scope="row">${DAYS[d]}</th>${r.map((v, i) => `<td class="${v ? '' : 'is-shut'}${d === TODAY && i === HOUR && !shut ? ' is-now' : ''}" style="--v:${Math.round(v * .8)}%" title="${LONG[d]} ${h12(i + FROM)}: ${word(v)}"><span class="ui-sr">${word(v)}</span></td>`).join('')}</tr>`).join('');
+  $('#week').innerHTML = `<table class="week"><caption class="ui-sr">How busy it usually is, by day and hour</caption><thead><tr><th><span class="ui-sr">Day</span></th>${W[0].map((_, i) => `<th scope="col">${h12(i + FROM).replace(/ ([ap])m/, (m) => (i === 0 || i === 5 ? m : ''))}</th>`).join('')}</tr></thead><tbody>${all}</tbody></table><p class="legend" style="margin-top:12px"><span>Darker is busier</span>${shut ? '' : '<span>Outlined: now</span>'}</p>`;
+  $('#best-h').textContent = 'Quietest in the week: Tuesday, before 9 am and after 2 pm'; $('#best').textContent = 'Busiest: Saturday and Sunday from 10 am to 1 pm. People wait about 20 minutes.'; }
+function draw() { $('#day').hidden = kind !== 'day'; $('#week').hidden = kind !== 'week'; $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === kind)); kind === 'day' ? bars() : week(); }
+const go = (i, focus) => { at = i; $$('.bar').forEach((b, k) => { b.setAttribute('aria-checked', k === i); b.tabIndex = k === i ? 0 : -1; }); $('#hours').innerHTML = $('#hours').innerHTML.replace(/<b>(.*?)<\/b>/, '<span>$1</span>'); const h = $('#hours').children[i]; h.outerHTML = `<b>${h12(i + FROM)}</b>`; $$('#hours > span').forEach((s) => { const k = [...s.parentElement.children].indexOf(s); s.textContent = h12(k + FROM).replace(/ [ap]m/, (m) => (k === 0 || k === 5 ? m : '')); }); say(i); if (focus) $$('.bar')[i].focus(); };
+$('#bars').addEventListener('click', (e) => { const b = e.target.closest('.bar'); if (b) go(+b.dataset.i); });
+$('#bars').addEventListener('pointerover', (e) => { const b = e.target.closest('.bar'); if (b && e.pointerType === 'mouse') say(+b.dataset.i); }); $('#bars').addEventListener('pointerleave', () => say(at));
+$('#bars').addEventListener('keydown', (e) => { const n = W[0].length, to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: n - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); go((to + n) % n, true); });
+$('#days').innerHTML = DAYS.map((d, i) => `<button class="ui-tab" role="tab" aria-controls="panel" data-value="${i}" aria-selected="${i === day}" aria-label="${LONG[i]}${i === TODAY ? ', today' : ''}">${d}</button>`).join('');
+$('#days').addEventListener('ui:change', (e) => { day = +e.detail.value; at = null; bars(); }); $('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); });
+$('#from').textContent = 'Usual times come from visits in the last 3 months.'; nowBox();
+if (few) { $('#day').hidden = $('#week').hidden = $('#kind').hidden = true; $('#best-h').textContent = 'The cafe says: quiet before 9 am and after 2 pm'; $('#best').textContent = 'Call 03 5550 0142 if you come with a group.'; $('#from').textContent = 'We show times once at least 50 visits a week are counted for 4 weeks.'; } else draw();
+</script>
+</body>
+</html>

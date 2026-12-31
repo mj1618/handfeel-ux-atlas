@@ -3,7 +3,7 @@
 
 Only photos from visitors, by month, each with its date, a sentence and a name.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places that change: menus, building work, season, crowds.
@@ -73,3 +73,4 @@ One photo per row over the whole width. Add a photo stands over the first sectio
 
 - [Photo gallery with subject tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/photo-gallery-with-subject-tabs.md): All photos in a grid, with tabs for food, inside, outside, menu and access.
 - [Owner and visitor photos side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/owner-and-visitor-photos-compared.md): The owner’s photo beside a visitor’s photo of the same corner, with both dates.
+- Alternative to [News, offers and events from the owner](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/news-from-the-owner.md): Short posts of three kinds, each with its dates. What is over leaves the page by itself.

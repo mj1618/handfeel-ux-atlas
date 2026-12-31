@@ -3,7 +3,7 @@
 
 Tabs such as Home and Insert, each showing large named tools in labelled groups.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Document, report and planning tools with thirty to a hundred commands, used on large screens.

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim accounts with your email domain</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ol, ul { margin: 0; } ol, ul { padding: 0; list-style: none; }
+.page { max-width: 1104px; width: 100%; margin-inline: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-10); align-items: start; }
+.dom { display: flex; flex-wrap: wrap; gap: 4px var(--sp-3); align-items: center; }
+.h2 { font-size: var(--fs-16); line-height: 24px; }
+.g { margin-top: var(--sp-3); border-top: 1px solid var(--line-press); }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 4px var(--sp-5); align-items: center; padding: var(--sp-3) 0; min-height: 64px; border-bottom: 1px solid var(--line); }
+.r > * { min-width: 0; } .r b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .r small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.end { margin-top: var(--sp-6); display: grid; gap: var(--sp-4); justify-items: start; } .end .ui-field { width: 250px; max-width: 100%; }
+.mail { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-3); } .mail p { font-size: var(--fs-13); line-height: 20px; } .mail .fake { padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-weight: var(--fw-medium); font-size: var(--fs-13); line-height: 20px; }
+.see { margin-top: var(--sp-5); display: grid; gap: var(--sp-2); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.prove { max-width: 560px; display: grid; gap: var(--sp-5); justify-items: start; } .prove > .ui-choices, .prove > div { width: 100%; }
+.rec { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-3); align-items: center; } .rec code { overflow-wrap: anywhere; font-family: var(--font-mono); font-size: var(--fs-13); }
+.sum { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-8); } .sum b { display: block; font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .sum span { color: var(--text-muted); font-size: var(--fs-13); }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+@media (max-width: 640px) { .r { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-4) 0; } .end { justify-items: stretch; } .end .ui-field { width: 100%; } .end > .ui-btn { min-height: 48px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#m">Members</a></li><li aria-current="page">Company accounts</li></ol></nav><div class="ui-pagehead__title"><h1 id="t" tabindex="-1">Accounts with your company email</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="body"></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people. */
+  const $ = (id) => document.getElementById(id), D = 'larkfield.example', SEATS = 25, PAID = 20;
+  const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const DEF = [['lucy.hart', 'Free, since March 2025. Used today'], ['omar.nasser', 'Pays $14 a month himself. Used yesterday'], ['ivy.chen', 'Free, since October. Used on 21 Dec'], ['george.pappas', 'Free, since 2023. Last used in May'], ['accounts', 'Free, a shared mailbox. Used on 18 Dec']];
+  const WAY = { ask: 'Let them choose', out: 'Has to change the address', no: 'Leave as it is' };
+  const ST = { in: ['Joined your team', 'ui-status ui-status--done'], out: ['Kept it, with a private address', 'ui-status ui-status--done'], wait: ['No answer yet', 'ui-status'], auto: ['No answer: kept, address taken off', 'ui-status ui-status--stopped'] };
+  let A, days, phase, how, left;
+  const many = (n, a = 'account', b = `${a}s`) => `${n} ${n === 1 ? a : b}`, told = () => A.filter((a) => a.way !== 'no'), can = () => A.filter((a) => a.way === 'ask').length;
+  const mail = () => `<aside aria-labelledby="m-t"><h2 class="h2" id="m-t">What they get</h2><div class="mail" style="margin-top:12px"><p><b>Larkfield Supplies now looks after accounts at ${D}</b></p><p>You use this address for an account of your own. Please choose by <b id="m-d">${day(days)}</b>.</p><span class="fake">Bring my account into the team<br><span class="ui-muted" style="font-weight:400">Your work comes along. Admins can then see it.</span></span><span class="fake">Keep it private<br><span class="ui-muted" style="font-weight:400">Give another address. Nobody at Larkfield sees your work.</span></span></div><ul class="see"><li>You see the address, the plan and the last day of use. You never see what is in an account.</li></ul></aside>`;
+  const V = {
+    none: () => `<form class="prove" id="prove" novalidate><h2 class="h2">First show that ${D} is yours</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How to show it"><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="mail"${how === 'mail' ? ' checked' : ''}><span class="ui-choice__text"><span>Code by email</span><span class="ui-small ui-muted">To admin@${D}. Takes a minute.</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="dns"${how === 'dns' ? ' checked' : ''}><span class="ui-choice__text"><span>Record in the domain settings</span><span class="ui-small ui-muted">For whoever looks after the domain. Can take an hour.</span></span></label></div>${how === 'mail' ? `<div class="ui-field"><label class="ui-label" for="code">Code sent to admin@${D}</label><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="code-h code-e"><p class="ui-help" id="code-h">In this demo the code is 204816.</p><p class="ui-error" id="code-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--primary">Confirm domain</button>` : `<div class="rec"><span class="ui-muted">Type</span><code>TXT</code><span></span><span class="ui-muted">Name</span><code>${D}</code><span></span><span class="ui-muted">Value</span><code id="rec">app-check=7k2m-91xq</code><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="#rec">Copy</button></div><button class="ui-btn ui-btn--primary">Check the record</button>`}</form>`,
+    pick: () => `<div class="two"><section aria-labelledby="a-t"><h2 class="h2" id="a-t">${many(A.length)} outside your team</h2><div class="g">${A.map((a, i) => `<div class="r"><div><b id="p-${i}">${a.n}@${D}</b><small>${a.d}</small></div><span class="ui-select"><select data-i="${i}" aria-labelledby="p-${i}">${Object.entries(WAY).map(([k, t]) => `<option value="${k}"${a.way === k ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div>`).join('')}</div>
+      <div class="end"><div class="ui-field"><label class="ui-label" for="days">Time to answer</label><span class="ui-select"><select id="days">${[14, 30, 60].map((d) => `<option value="${d}"${d === days ? ' selected' : ''}>${d} days, until ${day(d)}</option>`).join('')}</select></span></div><p class="ui-small ui-muted" id="cost"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="tell"></button></div></section>${mail()}</div>`,
+    told: () => { const n = (k) => A.filter((a) => a.st === k).length, end = phase === 'over', w = n('wait'); return `<div class="ui-stack ui-stack--lg"><div class="sum"><div><b>${n('in')}</b><span>joined your team</span></div><div><b>${n('out')}</b><span>kept it private</span></div><div><b>${end ? n('auto') : w}</b><span>${end ? 'never answered' : 'no answer yet'}</span></div></div>
+      <section aria-labelledby="a-t"><div class="ui-heading"><h2 id="a-t">${many(told().length)} told ${end ? '' : 'today'}</h2>${end || !w ? '' : `<button class="ui-btn ui-btn--sm" id="again">Remind ${w}</button>`}</div><div class="g">${A.map((a) => `<div class="r"><div><b>${a.n}@${D}</b><small>${a.way === 'no' ? 'You left this one as it is' : a.way === 'out' && a.st === 'wait' ? 'Has to change the address' : a.d}</small></div>${a.way === 'no' ? '<span class="ui-muted">Not told</span>' : `<span class="${ST[a.st][1]}">${ST[a.st][0]}</span>`}</div>`).join('')}</div></section>
+      <p class="ui-small ui-muted">${end ? `The addresses at ${D} are free again: you can invite these people to a new account in your team.` : `Who has not answered by ${day(left)} keeps the account and everything in it. Only the address at ${D} is taken off, and they sign in with a temporary name.`}</p>${end || !w ? '' : '<button class="ui-btn" id="stop" style="justify-self:start">Stop, and leave the accounts</button>'}</div>`; },
+    nobody: () => `<div class="ui-empty"><i data-ui-art="done"></i><h3>Everybody is in your team</h3><p>Nobody uses an address at ${D} outside your team. If somebody signs up with one, you get an email and they stand here.</p></div>` };
+  const foot = () => { if (phase !== 'pick') return; const n = told().length, free = SEATS - PAID, extra = Math.max(0, can() - free); $('cost').textContent = can() ? `If all ${can()} join, ${PAID + can()} of your ${SEATS} seats are in use${extra ? `, and ${extra} more cost $${extra * 14} a month` : ''}.` : 'Nobody is offered a place in your team.'; $('tell').textContent = n ? `Tell ${many(n, 'person', 'people')}` : 'Nobody to tell'; $('tell').disabled = !n; $('m-d').textContent = day(days); };
+  const draw = () => { $('lead').innerHTML = phase === 'none' ? 'Find colleagues who made an account alone, and bring them into your team.' : `<span class="dom">${D} <span class="ui-status ui-status--done">Confirmed</span></span>`; $('body').innerHTML = V[phase === 'over' ? 'told' : phase](); foot(); };
+  const go = (p, t) => { phase = p; draw(); $('t').focus({ preventScroll: true }); scrollTo(0, 0); if (t) ui.toast(t); };
+  const bad = (t) => { $('code-e').hidden = !t; $('code-e').lastElementChild.textContent = t ?? ''; t ? $('code').setAttribute('aria-invalid', 'true') : $('code').removeAttribute('aria-invalid'); if (t) $('code').focus(); };
+  document.addEventListener('input', (e) => { if (e.target.id === 'code') bad(); });
+  document.addEventListener('change', (e) => { const t = e.target; if (t.name === 'how') { how = t.value; draw(); document.querySelector('[name=how]:checked').focus(); } else if (t.id === 'days') { days = +t.value; foot(); } else if (t.dataset.i) { A[t.dataset.i].way = t.value; foot(); } });
+  document.addEventListener('submit', (e) => { e.preventDefault(); if (how === 'mail') { const c = $('code').value.replace(/\D/g, ''); if (c.length < 6) return bad('The code has 6 digits'); if (c !== '204816') return bad('This is not the code. Look in the newest email'); } go('pick', `${D} is confirmed`); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const id = e.target.closest('button')?.id;
+    if (id === 'tell') { left = days; A.forEach((a) => { a.st = 'wait'; }); go('told', `Sent to ${many(told().length, 'person', 'people')}`); }
+    if (id === 'again') { const b = $('again'); b.className = 'ui-btn ui-btn--sm ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check', 'sm')}Reminded`; b.id = ''; ui.say('Reminder sent'); }
+    if (id === 'stop') { const old = A; A = A.filter((a) => a.st === 'wait'); go(A.length ? 'pick' : 'nobody'); ui.toast('Stopped. They get an email that nothing changes.', { action: 'Undo', onAction() { A = old; go('told'); } }); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; ui.toast.clear(); how = 'mail'; days = left = 30; A = DEF.map(([n, d]) => ({ n, d, way: n === 'george.pappas' ? 'out' : n === 'accounts' ? 'no' : 'ask', st: 'wait' })); phase = { 'domain-not-confirmed': 'none', told: 'told', 'time-is-over': 'over', nobody: 'nobody' }[s] ?? 'pick'; if (s === 'told') A[0].st = 'in'; if (s === 'time-is-over') [A[0].st, A[1].st, A[2].st, A[3].st] = ['in', 'out', 'in', 'auto']; draw(); });
+}
+</script>
+</body>
+</html>

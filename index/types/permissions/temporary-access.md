@@ -3,7 +3,7 @@
 
 Give extra access until a set day or hour. It ends by itself.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Covering a holiday, outside helpers, busy weeks, and risky rights that are needed for minutes.

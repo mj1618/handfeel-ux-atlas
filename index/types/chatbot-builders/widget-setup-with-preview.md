@@ -73,5 +73,5 @@ A switch shows Settings or Preview. The code wraps and the copy button stays at 
 ## Also consider
 
 - [One-click install](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/one-click-install.md): It finds out what your site runs on and adds the chat with one press, no code.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.
 - [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.

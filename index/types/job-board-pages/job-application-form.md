@@ -3,7 +3,7 @@
 
 Add your CV, check the details read from it, and answer a few questions for this job.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page behind every Apply button, for jobs where people have a CV

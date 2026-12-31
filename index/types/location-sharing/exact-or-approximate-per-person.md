@@ -76,5 +76,5 @@ The map stays on top while the list scrolls below it.
 
 - [Live location for a set time](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/live-location-for-a-set-time.md): Choose 15 minutes, 1 hour or 8 hours. The other person sees you move until then.
 - [Privacy zone around home](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/privacy-zone-around-home.md): Pull a circle around your home. Every route is cut where it enters the circle.
-- [Who can see and reach you](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md): Decide what others see, what apps may use, and who cannot reach you.
+- [Who can see and reach you](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md): Decide what others see, what apps and sites may use, and who cannot reach you.
 - [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md): Get a yes from the browser for something the task needs, and carry on well after a no.

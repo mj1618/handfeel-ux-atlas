@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dots at the side of a long page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } :is(h1, h2):focus { outline: 0; }
+  .band { box-sizing: border-box; min-height: 88vh; min-height: 88svh; display: grid; align-content: center; padding-block: var(--sp-12); border-bottom: 1px solid var(--line); } .band:nth-child(even) { background: var(--bg); } .band:last-child { border: 0; min-height: 100svh; }
+  .in { width: min(880px, 100% - 160px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-12); align-items: center; }
+  h1 { font-size: 44px; line-height: 50px; letter-spacing: -.028em; font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .big { font-size: 56px; line-height: 64px; letter-spacing: -.035em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .say { margin-top: var(--sp-2); font-size: var(--fs-16); line-height: 26px; color: var(--text-muted); text-wrap: pretty; max-width: 44ch; }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .bars li { display: grid; grid-template-columns: minmax(0, 112px) minmax(0, 1fr) 72px; gap: var(--sp-3); align-items: center; } .bars i { height: 20px; width: calc(var(--n) * 1%); border-radius: 3px; background: color-mix(in oklab, var(--accent) 30%, var(--surface-2)); } .bars li.is-top i { background: var(--accent); } .bars .ui-num { text-align: right; }
+  /* The dots. The mark is small, what you press is 44 by 32. */
+  .dots { position: fixed; z-index: 10; right: 12px; top: 50%; translate: 0 -50%; touch-action: none; user-select: none; -webkit-user-select: none; } .dots ol { list-style: none; margin: 0; padding: 0; }
+  .dots a { position: relative; display: grid; place-items: center; width: 44px; height: 32px; color: var(--text); text-decoration: none; border-radius: var(--r-md); -webkit-tap-highlight-color: transparent; } .dots a:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+  .dots a::before { content: ""; box-sizing: border-box; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--text-muted); background: var(--surface); transition: scale var(--dur-1), background var(--dur-1); } .dots a:hover::before { border-color: var(--text); scale: 1.2; } .dots a[aria-current]::before { background: var(--text); border-color: var(--text); scale: 1.3; }
+  .dots span { position: absolute; right: 42px; padding: 4px 10px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; white-space: nowrap; opacity: 0; translate: 4px 0; pointer-events: none; transition: opacity var(--dur-1), translate var(--dur-1); } .dots:not(.is-drag) a:hover span, .dots a:focus-visible span, .dots a.is-named span, .dots.is-all span { opacity: 1; translate: none; }
+  .dots.is-all span:not(a[aria-current] span) { background: var(--surface-float); color: var(--text); box-shadow: 0 0 0 1px var(--line-press); }
+  .dots.is-lines a::before { width: 18px; height: 3px; border: 0; border-radius: 2px; background: var(--text-muted); margin-left: auto; margin-right: 8px; transform-origin: right; } .dots.is-lines a[aria-current]::before { background: var(--text); scale: 1.6 1.4; }
+  .open { margin-top: var(--sp-5); }
+  @media (max-width: 760px) { .in { width: auto; margin-inline: var(--sp-4) 52px; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } h1 { font-size: 32px; line-height: 38px; } .big { font-size: 44px; line-height: 52px; } .dots { right: 2px; } .dots a { height: 44px; } .bars li { grid-template-columns: minmax(0, 84px) minmax(0, 1fr) 64px; gap: var(--sp-2); } }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<nav class="dots" id="dots" aria-label="Parts of this page"><ol></ol></nav>
+<script>
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const bars = (l, top) => { const m = Math.max(...l.map((x) => x[1])); return `<ul class="bars">${l.map(([a, n, t]) => `<li class="${a === top ? 'is-top' : ''}"><span>${a}</span><i style="--n:${n / m * 100}"></i><span class="ui-num">${t}</span></li>`).join('')}</ul>`; };
+  const BANDS = [
+    ['overview', 'Overview', '', 'Our year 2026', 'More customers, fewer late payments and two new people. Here is the year in five short parts.', bars([['2023', 212, '$212k'], ['2024', 268, '$268k'], ['2025', 341, '$341k'], ['2026', 418, '$418k']], '2026')],
+    ['sales', 'Sales', '$418,260', '', '23% more than last year. Autumn was the best quarter we have had.', bars([['Jan to Mar', 84, '$84k'], ['Apr to Jun', 97, '$97k'], ['Jul to Sep', 102, '$102k'], ['Oct to Dec', 135, '$135k']], 'Oct to Dec')],
+    ['customers', 'Customers', '38', '', 'Nine joined and two left. Bellbird Foods is still the largest.', bars([['Bellbird Foods', 46, '$46k'], ['Delta Freight', 39, '$39k'], ['Fairview Hotel', 31, '$31k'], ['Linden Architects', 28, '$28k']], 'Bellbird Foods')],
+    ['projects', 'Projects', '64 finished', '', 'Four out of five were ready on the day we promised.', bars([['On time', 51, '51'], ['A week late', 9, '9'], ['Later', 4, '4']], 'On time')],
+    ['team', 'Team', '12 people', '', 'Lena and Omar joined in March. Nobody left.', bars([['Design', 5, '5'], ['Build', 4, '4'], ['Accounts', 2, '2'], ['Office', 1, '1']], 'Design')],
+    ['next-year', 'Next year', '$480,000', '', 'The goal for 2027, with yearly contracts for the ten largest customers.', bars([['Contracts', 260, '$260k'], ['Projects', 170, '$170k'], ['Support', 50, '$50k']], 'Contracts')],
+  ];
+  $('#main').innerHTML = BANDS.map(([id, name, big, title, say, pic]) => `<section class="band" aria-labelledby="${id}"><div class="in"><div>${title ? `<h1 id="${id}" tabindex="-1">${title}</h1>` : `<h2 id="${id}" tabindex="-1">${name}</h2><p class="big">${big}</p>`}<p class="say">${say}</p></div>${pic}</div></section>`).join('');
+  const nav = $('#dots'), bandsEl = $$('.band'); nav.querySelector('ol').innerHTML = BANDS.map(([id, name]) => `<li><a href="#${id}" draggable="false"><span>${name}</span></a></li>`).join(''); const links = $$('#dots a');
+  let now = -1, held = -1, timer, drag = null, swallow = false;
+  /* The part in the middle of the window is the present one. */
+  const middle = () => { const y = innerHeight / 2, i = bandsEl.findIndex((b) => b.getBoundingClientRect().bottom > y); return i < 0 ? bandsEl.length - 1 : i; };
+  function mark(i, tell) { if (i === now) return; now = i; links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'))); if (tell && !drag) name(i, 1200); }
+  function name(i, ms) { clearTimeout(timer); links.forEach((a, n) => a.classList.toggle('is-named', n === i)); if (ms) timer = setTimeout(() => links.forEach((a) => a.classList.remove('is-named')), ms); }
+  function jump(i, how) { held = i; mark(i, true); scrollTo({ top: bandsEl[i].getBoundingClientRect().top + scrollY, behavior: calm.matches || how === 'instant' ? 'instant' : 'smooth' }); history.replaceState(null, '', '#' + BANDS[i][0]); }
+  let queued; addEventListener('scroll', () => { queued ||= requestAnimationFrame(() => { queued = 0; const i = middle(); if (held >= 0) { if (i === held) held = -1; return; } mark(i, true); }); }, { passive: true });
+  ['wheel', 'touchmove'].forEach((t) => addEventListener(t, () => { if (!drag) held = -1; }, { passive: true }));
+  nav.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (swallow) { swallow = false; return; } const i = links.indexOf(a); jump(i); document.getElementById(BANDS[i][0]).focus({ preventScroll: true }); });
+  /* Drag along the dots: the page follows part by part, and the name stands beside the finger. */
+  const at = (e) => { const r = nav.getBoundingClientRect(); return Math.max(0, Math.min(links.length - 1, Math.floor((e.clientY - r.top) / r.height * links.length))); };
+  nav.addEventListener('pointerdown', (e) => { if (e.button) return; swallow = false; drag = { y: e.clientY, i: at(e), id: e.pointerId, on: false }; });
+  addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; if (!drag.on && Math.abs(e.clientY - drag.y) < 8) return; if (!drag.on) { drag.on = true; nav.setPointerCapture(e.pointerId); nav.classList.add('is-drag'); } const i = at(e); name(i); if (i !== drag.i) { drag.i = i; jump(i, 'instant'); } });
+  const end = (e) => { if (!drag || e.pointerId !== drag.id) return; if (drag.on) { swallow = e.type === 'pointerup'; setTimeout(() => { swallow = false; }, 60); name(drag.i, 900); } drag = null; nav.classList.remove('is-drag'); }; addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  nav.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], i = links.indexOf(document.activeElement); if (!d || i < 0) return; e.preventDefault(); links[Math.max(0, Math.min(links.length - 1, i + d))].focus(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; nav.classList.toggle('is-lines', s === 'lines'); nav.classList.toggle('is-all', s === 'all-names'); const hash = BANDS.findIndex((b) => '#' + b[0] === location.hash), i = s === 'last-part' ? 5 : s === 'default' ? Math.max(hash, 0) || (hf.preview ? 1 : 0) : 2; now = -1; scrollTo({ top: bandsEl[i].getBoundingClientRect().top + scrollY, behavior: 'instant' }); mark(i); if (hf.preview) name(i); });
+</script>
+</body>
+</html>

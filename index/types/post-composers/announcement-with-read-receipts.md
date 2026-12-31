@@ -3,7 +3,7 @@
 
 Only a few can write, everybody reads, and you see who has not read it yet.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Staff, schools, clubs, tenants: a known group that has to know something.

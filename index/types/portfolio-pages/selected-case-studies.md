@@ -88,6 +88,7 @@ The picture runs from edge to edge, then name, figure, the three texts and the b
 - [Before and after gallery](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/before-and-after-gallery.md): Each project is one picture with a handle; drag it to see the old state.
 - [Problem, solution, result case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/problem-solution-result-story.md) in Case study and customer story pages: Tells one customer’s story in three parts, with a box of facts at the side.
 - [Customer story index with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
+- Alternative to [Skills with proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/skills-with-proof.md) in Public profile pages: Press a skill to see the projects, years, reviews and people that back it up.
 
 ## Tested by agents, not by people
 

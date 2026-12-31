@@ -3,7 +3,7 @@
 
 Watch the movement, tick each set, then say how much it hurt.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patients and clients who follow a plan from a professional at home.
@@ -79,3 +79,4 @@ Picture on top over the full width, then name, amount, steps, sets and the butto
 - [Exercise plan builder for home](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/exercise-prescription.md): Press pictures to add exercises, set the amounts, and send the plan to the patient.
 - [Workout with one exercise at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/one-exercise-at-a-time.md): The current set fills the screen; one big button, then the rest counts down.
 - [Faces scale](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/faces-scale.md) in Food, mood and health diaries: Five faces from awful to great with a word below each; press the one that fits.
+- Alternative to [Breathing exercise with a moving shape](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/breathe-with-the-shape.md): Breathe in while the shape grows and out while it shrinks, for the minutes you set.

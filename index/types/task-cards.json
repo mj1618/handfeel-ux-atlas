@@ -2,8 +2,8 @@
  "id": "task-cards",
  "name": "Task cards, due dates and priority",
  "section": "projects",
- "job": "See a task or project at a glance and change its date, priority or state on the spot.",
- "summary": "Task card, project card, ticking off, due date chip, a week without a day, priority menu, marks and matrix.",
+ "job": "See a task or project at a glance and change its date, priority, size or state on the spot.",
+ "summary": "Task card, project card, ticking off, due date, a week without a day, priority, impact, and effort estimates.",
  "usefulness": 61,
  "aka": [
   "task card",
@@ -34,7 +34,14 @@
   "flexible due date",
   "due this week",
   "week without a day",
-  "fuzzy due date"
+  "fuzzy due date",
+  "story points",
+  "effort estimate",
+  "estimate field",
+  "t-shirt size",
+  "task size",
+  "effort",
+  "task estimate"
  ],
  "tags": [
   "tasks",
@@ -42,7 +49,8 @@
   "due date",
   "priority",
   "status",
-  "kanban"
+  "kanban",
+  "estimate"
  ],
  "decide": [
   {
@@ -84,6 +92,11 @@
    "if": "It has to happen this week, but any day will do",
    "use": "some-time-this-week",
    "because": "Nobody makes up a date, and it is late only when the week is over."
+  },
+  {
+   "if": "A team has to know how much fits into a week",
+   "use": "effort-estimate",
+   "because": "A size on every card adds up to a total, and tasks nobody has sized stand out."
   }
  ],
  "compare": {
@@ -159,6 +172,14 @@
     "A tray above the week",
     "Tray, then a row per day",
     "Medium: dragging, week changes"
+   ],
+   "effort-estimate": [
+    "How big a task is, and totals",
+    "The estimate",
+    "Two, or one key",
+    "A 36 px button",
+    "Menu as a sheet",
+    "Medium: scales and totals"
    ]
   }
  },
@@ -171,7 +192,8 @@
   "Three or five levels of priority. Four is what most tools use",
   "Progress as a bar, a ring or “12 of 18”",
   "A task number in front of the title, for teams that say it aloud",
-  "A menu behind three dots on the card for copy, move and delete"
+  "A menu behind three dots on the card for copy, move and delete",
+  "Points as 1, 2, 3, 5, 8 or 1, 2, 4, 8, 16"
  ],
  "pitfalls": [
   "Red for everything. If today, tomorrow and late are all coloured, late no longer stands out.",
@@ -185,7 +207,8 @@
   "An old update that looks new. Say when it was written, and say when nothing came for two weeks.",
   "Controls on a card that only show on hover. On a touch screen they do not exist.",
   "A card that is one big link with buttons inside it. Make the title the link and let it cover the card.",
-  "Defaulting every task to Medium. “No priority” is honest and shows what nobody has looked at."
+  "Defaulting every task to Medium. “No priority” is honest and shows what nobody has looked at.",
+  "Counting tasks without an estimate as zero and saying nothing. Show how many are missing from the total."
  ],
  "usedIn": [
   "kanban",
@@ -312,6 +335,24 @@
    "product": "HEY Calendar",
    "publisher": "37signals",
    "howUsed": "Things to do “sometime this week” stand on top of the week without a day. Basis for some-time-this-week.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Work item weight",
+   "url": "https://docs.gitlab.com/user/project/issues/issue_weight/",
+   "product": "GitLab",
+   "publisher": "GitLab",
+   "howUsed": "A number for the size of a task, shown on boards and lists.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Task estimates using points, time or categories",
+   "url": "https://docs.plane.so/core-concepts/issues/estimates",
+   "product": "Plane",
+   "publisher": "Plane",
+   "howUsed": "Choosing between points, sizes and time for a project.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -886,6 +927,10 @@
     {
      "ref": "task-cards/priority-mark",
      "as": "alternative"
+    },
+    {
+     "ref": "task-cards/effort-estimate",
+     "as": "alternative"
     }
    ],
    "origin": "sourced",
@@ -1104,6 +1149,124 @@
     611
    ],
    "previewPhone": "web/projects/task-cards/previews/some-time-this-week-phone.jpg"
+  },
+  {
+   "id": "effort-estimate",
+   "name": "Effort estimate",
+   "usefulness": 52,
+   "idea": "A small button says how big a task is, in points, sizes or hours, and the column adds them up.",
+   "bestFor": "Teams that plan by the week or sprint and must see when it is too much.",
+   "avoidWhen": "Tasks are errands of ten minutes, or nobody will look at the totals.",
+   "tradeoffs": {
+    "gains": [
+     "Two presses or one key per task",
+     "The total changes while you choose",
+     "A range shows what nobody is sure about"
+    ],
+    "costs": [
+     "Every task needs a number, or the total lies",
+     "Points mean something different in every team",
+     "People start to argue about numbers"
+    ]
+   },
+   "seenIn": [
+    "GitLab",
+    "Plane"
+   ],
+   "spec": {
+    "anatomy": [
+     "A choice for the whole project: Points, Sizes, or Hours from to",
+     "Two columns of task cards. Each head has the total and, below it, how many tasks have no estimate",
+     "On each card a small button with the estimate, dashed with the word “Estimate” when there is none",
+     "Menu: five steps, each with what it means (“3: one day”), then “No estimate”",
+     "For hours: two fields, “If all goes well” and “If it goes badly”",
+     "Afterwards: a bar per finished task with the real time and a mark at the estimate"
+    ],
+    "flow": [
+     "Press the button on a card",
+     "Choose a step: the card and the total of the column change at once, with Undo",
+     "With hours: type both numbers, Enter",
+     "Switch to sizes: the same steps under other names"
+    ],
+    "behaviour": [
+     "Five steps: points 1, 2, 3, 5, 8 are the same steps as XS, S, M, L, XL",
+     "Points add up. Sizes are counted: “1 L, 1 S, 1 XS”. A range adds the low ends and the high ends",
+     "Tasks without an estimate are left out of the total and counted below it",
+     "The largest step says “Better split it”",
+     "Two numbers typed the wrong way round are swapped",
+     "Real time turns red when it is more than a quarter over the estimate",
+     "The scale belongs to the project. Changing it does not ask for new estimates"
+    ],
+    "states": [
+     "With estimates and one missing",
+     "Menu open",
+     "Sizes",
+     "Range, and the range form open",
+     "View only: no buttons, the same numbers"
+    ],
+    "keyboard": [
+     "On an estimate, E or Enter opens it",
+     "1, 2, 3, 5, 8 set points at once; 1 to 5 set XS to XL",
+     "0 takes the estimate off",
+     "Arrows and Enter in the menu"
+    ],
+    "phone": "The columns stand below each other with their totals. The menu and the range form come up from the bottom.",
+    "a11y": [
+     "The button is named “5 points. Change the estimate of Move the site”",
+     "The new total of the column is read out"
+    ],
+    "copy": [
+     "“1 task not counted, no estimate”",
+     "Say what a step means in time: “Half a day”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same button on the card, the menu as a sheet"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same, with larger buttons"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Shows the size of the next task, nothing to change"
+    }
+   ],
+   "alternatives": [
+    "task-lists/what-fits-in",
+    "time-tracking/log-time-on-a-task",
+    "priority-picker",
+    "kanban"
+   ],
+   "states": [
+    "default",
+    "menu-open",
+    "sizes",
+    "range",
+    "range-open",
+    "view-only"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "projects",
+    "support",
+    "any"
+   ],
+   "linkedFrom": [],
+   "origin": "sourced",
+   "path": "web/projects/task-cards/effort-estimate.html",
+   "preview": "web/projects/task-cards/previews/effort-estimate.jpg",
+   "previewSize": [
+    944,
+    762
+   ],
+   "previewPhone": "web/projects/task-cards/previews/effort-estimate-phone.jpg"
   },
   {
    "id": "impact-and-urgency",

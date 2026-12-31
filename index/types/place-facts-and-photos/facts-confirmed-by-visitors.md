@@ -3,7 +3,7 @@
 
 Each fact says how many visitors agree, and asks you one short question at a time.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large directories where owners do not keep facts right, and for matters of opinion such as noise.
@@ -73,4 +73,6 @@ The bar moves under the fact, Yes or No stays at the right. The question card co
 
 - [Grouped yes and no list](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/grouped-yes-no-list.md): Every fact in groups such as parking and paying, with a tick for yes and a cross for no.
 - [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.
+- Alternative to [Popular times: busy by hour, and now](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/how-busy-by-hour.md): A bar for each hour of the day, the present hour marked, and a sentence that names the quiet times.
+- Alternative to [Questions and answers about a place](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/ask-about-this-place.md): Search what others asked, read answers from the owner and visitors marked apart, or ask a new question.
 - Alternative to [Access guide with photos and measurements](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/access-guide-with-measurements.md): From the street to the toilet: a photo of each stop with the width drawn on it.

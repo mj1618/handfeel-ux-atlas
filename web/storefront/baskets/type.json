@@ -3,7 +3,7 @@
   "name": "Shopping carts",
   "section": "storefront",
   "job": "See what you are buying and what it costs, change it, and go on to pay.",
-  "summary": "Page, drawer, popup, promo code, and carts from a list, by rules, for problems, sellers, groups or a date.",
+  "summary": "Page, drawer, popup, promo code, and carts by list, scan, rules, problems, sellers, groups or a date.",
   "usefulness": 70,
   "aka": [
     "cart",
@@ -39,7 +39,14 @@
     "scheduled cart",
     "automatic reorder",
     "price drop rule",
-    "replenishment"
+    "replenishment",
+    "scan and go",
+    "scan and pay",
+    "self-checkout",
+    "self scanning",
+    "scan your items",
+    "in-store mode",
+    "barcode cart"
   ],
   "tags": [
     "cart",
@@ -55,7 +62,9 @@
     "photo",
     "voice",
     "rules",
-    "reorder"
+    "reorder",
+    "barcode",
+    "in store"
   ],
   "decide": [
     {
@@ -107,6 +116,11 @@
       "if": "Customers buy the same things again and again, or wait for a price",
       "use": "fills-itself",
       "because": "They say it once. The cart is ready on the day, and they still decide before paying."
+    },
+    {
+      "if": "People shop in your store and carry the goods home themselves",
+      "use": "scan-while-you-shop",
+      "because": "They scan at the shelf and pay on their phone, so there is no queue and no unpacking."
     }
   ],
   "compare": {
@@ -187,6 +201,13 @@
         "On the line, or the rule",
         "Rules below the lines",
         "Large: schedule, price watch"
+      ],
+      "scan-while-you-shop": [
+        "Camera, then your bag",
+        "You stand in it",
+        "On the line",
+        "None, only the sum",
+        "Large: scanner, gate, staff"
       ]
     }
   },
@@ -214,12 +235,14 @@
     "Lines that jump when a number changes, so the next press hits another product.",
     "Counting down a reserved cart when nothing is really reserved.",
     "Using the cart page as the only answer to \"Add to cart\", so people have to find their way back each time.",
-    "\"Invalid code\" for everything. Say whether it ended, was used, needs a bigger order or does not exist."
+    "\"Invalid code\" for everything. Say whether it ended, was used, needs a bigger order or does not exist.",
+    "A scan that gives no sign. People scan again and pay twice."
   ],
   "usedIn": [
     "product-pages",
     "product-listings",
-    "shop-home-pages"
+    "shop-home-pages",
+    "storefront-screen"
   ],
   "goesWith": [
     "checkouts",
@@ -237,7 +260,9 @@
     "order-history-pages",
     "voice-input-fields",
     "uploads",
-    "repeat-rules"
+    "repeat-rules",
+    "paying-in-person",
+    "point-of-sale"
   ],
   "sources": [
     {
@@ -437,6 +462,30 @@
       "url": "https://www.aboutamazon.com/news/retail/alexa-for-shopping-ai-assistant",
       "publisher": "Amazon",
       "howUsed": "Scheduled actions put things in the cart each month, or below a price when not bought for two months; the person reviews and pays. Basis for fills-itself.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "SmartShop",
+      "url": "https://smartshop.sainsburys.co.uk/",
+      "publisher": "Sainsbury’s",
+      "howUsed": "Scan with a handset or your phone, pack as you go, some items are scanned again by staff, a code at the checkout area.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How does scan and go work?",
+      "url": "https://koronapos.com/blog/how-does-scan-and-go-work/",
+      "publisher": "KORONA POS",
+      "howUsed": "Running total, paying in the app, a look at the receipt at the exit, sale held until staff have seen an ID.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Self-checkout",
+      "url": "https://en.wikipedia.org/wiki/Self-checkout",
+      "publisher": "Wikipedia",
+      "howUsed": "Fixed machines, staff for age checks, weight checks and random checks.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1567,6 +1616,114 @@
         "commerce"
       ],
       "origin": "sourced"
+    },
+    {
+      "id": "scan-while-you-shop",
+      "name": "Scan and go cart",
+      "usefulness": 35,
+      "idea": "Scan each thing off the shelf with your phone, pay on it, and show a code at the exit.",
+      "bestFor": "Supermarkets, do-it-yourself and office shops, where people carry many things and hate the queue.",
+      "avoidWhen": "Most things have no code, or need staff: fresh counters, made-to-order goods, clothes with tags.",
+      "tradeoffs": {
+        "gains": [
+          "No queue and nothing is unpacked",
+          "The sum is in view while there is still time to put something back",
+          "Works on the phone people have, without a machine"
+        ],
+        "costs": [
+          "Good light, a signal and a charged phone are needed",
+          "Staff are still needed for tags, age checks and bag checks"
+        ]
+      },
+      "seenIn": [
+        "Sainsbury’s SmartShop",
+        "Scan and go in supermarkets, as described by KORONA POS"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Top: the shop’s name and “Call staff”, always there",
+          "The camera with a frame. Under it a hint, or the last thing added",
+          "“Type the number” for codes that cannot be read",
+          "Your bag: newest first, with number, price and a stepper",
+          "Sticky at the bottom: the sum and “Pay $146.00”"
+        ],
+        "flow": [
+          "The shop is recognised when you come in, or you scan a sign at the door",
+          "Hold the camera at a code: a short buzz, the frame turns green, and the thing lands on top of the bag",
+          "Change the number, or put it back with the bin",
+          "A code that cannot be read: a field opens for the five numbers under it",
+          "Pay on the phone: a code appears for the gate, with four numbers to type if the scanner fails",
+          "By chance, or when something looks odd: staff look at a few things first, then the code appears"
+        ],
+        "behaviour": [
+          "The same code within 0.6 seconds counts once",
+          "The same thing again adds one to its line and brings it to the top",
+          "Things with a security tag or an age limit can go into the bag. Paying waits until staff have taken the tag off or seen the age",
+          "Leaving the shop without paying keeps the bag until closing time",
+          "The exit code is good for 15 minutes and for one person",
+          "Prices are those of this shop, not of the website",
+          "A bag check says how many things will be looked at, and does not accuse"
+        ],
+        "states": [
+          "Default: three products in the bag",
+          "Just started: an empty bag says what to do",
+          "Not read: type the five numbers",
+          "Security tag: staff are on their way, and Pay waits",
+          "Bag check: staff look at three things",
+          "Paid: the code for the gate"
+        ],
+        "keyboard": [
+          "Tab through the products in the picture, Enter scans",
+          "Enter in the number field adds the product"
+        ],
+        "phone": "This is made for the phone. Camera on top, the bag under it, sum and Pay fixed at the bottom within reach of the thumb.",
+        "a11y": [
+          "Each scan is read out with price and new total",
+          "Typing the number is a full way in, not a last resort",
+          "Call staff is a button with words on every screen"
+        ],
+        "copy": [
+          "“Hold this at the gate”, not “Transaction complete”",
+          "“Show Sam your bag”, with a name",
+          "“Has a security tag. Staff take it off.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "kiosk",
+          "ref": "kiosk-payment-step",
+          "how": "A fixed self-checkout: put things on the counter, scan, pay at the machine, with a light that calls staff"
+        },
+        {
+          "formFactor": "handheld",
+          "ref": "",
+          "how": "A scanner from a rack at the door, paid at a machine near the exit"
+        },
+        {
+          "formFactor": "till",
+          "ref": "point-of-sale",
+          "how": "Staff scan the code on the phone and the whole bag is at the till"
+        }
+      ],
+      "alternatives": [
+        "point-of-sale",
+        "paying-in-person/show-your-code",
+        "filled-from-a-list"
+      ],
+      "states": [
+        "default",
+        "just-started",
+        "not-read",
+        "security-tag",
+        "bag-check",
+        "paid"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "commerce"
+      ]
     }
   ],
   "created": "2026-12-28"

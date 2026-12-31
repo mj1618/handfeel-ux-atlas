@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breathing exercise</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-12); align-items: center; max-width: 1040px; min-height: 100dvh; margin: 0 auto; padding: var(--sp-8); }
+  .stage { position: relative; display: grid; place-items: center; width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto; } .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ring { fill: none; stroke: var(--line-press); stroke-width: 1.5; stroke-dasharray: 2 5; } .body { fill: color-mix(in oklab, var(--accent) 30%, var(--surface)); } .line { fill: none; stroke: color-mix(in oklab, var(--accent) 45%, var(--surface)); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .ball { fill: var(--accent); }
+  .cue { position: relative; display: grid; gap: 2px; justify-items: center; text-align: center; } .cue b { font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; } .cue span { min-height: 40px; font-size: 32px; line-height: 40px; font-variant-numeric: tabular-nums; }
+  .wave .cue { align-self: end; padding-bottom: 4%; }
+  h1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; } .set { display: grid; gap: var(--sp-5); } .set > p { text-wrap: pretty; min-height: 48px; font-size: 16px; line-height: 1.5; margin-top: -8px; }
+  .set .ui-segment { display: flex; } .set .ui-segment button { flex: 1; min-width: 0; } fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } legend { margin-bottom: 8px; padding: 0; font-size: 14px; font-weight: 500; }
+  .own { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; } .guide { display: grid; gap: 4px; } .guide small { display: block; color: var(--text-muted); font-size: 13px; }
+  .run { display: grid; gap: var(--sp-6); justify-items: center; align-content: center; min-height: 100dvh; padding: var(--sp-6) var(--sp-4); } .run .stage { width: min(100%, 60dvh, 520px); min-width: min(100%, 300px); } .run .left { font-size: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .run .cue b { font-size: 30px; } .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; } .btns .ui-btn { min-width: 120px; }
+  .fin { display: grid; gap: var(--sp-4); justify-items: center; align-content: center; min-height: 100dvh; padding: var(--sp-6) var(--sp-4); text-align: center; } .fin h2 { font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; outline: 0; } .fin p { max-width: 40ch; font-size: 17px; line-height: 1.5; } .fin .btns { margin-top: var(--sp-3); }
+  .muted { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); align-content: start; padding: var(--sp-5) var(--sp-4) 96px; } .wrap .stage { width: min(58%, 260px); } .wrap .cue b { font-size: 18px; } .wrap .cue span { font-size: 22px; min-height: 28px; line-height: 28px; } h1 { font-size: 24px; } .go { position: fixed; inset: auto 0 0; z-index: 2; padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const $ = id => document.getElementById(id), STEP = ['Breathe in', 'Hold', 'Breathe out', 'Hold'], calm = matchMedia('(prefers-reduced-motion: reduce)');
+const PACE = { even: ['5 in, 5 out', [5, 0, 5, 0]], box: ['Box, 4 each', [4, 4, 4, 4]], own: ['My own', [4, 1, 6, 0]] };
+const HOW = { circle: 'Breathe in while it grows and out while it shrinks. Do not force it.', square: 'Follow the dot along the sides, one step on each. Do not force it.', wave: 'Breathe in as the dot rises and out as it falls. Do not force it.' };
+let pace = 'even', own = [4, 1, 6, 0], mins = 5, shape = 'circle', sound = false, buzz = false, view = 'set', t = 0, lead = 0, paused = false, prev = 0, lastStep = -1, lastN = -1, tone, full = 0, lock;
+const P = () => pace === 'own' ? own : PACE[pace][1], cyc = () => P().reduce((a, b) => a + b, 0), canBuzz = 'vibrate' in navigator && matchMedia('(pointer: coarse)').matches;
+const ease = x => .5 - Math.cos(Math.PI * x) / 2;
+function where(s) { const p = P(), c = cyc(); s = ((s % c) + c) % c; let i = 0; while (s >= p[i] && i < 3) s -= p[i++]; const f = p[i] ? s / p[i] : 0; return { i, f, n: Math.ceil(p[i] - s) || 1, level: i === 0 ? ease(f) : i === 1 ? 1 : i === 2 ? 1 - ease(f) : 0 }; }
+const mmss = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const art = () => `<div class="stage ${shape}" id="stage"><svg viewBox="0 0 200 200" aria-hidden="true">${shape === 'circle' ? '<circle class="ring" cx="100" cy="100" r="96"/><circle class="body" id="s" cx="100" cy="100" r="50"/>' : shape === 'square' ? '<rect class="line" x="16" y="16" width="168" height="168" rx="10"/><circle class="ball" id="s" r="10"/>' : '<path class="line" id="w"/><circle class="ball" id="s" cx="100" r="10"/>'}</svg><div class="cue"><b id="cue"></b><span id="num" aria-hidden="true"></span></div></div>`;
+function put(s) {
+  if (calm.matches) s = Math.floor(s + 1e-6) + .001; const w = where(s), el = $('s'); if (!el) return w;
+  if (shape === 'circle') el.setAttribute('r', 48 + 48 * w.level);
+  else if (shape === 'square') { const on = P().map((x, i) => x ? i : -1).filter(i => i >= 0), d = (on.indexOf(w.i) + w.f) / on.length * 4, k = Math.floor(d) % 4, f = (d % 1) * 168, [x, y] = [[16, 184 - f], [16 + f, 16], [184, 16 + f], [184 - f, 184]][k]; el.setAttribute('cx', x); el.setAttribute('cy', y); }
+  else { let d = ''; for (let x = 4; x <= 196; x += 3) d += `${d ? 'L' : 'M'}${x} ${130 - 105 * where(s + (x - 100) / 14).level}`; $('w').setAttribute('d', d); el.setAttribute('cy', 130 - 105 * w.level); }
+  return w;
+}
+const num = (i, l, min) => `<div class="ui-field"><label class="ui-label" for="o${i}">${l}</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="${l}: one second less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="o${i}" data-own="${i}" type="number" min="${min}" max="12" value="${own[i]}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="${l}: one second more"><i data-ui-icon="plus sm"></i></button></div></div>`;
+const seg = (l, id, a, v) => `<fieldset><legend id="${id}l">${l}</legend><span class="ui-segment" role="group" aria-labelledby="${id}l" id="${id}">${a.map(([k, n]) => `<button type="button" aria-pressed="${k == v}" data-value="${k}">${n}</button>`).join('')}</span>${id === 'pace' ? `<div class="own" id="own" ${v === 'own' ? '' : 'hidden'}>${num(0, 'In, seconds', 2)}${num(1, 'Hold', 0)}${num(2, 'Out, seconds', 2)}${num(3, 'Hold after', 0)}</div>` : ''}</fieldset>`;
+function draw() {
+  lastStep = lastN = -1;
+  if (view === 'set') $('app').innerHTML = `<div class="wrap">${art()}<section class="set"><h1>Breathe with the shape</h1><p id="how">${HOW[shape]}</p>${seg('Pace', 'pace', Object.entries(PACE).map(([k, v]) => [k, v[0]]), pace)}${seg('Minutes', 'mins', [[1, 1], [3, 3], [5, 5], [10, 10]], mins)}${seg('Shape', 'shape', [['circle', 'Circle'], ['square', 'Square'], ['wave', 'Wave']], shape)}
+    <fieldset class="guide"><legend>With your eyes closed</legend><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="snd" ${sound ? 'checked' : ''}><span>Sound<small>A tone rises and falls with your breath</small></span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="buz" ${buzz ? 'checked' : ''} ${canBuzz ? '' : 'disabled'}><span>Touch<small>${canBuzz ? 'Long buzz: in. Two short ones: out' : 'Works on a phone that can vibrate'}</small></span></label></fieldset>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="start" type="button">Start</button></div></section></div>`;
+  else if (view === 'run') $('app').innerHTML = `<section class="run" aria-label="Breathing session"><p class="left" id="left"></p>${art()}<div class="btns"><button class="ui-btn ui-btn--lg" id="hold" type="button" data-ui-key="p"></button><button class="ui-btn ui-btn--lg ui-btn--ghost" id="end" type="button">End</button></div></section>`;
+  else { const s = Math.round(t), all = t >= full; $('app').innerHTML = `<section class="fin"><h2 id="fh" tabindex="-1">${all ? 'Done' : 'That was enough for now'}</h2><p>You breathed for ${s < 60 ? `${s} seconds` : `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ''}`}, ${(b => `${b} slow breath${b > 1 ? 's' : ''}`)(Math.max(1, Math.round(t / cyc())))}. Stay sitting for a moment before you get up.</p><div class="btns"><button class="ui-btn ui-btn--primary ui-btn--lg" id="again" type="button">Once more</button><button class="ui-btn ui-btn--lg" id="back" type="button">Finish</button></div></section>`; }
+  if (view === 'run') label(); frame();
+}
+function label() { $('hold').textContent = paused ? 'Go on' : 'Pause'; }
+function hear(w) { if (!tone) return; const now = tone.c.currentTime, on = view === 'run' && !paused && lead <= 0 && w.i % 2 === 0; tone.o.frequency.setTargetAtTime(174 + 120 * w.level, now, .05); tone.g.gain.setTargetAtTime(on ? .06 : 0, now, .15); }
+function frame() {
+  if (view === 'done') return; const w = put(lead > 0 ? 0 : t), cue = $('cue'), n = $('num');
+  if (view === 'run') { $('left').textContent = `${mmss(full - t)} left`; if (paused) { cue.textContent = 'Paused'; n.textContent = ''; lastStep = lastN = -1; return hear(w); } if (lead > 0) { cue.textContent = 'Get ready'; n.textContent = Math.ceil(lead); return; } }
+  if (w.i !== lastStep) { lastStep = w.i; cue.textContent = STEP[w.i]; if (view === 'run') { ui.say(STEP[w.i]); if (buzz && canBuzz) navigator.vibrate(w.i === 0 ? 400 : w.i === 2 ? [90, 120, 90] : 40); } }
+  if (w.n !== lastN) { lastN = w.n; n.textContent = w.n; } hear(w);
+}
+function loop(now) { const dt = Math.min(.1, (now - prev) / 1000); prev = now; if (view !== 'done' && !paused && !(window.hf && hf.paused)) { if (lead > 0) lead -= dt; else t += dt; if (view === 'run' && t >= full) return finish(), requestAnimationFrame(loop); frame(); } requestAnimationFrame(loop); }
+function start() { view = 'run'; t = 0; lead = 3; paused = false; full = Math.ceil(mins * 60 / cyc()) * cyc(); if (sound && !tone) try { const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(); g.gain.value = 0; o.connect(g).connect(c.destination); o.start(); tone = { c, o, g }; } catch {} navigator.wakeLock?.request('screen').then(l => lock = l, () => {}); draw(); $('hold').focus({ preventScroll: true }); }
+function finish() { view = 'done'; t = Math.min(t, full); if (tone) { tone.c.close(); tone = null; } lock?.release?.(); lock = null; draw(); $('fh').focus({ preventScroll: true }); ui.settle($('app')); }
+function setup() { view = 'set'; t = 0; lead = 0; paused = false; draw(); }
+$('app').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'start' || b.id === 'again') start(); else if (b.id === 'back') { setup(); $('start').focus({ preventScroll: true }); } else if (b.id === 'end') { if (lead > 0 || t < 1) { if (tone) { tone.c.close(); tone = null; } setup(); $('start').focus({ preventScroll: true }); } else finish(); } else if (b.id === 'hold') { paused = !paused; label(); frame(); } });
+$('app').addEventListener('ui:change', e => { const id = e.target.closest('.ui-segment')?.id, v = e.detail.value; if (!id) return; if (id === 'pace') { pace = v; t = 0; $('own').hidden = v !== 'own'; } else if (id === 'mins') mins = +v; else if (id === 'shape') { shape = v; const s = $('stage'); s.outerHTML = art(); $('how').textContent = HOW[v]; } lastStep = lastN = -1; frame(); });
+$('app').addEventListener('input', e => { const o = e.target.dataset.own; if (o !== undefined) { const v = Math.round(+e.target.value), lo = o % 2 ? 0 : 2; if (e.target.value !== '' && v >= lo && v <= 12) { own[o] = v; t = 0; lastStep = lastN = -1; frame(); } } if (e.target.id === 'snd') sound = e.target.checked; if (e.target.id === 'buz') buzz = e.target.checked; });
+document.addEventListener('keydown', e => { if (view === 'run' && e.key === 'Escape') $('end').click(); else if (view === 'run' && e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); $('hold').click(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'default') { pace = 'even'; shape = 'circle'; mins = 5; return setup(); } pace = s === 'box' ? 'box' : 'even'; shape = s === 'box' ? 'square' : 'circle'; mins = s === 'done' ? 1 : 5; full = Math.ceil(mins * 60 / cyc()) * cyc(); lead = 0; t = s === 'box' ? 49.5 : s === 'done' ? 60 : 63.2; view = s === 'done' ? 'done' : 'run'; paused = s === 'paused'; draw(); });
+draw(); requestAnimationFrame(n => { prev = n; loop(n); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 One question per screen about your settings. Keep each answer or change it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with several privacy settings that people never open. Once a year, after a big change, or for new customers.

@@ -3,7 +3,7 @@
 
 One row per medicine: dose, how to take it, why, since when and from whom.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prescribing, reviewing and checking medicines at a visit or in a pharmacy
@@ -83,4 +83,4 @@ Each row becomes a card: name and strength, how and why, since. The menu opens f
 - [Approve repeat prescriptions in a batch](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/approve-repeats.md) in Patient registration and requests: Requests within your limits go in one press. The others say why they need a look.
 - Alternative to [Allergy list](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies/allergy-list.md) in Vaccinations and allergies: Worst first: what it is, what happened and how bad. “None known” and “not asked” look different.
 - Alternative to [Medicine page](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/medicine-page.md) in Medicines and interaction warnings: One page per medicine: how much to take is on top, who must not take it comes next.
-- Alternative to [Drug interaction checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/interaction-checker.md) in Medicines and interaction warnings: List everything you take. Every pair that clashes shows with a level and what to do.
+- Alternative to [Medicine chart: sign for each dose (MAR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/sign-each-dose.md): A grid of medicines and due times over seven days. Scan patient and pack, then sign each dose.

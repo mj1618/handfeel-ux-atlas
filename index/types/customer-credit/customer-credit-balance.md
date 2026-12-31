@@ -78,3 +78,4 @@ The button spans the width. Rows become cards with what is left at the right, an
 - [Use credit on an invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/use-credit-on-invoice.md): The total offers the credit this customer has. One press takes it off.
 - [Retainer with a top-up level](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/retainer-with-top-up.md): A sum paid ahead runs down as you work. Below the agreed level you ask for more.
 - [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
+- Alternative to [Retainer hours left](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/bought-hours-left.md) in Hours reports and unbilled work: Hours bought for the month: how many are left, the day they run out, and what moves on.

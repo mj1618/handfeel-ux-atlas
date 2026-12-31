@@ -2,8 +2,8 @@
   "id": "connect-and-verify",
   "name": "Connecting and verifying domains, banks and email",
   "section": "settings",
-  "job": "Prove that a domain, bank account, phone number or email address is yours, and get it working.",
-  "summary": "DNS records, OAuth, email and phone codes, automatic DNS, micro-deposit, SSO setup, steps for a colleague.",
+  "job": "Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.",
+  "summary": "DNS records, OAuth, email and phone codes, a number to send from, micro-deposit, SSO, help from a colleague.",
   "usefulness": 60,
   "aka": [
     "domain setup",
@@ -36,7 +36,16 @@
     "OIDC setup",
     "configure single sign-on",
     "identity provider setup",
-    "enforce SSO"
+    "enforce SSO",
+    "buy a phone number",
+    "phone number settings",
+    "text message gateway settings",
+    "SMS gateway",
+    "sender ID",
+    "sending number",
+    "virtual number",
+    "bring your own provider",
+    "BYO carrier"
   ],
   "tags": [
     "verification",
@@ -92,6 +101,11 @@
       "if": "The bank cannot be connected, and money will leave the account",
       "use": "small-deposit-proof",
       "because": "It works with any account number. It takes up to two working days."
+    },
+    {
+      "if": "Your product sends texts or takes calls for the customer",
+      "use": "get-a-sending-number",
+      "because": "They get a number that works in a minute, or keep their provider, and a test proves it."
     }
   ],
   "compare": {
@@ -167,6 +181,14 @@
         "Email sent in another field",
         "SAML and OIDC providers",
         "High: test and way back"
+      ],
+      "get-a-sending-number": [
+        "Nothing: the number is new",
+        "Picks a number, sends a test",
+        "About 2 minutes",
+        "The number cannot send texts",
+        "New numbers, or listed providers",
+        "High: a phone company behind it"
       ]
     }
   },
@@ -178,7 +200,9 @@
     "Two small amounts to type instead of a code. Allow fewer tries, because amounts can be guessed",
     "Banks with logos and the most used ones on top",
     "A choice between ways at the start, with how long each takes",
-    "Single sign-on: a list of known providers first, each with its own pictures and names for the same values"
+    "Single sign-on: a list of known providers first, each with its own pictures and names for the same values",
+    "Bring the number you have: ask for the last bill and say the day it moves",
+    "A name instead of a number as the sender. Nobody can answer it, so say so"
   ],
   "pitfalls": [
     "Saying only “not verified”. Show what was found next to what is expected, and mark the part that differs.",
@@ -190,7 +214,9 @@
     "Connections that end in silence. Say the end date on the first day, remind people before it, and say what is missing after it.",
     "A dead end when the bank or host is not on the list. Always offer the slower way.",
     "Checking once and never again. Records get deleted when somebody tidies up. Look daily and say what broke.",
-    "Requiring single sign-on for everybody without a test, or without one owner who can still use a password. One wrong value then locks out the whole company."
+    "Requiring single sign-on for everybody without a test, or without one owner who can still use a password. One wrong value then locks out the whole company.",
+    "Selling a number that cannot text to somebody who wants to text. Ask first what it must do.",
+    "A bought number that rings nowhere. Ask who answers on the same page."
   ],
   "usedIn": [
     "settings-pages",
@@ -207,7 +233,8 @@
     "status-labels",
     "inline-messages",
     "sign-in",
-    "permissions"
+    "permissions",
+    "call-set-up"
   ],
   "sources": [
     {
@@ -390,6 +417,30 @@
       "publisher": "Notion",
       "howUsed": "Our reply URL goes to the provider, its metadata address or file comes back, and owners can still get in when the provider is down. Basis for single-sign-on-setup.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Phone Numbers",
+      "url": "https://www.twilio.com/docs/phone-numbers",
+      "publisher": "Twilio",
+      "howUsed": "Local, national, mobile and toll-free numbers; bring your own; a name as sender is one way only",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "AvailablePhoneNumber Local resource",
+      "url": "https://www.twilio.com/docs/phone-numbers/api/availablephonenumberlocal-resource",
+      "publisher": "Twilio",
+      "howUsed": "Searching free numbers by place, digits and what they can do",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Native phone system",
+      "url": "https://help.gohighlevel.com/support/solutions/articles/48001223546",
+      "publisher": "HighLevel",
+      "howUsed": "Own numbers beside a connected provider, and why most customers want it without one",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1234,6 +1285,122 @@
         "commerce",
         "accounting",
         "hr"
+      ]
+    },
+    {
+      "id": "get-a-sending-number",
+      "name": "Get a number for texts and calls",
+      "usefulness": 38,
+      "idea": "Pick a free number by area and digits, or connect your own provider, then send yourself a test.",
+      "bestFor": "CRM, booking, help desk and shop products that text or call for their customers.",
+      "avoidWhen": "You only need to know that a number belongs to somebody. Verify it with a code.",
+      "tradeoffs": {
+        "gains": [
+          "A working number in minutes, with the price before the press",
+          "Customers with a provider keep it"
+        ],
+        "costs": [
+          "You sell a phone service: bills, rules for each country, abuse",
+          "Two ways to explain and support"
+        ]
+      },
+      "seenIn": [
+        "Twilio",
+        "HighLevel"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Switch: New number / Our own provider",
+          "New number: area, digits you would like, two ticks Texts and Calls",
+          "Free numbers as a list to choose from: number in large type, what it can do, price a month",
+          "Foot: price a month, price for each text and minute, Cancel any month, and the button with the number in it",
+          "Own provider: provider, account ID, key, Connect and find numbers",
+          "After it: the number as the title, Send a test with Text me and Call me, Who answers, If nobody picks up"
+        ],
+        "flow": [
+          "Choose the area. The list changes at once",
+          "Type digits: only numbers with them stay, and they are marked",
+          "Press Buy 0491 570 157",
+          "Send yourself a text or a call. The result stands under the field: delivered after 3 seconds",
+          "Say who answers: everybody together, one after the other, or nobody",
+          "With an own provider: paste the key, choose one of the numbers found there, and go on at the test"
+        ],
+        "behaviour": [
+          "Both ticks are on at the start. Areas whose numbers cannot text say so and offer mobiles, instead of an empty list",
+          "The first number that fits is chosen",
+          "The price stands beside the button. No second question",
+          "The test goes only to a number you type, and says which number it came from",
+          "A failed test says whose fault it is: the phone, not the number",
+          "Text me or Call me is left out when the number cannot do it, and so is Who answers",
+          "A name as sender can be used, with “nobody can answer them” beside it",
+          "The key is hidden, checked before anything is saved, and the provider’s own answer is shown",
+          "Giving a number back has Undo until the end of the month"
+        ],
+        "states": [
+          "Default: mobile numbers",
+          "Cannot text: an area with landlines only",
+          "Own provider: the form",
+          "Key refused",
+          "Own numbers: choose one of two",
+          "Bought: test delivered",
+          "Test failed: the phone is off"
+        ],
+        "keyboard": [
+          "Arrow keys: between the numbers",
+          "Tab: fields, list, Buy",
+          "Enter in the key field: connects"
+        ],
+        "phone": "One column. What the number can do stands under it. Price and Buy stay at the bottom of the screen.",
+        "a11y": [
+          "The numbers are a radio group with price and abilities in the name",
+          "The test result is read out",
+          "Errors are tied to their field"
+        ],
+        "copy": [
+          "“Digits you would like”, not “Pattern”",
+          "“These numbers cannot text. Take a mobile, or leave texts out.”",
+          "“Who answers when a customer calls?”, not “Inbound routing”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page. The test arrives on the same device"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The number is set once, calls ring in the desktop app"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "Search and buy commands for teams that need many numbers"
+        }
+      ],
+      "alternatives": [
+        "connect-and-verify/verify-a-phone-number",
+        "call-set-up",
+        "integrations"
+      ],
+      "states": [
+        "default",
+        "cannot-text",
+        "own-provider",
+        "key-refused",
+        "own-numbers",
+        "bought",
+        "test-failed"
+      ],
+      "height": 620,
+      "width": "container",
+      "apps": [
+        "crm",
+        "booking",
+        "support",
+        "commerce"
       ]
     },
     {

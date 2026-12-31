@@ -3,7 +3,7 @@
   "name": "Logistics and delivery pages",
   "section": "page-examples",
   "job": "Get every delivery to the right door on time, and act early when it will not be.",
-  "summary": "Five whole pages: dispatch board, driver view, delivery problems, load planning and dock doors.",
+  "summary": "Six whole pages: shipment list, dispatch board, driver view, delivery problems, load planning, dock doors.",
   "usefulness": 38,
   "aka": [
     "dispatch screen",
@@ -19,7 +19,12 @@
     "truck loading plan",
     "dock scheduling",
     "yard management",
-    "courier software"
+    "courier software",
+    "shipment list",
+    "shipment tracking for staff",
+    "shipment table",
+    "loads board",
+    "shipments"
   ],
   "tags": [
     "logistics",
@@ -31,13 +36,20 @@
     "map",
     "warehouse",
     "loading",
-    "page layout"
+    "page layout",
+    "shipments",
+    "tracking"
   ],
   "decide": [
     {
       "if": "You have several vans on the road and somebody steers them",
       "use": "dispatch-board-with-map",
       "because": "It finds the van that will be late and offers one answer with its effect on every promise. Build this first, together with the driver view."
+    },
+    {
+      "if": "Customers call and ask where their load is",
+      "use": "all-loads-with-arrival",
+      "because": "Type a number or a name and read place, arrival and how it compares with the promise, for every load and not only the troubled ones."
     },
     {
       "if": "A driver needs to know the next stop and leave a proof there",
@@ -115,6 +127,15 @@
         "Send a truck to a door",
         "Good: lists, no grid",
         "Medium: bookings and overlaps"
+      ],
+      "all-loads-with-arrival": [
+        "Customer service, office",
+        "Every load with its arrival",
+        "When somebody asks",
+        "“I will call you back”",
+        "Find a load, read its arrival",
+        "Good: a card per load",
+        "Medium: places and arrival times"
       ]
     }
   },
@@ -157,7 +178,9 @@
     "rosters",
     "uploads",
     "phone-navigation",
-    "app-shells"
+    "app-shells",
+    "freight-shipping",
+    "data-tables"
   ],
   "sources": [
     {
@@ -266,6 +289,22 @@
       "publisher": "Conduit",
       "howUsed": "The same bookings per door, and by stage: upcoming, on site, completed. Informed the list beside the doors in dock-door-schedule.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Shipment list and map",
+      "url": "https://support.tive.com/shipment-list-and-map",
+      "publisher": "Tive",
+      "howUsed": "A shipment list beside a map, with filters for origin, arrival time and being on time, and a mark for shipments with alerts. Basis for the shipment list.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Filters in Transports View",
+      "url": "https://intercom.help/sixfold/en/articles/6062688-filters-in-transports-view",
+      "publisher": "Sixfold",
+      "howUsed": "Counts on top work as quick filters: on time, delayed, unknown when no arrival can be worked out, completed. Basis for the four figures and for “No time yet” as its own case.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -393,6 +432,127 @@
         "on-time",
         "rush-order",
         "no-signal"
+      ]
+    },
+    {
+      "id": "all-loads-with-arrival",
+      "name": "Shipment list with place and arrival",
+      "usefulness": 37,
+      "idea": "Every load of the day in one table: where it is, when it arrives, and how late that is.",
+      "bestFor": "Customer service and office staff who answer “where is my delivery?” many times a day",
+      "avoidWhen": "Somebody has to act on trouble in order of time: use the exception queue. To move orders between vans use the dispatch board",
+      "tradeoffs": {
+        "gains": [
+          "Any load is found by number, customer, street or driver",
+          "Arrival and promise stand side by side",
+          "Loads that are fine can be looked up too"
+        ],
+        "costs": [
+          "Says what is late, not what to do about it",
+          "Only as good as the positions the vans send"
+        ]
+      },
+      "seenIn": [
+        "Tive",
+        "Sixfold"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title “Loads”, one search box, day and time",
+          "Four figures that filter: Not there yet, Late or no time, Delivered, All today",
+          "Table: customer with load number and pallets, where it is with a second line, promised by, arrives with the difference under it, van and driver",
+          "Drawer for one load: arrival in large figures, difference, buttons, timeline, goods, address, van. Arrows up and down in its head"
+        ],
+        "flow": [
+          "A customer calls. Press / and type a number, a name, a street or a driver",
+          "The list shortens with every letter, over all loads of today and of other days",
+          "Read place, arrival and difference in the row, or press the row for the drawer",
+          "In the drawer: text the customer the new time, call the driver, or copy the tracking link",
+          "Go to the next load with the arrows without closing the drawer"
+        ],
+        "behaviour": [
+          "Opens on Not there yet, sorted by the promised time. Delivered loads show the latest first",
+          "Difference = arrival minus promise. Red only when a load that is still open is late or has no arrival time. Late loads already delivered say so in grey",
+          "No arrival time is its own case: “No time yet” with the reason, such as Closed door or Wrong address. It counts with the late ones",
+          "The search ignores the chosen figure. Hits from other days stand under their own heading with their date. Pressing a figure clears the search",
+          "A number is found with or without its dash. Enter opens the load when only one is left",
+          "Column heads sort up, then down, then back to the first order",
+          "Without a signal: “about 11:16 am”, “Last seen 10:31 am” and “Rough: no signal”",
+          "A text to the customer is noted in the timeline, and the button turns into “Customer told”"
+        ],
+        "states": [
+          "Default: 13 loads not there yet",
+          "Found: “summit” gives one load today and one from last week",
+          "Late: five loads, three of them without a time",
+          "Load open: the drawer",
+          "Delivered: 47 loads with the time they arrived",
+          "No signal: arrival times of one van are rough",
+          "Nothing: no load with that number, and what numbers look like",
+          "All on time: no late loads"
+        ],
+        "keyboard": [
+          "/: go to the search",
+          "Down from the search: first load. Up and Down: from load to load",
+          "Enter: open the load",
+          "Up and Down in the drawer: load before, next load",
+          "Escape: close, the focus is back on the row"
+        ],
+        "phone": "Each load is a card: customer at the left, arrival and difference at the right, place below, then promise and van. The four figures stand two by two, the drawer fills the screen.",
+        "a11y": [
+          "The figures are tabs with their number in the name",
+          "The number of hits is a polite status",
+          "Column heads carry aria-sort",
+          "Late is written as words, not only red"
+        ],
+        "copy": [
+          "“70 min late” or “1 h 10 min late”, never a minus number",
+          "“No time yet”, never an empty cell or a dash",
+          "Where it is: a street and a suburb, not coordinates"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Search on top, the last five loads you looked up below, one load per card"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "tablet/list-and-detail-on-tablet",
+          "how": "Loads at the left, the open load at the right instead of a drawer"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Where is 20449?” answers with place, arrival and difference"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "tv/dashboards-on-tv",
+          "how": "Only the late loads and those without a time, for the office wall"
+        }
+      ],
+      "alternatives": [
+        "delivery-exception-queue",
+        "dispatch-board-with-map",
+        "freight-shipping/shipment-tracking-map",
+        "search-boxes/narrows-the-list"
+      ],
+      "states": [
+        "default",
+        "found",
+        "late",
+        "load-open",
+        "delivered",
+        "no-signal",
+        "nothing",
+        "all-on-time"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     },
     {

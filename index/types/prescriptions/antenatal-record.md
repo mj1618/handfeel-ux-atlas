@@ -3,7 +3,7 @@
 
 Every visit and scan in order of weeks, what is planned below today, high values in red.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Midwives, clinics and the booklet parents carry with them.

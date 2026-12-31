@@ -3,7 +3,7 @@
 
 Every point earned, used or ended with its reason, and on top what ends next.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Programs where points end, are worth real money, or come from several places.
@@ -80,3 +80,4 @@ Balance first, then what ends when. A row has two lines: what happened with the 
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
 - Alternative to [Add a gift card to your account](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/add-to-account-balance.md) in Gift cards and vouchers: Type the code once; its money joins your balance and comes off the next order.
 - Alternative to [My coupons by end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/coupon-list-by-end-date.md) in Loyalty and membership cards: A list with what ends next on top; press Use to get a code that works once.
+- Alternative to [Store credit in several pots](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/credits-with-end-dates.md) in Gift cards and vouchers: Refunds, gifts and benefits are separate pots with their own end date. What ends first is spent first.

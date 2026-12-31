@@ -3,7 +3,7 @@
  "name": "Hours reports and unbilled work",
  "section": "projects",
  "job": "See where the time went, correct it, and turn it into an invoice.",
- "summary": "Time log, gaps, hours by client or person, billable share, estimates and billing, side by side.",
+ "summary": "Time log, gaps, hours by client or person, billable share, estimates, retainers and billing.",
  "usefulness": 45,
  "aka": [
   "time log",
@@ -21,7 +21,14 @@
   "WIP",
   "write down",
   "write off",
-  "time and materials"
+  "time and materials",
+  "retainer hours",
+  "retainer burn",
+  "hours bank",
+  "prepaid hours",
+  "bought hours",
+  "support hours left",
+  "rollover hours"
  ],
  "tags": [
   "hours",
@@ -30,7 +37,8 @@
   "invoice",
   "report",
   "estimate",
-  "utilisation"
+  "utilisation",
+  "retainer"
  ],
  "decide": [
   {
@@ -52,6 +60,11 @@
    "if": "Projects tend to take longer than sold",
    "use": "hours-against-estimate",
    "because": "It counts the hours still needed, so a project turns red before the hours are gone."
+  },
+  {
+   "if": "Clients buy a number of hours each month",
+   "use": "bought-hours-left",
+   "because": "They and you see the same hours left, and the day they run out."
   },
   {
    "if": "Times have a start and an end, and people forget to log",
@@ -134,6 +147,14 @@
     "About 40 lines",
     "Fair: long cards",
     "Medium"
+   ],
+   "bought-hours-left": [
+    "Office and the client",
+    "How long will they last?",
+    "Offer hours, rule for extra",
+    "About 30 a month",
+    "Good",
+    "Medium: forecast, client link"
    ]
   }
  },
@@ -146,7 +167,8 @@
   "Period as a menu, two dates or arrows",
   "Download as CSV, PDF or a link for the customer",
   "Choices kept in the address, so a report can be sent as a link",
-  "With or without the names of people on an invoice"
+  "With or without the names of people on an invoice",
+  "Hours moved on: none, a few, or all, for one month or longer"
  ],
  "pitfalls": [
   "Changing the logged hours to change the invoice. Keep both: what was worked and what is billed.",
@@ -159,7 +181,8 @@
   "Marking lunch as a gap every day, until nobody looks at gaps any more.",
   "Comparing logged hours with the estimate and forgetting the work still to do.",
   "Holding a part-time person or somebody on leave to full-time hours.",
-  "Watching people. Show projects and totals first, and tell people who can see their entries."
+  "Watching people. Show projects and totals first, and tell people who can see their entries.",
+  "Telling a client that the bought hours are gone after they are gone. Say the day they will run out."
  ],
  "usedIn": [
   "project-home-pages",
@@ -171,7 +194,9 @@
   "invoice-editors",
   "getting-paid",
   "approvals",
-  "report-builders"
+  "report-builders",
+  "client-portal-pages",
+  "customer-credit"
  ],
  "sources": [
   {
@@ -284,6 +309,14 @@
    "publisher": "RunSensible",
    "howUsed": "Review unbilled work by age, keep original and final values, and record why. Informed the age of unbilled work and the reasons.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Retainer hours rollover",
+   "url": "https://help.productive.io/en/articles/9902502-retainer-hours-rollover",
+   "publisher": "Productive",
+   "howUsed": "Unused hours are added to the next period, overused hours are taken off it. Basis for bought-hours-left.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -737,6 +770,10 @@
      "as": "alternative"
     },
     {
+     "ref": "hours-reports/bought-hours-left",
+     "as": "alternative"
+    },
+    {
      "ref": "customer-credit/retainer-with-top-up",
      "as": "alternative"
     }
@@ -957,6 +994,125 @@
     578
    ],
    "previewPhone": "web/projects/hours-reports/previews/billable-share-phone.jpg"
+  },
+  {
+   "id": "bought-hours-left",
+   "name": "Retainer hours left",
+   "usefulness": 36,
+   "idea": "Hours bought for the month: how many are left, the day they run out, and what moves on.",
+   "bestFor": "Agencies, IT support and advisers who sell a fixed number of hours each month.",
+   "avoidWhen": "Work is billed by the hour afterwards, or sold as a project with an estimate.",
+   "tradeoffs": {
+    "gains": [
+     "The day the hours run out is known a week before",
+     "The client sees the same figures, so nobody argues at the end of the month",
+     "More hours are offered and accepted on the page"
+    ],
+    "costs": [
+     "One client at a time",
+     "The day is only a guess while few hours are logged",
+     "The client sees every late entry"
+    ]
+   },
+   "seenIn": [
+    "Productive: unused hours roll over to the next budget"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Client, plan and period. At the right a switch: Our view, What Bellbird sees",
+     "The offer for more hours, only while it is open",
+     "The largest figure on the page: hours left of all hours",
+     "One sentence with the day they run out, and the button Offer more hours",
+     "One bar: used is solid, expected until the end of the period is hatched, a black mark stands at the limit, everything past it is red",
+     "What the hours went into: day, work, person, hours, and what was left after it, newest first",
+     "On the last day: hours that move on, hours that are lost, or what happens with hours over the plan",
+     "The last three periods: had, used, moved on"
+    ],
+    "flow": [
+     "Read the hours left and the day",
+     "Press Offer more hours, choose 5, 10 or 20 with their price, send",
+     "The client sees the offer on top of the page and adds the hours with one press. Figure, sentence and bar follow",
+     "Without an offer the client presses Ask for more hours",
+     "When hours go over, choose once: bill them, or take them from next month"
+    ],
+    "behaviour": [
+     "Pace is hours used divided by working days gone, today included. Weekends and public holidays do not count",
+     "The run-out day is the working day on which the remaining hours reach zero at that pace",
+     "The bar is as long as the larger of bought and expected hours, so the limit moves left when too much is expected",
+     "Hours already over are solid red, hours that are only expected to be over are hatched red",
+     "Up to 5 unused hours move on and stay valid for one month. The rest is named as lost while it can still be used",
+     "Offered hours count only after the client says yes",
+     "The client’s view leaves out the names of people and the choice about extra hours, nothing else"
+    ],
+    "states": [
+     "Default: enough today, but they run out a week early",
+     "Hours to spare: how many move on and how many are lost",
+     "Used up: hours over in red, what they cost, and the choice",
+     "Client view with an open offer",
+     "Nothing used: no forecast, one sentence"
+    ],
+    "keyboard": [
+     "Tab: switch, button, choices",
+     "Arrows in the dialog choose the number of hours, Enter sends",
+     "Escape closes the dialog"
+    ],
+    "phone": "One column: figure, sentence, button over the full width, bar, list, last day. The person stands under the work.",
+    "a11y": [
+     "The bar is an image named \"18.5 of 32.5 hours used, about 43 expected by 14 January\"",
+     "The sentence is a live region",
+     "Red is never alone: \"hours over\" and a minus sign say it too"
+    ],
+    "copy": [
+     "\"14 hours left of 32.5\", not \"57% used\"",
+     "\"At this pace they run out on Thursday 7 January, 7 days early.\"",
+     "\"Nothing is added before Bellbird says yes.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page. The client mostly opens it from the email"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "On the day three quarters are used: hours left, the day, and a link"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The hours left as one figure"
+    }
+   ],
+   "alternatives": [
+    "hours-reports/hours-against-estimate",
+    "customer-credit/customer-credit-balance",
+    "client-portal-pages/portal-with-tabs"
+   ],
+   "states": [
+    "default",
+    "hours-to-spare",
+    "used-up",
+    "client-view",
+    "nothing-used"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "projects",
+    "accounting",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/projects/hours-reports/bought-hours-left.html",
+   "preview": "web/projects/hours-reports/previews/bought-hours-left.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/projects/hours-reports/previews/bought-hours-left-phone.jpg"
   },
   {
    "id": "adjust-before-billing",

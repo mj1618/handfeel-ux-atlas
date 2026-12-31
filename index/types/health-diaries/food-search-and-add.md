@@ -3,7 +3,7 @@
 
 Search, scan or pick recent foods; plus takes the usual amount, and several go in at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any food diary, recipe tool, canteen or hospital meal order with a large list of foods.
@@ -80,3 +80,4 @@ The tray becomes a bar at the bottom with number, sum and button. It appears wit
 - [Food diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/food-diary.md): Calories left stand at the top; each meal lists its foods and has its own Add food.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
 - [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md): Create something from anywhere, then carry on where you were.
+- Alternative to [Portion size by picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/portion-by-picture.md): Press the plate that looks like yours, a part of the pack, or type grams; the calories follow.

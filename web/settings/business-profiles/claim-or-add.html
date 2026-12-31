@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find, claim or add your business</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 720px; margin-inline: auto; } h1, h2, h3, p { margin: 0; } h1:focus { outline: 0; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .head { display: grid; gap: var(--sp-2); }
+  .hits { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .hits > li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+  .mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+  .hits b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .hits p { color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; } .hits .st { color: var(--text); }
+  .firm { display: flex; gap: var(--sp-4); align-items: center; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); } .firm > div { min-width: 0; flex: 1; } .firm p { color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; }
+  .ui-choices--list > :is(.more, .ring) + .ui-choice { border-top: 1px solid var(--line); } .more { padding: 0 0 var(--sp-3) 40px; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+  form { display: grid; gap: var(--sp-6); } .ui-input--code { max-width: 220px; } .try { color: var(--text-muted); font-size: var(--fs-13); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: var(--sp-3); }
+  @media (max-width: 640px) { .hits > li { grid-template-columns: 44px minmax(0, 1fr); } .hits > li > .ui-btn { grid-column: 2; justify-self: start; } .two { grid-template-columns: minmax(0, 1fr); } .acts > .ui-btn--primary { flex: 1 1 100%; } .more { padding-left: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <ol class="ui-steps" id="steps" aria-label="Steps"><li>Find it</li><li>Prove it is yours</li><li>Manage it</li></ol>
+
+  <section id="v-find" class="ui-stack ui-stack--lg" hidden>
+    <div class="head"><h1 tabindex="-1">Find your business</h1><p class="ui-muted">It may be listed already. Then you claim it, and keep its reviews.</p></div>
+    <div class="two"><div class="ui-field"><label class="ui-label" for="q">Business name or phone</label><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="near">Near</label><input class="ui-input ui-input--xl" id="near" value="Melbourne VIC"></div></div>
+    <div><p class="ui-small ui-muted" id="n" role="status" style="padding-bottom:var(--sp-3)"></p><ul class="hits" id="hits"></ul></div>
+  </section>
+
+  <section id="v-prove" class="ui-stack ui-stack--lg" hidden>
+    <div class="head"><h1 tabindex="-1">Prove that it is yours</h1><p class="ui-muted">We use the details that are public already, so nobody else can do this.</p></div>
+    <div class="firm" id="firm"></div>
+    <form id="pf" novalidate><div class="ui-field"><span class="ui-label" id="ways-l">How should we send you a code?</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="ways-l" id="ways"></div></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button><button class="ui-btn ui-btn--lg" type="button" data-go="find">Back</button></div></form>
+  </section>
+
+  <section id="v-code" class="ui-stack ui-stack--lg" hidden>
+    <div class="head"><h1 tabindex="-1">Enter the code</h1><p class="ui-muted" id="code-p"></p></div>
+    <form id="cf" novalidate><div class="ui-field"><label class="ui-label" for="code">6-digit code</label><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-describedby="code-e"><p class="ui-error" id="code-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Confirm</button><button class="ui-btn ui-btn--lg" type="button" id="again"></button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-go="prove">Another way</button></div></form>
+    <p class="try">Demo: the code is 482 913.</p>
+  </section>
+
+  <section id="v-add" class="ui-stack ui-stack--lg" hidden>
+    <div class="head"><h1 tabindex="-1">Add your business</h1><p class="ui-muted">This is all we need to put you in the directory. Hours and pictures come after.</p></div>
+    <form id="af" novalidate><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="an">Business name</label><input class="ui-input" id="an" maxlength="75" aria-describedby="an-e"><p class="ui-error" id="an-e" hidden><span>Write the name on your sign</span></p></div>
+      <div class="ui-field is-half"><label class="ui-label" for="ak">What you do</label><span class="ui-select"><select id="ak"><option>Plumber</option><option>Gardener</option><option>Electrician</option><option>Dentist</option><option>Bakery</option><option>Another kind</option></select></span></div>
+      <div class="ui-field is-half"><label class="ui-label" for="ap">Phone</label><input class="ui-input" id="ap" type="tel" aria-describedby="ap-e"><p class="ui-error" id="ap-e" hidden><span>Write it with the area code, such as (03) 5550 4182</span></p></div>
+      <div class="ui-field" id="double" hidden><div class="ui-alert ui-alert--warn"><i data-ui-icon="copy"></i><div class="ui-alert__body"><p class="ui-alert__title">This number is on a listing we have</p><p>Kerr &amp; Daughters Plumbing, 18 Tanner Lane, Brunswick. Two listings would split your reviews.</p></div><button class="ui-btn ui-btn--sm" type="button" data-claim="kerr">Claim that one</button></div></div>
+      <div class="ui-field"><label class="ui-label" for="aa">Street address</label><input class="ui-input" id="aa" placeholder="18 Tanner Lane, Brunswick VIC 3056" aria-describedby="aa-e"><p class="ui-error" id="aa-e" hidden><span>Write a street and a suburb</span></p></div>
+      <div class="ui-field"><label class="ui-choice"><input class="ui-check" type="checkbox" id="ah"><span class="ui-choice__text"><span>Do not show the address</span><span class="ui-small ui-muted">You go to your customers. They see only the suburb.</span></span></label></div>
+      <div class="ui-field"><label class="ui-label" for="aw">Website <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="aw" type="url" inputmode="url"></div></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Next: prove it is yours</button><button class="ui-btn ui-btn--lg" type="button" data-go="find">Back</button></div></form>
+  </section>
+
+  <section id="v-end" class="ui-stack ui-stack--lg" hidden>
+    <div class="head"><h1 tabindex="-1" id="end-t"></h1><p class="ui-muted" id="end-p"></p></div>
+    <div class="firm" id="firm2"></div><ol class="ui-timeline" id="line"></ol>
+    <div class="acts" id="end-a"></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const FIRMS = [
+  { id: 'kerr', name: 'Kerr & Daughters Plumbing', kind: 'Plumber', at: '18 Tanner Lane, Brunswick VIC 3056', phone: '(03) 5550 4182', web: 'kerrplumbing.example', reviews: 47, icon: 'wallet' },
+  { id: 'kerrst', name: 'Kerr Street Dental', kind: 'Dentist', at: '204 Kerr Street, Fitzroy VIC 3065', phone: '(03) 5550 7710', reviews: 112, owned: true },
+  { id: 'kerrigan', name: 'Kerrigan’s Bakery', kind: 'Bakery', at: '91 Sydney Road, Coburg VIC 3058', phone: '(03) 5550 2236', reviews: 203, owned: true },
+  { id: 'ashby', name: 'Ashby Electrical', kind: 'Electrician', at: '7 Mill Court, Preston VIC 3072', phone: '(03) 5550 6120', web: 'ashbyelectrical.example', reviews: 18 },
+  { id: 'okafor', name: 'Okafor Dental', kind: 'Dentist', at: '52 High Street, Northcote VIC 3070', phone: '(03) 5550 1904', reviews: 86, owned: true }];
+let paper = '', firm = FIRMS[0], way = 'phone', wrong = 0, timer = 0;
+const digits = (s) => s.replace(/\D/g, '');
+function go(v, focus = true) {
+  for (const s of ['find', 'prove', 'code', 'add', 'end']) $(`v-${s}`).hidden = s !== v;
+  const at = { find: 0, add: 0, prove: 1, code: 1, end: 2 }[v];
+  [...$('steps').children].forEach((li, i) => { li.classList.toggle('is-done', i < at); if (i === at) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+  if (v === 'find') hits(); if (v === 'prove') prove(); if (v === 'code') code();
+  if (focus) { const t = $(`v-${v}`); ui.settle(t); (v === 'code' ? $('code') : t.querySelector('h1')).focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+function hits() {
+  const q = $('q').value.trim(), d = digits(q), list = q.length < 2 ? [] : FIRMS.filter((f) => ui.matches(`${f.name} ${f.kind}`, q) || (d.length > 3 && digits(f.phone).includes(d)));
+  $('n').textContent = q.length < 2 ? 'Type two letters or more.' : list.length ? `${list.length} ${list.length === 1 ? 'business' : 'businesses'} near ${$('near').value.trim() || 'you'}` : `Nothing called “${q}” near ${$('near').value.trim() || 'you'}.`;
+  $('hits').innerHTML = list.map((f) => `<li><span class="mark">${ui.icon('store')}</span><div><b>${ui.mark(f.name, q)}</b><p>${f.kind}, ${f.at}</p><p>${f.owned ? 'Somebody runs this listing' : `<span class="st">Nobody runs it yet</span>, ${f.reviews} reviews`}</p></div><button class="ui-btn${f.owned ? '' : ' ui-btn--primary'}" ${f.owned ? `data-ask="${f.id}"` : `data-claim="${f.id}"`} aria-label="${f.owned ? 'Ask for access to' : 'Claim'} ${esc(f.name)}">${f.owned ? 'Ask for access' : 'This is mine'}</button></li>`).join('')
+    + (q.length < 2 ? '' : `<li><span class="mark">${ui.icon('plus')}</span><div><b>${list.length ? 'None of these?' : 'Not listed yet?'}</b><p>Add “${esc(q)}” as a new business. It is free.</p></div><button class="ui-btn${list.some((f) => !f.owned) ? '' : ' ui-btn--primary'}" data-add>Add my business</button></li>`);
+}
+const card = (f) => `<span class="mark">${ui.icon('store')}</span><div><b>${esc(f.name)}</b><p>${esc(f.kind)}, ${esc(f.at)}</p></div>`;
+const WAYS = () => [['phone', `Call ${firm.phone}`, 'A voice reads the code. Takes a minute', 'Call me now'], ...(firm.web ? [['mail', `Email to an address at ${firm.web}`, 'Takes a few minutes', 'Email the code']] : []), ['post', `Postcard to ${firm.hide ? 'your address' : firm.at}`, '5 to 8 working days', 'Send the postcard'], ['paper', 'Send a paper instead', 'A bill or registration with name and address. We read it within 2 working days', 'Send the paper']];
+function prove() { if (!WAYS().some((w) => w[0] === way)) way = 'phone'; $('firm').innerHTML = card(firm);
+  $('ways').innerHTML = WAYS().map(([k, a, b]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${k}"${k === way ? ' checked' : ''}><span class="ui-choice__text"><span>${esc(a)}</span><span class="ui-small ui-muted">${b}</span></span></label>`
+    + (k === 'mail' ? `<div class="more" id="m-mail" hidden><div class="ui-field"><label class="ui-label" for="box">Mailbox</label><div class="ui-control"><input class="ui-input" id="box" value="office" autocomplete="off"><span class="ui-control__addon ui-control__addon--end">@${firm.web}</span></div><p class="ui-error" id="box-e" hidden><span>Write the part before the @</span></p></div></div>` : k === 'paper' ? `<div class="more" id="m-paper" hidden><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b>${paper ? esc(paper) : 'Choose the paper'}</b><span>PDF or photo, up to 10 MB</span><input type="file" id="file" aria-label="Choose the paper"></label><p class="ui-error" id="file-e" hidden><span>Choose a file first</span></p></div>` : '')).join('');
+  pick(); }
+function pick() { $('send').textContent = WAYS().find((w) => w[0] === way)[3]; for (const k of ['mail', 'paper']) if ($(`m-${k}`)) $(`m-${k}`).hidden = way !== k; }
+function code() { $('code').value = ''; err(''); wrong = 0; $('code-p').textContent = way === 'mail' ? `We sent it to ${$('box').value.trim()}@${firm.web}. It works for 10 minutes.` : way === 'post' ? 'It is printed on the postcard, under the address.' : `We are calling ${firm.phone}. Pick up, and write down the six digits.`; wait(); }
+function wait() { clearInterval(timer); let s = 30; const b = $('again'), say = way === 'mail' ? 'Email again' : 'Call again'; b.hidden = way === 'post'; const t = () => { b.disabled = s > 0; b.textContent = s > 0 ? `${say} in ${s} s` : say; if (s-- <= 0) clearInterval(timer); }; t(); timer = setInterval(t, 1000); }
+const err = (t) => { $('code-e').hidden = !t; $('code-e').querySelector('span').textContent = t; if (t) $('code').setAttribute('aria-invalid', 'true'); else $('code').removeAttribute('aria-invalid'); };
+const li = (c, a, b) => `<li class="${c}"><span>${a}</span><time>${b}</time></li>`;
+function end(kind) { $('firm2').innerHTML = card(firm); const fresh = firm.fresh, now = 'Mon 28 Dec, 10:20 am';
+  const E = { yours: ['This listing is yours', `You can change it now. ${firm.reviews} reviews came with it.`, li('is-done', 'Found in the directory', now) + li('is-done', 'Proved by code', now) + li('is-now', '<b>You run it</b>', 'Now'), ['Fill in hours and pictures', 'Invite a colleague']],
+    checking: ['We are checking your business', 'Usually within 2 working days. We email you, so you can close this page.', li('is-done', 'Added by you', now) + li('is-done', 'Proved by code', now) + li('is-now', '<b>Being checked</b>', 'Until Wed 30 Dec') + li('is-next', 'In the directory', 'Then customers find you'), ['Fill in hours and pictures', 'See it as a customer']],
+    post: ['Your postcard is on its way', 'Nobody else can claim the listing while the card travels.', li('is-done', fresh ? 'Added by you' : 'Found in the directory', now) + li('is-now', '<b>Postcard sent</b>', 'Arrives between 5 and 8 January') + li('is-next', 'You type the code from the card', 'It works until 27 January') + li('is-next', 'You run it', ''), ['Enter the code', 'Prove it another way']],
+    paper: ['We are reading your paper', 'Usually within 2 working days. We email you, so you can close this page.', li('is-done', 'Paper sent', now) + li('is-now', '<b>Being read</b>', 'Until Wed 30 Dec') + li('is-next', 'You run it', ''), ['Send another paper', 'Prove it another way']] }[kind];
+  $('end-t').textContent = E[0]; $('end-p').textContent = E[1]; $('line').innerHTML = E[2]; $('end-a').innerHTML = E[3].map((t, i) => `<button class="ui-btn ui-btn--lg${i ? '' : ' ui-btn--primary'}" data-end="${t}">${t}</button>`).join(''); go('end'); if (kind !== 'yours' && kind !== 'checking') { $('steps').children[2].removeAttribute('aria-current'); $('steps').children[1].classList.remove('is-done'); $('steps').children[1].setAttribute('aria-current', 'step'); } }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.go) go(d.go); else if (d.claim) { firm = FIRMS.find((f) => f.id === d.claim); go('prove'); }
+  else if (d.ask) ui.toast('Next: we ask the person who runs it, and they have 3 days to answer.');
+  else if ('add' in d) { $('an').value = $('q').value.trim().replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase()); go('add'); }
+  else if (d.end === 'Enter the code') go('code'); else if (d.end === 'Prove it another way' || d.end === 'Send another paper') go('prove'); else if (d.end) ui.toast(`Next: ${d.end.toLowerCase()}`); });
+$('q').oninput = $('near').oninput = hits;
+$('q').onkeydown = (e) => { if (e.key === 'Enter') $('hits').querySelector('button')?.focus(); };
+$('ways').addEventListener('ui:files', (e) => { paper = e.detail.files[0]?.name ?? ''; if (!paper) return; e.target.querySelector('b').textContent = paper; $('file-e').hidden = true; });
+$('ways').onchange = (e) => { if (e.target.name === 'w') { way = e.target.value; pick(); } };
+$('pf').onsubmit = (e) => { e.preventDefault(); if (way === 'mail' && !$('box').value.trim()) { $('box-e').hidden = false; return $('box').focus(); } if (way === 'paper' && !paper) { $('file-e').hidden = false; return $('file').focus(); } if (way === 'post') end('post'); else if (way === 'paper') end('paper'); else go('code'); };
+$('cf').onsubmit = (e) => { e.preventDefault(); const v = digits($('code').value); if (v.length < 6) { err('The code has 6 digits'); return $('code').focus(); } if (v !== '482913') { wrong++; err(wrong > 3 ? 'That was the last try with this code. Ask for a new one' : `That is not the code. ${4 - wrong} ${wrong === 3 ? 'try' : 'tries'} left`); $('code').select(); return; } clearInterval(timer); end(firm.fresh ? 'checking' : 'yours'); };
+$('code').oninput = () => err(''); $('again').onclick = () => { wait(); wrong = 0; err(''); ui.toast(way === 'mail' ? 'A new code is on its way' : 'We are calling again'); $('code').focus(); };
+const need = (id, ok) => { $(`${id}-e`).hidden = ok; if (ok) $(id).removeAttribute('aria-invalid'); else $(id).setAttribute('aria-invalid', 'true'); return ok; };
+const phoneOk = () => digits($('ap').value).length >= 10, twice = () => { $('double').hidden = digits($('ap').value) !== digits(FIRMS[0].phone); };
+$('ap').oninput = twice; $('ap').onblur = () => { if ($('ap').value) need('ap', phoneOk()); twice(); };
+$('af').onsubmit = (e) => { e.preventDefault(); twice(); const bad = [['an', !!$('an').value.trim()], ['ap', phoneOk()], ['aa', $('aa').value.trim().length > 6]].filter(([id, ok]) => !need(id, ok)); if (bad.length) return $(bad[0][0]).focus(); if (!$('double').hidden) return $('double').querySelector('button').focus();
+  firm = { fresh: true, id: 'new', name: $('an').value.trim(), kind: $('ak').value, at: $('aa').value.trim(), hide: $('ah').checked, phone: $('ap').value.trim(), web: /\.example$/.test($('aw').value.trim()) ? $('aw').value.trim().replace(/^https?:\/\//, '') : '', reviews: 0 }; way = 'phone'; go('prove'); };
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); firm = FIRMS[0]; way = 'phone'; $('q').value = s === 'empty' ? '' : s === 'not-listed' ? 'Vance Garden Care' : 'kerr';
+  const f = { ...firm, fresh: true, name: 'Vance Garden Care', kind: 'Gardener', at: '3 Orchard Way, Thornbury VIC 3071' };
+  if (s === 'prove') go('prove', false); else if (s === 'enter-code') go('code', false); else if (s === 'add' || s === 'already-listed') { go('add', false); $('an').value = s === 'add' ? 'Vance Garden Care' : 'Kerr Plumbing'; $('ak').value = s === 'add' ? 'Gardener' : 'Plumber'; $('ap').value = s === 'add' ? '' : '(03) 5550 4182'; twice(); }
+  else if (s === 'being-checked') { firm = f; end('checking'); } else if (s === 'postcard') end('post'); else if (s === 'yours') end('yours'); else go('find', false); });
+</script>
+</body>
+</html>

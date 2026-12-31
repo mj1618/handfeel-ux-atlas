@@ -3,7 +3,7 @@
 
 One click shrinks the menu to icons. Hover an icon to see its name.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools that the same people use all day, next to wide tables, schedules or a canvas.

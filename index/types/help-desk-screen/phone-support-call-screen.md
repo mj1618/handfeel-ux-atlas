@@ -3,7 +3,7 @@
 
 Who is calling, why they probably call, what to say, and notes to type while you talk.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, clinics, utilities and trades where customers ring and expect an answer in the call
@@ -90,6 +90,7 @@ Name and length stay on top, Mute, Hold, Pass on and End at the bottom in reach 
 - [Front desk check-in list](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/front-desk.md) in Appointment booking pages: A large list of who comes next, with Here, Form and Paid as buttons in each row.
 - [Customer context panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
 - Alternative to [Voice call screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/voice-call-screen.md) in Voice and video calls: One name, the time, six round buttons and a red one to hang up.
+- Alternative to [Calls waiting and who is free](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/calls-waiting-now.md): Per queue: how many wait, the longest wait and who is free; move somebody to another queue in two presses.
 
 ## Tested by agents, not by people
 

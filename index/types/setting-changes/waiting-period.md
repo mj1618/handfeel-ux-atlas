@@ -3,7 +3,7 @@
 
 The change is announced now and counts in two days. Anybody who was told can stop it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small teams and owners on their own, where no second person is always there to agree: payout account, owner, sign-in email.

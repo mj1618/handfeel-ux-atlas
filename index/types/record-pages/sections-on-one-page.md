@@ -3,7 +3,7 @@
 
 Everything on one long page, with a list of sections beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Reading, checking or printing a whole record, and finding a word anywhere in it.

@@ -3,7 +3,7 @@
 
 Set who must approve up to which amount, and try the limits on an example.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies where purchases, bills, discounts or refunds need different people at different amounts.
@@ -95,7 +95,7 @@ Each range is a block: amount and remove on one line, the people below, then the
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
 - Alternative to [Approvals one after another](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md): Numbered steps, one person each. The next one can answer only when the one before has said yes.
 - Alternative to [Purchase request form](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/purchase-request-form.md) in Purchase requests and suppliers: Say what you need, why and what it costs; see the budget and who has to agree.
-- Alternative to [Discount approval with margin](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/discount-needs-a-yes.md) in Quotes and approvals by customers: A big discount goes to the manager, who sees the margin before and after and agrees or sends it back.
+- Alternative to [Company buyers and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/buyers-and-limits.md) in My account pages: Who may buy for which branch, up to how much without asking, and who says yes above it.
 
 ## Tested by agents, not by people
 

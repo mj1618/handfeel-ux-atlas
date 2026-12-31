@@ -3,7 +3,7 @@
 
 Names every cookie by kind, with a Yes or No beside each kind and one Save button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every public website that uses more than the cookies it needs. It is where the footer and the cookie banner lead.
@@ -86,3 +86,4 @@ Yes and No stand under the text of each kind. The table becomes one block per co
 - [Cookie consent banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/consent-choices.md) in Banners and site-wide notices: A panel at the bottom asks about cookies, with equal buttons for yes and no.
 - [Separate consent for each purpose](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/one-choice-per-purpose.md) in Terms and consent checkboxes: Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
 - [Policy hub](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-hub.md): One page lists every policy with its purpose, its readers and its date.
+- Alternative to [AI use by feature page](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/ai-use-by-feature.md): One row for each AI feature: what it does, what it sees, who checks it, and a switch.

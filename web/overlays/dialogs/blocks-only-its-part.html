@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog that blocks only its part</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 1120px; margin-inline: auto; padding: var(--sp-6); } .page > header { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); } .page h1 { flex: 1; margin: 0; font-size: var(--fs-20); line-height: 28px; }
+  .parts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: stretch; } .part { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .part > header, .in > header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); } .part h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .tasks { margin: 0; padding: 0; list-style: none; } .tasks li + li { border-top: 1px solid var(--line); } .tasks label { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-4); } .tasks label:hover { background: var(--wash-1); } .tasks label > span { flex: 1; min-width: 0; } .tasks small { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .tasks :checked + span { color: var(--text-muted); text-decoration: line-through; } .add { display: flex; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .add .ui-input { flex: 1; min-width: 0; }
+  /* The part that is asked about: its content is out of use, the question stands in front of it and nowhere else */
+  #files { position: relative; min-height: 460px; } .shade { position: absolute; inset: 0; z-index: 1; background: var(--scrim); cursor: default; } .shade[data-shade="blurred"] { background: color-mix(in oklab, var(--surface) 45%, transparent); backdrop-filter: blur(5px); } .shade[data-shade="clear"] { background: none; }
+  .ask { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; width: min(400px, 100% - 32px); max-height: calc(100% - 24px); overflow-y: auto; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); } .ask:focus { outline: 0; } .ask h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .ask > div { padding: var(--sp-5) var(--sp-5) 0; } .ask .ui-dl { margin-top: var(--sp-3); } .ask footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-2); padding: var(--sp-5); }
+  @media (prefers-reduced-motion: no-preference) { .ask.is-new { animation: ask var(--dur-2) var(--ease-out); } @keyframes ask { from { opacity: 0; scale: .97; } } .ask.is-nudged { animation: nudge 300ms var(--ease-out); } @keyframes nudge { 30% { scale: 1.02; } } }
+  .shades { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); } .switch { display: none; } .dot { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--accent); }
+  @media (max-width: 759px) { .page { padding: var(--sp-4); } .parts { grid-template-columns: minmax(0, 1fr); } .switch { display: flex; margin-bottom: var(--sp-4); } .parts[data-on="tasks"] #files, .parts[data-on="files"] #tasks { display: none; } .ask footer { flex-direction: column-reverse; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header><h1>Website redesign</h1></header>
+  <div class="ui-tabs switch" role="tablist" aria-label="Parts of the project" id="switch"><button class="ui-tab" role="tab" data-value="tasks" aria-selected="false">Tasks</button><button class="ui-tab" role="tab" data-value="files" aria-selected="true">Files<span class="dot" id="dot" hidden></span><span class="ui-sr" id="dot-t"></span></button></div>
+  <div class="parts" id="parts" data-on="files">
+    <section class="part" id="tasks" aria-labelledby="tasks-t"><header><h2 id="tasks-t">Tasks</h2><span class="ui-muted ui-small" id="open-n"></span></header><ul class="tasks" id="list"></ul><form class="add" id="add"><input class="ui-input" id="new" aria-label="New task" placeholder="Add a task" autocomplete="off"><button class="ui-btn ui-btn--lg">Add</button></form></section>
+    <section class="part" id="files" aria-labelledby="files-t"><div class="in" id="in"><header><h2 id="files-t">Files</h2><button class="ui-btn ui-btn--sm" type="button" id="up"><i data-ui-icon="upload sm"></i>Add home-page.pdf</button></header><ul class="ui-list" id="docs"></ul></div></section>
+  </div>
+  <div class="shades"><span>Shade over the part</span><span class="ui-segment" role="group" aria-label="Shade over the part" id="shades"><button type="button" data-value="dark" aria-pressed="true">Dark</button><button type="button" data-value="blurred" aria-pressed="false">Blurred</button><button type="button" data-value="clear" aria-pressed="false">Clear</button></span></div>
+</main>
+<script>
+const el = (i) => document.getElementById(i), esc = ui.escape;
+let tasks = [], docs = [], ask = null, shade = 'dark';
+const icon = (n) => ui.icon(/jpg|png/.test(n) ? 'image' : 'file');
+function drawTasks() { el('list').innerHTML = tasks.map((t, i) => `<li><label><input class="ui-check" type="checkbox" data-t="${i}" ${t[2] ? 'checked' : ''}><span>${esc(t[0])}</span><small>${t[1]}</small></label></li>`).join(''); count(); }
+const count = () => { el('open-n').textContent = `${tasks.filter((t) => !t[2]).length} open`; };
+function drawDocs() { el('docs').innerHTML = docs.map((d, i) => `<li><div class="ui-list__row">${icon(d[0])}<span class="ui-two ui-two--wrap"><span>${esc(d[0])}</span><small>${d[1]}</small></span><span class="ui-list__end"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-del="${i}" aria-label="Delete ${esc(d[0])}">${ui.icon('trash', 'sm')}</button></span></div></li>`).join(''); }
+/* ---------- A question in front of one part ---------- */
+function open(q, by) {
+  if (ask) return; ask = { ...q, by }; el('in').inert = true;
+  el('files').insertAdjacentHTML('beforeend', `<div class="shade" data-shade="${shade}"></div><div class="ask is-new" role="dialog" aria-modal="false" aria-labelledby="ask-t" aria-describedby="ask-d" tabindex="-1" id="ask"><div><h3 id="ask-t">${esc(q.title)}</h3><div id="ask-d">${q.body}</div></div><footer>${q.buttons.map(([k, w, c = '']) => `<button class="ui-btn ${c}" type="button" data-answer="${k}">${w}</button>`).join('')}</footer></div>`);
+  if (by !== undefined) el('ask').querySelector('[data-answer="no"]').focus({ preventScroll: true }); el('dot').hidden = false; el('dot-t').textContent = ', a question is waiting'; ui.settle(el('ask'));
+}
+function close(answer) { const a = ask; if (!a) return; const had = el('ask').contains(document.activeElement); ask = null; el('files').querySelector('.shade').remove(); el('ask').remove(); el('in').inert = false; el('dot').hidden = true; el('dot-t').textContent = ''; if (answer !== 'no') a.done(answer); if (had) (document.contains(a.by) && a.by ? a.by : el('up')).focus({ preventScroll: true }); }
+const same = () => ({ title: 'home-page.pdf is already here', body: `<dl class="ui-dl ui-dl--start"><dt>Here now</dt><dd>2.4 MB, 18 Dec, Clara Voss</dd><dt>Yours</dt><dd>2.9 MB, today</dd></dl>`, buttons: [['no', 'Cancel'], ['both', 'Keep both'], ['replace', 'Replace', 'ui-btn--primary']], done(a) { if (a === 'replace') { docs = docs.map((d) => d[0] === 'home-page.pdf' ? ['home-page.pdf', '2.9 MB, today, you'] : d); ui.toast('home-page.pdf replaced'); } else { docs.unshift([`home-page (${docs.filter((d) => /^home-page/.test(d[0])).length + 1}).pdf`, '2.9 MB, today, you']); ui.toast('Both files are here'); } drawDocs(); } });
+const drop = (i) => ({ title: `Delete ${docs[i][0]}?`, body: '<p style="margin:var(--sp-2) 0 0">Two tasks point to this file. It cannot be brought back.</p>', buttons: [['no', 'Keep it'], ['yes', 'Delete file', 'ui-btn--danger']], done() { docs.splice(i, 1); drawDocs(); ui.toast('File deleted'); } });
+el('up').onclick = (e) => { if (docs.some((d) => d[0] === 'home-page.pdf')) open(same(), e.currentTarget); else { docs.unshift(['home-page.pdf', '2.9 MB, today, you']); drawDocs(); ui.toast('home-page.pdf added'); } };
+el('docs').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (b) open(drop(+b.dataset.del), b); });
+el('files').addEventListener('click', (e) => { const b = e.target.closest('[data-answer]'); if (b) { close(b.dataset.answer); return; } if (e.target.closest('.shade')) { const a = el('ask'); a.classList.remove('is-new', 'is-nudged'); void a.offsetWidth; a.classList.add('is-nudged'); a.focus({ preventScroll: true }); } });
+el('files').addEventListener('keydown', (e) => { if (e.key === 'Escape' && ask) { e.preventDefault(); close('no'); } });   // only while the focus is in this part
+/* ---------- The rest of the page goes on ---------- */
+el('list').addEventListener('change', (e) => { const i = e.target.dataset.t; if (i !== undefined) { tasks[+i][2] = e.target.checked; count(); } });
+el('add').onsubmit = (e) => { e.preventDefault(); const v = el('new').value.trim(); if (!v) { el('new').focus(); return; } tasks.push([v, 'No date', false]); el('new').value = ''; drawTasks(); el('new').focus(); };
+el('switch').addEventListener('ui:change', (e) => { el('parts').dataset.on = e.detail.value; });
+el('shades').addEventListener('ui:change', (e) => { shade = e.detail.value; const s = el('files').querySelector('.shade'); if (s) s.dataset.shade = shade; });
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; close('no');
+  tasks = [['Write the brief', '8 Jan', true], ['Collect logos and photos', '13 Jan', false], ['Design the home page', '22 Jan', false], ['Design the product and checkout pages', '5 Feb', false], ['Build and test', '19 Feb', false], ['Move the old content', '26 Feb', false]]; docs = [['home-page.pdf', '2.4 MB, 18 Dec, Clara Voss'], ['brief-website-redesign-final-version-approved.docx', '88 KB, 15 Dec, Arjun Pillai'], ['logo-pack.zip', '14 MB, 11 Dec, Abel Marchetti'], ['team-photo.jpg', '3.1 MB, 9 Dec, Adaeze Okonjo'], ['old-site-pages.xlsx', '46 KB, 2 Dec, Dai Prosser'], ['prices-2027.pdf', '210 KB, 1 Dec, Clara Voss']];
+  drawTasks(); drawDocs(); shade = { blurred: 'blurred', clear: 'clear' }[s] ?? 'dark'; [...el('shades').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === shade)); if (s !== 'closed') open(s === 'delete' ? drop(0) : same()); }));
+</script>
+</body>
+</html>

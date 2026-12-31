@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work in timed rounds</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; } ul { margin: 0; padding: 0; list-style: none; }
+  #page { max-width: 960px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+  .hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .hd h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } .hd span { color: var(--text-muted); font-size: var(--fs-14); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .clock { display: grid; justify-items: center; gap: 20px; text-align: center; }
+  .ring { position: relative; width: min(280px, 76vw); aspect-ratio: 1; } .ring svg { width: 100%; height: 100%; rotate: -90deg; display: block; } .ring circle { fill: none; stroke-width: 8; } .ring .bg { stroke: var(--surface-2); } .ring .fg { stroke: var(--primary); stroke-linecap: round; } .is-rest .ring .fg { stroke: var(--good); } .is-off .ring .fg { stroke: var(--line-field); }
+  .ring > div { position: absolute; inset: 0; display: grid; place-content: center; gap: 2px; } #time { font: 600 56px/60px var(--font-ui); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } #kind { font-size: var(--fs-16); font-weight: 600; } #until { color: var(--text-muted); font-size: var(--fs-13); min-height: 18px; }
+  .dots { display: flex; gap: 6px; align-items: center; justify-content: center; } .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--line-field); } .dots .f { background: var(--text); border-color: var(--text); } .dots .n { border-color: var(--accent); border-width: 3px; }
+  .task { font-size: var(--fs-16); font-weight: 600; overflow-wrap: anywhere; } .task small { display: block; font-weight: 400; font-size: var(--fs-13); color: var(--text-muted); }
+  .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 44px; }
+  .say { color: var(--text-muted); font-size: var(--fs-13); min-height: 18px; display: flex; align-items: center; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .side { display: grid; gap: 28px; min-width: 0; } .side h2 { font-size: var(--fs-16); line-height: 24px; } .sh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line-press); } .sh span { color: var(--text-muted); font-size: var(--fs-13); }
+  .t { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 7px 8px; margin: 0 -8px; width: calc(100% + 16px); border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .t:hover { background: var(--wash-1); } .t[aria-pressed="true"] { background: var(--wash-accent); } .t .ui-two { flex: 1; } .t .n { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .t .dots i { width: 8px; height: 8px; }
+  .l { display: flex; gap: 12px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); padding: 6px 0; overflow-wrap: anywhere; } .l > span:first-child { flex: 1; min-width: 0; } .l .ui-num { color: var(--text-muted); font-size: var(--fs-13); }
+  .note { display: flex; gap: 8px; margin-top: 12px; } .note .ui-input { flex: 1; min-width: 0; }
+  #set { width: 300px; } .pair { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } .clock { gap: 16px; } }
+  @media (max-width: 640px) { #set { width: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="hd"><h1>Focus <span id="today"></span></h1><button class="ui-btn ui-btn--icon" data-ui-popover="set" data-ui-align="end" aria-label="Length of rounds and rests"><i data-ui-icon="settings"></i></button></header>
+  <div class="two">
+    <section class="clock" id="clock" aria-label="Round"><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="94"/><circle class="fg" id="arc" cx="100" cy="100" r="94" pathLength="100" stroke-dasharray="100"/></svg><div><span id="kind"></span><span id="time" role="timer"></span><span id="until"></span></div></div>
+      <div class="dots" id="dots" role="img"></div><p class="task" id="task"></p><div class="acts" id="acts"></div><div class="say" id="say"></div></section>
+    <div class="side">
+      <section aria-labelledby="th"><div class="sh"><h2 id="th">Today</h2><span>rounds done and planned</span></div><ul id="tasks"></ul></section>
+      <section aria-labelledby="lh"><div class="sh"><h2 id="lh">Came up on the way</h2><span>for later</span></div><ul id="later"></ul><form class="note" id="nf"><input class="ui-input" id="ni" aria-label="Something came up" placeholder="Write it down and go on" autocomplete="off"><button class="ui-btn ui-btn--lg">Add</button></form></section>
+    </div>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="set" popover aria-label="Length of rounds"><div class="ui-stack">
+  <div class="pair"><div class="ui-field"><label class="ui-label" for="s-w">Round</label><input class="ui-input ui-input--num" id="s-w" inputmode="numeric" autofocus></div><div class="ui-field"><label class="ui-label" for="s-r">Rest</label><input class="ui-input ui-input--num" id="s-r" inputmode="numeric"></div><div class="ui-field"><label class="ui-label" for="s-l">Long rest</label><input class="ui-input ui-input--num" id="s-l" inputmode="numeric"></div></div>
+  <p class="ui-help">Minutes. The long rest comes after four rounds.</p>
+  <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="s-q" checked><span class="ui-choice__text"><span>Quiet during a round</span><span class="ui-small ui-muted">Messages wait until the rest</span></span></label>
+  <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="s-s" checked><span>Sound at the end</span></label></div></div>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), { icon, toast } = ui, h = ui.escape, two = (n) => String(n).padStart(2, '0'), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const len = (m) => `${Math.floor(m / 60)}:${two(Math.round(m) % 60)}`, clock = (m) => { const d = Math.floor(m) % 1440, c = Math.floor(d / 60); return `${c % 12 || 12}:${two(d % 60)} ${c < 12 ? 'am' : 'pm'}`; };
+  const t0 = performance.now(), now = () => 606 + (performance.now() - t0) / 60000; // 10:06 am when the page opens
+  const cfg = { work: 25, rest: 5, long: 15, quiet: true, sound: true };
+  /* mode: off, work, rest, ask (a round is over) ; left: seconds, counted from `at` */
+  let tasks, cur, mode, left, whole, at, paused, inSet, later, held, withThem, total;
+  const secs = () => Math.max(0, paused || mode === 'off' || mode === 'ask' ? left : left - (performance.now() - at) / 1000), T = () => tasks[cur];
+  const run = (m, minutes) => { mode = m; whole = left = minutes * 60; at = performance.now(); paused = false; };
+  const restLength = () => inSet >= 4 ? cfg.long : cfg.rest;
+  function tick() {
+    const s = Math.ceil(secs()); if (!paused && s <= 0 && (mode === 'work' || mode === 'rest')) return ring();
+    const t = `${Math.floor(s / 60)}:${two(s % 60)}`; if ($('#time').textContent !== t) $('#time').textContent = t;
+    $('#arc').setAttribute('stroke-dashoffset', 100 - (whole ? s / whole : 1) * 100);
+    document.title = mode === 'work' || mode === 'rest' ? `${t} ${mode === 'rest' ? 'Rest' : T().n}` : 'Work in timed rounds';
+  }
+  function bell() { if (!cfg.sound) return; try { const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 660; g.gain.setValueAtTime(.08, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .8); o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .8); } catch { /* no sound allowed yet */ } }
+  function count(minutes) { T().done++; T().min += minutes; total += minutes; inSet++; }
+  function ring() { bell(); if (mode === 'work') { count(whole / 60); mode = 'ask'; left = 0; ui.say(`Round done. ${T().n}`); } else { if (inSet >= 4) inSet = 0; withThem = false; mode = 'off'; whole = left = cfg.work * 60; ui.say('The rest is over'); } draw(true); }
+  function draw(focus) {
+    const c = $('#clock'); c.className = `clock${mode === 'rest' ? ' is-rest' : mode === 'off' || paused ? ' is-off' : ''}`;
+    $('#kind').textContent = { off: 'Ready', work: paused ? 'Paused' : 'Work', rest: inSet >= 4 ? 'Long rest' : 'Rest', ask: 'Round done' }[mode];
+    $('#until').textContent = mode === 'work' && !paused || mode === 'rest' ? `until ${clock(now() + secs() / 60)}` : mode === 'ask' ? `${len(T().min)} on this task` : '';
+    const n = mode === 'work' ? inSet + 1 : inSet; $('#dots').innerHTML = [1, 2, 3, 4].map((i) => `<i class="${i <= inSet ? 'f' : i === n ? 'n' : ''}"></i>`).join(''); $('#dots').setAttribute('aria-label', mode === 'work' ? `Round ${n} of 4` : `${inSet} of 4 rounds done`);
+    $('#task').innerHTML = `${h(T().n)}<small>${h(T().job)}</small>`;
+    const B = (a, t, p) => `<button class="ui-btn ui-btn--lg${p ? ' ui-btn--primary' : ''}" data-a="${a}">${t}</button>`;
+    $('#acts').innerHTML = mode === 'off' ? B('start', `Start ${many(whole / 60, 'minute')}`, 1) : mode === 'ask' ? B('rest', `Rest ${many(restLength(), 'minute')}`, 1) + B('on', 'Skip the rest') : mode === 'rest' ? B('on', 'Start the next round') : withThem ? B('leave', 'Leave the group') + B('finish', 'Finish early') : (paused ? B('go', 'Go on', 1) : B('pause', 'Pause')) + B('finish', 'Finish early');
+    const say = withThem && mode === 'work' ? '<span class="ui-avatars"><span class="ui-avatar ui-avatar--xs ui-avatar--4">GL</span><span class="ui-avatar ui-avatar--xs ui-avatar--2">MO</span></span>Grace and Malik work in the same round' : mode === 'off' && !withThem ? '<span class="ui-avatar ui-avatar--xs ui-avatar--4">GL</span>Grace and Malik started 4 minutes ago <button class="ui-btn ui-btn--sm" data-a="join">Join them</button>' : mode === 'work' && cfg.quiet ? `${icon('bell-off', 'sm')}Quiet. Messages wait until the rest` : mode === 'rest' && held ? `${many(held, 'message')} came in while you worked <button class="ui-btn ui-btn--sm" data-a="read">Read</button>` : mode === 'ask' ? 'Counted, and added to your time' : '';
+    $('#say').innerHTML = say; $('#today').textContent = `${len(total)} today`; list(); tick(); if (focus) { $('#acts .ui-btn').focus({ preventScroll: true }); ui.settle($('#acts')); }
+  }
+  function list() {
+    $('#tasks').innerHTML = tasks.map((t, i) => `<li><button class="t" data-t="${i}" aria-pressed="${i === cur}"><span class="ui-two ui-two--wrap"><span>${h(t.n)}</span><small>${h(t.job)}</small></span><span class="dots" role="img" aria-label="${t.done} of ${t.plan} rounds">${Array.from({ length: Math.max(t.plan, t.done) }, (_, k) => `<i class="${k < t.done ? 'f' : ''}"></i>`).join('')}</span><span class="n ui-num">${t.min ? len(t.min) : ''}</span></button></li>`).join('');
+    $('#later').innerHTML = later.map((x, i) => `<li class="l"><span>${h(x)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-make="${i}" aria-label="Make a task of: ${h(x)}">Make it a task</button></li>`).join('');
+  }
+  const start = () => { if (inSet >= 4) inSet = 0; run('work', cfg.work); held = cfg.quiet ? 3 : 0; draw(true); };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+    if (b.dataset.t) { const n = +b.dataset.t, was = cur; if (n === cur) return; if (mode === 'ask') mode = 'off', whole = left = cfg.work * 60; cur = n; draw(); $(`[data-t="${n}"]`).focus(); if (mode === 'work') toast('This round now counts for the other task', { action: 'Undo', onAction() { cur = was; draw(); } }); }
+    if (b.dataset.make) { const [x] = later.splice(+b.dataset.make, 1); tasks.push({ n: x, job: 'No job yet', done: 0, plan: 1, min: 0 }); draw(); $('#ni').focus(); toast('Added to today'); }
+    if (a === 'start' || a === 'on') start(); if (a === 'rest') { run('rest', restLength()); draw(true); }
+    if (a === 'pause') { left = secs(); paused = true; draw(true); } if (a === 'go') { at = performance.now(); paused = false; draw(true); }
+    if (a === 'join') { run('work', cfg.work); left = (cfg.work - 4) * 60; withThem = true; draw(true); } if (a === 'leave') { left = secs(); at = performance.now(); withThem = false; draw(true); toast('You left the group. Your round goes on.'); }
+    if (a === 'read') { held = 0; draw(true); toast('Opens your messages'); }
+    if (a === 'finish') { const did = Math.floor((whole - secs()) / 60), was = { mode, left: secs(), whole, inSet, total, t: { ...T() }, withThem, paused }, i = cur; withThem = false; if (did < 1) { mode = 'off'; whole = left = cfg.work * 60; draw(true); return toast('Under a minute, not counted'); } T().min += did; total += did; mode = 'off'; whole = left = cfg.work * 60; paused = false; draw(true); toast(`${len(did)} saved. It does not count as a round.`, { action: 'Undo', onAction() { ({ mode, left, whole, inSet, total, withThem, paused } = was); tasks[i] = was.t; at = performance.now(); draw(true); } }); }
+  });
+  $('#nf').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#ni').value.trim(); if (!v) return; later.push(v); $('#ni').value = ''; list(); ui.say('Written down'); });
+  for (const [k, i] of [['work', '#s-w'], ['rest', '#s-r'], ['long', '#s-l']]) { $(i).value = cfg[k]; $(i).addEventListener('focus', () => $(i).select()); $(i).addEventListener('change', () => { const v = Math.round(+$(i).value); if (v >= 1 && v <= 120) { cfg[k] = v; if (mode === 'off') { whole = left = cfg.work * 60; } draw(); if (mode === 'work' || mode === 'rest') toast('Counts from the next round'); } else { toast('Between 1 and 120 minutes'); } $(i).value = cfg[k]; }); }
+  $('#s-q').addEventListener('change', (e) => { cfg.quiet = e.target.checked; draw(); }); $('#s-s').addEventListener('change', (e) => { cfg.sound = e.target.checked; });
+  /* Space starts, pauses and goes on, unless a control or a field has the focus */
+  document.addEventListener('keydown', (e) => { if (e.key !== ' ' || e.target.closest('button, input, .ui-popover')) return; const b = $('#acts [data-a="pause"], #acts [data-a="go"], #acts [data-a="start"]'); if (b) { e.preventDefault(); b.click(); } });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; tasks = [{ n: 'Shelving drawings for the reading corner', job: 'Library refit', done: 1, plan: 3, min: 25 }, { n: 'Quote for the reception desk', job: 'Dental surgery fit-out', done: 1, plan: 1, min: 25 }, { n: 'Order the shelving', job: 'Library refit', done: 0, plan: 1, min: 0 }];
+    cur = 0; later = ['Ask the plumber about Thursday']; held = 3; withThem = false; total = 50; inSet = 2; run('work', cfg.work); left = 17 * 60 + 24;
+    if (s === 'ready') { mode = 'off'; inSet = 0; tasks.forEach((t) => { t.done = t.min = 0; }); total = 0; left = whole; later = []; } if (s === 'paused') { paused = true; }
+    if (s === 'last-seconds') left = 6; if (s === 'round-done') { count(25); mode = 'ask'; left = 0; } if (s === 'rest') { count(25); run('rest', cfg.rest); left = 214; } if (s === 'long-rest') { inSet = 3; count(25); run('rest', cfg.long); left = 802; } if (s === 'together') { withThem = true; left = 20 * 60 + 41; }
+    draw();
+  });
+  setInterval(tick, 250);
+}
+</script>
+</body>
+</html>

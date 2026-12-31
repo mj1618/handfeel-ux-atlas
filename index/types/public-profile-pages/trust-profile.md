@@ -3,7 +3,7 @@
 
 Rating, finished jobs, answer time and checks first, with a booking box beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Hiring, renting, lessons and selling between people who do not know each other.
@@ -98,6 +98,7 @@ The four figures become two by two. The request box becomes a bar at the bottom,
 - [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md): Find a home, room, vehicle or thing to hire, judge it from its page, then ask for it, book it or go and see it.
 - [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
 - Alternative to [Team page](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
+- Alternative to [Skills with proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/skills-with-proof.md): Press a skill to see the projects, years, reviews and people that back it up.
 - Alternative to [Service packages page](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/service-packages-seller-page.md) in Seller pages in a marketplace: Two or three services as cards with price and days, and one request form.
 
 ## Tested by agents, not by people

@@ -3,7 +3,7 @@
 
 Tick what you do not eat once; each dish then says yes, no and why, or yes with a change.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places where many guests have an allergy or a diet, and where every recipe is known in detail.

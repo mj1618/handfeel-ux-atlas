@@ -284,22 +284,22 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | IP address and network field `ip-address-field` | component | 28 | built | `field-helpers` | 1 of 2 | Type a network address and see the range it covers |
 | Formula text `math-text` | element | 28 | built | `text-marks` | 1 of 3 | Shows an equation that can be read aloud |
 | Calendar in another system `non-gregorian-calendar` | component | 28 | built | `date-time-fields` | 1 of 3 | Pick dates in the Hijri, Persian, Hebrew or Buddhist calendar |
-| Name your price field `pay-what-you-want` | component | 28 | mapped |  | 0 of 1 | The buyer says what to pay |
-| Portion size picker `portion-field` | component | 28 | mapped |  | 0 of 3 | Say how much you ate |
+| Name your price field `pay-what-you-want` | component | 28 | built | `buying-choices` | 1 of 1 | The buyer says what to pay |
+| Portion size picker `portion-field` | component | 28 | built | `health-diaries` | 1 of 3 | Say how much you ate |
 | Two at a time `this-or-that` | component | 28 | built | `prioritise-ideas` | 1 of 2 | Compare pairs until an order appears |
 | Watermark `watermark` | element | 28 | built | `file-viewers` | 1 of 2 | Repeats a name across content against leaks |
 | Point at the picture question `hotspot-question` | component | 27 | mapped |  | 0 of 6 | Answer by pressing a place on a picture |
 | Dose field `dose-field` | component | 26 | reviewed | `insulin-dose-calculator` | 0 of 2 | An amount, unit and how often, inside safe limits |
 | Hands-free questions `hands-free-form` | flow | 26 | built | `voice-input-fields` | 1 of 1 | Answer a form by voice, one question at a time |
-| Layout grid `layout-grid` | component | 26 | mapped |  | 0 of 0 | Set of links or chips moved with arrow keys |
-| Grid of numbers `matrix-input` | component | 26 | mapped |  | 0 of 2 | Type a small table of numbers |
+| Layout grid `layout-grid` | component | 26 | built | `keyboard-focus` | 1 of 1 | Set of links or chips moved with arrow keys |
+| Grid of numbers `matrix-input` | component | 26 | reviewed | `editable-grids` | 1 of 3 | Type a small table of numbers |
 | Two-part reading field `two-part-reading` | component | 26 | mapped |  | 0 of 2 | Two numbers read as one, such as 120 over 80 |
 | Fill slider `vertical-fill-slider` | component | 26 | mapped |  | 0 of 2 | A tall bar you fill up or down, for light or sound |
-| Corner ribbon `corner-ribbon` | element | 24 | mapped |  | 0 of 2 | A band across the corner of a card |
-| Large digit display `digit-display` | element | 24 | mapped |  | 0 of 2 | Figures in fixed cells that do not jump |
-| Divide points question `points-question` | component | 24 | mapped |  | 0 of 1 | Spread a number of points over choices |
+| Corner ribbon `corner-ribbon` | element | 24 | built | `price-displays` | 1 of 3 | A band across the corner of a card |
+| Large digit display `digit-display` | element | 24 | built | `numbers-as-text` | 1 of 3 | Figures in fixed cells that do not jump |
+| Divide points question `points-question` | component | 24 | built | `number-fields` | 1 of 2 | Spread a number of points over choices |
 | Share or fund picker `security-picker` | component | 24 | mapped |  | 0 of 1 | Find a security by name or ticker |
-| Tally counter `tally-counter` | component | 24 | mapped |  | 0 of 0 | Tap to count, with undo |
+| Tally counter `tally-counter` | component | 24 | built | `number-fields` | 1 of 1 | Tap to count, with undo |
 | XY pad `xy-pad` | component | 23 | mapped |  | 0 of 4 | Drag one point to set two values |
 | Age rating label `age-rating` | element | 22 | mapped |  | 0 of 2 | Says for what age content is meant |
 | Slider that draws its effect `curve-slider` | component | 22 | mapped |  | 0 of 2 | The track itself shows what the value does |

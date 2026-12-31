@@ -3,7 +3,7 @@
 
 Write what your business does in a sentence, then correct the draft set-up.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses that fit no template, and set-ups with many small settings nobody wants to go through

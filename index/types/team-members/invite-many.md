@@ -3,7 +3,7 @@
 
 Paste a list of addresses, check who it found, and send all invitations at once.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: The first day of a new team, a new season or class, or moving over from another tool.

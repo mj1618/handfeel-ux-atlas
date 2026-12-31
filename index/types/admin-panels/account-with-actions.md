@@ -3,7 +3,7 @@
 
 Everything about one firm, with Give credit, Change plan and Suspend at the side.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support and success teams that do the same ten things for customers every day
@@ -90,3 +90,4 @@ One column. A button Actions stays at the bottom and opens the same three groups
 - [Action panels (single settings)](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md): Explain one setting or task and let somebody do it right there.
 - [Admin panel with a table per record type](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/tables-per-kind-of-record.md): Pick Accounts, Users or Payments in the menu; each has a table, a form and a history.
 - Alternative to [Log in as a user (impersonation)](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/log-in-as-user.md): See the product as that customer sees it, under a bar with a timer and a Stop button.
+- Alternative to [Sellers and fees for the marketplace owner](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/sellers-and-their-fees.md): Approve new shops, set the fee for one or a group, and pause a shop with its open orders in view.

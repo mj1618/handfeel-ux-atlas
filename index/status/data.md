@@ -97,7 +97,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Reorder columns `column-reorder` | component | 47 | reviewed | `saved-views` | 2 of 3 | Move columns to the order one works in |
 | Collections `collections` | screen | 46 | reviewed | `saved-items-pages` `media-library-pages` | 3 of 3 | Own groups of saved things, with a cover and a name |
 | Horizontal timeline `horizontal-timeline` | component | 46 | reviewed | `timelines` | 1 of 3 | Events left to right on a scale, so the gaps between them show |
-| Name with key and state `object-identifier` | element | 46 | reviewed | `record-pages` | 0 of 3 | A business thing by its name, number and state in one line |
+| Name with key and state `object-identifier` | element | 46 | built | `record-pages` | 0 of 3 | A business thing by its name, number and state in one line |
 | Table with small charts `table-with-small-charts` | component | 46 | built | `data-tables` | 2 of 8 | Table whose cells hold bars, lines or colours |
 | Timetable `timetable` | component | 46 | reviewed | `event-pages` | 1 of 8 | Hours against days or rooms, with what is on |
 | Drill-down table `drill-down-table` | component | 45 | built | `tree-tables` | 2 of 2 | Press a figure to see what it is made of, down to the records |
@@ -129,7 +129,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | List that fills itself `smart-list` | component | 40 | reviewed | `saved-views` `rule-builders` | 2 of 2 | Rules decide what is in the list |
 | Labels and badges `label-sheet` | component | 39 | reviewed | `printed-documents` | 1 of 1 | Print names, addresses or codes on a sheet |
 | Take an item from a shared list `claim-item` | component | 38 | reviewed | `triage-queues` | 1 of 2 | Puts a name on it so that two people do not do the same |
-| Reopen something closed `reopen-closed-record` | component | 38 | mapped |  | 0 of 4 | Bring a closed case, deal or task back to life, with a reason and the step it returns to |
+| Reopen something closed `reopen-closed-record` | component | 38 | built | `record-pages` | 1 of 5 | Bring a closed case, deal or task back to life, with a reason and the step it returns to |
 | Link to this view `shareable-view-link` | element | 38 | built | `sharing-table-views` | 2 of 2 | The address keeps filters, order and columns, so it can be sent |
 | Delete a choice and move its records `delete-value-and-move-records` | component | 37 | built | `project-settings` | 2 of 4 | A category or stage still in use is deleted: choose where its records go |
 | Ranked picks list `listicle` | page | 37 | reviewed | `comparisons` | 1 of 3 | A numbered list of the best choices with a reason for each |
@@ -139,23 +139,23 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Field history `field-history` | component | 36 | reviewed | `change-history` | 1 of 2 | Earlier values of one field, with who and when |
 | Fill handle `fill-handle` | element | 36 | reviewed | `editable-grids` | 3 of 3 | Drag a corner to copy a value or go on with a series |
 | Undo an import or bulk change `undo-bulk-change` | flow | 36 | reviewed | `change-history` | 1 of 1 | Put hundreds of records back as they were |
-| Alert on a saved view `view-alerts` | component | 36 | mapped |  | 0 of 3 | Get a message when something enters or leaves a saved list |
+| Alert on a saved view `view-alerts` | component | 36 | built | `saved-views` | 1 of 3 | Get a message when something enters or leaves a saved list |
 | Weather now `weather-now` | component | 35 | built | `stat-tiles` | 1 of 4 | Temperature and sky now, and what comes next |
 | Are these details still right? `confirm-details-current` | component | 34 | reviewed | `description-lists` | 1 of 4 | From time to time asks to confirm or change known facts, and stamps the day |
 | Copy rows or a table `copy-table` | flow | 34 | built | `sharing-table-views` | 3 of 3 | Take rows to a spreadsheet or mail with one press |
 | Dismiss with a scope `dismiss-suggestion` | component | 34 | reviewed | `triage-queues` | 1 of 2 | Say no to a suggestion: now, for a while or for good |
 | Change with a start date `future-dated-change` | component | 34 | built | `saving-changes` | 1 of 5 | Enter a new value now that takes over on a chosen day, with the old one until then |
 | List with the newest at the bottom `newest-at-bottom` | component | 34 | reviewed | `log-explorers` `message-threads` `scroll-areas` | 3 of 3 | New lines come at the end; the view follows until you scroll up |
-| Selection basket `selection-basket` | component | 34 | mapped |  | 0 of 3 | Keeps what was chosen while moving between pages and searches |
+| Selection basket `selection-basket` | component | 34 | built | `bulk-actions` | 1 of 3 | Keeps what was chosen while moving between pages and searches |
 | Network diagram `network-diagram` | component | 33 | reviewed | `customer-profiles` | 1 of 8 | Things as dots, and what ties them, as lines |
-| Number format menu `cell-format-menu` | component | 32 | mapped |  | 0 of 3 | Choose how a value shows: money, date, percent, decimals |
+| Number format menu `cell-format-menu` | component | 32 | built | `editable-grids` | 1 of 3 | Choose how a value shows: money, date, percent, decimals |
 | Conflicting values `conflicting-values` | component | 32 | reviewed | `comparisons` | 1 of 1 | Two sources disagree; choose the right value per fact |
-| Transfer many records to a new owner `mass-owner-transfer` | screen | 32 | mapped |  | 0 of 3 | Move all or filtered records of one person to another, with what hangs on them |
+| Transfer many records to a new owner `mass-owner-transfer` | screen | 32 | built | `bulk-actions` | 1 of 3 | Move all or filtered records of one person to another, with what hangs on them |
 | Row numbers `row-numbers` | element | 32 | mapped |  | 0 of 2 | A number before each row to talk about it or count |
 | Swipe card deck `swipe-deck` | component | 32 | reviewed | `two-stage-swipe-triage` | 0 of 4 | Decide on one card at a time by throwing it left or right |
 | Vote tally `vote-tally` | component | 32 | built | `polls` | 3 of 3 | Votes per choice as counts and shares |
 | Weighted scoring `weighted-scoring` | component | 32 | reviewed | `comparisons` | 1 of 5 | Say how much each point matters and see the ranking change |
-| Change the type of a record `change-record-type` | flow | 30 | mapped |  | 0 of 3 | Turn a record into another kind or move it to another project, and map fields that do not fit |
+| Change the type of a record `change-record-type` | flow | 30 | built | `bulk-actions` | 1 of 4 | Turn a record into another kind or move it to another project, and map fields that do not fit |
 | Chart data range and series `chart-data-source` | component | 30 | built | `spreadsheet-parts` | 2 of 4 | Choose which cells feed a chart: rows or columns, each series, its name and order |
 | Formula help while typing `formula-help` | component | 30 | built | `spreadsheet-parts` | 2 of 6 | Suggests functions and explains each part as it is typed |
 | Property grid `property-grid` | component | 30 | built | `side-panels` | 2 of 2 | Every setting of a thing as a name and a value to edit |
@@ -165,13 +165,13 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Sheet tabs `sheet-tabs` | component | 30 | built | `spreadsheet-parts` | 1 of 4 | Several sheets of one file, as tabs along the bottom |
 | News and insights panels on a home page `news-and-insights-panels-on-a-home-page` | component | 29 | mapped |  | 0 of 0 | Company news and business hints on a home page |
 | Ten-day forecast `daily-forecast` | component | 28 | built | `weather-forecasts` | 2 of 2 | Low and high of each day on one scale |
-| Dependency graph `dependency-graph` | component | 28 | mapped |  | 1 of 3 | What needs what, and what breaks if it stops |
+| Dependency graph `dependency-graph` | component | 28 | reviewed | `linked-tasks` `task-lists` | 2 of 3 | What needs what, and what breaks if it stops |
 | Exchange rate table `exchange-rates` | component | 28 | built | `rates-and-fees-pages` | 1 of 4 | Today's prices of currencies or metals |
 | Formula bar `formula-bar` | component | 28 | built | `spreadsheet-parts` | 1 of 4 | Shows and edits what is really in the chosen cell |
 | What I changed today `my-recent-changes` | screen | 28 | reviewed | `change-history` | 1 of 1 | Someone's own edits on all records, each to put back |
 | Remove duplicate rows `remove-duplicate-rows` | component | 28 | built | `spreadsheet-parts` | 1 of 3 | Choose what counts as the same and see how many rows go |
 | League table `standings` | component | 28 | built | `stacked-lists` | 1 of 6 | Teams by points, with form and who goes up or down |
-| Turned table `transposed-table` | component | 28 | mapped |  | 1 of 2 | Records as columns and their facts as rows |
+| Turned table `transposed-table` | component | 28 | reviewed | `data-tables` `comparisons` | 2 of 2 | Records as columns and their facts as rows |
 | Value that flashes on change `value-flash` | element | 28 | reviewed | `data-tables` | 2 of 5 | A figure lights up briefly when it changes |
 | Weather page `weather-page` | screen | 28 | built | `weather-forecasts` | 5 of 5 | Now, the next hours and the days ahead |
 | Grid with a preview row `grid-with-a-preview-row` | component | 27 | mapped |  | 0 of 0 | Press a picture and facts open under its row |
@@ -182,7 +182,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Row and column highlight `crosshair-highlight` | element | 26 | mapped |  | 0 of 3 | Lights up the row and column under the pointer |
 | Sliders that filter at once `dynamic-filters` | component | 26 | reviewed | `number-fields` | 1 of 2 | Results change while the slider moves |
 | Figure with its source `figure-with-source` | element | 26 | reviewed | `proof-sections` | 2 of 2 | Says where a number comes from and how it was worked out |
-| Hourly forecast `hourly-forecast` | component | 26 | mapped |  | 0 of 3 | The next hours with sky, warmth and rain |
+| Hourly forecast `hourly-forecast` | component | 26 | built | `stat-tiles` | 1 of 4 | The next hours with sky, warmth and rain |
 | Share of a list by state `item-ranges` | element | 26 | reviewed | `bar-share-charts` | 1 of 2 | A thin line over a list shows how many are in each state |
 | Personal document vault `personal-document-vault` | screen | 26 | mapped |  | 0 of 3 | Keeps own papers, notes and where things are in one locked place that trusted people can reach |
 | Process flow with states `process-flow` | component | 26 | mapped |  | 0 of 2 | Steps and branches of a process, with where it stands |
@@ -196,7 +196,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Limits for a cell `data-validation-rules` | screen | 24 | mapped |  | 0 of 3 | Limits what may be typed in a column |
 | Duplicate matching rules `duplicate-rules` | screen | 24 | mapped |  | 0 of 3 | Say when two records count as the same, and which value survives a join |
 | File and folder compare `file-compare` | screen | 24 | mapped |  | 1 of 4 | Two files or folders with what is only in one or changed |
-| Picture with title as one unit `lockup` | element | 24 | mapped |  | 0 of 3 | Picture, title and subtitle that light up and act as one |
+| Picture with title as one unit `lockup` | element | 24 | built | `cards` | 1 of 4 | Picture, title and subtitle that light up and act as one |
 | List of things owned `personal-inventory` | screen | 24 | mapped |  | 0 of 4 | Things with state, value, place and papers |
 | Strength of a search match `search-match-strength` | element | 24 | mapped |  | 0 of 4 | Shows how well each found item fits the search, from strong to weak |
 | Show hidden files `show-hidden-files` | element | 24 | mapped |  | 0 of 0 | Switch system and dot files in a file list on or off |

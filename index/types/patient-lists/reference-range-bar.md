@@ -3,7 +3,7 @@
 
 A dot on a bar shows where the value falls: low, normal in green, or high.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Results for patients, check-ups, home tests, and values near a limit.

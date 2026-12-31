@@ -89,3 +89,4 @@ One column, the explanation above the fields. State and postcode stay side by si
 - [Company lookup](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/company-lookup.md) in Create a workspace or company account: Type your company’s name, pick it, and tax number and address are filled in.
 - [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.
 - Alternative to [Project settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-settings/project-settings-page.md) in Project settings: One page: details, dates, people, statuses, and at the very end closing and deleting.
+- Alternative to [Data residency choice](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/country-for-the-data.md) in Create a workspace or company account: Pick the country your data is kept in, and see what is stored elsewhere anyway.

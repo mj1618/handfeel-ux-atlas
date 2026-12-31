@@ -3,7 +3,7 @@
   "name": "Approvals",
   "section": "projects",
   "job": "Let someone say yes, no or ask a question, and know what happens next.",
-  "summary": "Request page, several people in order or side by side, inbox, changes, comments, limits, conditions, defaults, plans.",
+  "summary": "Request page, several people, inbox, changes, comments, limits, conditions, defaults, plans, and passing it on.",
   "usefulness": 62,
   "aka": [
     "approval workflow",
@@ -37,7 +37,14 @@
     "all must approve",
     "any one can approve",
     "approval quorum",
-    "approval step"
+    "approval step",
+    "reassign approval",
+    "forward approval",
+    "pass on approval",
+    "delegate approval",
+    "add an approver",
+    "change approver",
+    "ask for a second opinion"
   ],
   "tags": [
     "approve",
@@ -111,6 +118,11 @@
       "if": "Many small steps belong together",
       "use": "yes-to-the-whole-plan",
       "because": "One yes replaces seven, and the final steps can still ask again."
+    },
+    {
+      "if": "The person who was asked is not the right one, or wants to hear somebody first",
+      "use": "hand-it-on",
+      "because": "Handing over, asking first and adding one more are three different things, and it shows who acts next."
     }
   ],
   "compare": {
@@ -210,6 +222,14 @@
         "Each one relies on the others",
         "Good, your row first",
         "Medium: rule, count, partial re-ask"
+      ],
+      "hand-it-on": [
+        "A request with the wrong person",
+        "The approver, then somebody else",
+        "Half a minute to pass on",
+        "Passed round and nobody decides",
+        "Very good, choices stacked",
+        "Medium: rights, returns, record"
       ]
     }
   },
@@ -462,6 +482,15 @@
       "howUsed": "Approvers have sequence numbers: later numbers wait and get a warning when they answer too early, equal numbers answer in any order, and the next number starts when all of them are done.",
       "accessed": "2026-12-31",
       "verified": true
+    },
+    {
+      "title": "Top scenarios with approval flows",
+      "url": "https://learn.microsoft.com/en-us/power-automate/approvals-howto",
+      "publisher": "Microsoft",
+      "howUsed": "The approver can reassign a request to another person; the person who asked can only cancel it. One or all of several people may have to answer. Basis for handing over in hand-it-on.",
+      "accessed": "2026-12-31",
+      "verified": true,
+      "product": "Power Automate"
     }
   ],
   "variants": [
@@ -1929,6 +1958,118 @@
         "logistics",
         "hr",
         "property",
+        "any"
+      ]
+    },
+    {
+      "id": "hand-it-on",
+      "name": "Pass on an approval",
+      "usefulness": 52,
+      "idea": "Hand it over, ask somebody first, or add one more approver, and see who acts next.",
+      "bestFor": "Any approval where the person asked may lack the time, the knowledge or the right to decide.",
+      "avoidWhen": "It is always the same person who should decide. Then change the rule instead of passing each one on.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody says yes just to get rid of it",
+          "An opinion comes back to the person who decides",
+          "People who may not approve the amount are caught before sending"
+        ],
+        "costs": [
+          "One more choice beside approve and reject",
+          "A request can be passed round without an answer",
+          "The person who asked has to be told each time"
+        ]
+      },
+      "seenIn": [
+        "Power Automate"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The request in one line: what, how much, who asks, by when",
+          "Three choices as cards: Hand it over (they decide, you are out of it), Ask first (they tell you what they think, you decide), Add one more (you say yes now, then they must as well)",
+          "To whom: a field that finds by name, with job and limit of each person",
+          "Note, or Your question when you ask first",
+          "One line with the way from here: You pass it on, Helen Marchetti decides, the order goes out",
+          "A button that says what happens and to whom, and Decide it myself"
+        ],
+        "flow": [
+          "From the request press Pass on or ask somebody",
+          "Choose one of the three. The line with the way changes with it",
+          "Choose the person. If they may not do it, the reason stands under the field",
+          "Press Hand over to Helen, Ask Aiko, or Approve and send to Helen",
+          "After asking: the opinion comes back above Approve and Reject, and you decide"
+        ],
+        "behaviour": [
+          "Handed over: it leaves your list. You can take it back until the other one has answered",
+          "Ask first: it stays in your list and you can decide without the answer. The person who was asked sees what you decided",
+          "Add one more: your yes counts at once, but nothing happens until the second yes",
+          "Handing over and adding need somebody with the right to approve this amount. Asking does not",
+          "People who are away past the last day cannot be chosen, and the field says until when",
+          "The person who made the request is not in the list",
+          "The deadline moves along unchanged, and the person who asked is told each time",
+          "The record keeps who passed it to whom, and why"
+        ],
+        "states": [
+          "Default: hand over, with a person chosen",
+          "Ask first: with a question",
+          "May not decide: the reason and two ways out",
+          "Handed over",
+          "Opinion is back: with Approve and Reject",
+          "One more added",
+          "Not now: the plain answer with the way in"
+        ],
+        "keyboard": [
+          "Arrow keys: choose one of the three",
+          "Type in the person field, arrows and Enter choose",
+          "Tab to the button, Enter sends. The focus goes to the new heading"
+        ],
+        "phone": "The three choices stand below each other, and the way runs from top to bottom.",
+        "a11y": [
+          "The choices are a radio group",
+          "An error is tied to the field and read out",
+          "The way is an ordered list, the current step is marked"
+        ],
+        "copy": [
+          "Buttons with names: Hand over to Helen",
+          "Say what it means for you: You are out of it",
+          "Reasons with a way out: Aiko may give an opinion, but not approve purchases. Choose somebody else, or ask first"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same three choices as a sheet from the request"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "Reply with a name to ask somebody; the answer comes back into the same conversation"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The new person gets the full request, the note and the same last day"
+        }
+      ],
+      "alternatives": [
+        "yes-no-or-ask",
+        "approvals-inbox",
+        "in-a-set-order"
+      ],
+      "states": [
+        "default",
+        "ask-first",
+        "may-not-decide",
+        "handed-over",
+        "opinion-is-back",
+        "one-more-added",
+        "not-now"
+      ],
+      "height": 640,
+      "width": "container",
+      "apps": [
         "any"
       ]
     }

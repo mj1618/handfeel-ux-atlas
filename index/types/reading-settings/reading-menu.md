@@ -3,7 +3,7 @@
 
 One Aa button opens size, line spacing, line length, letters and page colour.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: News, books, help centres and long documents that people read often.
@@ -77,5 +77,5 @@ The menu comes up from the bottom and leaves the first lines in view. Sliders fi
 - [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md): Let someone read the product in light or dark, whichever suits them.
 - [Display settings with a preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/display-settings-with-preview.md) in Row density and display settings: A settings page where a sample list shows each change before you save.
 - Alternative to [Text size buttons (A− and A+)](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/text-size-buttons.md): A small A and a large A. Press until the text is right.
+- Alternative to [Accessibility toolbar with profiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/start-from-your-need.md): Tick what is hard for you, such as motion or small text, and several settings change together.
 - Alternative to [Speaking speed with a test sentence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/speaking-speed.md) in Sound, voice and playback settings: Move the slider while a sentence is read. The word being said is marked.
-- Alternative to [“Which is easier to read?” test](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/which-is-easier-to-read.md): Two versions of the same text, six times. Choose the easier one and get your settings.

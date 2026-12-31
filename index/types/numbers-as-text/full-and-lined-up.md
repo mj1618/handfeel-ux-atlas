@@ -80,3 +80,4 @@ The table stays a table with 3 columns at most: name, one count, the amount. Fur
 - [Money with currency](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/amount-with-currency.md): The amount as it was paid, and below it the value in your currency with the day of the rate.
 - [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
 - Alternative to [Estimates and ranges](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/estimates-and-ranges.md): About, between, at least or up to: the words show how far a figure can be trusted.
+- Alternative to [Number format menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/number-format-menu.md) in Editable tables: Pick currency, percent, date or decimals from a menu that shows each one with your own figure.

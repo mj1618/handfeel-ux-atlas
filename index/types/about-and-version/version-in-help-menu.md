@@ -3,7 +3,7 @@
 
 The version is the last line of the help menu. Press it to copy.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web apps that update themselves, where the version is only needed when somebody contacts support.

@@ -3,7 +3,7 @@
 
 Every filter and layout you use is kept by itself. Pick one to go back, or pin it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. In the products looked at, a view exists only if somebody saved it. Here the list remembers each arrangement by itself, describes it in words, and offers to pin the ones you come back to. Closest: recent searches in log tools (Google Cloud Logging, Datadog), which keep typed queries for experts; this keeps filters, sorting and columns of a business list. It could fail if too many half-finished steps are kept, or if descriptions are too alike to choose from.

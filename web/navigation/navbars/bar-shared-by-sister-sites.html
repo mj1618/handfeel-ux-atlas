@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northline, with one bar on all its sites</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- Shared by every option of this type: the page under the bar ---- */
+  body { background: var(--surface); }
+  .wrap { max-width: 1168px; margin-inline: auto; padding-inline: 24px; }
+  .skip { position: absolute; left: 12px; top: 8px; z-index: 30; translate: 0 -64px; } .skip:focus { translate: 0 0; }
+  .page { padding-block: 32px 64px; outline: 0; }
+  .page h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .page h1 + p { margin: 4px 0 0; color: var(--text-muted); max-width: 64ch; }
+  .page h2 { margin: 32px 0 4px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .gear { display: grid; grid-template-columns: repeat(auto-fill, minmax(216px, 1fr)); gap: 28px 20px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .gear a { display: grid; color: inherit; text-decoration: none; border-radius: var(--r-lg); }
+  .gear .tile { display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: 10px; border-radius: var(--r-lg); background: var(--bg); transition: background-color var(--dur-1); }
+  .gear a:hover .tile { background: var(--surface-2); }
+  .gear b { font-weight: var(--fw-medium); } .gear small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .gear .ui-num { margin-top: 4px; }
+  .c2 { --a-main: color-mix(in oklab, var(--c2) 80%, var(--surface)) !important; } .c4 { --a-main: color-mix(in oklab, var(--c4) 70%, var(--surface)) !important; } .c6 { --a-main: color-mix(in oklab, var(--c6) 78%, var(--surface)) !important; }
+  .one { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 40px; margin-top: 16px; } .one .tile { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: var(--bg); } .one .ui-art { width: 60%; height: auto; } .one .ui-dl { margin-top: 24px; }
+  .trips { margin-top: 16px; border-top: 1px solid var(--line); } .trips .ui-two { gap: 2px; } .trips .ui-list__row { min-height: 72px; padding-inline: 0; } .trips .ui-art { width: 64px; height: 48px; }
+  .brand { display: flex; align-items: center; gap: 10px; flex: none; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap; border-radius: var(--r-sm); }
+  .brand svg { width: 28px; height: 28px; flex: none; color: var(--primary); }
+  .is-framed body { background: var(--bg); } .is-framed body > :not(.parts, .ui-toasts, [data-hf-live]) { display: none !important; }
+  .parts { display: grid; gap: 24px; justify-items: center; padding: 24px; }
+  .part { width: var(--w); max-width: 100%; margin: 0; } .part figcaption { margin-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .part iframe { display: block; width: 100%; height: var(--h); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .part--phone iframe { border-radius: 24px; }
+  @media (max-width: 760px) {
+    .wrap { padding-inline: 16px; } .page { padding-block: 20px 48px; }
+    .gear { grid-template-columns: 1fr 1fr; gap: 20px 12px; margin-top: 16px; } .gear .ui-art { width: 78%; height: auto; }
+    .one { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .trips .ui-two { white-space: normal; } .trips .ui-two > * { white-space: normal; }
+  }
+  /* ---- The links: a mark under the current one, and heavier type that never pushes its neighbours ---- */
+  .links { display: flex; align-items: stretch; margin: 0 0 0 -10px; padding: 0; list-style: none; } .links > li { display: flex; }
+  .links .ui-tab { height: 100%; padding: 0 10px; font-weight: var(--fw-regular); }
+  .links .ui-tab::after { inset: auto 10px -1px; } .links .ui-tab:focus-visible::before { inset: 10px 2px; }
+  .links .ui-tab[aria-current] { color: var(--text); font-weight: var(--fw-medium); } .links .ui-tab[aria-current]::after { background: var(--text); }
+  .t { display: inline-grid; } .t::after { content: attr(data-t); height: 0; overflow: hidden; visibility: hidden; font-weight: var(--fw-medium); }
+  /* ---- The phone menu: opens under the bar, and the bar stays ---- */
+  .sheet { position: fixed; inset: var(--bar) 0 0; z-index: 9; padding: 8px 16px 32px; background: var(--surface); overflow-y: auto; overscroll-behavior: contain; animation: ui-pop var(--dur-2) var(--ease-out); }
+  .sheet ul { margin: 0; padding: 0; list-style: none; }
+  .sheet .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font-size: var(--fs-16); text-align: left; text-decoration: none; cursor: pointer; }
+  .sheet .row > span:first-child { flex: 1; } .sheet .row > .ui-icon { color: var(--text-muted); }
+  .sheet .row[aria-current] { width: auto; margin-inline: -16px; padding-inline: 16px; background: var(--wash-2); font-weight: var(--fw-strong); }
+  .sheet .row[aria-current] .ui-count { color: var(--text); }
+  .sheet .row:focus-visible { outline-offset: -2px; }
+  .sheet .who { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding-bottom: 8px; } .sheet .in { margin-top: 24px; }
+  .is-locked { overflow: hidden; }
+
+  /* ---- This option ---- */
+  :root { --bar: 60px; }
+  .net { background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; } .net .wrap { display: flex; align-items: stretch; gap: 4px; min-height: 40px; }
+  .net :is(a, button) { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border: 0; background: none; color: inherit; font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; } .net :is(a, button):hover, .net [aria-expanded="true"] { background: color-mix(in oklab, var(--on-strong) 18%, transparent); } .net :is(a, button):focus-visible { outline-color: var(--on-strong); outline-offset: -3px; }
+  .net nav { display: flex; } .net ul { display: flex; margin: 0 0 0 -10px; padding: 0; list-style: none; } .net li { display: flex; } .net .group { font-weight: var(--fw-strong); }
+  .net a[aria-current] { font-weight: var(--fw-strong); box-shadow: inset 0 -3px 0 var(--on-strong); } .net .t::after { font-weight: var(--fw-strong); }
+  .net .me { margin: 0 -10px 0 auto; } .net .phone-only { display: none; }
+  .all { width: 340px; max-width: calc(100vw - 24px); } .all .ui-menu__item { min-height: 52px; } .all .ui-two small { white-space: normal; } .all .ui-menu__item[aria-current] { background: var(--wash-2); } .all .ui-menu__item svg.logo { width: 28px; height: 28px; flex: none; }
+  .bar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .bar > .wrap { display: flex; align-items: stretch; gap: 32px; height: calc(var(--bar) - 1px); } #menu-btn { display: none; margin: auto 0 auto auto; }
+  .tone-office { color: var(--primary) !important; } .tone-rooms { color: color-mix(in oklab, var(--c3) 78%, var(--text)) !important; } .tone-print { color: color-mix(in oklab, var(--c2) 72%, var(--text)) !important; } .tone-repair { color: color-mix(in oklab, var(--c6) 72%, var(--text)) !important; } .tone-group { color: var(--text) !important; }
+  .parts--default { grid-template-columns: minmax(0, 1fr) 340px; gap: 20px 24px; align-items: start; } .parts--default .part:last-child { grid-column: 2; grid-row: 1 / span 3; }
+  @media (max-width: 1172px) { .parts--default { grid-template-columns: minmax(0, 1fr); } .parts--default .part:last-child { grid-column: 1; grid-row: auto; } }
+  @media (max-width: 760px) {
+    .net .wrap { min-height: 44px; } .net nav { display: none; } .net .phone-only { display: inline-flex; margin-left: -10px; font-weight: var(--fw-strong); } .net .me { min-width: 44px; justify-content: center; } .net .me .ui-icon:last-child, .net .me > span { display: none; }
+    .bar .links { display: none; } .bar > .wrap { gap: 8px; padding-right: 8px; } #menu-btn { display: inline-flex; }
+  }
+</style>
+</head>
+<body>
+<svg hidden>
+  <symbol id="g-mark" viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M9 20V8.500l10 11V8" fill="none" stroke="var(--on-primary)" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-chair" viewBox="0 0 160 120"><ellipse cx="80" cy="110" rx="40" ry="5" fill="var(--a-shade)"/><path d="M80 78v20M58 106l22-9 22 9" fill="none" stroke="var(--a-ink)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="107" r="3.500" fill="var(--a-ink)"/><circle cx="102" cy="107" r="3.500" fill="var(--a-ink)"/><circle cx="80" cy="107" r="3.500" fill="var(--a-ink)"/><rect x="59" y="12" width="42" height="48" rx="11" fill="var(--a-main)"/><rect x="66" y="20" width="28" height="32" rx="6" fill="var(--a-soft)"/><path d="M50 50v14h10M110 50v14h-10" fill="none" stroke="var(--a-ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="51" y="66" width="58" height="13" rx="6.500" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/></symbol>
+  <symbol id="g-desk" viewBox="0 0 160 120"><ellipse cx="80" cy="106" rx="66" ry="5" fill="var(--a-shade)"/><path d="M34 52v52M126 52v52M24 104h20M116 104h20" stroke="var(--a-ink)" stroke-width="5" stroke-linecap="round"/><rect x="14" y="43" width="132" height="10" rx="3" fill="var(--a-main)"/><rect x="88" y="53" width="32" height="17" rx="2" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/><path d="M99 61h10" stroke="var(--a-soft)" stroke-width="2.500" stroke-linecap="round"/></symbol>
+  <symbol id="g-table" viewBox="0 0 160 120"><ellipse cx="80" cy="104" rx="64" ry="5" fill="var(--a-shade)"/><path d="M44 58l-8 44M116 58l8 44" stroke="var(--a-ink)" stroke-width="5" stroke-linecap="round"/><ellipse cx="80" cy="54" rx="68" ry="13" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/><ellipse cx="80" cy="49" rx="68" ry="13" fill="var(--a-main)"/></symbol>
+  <symbol id="g-cabinet" viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="44" ry="5" fill="var(--a-shade)"/><rect x="50" y="16" width="60" height="90" rx="5" fill="var(--a-main)"/><path d="M50 45h60M50 75h60" stroke="color-mix(in oklab, var(--a-main) 70%, var(--a-ink))" stroke-width="2.500"/><path d="M72 29h16M72 59h16M72 89h16" stroke="var(--a-soft)" stroke-width="4.500" stroke-linecap="round"/></symbol>
+  <symbol id="g-lamp" viewBox="0 0 160 120"><ellipse cx="78" cy="106" rx="34" ry="5" fill="var(--a-shade)"/><path d="M88 46 118 92H74z" fill="var(--a-sun)" opacity=".45"/><path d="M64 100 56 56l30-28" fill="none" stroke="var(--a-ink)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="56" r="4.500" fill="var(--a-ink)"/><path d="m78 24 16-9 24 27-36 18z" fill="var(--a-main)"/><rect x="46" y="98" width="38" height="8" rx="4" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/></symbol>
+  <symbol id="g-screen" viewBox="0 0 160 120"><ellipse cx="80" cy="106" rx="42" ry="5" fill="var(--a-shade)"/><path d="M80 82v18M60 103h40" stroke="var(--a-ink)" stroke-width="6" stroke-linecap="round"/><rect x="24" y="18" width="112" height="66" rx="6" fill="var(--a-ink)"/><rect x="29" y="23" width="102" height="56" rx="2.500" fill="var(--a-main)"/><path d="M40 36h36M40 46h52M40 56h28" stroke="var(--a-soft)" stroke-width="4" stroke-linecap="round"/><rect x="100" y="52" width="22" height="18" rx="2" fill="var(--a-sun)"/></symbol>
+  <symbol id="g-keys" viewBox="0 0 160 120"><ellipse cx="80" cy="92" rx="66" ry="5" fill="var(--a-shade)"/><rect x="14" y="44" width="96" height="44" rx="7" fill="var(--a-main)"/><path d="M26 57h10M43 57h10M60 57h10M77 57h10M94 57h6M26 67h10M43 67h10M60 67h10M77 67h10M94 67h6M40 77h42" stroke="var(--a-soft)" stroke-width="5.500" stroke-linecap="round"/><rect x="120" y="44" width="28" height="44" rx="14" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/><path d="M134 52v9" stroke="var(--a-soft)" stroke-width="3.500" stroke-linecap="round"/></symbol>
+  <symbol id="g-headset" viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="40" ry="5" fill="var(--a-shade)"/><path d="M46 68V56a34 34 0 0 1 68 0v12" fill="none" stroke="var(--a-ink)" stroke-width="6"/><rect x="36" y="58" width="19" height="36" rx="9" fill="var(--a-main)"/><rect x="105" y="58" width="19" height="36" rx="9" fill="var(--a-main)"/><path d="M114 94c0 7-8 10-20 10" fill="none" stroke="var(--a-ink)" stroke-width="3.500" stroke-linecap="round"/><rect x="80" y="99" width="17" height="9" rx="4.500" fill="var(--a-sun)"/></symbol>
+  <symbol id="g-printer" viewBox="0 0 160 120"><ellipse cx="80" cy="104" rx="56" ry="5" fill="var(--a-shade)"/><rect x="50" y="16" width="60" height="38" rx="3" fill="var(--a-paper)" stroke="var(--a-line)" stroke-width="1.500"/><rect x="28" y="44" width="104" height="44" rx="8" fill="var(--a-main)"/><circle cx="118" cy="56" r="3.500" fill="var(--a-sun)"/><path d="M44 70h72v32H44z" fill="var(--a-paper)" stroke="var(--a-line)" stroke-width="1.500"/><path d="M54 80h44M54 90h30" stroke="var(--a-line)" stroke-width="3.500" stroke-linecap="round"/><path d="M40 69h80" stroke="var(--a-ink)" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="g-paper" viewBox="0 0 160 120"><ellipse cx="80" cy="104" rx="58" ry="5" fill="var(--a-shade)"/><path d="M28 58h104v42a3 3 0 0 1-3 3H31a3 3 0 0 1-3-3z" fill="var(--a-paper)" stroke="var(--a-line)" stroke-width="1.500"/><path d="M29 70h102M29 80h102M29 90h102" stroke="var(--a-line)" stroke-width="1.500"/><path d="M28 58 46 34h68l18 24z" fill="var(--a-paper)" stroke="var(--a-line)" stroke-width="1.500"/><path d="M60 34h38l8 24v45H54V58z" fill="var(--a-main)"/><path d="M66 78h28" stroke="var(--a-soft)" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="g-ink" viewBox="0 0 160 120"><ellipse cx="80" cy="102" rx="50" ry="5" fill="var(--a-shade)"/><rect x="34" y="40" width="92" height="58" rx="7" fill="var(--a-ink)"/><path d="M46 40V28h30v12" fill="var(--a-ink)"/><rect x="44" y="52" width="72" height="32" rx="4" fill="var(--a-main)"/><path d="M80 57c7 8 9 11 9 14a9 9 0 0 1-18 0c0-3 2-6 9-14z" fill="var(--a-soft)"/></symbol>
+  <symbol id="g-pens" viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="36" ry="5" fill="var(--a-shade)"/><path d="M66 60 54 18l8-3 15 45z" fill="var(--a-sun)"/><path d="M78 60V10h9v50z" fill="var(--a-warm)"/><path d="m90 60 14-42 8 3-12 39z" fill="var(--a-leaf)"/><path d="M54 52h52l-5 50a5 5 0 0 1-5 4H64a5 5 0 0 1-5-4z" fill="var(--a-main)"/><path d="M57 66h46" stroke="var(--a-soft)" stroke-width="4"/></symbol>
+  <symbol id="g-book" viewBox="0 0 160 120"><ellipse cx="82" cy="106" rx="44" ry="5" fill="var(--a-shade)"/><rect x="46" y="16" width="72" height="88" rx="6" fill="var(--a-main)"/><path d="M58 16v88" stroke="color-mix(in oklab, var(--a-main) 70%, var(--a-ink))" stroke-width="4"/><rect x="70" y="32" width="36" height="18" rx="3" fill="var(--a-soft)"/><path d="M100 16h8v54l-4-5-4 5z" fill="var(--a-sun)"/></symbol>
+  <symbol id="g-cup" viewBox="0 0 160 120"><ellipse cx="76" cy="104" rx="42" ry="5" fill="var(--a-shade)"/><path d="M66 30c-5-6 5-9 0-16M84 30c-5-6 5-9 0-16" fill="none" stroke="var(--a-line)" stroke-width="3.500" stroke-linecap="round"/><path d="M106 54h8a13 13 0 0 1 0 26h-10" fill="none" stroke="var(--a-main)" stroke-width="7"/><path d="M44 42h64v42a18 18 0 0 1-18 18H62a18 18 0 0 1-18-18z" fill="var(--a-main)"/><path d="M44 42h64v9H44z" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/></symbol>
+  <symbol id="g-spray" viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="32" ry="5" fill="var(--a-shade)"/><path d="M62 16h34v10l10 10H82v14H70V36h-8z" fill="var(--a-ink)"/><path d="M70 50h16c10 8 16 16 16 28v22a6 6 0 0 1-6 6H62a6 6 0 0 1-6-6V78c0-12 6-20 14-28z" fill="var(--a-main)"/><rect x="62" y="72" width="34" height="20" rx="3" fill="var(--a-soft)"/></symbol>
+  <symbol id="g-scene" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice"><rect width="640" height="320" fill="var(--a-soft)"/><rect y="268" width="640" height="52" fill="color-mix(in oklab, var(--a-sun) 50%, var(--a-soft))"/><rect x="70" y="42" width="150" height="124" rx="6" fill="var(--a-paper)"/><path d="M80 52h60v104H80zM150 52h60v104h-60z" fill="color-mix(in oklab, var(--a-main) 34%, var(--a-soft))"/><circle cx="184" cy="84" r="14" fill="var(--a-sun)"/><path d="M470 78h110M470 132h110" stroke="var(--a-ink)" stroke-width="6" stroke-linecap="round"/><path d="M480 75V42h13v33zM496 75V36h11v39zM510 75V48h14v27z" fill="var(--a-warm)"/><path d="M496 75V36h11v39z" fill="var(--a-main)"/><path d="M536 129v-22h28v22z" fill="var(--a-leaf)"/><path d="M484 129v-30h12v30zM500 129v-26h12v26z" fill="var(--a-sun)"/><rect x="196" y="188" width="260" height="13" rx="4" fill="var(--a-warm)"/><path d="M218 201v86M434 201v86" stroke="var(--a-ink)" stroke-width="8" stroke-linecap="round"/><rect x="262" y="104" width="120" height="70" rx="6" fill="var(--a-ink)"/><rect x="268" y="110" width="108" height="58" rx="2" fill="var(--a-main)"/><path d="M280 124h44M280 136h62M280 148h32" stroke="var(--a-soft)" stroke-width="5" stroke-linecap="round"/><path d="M322 174v13M304 187h36" stroke="var(--a-ink)" stroke-width="7" stroke-linecap="round"/><path d="m420 187-5-40 17-20" fill="none" stroke="var(--a-ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="m424 124 11-9 21 19-24 14z" fill="var(--a-sun)"/><path d="M224 187v-16h22v16z" fill="var(--a-leaf)"/><rect x="290" y="196" width="66" height="62" rx="14" fill="var(--a-paper)"/><rect x="280" y="252" width="86" height="15" rx="7" fill="var(--a-line)"/><path d="M323 267v22M296 300l27-11 27 11" fill="none" stroke="var(--a-ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M540 290c-6-40-22-50-34-54 22-2 32 8 36 22 0-26 8-42 26-52 4 22-6 44-18 58 10-8 20-10 30-8-8 14-20 24-34 34z" fill="var(--a-leaf)"/><path d="M522 282h42l-6 32h-30z" fill="var(--a-main)"/></symbol>
+</svg>
+<a class="ui-btn skip" href="#main">Skip to the page</a>
+<!-- handfeel:component:start -->
+<div class="net"><div class="wrap">
+  <nav aria-label="Northline sites"><ul id="net"></ul></nav>
+  <button type="button" class="phone-only" data-ui-menu="all">Northline sites<i data-ui-icon="chevron-down sm"></i></button>
+  <button type="button" class="me" data-ui-menu="me" data-ui-align="end" aria-label="Anna Keller, your account on all Northline sites" data-when="in"><i data-ui-icon="user sm"></i><span>Anna Keller</span><i data-ui-icon="chevron-down sm"></i></button>
+  <button type="button" class="me" data-sign="in" data-when="out" hidden>Sign in</button>
+</div></div>
+<div class="ui-menu ui-menu--sheet all" id="all" popover aria-label="All Northline sites"></div>
+<div class="ui-menu" id="me" popover aria-label="Your account">
+  <div class="ui-person" style="padding:8px"><span class="ui-avatar ui-avatar--1" aria-hidden="true">AK</span><span class="ui-two"><b class="ui-strong">Anna Keller</b><small>One account for all Northline sites</small></span></div>
+  <div class="ui-menu__sep" role="separator"></div>
+  <button type="button" class="ui-menu__item" onclick="location.hash = '#details'"><i data-ui-icon="user"></i><span>Your details</span></button>
+  <div class="ui-menu__sep" role="separator"></div>
+  <button type="button" class="ui-menu__item" data-sign="out"><i data-ui-icon="logout"></i><span>Sign out of all sites</span></button>
+</div>
+<header class="bar"><div class="wrap">
+  <a class="brand" id="brand" href="#products"></a>
+  <nav aria-label="Main" style="display:contents"><ul class="links" id="links"></ul></nav>
+  <button type="button" class="ui-btn ui-btn--ghost" id="menu-btn" aria-expanded="false" aria-controls="sheet"><i data-ui-icon="menu"></i><span>Menu</span></button>
+</div></header>
+<nav class="sheet" id="sheet" aria-label="Pages of this site" hidden></nav>
+<!-- handfeel:component:end -->
+<main class="wrap page" id="main" tabindex="-1"></main>
+<script>
+(() => {
+  const OVERVIEW = { default: [['office', 'Office Supplies, at shop.northline.example', 0, 250], ['rooms', 'Meeting Rooms, at rooms.northline.example', 0, 250], ['print', 'Print Shop, at print.northline.example', 0, 190], ['phone', 'On a phone, list of sites open', 340, 640]] };
+  /* ---- Shared by every option of this type: the shop, its range and its pages ---- */
+  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const pic = (id, tone = '') => `<svg class="ui-art ${tone}" aria-hidden="true"><use href="#g-${id}"/></svg>`;
+  // name, group, dollars, picture, one line
+  const ITEMS = [
+    ['Mesh office chair', 'chairs', 189, 'chair', 'Adjustable back and arms'], ['Executive chair', 'chairs', 349, 'chair c2', 'Leather, high back'], ['Meeting chair', 'chairs', 79, 'chair c6', 'Stacks up to six'], ['Drafting stool', 'chairs', 119, 'chair c4', 'For high desks'],
+    ['Standing desk, 140 cm', 'desks', 499, 'desk c4', 'Goes up and down by motor'], ['Standing desk, 160 cm', 'desks', 579, 'desk', 'Goes up and down by motor'], ['Writing desk, 120 cm', 'desks', 219, 'desk c2', 'With one drawer'], ['Meeting table for eight', 'desks', 690, 'table c4', '240 by 110 cm'],
+    ['Filing cabinet', 'storage', 169, 'cabinet', 'Three drawers, lockable'], ['Tall cupboard', 'storage', 329, 'cabinet c6', 'Four shelves, lockable'], ['Drawer unit on wheels', 'storage', 139, 'cabinet c2', 'Fits under any desk'],
+    ['Desk lamp', 'lamps', 59, 'lamp c2', 'Dimmable LED'], ['Floor lamp', 'lamps', 119, 'lamp', 'Dimmable LED'],
+    ['27-inch monitor', 'monitors', 329, 'screen', '4K, one USB-C cable'], ['34-inch monitor', 'monitors', 599, 'screen c6', 'Wide, slightly curved'],
+    ['Wireless keyboard', 'keyboards', 89, 'keys', 'Quiet keys'], ['Keyboard and mouse set', 'keyboards', 119, 'keys c2', 'One USB receiver'],
+    ['Headset with microphone', 'audio', 129, 'headset', 'Blocks out noise'], ['Light headset', 'audio', 69, 'headset c2', 'USB cable'],
+    ['Laser printer', 'printers', 279, 'printer', 'Black and white, 30 pages a minute'], ['Colour printer', 'printers', 449, 'printer c2', 'Prints, scans and copies'],
+    ['Copy paper, 5 reams', 'paper', 39, 'paper', 'A4, 80 gsm'], ['Recycled paper, 5 reams', 'paper', 42, 'paper c6', 'A4, 80 gsm'], ['Black toner', 'ink', 84, 'ink', 'About 3,000 pages'], ['Colour toner, set of 3', 'ink', 219, 'ink c2', 'About 2,000 pages each'],
+    ['Ballpoint pens, 12', 'pens', 14, 'pens', 'Blue or black'], ['Whiteboard markers, 8', 'pens', 19, 'pens c2', 'Eight colours'], ['Notebook, A5', 'notebooks', 12, 'book', '192 ruled pages'], ['Notebook, A4', 'notebooks', 16, 'book c2', '192 ruled pages'],
+    ['Coffee beans, 1 kg', 'coffee', 32, 'cup c2', 'Medium roast'], ['Mugs, set of 6', 'coffee', 36, 'cup', 'Dishwasher safe'], ['Surface cleaner', 'cleaning', 7, 'spray', '750 ml'],
+  ].map(([name, kind, price, art, note]) => ({ name, kind, price, art, note, id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }));
+  const kind = (...k) => (i) => k.includes(i.kind), only = (...ids) => (i) => ids.includes(i.id);
+  // The range as the menus name it: heading, then [address, name, what belongs to it]
+  const RANGE = [
+    ['Furniture', [['chairs', 'Office chairs', kind('chairs')], ['desks', 'Desks and tables', kind('desks')], ['storage', 'Storage', kind('storage')], ['lamps', 'Lamps', kind('lamps')]]],
+    ['Technology', [['monitors', 'Monitors', kind('monitors')], ['keyboards', 'Keyboards and mice', kind('keyboards')], ['headsets', 'Headsets', kind('audio')], ['printers', 'Printers', kind('printers')]]],
+    ['Paper and writing', [['paper', 'Copy paper', kind('paper')], ['ink', 'Ink and toner', kind('ink')], ['pens', 'Pens and markers', kind('pens')], ['notebooks', 'Notebooks', kind('notebooks')]]],
+    ['Kitchen', [['coffee', 'Coffee and mugs', kind('coffee')], ['cleaning', 'Cleaning', kind('cleaning')]]],
+    ['Shop by room', [['meeting-room', 'Meeting room', only('meeting-table-for-eight', 'meeting-chair', 'whiteboard-markers-8', '34-inch-monitor')], ['reception', 'Reception', only('meeting-chair', 'floor-lamp', 'tall-cupboard', 'mugs-set-of-6')]]],
+  ];
+  const GROUPS = Object.fromEntries(RANGE.flatMap(([, l]) => l).map(([id, name, test]) => [id, { title: name, test }]));
+  GROUPS['home-office'] = { title: 'Home office', test: only('standing-desk-140-cm', 'mesh-office-chair', '27-inch-monitor', 'desk-lamp', 'keyboard-and-mouse-set') };
+  const HELP = [['Where is my order?', 'Open Orders and choose the order. You see the day it arrives and a link to the courier.'], ['Can I send something back?', 'Yes, within 30 days. We pick up furniture for free.'], ['How do I pay by invoice?', 'Companies can pay within 30 days. Ask for it once and it applies to every order.']];
+  const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+  const card = (i) => `<li><a href="#item/${i.id}"><span class="tile">${pic(...i.art.split(' '))}</span><b>${i.name}</b><small>${i.note}</small><span class="ui-num">$${i.price}</span></a></li>`;
+  const grid = (list) => `<ul class="gear">${list.map(card).join('')}</ul>`;
+  const line = (art, name, sub, end, note) => `<li class="ui-list__row">${pic(...art.split(' '))}<span class="ui-two"><b class="ui-strong">${name}</b><small>${sub}</small></span><span class="ui-list__end"><span class="ui-two"><span class="ui-num">${end}</span><small>${note}</small></span></span></li>`;
+  const bill = (no, date, sum, status) => `<li class="ui-list__row"><span class="ui-two"><b class="ui-strong">${no}</b><small>${date}</small></span><span class="ui-list__end"><span class="ui-two"><span class="ui-num">${sum}</span><small>${status}</small></span></span></li>`;
+  let signedIn = !['signed-out'].includes(ui.state);
+  const locked = (what) => `<p>Sign in to see your ${what}.</p><p style="margin:16px 0 0"><button type="button" class="ui-btn" data-sign="in">Sign in</button></p>`;
+  const PAGES = {
+    products: (id) => { const g = GROUPS[id], list = g ? ITEMS.filter(g.test) : ITEMS; return [g ? g.title : 'Products', `<h1>${g ? g.title : 'All products'}</h1><p>${plural(list.length, 'product')}, delivered in two days.</p>${grid(list)}`]; },
+    item: (id) => { const i = ITEMS.find((x) => x.id === id) ?? ITEMS[0]; return [i.name, `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#products">Products</a></li><li aria-current="page">${i.name}</li></ol></nav><div class="one"><span class="tile">${pic(...i.art.split(' '))}</span><div><h1>${i.name}</h1><p>${i.note}</p><dl class="ui-dl ui-dl--start"><dt>Price</dt><dd class="ui-num">$${i.price}</dd><dt>Delivery</dt><dd>Wednesday 30 December</dd><dt>Returns</dt><dd>Within 30 days</dd></dl></div></div>`]; },
+    orders: () => ['Orders', signedIn ? `<h1>Orders</h1><p>Two are on their way.</p><ul class="ui-list trips">${line('desk c4', 'Standing desk, 140 cm', 'Order 4182, arrives Wed 30 Dec', '$499.00', 'On its way')}${line('paper', 'Copy paper, 5 reams', 'Order 4190, arrives Mon 4 Jan', '$39.00', 'Being packed')}${line('chair', 'Two mesh office chairs', 'Order 4129, 3 November', '$378.00', 'Delivered')}${line('ink', 'Black toner', 'Order 4098, 12 October', '$84.00', 'Delivered')}</ul>` : `<h1>Orders</h1>${locked('orders')}`],
+    invoices: () => ['Invoices', signedIn ? `<h1>Invoices</h1><p>One is due on 11 January.</p><ul class="ui-list trips">${bill('INV-2046', 'Issued 12 December', '$499.00', 'Due 11 January')}${bill('INV-1987', 'Issued 3 November', '$378.00', 'Paid')}${bill('INV-1931', 'Issued 12 October', '$84.00', 'Paid')}</ul>` : `<h1>Invoices</h1>${locked('invoices')}`],
+    details: () => ['Your details', `<h1>Your details</h1><p>We use these for deliveries and invoices.</p><dl class="ui-dl ui-dl--rows" style="max-width:560px;margin-top:16px"><div><dt>Name</dt><dd>Anna Keller</dd></div><div><dt>Company</dt><dd>Keller Architects</dd></div><div><dt>Email</dt><dd>anna@keller.example</dd></div><div><dt>Phone</dt><dd>5550 0187</dd></div></dl>`],
+    team: () => ['Team', `<h1>Team</h1><p>People who can order for Keller Architects.</p><ul class="ui-list trips">${bill('Anna Keller', 'anna@keller.example', 'Owner', 'You')}${bill('David Osei', 'david@keller.example', 'Can order', 'Up to $500')}</ul>`],
+    help: () => ['Help', `<h1>Help</h1><p>Or call 5550 0142, Monday to Friday, 8 am to 6 pm.</p><div class="ui-accordion" style="max-width:720px;margin-top:16px">${HELP.map(([q, a], n) => `<details${n ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`],
+  };
+  /* Addresses are real: #products/chairs. The browser's Back works, and the bar follows. A page inside a place marks that place too. */
+  const at = () => { const [page, ...rest] = decodeURIComponent(location.hash.slice(1)).split('/'); return PAGES[page] ? { page, arg: rest.join('/') } : null; };
+  let here = null, onRoute = () => {};
+  function route(first) {
+    const to = at() ?? (first === true ? { page: START, arg: '' } : null); if (!to) return;
+    here = to; const [title, html] = PAGES[to.page](to.arg);
+    $('#main').innerHTML = html; document.title = `${title}, Northline Office Supplies`;
+    mark(); speak(); onRoute(to); if (first !== true) { scrollTo(0, 0); hf.announce(title); }
+  }
+  function mark() {
+    const place = here.page === 'item' ? 'products' : here.page, address = `#${here.page}${here.arg ? `/${here.arg}` : ''}`;
+    $$('[data-place]').forEach((a) => { const is = a.dataset.place === place; if (is) a.setAttribute('aria-current', a.getAttribute('href') === address ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
+    $$('[data-address]').forEach((a) => { if (a.getAttribute('href') === address) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('hashchange', () => route(!location.hash)); // Back to the address without a page is the first page again
+  /* Signed in or not. Both forms of the bar are in the page, and one of them shows. */
+  function sign(is, say) {
+    signedIn = is; $$('[data-when]').forEach((el) => { el.hidden = (el.dataset.when === 'in') !== is; });
+    if (here) route(true); if (say) ui.toast(say, { kind: is ? 'good' : 'info' });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sign]'); if (!b) return; const is = b.dataset.sign === 'in';
+    if (typeof shut === 'function') shut(false);
+    sign(is, is ? 'Signed in on all Northline sites' : 'You are signed out of all Northline sites'); $$(is ? '.net .me[data-when="in"]' : '.net [data-sign="in"]').find((x) => x.offsetParent)?.focus({ focusVisible: false });
+  });
+  /* On a wide screen some states show the bar more than once, live, each in a frame of its own size with a caption */
+  const small = matchMedia('(max-width: 760px)');
+  const PARTS_OF = { phone: [['phone', '', 392, 640]], ...(typeof OVERVIEW === 'object' ? OVERVIEW : {}) };
+  const framed = !!PARTS_OF[ui.state] && !small.matches && window.name !== 'part';
+  if (framed) {
+    document.documentElement.classList.add('is-framed');
+    const box = document.createElement('div'); box.className = `parts parts--${ui.state}`;
+    box.innerHTML = PARTS_OF[ui.state].map(([state, caption, w, h]) => `<figure class="part${w === 392 ? ' part--phone' : ''}" style="--w:${w ? `${w}px` : '100%'};--h:${h}px">${caption ? `<figcaption>${caption}</figcaption>` : ''}<iframe name="part" title="${caption || 'The bar on a phone'}" src="${location.pathname}?state=${state}&amp;theme=${hf.theme}"></iframe></figure>`).join('');
+    document.body.append(box);
+    hf.on('theme', (t) => $$('iframe', box).forEach((f) => f.contentWindow.hf?.setTheme(t)));
+  }
+  /* ---- The sites. Each has its own name, menu and pages; only the thin bar and the account are common ---- */
+  const SITES = {
+    office: { name: 'Office Supplies', at: 'shop.northline.example', note: 'Furniture, paper and toner', links: [['products', 'Products'], ['orders', 'Orders'], ['invoices', 'Invoices'], ['help', 'Help']] },
+    rooms: { name: 'Meeting Rooms', at: 'rooms.northline.example', note: 'Rent a room by the hour', links: [['find', 'Find a room'], ['bookings', 'Your bookings'], ['prices', 'Prices']] },
+    print: { name: 'Print Shop', at: 'print.northline.example', note: 'Cards, brochures and signs', links: [['prints', 'What we print'], ['jobs', 'Your print jobs']] },
+    repair: { name: 'Repairs', at: 'repairs.northline.example', note: 'Chairs, desks and printers', links: [['fix', 'Report a fault'], ['visits', 'Visits']] },
+    group: { name: 'Northline Group', at: 'northline.example', note: 'About us and jobs', links: [['us', 'About us'], ['work', 'Jobs']] },
+  };
+  const list = (rows) => `<ul class="ui-list trips">${rows.join('')}</ul>`, mine = (what, html) => signedIn ? html : locked(what);
+  Object.assign(PAGES, {
+    find: () => ['Find a room', `<h1>Find a room</h1><p>Free today, close to you.</p>${list([line('table c4', 'Harbour room', 'Eight people, screen', '$45.00', 'an hour'), line('table', 'Garden room', 'Twelve people, screen and whiteboard', '$60.00', 'an hour'), line('desk c6', 'Quiet room', 'Two people', '$18.00', 'an hour')])}`],
+    bookings: () => ['Your bookings', `<h1>Your bookings</h1>${mine('bookings', `<p>One this week.</p>${list([line('table c4', 'Harbour room', 'Wed 30 Dec, 10 am to 12 pm', '$90.00', 'Paid')])}`)}`],
+    prices: () => ['Prices', '<h1>Prices</h1><p>From $18 an hour. Cancel for free until the day before.</p>'],
+    prints: () => ['What we print', `<h1>What we print</h1><p>Ready in three working days.</p>${list([line('paper', 'Business cards, 250', 'Both sides, thick paper', '$48.00', 'with delivery'), line('book c2', 'Brochures, 100', 'A5, 16 pages', '$310.00', 'with delivery')])}`],
+    jobs: () => ['Your print jobs', `<h1>Your print jobs</h1>${mine('print jobs', `<p>One is being printed.</p>${list([line('paper', 'Business cards, 250', 'Job 771, ready Tue 5 Jan', '$48.00', 'Being printed')])}`)}`],
+    fix: () => ['Report a fault', '<h1>Report a fault</h1><p>Tell us what is broken. We come within two working days.</p>'],
+    visits: () => ['Visits', `<h1>Visits</h1>${mine('visits', '<p>No visit is planned.</p>')}`],
+    us: () => ['About us', '<h1>About us</h1><p>Four businesses for people who run an office.</p>'], work: () => ['Jobs', '<h1>Jobs</h1><p>Two places are open.</p>'],
+  });
+  const START = { rooms: 'find', print: 'prints', 'signed-out': 'bookings' }[ui.state] ?? 'orders';
+  let site = '', drawn = '';
+  const siteOf = (page) => Object.keys(SITES).find((k) => SITES[k].links.some(([id]) => id === page)) ?? (page === 'item' ? 'office' : site || 'office');
+  const mk = (k) => `<svg class="logo tone-${k}" viewBox="0 0 28 28" aria-hidden="true"><use href="#g-mark"/></svg>`;
+  function speak() {
+    site = siteOf(here.page); if (drawn === site) return; const s = SITES[site], crossed = !!drawn; drawn = site;
+    $('#brand').href = `#${s.links[0][0]}`; $('#brand').innerHTML = `${mk(site)}<span>${s.name}</span>`;
+    $('#links').innerHTML = s.links.map(([id, n]) => `<li><a class="ui-tab" href="#${id}" data-place="${id}"><span class="t" data-t="${n}">${n}</span></a></li>`).join('');
+    $('#sheet').innerHTML = `<ul>${s.links.map(([id, n]) => `<li><a class="row" href="#${id}" data-place="${id}"><span>${n}</span></a></li>`).join('')}</ul>`;
+    // The bar itself is the same everywhere, in the same order. Only the mark moves.
+    if (!$('#net').children.length) $('#net').innerHTML = ['office', 'rooms', 'print'].map((k) => `<li><a href="#${SITES[k].links[0][0]}" data-site="${k}"><span class="t" data-t="${SITES[k].name}">${SITES[k].name}</span></a></li>`).join('') + `<li><button type="button" data-ui-menu="all" id="more-sites">All sites${ui.icon('chevron-down', 'sm')}</button></li>`;
+    $('#all').innerHTML = Object.entries(SITES).map(([k, x]) => `<button type="button" class="ui-menu__item" data-to="${k}"${k === site ? ' aria-current="true"' : ''}>${mk(k)}<span class="ui-two"><b class="ui-strong">${x.name}</b><small>${x.note}${k === site ? '. You are here' : ''}</small></span></button>`).join('');
+    $$('[data-site]').forEach((a) => (a.dataset.site === site ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    mark(); document.title = `${s.name}, Northline`; if (crossed) hf.announce(`${s.name}. ${signedIn ? 'You are still signed in.' : ''}`);
+  }
+  $('#all').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; ui.hide($('#all')); if (b.dataset.to !== site) location.hash = `#${SITES[b.dataset.to].links[0][0]}`; });
+  /* ---- The phone menu holds the pages of this site; the thin bar keeps the way to the others ---- */
+  const sheet = $('#sheet'), menuBtn = $('#menu-btn');
+  const word = (w, i) => { $('span', menuBtn).textContent = w; $('use', menuBtn)?.setAttribute('href', `#i-${i}`); };
+  function openSheet() { sheet.style.top = `${$('.bar').getBoundingClientRect().bottom}px`; sheet.hidden = false; $('#main').inert = true; document.documentElement.classList.add('is-locked'); menuBtn.setAttribute('aria-expanded', true); word('Close', 'x'); }
+  function shut(back = true) { if (sheet.hidden) return; sheet.hidden = true; $('#main').inert = false; document.documentElement.classList.remove('is-locked'); menuBtn.setAttribute('aria-expanded', false); word('Menu', 'menu'); if (back) menuBtn.focus({ focusVisible: false }); }
+  menuBtn.addEventListener('click', () => (sheet.hidden ? openSheet() : shut()));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { e.preventDefault(); shut(); } });
+  sheet.addEventListener('click', (e) => { if (e.target.closest('a')) shut(false); }); small.addEventListener('change', () => shut(false)); $('#all').addEventListener('ui:open', () => shut(false));
+  addEventListener('DOMContentLoaded', () => { if (framed) return; route(true); sign(signedIn); if (['phone', 'all-sites'].includes(ui.state)) setTimeout(() => (small.matches ? $('.net .phone-only') : $('#more-sites')).click(), 60); });
+})();
+</script>
+</body>
+</html>

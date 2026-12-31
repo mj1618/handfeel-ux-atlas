@@ -85,9 +85,9 @@ The band is 64 px, in two lines, stays on top while scrolling, and Leave is 44 p
 - [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
 - [Workspace dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- Alternative to [Switch by kind of visitor (Private / Business)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/who-are-you-switch.md) in Navbars: Private or Business: one press changes the whole menu, the prices and the pages.
 - Alternative to [Switch to act for someone](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/switch-to-act-for-someone.md) in Apps and people with access: Choose a person you act for. A bar says so until you switch back, and work is signed for both.
 - Alternative to [Test and live mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/test-live-switch.md) in Sample data and going live: A switch in the top bar shows the same screens with test data or with real data.
-- Alternative to [Separate demo company](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/demo-company.md) in Sample data and going live: A second, made-up company stands beside your own; practise there and start it over any time.
 
 ## Tested by agents, not by people
 

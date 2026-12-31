@@ -72,7 +72,7 @@ Two views, Your words and The email. Send sits right under the field. The email 
 
 - phone: The shop's app shows the first line of the words, and opens the order. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
 - text message: The words alone, with the shop's name in front and a link to the order.
-- web page: The same words on the order's page, so they are found without the email. See [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md): Let customers track orders, change their details and manage a subscription.
+- web page: The same words on the order's page, so they are found without the email. See [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md): Let customers track orders, change their details, manage a subscription, and say who buys for a company.
 
 ## Also consider
 

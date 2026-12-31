@@ -3,7 +3,7 @@
 
 Companies give an order number instead of a card, and a manager approves.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Selling to companies, schools and councils that are invoiced and have rules on who may spend what.

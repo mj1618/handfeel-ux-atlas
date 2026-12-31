@@ -3,7 +3,7 @@
 
 The project opens on its open tasks. A side panel holds purpose, status, plan and files.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that open the project several times a day to do and update tasks.

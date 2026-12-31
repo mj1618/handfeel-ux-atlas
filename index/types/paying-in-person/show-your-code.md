@@ -77,4 +77,5 @@ It is a phone screen. On a narrow window the till is the box below.
 - [Scan a QR code to pay](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/scan-qr-to-pay.md): Point the camera at the shop's code, check the name and the amount, and press Pay.
 - [Tap to pay at a reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/pay-at-reader.md): Pick a card, confirm with face or PIN, and hold the phone to the reader until the tick.
 - [Loyalty card with barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/card-with-barcode.md) in Loyalty and membership cards: Your card on the screen; press it and the code fills the phone for the till.
+- Alternative to [Scan and go cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/scan-while-you-shop.md) in Shopping carts: Scan each thing off the shelf with your phone, pay on it, and show a code at the exit.
 - Alternative to [Transit tap without unlocking](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/tap-without-unlocking.md): Hold the locked phone to the gate. It opens, and the trip and what is left show for a moment.

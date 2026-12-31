@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number format menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); height: 100dvh; min-height: 420px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .bar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); padding: 12px 20px; } .bar h1 { margin-right: var(--sp-3); } .bar #undo { margin-left: auto; }
+  #fmt { min-width: 168px; justify-content: space-between; } #fmt > span { overflow: hidden; text-overflow: ellipsis; }
+  #sc { position: relative; overflow: auto; border-block: 1px solid var(--line-press); outline: 0; overscroll-behavior: contain; }
+  #sc:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+  .grid { width: 100%; min-width: 900px; border-collapse: separate; border-spacing: 0; font-size: var(--fs-14); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .grid :is(th, td) { height: 36px; padding: 0 12px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: left; white-space: nowrap; font-weight: var(--fw-regular); background: var(--surface); cursor: cell; }
+  .grid thead th { position: sticky; top: 0; z-index: 3; background: var(--bg); color: var(--text-muted); font-weight: var(--fw-medium); font-size: var(--fs-13); cursor: pointer; } .grid .n { text-align: right; } .grid .n.is-text { text-align: left; }
+  .grid :is(td, tbody th):first-child { min-width: 220px; max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+  .grid tbody .on { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); } .grid thead .hot { color: var(--text); background: color-mix(in oklab, var(--accent) 18%, var(--surface)); }
+  .grid tbody .cur { box-shadow: inset 0 0 0 2px var(--accent); } .dash { color: var(--text-muted); } .red { color: var(--bad); }
+  .foot { display: flex; align-items: center; flex-wrap: wrap; gap: 2px var(--sp-5); min-height: 48px; padding: 8px 20px; font-size: var(--fs-13); color: var(--text-muted); } .foot p { margin: 0; min-width: 0; overflow-wrap: anywhere; } .foot b { color: var(--text); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  /* The menu: every format is written with the person's own figure */
+  #menu { width: 320px; } #menu .ui-menu__end { color: var(--text); font-variant-numeric: tabular-nums; } #menu .ui-menu__item[aria-checked="false"] > .ui-icon:first-child { visibility: hidden; } #menu .last { padding-left: 36px; } #menu .ui-menu__label { font-weight: var(--fw-regular); white-space: normal; }
+  /* The dialog: settings on the left, own figures on the right */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; margin-top: var(--sp-5); min-height: 292px; } .two .ui-stack { min-width: 0; }
+  .try { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .try caption { text-align: left; font-weight: var(--fw-strong); padding-bottom: 8px; } .try :is(th, td) { padding: 8px 0 8px 12px; border-bottom: 1px solid var(--line); text-align: right; font-weight: var(--fw-regular); overflow-wrap: anywhere; } .try :is(th, td):first-child { text-align: left; padding-left: 0; color: var(--text-muted); } .try thead th { color: var(--text-muted); font-size: var(--fs-13); } .try td:last-child { font-weight: var(--fw-strong); }
+  .code { margin: 12px 0 0; font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; } .code code { color: var(--text); font-family: var(--font-mono); }
+  .legend { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: var(--fs-13); } .legend dt { font-family: var(--font-mono); } .legend dd { margin: 0; color: var(--text-muted); }
+  #own { font-family: var(--font-mono); }
+  @media (max-width: 640px) {
+    .bar { padding: 10px 16px; } .bar h1 { flex: 1 0 40%; } .bar #undo { order: 1; } .bar #fmt { order: 2; flex: 1 1 180px; min-width: 0; } .bar .ui-btn-group { order: 3; } #menu { width: auto; }
+    .grid { min-width: 760px; } .grid :is(th, td) { height: 44px; padding: 0 10px; } .grid :is(td, tbody th, thead th):first-child { position: sticky; left: 0; z-index: 1; min-width: 148px; max-width: 148px; border-right-color: var(--line-press); } .grid thead th:first-child { z-index: 4; }
+    .foot { padding: 8px 16px 12px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); min-height: 0; } .two .right { order: -1; } #kind { display: flex; } #kind button { flex: 1; padding-inline: 6px; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><h1 class="ui-title">Products</h1>
+  <button class="ui-btn" id="fmt" data-ui-menu="menu" aria-label="Number format"><span id="fmt-t"></span><i data-ui-icon="chevron-down sm"></i></button>
+  <span class="ui-btn-group" role="group" aria-label="Decimals"><button class="ui-btn" id="less" data-ui-tip="Fewer decimals"><i data-ui-icon="minus sm"></i>.0</button><button class="ui-btn" id="extra" data-ui-tip="More decimals"><i data-ui-icon="plus sm"></i>.0</button></span>
+  <button class="ui-btn ui-btn--ghost" id="undo" disabled><i data-ui-icon="undo sm"></i>Undo</button></header>
+<div id="sc" role="grid" tabindex="0" aria-label="Products. Arrow keys move, with Shift they select more" aria-multiselectable="true" aria-describedby="what"><table class="grid" role="presentation"><thead><tr role="row" id="hd"></tr></thead><tbody id="rows"></tbody></table></div>
+<footer class="foot"><p id="what"></p><p id="stored"></p></footer>
+<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="Number format"></div>
+<dialog class="ui-dialog ui-dialog--lg" id="more" aria-labelledby="more-t">
+  <form method="dialog" id="form" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="more-t">Number format</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body">
+      <span class="ui-segment" role="group" aria-label="Kind of format" id="kind"></span>
+      <div class="two">
+        <div class="ui-stack">
+          <div class="ui-stack" id="set-num">
+            <div class="ui-field"><label class="ui-label" for="dec">Decimals</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="dec" type="number" min="0" max="6" value="2"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div>
+            <div class="ui-field"><label class="ui-label" for="neg">Below zero</label><span class="ui-select"><select id="neg"></select></span></div>
+            <div class="ui-field"><label class="ui-label" for="zero">Zero</label><span class="ui-select"><select id="zero"></select></span></div>
+            <label class="ui-choice"><input class="ui-check" type="checkbox" id="group"><span>Comma between thousands</span></label>
+          </div>
+          <div class="ui-choices" id="set-date" role="radiogroup" aria-label="Date format"></div>
+          <div class="ui-stack" id="set-own">
+            <div class="ui-field"><label class="ui-label" for="own">Format code</label><input class="ui-input" id="own" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="own-h own-e"><p class="ui-help" id="own-h"></p><p class="ui-error" id="own-e" hidden></p></div>
+            <dl class="legend" id="legend"></dl>
+          </div>
+        </div>
+        <div class="right"><table class="try"><caption>Your own figures</caption><thead><tr><th scope="col"><span class="ui-sr">Which</span></th><th scope="col">Stored</th><th scope="col">Shown</th></tr></thead><tbody id="try"></tbody></table><p class="code" id="code"></p></div>
+      </div>
+    </div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="apply">Apply</button></div>
+  </form>
+</dialog>
+<script>
+{
+  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+  const G = [['Stoneware mug, White', 6.2153, 18, 46, .1243, '2026-12-21'], ['Stoneware mug, Slate', 6.2153, 18, 31, -.0512, '2026-12-21'], ['Stoneware mug, Sage', 6.2153, 18, 8, .3077, '2026-12-21'], ['Stoneware mug, Clay', 6.2153, 18, 24, 0, '2026-12-21'], ['Small bowl, White', 7.4028, 24, 52, .0869, '2026-12-14'], ['Small bowl, Slate', 7.4028, 24, 19, -.1818, '2026-12-14'], ['Dinner plate, 27 cm, White', 9.8461, 32, 64, .0204, '2026-12-14'], ['Dinner plate, 27 cm, Slate', 9.8461, 32, 40, .1111, '2026-12-14'], ['Linen apron, Oat', 14.5, 49, 17, -.0625, '2026-12-07'], ['Linen apron, Navy', 14.5, 49, 22, .2222, '2026-12-07'], ['Linen apron, Charcoal', 14.5, 49, 'On order', null, null], ['Linen napkins, set of 4, Oat', 11, 38, 28, .0357, '2026-12-07'], ['Tea towel, Striped', 3.0875, 12, 1290, .4286, '2026-11-30'], ['Oak serving board, Small', 12, 42, 21, -.0909, '2026-11-30'], ['Enamel roasting tin with lid and removable rack, extra large', 27.375, 1188, 9, 1.25, '2026-11-30'], ['Cast iron pan, 26 cm', 31.25, 95, 11, -.1538, '2026-11-23'], ['Glass tumbler, 300 ml', 2.9014, 9.5, 1440, .0612, '2026-11-23'], ['Water carafe, 1 litre', 8.7, 34, 26, .0833, '2026-11-23'], ['Soy candle, Fig', 5.6189, 22, 35, .5, '2026-11-16'], ['Soy candle, Cedar', 5.6189, 22, 41, -.0465, '2026-11-16']];
+  const COLS = [{ name: 'Product' }, { name: 'Cost', kind: 'number' }, { name: 'Price', kind: 'number' }, { name: 'In stock', kind: 'number' }, { name: 'Sales on last month', kind: 'number' }, { name: 'Last counted', kind: 'date' }];
+  const MENU = { number: [['Automatic', ''], ['Number', '#,##0.00'], ['Whole number', '#,##0'], ['Currency', '$#,##0.00'], ['Currency, whole', '$#,##0'], ['Percent', '0.0%']], date: [['Day, month, year', 'd mmm yyyy'], ['Short date', 'dd/mm/yyyy'], ['With weekday', 'ddd d mmm'], ['Month only', 'mmmm yyyy'], ['Year first', 'yyyy-mm-dd']] };
+
+  /* ---- a format is one short code. Up to three parts with ; between them: above zero, below zero, zero ---- */
+  function read(code, kind) {
+    const parts = [[]]; let i = 0;
+    const eat = (re) => { re.lastIndex = i; const m = re.exec(code); if (m) i = re.lastIndex; return m; };
+    while (i < code.length) {
+      const now = parts.at(-1); let m;
+      if (code[i] === ';') { parts.push([]); i++; }
+      else if (m = eat(/"([^"]*)"/y)) now.push(['text', m[1]]);
+      else if (code[i] === '"') return { why: 'One quote mark is missing. Add " after the words.' };
+      else if (eat(/\[red\]/iy)) now.red = true;
+      else if (m = eat(/d{1,4}|m{1,4}|y{4}|y{2}/iy)) now.push(['date', m[0].toLowerCase()]);
+      else if (m = eat(/([#0][#0,]*?)(\.[0#]+)?(,*)(?![#0,])/y)) now.push(['num', m[1], m[2] ?? '', m[3].length]);
+      else if (eat(/%/y)) { now.push(['text', '%']); now.pct = true; }
+      else if (m = eat(/[$€£+\-−–() :\/,.]/y)) now.push(['text', m[0] === '-' && kind === 'number' ? '−' : m[0]]);
+      else return { why: /[a-z]/i.test(code[i]) ? `Put words in quote marks, like "${esc(code.slice(i).match(/^[a-z]+/i)[0])}".` : `“${esc(code[i])}” cannot be used here.` };
+    }
+    if (parts.length > 3) return { why: 'Use at most three parts: above zero; below zero; zero.' };
+    const has = (t) => parts.some((p) => p.some((x) => x[0] === t));
+    if (kind === 'number' && has('date')) return { why: 'These cells hold numbers. Use 0 and #, not d, m or y.' };
+    if (kind === 'date' && has('num')) return { why: 'These cells hold dates. Use d, m and y.' };
+    if (!has(kind === 'date' ? 'date' : 'num')) return { why: kind === 'date' ? 'Add d, m or y, or no date is shown.' : 'Add a 0, or no figure is shown.' };
+    if (parts.some((p) => p.filter((x) => x[0] === 'num').length > 1)) return { why: 'Only one figure fits in each part.' };
+    const low = parts[1], hint = low?.red && !low.some((x) => x[0] === 'text' && /[−(]/.test(x[1])) ? 'Below zero differs only by its colour. Add a minus or brackets.' : '';
+    return { parts, hint };
+  }
+  const figure = (v, [, whole, frac, k]) => { const min = (frac.match(/0/g) ?? []).length; return (v / 1000 ** k).toLocaleString('en-AU', { minimumIntegerDigits: Math.max(1, (whole.match(/0/g) ?? []).length), minimumFractionDigits: min, maximumFractionDigits: Math.max(min, frac.length - 1, 0), useGrouping: whole.includes(',') }); };
+  const plain = (v) => (typeof v === 'number' ? String(v).replace('-', '−') : /^\d{4}-/.test(v) ? v : v);
+  function shown(v, code, kind) {
+    if (v == null) return { text: '–', dash: true }; if (kind !== 'date' && typeof v !== 'number') return { text: v, isText: true };
+    if (!code) return { text: plain(v) }; const f = read(code, kind); if (f.why) return { text: plain(v) };
+    if (kind === 'date') { const d = D.fromIso(v), M = D.MONTHS[d.getMonth()], pad = (n) => String(n).padStart(2, '0'); const long = d.toLocaleDateString('en-AU', { weekday: 'long' }); return { text: f.parts[0].map(([t, x]) => t === 'text' ? x : { d: d.getDate(), dd: pad(d.getDate()), ddd: long.slice(0, 3), dddd: long, m: d.getMonth() + 1, mm: pad(d.getMonth() + 1), mmm: M.slice(0, 3), mmmm: M, yy: pad(d.getFullYear() % 100), yyyy: d.getFullYear() }[x]).join('') }; }
+    const P = f.parts, at = v < 0 && P[1] ? 1 : v === 0 && P[2] ? 2 : 0, p = P[at], n = Math.abs(v) * (p.pct ? 100 : 1), body = p.map((x) => (x[0] === 'num' ? figure(n, x) : x[1])).join('');
+    return { text: `${v < 0 && !at && /[1-9]/.test(body) ? '−' : ''}${body}`, red: p.red };
+  }
+  const html = (o) => (o.dash ? '<span class="dash" aria-label="Empty">–</span>' : o.red ? `<span class="red">${esc(o.text)}</span>` : esc(String(o.text)));
+
+  const START = ['', '', '$#,##0.00', '#,##0', '', 'd mmm yyyy'];
+  let F = G.map(() => [...START]), sel = { r: 0, c: 4, r2: G.length - 1, c2: 4 }, drag = null, live = null; const past = [];
+  const sc = $('#sc'), cell = (r, c) => $(`#c${r}-${c}`), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), n = (x, one) => `${x.toLocaleString('en-AU')} ${one}${x === 1 ? '' : 's'}`;
+  $('#hd').innerHTML = COLS.map((c, i) => `<th scope="col" role="columnheader" data-c="${i}" class="${c.kind ? 'n' : ''}">${c.name}</th>`).join('');
+  $('#rows').innerHTML = G.map((g, r) => `<tr role="row">${COLS.map((c, i) => `<${i ? 'td' : 'th scope="row"'} role="${i ? 'gridcell' : 'rowheader'}" id="c${r}-${i}" class="${c.kind ? 'n' : ''}${c.kind === 'number' && typeof g[i] === 'string' ? ' is-text' : ''}"${i ? '' : ` title="${esc(g[0])}"`}></${i ? 'td' : 'th'}>`).join('')}</tr>`).join('');
+  const box = () => ({ r1: Math.min(sel.r, sel.r2), r2: Math.max(sel.r, sel.r2), c1: Math.min(sel.c, sel.c2), c2: Math.max(sel.c, sel.c2) });
+  const all = () => { const b = box(), out = []; for (let r = b.r1; r <= b.r2; r++) for (let c = b.c1; c <= b.c2; c++) out.push([r, c]); return out; };
+  const kindOf = () => COLS[sel.c].kind ?? all().map(([, c]) => COLS[c].kind).find(Boolean);
+  const can = (kind = kindOf()) => all().filter(([r, c]) => COLS[c].kind === kind && G[r][c] != null && (kind === 'date' || typeof G[r][c] === 'number'));
+  const first = () => { const l = can(); return l.find(([r, c]) => r === sel.r && c === sel.c) ?? l[0]; };
+  const codes = () => [...new Set(can().map(([r, c]) => F[r][c]))];
+  const nameOf = (code, kind) => MENU[kind].find((m) => m[1] === code)?.[0] ?? 'Own format';
+
+  function paint() { G.forEach((g, r) => COLS.forEach((c, i) => { cell(r, i).innerHTML = i ? html(shown(g[i], F[r][i], c.kind)) : esc(g[0]); })); }
+  function draw(quiet) {
+    $$('.on, .cur, .hot', sc).forEach((x) => { x.classList.remove('on', 'cur', 'hot'); x.removeAttribute('aria-selected'); });
+    all().forEach(([r, c]) => { cell(r, c).classList.add('on'); cell(r, c).setAttribute('aria-selected', 'true'); $(`#hd [data-c="${c}"]`).classList.add('hot'); });
+    const cur = cell(sel.r, sel.c); cur.classList.add('cur'); sc.setAttribute('aria-activedescendant', cur.id);
+    const kind = kindOf(), f = kind && first(), cs = codes(), b = box(), list = can();
+    $('#fmt').disabled = !f; $('#less').disabled = $('#extra').disabled = !f || kind === 'date';
+    const t = !f ? (kind ? 'No figure here' : 'Text') : cs.length > 1 ? 'Mixed formats' : nameOf(cs[0], kind); $('#fmt-t').textContent = t; $('#fmt').setAttribute('aria-label', `Number format: ${t}`);
+    const count = all().length, skipped = count - list.length, cols = COLS.slice(b.c1, b.c2 + 1).map((c) => c.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    const what = `${cols}, ${count === 1 ? G[sel.r][0] : n(count, 'cell')}${f && skipped ? `. ${skipped} without a ${kind === 'date' ? 'date' : 'figure'} stay${skipped === 1 ? 's' : ''} as ${skipped === 1 ? 'it is' : 'they are'}` : ''}`;
+    $('#what').textContent = what; $('#stored').innerHTML = f ? `Stored <b>${esc(String(plain(G[f[0]][f[1]])))}</b>, shown <b>${html(shown(G[f[0]][f[1]], F[f[0]][f[1]], kind))}</b>` : '';
+    clearTimeout(live); if (!quiet) live = setTimeout(() => ui.say(`${what}. ${t}`), 500);
+  }
+  function put(make, said) {
+    const list = can(); if (!list.length) return; past.push(F.map((x) => [...x])); list.forEach(([r, c]) => { F[r][c] = typeof make === 'string' ? make : make(F[r][c], G[r][c]); });
+    paint(); draw(true); $('#undo').disabled = false; ui.toast(`${n(list.length, 'cell')} shown as ${said}. The values are the same.`, { action: 'Undo', onAction: undo });
+  }
+  function undo() { if (!past.length) return; F = past.pop(); paint(); draw(true); $('#undo').disabled = !past.length; ui.toast.clear(); ui.say('Format put back'); }
+  const places = () => Math.max(...can().filter(([r, c]) => !F[r][c]).map(([r, c]) => (String(G[r][c]).split('.')[1] ?? '').length)); // an automatic column gets the same number of decimals in every cell
+  const step = (d) => { const has = places(); put((code) => {
+    if (!code) { code = has ? `0.${'0'.repeat(has)}` : '0'; }
+    return code.replace(/("[^"]*")|([#0])(\.[0#]+)?(?=[^#0.,]|$)/g, (m, q, last, frac = '') => { if (q) return q; const k = clamp(frac.length - (frac ? 1 : 0) + d, 0, 6); return last + (k ? `.${'0'.repeat(k)}` : ''); });
+  }, d > 0 ? 'one more decimal' : 'one decimal fewer'); };
+
+  /* ---- the menu ---- */
+  function fill() {
+    const kind = kindOf(), f = first(); if (!f) return; const v = G[f[0]][f[1]], cs = codes(), known = MENU[kind].some((m) => m[1] === cs[0]), c = can().length;
+    $('#menu').innerHTML = `<div class="ui-menu__label">${c === 1 ? 'This cell' : `${n(c, 'cell')}, shown with the first one`}</div>`
+      + MENU[kind].map(([name, code]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${cs.length === 1 && cs[0] === code}" data-code="${esc(code)}"><i data-ui-icon="check sm"></i><span>${name}</span><span class="ui-menu__end">${html(shown(v, code, kind))}</span></button>`).join('')
+      + (cs.length === 1 && !known ? `<button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-more><i data-ui-icon="check sm"></i><span>Own format</span><span class="ui-menu__end">${html(shown(v, cs[0], kind))}</span></button>` : '')
+      + '<div class="ui-menu__sep"></div><button class="ui-menu__item last" role="menuitem" data-more><span>More formats…</span></button>';
+  }
+  $('#menu').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') fill(); });
+  $('#menu').addEventListener('click', (e) => { const b = e.target.closest('.ui-menu__item'); if (!b) return; ui.hide($('#menu')); if ('more' in b.dataset) openMore(); else { put(b.dataset.code, $('span', b).textContent.toLowerCase()); sc.focus({ focusVisible: false }); } });
+  $('#less').onclick = () => step(-1); $('#extra').onclick = () => step(1); $('#undo').onclick = undo;
+
+  /* ---- the dialog: settings write the code, and the code can be typed ---- */
+  const NEG = [['minus', '−'], ['brackets', '()'], ['red', 'red']], ZERO = ['same', 'dash', 'blank'];
+  let S = { kind: 'number', dec: 2, group: true, neg: 'minus', zero: 'same' }, own = '', mode = 'number';
+  const build = (s) => { const b = `${s.kind === 'money' ? '$' : ''}${s.group ? '#,##0' : '0'}${s.dec ? `.${'0'.repeat(s.dec)}` : ''}${s.kind === 'percent' ? '%' : ''}`, low = { minus: `-${b}`, brackets: `(${b})`, red: `[Red]-${b}` }[s.neg]; return s.zero === 'same' ? (s.neg === 'minus' ? b : `${b};${low}`) : `${b};${low};${s.zero === 'dash' ? '"–"' : ''}`; };
+  const settingsOf = (code) => { for (const kind of ['number', 'money', 'percent']) for (const group of [true, false]) for (let dec = 0; dec < 7; dec++) for (const [neg] of NEG) for (const zero of ZERO) { const s = { kind, dec, group, neg, zero }; if (build(s) === code) return s; } };
+  const code = () => (mode === 'own' ? own.trim() : mode === 'date' ? $('#set-date input:checked')?.value ?? MENU.date[0][1] : build(S));
+  function openMore(force) {
+    const kind = kindOf(), f = first(), now = F[f[0]][f[1]], known = kind === 'number' && settingsOf(now || '#,##0.00');
+    if (known) S = known; own = now || (kind === 'date' ? 'd mmm yyyy' : '#,##0.00'); mode = force ?? (kind === 'date' ? (MENU.date.some((m) => m[1] === now) ? 'date' : 'own') : known ? S.kind : 'own');
+    $('#kind').innerHTML = (kind === 'date' ? [['date', 'Date'], ['own', 'Own code']] : [['number', 'Number'], ['money', 'Currency'], ['percent', 'Percent'], ['own', 'Own code']]).map(([v, t]) => `<button type="button" data-value="${v}" aria-pressed="${v === mode}">${t}</button>`).join('');
+    $('#set-date').innerHTML = kind !== 'date' ? '' : MENU.date.map(([name, c]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="df" value="${c}"${c === now ? ' checked' : ''}><span class="ui-choice__text"><span>${shown(G[f[0]][f[1]], c, 'date').text}</span><span class="ui-small ui-muted">${name}</span></span></label>`).join('');
+    $('#legend').innerHTML = (kind === 'date' ? [['d, dd', '7, 07'], ['ddd, dddd', 'Mon, Monday'], ['m, mm', '9, 09'], ['mmm, mmmm', 'Sep, September'], ['yy, yyyy', '26, 2026']] : [['0', 'A digit, always shown'], ['#,##0', 'With thousands comma'], ['0.0,', 'In thousands: 1.4'], ['"kg"', 'Your own words'], ['[Red]', 'In red']]).map(([a, b]) => `<dt>${esc(a)}</dt><dd>${b}</dd>`).join('');
+    $('#own-h').textContent = kind === 'date' ? 'Order and separators are up to you.' : 'Up to three parts: above zero; below zero; zero.'; $('#own').value = own; $('#apply').textContent = `Apply to ${n(can().length, 'cell')}`; setFields(); preview(); ui.open('more', $('#fmt')); (mode === 'own' ? $('#own') : $('#kind [aria-pressed="true"]')).focus({ focusVisible: false });
+  }
+  function setFields() {
+    $('#set-num').hidden = mode === 'own' || mode === 'date'; $('#set-date').hidden = mode !== 'date'; $('#set-own').hidden = mode !== 'own'; $('#dec').value = S.dec; $('#group').checked = S.group;
+    const ex = (o, v) => shown(v, build({ ...S, ...o }), 'number').text, low = S.kind === 'percent' ? -.125 : -1250.5;
+    $('#neg').innerHTML = [['minus', 'Minus'], ['brackets', 'Brackets'], ['red', 'Minus, in red']].map(([v, t]) => `<option value="${v}"${v === S.neg ? ' selected' : ''}>${t}: ${ex({ neg: v }, low)}</option>`).join('');
+    $('#zero').innerHTML = [['same', `As a figure: ${ex({ zero: 'same' }, 0)}`], ['dash', 'As a dash: –'], ['blank', 'Leave the cell blank']].map(([v, t]) => `<option value="${v}"${v === S.zero ? ' selected' : ''}>${t}</option>`).join('');
+  }
+  function preview() {
+    const kind = kindOf(), c = code(), f = read(c, kind), vals = can().map(([r, k]) => G[r][k]).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)), why = c ? f.why : 'Type a code, such as #,##0.00.';
+    const rows = kind === 'date' ? [['Latest', vals.at(-1)], ['Earliest', vals[0]]] : [['Highest', vals.at(-1)], ['Lowest', vals[0]], ...(vals[0] < 0 ? [] : [['If below zero', vals[0] ? -vals[0] : -1]]), [vals.includes(0) ? 'Zero' : 'If zero', 0]];
+    $('#try').innerHTML = rows.filter(([, v], i) => i !== 1 || vals.length > 1).map(([t, v]) => `<tr><td>${t}</td><td>${plain(v)}</td><td>${why ? '<span class="dash">–</span>' : html(shown(v, c, kind)) || '<span class="ui-muted">blank</span>'}</td></tr>`).join('');
+    const bad = mode === 'own' && why, e = $('#own-e'); e.hidden = !(mode === 'own' && (bad || f.hint)); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${why || f.hint || ''}</span>`; if (bad) $('#own').setAttribute('aria-invalid', 'true'); else $('#own').removeAttribute('aria-invalid');
+    $('#code').innerHTML = mode === 'own' ? 'Only the look changes. Sums still use the stored values.' : `Format code <code>${esc(c)}</code>`;
+    return !why;
+  }
+  $('#kind').addEventListener('ui:change', (e) => { const was = code(); mode = e.detail.value; if (mode === 'own') { own = was; $('#own').value = own; } else if (mode !== 'date') { if (mode === 'percent' && S.kind !== 'percent') S.dec = Math.min(S.dec, 1); S.kind = mode; } setFields(); preview(); if (mode === 'own') $('#own').focus(); });
+  $('#set-num').addEventListener('input', () => { S = { ...S, dec: clamp(Math.round(+$('#dec').value) || 0, 0, 6), neg: $('#neg').value, zero: $('#zero').value, group: $('#group').checked }; const d = $('#dec').value; setFields(); $('#dec').value = d; preview(); });
+  $('#set-num').addEventListener('change', () => { S.dec = clamp(Math.round(+$('#dec').value) || 0, 0, 6); setFields(); preview(); });
+  $('#set-date').addEventListener('change', preview); $('#own').addEventListener('input', () => { own = $('#own').value; preview(); });
+  $('#form').addEventListener('submit', (e) => { if (!preview()) { e.preventDefault(); $('#own').focus(); return; } const c = code(), name = nameOf(c, kindOf()); setTimeout(() => { put(c, name === 'Own format' ? 'your own format' : name.toLowerCase()); sc.focus({ focusVisible: false }); }, 60); });
+
+  /* ---- choosing cells: press, drag, Shift, a column heading, or the arrow keys ---- */
+  const spot = (e) => { const m = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[id^="c"]')?.id.match(/^c(\d+)-(\d)$/); return m && { r: +m[1], c: +m[2] }; };
+  sc.addEventListener('pointerdown', (e) => { if (e.button || e.pointerType !== 'mouse') return; const p = spot(e); if (!p) return; if (e.shiftKey) Object.assign(sel, { r2: p.r, c2: p.c }); else sel = { ...p, r2: p.r, c2: p.c }; drag = e.pointerId; draw(true); });
+  sc.addEventListener('click', (e) => { const h = e.target.closest('#hd th'); if (h) { sel = { r: 0, c: +h.dataset.c, r2: G.length - 1, c2: +h.dataset.c }; return draw(); } if (e.pointerType === 'mouse') return; const p = spot(e); if (p) { sel = { ...p, r2: p.r, c2: p.c }; draw(); } });
+  addEventListener('pointermove', (e) => { if (drag !== e.pointerId) return; const s = sc.getBoundingClientRect(); if (e.clientY > s.bottom - 14) sc.scrollTop += 14; else if (e.clientY < s.top + 40) sc.scrollTop -= 14; const p = spot(e); if (p && (p.r !== sel.r2 || p.c !== sel.c2)) { sel.r2 = p.r; sel.c2 = p.c; draw(true); } });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (drag != null) { drag = null; draw(); } });
+  const show = (r, c) => { const x = cell(r, c), left = innerWidth <= 640 ? 148 : 0; if (x.offsetTop - 40 < sc.scrollTop) sc.scrollTop = x.offsetTop - 40; else if (x.offsetTop + x.offsetHeight > sc.scrollTop + sc.clientHeight) sc.scrollTop = x.offsetTop + x.offsetHeight - sc.clientHeight + 2; if (c && x.offsetLeft - left < sc.scrollLeft) sc.scrollLeft = x.offsetLeft - left; else if (x.offsetLeft + x.offsetWidth > sc.scrollLeft + sc.clientWidth) sc.scrollLeft = x.offsetLeft + x.offsetWidth - sc.clientWidth + 2; };
+  sc.addEventListener('keydown', (e) => {
+    const go = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key], mod = e.ctrlKey || e.metaKey;
+    if (go) { e.preventDefault(); const R = G.length - 1, C = COLS.length - 1, a = e.shiftKey ? [sel.r2, sel.c2] : [sel.r, sel.c], r = mod && go[0] ? (go[0] > 0 ? R : 0) : clamp(a[0] + go[0], 0, R), c = mod && go[1] ? (go[1] > 0 ? C : 0) : clamp(a[1] + go[1], 0, C); if (e.shiftKey) Object.assign(sel, { r2: r, c2: c }); else sel = { r, c, r2: r, c2: c }; show(r, c); draw(); }
+    else if (e.key === ' ' && e.ctrlKey) { e.preventDefault(); sel = { r: 0, c: sel.c, r2: G.length - 1, c2: sel.c }; draw(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if ($('#more').open) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); return undo(); }
+    const kind = kindOf(), hit = e.ctrlKey && e.shiftKey && { number: { Digit1: 1, Digit4: 3, Digit5: 5 }, date: { Digit3: 0 } }[kind]?.[e.code]; if (hit != null && hit !== false) { e.preventDefault(); put(MENU[kind][hit][1], MENU[kind][hit][0].toLowerCase()); }
+  });
+  paint();
+  const S0 = ui.state, NOW = { dialog: () => { sel = { r: 0, c: 4, r2: 19, c2: 4 }; F.forEach((x) => { x[4] = '0.0%'; }); }, 'own-code': () => { sel = { r: 0, c: 3, r2: 19, c2: 3 }; F.forEach((x) => { x[3] = '#,##0" pcs"'; }); }, 'code-error': () => { sel = { r: 0, c: 3, r2: 19, c2: 3 }; }, dates: () => { sel = { r: 0, c: 5, r2: 19, c2: 5 }; }, mixed: () => { sel = { r: 1, c: 1, r2: 6, c2: 3 }; }, chosen: () => { sel = { r: 0, c: 4, r2: 19, c2: 4 }; F.forEach((x) => { x[4] = '0.0%'; x[1] = '$#,##0.00'; }); } };
+  NOW[S0]?.(); paint(); draw(true); show(sel.r2 > 10 ? 0 : sel.r2, sel.c2);
+  addEventListener('load', () => setTimeout(() => {
+    if (S0 === 'dialog') openMore(); else if (S0 === 'own-code') openMore('own');
+    else if (S0 === 'code-error') { openMore('own'); own = $('#own').value = '#,##0 pcs'; preview(); }
+    else if (S0 !== 'chosen' && !$('#menu').matches(':popover-open')) $('#fmt').click();
+  }, 30));
+}
+</script>
+</body>
+</html>

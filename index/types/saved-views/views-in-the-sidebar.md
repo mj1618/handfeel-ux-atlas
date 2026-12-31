@@ -3,7 +3,7 @@
 
 All views are listed on the left with live counts: favourites, mine and shared.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: Help desks, approvals and sales teams that work through queues all day on a wide screen.

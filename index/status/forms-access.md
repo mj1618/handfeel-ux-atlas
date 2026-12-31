@@ -161,7 +161,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Embedded calculator `embedded-calculator` | component | 34 | reviewed | `checkers-calculators` | 1 of 1 | Sums on the reader's own figures inside a page |
 | Form closed or full `form-closed` | page | 34 | built | `closed-or-not-eligible-pages` | 4 of 4 | Say that a form takes no more answers, and what to do instead |
 | Other ways than the online form `offer-another-route` | flow | 34 | built | `rebooking` | 2 of 3 | Offer phone, post, paper or in person to those who cannot use a form |
-| Parental consent `parental-consent` | flow | 34 | mapped |  | 0 of 6 | Let a child ask, and a parent prove who they are and agree |
+| Parental consent `parental-consent` | flow | 34 | built | `parental-controls` | 2 of 6 | Let a child ask, and a parent prove who they are and agree |
 | Pause motion `pause-motion` | component | 34 | built | `single-job-buttons` | 1 of 1 | Stops moving things |
 | Restore a closed account `reactivate-account` | flow | 34 | built | `coming-back` | 3 of 4 | Come back after closing or pausing an account |
 | Form filled by several people `second-signer` | flow | 34 | reviewed | `multi-step-forms` | 2 of 4 | Each person fills and confirms a part of one form |
@@ -178,12 +178,12 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Signed in somewhere else `signed-in-elsewhere` | screen | 32 | reviewed | `sign-in-messages` `profile-security` | 2 of 3 | Say that the account is in use on another device, and choose where to go on |
 | Guided answer (decision tree) `smart-answer` | flow | 32 | reviewed | `help-centres` | 2 of 4 | Lead through questions to one answer that fits |
 | Choose the look at the start `theme-choice-step` | component | 32 | reviewed | `profile-security` | 1 of 2 | Pick light, dark or colours during set-up |
-| Move to a new version `upgrade-wizard` | flow | 32 | mapped |  | 0 of 3 | Prepare, check and move to a new version or plan with little risk |
+| Move to a new version `upgrade-wizard` | flow | 32 | built | `about-and-version` | 1 of 4 | Prepare, check and move to a new version or plan with little risk |
 | Tick each statement `acknowledgement-checklist` | component | 30 | built | `terms-consent` | 1 of 2 | Make sure that every point was seen before going on |
-| Claim a business page `claim-listing` | flow | 30 | mapped |  | 0 of 6 | Prove that a listed business or profile is yours, and take it over |
+| Claim a business page `claim-listing` | flow | 30 | built | `business-profiles` | 2 of 8 | Prove that a listed business or profile is yours, and take it over |
 | Sign in with a national identity `national-id-sign-in` | element | 30 | built | `sign-in` | 1 of 3 | Use the state's or bank's login for official services |
 | Override a calculated value `override-calculated-value` | element | 30 | built | `dependent-fields` | 0 of 2 | Unlock a worked-out amount and type your own; lock it again and the rule fills it in |
-| Preparing your plan screen `preparing-your-plan` | screen | 30 | mapped |  | 0 of 4 | Fill the wait after the questions by showing how the answers are used |
+| Preparing your plan screen `preparing-your-plan` | screen | 30 | built | `first-run` | 1 of 5 | Fill the wait after the questions by showing how the answers are used |
 | Install an app or program `software-install` | section | 30 | built | `app-listings` | 1 of 6 | Choose place and options, then put a program on the device |
 | Work email needed `work-email-required` | component | 30 | built | `personal-details-fields` | 1 of 2 | Ask for a company address and offer a way on without one |
 | Screen reader announcement `screen-reader-announcement` | element | 29 | built | `screen-reader-text` | 5 of 6 | Says a change aloud to people who cannot see it |
@@ -195,14 +195,14 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Private details warning `private-data-warning` | component | 28 | built | `prompt-checks` | 2 of 4 | Notice card or identity numbers typed into open text |
 | Reduced distraction mode `reduced-distraction` | component | 28 | reviewed | `app-shells` | 1 of 1 | Hides extras so people can focus |
 | Confirm that a value is missing `confirm-value-missing` | element | 27 | mapped |  | 0 of 1 | A required field may stay empty once someone says so and gives the reason |
-| Unit converter `unit-converter` | component | 27 | mapped |  | 0 of 0 | Change one measure into another |
+| Unit converter `unit-converter` | component | 27 | built | `free-tool-pages` | 1 of 1 | Change one measure into another |
 | Computer sign-in screen `computer-sign-in` | screen | 26 | mapped |  | 0 of 3 | Choose a person and get into the computer |
-| Questions on a field `field-queries` | section | 26 | mapped |  | 1 of 2 | Ask and settle a doubt about one answer in a form |
-| Book a set-up call `kickoff-call-step` | flow | 26 | mapped |  | 1 of 4 | Offer help from a person during set-up |
+| Questions on a field `field-queries` | section | 26 | built | `problem-reports` | 2 of 3 | Ask and settle a doubt about one answer in a form |
+| Book a set-up call `kickoff-call-step` | flow | 26 | reviewed | `calls-to-action` | 1 of 4 | Offer help from a person during set-up |
 | What changed since last time `previous-answer-compare` | component | 26 | mapped |  | 1 of 2 | Show last answers beside the new ones in a yearly or repeated form |
 | One question at a time over weeks `progressive-profiling` | component | 26 | mapped |  | 0 of 2 | Ask for a detail only when it is of use, not at sign-up |
 | Trusted recovery contacts `recovery-contact` | flow | 26 | mapped |  | 0 of 3 | Name people who can help you back in or take over later |
-| Call script with form `scripted-call-form` | screen | 26 | mapped |  | 0 of 3 | Say the right words and note the answers during a call |
+| Call script with form `scripted-call-form` | screen | 26 | built | `call-centre` | 1 of 4 | Say the right words and note the answers during a call |
 | Prove your profile photo is you `selfie-badge` | flow | 26 | mapped |  | 0 of 4 | Copy a pose to earn a verified mark on a profile |
 | Take back a sent form `recall-submitted-form` | flow | 25 | mapped |  | 0 of 1 | Recall what was sent while the other side has not received it yet, to change and send again |
 | Connect a crypto wallet `wallet-connect` | flow | 25 | mapped |  | 0 of 3 | Sign in or act with a wallet, and see to what it is linked |
@@ -212,10 +212,10 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Try it with a demo account `demo-sign-in` | flow | 24 | mapped |  | 1 of 3 | Look at a real product without signing up |
 | New device set-up `device-setup-assistant` | flow | 24 | mapped |  | 0 of 4 | Language, network, account and choices when a device is first switched on |
 | NFC tap prompt `nfc-tap-prompt` | component | 24 | mapped |  | 0 of 0 | Hold the phone near a tag |
-| This or that question `pairwise-question` | component | 24 | mapped |  | 0 of 6 | Show two at a time to find out what people prefer |
-| Passport and travel paper details `passport-details` | flow | 24 | mapped |  | 1 of 3 | Enter number, dates and nationality of a travel paper |
+| This or that question `pairwise-question` | component | 24 | built | `ratings` | 1 of 7 | Show two at a time to find out what people prefer |
+| Passport and travel paper details `passport-details` | flow | 24 | built | `traveller-details` | 2 of 4 | Enter number, dates and nationality of a travel paper |
 | Apply to sell or teach `seller-application` | flow | 24 | reviewed | `sign-up` | 1 of 2 | Apply for a place on a marketplace, and learn what is missing |
-| Volunteer or pledge sign-up `volunteer-signup` | flow | 24 | mapped |  | 0 of 3 | Offer time, money or help to a cause |
+| Volunteer or pledge sign-up `volunteer-signup` | flow | 24 | built | `group-bookings` | 1 of 4 | Offer time, money or help to a cause |
 | Hide answers from reviewers `hide-answers-from-reviewers` | component | 23 | mapped |  | 0 of 4 | Mark form answers as hidden, pick the roles that may see them, and say if a decision reveals them |
 | Recovery phrase backup `seed-phrase-backup` | flow | 23 | mapped |  | 0 of 5 | Write down secret words and prove it was done |
 | Administrator approval prompt `admin-elevation-prompt` | component | 22 | mapped |  | 0 of 3 | Ask an administrator to allow one change to the system |

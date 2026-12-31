@@ -3,7 +3,7 @@
 
 Choose people or channels, see what is sent, add a line, with or without the writer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with more than one conversation.
@@ -84,3 +84,4 @@ The dialog fills the screen with the button at the bottom. Hold a message to sta
 
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
 - [Quoted reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions/quoted-reply.md) in Message actions, replies and read receipts: The message you answer stands above your reply. Press it to jump to the original and back.
+- Alternative to [Contact card in the chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/contact-card-in-the-chat.md): Pass on a person: tick which details go along, and the other side saves, calls or writes.

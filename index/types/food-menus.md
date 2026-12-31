@@ -4,7 +4,7 @@
 Choose a dish that suits you and order it the way you want it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: food menu, restaurant menu, digital menu, QR code menu, online menu, takeaway menu, cafe menu, allergen menu, dish options, menu modifiers, modifier groups, item customisation, food customizer, order at table.
+7 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: food menu, restaurant menu, digital menu, QR code menu, online menu, takeaway menu, cafe menu, allergen menu, dish options, menu modifiers, modifier groups, item customisation, food customizer, order at table, daily specials, specials board, dish of the day, lunch menu, menu of the week, sold out dishes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If many guests ask about allergies or diets: **Menu with an allergen filter** (`hide-what-i-cannot-eat`). They choose once, and every dish then says yes, no, or yes with a change.
 - If dishes need choices before the kitchen can start: size, side, how it is cooked: **Dish options in a sheet** (`dish-options-sheet`). What must be chosen comes first and cannot be forgotten.
 - If dishes are fixed recipes that people like to change: **Take out and add ingredients** (`take-out-and-add`). It starts from the finished dish, so most people change one thing or nothing.
+- If the kitchen cooks something else every day: **Today's menu and the week** (`todays-menu`). It shows only what is on today, and says at once when a dish is gone.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Picture menu | Food people do not know | 3 to 6 | After opening the dish | Good, but long | High: a photo per dish |
 | Take out and add ingredients | Changing a finished recipe | One dish | Follows every change | Good, a longer page | High: ingredients per dish |
 | One-page printed menu | Reading and printing, no ordering | About 30 | Letters with a key | Fair: long and dense | Low |
+| Today's menu and the week | What is on today | 4, or a week | Words under each dish | Very good | Daily: dishes and portions |
 
 ## Options
 
@@ -59,6 +61,11 @@ Starts from the finished dish: untick what you do not want, add what you do, and
 The whole menu on one sheet without pictures, in columns, quick to read and to print. Best for: Menus people read before they come, tables with staff who take the order, and places that also hang the menu in the window. Avoid when: People order on the screen, or mostly read on a phone and want one course.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/printed-menu-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/printed-menu-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/printed-menu-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/printed-menu-sheet.html)
 
+### 7. Today's menu and the week (`todays-menu`)
+
+Only what is on today, other days one press away, and sold-out dishes struck through as it happens. Best for: Lunch places, canteens and pubs with a few dishes that change every day. Avoid when: The menu is the same all year: use the menu with a bar of sections.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/todays-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/todays-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/previews/todays-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-menus/todays-menu.html)
+
 ## Pitfalls
 
 - A PDF as the only menu. On a phone people must zoom, it cannot be searched, and screen readers struggle.
@@ -71,9 +78,10 @@ The whole menu on one sheet without pictures, in columns, quick to read and to p
 - An allergy typed into the note for the kitchen. Notes get missed: have a field of its own, and ask people to tell staff.
 - Breakfast dishes that can be ordered at 3 pm. Show the hours and move the section to the end when it is over.
 - Preselecting something that costs more. Choose for people only where a wrong guess does no harm.
+- Yesterday’s menu still there at noon. Let the page change by date, and say when a day has no menu yet.
 
 ## Often used with it
 
-[Restaurant page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Till and table service](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md), [Food delivery and menu editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md), [Venue hire, linked bookings and event tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md), [Ingredients and nutrition](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md), [Facts and photos of a place](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos.md), [Paying in person with a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person.md)
+[Restaurant page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Till and table service](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md), [Food delivery and menu editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md), [Venue hire, linked bookings and event tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md), [Ingredients and nutrition](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md), [Facts and photos of a place](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos.md), [Paying in person with a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=food-menus. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.json

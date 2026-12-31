@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadline grid by client</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .ui-page { max-width: 1200px; margin-inline: auto; } .ui-toolbar .ui-control { max-width: 240px; }
+  .grid { width: 100%; border-collapse: collapse; table-layout: fixed; } .grid th { font-weight: var(--fw-medium); text-align: left; vertical-align: bottom; }
+  .grid thead th { padding: 0 var(--sp-2) var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); border-bottom: 1px solid var(--line-press); } .grid thead b { display: block; color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-14); } .grid thead .ui-link { font-size: var(--fs-13); padding: 0; min-height: 24px; }
+  .grid thead tr { position: sticky; top: 0; z-index: 2; background: var(--surface); }
+  .grid tbody :is(th, td) { padding: 4px 2px; border-bottom: 1px solid var(--line); vertical-align: top; } .grid tbody th { padding: 10px var(--sp-2) 8px 0; }
+  .grid tr.on { background: var(--wash-accent); }
+  .grid .c0 { width: 40px; } .grid .c1 { width: 22%; } .grid thead .c1 { padding-left: 0; } .grid thead .c0 { padding-bottom: 10px; } .who { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .grid td.ck { padding: 14px 0 0 var(--sp-2); }
+  .job { display: grid; gap: 1px; width: 100%; min-height: 48px; padding: 6px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; align-content: start; } .job:hover { background: var(--wash-1); } .job[aria-expanded="true"] { border-color: var(--accent); }
+  .job b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .job small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; } .job .jn { display: none; }
+  .job.late b { color: var(--bad); font-weight: var(--fw-strong); } .job.soon b { font-weight: var(--fw-strong); } .job.fin b { display: inline-flex; gap: 4px; align-items: center; color: var(--text-muted); font-weight: var(--fw-regular); } .none { display: block; padding: 7px; color: var(--text-muted); }
+  .dock { position: sticky; bottom: var(--sp-4); z-index: 3; } .dock .ui-bulk { height: auto; min-height: 52px; flex-wrap: wrap; padding: 8px 8px 8px 16px; gap: var(--sp-2) var(--sp-3); } .dock #dt { flex: 1 1 120px; } .dock .ui-select { width: 190px; color: var(--text); } .dock .go { background: var(--on-strong); color: var(--strong); }
+  .lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .lanes section { min-width: 0; } .lanes .ui-heading { margin-bottom: var(--sp-2); } .lanes ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .lanes li { border-bottom: 1px solid var(--line); padding: 4px 0; } .lanes .job { grid-template-columns: minmax(0, 1fr) auto; } .lanes .job b { grid-column: 2; grid-row: 1; } .lanes .job .cl { grid-column: 1; grid-row: 1; font-weight: var(--fw-medium); } .lanes .job small { grid-column: 1 / -1; }
+  .go-list { margin: 0; padding: 0; list-style: none; } .go-list li { display: flex; gap: var(--sp-3); align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .go-list .ui-two { flex: 1; } .go-list .ui-two > * { white-space: normal; }
+  .foot { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 760px) {
+    .ui-page { padding-bottom: 120px; } .ui-toolbar .ui-control { max-width: none; flex: 1 1 100%; } .lanes { grid-template-columns: minmax(0, 1fr); }
+    .grid, .grid tbody { display: block; } .grid thead { display: none; } .grid tbody tr { display: grid; grid-template-columns: 36px minmax(0, 1fr); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line-press); } .grid tbody :is(th, td) { border: 0; padding: 0; } .grid tbody th { padding-top: 4px; }
+    .grid td.ck { padding: 6px 0 0 4px; } .grid td.jb { grid-column: 2; } .grid td.jb:has(.none, .fin) { display: none; } .job { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 0 6px; } .job .jn { display: block; grid-row: 1; grid-column: 1; } .grid .job b { grid-row: 1; grid-column: 2; } .job small { grid-column: 1 / -1; }
+    .dock #dn { flex: 0 0 auto; } .dock #dt { flex: 1 1 100px; } .dock #clear { order: 1; } .dock .ui-select { order: 2; flex: 1 1 150px; width: auto; } .dock .go { order: 3; } .dock .ui-btn { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="t" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-toolbar" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a client" aria-label="Find a client" data-ui-key="/"></div>
+    <span class="ui-segment" role="group" aria-label="View" id="seg"><button aria-pressed="true" data-value="client">By client</button><button aria-pressed="false" data-value="person">By person</button></span>
+    <span class="ui-select"><select id="who" aria-label="Looked after by"><option value="">Everybody’s clients</option><option>Priya</option><option>Malik</option><option>Rosa</option></select></span>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="held"><span>Only what is stuck</span></label></div>
+  <div id="g"><table class="grid" id="tb" aria-label="Work due by client"><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table><p class="ui-muted" id="no" hidden></p></div>
+  <div class="lanes" id="lanes" hidden></div>
+  <div class="dock" id="dock" hidden><div class="ui-bulk"><b id="dn"></b><span class="ui-select ui-select--sm"><select id="dj" aria-label="Job to run"></select></span><span id="dt"></span><button class="ui-btn go" id="run">Run</button><button class="ui-btn ui-btn--icon" id="clear" aria-label="Untick all"><i data-ui-icon="x"></i></button></div></div>
+  <p class="foot">Example dates, not tax advice.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="cell" popover aria-label="Job"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dg-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="dg-b"></div><div class="ui-dialog__foot" id="dg-f"></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const JOBS = [['pay', 'Pay run', 'Run the pay'], ['act', 'Activity statement', 'Lodge the statements'], ['tax', 'Tax return', 'Lodge the returns'], ['acc', 'Year-end accounts', 'Send the accounts']];
+const NAME = Object.fromEntries(JOBS.map((j) => [j[0], j[1]])), SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// state: r ready, w waits for the client, o we work on it, d done. n: day counted from Monday 28 December.
+const j = (n, s, why = '') => ({ n, s, why });
+const DATA = () => [
+  ['Duarte Bakery', 'Malik', j(-3, 'w', 'Timesheets missing'), j(24, 'w', 'December bank statement'), j(46, 'o', 'Priya checks it'), j(60, 'o', 'Not started')],
+  ['Okafor Dental', 'Priya', j(1, 'r'), j(-5, 'w', 'Client has to sign'), j(46, 'd'), j(60, 'd')],
+  ['Castellan Cycles', 'Malik', j(1, 'r'), j(24, 'o', 'Stock count open'), j(4, 'w', 'Loan papers missing'), j(60, 'o', 'Not started')],
+  ['Ashby Electrical', 'Rosa', j(1, 'r'), j(24, 'r'), j(46, 'w', 'Car log missing'), j(60, 'o', 'Not started')],
+  ['Marsh Road Medical Centre and Day Surgery', 'Priya', j(2, 'w', '2 leave requests open'), j(24, 'r'), j(46, 'o', 'Rosa drafts it'), j(60, 'o', 'Rosa drafts it')],
+  ['Northside Physio', 'Priya', j(2, 'r'), j(24, 'r'), j(46, 'r'), j(60, 'd')],
+  ['Kerr & Daughters Plumbing', 'Priya', j(3, 'r'), j(24, 'w', '14 receipts missing'), j(46, 'd'), j(60, 'd')],
+  ['Harlow Florists', 'Malik', null, j(24, 'r'), j(46, 'w', 'Client has to sign'), j(60, 'r')],
+  ['Foster & Finch Homewares', 'Malik', j(9, 'o', 'New employee to add'), j(24, 'o', 'Malik codes the bills'), j(46, 'o', 'Not started'), j(60, 'o', 'Not started')],
+  ['Greenway Vets', 'Rosa', j(9, 'r'), j(24, 'r'), j(46, 'd'), j(60, 'd')],
+  ['Vance Garden Care', 'Malik', null, j(24, 'r'), j(46, 'd'), null],
+  ['Brightline Roofing', 'Rosa', j(10, 'o', 'Hours to check'), j(24, 'w', 'Fuel receipts missing'), j(46, 'o', 'Not started'), j(60, 'o', 'Not started')],
+].map(([name, who, ...js], i) => ({ id: `c${i}`, name, who, job: Object.fromEntries(JOBS.map(([k], x) => [k, js[x] && { ...js[x], by: who }])) }));
+let all, q, who, held, view, ticked, open, at = [0, 0];
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${n < 7 && n > 0 ? ui.date.DAYS[(d.getDay() + 6) % 7].slice(0, 3) + ' ' : ''}${d.getDate()} ${SHORT[d.getMonth()]}`; };
+const live = (x) => x && x.s !== 'd', rank = (x) => (!x ? 2 : x.s === 'd' ? 1 : 0);
+const hold = (x) => (x.s === 'r' ? 'Ready' : x.s === 'd' ? 'Done' : x.why);
+const cls = (x) => (x.s === 'd' ? 'fin' : x.n < 0 ? 'late' : x.n < 7 && x.s !== 'r' ? 'soon' : '');
+const inner = (x) => (x.s === 'd' ? `<b>${ui.icon('check', 'sm')}Done</b>` : `<b>${x.n < 0 ? `${-x.n} days late` : day(x.n)}</b><small>${esc(hold(x))}</small>`);
+const btn = (c, k, more = '') => { const x = c.job[k]; return `<button class="job ${cls(x)}" data-c="${c.id}" data-k="${k}" aria-label="${esc(c.name)}, ${NAME[k]}: ${x.s === 'd' ? 'done' : `${x.n < 0 ? `${-x.n} days late` : `due ${day(x.n)}`}, ${esc(hold(x))}`}">${more}${inner(x)}</button>`; };
+const next = (c) => Math.min(...JOBS.map(([k]) => (live(c.job[k]) ? c.job[k].n + (c.job[k].s === 'r' ? .5 : 0) : 999)));
+const stuck = (x) => live(x) && x.s === 'w';
+const shown = () => all.filter((c) => (!who || c.who === who) && (!held || JOBS.some(([k]) => stuck(c.job[k]))) && ui.matches(c.name, q)).sort((a, b) => a.pos - b.pos);
+function count() { const js = all.flatMap((c) => JOBS.map(([k]) => c.job[k])).filter(live), late = js.filter((x) => x.n < 0).length, week = js.filter((x) => x.n >= 0 && x.n < 7), w = week.filter((x) => x.s !== 'r').length;
+  $('t').textContent = !js.length ? 'Nothing is due' : late ? `${late} ${late === 1 ? 'job is' : 'jobs are'} late, ${week.length} more due this week` : `${week.length} ${week.length === 1 ? 'job' : 'jobs'} due this week`;
+  $('lead').textContent = !js.length ? 'Every job of all 12 clients is done. The next ones appear when their period ends.' : w ? `${w} of this week’s cannot go yet, because something is missing.` : week.length ? 'Everything due this week is ready to go.' : 'Nothing is due this week.'; }
+function draw() { count(); $('g').hidden = view !== 'client'; $('lanes').hidden = view === 'client'; if (view === 'client') table(); else lanes(); dock(); }
+function table() { const list = shown();
+  $('hd').innerHTML = `<th class="c0"><input class="ui-check" type="checkbox" id="every" aria-label="Tick all clients"${list.length && list.every((c) => ticked.has(c.id)) ? ' checked' : ''}></th><th class="c1"><b>Client</b>${list.length} of ${all.length}</th>` + JOBS.map(([k, n]) => { const r = list.filter((c) => c.job[k]?.s === 'r').length; return `<th><b>${n}</b>${r ? `<button class="ui-link" data-ready="${k}">Tick ${r} ready</button>` : 'None ready'}</th>`; }).join('');
+  $('rows').innerHTML = list.map((c) => `<tr class="${ticked.has(c.id) ? 'on' : ''}" data-c="${c.id}"><td class="ck"><input class="ui-check" type="checkbox" data-tick="${c.id}" aria-label="Tick ${esc(c.name)}"${ticked.has(c.id) ? ' checked' : ''}></td><th scope="row">${ui.mark(c.name, q)}<span class="who">${c.who}</span></th>${JOBS.map(([k, n]) => `<td class="jb">${c.job[k] ? btn(c, k, `<span class="jn">${n}</span>`) : '<span class="none">Not needed</span>'}</td>`).join('')}</tr>`).join('');
+  $('tb').hidden = !list.length; $('no').hidden = !!list.length; $('no').textContent = held ? 'Nothing is stuck here.' : `No client called “${q}”.`; rove(); }
+function lanes() { $('lanes').innerHTML = ['Priya', 'Malik', 'Rosa'].filter((p) => !who || p === who).map((p) => { const js = all.flatMap((c) => JOBS.map(([k]) => [c, k, c.job[k]])).filter(([c, , x]) => live(x) && x.by === p && (!held || stuck(x)) && ui.matches(c.name, q)).sort((a, b) => a[2].n - b[2].n), soon = js.filter(([, , x]) => x.n < 7).length;
+  return `<section><div class="ui-heading"><h2>${p}</h2><span class="ui-small ui-muted">${soon} this week, ${js.length} in all</span></div><ul>${js.slice(0, 7).map(([c, k]) => `<li>${btn(c, k, `<span class="cl">${esc(c.name)}</span>`).replace('<small>', `<small>${NAME[k]}: `)}</li>`).join('') || '<li><span class="none">Nothing open</span></li>'}</ul>${js.length > 7 ? `<p class="ui-small ui-muted" style="padding-top:var(--sp-2)">and ${js.length - 7} more after ${day(js[6][2].n)}</p>` : ''}</section>`; }).join(''); }
+function rove() { const rows = [...$('rows').rows]; rows.forEach((r) => r.querySelectorAll('.job').forEach((b) => { b.tabIndex = -1; })); const b = $('rows').rows[Math.min(at[0], rows.length - 1)]?.querySelectorAll('.job')[at[1]] ?? $('rows').querySelector('.job'); if (b) b.tabIndex = 0; }
+const picked = () => all.filter((c) => ticked.has(c.id));
+function dock() { const p = picked(); $('dock').hidden = !p.length || view !== 'client'; document.documentElement.style.setProperty('--bar-bottom', p.length ? '84px' : '0px'); if (!p.length) return; const k = $('dj').value || 'pay';
+  $('dj').innerHTML = JOBS.map(([v, n]) => `<option value="${v}"${v === k ? ' selected' : ''}>${n}</option>`).join(''); const r = p.filter((c) => c.job[k]?.s === 'r').length;
+  $('dn').textContent = `${p.length} ${p.length === 1 ? 'client' : 'clients'}`; $('dt').textContent = r === p.length ? 'All ready' : `${r} ready, ${p.length - r} not`; $('run').disabled = !r; $('run').textContent = r ? `Run for ${r}` : 'None ready'; }
+function sync() { document.querySelectorAll('[data-tick]').forEach((i) => { i.checked = ticked.has(i.dataset.tick); i.closest('tr').classList.toggle('on', i.checked); }); const l = shown(); $('every').checked = !!l.length && l.every((c) => ticked.has(c.id)); dock(); }
+const find = (id) => all.find((c) => c.id === id);
+function cell(b) { const c = find(b.dataset.c), k = b.dataset.k, x = c.job[k]; open = { c, k };
+  $('cell').innerHTML = `<div class="ui-stack"><div><b>${NAME[k]}</b><p class="ui-small ui-muted">${esc(c.name)}</p></div><dl class="ui-dl ui-dl--start"><dt>Due</dt><dd>${x.n < 0 ? `<b style="color:var(--bad)">${day(x.n)}, ${-x.n} days late</b>` : day(x.n)}</dd><dt>State</dt><dd>${esc(hold(x))}</dd></dl>
+    <div class="ui-field"><label class="ui-label" for="by">Done by</label><span class="ui-select"><select id="by">${['Priya', 'Malik', 'Rosa'].map((p) => `<option${p === x.by ? ' selected' : ''}>${p}</option>`).join('')}</select></span></div>
+    <div class="ui-row ui-row--wrap">${x.s === 'w' ? '<button class="ui-btn ui-btn--primary" data-do="ask">Remind the client</button><button class="ui-btn" data-do="ready">It has come</button>' : x.s === 'o' ? '<button class="ui-btn ui-btn--primary" data-do="ready">Mark as ready</button>' : x.s === 'r' ? `<button class="ui-btn ui-btn--primary" data-do="run">Run it</button>` : '<button class="ui-btn" data-do="reopen">Open it again</button>'}</div></div>`;
+  ui.show($('cell'), b, { width: 300 }); }
+const put = (c, k, v, text) => { const old = { ...c.job[k] }; Object.assign(c.job[k], v); const back = () => { draw(); document.querySelector(`.job[data-c="${c.id}"][data-k="${k}"]`)?.focus({ preventScroll: true }); }; back(); ui.toast(text, { action: 'Undo', onAction() { c.job[k] = old; back(); } }); };
+$('cell').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; const { c, k } = open, x = c.job[k]; ui.hide($('cell'));
+  if (d === 'ask') put(c, k, { why: `${x.why.replace(/, asked today$/, '')}, asked today` }, `Reminder sent to ${c.name}`); if (d === 'ready') put(c, k, { s: 'r', why: '' }, 'Marked as ready'); if (d === 'reopen') put(c, k, { s: 'o', why: 'Opened again' }, 'Open again'); if (d === 'run') { ticked = new Set([c.id]); ask(k); } });
+$('cell').addEventListener('change', (e) => { if (e.target.id === 'by') { const { c, k } = open; ui.hide($('cell')); put(c, k, { by: e.target.value }, `${e.target.value} does it now`); } });
+const row = (icon, c, text, end = '') => `<li>${icon}<span class="ui-two"><span>${esc(c.name)}</span><small>${esc(text)}</small></span>${end}</li>`;
+let job;
+function ask(k) { job = k; const p = picked(), yes = p.filter((c) => c.job[k]?.s === 'r'), no = p.filter((c) => !yes.includes(c)); $('dg-t').textContent = `${NAME[k]} for ${yes.length} ${yes.length === 1 ? 'client' : 'clients'}`;
+  $('dg-b').innerHTML = `<ul class="go-list">${yes.map((c) => row(ui.icon('check'), c, `Ready, due ${day(c.job[k].n)}`)).join('')}</ul>${no.length ? `<p class="ui-strong" style="margin-top:var(--sp-5)">Left out</p><ul class="go-list">${no.map((c) => row(ui.icon('minus'), c, !c.job[k] ? 'Not needed' : hold(c.job[k]))).join('')}</ul>` : ''}`;
+  $('dg-f').innerHTML = `<button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="yes">${JOBS.find((x) => x[0] === k)[2]}</button>`; ui.open('dlg', $('run')); }
+function go(fast) { const p = picked().filter((c) => c.job[job]?.s === 'r'), out = p.map((c, i) => (p.length > 2 && i === 2 ? 'The bank refused the file' : '')); let i = fast ? p.length : 0;
+  const paint = () => { const bad = out.slice(0, i).filter(Boolean).length; $('dg-t').textContent = i < p.length ? `${i} of ${p.length} done` : bad ? `${p.length - bad} done, ${bad} did not work` : `All ${p.length} done`;
+    $('dg-b').innerHTML = `<ul class="go-list" aria-live="polite">${p.map((c, x) => row(x < i ? (out[x] ? ui.icon('x-circle') : ui.icon('check')) : x === i ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span>' : ui.icon('clock'), c, x < i ? out[x] || 'Done' : x === i ? 'Running' : 'Waits', x < i && out[x] ? `<button class="ui-btn ui-btn--sm" data-try="${c.id}">Try again</button>` : '')).join('')}</ul>`;
+    $('dg-f').innerHTML = `<button class="ui-btn${i < p.length ? '' : ' ui-btn--primary'}" data-ui-close>${i < p.length ? 'Go on in the background' : 'Close'}</button>`; };
+  const step = () => { if (i < p.length) { if (!out[i]) Object.assign(p[i].job[job], { s: 'd', why: '' }); else Object.assign(p[i].job[job], { s: 'o', why: out[i] }); i++; paint(); if (i < p.length) setTimeout(step, 650); else end(); } }; const end = () => { ticked.clear(); draw(); ui.say($('dg-t').textContent); };
+  if (fast) { p.forEach((c, x) => Object.assign(c.job[job], out[x] ? { s: 'o', why: out[x] } : { s: 'd', why: '' })); paint(); end(); } else { paint(); setTimeout(step, 650); }
+  $('dg-b').onclick = (e) => { const t = e.target.closest('[data-try]'); if (!t) return; const x = p.findIndex((c) => c.id === t.dataset.try); out[x] = ''; Object.assign(p[x].job[job], { s: 'd', why: '' }); paint(); draw(); $('dg-f').querySelector('button').focus(); }; }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('job')) { if (view === 'client') { at = [b.closest('tr').rowIndex - 1, [...b.closest('tr').querySelectorAll('.job')].indexOf(b)]; rove(); } cell(b); } else if (b.dataset.ready) { ticked = new Set(shown().filter((c) => c.job[b.dataset.ready]?.s === 'r').map((c) => c.id)); $('dj').innerHTML = JOBS.map(([v, n]) => `<option value="${v}">${n}</option>`).join(''); $('dj').value = b.dataset.ready; sync(); }
+  else if (b.id === 'clear') { ticked.clear(); sync(); $('every').focus(); } else if (b.id === 'run') ask($('dj').value); else if (b.id === 'yes') { ui.settle($('dlg')); go(); } });
+document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.tick) { ticked[t.checked ? 'add' : 'delete'](t.dataset.tick); sync(); } else if (t.id === 'every') { ticked = new Set(t.checked ? shown().map((c) => c.id) : []); sync(); } else if (t.id === 'dj') dock(); else if (t.id === 'who') { who = t.value; draw(); } else if (t.id === 'held') { held = t.checked; draw(); } });
+$('find').oninput = () => { q = $('find').value.trim(); draw(); }; $('seg').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+$('rows').addEventListener('keydown', (e) => { const b = e.target.closest('.job'); if (!b) return; const r = b.closest('tr'), js = [...r.querySelectorAll('.job')], x = b.parentElement.cellIndex; const near = (tr) => tr && [...tr.querySelectorAll('.job')].sort((m, n) => Math.abs(m.parentElement.cellIndex - x) - Math.abs(n.parentElement.cellIndex - x))[0];
+  const to = { ArrowRight: () => js[js.indexOf(b) + 1], ArrowLeft: () => js[js.indexOf(b) - 1], ArrowDown: () => near(r.nextElementSibling), ArrowUp: () => near(r.previousElementSibling), Home: () => js[0], End: () => js.at(-1) }[e.key]; if (to) { e.preventDefault(); const n = to(); if (n) { b.tabIndex = -1; n.tabIndex = 0; n.focus(); } } else if (e.key === 'x') { const id = b.dataset.c; ticked[ticked.has(id) ? 'delete' : 'add'](id); sync(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; all = DATA(); if (s === 'nothing-due') all.forEach((c) => JOBS.forEach(([k]) => c.job[k] && Object.assign(c.job[k], { s: 'd' }))); all.slice().sort((a, b) => next(a) - next(b)).forEach((c, i) => { c.pos = i; });
+  q = who = ''; held = false; view = s === 'by-person' ? 'person' : 'client'; ticked = new Set(['ticked', 'one-did-not-work'].includes(s) ? all.filter((c) => c.job.pay?.n < 4 && c.name !== 'Duarte Bakery').map((c) => c.id) : []); $('dj').innerHTML = ''; draw(); $('seg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view));
+  queueMicrotask(() => { if (s === 'one-job') setTimeout(() => cell(document.querySelector('.job[data-c="c1"][data-k="act"]')), 60); if (s === 'one-did-not-work') setTimeout(() => { ask('pay'); go(true); }, 60); }); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 The total is large; the price per kilo, metre or sheet stands under it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food, cleaning, paper, building material, pet food: the same thing in many sizes

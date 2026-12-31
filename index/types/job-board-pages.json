@@ -3,7 +3,7 @@
  "name": "Job board and careers pages",
  "section": "people-hr",
  "job": "Find a job that fits, read what it asks, and apply.",
- "summary": "The advert for one job, roles by department, list with details, filters, culture first, matches, free week, form.",
+ "summary": "One job’s advert, roles by department, list with details, filters, culture first, matches, free week, employer, form.",
  "usefulness": 46,
  "aka": [
   "careers page",
@@ -28,7 +28,15 @@
   "job detail page",
   "job details",
   "single job",
-  "job page"
+  "job page",
+  "employer profile page",
+  "company reviews page",
+  "employer rating",
+  "company profile",
+  "employers",
+  "company listing",
+  "employer reviews",
+  "salary by role"
  ],
  "tags": [
   "jobs",
@@ -42,7 +50,10 @@
   "job alert",
   "cv",
   "form",
-  "job advert"
+  "job advert",
+  "employer",
+  "reviews",
+  "ratings"
  ],
  "decide": [
   {
@@ -84,6 +95,11 @@
    "if": "The work is in shifts, and people fit it around school, care or another job",
    "use": "jobs-by-weekly-availability",
    "because": "The week decides, not the title. Every job needs real shift times, and somebody who looks for one trade is slower here."
+  },
+  {
+   "if": "Your board lists many employers and people want to know what one is like",
+   "use": "employer-with-score-and-pay",
+   "because": "Score, pay and reviews from staff, by kind of work. Do not start it before you have enough reviews."
   }
  ],
  "compare": {
@@ -168,6 +184,15 @@
     "Any: one page per job",
     "Text and facts per job",
     "Good: Apply bar stays"
+   ],
+   "employer-with-score-and-pay": [
+    "The score by staff",
+    "Not for reading: one employer",
+    "One press, then its jobs",
+    "Pay and hours, told by staff",
+    "Any, on boards with many employers",
+    "Real reviews, checked by you",
+    "Good: one column, buttons stay"
    ]
   }
  },
@@ -196,7 +221,8 @@
   "Silence. Say when an answer comes, and show that date with the application.",
   "Losing the place in the list after reading one job.",
   "Putting what was read from a CV into the form without marking it. People trust it, and an old phone number goes out.",
-  "Asking for an account and a password before the form."
+  "Asking for an account and a password before the form.",
+  "One score for a whole employer. The shop and the warehouse are two different jobs."
  ],
  "usedIn": [
   "about-pages",
@@ -217,7 +243,9 @@
   "form-validation",
   "form-sent-pages",
   "hiring",
-  "product-pages"
+  "product-pages",
+  "ratings",
+  "review-management"
  ],
  "sources": [
   {
@@ -426,6 +454,22 @@
    "publisher": "Department for Education",
    "howUsed": "One job on its own page: “Deadline is today” on top, save and job alert beside it, then start, closing date, pattern, contract and pay as a list before the text.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Employer aggregate rating",
+   "url": "https://developers.google.com/search/docs/appearance/structured-data/employer-rating",
+   "publisher": "Google",
+   "howUsed": "That score, best possible score and number of reviews must be visible on the page.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Glassdoor",
+   "url": "https://en.wikipedia.org/wiki/Glassdoor",
+   "publisher": "Wikipedia",
+   "howUsed": "What such a site shows: reviews and pay without names, and overall scores.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1301,7 +1345,12 @@
     "education",
     "health"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "job-board-pages/employer-with-score-and-pay",
+     "as": "alternative"
+    }
+   ],
    "path": "web/people-hr/job-board-pages/careers-page-with-culture-first.html",
    "preview": "web/people-hr/job-board-pages/previews/careers-page-with-culture-first.jpg",
    "previewSize": [
@@ -1309,6 +1358,113 @@
     765
    ],
    "previewPhone": "web/people-hr/job-board-pages/previews/careers-page-with-culture-first-phone.jpg"
+  },
+  {
+   "id": "employer-with-score-and-pay",
+   "name": "Employer profile page",
+   "usefulness": 33,
+   "idea": "What staff say about one employer: score, pay by role, reviews with good and hard, then its jobs.",
+   "bestFor": "Job boards with many employers, where people check a name before they apply.",
+   "avoidWhen": "It is your own website: nobody believes your own score. Show what the work is like instead.",
+   "tradeoffs": {
+    "gains": [
+     "Score and pay for your kind of work, not one number for everybody",
+     "Reviews say what is hard as well"
+    ],
+    "costs": [
+     "Needs enough reviews, and rules against false ones",
+     "Employers will ask you to take things down"
+    ]
+   },
+   "seenIn": [
+    "Glassdoor"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name, what they do, Follow and See open jobs",
+     "A switch for the kind of work, which changes everything below",
+     "Score with stars and how many reviews; five parts beside it, each with a mark for other employers",
+     "Pay by role: lowest, middle, highest and the same job elsewhere",
+     "Reviews with Good, Hard, who wrote it and the answer of the employer",
+     "Open jobs with pay"
+    ],
+    "flow": [
+     "Read the score",
+     "Choose your kind of work: 3.8 becomes 2.9 in the warehouse",
+     "Look at the pay of your role beside the same job in town",
+     "Read a few reviews, lowest first if you like",
+     "Go to the jobs"
+    ],
+    "behaviour": [
+     "The number of reviews and their age stand by the score",
+     "Under five reviews there is no score, under five people no pay",
+     "The score counts the last two years only",
+     "A review names role, years and whether the person still works there, never a name",
+     "A part is red only when it is clearly worse than elsewhere, half a point or more"
+    ],
+    "states": [
+     "Default: all kinds of work",
+     "Warehouse: a poor score",
+     "Few reviews: no score yet",
+     "No open jobs: Follow instead"
+    ],
+    "keyboard": [
+     "Tab: switch, Follow, jobs, reviews",
+     "Tab to a kind of work, Enter or Space: choose it"
+    ],
+    "phone": "Score first, its parts below. Follow and See open jobs stay at the bottom.",
+    "a11y": [
+     "Stars carry the number as text",
+     "Pay bars are read as “from 28.90 to 33.40, elsewhere 32.60”"
+    ],
+    "copy": [
+     "“74% would tell a friend to work here”, not “eNPS 32”",
+     "“$2.50 less than in town”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page in one column, buttons at the bottom"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A new job at an employer you follow"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“How is it to work at Tillworth Home?” gives score, best and worst part"
+    }
+   ],
+   "alternatives": [
+    "careers-page-with-culture-first",
+    "ratings",
+    "review-management"
+   ],
+   "states": [
+    "default",
+    "warehouse",
+    "few-reviews",
+    "no-open-jobs"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "hr",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/people-hr/job-board-pages/employer-with-score-and-pay.html",
+   "preview": "web/people-hr/job-board-pages/previews/employer-with-score-and-pay.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/people-hr/job-board-pages/previews/employer-with-score-and-pay-phone.jpg"
   },
   {
    "id": "matched-jobs-feed",

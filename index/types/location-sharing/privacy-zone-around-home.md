@@ -76,5 +76,5 @@ The map stays on top. The handle has a 44 px touch area and the slider does the 
 ## Also consider
 
 - [Exact or approximate location per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/exact-or-approximate-per-person.md): Choose for each person: exact place, an area, only the city, or nothing.
-- [Who can see and reach you](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md): Decide what others see, what apps may use, and who cannot reach you.
+- [Who can see and reach you](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md): Decide what others see, what apps and sites may use, and who cannot reach you.
 - [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md): See what is kept about me, change what it is used for, and get a copy or have it deleted.

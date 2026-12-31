@@ -3,7 +3,7 @@
 
 Copy the records to your domain host, and each is checked and compared on its own.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sending email or serving a website from a customer’s own domain, whoever hosts it.
@@ -88,4 +88,4 @@ Status moves to the right of each title. Type and name share a row, the value ta
 - [Setup page grouped by area](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/setup-page-by-area.md) in Setup checklists: Areas on the left with their progress, the tasks of one area on the right.
 - Alternative to [Calendar sync and feed address](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/subscribe-to-a-calendar.md) in Calendar toolbar, mini calendar, events and search: Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
 - Alternative to [Site settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/site-settings-page.md) in Website settings and menus: A list of sections at the left that shows each present value, the fields at the right.
-- Alternative to [Spam and delivery check](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/will-it-land-in-spam.md) in Email campaigns and sequences: A score out of 10, and the few things that cost points, each with a button that fixes it.
+- Alternative to [Connect a database](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connect-a-database.md) in Integrations, API keys and webhooks: Paste one connection address or fill in the fields. The test names the part that fails.

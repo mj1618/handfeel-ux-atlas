@@ -3,7 +3,7 @@
  "name": "Message and email templates",
  "section": "settings",
  "job": "Change the words of messages the product sends by itself, without breaking them.",
- "summary": "List of automatic messages, merge fields, live preview, blocks, locked parts, languages and an HTML editor.",
+ "summary": "List of automatic messages, merge fields, live preview, blocks, locked parts, languages, approval, HTML.",
  "usefulness": 57,
  "aka": [
   "email templates",
@@ -37,7 +37,13 @@
   "email editor",
   "email designer",
   "conditional content",
-  "show or hide block"
+  "show or hide block",
+  "WhatsApp templates",
+  "WhatsApp template manager",
+  "template approval",
+  "template status",
+  "chat templates",
+  "approved message templates"
  ],
  "tags": [
   "email",
@@ -83,6 +89,11 @@
    "if": "Developers build the emails",
    "use": "html-template-editor",
    "because": "They need layout and conditions, and errors with a line number."
+  },
+  {
+   "if": "A chat service has to approve each text before you may send it",
+   "use": "approved-before-use",
+   "because": "Two versions side by side show what customers get now and what still waits."
   }
  ],
  "compare": {
@@ -142,6 +153,13 @@
     "A block nobody ever sees",
     "Office staff with ideas",
     "High: blocks and conditions"
+   ],
+   "approved-before-use": [
+    "All words, after approval",
+    "With example values",
+    "Refused, or paused later",
+    "Office staff",
+    "Medium: states and versions"
    ]
   }
  },
@@ -167,7 +185,8 @@
   "A template people changed no longer gets your improvements. Say so when the original has moved on.",
   "A changed original with old translations, noticed by a customer first.",
   "Fields offered that this event does not have: a quote has no technician.",
-  "A block with a condition that looks lost. Say in the list when it is shown, and in the email that it is not there now."
+  "A block with a condition that looks lost. Say in the list when it is shown, and in the email that it is not there now.",
+  "Showing a changed chat text as live while the chat service is still checking it."
  ],
  "usedIn": [
   "settings-pages",
@@ -181,7 +200,8 @@
   "notification-preferences",
   "message-composers",
   "marketing-emails",
-  "text-editors"
+  "text-editors",
+  "message-kinds"
  ],
  "sources": [
   {
@@ -287,6 +307,30 @@
    "publisher": "Customer.io",
    "howUsed": "Rows and blocks, how they stack on a phone, merge tags, and conditions on content",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Template review",
+   "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-review/",
+   "publisher": "Meta",
+   "howUsed": "Review within 24 hours, usual reasons for a refusal, changing and sending again, asking for another look.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Template management",
+   "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-management/",
+   "publisher": "Meta",
+   "howUsed": "Which templates can be edited and how often.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Message template approvals and statuses",
+   "url": "https://www.twilio.com/docs/whatsapp/tutorial/message-template-approvals-statuses",
+   "publisher": "Twilio",
+   "howUsed": "States with pauses, reasons for refusals, and a new version in place of a changed one. Basis for the old text that runs on.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -514,6 +558,10 @@
    "linkedFrom": [
     {
      "ref": "campaigns/check-in-several-mail-programs",
+     "as": "alternative"
+    },
+    {
+     "ref": "message-templates/approved-before-use",
      "as": "alternative"
     },
     {
@@ -1003,6 +1051,10 @@
     {
      "ref": "text-fields/one-text-per-language",
      "as": "alternative"
+    },
+    {
+     "ref": "message-templates/approved-before-use",
+     "as": "alternative"
     }
    ],
    "path": "web/settings/message-templates/several-languages.html",
@@ -1121,6 +1173,129 @@
     646
    ],
    "previewPhone": "web/settings/message-templates/previews/html-template-editor-phone.jpg"
+  },
+  {
+   "id": "approved-before-use",
+   "name": "Chat templates that need approval",
+   "usefulness": 42,
+   "idea": "Each text shows waiting, approved or refused, and the old one runs until the new one passes.",
+   "bestFor": "Businesses that write to customers first through a chat service that checks every text, such as WhatsApp.",
+   "avoidWhen": "The words are yours alone, as in email. Then a change counts at once.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody believes that a change is live when it is not",
+     "A refused text never stops the messages",
+     "Usual reasons for a refusal are found before sending"
+    ],
+    "costs": [
+     "Two versions of one text to understand",
+     "You wait for somebody else, up to a day",
+     "The rules of the service change"
+    ]
+   },
+   "seenIn": [
+    "WhatsApp Manager: in review, active, rejected with a reason, paused",
+    "Twilio: states of a template and advice to make a new version",
+    "Odoo: templates written in the product and approved outside"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "List of templates, each with its state in words",
+     "The chosen one: name, when it is sent, buttons",
+     "Side by side: Customers get now, and Waiting for approval or Refused, each as a chat message with version and date",
+     "When refused: the reason, what to do, and the words it is about marked in the message",
+     "While changing: the text, fields to put in, service or marketing, the message with example values, and what is often refused"
+    ],
+    "flow": [
+     "Choose a template and press Change the words",
+     "Write. The message with example values and the list of usual reasons follow each key",
+     "Send for approval. The new text stands beside the old one, which goes on being sent",
+     "Approved: it takes the place of the old one by itself, and an email says so",
+     "Refused: read the reason, change the words and send again, or ask for another look"
+    ],
+    "behaviour": [
+     "Changing makes a new version at the service. The one in use is never touched, because an edited one may not be sendable while it is checked",
+     "Without an approved version nothing goes out by chat; customers get the email, and the page says so",
+     "Checked before sending: no field at the very beginning or end, no two fields without words between them, only fields that exist, no shouting, not the same text again. What fails is marked, and sending waits",
+     "Example values go along, because the service wants to see a whole message",
+     "The kind has to fit: an offer is marketing and goes only to those who agreed",
+     "Take it back is possible while it waits",
+     "Paused by the service means that customers blocked it. Say until when, and that repeated pauses end it",
+     "The answer comes by email and in the list; nobody has to look for it"
+    ],
+    "states": [
+     "Default: a new text waits, the old one runs",
+     "Refused: the reason and the words",
+     "First text waiting: nothing by chat yet",
+     "Paused by the service",
+     "Approved: one text, nothing to do",
+     "Editing: the text with checks"
+    ],
+    "keyboard": [
+     "Tab: templates, then the buttons of the chosen one",
+     "Change the words puts the cursor in the text",
+     "Undo works after putting in a field",
+     "The focus is on the name of the template after sending"
+    ],
+    "phone": "First the list with the states. A press opens the template; the two messages stand one under the other. Back leads to the list.",
+    "a11y": [
+     "States are words in each line of the list",
+     "Failed checks say “to change”, passed ones “fine”",
+     "The reason stands before the messages"
+    ],
+    "copy": [
+     "Say what customers get now, before what waits",
+     "“New text refused, old one runs”, not only “Rejected”",
+     "Translate codes of the service: “It reads like advertising, but was sent in as a service message”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "List, then one template; a notification when the answer is there"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "List and template side by side"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "“Your new reminder was refused”, with the reason and one button"
+    }
+   ],
+   "alternatives": [
+    "message-kinds/approved-message-template",
+    "message-templates/text-with-merge-fields",
+    "message-templates/several-languages"
+   ],
+   "states": [
+    "default",
+    "refused",
+    "first-text-waiting",
+    "paused",
+    "approved",
+    "editing"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "support",
+    "booking",
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/message-templates/approved-before-use.html",
+   "preview": "web/settings/message-templates/previews/approved-before-use.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/settings/message-templates/previews/approved-before-use-phone.jpg"
   }
  ],
  "created": "2026-12-29",

@@ -3,7 +3,7 @@
 
 One button opens all departments at the left and everything in them at the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with several departments and 30 to 300 categories.

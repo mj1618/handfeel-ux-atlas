@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a lost device</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.app { display: grid; grid-template-columns: 392px minmax(0, 1fr); height: 100vh; min-height: 560px; } .side { overflow-y: auto; border-right: 1px solid var(--line); padding: 24px 24px 32px; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.map { position: relative; overflow: hidden; background: var(--surface-2); } .map svg.m { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; } .map svg.m:active { cursor: grabbing; } .bl { fill: color-mix(in oklab, var(--surface-2) 60%, var(--surface)); } .st { stroke: var(--surface); fill: none; stroke-linecap: round; } .pk { fill: color-mix(in oklab, var(--good) 18%, var(--surface)); } .wa { fill: color-mix(in oklab, var(--info) 20%, var(--surface)); } .lb { font: 500 12px var(--font-ui); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.zoom { position: absolute; right: 16px; top: 16px; display: grid; gap: 8px; } .zoom .ui-btn { background: var(--surface-float); box-shadow: var(--shadow); }
+.pin { position: absolute; left: 0; top: 0; display: grid; justify-items: center; border: 0; background: none; padding: 0; font: inherit; cursor: pointer; color: var(--text); } .pin i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-float); border: 2px solid var(--line-field); box-shadow: var(--shadow); } .pin span { margin-top: 4px; padding: 2px 8px; border-radius: 99px; background: var(--surface-float); box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 20px; white-space: nowrap; } .pin[aria-pressed="true"] { z-index: 2; } .pin[aria-pressed="true"] i { width: 48px; height: 48px; background: var(--primary); border-color: var(--surface); color: var(--on-primary); } .pin[aria-pressed="true"] span { font-weight: var(--fw-strong); }
+.pin.rings i { animation: ring 1.1s infinite; } @keyframes ring { from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent); } to { box-shadow: 0 0 0 26px transparent; } } @media (prefers-reduced-motion: reduce) { .pin.rings i { animation: none; box-shadow: 0 0 0 8px color-mix(in oklab, var(--accent) 40%, transparent); } }
+.dv { margin: 18px -12px 0; } .dv > li + li { border-top: 1px solid var(--line); } .d { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; width: 100%; align-items: center; min-height: 60px; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; font: inherit; line-height: 20px; color: inherit; text-align: left; cursor: pointer; } .d:hover { background: var(--wash-1); } .d b { font-weight: var(--fw-strong); display: block; } .d .ui-icon { color: var(--text-muted); }
+.on { padding: 0 12px 18px; } .on .ui-link { padding-block: 3px; } .act { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .act b { font-weight: var(--fw-medium); } .act .ui-btn { min-width: 84px; } .st8 { margin: 4px 0 14px; padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); display: grid; gap: 4px; } .st8 .ui-row { margin-top: 8px; flex-wrap: wrap; } .st8 q { overflow-wrap: anywhere; }
+.msg > .ui-stack { align-content: start; justify-content: flex-start; } .msg { display: grid; grid-template-columns: minmax(0, 1fr) 196px; gap: 24px; } .lock { justify-self: center; width: 188px; min-height: 340px; border-radius: 26px; background: var(--strong); color: var(--on-strong); padding: 26px 14px 18px; display: flex; flex-direction: column; text-align: center; gap: 6px; } .lock .tm { font-size: 32px; line-height: 36px; font-weight: var(--fw-strong); } .lock .bx { margin-top: 18px; border-radius: 12px; background: color-mix(in oklab, var(--on-strong) 14%, var(--strong)); padding: 12px; font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; } .lock .bx b { display: block; margin-bottom: 4px; } .lock .cl { margin-top: 10px; border-radius: 99px; background: var(--on-strong); color: var(--strong); padding: 6px 8px; font-size: var(--fs-13); font-weight: var(--fw-strong); overflow-wrap: anywhere; } .lock .ft { margin-top: auto; font-size: var(--fs-12); } .cap { text-align: center; }
+.goes { display: grid; gap: 8px; margin-top: 12px; } .goes li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; line-height: 20px; } .goes .ui-icon { color: var(--text-muted); }
+@media (max-width: 860px) { .app { display: flex; flex-direction: column; height: auto; } .map { height: 320px; order: -1; flex: none; } .side { border: 0; padding: 16px 16px 32px; overflow: visible; } h1 { font-size: 22px; line-height: 28px; } }
+@media (max-width: 640px) { .msg { grid-template-columns: minmax(0, 1fr); gap: 16px; } .lock { min-height: 270px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="side"><h1>Find a device</h1><p class="sub">The devices you are signed in on.</p><ul class="dv" id="dv"></ul></section>
+  <section class="map" id="map" aria-label="Map">
+    <svg class="m" id="svg" aria-hidden="true"><g id="g"><rect class="bl" x="-2000" y="-2000" width="5600" height="5200"/><path class="wa" d="M-2000 980 C-400 900 260 1010 620 930 S1500 820 3600 1000 V3200 H-2000Z"/><rect class="pk" x="300" y="150" width="270" height="190" rx="12"/><rect class="pk" x="1010" y="560" width="230" height="170" rx="12"/><path class="pk" d="M-900 200h560v420h-560z"/><g class="st" id="roads"></g><g id="acc"></g><g id="names"></g></g></svg>
+    <div id="pins"></div><div class="zoom"><button class="ui-btn ui-btn--icon" id="zi" aria-label="Zoom in"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--icon" id="zo" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--icon" id="zc" aria-label="Back to the chosen device"><i data-ui-icon="map-pin"></i></button></div>
+  </section>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="msg"><button class="ui-sheet__grip" type="button"></button><form id="mf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Lock it and show a message</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body msg"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="ph">Number to call <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="ph" type="tel" autocomplete="tel" aria-describedby="ph-h"><p class="ui-help" id="ph-h">Not the number of the lost phone.</p></div><div class="ui-field"><label class="ui-label" for="tx">Message</label><textarea class="ui-textarea" id="tx" maxlength="140" rows="3"></textarea></div><p class="sub">Your passcode opens it again. Payments with this phone stop until then.</p></div><div><div class="lock" aria-hidden="true"><span class="tm">2:41</span><span>Monday 28 December</span><div class="bx"><b>This phone is lost</b><span id="pv"></span><div class="cl" id="pc"></div></div><span class="ft">Enter passcode</span></div><p class="sub cap">What a finder sees</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="mk">Lock and show</button></div></form></dialog>
+<dialog class="ui-dialog" id="wipe"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="wd"></p><ul class="goes"><li><i data-ui-icon="trash"></i><span>Everything on it goes: photos, apps, messages. You cannot undo it.</span></li><li><i data-ui-icon="map-pin"></i><span>You can no longer find it on the map or make it ring.</span></li><li><i data-ui-icon="lock"></i><span>Nobody can set it up again without your password.</span></li><li><i data-ui-icon="cloud"></i><span>What is in your account stays. Last backup: today, 3:10 am.</span></li></ul></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="wipe">Wipe everything</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, I = ui.icon, S = ui.state;
+const TAB = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="2.5" width="13" height="15" rx="2" fill="none"/><path d="M9 14.500h2"/></svg>';
+const D = [
+  { id: 'phone', name: 'Olivia’s phone', it: 'phone', icon: I('mobile'), x: 716, y: 452, r: 46, near: 'Station Street, near Mill Lane', when: '4 minutes ago', bat: 34 },
+  { id: 'laptop', name: 'Laptop', it: 'laptop', icon: I('laptop'), x: 386, y: 640, r: 24, near: 'Home', when: 'This device', here: 1 },
+  { id: 'tablet', name: 'Tablet', it: 'tablet', icon: TAB, x: 1105, y: 300, r: 90, near: 'Harbour Road', when: '3 days ago', bat: 6, off: 1 }];
+let cur = S === 'offline' ? 'tablet' : 'phone'; const dev = (id = cur) => D.find((d) => d.id === id), LOST = { ph: '0491 570 156', tx: 'Please call me. There is a reward.' };
+if (S === 'ringing') D[0].ring = 1; if (S === 'locked') D[0].lost = LOST; if (S === 'wiped') D[0].wiped = 1;
+/* map */
+const ROADS = [[-2000, 380, 3600, 380, 'Station Street', 26], [-2000, 700, 3600, 640, 'Wharf Road', 20], [640, -2000, 640, 930, 'Mill Lane', 18], [920, -2000, 920, 900, 'Harbour Road', 26], [240, -2000, 240, 950, 'Park Street', 16], [-2000, 100, 3600, 100, 'North Terrace', 16], [1290, -2000, 1290, 860, 'Quay Street', 16], [240, 540, 920, 520, '', 12], [420, 380, 420, 700, '', 10], [780, 380, 780, 660, '', 10], [920, 240, 1290, 230, '', 12], [1090, 100, 1090, 640, '', 10]];
+$('roads').innerHTML = ROADS.map(([a, b, c, d, , w]) => `<path stroke-width="${w}" d="M${a} ${b}L${c} ${d}"/>`).join('');
+$('names').innerHTML = [[470, 384, 'Station Street'], [1000, 384, 'Station Street'], [500, 684, 'Wharf Road'], [330, 250, 'Victoria Park'], [700, 1000, 'Harbour'], [330, 104, 'North Terrace']].map(([x, y, t]) => `<text class="lb" data-x="${x}" data-y="${y}">${t}</text>`).join('') + [[640, 290, 'Mill Lane'], [920, 560, 'Harbour Road'], [240, 560, 'Park Street']].map(([x, y, t]) => `<text class="lb" data-x="${x}" data-y="${y}" data-v>${t}</text>`).join('');
+let vx = 716, vy = 440, z = 1; const clampZ = (n) => Math.min(2.6, Math.max(.45, n));
+function place() {
+  const b = $('map').getBoundingClientRect(), tx = b.width / 2 - vx * z, ty = b.height / 2 - vy * z; $('g').setAttribute('transform', `translate(${tx} ${ty}) scale(${z})`);
+  $('names').querySelectorAll('text').forEach((t) => t.setAttribute('transform', `translate(${t.dataset.x} ${t.dataset.y}) scale(${1 / z})${'v' in t.dataset ? ' rotate(-90)' : ''}`));
+  $('pins').querySelectorAll('.pin').forEach((p) => { const d = dev(p.dataset.d), h = p.dataset.d === cur ? 24 : 20; p.style.transform = `translate(${tx + d.x * z}px, ${ty + d.y * z - h}px) translateX(-50%)`; });
+}
+function center(id = cur) { const d = dev(id); vx = d.x; vy = d.y - 10; place(); }
+const mine = (d) => (d.off ? `It is off or has no network. This happens as soon as it is online.` : '');
+function draw() {
+  $('dv').innerHTML = D.map((d) => `<li><button class="d" data-d="${d.id}" aria-expanded="${d.id === cur}">${d.icon}<span><b>${d.name}</b><small class="sub">${d.wiped ? 'Wiped today, 2:41 pm' : d.here ? 'This device, at home' : `${d.near}, ${d.when}`}</small></span></button>${d.id === cur ? body(d) : ''}</li>`).join('');
+  const v = D.filter((d) => !d.wiped); $('pins').innerHTML = v.map((d) => `<button class="pin${d.ring && !d.off ? ' rings' : ''}" data-d="${d.id}" aria-pressed="${d.id === cur}">${`<i>${d.icon}</i>`}<span>${d.name}</span></button>`).join('');
+  const d = dev(); $('acc').innerHTML = d.wiped ? '' : `<circle cx="${d.x}" cy="${d.y}" r="${d.r}" style="fill:color-mix(in oklab, var(--accent) 16%, transparent);stroke:var(--accent);stroke-width:1"/>`; place();
+}
+function body(d) {
+  if (d.here) return '<div class="on"><p class="sub">You are using it now. Choose another device to find it.</p></div>';
+  if (d.wiped) return `<div class="on"><div class="st8"><b>Everything on it is gone</b><span class="sub">It still belongs to your account, so nobody else can set it up. Got it back? Sign in on it and restore the backup.</span></div></div>`;
+  const wait = d.off ? ' when it is online' : '', nw = d.off ? 'Waiting' : '';
+  return `<div class="on"><p class="sub" style="padding-bottom:12px">${d.off ? `Last seen ${d.when}. ` : `Within about ${d.r} m. `}Battery ${d.bat}%${d.off ? ' then' : ''}. ${d.off ? '' : '<button class="ui-link" data-a="look">Look again</button>'}</p>
+    ${d.lost ? `<div class="st8" role="status"><b>${d.off ? 'Will be locked when it is online' : 'Locked. This is on its screen:'}</b><q>${esc(d.lost.tx)}</q>${d.lost.ph ? `<span class="ui-num">${esc(d.lost.ph)}</span>` : ''}<div class="ui-row"><button class="ui-btn ui-btn--sm" data-a="edit">Change message</button><button class="ui-btn ui-btn--sm" data-a="back">I have it back</button></div></div>` : ''}
+    <div class="act"><div><b>Make it ring</b><p class="sub">${d.ring ? (d.off ? 'Rings as soon as it is online' : 'Ringing, for up to 5 minutes') : 'Loud, also when it is on silent'}</p></div><button class="ui-btn${d.lost || d.off ? '' : ' ui-btn--primary'}" data-a="ring">${d.ring ? (d.off ? 'Cancel' : 'Stop') : 'Ring'}</button></div>
+    ${d.lost ? '' : `<div class="act"><div><b>Lock it, show a message</b><p class="sub">With a number the finder can call</p></div><button class="ui-btn" data-a="lock">Lock</button></div>`}
+    <div class="act"><div><b>Wipe it</b><p class="sub">${d.wipeLater ? 'Everything goes as soon as it is online' : 'The last step. Then you cannot find it any more'}</p></div><button class="ui-btn${d.wipeLater ? '' : ' ui-btn--danger-quiet'}" data-a="wipe">${d.wipeLater ? 'Cancel' : 'Wipe'}</button></div>${d.off ? '<p class="sub">It is off or has no network. What you choose now happens when it comes back.</p>' : ''}</div>`;
+}
+const at = (a) => document.querySelector(`[data-a="${a}"]`);
+function pick(id, by) { cur = id; draw(); center(); document.querySelector(`${by}[data-d="${id}"]`)?.focus({ preventScroll: true }); }
+$('dv').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; if (b.dataset.d) { pick(b.dataset.d, '.d'); return; } const d = dev(), a = b.dataset.a;
+  if (a === 'ring') { d.ring = !d.ring; draw(); at('ring').focus({ preventScroll: true }); ui.say(d.ring ? (d.off ? 'It rings when it is online' : 'It is ringing') : 'Stopped'); }
+  if (a === 'look') { b.setAttribute('aria-disabled', 'true'); b.textContent = 'Looking'; setTimeout(() => { d.x = 742; d.y = 420; d.r = 18; d.when = 'just now'; draw(); center(); at('look')?.focus({ preventScroll: true }); ui.say('Found just now, within 18 metres'); }, 900); }
+  if (a === 'lock' || a === 'edit') { $('ph').value = d.lost ? d.lost.ph : LOST.ph; $('tx').value = d.lost ? d.lost.tx : LOST.tx; $('mk').textContent = d.lost ? 'Change message' : 'Lock and show'; prev(); ui.open('msg', b); }
+  if (a === 'back') { const was = d.lost; d.lost = null; d.ring = 0; draw(); at('ring').focus({ preventScroll: true }); ui.toast(`${d.name} is no longer marked as lost`, { kind: 'good', action: 'Undo', onAction() { d.lost = was; draw(); } }); }
+  if (a === 'wipe') { if (d.wipeLater) { d.wipeLater = 0; draw(); at('wipe').focus({ preventScroll: true }); ui.toast('It will not be wiped', { replace: true }); return; } askWipe(b); }
+});
+function askWipe(b) { const d = dev(); $('wt').textContent = `Wipe ${d.name}?`; $('wd').textContent = d.off ? 'It is offline. It is wiped when it is online again, and you can cancel until then.' : d.lost ? 'It is locked already. Wipe it only if you have given up.' : 'Lock it first and show a message: many lost phones come back that way.'; ui.open('wipe', b); }
+$('wipe').addEventListener('close', () => { if ($('wipe').returnValue !== 'wipe') return; $('wipe').returnValue = ''; const d = dev(); if (d.off) d.wipeLater = 1; else { d.wiped = 1; d.lost = null; d.ring = 0; } draw(); setTimeout(() => document.querySelector(`.d[data-d="${cur}"]`).focus({ preventScroll: true })); ui.toast(d.off ? `${d.name} is wiped when it is online` : `${d.name} has been wiped`, { replace: true }); });
+const prev = () => { $('pv').textContent = $('tx').value; $('pc').textContent = `Call ${$('ph').value}`; $('pc').hidden = !$('ph').value.trim(); }; $('ph').oninput = $('tx').oninput = prev;
+$('mf').onsubmit = (e) => { e.preventDefault(); const d = dev(); d.lost = { ph: $('ph').value.trim(), tx: $('tx').value.trim() || 'This phone is lost.' }; d.ring = 0; ui.close('msg'); draw(); setTimeout(() => at('edit').focus({ preventScroll: true })); ui.settle($('dv')); ui.toast(d.off ? 'It is locked as soon as it is online' : `${d.name} is locked and shows your message`, { kind: 'good', replace: true }); };
+$('pins').addEventListener('click', (e) => { const b = e.target.closest('.pin'); if (b) pick(b.dataset.d, '.pin'); });
+$('zi').onclick = () => { z = clampZ(z * 1.35); place(); }; $('zo').onclick = () => { z = clampZ(z / 1.35); place(); }; $('zc').onclick = () => { z = 1; center(); };
+$('svg').addEventListener('pointerdown', (e) => { const s = $('svg'), x0 = e.clientX, y0 = e.clientY, a = vx, b = vy; s.setPointerCapture(e.pointerId); const mv = (m) => { vx = Math.min(1700, Math.max(-300, a - (m.clientX - x0) / z)); vy = Math.min(1100, Math.max(-200, b - (m.clientY - y0) / z)); place(); }, up = () => { s.removeEventListener('pointermove', mv); }; s.addEventListener('pointermove', mv); s.addEventListener('pointerup', up, { once: true }); s.addEventListener('pointercancel', up, { once: true }); });
+$('svg').addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); z = clampZ(z * (e.deltaY < 0 ? 1.12 : .89)); place(); }, { passive: false });
+new ResizeObserver(place).observe($('map')); draw(); center();
+document.addEventListener('ui:state', () => queueMicrotask(() => { if (S === 'message') at('lock').click(); if (S === 'wipe') askWipe(at('wipe')); }), { once: true });
+</script>
+</body>
+</html>

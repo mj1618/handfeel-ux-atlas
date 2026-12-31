@@ -3,7 +3,7 @@
 
 Drag sideways to turn the product and see it from every side.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shoes, bags, tools, cars and furniture that is seen from all sides.
@@ -77,3 +77,4 @@ The same, from edge to edge. Slider and sides stand below, near the thumb.
 - [Large pictures in a column](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/large-picture-column.md): All pictures stand large below each other, while price and button stay beside them.
 - [Size comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/size-comparison.md): Shows the product to scale on a person of your height or beside things you know.
 - Alternative to [Gallery with video and 360-degree view](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries/pictures-and-video.md) in Product picture galleries: A short film and a turning view stand among the pictures, each clearly marked.
+- Alternative to [Turn a 3D model](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/turn-a-3d-model.md): Drag to see it from any side, open it to look inside, change its colour, or follow named stops.

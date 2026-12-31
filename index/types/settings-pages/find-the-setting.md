@@ -3,7 +3,7 @@
 
 Type a word, see matching settings with their values, and jump to the right row.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: More than about 40 settings, and people who know what they want but not where it is.
@@ -90,6 +90,7 @@ The box stays under the top bar and does not open the keyboard by itself. The li
 - [Search with autosuggest](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
 - [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/click-the-preview.md): See the real invoice or email, and click any part of it to change its settings.
 - Alternative to [Search the settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/search-the-settings.md) in Properties and side panels: Type a word above the list and only the matching settings stay.
+- Alternative to [Simple or advanced view](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/simple-or-advanced.md): One switch for the whole product: a few settings with safe values, or everything.
 
 ## Tested by agents, not by people
 

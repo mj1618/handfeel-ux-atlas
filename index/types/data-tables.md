@@ -3,8 +3,8 @@
 
 Show many records of one kind so people can find, compare and act on them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: data-tables/plain-table, data-tables/totals-row, data-tables/wide-table, data-tables/table-with-caption, data-tables/table-inside-a-row, data-tables/matrix-table, data-tables/drag-a-row-to-another-group, data-tables/figures-over-months, data-tables/shaded-by-value, data-tables/column-groups.
-17 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: datatable, data grid, table view, list view, index table, sortable table, resource list, record list, table component, static table, striped table, bordered table, wide table, frozen columns, pinned column, column groups, matrix, cross table, crosstab, totals row, summary row, table footer, header bands, multi-level headers, grouped headers, spanning headings, irregular headers, collapsible columns, nested table, nested grid, master detail grid, hierarchical grid, table in a table, conditional formatting, heat table, table heat map, colour scale, coloured cells, row colouring, row status highlight, colour rules, highlight rules, time table report, period table, trend table, monthly figures table, table with sparklines, table caption, table title, table summary, table description, table note, table footnote, units and source, figure caption, drag and drop rows, drag row between groups, move row to group, drag to change status, move to another group, row drag handle, regroup by dragging.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: data-tables/plain-table, data-tables/totals-row, data-tables/wide-table, data-tables/table-with-caption, data-tables/table-inside-a-row, data-tables/matrix-table, data-tables/drag-a-row-to-another-group, data-tables/figures-over-months, data-tables/shaded-by-value, data-tables/column-groups, data-tables/swap-rows-and-columns.
+18 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: datatable, data grid, table view, list view, index table, sortable table, resource list, record list, table component, static table, striped table, bordered table, wide table, frozen columns, pinned column, column groups, matrix, cross table, crosstab, totals row, summary row, table footer, header bands, multi-level headers, grouped headers, spanning headings, irregular headers, collapsible columns, nested table, nested grid, master detail grid, hierarchical grid, table in a table, conditional formatting, heat table, table heat map, colour scale, coloured cells, row colouring, row status highlight, colour rules, highlight rules, time table report, period table, trend table, monthly figures table, table with sparklines, table caption, table title, table summary, table description, table note, table footnote, units and source, figure caption, drag and drop rows, drag row between groups, move row to group, drag to change status, move to another group, row drag handle, regroup by dragging, transposed table, transposed grid, flip rows and columns, swap rows and columns, horizontal table, vertical header table, records as columns.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -26,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people hunt for high, low and odd values in a full table: **Cells coloured by value (conditional formatting)** (`shaded-by-value`). Colour finds them before anybody reads. Rules say what is marked, so the same colour always means the same.
 - If trained staff work in one table all day: **Dense data grid with keyboard control** (`dense-for-experts`). Twice the rows and keys for everything.
 - If figures change every few seconds while people watch, such as sales today or a support queue: **Live-updating table** (`live-rows`). Changes are marked, and rows keep their place until you press Sort again. Four of the five test goals could not be done in it, so put it beside a full table.
+- If a few records have many facts each, and people read one record from top to bottom: **Transposed table (swap rows and columns)** (`swap-rows-and-columns`). Five products with 13 facts need no sideways scrolling once each product is a column. The button turns it back.
 
 ## Compare
 
@@ -48,6 +49,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Cells coloured by value (conditional formatting) | Nothing | About 16 | Best for spotting outliers | A little: the legend | Works, scrolls sideways |
 | Table with column groups | Nothing; headings open groups | About 17 | Good within a group | A little: closed groups | Good, groups start closed |
 | Live-updating table | Nothing | About 10 | Only what sold today | A little: Sort again | Good |
+| Transposed table (swap rows and columns) | Marks the product | All 13 facts, few records | Good within one record | A little: the swap button | Good: names stay, two columns |
 
 ## Options
 
@@ -135,6 +137,11 @@ One heading spans the columns that belong together. Press it to fold the group t
 
 Figures change by themselves and are marked; rows only move when you press Sort again. Best for: Sales today, support queues, deliveries, prices: figures that change every few seconds. Avoid when: Data changes a few times a day, or people come to look up any record: this list holds only what is moving. In the test: Steady under changing figures. Pause and Resume now sit under the same finger.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/live-rows.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/live-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/live-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/live-rows.html)
+
+### 18. Transposed table (swap rows and columns) (`swap-rows-and-columns`)
+
+One button turns the table: each product becomes a column and its facts become the rows. Best for: Two to about six records with ten or more facts: a filtered list, specifications, plans, the result of a query. Avoid when: There are many records (they run off to the side), or people are choosing what to buy: take a comparison page that marks the differences.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/swap-rows-and-columns.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/swap-rows-and-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/swap-rows-and-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/swap-rows-and-columns.html)
 
 ## Pitfalls
 

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portion size by picture</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1, h2, p { margin: 0; } h1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+  .food { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 var(--sp-5); font-size: 17px; line-height: 1.5; } .food .ui-btn { font-size: 16px; } .food > span { color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-10); align-items: start; }
+  .how { display: flex; margin-bottom: var(--sp-5); } .how button { flex: 1; min-width: 0; }
+  .pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .pics button { position: relative; display: grid; gap: 4px; justify-items: center; min-width: 0; padding: 10px 6px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; } .pics button:hover { background: var(--wash-1); } .pics button[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .pics svg { width: 100%; max-width: 190px; height: auto; } .pics small { color: var(--text-muted); font-size: 13px; } .pics .us { position: absolute; top: 8px; left: 8px; padding: 1px 6px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text); font-size: 12px; line-height: 18px; }
+  .dish { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.5; } .rim { fill: none; stroke: var(--line-press); } .fork { fill: none; stroke: var(--text-muted); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .pasta { fill: color-mix(in oklab, var(--warn) 32%, var(--surface)); } .str { fill: none; stroke: color-mix(in oklab, var(--warn) 62%, var(--surface)); stroke-width: 1.6; stroke-linecap: round; } .sauce { fill: color-mix(in oklab, var(--bad) 78%, var(--warn)); } .bit { fill: color-mix(in oklab, var(--bad) 45%, var(--text)); } .leaf { fill: var(--good); } .soup { fill: color-mix(in oklab, var(--warn) 38%, var(--surface)); } .chk { fill: color-mix(in oklab, var(--warn) 12%, var(--surface)); }
+  .tune { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--sp-4); } .tune span { color: var(--text-muted); font-size: 14px; }
+  .pack { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: var(--sp-8); align-items: center; } .pack svg { width: 100%; height: auto; } .shell { fill: var(--surface-2); stroke: var(--line-field); stroke-width: 1.5; } .got { fill: color-mix(in oklab, var(--accent) 45%, var(--surface)); } .pack text { fill: var(--text); font: 600 17px var(--font-ui); text-anchor: middle; }
+  .frs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .frs button { min-height: 56px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; cursor: pointer; } .frs button:hover { background: var(--wash-1); } .frs button[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); font-weight: 600; }
+  .pack p { margin-top: 12px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+  .gr { display: grid; gap: var(--sp-4); max-width: 420px; } .gr .ui-control { max-width: 200px; } .gr p { font-size: 15px; line-height: 1.5; }
+  .sum { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); } .sum b { display: block; font-size: 34px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .sum b small { font-size: 16px; font-weight: 500; letter-spacing: 0; } .sum p { margin: 4px 0 var(--sp-4); font-size: 15px; line-height: 1.45; } .sum .was { color: var(--text-muted); font-size: 13px; } .sum .ui-choice { margin-bottom: var(--sp-4); }
+  .fine { margin-top: var(--sp-8); color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) 190px; } h1 { font-size: 24px; } .cols { grid-template-columns: minmax(0, 1fr); } .pics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .pack { grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-5); } .frs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html { --bar-bottom: 160px; } .sum { position: fixed; inset: auto 0 0; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 12px var(--sp-4); border-top: 1px solid var(--line-press); border-radius: 0; background: var(--surface); } .sum b { font-size: 24px; } .sum p { margin: 0; font-size: 14px; } .sum .ui-choice { grid-column: 1 / -1; grid-row: 3; margin: 6px 0 0; } .sum .ui-btn { grid-column: 2; grid-row: 1 / 3; width: auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>How much did you eat?</h1>
+  <div class="food"><button class="ui-btn" type="button" data-ui-menu="foods"><span data-ui-label id="fname">Spaghetti bolognese</span><i data-ui-icon="chevron-down sm"></i></button><span id="fsub"></span></div>
+  <div class="ui-menu" id="foods" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-f="bolo"><i data-ui-icon="check"></i><span>Spaghetti bolognese</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-f="soup"><i data-ui-icon="check"></i><span>Chicken noodle soup</span></button></div>
+  <div class="cols"><section aria-label="Amount"><span class="ui-segment how" role="group" aria-label="Say it by" id="how"></span><div id="body"></div><p class="fine">Pictures and food values are examples.</p></section>
+    <aside class="sum" id="sum" aria-label="Your amount"></aside></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const F = { // calories per 100 g, sizes of the pictures in grams, usual amount, the whole pack
+  bolo: { name: 'Spaghetti bolognese', sub: 'Home-made, for dinner', meal: 'dinner', cal: 135, sizes: [130, 200, 290, 380, 480, 600], usual: 380, max: 600, part: 'Part of the pot', whole: 1520, w: 'pot', wt: 'The pot was made for 4 people and holds about 1,520 g', vessel: 'plate' },
+  soup: { name: 'Chicken noodle soup', sub: 'Tinned, 410 g, for lunch', meal: 'lunch', cal: 32, sizes: [100, 150, 205, 280, 350, 410], usual: 205, max: 410, part: 'Part of the tin', whole: 410, w: 'tin', wt: 'One tin holds 410 g', vessel: 'bowl' } };
+const FR = [[1 / 8, 'An eighth'], [1 / 4, 'A quarter'], [1 / 3, 'A third'], [1 / 2, 'Half'], [3 / 4, 'Three quarters'], [1, 'All of it']];
+let f = 'bolo', how = 'pic', g = 0, left = false, eaten = 0, added = null;
+const food = () => F[f], net = () => left ? Math.round(g * .75 / 5) * 5 : g, cal = () => Math.round(net() * food().cal / 100);
+// every plate and fork has the same size, so only the food grows
+function picture(gr) {
+  const o = food(), fork = '<path class="fork" d="M20 40v16c0 5 8 5 8 0V40M24 40v78"/>';
+  if (o.vessel === 'bowl') { const k = gr / o.max, r = 26 + 26 * Math.sqrt(k); let s = ''; for (let i = 0; i < 5 + k * 9; i++) { const a = i * 2.4, d = r * .82 * Math.sqrt((i + .5) / 14); s += i % 3 ? `<path class="str" d="M${108 + d * Math.cos(a) - 6} ${80 + d * Math.sin(a)}q3 -5 6 0t6 0"/>` : `<rect class="chk" x="${104 + d * Math.cos(a)}" y="${77 + d * Math.sin(a)}" width="9" height="7" rx="2"/>`; } return `<svg viewBox="0 0 176 160" aria-hidden="true"><path class="fork" d="M24 62v56"/><ellipse class="fork" cx="24" cy="50" rx="7" ry="11"/><circle class="dish" cx="108" cy="80" r="62"/><circle class="rim" cx="108" cy="80" r="55"/><circle class="soup" cx="108" cy="80" r="${r}"/>${s}</svg>`; }
+  const r = 4 + 52 * Math.pow(gr / o.max, .56); let s = ''; for (let i = 0; i < 4 + r / 5; i++) { const a = i * 1.9, q = r * (.35 + .6 * ((i * 37 % 10) / 10)); s += `<path class="str" d="M${108 + q * Math.cos(a)} ${80 + q * Math.sin(a)}A${q} ${q} 0 0 1 ${108 + q * Math.cos(a + 1.5)} ${80 + q * Math.sin(a + 1.5)}"/>`; }
+  let e = ''; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2, q = r * (1 + .06 * Math.sin(a * 5) + .04 * Math.cos(a * 9)); e += `${i ? 'L' : 'M'}${(108 + q * Math.cos(a)).toFixed(1)} ${(80 + q * Math.sin(a)).toFixed(1)}`; }
+  const m = r * .56; let b = ''; for (let i = 0; i < 9; i++) { const a = i * 2.4, d = m * .8 * Math.sqrt((i + .5) / 9); b += `<circle class="bit" cx="${108 + d * Math.cos(a)}" cy="${80 + d * Math.sin(a)}" r="${1.4 + r / 26}"/>`; }
+  return `<svg viewBox="0 0 176 160" aria-hidden="true">${fork}<circle class="dish" cx="108" cy="80" r="64"/><circle class="rim" cx="108" cy="80" r="50"/><path class="pasta" d="${e}z"/>${s}<ellipse class="sauce" cx="108" cy="80" rx="${m * 1.08}" ry="${m * .95}"/>${b}<path class="leaf" d="M108 ${80 - r * .12}c${r * .2} ${-r * .2} ${r * .3} 0 ${r * .1} ${r * .14}z"/></svg>`;
+}
+const near = () => food().sizes.reduce((a, b) => Math.abs(b - g) < Math.abs(a - g) ? b : a);
+const frac = () => { const x = FR.find(([v]) => Math.abs(v * food().whole - g) < 3); return x ? x[0] : 0; };
+const set = (role, items) => `role="radiogroup" aria-label="${role}">${items}`;
+function body() {
+  const o = food(), has = g > 0;
+  if (how === 'pic') { const n = near(); $('body').innerHTML = `<div class="pics" id="pics" ${set('The picture that looks like yours', o.sizes.map((s, i) => { const on = has && s === n; return `<button type="button" role="radio" aria-checked="${on}" tabindex="${on || (!has && !i) ? 0 : -1}" data-g="${s}" aria-label="${['Very small', 'Small', 'Smaller than usual', 'Medium', 'Large', 'Very large'][i]}, about ${s} g${s === o.usual ? ', your usual' : ''}">${picture(on ? g : s)}<small>About ${on ? g : s} g</small>${s === o.usual ? '<span class="us">Your usual</span>' : ''}</button>`; }).join(''))}</div><div class="tune"><button class="ui-btn" type="button" data-by="-20" ${has ? '' : 'disabled'}><i data-ui-icon="minus sm"></i>A little less</button><button class="ui-btn" type="button" data-by="20" ${has ? '' : 'disabled'}><i data-ui-icon="plus sm"></i>A little more</button><span>if yours lies between two</span></div>`; }
+  else if (how === 'part') { const k = frac(), r = Math.min(1, g / o.whole), first = k || FR[0][0]; $('body').innerHTML = `<div class="pack"><svg viewBox="0 0 150 190" role="img" aria-label="${Math.round(r * 100)}% of the ${o.w}">${o.w === 'tin' ? '<path class="shell" d="M20 24v142c0 9 25 16 55 16s55-7 55-16V24"/>' : '<path class="shell" d="M20 44v116c0 12 10 20 22 20h66c12 0 22-8 22-20V44M20 70H8M142 70h-12"/>'}${o.w === 'tin' ? `<clipPath id="c"><path d="M20 24v142c0 9 25 16 55 16s55-7 55-16V24z"/></clipPath>` : `<clipPath id="c"><path d="M20 44v116c0 12 10 20 22 20h66c12 0 22-8 22-20V44z"/></clipPath>`}<rect class="got" clip-path="url(#c)" x="0" y="${(o.w === 'tin' ? 182 : 180) - r * (o.w === 'tin' ? 146 : 126)}" width="150" height="190"/><path class="shell" style="fill:none" d="${o.w === 'tin' ? 'M20 24v142c0 9 25 16 55 16s55-7 55-16V24' : 'M20 44v116c0 12 10 20 22 20h66c12 0 22-8 22-20V44'}"/>${o.w === 'tin' ? '<ellipse class="shell" cx="75" cy="24" rx="55" ry="12"/>' : '<path class="shell" d="M14 44h122"/>'}</svg><div><div class="frs" id="frs" ${set(`How much of the ${o.w}`, FR.map(([v, n]) => `<button type="button" role="radio" aria-checked="${v === k}" tabindex="${v === first ? 0 : -1}" data-g="${Math.round(v * o.whole)}">${n}</button>`).join(''))}</div><p>${o.wt}.</p></div></div>`; }
+  else { $('body').innerHTML = `<div class="gr"><div class="ui-field"><label class="ui-label" for="gi">Weight on the ${o.vessel}</label><div class="ui-control"><input class="ui-input ui-input--num" id="gi" inputmode="numeric" autocomplete="off" value="${g || ''}" aria-describedby="ge"><span class="ui-control__affix">g</span></div><p class="ui-error" id="ge" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><p>Put the empty ${o.vessel} on the scale, set it to zero, then add the food.</p></div>`; }
+}
+function sum() {
+  const o = food(), has = g > 0;
+  $('sum').innerHTML = added ? `<b>${added.g} <small>g</small></b><p>Added to ${o.meal}.<br>${added.c} calories</p><button class="ui-btn ui-btn--block" type="button" id="undo">Undo</button>` : has ? `<b>${net()} <small>g</small></b><p><span class="ui-num">${cal()}</span> calories${g === o.usual && !left ? ', your usual' : ''}</p><label class="ui-choice"><input class="ui-check" type="checkbox" id="rest" ${left ? 'checked' : ''}><span>I left about a quarter</span></label><button class="ui-btn ui-btn--primary ui-btn--block" type="button" id="add">Add to ${o.meal}</button>` : `<b>0 <small>g</small></b><p>${how === 'pic' ? `Press the ${o.vessel} that looks like yours` : how === 'part' ? `Press how much of the ${o.w} you ate` : 'Type the weight'}</p><button class="ui-btn ui-btn--primary ui-btn--block" type="button" id="add" disabled>Add to ${o.meal}</button>`;
+}
+function draw() { const o = food(); $('fname').textContent = o.name; $('fsub').textContent = o.sub; $('how').innerHTML = [['pic', 'By picture'], ['part', o.part], ['g', 'Grams']].map(([k, n]) => `<button type="button" aria-pressed="${k === how}" data-value="${k}">${n}</button>`).join(''); document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-checked', b.dataset.f === f)); body(); sum(); }
+function take(v, focus) { g = v; added = null; body(); sum(); if (focus) document.querySelector(focus)?.focus({ preventScroll: true }); }
+$('how').addEventListener('ui:change', e => { how = e.detail.value; body(); sum(); });
+$('foods').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; f = b.dataset.f; g = 0; left = false; added = null; draw(); });
+$('body').addEventListener('click', e => { const b = e.target.closest('[data-g]'), t = e.target.closest('[data-by]'); if (b) take(+b.dataset.g, '#body [aria-checked="true"]'); if (t) { const by = +t.dataset.by; take(Math.max(20, Math.min(1500, g + by)), `[data-by="${t.dataset.by}"]`); ui.say(`${g} grams`); } });
+$('body').addEventListener('keydown', e => { const r = e.target.closest('[role="radio"]'); if (!r) return; const all = [...r.parentElement.children], d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); take(+all[(all.indexOf(r) + d + all.length) % all.length].dataset.g, '#body [aria-checked="true"]'); });
+$('body').addEventListener('input', e => { if (e.target.id !== 'gi') return; const t = e.target.value.trim(), v = Math.round(parseFloat(t.replace(',', '.'))), bad = t && (!(v > 0) || /[^\d.,\s g]/i.test(t) || v > 3000); $('ge').hidden = !bad; $('ge').querySelector('span').textContent = v > 3000 ? 'That is more than 3 kg. Check the number.' : 'Type a number, such as 350'; bad ? e.target.setAttribute('aria-invalid', 'true') : e.target.removeAttribute('aria-invalid'); g = bad || !t ? 0 : v; added = null; sum(); });
+$('sum').addEventListener('click', e => { if (e.target.closest('#add')) { added = { g: net(), c: cal() }; sum(); $('undo').focus({ preventScroll: true }); ui.settle($('sum')); ui.say(`Added ${added.g} grams to ${food().meal}`); } else if (e.target.closest('#undo')) { added = null; sum(); $('add').focus({ preventScroll: true }); } });
+$('sum').addEventListener('change', e => { if (e.target.id === 'rest') { left = e.target.checked; sum(); $('rest').focus({ preventScroll: true }); } });
+document.addEventListener('ui:state', () => { const s = ui.state; f = s === 'part-of-the-pack' ? 'soup' : 'bolo'; how = s === 'part-of-the-pack' ? 'part' : s === 'grams' ? 'g' : 'pic'; g = s === 'nothing-chosen' ? 0 : s === 'part-of-the-pack' ? 205 : s === 'between-two' ? 420 : s === 'grams' ? 345 : 380; left = false; added = s === 'added' ? { g: 380, c: 513 } : null; draw(); });
+g = 380; draw();
+</script>
+</body>
+</html>

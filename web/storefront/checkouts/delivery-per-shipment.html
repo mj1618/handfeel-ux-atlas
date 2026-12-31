@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A delivery choice per shipment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  :is(h1, h2):focus { outline: 0; }
+  .bar { height: 60px; border-bottom: 1px solid var(--line); }
+  .bar > div { width: min(1080px, 100% - 64px); height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); color: var(--text); text-decoration: none; min-height: 44px; }
+  .mark { width: 24px; height: 24px; flex: none; color: var(--accent); }
+  .link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; min-height: 24px; flex: none; }
+  .link:hover { text-decoration-thickness: 2px; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .end { margin-left: auto; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); }
+  .page { width: min(1080px, 100% - 64px); margin: 0 auto; padding: var(--sp-8) 0 var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr) 368px; gap: var(--sp-6) 72px; align-items: start; }
+  .page > header { grid-column: 1 / -1; }
+  .side { position: sticky; top: var(--sp-6); padding: var(--sp-5) var(--sp-6) var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); }
+  .side summary { display: none; }
+  .pic { width: 52px; height: 52px; flex: none; border-radius: var(--r-md); background: var(--surface); }
+  .lines { margin: var(--sp-4) 0 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); }
+  .lines > li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; }
+  .lines b { display: block; font-weight: var(--fw-medium); } .lines small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .cut { margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line-press); }
+  .code { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); }
+  .code .ui-error { grid-column: 1 / -1; margin: 0; }
+  .side .ui-totals__sum { border-top-color: var(--line-press); border-bottom: 0; padding-bottom: 0; margin-top: 2px; }
+  .card4 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-4); }
+  .card4 > .ui-field { grid-column: span 6; } .card4 > .is-3 { grid-column: span 3; }
+  .pays { border: 1px solid var(--line-press); border-radius: var(--r-md); }
+  .pays > div + div { border-top: 1px solid var(--line); }
+  .pays > div > .ui-choice { padding: 11px 12px; align-items: center; } .pays .ui-choice .ui-radio { margin-top: 0; }
+  .pays__body { padding: 4px 12px 16px; }
+  .ways > .ui-choice { align-items: center; } .ways > .ui-choice .ui-radio { margin-top: 0; }
+  .done { max-width: 620px; } .done > * + * { margin-top: var(--sp-4); }
+  [hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    .page { width: calc(100% - 32px); padding: 0 0 var(--sp-12); grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+    .bar > div { width: calc(100% - 32px); }
+    .side { position: static; order: -1; margin: 0 -16px; padding: 0 16px; border-radius: 0; border-bottom: 1px solid var(--line); }
+    .side summary { display: flex; align-items: center; gap: 6px; min-height: 52px; cursor: pointer; list-style: none; } .side summary::-webkit-details-marker { display: none; }
+    .side summary b { margin-left: auto; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .side details[open] summary .ui-icon { rotate: 180deg; }
+    .side details[open] { padding-bottom: var(--sp-5); } .side h2 { display: none; } .side .lines { margin-top: var(--sp-1); }
+  }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; } }
+  /* This option */
+  .how { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin: var(--sp-5) 0 var(--sp-6); } .how .ui-choice { padding: 14px 16px; align-items: start; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .how .ui-choice:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .how b, .how small { display: block; } .how b { font-weight: var(--fw-strong); } .how small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .parcel { border: 1px solid var(--line-press); border-radius: var(--r-lg); margin-bottom: var(--sp-5); min-width: 0; padding: 0; } .parcel > .ph { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line-press); } .ph p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .thumbs { display: flex; gap: 6px; } .thumbs .pic { width: 44px; height: 44px; background: var(--surface-2); }
+  .o { display: grid; grid-template-columns: 16px 176px minmax(0, 1fr) auto; gap: 0 var(--sp-4); align-items: center; min-height: 48px; padding: 8px 16px; cursor: pointer; } .o + .o { border-top: 1px solid var(--line); } .o:has(:checked) { background: var(--wash-accent); } .o:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); } .o b { font-weight: var(--fw-strong); }
+  .o.is-only { cursor: default; grid-template-columns: 176px minmax(0, 1fr) auto; }
+  .go { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+  .side .grp { margin: var(--sp-4) 0 0; font-size: var(--fs-13); font-weight: var(--fw-strong); } .side .grp + .lines { margin-top: var(--sp-2); }
+  @media (max-width: 640px) { .how { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .o, .o.is-only { grid-template-columns: 20px minmax(0, 1fr) auto; padding: 10px 12px; } .o > :nth-child(3) { grid-column: 2; grid-row: 2; font-size: var(--fs-13); color: var(--text-muted); } .o > .end { grid-column: 3; grid-row: 1 / 3; } .o.is-only { grid-template-columns: minmax(0, 1fr) auto; } .o.is-only > :nth-child(2) { grid-column: 1; grid-row: 2; font-size: var(--fs-13); } .o.is-only > .end { grid-column: 2; } .parcel > .ph { padding: 12px; } .go { flex-direction: column; align-items: stretch; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-mugs" viewBox="0 0 64 64"><ellipse cx="33" cy="51" rx="23" ry="2.500" fill="var(--a-shade)"/><path d="M28 17h20v18a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5z" fill="var(--a-main)"/><path d="M48 21h2.500a4.500 4.500 0 0 1 0 9H48" fill="none" stroke="var(--a-main)" stroke-width="3"/><path d="M13 27h24v18a6 6 0 0 1-6 6H19a6 6 0 0 1-6-6z" fill="var(--a-sun)"/><path d="M13 27h24v9c-3 3-5-1-8 1s-5 2-8 0-5 1-8-1z" fill="var(--a-paper)"/><path d="M13 31.500h-2.500a4.500 4.500 0 0 0 0 9H13" fill="none" stroke="var(--a-sun)" stroke-width="3"/><path d="M13 27h24" stroke="var(--a-line)" stroke-width="1.500"/></symbol>
+  <symbol id="p-pan" viewBox="0 0 64 64"><ellipse cx="28" cy="49" rx="20" ry="2.500" fill="var(--a-shade)"/><path d="M44 31h13a2.500 2.500 0 0 1 0 5H44z" fill="var(--a-ink)"/><path d="M10 27h36v14a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7z" fill="var(--a-warm)"/><rect x="8" y="24" width="40" height="5" rx="2.500" fill="color-mix(in oklab, var(--a-warm) 70%, var(--a-ink))"/><path d="M14 24c2-6 26-6 28 0z" fill="color-mix(in oklab, var(--a-warm) 82%, var(--a-paper))"/><circle cx="28" cy="17" r="2.500" fill="var(--a-ink)"/></symbol>
+  <symbol id="p-spoons" viewBox="0 0 64 64"><ellipse cx="32" cy="55" rx="22" ry="2.500" fill="var(--a-shade)"/><g stroke-linecap="round" stroke-width="3.500" fill="none"><path d="M17 27l4 25" stroke="var(--a-sun)"/><path d="M32 27v25" stroke="var(--a-warm)"/><path d="M47 27l-4 25" stroke="var(--a-sun)"/></g><ellipse cx="16" cy="19" rx="6" ry="9" transform="rotate(-9 16 19)" fill="var(--a-sun)"/><path d="M26 10h12v15a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z" fill="var(--a-warm)"/><path d="M30 14v9M34 14v9" stroke="var(--a-paper)" stroke-width="1.800" stroke-linecap="round"/><ellipse cx="48" cy="19" rx="6" ry="9" transform="rotate(9 48 19)" fill="var(--a-sun)"/></symbol>
+</svg>
+<header class="bar"><div><a class="brand" href="#shop" data-away="the shop"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M8 17V7l8 10V7" fill="none" stroke="var(--surface)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Northgate Kitchen</a><a class="ui-btn ui-btn--ghost" href="#basket" data-away="the basket" data-gone><i data-ui-icon="cart"></i>Back to basket</a></div></header>
+<main class="page">
+  <form id="main" novalidate><h1 tabindex="-1" id="h"></h1><p class="ui-muted" id="lead" style="margin-top:4px"></p><div id="how"></div><div id="parcels"></div><div class="go"><p class="fine" id="said" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--xl">Continue to payment</button></div></form>
+  <aside class="side" id="sum" aria-label="Your order"></aside>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, M = ui.money, free = n => n ? M(n) : 'Free';
+const I = { pan: ['Enamel saucepan', '2 litres, red, with lid', 84], mugs: ['Set of two mugs', 'Blue and sand, 300 ml', 38], spoons: ['Set of three wooden spoons', 'Beech, 30 cm', 24], pan2: ['Cast-iron casserole', 'From Harrow Ironworks', 129] };
+const pic = k => `<svg class="ui-art pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-${k === 'pan2' ? 'pan' : k}"/></svg>`;
+/* way: id, day, name, price */
+const A = { items: ['pan', 'mugs'], why: 'Ready to send today', ways: [['std', 'Wed 6 to Fri 8 January', 'Standard', 9.5], ['exp', 'Thu 31 December', 'Express, signature needed', 16.5]] };
+const B = { items: ['spoons'], why: 'Back in stock on Mon 11 January', ways: [['std', 'Fri 15 January', 'Standard', 6], ['exp', 'Tue 12 January', 'Express, signature needed', 12.5]] };
+const C = { items: ['pan2'], why: 'Sent by the maker', ways: [['own', 'Mon 18 to Wed 20 January', 'Their own van', 0]] };
+const ALL = { items: ['pan', 'mugs', 'spoons'], why: 'Waits for the wooden spoons', ways: [['std', 'Fri 15 January', 'Standard', 9.5], ['exp', 'Tue 12 January', 'Express, signature needed', 16.5]] };
+const three = S === 'three-parcels', one = S === 'one-parcel'; if (one) { ALL.why = 'Ready to send today'; ALL.ways = A.ways; }
+let together = one || S === 'all-together', pick = [S === 'mixed' ? 'exp' : 'std', 'std', 'own'], pickAll = 'std';
+const P = () => together ? [ALL, ...(three ? [C] : [])] : [A, B, ...(three ? [C] : [])], sel = (p, i) => p.ways.find(w => w[0] === (p === ALL ? pickAll : p === C ? 'own' : pick[i])), cost = () => P().reduce((n, p, i) => n + sel(p, i)[3], 0), goods = () => P().flatMap(p => p.items).reduce((n, k) => n + I[k][2], 0);
+const count = n => n === 1 ? '1 parcel' : n + ' parcels';
+function draw(focus) {
+  const L = P(), split = (three ? 3 : 2), dear = [A, B, ...(three ? [C] : [])].reduce((n, p, i) => n + sel(p, i)[3], 0), low = ALL.ways.find(w => w[0] === pickAll);
+  $('#h').textContent = one ? 'How should we send it?' : 'How should we send your parcels?'; $('#lead').textContent = one ? '' : 'The wooden spoons are not here yet. Everything else can leave today.'; $('#lead').hidden = one;
+  $('#how').innerHTML = one ? '<div style="height:20px"></div>' : `<div class="how" role="radiogroup" aria-label="In how many parcels"><label class="ui-choice"><input class="ui-radio" type="radio" name="how" id="h2" value="split"${together ? '' : ' checked'}><span class="ui-choice__text"><b>Each when it is ready</b><small>${count(split)}, first one ${sel(A, 0)[1]}</small><small>Delivery ${free(dear)}</small></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" id="h1" value="all"${together ? ' checked' : ''}><span class="ui-choice__text"><b>${three ? 'As few parcels as possible' : 'All together, later'}</b><small>${count(three ? 2 : 1)}, ${three ? 'first one ' : ''}${low[1]}</small><small>Delivery ${free(low[3])}</small></span></label></div>`;
+  $('#parcels').innerHTML = L.map((p, i) => `<fieldset class="parcel" aria-labelledby="p${i}"><div class="ph"><div><h2 id="p${i}">${L.length > 1 ? `Parcel ${i + 1} of ${L.length}` : 'Your parcel'}</h2><p>${p.items.map(k => I[k][0]).join(', ')}. ${p.why}.</p></div><span class="thumbs">${p.items.map(pic).join('')}</span></div>${p.ways.length === 1 ? `<div class="o is-only"><b>${p.ways[0][1]}</b><span>${p.ways[0][2]}, no other way</span><span class="end">${free(p.ways[0][3])}</span></div>` : p.ways.map(w => `<label class="o"><input class="ui-radio" type="radio" name="w${i}" id="w${i}${w[0]}" value="${w[0]}"${sel(p, i) === w ? ' checked' : ''}><b>${w[1]}</b><span>${w[2]}</span><span class="end">${free(w[3])}</span></label>`).join('')}</fieldset>`).join('');
+  $('#said').textContent = `${count(L.length)}, delivery ${free(cost())}`;
+  const wide = matchMedia('(min-width: 861px)').matches, was = $('#sum details')?.open, t = goods() + cost();
+  $('#sum').innerHTML = `<details ${wide || was ? 'open' : ''}><summary>${ui.icon('chevron-down', 'sm')}<span>Your order</span><b>${M(t)}</b></summary><h2>Your order</h2>${L.map((p, i) => `${L.length > 1 ? `<p class="grp">Parcel ${i + 1}, ${sel(p, i)[1]}</p>` : ''}<ul class="lines">${p.items.map(k => `<li>${pic(k)}<div><b>${I[k][0]}</b><small>${I[k][1]}</small></div><span class="ui-num">${M(I[k][2])}</span></li>`).join('')}</ul>`).join('')}<dl class="ui-totals cut"><dt>Items</dt><dd>${M(goods())}</dd>${L.map((p, i) => `<dt>Delivery${L.length > 1 ? `, parcel ${i + 1}` : ''}</dt><dd>${free(sel(p, i)[3])}</dd>`).join('')}<div class="ui-totals__sum"><dt>Total</dt><dd>${M(t)}</dd></div></dl><p class="fine">Paid once, today. ${L.length > 1 ? 'You get a tracking link for each parcel.' : ''}</p></details>`;
+  if (focus) document.getElementById(focus)?.focus();
+}
+matchMedia('(min-width: 861px)').addEventListener('change', e => { $('#sum details').open = e.matches; });
+$('#main').addEventListener('change', e => { const t = e.target; if (t.name === 'how') together = t.value === 'all'; else if (together) pickAll = t.value; else pick[+t.name[1]] = t.value; draw(t.id); });
+$('#main').addEventListener('submit', e => { e.preventDefault(); ui.toast(`Next: payment, ${M(goods() + cost())} for ${count(P().length)}`); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(`This would open ${a.dataset.away}. What you chose is kept.`); } });
+draw();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Go through the same checks on the spot, record what is wrong with proof, and get it put right.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: inspection checklist, safety inspection, audit form, site inspection, pass fail checklist, digital checklist, room by room inspection, property inspection, vehicle check, DVIR, corrective action, CAPA, non-conformance, inspection report, inspection schedule, rounds, walkthrough, punch list, snag list, checklist template, process template, repeat procedure, recurring checklist, standard operating procedure, SOP checklist, reusable checklist, move-in checklist, onboarding checklist template.
+9 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: inspection checklist, safety inspection, audit form, site inspection, pass fail checklist, digital checklist, room by room inspection, property inspection, vehicle check, DVIR, corrective action, CAPA, non-conformance, inspection report, inspection schedule, rounds, walkthrough, punch list, snag list, checklist template, process template, repeat procedure, recurring checklist, standard operating procedure, SOP checklist, reusable checklist, move-in checklist, onboarding checklist template, photo report, photo documentation, progress photos, site photo log, before and after photos.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same checks repeat at many places: **Inspection schedule with done, due and missed** (`inspection-schedule`). One look shows what is due, what was missed, and where it keeps going wrong.
 - If you compare the state of rooms or machines with last time: **Room by room, compared with last time** (`room-by-room`). The last answer and photo stand beside the new one.
 - If rounds are long and nearly everything is fine every time: **Problems only, confirmed by area** (`problems-only`). People write only what is wrong, but still confirm each area.
+- If there is no list of checks, only things to show: **Photo report from site** (`photo-report`). People photograph while they walk and sort and write afterwards.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Checklist template | Does not apply | No, late steps turn red | By day, from a start day | Poor: for a desk | Whoever runs the process | Medium: dates, roles, updates |
 | One check at a time | About 22, all large | No | Fixed, with come back later | Very good | The inspector | Low |
 | Inspection report with problems first | Does not apply | Shows what was left out | Problems first | Poor: for reading | Owner, manager, authority | Medium: PDF, signature |
+| Photo report from site | Does not apply | Yes, nothing is asked | As you walk, sorted later | Good while taking | Whoever was there | High: camera, drawing, PDF |
 | Inspection schedule with done, due and missed | Does not apply | Shows missed inspections | By place and week | Poor: for a desk | The manager | Medium: rules for late |
 | Room by room, compared with last time | About 14 with copying | No | By room, any order | Fair | The inspector | High: plan, history |
 | Problems only, confirmed by area | 7 | Yes, within an area | By area, any order | Good | Drivers, cleaners, guards | Medium |
@@ -58,17 +60,22 @@ One question fills the screen with three large buttons; Pass moves on by itself.
 A page to send or print: the result and each problem with its photo first, then every check. Best for: Owners, tenants, customers and authorities who were not there. Avoid when: Nobody outside the team reads it: a list of open problems is more use.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/inspection-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/inspection-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/inspection-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/inspection-report.html)
 
-### 6. Inspection schedule with done, due and missed (`inspection-schedule`)
+### 6. Photo report from site (`photo-report`)
+
+Take many photos first, then sort them by area, draw on them, add a note. The report is ready. Best for: Site visits, progress, damage and handovers, where nobody has a list of checks. Avoid when: The same checks have to be made every time: nobody sees what was not photographed.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/photo-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/photo-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/photo-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/photo-report.html)
+
+### 7. Inspection schedule with done, due and missed (`inspection-schedule`)
 
 Places down, weeks across: each mark says done, due or missed, and opens to act on it. Best for: A manager with 5 to 100 places and checks that repeat. Avoid when: One place, or one checklist: a reminder and a list will do.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/inspection-schedule.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/inspection-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/inspection-schedule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/inspection-schedule.html)
 
-### 7. Room by room, compared with last time (`room-by-room`)
+### 8. Room by room, compared with last time (`room-by-room`)
 
 Pick a room on the plan; each check shows last time's answer and photo beside today's. Best for: Rentals, hotels, offices and machines that are looked at again and again. Avoid when: The first inspection of a place that is seen only once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/room-by-room.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/room-by-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/room-by-room-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/room-by-room.html)
 
-### 8. Problems only, confirmed by area (`problems-only`)
+### 9. Problems only, confirmed by area (`problems-only`)
 
 Everything counts as fine until you report a problem; then confirm each area with one press. Best for: Daily rounds, vehicle checks and cleaning, where 19 of 20 things are fine every day. Avoid when: The law asks for an answer to each check, or people are new.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/problems-only.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/problems-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/problems-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/problems-only.html)
@@ -88,6 +95,7 @@ Everything counts as fine until you report a problem; then confirm each area wit
 - Reporting the same leak again as a new job, five times
 - A report that starts with 18 pages of passed checks
 - Changing a template and saying nothing about the copies that are running. Ask, and never touch ticked steps
+- Asking for a note and an area before the next photo can be taken. Take first, sort later
 
 ## Often used with it
 

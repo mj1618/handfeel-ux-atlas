@@ -3,7 +3,7 @@
 
 Type a condition, such as total at least $200, and all matching rows get ticked.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long tables where the wanted rows share something and the others must stay in view: ledgers, stock, files, contacts
@@ -91,3 +91,4 @@ The panel is as wide as the screen: field and comparison side by side, the value
 - [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - Alternative to [Drag or Shift-click to tick a range](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/sweep-over-many.md) in Checkboxes and switches: Drag down the boxes, or tick one and Shift-click another: all between them are ticked.
+- Alternative to [Marquee selection (drag a box or lasso)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/drag-a-box-round-them.md): Drag a box or a free line round pictures to select them. Shift adds, Alt takes away.

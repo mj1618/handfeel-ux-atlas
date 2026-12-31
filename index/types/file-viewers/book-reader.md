@@ -89,4 +89,4 @@ One page, bars that go away with a tap in the middle, and the left and right thi
 
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md): Pages scroll one under another; small pages, contents and search results sit at the side.
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
-- [Reading comfort and accessibility reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md): Make text easier to read, keep it that way, and fix what stops people.
+- [Reading comfort and accessibility reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md): Make text and colours easier to read, keep it that way, and fix what stops people.

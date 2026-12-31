@@ -3,7 +3,7 @@
 
 Pick Accounts, Users or Payments in the menu; each has a table, a form and a history.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first admin of any product, and data that staff correct field by field

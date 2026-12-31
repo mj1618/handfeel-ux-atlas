@@ -3,7 +3,7 @@
 
 Six key details in a strip under the title. Click one to see more or change it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Records opened for one quick fact, often while the customer is on the phone.

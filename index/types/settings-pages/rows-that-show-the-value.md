@@ -3,7 +3,7 @@
 
 Each row shows what a setting is set to now. Press it to change that one thing.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, tools for people who are not experts, and settings that are read more often than changed.

@@ -4,7 +4,7 @@
 Note what you did for your body today and see whether you are getting closer to your goal.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: fitness tracker, health tracker, daily habits, streaks, hydration tracker, weight tracker, workout log, home exercise plan.
+11 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: fitness tracker, health tracker, daily habits, streaks, hydration tracker, weight tracker, workout log, home exercise plan, sleep summary, sleep report, sleep stages, sleep tracker, hypnogram, breathing exercise, breathing guide, paced breathing, box breathing, breathing circle, meditation timer.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If two or three daily movement goals should motivate: **Activity rings** (`activity-rings`). A ring that is nearly closed says what is missing without a figure.
 - If beginners train alone, or the phone lies on the floor: **Workout with one exercise at a time** (`one-exercise-at-a-time`). Large figures, one button, and the plates to put on the bar.
 - If patients follow a plan at home and should report pain: **Home exercises with feedback** (`home-exercises`). It shows the movement, counts sets and asks how it went.
+- If a device measures the night and people ask why they are tired: **Last night's sleep in stages** (`last-night-in-stages`). The sentence names what was unusual, and the graph shows when.
+- If people want to calm down now, not to record something: **Breathing exercise with a moving shape** (`breathe-with-the-shape`). They follow a shape, a tone or a vibration, and have nothing to enter.
 
 ## Compare
 
@@ -32,6 +34,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Activity rings | Little, devices measure | Seconds | What is missing today | Good | Medium |
 | Workout with one exercise at a time | A press after each set | 1 press | What to do now | Very good | Medium |
 | Home exercises with feedback | Sets, pain, effort | 1 press per set | How to do it | Very good | High: moving pictures |
+| Last night's sleep in stages | Nothing, a device measures | None | What was unusual last night | Not needed | High: device data, stages |
+| Breathing exercise with a moving shape | Pace and minutes, once | 2 presses | When to breathe in, out | Good, eyes closed too | Low |
 
 ## Options
 
@@ -80,6 +84,16 @@ The current set fills the screen; one big button, then the rest counts down. Bes
 Watch the movement, tick each set, then say how much it hurt. Best for: Patients and clients who follow a plan from a professional at home. Avoid when: Free training without a plan or somebody who reads the answers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/home-exercises.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/home-exercises.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/home-exercises-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/home-exercises.html)
 
+### 10. Last night's sleep in stages (`last-night-in-stages`)
+
+One sentence says what was unusual; a graph shows when you were awake, in REM, light or deep sleep. Best for: Apps with a watch, ring or mattress sensor that measures sleep. Avoid when: Nothing measures the night, or people get anxious about their sleep figures.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/last-night-in-stages.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/last-night-in-stages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/last-night-in-stages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/last-night-in-stages.html)
+
+### 11. Breathing exercise with a moving shape (`breathe-with-the-shape`)
+
+Breathe in while the shape grows and out while it shrinks, for the minutes you set. Best for: Calm, sleep and stress apps, a pause inside a work tool, or the wait before a test. Avoid when: People want to log or measure something, or cannot look or listen at that moment.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/breathe-with-the-shape.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/breathe-with-the-shape.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/breathe-with-the-shape-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/breathe-with-the-shape.html)
+
 ## Pitfalls
 
 - A streak that falls to zero after one missed day. Show days out of the last 30, and let people skip on purpose.
@@ -92,6 +106,7 @@ Watch the movement, tick each set, then say how much it hurt. Best for: Patients
 - No way to fill in yesterday.
 - Bars that do not start at zero for heart rate or weight. Use dots or a line.
 - An exercise plan with ten exercises. Three to five get done.
+- A low score in red for a short night. Say what was different and leave it there.
 
 ## Often used with it
 

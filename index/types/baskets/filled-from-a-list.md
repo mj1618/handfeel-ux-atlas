@@ -3,7 +3,7 @@
 
 Photograph, say or type a list; check the product found for each line; add them all.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groceries, office, school and building supplies: many small things people already have on a list.
@@ -86,3 +86,4 @@ The photo stands above the products. The bar with the sum stays at the bottom. T
 - [Shopping list to basket](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/shopping-list-to-basket.md) in Storefront: finding and buying: Paste a list in your own words. Each line becomes a product; correct what is wrong.
 - [Quick order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
 - Alternative to [Cases and single pieces](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/cases-and-pieces.md) in Number, money and slider fields: One counter for full cases, one for single pieces, and the total below.
+- Alternative to [Scan and go cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/scan-while-you-shop.md): Scan each thing off the shelf with your phone, pay on it, and show a code at the exit.

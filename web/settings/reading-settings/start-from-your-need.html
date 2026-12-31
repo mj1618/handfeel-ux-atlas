@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility toolbar with profiles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.all { display: grid; grid-template-columns: minmax(0, 1fr); } .all.is-open { grid-template-columns: minmax(0, 1fr) 344px; }
+/* Everything the visitor reads grows with --k, controls too. The panel itself stays as it is */
+.site { --k: 1; --lead: 1.6; --gap: 0em; --face: var(--font-ui); font: calc(16px * var(--k)) / var(--lead) var(--face); letter-spacing: var(--gap); min-width: 0; background: var(--surface); color: var(--text); overflow-wrap: break-word; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .2em 1.4em; padding: .8em 2em; border-bottom: 1px solid var(--line); font-size: .94em; line-height: 1.4; } .bar b { font-size: 1.15em; margin-right: auto; } .bar a, .bar button { color: inherit; text-decoration: none; padding: .45em 0; } .bar button { border: 0; background: none; font: inherit; letter-spacing: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: .4em; } .bar a:hover, .bar button:hover { text-decoration: underline; }
+.promo { position: relative; overflow: hidden; padding: .7em 2em; background: var(--surface-2); font-size: .94em; line-height: 1.4; } .van { display: block; width: 44px; height: 24px; margin-top: 4px; animation: drive 7s linear infinite; } .van svg { width: 44px; height: 24px; display: block; } @keyframes drive { from { transform: translateX(-80px); } to { transform: translateX(110cqw); } } .promo { container-type: inline-size; }
+.still .van { animation: none; } @media (prefers-reduced-motion: reduce) { .van { animation: none; } }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 13em; gap: 3em; max-width: 60em; margin: 0 auto; padding: 1.8em 2em 4em; } .art { max-width: 38em; } .art h1 { font: 600 1.7em/1.25 var(--face); margin-bottom: .5em; } .art h2, .more h2 { font: 600 1.15em/1.3 var(--face); margin: 1.4em 0 .4em; } .art p + p { margin-top: .8em; } .more { font-size: .9em; } .more h2 { margin-top: .4em; } .more li { margin-top: .3em; } .more a { display: inline-block; padding: .25em 0; } .site .art a, .more a { color: var(--accent); text-underline-offset: 3px; text-decoration: none; } .site .art a:hover, .more a:hover { text-decoration: underline; }
+.buy { display: inline-block; margin-top: 1.2em; padding: .6em 1.1em; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-weight: 600; letter-spacing: inherit; cursor: pointer; }
+.under .art a, .under .more a, .under .bar a { text-decoration: underline !important; } .strong { --text-muted: var(--text); --line: var(--text); --line-press: var(--text); --surface-2: var(--surface); --accent: var(--text); } .strong .promo { border-bottom: 1px solid var(--text); } .strong .art a { font-weight: 600; } .plain .more, .plain .promo { display: none; } .plain .cols { grid-template-columns: minmax(0, 1fr); }
+.focus :focus-visible { outline: 4px solid var(--text) !important; outline-offset: 4px; border-radius: 2px; } .jump { display: none; flex-wrap: wrap; gap: .5em; padding: .6em 2em; border-bottom: 1px solid var(--line); font-size: .94em; } .jumps .jump { display: flex; } .jump a { padding: .35em .8em; border: 1px solid var(--line-press); border-radius: var(--r-md); color: inherit; text-decoration: none; }
+.pan { border-left: 1px solid var(--line-press); background: var(--surface); position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 16px 20px 24px; } .pan__h { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .pan__h h2 { font-size: var(--fs-20); line-height: 28px; } .pan h2:focus { outline: 0; } .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.needs { margin: 10px 0 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 8px; } .needs legend { padding: 0; margin-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); } .nd { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; line-height: 20px; } .nd b { font-weight: var(--fw-strong); } .nd small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .nd > .ui-icon { color: var(--text-muted); } .nd:has(:checked) { border-color: var(--accent); background: var(--wash-accent); } .nd:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.set { margin-top: 20px; } .set h3 { font-size: var(--fs-14); line-height: 20px; margin-bottom: 4px; } .set li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--line); line-height: 20px; } .set li > label, .set li > span:first-child { flex: 1; min-width: 0; } .set details summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); } .set summary .ui-icon { transition: rotate var(--dur-2); } .set details[open] summary .ui-icon { rotate: 90deg; } .sz { display: flex; align-items: center; gap: 6px; } .sz output { min-width: 44px; text-align: center; } .ft { display: grid; gap: 10px; margin-top: 16px; justify-items: start; }
+.tab { position: fixed; right: 16px; bottom: 16px; z-index: 5; box-shadow: var(--shadow); }
+@media (max-width: 860px) { .all.is-open { grid-template-columns: minmax(0, 1fr); } .pan { position: fixed; z-index: 6; inset: auto 0 0; height: 58vh; border-left: 0; border-top: 1px solid var(--line-press); border-radius: 14px 14px 0 0; box-shadow: var(--shadow); padding: 10px 16px 20px; } .is-open .site { padding-bottom: 58vh; } .cols { grid-template-columns: minmax(0, 1fr); gap: 1.5em; padding: 1.2em 1em 4em; } .bar, .promo, .jump { padding-inline: 1em; } .set li, .set details summary { min-height: 48px; } }
+</style>
+</head>
+<body>
+<div class="all" id="all">
+  <div class="site" id="site">
+    <header class="bar"><b>Harrow Street</b><a href="#x">Shop</a><a href="#x">Delivery</a><a href="#x">Help</a><button type="button" data-open><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="4" r="1.6"/><path d="M4 7.500l6 1 6-1M10 8.500v4M10 12.500l-3 5M10 12.500l3 5"/></svg>Accessibility</button></header>
+    <nav class="jump" aria-label="Jump to"><a href="#art">Text</a><a href="#money">When you get your money</a><a href="#more">Other questions</a></nav>
+    <div class="promo"><span>Free returns until 31 January</span><span class="van" aria-hidden="true"><svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 4h24v14H2zM26 8h9l6 6v4H26z"/><circle cx="10" cy="19" r="3" fill="var(--surface)"/><circle cx="33" cy="19" r="3" fill="var(--surface)"/></svg></span></div>
+    <div class="cols"><article class="art" id="art" tabindex="-1" style="outline:0"><h1>Returns and refunds</h1>
+      <p>You have 30 days to send something back, and it does not matter why. Keep the box if you can. If you threw it away, any strong box will do.</p>
+      <p>Print <a href="#x">your return label</a>, put it on top, take the parcel to a post office, and ask for the receipt. We pay for the postage inside Australia.</p>
+      <h2 id="money" tabindex="-1" style="outline:0">When you get your money</h2>
+      <p>We check the parcel within two working days of its arrival. The refund then goes to the card or account you paid with. Most banks show it after three to five days.</p>
+      <p>Paid with a gift card? The amount goes back on the same card, so please keep it until the refund is there.</p><button class="buy" type="button">Start a return</button></article>
+      <aside class="more" id="more" tabindex="-1" style="outline:0"><h2>Other questions</h2><ul><li><a href="#x">Where is my order?</a></li><li><a href="#x">Can I change the address?</a></li><li><a href="#x">What if something is broken?</a></li></ul></aside></div>
+  </div>
+  <aside class="pan" id="pan" aria-labelledby="pt" hidden><div class="pan__h"><h2 id="pt" tabindex="-1">Accessibility</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <fieldset class="needs" id="needs"><legend>What is hard for you? Choose one or more.</legend></fieldset><div class="set" id="set"></div>
+    <div class="ft"><button class="ui-btn" id="reset" hidden>Back to normal</button><p class="sub">Kept in this browser only. We do not record what you choose. <a class="ui-link" href="#x">Something still does not work?</a></p></div></aside>
+</div>
+<button class="ui-btn ui-btn--primary tab" id="tab" data-open type="button">Accessibility</button>
+<script>
+const $ = (id) => document.getElementById(id), I = ui.icon, S = ui.state, SIZES = [1, 1.25, 1.5, 2];
+const SETS = { size: 'Text size', space: 'More space between lines and letters', face: 'Clearer letters', strong: 'Strong contrast', under: 'Links underlined', still: 'Nothing moves', focus: 'Thick frame around what is chosen', jumps: 'Links to jump to each part', plain: 'Only the text, nothing beside it' };
+const NEEDS = [['sight', 'I see badly', 'Large text, strong contrast', 'eye', { size: 2, strong: 1, under: 1 }], ['dys', 'I have dyslexia', 'Clearer letters, more space', 'book', { size: 1, face: 1, space: 1 }], ['move', 'Motion makes me dizzy', 'Nothing moves', 'pause', { still: 1 }], ['keys', 'I use only the keyboard', 'Clear focus, links to jump', 'keyboard', { focus: 1, jumps: 1, under: 1 }], ['calm', 'I lose my place easily', 'Only the text, nothing moves', 'sidebar', { plain: 1, still: 1, space: 1 }]];
+const OWN = { book: '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5c-2-1.500-5-1.500-7-1v11c2-.5 5-.5 7 1 2-1.500 5-1.500 7-1V4c-2-.5-5-.5-7 1zM10 5v11"/></svg>', keyboard: '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5" width="16" height="10" rx="2"/><path d="M5 8.500h.01M8.300 8.500h.01M11.600 8.500h.01M15 8.500h.01M6.500 12h7"/></svg>' };
+const device = matchMedia('(prefers-reduced-motion: reduce)');
+let st = { needs: [], own: {} }, open = S !== 'closed', allOpen = S === 'all-settings';
+if (S === 'default' && !hf.preview) try { st = JSON.parse(localStorage.getItem('need-first')) ?? st; } catch {}
+if (hf.preview) st.needs = ['sight']; if (S === 'weak-sight') st.needs = ['sight']; if (S === 'two-needs') st.needs = ['dys', 'move']; if (S === 'one-taken-off') { st.needs = ['sight']; st.own = { strong: 0 }; }
+const from = (k) => NEEDS.filter((n) => st.needs.includes(n[0]) && n[4][k]), val = (k) => st.own[k] ?? Math.max(0, k === 'still' && device.matches ? 1 : 0, ...from(k).map((n) => n[4][k]));
+const save = () => { if (S === 'default' && !hf.preview) try { localStorage.setItem('need-first', JSON.stringify(st)); } catch {} };
+const row = (k) => { const v = val(k), src = k === 'still' && device.matches && st.own[k] === undefined ? 'Set on your device' : '';
+  return k === 'size' ? `<li><span id="sz-l">${SETS.size}</span><span class="sz" role="group" aria-labelledby="sz-l"><button class="ui-btn ui-btn--sm" data-z="-1" aria-label="Smaller text" aria-disabled="${!v}">A−</button><output>${SIZES[v] * 100}%</output><button class="ui-btn ui-btn--sm" data-z="1" aria-label="Larger text" aria-disabled="${v === 3}">A+</button></span></li>` : `<li><label for="s-${k}">${SETS[k]}${src ? `<small class="sub" style="display:block">${src}</small>` : ''}</label><input class="ui-switch" type="checkbox" role="switch" id="s-${k}" data-k="${k}"${v ? ' checked' : ''}></li>`; };
+/* the line you were reading stays where it was */
+function look() {
+  const s = $('site'), parts = [...s.querySelectorAll('.art > *')], first = parts.find((e) => e.getBoundingClientRect().bottom > 40), y = first.getBoundingClientRect().top;
+  s.style.setProperty('--k', SIZES[val('size')]); s.style.setProperty('--lead', val('space') ? 2 : 1.6); s.style.setProperty('--gap', val('space') ? '.05em' : '0em'); s.style.setProperty('--face', val('face') ? 'Verdana, "DejaVu Sans", Tahoma, sans-serif' : 'var(--font-ui)');
+  for (const k of ['strong', 'under', 'still', 'focus', 'jumps', 'plain']) s.classList.toggle(k, !!val(k)); if (scrollY > 0) scrollBy({ top: first.getBoundingClientRect().top - y, behavior: 'instant' });
+}
+function draw() {
+  $('all').classList.toggle('is-open', open); $('pan').hidden = !open; $('tab').hidden = open; document.querySelectorAll('[data-open]').forEach((b) => b.setAttribute('aria-expanded', String(open)));
+  const names = Object.keys(SETS), used = names.filter((k) => val(k) || from(k).length || st.own[k] !== undefined), rest = names.filter((k) => !used.includes(k)); const f = document.activeElement?.id, z = document.activeElement?.dataset?.z; allOpen = $('set').querySelector('details')?.open ?? allOpen;
+  $('set').innerHTML = `${used.length ? `<h3>What this changes</h3><ul>${used.map(row).join('')}</ul>` : ''}${rest.length ? `<details${allOpen ? ' open' : ''}><summary>${I('chevron-right', 'sm')}${used.length ? `${rest.length} more settings` : 'Or set each thing yourself'}</summary><ul>${rest.map(row).join('')}</ul></details>` : ''}`;
+  $('needs').querySelectorAll('input').forEach((i) => { i.checked = st.needs.includes(i.value); }); $('reset').hidden = !used.length; if (f?.startsWith('s-')) $(f)?.focus({ preventScroll: true }); if (z) $('set').querySelector(`[data-z="${z}"]`)?.focus({ preventScroll: true }); look();
+}
+$('needs').insertAdjacentHTML('beforeend', NEEDS.map(([id, t, s, ic]) => `<label class="nd">${OWN[ic] ?? I(ic)}<span><b>${t}</b><small>${s}</small></span><input class="ui-check" type="checkbox" value="${id}"></label>`).join(''));
+$('needs').addEventListener('change', (e) => { const id = e.target.value, n = NEEDS.find((x) => x[0] === id); st.needs = e.target.checked ? [...st.needs, id] : st.needs.filter((x) => x !== id); Object.keys(n[4]).forEach((k) => delete st.own[k]); draw(); save(); ui.say(e.target.checked ? `On: ${Object.keys(n[4]).map((k) => SETS[k]).join(', ')}` : `${n[1]}: off`); });
+$('set').addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k) return; st.own[k] = +e.target.checked; if (!st.own[k] && !from(k).length && !(k === 'still' && device.matches)) delete st.own[k]; draw(); save(); });
+$('set').addEventListener('click', (e) => { const b = e.target.closest('[data-z]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; st.own.size = Math.min(3, Math.max(0, val('size') + +b.dataset.z)); if (!st.own.size && !from('size').length) delete st.own.size; draw(); save(); ui.say(`Text ${SIZES[val('size')] * 100} percent`); });
+$('reset').onclick = () => { const was = st; st = { needs: [], own: {} }; draw(); save(); $('pt').focus({ preventScroll: true }); ui.toast('Everything is back to normal', { action: 'Undo', onAction() { st = was; draw(); save(); } }); };
+let by = null; const show = (b) => { open = true; by = b; draw(); $('pt').focus({ preventScroll: true }); }, hide = () => { open = false; draw(); (by?.isConnected && !by.hidden ? by : $('tab')).focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) { if (open) hide(); else show(b); } if (e.target.closest('a[href="#x"]')) e.preventDefault(); const j = e.target.closest('.jump a'); if (j) { e.preventDefault(); const t = $(j.hash.slice(1)); t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'start' }); } });
+$('shut').onclick = hide; $('pan').addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); }); device.addEventListener('change', draw); draw();
+</script>
+</body>
+</html>

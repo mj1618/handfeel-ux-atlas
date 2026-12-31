@@ -63,6 +63,6 @@ People past their usual time between visits, each with a free time to offer. Bes
 
 ## Often used with it
 
-[Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md)
+[Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=filling-appointment-gaps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps.json

@@ -89,6 +89,7 @@ Steps stack with the picture of the address bar in full width. The steps are tho
 - [Manual option alongside](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/manual-option-alongside.md): The way without permission stands next to the button: type it, choose a file, get an email.
 - [Message beside the button](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
 - [Pre-call device check](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/pre-call-device-check.md): A page before the call shows your picture and sound level, and names what does not work.
+- Alternative to [Site permissions panel at the address bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/this-site-only.md) in Who can see and reach you: A small panel at the address: camera, microphone, alerts and sound of the site you are on.
 
 ## Tested by agents, not by people
 

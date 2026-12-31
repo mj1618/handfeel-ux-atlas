@@ -4,7 +4,7 @@
 Write a job, say where it goes, and send it to the people who can do it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: post a job, create a job, job post form, new vacancy, job ad editor, publish a job, request for a job, request a service, post a task, post a freelance project, job request form, referral form, refer a patient, send a referral, referral to specialist, e-referral, referral link.
+7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: post a job, create a job, job post form, new vacancy, job ad editor, publish a job, request for a job, request a service, post a task, post a freelance project, job request form, referral form, refer a patient, send a referral, referral to specialist, e-referral, referral link, job requisition, request to hire, headcount request, approval to hire, staff request.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody wants a piece of work done, not a person hired: **Job request with photos** (`job-request-with-photos`). What, where and when, and photos say more than a description could.
 - If a professional hands a patient or client to another professional: **Referral form** (`referral-form`). The other side needs reason, urgency and papers to accept it.
 - If the patient can book without anybody accepting first: **Referral link for the patient** (`referral-link`). One message instead of a form, and you still see whether it was booked.
+- If somebody has to agree before a job may be posted at all: **Job requisition form** (`ask-to-open-a-role`). It asks about money and need, not about the advert. The job post is filled in from it afterwards.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Post a job step by step | Owners, now and then | One question | Six short steps | Best: one thumb | Everybody, on several job boards |
 | Reuse an earlier job post | Anybody who posted before | Earlier jobs, and what is outdated | Two or three answers | Good: list, then answers | Same places as last time |
 | Job request with photos | Anybody with something to fix | What needs doing? | A few words, photos, a day | Good: camera is at hand | A few trades people nearby |
+| Job requisition form | Team leads who need somebody | Role, reason, and the budget | About 8 fields | Good: one column | Manager, finance or owner only |
 | Referral link for the patient | Doctors, nurses, advisers | The message the patient gets | One line and send | Good: short | The patient, who books |
 
 ## Options
@@ -54,7 +56,12 @@ Pick a job you posted before and answer only what has gone out of date. Best for
 Say what needs doing, add photos, a place and a time, and ask for offers. Best for: Repairs, cleaning, moving and other one-off work, on market places and in building management. Avoid when: The work needs a plan and a long talk, or it is a person you want to hire.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/job-request-with-photos.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/previews/job-request-with-photos.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/previews/job-request-with-photos-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/job-request-with-photos.html)
 
-### 6. Referral link for the patient (`referral-link`)
+### 6. Job requisition form (`ask-to-open-a-role`)
+
+Ask whether you may hire: the role, why, what it costs the budget, and who has to agree. Best for: Places where somebody else decides about money and people, from about 30 people on. Avoid when: The person who wants to hire also decides: go straight to the job post.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/ask-to-open-a-role.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/previews/ask-to-open-a-role.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/previews/ask-to-open-a-role-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/ask-to-open-a-role.html)
+
+### 7. Referral link for the patient (`referral-link`)
 
 Send the patient a link; they book the visit themselves and you see when it is done. Best for: Physiotherapy, eye tests, dietitians, advice centres: services anybody may book. Avoid when: The other service must accept first, it is urgent, or the patient cannot use a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/referral-link.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/previews/referral-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/previews/referral-link-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/referral-link.html)
@@ -71,9 +78,10 @@ Send the patient a link; they book the visit themselves and you see when it is d
 - A referral that comes back weeks later because a paper was missing. Say what they need before it goes.
 - A referral nobody hears of again. Give it a date for the answer, and bring it back when nothing came.
 - Health details in a text message. Name the service, not the illness.
+- A request to hire that lies with somebody and nobody can see with whom. Show the name and since when.
 
 ## Often used with it
 
-[Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Job board and careers pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md)
+[Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Job board and careers pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Purchase requests and suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=job-posting. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.json

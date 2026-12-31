@@ -3,7 +3,7 @@
 
 Your own Install button, or the sign in the address bar, opens the browser's small dialog.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web apps people use often on Chrome, Edge or Android, where the browser can install.
@@ -72,3 +72,4 @@ The dialog comes up as a sheet. After installing, the icon is on the home screen
 - [Add to Home Screen steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/add-to-home-screen-steps.md): Three pictures show where to press when the browser has no install button of its own.
 - [Install banner after a few visits](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/install-banner.md): A slim bar offers the app from the third visit on, and never again after a no.
 - [Download button for this device](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/this-device-button.md) in Download pages: One big button already names your system; other devices stand below.
+- Alternative to [App icon shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/actions-on-the-app-icon.md): Hold or right-click the app’s icon and start a job, or go back to a recent thing.

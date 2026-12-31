@@ -3,7 +3,7 @@
 
 One page: symptoms, when to get help, treatment, how long it takes and causes, in that order.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A health A to Z, a clinic site or an insurer, where people arrive from a search with one condition in mind.

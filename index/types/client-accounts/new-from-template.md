@@ -3,7 +3,7 @@
 
 Pick a template, type the client’s name, and get an account with pages and settings in it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies and franchises that set up the same kind of account again and again.

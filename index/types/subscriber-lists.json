@@ -3,7 +3,7 @@
  "name": "Subscriber lists",
  "section": "messaging",
  "job": "See who gets the mails, who may, and whether they arrived.",
- "summary": "Subscriber table, segments, contact groups, close friends, sent mail log and blocked addresses.",
+ "summary": "Subscriber table, segments, groups, close friends, address check, sent mail log and blocked addresses.",
  "usefulness": 46,
  "aka": [
   "mailing list",
@@ -20,7 +20,12 @@
   "message log",
   "bounce list",
   "suppression list",
-  "close friends"
+  "close friends",
+  "email address checker",
+  "email verification",
+  "verify list",
+  "clean a mailing list",
+  "email validation"
  ],
  "tags": [
   "email",
@@ -65,6 +70,11 @@
    "if": "Mail to some people stopped, and nobody knows why",
    "use": "blocked-addresses",
    "because": "Type the address and get a yes or no with the reason."
+  },
+  {
+   "if": "A list comes from a fair, an old system or a spreadsheet",
+   "use": "check-addresses-first",
+   "because": "It finds typing errors and dead mailboxes before your first mail comes back."
   }
  ],
  "compare": {
@@ -124,6 +134,13 @@
     "Blocks itself after failures",
     "Dozens to thousands",
     "Good, one question on top"
+   ],
+   "check-addresses-first": [
+    "Will mail arrive here?",
+    "A list you just pasted",
+    "Nobody, it is checked once",
+    "Up to some 100,000 a time",
+    "Good, correct with one press"
    ]
   }
  },
@@ -158,7 +175,8 @@
   "message-composers",
   "rule-builders",
   "customer-lists",
-  "empty-states"
+  "empty-states",
+  "imports-exports"
  ],
  "sources": [
   {
@@ -214,6 +232,22 @@
    "url": "https://resend.com/docs/dashboard/emails/email-suppressions",
    "publisher": "Resend",
    "howUsed": "Three reasons for blocking, and that an address is blocked again when it fails again. Basis for blocked addresses.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Email Verifier",
+   "url": "https://hunter.io/email-verifier",
+   "publisher": "Hunter",
+   "howUsed": "Asks the mail server whether a mailbox exists without sending a mail, and answers valid, accept-all or invalid, with throw-away addresses flagged. Basis for check-addresses-first.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Status codes (v2)",
+   "url": "https://www.zerobounce.net/docs/email-validation-api-quickstart/v2-status-codes/",
+   "publisher": "ZeroBounce",
+   "howUsed": "A status and a reason for each address: shared addresses, servers that accept everything, addresses to review. Basis for the reasons and the group in between.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -337,7 +371,12 @@
     "content",
     "crm"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "subscriber-lists/check-addresses-first",
+     "as": "alternative"
+    }
+   ],
    "path": "web/messaging/subscriber-lists/subscriber-table.html",
    "preview": "web/messaging/subscriber-lists/previews/subscriber-table.jpg",
    "previewSize": [
@@ -949,7 +988,12 @@
     "support",
     "accounting"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "subscriber-lists/check-addresses-first",
+     "as": "alternative"
+    }
+   ],
    "path": "web/messaging/subscriber-lists/blocked-addresses.html",
    "preview": "web/messaging/subscriber-lists/previews/blocked-addresses.jpg",
    "previewSize": [
@@ -957,6 +1001,135 @@
     784
    ],
    "previewPhone": "web/messaging/subscriber-lists/previews/blocked-addresses-phone.jpg"
+  },
+  {
+   "id": "check-addresses-first",
+   "name": "Check addresses before sending (email verifier)",
+   "usefulness": 32,
+   "idea": "Paste a list and see which addresses are good, doubtful or bad, and why. Typing errors are corrected.",
+   "bestFor": "Lists that were typed by hand, collected at a fair or taken over from an old system.",
+   "avoidWhen": "People sign up by themselves. A confirmation mail proves more: the address works and the person wants it.",
+   "tradeoffs": {
+    "gains": [
+     "Bad addresses never harm your other mail",
+     "A typing error is corrected instead of lost",
+     "Every no has a reason"
+    ],
+    "costs": [
+     "The answer is a good guess: some servers accept everything",
+     "Costs money for each address",
+     "A working address is not a yes to your newsletter"
+    ]
+   },
+   "seenIn": [
+    "Hunter",
+    "ZeroBounce"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Paste: heading, one line that nobody gets a mail, a large box, and a button with the number: \"Check 22 addresses\"",
+     "Answer: heading \"21 addresses checked\", how many were in the list twice, and Check another list",
+     "Three figures that are also tabs: Good, Doubtful, Bad",
+     "One line about the chosen group. For Bad also \"Correct 2 typing errors\" and \"Remove the bad ones\"",
+     "One row for each address: the address, the reason below it, one button at the right",
+     "Foot that stays in view: tick \"These people agreed to get our mail\", and \"Add 11 good addresses\""
+    ],
+    "flow": [
+     "Paste the list. The button counts along",
+     "Press Check: a bar with 9 of 21 checked",
+     "The answer opens on Bad when there is something bad, otherwise on Doubtful, otherwise on Good",
+     "Correct, Edit or Keep moves a row to its new group, and the figures change",
+     "Tick, add, done: how many were added and how many left out"
+    ],
+    "behaviour": [
+     "Reads one per line, commas and semicolons, and names in front: Priya Raman <priya@harlow.example>. Doubles are counted once",
+     "Good: the mailbox answers. Doubtful: shared by several people, or a server that accepts everything. Bad: typing error, no @, no such domain, mailbox gone, throw-away address, marked your mail as spam",
+     "Typing error: the domain differs by one or two letters from one that is known, or the ending does. The old address is struck through and the better one offered",
+     "Nothing is corrected without a press. Correct for one, or for all at once",
+     "Doubtful ones are left out unless somebody presses Keep. Bad ones are never added",
+     "Edit turns the row into a field. Check tests the new address again",
+     "Who marked your mail as spam gets no button: only that person can undo it",
+     "Every change can be undone from the message",
+     "Long lists go on when the page is closed, and the answer waits",
+     "The answer is kept for the day. An old answer is worth little: check again before the next mail"
+    ],
+    "states": [
+     "Answer with bad ones",
+     "Paste: the box, filled",
+     "Empty box: the button is off",
+     "Checking, with Stop",
+     "Doubtful chosen",
+     "All good: 7, 0, 0",
+     "Added",
+     "Not ticked: the reason under the tick"
+    ],
+    "keyboard": [
+     "Tab: figures, the two group buttons, then row by row",
+     "Left and right: from figure to figure",
+     "Enter in Edit: check again. Escape: leave it as it was"
+    ],
+    "phone": "The same order. Each row keeps its button at the right, the foot stands above the bottom edge with the button at full width.",
+    "a11y": [
+     "The figures are tabs, the list is their panel",
+     "When the check ends, the heading takes the focus and the three numbers are read out",
+     "Buttons name their address: \"Correct sofia@pinehillschool.exmaple\"",
+     "Bad is a word, not only a red number"
+    ],
+    "copy": [
+     "Say what is wrong in words: \"This mailbox no longer exists\", never a code",
+     "\"Did you mean sofia@pinehillschool.example?\"",
+     "\"A working address is not yet a yes to your newsletter.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "field",
+     "ref": "form-validation",
+     "how": "In a sign-up form one address is checked when the person leaves the field: \"Did you mean ...?\""
+    },
+    {
+     "formFactor": "spreadsheet",
+     "ref": "",
+     "how": "Two more columns: the answer and the reason"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A file in, three files out"
+    }
+   ],
+   "alternatives": [
+    "blocked-addresses",
+    "subscriber-table",
+    "imports-exports",
+    "form-validation"
+   ],
+   "states": [
+    "default",
+    "paste",
+    "checking",
+    "doubtful",
+    "all-good",
+    "added",
+    "empty"
+   ],
+   "height": 800,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "content",
+    "crm",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/messaging/subscriber-lists/check-addresses-first.html",
+   "preview": "web/messaging/subscriber-lists/previews/check-addresses-first.jpg",
+   "previewSize": [
+    888,
+    766
+   ],
+   "previewPhone": "web/messaging/subscriber-lists/previews/check-addresses-first-phone.jpg"
   },
   {
    "id": "close-friends-list",

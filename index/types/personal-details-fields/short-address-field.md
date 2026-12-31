@@ -77,5 +77,5 @@ Only the last fixed part shows: "…/events/". The full address is in the messag
 
 - [Username field](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/username-field.md): It suggests a username from your name, checks it and offers free ones.
 - [Live availability check](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/checks-while-you-type.md) in Text fields: Pause typing and the field says "free" or "taken", and offers free ones.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.
 - [Web address field](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/web-address-field.md): Type or paste a link in any form. It adds https:// and shows the page it found.

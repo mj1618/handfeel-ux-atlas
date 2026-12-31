@@ -2,8 +2,8 @@
   "id": "app-listings",
   "name": "App pages and install prompts",
   "section": "storefront",
-  "job": "Judge an app or extension before you install it, and get it onto your device.",
-  "summary": "App and plug-in pages with pictures, permissions or versions, and ways to install a website as an app.",
+  "job": "Judge an app or extension before you install it, get it onto your device, and start its jobs from there.",
+  "summary": "App and plug-in pages, ways to install a website as an app, and actions on the installed app’s icon.",
   "usefulness": 37,
   "aka": [
     "app store page",
@@ -24,7 +24,14 @@
     "app card",
     "app install flow",
     "beforeinstallprompt",
-    "install a web page as an app"
+    "install a web page as an app",
+    "app shortcuts",
+    "app icon shortcuts",
+    "jump list",
+    "home screen quick actions",
+    "long press app icon",
+    "dock menu",
+    "taskbar jump list"
   ],
   "tags": [
     "app",
@@ -36,7 +43,8 @@
     "versions",
     "screenshots",
     "home screen",
-    "pwa"
+    "pwa",
+    "shortcuts"
   ],
   "decide": [
     {
@@ -73,6 +81,11 @@
       "if": "People come back often but there is no such moment",
       "use": "install-banner",
       "because": "A slim bar from the third visit on reaches them without stopping them."
+    },
+    {
+      "if": "The app is installed, and people open it for the same few jobs",
+      "use": "actions-on-the-app-icon",
+      "because": "They hold the icon and are at the job in two presses. A help page or a hint has to tell them once."
     }
   ],
   "compare": {
@@ -132,6 +145,13 @@
         "2",
         "No",
         "Only with steps"
+      ],
+      "actions-on-the-app-icon": [
+        "How do I start faster?",
+        "The icon and its jobs",
+        "None, it is installed",
+        "No",
+        "Store apps yes, web apps no"
       ]
     }
   },
@@ -157,7 +177,8 @@
     "An average of all stars since the beginning, which hides that the last version is broken.",
     "A price that only shows up after installing.",
     "A new version that quietly takes more rights.",
-    "Sending people from a page that works to a store they did not ask for."
+    "Sending people from a page that works to a store they did not ask for.",
+    "Shortcuts named after screens (“Dashboard”) and not after jobs."
   ],
   "usedIn": [
     "app-home-pages",
@@ -172,7 +193,8 @@
     "plugin-managers",
     "connected-app-access",
     "device-permission-prompts",
-    "changelog-pages"
+    "changelog-pages",
+    "launchers"
   ],
   "sources": [
     {
@@ -260,6 +282,30 @@
       "url": "https://whatpwacando.today/installation",
       "publisher": "What PWA Can Do Today",
       "howUsed": "Which browser installs by itself, and the way by hand in Safari and Firefox.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Home Screen quick actions",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/home-screen-quick-actions",
+      "publisher": "Apple",
+      "howUsed": "At most four, titles that say the result, a subtitle only for context, recent things may change in ways people can predict.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Web app manifest: shortcuts",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/shortcuts",
+      "publisher": "MDN",
+      "howUsed": "Name and address of each job, most important first, the system may cut the list.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Get things done quickly with app shortcuts",
+      "url": "https://web.dev/articles/app-shortcuts",
+      "publisher": "web.dev",
+      "howUsed": "How they open on each system, three on Android, ten on Windows, fixed in the manifest.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -928,6 +974,114 @@
         "before-saving",
         "said-no",
         "installed"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "actions-on-the-app-icon",
+      "name": "App icon shortcuts",
+      "usefulness": 31,
+      "idea": "Hold or right-click the app’s icon and start a job, or go back to a recent thing.",
+      "bestFor": "Apps people open many times a day for the same two or three jobs: scan, new, search, what is late.",
+      "avoidWhen": "The app does one thing. Then opening it is the shortcut.",
+      "tradeoffs": {
+        "gains": [
+          "Starts a job without passing the first screen",
+          "Costs no room in the app",
+          "Four lines in a file for an installed web app"
+        ],
+        "costs": [
+          "Nobody sees that it is there",
+          "The system decides how many it shows, and web apps cannot change them while running"
+        ]
+      },
+      "seenIn": [
+        "Mail, Maps and Messages on iPhone",
+        "Installed web apps in Chrome and Edge"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The app’s icon on the Home Screen, or in the dock or taskbar",
+          "A menu at the icon. On a phone: up to four jobs with an icon and a few words, the most used nearest the icon",
+          "A second quiet line only when it says something new: “4 products”",
+          "On a computer: two jobs, then “Opened last” with up to three things by name",
+          "Below a line: what the system adds, such as Remove app or Quit"
+        ],
+        "flow": [
+          "Hold the icon for half a second, or right-click it: the menu opens at the icon and the rest steps back",
+          "Press a job: the app opens at that job, with the first field ready",
+          "Press a recent thing: it opens, and moves to the top of the list",
+          "Not signed in: the app asks for that first, then goes on to the job that was chosen"
+        ],
+        "behaviour": [
+          "A short press opens the app as always",
+          "Moving the finger more than 10 px, or letting go early, does not open the menu",
+          "The order is fixed. Only the recent things change, newest first",
+          "Put the most important first: Android shows three for a web app, Windows up to ten, iPhone four for an app from the store",
+          "A web app can only have fixed jobs, written in its manifest. For something recent, use one fixed line such as “Last product” that the app resolves",
+          "Each job has an own address inside the app, so it also works as a link",
+          "Jobs never delete, send or pay by themselves"
+        ],
+        "states": [
+          "Default: both menus open",
+          "Icon only: nothing shows that there are actions",
+          "Opened: the app stands at the chosen job",
+          "Signed out: sign in first, then the job",
+          "Nothing recent: only the fixed jobs"
+        ],
+        "keyboard": [
+          "Down on the icon, the menu key or Shift+F10: opens the menu",
+          "Up and down, Home, End: move. Enter: start. Escape: close, back to the icon"
+        ],
+        "phone": "The menu opens under the icon, or above it when there is no room below, 252 px wide with rows of 44 px.",
+        "a11y": [
+          "The icon says that it has a menu",
+          "Never the only way to a job: all of them are in the app too",
+          "Leave out your app’s name, the reader has just heard it"
+        ],
+        "copy": [
+          "Verb and thing in two to four words: “New alert”, “Scan a barcode”",
+          "No “Open Stock Alerts”: a short press does that"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Hold the icon on the Home Screen"
+        },
+        {
+          "formFactor": "computer",
+          "ref": "",
+          "how": "Right-click in the dock or the taskbar"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A complication that opens one job"
+        },
+        {
+          "formFactor": "home screen",
+          "ref": "",
+          "how": "A widget, when people want to see something and not only start it"
+        }
+      ],
+      "alternatives": [
+        "launchers",
+        "menus/short-action-list",
+        "browser-install-prompt"
+      ],
+      "states": [
+        "default",
+        "icon-only",
+        "opened",
+        "signed-out",
+        "nothing-recent"
       ],
       "height": 720,
       "width": "full",

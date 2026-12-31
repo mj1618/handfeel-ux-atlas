@@ -3,7 +3,7 @@
 
 Numbered steps, one person each. The next one can answer only when the one before has said yes.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Requests where a later yes depends on an earlier one: budget first, then the director, then finance. Also where the most expensive time should come last.
@@ -91,3 +91,5 @@ Amount and what it is on top, then the steps. Approve at full width in your step
 - [Approval thresholds](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md): Set who must approve up to which amount, and try the limits on an example.
 - [Waiting for approval banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/waiting-for-approval-banner.md): A box on top of the record says who must approve and since when, with Remind and Withdraw.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- Alternative to [Pass on an approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/hand-it-on.md): Hand it over, ask somebody first, or add one more approver, and see who acts next.
+- Alternative to [Promotion or change of role](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/new-role-and-pay.md) in Performance reviews: The new role, manager and pay stand beside the old ones, start on a day, and go out for approval.

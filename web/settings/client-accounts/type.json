@@ -3,7 +3,7 @@
   "name": "Client accounts",
   "section": "settings",
   "job": "Look after many client or branch accounts from one place.",
-  "summary": "Client table, one problem for many clients, templates, passed-down settings and one split bill.",
+  "summary": "Client table, deadline grid, one problem for many clients, templates, passed-down settings, split bill.",
   "usefulness": 40,
   "aka": [
     "sub-accounts",
@@ -20,7 +20,15 @@
     "tenant management",
     "multi-company",
     "organisation overview",
-    "managed accounts"
+    "managed accounts",
+    "practice dashboard",
+    "accountant client list",
+    "accounting practice management",
+    "deadline tracker",
+    "due dates by client",
+    "compliance calendar",
+    "workload board",
+    "bookkeeper client list"
   ],
   "tags": [
     "agency",
@@ -30,7 +38,10 @@
     "multi-tenant",
     "template",
     "inheritance",
-    "consolidated billing"
+    "consolidated billing",
+    "deadlines",
+    "practice",
+    "workload"
   ],
   "decide": [
     {
@@ -57,6 +68,11 @@
       "if": "You pay one bill and pass it on",
       "use": "one-bill-split",
       "because": "Each client’s share and what you keep are worked out to the cent."
+    },
+    {
+      "if": "You do the same jobs for every client, and each has its date",
+      "use": "deadline-grid",
+      "because": "One look shows what is late, what waits for the client, and which ones can go together."
     }
   ],
   "compare": {
@@ -108,6 +124,14 @@
         "Yes, all invoices",
         "Good",
         "Medium"
+      ],
+      "deadline-grid": [
+        "A client, jobs across",
+        "Work due, every day",
+        "5 to a few hundred",
+        "Yes, one job for many",
+        "Good, open jobs per client",
+        "High: a job engine"
       ]
     }
   },
@@ -119,7 +143,8 @@
     "Push a changed template to accounts already made from it: show first what each has changed itself",
     "Sum over all accounts on top: sales, visits, messages",
     "White label: your own logo and address in the client’s account",
-    "A note per client that only your team sees"
+    "A note per client that only your team sees",
+    "Months across instead of jobs, for one kind of job such as payroll"
   ],
   "pitfalls": [
     "Not saying in whose account somebody is. Every change there is real for a client.",
@@ -130,7 +155,8 @@
     "“All fine” when an account could not be checked. Say how old the information is.",
     "Shares that do not add up to the bill, because each was rounded by itself.",
     "Copying customers and messages with a template. Copy pages and settings only.",
-    "Showing one client’s name in an email to another."
+    "Showing one client’s name in an email to another.",
+    "A grid of coloured squares. Write the date and what is missing, and colour only what is late."
   ],
   "usedIn": [
     "settings-pages",
@@ -142,7 +168,8 @@
     "team-members",
     "permissions",
     "bulk-actions",
-    "confirmations"
+    "confirmations",
+    "calendars"
   ],
   "sources": [
     {
@@ -198,6 +225,22 @@
       "url": "https://www.odoo.com/documentation/18.0/applications/general/companies/multi_company.html",
       "publisher": "Odoo",
       "howUsed": "Several companies in one database: choosing the active ones, and records that are shared or belong to one",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Grid view",
+      "url": "https://www.thomsonreuters.com/en-gb/help/making-tax-digital-for-income-tax/manage-mtd-self-assessment-workflow-mgmt/screen-help/workflow-dashboard/grid-view.html",
+      "publisher": "Thomson Reuters",
+      "howUsed": "What a firm-wide list holds: client, period, submission deadline, own due date, status such as Awaiting client, assigned person",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Practice Management Dashboard",
+      "url": "https://capium.freshdesk.com/support/solutions/articles/9000165732-practice-management-dashboard",
+      "publisher": "Capium",
+      "howUsed": "Deadlines by state (due, overdue, submitted) and tasks per team member",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -311,6 +354,123 @@
         "accounting",
         "content",
         "support"
+      ]
+    },
+    {
+      "id": "deadline-grid",
+      "name": "Deadline grid by client",
+      "usefulness": 41,
+      "idea": "Clients down, jobs across. Each cell has the due date and what holds it up. Tick several, run one job.",
+      "bestFor": "Accountants, bookkeepers, payroll and any firm that does the same jobs for many clients.",
+      "avoidWhen": "Every client gets different work. Use a project list or a calendar.",
+      "tradeoffs": {
+        "gains": [
+          "Late, stuck and ready are seen without opening a client",
+          "One job for many clients goes in one run, and the ones that are not ready are left out by themselves"
+        ],
+        "costs": [
+          "More than about six jobs do not fit side by side",
+          "Useless if nobody keeps the states up to date, so the product has to set most of them"
+        ]
+      },
+      "seenIn": [
+        "Thomson Reuters Digita",
+        "Capium"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the count: “2 jobs are late, 7 more due this week”, and a line on how many of these cannot go yet",
+          "Search, By client / By person, whose clients, Only what is stuck",
+          "Head: Pay run, Activity statement, Tax return, Year-end accounts, each with “Tick 6 ready”",
+          "Row: tick, client and who looks after it, then a cell for each job",
+          "Cell: date on top, under it what holds it up in two or three words. Done is a grey tick, not needed is said in words",
+          "Bar at the bottom while something is ticked: how many clients, which job, how many are ready, Run for 5",
+          "By person: a column each for Priya, Malik and Rosa, their open jobs by date"
+        ],
+        "flow": [
+          "Read the first rows: the client whose job is late or due soonest stands on top",
+          "Press a cell: a small panel shows date, state, who does it, and the next step: Remind the client, It has come, Mark as ready or Run it",
+          "Press “Tick 6 ready” in a column, or tick clients yourself",
+          "Choose the job in the bar and press Run",
+          "Read who goes and who is left out and why, then press Run the pay",
+          "Each client reports by itself. One that fails keeps its place with Try again, the others go on",
+          "Switch to By person to see who has too much, and hand a job over in its panel"
+        ],
+        "behaviour": [
+          "Four states: ready, waits for the client, we are working on it, done",
+          "Only late dates are red. Due within 7 days and not ready is bold. Everything else is plain",
+          "The order is worked out when the page opens and does not move under your hand",
+          "Left out are clients that are not ready or do not need the job. The bar says how many before you press",
+          "The dialog says which clients go before anything is lodged or paid. The run goes on when the dialog is closed",
+          "Changes of state, reminders and handing over have Undo. A lodged return has none",
+          "The tick is for the client, the job is chosen once in the bar",
+          "By person shows the first 7 jobs of each and counts the rest"
+        ],
+        "states": [
+          "Default: 12 clients, 2 jobs late",
+          "One job: its panel is open",
+          "Ticked: bar with 5 ready and 1 not",
+          "One did not work: result of a run",
+          "By person",
+          "Nothing due: all done"
+        ],
+        "keyboard": [
+          "/: search",
+          "Arrow keys: from cell to cell. Home and End: first and last job of the client",
+          "Enter: opens the job",
+          "X: ticks the client",
+          "Escape: closes the panel, back to the cell"
+        ],
+        "phone": "Each client is a block with its open jobs as lines: job, date, what holds it up. Done and not needed are left out. The panel comes up as a sheet, the bar stays at the bottom in two lines.",
+        "a11y": [
+          "A real table with row and column heads",
+          "Each cell is a button with client, job, date and state in its name",
+          "One stop with Tab for all cells, then arrow keys",
+          "The result of a run is read out"
+        ],
+        "copy": [
+          "“5 days late”, then the date in the panel",
+          "What is missing, not a state: “14 receipts missing”, not “Pending”",
+          "“Run for 5”, not “Process”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Open jobs per client, and a push message in the morning with what is late"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The whole grid in landscape, blocks in portrait"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "On Monday to each person: their jobs of the week and who still owes something"
+        }
+      ],
+      "alternatives": [
+        "client-accounts/clients-with-problems",
+        "calendars/project-deadlines-on-a-month",
+        "client-accounts/same-problem-together"
+      ],
+      "states": [
+        "default",
+        "one-job",
+        "ticked",
+        "one-did-not-work",
+        "by-person",
+        "nothing-due"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "crm",
+        "any"
       ]
     },
     {

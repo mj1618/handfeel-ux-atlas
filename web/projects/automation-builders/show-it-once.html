@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record and repeat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .pg { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100dvh; } .pg > * { min-width: 0; }
+  .work { padding: 24px 24px 80px 32px; } .work h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .work > p { margin: 2px 0 16px; color: var(--text-muted); }
+  .side { border-left: 1px solid var(--line); padding: 24px 24px 40px; } .in { position: sticky; top: 24px; display: grid; gap: 16px; } .in h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .in h2:focus { outline: 0; } .in p { margin: 0; line-height: 21px; text-wrap: pretty; } .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
+  .rec { display: flex; gap: 8px; align-items: center; } .rec i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--bad); }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .r { display: grid; grid-template-columns: minmax(0, 1.5fr) 132px 132px 116px 88px; gap: 4px 12px; align-items: center; min-height: 52px; padding: 6px 8px; border-bottom: 1px solid var(--line); } .r .ui-select { min-width: 0; } .r.is-first { background: var(--wash-accent); } .r.is-now { background: var(--wash-1); } .r .ui-btn { justify-self: start; } .r [data-changed] select { font-weight: var(--fw-medium); border-color: var(--accent); }
+  .hd { min-height: 32px; border: 0; padding-block: 0; color: var(--text-muted); font-size: var(--fs-13); } .r .sent { display: flex; gap: 4px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .st { list-style: none; margin: 0; padding: 0; counter-reset: s; } .st li { counter-increment: s; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); line-height: 20px; } .st li::before { content: counter(s); color: var(--text-muted); font-variant-numeric: tabular-nums; } .st .ui-select { grid-column: 2; }
+  .do { display: flex; flex-wrap: wrap; gap: 8px; } .do .ui-btn--primary { flex: 1 1 auto; }
+  .left { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; line-height: 20px; }
+  @media (max-width: 1080px) { .pg { grid-template-columns: minmax(0, 1fr); } .side { order: -1; border: 0; border-bottom: 1px solid var(--line); padding: 20px 16px; } .in { position: static; max-width: 640px; } .work { padding: 20px 16px 80px; } }
+  @media (max-width: 1080px) { .side.is-rec { position: sticky; top: 0; z-index: 2; background: var(--surface); padding-block: 12px; } .is-rec .in { gap: 8px; } .is-rec .st li:not(:last-child) { display: none; } .r { scroll-margin-top: 220px; } }
+  @media (max-width: 700px) { .hd { display: none; } .r { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 12px 8px; } .r .ui-two { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <section class="work" aria-labelledby="wh"><h1 id="wh">Enquiries</h1><p id="ws"></p><div class="r hd" aria-hidden="true"><span>Name</span><span>Stage</span><span>Owner</span><span>Tag</span><span>Thanks</span></div><ul class="rows" id="rows"></ul></section>
+  <aside class="side" aria-label="Recorder"><div class="in" id="in"></div></aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), { icon, escape: esc } = ui, S = ui.state, clone = (x) => JSON.parse(JSON.stringify(x));
+const OPT = { stage: ['New', 'In conversation', 'Quote sent', 'Closed'], owner: ['Nobody', 'Sam Okoro', 'Priya Nair', 'Dana Brooks'], tag: ['None', 'Website', 'Large order', 'Follow up'] }, LAB = { stage: 'Stage', owner: 'Owner', tag: 'Tag' };
+let R = [['Hannah Whitfield', 'Whitfield Joinery', 'New'], ['Marcus Chen', 'Parkway Dental', 'New'], ['Aoife Gallagher-Montgomery', 'Gallagher and Partners', 'New'], ['Priyanka Desai', 'Desai Architects', 'Quote sent', 'Priya Nair'], ['Peter Novak', 'No email address', 'New'], ['Yuki Tanaka', 'Tanaka Imports', 'New'], ['Deshawn Brooks', 'Brooks Print', 'In conversation', 'Dana Brooks'], ['Lena Petrova', 'Harbour Hotel', 'New'], ['Tom Castellano', 'Castellano Bros', 'New'], ['Ines Carvalho', 'Carvalho Studio', 'New']].map(([n, c, stage, owner = 'Nobody'], i) => ({ i, n, c, stage, owner, tag: 'None', sent: stage !== 'New', mark: {} }));
+let base = null, mode = 'start', steps = [], first = null, was = null, scope = 'same', done = [], out = [], timer, now = -1, saved = null, todo = [];
+const f1 = (n) => n.split(' ')[0], noMail = (r) => r.c === 'No email address';
+const words = (s) => (s.k === 'mail' ? 'Send the thanks email' : s.k === 'stage' ? `Move to “${s.v}”` : s.k === 'owner' ? (s.v === 'Nobody' ? 'Take the owner away' : `Give it to ${s.v}`) : s.v === 'None' ? 'Take the tag away' : `Add tag “${s.v}”`);
+/* what the first row looked like before: that is what the others are compared with */
+const target = () => R.filter((r) => r !== first && !done.includes(r.i) && !out.some(([i]) => i === r.i) && (scope === 'same' ? r.stage === was.stage : r.i > first.i));
+const fresh = () => { mode = 'rec'; steps = []; first = null; was = null; done = []; out = []; base = null; saved = clone(R); };
+function record(r, k, v) { if (!first) { first = r; was = clone(saved[r.i]); } if (r !== first) return false; const old = steps.find((s) => s.k === k);
+  if (k !== 'mail' && v === was[k]) steps = steps.filter((s) => s !== old); else if (old) old.v = v; else steps.push({ k, v }); return true; }
+function play(r) { for (const s of steps) { if (s.k === 'mail') { if (noMail(r)) return 'has no email address'; } } steps.forEach((s) => { if (s.k === 'mail') { r.sent = true; r.mark.sent = 1; } else if (r[s.k] !== s.v) { r[s.k] = s.v; r.mark[s.k] = 1; } }); return ''; }
+function rows() {
+  $('ws').textContent = `${R.length} enquiries, ${R.filter((r) => r.stage === 'New').length} still new`;
+  $('rows').innerHTML = R.map((r) => `<li class="r${r === first && mode !== 'start' ? ' is-first' : ''}${now === r.i ? ' is-now' : ''}" data-i="${r.i}"><span class="ui-two ui-two--wrap"><span>${esc(r.n)}</span><small>${esc(r.c)}</small></span>${Object.keys(OPT).map((k) => `<span class="ui-select ui-select--sm" ${r.mark[k] ? 'data-changed' : ''}><select data-k="${k}" aria-label="${LAB[k]}, ${esc(r.n)}">${OPT[k].map((o) => `<option${o === r[k] ? ' selected' : ''}>${o}</option>`).join('')}</select></span>`).join('')}${r.sent ? `<span class="sent">${icon('check', 'sm')}Sent</span>` : `<button type="button" class="ui-btn ui-btn--sm" data-mail aria-label="Send thanks to ${esc(r.n)}">Send</button>`}</li>`).join('');
+}
+const list = (edit) => `<ol class="st">${steps.map((s, i) => `<li><span>${words(s)}</span>${edit ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${i}" aria-label="Remove step: ${esc(words(s))}">${icon('x', 'sm')}</button>${s.k === 'mail' ? '' : `<span class="ui-select ui-select--sm"><select data-s="${i}" aria-label="${LAB[s.k]} for every row">${OPT[s.k].map((o) => `<option${o === s.v ? ' selected' : ''}>${o}</option>`).join('')}</select></span>`}` : ''}</li>`).join('')}</ol>`;
+function panel(focus) {
+  const T = first && was ? target() : [], b = $('in');
+  if (mode === 'start') b.innerHTML = `<h2 id="t" tabindex="-1">Do it once, then let it repeat</h2><p>Press Record and handle one enquiry as you always do. Each thing you change becomes a step.</p><div class="do"><button type="button" class="ui-btn ui-btn--primary" id="rec">Record</button></div><p class="quiet">What you do while recording really happens.</p>`;
+  if (mode === 'rec') b.innerHTML = `<div class="rec"><i></i><h2 id="t" tabindex="-1">Recording${first ? ` with ${esc(f1(first.n))}` : ''}</h2></div>${steps.length ? list(false) : '<p>Now change one row: its stage, its owner, a tag, or send the thanks.</p>'}<div class="do"><button type="button" class="ui-btn ui-btn--primary" id="stop" ${steps.length ? '' : 'disabled'}>Stop recording</button><button type="button" class="ui-btn ui-btn--ghost" id="quit">Cancel</button></div>`;
+  if (mode === 'ready') b.innerHTML = `<div><h2 id="t" tabindex="-1">${steps.length ? `${steps.length} ${steps.length === 1 ? 'step' : 'steps'}, taken from ${esc(f1(first.n))}` : 'No steps left'}</h2><p class="quiet">Correct what is not right for every row.</p></div>${list(true)}
+    <div class="ui-field"><label class="ui-label" for="scope">Repeat for</label><span class="ui-select"><select id="scope"><option value="same" ${scope === 'same' ? 'selected' : ''}>Every row that was “${was.stage}” too</option><option value="below" ${scope === 'below' ? 'selected' : ''}>Every row below ${esc(f1(first.n))}</option></select></span>${done.length ? `<p class="ui-help">${done.map((i) => f1(R[i].n)).join(', ')} already done</p>` : ''}</div>
+    <div class="do"><button type="button" class="ui-btn ui-btn--primary" id="run" ${T.length && steps.length ? '' : 'disabled'}>${T.length ? `Run for ${T.length} ${T.length === 1 ? 'row' : 'rows'}` : 'No rows left'}</button><button type="button" class="ui-btn" id="one" ${T.length && steps.length ? '' : 'disabled'}>Try the next one</button><button type="button" class="ui-btn ui-btn--ghost" id="again">Record again</button></div>`;
+  if (mode === 'run') b.innerHTML = `<h2 id="t" tabindex="-1">Repeating</h2><p id="runp"></p><progress class="ui-progress ui-progress--thick" id="bar" aria-label="Rows done"></progress>${list(false)}<div class="do"><button type="button" class="ui-btn" id="halt">Stop</button></div>`;
+  if (mode === 'done') b.innerHTML = `<h2 id="t" tabindex="-1">${done.length} ${done.length === 1 ? 'row' : 'rows'} done${out.length ? `, ${out.length} left out` : ''}</h2>${out.length ? `<ul class="left">${out.map(([i, w]) => `<li><b>${esc(R[i].n)}</b> ${w}. Nothing was changed there.</li>`).join('')}</ul>` : ''}${T.length ? `<p>You stopped it. ${T.length} ${T.length === 1 ? 'row is' : 'rows are'} still as before.</p>` : ''}<div class="do"><button type="button" class="ui-btn ui-btn--primary" id="keep">Keep it as an automation</button><button type="button" class="ui-btn" id="undo">Undo all ${done.length}</button></div><p class="quiet">Kept, it runs by itself for each new enquiry.${steps.some((s) => s.k === 'mail') ? ' Emails that went out cannot be taken back.' : ''}</p>`;
+  if (mode === 'kept') b.innerHTML = `<h2 id="t" tabindex="-1">Kept as “Handle a new enquiry”</h2><p>It is off. Turn it on when you are sure about the steps.</p>${list(false)}<div class="do"><button type="button" class="ui-btn ui-btn--primary" id="on">Turn it on</button><button type="button" class="ui-btn" id="again">Record something else</button></div>`;
+  document.querySelector('.side').classList.toggle('is-rec', mode === 'rec'); if (focus) { $(focus)?.focus({ preventScroll: true }); if (focus === 't' && innerWidth <= 1080) scrollTo({ top: 0 }); }
+}
+const draw = (f) => { rows(); panel(f); };
+function run() { base ??= clone(R); todo = target().map((r) => r.i); const all = todo.length; let n = 0; mode = 'run'; draw('t');
+  const tick = () => { if (mode !== 'run') return; if (!todo.length) { now = -1; mode = 'done'; draw('t'); ui.say($('t').textContent); return; } const i = todo.shift(), bad = play(R[i]); now = i; bad ? out.push([i, bad]) : done.push(i); n++; rows(); $('bar').max = all; $('bar').value = n; $('runp').textContent = `${n} of ${all}: ${R[i].n}`; timer = setTimeout(tick, 450); }; tick(); }
+$('rows').addEventListener('change', (ev) => { const s = ev.target, r = R[+s.closest('[data-i]').dataset.i], k = s.dataset.k, v = s.value; r[k] = v; if (mode !== 'rec') { $('ws').textContent = `${R.length} enquiries, ${R.filter((x) => x.stage === 'New').length} still new`; return; }
+  if (!record(r, k, v)) { ui.toast(`That was another row. Only ${f1(first.n)} is recorded.`, { kind: 'info' }); return; } r.mark[k] = 1; s.closest('.r').classList.add('is-first'); s.parentElement.toggleAttribute('data-changed', v !== was[k]); panel(); ui.say(steps.length ? `Step taken down: ${words(steps.find((x) => x.k === k) ?? steps.at(-1))}` : 'Nothing recorded'); });
+$('rows').addEventListener('click', (ev) => { const b = ev.target.closest('[data-mail]'); if (!b) return; const r = R[+b.closest('[data-i]').dataset.i]; if (noMail(r)) return ui.toast(`${r.n} has no email address`, { kind: 'warn' }); r.sent = true; if (mode === 'rec' && !record(r, 'mail', 'yes')) ui.toast(`That was another row. Only ${f1(first.n)} is recorded.`, { kind: 'info' }); draw(); document.querySelector(`[data-i="${r.i}"] select`).focus(); });
+$('in').addEventListener('change', (ev) => { const s = ev.target; if (s.id === 'scope') { scope = s.value; panel('scope'); } if (s.dataset.s) { steps[+s.dataset.s].v = s.value; const i = s.dataset.s; panel(); document.querySelector(`[data-s="${i}"]`).focus(); } });
+$('in').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const id = b.id;
+  if (b.dataset.del) { const i = +b.dataset.del, s = steps[i]; steps.splice(i, 1); panel('t'); ui.toast(`Removed: ${words(s)}`, { action: 'Undo', onAction() { steps.splice(i, 0, s); panel(); } }); }
+  if (id === 'rec' || id === 'again') { if (id === 'again') R.forEach((r) => { r.mark = {}; }); fresh(); draw(); document.querySelector('#rows select').focus({ preventScroll: true }); ui.say('Recording. Change one row.'); }
+  if (id === 'stop') { mode = 'ready'; draw('t'); ui.settle($('in')); } if (id === 'quit') { R = clone(saved); mode = 'start'; first = null; draw('rec'); ui.toast('Not recorded. The row is as it was, except for emails already sent.'); }
+  if (id === 'one') { base ??= clone(R); const r = target()[0], bad = play(r); bad ? out.push([r.i, bad]) : done.push(r.i); now = r.i; draw('one'); $('one')?.disabled && $('t').focus(); document.querySelector(`[data-i="${r.i}"]`).scrollIntoView({ block: 'nearest' }); ui.toast(bad ? `${r.n} ${bad}. Left out.` : `Done for ${r.n}`, { kind: bad ? 'warn' : 'good' }); }
+  if (id === 'run') run(); if (id === 'halt') { clearTimeout(timer); now = -1; mode = 'done'; draw('t'); }
+  if (id === 'undo') { const mails = steps.some((s) => s.k === 'mail'), sent = R.map((r) => r.sent); R = clone(base); if (mails) R.forEach((r, i) => { r.sent = sent[i]; }); first = R[first.i]; done = []; out = []; base = null; mode = 'ready'; draw('t'); ui.toast(mails ? 'Undone. The emails stay sent.' : 'Undone'); }
+  if (id === 'keep') { mode = 'kept'; now = -1; draw('t'); } if (id === 'on') { b.className = 'ui-btn ui-btn--done'; b.innerHTML = icon('check') + 'On'; b.setAttribute('aria-disabled', 'true'); ui.say('It is on. It starts with the next enquiry.'); } });
+if (S !== 'start') { fresh(); if (S !== 'recording') { const h = R[0]; [['owner', 'Sam Okoro'], ['tag', 'Website'], ['mail', 'yes'], ['stage', 'In conversation']].forEach(([k, v]) => { record(h, k, v); if (k === 'mail') h.sent = true; else { h[k] = v; h.mark[k] = 1; } }); mode = 'ready'; } else { record(R[0], 'owner', 'Sam Okoro'); R[0].owner = 'Sam Okoro'; R[0].mark.owner = 1; } }
+if (S === 'done') { base = clone(R); target().forEach((r) => { const bad = play(r); bad ? out.push([r.i, bad]) : done.push(r.i); }); mode = 'done'; } if (S === 'kept') mode = 'kept';
+draw(); if (S === 'repeating') run();
+</script>
+</body>
+</html>

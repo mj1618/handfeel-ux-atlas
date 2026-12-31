@@ -3,7 +3,7 @@
 
 Treatments side by side; say what matters most to you, and that row comes first.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Conditions with a real choice: joint pain, contraception, prostate, back pain, dental work.

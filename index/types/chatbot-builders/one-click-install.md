@@ -74,4 +74,4 @@ One column at any width. The button fills the width.
 
 - [Chat widget setup with preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/widget-setup-with-preview.md): Set name, greeting and colour beside a live preview, then copy one line of code.
 - [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.

@@ -90,6 +90,7 @@ The year line goes away, because the list has the same order. Day and days left 
 - [Upgrade guide between versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upgrade-guide-between-versions.md): Pick the version you have and the one you want, and get one checklist for the jump.
 - [Policy changes page](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-changes-page.md) in Legal and policy pages: Shows only what changed, old wording beside new, and asks you to agree.
 - Alternative to [Product update email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/product-update-email.md) in Newsletters and promotion emails: Each new feature gets a picture of the screen, two sentences and a link that opens it.
+- Alternative to [Move to a new version](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/move-to-a-new-version.md) in About and version pages: Checks what will break, tries it on a copy, then moves, with a way back for 14 days.
 - Alternative to [Fee change: old and new side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/fee-change-old-and-new.md) in Rates and fees pages: Only the fees that change: price now, new price, and what it means for you.
 
 ## Tested by agents, not by people

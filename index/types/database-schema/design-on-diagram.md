@@ -78,3 +78,4 @@ The diagram shows names only and stands above the panel. Links are made with “
 - [Table designer form](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/table-designer.md): One table at a time: a row for each column with name, type, required and link.
 - [Database diagram (ER diagram)](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/database-diagram.md): Tables as boxes, links as lines; press a table for its fields and links in words.
 - [Diagram from text (schema as code)](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/diagram-from-text.md): Type tables and fields as short lines; the diagram beside them draws itself.
+- Alternative to [Record types and data model editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/record-types-and-links.md) in Database browsers: Add kinds of record, give them fields and link them in plain sentences. See it all as a diagram.

@@ -4,7 +4,7 @@
 Take someone from this page to an app or another site without losing them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: interstitial, handoff page, deep link page, open in app, open with, edit in, launch page, leaving site dialog, leaving notice, external link warning, exit notice, redirect page.
+7 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: interstitial, handoff page, deep link page, open in app, open with, edit in, launch page, leaving site dialog, leaving notice, external link warning, exit notice, redirect page, in-app browser, web view, custom tab, embedded browser, web page inside an app, browser bar.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you must say that a linked site is not yours: health, government, banking: **Leaving site dialog** (`leaving-site-dialog`). It names the site, and the page behind stays where it was.
 - If a file can be opened by several apps: **Open with menu** (`open-with-menu`). The app used last is one press. The others, and a plain copy, are one step away.
 - If other people write the links: comments, messages, forums: **External link warning page** (`link-warning-page`). It has room for the true address and can stop a dangerous one.
+- If people look at an outside page for a moment and then go on in your app: **Web page inside the app (in-app browser)** (`web-page-inside-the-app`). It lies over the app. Closing it brings them back to the same line.
 - If the link is your own and leads somewhere harmless: **External link** (`text-links/external-link`). A small arrow says enough. A notice on every link teaches people to press without reading.
 
 ## Compare
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | App or browser choice | Own page, before the content | One, later none | Card offers the download | Wrong guess | Two cards below each other |
 | Leaving site dialog | Over the page | Two | Not about apps | Mistaking whose site it is | Same dialog, wide buttons |
 | Open with menu | Button with an arrow | One, or two to change | Marked in the menu | Editing the wrong copy | Sheet from below |
+| Web page inside the app (in-app browser) | Over the app | One | You are in it | Losing your place | Sheet, pulled down to close |
 | External link warning page | Own page, before the site | Two | Not about apps | Fake and dangerous links | Same page |
 
 ## Options
@@ -55,7 +57,12 @@ A small window names the other site before the link opens. Best for: Sites that 
 A button opens the app used last. Its arrow lists the other apps. Best for: Files that several apps can edit, such as spreadsheets, documents, pictures and code. Avoid when: There is only one app: use the plain button.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/open-with-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/in-between-pages/previews/open-with-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/in-between-pages/previews/open-with-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/in-between-pages/open-with-menu.html)
 
-### 6. External link warning page (`link-warning-page`)
+### 6. Web page inside the app (in-app browser) (`web-page-inside-the-app`)
+
+A link opens over the app, with address, close and Open in browser. Close brings you back. Best for: Apps with messages, feeds or orders, where people follow a link for a minute and come back. Avoid when: The page needs a sign-in, a payment or a long read. Open the real browser: passwords, tabs and history are there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/web-page-inside-the-app.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/in-between-pages/previews/web-page-inside-the-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/in-between-pages/previews/web-page-inside-the-app-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/in-between-pages/web-page-inside-the-app.html)
+
+### 7. External link warning page (`link-warning-page`)
 
 A page shows where a link really leads before you follow it. Best for: Links that other people write: comments, chat, forums, support messages, marketplaces. Avoid when: Links your own team wrote.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/link-warning-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/in-between-pages/previews/link-warning-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/in-between-pages/previews/link-warning-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/in-between-pages/link-warning-page.html)
@@ -72,6 +79,6 @@ A page shows where a link really leads before you follow it. Best for: Links tha
 
 ## Often used with it
 
-[Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md)
+[Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=in-between-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.json

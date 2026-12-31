@@ -3,7 +3,7 @@
 
 A small dot marks something new; press the dot to read what it does.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small new features on a page people already know, wanted by some of them.
@@ -80,3 +80,4 @@ The card comes up at the bottom of the screen and the dot stays in view. The dot
 - [Tooltip tour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/tooltip-tour.md): A small card points at one thing after another; press Next to go on.
 - [Help popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
 - Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/announcement-dialog.md): One big piece of news in the middle of the screen, with a picture and one button.
+- Alternative to [Tip of the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/tip-now-and-then.md): A small card teaches one trick at the start of the day, while loading, or in an empty corner.

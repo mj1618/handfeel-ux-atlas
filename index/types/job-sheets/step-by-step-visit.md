@@ -3,7 +3,7 @@
 
 The visit one step at a time: drive, before, work, parts, sign, each with one large button.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Many similar visits, new people, subcontractors, gloves and bad light.
@@ -83,3 +83,4 @@ Made for it: heading on top, large button at the thumb, 60 px high.
 
 - [One check at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/one-check-at-a-time.md) in Inspections and safety checklists: One question fills the screen with three large buttons; Pass moves on by itself.
 - [Job sheet on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/job-sheet-page.md): Customer, tasks, parts, photos and time on one page, filled in while you work.
+- Alternative to [On my way message](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/on-my-way-message.md): One press texts the customer who comes and when. A second press says you are late.

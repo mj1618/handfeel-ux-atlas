@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File settings with live preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The import page: a head that says where you are, the work, and a foot with the one main button */
+  .imp { display: flex; flex-direction: column; min-height: 100dvh; background: var(--surface); }
+  .imp__head { display: flex; align-items: center; gap: var(--sp-6); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); }
+  .imp__head h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); white-space: nowrap; } .imp__head .ui-steps { flex: 0 1 600px; margin: 0 auto; white-space: nowrap; }
+  .imp__body { flex: 1; width: 100%; max-width: 1104px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); } .imp__body h2 { margin: 0; } .imp__lead { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+  html { scroll-padding-bottom: 80px; } .ui-toasts { bottom: 76px; }
+  .imp__foot { position: sticky; z-index: 5; bottom: 0; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-top: 1px solid var(--line); background: var(--surface); } .imp__foot p { flex: 1; min-width: 0; margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 639px) {
+    .imp__head { flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); } .imp__head h1 { flex: 1; white-space: normal; } .imp__head .ui-steps { order: 3; flex: 1 0 100%; margin: 0; } .imp__head .ui-steps > li:not([aria-current]) { flex: 0 1 40px !important; }
+    .imp__body { padding: var(--sp-5) var(--sp-4) var(--sp-8); } html { scroll-padding-bottom: 150px; } .ui-toasts { bottom: 132px; }
+    .imp__foot { flex-wrap: wrap; padding: var(--sp-3) var(--sp-4); } .imp__foot p { flex: 1 0 100%; } .imp__foot .ui-btn--primary { flex: 1; }
+  }
+  .imp__body { max-width: 1240px; }
+  .file { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--sp-3); margin-top: var(--sp-1); color: var(--text-muted); } .file b { color: var(--text); font-weight: var(--fw-medium); }
+  .set { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-4); margin: var(--sp-6) 0 var(--sp-5); } .set .ui-field { min-width: 0; } .other { margin-top: var(--sp-2); }
+  .verdict { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); min-height: 48px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  .verdict p { flex: 1 1 260px; margin: 0; } .verdict > .ui-icon { flex: none; color: var(--good); } .verdict.is-bad > .ui-icon { color: var(--bad); } .verdict.is-bad { background: color-mix(in oklab, var(--bad) 6%, var(--surface)); }
+  .sheet { overflow-x: auto; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--r-lg) var(--r-lg); } .sheet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sheet table { width: 100%; border-collapse: collapse; } .sheet :is(td, th) { height: 40px; padding: 0 var(--sp-3); border-top: 1px solid var(--line); text-align: left; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; font-weight: var(--fw-regular); }
+  .sheet table > :first-child > tr:first-child > * { border-top: 0; } .sheet .n { width: 1%; padding: 0 var(--sp-1); position: sticky; left: 0; z-index: 1; background: var(--surface); border-right: 1px solid var(--line); text-align: center; } .sheet .n button { min-width: 36px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .sheet .is-num { text-align: right; font-variant-numeric: tabular-nums; } .sheet .heads th:not(.n) { background: var(--surface-2); font-weight: var(--fw-strong); } .sheet .heads .n { background: var(--surface-2); } .sheet .skip td { color: var(--text-muted); }
+  .sheet .kinds th { height: 48px; overflow: visible; } .sheet .kinds .ui-select { width: 104px; } .sheet .gone { color: var(--text-muted); text-decoration: line-through; } .sheet .wrong { color: var(--bad); font-weight: var(--fw-medium); }
+  .below { margin: var(--sp-3) 0 0; color: var(--text-muted); font-size: var(--fs-13); } .end { max-width: 480px; margin: 12vh auto 0; outline: 0; }
+  @media (max-width: 859px) { .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 639px) { .sheet :is(td, th) { height: 44px; } .sheet .n button { min-width: 44px; min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="imp">
+  <header class="imp__head"><h1>Import customers</h1><ol class="ui-steps" id="steps"></ol><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="leave" aria-label="Leave the import"><i data-ui-icon="x"></i></button></header>
+  <main class="imp__body">
+    <section id="work">
+      <h2 class="ui-title">Does the file fall into the right columns?</h2>
+      <p class="file"><b id="fname"></b><span id="fsize"></span><button class="ui-btn ui-btn--link" type="button" id="choose">Choose another file</button><input type="file" id="pick" accept=".csv,.txt,.tsv,text/*" hidden></p>
+      <div class="set">
+        <div class="ui-field"><label class="ui-label" for="sep">Columns split by</label><span class="ui-select"><select id="sep"><option value=";">Semicolon ;</option><option value=",">Comma ,</option><option value="tab">Tab</option><option value="|">Bar |</option><option value="other">Another sign</option></select></span><input class="ui-input other" id="other" maxlength="1" aria-label="The sign between columns" hidden></div>
+        <div class="ui-field"><label class="ui-label" for="enc">Letters</label><span class="ui-select"><select id="enc"><option value="utf-8">Unicode (UTF-8)</option><option value="windows-1252">Western (Windows)</option><option value="macintosh">Western (old Mac)</option><option value="windows-1250">Central European</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="date">Dates are written</label><span class="ui-select"><select id="date"><option value="dmy">Day first, 31/12/2026</option><option value="mdy">Month first, 12/31/2026</option><option value="ymd">Year first, 2026-12-31</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="num">Numbers are written</label><span class="ui-select"><select id="num"><option value=".">1,250.00</option><option value=",">1.250,00</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="top">Headings</label><span class="ui-select"><select id="top"></select></span></div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+      <div class="sheet" id="sheet" tabindex="0" role="region" aria-label="First rows of the file"></div>
+      <p class="below" id="below"></p>
+    </section>
+    <section class="end" id="end" hidden tabindex="-1"></section>
+  </main>
+  <footer class="imp__foot" id="foot"><p id="says"></p><button class="ui-btn" type="button" id="guess">Set for me again</button><button class="ui-btn ui-btn--primary" type="button" id="next">Next: match columns</button></footer>
+</div>
+<script>
+const el = (i) => document.getElementById(i), esc = ui.escape, n0 = (n) => new Intl.NumberFormat('en-AU').format(n), many = (n, one, more = `${one}s`) => `${n0(n)} ${n === 1 ? one : more}`;
+/* ---------- The sample file: customers out of an old accounting program, saved in Windows letters ---------- */
+const FIRST = 'Amelia Zoë René Priya Marcus Sofía Liam Hannah Omar Chloé Lachlan Mei Jürgen Aisha Rubén Grace Samuel Ingrid Hugo Nadia'.split(' ');
+const LAST = "Hartley Müller Raghunathan Webb Muñoz O'Brien Fischer Haddad Okafor Campbell Lin Lefèvre Rahman Morgan Sutherland Larsen Bennett Petrov Gallagher Vandersloot-Papadimitriou Kerr Aziz Marsh".split(' ');
+const TRADES = ['Joinery', 'Interiors', 'Plumbing', 'Landscapes', 'Property Group', 'Electrical', 'Building Co', 'Kitchens', 'Physiotherapy and Sports Rehabilitation Centre', 'Primary School'];
+const CODES = ['3220', '0800', '3350', '3011', '0822', '3550', '3030', '3228'], two = (n) => String(n).padStart(2, '0'), plain = (t) => t.normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase();
+function sample({ odd = false, top = true } = {}) {
+  const rows = Array.from({ length: 640 }, (_, i) => { const f = FIRST[i % 20], l = LAST[(5 * i + Math.floor(i / 20)) % 23], h = (i * 2654435761) >>> 0, firm = odd && (i === 2 || i === 411) ? `${l}; Sons Roofing` : `${l} ${TRADES[(h >>> 5) % 10]}`;
+    return [`${f} ${l}`, firm, `${plain(f)}@${plain(firm).slice(0, 14)}.example`, `0491 570 ${100 + (h >>> 7) % 900}`, CODES[(h >>> 11) % 8], `${two(i ? 1 + (h >>> 3) % 28 : 3)}/${two(i ? 1 + (h >>> 8) % 12 : 4)}/${2016 + (h >>> 13) % 10}`, i % 4 ? '0.00' : new Intl.NumberFormat('en-AU', { minimumFractionDigits: 2 }).format(((h >>> 10) % 60) * 62.5)].join(';'); });
+  const text = [...(top ? ['Customers of Harrow Street Supplies', 'Saved on 28/12/2026', '', 'Customer;Business;E-mail;Tel no.;Postcode;Customer since;Owes'] : []), ...rows].join('\r\n');
+  return Uint8Array.from(text, (c) => c.charCodeAt(0));   // one byte for each letter, as Windows-1252 has it
+}
+/* ---------- Reading ---------- */
+function split(text, sep) {
+  const out = []; let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i];
+    if (quoted) { if (c === '"') { if (text[i + 1] === '"') { cell += c; i++; } else quoted = false; } else cell += c; }
+    else if (c === '"' && !cell) quoted = true; else if (c === sep) { row.push(cell); cell = ''; } else if (c === '\n') { row.push(cell.replace(/\r$/, '')); out.push(row); row = []; cell = ''; } else cell += c; }
+  if (cell || row.length) { row.push(cell); out.push(row); } return out;
+}
+const decode = (enc) => new TextDecoder(enc).decode(job.bytes), usual = (rows) => { const m = {}; rows.forEach((r) => { if (r.length > 1 || r[0]) m[r.length] = (m[r.length] || 0) + 1; }); return +(Object.entries(m).sort((a, b) => b[1] - a[1])[0]?.[0] || 1); };
+const SIGNS = { ';': 'Semicolon', ',': 'Comma', tab: 'Tab', '|': 'Bar' }, sign = (s) => s === 'tab' ? '\t' : s;
+function bestSign(text) { const part = text.split('\n').slice(0, 60).join('\n'); return Object.keys(SIGNS).map((s) => { const rows = split(part, sign(s)), w = usual(rows); return [s, w > 1 ? w * rows.filter((r) => r.length === w).length : 0]; }).sort((a, b) => b[1] - a[1])[0]; }
+const DATE = /^(\d{1,4})[\/.\-](\d{1,2})[\/.\-](\d{1,4})$/;
+function readDate(t, order) { const m = t.trim().match(DATE); if (!m) return null; const [a, b, c] = m.slice(1).map(Number), [y, mo, d] = order === 'ymd' ? [a, b, c] : order === 'mdy' ? [c, a, b] : [c, b, a]; if (y < 1900 || mo < 1 || mo > 12 || d < 1 || d > new Date(y, mo, 0).getDate()) return null; return `${d} ${ui.date.MONTHS[mo - 1].slice(0, 3)} ${y}`; }
+function readNumber(t, dot) { const s = dot === ',' ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, ''); const ok = dot === ',' ? /^-?\d{1,3}(\.?\d{3})*(,\d+)?$/ : /^-?\d{1,3}(,?\d{3})*(\.\d+)?$/; return ok.test(t.trim()) ? +s : null; }
+let job = {}, set = {}, kinds = [], read = {}, only = false;
+function guess() {
+  set.enc = new TextDecoder('utf-8').decode(job.bytes).includes('\ufffd') ? 'windows-1252' : 'utf-8'; const text = decode(set.enc); set.sep = bestSign(text)[1] ? bestSign(text)[0] : ','; set.other = '';
+  const rows = split(text, sign(set.sep)), w = usual(rows), at = rows.findIndex((r) => r.length === w), first = rows[at] || [], hasHead = !first.some((c) => /\d/.test(c)); set.top = hasHead ? at + 1 : 0;
+  const cells = rows.slice(at + 1).flat().filter((c) => DATE.test(c)); set.date = ['dmy', 'mdy', 'ymd'].sort((a, b) => cells.filter((c) => readDate(c, b)).length - cells.filter((c) => readDate(c, a)).length)[0]; set.num = '.'; kinds = [];
+}
+const sepNow = () => set.sep === 'other' ? set.other || '\u0000' : sign(set.sep);
+function work() {
+  const rows = split(decode(set.enc), sepNow()), w = usual(rows), start = set.top || rows.findIndex((r) => r.length === w) + 0, heads = set.top ? rows[set.top - 1] : null;
+  const data = rows.slice(start).map((r, i) => ({ no: start + i + 1, r })).filter((x) => x.r.length > 1 || x.r[0]);
+  if (kinds.length !== w) kinds = Array.from({ length: w }, (_, c) => { const s = data.slice(0, 80).map((x) => x.r[c]).filter(Boolean); const part = (f) => s.length && s.filter(f).length / s.length > .8; return part((t) => DATE.test(t)) ? 'date' : part((t) => /^-?[\d.,]*[.,]\d\d$/.test(t)) ? 'number' : 'text'; });
+  const p = { uneven: 0, letters: 0, dates: 0, numbers: 0, zeros: 0 };
+  data.forEach((x) => { x.bad = false; if (x.r.length !== w) { p.uneven++; x.bad = true; } if (x.r.some((c) => c.includes('\ufffd'))) { p.letters++; x.bad = true; }
+    kinds.forEach((k, c) => { const t = x.r[c]; if (!t) return; if (k === 'date' && !readDate(t, set.date)) { p.dates++; x.bad = true; } if (k === 'number') { if (readNumber(t, set.num) === null) { p.numbers++; x.bad = true; } else if (/^0\d/.test(t)) { p.zeros++; x.bad = true; } } }); });
+  read = { rows, w, start, heads, data, p, bad: data.filter((x) => x.bad).length };
+}
+function verdict() {
+  const { w, p, data, bad } = read, text = decode(set.enc), best = bestSign(text), otherDate = ['dmy', 'mdy', 'ymd'].find((o) => o !== set.date && kinds.some((k, c) => k === 'date' && data.every((x) => !x.r[c] || readDate(x.r[c], o))));
+  let msg = '', fix = null;
+  if (w === 1 && best[1]) { msg = 'Everything is in one column.'; fix = ['sep', best[0], `Split at ${SIGNS[best[0]].toLowerCase()}`]; }
+  else if (p.letters) { msg = `${many(p.letters, 'row has', 'rows have')} letters that cannot be read.`; fix = ['enc', 'windows-1252', 'Try Western letters']; }
+  else if (p.uneven) { msg = `${many(p.uneven, 'row does', 'rows do')} not have ${w} columns.`; if (best[0] !== set.sep && p.uneven > 20) fix = ['sep', best[0], `Split at ${SIGNS[best[0]].toLowerCase()}`]; }
+  else if (p.dates) { msg = `${many(p.dates, 'date does', 'dates do')} not exist when read this way.`; if (otherDate) fix = ['date', otherDate, { dmy: 'Read day first', mdy: 'Read month first', ymd: 'Read year first' }[otherDate]]; }
+  else if (p.numbers) { msg = `${many(p.numbers, 'value is', 'values are')} not a number.`; }
+  else if (p.zeros) msg = `${many(p.zeros, 'value loses', 'values lose')} the zero in front as a number. Postcodes and phone numbers are text.`;
+  return { ok: !msg, msg: msg || `${n0(data.length)} rows, and each has ${w} columns.`, fix, bad };
+}
+/* ---------- Showing ---------- */
+const KIND = { text: 'Text', date: 'Date', number: 'Number', out: 'Leave out' };
+const mark = (t) => esc(t).replace(/\ufffd/g, '<span class="wrong">\ufffd</span>');
+function cell(t, k) { if (t === undefined) return '<td class="wrong">missing</td>'; if (k === 'out') return `<td class="gone">${esc(t)}</td>`; if (!t) return '<td></td>'; if (k === 'date') { const d = readDate(t, set.date); return d ? `<td>${d}</td>` : `<td class="wrong">${esc(t)}</td>`; } if (k === 'number') { const n = readNumber(t, set.num); return n === null ? `<td class="is-num wrong">${esc(t)}</td>` : `<td class="is-num${/^0\d/.test(t) ? ' wrong' : ''}">${/[.,]\d\d$/.test(t) ? ui.money(n, '') : n}</td>`; } return `<td title="${esc(t)}">${mark(t)}</td>`; }
+function draw() {
+  work(); const { w, rows, start, heads, data } = read, v = verdict(), box = el('verdict'); if (!v.bad) only = false;
+  box.className = `verdict${v.ok ? '' : ' is-bad'}`; box.innerHTML = `${ui.icon(v.ok ? 'check-circle' : 'alert')}<p role="status">${v.msg}</p>${v.fix ? `<button class="ui-btn ui-btn--sm" type="button" data-fix="${v.fix[0]}" data-to="${esc(v.fix[1])}">${v.fix[2]}</button>` : ''}${v.bad && v.bad < data.length ? `<button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" id="only" aria-pressed="${only}">Only these rows</button>` : ''}`;
+  const shown = (only ? data.filter((x) => x.bad) : data).slice(0, 8), widest = Math.max(w, ...shown.map((x) => x.r.length)), no = (n, what) => `<${what} class="n"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-head="${n}" aria-label="Row ${n}. Use it as headings">${n}</button></${what}>`;
+  const skipped = rows.slice(0, set.top ? set.top - 1 : start).map((r, i) => `<tr class="skip">${no(i + 1, 'td')}<td colspan="${widest}">${esc(r.join(sepNow() === '\u0000' ? '' : sepNow())) || 'Empty row'}, left out</td></tr>`).join('');
+  el('sheet').innerHTML = `<table><thead><tr class="kinds"><th class="n"><span class="ui-sr">Row</span></th>${kinds.map((k, c) => `<th><span class="ui-select ui-select--sm"><select id="k${c}" data-kind="${c}" aria-label="Column ${c + 1}${heads ? `, ${esc(heads[c] || '')}` : ''}, kind">${Object.entries(KIND).map(([a, b]) => `<option value="${a}" ${a === k ? 'selected' : ''}>${b}</option>`).join('')}</select></span></th>`).join('')}${widest > w ? `<th colspan="${widest - w}" class="wrong">Too many</th>` : ''}</tr></thead><tbody>${skipped}<tr class="heads">${heads ? no(set.top, 'th') : '<th class="n"></th>'}${kinds.map((k, c) => `<th scope="col" class="${k === 'number' ? 'is-num' : ''} ${k === 'out' ? 'gone' : ''}">${heads ? mark(heads[c] || '') || 'No heading' : `Column ${c + 1}`}</th>`).join('')}${widest > w ? `<th colspan="${widest - w}"></th>` : ''}</tr>${shown.map((x) => `<tr>${no(x.no, 'td')}${Array.from({ length: w }, (_, c) => cell(x.r[c], kinds[c])).join('')}${x.r.slice(w).map((t) => `<td class="wrong">${esc(t)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const all = only ? data.filter((x) => x.bad).length : data.length; el('below').textContent = `${all > shown.length ? `Rows ${n0(shown[0].no)} to ${n0(shown.at(-1).no)}, and ${n0(all - shown.length)} more like them. ` : ''}Press a row number if the headings are in that row.`;
+  for (const k of ['sep', 'enc', 'date', 'num']) el(k).value = set[k]; el('other').hidden = set.sep !== 'other';
+  el('top').innerHTML = `<option value="0">There are none</option>${rows.slice(0, Math.max(6, set.top)).map((_, i) => `<option value="${i + 1}">In row ${i + 1}</option>`).join('')}`; el('top').value = set.top;
+  const cols = kinds.filter((k) => k !== 'out').length; el('says').textContent = w === 1 ? 'One column is not enough to import customers.' : `${many(data.length, 'row')} in ${many(cols, 'column')}.${v.ok ? '' : ` ${many(v.bad, 'row')} to look at; they can also be repaired later.`} Nothing is saved yet.`; el('next').disabled = w === 1;
+}
+const focusOn = (s) => document.querySelector(s)?.focus({ preventScroll: true });
+function change(k, v) { set[k] = k === 'top' ? +v : v; if (k === 'sep') { kinds = []; if (v === 'other') { set.other = ''; } } draw(); }
+for (const k of ['sep', 'enc', 'date', 'num', 'top']) el(k).addEventListener('change', (e) => { change(k, e.target.value); if (k === 'sep' && set.sep === 'other') { el('other').value = ''; el('other').focus(); } });
+el('other').addEventListener('input', (e) => { set.other = e.target.value; kinds = []; draw(); });
+el('sheet').addEventListener('change', (e) => { const c = e.target.dataset.kind; if (c !== undefined) { kinds[+c] = e.target.value; draw(); focusOn(`#k${c}`); } });
+el('sheet').addEventListener('click', (e) => { const b = e.target.closest('[data-head]'); if (!b) return; const n = +b.dataset.head; set.top = set.top === n ? 0 : n; draw(); focusOn(`[data-head="${n}"]`); ui.say(set.top ? `Headings are in row ${n}` : 'No headings'); });
+el('verdict').addEventListener('click', (e) => { const f = e.target.closest('[data-fix]'); if (f) { const k = f.dataset.fix; change(k, f.dataset.to); el(k).focus(); } if (e.target.closest('#only')) { only = !only; draw(); focusOn('#only'); } });
+el('guess').onclick = () => { guess(); only = false; draw(); ui.toast('Set the way the file looks to us', { kind: 'info' }); };
+el('choose').onclick = () => el('pick').click();
+el('pick').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; if (f.size > 5e6) { ui.toast('This demo reads files up to 5 MB', { kind: 'bad' }); return; } job = { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) }; guess(); only = false; title(); draw(); };
+el('leave').onclick = () => ui.toast('This would leave. The file and its settings are kept for 7 days.', { kind: 'info' });
+const title = () => { el('fname').textContent = job.name; el('fsize').textContent = `${n0(Math.ceil(job.bytes.length / 1024))} KB`; };
+const steps = (n) => { el('steps').innerHTML = ['Upload', 'File settings', 'Match columns', 'Import'].map((s, i) => `<li ${i < n ? 'class="is-done"' : i === n ? 'aria-current="step"' : ''}>${s}</li>`).join(''); };
+function onward() { el('work').hidden = true; el('foot').hidden = true; steps(2); const e = el('end'), cols = kinds.filter((k) => k !== 'out').length; e.hidden = false; e.innerHTML = `<h2 class="ui-title">The file is read</h2><p class="imp__lead">${many(read.data.length, 'row')} in ${many(cols, 'column')} go on to matching. The settings are kept for the next file from the same program.</p><p style="margin-top:var(--sp-5)"><button class="ui-btn" type="button" id="back">Back to the file settings</button></p>`; e.focus({ preventScroll: true }); ui.settle(e); el('back').onclick = () => { back(); el('next').focus(); }; }
+function back() { el('work').hidden = false; el('foot').hidden = false; el('end').hidden = true; steps(1); }
+el('next').onclick = onward;
+document.addEventListener('ui:state', () => { const s = ui.state; job = { name: 'customers-2026.csv', bytes: sample({ odd: s === 'uneven-rows', top: s !== 'no-headings' }) }; guess(); only = false; if (s === 'wrong-separator') set.sep = ','; if (s === 'one-column') set.sep = 'tab'; if (s === 'wrong-letters') set.enc = 'utf-8'; if (s === 'wrong-dates') set.date = 'mdy'; kinds = []; back(); title(); draw(); if (s === 'next') onward(); });
+</script>
+</body>
+</html>

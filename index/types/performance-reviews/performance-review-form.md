@@ -3,7 +3,7 @@
 
 Goal by goal: the result, what the employee said, and the manager's rating beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Half-yearly or yearly reviews in any company. Also the self-review, which is the same form with one side.
@@ -82,4 +82,5 @@ One column. For each goal the result, then the employee's side, then the manager
 - [Two-sided performance review](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/two-sided-performance-review.md) in Hiring and performance reviews: Employee and manager answer the same questions, then see both answers side by side.
 - [One-on-one check-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/one-on-one-check-in.md): A list both can add to. What you do not get to moves to the next talk by itself.
 - [360-degree feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/360-degree-feedback.md): Colleagues answer the same questions. A line shows how far their view is from your own.
+- Alternative to [Promotion or change of role](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/new-role-and-pay.md): The new role, manager and pay stand beside the old ones, start on a day, and go out for approval.
 - Alternative to [Rating calibration grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/rating-calibration-grid.md): Managers down, ratings across, names in the squares. See who rates higher than the rest.

@@ -3,8 +3,8 @@
 
 Reach the tools for what is on screen, with the most used closest.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: toolbar, command bar, action bar, menu bar, menubar, ribbon, floating toolbar, bubble menu, formatting bar, contextual toolbar, tool palette, toolbox, overflow menu, responsive toolbar, selection toolbar, tabbed toolbar, icon bar, app menu.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: toolbars/status-bar-at-the-bottom, toolbars/tools-that-share-a-button.
+9 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: toolbar, command bar, action bar, menu bar, menubar, ribbon, floating toolbar, bubble menu, formatting bar, contextual toolbar, tool palette, toolbox, overflow menu, responsive toolbar, selection toolbar, tabbed toolbar, icon bar, app menu, status bar, bottom status strip, info bar, footer bar, app status footer, phone status bar, editor status bar, bottom strip, status bar message, hint line, tool group flyout, nested tools, long-press tool menu.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the tool has more than about thirty commands, used by people who know desktop software: **Menu bar** (`everything-by-name`). Every command has a name, a place and its shortcut. Put a small toolbar beside it for the daily ones.
 - If there are thirty or more commands and people look for them by picture and group: **Ribbon (tabbed toolbar)** (`ribbon`). It shows large, named tools by task, but takes about 140 px of height.
 - If people place marks or shapes on a page, plan or picture: **Tool palette** (`tool-palette`). They choose what the pointer does first, then point at the place.
+- If people ask “is it saved?”, “how many?” or “how large is this?” while they work: **Status bar** (`status-bar-at-the-bottom`). It answers without a press and stays out of the way. Put nothing there that somebody must see.
+- If the palette has more tools than fit, and several are kin, such as box, circle and arrow: **Tool group flyout** (`tools-that-share-a-button`). Five buttons hold eleven tools, and the last one used is on top. Keep a second way in besides holding.
 
 ## Compare
 
@@ -26,8 +28,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Contextual toolbar | 5 to 12 for each thing | 1, if the thing is selected | After selecting something | One row | Bar above the keyboard |
 | Floating selection toolbar | 5 to 8 | 1, right at the words | No, until words are selected | None at rest | Bar above the keyboard |
 | Menu bar | 30 to 200 | 2 or 3 | Yes, by name or search | One slim row | Menu button and sheet |
+| Status bar | 3 to 7 facts, few tools | 1, for zoom or page | No, easy to overlook | One slim row below | Three parts, rest under “…” |
 | Tool palette | 5 to 12 | 2, tool then page | Yes, but icons only | Narrow column at the side | Row at the bottom |
 | Ribbon (tabbed toolbar) | 30 to 100 | 1, or 2 on another tab | Yes, large with words | About 140 px high | Strip that scrolls sideways |
+| Tool group flyout | 10 to 40, in groups | 2, or 3 inside a group | Only the last one used | Narrow column at the side | Row at the bottom, opens upwards |
 
 ## Options
 
@@ -56,15 +60,25 @@ Select words or a picture and a small bar of tools appears right above. Best for
 A row of words such as File, Edit and View, each opening a menu of commands. Best for: Large tools with thirty or more commands: editors, spreadsheets, report builders, accounting on a desktop. Avoid when: The product has a handful of commands, or the words would be pages. Use buttons or a navbar. In the test: Never the fastest, but all five jobs are where their names say. Good for the commands people use once a month.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/everything-by-name.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/everything-by-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/everything-by-name-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/everything-by-name.html)
 
-### 6. Tool palette (`tool-palette`)
+### 6. Status bar (`status-bar-at-the-bottom`)
+
+A slim strip at the bottom says whether it is saved, how much there is, and how large you see it. Best for: Editors, tables, maps and other windows where people work for a long time. Avoid when: Something needs an answer or stops the work: use a message or a banner. On short pages nobody looks down there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/status-bar-at-the-bottom.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/status-bar-at-the-bottom.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/status-bar-at-the-bottom-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/status-bar-at-the-bottom.html)
+
+### 7. Tool palette (`tool-palette`)
 
 Pick a tool from a strip at the side, then press or drag on the page to use it. Best for: Marking up PDFs, plans and photos, whiteboards, floor plans, page and image design. Avoid when: The tools change something that is already selected. A toolbar needs one step less. In the test: Feels like a pen in the hand: choose it, use it, and it goes back. It is for marking up, not for changing text.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/tool-palette.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/tool-palette.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/tool-palette-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/tool-palette.html)
 
-### 7. Ribbon (tabbed toolbar) (`ribbon`)
+### 8. Ribbon (tabbed toolbar) (`ribbon`)
 
 Tabs such as Home and Insert, each showing large named tools in labelled groups. Best for: Document, report and planning tools with thirty to a hundred commands, used on large screens. Avoid when: The page needs its height, most work is on phones, or there are fewer than about twenty tools. In the test: On a computer almost everything is in sight and named. On a phone it is a long strip you have to swipe.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/ribbon.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/ribbon.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/ribbon-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/ribbon.html)
+
+### 9. Tool group flyout (`tools-that-share-a-button`)
+
+Similar tools share one button. It shows the last one used; hold it to see the others. Best for: Drawing, marking and design tools with 10 to 40 tools and little room. Avoid when: There is room for every tool, or people come once a month: use a plain tool palette.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/tools-that-share-a-button.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/tools-that-share-a-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/tools-that-share-a-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/tools-that-share-a-button.html)
 
 ## Pitfalls
 
@@ -82,6 +96,7 @@ Tabs such as Home and Insert, each showing large named tools in labelled groups.
 - Undo is missing, so people do not dare to try a tool.
 - A menu bar used for the pages of a website. That is a navbar, with links.
 - On a phone the bar at the bottom ends up behind the keyboard.
+- An error that shows only in the status bar. People look at their work, not at the edge.
 
 ## Test results
 
@@ -114,6 +129,6 @@ Goals:
 
 ## Often used with it
 
-[Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Row density and display settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Archive, print, swap, lock and other single-job buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons.md)
+[Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Row density and display settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Archive, print, swap, lock and other single-job buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=toolbars. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.json

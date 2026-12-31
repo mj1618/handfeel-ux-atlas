@@ -3,7 +3,7 @@
  "name": "Record pages and their headers",
  "section": "page-headers",
  "job": "Show one customer, order or case, and what to do next.",
- "summary": "How one record is laid out: header, details, activity, related records and actions.",
+ "summary": "How one record is laid out: header, details, activity, related records, actions, closed state and where it is used.",
  "usefulness": 87,
  "aka": [
   "detail page",
@@ -19,7 +19,18 @@
   "related documents",
   "connected records",
   "smart buttons",
-  "what changed"
+  "what changed",
+  "closed record",
+  "reopen case",
+  "reopen ticket",
+  "reopen deal",
+  "undo close",
+  "where used",
+  "where-used list",
+  "used in",
+  "in use warning",
+  "dependencies",
+  "part usage"
  ],
  "tags": [
   "record",
@@ -31,7 +42,10 @@
   "related records",
   "invoice",
   "last visit",
-  "missing step"
+  "missing step",
+  "closed",
+  "reopen",
+  "dependencies"
  ],
  "decide": [
   {
@@ -78,6 +92,16 @@
    "if": "People read, check or print the whole record, or look for a word anywhere in it",
    "use": "sections-on-one-page",
    "because": "Everything is on one page and one jump away, and the browser's own search and print just work. Small changes are slow: handing over took four presses in the test."
+  },
+  {
+   "if": "Closed cases, repairs or deals come back now and then",
+   "use": "closed-with-reopen",
+   "because": "It says who closed it and why, and opening it again keeps the reason, the step and the history. Not tested yet."
+  },
+  {
+   "if": "Other records are built from this one: a part, a price, a template, a field",
+   "use": "used-in-these-places",
+   "because": "It counts what would break and offers a replacement before anything is removed. Not tested yet."
   }
  ],
  "compare": {
@@ -161,6 +185,22 @@
     "Best for repeated decisions",
     "Any width",
     "Buttons at the bottom"
+   ],
+   "closed-with-reopen": [
+    "Best for how it ended",
+    "All of it, closing in bold",
+    "Weak, one linked job",
+    "Reopen, then the next step",
+    "900 px and up",
+    "Banner first, Reopen full width"
+   ],
+   "used-in-these-places": [
+    "Best for what depends on it",
+    "None, it is about places",
+    "Best for everything using it",
+    "Only inside Remove and Change",
+    "900 px and up",
+    "Places first, details last"
    ]
   }
  },
@@ -189,7 +229,9 @@
   "Opening a second field throws away what was typed in the first. Save it, or ask before it goes.",
   "The money part is hidden from some people, but the same amount is still in the next step, the activity or a file name.",
   "A document that is not due yet looks like one that was forgotten. Say when it comes, and mark only what is late.",
-  "Everything counts as a change, the hourly sync too, and after a week nobody reads the line."
+  "Everything counts as a change, the hourly sync too, and after a week nobody reads the line.",
+  "A closed record opens again without a reason, and nobody can count why work comes back.",
+  "Remove says only \"Are you sure?\" while eight other records need the thing. Say how many and which."
  ],
  "usedIn": [
   "crm-screen",
@@ -206,7 +248,8 @@
   "tabs",
   "status-labels",
   "comments",
-  "wayfinding"
+  "wayfinding",
+  "confirmations"
  ],
  "sources": [
   {
@@ -327,6 +370,46 @@
    "publisher": "Google",
    "howUsed": "A dot on the last edit says that somebody changed the file since you last viewed it. The changes themselves are in the version history.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Manage reopened tickets in help desk",
+   "url": "https://knowledge.hubspot.com/help-desk/manage-reopened-tickets-in-help-desk",
+   "publisher": "HubSpot",
+   "howUsed": "Always, within a time frame or never. Later replies start a new linked ticket, and automatic replies do not reopen.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Reopen leads",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/sales/re-open-lead-sales",
+   "publisher": "Microsoft",
+   "howUsed": "A closed lead is reopened with all it already holds, instead of typing it again.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Item Where Used report",
+   "url": "https://docs.frappe.io/erpnext/item-where-used-report",
+   "publisher": "Frappe",
+   "howUsed": "Answers which parts lists and bundles use an item, and leaves out orders and invoices.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Item where used",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/asset-management/controlling-and-reporting/item-where-used",
+   "publisher": "Microsoft",
+   "howUsed": "Opened from the pages of parts and job types, and grouped by the kind of place.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Organize, delete and export properties",
+   "url": "https://knowledge.hubspot.com/properties/organize-and-export-properties",
+   "publisher": "HubSpot",
+   "howUsed": "A property can be archived only when nothing that needs it uses it.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -905,7 +988,12 @@
     "crm",
     "property"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "record-pages/used-in-these-places",
+     "as": "alternative"
+    }
+   ],
    "path": "web/page-headers/record-pages/related-documents-bar.html",
    "preview": "web/page-headers/record-pages/previews/related-documents-bar.jpg",
    "previewSize": [
@@ -1189,6 +1277,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "record-pages/closed-with-reopen",
+     "as": "alternative"
+    },
+    {
      "ref": "help-desk-screen/full-ticket-page",
      "as": "alternative"
     },
@@ -1205,6 +1297,133 @@
     765
    ],
    "previewPhone": "web/page-headers/record-pages/previews/stage-on-top-phone.jpg"
+  },
+  {
+   "id": "closed-with-reopen",
+   "name": "Closed record with Reopen",
+   "usefulness": 58,
+   "idea": "A banner says who closed it and why; Reopen asks for a reason and the step it goes back to.",
+   "bestFor": "Cases, repairs, deals, claims and tasks that sometimes come back after they were closed.",
+   "avoidWhen": "A closed record may never change, such as a paid invoice: make a new one that corrects it.",
+   "tradeoffs": {
+    "gains": [
+     "The history stays in one place instead of a second record",
+     "The reason and the step are kept, so you can count what comes back",
+     "A customer’s reply is not lost in a closed case"
+    ],
+    "costs": [
+     "Reports by closing date change after a reopen",
+     "Needs a limit, or old cases come back for ever",
+     "A \"thank you\" can open it again"
+    ]
+   },
+   "seenIn": [
+    "HubSpot help desk (always, within a time frame, or never)",
+    "Dynamics 365 Sales (reopen a disqualified lead)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and the state \"Closed\" in grey",
+     "Banner: \"Closed on Fri 20 March by Ottilie Brandt\", why, and until when a reply opens it again. Reopen at the right",
+     "Activity with every step, the closing in bold. A box for notes, with \"A note does not reopen the job\"",
+     "Details at the right begin with how it ended: result, picked up, how long it took, guarantee",
+     "Dialog: why, what happened, goes back to, assigned to, tell the customer"
+    ],
+    "flow": [
+     "Press Reopen. Choose why: the same fault is back, something was left to do, closed by mistake.",
+     "The reason sets the step it returns to and whether the customer is told. Both can be changed.",
+     "Press Reopen job: the state, the banner and the details change, and the next step appears under the banner.",
+     "Or the customer replies to the last email: the job opens by itself, goes to the person who had it last, and the banner says why.",
+     "Close again stands in the banner, for a reply that was only a thank you."
+    ],
+    "behaviour": [
+     "A closed record is read only. Notes are still possible and do not open it",
+     "A reason is required. It is written into the activity with the step",
+     "A reply within 14 days opens it. Automatic replies such as \"out of office\" never do",
+     "After 14 days there is no Reopen: \"Start a linked job\" copies customer and thing, and links both",
+     "The time is counted from the day it was closed last",
+     "Money stays as it was: a paid invoice is never opened with the case. New work gets a price of its own, or is free under the guarantee",
+     "The first closing stays in the activity. Nothing is overwritten",
+     "Undo in the message for 10 seconds"
+    ],
+    "states": [
+     "Closed",
+     "Reopening: the dialog",
+     "Reopened by a person",
+     "Reopened by a reply",
+     "Closed long ago: linked job instead",
+     "No permission: ask somebody"
+    ],
+    "keyboard": [
+     "Tab: Reopen is the first button of the record",
+     "Up and down: the reason",
+     "Enter: reopens, or shows that a reason is missing",
+     "After it, the focus is on the first line of the banner"
+    ],
+    "phone": "The banner is one column with Reopen across its width. The dialog comes up from the bottom, with its buttons fixed.",
+    "a11y": [
+     "The banner is a region named \"State of this job\"",
+     "State is words, not only grey",
+     "The missing reason is said at the group and takes the focus",
+     "After reopening, the banner takes no press for half a second, so a double press does not close it again"
+    ],
+    "copy": [
+     "Say who, when and why in the banner, not \"This record is locked\"",
+     "Say what a reply will do before it happens: \"If Tomas replies before Fri 3 April, the job opens again by itself\"",
+     "Reasons are what people say: \"The same fault is back\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "record-pages-on-phone",
+     "how": "The same banner on top. Reopen opens a sheet with the reasons as large rows."
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The closing email says until when a reply opens it again."
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "\"Reopened by Tomas\" with his sentence, and one button: Close again."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Reopen repair 2207, the same fault is back.\" It says the step and the person, and asks for a yes."
+    }
+   ],
+   "alternatives": [
+    "stage-on-top",
+    "support-inboxes/three-pane-support-inbox",
+    "status-labels/state-with-reason",
+    "confirmations/do-it-and-offer-undo",
+    "change-history/record-history-panel"
+   ],
+   "states": [
+    "default",
+    "reopening",
+    "reopened",
+    "reopened-by-a-reply",
+    "closed-long-ago",
+    "no-permission"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-headers/record-pages/closed-with-reopen.html",
+   "preview": "web/page-headers/record-pages/previews/closed-with-reopen.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/page-headers/record-pages/previews/closed-with-reopen-phone.jpg"
   },
   {
    "id": "sections-on-one-page",
@@ -1638,6 +1857,132 @@
     720
    ],
    "previewPhone": "web/page-headers/record-pages/previews/through-the-list-phone.jpg"
+  },
+  {
+   "id": "used-in-these-places",
+   "name": "Record page with where-used list",
+   "usefulness": 47,
+   "idea": "A count and a list say what depends on this record, before you change or remove it.",
+   "bestFor": "Things that others are built from: parts, products, prices, templates, custom fields, components, files.",
+   "avoidWhen": "Records nobody points to, such as one order or one message.",
+   "tradeoffs": {
+    "gains": [
+     "You see what would break before you press Remove",
+     "Each place is one press away, at the right line",
+     "The dialog offers a way out: replace it, or stop it for new work"
+    ],
+    "costs": [
+     "Every kind of link has to be counted, or the list gives false safety",
+     "Slow to work out when there are thousands",
+     "Dull on records that are used once"
+    ]
+   },
+   "seenIn": [
+    "ERPNext (Item Where Used report)",
+    "Dynamics 365 (Item where used)",
+    "HubSpot (a property in use cannot be archived until it is removed from the tools that use it)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, state, number and supplier of the part. Change price and Remove at the right",
+     "\"Used in 14 places\", and under it how many would break and of which kind",
+     "The places in groups, those that would break first. Each group says what would happen there",
+     "Each row: name, whose it is and by when, how many are in it, an arrow",
+     "A last line on finished jobs, which keep their own copy",
+     "Details of the part at the right"
+    ],
+    "flow": [
+     "Read the count before you touch anything. Press a row to open that place at the line with the part.",
+     "Remove: the dialog repeats the count and asks what should happen: another part in its place, or keep it there and stop it for new work.",
+     "Choose the other part: price, stock and what must be ordered stand under it.",
+     "Change price: the dialog says which places follow and which keep the old price, and the button counts them.",
+     "After it the page says what was done. Bring back and Undo are there."
+    ],
+    "behaviour": [
+     "Counted live when the page opens, and again when the dialog opens",
+     "Order: what would break first, then what only changes. In a group, the nearest day first",
+     "Nothing is removed while something would break. The way out is replace or stop",
+     "Not used anywhere: Remove works at once, with Undo and without a question",
+     "Sent quotes and finished jobs keep the name and price they had",
+     "Over 20 places there is a search, and each group shows 5 with \"Show 20 more of 243\"",
+     "Places somebody may not open are counted, with who can tell more. Never hide them",
+     "A removed part can be brought back for 30 days"
+    ],
+    "states": [
+     "Used in 14 places",
+     "Removing: the dialog",
+     "Changing the price: who follows",
+     "Stopped for new work",
+     "Not used anywhere",
+     "Hundreds of places, with search",
+     "Some places you cannot open"
+    ],
+    "keyboard": [
+     "Tab: Change price, Remove, then the places",
+     "Enter on a place: opens it",
+     "Up and down in the dialog: the two ways out",
+     "After Show more, the focus is on the first new row"
+    ],
+    "phone": "Change price and Remove share the width under the title. Each group has its warning under its name, and the count of pieces is left out. The details of the part come last.",
+    "a11y": [
+     "The places are headings with lists, so a screen reader can jump between kinds",
+     "Would break is said in words beside the sign",
+     "The line with the count is announced after a search",
+     "The dialog’s title is the count"
+    ],
+    "copy": [
+     "Say what would happen there: \"Could not be finished\", not \"Dependency\"",
+     "Put the number on the button: \"Change price in 4 places\"",
+     "Say what does not change: \"8 places keep $118.00, because the customer has seen it\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "record-pages-on-phone",
+     "how": "A row \"Used in 14 places\" on the record opens the list as a page of its own."
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A side panel \"Used in\" beside the editor, as design and code tools have it."
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "record-pages-on-terminal",
+     "how": "A command that lists the places, and a remove that refuses with the count."
+    }
+   ],
+   "alternatives": [
+    "confirmations/say-what-it-does",
+    "confirmations/move-things-first",
+    "related-documents-bar",
+    "tabbed-record",
+    "change-history/undo-bulk-change"
+   ],
+   "states": [
+    "default",
+    "removing",
+    "changing-the-price",
+    "stopped",
+    "not-used",
+    "many-places",
+    "some-hidden"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-headers/record-pages/used-in-these-places.html",
+   "preview": "web/page-headers/record-pages/previews/used-in-these-places.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/page-headers/record-pages/previews/used-in-these-places-phone.jpg"
   }
  ],
  "created": "2026-12-28",

@@ -3,7 +3,7 @@
 
 Pick an approved text, fill in the blanks, see the message, send it to the customer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: WhatsApp and text messages that a business starts: deliveries, reminders, call-backs.
@@ -79,3 +79,4 @@ One column: chosen template as a button that opens the list, then the fields, th
 - [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
 - [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- Alternative to [Chat templates that need approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/approved-before-use.md) in Message and email templates: Each text shows waiting, approved or refused, and the old one runs until the new one passes.

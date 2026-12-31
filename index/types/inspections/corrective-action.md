@@ -3,7 +3,7 @@
 
 Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where one person finds the fault and another repairs it.

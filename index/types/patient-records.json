@@ -3,7 +3,7 @@
  "name": "Patient records and visit notes",
  "section": "page-examples",
  "job": "See the right patient, what is dangerous for them, and write down the visit.",
- "summary": "Visit note, patient banner, medication list, patient search and scored questionnaire.",
+ "summary": "Visit note, patient banner, medicines, signed medicine chart, patient search and scored questionnaires.",
  "usefulness": 49,
  "aka": [
   "clinical note",
@@ -33,7 +33,12 @@
   "depression and anxiety assessment",
   "electronic medical record",
   "EHR",
-  "EMR"
+  "EMR",
+  "medication administration record",
+  "MAR",
+  "eMAR",
+  "MAR chart",
+  "drug chart"
  ],
  "tags": [
   "health",
@@ -41,7 +46,9 @@
   "patient",
   "allergy",
   "medicine",
-  "score"
+  "score",
+  "ward",
+  "barcode"
  ],
  "decide": [
   {
@@ -88,6 +95,11 @@
    "if": "Patients or carers need to know what to take now",
    "use": "medicines-by-time",
    "because": "It follows the day, not the alphabet, and shows what was missed."
+  },
+  {
+   "if": "Nurses give medicines and must prove each dose",
+   "use": "sign-each-dose",
+   "because": "Every due time has its box with initials and time, or the reason why not, after wristband and pack are scanned."
   }
  ],
  "compare": {
@@ -171,6 +183,14 @@
     "Missed or double doses",
     "Made for it",
     "Medium"
+   ],
+   "sign-each-dose": [
+    "Ward and care home nurses",
+    "Was this dose given, by whom?",
+    "Fast: scan, scan, sign",
+    "Wrong patient, dose given twice",
+    "Due list first, chart scrolls",
+    "High: scanners, order data"
    ]
   }
  },
@@ -179,10 +199,10 @@
   "A colour band under the banner for one kind of alert, such as isolation. Keep the words too",
   "Photo instead of initials in the banner",
   "Medication list grouped by reason or by prescriber",
-  "A “given” column with the nurse’s initials instead of a tick: the ward drug chart",
   "Face match or a wristband scan as another way into the same check page",
   "Any validated questionnaire in place of the back one: PHQ-9, GAD-7, pain and function scores. Use its exact words and score bands",
-  "Dose times as clock times or as parts of the day"
+  "Dose times as clock times or as parts of the day",
+  "A second nurse’s signature on the medicine chart for insulin and other high-risk medicines"
  ],
  "pitfalls": [
   "Showing “no allergies” when nobody asked. “None known”, “not asked” and a list are three different things.",
@@ -193,7 +213,8 @@
   "Showing a score while answers are missing, or rewording a validated question. Both make the number worthless.",
   "A dangerous answer in a questionnaire that waits for the visit. Act on it at once.",
   "Losing the patient’s name when the page scrolls.",
-  "Deleting stopped medicines. People need to know what was tried and why it ended."
+  "Deleting stopped medicines. People need to know what was tried and why it ended.",
+  "An empty box in a medicine chart that says nothing. Not given needs a reason, and not signed must stand out."
  ],
  "usedIn": [
   "health-screen",
@@ -313,6 +334,22 @@
    "publisher": "Wikipedia",
    "howUsed": "A chart by day and time where each dose is signed when given. Used for medicines-by-time.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "eMAR module",
+   "url": "https://knowledge.hhaexchange.com/enterprise/Content/Documentation/Patient/Pat-N-eMAR.htm",
+   "publisher": "HHAeXchange",
+   "howUsed": "A grid of medicines by date and time. Given shows initials, late and not given have their own mark with the reason, and a signature can be taken back with a reason.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Bar code medication administration",
+   "url": "https://en.wikipedia.org/wiki/Bar_code_medication_administration",
+   "publisher": "Wikipedia",
+   "howUsed": "Scanning to check patient, medicine, dose, route and time. First used in hospitals of Veterans Affairs. Basis for the two scans before signing.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -438,8 +475,8 @@
    "path": "web/page-examples/patient-records/sectioned-visit-note.html",
    "preview": "web/page-examples/patient-records/previews/sectioned-visit-note.jpg",
    "previewSize": [
-    1200,
-    800
+    1680,
+    582
    ],
    "previewPhone": "web/page-examples/patient-records/previews/sectioned-visit-note-phone.jpg"
   },
@@ -684,7 +721,7 @@
      "as": "alternative"
     },
     {
-     "ref": "medicines-and-interactions/interaction-checker",
+     "ref": "patient-records/sign-each-dose",
      "as": "alternative"
     }
    ],
@@ -1264,6 +1301,132 @@
    "previewPhone": "web/page-examples/patient-records/previews/questionnaire-score-table-phone.jpg"
   },
   {
+   "id": "sign-each-dose",
+   "name": "Medicine chart: sign for each dose (MAR)",
+   "usefulness": 35,
+   "idea": "A grid of medicines and due times over seven days. Scan patient and pack, then sign each dose.",
+   "bestFor": "Hospital wards, care homes and home nursing, where several people give medicines to one person",
+   "avoidWhen": "People take their medicines themselves: a list by time of day is enough",
+   "tradeoffs": {
+    "gains": [
+     "Each dose has a name and a time behind it",
+     "A dose that nobody signed cannot hide",
+     "The wrong patient or pack is stopped before it is given"
+    ],
+    "costs": [
+     "Two scans for each dose",
+     "Needs codes on wristbands and packs",
+     "A week of columns is wide"
+    ]
+   },
+   "seenIn": [
+    "HHAeXchange",
+    "Hospitals of the US Department of Veterans Affairs"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Patient banner that stays: name, birth date, number, ward and bed, allergies",
+     "Title with the time and the number of doses due",
+     "Chart or Due now, and “Scan to give”",
+     "Chart: medicine with dose and how at the left, one row for each due time, seven days across, today last and shaded",
+     "Box: initials and time. Or the reason why not. Or Due, Later, Not signed",
+     "Names behind the initials",
+     "When needed: last dose, how many in 24 hours, Give",
+     "Check: 1 wristband, 2 pack, 3 give it and sign. Not given at the left"
+    ],
+    "flow": [
+     "Press a Due box, or Scan to give",
+     "Scan the wristband, then the pack. Each turns into a line with a tick",
+     "Read due time and last dose, give it, press “Sign: given 8:20 am”",
+     "The next due medicine comes up. The wristband stays checked",
+     "Or press Not given, choose a reason and sign that"
+    ],
+    "behaviour": [
+     "Sign works only after both scans",
+     "From Scan to give no box is chosen first: the pack decides which dose it is",
+     "Wrong wristband, other medicine, other strength or an allergy stop with a sentence that says what was scanned. Nothing can be signed",
+     "A dose already signed or not due yet says so, with who and when",
+     "A number can be typed where a code cannot be read",
+     "Not given needs a reason: Refused, Asleep, Not to eat or drink, Being sick, Not in stock, Doctor said to hold, Other. Other needs a note",
+     "A past box without a signature is red and says Not signed. Only the person who gave the dose can sign, so the button asks them",
+     "Late doses show the real time and “late”",
+     "An own entry can be crossed out with a reason. It stays in the history. Undo is there right after signing",
+     "Closing the check forgets the wristband"
+    ],
+    "states": [
+     "Default: chart with two doses due and one from yesterday not signed",
+     "Due list",
+     "At the bedside: patient checked, pack next",
+     "Wrong pack",
+     "Not given: reasons",
+     "Nobody signed: yesterday’s empty box",
+     "All signed"
+    ],
+    "keyboard": [
+     "Arrow keys: from box to box",
+     "Enter: open a box",
+     "Enter in the scan field: check the number, as a scanner does",
+     "Enter after the second scan: sign",
+     "Escape: close without signing"
+    ],
+    "phone": "Opens on Due now: one medicine per row with Not given and Give, then doses not signed, when needed, later and signed. The chart is one press away, starts at today and scrolls sideways with the medicine held at the left.",
+    "a11y": [
+     "Every box is a button with medicine, day, time and result in its name",
+     "The result of a scan is read out, a stop is an alert",
+     "Refused, late and not signed are words, not only colours"
+    ],
+    "copy": [
+     "“This is metformin 1,000 mg. The dose is 500 mg. Do not give it.”",
+     "The button says what is signed: “Sign: given 8:20 am”, “Sign: not given”",
+     "Reasons in plain words, not number codes"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The due list with the camera as the scanner"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "On the medicine trolley: due doses of the ward by bed at the left, the check at the right"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "watch/task-lists-on-watch",
+     "how": "Which bed has a dose due, without signing"
+    }
+   ],
+   "alternatives": [
+    "medicines-by-time",
+    "medication-list"
+   ],
+   "states": [
+    "default",
+    "due-list",
+    "at-the-bedside",
+    "wrong-pack",
+    "not-given",
+    "nobody-signed",
+    "all-signed"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/patient-records/sign-each-dose.html",
+   "preview": "web/page-examples/patient-records/previews/sign-each-dose.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/page-examples/patient-records/previews/sign-each-dose-phone.jpg"
+  },
+  {
    "id": "medicines-by-time",
    "name": "Medicines by time of day",
    "usefulness": 34,
@@ -1368,6 +1531,10 @@
     "health"
    ],
    "linkedFrom": [
+    {
+     "ref": "patient-records/sign-each-dose",
+     "as": "alternative"
+    },
     {
      "ref": "medicines-and-interactions/add-a-medicine",
      "as": "alternative"

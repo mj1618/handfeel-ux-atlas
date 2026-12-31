@@ -3,7 +3,7 @@
 
 A strip of icons. Rest the pointer on it and the full menu opens over the page.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wide tables, boards and dashboards used all day at a desk with a mouse, where people change page a few times an hour.

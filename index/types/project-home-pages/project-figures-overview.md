@@ -3,7 +3,7 @@
 
 Four big figures: done, late, launch date, budget. Press one to see what is behind it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Leads who answer for a date and a budget, where tasks and costs are recorded every week.
@@ -92,6 +92,7 @@ The figures stand two by two across the full width. Tables lose their least impo
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - [Record page with highlights strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
+- Alternative to [Building site overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages/building-site-overview.md): Opens on the site today: weather that stops work, newest photos, open questions, people, money.
 
 ## Tested by agents, not by people
 

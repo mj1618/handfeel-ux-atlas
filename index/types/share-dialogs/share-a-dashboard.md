@@ -3,7 +3,7 @@
 
 Four tabs: people, public link, embed code, PDF. A picture shows what they will see.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dashboards and reports with live figures that go to colleagues, clients, a website or a meeting
@@ -94,3 +94,4 @@ A sheet from the bottom. The tabs stay on top, the settings follow, and the pict
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
 - [Dashboards list with folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/dashboards-list.md) in Report library pages: All dashboards with a small picture. Star the ones you use, file the rest in folders.
 - Alternative to [Copy link to this view](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-table-views/copy-view-link.md) in Sharing rows and views of a table: A share button makes a short link: always up to date, or exactly these rows.
+- Alternative to [Badge for other websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/badge-for-other-sites.md): Choose what the badge shows, see it on a light and a dark page, then copy the code.

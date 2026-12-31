@@ -3,7 +3,7 @@
 
 Tick the gift card at checkout, and choose another way to pay for the rest.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every checkout that takes gift cards: orders rarely cost exactly what is on the card.
@@ -79,3 +79,4 @@ One column: gift cards, the rest, then the sum with the button.
 - [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
 - [Add a gift card to your account](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/add-to-account-balance.md): Type the code once; its money joins your balance and comes off the next order.
 - Alternative to [Pay with several methods](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/pay-with-several-methods.md) in Payment fields: Add a gift card, credit or another card, each with its own amount, until nothing is left to pay.
+- Alternative to [Store credit in several pots](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/credits-with-end-dates.md): Refunds, gifts and benefits are separate pots with their own end date. What ends first is spent first.

@@ -3,7 +3,7 @@
 
 Choose the medicine, strength, dose and days; the label beside it shows what the patient reads.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, dentists and online doctors. The one to start with.
@@ -83,5 +83,5 @@ One column. How often takes the full width, the pairs stand side by side. The la
 - [Repeat prescription request](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/repeat-prescription.md) in Patient registration and requests: Shows how many days each medicine lasts, ticks what runs out, and orders it.
 - [Approve repeat prescriptions in a batch](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/approve-repeats.md) in Patient registration and requests: Requests within your limits go in one press. The others say why they need a look.
 - Alternative to [Blocking interaction alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/interaction-stop-dialog.md) in Medicines and interaction warnings: Signing opens a dialog: do not give these together. Order something else, or give a reason.
+- Alternative to [Order basket for tests and medicines](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/basket-of-orders.md): Tests, medicines, diet and nursing gather in one basket; a ready set fills it, one signature sends it.
 - Alternative to [Add a medicine by name](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/add-a-medicine.md) in Medicines and interaction warnings: Type three letters, pick the name, press the strength. Time and amount are already filled in.
-- Alternative to [Weight-based dose calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/weight-based-dose.md) in Medical calculators and triage: Type the weight; see how many millilitres to draw up, on a syringe.

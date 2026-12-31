@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass on an approval</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  h1, h2, h3, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+/* This option */
+  h1:focus, h2:focus { outline: none; }
+  .req { max-width: 720px; margin-inline: auto; width: 100%; gap: var(--sp-5); }
+  .top { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; } .top b { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .top p { flex: 1 0 100%; color: var(--text-muted); line-height: 21px; }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); background: var(--surface); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); display: grid; gap: 8px; } .ways .ui-choice { align-items: start; } .ways b { font-weight: var(--fw-strong); }
+  /* the way it goes from here */
+  .way { list-style: none; margin: 0; padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; line-height: 20px; } .way li { display: flex; gap: 10px; align-items: center; } .way li + li::before { content: "\2192"; color: var(--text-muted); } .way span { overflow-wrap: anywhere; } .way small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .way .is-done { color: var(--text-muted); } .way [aria-current] b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; } .way b { font-weight: var(--fw-medium); }
+  .op { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 12px; } .op .ui-avatar { grid-row: 1 / 3; } .op p { line-height: 21px; text-wrap: pretty; }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } h1 { font-size: 22px; line-height: 28px; } .card { padding: var(--sp-4); } .ways { grid-template-columns: minmax(0, 1fr); } .acts > .ui-btn { flex: 1 1 auto; } .way { display: grid; } .way li + li::before { content: "\2193"; } }
+</style>
+</head>
+<body>
+<main class="ui-page req">
+  <header class="top"><h1 id="h" tabindex="-1">10 office chairs</h1><b>$3,490.00</b><p>Marcus Bell asks. Corliss Office Furniture, needed by Monday 4 January.</p></header>
+  <section class="card" id="card" aria-live="off"></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), { icon, escape: esc } = ui, S = ui.state;
+/* limit: up to which amount this person may say yes. 0: may give an opinion, no more */
+const P = { helen: ['Helen Marchetti', 'HM', 6, 'Finance director', 'Any amount', 1e9], tom: ['Tom Eriksen', 'TE', 1, 'Your deputy', 'Up to $5,000', 5000], dana: ['Dana Brooks', 'DB', 3, 'Budget, second floor', 'Up to $2,000', 2000], aiko: ['Aiko Lindgren', 'AL', 4, 'Building and safety', 'Opinion only', 0] };
+const AWAY = { dana: 'On leave until 11 January' };
+const WAY = { over: ['Hand it over', 'They decide. You are out of it.'], ask: ['Ask first', 'They tell you what they think. You decide.'], add: ['Add one more', 'You say yes now. Then they must as well.'] };
+const VIEW = { helen: 'The price is fair. Corliss was the cheapest of three, and we have the money this quarter.', tom: 'Fine for me. I can pay it in January.', dana: 'It fits: 1,400 is left on the second floor after this.', aiko: 'These chairs suit the floor. Please order hard castors, the soft ones mark the boards.' };
+let st = { at: 'pick', way: 'over', who: 'helen', note: '', bad: '' };
+if (S === 'ask-first') st = { ...st, way: 'ask', who: 'aiko', note: 'Do these chairs suit the new floor?' };
+if (S === 'may-not-decide') st = { ...st, who: 'aiko', bad: 'limit' };
+if (S === 'handed-over') st = { ...st, at: 'sent', who: 'helen' };
+if (S === 'opinion-is-back') st = { ...st, at: 'back', way: 'ask', who: 'aiko', note: 'Do these chairs suit the new floor?' };
+if (S === 'one-more-added') st = { ...st, at: 'sent', way: 'add', who: 'helen' };
+if (S === 'not-now') st.at = 'start';
+const f1 = (id) => P[id][0].split(' ')[0], btn = (a, w, c = '') => `<button type="button" class="ui-btn ${c}" data-a="${a}">${w}</button>`;
+const face = (id, s = 'sm') => `<span class="ui-avatar ui-avatar--${s} ui-avatar--${P[id][2]}" aria-hidden="true">${P[id][1]}</span>`;
+/* who does what next, in one line */
+function line() {
+  const n = st.who ? P[st.who][0] : '…', d = st.at === 'sent', end = ['The order goes out', ''];
+  const L = st.way === 'over' ? [['You', 'pass it on', d], [n, 'decides', 0, d], end] : st.way === 'ask' ? [['You', 'ask', d || st.at === 'back'], [n, 'answers', st.at === 'back', d], ['You', 'decide', 0, st.at === 'back'], end] : [['You', 'say yes', d], [n, 'says yes', 0, d], end];
+  return `<ol class="way" id="way" aria-label="What happens next">${L.map(([a, b, done, now]) => `<li class="${done ? 'is-done' : ''}" ${now ? 'aria-current="step"' : ''}><span><b>${esc(a)}</b>${b ? ` ${b}` : ''}</span></li>`).join('')}</ol>`;
+}
+const GO = { over: () => `Hand over${st.who ? ` to ${f1(st.who)}` : ''}`, ask: () => `Ask ${st.who ? f1(st.who) : 'for an opinion'}`, add: () => `Approve and send${st.who ? ` to ${f1(st.who)}` : ' on'}` };
+const may = (id) => P[id][5] >= 3490;
+function err() { return !st.bad ? '' : st.bad === 'none' ? 'Choose a person' : st.bad === 'away' ? `${f1(st.who)} is away until 11 January, and the answer is needed by 4 January. Choose somebody else.` : P[st.who][5] ? `${f1(st.who)} may approve up to $2,000, and this is $3,490. Choose somebody else, or ask for an opinion.` : `${f1(st.who)} may give an opinion, but not approve purchases. Choose somebody else, or ask first.`; }
+function draw(focus) {
+  const c = $('card'), w = st.who, n = w && P[w][0];
+  if (st.at === 'pick') c.innerHTML = `<h2 tabindex="-1" id="t">Not yours to decide alone?</h2>
+    <div class="ways" role="radiogroup" aria-labelledby="t">${Object.entries(WAY).map(([k, [a, b]]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="way" value="${k}" ${k === st.way ? 'checked' : ''}><span class="ui-choice__text"><b>${a}</b><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</div>
+    <div class="ui-field"><label class="ui-label" for="who">To whom</label><div class="ui-combo" data-ui-combo id="combo"><div class="ui-control"><input class="ui-input" id="who" placeholder="Name or job" aria-describedby="who-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show people">${icon('up-down', 'sm')}</button></div><div class="ui-listbox" role="listbox" aria-label="People">${Object.entries(P).map(([id, p]) => `<div class="ui-option" role="option" data-value="${id}" data-label="${p[0]}" ${id === w ? 'aria-selected="true"' : ''}><span class="ui-two"><span>${p[0]}</span><small>${p[3]}${AWAY[id] ? `. ${AWAY[id]}` : ''}</small></span><span class="ui-option__end">${p[4]}</span></div>`).join('')}</div></div><p class="ui-error" id="who-e" role="alert" hidden>${icon('alert', 'sm')}<span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="note"><span id="note-l"></span></label><textarea class="ui-textarea" id="note" rows="2">${esc(st.note)}</textarea></div>
+    <div id="line"></div><div class="acts"><button type="button" class="ui-btn ui-btn--primary" data-a="go" id="go"></button>${btn('close', 'Decide it myself', 'ui-btn--ghost')}</div>`;
+  if (st.at === 'start') c.innerHTML = `<div class="ui-stack ui-stack--sm"><h2 tabindex="-1" id="t">Your answer</h2><p class="ui-muted">If you approve, the order goes to Corliss today at 5:00 pm.</p></div><div class="acts">${btn('yes', 'Approve', 'ui-btn--primary')}${btn('no', 'Reject')}${btn('open', 'Pass on or ask somebody', 'ui-btn--ghost')}</div>`;
+  if (st.at === 'sent') c.innerHTML = `<div class="ui-stack ui-stack--sm"><h2 tabindex="-1" id="t">${st.way === 'over' ? `${n} decides now` : st.way === 'ask' ? `Waiting for what ${n} thinks` : `You said yes. Now ${n}`}</h2><p class="ui-muted">${st.way === 'over' ? `It is out of your list. ${f1(w)} and Marcus were told, and the record says that you passed it on.` : st.way === 'ask' ? 'It stays in your list. You can still decide without the answer.' : `The order goes out when ${f1(w)} says yes too. Marcus was told.`}</p></div>${line()}<div class="acts">${st.way === 'ask' ? btn('yes', 'Approve', 'ui-btn--primary') + btn('no', 'Reject') : ''}${btn('undo', st.way === 'ask' ? 'Take the question back' : 'Take it back')}${st.way === 'ask' ? btn('play', `Try it: ${f1(w)} answers`, 'ui-btn--ghost') : ''}</div>${st.way === 'ask' ? '' : `<p class="fine">You can take it back until ${f1(w)} has answered.</p>`}`;
+  if (st.at === 'back') c.innerHTML = `<h2 tabindex="-1" id="t">${n} answered. You decide</h2><div class="op">${face(w)}<p><b>${n}</b> <span class="fine">${P[w][3]}, just now</span></p><p>${VIEW[w]}</p></div>${st.note ? `<p class="fine">You asked: “${esc(st.note)}”</p>` : ''}${line()}<div class="acts">${btn('yes', 'Approve $3,490.00', 'ui-btn--primary')}${btn('no', 'Reject')}${btn('again', 'Pass on or ask again', 'ui-btn--ghost')}</div>`;
+  if (st.at === 'end') c.innerHTML = `<div class="ui-stack ui-stack--sm"><h2 tabindex="-1" id="t">${st.yes ? 'You approved $3,490.00' : 'You rejected this'}</h2><p class="ui-muted">${st.yes ? 'The order goes to Corliss today at 5:00 pm.' : 'Marcus was told.'}${w && st.way === 'ask' ? ` ${n} sees what you decided.` : ''}</p></div><div class="acts">${btn('reopen', 'Take it back')}</div>`;
+  if (st.at === 'pick') live(); if (focus) { $(focus)?.focus({ preventScroll: true }); if (focus === 't') ui.settle(c); }
+}
+/* typing and choosing change words around the fields, never the fields */
+function live() { $('line').innerHTML = line(); $('go').textContent = GO[st.way](); $('note-l').innerHTML = st.way === 'ask' ? 'Your question' : 'Note <span class="ui-label__hint">Optional</span>'; const m = err(); $('who-e').hidden = !m; $('who-e').querySelector('span').textContent = m; m ? $('who').setAttribute('aria-invalid', 'true') : $('who').removeAttribute('aria-invalid'); }
+const judge = () => { st.bad = !st.who ? '' : st.way !== 'ask' && !may(st.who) ? 'limit' : AWAY[st.who] ? 'away' : ''; };
+$('card').addEventListener('ui:change', (ev) => { if (ev.target.id !== 'combo') return; st.who = ev.detail.value && P[ev.detail.value] ? ev.detail.value : ''; judge(); live(); });
+$('card').addEventListener('change', (ev) => { if (ev.target.name === 'way') { st.way = ev.target.value; judge(); live(); } });
+$('card').addEventListener('input', (ev) => { if (ev.target.id === 'note') st.note = ev.target.value; });
+let before;
+$('card').addEventListener('click', (ev) => { const a = ev.target.closest('[data-a]')?.dataset.a; if (!a) return;
+  if (a === 'go') { if (!st.who) st.bad = 'none'; else judge(); if (st.bad) { live(); $('who').focus(); return; } st.at = 'sent'; draw('t'); ui.say($('t').textContent); }
+  if (a === 'open' || a === 'again') { st = { ...st, at: 'pick', who: a === 'again' ? '' : st.who, note: a === 'again' ? '' : st.note, bad: '' }; draw('t'); }
+  if (a === 'close') { st.at = 'start'; draw('t'); }
+  if (a === 'undo') { st.at = 'pick'; draw('t'); ui.toast('Taken back. It is with you again.'); }
+  if (a === 'play') { st.at = 'back'; draw('t'); ui.say($('t').textContent); }
+  if (a === 'yes' || a === 'no') { before = st.at; st.at = 'end'; st.yes = a === 'yes'; draw('t'); }
+  if (a === 'reopen') { st.at = before; draw('t'); } });
+draw();
+</script>
+</body>
+</html>

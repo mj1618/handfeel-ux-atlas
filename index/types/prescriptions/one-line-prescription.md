@@ -3,7 +3,7 @@
 
 Type “cefalexin 500 1 bd 7d”; it shows what it understood, and Enter adds it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospital doctors and busy clinics, where people write many prescriptions and know the short forms.
@@ -84,5 +84,6 @@ The six cells stand two by two under the field. Letters and numbers need the ful
 - [Prescription form](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/prescription-form.md): Choose the medicine, strength, dose and days; the label beside it shows what the patient reads.
 - [Multi-step command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/step-by-step-command.md) in Launchers and command menus: Pick a command, and the same box asks for each detail in turn.
 - [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md): Create something from anywhere, then carry on where you were.
+- Alternative to [Order basket for tests and medicines](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/basket-of-orders.md): Tests, medicines, diet and nursing gather in one basket; a ready set fills it, one signature sends it.
 - Alternative to [Inline warnings by severity](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/inline-interaction-warning.md) in Medicines and interaction warnings: Warnings stand under the medicine field: a red box, a plain line or a folded note, by danger.
 - Alternative to [Voice template with blanks](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/voice-template-with-blanks.md) in Medical notes and discharge letters: The normal findings are filled in. Say only what differs, and “Next field” for the rest.

@@ -3,7 +3,7 @@
 
 No buttons: pinch to any size, or double tap a spot to go in and again to come back.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photos, scans, plans and pages on phones and tablets
@@ -69,6 +69,7 @@ This is the phone form. Give the picture the whole screen, and keep 24 px at the
 - watch: Double tap to go in, crown for the size.
 - spatial: Pinch with both hands and pull apart.
 - car: Plus and minus as large buttons: no pinch while driving.
+- Equivalent to [Hand tool, or Space and drag](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/hand-tool.md): Pick the hand, or hold Space, and a drag moves the view, never the things on it.
 
 ## Also consider
 

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finish the sprint</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, dl, dd { margin: 0; text-wrap: pretty; } ul { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus { outline: 0; }
+  #page { max-width: 880px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+  .hd { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; } .hd > div { flex: 1 1 300px; min-width: 0; } .hd p { color: var(--text-muted); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line-press); } .facts div { padding: 14px 16px; border-left: 1px solid var(--line); } .facts div:first-child { border: 0; padding-left: 0; } .facts dt { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { font-size: var(--fs-20); line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; } .facts small { font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); }
+  .part__h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 40px; border-bottom: 1px solid var(--line-press); padding-bottom: 6px; } .part__h h2 { font-size: var(--fs-16); line-height: 24px; margin-right: auto; } .part__h > span { color: var(--text-muted); font-size: var(--fs-13); }
+  .t { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; gap: 0 12px; align-items: center; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .t small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .t .d { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; } .t .ui-select { width: 156px; } .t.ok { grid-template-columns: 24px minmax(0, 1fr) auto; min-height: 44px; } .t.ok > .ui-icon { color: var(--text-muted); justify-self: center; }
+  .end { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line-press); } .end p { flex: 1 1 260px; } .end .warn { color: var(--warn); } .end span { color: var(--text-muted); }
+  .dl { display: grid; gap: 16px; } .fold { justify-self: start; margin-left: -12px; }
+  @media (max-width: 640px) { .facts div { padding: 12px 10px; } .t { grid-template-columns: 24px minmax(0, 1fr) auto; } .t .ui-select { grid-column: 2 / -1; width: 100%; margin-top: 6px; } .t.ok .d { grid-column: 3; } .hd .ui-btn, .end .ui-btn { width: 100%; } .end p { flex-basis: 100%; } .part__h .ui-segment { width: 100%; } .part__h .ui-segment button { flex: 1; } #page { padding-bottom: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="fin"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Finish sprint 6?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="fin-b"></div><div class="ui-dialog__foot"><button class="ui-btn is-start" data-act="each">Choose for each task</button><button class="ui-btn ui-btn--primary" data-act="finish-all">Finish sprint</button></div></dialog>
+<script>
+{
+  /* ---- the same team in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, toast } = ui, h = ui.escape;
+  const PEOPLE = { marcus: ['Marcus Bell', 'MB', 2], priya: ['Priya Nair', 'PN', 5], aisha: ['Aisha Rahman', 'AR', 6], tom: ['Tom Becker', 'TB', 2] };
+  const face = (p) => `<span class="ui-avatar ui-avatar--xs ui-avatar--${PEOPLE[p][2]}" title="${PEOPLE[p][0]}">${PEOPLE[p][1]}</span>`;
+  const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`, days = (n) => n === .5 ? 'half a day' : many(n, 'day');
+  let id = 0; const T = (title, who, d, o = {}) => ({ id: ++id, title, who, d, ...o });
+  const ROOM = 18, WHERE = { next: 'Sprint 7', pool: 'Backlog', drop: 'Not needed' };
+  let tasks, view, done, folded, planned;
+  const reset = (s) => {
+    id = 0; done = false; folded = true; planned = s === 'next-is-full' ? 15 : 9;
+    tasks = [T('Product page in the new design', 'priya', 3, { ok: 1 }), T('Basket keeps its content for 30 days', 'tom', 2, { ok: 1 }), T('Delivery prices for the main states', 'tom', 3, { ok: 1 }), T('Text for the home page', 'aisha', 1, { ok: 1 }), T('Search by product number', 'marcus', 2, { ok: 1 }), T('Move 1,140 product photos', 'aisha', 2, { ok: 1 }), T('Customers can change their address', 'priya', 2, { ok: 1 }),
+      T('Basket was empty after signing in', 'tom', 1, { ok: 1, add: 'Mon 21 Dec' }), T('Prices shown without tax to business customers', 'marcus', 1, { ok: 1, add: 'Fri 18 Dec' }),
+      T('Set up card payments', 'marcus', 3, { left: 2, why: 'Waited five days for the contract', to: 'next' }), T('Test the shop with a screen reader', 'aisha', 2, { left: 2, why: 'Not started', to: 'next' }), T('Show similar products under a product', 'priya', 2, { left: 1, why: 'Added on Tue 22 Dec', add: 'Tue 22 Dec', to: 'pool' })];
+    if (s === 'all-done') tasks = tasks.filter((t) => t.ok); if (s === 'next-is-full') tasks.filter((t) => !t.ok).forEach((t) => { t.to = 'next'; });
+  };
+  const open = () => tasks.filter((t) => !t.ok), ok = () => tasks.filter((t) => t.ok), added = () => tasks.filter((t) => t.add), sum = (l, k = 'd') => l.reduce((n, t) => n + t[k], 0), to = (w) => open().filter((t) => t.to === w);
+  const load = () => planned + sum(to('next'), 'left');
+  const facts = () => `<dl class="facts"><div><dt>Done</dt><dd>${ok().length} <small>of ${tasks.length}</small></dd></div><div><dt>Added on the way</dt><dd>${added().length} <small>${days(sum(added()))}</small></dd></div><div><dt>Not done</dt><dd>${open().length} <small>${open().length ? `${days(sum(open(), 'left'))} left` : ''}</small></dd></div></dl>`;
+  const okRow = (t) => `<li class="t ok">${icon('check', 'sm')}<span>${h(t.title)}${t.add ? `<small>Added on the way, ${t.add}</small>` : ''}</span><span class="d">${days(t.d)}</span></li>`;
+  const doneList = () => { const l = [...ok()].sort((a, b) => !!b.add - !!a.add), s = folded ? l.slice(0, 4) : l; return `<section><div class="part__h"><h2>Done</h2><span>${many(l.length, 'task')}, ${days(sum(l))}</span></div><ul id="done-l">${s.map(okRow).join('')}</ul>${l.length > 4 ? `<button class="ui-btn ui-btn--ghost ui-btn--fold" style="margin:6px 0 0 -12px" data-act="fold" aria-expanded="${!folded}">${folded ? `Show all ${l.length}` : 'Show fewer'}</button>` : ''}</section>`; };
+  const parts = () => ['next', 'pool', 'drop'].map((w) => [to(w).length, w]).filter(([n]) => n).map(([n, w]) => w === 'drop' ? `${n} closed as not needed` : `${n} to ${w === 'next' ? 'sprint 7' : 'the backlog'}`);
+  const words = () => parts().join(', ').replace(/, ([^,]*)$/, ' and $1');
+  function foot() {
+    const l = load(), over = l - ROOM, all = ['next', 'pool'].find((w) => open().every((t) => t.to === w)); $$('#all button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === all));
+    $('#say').innerHTML = open().length ? `<b>${words()}</b><br>${over > 0 ? `<span class="warn">Sprint 7 then has ${l} of ${ROOM} days, ${over} too many</span>` : `<span>Sprint 7 then has ${l} of ${ROOM} days</span>`}` : '<b>Everything is done</b><br><span>Nothing to move</span>';
+  }
+  function draw() {
+    const head = (lead, btn) => `<header class="hd"><div><h1 tabindex="-1">${view === 'report' ? 'Sprint 6 is finished' : 'Sprint 6, New website'}</h1><p>${lead}</p></div>${btn}</header>`;
+    const p = $('#page');
+    if (view === 'running') p.innerHTML = `${head('14 to 24 December. The time is over.', `<button class="ui-btn ui-btn--primary" data-act="ask">Finish sprint</button>`)}${facts()}${open().length ? `<section><div class="part__h"><h2>Not done</h2></div><ul>${open().map((t) => `<li class="t">${face(t.who)}<span>${h(t.title)}<small>${t.why}</small></span><span class="d">${days(t.left)} left</span></li>`).join('')}</ul></section>` : ''}${doneList()}`;
+    if (view === 'each') { p.innerHTML = `${head('14 to 24 December', '')}${facts()}${open().length ? `<section><div class="part__h"><h2>Where does each unfinished task go?</h2><span class="ui-segment" role="group" aria-label="All of them" id="all"><button data-value="next">All to sprint 7</button><button data-value="pool">All to backlog</button></span></div><ul>${open().map((t) => `<li class="t">${face(t.who)}<span>${h(t.title)}<small>${t.why}</small></span><span class="d">${days(t.left)} left</span><span class="ui-select"><select data-t="${t.id}" aria-label="Where does “${h(t.title)}” go?">${Object.entries(WHERE).map(([k, v]) => `<option value="${k}" ${t.to === k ? 'selected' : ''}>${v}</option>`).join('')}</select></span></li>`).join('')}</ul></section>` : ''}${doneList()}<div class="end" data-ui-foot><p id="say" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" data-act="finish">Finish sprint 6</button></div>`; foot(); }
+    if (view === 'report') p.innerHTML = `${head('14 to 24 December. Finished today at 10:06 am.', `<button class="ui-btn" data-act="copy">${icon('copy')}Copy report</button><button class="ui-btn ui-btn--primary" data-act="plan">Plan sprint 7</button>`)}${facts()}${open().length ? `<section><div class="part__h"><h2>Not done, and where it went</h2></div><ul>${open().map((t) => `<li class="t">${face(t.who)}<span>${h(t.title)}<small>${t.why}</small></span><span></span><span class="d">${WHERE[t.to]}</span></li>`).join('')}</ul></section>` : ''}${doneList()}`;
+  }
+  const go = (v) => { view = v; draw(); scrollTo(0, 0); $('h1').focus({ preventScroll: true }); ui.settle($('#page')); };
+  function finish() { const back = view; go('report'); toast(open().length ? `Sprint 6 finished: ${words()}` : 'Sprint 6 finished', { ms: 10000, action: 'Undo', onAction() { go(back === 'report' ? 'each' : back); } }); }
+  const ask = (by) => { if (!open().length) return finish(); $('#fin-b').innerHTML = `<div class="dl"><p>${ok().length} of ${tasks.length} tasks are done. ${many(open().length, 'task is', 'tasks are')} not, with ${days(sum(open(), 'left'))} of work left.</p><p id="mv" style="font-weight: var(--fw-medium); margin-bottom: var(--sp-2)">Move ${open().length === 1 ? 'it' : 'them'} to</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="mv"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="next" checked autofocus><span class="ui-choice__text"><span>Sprint 7, 4 to 15 January</span><span class="ui-small ui-muted">Then has ${planned + sum(open(), 'left')} of ${ROOM} days</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="pool"><span class="ui-choice__text"><span>Backlog, on top</span><span class="ui-small ui-muted">To be planned again</span></span></label></div></div>`; ui.open('fin', by); };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
+    if (a === 'ask') ask(b); if (a === 'each') { ui.close('fin'); setTimeout(() => go('each'), 0); }
+    if (a === 'finish-all') { const w = $('[name="w"]:checked').value; open().forEach((t) => { t.to = w; }); ui.close('fin'); setTimeout(finish, 0); }
+    if (a === 'finish') finish(); if (a === 'fold') { folded = !folded; draw(); $('[data-act="fold"]').focus(); }
+    if (a === 'plan') toast('Opens the plan of sprint 7');
+    if (a === 'copy') { const text = `Sprint 6, 14 to 24 December\n${ok().length} of ${tasks.length} tasks done, ${added().length} added on the way\n\nDone\n${ok().map((t) => `- ${t.title}`).join('\n')}${open().length ? `\n\nNot done\n${open().map((t) => `- ${t.title}: ${WHERE[t.to]}`).join('\n')}` : ''}`; navigator.clipboard?.writeText(text).then(() => toast('Report copied'), () => toast('The browser did not allow copying', { kind: 'bad' })); }
+  });
+  document.addEventListener('change', (e) => { if (e.target.dataset.t) { tasks.find((t) => t.id === +e.target.dataset.t).to = e.target.value; foot(); } });
+  document.addEventListener('ui:change', (e) => { const g = e.target.closest?.('#all'); if (!g) return; open().forEach((t) => { t.to = e.detail.value; }); $$('[data-t]').forEach((s) => { s.value = e.detail.value; }); foot(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; reset(s); view = /^(running|in-a-dialog)$/.test(s) ? 'running' : s === 'report' ? 'report' : 'each'; draw(); if (s === 'in-a-dialog') queueMicrotask(() => ask()); });
+}
+</script>
+</body>
+</html>

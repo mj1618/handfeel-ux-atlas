@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form in a chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(760px, 100%); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .stage--fit { position: relative; height: min(720px, calc(100dvh - 48px)); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); width: min(1160px, 100%); } .two > section { display: flex; flex-direction: column; min-width: 0; } .two .stage { flex: 1; width: 100%; } .cap { margin: 0 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); } .cap + p { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .top { display: flex; flex: none; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-3) 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top > .ui-two { flex: 1; min-width: 0; } .top h1, .top h2 { margin: 0; overflow: hidden; font-size: var(--fs-16); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+  .feed { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-3) 0 var(--sp-4); } .feed:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); } .who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; } .who b { font-weight: var(--fw-strong); } .who time, .who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; } .txt { margin: 0; overflow-wrap: anywhere; }
+  .day { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-3) var(--sp-4) var(--sp-1); color: var(--text-muted); font-size: var(--fs-12); } .day::before, .day::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+  .write { display: flex; flex: none; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .bub { display: flex; flex-direction: column; gap: 4px; max-width: 82%; margin: 0 var(--sp-4) var(--sp-3); } .bub--me { align-items: flex-end; margin-left: auto; } .bub .ui-bubble { max-width: 100%; margin: 0; align-self: flex-start; } .bub--me .ui-bubble { align-self: flex-end; } .bub > small { color: var(--text-muted); font-size: var(--fs-12); }
+  .pic .a { fill: color-mix(in oklab, var(--k) 14%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--k) 28%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--k) 78%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--k) 78%, var(--surface)); stroke-width: 4; }
+  @media (max-width: 860px) { body { display: block; padding: 0; } .stage { width: 100%; border: 0; border-radius: 0; } .stage--fit { height: 100dvh; } .two { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .two .stage { border: 1px solid var(--line); border-radius: var(--r-lg); } }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); width: min(1240px, 100%); } .three > section { display: flex; flex-direction: column; min-width: 0; } .three .cap + p { min-height: 36px; }
+  .three .stage { position: relative; flex: 1; width: 100%; height: min(620px, calc(100dvh - 120px)); min-height: 560px; } .three .feed { display: flex; flex-direction: column; } .three .feed > :first-child { margin-top: auto; } .bub { flex: none; } .bub--wide { max-width: none; margin-right: var(--sp-4); }
+  .form { display: grid; gap: var(--sp-3); width: 100%; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .form h3 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); overflow-wrap: anywhere; } .form .ui-choices { margin: 0; gap: 2px; } .form legend { margin-bottom: 4px; font-weight: var(--fw-medium); } .form > p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .form .ui-field { gap: 4px; }
+  .sum { display: grid; gap: 2px; margin: 0; } .sum div { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); justify-content: space-between; } .sum dt { color: var(--text-muted); } .sum dd { margin: 0; overflow-wrap: anywhere; }
+  .got { display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-medium); } .got svg { flex: none; color: var(--good); }
+  .shade { position: absolute; inset: 0; display: flex; align-items: center; padding: var(--sp-3); background: var(--scrim); } .shade[hidden] { display: none; } .win { display: flex; flex-direction: column; width: 100%; max-height: 100%; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .win header { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-2) 0 var(--sp-4); } .win h3 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .win .in { display: grid; gap: var(--sp-4); overflow-y: auto; padding: var(--sp-3) var(--sp-4) var(--sp-4); } .win .ui-choices { margin: 0; gap: 2px; } .win footer { display: flex; justify-content: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); }
+  .picks { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 var(--sp-4) var(--sp-3); justify-content: flex-end; } .n { color: var(--text-muted); font-size: var(--fs-12); }
+  .fix { border: 0; padding: 0; min-height: 24px; background: none; font: inherit; }
+  @media (max-width: 1000px) { body { display: block; padding: 0; } .three { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .three .stage.stage:has(#shade:not([hidden])) { min-height: 640px; } .three .stage { height: auto; min-height: 420px; border: 1px solid var(--line); border-radius: var(--r-lg); } .three .cap + p { min-height: 0; } }
+  fieldset .ui-choice { align-items: center; min-height: 26px; }
+  @media (max-width: 640px), (pointer: coarse) { fieldset .ui-choice, .sens .ui-choice { align-items: center; min-height: 44px; } fieldset.ui-choices { gap: 0; } }
+</style>
+</head>
+<body>
+<main class="three">
+  <section><h1 class="cap">Fields in the message</h1><p>Up to about four fields, filled in where they stand</p><div class="stage"><header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><span class="ui-two"><h2>Fieldhouse Supply</h2><small>Assistant</small></span></header><div class="feed" id="a" role="region" aria-label="Chat, fields in the message"></div></div></section>
+  <section><h1 class="cap">Window over the chat</h1><p>More fields, or fields that need room; the chat stays behind it</p><div class="stage"><header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><span class="ui-two"><h2>Fieldhouse Supply</h2><small>Assistant</small></span></header><div class="feed" id="b" role="region" aria-label="Chat, window over the chat"></div><div class="shade" id="shade" hidden></div></div></section>
+  <section><h1 class="cap">One question at a time</h1><p>For a phone, or when an answer decides the next question</p><div class="stage"><header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><span class="ui-two"><h2>Fieldhouse Supply</h2><small>Assistant</small></span></header><div class="feed" id="c" role="region" aria-label="Chat, one question at a time"></div></div></section>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, icon = ui.icon;
+const Q = [
+  { k: 'why', q: 'What is wrong?', short: 'Reason', o: ['Broken on arrival', 'Wrong item', 'Not needed'], miss: 'Choose what is wrong' },
+  { k: 'n', q: 'How many go back?', short: 'Items', o: ['1', '2', '3', 'All 12'], def: '2' },
+  { k: 'day', q: 'When may we collect them?', short: 'Pick-up', o: ['Tuesday 29 December', 'Wednesday 30 December', 'Monday 4 January'] }];
+const them = (x, wide) => `<div class="bub ${wide ? 'bub--wide' : ''}">${wide ? x : `<div class="ui-bubble">${x}</div>`}</div>`, me = (x) => `<div class="bub bub--me"><div class="ui-bubble ui-bubble--me">${esc(x)}</div></div>`;
+const OPEN = me('Two of my lamps came broken.') + them('Sorry about that. Order 4182, delivered on 21 December. I need three answers.');
+const st = {}; for (const w of 'abc') st[w] = {};
+const fresh = () => ({ n: '2', day: Q[2].o[0] });
+const fields = (w, v, bad) => `<fieldset class="ui-choices" ${bad ? 'aria-describedby="' + w + '-e"' : ''}><legend>${Q[0].q}</legend>${Q[0].o.map((o) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${w}-why" value="${o}" ${v.why === o ? 'checked' : ''} ${bad ? 'aria-invalid="true"' : ''}><span>${o}</span></label>`).join('')}<p class="ui-error" id="${w}-e" ${bad ? '' : 'hidden'}>${icon('alert', 'sm')}<span>${Q[0].miss}</span></p></fieldset>
+  ${[1, 2].map((i) => `<div class="ui-field"><label class="ui-label" for="${w}-${Q[i].k}">${Q[i].q}</label><span class="ui-select"><select id="${w}-${Q[i].k}" name="${Q[i].k}">${Q[i].o.map((o) => `<option ${v[Q[i].k] === o ? 'selected' : ''}>${o}</option>`).join('')}</select></span></div>`).join('')}`;
+const more = (w, v) => `<div class="ui-field"><label class="ui-label" for="${w}-note">Anything the driver should know? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="${w}-note" name="note" rows="2">${esc(v.note ?? '')}</textarea></div>`;
+const summary = (w, v) => `<div class="form" id="${w}-done" tabindex="-1"><h3 class="got">${icon('check-circle')}Return of order 4182</h3><dl class="sum">${Q.map((q) => `<div><dt>${q.short}</dt><dd>${esc(v[q.k])}</dd></div>`).join('')}${v.note ? `<div><dt>Note</dt><dd>${esc(v.note)}</dd></div>` : ''}</dl><p>Sent 9:21 am. <button class="ui-link fix" data-change="${w}">Change</button> until the driver leaves.</p></div>`;
+const after = (v) => them(`Thank you. We collect on ${esc(v.day)} and send the money back the same day.`);
+const read = (w, root) => { const v = st[w].v; v.why = $(`[name="${w}-why"]:checked`, root)?.value ?? v.why; for (const k of ['n', 'day']) v[k] = $(`#${w}-${k}`, root).value; const t = $(`#${w}-note`, root); if (t) v.note = t.value.trim(); };
+const low = (f) => { f.scrollTop = f.scrollHeight; };
+/* a: fields in the message */
+function A(focus) { const s = st.a, f = $('#a'); f.innerHTML = OPEN + them(s.done ? summary('a', s.v) : `<form class="form" id="fa" novalidate><h3>Return part of order 4182</h3>${fields('a', s.v, s.bad)}${s.failed ? `<p class="ui-error" role="alert">${icon('alert', 'sm')}<span>Not sent: no connection. Your answers are still here.</span></p>` : ''}<button class="ui-btn ui-btn--primary" id="a-go">${s.failed ? 'Try again' : s.change ? 'Save changes' : 'Send answers'}</button></form>`, true) + (s.done ? after(s.v) : ''); low(f); if (focus) $(focus)?.focus({ preventScroll: true }); }
+/* b: a window */
+function B(focus) { const s = st.b, f = $('#b'); f.innerHTML = OPEN + them(s.done ? summary('b', s.v) : `<div class="form"><h3>Return part of order 4182</h3><p>${s.half ? 'Your answers are kept here. Nothing is sent yet.' : 'Four short questions, about a minute'}</p><button class="ui-btn" id="b-open">${s.half ? 'Go on' : 'Fill in'}</button></div>`, true) + (s.done ? after(s.v) : ''); low(f); if (focus) $(focus)?.focus({ preventScroll: true }); }
+function win(open, focus = true) { const s = st.b, w = $('#shade'); w.hidden = !open; $('#b').inert = open; if (!open) { w.innerHTML = ''; return; }
+  w.innerHTML = `<form class="win" id="fb" role="dialog" aria-labelledby="fb-t" novalidate><header><h3 id="fb-t">Return part of order 4182</h3><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close, keep my answers">${icon('x')}</button></header><div class="in">${fields('b', s.v, s.bad)}${more('b', s.v)}</div><footer><button class="ui-btn" type="button" data-shut>Close</button><button class="ui-btn ui-btn--primary" id="b-go">${s.change ? 'Save changes' : 'Send answers'}</button></footer></form>`; ui.settle($('footer', w)); if (focus) $('input:checked, input', w).focus({ preventScroll: true }); }
+function shut() { read('b', $('#shade')); st.b.half = true; st.b.bad = false; win(false); if (st.b.change) st.b.done = true; B(st.b.done ? '[data-change=b]' : '#b-open'); }
+/* c: one by one */
+function C(focus) { const s = st.c, f = $('#c'); let h = me('Two of my lamps came broken.') + them('Sorry about that. Three short questions about order 4182.');
+  if (s.done) h += Q.map((q) => them(q.q) + me(s.v[q.k])).join('') + them(summary('c', s.v), true) + after(s.v);
+  else { Q.slice(0, s.at + 1).forEach((q, i) => { h += them(`${q.q} <span class="n">${i + 1} of 3</span>`); if (i < s.at) h += `<div class="bub bub--me"><div class="ui-bubble ui-bubble--me">${esc(s.v[q.k])}</div><small><button class="ui-link fix" data-back="${i}" aria-label="Change: ${esc(s.v[q.k])}">Change</button></small></div>`; }); h += `<div class="picks" role="group" aria-label="${Q[s.at].q}">${Q[s.at].o.map((o) => `<button class="ui-btn" data-say="${esc(o)}">${o}</button>`).join('')}</div>`; }
+  f.innerHTML = h; low(f); if (focus) $(focus, f)?.focus({ preventScroll: true }); }
+function send(w, btn, root) { const s = st[w]; read(w, root); if (!s.v.why) { s.bad = true; const e = $(`#${w}-e`, root); e.hidden = false; $$(`[name="${w}-why"]`, root).forEach((x) => x.setAttribute('aria-invalid', 'true')); $(`[name="${w}-why"]`, root).focus(); return; }
+  btn.setAttribute('aria-busy', 'true'); setTimeout(() => { Object.assign(s, { done: true, failed: false, bad: false, change: false, half: false }); if (w === 'a') A('#a-done'); else { win(false); B('#b-done'); } ui.say('Answers sent'); }, 600); }
+document.addEventListener('submit', (e) => { e.preventDefault(); const w = e.target.id === 'fa' ? 'a' : 'b', b = $(`#${w}-go`); if (b.getAttribute('aria-busy')) return; send(w, b, e.target); });
+document.addEventListener('change', (e) => { const w = e.target.name?.match(/^([ab])-why$/)?.[1]; if (w) { st[w].bad = false; $(`#${w}-e`).hidden = true; $$(`[name="${w}-why"]`).forEach((x) => x.removeAttribute('aria-invalid')); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (b.id === 'b-open') win(true); if ('shut' in d) shut();
+  if (d.change === 'a') { Object.assign(st.a, { done: false, change: true }); A('#a input:checked'); } if (d.change === 'b') { Object.assign(st.b, { change: true }); win(true); } if (d.change === 'c') { Object.assign(st.c, { done: false, at: 0 }); C('[data-say]'); }
+  if (d.say) { const s = st.c; s.v[Q[s.at].k] = d.say; s.at++; if (s.at === 3) { s.done = true; C('#c-done'); ui.say('Answers sent'); } else { C('[data-say]'); ui.settle($('.picks')); ui.say(Q[s.at].q); } } if (d.back) { st.c.at = +d.back; C('[data-say]'); } });
+$('#shade').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); return shut(); } if (e.key !== 'Tab') return; const all = $$('button, input, select, textarea', $('#shade')).filter((x) => x.type !== 'radio' || x.checked || !$('[name=b-why]:checked')); const one = all[0], last = all.at(-1); if (e.shiftKey && document.activeElement === one) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); one.focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state, done = s === 'answered'; const v = () => ({ ...fresh(), ...(done || s === 'failed' ? { why: 'Broken on arrival' } : {}) });
+  st.a = { v: v(), done, bad: s === 'missing', failed: s === 'failed' }; st.b = { v: v(), done, bad: s === 'missing', half: s === 'half-done' }; if (s === 'half-done') st.b.v.why = 'Broken on arrival'; st.c = { v: v(), done, at: s === 'half-done' ? 1 : 0 }; if (s === 'half-done') st.c.v.why = 'Broken on arrival';
+  A(); B(); C(); win(!done && s !== 'half-done' && s !== 'failed', false); });
+</script>
+</body>
+</html>

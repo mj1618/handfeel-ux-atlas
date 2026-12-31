@@ -3,7 +3,7 @@
 
 Check camera and sound, wait and see how late it is, then the call opens.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patients who join a video visit by link, at a booked time
@@ -79,3 +79,4 @@ Own picture on top, checks below. In the call the buttons show icons only and th
 - [Join page with name and preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/join-page-with-preview.md) in Joining a call: See yourself, write your name, press Join. No account needed.
 - [Pre-call device check](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/pre-call-device-check.md) in Device permission prompts: A page before the call shows your picture and sound level, and names what does not work.
 - [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md) in Check-in and waiting: A page with your place, the minutes left and when to be back. A text comes when you are next.
+- Alternative to [Online consultation: describe it, get an answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/describe-it-and-get-an-answer.md): Check for danger signs, describe the problem with photos, and get an answer in writing by a set hour.

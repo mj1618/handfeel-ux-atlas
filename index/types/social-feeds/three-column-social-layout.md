@@ -3,7 +3,7 @@
 
 Groups at the left, the feed in the middle, events and people at the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Communities and company networks with several groups, events and people to discover, used at a desk.

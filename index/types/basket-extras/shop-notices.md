@@ -3,7 +3,7 @@
 
 Messages about stock, price and delivery, each at the line it is about.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every shop where stock, prices or codes can change after something was added

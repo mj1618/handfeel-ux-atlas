@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buyers and their limits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { padding-top: var(--sp-8); }
+  .ui-page p, .ui-dialog__body p { margin: 0; text-wrap: pretty; }
+  h1, h2, h3 { margin: 0; overflow-wrap: anywhere; }
+  h1:focus, h2:focus { outline: 0; }
+  .big { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+  .mid { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .gap { display: grid; gap: var(--sp-5); min-width: 0; align-content: start; }
+  .gap--sm { gap: var(--sp-1); } .gap--lg { gap: var(--sp-8); }
+  .do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .basket { position: relative; } .basket .ui-count { position: absolute; top: -2px; right: -4px; }
+  /* pictures of the goods */
+  .pic { flex: none; display: grid; place-items: center; width: 48px; height: 56px; border-radius: var(--r-md); background: var(--bg); }
+  .pic svg { width: 32px; height: 40px; display: block; }
+  .pic--sm { width: 32px; height: 40px; } .pic--sm svg { width: 22px; height: 28px; }
+  .pics { display: flex; gap: 4px; flex: none; }
+  .goods { display: grid; margin: 0; padding: 0; list-style: none; }
+  .goods li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .goods li:last-child { border-bottom: 0; }
+  .goods .ui-num { min-width: 60px; text-align: right; }
+  /* one fact, one change */
+  .rows { display: grid; }
+  .row { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; align-items: start; gap: 2px var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .rows > .row:last-child { border-bottom: 0; }
+  .row__k { color: var(--text-muted); line-height: 28px; } .row__v { padding: 4px 0; overflow-wrap: anywhere; } .row__v small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .row__do { display: flex; align-items: center; gap: var(--sp-2); }
+  .ok { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: var(--fs-13); color: var(--good); white-space: nowrap; } .ok .lnk { margin-left: 8px; }
+  .ui-dialog__body .ui-error, .ed .ui-error { color: var(--bad); }
+  .ed { display: grid; gap: var(--sp-4); padding: var(--sp-5); margin: var(--sp-2) 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); min-width: 0; }
+  .ed .ui-fields, .ed .ui-choices { max-width: 480px; } .ed__end { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; } .ed__end .is-far { margin-left: auto; }
+  .pick .ui-choice { align-items: center; } .pick .ui-choice__text { flex: 1; } .pick .ui-num { margin-left: auto; text-align: right; }
+  .switches { display: grid; } .switches .ui-choice { padding: 10px 0; border-bottom: 1px solid var(--line); } .switches .ui-choice:last-child { border-bottom: 0; }
+  /* where the parcel is */
+  .track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .track li { position: relative; display: grid; align-content: start; padding: 24px 12px 0 0; line-height: 20px; color: var(--text-muted); }
+  .track li::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 2px; background: var(--line-press); } .track li:last-child::before { width: 12px; right: auto; }
+  .track li::after { content: ""; position: absolute; top: 0; left: 0; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line-field); background: var(--surface); }
+  .track .is-done::before { background: var(--text); } .track .is-done::after, .track .is-now::after { background: var(--text); border-color: var(--text); }
+  .track .is-now { color: var(--text); } .track .is-now b { font-weight: var(--fw-strong); } .track b { font-weight: var(--fw-regular); } .track .is-done b { color: var(--text); }
+  .track time { font-size: var(--fs-13); line-height: 18px; }
+  .track.is-bad .is-now::after { background: var(--warn); border-color: var(--warn); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-6); margin-top: var(--sp-6); padding-top: var(--sp-4); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .coming { margin: 0; padding: 0; list-style: none; display: grid; } .coming li { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; border-bottom: 1px solid var(--line); } .coming li:last-child { border: 0; } .coming li > span:first-child { flex: 1; } .is-off { color: var(--text-muted); } .is-off s { text-decoration-thickness: 1px; }
+  .olist .ui-two { flex: 1; min-width: 0; }
+  .ui-list--flush .ui-list__row:focus-visible { outline-offset: 3px; border-radius: 2px; z-index: 1; } .ui-list--flush .ui-list__row:hover { box-shadow: -8px 0 0 var(--wash-1), 8px 0 0 var(--wash-1); }
+  .ui-dialog__foot .is-far { margin-right: auto; }
+  .lnk { padding: 0; border: 0; background: none; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 24px; }
+  @media (max-width: 860px) { .ui-page { padding-top: var(--sp-5); } .big { font-size: 22px; line-height: 28px; } }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .row__k { grid-column: 1; font-size: var(--fs-13); line-height: 18px; } .row__v { grid-column: 1; padding: 0; } .row__do { grid-column: 2; grid-row: 1 / span 2; }
+    .ed { padding: var(--sp-4); } .ed__end .is-far { margin-left: 0; }
+    .track { grid-template-columns: minmax(0, 1fr); } .track li { padding: 0 0 16px 28px; } .track li:last-child { padding-bottom: 0; }
+    .track li::before { top: 4px; bottom: -4px; left: 5px; right: auto; width: 2px; height: auto; } .track li:last-child::before { display: none; } .track li::after { top: 4px; }
+    .do > .ui-btn { flex: 1 1 auto; } .lnk { min-height: 44px; } p .lnk { min-height: 0; padding-block: 12px; margin-block: -12px; }
+    .ui-alert { flex-wrap: wrap; } .ui-alert__body { flex-basis: calc(100% - 48px); } .ui-alert > .ui-btn { flex: 1 0 100%; }
+  }
+  .ui-heading .ui-link { font-size: var(--fs-14); font-weight: var(--fw-regular); }
+  .log { border-top: 1px solid var(--line); } .log summary { display: flex; align-items: center; gap: 4px; min-height: 44px; cursor: pointer; color: var(--accent); list-style: none; } .log summary::-webkit-details-marker { display: none; } .log summary .ui-icon { transition: rotate var(--dur-2); } .log[open] summary .ui-icon { rotate: 90deg; }
+  .log dl { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 8px var(--sp-4); margin: 4px 0 0; } .log dt { color: var(--text-muted); } .log dd { margin: 0; }
+  @media (max-width: 860px) { .log dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .log dd { margin-bottom: 10px; } }
+  /* this layout */
+  .ui-page { max-width: 1160px; margin-inline: auto; width: 100%; }
+  .acct { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-12); align-items: start; }
+  .side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .side__who { padding: 0 8px; line-height: 20px; } .side__who small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .side .ui-nav__item[aria-current] { font-weight: var(--fw-medium); } .side__out { border-top: 1px solid var(--line); padding: var(--sp-3) 8px 0; }
+  .main { display: grid; gap: var(--sp-6); min-width: 0; } .part { max-width: 720px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-10); } .two > section { display: grid; gap: var(--sp-4); align-content: start; border-top: 1px solid var(--line-press); padding-top: var(--sp-4); }
+  .two .k { font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--text-muted); } .two .pics { gap: 8px; } .two .do { margin-top: auto; }
+  .two > section { grid-template-rows: auto auto auto 1fr; }
+  .side .ui-count--bad { color: var(--bad); font-weight: var(--fw-strong); }
+  .who { display: flex; align-items: center; gap: var(--sp-3); } td a { color: inherit; text-decoration: none; min-height: 24px; line-height: 24px; } td a:hover { text-decoration: underline; } .main tbody tr { position: relative; cursor: pointer; } td a::after { content: ""; position: absolute; inset: 0; }
+  .index, .back, .thin { display: none; } @media (min-width: 861px) { .foot .lnk { display: none; } }
+  @media (max-width: 860px) {
+    .acct { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { display: none; }
+    .index { display: block; border-top: 1px solid var(--line-press); } .index .ui-two { flex: 1; }
+    .back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -12px 0 -12px -4px; color: var(--accent); text-decoration: none; justify-self: start; }
+    .thin { display: inline; } .wide { display: none; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .past { display: none; } .main > nav[aria-label="Breadcrumb"] { display: none; } .main .ui-table--reflow tbody tr { padding-inline: 0; } .main .ui-table--reflow tbody tr > :is([data-m="title"], [data-m="meta"]) { margin-left: -14px; }
+    .foot { margin-top: 0; }
+  }
+  /* this option */
+  .main .ui-table td { vertical-align: middle; } .main .ui-table .ui-two small { white-space: normal; } .main tbody tr:hover { background: var(--wash-1); } td .name { padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } td .name::after { content: ""; position: absolute; inset: 0; } td .name:focus-visible { outline: 0; } tr:has(.name:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .rules { display: grid; max-width: 640px; } .rules > * { padding: 12px 0; border-top: 1px solid var(--line); } .rules .ui-choice__text { flex: 1; } .upto { display: grid; grid-template-columns: 20px minmax(0, 1fr) 132px; gap: 8px; align-items: center; } .upto label { cursor: pointer; } .what { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); } .dlg { display: grid; gap: var(--sp-5); flex: 1; align-content: start; } #places { display: grid; gap: 8px; } .dlg fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 8px; } .dlg legend { padding: 0; margin-bottom: 6px; font-weight: var(--fw-medium); }
+  .ui-topbar .ui-truncate { flex: 1; } .mine { max-width: 560px; } .mine .ui-dl { margin: 0; }
+  .k { display: none; } @media (max-width: 760px) { .k { display: inline; } .main .ui-table--reflow tbody tr > [data-m="status"] { margin-left: -14px; color: var(--text-muted); } }
+  @media (max-width: 640px) { .main .ui-alert .ui-row { width: 100%; } .main .ui-alert .ui-row > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harrow Coffee</a>
+  <nav class="ui-navbar__links" aria-label="Shop"><a class="ui-tab" href="#shop">Coffee</a><a class="ui-tab" href="#shop">Equipment</a><a class="ui-tab" href="#shop">Subscriptions</a><a class="ui-tab" href="#shop">Help</a></nav>
+  <div class="ui-navbar__end"><a class="ui-btn ui-btn--ghost" href="#" aria-current="page"><i data-ui-icon="user"></i>My account</a><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Basket"><i data-ui-icon="cart"></i></button></div>
+</header>
+<div class="ui-topbar"><span class="ui-truncate">Harrow Coffee</span><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Basket"><i data-ui-icon="cart"></i></button></div>
+<main class="ui-page"><div class="acct"><aside class="side"><p class="side__who"><b id="who"></b><small>Brannigan and Oyelowo Structural Engineers</small></p><nav aria-label="Account"><ul class="ui-nav" id="nav"></ul></nav></aside><div class="main" id="main"></div></div></main>
+<dialog class="ui-dialog ui-dialog--drawer" id="ed" data-ui-strict aria-labelledby="et"><form method="dialog" id="ef" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="et"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body dlg">
+    <div class="ui-field" id="mf"><label class="ui-label" for="mail">Work email</label><input class="ui-input" id="mail" type="email" autocomplete="off" placeholder="name@brannigan.example" aria-describedby="me"><p class="ui-error" id="me" hidden><i data-ui-icon="alert sm"></i><span>Write a complete address, such as lena@brannigan.example</span></p></div>
+    <fieldset id="pf"><legend>Buys for</legend><div id="places"></div><p class="ui-error" id="pe" hidden><i data-ui-icon="alert sm"></i><span>Tick at least one place</span></p></fieldset>
+    <fieldset><legend>Orders without asking</legend><div class="upto"><input class="ui-radio" type="radio" name="lv" id="l0" value="none"><label for="l0" style="grid-column:2/-1">Nothing. Every order is asked first</label><input class="ui-radio" type="radio" name="lv" id="l1" value="some"><label for="l1">Up to an amount, per order</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="lim" inputmode="decimal" autocomplete="off" aria-label="Amount per order" aria-describedby="le"></div><input class="ui-radio" type="radio" name="lv" id="l2" value="any"><label for="l2" style="grid-column:2/-1">Any amount</label></div><p class="ui-error" id="le" hidden><i data-ui-icon="alert sm"></i><span>Write an amount, such as 80</span></p></fieldset>
+    <div class="ui-field" id="af"><label class="ui-label" for="appr">Who says yes to the rest</label><span class="ui-select"><select id="appr"></select></span></div>
+    <p class="what" id="what" role="status"></p></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--danger-quiet is-start" id="rm">Remove</button><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="sv">Save</button></div></form></dialog>
+<script>
+{
+  const $ = s => document.querySelector(s), S = ui.state, M = n => ui.money(n).replace(/\.00$/, ''), esc = ui.escape, PL = { office: 'Port Selwyn office', site: 'Harbour Road site' };
+  /* lim: null = any amount, 0 = every order is asked */
+  let B = [{ id: 'noor', n: 'Noor Castellane', m: 'noor@brannigan.example', a: 'NC', at: ['office', 'site'], lim: null, you: true }, { id: 'priya', n: 'Priya Raghunathan', m: 'priya@brannigan.example', a: 'PR', at: ['site'], lim: 500, by: 'noor' }, { id: 'tobias', n: 'Tobias Wrenfield', m: 'tobias@brannigan.example', a: 'TW', at: ['office'], lim: 200, by: 'noor' }, { id: 'ama', n: 'Ama Kesteven-Oduya', m: 'ama@brannigan.example', a: 'AK', at: ['site'], lim: 80, by: 'priya' }, { id: 'lewis', n: 'Lewis Abara', m: 'lewis@brannigan.example', a: 'LA', at: ['office', 'site'], lim: 0, by: 'noor' }];
+  if (S === 'only-you') B = B.slice(0, 1); let wait = S !== 'only-you', where = 'all', gone = '', cur = null, po = true;
+  if (S === 'nobody-approves') { B = B.filter(b => b.id !== 'priya'); gone = 'Priya Raghunathan'; wait = false; }
+  const at = id => B.find(b => b.id === id), first = b => b.n.split(' ')[0], name = b => b.you ? 'You' : first(b), buyer = S === 'as-a-buyer';
+  const alone = b => b.lim === null ? 'Any amount' : b.lim ? `Up to ${M(b.lim)}` : 'Asks every time', rest = b => b.lim === null ? 'Nobody is asked' : !at(b.by) ? '<span class="ui-badge ui-badge--bad">Nobody can say yes</span>' : at(b.by).you ? 'You say yes' : `${at(b.by).n} says yes`;
+  $('#who').textContent = buyer ? 'Ama Kesteven-Oduya' : 'Noor Castellane';
+  $('#nav').innerHTML = (buyer ? ['What you may buy', 'Orders', 'Addresses', 'Email preferences'] : ['Overview', 'Orders', 'Buyers', 'Addresses', 'Invoices', 'Company details']).map((t, i) => `<li><a class="ui-nav__item" href="#"${t === 'Buyers' || buyer && !i ? ' aria-current="page"' : ''}><span>${t}</span></a></li>`).join('');
+  function draw(focus) {
+    if (buyer) { $('#main').innerHTML = `<h1 class="big">What you may buy</h1><div class="mine gap"><dl class="ui-dl ui-dl--rows"><div><dt>On your own</dt><dd>Up to $80 an order</dd></div><div><dt>Above that</dt><dd>Priya Raghunathan says yes first</dd></div><div><dt>For</dt><dd>Harbour Road site</dd></div><div><dt>Pays</dt><dd>The company, by invoice</dd></div></dl><section class="gap gap--sm"><h2 class="mid">Waiting for Priya</h2><p>6 bags of House blend, $126. Asked today, 10:12 am.</p><p class="ui-muted">Nothing is ordered yet. The price holds until Monday 11 January.</p><div class="do" style="margin-top:8px"><button class="ui-btn" data-x="remind">Remind Priya</button><button class="ui-btn ui-btn--ghost" data-x="change">Change the order</button></div></section></div>`; return; }
+    const L = B.filter(b => where === 'all' || b.at.includes(where)), lost = B.filter(b => b.lim !== null && !at(b.by));
+    $('#main').innerHTML = `<a class="back" href="#">${ui.icon('chevron-left', 'sm')}My account</a><div class="ui-spread"><h1 class="big" id="h" tabindex="-1">Buyers</h1><button class="ui-btn ui-btn--primary" id="inv" data-x="invite">Invite a buyer</button></div>
+      ${wait ? `<div class="ui-alert" id="wait">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Lewis wants to order 6 bags of House blend for $126</p><p>For the Port Selwyn office, order number BO-3381. All of his orders come to you.</p></div><div class="ui-row"><button class="ui-btn" data-x="yes">Approve</button><button class="ui-btn ui-btn--ghost" data-x="no">Decline</button></div></div>` : ''}
+      ${lost.length ? `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${gone} has left, and ${lost.length === 1 ? `${first(lost[0])} has` : `${lost.length} buyers have`} nobody to ask</p><p>Orders above the limit cannot be sent until you choose somebody.</p></div><button class="ui-btn" data-x="take">Ask me instead</button></div>` : ''}
+      ${B.length > 1 ? `<span class="ui-segment" role="group" aria-label="Place" id="seg" style="justify-self:start">${[['all', 'All places'], ...Object.entries(PL)].map(([k, t]) => `<button type="button" aria-pressed="${k === where}" data-value="${k}">${t.replace(/ (office|site)$/, '')}</button>`).join('')}</span>` : ''}
+      <div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th>Buyer</th><th>Buys for</th><th>Without asking, per order</th><th>Above that</th></tr></thead><tbody>${L.map(b => `<tr><td data-m="title"><span class="ui-person"><span class="ui-avatar" aria-hidden="true">${b.a}</span><span class="ui-two"><span><button class="name" id="b-${b.id}" data-x="edit:${b.id}">${esc(b.n)}</button></span><small>${b.you ? 'You, manages the account' : b.new ? 'Invited, not signed in yet' : esc(b.m)}</small></span></span></td><td data-m="meta">${b.at.length > 1 ? 'All places' : PL[b.at[0]]}</td><td data-m="end"><span class="ui-num">${alone(b)}</span></td><td data-m="status">${b.lim === null ? '' : `<span class="k">${b.lim ? 'Above that: ' : ''}</span>`}${rest(b)}</td></tr>`).join('')}</tbody></table></div>
+      ${B.length === 1 ? '<p class="ui-muted">Only you can order for the company. Invite the people who buy, and give each a limit.</p>' : ''}
+      <section class="gap gap--sm"><h2 class="mid" style="margin-bottom:4px">For every order</h2><div class="rules"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="po"${po ? ' checked' : ''}><span class="ui-choice__text"><span>Ask for your order number</span><span class="ui-small ui-muted">Printed on the invoice. No number, no order.</span></span></label><div class="ui-spread"><span>Paid by invoice, 30 days</span><span class="ui-muted ui-num">$2,211 of $5,000 free</span></div></div></section>`;
+    if (focus) document.getElementById(focus)?.focus(); }
+  const level = () => $('[name=lv]:checked').value, amount = () => { const t = $('#lim').value.replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(t) && +t > 0 ? +t : NaN; };
+  function tell() { const v = level(), n = cur ? first(cur) : 'This buyer', a = $('#appr').selectedOptions[0]?.textContent.split(' ')[0], who = $('#appr').value === 'noor' ? 'you are asked' : `${a} is asked`; $('#af').hidden = v === 'any'; $('#lim').disabled = v !== 'some';
+    $('#what').textContent = v === 'any' ? `${n} orders any amount, and nobody is asked.` : v === 'none' ? `Every order of ${cur ? n : 'this buyer'} waits: ${who} first.` : Number.isNaN(amount()) ? 'Write the amount to see what it means.' : `An order of ${M(amount())} goes straight to the shop. One of ${M(amount() + 1)} waits: ${who} first.`; }
+  function edit(b) { cur = b; const you = b?.you; $('#et').textContent = b ? b.n : 'Invite a buyer'; $('#mf').hidden = !!b; $('#mail').value = ''; $('#rm').hidden = !b || you; $('#sv').textContent = b ? 'Save' : 'Send invitation'; for (const e of ['me', 'pe', 'le']) $('#' + e).hidden = true; $('#mail').removeAttribute('aria-invalid'); $('#lim').removeAttribute('aria-invalid');
+    $('#places').innerHTML = Object.entries(PL).map(([k, t]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"${b?.at.includes(k) || !b && k === where ? ' checked' : ''}><span>${t}</span></label>`).join('');
+    const l = b ? b.lim : 80; $(l === null ? '#l2' : l ? '#l1' : '#l0').checked = true; $('#lim').value = l ? String(l) : ''; $('#appr').innerHTML = B.filter(x => x !== b && (x.you || x.lim === null || x.lim >= 500)).map(x => `<option value="${x.id}"${b?.by === x.id ? ' selected' : ''}>${x.n}${x.you ? ' (you)' : ''}</option>`).join('');
+    for (const r of document.querySelectorAll('[name=lv]')) r.disabled = !!you; tell(); if (you) { $('#what').textContent = 'You manage the account, so nobody has to say yes to your orders.'; } ui.open('ed', document.getElementById(b ? 'b-' + b.id : 'inv')); if (!b) $('#mail').focus(); }
+  $('#ef').addEventListener('input', e => { if (e.target.id === 'lim') { $('#le').hidden = true; e.target.removeAttribute('aria-invalid'); } if (e.target.id === 'mail') { $('#me').hidden = true; e.target.removeAttribute('aria-invalid'); } if (e.target.closest('#places')) $('#pe').hidden = true; if (!cur?.you) tell(); if (e.target.id === 'l1') $('#lim').focus(); });
+  $('#ef').addEventListener('submit', e => { e.preventDefault(); const pl = [...document.querySelectorAll('#places :checked')].map(x => x.value), v = level(), m = $('#mail').value.trim();
+    if (!cur && !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(m)) { $('#me').hidden = false; $('#mail').setAttribute('aria-invalid', 'true'); $('#mail').focus(); return; }
+    if (!pl.length) { $('#pe').hidden = false; $('#places input').focus(); return; } if (v === 'some' && Number.isNaN(amount())) { $('#le').hidden = false; $('#lim').setAttribute('aria-invalid', 'true'); $('#lim').focus(); return; }
+    const b = cur || { id: 'n' + B.length, n: m.split('@')[0].replace(/[._-]+/g, ' ').replace(/(^| )\w/g, c => c.toUpperCase()), m, new: true }; if (!cur) { b.a = b.n.split(' ').map(x => x[0]).slice(0, 2).join(''); B.push(b); }
+    b.at = pl; if (!b.you) { b.lim = v === 'any' ? null : v === 'none' ? 0 : amount(); b.by = $('#appr').value; } const nw = !cur; where = pl.includes(where) ? where : 'all'; ui.close('ed'); draw('b-' + b.id); ui.toast(nw ? `Invitation sent to ${m}` : `Saved. It counts from ${b.you ? 'your' : first(b) + '’s'} next order.`); });
+  $('#rm').addEventListener('click', () => { const was = [...B], b = cur; B = B.filter(x => x !== b); if (B.some(x => x.by === b.id)) gone = b.n; ui.close('ed'); draw('h'); ui.toast(`${first(b)} can no longer order`, { action: 'Undo', onAction() { B = was; gone = ''; draw(); } }); });
+  $('#main').addEventListener('ui:change', e => { if (e.target.closest('#seg')) { where = e.detail.value; draw(); $(`#seg [data-value="${where}"]`).focus(); } });
+  $('#main').addEventListener('change', e => { if (e.target.id === 'po') { po = e.target.checked; ui.toast(po ? 'Every order now needs a number' : 'Orders go without a number'); } });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); return; } const [k, id] = (e.target.closest('[data-x]')?.dataset.x || '').split(':'); if (!k) return;
+    if (k === 'edit') edit(at(id)); if (k === 'invite') edit(null); if (k === 'take') { for (const b of B) if (b.lim !== null && !at(b.by)) b.by = 'noor'; draw('h'); ui.toast('You are asked from now on', { kind: 'good' }); }
+    if (k === 'yes') { wait = false; draw('h'); ui.toast('Approved. The shop has the order, and Lewis knows.', { kind: 'good' }); } if (k === 'no') { wait = false; draw('h'); ui.toast('Declined. Lewis gets a message.', { action: 'Undo', onAction() { wait = true; draw(); } }); }
+    if (k === 'remind') ui.toast('Priya has a reminder'); if (k === 'change') ui.toast('Next: the order, back in the cart'); });
+  draw(); if (S === 'editing') addEventListener('load', () => edit(at('ama'))); if (S === 'invite') addEventListener('load', () => edit(null));
+}
+</script>
+</body>
+</html>

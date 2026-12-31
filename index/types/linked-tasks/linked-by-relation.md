@@ -3,7 +3,7 @@
 
 On the task page, linked tasks stand under Blocked by, Blocks, Related to and Duplicate.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams whose tasks wait for each other or for another team
@@ -81,3 +81,6 @@ Kind of link and search field stand under each other, the results cover the list
 - [Task dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
 - [Merge duplicate tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks/merge-duplicates.md): Two tasks side by side: choose which one stays. Comments and files move into it.
 - [Task detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
+- Alternative to [Code changes on the task](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks/code-changes-on-the-task.md): Pull requests, branches and tests that name the task show on it and move it on by themselves.
+- Alternative to [Map of what needs what](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks/map-of-what-needs-what.md): Boxes from left to right. Press one and everything that would stop with it lights up.
+- Alternative to [Ask another team for one thing](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks/ask-another-team.md): Your task stays yours. Another team gets one request in its list and marks it done.

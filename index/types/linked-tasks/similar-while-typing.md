@@ -3,7 +3,7 @@
 
 Type a title and see tasks like it. Add your note to one instead of making a second.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bug reports, requests and shared lists that many people write into

@@ -3,7 +3,7 @@
 
 A line says what is new, changed or gone since your last visit, and marks each row.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: Worklists that one person opens daily: unpaid invoices, open deals, tickets, applications, stock running low.
@@ -106,6 +106,7 @@ The line becomes a block above the cards: the date, the parts over the full widt
 - [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/changes-since-last-visit.md) in Record pages and their headers: A line says what others changed since you last opened it, and marks each change.
 - [Show new updates button](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/show-new-updates.md) in Offline, sync and live presence: The list stays still. “Show 7 updates” brings in what others changed, and marks it.
 - [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- Alternative to [Alert on a saved view](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/tell-me-when-it-changes.md): A message comes when a row enters or leaves the view: at once, daily or above a number.
 
 ## Tested by agents, not by people
 

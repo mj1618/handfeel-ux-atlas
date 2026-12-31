@@ -3,7 +3,7 @@
 
 Customer, tasks, parts, photos and time on one page, filled in while you work.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades and service teams whose jobs differ: heating, electrical, IT, maintenance.
@@ -85,4 +85,6 @@ Customer first, then the work. Call and Directions are half the width each. The 
 - [Step-by-step visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/step-by-step-visit.md): The visit one step at a time: drive, before, work, parts, sign, each with one large button.
 - [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pass-fail-checklist.md) in Inspections and safety checklists: All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
 - [Task detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
+- Alternative to [Daily site log](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/daily-site-log.md): One page for one day on site: people, weather, work and trouble, begun as a copy of yesterday.
+- Alternative to [Parts and hours used](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/parts-and-hours.md): Scan a part, press a usual one or add a whole kit, then type the hours.
 - Alternative to [Repair job card for the workshop](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/repair-job-card.md): The item has the card: its photo with marked damage, its shelf, and the one next step.

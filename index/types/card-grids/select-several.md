@@ -85,6 +85,7 @@ Two columns with the boxes always visible; holding a card also starts a selectio
 - tablet: The same, plus sliding a finger or pencil across cards.
 - desktop: Drag a box around files with the mouse; the right-click menu acts on all of them.
 - tv: One at a time with OK; a Done button ends it.
+- Equivalent to [Marquee selection (drag a box or lasso)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/drag-a-box-round-them.md) in Bulk actions: Drag a box or a free line round pictures to select them. Shift adds, Alt takes away.
 
 ## Also consider
 

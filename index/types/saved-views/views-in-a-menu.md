@@ -3,7 +3,7 @@
 
 The page title is a button that opens all views, with search and who made each.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: Many views made by many people, and products where every list needs views but space is short.

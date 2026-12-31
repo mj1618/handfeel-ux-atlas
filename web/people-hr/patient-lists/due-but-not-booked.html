@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; } .stack > * { min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1080px; gap: var(--sp-5); }
+td small.late { color: var(--bad); font-weight: var(--fw-medium); } td .ui-btn { margin: -4px 0; } .acts { display: inline-flex; gap: 6px; } td small.now { color: var(--text); font-weight: var(--fw-medium); }
+.nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .same { font-weight: var(--fw-medium); color: var(--text); }
+.noted { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); padding: var(--sp-3) 0 var(--sp-4); align-items: start; } .tel { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .tel a { color: inherit; text-decoration: none; } .tel a:hover { text-decoration: underline; }
+.noted .ans .ui-btn { margin: 0; } .ans { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: flex-end; max-width: 460px; } .past { margin: var(--sp-2) 0 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.sms { width: min(360px, calc(100vw - 32px)); } .sms .ui-textarea { width: 100%; min-height: 128px; } .sms .ui-row { justify-content: flex-end; margin-top: var(--sp-3); }
+.wide { max-width: none; }
+@media (max-width: 700px) { .ui-table--reflow tbody tr.ui-table__expand { display: block; padding-top: 0; } .ui-table--reflow tbody .ui-table__expand[hidden] { display: none; } .ui-table--reflow tbody .ui-table__expand td { display: block; } .noted { grid-template-columns: minmax(0, 1fr); } .ans { justify-content: flex-start; } .ui-table--reflow tbody tr:has([data-m="acts"]) { row-gap: 6px; } .ui-table--reflow [data-m="acts"] { grid-column: 2 / -1; text-align: left; } .acts { display: flex; margin-top: 4px; } .acts .ui-btn { flex: 1; margin: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 class="h1" id="h" tabindex="-1">Due, but not booked</h1><p class="quiet">Patients whose check is due by the end of January. Whoever books leaves this list.</p></div></header>
+  <div class="ui-figs" role="tablist" aria-label="Recall list" id="figs"></div>
+  <div id="panel" class="stack" role="tabpanel" aria-label="Patients">
+    <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="many">Text them</button></div>
+    <div class="ui-tablewrap" id="tab"><table class="ui-table ui-table--reflow ui-table--roomy" id="table" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Patient</th><th>Due</th><th id="h3">Tried</th><th><span class="ui-sr">Contact</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div id="none" hidden></div></div></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<div class="ui-menu ui-menu--sheet" id="times" popover><div class="ui-menu__label" id="times-l"></div><button class="ui-menu__item" data-t="2026-12-30" data-c="9:20 am"><span>Wed 30 Dec, 9:20 am</span></button><button class="ui-menu__item" data-t="2027-01-05" data-c="2:00 pm"><span>Tue 5 Jan, 2:00 pm</span></button><button class="ui-menu__item" data-t="2027-01-07" data-c="11:40 am"><span>Thu 7 Jan, 11:40 am</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="again" popover aria-label="Call again"><button class="ui-menu__item" data-back="2026-12-28"><span>Today, 4:00 pm</span></button><button class="ui-menu__item" data-back="2026-12-29"><span>Tomorrow morning</span></button><button class="ui-menu__item" data-back="2027-01-04"><span>Mon 4 January</span></button></div>
+<div class="ui-popover ui-popover--sheet sms" id="sms" popover><div class="ui-field"><label class="ui-label" for="msg" id="msg-l"></label><textarea class="ui-textarea" id="msg"></textarea><p class="ui-help" id="msg-h"></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary" id="send">Send text</button></div></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+const NOW = '2026-12-28', age = (iso) => { const b = D.fromIso(iso), t = D.today(); return t.getFullYear() - b.getFullYear() - (t < new Date(t.getFullYear(), b.getMonth(), b.getDate()) ? 1 : 0); };
+const days = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), S = ui.state;
+/* ---- this option ---- name, born, phone, due since, what, what was tried (day, how, answer), wait until, can be texted */
+let list = [
+  ['Margaret Wu', '1951-02-19', '0491 570 157', '2026-12-02', 'Blood sugar test', [['2026-12-14', 'Call', 'no answer'], ['2026-12-04', 'Text', 'no answer']], '', true],
+  ['Walter Okonkwo-Hale', '1948-05-03', '0491 570 156', '2026-12-14', 'Blood pressure check', [['2026-12-18', 'Call', 'call again on 28 Dec']], '2026-12-28', false],
+  ['Nikolai Brandvold', '1972-10-08', '0491 570 166', '2026-12-17', 'Asthma check', [], '', true],
+  ['Harriet Osei-Lindqvist', '1964-06-25', '0491 570 167', '2026-12-21', 'Blood pressure check', [], '', true],
+  ['Aaliyah Brennan', '2022-03-08', '0491 570 160', '2027-01-08', 'Vaccines', [], '', true],
+  ['Tobias Marchetti', '1959-09-14', '0491 570 168', '2027-01-19', 'Blood sugar test', [], '', true],
+  ['Ellen Fairweather', '1945-12-30', '0491 570 169', '2026-11-23', 'Heart check', [['2026-12-27', 'Text', 'no answer yet'], ['2026-12-10', 'Call', 'no answer']], '2027-01-03', true],
+  ['Jamal Whitcombe', '1981-07-02', '0491 570 170', '2026-12-11', 'Asthma check', [['2026-12-23', 'Text', 'no answer yet']], '2026-12-30', true],
+].map(([name, born, tel, due, what, tried, wait, text], id) => ({ id, name, born, tel, due, what, tried, wait, text, booked: '', stop: false }));
+if (S === 'nobody-due') list = [];
+if (S === 'three-tries') list[0].tried.unshift(['2026-12-21', 'Call', 'no answer']);
+let view = 'do', open = null, target = null, texting = [];
+const inView = (p) => p.booked ? 'done' : p.stop ? 'stop' : p.wait > NOW ? 'wait' : 'do';
+const order = (a, b) => (b.wait === NOW) - (a.wait === NOW) || (a.due < b.due ? -1 : 1), first = (p) => p.name.split(' ')[0];
+function draw() {
+  const n = (v) => list.filter((p) => inView(p) === v).length;
+  if (!$('figs').children.length) $('figs').innerHTML = [['do', 'To contact'], ['wait', 'Waiting for an answer'], ['done', 'Booked today']].map(([v, w]) => `<button class="ui-fig" role="tab" data-value="${v}" aria-controls="panel" aria-selected="${v === view}"><b></b><span>${w}</span></button>`).join('');
+  [...$('figs').children].forEach((b) => { b.firstChild.textContent = n(b.dataset.value); });
+  $('h3').textContent = view === 'done' ? 'Booked for' : 'Tried';
+  const l = list.filter((p) => inView(p) === view).sort(order);
+  $('rows').innerHTML = l.map((p) => { const d = days(p.due), is = open === p.id, t = p.tried[0], twice = list.some((o) => o !== p && o.name === p.name);
+    return `<tr data-id="${p.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${esc(p.name)}"${p.text && view === 'do' ? '' : ' disabled'}></td><td data-m="title"><span class="ui-two ui-two--wrap"><span class="nm">${esc(p.name)}</span><small>Born ${short(p.born)}, ${age(p.born)}</small></span></td><td data-m="meta"><span class="ui-two ui-two--wrap"><span>${p.what}</span><small class="${d < 0 && view !== 'done' ? 'late' : ''}">${d < 0 ? `${-d} days late` : d ? `In ${d} days` : 'Today'}</small></span></td>
+    <td data-m="status">${view === 'done' ? `<b>${p.booked}</b>` : t ? `<span class="ui-two ui-two--wrap"><span>${p.wait === NOW ? '<b>Call again today</b>' : `${t[1]} ${short(t[0])}, ${t[2]}`}</span><small>${p.tried.length > 2 ? '<span class="late">3 tries. Send a letter?</span>' : p.wait > NOW ? `Back on the list ${short(p.wait)}` : `${p.tried.length} ${p.tried.length === 1 ? 'try' : 'tries'}`}</small></span>` : '<span class="ui-muted">Not yet</span>'}</td>
+    <td class="is-num" data-m="acts">${view === 'done' ? `<button class="ui-btn ui-btn--sm" data-unbook="${p.id}">Take back</button>` : `<span class="acts"><button class="ui-btn ui-btn--sm" data-call="${p.id}" aria-expanded="${is}" aria-controls="x${p.id}" aria-label="Call ${esc(p.name)}">${ui.icon('phone', 'sm')}Call</button><button class="ui-btn ui-btn--sm" data-text="${p.id}" data-ui-popover="sms" data-ui-align="end" aria-label="Text ${esc(p.name)}"${p.text ? '' : ' disabled'}>${ui.icon('chat', 'sm')}Text</button><button class="ui-btn ui-btn--sm" data-ui-menu="times" data-ui-align="end" data-book="${p.id}" aria-label="Book a visit for ${esc(p.name)}">Book</button></span>`}</td></tr>
+    <tr class="ui-table__expand" id="x${p.id}" ${is ? '' : 'hidden'}><td colspan="5">${is ? note(p) : ''}</td></tr>`; }).join('');
+  $('tab').hidden = !l.length; $('none').hidden = !!l.length;
+  if (!l.length) $('none').innerHTML = `<div class="ui-empty">${!list.length ? ui.art('done') : ''}<h2 class="h2">${{ do: 'Everybody is contacted', wait: 'Nobody is waiting', done: 'Nobody booked yet' }[view]}</h2><p>${{ do: list.length ? 'Whoever does not answer comes back here after a week.' : 'Nobody is due without a visit until the end of January.', wait: 'People you text or could not reach are kept here until their day comes.', done: 'Visits you book from this list are shown here until tonight.' }[view]}</p></div>`;
+  $('table').dispatchEvent(new Event('change', { bubbles: true }));
+}
+const note = (p) => `<div class="noted"><div><p class="tel"><a href="tel:${p.tel.replace(/ /g, '')}">${p.tel}</a></p><p class="quiet">${p.text ? '' : 'Does not want texts. '}Ask for the birth date before you say why you call.</p>${p.tried.length ? `<ul class="past">${p.tried.map((t) => `<li>${short(t[0])}: ${t[1].toLowerCase()}, ${t[2]}</li>`).join('')}</ul>` : ''}</div><div class="ans" role="group" aria-label="How did it go?"><button class="ui-btn ui-btn--primary" data-ui-menu="times" data-ui-align="end" data-book="${p.id}">Book a visit</button><button class="ui-btn" data-res="none" data-id="${p.id}">No answer</button><button class="ui-btn" data-ui-menu="again" data-ui-align="end" data-again="${p.id}">Call again on…</button><button class="ui-btn" data-res="stop" data-id="${p.id}">Does not want it</button></div></div>`;
+/* Everything that moves a patient goes through here, so that everything can be taken back */
+function move(p, change, said) { const was = structuredClone(p), rows = [...document.querySelectorAll('#rows tr[data-id]')], i = rows.findIndex((r) => Number(r.dataset.id) === p.id); Object.assign(p, change); open = null; draw(); const next = document.querySelectorAll('#rows tr[data-id]')[Math.min(i, rows.length - 2)]; (next?.querySelector('[data-call]') ?? $('h')).focus(); if ($('rows').children.length) ui.settle($('rows')); ui.toast(said, { action: 'Undo', onAction() { Object.assign(p, was); draw(); } }); }
+const by = (id) => list.find((p) => p.id === Number(id)), tried = (p, how, a) => [[NOW, how, a], ...p.tried];
+$('figs').addEventListener('ui:change', (e) => { view = e.detail.value; open = null; draw(); });
+function compose(l) { texting = l; const one = l.length === 1; $('msg-l').textContent = one ? `Text to ${l[0].name}` : `Text to ${l.length} people`; $('msg').value = `Hello ${one ? first(l[0]) : '{first name}'}, it is time for your next check at Elmfield Clinic. Book a time here: elmfield.example/book or call 5550 0142.`; $('msg-h').textContent = 'Does not say what the check is for. Others may read the phone.'; }
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-call]'), b = e.target.closest('[data-book]'), t = e.target.closest('[data-t]'), r = e.target.closest('[data-res]'), a = e.target.closest('[data-again]'), k = e.target.closest('[data-back]'), x = e.target.closest('[data-text]'), u = e.target.closest('[data-unbook]');
+  if (c) { const id = Number(c.dataset.call); open = open === id ? null : id; draw(); document.querySelector(`[data-call="${id}"]`).focus(); }
+  if (b) { target = by(b.dataset.book); $('times-l').textContent = `${target.name}: first free times`; }
+  if (t && target) { ui.hide($('times')); const p = target; move(p, { booked: `${short(t.dataset.t)}, ${t.dataset.c}` }, `${p.name} is booked for ${short(t.dataset.t)}, ${t.dataset.c}`); }
+  if (r) { const p = by(r.dataset.id); if (r.dataset.res === 'none') move(p, { tried: tried(p, 'Call', 'no answer'), wait: '2027-01-04' }, `No answer from ${p.name}. Back on the list on 4 January.`); else move(p, { stop: true }, `${p.name} is not asked again for this check. The doctor sees it in the record.`); }
+  if (a) target = by(a.dataset.again);
+  if (k && target) { ui.hide($('again')); const p = target, d = k.dataset.back; move(p, { tried: tried(p, 'Call', `call again on ${short(d)}`), wait: d }, d === NOW ? `${p.name} is on top of the list today` : `${p.name} comes back on ${short(d)}`); }
+  if (x) compose([by(x.dataset.text)]);
+  if (u) { const p = by(u.dataset.unbook); move(p, { booked: '' }, `The visit of ${p.name} is taken back`); }
+  if (e.target.closest('#many')) { const l = [...document.querySelectorAll('#rows tr[data-id]')].filter((q) => q.querySelector('.ui-check:checked')).map((q) => by(q.dataset.id)); if (l.length) { compose(l); ui.show($('sms'), $('many'), { align: 'start' }); $('msg').focus(); } }
+  if (e.target.closest('#send')) { if (!$('msg').value.trim()) return $('msg').focus(); const l = texting, was = l.map((p) => structuredClone(p)); ui.hide($('sms')); l.forEach((p) => { p.tried = tried(p, 'Text', 'no answer yet'); p.wait = '2027-01-04'; }); open = null; draw(); $('h').focus(); ui.toast(`${l.length === 1 ? l[0].name : `${l.length} people`} got a text. Back on the list on 4 January.`, { action: 'Undo', onAction() { l.forEach((p, i) => Object.assign(p, was[i])); draw(); } }); }
+});
+if (S === 'calling') open = 0; if (S === 'waiting') view = 'wait'; if (S === 'three-tries') open = 0;
+draw();
+if (S === 'several-chosen') document.addEventListener('ui:state', () => queueMicrotask(() => { [2, 3, 4].forEach((id) => document.querySelector(`tr[data-id="${id}"] .ui-check`).click()); }), { once: true });
+</script>
+</body>
+</html>

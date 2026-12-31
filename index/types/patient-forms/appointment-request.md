@@ -3,7 +3,7 @@
 
 Say what is wrong and mark every part of a day that suits you. The clinic answers.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics and services that place people by need and do not show free times
@@ -82,3 +82,4 @@ The grid fits: four columns, cells 44 px high. The rest is one column.
 - [Booking requests on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists/requests-first.md) in Bookings list for staff: Requests as cards on top, with the facts that decide, Accept, Decline and the time left.
 - [Short form, we call back](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/short-form-we-call-back.md) in Enquiry and quote request forms: Name, phone, one line and a time that suits. A named person calls you then.
 - Alternative to [What do you need today?](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/what-do-you-need-today.md) in Clinic, hospital, vet and pharmacy websites: Eight big buttons for what patients come for: book, prescription, results, sick note and more.
+- Alternative to [Online consultation: describe it, get an answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/describe-it-and-get-an-answer.md): Check for danger signs, describe the problem with photos, and get an answer in writing by a set hour.

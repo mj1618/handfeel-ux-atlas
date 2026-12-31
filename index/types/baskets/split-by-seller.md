@@ -3,7 +3,7 @@
 
 Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Marketplaces, and any shop where parts of a cart come from different places with their own delivery.
@@ -80,6 +80,7 @@ Boxes at full width, so four sellers are a long scroll. The bar at the bottom sa
 - [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
 - [Multi-step checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/multi-step-checkout.md) in Checkouts: Details, delivery and payment are separate pages, with the steps shown on top.
 - Alternative to [Order grouped by parcel](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/order-by-parcel.md) in Order detail pages: Each parcel is a block with its own arrival day, steps, items and tracking number.
+- Alternative to [Several shipments at checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/delivery-per-shipment.md) in Checkouts: The order is shown as parcels, each with its goods, day and own delivery choice.
 
 ## Tested by agents, not by people
 

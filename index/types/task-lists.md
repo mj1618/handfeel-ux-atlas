@@ -3,8 +3,8 @@
 
 Write down what has to be done, know what is next, and get it done.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: task-lists/lists-and-projects-sidebar, task-lists/by-place.
-12 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: to-do list, todo list, task list, my tasks, issue list, issue tracker, checklist, shared checklist, subtasks, outline, task detail, issue detail, backlog, sprint planning, capacity planning, task dependencies, blocked tasks, quick add, checklist grid, checklist matrix, client onboarding tracker, month-end checklist, completion grid, task detail panel, task side panel, task pane, split view tasks, task lists sidebar, list navigation, project sidebar, areas, smart lists, my lists, task folders, list of lists, tasks by location, location-based tasks, nearby tasks, errands list, tasks near me, context list.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: task-lists/lists-and-projects-sidebar, task-lists/by-place, task-lists/finish-the-sprint.
+13 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: to-do list, todo list, task list, my tasks, issue list, issue tracker, checklist, shared checklist, subtasks, outline, task detail, issue detail, backlog, sprint planning, capacity planning, task dependencies, blocked tasks, quick add, checklist grid, checklist matrix, client onboarding tracker, month-end checklist, completion grid, task detail panel, task side panel, task pane, split view tasks, task lists sidebar, list navigation, project sidebar, areas, smart lists, my lists, task folders, list of lists, tasks by location, location-based tasks, nearby tasks, errands list, tasks near me, context list, finish sprint, complete sprint, close sprint, sprint review, sprint report, end of sprint, carry over tasks, unfinished tasks.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a team decides how much fits into the next weeks: **Sprint planning from backlog** (`what-fits-in`). It shows too much work while there is still time to put something back.
 - If people ask when they will find the time to do it: **Day view with unscheduled tasks** (`calendars/day-and-unplanned`). Tasks are dragged from a list onto free hours. What does not fit stays in the list.
 - If tasks are errands or site work in different places: **By place** (`by-place`). The nearest place comes first with everything to do there, so one trip is enough.
+- If two weeks are over and some tasks are not done: **Finish the sprint** (`finish-the-sprint`). Each unfinished task gets a place, so nothing slips along unseen, and the report is there for the review.
 
 ## Compare
 
@@ -39,6 +40,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | By place | What can I do near here? | One person on the move | A line under a place | A place per task | Made for it | High: map, distances, hours |
 | Task dependencies | Who holds the others up? | People who hand over work | No, only links between tasks | Links and dates | As a list, no map | High: layout of the map |
 | Sprint planning from backlog | How much can we take on? | A team, every two weeks | At the end of the backlog | Estimates and days off | Good, one list at once | Medium to high |
+| Finish the sprint | What was done, what moves on? | A team, every two weeks | Not here | A place per unfinished task | Good, one column | Medium |
 
 ## Options
 
@@ -102,6 +104,11 @@ A map of which task waits for which, and the one that holds up the most. Best fo
 Move tasks from the backlog into the next two weeks until the days are full. Best for: A team that plans fixed periods and estimates its tasks. Avoid when: Work arrives and is done the same day, or nobody estimates. In the test: The bar makes "too much" visible while there is still time, and it offers a way out.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/what-fits-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/what-fits-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/what-fits-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/what-fits-in.html)
 
+### 13. Finish the sprint (`finish-the-sprint`)
+
+Close the last two weeks: what was done, what was added, and where each unfinished task goes. Best for: Teams that work in sprints or fixed weeks and look back together at the end. Avoid when: Work flows without fixed periods. Then a column “Done” that empties itself is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/finish-the-sprint.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/finish-the-sprint.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/finish-the-sprint-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/finish-the-sprint.html)
+
 ## Pitfalls
 
 - Ticked tasks that vanish at once: people think they pressed the wrong one. Leave them for a few seconds and offer Undo
@@ -119,6 +126,7 @@ Move tasks from the backlog into the next two weeks until the days are full. Bes
 - A detail panel that throws away a half-written comment when another task is opened
 - Showing who holds a task up without a way to ask that person
 - Counts in the sidebar that include finished tasks, or that do not change when one is ticked
+- Moving everything unfinished into the next sprint without showing how full it gets.
 
 ## Test results
 

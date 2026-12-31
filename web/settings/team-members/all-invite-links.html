@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All invite links</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.page { max-width: 1104px; width: 100%; margin-inline: auto; }
+.tb { table-layout: fixed; } .tb .c-role { width: 90px; } .tb .c-used { width: 170px; } .tb .c-end { width: 160px; } .tb .c-act { width: 250px; } .tb td { height: 60px; }
+.tb td.c-act { text-align: right; padding-right: 0; } .acts { display: inline-flex; gap: 4px; justify-content: flex-end; }
+.tb .ui-progress { width: 100px; display: block; margin-top: 4px; }
+.who { padding: 0 0 var(--sp-4); } .who li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); padding: 6px 0; } .who li > :nth-child(2) { flex: 1; min-width: 0; } .who small { color: var(--text-muted); font-size: var(--fs-13); }
+.lab { display: none; }
+@container ui-table (max-width: 860px) { .tb .c-role { width: 76px; } .tb .c-used { width: 130px; } .tb .c-end { width: 124px; } .tb .c-act { width: 236px; } .acts { flex-wrap: wrap; } }
+@container ui-table (max-width: 640px) {
+  .tb tbody tr:not([hidden]) { display: block !important; padding: 14px 0 !important; } .tb tbody td[data-m] { display: block; width: auto !important; height: auto; padding: 0 !important; text-align: left; } .tb tbody td[data-m="meta"] { display: inline; } .tb tbody td.c-role::after, .tb tbody td.c-used::after { content: ", "; } .tb .c-end .ui-status { display: inline-flex; vertical-align: bottom; }
+  .tb .ui-progress { display: none; } .lab { display: inline; } .wide { display: none; } .tb td.c-act[data-m] { padding-top: 8px !important; } .acts { display: flex; flex-wrap: nowrap; } .acts .ui-btn { flex: 1; min-height: 44px; }
+}
+@media (max-width: 640px) { .ui-toolbar .ui-segment { width: 100%; } .ui-toolbar .ui-segment button { flex: 1; min-height: 40px; } .ui-toolbar__end, .ui-toolbar__end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#m">Members</a></li><li aria-current="page">Invite links</li></ol></nav><div class="ui-pagehead__title"><h1>Invite links</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New link</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-toolbar" id="tools"><span class="ui-segment" role="group" aria-label="Show" id="seg"><button data-value="on" aria-pressed="true"></button><button data-value="off" aria-pressed="false"></button><button data-value="by" aria-pressed="false">By person</button></span><div class="ui-toolbar__end"><button class="ui-btn ui-btn--danger-quiet" id="all">Withdraw all</button></div></div>
+  <div id="box"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure" aria-labelledby="s-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="s-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>They stop at once, also in emails, chats and posters. Everybody who has joined stays in the team.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep them</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Withdraw all</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-new" aria-labelledby="n-t"><form id="f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="n-t">New invite link</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-fields"><div class="ui-field"><label class="ui-label" for="n-n">What is it for? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="n-n" autocomplete="off" autofocus></div><div class="ui-field"><label class="ui-label" for="n-r">They join as</label><span class="ui-select"><select id="n-r"><option>Viewer</option><option>Member</option></select></span></div><div class="ui-field is-half is-keep"><label class="ui-label" for="n-e">Ends</label><span class="ui-select"><select id="n-e"><option value="1">In 1 day</option><option value="7" selected>In 7 days</option><option value="30">In 30 days</option></select></span></div><div class="ui-field is-half is-keep"><label class="ui-label" for="n-m">Or after</label><span class="ui-select"><select id="n-m"><option value="1">1 person</option><option value="10" selected>10 people</option><option value="40">40 people</option></select></span></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Make and copy link</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people. */
+  const $ = (id) => document.getElementById(id), h = ui.escape;
+  const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const DEF = [
+    { c: 'p3Wd-08ha', n: 'Warehouse group chat', by: 'Dylan Foster', role: 'Member', max: 0, end: null, came: [['Noah Lindqvist', -1], ['Jack Sullivan', -9], ['Ben Carter', -34], ['Suresh', -61]] },
+    { c: 'k7Rm-42xq', n: 'Christmas helpers', by: 'you', role: 'Viewer', max: 40, end: 7, came: [['Holly Marsh', 0], ['Rafael Ortega', 0], ['Zoe Campbell', -1], ['Nina Kowalski', -2], ['Jonas Weber', -2]], n0: 12 },
+    { c: 'x9Tf-55bn', n: 'Board', by: 'Marcus Webb', role: 'Viewer', max: 5, end: 1, came: [['Ruth Okonkwo', -10], ['Henry Doyle', -26]] },
+    { c: 'm2Lc-71vz', n: '', by: 'Priya Raghunathan', role: 'Member', max: 10, end: 20, came: [] },
+    { c: 'a4Gk-30pe', n: 'Sales open day', by: 'Priya Raghunathan', role: 'Member', max: 3, end: 3, full: 1, came: [['Grace Whitlock', -12], ['Oscar Reyes', -12], ['Luca Moretti', -13]] },
+    { c: 'h6Vs-19qd', n: 'Trainees, spring', by: 'Dylan Foster', role: 'Viewer', max: 20, end: -88, came: [['Daniel Kim', -101], ['Mei Nakamura', -102]], left: 1 }];
+  let L, view, open;
+  const works = (l) => !l.gone && !l.full && (l.end == null || l.end >= 0), n = (l) => l.n0 ?? l.came.length, name = (l) => l.n || `Link ${l.c}`, ppl = (x) => `${x} ${x === 1 ? 'person' : 'people'}`, lk = (x) => `${x} ${x === 1 ? 'link' : 'links'}`;
+  const ago = (d) => d === 0 ? 'today' : d === -1 ? 'yesterday' : day(d), ini = (s) => s.split(' ').map((w) => w[0]).slice(0, 2).join(''), tint = (s) => ([...s].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+  const ends = (l) => l.gone ? '<span class="ui-status ui-status--stopped">Withdrawn today</span>' : l.full ? `<span class="ui-status ui-status--stopped">Full</span>` : l.end == null ? '<span class="ui-status ui-status--warn">Never ends</span>' : l.end < 0 ? `<span class="ui-status ui-status--stopped">Ended ${day(l.end)}` : l.end <= 1 ? `<span class="lab">ends tomorrow, </span><span class="wide">Tomorrow, </span>${day(l.end)}` : day(l.end);
+  const row = (l) => { const u = n(l), id = l.c, on = open === id, t = h(name(l)); return `<tr data-c="${id}"><td data-m="title"><span class="ui-two ui-two--wrap"><span class="ui-strong" style="font-weight:500">${t}</span><small>Made by ${l.by}${l.n ? `, …${id}` : ''}</small></span></td><td class="c-role" data-m="meta">${l.role}</td><td class="c-used" data-m="meta">${l.max ? `${u} of ${l.max}` : ppl(u)}<span class="lab"> joined</span>${l.max ? `<progress class="ui-progress" max="${l.max}" value="${u}" aria-hidden="true"></progress>` : ''}</td><td class="c-end" data-m="meta">${works(l) && l.end > 1 ? '<span class="lab">ends </span>' : ''}${ends(l)}</td><td class="c-act" data-m="status"><span class="acts">${u ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-a="who" aria-expanded="${on}" aria-label="Who came through ${t}">Who came</button>` : ''}${works(l) ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-a="copy" aria-label="Copy ${t}">Copy</button><button class="ui-btn ui-btn--sm" data-a="stop" aria-label="Withdraw ${t}">Withdraw</button>` : ''}</span></td></tr>${on ? `<tr class="ui-table__expand"><td colspan="5" data-m="title"><ul class="who" aria-label="Came through ${t}">${l.came.map(([p, d], i) => `<li><span class="ui-avatar ui-avatar--sm ui-avatar--${tint(p)}" aria-hidden="true">${ini(p)}</span><span>${p} <small>joined ${ago(d)}</small></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-out="${i}" data-l="${id}" aria-label="Remove ${p} from the team">Remove</button></li>`).join('')}${u > l.came.length ? `<li><small>and ${u - l.came.length} more</small></li>` : ''}</ul></td></tr>` : ''}`; };
+  const people = () => { const m = {}; L.forEach((l) => { const p = m[l.by] ??= { by: l.by, on: 0, all: 0, came: 0, last: null }; p.all++; p.on += works(l) ? 1 : 0; p.came += n(l); l.came.forEach(([, d]) => { if (p.last == null || d > p.last) p.last = d; }); }); return Object.values(m).sort((a, b) => b.came - a.came); };
+  const draw = () => { const a = L.filter(works), b = L.filter((l) => !works(l)), s = $('seg').children; s[0].textContent = `Working ${a.length}`; s[1].textContent = `Ended ${b.length}`; [...s].forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === view)); $('tools').hidden = !L.length; $('all').hidden = !a.length || view !== 'on';
+    const open0 = a.filter((l) => l.end == null).length; $('lead').textContent = !L.length ? 'Every link that lets people in without an invitation of their own.' : a.length ? `${lk(a.length)} let people in.${open0 ? ` ${open0} never ${open0 === 1 ? 'ends' : 'end'}.` : ''}` : 'No link lets anybody in now.';
+    if (!L.length) { $('box').innerHTML = '<div class="ui-empty"><i data-ui-art="people"></i><h3>No invite links yet</h3><p>A link lets people join by themselves. You see here who came through it.</p></div>'; return; }
+    if (view === 'by') { $('box').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><caption class="ui-sr">People who made links</caption><thead><tr><th>Made by</th><th class="is-num">Came through them</th><th class="is-num">Working links</th><th class="is-num">All links</th><th>Last one came</th></tr></thead><tbody>${people().map((p) => `<tr><td data-m="title">${p.by === 'you' ? 'You' : p.by}</td><td class="is-num" data-m="end">${p.came}<span class="lab"> came</span></td><td class="is-num" data-m="meta">${p.on}<span class="lab"> of ${p.all} links work</span></td><td class="is-num">${p.all}</td><td data-m="meta-end">${p.last == null ? 'Nobody yet' : ago(p.last)[0].toUpperCase() + ago(p.last).slice(1)}</td></tr>`).join('')}</tbody></table></div>`; return; }
+    const l = view === 'on' ? a : b; $('box').innerHTML = l.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow tb"><caption class="ui-sr">Invite links</caption><thead><tr><th>Link</th><th class="c-role">Joins as</th><th class="c-used">Joined</th><th class="c-end">Ends</th><th class="c-act"><span class="ui-sr">Actions</span></th></tr></thead><tbody>${l.map(row).join('')}</tbody></table></div>` : `<div class="ui-empty"><h3>${view === 'on' ? 'No link works now' : 'No link has ended yet'}</h3><p>${view === 'on' ? 'People need an invitation, or a new link.' : ''}</p></div>`; };
+  const copy = (l) => navigator.clipboard?.writeText(`https://app.larkfield.example/join/${l.c}`).catch(() => {});
+  const stop = (list) => { list.forEach((l) => { l.gone = 1; }); open = null; draw(); (document.querySelector('[data-a="stop"]') ?? $('new')).focus({ preventScroll: true }); ui.settle($('box')); const c = list.reduce((s, l) => s + n(l), 0); ui.toast(`${list.length === 1 ? `${name(list[0])} is` : `${lk(list.length)} are`} withdrawn. ${c ? `The ${ppl(c)} who came ${c === 1 ? 'stays' : 'stay'}.` : ''}`, { action: 'Undo', ms: 10000, onAction() { list.forEach((l) => { delete l.gone; }); draw(); (document.querySelector(`[data-c="${list[0].c}"] [data-a="stop"]`) ?? $('new')).focus(); } }); };
+  $('seg').addEventListener('ui:change', (e) => { view = e.detail.value; open = null; draw(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.a) { const l = L.find((x) => x.c === b.closest('tr').dataset.c); if (b.dataset.a === 'who') { open = open === l.c ? null : l.c; draw(); document.querySelector(`[data-c="${l.c}"] [data-a="who"]`).focus(); } if (b.dataset.a === 'copy') { copy(l); ui.toast(`Link copied. Whoever has it joins as ${l.role.toLowerCase()}.`); } if (b.dataset.a === 'stop') stop([l]); }
+    if (b.dataset.out) { const l = L.find((x) => x.c === b.dataset.l), i = +b.dataset.out, [p] = l.came.splice(i, 1); if (l.n0) l.n0--; if (!l.came.length) open = null; draw(); (document.querySelector(`[data-l="${l.c}"]`) ?? $('new')).focus(); ui.toast(`${p[0]} is removed from the team.${works(l) ? ' The link still works.' : ''}`, { action: 'Undo', ms: 10000, onAction() { l.came.splice(i, 0, p); if (l.n0) l.n0++; open = l.c; draw(); } }); }
+    if (b.id === 'all') { $('s-t').textContent = `Withdraw all ${L.filter(works).length} links?`; ui.open('sure', b); }
+    if (b.id === 'new') { $('f').reset(); ui.open('d-new', b); } });
+  $('sure').addEventListener('close', () => { if ($('sure').returnValue === 'yes') setTimeout(() => stop(L.filter(works)), 0); });
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); const l = { c: `q${L.length}Zt-${40 + L.length}rk`, n: $('n-n').value.trim(), by: 'you', role: $('n-r').value, max: +$('n-m').value, end: +$('n-e').value, came: [] }; L.unshift(l); view = 'on'; ui.close('d-new'); draw(); copy(l); ui.toast(`Link copied. It works until ${day(l.end)}, for ${ppl(l.max)}.`); });
+  document.addEventListener('ui:state', () => { const s = ui.state; ui.toast.clear(); L = s === 'empty' ? [] : structuredClone(DEF); view = { 'by-person': 'by', ended: 'off' }[s] ?? 'on'; open = s === 'who-came' ? 'k7Rm-42xq' : null; if (s === 'all-withdrawn') L.forEach((l) => { if (works(l)) l.gone = 1; }); draw(); });
+}
+</script>
+</body>
+</html>

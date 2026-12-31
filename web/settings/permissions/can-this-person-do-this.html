@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access checker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.page { width: 100%; max-width: 984px; margin-inline: auto; padding: 32px 32px 48px; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } h2 { font-size: var(--fs-16); line-height: 24px; }
+.ask { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.ans { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; margin: 28px 0 32px; padding: 20px; border-radius: var(--r-lg); background: var(--bg); } .ans > .ui-icon { width: 32px; height: 32px; color: var(--text-muted); } .ans.yes > .ui-icon { color: var(--good); } .ans.no > .ui-icon { color: var(--bad); }
+.ans h2 { font-size: var(--fs-20); line-height: 32px; text-wrap: balance; overflow-wrap: anywhere; } .ans p { color: var(--text-muted); text-wrap: pretty; } .ans h2:focus { outline: 0; }
+.ways { margin-top: 12px; display: grid; gap: 16px; } .way { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.nd { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 10px 12px; min-width: 0; line-height: 20px; overflow-wrap: anywhere; } .nd small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .nd b { font-weight: var(--fw-medium); }
+.nd + .nd::before { content: ''; position: absolute; right: 100%; top: 50%; width: 28px; border-top: 1.5px solid var(--line-field); margin-right: 1px; }
+.nd.stop { border: 1.5px solid var(--bad); } .nd.stop small:last-child { color: var(--bad); } .nd.stop + .nd::before, .nd.off::before { border-top-style: dashed; } .nd.off { border-style: dashed; color: var(--text-muted); }
+.cut { grid-column: 1 / -1; margin-top: 8px; }
+.oth { margin-top: 32px; } .oth ul { margin-left: -12px; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .oth .ui-btn { max-width: 100%; } .oth .ui-btn > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 760px) { .page { padding: 16px 16px 32px; } h1 { font-size: 22px; line-height: 28px; } .ask { grid-template-columns: minmax(0, 1fr); gap: 12px; } .ans { grid-template-columns: 28px minmax(0, 1fr); padding: 16px; margin: 20px 0 24px; } .ans > .ui-icon { width: 28px; height: 28px; } .ans > .ui-btn { grid-column: 1 / -1; margin-top: 8px; }
+  .way { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nd + .nd::before { right: auto; left: 20px; top: auto; bottom: 100%; width: 0; height: 16px; border-top: 0; border-left: 1.5px solid var(--line-field); margin: 0 0 1px; } .nd.off::before, .nd.stop + .nd::before { border-left-style: dashed; } .way + .way { border-top: 1px solid var(--line); padding-top: 16px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Can this person do this?</h1>
+  <div class="ask">
+    <div class="ui-field"><label class="ui-label" for="p">Person</label><div class="ui-combo" data-ui-combo id="pc"><div class="ui-control"><input class="ui-input" id="p"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show people"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="People" id="pl"></div></div></div>
+    <div class="ui-field"><label class="ui-label" for="a">Wants to</label><div class="ui-combo" data-ui-combo id="ac"><div class="ui-control"><input class="ui-input" id="a"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show actions"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Actions" id="al"></div></div></div>
+    <div class="ui-field" id="tw"><label class="ui-label" for="t">With</label><span class="ui-select"><select id="t"></select></span></div>
+  </div>
+  <div id="out"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="give"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="give-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="give-t" id="give-b"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="give-ok">Allow it</button></div></dialog>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people, 7 roles and 44 permissions. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const small = matchMedia('(max-width: 860px)');
+const ROLES = [
+  ['owner', 'Owner', 'Can do everything, including billing and closing the account.'],
+  ['manager', 'Manager', 'Runs the business day to day. Everything except bank details and billing.'],
+  ['sales', 'Sales', 'Creates orders and quotes, and looks after their own customers.'],
+  ['service', 'Customer service', 'Answers customers, changes orders and gives refunds up to $200.'],
+  ['warehouse', 'Warehouse', 'Packs orders, receives deliveries and counts stock.'],
+  ['accounts', 'Accounts', 'Handles invoices, payments, refunds and reports.'],
+  ['viewer', 'Viewer', 'Looks at orders, stock and sales. Changes nothing.'],
+].map(([id, name, does]) => ({ id, name, does }));
+/* area, then: id, words, who has it (M S C W A V, small letter = only their own), needs, ! = sensitive */
+const AREAS = [
+  ['orders', 'Orders', [
+    ['o.view', 'See orders', 'MSCWAV'], ['o.create', 'Create orders', 'MSC', 'o.view c.view'], ['o.edit', 'Change orders before they ship', 'MsC', 'o.view'],
+    ['o.pack', 'Pack and dispatch orders', 'MW', 'o.view s.view'], ['o.cancel', 'Cancel orders', 'MsC', 'o.edit'], ['o.refund', 'Refund up to $200', 'MSCA', 'o.view'],
+    ['o.refundany', 'Refund any amount', 'MA', 'o.refund', 1], ['o.export', 'Export orders', 'MA', 'o.view']]],
+  ['customers', 'Customers', [
+    ['c.view', 'See customers', 'MSCWAV'], ['c.edit', 'Add and edit customers', 'MsC', 'c.view'], ['c.notes', 'Write notes on customers', 'MSCA', 'c.view'],
+    ['c.credit', 'Change credit limits', 'MA', 'c.edit m.view', 1], ['c.export', 'Export customer lists', 'M', 'c.view', 1], ['c.delete', 'Delete customers', 'M', 'c.edit', 1]]],
+  ['products', 'Products', [
+    ['p.view', 'See products', 'MSCWAV'], ['p.edit', 'Add and edit products', 'MW', 'p.view'], ['p.price', 'Change selling prices', 'M', 'p.edit'],
+    ['p.cost', 'See cost prices and margins', 'MA', 'p.view', 1], ['p.discount', 'Create discount codes', 'MS', 'p.view']]],
+  ['stock', 'Stock', [
+    ['s.view', 'See stock levels', 'MSCWAV', 'p.view'], ['s.count', 'Correct stock counts', 'MW', 's.view'], ['s.move', 'Move stock between locations', 'MW', 's.view'],
+    ['s.receive', 'Receive deliveries', 'MW', 's.view'], ['s.buy', 'Order from suppliers', 'M', 's.view p.cost']]],
+  ['money', 'Invoices and payments', [
+    ['m.view', 'See invoices', 'MSCA', 'c.view'], ['m.send', 'Create and send invoices', 'MSA', 'm.view'], ['m.pay', 'Record payments', 'MA', 'm.view'], ['m.credit', 'Issue credit notes', 'MA', 'm.send'],
+    ['m.payout', 'See payouts and bank balance', 'MA', '', 1], ['m.bank', 'Change bank details', '', 'm.payout', 1]]],
+  ['reports', 'Reports', [
+    ['r.sales', 'See sales reports', 'MSAV', 'o.view'], ['r.profit', 'See profit reports', 'MA', 'r.sales p.cost', 1], ['r.staff', 'See figures for each person', 'M', 'r.sales'], ['r.export', 'Export reports', 'MA', 'r.sales']]],
+  ['team', 'Team', [
+    ['t.view', 'See the team list', 'MSCWAV'], ['t.invite', 'Invite and remove people', 'M', 't.view', 1], ['t.roles', 'Change roles and permissions', 'M', 't.view', 1], ['t.log', 'See the activity log', 'M', 't.view']]],
+  ['settings', 'Settings', [
+    ['g.shop', 'Change store details', 'M'], ['g.ship', 'Change delivery and tax', 'M'], ['g.apps', 'Connect other apps', 'M', '', 1], ['g.brand', 'Change logo and emails', 'M'], ['g.bill', 'Change the plan and pay for it', '', '', 1], ['g.close', 'Close the account', '', '', 1]]],
+].map(([id, name, rows]) => ({ id, name, rights: rows.map(([r, words, who, needs = '', hot = 0]) => ({ id: r, area: id, words, who, needs: needs.split(' ').filter(Boolean), hot: !!hot })) }));
+const RIGHTS = AREAS.flatMap((a) => a.rights), right = (id) => RIGHTS.find((r) => r.id === id), role = (id) => ROLES.find((r) => r.id === id);
+const LETTER = { manager: 'M', sales: 'S', service: 'C', warehouse: 'W', accounts: 'A', viewer: 'V' };
+/* 'all', 'own' or '' */
+const has = (roleId, r) => { r = typeof r === 'string' ? right(r) : r; const l = LETTER[roleId]; return !l || r.who.includes(l) ? 'all' : r.who.includes(l.toLowerCase()) ? 'own' : ''; };
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager'], ['Marcus Webb', 'owner', 'Director'], ['Priya Raghunathan', 'manager', 'Sales lead'], ['Dylan Foster', 'manager', 'Warehouse manager'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'service', 'Customer service'], ['Fatima Siddiqui', 'service', 'Customer service'], ['Hannah Brooks', 'service', 'Customer service'],
+  ['Grace Whitlock', 'sales', 'Sales'], ['Luca Moretti', 'sales', 'Sales'], ['Oscar Reyes', 'sales', 'Sales'], ['Tom Abara', 'sales', 'Sales'], ['Chloe Nguyen', 'sales', 'Marketing'], ['Daniel Kim', 'sales', 'Marketing'],
+  ['Ben Carter', 'warehouse', 'Warehouse'], ['Jack Sullivan', 'warehouse', 'Warehouse'], ['Noah Lindqvist', 'warehouse', 'Warehouse'], ['Suresh', 'warehouse', 'Warehouse'], ['Elena Petrova', 'warehouse', 'Purchasing'], ['Mei Nakamura', 'warehouse', 'Purchasing'],
+  ['Amira Haddad', 'accounts', 'Accounts'], ['Henry Doyle', 'viewer', 'Board'], ['Ruth Okonkwo', 'viewer', 'Board'], ['Sam Whitaker', 'viewer', 'Outside accountant'], ['Zoe Campbell', 'viewer', 'Trainee'],
+].map(([name, role, job], i) => ({ id: i + 1, name, role, job, first: name.split(' ')[0] }));
+const person = (id) => PEOPLE.find((p) => p.id === +id), byName = (n) => PEOPLE.find((p) => p.name === n), inRole = (id) => PEOPLE.filter((p) => p.role === id);
+const initials = (n) => n.split(/[\s-]+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+</script>
+<script>
+const ORDERS = [['4182', 'Harbour Café', 412.5, 'Grace Whitlock', ''], ['4181', 'Bellbird Primary School', 1290, 'Grace Whitlock', ''], ['4180', 'Okafor and Daughters', 86.4, 'Luca Moretti', 'sent'], ['4179', 'Mill Lane Clinic', 640, 'Luca Moretti', 'sent']].map(([no, cust, total, owner, sent]) => ({ id: no, name: `Order ${no}, ${cust}`, say: `order ${no}`, total, owner, sent, text: `${ui.money(total)}, ${sent ? 'sent' : 'to pack'}` }));
+const CUST = [['Bellbird Primary School', 'Grace Whitlock'], ['Harbour Café', 'Grace Whitlock'], ['Okafor and Daughters', 'Luca Moretti']].map(([name, owner], i) => ({ id: 'c' + i, name, say: name, owner, text: `Looked after by ${owner}` }));
+const low = (s) => s[0].toLowerCase() + s.slice(1);
+/* What people ask about: the 44 permissions, with the two for refunds as one question */
+const ACTS = RIGHTS.filter((r) => r.id !== 'o.refundany').map((r) => ({ id: r.id, name: r.id === 'o.refund' ? 'Refund' : r.words, area: r.area, things: ['o.view', 'o.edit', 'o.pack', 'o.cancel', 'o.refund'].includes(r.id) ? ORDERS : ['c.view', 'c.edit', 'c.notes', 'c.credit', 'c.delete'].includes(r.id) ? CUST : null }));
+const act = (id) => ACTS.find((x) => x.id === id);
+/* Beside the role: second roles, groups and single extras. A block in one group beats everything */
+let roleExtra = {}, more = [
+  { who: 'Hannah Brooks', kind: 'Second role', name: 'Sales', role: 'sales', since: 'from before she moved, on 1 December' }, { who: 'Elena Petrova', kind: 'Second role', name: 'Manager', role: 'manager', since: 'while Dylan was away in July' },
+  { who: 'Daniel Kim', kind: 'Extra, for him only', name: 'Export customer lists', rights: ['c.export'], since: 'given by Priya on 4 September' }, { who: 'Sam Whitaker', kind: 'Group', name: 'Accountants', rights: ['m.view', 'r.profit', 'r.export'], since: '1 person' }];
+const BLOCK = { 'Sam Whitaker': { name: 'Outside the company', rights: ['c.export', 'o.export', 'r.export'] } };
+const sources = (p) => [{ who: p.name, kind: 'Role', name: role(p.role).name, role: p.role, since: many(inRole(p.role).length, 'person', 'people') }, ...more.filter((m) => m.who === p.name)];
+const holds = (s, id) => s.role ? has(s.role, id) || ((roleExtra[s.role] ?? []).includes(id) ? 'all' : '') : s.rights.includes(id) ? 'all' : '';
+function check(p, a, t) {
+  const me = { b: p.name, s: p.job }, thing = t && { b: t.name, s: t.text }, ways = [], bl = BLOCK[p.name]?.rights.includes(a.id) ? BLOCK[p.name] : null;
+  for (const s of sources(p)) { const src = { b: s.name, s: `${s.kind}, ${s.since}` };
+    const id = a.id === 'o.refund' && holds(s, 'o.refundany') ? 'o.refundany' : a.id, h = holds(s, id); if (!h) continue; const n = [me, src, { b: right(id).words, s: h === 'own' ? 'Only their own records' : '' }, ...(t ? [thing] : [])];
+    let stop = -1, why = '';
+    if (bl) { stop = 2; why = `Blocked for the group ${bl.name}`; } else if (t?.sent && ['o.edit', 'o.pack', 'o.cancel'].includes(a.id)) { stop = 3; why = 'It has already been sent'; }
+    else if (id === 'o.refund' && t.total > 200) { stop = 3; why = `Over the limit of $200`; } else if (h === 'own' && t && t.owner !== p.name) { stop = 3; why = `${t.owner} looks after it`; }
+    ways.push({ s, n, stop, why });
+  }
+  const ok = ways.filter((w) => w.stop < 0); let title, text, fix = null; const does = `${low(a.name)}${!t ? '' : a.id === 'o.refund' ? ` ${t.say}` : ` (${t.say})`}`, w = ways[0];
+  if (ok.length) { title = `Yes, ${p.first} can ${does}`; text = ok.length > 1 ? `In ${ok.length} ways. Take away one, and ${p.first} still can.` : `Through ${ok[0].s.name}.`; }
+  else { title = `No, ${p.first} cannot ${does}`;
+    if (!w) { text = OWNERS.includes(a.id) ? 'Only owners can do this. It cannot be given to anybody else.' : `Nothing ${p.first} has allows it.`; ways.push({ s: null, n: [me, { b: role(p.role).name, s: `Role, ${many(inRole(p.role).length, 'person', 'people')}` }, { b: a.id === 'o.refund' ? 'Refund' : right(a.id).words, s: '' }, ...(t ? [thing] : [])], stop: 2, why: 'Not in this role' }); fix = OWNERS.includes(a.id) ? null : a.id; }
+    else if (bl) text = `The block for “${bl.name}” wins over everything that allows it.`; else if (w.why.startsWith('It has')) text = 'This is not about access. Nobody can, once an order has been sent.';
+    else if (w.why.startsWith('Over')) { text = `${p.first} can refund up to $200. This order is ${ui.money(t.total)}.`; fix = 'o.refundany'; } else { text = `${p.first} can do this only with records of ${p.first}’s own. ${t.owner} looks after this one.`; fix = a.id; } }
+  return { ok: !!ok.length, title, text, ways, fix };
+}
+const OWNERS = ['m.bank', 'g.bill', 'g.close'];
+let p = byName('Fatima Siddiqui'), a = act('o.refund'), t = ORDERS[1], res;
+const S = ui.state; if (S === 'yes') t = ORDERS[2]; if (S === 'two-ways') { p = byName('Hannah Brooks'); a = act('o.create'); t = null; } if (S === 'blocked') { p = byName('Sam Whitaker'); a = act('r.export'); t = null; } if (S === 'not-their-own') { p = byName('Luca Moretti'); a = act('o.edit'); } if (S === 'missing') { p = byName('Ben Carter'); a = act('c.edit'); t = CUST[0]; }
+function things() { $('tw').hidden = !a.things; if (!a.things) { t = null; return; } if (!a.things.includes(t)) t = a.things[0]; $('t').innerHTML = a.things.map((x) => `<option value="${x.id}"${x === t ? ' selected' : ''}>${esc(x.name)}</option>`).join(''); }
+const can = () => PEOPLE.filter((x) => x !== p && check(x, a, t).ok);
+function draw(say) {
+  res = check(p, a, t); const o = can();
+  $('out').innerHTML = `<section class="ans ${res.ok ? 'yes' : 'no'}">${ui.icon(res.ok ? 'check-circle' : 'x-circle')}<div><h2 id="r" tabindex="-1">${esc(res.title)}</h2><p>${esc(res.text)}</p></div>${res.fix ? '<button class="ui-btn ui-btn--primary" id="allow">Allow it</button>' : ''}</section>
+    <h2>${res.ok ? 'Where it comes from' : 'Where it stops'}</h2><ol class="ways">${res.ways.map((w) => `<li class="way">${w.n.map((n, i) => `<div class="nd${i === w.stop ? ' stop' : w.stop >= 0 && i > w.stop ? ' off' : ''}"><b>${esc(n.b)}</b>${n.s ? `<small>${esc(n.s)}</small>` : ''}${i === w.stop ? `<small>${esc(w.why)}</small>` : ''}</div>`).join('')}${w.s && w.s.kind !== 'Role' && w.s.kind !== 'Group' ? `<div class="cut"><button class="ui-btn ui-btn--sm" data-cut="${more.indexOf(w.s)}">Take away ${esc(w.s.kind === 'Second role' ? `the role ${w.s.name}` : 'this extra')}</button></div>` : ''}</li>`).join('')}</ol>
+    <section class="oth"><h2>${o.length ? `${many(o.length, 'other person', 'other people')} can` : 'Nobody else can'}</h2><ul>${o.slice(0, 6).map((x) => `<li><button class="ui-btn ui-btn--ghost" data-p="${x.id}">${avatar(x.name, 'xs')}<span>${esc(x.name)}</span></button></li>`).join('')}${o.length > 6 ? `<li><button class="ui-btn ui-btn--ghost" data-ui-popover="rest">and ${o.length - 6} more</button></li>` : ''}</ul><div class="ui-popover" id="rest" popover aria-label="Others who can">${o.slice(6).map((x) => esc(x.name)).join('<br>')}</div></section>`;
+  if (say) ui.say(`${res.title}. ${res.text}`);
+}
+$('pl').innerHTML = PEOPLE.map((x) => `<div class="ui-option" role="option" data-value="${x.id}" data-label="${esc(x.name)}"${x === p ? ' aria-selected="true"' : ''}><span class="ui-two"><span>${esc(x.name)}</span><small>${esc(role(x.role).name)}</small></span></div>`).join('');
+$('al').innerHTML = AREAS.map((ar) => `<div class="ui-listbox__label">${ar.name}</div>${ACTS.filter((x) => x.area === ar.id).map((x) => `<div class="ui-option" role="option" data-value="${x.id}"${x === a ? ' aria-selected="true"' : ''}><span class="ui-option__text">${x.name}</span></div>`).join('')}`).join('');
+$('pc').addEventListener('ui:change', (e) => { const v = person(e.detail.value); if (v) { p = v; draw(1); } });
+$('ac').addEventListener('ui:change', (e) => { const v = act(e.detail.value); if (v) { a = v; things(); draw(1); } });
+$('t').onchange = () => { t = a.things.find((x) => x.id === $('t').value); draw(1); };
+$('out').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'allow') { const n = inRole(p.role).length, w = right(res.fix).words; $('give-t').textContent = `Allow “${w}”`; $('give-b').innerHTML = [['day', `Only ${p.first}, until 6 pm today`, 'Ends by itself'], ['keep', `Only ${p.first}, until you take it away`, 'Shows up in the next access review'], ['role', `Everybody with the role ${role(p.role).name}`, `${many(n, 'person', 'people')} from now on`]].map(([v, x, s], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="${v}"${i ? '' : ' checked'}><span class="ui-choice__text"><span>${esc(x)}</span><span class="ui-small ui-muted">${s}</span></span></label>`).join(''); ui.open('give', b); }
+  if (b.dataset.cut) { const was = more, m = more[+b.dataset.cut]; more = more.filter((x) => x !== m); draw(); $('r').focus({ preventScroll: true }); ui.settle($('out')); ui.toast(`${m.name} taken away from ${p.first}`, { action: 'Undo', onAction() { more = was; draw(); } }); }
+  if (b.dataset.p) { p = person(b.dataset.p); $('pc').uiSet(String(p.id)); draw(1); $('r').focus({ preventScroll: true }); $('r').scrollIntoView({ block: 'center' }); }
+});
+$('give-ok').onclick = () => { const v = $('give-b').querySelector(':checked').value, id = res.fix, m0 = more, r0 = roleExtra; if (v === 'role') roleExtra = { ...roleExtra, [p.role]: [...(roleExtra[p.role] ?? []), id] }; else more = [...more, { who: p.name, kind: `Extra, for ${p.first} only`, name: right(id).words, rights: [id], since: v === 'day' ? 'until 6 pm today' : 'given by you today' }]; ui.close('give'); draw(1); ui.settle($('out')); setTimeout(() => $('r').focus({ preventScroll: true })); ui.toast('Allowed', { kind: 'good', action: 'Undo', onAction() { more = m0; roleExtra = r0; draw(); } }); };
+things(); draw();
+</script>
+</body>
+</html>

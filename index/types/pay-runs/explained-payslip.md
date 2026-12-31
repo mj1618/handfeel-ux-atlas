@@ -3,7 +3,7 @@
 
 The amount in your account, why it differs from last time, and each step from gross to net.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everybody who gets paid, on a phone on payday. The formal payslip is one press away.

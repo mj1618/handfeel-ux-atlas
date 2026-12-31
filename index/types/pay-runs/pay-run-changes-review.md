@@ -3,7 +3,7 @@
 
 Shows only who gets a different amount than last time, by how much and why.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last look before the money leaves, above all where most people are on a salary.
@@ -92,4 +92,5 @@ One column with the sum on top. Rows show name, reason, difference in bold and â
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
 - [Publish roster changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/publish-roster-changes.md) in Shift rosters: Before it goes out: what is still wrong, who has a change, and what each one is told.
+- Alternative to [Payroll dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/next-run-and-year-so-far.md): The next pay with its deadline and what is missing, then the cost of each month and its pay runs.
 - Alternative to [Step-by-step pay run](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/step-by-step-pay-run.md): Four questions, one per screen: who, hours, extras, is this right. Then pay.

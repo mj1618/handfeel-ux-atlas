@@ -3,8 +3,8 @@
 
 Find a job that fits, read what it asks, and apply.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: job-board-pages/job-advert, job-board-pages/job-application-form.
-8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: careers page, job listings, open positions, open roles, vacancies, job search, jobs page, work with us, join us, recruitment site, job application form, apply for a job, application form, CV upload, resume upload, resume parsing, job advert, job posting, job description, job detail page, job details, single job, job page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: job-board-pages/job-advert, job-board-pages/job-application-form, job-board-pages/employer-with-score-and-pay.
+9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: careers page, job listings, open positions, open roles, vacancies, job search, jobs page, work with us, join us, recruitment site, job application form, apply for a job, application form, CV upload, resume upload, resume parsing, job advert, job posting, job description, job detail page, job details, single job, job page, employer profile page, company reviews page, employer rating, company profile, employers, company listing, employer reviews, salary by role.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people do not know you as an employer, or many leave in the first months: **Careers page, culture first** (`careers-page-with-culture-first`). It says what the work is like, good and hard, before the list. Keep the button to the jobs in reach all the time.
 - If people come back, and you know what they want from a profile or an earlier application: **Matched jobs feed** (`matched-jobs-feed`). It does the searching, but only earns trust if each job says what fits and what does not.
 - If the work is in shifts, and people fit it around school, care or another job: **Jobs by weekly availability** (`jobs-by-weekly-availability`). The week decides, not the title. Every job needs real shift times, and somebody who looks for one trade is slower here.
+- If your board lists many employers and people want to know what one is like: **Employer profile page** (`employer-with-score-and-pay`). Score, pay and reviews from staff, by kind of work. Do not start it before you have enough reviews.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Job list with detail panel | A list and one whole job | Best: the list never leaves | Best: type it, it opens | Fair: search, town, hours | 15 to 1,000 | Little | Two pages, with next and back |
 | Job search with filters | Search, filters, sorted results | Slow: open, back, open | Best: type it, or other words | Good, if you know your limits | 50 and up, best for thousands | Pay, hours and place, always | Good: filters in a sheet |
 | Careers page, culture first | People who work there | Slow, and the jobs are low | Two presses, after the jump | Town only, but honest expectations | 0 to 50 | Stories, survey and pictures | Long scroll, button stays |
+| Employer profile page | The score by staff | Not for reading: one employer | One press, then its jobs | Pay and hours, told by staff | Any, on boards with many employers | Real reviews, checked by you | Good: one column, buttons stay |
 | Matched jobs feed | Jobs with reasons | Good: reasons first, text later | Poor, if your profile differs | Best, for the wishes it asks | 40 and up | Profiles, facts and fair rules | Good: one card at a time |
 | Jobs by weekly availability | Your week, then matching shifts | Fair: shifts compare at a glance | Poor: a long A to Z | Best for shifts, ignores skills | 15 to 300 | Real shift times for every job | Good: tap the grid, then list |
 
@@ -63,12 +65,17 @@ Search by word and town, then tick pay, hours and team to shorten the list. Best
 Shows the people, a working day and the hard parts first, then the open jobs. Best for: Employers people do not know, and work that many leave in the first months. Avoid when: Visitors come back often, compare many employers, or you have nothing specific to say. In the test: The only one that answers what the work is like. For everything else the jobs are one jump further away.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/careers-page-with-culture-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/careers-page-with-culture-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/careers-page-with-culture-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/careers-page-with-culture-first.html)
 
-### 7. Matched jobs feed (`matched-jobs-feed`)
+### 7. Employer profile page (`employer-with-score-and-pay`)
+
+What staff say about one employer: score, pay by role, reviews with good and hard, then its jobs. Best for: Job boards with many employers, where people check a name before they apply. Avoid when: It is your own website: nobody believes your own score. Show what the work is like instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/employer-with-score-and-pay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/employer-with-score-and-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/employer-with-score-and-pay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/employer-with-score-and-pay.html)
+
+### 8. Matched jobs feed (`matched-jobs-feed`)
 
 Jobs picked for you, each with what fits and what does not. Best for: People who come back, on boards that know what they want and can do. Avoid when: It is a first visit without a profile, there are few jobs, or you cannot say why a job was picked. In the test: Pleasant when it is about you. For your brother, or for nights, it is the wrong page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/matched-jobs-feed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/matched-jobs-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/matched-jobs-feed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/matched-jobs-feed.html)
 
-### 8. Jobs by weekly availability (`jobs-by-weekly-availability`)
+### 9. Jobs by weekly availability (`jobs-by-weekly-availability`)
 
 New idea, not seen in a product yet. Tick when you are free, and see each job’s shifts against your week. Best for: Shift work in shops, care, warehouses and cafés, for people with a week that is partly taken. Avoid when: Most jobs are Monday to Friday, or shifts are not known before somebody starts. In the test: The one page that proves a job fits the week. For one trade it is the slow way round.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/jobs-by-weekly-availability.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/jobs-by-weekly-availability.html)
@@ -88,6 +95,7 @@ New idea, not seen in a product yet. Tick when you are free, and see each job’
 - Losing the place in the list after reading one job.
 - Putting what was read from a CV into the form without marking it. People trust it, and an old phone number goes out.
 - Asking for an account and a password before the form.
+- One score for a whole employer. The shop and the warehouse are two different jobs.
 
 ## Test results
 
@@ -118,6 +126,6 @@ Goals:
 
 ## Often used with it
 
-[About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Careers sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/careers-sections.md), [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md), [Posting a job](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.md)
+[About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Answering the reviews you receive](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md), [Careers sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/careers-sections.md), [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md), [Posting a job](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=job-board-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.json

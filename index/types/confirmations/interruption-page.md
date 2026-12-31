@@ -90,6 +90,7 @@ The same page. The panel fills the width, the heading is 24 px, the button takes
 - [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
 - [Review and submit step](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - Alternative to [Tick every point](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/tick-every-point.md) in Terms and consent checkboxes: Each statement has its own box, or its own page. The button works after the last one.
+- Alternative to [Pause screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/pause-screen.md) in Dialogs: Stops what is running and covers it: continue after a countdown, change options, or leave.
 - Alternative to [Blocking interaction alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/interaction-stop-dialog.md) in Medicines and interaction warnings: Signing opens a dialog: do not give these together. Order something else, or give a reason.
 
 ## Tested by agents, not by people

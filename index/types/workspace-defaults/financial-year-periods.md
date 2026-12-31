@@ -3,7 +3,7 @@
 
 Say when the year starts, then lock the months that are finished, one by one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounting, payroll, expenses and stock: everything that is reported by month.
@@ -79,3 +79,4 @@ Months become rows, name and state left, button right. Quarters stay as headings
 
 - [School terms and holidays](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/academic-year-terms.md): Terms stand on one line of the year. Drag an end or type the dates.
 - [Document numbering table](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/numbering-table.md) in Numbering, currency and unit settings: One row per kind of document: prefix, next number, yearly restart, and the result.
+- Alternative to [Public holidays per office](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/public-holidays.md): Choose a region and its days off are filled in. Untick those you work, add your own.

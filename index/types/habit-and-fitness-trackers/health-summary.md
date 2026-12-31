@@ -3,7 +3,7 @@
 
 One sentence says what is unusual today; below are the figures you picked.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps that collect sleep, steps, heart rate and more from a watch, phone or scale.
@@ -77,3 +77,4 @@ The finding first with its bars below the text, then cards in two columns withou
 - [Activity rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/activity-rings.md): Three goals are three rings that close during the day; press one to see its hours.
 - [Stat with comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
 - [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md): Let a patient understand a result or their history, and know if they must do something.
+- Alternative to [Last night's sleep in stages](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/last-night-in-stages.md): One sentence says what was unusual; a graph shows when you were awake, in REM, light or deep sleep.

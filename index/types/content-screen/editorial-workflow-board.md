@@ -3,7 +3,7 @@
 
 One column per step from idea to live; moving a card asks who has it next, and by when.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 3 to 15 where writing, checking and approving are done by different people
@@ -90,3 +90,4 @@ The columns are tabs with counts and one is shown. The button on the card does t
 - [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - [Board with WIP limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/with-a-limit.md) in Kanban boards: Each column shows its limit, turns red when over it, and says what to finish first.
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
+- Alternative to [Content brief for the writer](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/brief-for-the-writer.md): Set the question, reader, points and sources first; beside the draft, each covered point is ticked.

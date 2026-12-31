@@ -3,7 +3,7 @@
 
 Colleagues answer the same questions. A line shows how far their view is from your own.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People whose work the manager rarely sees, and people who lead others. To learn from, not to pay by.
@@ -78,3 +78,4 @@ The line of a question stands under its sentence at full width. The five words o
 - [Performance review form](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/performance-review-form.md): Goal by goal: the result, what the employee said, and the manager's rating beside it.
 - [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md): Ask people a set of questions, and get them to the end.
 - [Two-sided performance review](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/two-sided-performance-review.md) in Hiring and performance reviews: Employee and manager answer the same questions, then see both answers side by side.
+- Alternative to [Skills matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/skills-and-gaps.md): People down, skills across, the level in each square, and beside it the gaps that need closing.

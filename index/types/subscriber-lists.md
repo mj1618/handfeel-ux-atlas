@@ -4,7 +4,7 @@
 See who gets the mails, who may, and whether they arrived.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: mailing list, email subscribers, audience, subscriber management, audience list, mailing list contacts, contact group, distribution list, mail group, segments, email log, message log, bounce list, suppression list, close friends.
+8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: mailing list, email subscribers, audience, subscriber management, audience list, mailing list contacts, contact group, distribution list, mail group, segments, email log, message log, bounce list, suppression list, close friends, email address checker, email verification, verify list, clean a mailing list, email validation.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If someone shares things with everybody, and some things with a few: **Close friends list** (`close-friends-list`). One private list and one choice while posting.
 - If customers say: I never got the invoice: **Sent mail log** (`sent-mail-log`). It shows what happened to that mail, and sends it again.
 - If mail to some people stopped, and nobody knows why: **Blocked addresses** (`blocked-addresses`). Type the address and get a yes or no with the reason.
+- If a list comes from a fair, an old system or a spreadsheet: **Check addresses before sending (email verifier)** (`check-addresses-first`). It finds typing errors and dead mailboxes before your first mail comes back.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Contact group in the address book | Who belongs to this name? | People picked by hand | Somebody who tends it | 2 to about 100 | Good, list then group |
 | Save recipients as a group | Can I skip typing these again? | Whoever is in To now | Small fixes while writing | 3 to about 30 | Good, part of the mail |
 | Blocked addresses | Can we mail this address? | Addresses that get nothing | Blocks itself after failures | Dozens to thousands | Good, one question on top |
+| Check addresses before sending (email verifier) | Will mail arrive here? | A list you just pasted | Nobody, it is checked once | Up to some 100,000 a time | Good, correct with one press |
 | Close friends list | Who may see this one? | Followers you pick | You, nobody is told | A few to about 50 | Made for it |
 
 ## Options
@@ -61,7 +63,12 @@ Type the addresses once, press Save these 5 as a group, and next time type its n
 Type an address to hear whether mail reaches it, and unblock it if not. Best for: Support teams and shops that send many order mails by themselves. Avoid when: You send a few mails by hand: the bounced mail in the inbox is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/blocked-addresses.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/blocked-addresses.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/blocked-addresses-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/blocked-addresses.html)
 
-### 7. Close friends list (`close-friends-list`)
+### 7. Check addresses before sending (email verifier) (`check-addresses-first`)
+
+Paste a list and see which addresses are good, doubtful or bad, and why. Typing errors are corrected. Best for: Lists that were typed by hand, collected at a fair or taken over from an old system. Avoid when: People sign up by themselves. A confirmation mail proves more: the address works and the person wants it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/check-addresses-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/check-addresses-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/check-addresses-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/check-addresses-first.html)
+
+### 8. Close friends list (`close-friends-list`)
 
 Keep one private list of people, and choose it as the audience while you post. Best for: Social apps and communities where people post to all followers but sometimes want a few. Avoid when: Business groups with many different audiences: use contact groups.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/close-friends-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/close-friends-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/close-friends-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/close-friends-list.html)
@@ -79,6 +86,6 @@ Keep one private list of people, and choose it as the audience while you post. B
 
 ## Often used with it
 
-[Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Push messages and announcements](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md)
+[Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Push messages and announcements](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=subscriber-lists. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.json

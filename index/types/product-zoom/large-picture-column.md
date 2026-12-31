@@ -3,7 +3,7 @@
 
 All pictures stand large below each other, while price and button stay beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fashion, furniture and art, with five to ten good pictures.

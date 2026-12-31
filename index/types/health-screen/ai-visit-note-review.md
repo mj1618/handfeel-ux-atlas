@@ -3,7 +3,7 @@
 
 An AI drafts the note from the recording; press a sentence to see the words it came from.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinicians who record visits with an AI scribe. Also interviews, advice and inspections that end in a signed report
@@ -99,4 +99,4 @@ The note fills the screen. “What was said” opens the talk as a sheet over th
 - [AI draft approval queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
 - Alternative to [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/sectioned-visit-note.md) in Patient records and visit notes: Four fixed parts: what the patient says, what you find, what you think, the plan.
 - Alternative to [Free text note with shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/note-with-shortcuts.md) in Patient records and visit notes: Type .back and a paragraph appears. Tab jumps from blank to blank.
-- Alternative to [Clinical dictation by field name](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/dictate-by-field.md) in Medical notes and discharge letters: Say “Examination” and it goes to that field; what you say next is written there.
+- Alternative to [Today's patients with open notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/day-list-with-open-notes.md): The doctor’s day in order; each visit says what is still missing in its note, with a button to finish it.

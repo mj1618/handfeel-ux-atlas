@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map of where the data goes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+.page { max-width: 1264px; margin-inline: auto; width: 100%; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: var(--sp-8); align-items: start; }
+.map { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 44px; min-height: 468px; } .map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .map path { fill: none; stroke: var(--line-press); stroke-width: 1.5; } .map path.is-on { stroke: var(--accent); stroke-width: 2.5; } .map.has-sel path:not(.is-on) { stroke: var(--line); }
+.lane { display: flex; flex-direction: column; min-width: 0; position: relative; z-index: 1; } .lane h2 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .lane ul { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: var(--sp-3); padding-top: var(--sp-2); }
+.node { width: 100%; display: grid; gap: 0; padding: 9px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .node:hover { background: linear-gradient(var(--wash-1), var(--wash-1)), var(--surface); } .node b { font-weight: var(--fw-medium); line-height: 20px; } .node small { font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.node.is-up, .node.is-down { border-color: var(--accent); } .node[aria-pressed="true"] { border-color: var(--accent); background: var(--primary); color: var(--on-primary); } .node[aria-pressed="true"] small { color: inherit; } .has-sel .node.is-out { border: 1px dashed var(--line-press); color: var(--text-muted); } .has-sel .node.is-out b { font-weight: var(--fw-regular); }
+.node .bad { color: var(--bad); font-weight: var(--fw-medium); } .node .warn { color: var(--warn); font-weight: var(--fw-medium); } .node[aria-pressed="true"] :is(.bad, .warn) { color: inherit; }
+.side { display: grid; gap: var(--sp-5); position: sticky; top: 24px; } .side h2 { font-size: var(--fs-20); line-height: 28px; } .side h3 { font-size: var(--fs-14); line-height: 20px; } .hits { list-style: none; margin: 4px 0 0; padding: 0; } .hits li { padding: 9px 0; border-bottom: 1px solid var(--line); } .hits small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--fs-13); color: var(--text-muted); } .small { display: none; } @container (max-width: 639px) { .small { display: inline; } .small + span { display: none; } }
+@media (max-width: 1040px) { .cols { grid-template-columns: minmax(0, 1fr); } .side { position: static; } }
+@media (max-width: 860px) { .map { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); min-height: 0; } .map svg { display: none; } .lane ul { gap: var(--sp-2); } .has-sel .is-gone { display: none; } .node { min-height: 48px; } .cols { gap: var(--sp-6); } .side { order: -1; } .side .more { display: none; } }
+@media (max-width: 640px) { .page { padding-bottom: 104px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Where the data goes</h1></div><div class="ui-pagehead__actions"><span class="ui-segment" role="group" aria-label="View" id="seg"><button aria-pressed="true" data-value="map">Map</button><button aria-pressed="false" data-value="list">List</button></span></div><p class="ui-pagehead__lead">Choose one to see what feeds it and what depends on it.</p></header>
+  <div class="cols"><div><div class="map" id="map"></div><div class="ui-tablewrap" id="list" hidden><table class="ui-table ui-table--reflow"><thead><tr><th>Name</th><th>Gets data from</th><th>Gives data to</th><th>Last run</th></tr></thead><tbody id="rows"></tbody></table></div></div><aside class="side" id="side" aria-live="polite"></aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="d"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-t"></h2></div><div class="ui-dialog__body ui-stack" id="d-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it running</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Pause it</button></div></dialog>
+<script>
+/* Larkfield Supplies, an invented office supplier, as in the other options. It is Monday 28 December, 2:40 pm. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const LANES = ['Comes from', 'First step', 'Second step', 'Used in'];
+/* id, lane, name, what it carries, gets data from, who looks after it, who notices */
+const N = [['shelf', 0, 'Shelfright', 'Online orders', [], 'Chloe Nguyen'], ['till', 0, 'Counterpoint Till', 'Counter sales', [], 'Marcus Webb'], ['cash', 0, 'Cashwell', 'Card payments', [], 'Isobel Tan'], ['north', 0, 'Northline Couriers', 'Tracking numbers', [], 'Marcus Webb'],
+  ['orders', 1, 'Join all orders', 'One list, no doubles', ['shelf', 'till'], 'Chloe Nguyen'], ['refund', 1, 'Take out refunds', 'Only money kept', ['cash'], 'Isobel Tan'],
+  ['stock', 2, 'Count stock', 'What is left', ['orders'], 'Marcus Webb'], ['paid', 2, 'Match payments', 'Paid or open', ['orders', 'refund'], 'Isobel Tan'], ['late', 2, 'Find late parcels', 'Over 3 days', ['orders', 'north'], 'Marcus Webb'],
+  ['web', 3, 'Stock in the shop', 'Shelfright', ['stock'], 'Chloe Nguyen', 'Customers see it'], ['buy', 3, 'What to order', 'Report', ['stock'], 'Marcus Webb', 'Read on Mondays by 2 people'], ['sales', 3, 'Daily sales', 'Report', ['paid'], 'Isobel Tan', 'Emailed to 6 people at 7 am'], ['books', 3, 'Invoices', 'Bramble Books', ['paid'], 'Isobel Tan', 'About 40 a day'], ['mail', 3, 'Sorry, it is late', 'Email to customers', ['late'], 'Chloe Nguyen', 'About 5 a day']]
+  .map(([id, lane, n, d, from, who, use]) => ({ id, lane, n, d, from, who, use })), by = Object.fromEntries(N.map((x) => [x.id, x]));
+const to = (id) => N.filter((x) => x.from.includes(id)).map((x) => x.id), walk = (id, next, s = new Set()) => { next(id).forEach((x) => { if (!s.has(x)) { s.add(x); walk(x, next, s); } }); return s; };
+const up = (id) => walk(id, (x) => by[x].from), down = (id) => walk(id, to);
+let sel, view, off, broke;
+function start(s) { if ($('d').open) ui.close('d'); off = null; broke = s === 'source-stopped' ? 'shelf' : null; sel = { 'nothing-chosen': null, 'a-report': 'sales', 'source-stopped': 'shelf', list: null }[s]; if (sel === undefined) sel = 'cash'; setView(s === 'list' ? 'list' : 'map'); draw(); if (s === 'before-a-change') queueMicrotask(() => ask()); }
+const setView = (v) => { view = v; $('seg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); $('map').hidden = v !== 'map'; $('list').hidden = v !== 'list'; };
+const late = (id) => (broke && down(broke).has(id)) || (off && down(off).has(id));
+const run = (x) => x.id === broke ? '<span class="bad">Stopped at 9:12 am</span>' : x.id === off ? '<span class="warn">Paused</span>' : late(x.id) ? `<span class="warn">Old: from ${broke ? '9:12 am' : '2:40 pm'}</span>` : '';
+function draw() {
+  const u = sel ? up(sel) : new Set(), d = sel ? down(sel) : new Set(), rel = (id) => id === sel || u.has(id) || d.has(id);
+  $('map').className = `map${sel ? ' has-sel' : ''}`;
+  $('map').innerHTML = `<svg aria-hidden="true"></svg>${LANES.map((l, i) => { const mine = N.filter((x) => x.lane === i); return `<section class="lane${mine.some((x) => rel(x.id)) ? '' : ' is-gone'}"><h2>${l}</h2><ul>${mine.map((x) => `<li class="${rel(x.id) ? '' : 'is-gone'}"><button class="node ${x.id === sel ? '' : u.has(x.id) ? 'is-up' : d.has(x.id) ? 'is-down' : 'is-out'}" data-n="${x.id}" aria-pressed="${x.id === sel}"><b>${x.n}</b><small>${run(x) || x.d}</small>${sel && x.id !== sel && rel(x.id) ? `<span class="ui-sr">${u.has(x.id) ? 'feeds the chosen one' : 'depends on the chosen one'}</span>` : ''}</button></li>`).join('')}</ul></section>`; }).join('')}`;
+  $('rows').innerHTML = N.map((x) => `<tr><td data-m="title"><button class="ui-link ui-link--quiet" data-n="${x.id}">${x.n}</button></td><td data-m="meta"><span class="small">${x.from.length ? `Gets from ${x.from.map((f) => by[f].n).join(', ')}` : `Gives to ${to(x.id).map((f) => by[f].n).join(', ')}`}</span><span>${x.from.map((f) => by[f].n).join(', ') || '<span class="ui-muted">Outside</span>'}</span></td><td>${to(x.id).map((f) => by[f].n).join(', ') || `<span class="ui-muted">${x.use}</span>`}</td><td data-m="status">${run(x) || '4 minutes ago'}</td></tr>`).join('');
+  lines(u, d); side(u, d);
+}
+function lines(u = sel ? up(sel) : new Set(), d = sel ? down(sel) : new Set()) {
+  const m = $('map'), svg = m.querySelector('svg'); if (!svg || m.hidden) return; const o = m.getBoundingClientRect(), box = (id) => m.querySelector(`[data-n="${id}"]`).getBoundingClientRect(), on = (a, b) => (b === sel || u.has(b)) && u.has(a) || (a === sel || d.has(a)) && d.has(b);
+  svg.innerHTML = N.flatMap((x) => x.from.map((f) => [f, x.id])).sort((a, b) => on(...a) - on(...b)).map(([a, b]) => { const p = box(a), q = box(b), x1 = p.right - o.left, y1 = p.top + p.height / 2 - o.top, x2 = q.left - o.left, y2 = q.top + q.height / 2 - o.top, mid = 22, bend = x2 - mid; return `<path class="${on(a, b) ? 'is-on' : ''}" d="M${x1} ${y1}${by[b].lane - by[a].lane > 1 ? `H${bend - 14}` : ''}C${bend} ${y1} ${bend} ${y2} ${x2} ${y2}"/>`; }).join('');
+}
+const plural = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`, parts = (s) => { const l = [...s].map((i) => by[i]), st = l.filter((x) => x.lane < 3).length, r = l.length - st; return [st && plural(st, 'step'), r && plural(r, 'result')].filter(Boolean).join(' and '); };
+const hits = (s) => `<ul class="hits">${[...s].map((i) => by[i]).filter((x) => x.lane === 3).map((x) => `<li>${x.n}<small>${x.use}. ${x.who}</small></li>`).join('')}</ul>`;
+function side(u, d) {
+  const x = by[sel]; $('side').hidden = !x && view === 'list'; if (!x) { $('side').innerHTML = '<p class="ui-muted">Nothing chosen. 4 sources, 5 steps and 5 results, all up to date.</p>'; return; }
+  $('side').innerHTML = `<div><h2 tabindex="-1">${x.n}</h2><p class="ui-muted">${x.d}. Looked after by ${x.who}</p></div>${sel === broke ? '<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>Its sign-in ended at 9:12 am. Everything after it shows old figures.</p></div></div>' : sel === off ? '' : late(sel) ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p>Shows old figures, because <button class="ui-link" data-n="${broke || off}">${by[broke || off].n}</button> does not send.</p></div></div>` : ''}
+    ${d.size ? `<div><h3>${parts(d)} ${d.size === 1 ? 'depends' : 'depend'} on it</h3>${hits(d)}</div>` : `<div><h3>Nothing depends on it</h3><p class="ui-muted">${x.use}</p></div>`}
+    ${u.size ? `<div class="more"><h3>It needs</h3><p class="ui-muted">${[...u].map((i) => by[i].n).join(', ')}</p></div>` : ''}
+    <div class="ui-row ui-row--wrap">${sel === broke ? '<button class="ui-btn ui-btn--primary" data-fix>Sign in again</button>' : sel === off ? '<button class="ui-btn ui-btn--primary" data-go>Start it again</button>' : x.lane === 3 ? '<button class="ui-btn" data-open>Open it</button>' : '<button class="ui-btn" data-pause>Pause</button>'}<button class="ui-btn ui-btn--ghost" data-none>Show all</button></div>`; ui.enhance($('side'));
+}
+function ask(btn) { const d = down(sel); $('d-t').textContent = `Pause ${by[sel].n}?`; $('d-b').innerHTML = `<p>${parts(d)} would show old figures until you start it again:</p>${hits(d)}<label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Tell ${[...new Set([...d].map((i) => by[i].who))].filter((w) => w !== 'Isobel Tan').join(' and ') || 'the 6 people who get it by email'}</span></label>`; ui.open('d', btn); }
+$('d').addEventListener('close', () => { if ($('d').returnValue !== 'yes') return; off = sel; const n = by[sel].n; draw(); $('side').querySelector('h2').focus({ preventScroll: true }); ui.toast(`${n} is paused`, { action: 'Undo', onAction() { off = null; draw(); } }); });
+const choose = (id) => { sel = sel === id && view === 'map' ? null : id; const wasList = view === 'list'; if (wasList) setView('map'); draw(); (document.querySelector(`#map [data-n="${id}"]`) || $('side')).focus({ preventScroll: true }); if (innerWidth <= 860) scrollTo(0, 0); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.n) choose(d.n); if ('none' in d) { const id = sel; sel = null; draw(); document.querySelector(`#map [data-n="${id}"]`)?.focus({ preventScroll: true }); } if ('pause' in d) ask(b);
+  if ('fix' in d) { broke = null; draw(); $('side').querySelector('h2').focus({ preventScroll: true }); ui.toast('Shelfright sends again. All figures are being brought up to date', { kind: 'good' }); } if ('go' in d) { off = null; draw(); $('side').querySelector('h2').focus({ preventScroll: true }); ui.toast('Started. All figures are being brought up to date'); } if ('open' in d) ui.toast('This opens it'); });
+/* Arrow keys: left and right follow the lines, up and down stay in the column */
+$('map').addEventListener('keydown', (e) => { const b = e.target.closest('.node'); if (!b) return; if (e.key === 'Escape' && sel) { e.preventDefault(); sel = null; draw(); return document.querySelector(`#map [data-n="${b.dataset.n}"]`).focus(); }
+  const x = by[b.dataset.n], lane = N.filter((n) => n.lane === x.lane).map((n) => n.id), i = lane.indexOf(x.id), go = { ArrowRight: to(x.id)[0], ArrowLeft: x.from[0], ArrowDown: lane[i + 1], ArrowUp: lane[i - 1] }[e.key]; if (!/^Arrow/.test(e.key)) return; e.preventDefault(); const t = go && $('map').querySelector(`[data-n="${go}"]`); if (t?.offsetParent) t.focus(); });
+$('seg').addEventListener('ui:change', (e) => { setView(e.detail.value); if (view === 'list') sel = null; draw(); });
+new ResizeObserver(() => lines()).observe($('map'));
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

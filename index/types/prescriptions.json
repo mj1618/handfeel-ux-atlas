@@ -3,7 +3,7 @@
  "name": "Prescriptions and treatment",
  "section": "people-hr",
  "job": "Prescribe safely, agree on a treatment, and note how it goes.",
- "summary": "Prescription form, one-line entry, consent, symptom log, body map, week by week, due date and antenatal record.",
+ "summary": "Prescription form, one-line entry, order basket, consent, symptom log, body map, week by week, due date, antenatal.",
  "usefulness": 39,
  "aka": [
   "e-prescribing",
@@ -30,7 +30,15 @@
   "pregnancy wheel",
   "antenatal record",
   "maternity notes",
-  "prenatal record"
+  "prenatal record",
+  "CPOE",
+  "clinical order entry",
+  "order entry",
+  "order basket",
+  "order set",
+  "test ordering",
+  "lab orders",
+  "clinical orders"
  ],
  "tags": [
   "health",
@@ -80,6 +88,11 @@
    "if": "A midwife or doctor follows a pregnancy over many visits",
    "use": "antenatal-record",
    "because": "Every visit is in order of weeks, with the measurements and what comes next."
+  },
+  {
+   "if": "One visit leads to tests, medicines and care together",
+   "use": "basket-of-orders",
+   "because": "Everything is gathered in one place, checked for doubles and signed once."
   }
  ],
  "compare": {
@@ -155,6 +168,14 @@
     "Add visit",
     "A minute a visit",
     "Good, same timeline"
+   ],
+   "basket-of-orders": [
+    "What does this patient need now?",
+    "Doctors on wards, in clinics",
+    "The basket and its warnings",
+    "Sign all orders",
+    "One to two minutes",
+    "Good, basket below"
    ]
   }
  },
@@ -196,7 +217,8 @@
   "timelines",
   "comboboxes",
   "number-fields",
-  "reminders"
+  "reminders",
+  "baskets"
  ],
  "sources": [
   {
@@ -284,6 +306,23 @@
    "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/",
    "publisher": "NHS",
    "howUsed": "What is measured at each visit: blood pressure, urine, the bump and the baby’s movements, week by week. Basis for antenatal-record.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Patient orders app",
+   "url": "https://github.com/openmrs/openmrs-esm-patient-chart/tree/main/packages/esm-patient-orders-app",
+   "publisher": "OpenMRS",
+   "howUsed": "One basket for medicines, laboratory tests, procedures and general orders that are not sent yet. Basis for basket-of-orders.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "OpenMRS"
+  },
+  {
+   "title": "Computerized physician order entry",
+   "url": "https://en.wikipedia.org/wiki/Computerized_physician_order_entry",
+   "publisher": "Wikipedia",
+   "howUsed": "Order sets for a common situation, preventing double orders, and alert fatigue when there are too many warnings. Basis for the ready sets and for warning only about doubles and allergies.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -402,11 +441,11 @@
      "as": "alternative"
     },
     {
-     "ref": "medicines-and-interactions/add-a-medicine",
+     "ref": "prescriptions/basket-of-orders",
      "as": "alternative"
     },
     {
-     "ref": "medical-calculators/weight-based-dose",
+     "ref": "medicines-and-interactions/add-a-medicine",
      "as": "alternative"
     }
    ],
@@ -864,6 +903,127 @@
    "previewPhone": "web/people-hr/prescriptions/previews/pain-body-map-phone.jpg"
   },
   {
+   "id": "basket-of-orders",
+   "name": "Order basket for tests and medicines",
+   "usefulness": 34,
+   "idea": "Tests, medicines, diet and nursing gather in one basket; a ready set fills it, one signature sends it.",
+   "bestFor": "Hospitals and clinics where one decision leads to several orders to different places.",
+   "avoidWhen": "You only prescribe medicines. The form with the label beside it is shorter.",
+   "tradeoffs": {
+    "gains": [
+     "One search for every kind of order",
+     "A ready set for a condition adds five orders in two presses",
+     "Doubles and allergies come up before signing",
+     "One signature for everything"
+    ],
+    "costs": [
+     "Ready sets invite ordering too much",
+     "Sets need somebody who keeps them up to date",
+     "Details of a medicine need the full form behind them"
+    ]
+   },
+   "seenIn": [
+    "OpenMRS"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: the patient, age, and the allergy in red",
+     "Left: one search over tests, medicines, diet and care. Below it the ready sets and what this doctor orders often",
+     "A ready set opens into check boxes, all ticked, with Add 3 orders",
+     "Right: the basket. Heading with the number of orders and not signed yet, then Tests, Medicines, Diet, Nursing",
+     "Each order: name, detail, when, and a cross",
+     "A doubt stands under its order, with both ways out as buttons",
+     "One button at the foot: Sign 5 orders"
+    ],
+    "flow": [
+     "Type iron. Arrow keys and Enter add an order, the field is empty again for the next",
+     "Or open a ready set, untick what is not needed, and add the rest",
+     "Look at the basket and change when something should happen",
+     "Decide about a double: leave it out or order it again",
+     "Sign once with a code. The result says what went where"
+    ],
+    "behaviour": [
+     "The basket is a draft: nothing is sent before signing, and it is kept if the page is closed",
+     "A ready set leaves out what is already in the basket and says so",
+     "The same order twice in one basket is not possible: the one that is there lights up",
+     "An order with a recent result asks whether it is needed again. It stops the signature until answered",
+     "An allergy stops the order before it reaches the basket and offers another medicine",
+     "Everything else is not warned about: too many warnings are waved through",
+     "After signing each kind goes to its own place: laboratory, pharmacy, dietitian, nurse",
+     "Removing can be undone"
+    ],
+    "states": [
+     "Default: a set with one double",
+     "Set open: check boxes",
+     "Allergy: the medicine is stopped",
+     "Ready to sign",
+     "Empty: how to begin",
+     "Signed: what went where"
+    ],
+    "keyboard": [
+     "/: to the search",
+     "Arrow keys and Enter in the results: add. The cursor stays in the field",
+     "Space: tick in a set",
+     "Enter in the code: sign"
+    ],
+    "phone": "One column: search, sets, then the basket. A button stays at the bottom with the number of orders and jumps to the basket.",
+    "a11y": [
+     "The search is a combobox with a list of options",
+     "Adding, doubles and what was left out are announced",
+     "Every cross says what it removes"
+    ],
+    "copy": [
+     "Say what was found: Already done on 21 December. The result is back",
+     "Buttons as answers: Leave it out, Order it again",
+     "Count on the button: Sign 5 orders"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At the bedside: ready sets first, basket as a column at the right"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Repeat or stop an order; new sets are easier on a larger screen"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "printed-documents",
+     "how": "The order sheet with one signature, for when the system is down"
+    }
+   ],
+   "alternatives": [
+    "prescription-form",
+    "one-line-prescription",
+    "baskets/page-to-check"
+   ],
+   "states": [
+    "default",
+    "set-open",
+    "allergy",
+    "ready-to-sign",
+    "empty",
+    "signed"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/people-hr/prescriptions/basket-of-orders.html",
+   "preview": "web/people-hr/prescriptions/previews/basket-of-orders.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/people-hr/prescriptions/previews/basket-of-orders-phone.jpg"
+  },
+  {
    "id": "due-date-wheel",
    "name": "Due date calculator with wheel",
    "usefulness": 33,
@@ -1185,6 +1345,10 @@
     "health"
    ],
    "linkedFrom": [
+    {
+     "ref": "prescriptions/basket-of-orders",
+     "as": "alternative"
+    },
     {
      "ref": "medicines-and-interactions/inline-interaction-warning",
      "as": "alternative"

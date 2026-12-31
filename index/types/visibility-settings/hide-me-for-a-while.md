@@ -3,7 +3,7 @@
 
 Take your profile out of sight for an hour, a day or a week; it comes back by itself.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Directories, marketplaces, dating and job products where people want a break without closing the account
@@ -75,3 +75,4 @@ Times and button first, the search below. The dark box fills the width.
 - [Profile visibility levels](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/profile-visibility-levels.md): Choose who sees your profile, from everyone to only you, and look at it as a stranger.
 - [Availability menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/availability-menu.md) in Status and availability: Press your picture and choose Available, Busy or Do not disturb, and for how long.
 - [Action panels (single settings)](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md): Explain one setting or task and let somebody do it right there.
+- Alternative to [Discreet mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/discreet-mode.md): One switch gives the app a neutral name and icon, empties its alerts and blurs private figures.

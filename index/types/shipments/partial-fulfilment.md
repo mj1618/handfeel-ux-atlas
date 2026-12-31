@@ -81,3 +81,4 @@ One column. The stepper stands under the product name, the sum and button come a
 - [Suggested shipping plan (split by location)](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/suggested-split.md): Pick an arrival day and a price. Each plan already says which place sends what.
 - [Order detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
 - Alternative to [Create shipping label](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/create-shipment.md): Pick a box, type the weight, choose a price, and buy the label.
+- Alternative to [Several shipments at checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/delivery-per-shipment.md) in Checkouts: The order is shown as parcels, each with its goods, day and own delivery choice.

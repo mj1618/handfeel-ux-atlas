@@ -3,7 +3,7 @@
 
 One choice from Off to Strict for everything, and single partners or sites can have their own level.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Browsers, extensions, apps with partner pages, and company policies: many settings that most people want to set once.

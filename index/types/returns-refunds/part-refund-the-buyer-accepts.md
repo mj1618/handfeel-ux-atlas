@@ -74,6 +74,6 @@ One side at a time. The demo has a switch between You and Elena; in a product ea
 
 - [Refund by amount](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-by-amount.md): Type an amount or pick a common one, give a reason, and see what you keep.
 - [Return request review](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-request-review.md): Requests that fit your rules are approved together; the rest you decide one by one.
-- [Make an offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/make-an-offer.md) in Subscribe, offer, bid and ask on a product: Press an amount below the price, send it, and the seller says yes, no, or names another.
+- [Make an offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/make-an-offer.md) in Subscribe, offer, bid, name a price and ask on a product: Press an amount below the price, send it, and the seller says yes, no, or names another.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - Alternative to [Settlement offers on a line](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/settlement-offers.md) in Complaints, disputes and warranty cases: Both offers are marks on one line of money; move yours closer until you agree.

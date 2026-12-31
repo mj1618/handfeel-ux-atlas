@@ -80,6 +80,6 @@ The same card, edge to edge with 16 px of air. Buttons fill the width and stand 
 
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
 - [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.
 - Alternative to [Link expired or already used](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/link-expired.md): Says why the link does not work, and one press sends a new one.
 - Alternative to [Confirm by email (double opt-in)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/confirm-by-email.md) in Bot checks (CAPTCHA): No puzzle: the form is kept, and counts once you press the link we mailed you.

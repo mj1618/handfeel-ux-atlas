@@ -75,3 +75,4 @@ Search in full width, filters below it in two lines. Each row is a block: title 
 
 - [Review inbox (your turn first)](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/review-inbox.md): Changes grouped by who has to act: your turn on top, one button for each.
 - [Pull request conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/conversation-first.md) in Code review pages: Why the change is made, the talk about it, and a box that says what still blocks it.
+- Alternative to [Code changes on the task](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks/code-changes-on-the-task.md) in Linked, parent and duplicate tasks: Pull requests, branches and tests that name the task show on it and move it on by themselves.

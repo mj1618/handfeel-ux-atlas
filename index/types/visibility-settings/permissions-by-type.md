@@ -3,7 +3,7 @@
 
 Choose camera or location and see which apps used it today, when, and may they again.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checking who used a camera, microphone or location, and switching one kind off for all
@@ -74,3 +74,4 @@ Name and menu in one row, the line of the day below across the width. Tabs scrol
 - [App permissions by app](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/app-permissions-by-app.md): Pick an app and see all it may use, each with its reason and its own answer.
 - [Who viewed my record](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/access-log.md) in Privacy settings and data requests: A list of people and apps that opened your record, when and why. Ask, or stop them.
 - [What leaves your device](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/what-leaves-your-device.md) in Privacy settings and data requests: Each kind of data has a row: it stays on this device, or it goes to someone, and when.
+- Alternative to [Site permissions panel at the address bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/this-site-only.md): A small panel at the address: camera, microphone, alerts and sound of the site you are on.

@@ -80,3 +80,4 @@ The trip first, then the card. Both choices stay side by side, the button is ful
 - [Consent form with signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.
 - [Type your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/type-signature.md) in Signature fields: Type your name and see it as a signature. Choose a style if you like.
 - [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md): Say yes to what is needed and no to what is not, knowing the difference.
+- Alternative to [Parental consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/parent-must-agree.md) in Parental controls and child accounts: The child enters a parent’s email and waits. The parent proves to be an adult and says yes or no.

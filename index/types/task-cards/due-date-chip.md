@@ -3,7 +3,7 @@
 
 A small date button that says Tomorrow, Friday or 5 days late; press it to move the date.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every list, card and detail page of tasks, invoices, follow-ups and other things with a deadline.

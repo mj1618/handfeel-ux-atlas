@@ -3,8 +3,8 @@
 
 Show one customer, order or case, and what to do next.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-9 options, most useful first. Usefulness 87 of 100, which is how likely a normal product needs this. Also called: detail page, record header, object page, profile page, show page, resource page, entity page, item view, case page, document flow, related documents, connected records, smart buttons, what changed.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: record-pages/closed-with-reopen, record-pages/used-in-these-places.
+11 options, most useful first. Usefulness 87 of 100, which is how likely a normal product needs this. Also called: detail page, record header, object page, profile page, show page, resource page, entity page, item view, case page, document flow, related documents, connected records, smart buttons, what changed, closed record, reopen case, reopen ticket, reopen deal, undo close, where used, where-used list, used in, in use warning, dependencies, part usage.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody has to decide on many records in a row: **Record page with previous and next** (`through-the-list`). Next and Previous keep the list order. The bar fits on top of any other layout.
 - If several people change the same record between your visits: **Record page with changes since your last visit** (`changes-since-last-visit`). One line says what is new and where. It fits on top of any other layout.
 - If people read, check or print the whole record, or look for a word anywhere in it: **Single-page record with section navigation** (`sections-on-one-page`). Everything is on one page and one jump away, and the browser's own search and print just work. Small changes are slow: handing over took four presses in the test.
+- If closed cases, repairs or deals come back now and then: **Closed record with Reopen** (`closed-with-reopen`). It says who closed it and why, and opening it again keeps the reason, the step and the history. Not tested yet.
+- If other records are built from this one: a part, a price, a template, a field: **Record page with where-used list** (`used-in-these-places`). It counts what would break and offers a replacement before anything is removed. Not tested yet.
 
 ## Compare
 
@@ -29,9 +31,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Record page with related documents bar | Best for sent, billed, paid | Note box and last four entries | Best for a fixed series | Only a missing document | 900 px and up | One line that unfolds |
 | Record page with highlights strip | Best, always the same spot | Note box and last three entries | Weak | Button in the header | 1100 px and up | Six facts in two columns |
 | Record page with stage path | Good, below the path | Note box and last three entries | Weak | Best, lists what is missing | 900 px and up | All five steps fit |
+| Closed record with Reopen | Best for how it ended | All of it, closing in bold | Weak, one linked job | Reopen, then the next step | 900 px and up | Banner first, Reopen full width |
 | Single-page record with section navigation | Good near the top, else scroll | Last section, one jump away | Short lists only | Block at the top | 1000 px and up | Long, section menu stays on top |
 | Record page with changes since your last visit | Best for what is new | New entries are marked | Short lines and a link | Block under the changes | 1000 px and up | Two changes, more on request |
 | Record page with previous and next | Good for one question | Last message, notes, short history | One line for parts | Best for repeated decisions | Any width | Buttons at the bottom |
+| Record page with where-used list | Best for what depends on it | None, it is about places | Best for everything using it | Only inside Remove and Change | 900 px and up | Places first, details last |
 
 ## Options
 
@@ -65,20 +69,30 @@ Six key details in a strip under the title. Click one to see more or change it. 
 The steps of the work across the top, with what the current step still needs. Best for: Work with a known path: repairs, sales, hiring, claims, permits, onboarding. Avoid when: The state jumps about, or people care about the person and not about the process. In the test: Clear about what is missing now, slow for anything that belongs to a later step.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/stage-on-top.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/stage-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/stage-on-top-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/stage-on-top.html)
 
-### 7. Single-page record with section navigation (`sections-on-one-page`)
+### 7. Closed record with Reopen (`closed-with-reopen`)
+
+A banner says who closed it and why; Reopen asks for a reason and the step it goes back to. Best for: Cases, repairs, deals, claims and tasks that sometimes come back after they were closed. Avoid when: A closed record may never change, such as a paid invoice: make a new one that corrects it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/closed-with-reopen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/closed-with-reopen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/closed-with-reopen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/closed-with-reopen.html)
+
+### 8. Single-page record with section navigation (`sections-on-one-page`)
 
 Everything on one long page, with a list of sections beside it. Best for: Reading, checking or printing a whole record, and finding a word anywhere in it. Avoid when: A part can hold hundreds of rows, or people only ever need one part. In the test: Reads like a complete file. Good for checking, slow for one small change.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/sections-on-one-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/sections-on-one-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/sections-on-one-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/sections-on-one-page.html)
 
-### 8. Record page with changes since your last visit (`changes-since-last-visit`)
+### 9. Record page with changes since your last visit (`changes-since-last-visit`)
 
 A line says what others changed since you last opened it, and marks each change. Best for: Orders, cases and projects that several people work on, and that each of them opens again every few days. Avoid when: One person owns the record, it is read once, or most changes are made by the system. In the test: As steady as the main column with sidebar it is built on, and the moved date is answered by the line and the field itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/changes-since-last-visit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/changes-since-last-visit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/changes-since-last-visit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/changes-since-last-visit.html)
 
-### 9. Record page with previous and next (`through-the-list`)
+### 10. Record page with previous and next (`through-the-list`)
 
 A bar with Previous, Next and "7 of 23" walks through the list you came from. Best for: Looking at many records in a row and deciding the same thing on each. Avoid when: Records are mostly opened from a link or a search, one at a time. In the test: Quick and still. One press answers, and nothing moves until Next is pressed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/through-the-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/through-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/through-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/through-the-list.html)
+
+### 11. Record page with where-used list (`used-in-these-places`)
+
+A count and a list say what depends on this record, before you change or remove it. Best for: Things that others are built from: parts, products, prices, templates, custom fields, components, files. Avoid when: Records nobody points to, such as one order or one message.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/used-in-these-places.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/used-in-these-places.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/previews/used-in-these-places-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/record-pages/used-in-these-places.html)
 
 ## Pitfalls
 
@@ -97,6 +111,8 @@ A bar with Previous, Next and "7 of 23" walks through the list you came from. Be
 - The money part is hidden from some people, but the same amount is still in the next step, the activity or a file name.
 - A document that is not due yet looks like one that was forgotten. Say when it comes, and mark only what is late.
 - Everything counts as a change, the hourly sync too, and after a week nobody reads the line.
+- A closed record opens again without a reason, and nobody can count why work comes back.
+- Remove says only "Are you sure?" while eight other records need the thing. Say how many and which.
 
 ## Test results
 
@@ -137,6 +153,6 @@ Goals:
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md)
+[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=record-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.json

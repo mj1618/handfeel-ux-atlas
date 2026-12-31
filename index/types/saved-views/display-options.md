@@ -3,7 +3,7 @@
 
 One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: Task lists, deals and tickets that people regroup and re-sort several times a day.

@@ -3,7 +3,7 @@
 
 Status, tasks, messages, files, calendar and budget each get a tile with the latest lines.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Mixed groups: clients, volunteers, classes, small offices that use a project tool now and then.

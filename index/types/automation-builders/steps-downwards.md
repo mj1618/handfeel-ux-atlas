@@ -3,7 +3,7 @@
 
 Steps in one line from top to bottom; press a plus to add one, press a step to change it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Follow-ups, reminders, handovers and approvals with 3 to 20 steps and a few yes or no checks.
@@ -100,8 +100,8 @@ One column. Yes and No stand below each other, indented with a line at the left.
 - [AI automation builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/describe-and-check.md): Write what should happen in your own words, then answer questions about the drafted steps.
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
 - Alternative to [Settings with a test chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
+- Alternative to [Trigger and action picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/search-for-a-trigger.md): One search over all apps and events; the chosen one shows a real example of what it brings along.
 - Alternative to [Journey builder canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/journey-canvas.md) in Customer journey builders: Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.
-- Alternative to [Email rules editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/email-rules-editor.md) in Mail rules, spam and away replies: When these conditions are true, do this: with a list of rules and a test on your own mail.
 
 ## Tested by agents, not by people
 

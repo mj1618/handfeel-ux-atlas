@@ -4,7 +4,7 @@
 Change the words of messages the product sends by itself, without breaking them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: email templates, notification templates, automated messages, automatic emails, message templates, SMS templates, text message templates, merge fields, merge tags, template field, template variables, placeholders, personalisation tokens, personalization tokens, mail merge, dynamic fields, email template editor, system messages, customer notifications settings, reminder templates, Liquid templates, test email, translated emails, multilingual templates, email template builder, email builder, block email builder, drag and drop email editor, email editor, email designer, conditional content, show or hide block.
+8 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: email templates, notification templates, automated messages, automatic emails, message templates, SMS templates, text message templates, merge fields, merge tags, template field, template variables, placeholders, personalisation tokens, personalization tokens, mail merge, dynamic fields, email template editor, system messages, customer notifications settings, reminder templates, Liquid templates, test email, translated emails, multilingual templates, email template builder, email builder, block email builder, drag and drop email editor, email editor, email designer, conditional content, show or hide block, WhatsApp templates, WhatsApp template manager, template approval, template status, chat templates, approved message templates.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a missing day or link would do harm, and most only add a sentence: **Locked layout with editable parts** (`only-the-changeable-parts`). What matters is locked, and there is nothing to learn.
 - If customers read more than one language: **Template in several languages** (`several-languages`). A change in the original shows at once which translations are behind.
 - If developers build the emails: **HTML template editor** (`html-template-editor`). They need layout and conditions, and errors with a line number.
+- If a chat service has to approve each text before you may send it: **Chat templates that need approval** (`approved-before-use`). Two versions side by side show what customers get now and what still waits.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Locked layout with editable parts | Greeting, note, sign-off | You type in the email | Hardly anything | Anybody | Low |
 | Template in several languages | All words, per language | Beside the original | A weak translation | Owner with a translator | High: states per part |
 | HTML template editor | Everything, also layout | Live, and errors by line | Broken in some mail programs | Developers | High: engine and checks |
+| Chat templates that need approval | All words, after approval | With example values | Refused, or paused later | Office staff | Medium: states and versions |
 
 ## Options
 
@@ -66,6 +68,11 @@ Original and translation side by side, with missing and out-of-date languages ma
 Write HTML with variables and conditions, with the finished email beside it and errors by line. Best for: Developer products, large shops and agencies that need their own layout and conditions such as “if there is a technician”. Avoid when: Office staff change the words. One lost tag breaks every email.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/html-template-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/message-templates/previews/html-template-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/message-templates/previews/html-template-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/message-templates/html-template-editor.html)
 
+### 8. Chat templates that need approval (`approved-before-use`)
+
+Each text shows waiting, approved or refused, and the old one runs until the new one passes. Best for: Businesses that write to customers first through a chat service that checks every text, such as WhatsApp. Avoid when: The words are yours alone, as in email. Then a change counts at once.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/approved-before-use.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/message-templates/previews/approved-before-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/message-templates/previews/approved-before-use-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/message-templates/approved-before-use.html)
+
 ## Pitfalls
 
 - “Hi ,” because the first name is empty. Ask for the words instead when the field is put in.
@@ -80,9 +87,10 @@ Write HTML with variables and conditions, with the finished email beside it and 
 - A changed original with old translations, noticed by a customer first.
 - Fields offered that this event does not have: a quote has no technician.
 - A block with a condition that looks lost. Say in the list when it is shown, and in the email that it is not there now.
+- Showing a changed chat text as live while the chat service is still checking it.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Numbering, currency and unit settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md), [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md), [Leads and new enquiries](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md), [Hosting a holiday rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md), [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Special messages in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Numbering, currency and unit settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md), [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md), [Leads and new enquiries](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md), [Hosting a holiday rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md), [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=message-templates. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.json

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert on a saved view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); } .page { display: grid; gap: 12px; padding: 24px 32px 48px; min-width: 0; }
+  .crumb { margin: 0 0 -8px; color: var(--text-muted); font-size: var(--fs-13); } .top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); min-width: 0; overflow-wrap: anywhere; }
+  #count { margin: 0 0 0 auto; color: var(--text-muted); font-variant-numeric: tabular-nums; } #count b { color: var(--text); font-weight: var(--fw-strong); } .rule { margin: -6px 0 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .why { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); } .ui-table tbody .is-in { background: color-mix(in oklab, var(--accent) 8%, var(--surface)); } .more { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+  /* The alert: when, what, where, and what that would have sent */
+  #p { width: 440px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 24px); overflow-y: auto; } #p form { display: grid; gap: 16px; } #p h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .inset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .inset .ui-input { width: 92px; } .set[hidden] { display: none; } .set { display: grid; gap: 6px; } .set .ui-error { margin: 0; }
+  .line { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .seen { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--r-md); background: var(--bg); } .seen p { margin: 0; } .seen .msg { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; } .seen .msg b { font-weight: var(--fw-strong); } .seen .msg span { display: block; color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; } .seen .cast { padding-top: 8px; border-top: 1px solid var(--line); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .end { display: flex; align-items: center; gap: 8px; } .end .ui-link { min-height: 28px; margin-left: auto; font-size: var(--fs-13); }
+  /* The daily message */
+  .mail { display: grid; gap: 16px; } .mail p, .mail h3 { margin: 0; } .mail h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); } .mail ul { margin: 4px 0 0; padding: 0; list-style: none; } .mail li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .mail .why { overflow-wrap: anywhere; } .stop { font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 640px) { .page { padding: 16px 16px 96px; } #count { flex: 1 0 100%; margin: 0; } #p[popover] { max-height: 92dvh; width: 100vw; max-width: none; } .end .ui-btn { flex: 1; } .end { flex-wrap: wrap; } .end .ui-link { flex: 1 0 100%; margin: 0; text-align: center; min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="crumb">Invoices</p>
+  <div class="top"><h1 id="name"></h1><button class="ui-btn ui-btn--toggle" id="bell" data-ui-popover="p" aria-pressed="false"></button><p id="count"></p></div>
+  <p class="rule" id="rule"></p>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" aria-labelledby="name"><thead><tr><th>Customer</th><th>Number</th><th>Status</th><th>Due</th><th>Owner</th><th class="is-num">Total</th><th class="is-num">Balance</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="more" id="more"></p>
+</main>
+
+<div class="ui-popover ui-popover--sheet" id="p" popover aria-labelledby="p-t"><form id="f" novalidate>
+  <h2 id="p-t"></h2>
+  <fieldset class="ui-choices"><legend>Send me a message</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="once" checked><span class="ui-choice__text"><span>At once</span><span class="ui-small ui-muted">One for each invoice</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="daily"><span class="ui-choice__text"><span>Once a day</span><span class="ui-small ui-muted">All changes in one, none on quiet days</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="above"><span class="ui-choice__text"><span>Only above a number</span><span class="ui-small ui-muted">One when the view grows past it</span></span></label>
+  </fieldset>
+  <div class="set" id="s-daily" hidden><div class="inset"><span class="ui-select ui-select--sm"><select id="days" aria-label="Days"><option>Every day</option><option>Monday to Friday</option></select></span><span>at</span><span class="ui-select ui-select--sm"><select id="time" aria-label="Time"><option>7:00 am</option><option selected>8:00 am</option><option>9:00 am</option><option>5:00 pm</option></select></span></div></div>
+  <div class="set" id="s-above" hidden><div class="inset"><label for="limit">More than</label><input class="ui-input ui-input--sm ui-input--num" id="limit" inputmode="numeric" value="15" autocomplete="off" aria-describedby="limit-e now"><span class="ui-select ui-select--sm"><select id="unit" aria-label="What is counted"><option value="n">invoices</option><option value="sum">dollars to collect</option></select></span></div><p class="ui-help" id="now"></p><p class="ui-error" id="limit-e" hidden></p></div>
+  <fieldset class="ui-choices" id="s-what"><legend>When an invoice</legend><div class="line">
+    <label class="ui-choice"><input class="ui-check" type="checkbox" name="what" value="in" checked><span>Comes in</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="what" value="out" checked><span>Goes out</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="what" value="change"><span>Changes in it</span></label></div><p class="ui-error" id="what-e" hidden></p></fieldset>
+  <fieldset class="ui-choices"><legend>Where</legend><div class="line"><label class="ui-choice"><input class="ui-check" type="checkbox" name="where" value="app" checked><span>In the app</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="where" value="email" checked><span>Email</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="where" value="phone"><span>Phone</span></label></div><p class="ui-error" id="where-e" hidden></p></fieldset>
+  <div class="seen"><div class="msg"><i data-ui-icon="bell"></i><p><b id="m1"></b><span id="m2"></span></p></div><p class="cast" id="cast" role="status"></p></div>
+  <div class="end"><button class="ui-btn ui-btn--primary" id="go"></button><button class="ui-btn" type="button" id="off" hidden>Turn off</button><button class="ui-link" type="button" id="b-all">All my alerts</button></div>
+</form></div>
+
+<dialog class="ui-dialog" id="mail" aria-labelledby="mail-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mail-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="mail" id="mail-b"></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Open the view</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="all" aria-labelledby="all-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="all-t">My alerts</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices ui-choices--list" id="all-b"></div></div></dialog>
+<script>
+{
+  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, icon = ui.icon, n = (x, one) => `${x.toLocaleString('en-AU')} ${one}${x === 1 ? '' : 's'}`, ME = 'Imogen Kaye';
+  let rows = [['Summit Physiotherapy', 2262, 'Overdue', '27 Sep', 255, 255], ['Garden City Florist', 2300, 'Overdue', '19 Oct', 350, 350], ['Marigold Cafe Group', 2448, 'Overdue', '15 Dec', 5140, 5140], ['Brightwater Pools', 2423, 'Overdue', '27 Dec', 225.5, 128.5], ['Summit Physiotherapy', 2430, 'Part paid', '29 Dec', 5245.5, 1713.5], ['City Print Works', 2431, 'Sent', '30 Dec', 1130, 1130], ['Summit Physiotherapy', 2444, 'Part paid', '5 Jan 2027', 7105, 2379], ['City Print Works', 2447, 'Sent', '8 Jan 2027', 1060, 1060], ['Garden City Florist', 2446, 'Sent', '8 Jan 2027', 4580, 4580], ['Brightwater Pools', 2464, 'Part paid', '16 Jan 2027', 625, 351], ['Brightwater Pools', 2463, 'Part paid', '18 Jan 2027', 765, 494], ['Summit Physiotherapy', 2466, 'Part paid', '19 Jan 2027', 4545.5, 3378.5]].map(([who, no, status, due, total, left]) => ({ who, no, status, due, total, left, owner: ME }));
+  // what happened in this view in the last seven days, and how many invoices it held on each of the last thirty
+  const IN = [['Marigold Cafe Group', 5140, 'Payment came back', 27], ['Garden City Florist', 4580, 'From Priya', 26], ['Summit Physiotherapy', 4545.5, 'Added by Rosa', 22]], OUT = [['Oakley Legal', 1680, 'Moved to Tom', 28], ['Brightwater Pools', 155.5, 'Paid by card', 27], ['Marigold Cafe Group', 410, 'Paid by bank transfer', 26], ['Summit Physiotherapy', 3590, 'Paid by bank transfer', 26], ['Millbrook Furniture', 4190.5, 'Moved to Tom by Malik', 26]], CHANGED = [['Summit Physiotherapy', 2379, 'Part paid, was sent', 26], ['City Print Works', 1130, 'Due 30 Dec, was 23 Dec', 24], ['Brightwater Pools', 128.5, 'Overdue since yesterday', 28]];
+  const COUNTS = [9, 9, 10, 12, 13, 14, 16, 17, 16, 15, 13, 12, 11, 11, 12, 13, 14, 15, 17, 18, 16, 15, 14, 14, 15, 15, 15, 13, 13, 12], SUMS = COUNTS.map((c, i) => c * 2300 + (i % 4) * 700);
+  const LATER = { in: { who: 'Harper Building Supplies', no: 2471, status: 'Sent', due: '12 Jan 2027', total: 1640, left: 1640, owner: ME, why: 'From Malik, just now' } };
+  const V = { name: 'My unpaid', rule: 'Sent, part paid or overdue, and yours', count: () => rows.length, sum: () => rows.reduce((s, r) => s + r.left, 0), times: 1 };
+  let A = null, timer; const OTHER = [{ name: 'Overdue', when: 'daily', text: 'Every day at 8:00 am', on: true }, { name: 'Drafts', when: 'above', text: 'Above 10 invoices', on: false }];
+  const f = $('#f'), p = $('#p'), val = (name) => $$(`[name=${name}]:checked`, f).map((x) => x.value), when = () => val('when')[0], limit = () => { const t = $('#limit').value.replace(/[$,\s]/g, ''); return /^\d+$/.test(t) ? +t : null; }, amount = (x) => ($('#unit').value === 'sum' ? ui.money(x).replace('.00', '') : n(x, 'invoice'));
+  const words = (a) => (a.when === 'once' ? 'At once' : a.when === 'daily' ? `${a.days === 'Every day' ? 'Daily' : 'Weekdays'}, ${a.time}` : `Above ${a.unit === 'sum' ? ui.money(a.limit).replace('.00', '') : a.limit}`);
+
+  function draw(mark) {
+    $('#name').textContent = V.name; $('#rule').textContent = V.rule; $('#count').innerHTML = `<b>${n(V.count(), 'invoice')}</b>, ${ui.money(V.sum())} to collect`; $('#more').textContent = V.count() > rows.length ? `Showing ${rows.length} of ${V.count()}` : '';
+    const M = { 'Part paid': ' ui-status--part', Overdue: ' ui-status--bad', Sent: '' };
+    $('#rows').innerHTML = rows.map((r) => `<tr class="${r.why ? 'is-in' : ''}" data-no="${r.no}"><td data-m="title"><span>${esc(r.who)}</span>${r.why ? ` <span class="ui-badge ui-badge--accent">New</span><span class="why">${esc(r.why)}</span>` : ''}</td><td data-m="meta">INV-${r.no}</td><td data-m="status"><span class="ui-status${M[r.status]}">${r.status}</span></td><td data-m="status-end">${r.due}</td><td>${esc(r.owner)}</td><td class="is-num">${ui.money(r.total)}</td><td class="is-num" data-m="end">${ui.money(r.left)}</td></tr>`).join('');
+    const b = $('#bell'); b.innerHTML = `${icon('bell')}<span>${A ? words(A) : 'Alert me'}</span>`; b.setAttribute('aria-pressed', !!A); b.setAttribute('aria-label', A ? `Alert is on: ${words(A)}. Change it` : `Alert me when ${V.name} changes`);
+    if (mark) $(`[data-no="${mark}"]`)?.scrollIntoView({ block: 'nearest' });
+  }
+  /* The preview and the forecast follow every choice, so nobody finds out by their full inbox */
+  function follow() {
+    const w = when(), what = val('what'), l = limit(), sum = $('#unit').value === 'sum'; $('#s-daily').hidden = w !== 'daily'; $('#s-above').hidden = w !== 'above'; $('#s-what').hidden = w === 'above';
+    const log = [...(what.includes('in') ? IN : []), ...(what.includes('out') ? OUT : []), ...(what.includes('change') ? CHANGED : [])], days = new Set(log.map((x) => x[3])), now = sum ? Math.round(V.sum()) : V.count(); let a = '', b = '', c = '';
+    const first = what.includes('in') ? ['New in', IN[1]] : what.includes('out') ? ['Gone from', OUT[1]] : ['Changed in', CHANGED[1]], some = [['in', IN], ['out', OUT], ['changed', CHANGED]].filter(([k]) => what.includes(k === 'changed' ? 'change' : k)).map(([k, x]) => `${x.filter((y) => y[3] === 26).length} ${k}`);
+    if (w === 'once') { a = `${first[0]} ${V.name}: ${first[1][0]}`; b = `${ui.money(first[1][1])}. ${first[1][2]}`; const k = log.length * V.times; c = `The last 7 days would have sent <b>${n(k, 'message')}</b>.${k > 35 ? ` That is ${Math.round(k / 7)} a day. <button class="ui-link" type="button" id="rather">Once a day instead</button>` : ''}`; }
+    if (w === 'daily') { a = `${V.name}: ${some.join(', ')}`; b = `Since yesterday, ${$('#time').value}. Each with its reason`; const wk = $('#days').value !== 'Every day', d = V.times > 1 ? (wk ? 5 : 7) : wk ? new Set([...days].map((x) => (x === 26 || x === 27 ? 28 : x))).size : days.size; c = `The last 7 days would have sent <b>${n(d, 'message')}</b>. <button class="ui-link" type="button" id="b-mail">See a whole one</button>`; }
+    if (w === 'above') { const S = sum ? SUMS : COUNTS, k = l == null ? 0 : S.filter((x, i) => i && x > l && S[i - 1] <= l).length; a = l == null ? V.name : `${V.name} is above ${amount(l)}`; b = l == null ? 'Type a number first' : `${sum ? ui.money(l + 640).replace('.00', '') : l + 1} now. The newest: ${IN[0][0]}`; c = l == null ? 'No number yet.' : `The last 30 days would have sent <b>${n(k, 'message')}</b>.`; $('#now').textContent = `${amount(now)} now.${l != null && now > l ? ' That is above it already, so the next message comes when it has been below and grows again.' : ''}`; }
+    if (w !== 'above' && !what.length) { a = V.name; b = 'Choose what to hear about'; c = 'Nothing would have been sent.'; }
+    $('#m1').textContent = a; $('#m2').textContent = b; if ($('#cast').innerHTML !== c) $('#cast').innerHTML = c; $('#go').textContent = A ? 'Save' : 'Turn on alert'; $('#off').hidden = !A; $('#p-t').textContent = `Alert on “${V.name}”`;
+  }
+  const wrong = (id, text) => { const e = $(id); e.hidden = !text; e.innerHTML = text ? `${icon('alert', 'sm')}<span>${text}</span>` : ''; return !!text; };
+  function check() { const w = when(), a = wrong('#what-e', w !== 'above' && !val('what').length ? 'Choose at least one.' : ''), b = wrong('#where-e', !val('where').length ? 'Choose at least one place.' : ''), c = wrong('#limit-e', w === 'above' && !limit() ? 'Type a whole number, such as 15.' : ''); $('#limit').toggleAttribute('aria-invalid', c); if (c) $('#limit').setAttribute('aria-invalid', 'true'); if (a || b || c) (c ? $('#limit') : a ? $('[name=what]') : $('[name=where]')).focus(); return !(a || b || c); }
+  f.addEventListener('input', () => { for (const id of ['#what-e', '#where-e', '#limit-e']) wrong(id, ''); $('#limit').removeAttribute('aria-invalid'); follow(); });
+  p.addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; if (A) { $(`[name=when][value=${A.when}]`).checked = true; $$('[name=what]').forEach((x) => { x.checked = A.what.includes(x.value); }); $$('[name=where]').forEach((x) => { x.checked = A.where.includes(x.value); }); $('#limit').value = A.limit; $('#unit').value = A.unit; $('#days').value = A.days; $('#time').value = A.time; } for (const id of ['#what-e', '#where-e', '#limit-e']) wrong(id, ''); follow(); });
+  const chosen = () => ({ when: when(), what: val('what'), where: val('where'), limit: limit() ?? 15, unit: $('#unit').value, days: $('#days').value, time: $('#time').value });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault(); if (!check()) return; const was = A; A = chosen(); ui.hide(p); draw(); $('#bell').focus({ focusVisible: false });
+    ui.toast(was ? 'Alert changed' : A.when === 'once' ? 'Alert is on. Your own changes never send one.' : A.when === 'daily' ? `Alert is on. First message tomorrow, ${A.time}, if anything changes.` : `Alert is on. ${words(A)} you get one message.`, { action: 'Undo', onAction() { A = was; clearTimeout(timer); draw(); } });
+    clearTimeout(timer); timer = setTimeout(arrive, 3500);
+  });
+  function off() { const was = A; if (!was) return; A = null; clearTimeout(timer); ui.hide(p); draw(); $('#bell').focus({ focusVisible: false }); ui.toast(`No more alerts for “${V.name}”`, { action: 'Undo', onAction() { A = was; draw(); } }); }
+  /* In the demo Malik does something a few seconds after an alert at once is turned on */
+  function arrive() {
+    if (!A) return; const before = V.count(), r = LATER.in, tell = (title, text) => { if (A.where.includes('app')) ui.toast(`${title}. ${text}`, { kind: 'info', at: 'top', ms: 0, replace: false, action: 'Show', onAction() { draw(r.no); const x = $(`[data-no="${r.no}"] td`) ?? $('#rows td'); x.tabIndex = -1; x.focus({ focusVisible: false }); } }); };
+    if (A.when === 'daily' || rows.some((x) => x.no === r.no)) return;
+    if (A.when === 'above') { rows = [r, ...rows]; draw(); const sum = A.unit === 'sum', now = sum ? V.sum() : V.count(), then = sum ? now - r.left : before; if (now > A.limit && then <= A.limit) tell(`${V.name} is above ${sum ? ui.money(A.limit).replace('.00', '') : A.limit}`, `${sum ? ui.money(now) : n(now, 'invoice')} now. The newest: ${r.who}`); return; }
+    if (A.what.includes('in')) { rows = [r, ...rows]; draw(); tell(`New in ${V.name}: ${r.who}`, `${ui.money(r.left)}, from Malik`); }
+    else if (A.what.includes('out')) { const x = rows.find((y) => y.no === 2464); rows = rows.filter((y) => y !== x); draw(); tell(`Gone from ${V.name}: ${x.who}`, `${ui.money(x.left)}, paid by card`); }
+    else { const x = rows.find((y) => y.no === 2447); x.due = '15 Jan 2027'; draw(); tell(`Changed in ${V.name}: ${x.who}`, 'Due 15 Jan, was 8 Jan'); }
+  }
+  function mail() {
+    const what = when() === 'daily' && val('what').length ? val('what') : ['in', 'out'], day = (x) => x.filter((y) => y[3] === 26), part = (t, l) => (l.length ? `<section><h3>${l.length} ${t}</h3><ul>${l.map((x) => `<li><span>${esc(x[0])}<span class="why">${esc(x[2])}</span></span><span class="ui-num">${ui.money(x[1])}</span></li>`).join('')}</ul></section>` : '');
+    const parts = [['in', 'came in', day(IN)], ['out', 'went out', day(OUT)], ['change', 'changed', day(CHANGED)]].filter(([k]) => what.includes(k)); $('#mail-t').textContent = `${V.name}: ${parts.map(([k, , l]) => `${l.length} ${k === 'change' ? 'changed' : k}`).join(', ')}`;
+    $('#mail-b').innerHTML = `<p class="ui-small ui-muted">To you, Sunday 27 December, ${$('#time').value}</p>${parts.map(([, t, l]) => part(t, l)).join('')}<p><b>${n(V.count(), 'invoice')}</b> in the view now, ${ui.money(V.sum())} to collect.</p><p class="stop">You get this because you turned on an alert for “${esc(V.name)}”. <button class="ui-link" type="button" data-change>Change it</button> or <button class="ui-link" type="button" data-stop>stop it</button>.</p>`;
+    if (p.matches(':popover-open')) ui.hide(p); ui.open('mail', $('#bell'));
+  }
+  function list() { const L = [...(A ? [{ name: V.name, text: words(A), on: true, me: true }] : []), ...OTHER]; $('#all-b').innerHTML = L.map((x, i) => `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-i="${x.me ? 'me' : i - (A ? 1 : 0)}"${x.on ? ' checked' : ''}><span class="ui-choice__text"><span>${esc(x.name)}</span><span class="ui-small ui-muted">${x.text}</span></span></label>`).join(''); if (p.matches(':popover-open')) ui.hide(p); ui.open('all', $('#bell')); }
+  let kept; $('#all-b').addEventListener('change', (e) => { const i = e.target.dataset.i; if (i === 'me') { if (e.target.checked) A = kept; else { kept = A; A = null; } draw(); } else OTHER[i].on = e.target.checked; });
+  $('#off').onclick = off; $('#b-all').onclick = list;
+  document.addEventListener('click', (e) => { if (e.target.closest('#b-mail')) mail(); if (e.target.closest('#rather')) { $('[name=when][value=daily]').checked = true; follow(); $('[name=when][value=daily]').focus(); } if (e.target.closest('[data-stop]')) { ui.close('mail'); if (!A) A = chosen(); setTimeout(off, 60); } if (e.target.closest('[data-change]')) { ui.close('mail'); setTimeout(() => $('#bell').click(), 60); } });
+  const S = ui.state, set = (w) => { $(`[name=when][value=${w}]`).checked = true; };
+  if (S === 'daily' || S === 'daily-message') set('daily'); if (S === 'above') set('above');
+  if (S === 'busy') { V.name = 'Unpaid, whole team'; V.rule = 'Sent, part paid or overdue'; V.count = () => 118; V.sum = () => 241386.5; V.times = 18; const T = [ME, 'Priya Raghunathan', 'Malik Osei', 'Rosa Lindqvist', 'Tom Adeyemi']; rows.forEach((r, i) => { r.owner = T[(i * 3) % 5]; }); }
+  if (S === 'message-arrived' || S === 'my-alerts' || S === 'daily-message') A = chosen();
+  follow(); draw();
+  addEventListener('load', () => setTimeout(() => { if (S === 'message-arrived') arrive(); else if (S === 'daily-message') mail(); else if (S === 'my-alerts') list(); else if (!p.matches(':popover-open')) $('#bell').click(); }, 30));
+}
+</script>
+</body>
+</html>

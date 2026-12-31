@@ -4,7 +4,7 @@
 Decide what a child may do, for how long and with whom, and change it easily.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: parental controls home, child account controls, family controls, family settings, kids mode, content restrictions, screen time, screen time limits, app limits, bedtime, downtime, pocket money, spending limit for a child, child account set-up, family member setup, supervised account, kids account, family centre, family pairing, teen supervision, parent view, ask for more time, routines, homework time, focus time for kids, school time, screen time schedule, device schedule, bedtime schedule.
+9 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: parental controls home, child account controls, family controls, family settings, kids mode, content restrictions, screen time, screen time limits, app limits, bedtime, downtime, pocket money, spending limit for a child, child account set-up, family member setup, supervised account, kids account, family centre, family pairing, teen supervision, parent view, ask for more time, routines, homework time, focus time for kids, school time, screen time schedule, device schedule, bedtime schedule, parental consent, parent consent request, guardian consent, verifiable parental consent, ask a parent, under 13 sign-up, ask to buy, purchase approval, COPPA consent.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,11 +17,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one game or video app is the problem, not the tablet: **Time limits per app** (`app-time-limits`). Reading and homework stay open while the one app stops.
 - If there are daily or app limits of any kind: **Ask for more time** (`ask-for-more-time`). Limits without a way to ask end in shouting, or in the parent’s password.
 - If the child is about 13 or older: **Teen account with a family centre** (`teen-family-centre`). Parents see who, never the words, and the teen sees the same page.
+- If children sign up by themselves, or want to buy something: **Parental consent** (`parent-must-agree`). The child is not sent away, and nothing is kept until an adult has agreed.
 
 ## Compare
 
 | Option | Answers | Parent’s work | Suits age | What the child notices | Main risk |
 |---|---|---|---|---|---|
+| Parental consent | May I use this service? | Two minutes, once | Under 13 | Waits, with a few things open | No parent ever answers |
 | Parental controls with a card per child | How is today going? | A look a day | All | Pause, and quick answers | Four children make it long |
 | Parental control settings by age | What is usual at this age? | One choice | All | More freedom on the birthday | An average child does not exist |
 | Child account set-up | How do we start? | Three minutes, once | Up to 17 | Own name, own sign-in | A wrong date of birth |
@@ -33,42 +35,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Parental controls with a card per child (`card-per-child`)
+### 1. Parental consent (`parent-must-agree`)
+
+The child enters a parent’s email and waits. The parent proves to be an adult and says yes or no. Best for: Games, learning, reading and chat services that children sign up to by themselves. Avoid when: The parent is the one who signs up. Then they make the child’s account.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/parent-must-agree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/parent-must-agree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/parent-must-agree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/parent-must-agree.html)
+
+### 2. Parental controls with a card per child (`card-per-child`)
 
 One card for each child: time left today, what they ask for, Pause, and their limits. Best for: The first page of any family or parental control area. Avoid when: There is one child and nothing changes from day to day. Then open the limits directly.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/card-per-child.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/card-per-child.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/card-per-child-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/card-per-child.html)
 
-### 2. Parental control settings by age (`settings-by-age`)
+### 3. Parental control settings by age (`settings-by-age`)
 
 Choose an age and every limit follows; the next age group’s limits are shown beside it. Best for: Products with many limits, and parents who want a good start instead of twenty decisions. Avoid when: There is only one limit. Then ask for that one.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/settings-by-age.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/settings-by-age.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/settings-by-age-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/settings-by-age.html)
 
-### 3. Child account set-up (`child-account-setup`)
+### 4. Child account set-up (`child-account-setup`)
 
 Four short steps: name and birth date, limits for that age, sign-in without email, a code. Best for: Any product where children under 13 may take part under a parent. Avoid when: Children only use a parent’s device for a moment. Then a kids mode with a PIN is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/child-account-setup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/child-account-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/child-account-setup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/child-account-setup.html)
 
-### 4. Daily screen time limits (`daily-time-limits`)
+### 5. Daily screen time limits (`daily-time-limits`)
 
 A bar for each day of the week; drag it up or down. School days move together. Best for: Tablets, consoles and video services where the whole time counts. Avoid when: Only one app is the problem. Then limit that app.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/daily-time-limits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/daily-time-limits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/daily-time-limits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/daily-time-limits.html)
 
-### 5. Time limits per app (`app-time-limits`)
+### 6. Time limits per app (`app-time-limits`)
 
 All apps with today’s use; for each one choose minutes a day, always allowed or blocked. Best for: Children with a device of their own, where one or two apps take all the time. Avoid when: The child is small and has three apps. Then one time for the day is simpler.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/app-time-limits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/app-time-limits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/app-time-limits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/app-time-limits.html)
 
-### 6. Ask for more time (`ask-for-more-time`)
+### 7. Ask for more time (`ask-for-more-time`)
 
 The child asks for 15, 30 or 60 minutes with a reason; the parent answers with one press. Best for: Every product that stops a child at a limit. Avoid when: There are no limits, or the child is too young to read. Then the parent adds time directly.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/ask-for-more-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/ask-for-more-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/ask-for-more-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/ask-for-more-time.html)
 
-### 7. Rules by time of day (`rules-by-time-of-day`)
+### 8. Rules by time of day (`rules-by-time-of-day`)
 
 School, homework, dinner and bedtime each have their own rules, and switch by themselves through the week. Best for: Families where the hour matters more than the minutes: homework before games, no tablet at dinner, sleep at 8:30. Avoid when: Only the total counts, or every day is different. Then one limit a day is less to look after.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/rules-by-time-of-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/rules-by-time-of-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/rules-by-time-of-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/rules-by-time-of-day.html)
 
-### 8. Teen account with a family centre (`teen-family-centre`)
+### 9. Teen account with a family centre (`teen-family-centre`)
 
 Parents see who their teen talked to this week, never the words, and the teen sees the same. Best for: Chat, social and gaming products for people from 13 to 17. Avoid when: The child is under 13. Then parents decide on contacts themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/teen-family-centre.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/teen-family-centre.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/teen-family-centre-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/teen-family-centre.html)
@@ -84,9 +91,10 @@ Parents see who their teen talked to this week, never the words, and the teen se
 - Extra time that changes the rule for ever. It counts for today only.
 - Words such as “violation”, “monitor” or “compliance”. This is a family.
 - A child who cannot see its own limits, and thinks that the tablet is broken.
+- Keeping a child’s details while nobody has agreed yet, or a parent’s address after a no.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Lost cards and extra cardholders](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Lost cards and extra cardholders](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=parental-controls. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.json

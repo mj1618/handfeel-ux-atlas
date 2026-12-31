@@ -3,7 +3,7 @@
 
 Say what it is for, who answers for it and what it may do, and get a working key at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/developer-apps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/developer-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nightly jobs, servers, scanners and scripts that use the data without a person.

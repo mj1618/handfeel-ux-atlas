@@ -3,7 +3,7 @@
 
 For a week nobody is blocked. You see who would be, and allow or block each one.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that work from home or travel, before an allow list is turned on.

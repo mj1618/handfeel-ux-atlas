@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request an integration</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+.page { max-width: 1072px; margin-inline: auto; width: 100%; }
+.mark { background: var(--surface-2); color: var(--text); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10) var(--sp-12); align-items: start; } .cols.is-one { grid-template-columns: minmax(0, 1fr); }
+.lead h2 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; }
+.want { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .want li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .want p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .want .ui-badge { margin-left: 6px; }
+#same:not(:empty) { display: grid; gap: var(--sp-5); } .vote { min-width: 112px; font-variant-numeric: tabular-nums; }
+.app { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-block: 1px solid var(--line); } .app > .ui-two { flex: 1; }
+.sent { display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .sent blockquote { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+@media (max-width: 640px) { .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert > .ui-alert__body { flex-basis: 70%; } .ui-alert > .ui-btn { margin-left: 30px; } #send { width: 100%; } }
+@media (max-width: 640px) { .page { padding-bottom: 104px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Integrations</h1></div></header>
+  <div id="news" hidden><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Ringwell Phone is here</p><p>You asked for it on 3 November, with 41 others.</p></div><button class="ui-btn ui-btn--primary ui-btn--sm" id="connect">Connect it</button></div></div>
+  <div class="ui-control" style="max-width:480px"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find an app" placeholder="Name or job, such as invoices" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+  <div id="apps" hidden></div>
+  <div class="cols" id="cols">
+    <section class="ui-stack" id="ask">
+      <div class="lead"><h2 id="none-t" tabindex="-1"></h2><p class="ui-muted" id="lead">Ask for it. We read every request, and email you when it is there.</p></div>
+      <div id="same"></div>
+      <form class="ui-stack" id="f" novalidate>
+        <div class="ui-field"><label class="ui-label" for="n">App</label><input class="ui-input" id="n" autocomplete="off" aria-describedby="n-e"><p class="ui-error" id="n-e" hidden><i data-ui-icon="alert sm"></i><span>Write the name of the app</span></p></div>
+        <div class="ui-field"><label class="ui-label" for="why">What should it do for you?</label><textarea class="ui-textarea" id="why" rows="3" aria-describedby="why-h why-e" placeholder="When a customer calls, show their orders"></textarea><p class="ui-help" id="why-h">This decides what we build first.</p><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>One sentence is enough</span></p></div>
+        <div class="ui-field"><label class="ui-label" for="web">Its web address <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="web" inputmode="url" autocomplete="off"></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="tell" checked><span>Email me at isobel.tan@larkfield.example when it is there</span></label>
+        <div><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"><span>Send request</span></button></div>
+      </form>
+      <div class="sent" id="sent" hidden></div>
+      <p class="ui-small ui-muted">Cannot wait? <a class="ui-link" href="#sheet">Send a spreadsheet every night</a> or <a class="ui-link" href="#key">build it with an API key</a>.</p>
+    </section>
+    <section class="ui-stack ui-stack--sm" id="others"><div class="ui-heading"><h2 id="oth-t">What others asked for</h2><span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="true" data-value="top">Most wanted</button><button aria-pressed="false" data-value="mine">Yours</button></span></div><ul class="want" id="want"></ul><p class="ui-muted" id="want-0" hidden>You have not asked for anything yet.</p></section>
+  </div>
+</main>
+<script>
+/* Larkfield Supplies, an invented office supplier, as in the other options. You are Isobel Tan. It is Monday 28 December. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const APPS = [['Ringback', 'Customer service', 'Opens the customer when they call.', 'phone support calls'], ['Bramble Books', 'Accounting', 'Sends invoices and customers, and brings payments back.', 'bookkeeping invoices tax'], ['Shelfright', 'Online shops', 'Brings in orders and sends stock levels.', 'ecommerce store orders'], ['Deskhand', 'Customer service', 'Shows a customer’s orders beside their question.', 'support tickets help'], ['Parcelbee', 'Couriers', 'Compares prices of nine couriers.', 'shipping delivery post'], ['Tallyhand', 'Accounting', 'Sends a daily sales summary.', 'bookkeeping invoices']];
+const WANT = () => [
+  { n: 'Stockpile', d: 'Shares stock with a rented warehouse', c: 128, s: 'Being built' }, { n: 'Fairhour Rosters', d: 'Sends working hours to the roster', c: 73 }, { n: 'Ringwell Phone', d: 'Shows who is calling, with their last orders', c: 41, s: 'Planned' },
+  { n: 'Quotewise', d: 'Turns an accepted quote into an order', c: 38 }, { n: 'Giftwell Cards', d: 'Takes gift cards at the counter', c: 22, no: 'Not planned: its makers offer no way in' }, { n: 'Meterbox', d: 'Bills copies from rented printers', c: 9 }];
+let want, tab, sent, typedName, run = 0;
+function start(s) {
+  run++; want = WANT(); tab = 'top'; sent = null; typedName = false; ['why', 'web'].forEach((i) => { $(i).value = ''; }); clear(); $('tell').checked = true; $('send').removeAttribute('aria-busy');
+  if (s === 'joined') join(want[2]); if (s === 'here-now') { const r = want[2]; join(r); r.s = 'Here'; } $('news').hidden = s !== 'here-now';
+  $('q').value = { 'all-requests': '', 'here-now': '', 'nobody-asked': 'Larchmont Till' }[s] ?? 'Ringwell'; $('q').dispatchEvent(new Event('input', { bubbles: true }));
+  if (s === 'sent') { $('q').value = 'Larchmont Till'; find(); $('why').value = 'Sales at our market stall should reduce the same stock.'; done(); }
+  $('seg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === tab));
+}
+const join = (r) => { r.me = !r.me; r.c += r.me ? 1 : -1; };
+const vote = (r) => r.no ? `<span class="ui-small ui-muted ui-num">${r.c} asked</span>` : r.s === 'Here' ? '<button class="ui-btn ui-btn--sm" data-con>Connect</button>' : `<button class="ui-btn ui-btn--toggle ui-btn--sm vote" data-vote="${esc(r.n)}" aria-pressed="${!!r.me}" aria-label="${r.me ? 'You want' : 'I want'} ${esc(r.n)}, ${r.c} companies">${r.me ? ui.icon('check', 'sm') : ''}${r.me ? 'You want it' : 'I want it too'}</button>`;
+const words = (r) => r.no || r.d;
+function find() {
+  const q = $('q').value.trim(), hit = q ? APPS.filter((a) => ui.matches(a.join(' '), q)) : [], mine = sent && sent.n.toLowerCase() === q.toLowerCase(), same = q && !mine && want.find((r) => ui.matches(r.n, q));
+  $('apps').hidden = !hit.length; $('apps').innerHTML = hit.map((a) => `<div class="app"><span class="ui-avatar ui-avatar--square mark" aria-hidden="true">${a[0][0]}</span><span class="ui-two ui-two--wrap"><span>${ui.mark(a[0], q)}</span><small>${esc(a[2])}</small></span><button class="ui-btn ui-btn--sm" data-con>Open</button></div>`).join('') + (hit.length ? '<p class="ui-small ui-muted" style="margin-top:12px">Not what you mean? Ask for another app below.</p>' : '');
+  $('none-t').textContent = !q ? 'Is an app missing?' : hit.length ? 'Ask for another app' : `“${q}” is not here yet`;
+  if (!typedName) $('n').value = q && !hit.length ? (same ? same.n : q) : '';
+  $('same').innerHTML = same && !same.no ? `<div class="ui-alert ${same.me ? 'ui-alert--good' : 'ui-alert--info'}">${ui.icon(same.me ? 'check-circle' : 'users')}<div class="ui-alert__body"><p class="ui-alert__title">${same.me ? `You and ${same.c - 1} other ${same.c === 2 ? 'company' : 'companies'} want ${esc(same.n)}` : `${same.c} companies already asked for ${esc(same.n)}`}</p><p>${same.me ? `We email you when it is there.${same.s === 'Planned' ? ' It is planned for March.' : ''}` : 'Join them with one press. You need not write anything.'}</p></div><button class="ui-btn ui-btn--sm${same.me ? '' : ' ui-btn--primary'}" data-vote="${esc(same.n)}">${same.me ? 'Leave' : 'I want it too'}</button></div>${same.me ? '' : '<div class="ui-divider ui-divider--label">or ask for something else</div>'}` : '';
+  $('f').hidden = !!mine || !!same?.me; $('sent').hidden = !mine; $('lead').hidden = !!mine; $('send').classList.toggle('ui-btn--primary', !(same && !same.no) && $('news').hidden); list();
+}
+function list() {
+  const q = $('q').value.trim(), l = want.filter((r) => tab === 'top' || r.me).sort((a, b) => (q ? ui.matches(b.n, q) - ui.matches(a.n, q) : 0) || b.c - a.c);
+  $('want').hidden = !l.length; $('want-0').hidden = !!l.length;
+  $('want').innerHTML = l.map((r) => `<li><div><b>${ui.mark(r.n, q)}</b>${r.s ? `<span class="ui-badge">${r.s}</span>` : ''}<p>${esc(words(r))}</p>${r.no ? '' : `<p class="ui-num">${r.c} ${r.c === 1 ? 'company' : 'companies'}</p>`}</div>${vote(r)}</li>`).join('');
+}
+const err = (i, on) => { $(`${i}-e`).hidden = !on; if (on) $(i).setAttribute('aria-invalid', 'true'); else $(i).removeAttribute('aria-invalid'); }, clear = () => { err('n'); err('why'); };
+function done() { const r = { n: $('n').value.trim(), d: $('why').value.trim(), c: 1, me: true, s: 'New' }; want = want.filter((x) => x !== sent?.r); want.push(r); sent = { n: r.n, r }; $('q').value = r.n; typedName = false;
+  $('sent').innerHTML = `<div><b>${esc(r.n)}</b><blockquote>“${esc(r.d)}”</blockquote></div><p>${$('tell').checked ? 'An answer comes to isobel.tan@larkfield.example within a week: planned, not planned, or a question.' : 'You find the answer here under Yours.'}</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" data-change>Change it</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo>Withdraw</button></div>`; find(); $('none-t').textContent = 'Your request is sent'; }
+$('f').onsubmit = async (e) => {
+  e.preventDefault(); if ($('send').getAttribute('aria-busy')) return; const a = !$('n').value.trim(), b = !$('why').value.trim(); err('n', a); err('why', b); if (a || b) return $(a ? 'n' : 'why').focus();
+  const twin = want.find((r) => !r.me && !r.no && r.n.toLowerCase() === $('n').value.trim().toLowerCase()); const mine = run; $('send').setAttribute('aria-busy', 'true'); await wait(600); if (mine !== run) return; $('send').removeAttribute('aria-busy');
+  if (twin) { join(twin); $('q').value = twin.n; find(); ui.toast('Your words were added to the request that exists'); } else done(); $('none-t').focus();
+};
+$('n').addEventListener('input', () => { typedName = !!$('n').value; err('n'); }); $('why').addEventListener('input', () => err('why'));
+$('q').addEventListener('input', find);
+$('seg').addEventListener('ui:change', (e) => { tab = e.detail.value; list(); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button, a'); if (!b) return; const d = b.dataset;
+  if (d.vote) { const r = want.find((x) => x.n === d.vote), top = $('same').contains(b); if (sent?.r === r) return drop(); join(r); find(); (document.querySelector(`${top ? '#same' : '#want'} [data-vote="${CSS.escape(r.n)}"]`) || $('none-t')).focus(); ui.toast(r.me ? `Added. We email you when ${r.n} is there` : `You no longer wait for ${r.n}`); }
+  if ('change' in d) { $('sent').hidden = true; $('f').hidden = false; $('n').value = sent.n; $('none-t').textContent = 'Change your request'; $('why').focus(); }
+  if ('undo' in d) drop();
+  if ('con' in d || b.id === 'connect') ui.toast('This opens the page of the app, with what it may read and change');
+  if (b.matches('a[href^="#"]')) { e.preventDefault(); ui.toast('This opens the page about it'); }
+});
+function drop() { want = want.filter((r) => r !== sent.r); sent = null; find(); $('none-t').focus(); ui.toast('Request withdrawn'); }
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

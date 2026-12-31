@@ -74,6 +74,6 @@ The same page, buttons over the full width.
 ## Also consider
 
 - [Restore request to support](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back/restore-request.md): A short form asks support to bring an account back, and shows where the request stands.
-- [Joining and moving accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md): Make two accounts one, or take your settings along to another place.
+- [Joining and moving accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md): Make two accounts one, or take your account or settings along to another number or place.
 - [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md): Get back in after forgetting your password or being signed out.
 - Alternative to [Read-only account](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back/read-only-account.md): The plan has ended, but everything can still be read and downloaded. Only changes are locked.

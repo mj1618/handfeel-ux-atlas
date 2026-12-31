@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's patients and open notes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul { margin: 0; } ul.bare { list-style: none; padding: 0; } .s13 { font-size: 13px; line-height: 18px; } .muted { color: var(--text-muted); }
+  body { background: var(--surface); } .page { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; } h1 { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em; } h1:focus { outline: 0; } .head p { margin-top: 4px; font-size: 15px; line-height: 22px; color: var(--text-muted); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: var(--sp-6) 0 4px; }
+  .days { margin-top: 8px; } .days li { display: grid; grid-template-columns: 76px minmax(0, 1.2fr) minmax(0, 1.4fr) 150px; align-items: center; gap: 4px 20px; min-height: 60px; padding: 8px 12px; border-bottom: 1px solid var(--line); } .days .t { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-muted); font-size: 14px; } .days .open .t { color: var(--text); } .days b { font-weight: 500; font-size: 15px; } .days .open b { font-weight: 600; } .days .act { justify-self: end; } .days li.done, .days li.gone, .days li.next { color: var(--text-muted); }
+  .days .left { display: grid; gap: 2px; font-size: 14px; line-height: 20px; } .days .left span { display: flex; align-items: center; gap: 6px; } .days .left .ui-icon { flex: none; color: var(--warn); } .days .done .left .ui-icon { color: var(--text-muted); }
+  .days .now { display: flex; align-items: center; gap: 10px; min-height: 0; padding: 10px 12px; color: var(--accent); font-size: 13px; font-weight: 600; border: 0; } .days .now::after { content: ""; flex: 1; border-top: 1.5px solid var(--accent); }
+  .old { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: var(--sp-5); padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); font-size: 14px; line-height: 20px; } .old p { flex: 1 1 260px; }
+  .fin { margin-top: var(--sp-6); padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); font-size: 15px; line-height: 22px; } .fin h2 { font-size: 20px; line-height: 28px; }
+  #note { width: min(520px, 100vw); } #note .sec { display: grid; gap: 4px; } #note .sec h3 { font-size: 13px; line-height: 18px; font-weight: 600; } #note .sec p { font-size: 15px; line-height: 22px; } #note .need h3 { display: flex; align-items: center; gap: 6px; } #note .need .ui-icon { color: var(--warn); } #note .ui-textarea { min-height: 88px; } .rx { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .foot { margin-top: var(--sp-8); }
+  @media (max-width: 860px) { .page { padding: 20px 16px 40px; } h1 { font-size: 24px; line-height: 30px; } .bar .ui-figs, .bar .ui-tabs { width: 100%; } .days li { grid-template-columns: 68px minmax(0, 1fr); gap: 4px 8px; padding: 12px 0; } .days .left, .days .act { grid-column: 2; justify-self: start; } .days .now { padding-inline: 0; } .days .act:empty { display: none; } .head .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">C</span>Coltsfoot Family Practice</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top" aria-current="page">Today</a><a class="ui-tab" href="#top">Results</a><a class="ui-tab" href="#top">Patients</a><a class="ui-tab" href="#top">Messages</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--4" aria-hidden="true">IA</span><span>Dr Amadi</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Today</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" aria-current="page" data-ui-close><i data-ui-icon="calendar"></i><span>Today</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="list-check"></i><span>Results</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="users"></i><span>Patients</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="inbox"></i><span>Messages</span></a></li></ul></div></dialog>
+<main class="page" id="top"><div class="head"><div><h1 id="h" tabindex="-1"></h1><p id="sub"></p></div><button class="ui-btn" id="all" type="button"></button></div>
+  <div id="old"></div><div class="bar"><div class="ui-tabs" role="tablist" aria-label="Which visits" id="tabs"><button class="ui-tab" role="tab" aria-controls="rows" data-value="all">All visits <span class="ui-tab__n" id="nA"></span></button><button class="ui-tab" role="tab" aria-controls="rows" data-value="open">To finish <span class="ui-tab__n" id="nO"></span></button></div></div>
+  <div id="rows"></div><p class="s13 muted foot">Example data, not medical advice.</p></main>
+<dialog class="ui-dialog ui-dialog--drawer" id="note" aria-labelledby="nt"><form id="nf" style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="nb"></div><div class="ui-dialog__foot" id="nfoot"></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="bulk"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="bare ui-stack ui-stack--sm" id="bl"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="bgo"></button></div></dialog>
+<script>
+// Coltsfoot Family Practice. Everybody here is invented. Monday 28 December 2026, 4:40 pm. The same patients as on the other pages of this product.
+const $ = id => document.getElementById(id), esc = ui.escape;
+const SEC = { says: 'What the patient says', exam: 'Examined', think: 'What I think', plan: 'Plan' };
+// left: what is still missing. plan and think are written, rx is signed, sign is the signature under the note
+const V = () => [
+  { id: 'a1', t: '8:30 am', n: 'Omar Haddad', why: 'Cholesterol, yearly check', s: 'done' }, { id: 'a2', t: '8:50 am', n: 'Siobhan Keane', why: 'Thyroid tablets', s: 'done' },
+  { id: 'a3', t: '9:10 am', n: 'Theodora Papadimitriou-Castellanos', why: 'Knee pain when walking downstairs', left: ['sign'], says: 'Pain at the front of the right knee for five weeks, worst downstairs.', exam: 'No swelling. Full movement. Sore behind the kneecap.', think: 'Pain from the kneecap joint.', plan: 'Exercises for the thigh, sheet given. Back in 6 weeks if no better.' },
+  { id: 'a4', t: '9:40 am', n: 'Marcus Bell', why: 'Ear infection', s: 'gone' },
+  { id: 'a5', t: '10:20 am', n: 'Joan Whitaker', why: 'Blocked nose for 9 days, blood sugar', left: ['plan', 'sign'], says: 'Blocked nose with pressure over the eyes for 9 days, worse when she bends down.', exam: 'Tender over both cheekbones. Ears and throat clear. Chest clear.', think: 'Sinus infection. Blood sugar is above goal.', plan: '' },
+  { id: 'a6', t: '10:50 am', n: 'Lucia Ferrante', why: 'Tired, low iron', left: ['rx', 'sign'], rx: 'Iron tablets', says: 'Tired since October. Eats little meat.', exam: 'Pale. Pulse 82, regular.', think: 'Low iron.', plan: 'Iron tablets, blood test again in 3 months.' },
+  { id: 'a7', t: '11:40 am', n: 'Desmond Achebe', why: 'Called in about his potassium', left: ['think', 'plan', 'sign'], says: 'Feels well. No cramps, no missed beats.', exam: 'Pulse 68, regular. Blood pressure 134/80.', think: '', plan: '' },
+  { id: 'a8', t: '1:30 pm', n: 'Henry Okonkwo', why: 'Driving licence form', s: 'done' }, { id: 'a9', t: '2:00 pm', n: 'Priyanka Rao', why: 'Baby, 8-week check', s: 'done' },
+  { id: 'b1', t: '2:40 pm', n: 'Gwen Pritchard', why: 'Stitches out', left: ['sign'], says: 'No pain, no fever.', exam: 'Wound on the left forearm closed and dry.', think: 'Healed well.', plan: 'Stitches out. No further visit.' },
+  { id: 'b2', t: '3:20 pm', n: 'Tobias Lang', why: 'Asthma review', s: 'done' }, { id: 'b3', t: '4:00 pm', n: 'Amina Yusuf', why: 'Back pain', s: 'done' },
+  { id: 'b4', t: '5:00 pm', n: 'Rosalind Achterberg', why: 'Blood pressure', s: 'next' }, { id: 'b5', t: '5:20 pm', n: 'Colm Brady', why: 'Rash on both hands', s: 'next' }];
+const NEED = { plan: 'Plan is empty', think: 'What I think is empty', rx: 'Prescription not signed', sign: 'Not signed' };
+let v, old, tab = 'all', cur;
+const open = () => v.filter(x => x.left), ready = () => open().filter(x => x.left.length === 1), gaps = x => x.left.length > 1 ? x.left.filter(k => k !== 'sign') : x.left;
+function row(x) {
+  const c = x.left ? 'open' : x.s, l = x.left ? gaps(x).map(k => `<span>${ui.icon(k === 'sign' ? 'edit' : 'alert', 'sm')}${k === 'sign' ? 'Written, not signed' : NEED[k]}</span>`).join('') : x.s === 'done' ? `<span>${ui.icon('check', 'sm')}Signed</span>` : x.s === 'gone' ? '<span>Did not come. Nothing to write</span>' : '<span>Not here yet</span>';
+  return `<li class="${c}"><span class="t">${x.t}</span><span class="ui-two ui-two--wrap"><b>${esc(x.n)}</b><small>${x.why}</small></span><span class="left">${l}</span><span class="act">${x.left ? `<button class="ui-btn" type="button" data-o="${x.id}" aria-label="${gaps(x)[0] === 'sign' ? 'Read and sign' : 'Finish note'}: ${esc(x.n)}">${gaps(x)[0] === 'sign' ? 'Read and sign' : 'Finish note'}</button>` : ''}</span></li>`;
+}
+function draw() {
+  const o = open(), r = ready(), next = v.filter(x => x.s === 'next').length, total = o.length + (old ? 1 : 0);
+  $('h').textContent = total ? `${total} note${total > 1 ? 's' : ''} left to finish` : next ? 'All notes so far are signed' : 'You are done for today';
+  $('sub').textContent = `Monday 28 December, ${ui.state === 'day-finished' ? '5:52 pm' : ui.state === 'morning' ? '8:10 am' : '4:40 pm'}. ${next ? `${next} patient${next > 1 ? 's' : ''} still to come.` : 'Nobody else is booked.'}`;
+  $('all').hidden = r.length < 2; $('all').innerHTML = `${ui.icon('edit')}Sign the ${r.length} that are written`;
+  $('old').innerHTML = old ? `<div class="old"><p><b>From Wednesday 23 December:</b> Agnes Moreau, plan is empty. Open for 5 days.</p><button class="ui-btn" type="button" data-o="old">Finish note</button></div>` : '';
+  $('nA').textContent = v.length; $('nO').textContent = o.length; const some = v.filter(x => tab === 'all' || x.left);
+  let now = false; $('rows').innerHTML = some.length ? `<ul class="bare days">${some.map(x => { const line = x.s === 'next' && !now && ui.state !== 'morning' ? (now = true, '<li class="now">Now, 4:40 pm</li>') : ''; return line + row(x); }).join('')}</ul>` : `<div class="fin"><h2>${next ? 'Nothing to finish right now' : 'Every visit has a signed note'}</h2><p>${next ? 'A visit comes here when the patient has left and something is still missing.' : 'You can go home.'}</p></div>`;
+}
+function show(id, by) {
+  cur = id === 'old' ? old : v.find(x => x.id === id); const miss = k => cur.left.includes(k); $('nt').textContent = cur.n;
+  $('nb').innerHTML = `<p class="s13 muted">${cur.t}. ${cur.why}</p>` + Object.entries(SEC).map(([k, l]) => miss(k) ? `<div class="sec need"><h3>${ui.icon('alert', 'sm')}<label for="f-${k}">${l}</label></h3><textarea class="ui-textarea" id="f-${k}" data-k="${k}" ${miss('think') && k === 'plan' ? '' : 'autofocus'}>${esc(cur[k])}</textarea></div>` : `<div class="sec"><h3>${l}</h3><p>${esc(cur[k])}</p></div>`).join('') + (cur.rx ? `<div class="sec ${miss('rx') ? 'need' : ''}"><h3>${miss('rx') ? ui.icon('alert', 'sm') : ''}Prescription</h3><div class="rx"><p>${cur.rx}</p>${miss('rx') ? '<button class="ui-btn" type="button" id="rx">Sign prescription</button>' : `<span class="s13 muted">Signed</span>`}</div></div>` : '');
+  foot(); ui.open('note', by);
+}
+function foot() { const n = cur.left.filter(k => k !== 'sign' && !(SEC[k] && cur[k].trim())).length, more = open().filter(x => x !== cur).length + (old && old !== cur ? 1 : 0); $('nfoot').innerHTML = `<p class="s13 muted is-start" role="status">${n ? `${n} part${n > 1 ? 's' : ''} still missing` : 'Nothing is missing'}</p><button class="ui-btn ui-btn--primary" ${n ? 'disabled' : ''}>${more ? 'Sign and open next' : 'Sign the note'}</button>`; }
+function sign(x) { if (x === old) old = null; else { x.left = null; x.s = 'done'; } }
+document.addEventListener('click', e => { const o = e.target.closest('[data-o]'); if (o) show(o.dataset.o, o); if (e.target.closest('a[href="#top"]')) e.preventDefault(); if (e.target.closest('#rx')) { cur.left = cur.left.filter(k => k !== 'rx'); const p = e.target.closest('.sec'); p.classList.remove('need'); p.innerHTML = `<h3>Prescription</h3><div class="rx"><p>${cur.rx}</p><span class="s13 muted">Signed</span></div>`; foot(); $('nfoot').querySelector('.ui-btn').focus(); draw(); } });
+$('nb').addEventListener('input', e => { const k = e.target.dataset.k; if (k) { cur[k] = e.target.value; foot(); } });
+$('nf').addEventListener('submit', e => { e.preventDefault(); const was = cur, i = v.indexOf(cur), keep = JSON.stringify(cur), isOld = cur === old; sign(cur); draw(); const nx = isOld ? open()[0] : v.slice(i + 1).find(x => x.left) || old || open()[0];
+  ui.toast(`Signed: ${was.n}`, { action: 'Undo', onAction() { if (isOld) old = JSON.parse(keep); else v[i] = JSON.parse(keep); draw(); } });
+  if (nx) { show(nx === old ? 'old' : nx.id); ui.settle($('note')); ($('nb').querySelector('textarea') || $('nt')).focus?.(); } else { ui.close('note'); $('h').focus(); } });
+$('note').addEventListener('close', draw);
+$('all').onclick = e => { const r = ready(); $('bt').textContent = `Sign ${r.length} notes`; $('bl').innerHTML = r.map(x => `<li><b>${esc(x.n)}</b><p class="muted">${esc(x.think)} ${esc(x.plan)}</p></li>`).join(''); $('bgo').textContent = `Sign ${r.length} notes`; ui.open('bulk', e.currentTarget); };
+$('bgo').onclick = () => { const r = ready(), n = r.length; r.forEach(sign); ui.close('bulk'); draw(); $('h').focus({ preventScroll: true }); ui.toast(`${n} notes signed`, { action: 'Undo', onAction() { r.forEach(x => { x.left = ['sign']; }); draw(); } }); };
+$('tabs').addEventListener('ui:change', e => { tab = e.detail.value; draw(); });
+const AGNES = () => ({ id: 'old', t: 'Wed 23 December, 3:10 pm', n: 'Agnes Moreau', why: 'Dizzy when standing up', left: ['plan', 'sign'], says: 'Dizzy for two weeks, mostly in the morning.', exam: 'Blood pressure 118/70 lying, 96/60 standing.', think: 'Blood pressure falls when she stands up.', plan: '' });
+document.addEventListener('ui:state', () => { const s = ui.state; v = V(); old = s === 'day-finished' || s === 'morning' ? null : AGNES(); tab = s === 'to-finish' ? 'open' : 'all'; $('note').open && ui.close('note');
+  if (s === 'day-finished') v.forEach(x => { if (x.s !== 'gone') { x.left = null; x.s = 'done'; } }); if (s === 'morning') v.forEach(x => { x.left = null; x.s = 'next'; });
+  draw(); queueMicrotask(() => { const t = $('tabs').querySelector(`[data-value="${tab}"]`); if (t.getAttribute('aria-selected') !== 'true') t.click(); if (s === 'note-open') show('a5'); }); });
+v = V(); old = AGNES(); draw();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Your messages on the right, theirs on the left, like on a phone.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 - Best for: Short messages between two to about five people: colleagues, a customer and a shop, a guest and a host.

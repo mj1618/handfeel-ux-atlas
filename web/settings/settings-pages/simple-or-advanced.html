@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple or advanced view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.page { max-width: 824px; width: 100%; margin-inline: auto; }
+.view { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .view > span:first-child { color: var(--text-muted); font-size: var(--fs-13); }
+.hid { padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); } .hid h2 { font-size: var(--fs-14); line-height: 20px; } .hid > p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.hid li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px var(--sp-4); padding: var(--sp-2) 0; border-top: 1px solid var(--line-press); } .hid ul { margin-top: var(--sp-3); } .hid li small { color: var(--text-muted); font-size: var(--fs-13); } .hid li:last-child { padding-bottom: 0; } .hid li > span:first-child { min-width: 0; } .hid .b { display: flex; gap: var(--sp-2); }
+.grp { font-size: var(--fs-16); line-height: 24px; padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line-press); }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: var(--sp-4); align-items: center; min-height: 60px; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); scroll-margin: 80px; }
+.r > * { min-width: 0; } .r small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .r label { font-weight: var(--fw-medium); }
+.r.is-new { animation: new 2.4s var(--ease-out); } @keyframes new { 0%, 60% { background: var(--wash-accent); box-shadow: 0 0 0 8px var(--wash-accent); } }
+@media (prefers-reduced-motion: reduce) { .r.is-new { animation: none; } }
+.end { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 640px) { .r { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: var(--sp-3) 0; } .view, .view .ui-segment { width: 100%; } .view .ui-segment button { flex: 1; min-height: 40px; } .hid { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--square ui-avatar--sm ui-avatar--mark">N</span>Northfield</a><nav class="ui-navbar__links" aria-label="Main" id="nav"></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--2" role="img" aria-label="Emily Carter">EC</span></div></header>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Settings</h1></div><div class="ui-pagehead__actions view"><span id="vl">View</span><span class="ui-segment" role="group" aria-labelledby="vl" id="seg"></span></div><p class="ui-pagehead__lead" id="lead" aria-live="polite"></p></header>
+  <section class="hid" id="hid" aria-labelledby="hid-t"></section>
+  <div class="ui-stack ui-stack--lg" id="rows"></div>
+  <p class="end">The view is only for you, in the whole product. It never changes a value. Changes save by themselves.</p>
+</main>
+<dialog class="ui-dialog" id="first" data-ui-strict aria-labelledby="f-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="f-t">How much do you want to see?</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="f-t"><label class="ui-choice"><input class="ui-radio" type="radio" name="f" value="1" checked><span class="ui-choice__text"><span>Simple</span><span class="ui-small ui-muted">The 6 settings most shops need. The rest have safe values.</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="f" value="3"><span class="ui-choice__text"><span>Advanced</span><span class="ui-small ui-muted">All 18 settings, automations and developer tools.</span></span></label></div><p class="ui-small ui-muted">Switch at any time at the top of the page.</p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close="ok">Start</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same shop as in the other options: Northfield Supply Co. Level 1 is Simple, 2 Advanced, 3 Expert. */
+  const $ = (id) => document.getElementById(id);
+  const S = [
+    ['Checkout', 1, 'acc', 'Customer accounts', 'Optional', ['Off', 'Required']], ['Checkout', 2, 'note', 'Note on an order', 'Off', ['On']], ['Checkout', 2, 'hold', 'Hold orders for a check over', 'Never', ['$500', '$1,000'], 'Somebody looks before it is packed.'], ['Checkout', 2, 'tel', 'Ask for a phone number', 'Optional', ['No', 'Required']], ['Checkout', 3, 'res', 'Keep items in a basket for', '15 minutes', ['30 minutes', '1 hour']],
+    ['Returns', 1, 'days', 'Return window', '30 days', ['14 days', '60 days']], ['Returns', 1, 'pays', 'Return shipping paid by', 'The customer', ['The store']], ['Returns', 2, 'fee', 'Restocking fee', '0%', ['10%', '15%'], 'Taken off the refund.'], ['Returns', 2, 'auto', 'Approve returns automatically', 'Off', ['On']], ['Returns', 3, 'round', 'Round refunds to', 'The cent', ['5 cents']],
+    ['Shipping', 1, 'price', 'Standard delivery', '$9', ['$12', '$15']], ['Shipping', 1, 'free', 'Free delivery from', '$150', ['$100', '$250', 'Never']], ['Shipping', 2, 'cut', 'Same-day cut-off', '2 pm', ['Noon', '4 pm']], ['Shipping', 2, 'pack', 'Weight of the packaging', '200 g', ['100 g', '500 g']], ['Shipping', 3, 'cache', 'Ask the carrier for prices again after', '1 hour', ['5 minutes', '1 day']],
+    ['Stock', 1, 'low', 'Low stock alert', '10 items', ['5 items', '25 items']], ['Stock', 2, 'sell', 'Keep selling when out of stock', 'Off', ['On']], ['Stock', 3, 'neg', 'Count below zero', 'Allowed', ['Blocked']]].map(([g, l, k, n, std, more, d]) => ({ g, l, k, n, std, o: [std, ...more], d }));
+  let val, lvl, three, seen;
+  const odd = () => S.filter((s) => s.l > lvl && val[s.k] !== s.std);
+  const nav = () => { $('nav').innerHTML = [['Orders', 1], ['Products', 1], ['Customers', 1], ['Reports', 2], ['Automations', 2], ['Developer tools', 3], ['Settings', 1]].filter((x) => x[1] <= lvl).map(([t]) => `<a class="ui-tab" href="#x"${t === 'Settings' ? ' aria-current="page"' : ''}>${t}</a>`).join(''); };
+  const seg = () => { $('seg').innerHTML = (three ? [['Simple', 1], ['Advanced', 2], ['Expert', 3]] : [['Simple', 1], ['Advanced', 3]]).map(([t, l]) => `<button data-value="${l}" aria-pressed="${l === lvl}">${t}</button>`).join(''); };
+  const hid = () => { const n = S.filter((s) => s.l > lvl).length, o = odd(); $('hid').hidden = !n;
+    $('lead').textContent = n ? `${S.length - n} of ${S.length} settings` : `All ${S.length} settings`;
+    $('hid').innerHTML = n ? `<h2 id="hid-t" tabindex="-1">${n} settings are hidden</h2><p>${o.length ? `${o.length} of them ${o.length === 1 ? 'is' : 'are'} not at the standard value, and still ${o.length === 1 ? 'counts' : 'count'}:` : 'All of them are at their standard value.'}</p>${o.length ? `<ul>${o.map((s) => `<li><span>${s.n}: <b>${val[s.k]}</b> <small>Standard: ${s.std}</small></span><span class="b"><button class="ui-btn ui-btn--sm" data-std="${s.k}" aria-label="Set ${s.n} to standard">Set to standard</button><button class="ui-btn ui-btn--sm" data-show="${s.k}" aria-label="Show ${s.n}">Show</button></span></li>`).join('')}</ul>` : ''}` : ''; };
+  const rows = (from = 9) => { const gs = [...new Set(S.map((s) => s.g))]; $('rows').innerHTML = gs.map((g) => `<section><h2 class="grp">${g}</h2>${S.filter((s) => s.g === g && s.l <= lvl).map((s) => `<div class="r${s.l > from ? ' is-new' : ''}" id="r-${s.k}"><div><label for="s-${s.k}">${s.n}</label>${s.d ? `<small>${s.d}</small>` : ''}<small data-x>${s.l > 1 && val[s.k] !== s.std ? `Standard: ${s.std}` : ''}</small></div><span class="ui-select"><select id="s-${s.k}">${s.o.map((o) => `<option${o === val[s.k] ? ' selected' : ''}>${o}</option>`).join('')}</select></span></div>`).join('')}</section>`).join(''); };
+  const to = (l, quiet) => { const from = lvl; lvl = l; nav(); hid(); rows(quiet ? 9 : from); [...$('seg').children].forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === l)); };
+  $('seg').addEventListener('ui:change', (e) => to(+e.detail.value));
+  document.addEventListener('change', (e) => { const k = e.target.id?.startsWith('s-') && e.target.id.slice(2); if (!k) return; const s = S.find((x) => x.k === k), old = val[k]; val[k] = e.target.value; const x = document.querySelector(`#r-${k} [data-x]`); x.textContent = s.l > 1 && val[k] !== s.std ? `Standard: ${s.std}` : ''; ui.toast(`${s.n}: ${val[k]}`, { action: 'Undo', onAction() { val[k] = old; to(lvl, 1); $(`s-${k}`)?.focus(); } }); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.show) { const k = b.dataset.show; to(Math.max(S.find((s) => s.k === k).l, three ? 2 : 3)); $(`r-${k}`).scrollIntoView({ block: 'center' }); $(`s-${k}`).focus({ preventScroll: true }); }
+    if (b.dataset.std) { const s = S.find((x) => x.k === b.dataset.std), old = val[s.k]; val[s.k] = s.std; hid(); $('hid-t').focus(); ui.toast(`${s.n} is back at ${s.std}`, { action: 'Undo', onAction() { val[s.k] = old; to(lvl, 1); } }); } });
+  $('first').addEventListener('close', () => { to(+document.querySelector('[name=f]:checked').value, 1); $('seg').querySelector('[aria-pressed=true]').focus(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; ui.toast.clear(); val = Object.fromEntries(S.map((x) => [x.k, x.std])); if (s !== 'all-standard' && s !== 'asked-at-the-start') Object.assign(val, { hold: '$500', fee: '10%' }); three = s === 'three-levels'; lvl = { advanced: 3, 'three-levels': 2 }[s] ?? 1; seg(); to(lvl, 1); clearTimeout(seen); if ($('first').open) ui.close('first'); if (s === 'asked-at-the-start') { const f = () => { seen = setTimeout(() => ui.open('first'), 60); }; document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true }); } });
+}
+</script>
+</body>
+</html>

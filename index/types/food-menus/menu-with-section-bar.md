@@ -3,7 +3,7 @@
 
 One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Most restaurants, cafes and takeaways: 15 to 100 dishes in several courses, read on a phone.
@@ -87,5 +87,5 @@ One column of rows with an 88 px picture. The bar scrolls sideways and is cut of
 - [Menu with sticky categories](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
 - [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
 - Alternative to [One-page printed menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/printed-menu-sheet.md): The whole menu on one sheet without pictures, in columns, quick to read and to print.
+- Alternative to [Today's menu and the week](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/todays-menu.md): Only what is on today, other days one press away, and sold-out dishes struck through as it happens.
 - Alternative to [Menu editor with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/menu-editor-with-sections.md) in Food delivery and menu editing: Sections at the left, dishes at the right: drag them, type a price, switch one off for today.
-- Alternative to [Order at the table by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/order-at-the-table.md) in Till and table service: The code opens the menu for your table; send dishes to the kitchen and pay at the end.

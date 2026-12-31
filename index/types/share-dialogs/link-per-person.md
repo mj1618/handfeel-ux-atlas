@@ -3,7 +3,7 @@
 
 Everybody gets their own link. See whose was opened and switch off just one.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Quotes, proposals, reports and applications that go to several people without an account.
@@ -101,6 +101,7 @@ A sheet from the bottom. Each row has two lines: name, switch and arrow, then op
 - [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
 - [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
 - Alternative to [Email and code before opening](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/email-code-page.md) in Shared link and password pages: Type the address that got the link, then six digits from your inbox. No account.
+- Alternative to [All links given out](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/all-links-given-out.md): Every open link of the team in one table. Tick the old ones and switch them off together.
 - Alternative to [Watermark with the reader’s name](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/name-across-the-page.md) in File viewers, galleries and players: The name and time of whoever reads it repeat across the page, or one word such as Draft.
 
 ## Tested by agents, not by people

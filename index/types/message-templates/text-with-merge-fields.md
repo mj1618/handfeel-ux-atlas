@@ -3,7 +3,7 @@
 
 Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and office staff who write the words themselves, and need names, days and sums in the right places.
@@ -86,4 +86,5 @@ The same page in one column. The list of fields is at most four rows high, below
 - [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
 - [Placeholder check before publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/placeholder-check.md) in Text and block editors: Mark what is still missing while you write. Publish then names every gap that is left.
 - Alternative to [Email preview in many mail programs](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/check-in-several-mail-programs.md) in Email campaigns and sequences: The email as eight mail programs show it, light and dark, beside a list of what to fix.
+- Alternative to [Chat templates that need approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/approved-before-use.md): Each text shows waiting, approved or refused, and the old one runs until the new one passes.
 - Alternative to [Mail merge with a preview per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/mail-merge.md) in Text snippets and quick notes: Write once with fields; step through the customers and see each finished email.

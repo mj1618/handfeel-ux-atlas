@@ -4,7 +4,7 @@
 See what something really costs and whether it is a good price.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: price tag, price display, price component, sale price, strikethrough price, was now price, compare at price, discount badge, unit price, price range, starting at price, tax inclusive price, price excluding VAT, member price, loyalty price, volume pricing, tiered pricing, quantity break, bulk discount, product badge, sale badge, new badge, sold out badge, bestseller label, pay in 4, buy now pay later message.
+9 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: price tag, price display, price component, sale price, strikethrough price, was now price, compare at price, discount badge, unit price, price range, starting at price, tax inclusive price, price excluding VAT, member price, loyalty price, volume pricing, tiered pricing, quantity break, bulk discount, product badge, sale badge, new badge, sold out badge, bestseller label, pay in 4, buy now pay later message, introductory price, intro offer, first months cheaper, promotional price then regular price, win-back offer, price after trial.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If buying more makes each one cheaper: **Quantity discount** (`cheaper-by-quantity`). The table marks your step and names the next one, so nobody buys 24 when 25 cost less.
 - If a list is long and one fact helps to choose: **Product badges** (`product-badges`). One word on the picture is seen while scrolling. Two are noise.
 - If things cost some hundred dollars and you take payment in parts: **Price in instalments** (`instalment-price`). It shows the small amount beside the whole one, before the checkout.
+- If a subscription costs less at the start and more later: **First price, then the later price** (`first-price-then-later`). Both prices and the day of the change stand together, so nobody is surprised by the second bill.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Member price | What others pay | 2 | Joining or signing in | Yes, as a second line | Looks cheaper than it is |
 | Quantity discount | The price of one | A table of 3 to 5 | The number you buy | Only the lowest price | Steps nobody notices |
 | Price with or without tax | The same price without tax | 2 | One switch for all pages | Yes, as a second line | Not saying which one it is |
+| First price, then the later price | The price after it | 2 and a date | Time: the first months end | Yes, as a second line | A later price nobody saw |
 | Price in instalments | The whole price at once | 2 | Price and quantity | Short form only | Hides the full cost |
 
 ## Options
@@ -68,7 +70,12 @@ A small table of prices by quantity; your step is marked, the next one is named.
 One switch in the header decides which price is large on every page. Best for: Shops that sell to companies and to people: tools, office, hardware, wholesale. Avoid when: You sell only to people. Then every price includes tax and there is no switch.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/with-or-without-tax.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/previews/with-or-without-tax.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/previews/with-or-without-tax-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/with-or-without-tax.html)
 
-### 8. Price in instalments (`instalment-price`)
+### 8. First price, then the later price (`first-price-then-later`)
+
+What it costs now, for how long, what it costs after that, and the day it changes. Best for: Subscriptions and repeat orders with a trial, cheaper first months or an offer to come back. Avoid when: The price stays the same: show one price.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/first-price-then-later.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/previews/first-price-then-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/previews/first-price-then-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/first-price-then-later.html)
+
+### 9. Price in instalments (`instalment-price`)
 
 The whole price, and under it what each payment would be. Best for: Things from about $100 to $1,500 where you offer payment in parts. Avoid when: Small amounts, or people who are easily pushed into debt. The checkout is early enough then.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/instalment-price.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/previews/instalment-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/previews/instalment-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-displays/instalment-price.html)
@@ -87,9 +94,10 @@ The whole price, and under it what each payment would be. Best for: Things from 
 - "Only 2 left" that is always there.
 - Sale, New, Bestseller and Free delivery on one picture.
 - An instalment in larger type than the whole price.
+- The later price in small grey type or behind a star. Put it beside the first one, with the day it starts.
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Subscribe, offer, bid and ask on a product](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md), [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md), [Other sellers and brands](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers.md), [Sale and campaign pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Subscribe, offer, bid, name a price and ask on a product](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md), [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md), [Other sellers and brands](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers.md), [Sale and campaign pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=price-displays. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.json

@@ -3,7 +3,7 @@
 
 Results sorted by how unusual they are; none can be signed without saying what happens next.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics where each doctor or team reads 10 to 100 results, letters and reports a day

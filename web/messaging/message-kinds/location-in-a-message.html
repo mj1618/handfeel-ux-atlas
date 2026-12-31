@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location in a message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(760px, 100%); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .stage--fit { position: relative; height: min(720px, calc(100dvh - 48px)); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); width: min(1160px, 100%); } .two > section { display: flex; flex-direction: column; min-width: 0; } .two .stage { flex: 1; width: 100%; } .cap { margin: 0 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); } .cap + p { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .top { display: flex; flex: none; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-3) 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top > .ui-two { flex: 1; min-width: 0; } .top h1, .top h2 { margin: 0; overflow: hidden; font-size: var(--fs-16); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+  .feed { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-3) 0 var(--sp-4); } .feed:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); } .who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; } .who b { font-weight: var(--fw-strong); } .who time, .who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; } .txt { margin: 0; overflow-wrap: anywhere; }
+  .day { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-3) var(--sp-4) var(--sp-1); color: var(--text-muted); font-size: var(--fs-12); } .day::before, .day::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+  .write { display: flex; flex: none; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .bub { display: flex; flex-direction: column; gap: 4px; max-width: 82%; margin: 0 var(--sp-4) var(--sp-3); } .bub--me { align-items: flex-end; margin-left: auto; } .bub .ui-bubble { max-width: 100%; margin: 0; align-self: flex-start; } .bub--me .ui-bubble { align-self: flex-end; } .bub > small { color: var(--text-muted); font-size: var(--fs-12); }
+  .pic .a { fill: color-mix(in oklab, var(--k) 14%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--k) 28%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--k) 78%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--k) 78%, var(--surface)); stroke-width: 4; }
+  @media (max-width: 860px) { body { display: block; padding: 0; } .stage { width: 100%; border: 0; border-radius: 0; } .stage--fit { height: 100dvh; } .two { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .two .stage { border: 1px solid var(--line); border-radius: var(--r-lg); } }
+  .place { width: 344px; max-width: 100%; overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .map { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--surface-2); cursor: pointer; } .map svg.m { display: block; width: 100%; height: auto; } .map:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } div.map { cursor: default; }
+  .tag { position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: 20px; } .tag i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .place__x { display: grid; gap: 2px; padding: 10px 12px; } .place__x b { overflow-wrap: anywhere; } .place__x small { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .place__do { display: flex; border-top: 1px solid var(--line); } .place__do .ui-btn { flex: 1; min-width: 0; min-height: 40px; border-radius: 0; } .place__do .ui-btn + .ui-btn { border-left: 1px solid var(--line); }
+  .g { fill: color-mix(in oklab, var(--c6) 20%, var(--surface)); } .w { fill: color-mix(in oklab, var(--c1) 22%, var(--surface)); } .h { fill: color-mix(in oklab, var(--text) 7%, var(--surface)); } .r { fill: none; stroke: var(--surface); stroke-width: 11; } .m rect.bg { fill: color-mix(in oklab, var(--text) 4%, var(--surface-2)); } .m text { fill: var(--text-muted); font: 500 11px var(--font-ui); }
+  .way { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round; } .dot { transition: transform 1s linear; } .dot .o { fill: color-mix(in oklab, var(--accent) 24%, transparent); } .dot .c { fill: var(--accent); stroke: var(--surface); stroke-width: 3; } .dot.is-old .o { fill: none; } .dot.is-old .c { fill: var(--text-muted); } .pin path { fill: var(--strong); } .pin circle { fill: var(--on-strong); }
+  @media (prefers-reduced-motion: reduce) { .dot { transition: none; } }
+  .big { overflow: hidden; margin-bottom: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); } .times { display: grid; gap: 6px; margin: 4px 0 0 30px; } .times .ui-segment { justify-self: start; }
+  .stage--fit { height: min(800px, calc(100dvh - 48px)); } @media (max-width: 860px) { .stage--fit { height: 100dvh; } }
+  .write .ui-btn--icon { flex: none; }
+</style>
+</head>
+<body>
+<main class="stage stage--fit">
+  <header class="top"><span class="ui-avatar ui-avatar--2" aria-hidden="true">MO</span><span class="ui-two"><h1>Malik Osei</h1><small>Warehouse</small></span></header>
+  <div class="feed" id="feed" tabindex="0" role="region" aria-label="Messages with Malik Osei"></div>
+  <form class="write" id="write"><button class="ui-btn ui-btn--icon" type="button" id="loc" data-ui-tip="Send a location"><i data-ui-icon="map-pin"></i></button><input class="ui-input" id="say" aria-label="Write to Malik" placeholder="Write to Malik" autocomplete="off"><button class="ui-btn">Send</button></form>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pick"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Send a location to Malik</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="pick-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="large"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="large-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="large-b"></div><div class="ui-dialog__foot"><button class="ui-btn" id="copy" data-ui-copy=""><i data-ui-icon="copy"></i>Copy address</button><button class="ui-btn ui-btn--primary" id="route"><i data-ui-icon="external"></i>Directions</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, icon = ui.icon;
+const born = Date.now(), START = 9 * 60 + 20; let shift = 0;
+const now = () => START + shift + (Date.now() - born) / 60000, clock = (m) => { m = Math.floor(m) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const WAY = 'M-6 118H92V58H214V96H262', GATE = '14 Harbour Lane, rear gate', HERE = '27 Park Road';
+const probe = document.createElementNS('http://www.w3.org/2000/svg', 'path'); probe.setAttribute('d', WAY); const LEN = probe.getTotalLength(), at = (p) => probe.getPointAtLength(LEN * p);
+let far = .42, items = [], how = 'live', len = 60, blocked = false, openId = 0, id = 0;
+const pin = '<g class="pin" transform="translate(262 96)"><path d="M0 0c-9-11-13-16-13-23a13 13 0 0 1 26 0c0 7-4 12-13 23z"/><circle cy="-23" r="4.5"/></g>';
+const dot = (p, old, k = 1) => { const q = at(p); return `<g class="dot ${old ? 'is-old' : ''}" style="transform:translate(${q.x}px,${q.y}px)"><circle class="o" r="17"/><circle class="c" r="7"/></g>`; };
+const map = (inner, label) => `<svg class="m" viewBox="0 0 344 150" role="img" aria-label="${esc(label)}"><rect class="bg" width="344" height="150"/><path class="w" d="M286 0h58v150h-40q-22-70-18-150z"/><path class="g" d="M108 72h92v34h-92z"/><path class="h" d="M12 12h66v34H12zM12 70h66v34H12zM108 10h44v34h-44zM162 10h38v34h-38zM228 10h44v70h-44zM228 112h44v30h-44zM108 130h92v20h-92z"/><path class="r" d="M0 58h284M0 118h290M92 0v150M214 0v150M214 96h72"/><text x="112" y="122">Mill Street</text><text x="12" y="62">Park Road</text>${inner}</svg>`;
+const away = () => { const m = Math.ceil((.95 - far) * 14); return m < 1 ? 'Arrived' : `About ${m} min away`; };
+const left = (x) => { const m = Math.max(1, Math.ceil(x.until - now())); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? `${m % 60} min` : ''} left`.replace('  ', ' ') : `${m} min left`; };
+function place(x) {
+  const mine = x.who === 'me';
+  if (x.kind === 'pin') return `<div class="place"><button class="map" data-open="${x.id}" aria-label="Open the map: ${esc(x.where)}">${map(mine ? dot(x.p) : pin, x.where)}</button><div class="place__x"><b>${esc(x.where)}</b><small>Sent once. It does not move.</small></div><div class="place__do"><button class="ui-btn ui-btn--ghost" data-route="${esc(x.where)}">Directions</button><button class="ui-btn ui-btn--ghost" data-ui-copy="${esc(x.where)}">Copy address</button></div></div>`;
+  const on = x.state === 'on', name = mine ? 'You' : 'Malik';
+  if (x.state === 'ended') return `<div class="place" id="live"><div class="place__x"><b>Live location ended</b><small>${esc(x.end)}. ${mine ? 'Malik no longer sees where you are.' : ''}</small></div><div class="place__do"><button class="ui-btn ui-btn--ghost" data-again>Share again</button></div></div>`;
+  return `<div class="place" id="live"><button class="map" data-open="${x.id}" aria-label="Open the map: ${name}, live">${map(`<path class="way" d="${WAY}" style="stroke-dashoffset:0" opacity="${on ? 1 : 0}"/>${pin}${dot(x.p ?? far, !on)}`, `${name} on the way to ${GATE}`)}<span class="tag">${on ? '<i></i>Live' : 'No signal'}</span></button><div class="place__x"><b data-a>${on ? away() : `Last seen ${x.seen}`}</b><small data-l>${on ? `Until ${clock(x.until)}, ${left(x)}` : `Near Park Road. The dot moves again when his phone has signal. Ends at ${clock(x.until)}.`}</small></div>${mine ? '<div class="place__do"><button class="ui-btn ui-btn--ghost" data-stop>Stop sharing</button></div>' : ''}</div>`;
+}
+const row = (x) => `<div class="bub ${x.who === 'me' ? 'bub--me' : ''}">${x.kind === 'text' ? `<div class="ui-bubble ${x.who === 'me' ? 'ui-bubble--me' : ''}">${esc(x.text)}</div>` : place(x)}<small>${x.t}</small></div>`;
+const feed = $('#feed'), end = () => { feed.scrollTop = feed.scrollHeight; };
+function draw(stay) { const y = feed.scrollTop; feed.innerHTML = '<div class="day">Today</div>' + items.map(row).join(''); if (stay) feed.scrollTop = y; else end(); }
+const add = (x) => { items.push({ id: ++id, t: clock(now()), ...x }); draw(); };
+const running = () => items.find((x) => x.kind === 'live' && x.who === 'me' && x.state === 'on');
+function stop(why) { const x = running(); if (!x) return; x.state = 'ended'; x.end = why ?? `You stopped it at ${clock(now())}`; draw(true); end(); ui.settle($('#live')); $('[data-again]')?.focus({ preventScroll: true }); ui.say('Live location ended'); }
+function tick() {
+  const x = running(); if (!x) return; if (now() >= x.until) return stop(`Time was up at ${clock(x.until)}`);
+  if (far < .95) far = Math.min(.95, far + .004); const q = at(far); $$('#live .dot, #large-b .dot[style]').forEach((d) => { d.style.transform = `translate(${q.x}px,${q.y}px)`; });
+  const a = $('#live [data-a]'); if (a && a.textContent !== away()) a.textContent = away(); const l = $('#live [data-l]'), s = `Until ${clock(x.until)}, ${left(x)}`; if (l && l.textContent !== s) l.textContent = s;
+}
+setInterval(() => { if (!document.hidden && !window.hf?.paused) tick(); }, 1000);
+/* choosing */
+const NAMES = { 15: '15 min', 60: '1 hour', 480: '8 hours' };
+function words() { $('#go').textContent = blocked ? 'Send address' : how === 'once' ? 'Send this place' : running() ? `Stay live for ${NAMES[len]}` : `Share live for ${NAMES[len]}`; const e = $('#ends'); if (e) { e.textContent = `Ends by itself at ${clock(now() + len)}. You can stop earlier.`; $('#times').hidden = how !== 'live'; } }
+function choose() {
+  $('#pick-b').innerHTML = blocked ? `<div class="ui-stack"><div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Your location is off for this site</p><p>Turn it on at the left of the address bar, then <button class="ui-link" type="button" id="retry">try again</button>.</p></div></div><div class="ui-field"><label class="ui-label" for="adr">Or send an address</label><input class="ui-input" id="adr" autocomplete="street-address" placeholder="27 Park Road" aria-describedby="adr-e"><p class="ui-error" id="adr-e" hidden>${icon('alert', 'sm')}<span>Write a street and a number</span></p></div></div>`
+    : `<div class="big"><div class="map">${map(dot(far), 'You are near 27 Park Road')}</div></div><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How"><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="live" ${how === 'live' ? 'checked' : ''}><span class="ui-choice__text"><span>Live, for a set time</span><span class="ui-small ui-muted">Malik sees you move on the map</span></span></label><div class="times" id="times"><span class="ui-segment" role="group" aria-label="How long">${Object.entries(NAMES).map(([k, v]) => `<button type="button" data-value="${k}" aria-pressed="${+k === len}">${v}</button>`).join('')}</span><p class="ui-help" id="ends" style="margin:0"></p></div><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="once" ${how === 'once' ? 'checked' : ''}><span class="ui-choice__text"><span>This place, once</span><span class="ui-small ui-muted">${HERE}, accurate to 10 m</span></span></label></div>`;
+  words(); if (!$('#pick').open) ui.open('pick', $('#loc')); (blocked ? $('#adr') : $('[name=how]:checked')).focus();
+}
+$('#pick').addEventListener('change', (e) => { if (e.target.name === 'how') { how = e.target.value; words(); } });
+$('#pick').addEventListener('ui:change', (e) => { if (e.detail?.value && NAMES[e.detail.value]) { len = +e.detail.value; words(); } });
+$('#pick').addEventListener('click', (e) => { if (e.target.id === 'retry') { blocked = false; choose(); ui.say('Location is on'); } });
+$('#pick').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'adr') { e.preventDefault(); $('#go').click(); } });
+$('#go').onclick = () => {
+  if (blocked) { const a = $('#adr'), v = a.value.trim(); if (!/\d/.test(v) || v.length < 5) { a.setAttribute('aria-invalid', 'true'); $('#adr-e').hidden = false; return a.focus(); } ui.close('pick'); return add({ who: 'me', kind: 'pin', where: v, p: far }); }
+  ui.close('pick'); if (how === 'once') return add({ who: 'me', kind: 'pin', where: HERE, p: far });
+  const x = running(); if (x) { x.until = now() + len; draw(true); return ui.toast(`Live until ${clock(x.until)}`); } add({ who: 'me', kind: 'live', state: 'on', until: now() + len });
+};
+$('#loc').onclick = choose; $('#route').onclick = () => { ui.close('large'); ui.toast('Opens your maps app'); };
+feed.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('stop' in b.dataset) stop(); if ('again' in b.dataset) choose(); if (b.dataset.route) ui.toast('Opens your maps app');
+  if (b.dataset.open) { const x = items.find((i) => i.id === +b.dataset.open); $('#large-t').textContent = x.kind === 'live' ? (x.who === 'me' ? 'You and Malik' : 'Malik, on his way') : x.where; $('#large-b').innerHTML = `<div class="big" style="margin:0"><div class="map">${map(x.kind === 'live' ? `<path class="way" d="${WAY}"/>${pin}${dot(x.p ?? far, x.state !== 'on')}` : x.who === 'me' ? dot(x.p) : pin, 'Large map')}</div></div>`; if (x.kind !== 'live' || x.state !== 'on') $$('#large-b .dot').forEach((d) => d.setAttribute('data-still', '')); $('#copy').dataset.uiCopy = x.kind === 'live' ? GATE : x.where; ui.open('large', b); } });
+$('#write').onsubmit = (e) => { e.preventDefault(); const v = $('#say').value.trim(); if (!v) return $('#say').focus(); $('#say').value = ''; add({ who: 'me', kind: 'text', text: v }); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; far = .42; how = 'live'; len = 60; blocked = s === 'blocked'; id = 0; $$('dialog[open]').forEach((d) => d.close());
+  const T = (who, t, text) => ({ id: ++id, who, t, kind: 'text', text });
+  items = s === 'no-signal' ? [T('me', '8:58 am', 'Can you bring the two lamps to Bellwether Cafe?'), T('malik', '9:01 am', 'Yes. You can follow me here.'), { id: ++id, who: 'malik', t: '9:01 am', kind: 'live', state: 'silent', seen: '9:14 am', until: 10 * 60 + 1, p: .5 }]
+    : [T('malik', '9:12 am', 'The front is closed for the market. Come to the back.'), { id: ++id, who: 'malik', t: '9:12 am', kind: 'pin', where: GATE }, T('me', '9:14 am', 'On my way with the two lamps.')];
+  if (['default', 'choosing'].includes(s) || !['no-signal', 'ended', 'sent-once', 'blocked'].includes(s)) items.push({ id: ++id, who: 'me', t: '9:14 am', kind: 'live', state: 'on', until: START + 54 });
+  if (s === 'ended') items.push({ id: ++id, who: 'me', t: '9:14 am', kind: 'live', state: 'ended', end: 'You stopped it at 9:19 am' });
+  if (s === 'sent-once') items.push({ id: ++id, who: 'me', t: '9:14 am', kind: 'pin', where: HERE, p: .42 });
+  draw(); if (s === 'choosing' || s === 'blocked') setTimeout(choose, 0);
+});
+</script>
+</body>
+</html>

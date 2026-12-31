@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several changes put live together</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ol, ul { margin: 0; } ol, ul { padding: 0; list-style: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+.ui-pagehead { margin-bottom: var(--sp-6); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8); align-items: start; }
+.box { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto; gap: 4px var(--sp-4); align-items: start; padding: var(--sp-4) var(--sp-5); }
+.r + .r { border-top: 1px solid var(--line); }
+.r .n { padding-top: 6px; font-weight: var(--fw-medium); } .r .n small { display: block; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); line-height: 20px; }
+.r .was { display: block; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .r .was s { text-decoration-thickness: 1px; }
+.r .new { padding-top: 6px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.r .w { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--warn); font-size: var(--fs-13); line-height: 20px; }
+.add { padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); }
+.go { margin-top: var(--sp-6); display: grid; gap: var(--sp-3); } .go > .ui-btn { justify-self: start; }
+.side { position: sticky; top: var(--sp-5); display: grid; gap: var(--sp-3); }
+.side > .ui-segment { justify-self: start; } .see { padding: var(--sp-5); display: grid; gap: var(--sp-3); } .see p { overflow-wrap: anywhere; } .see h2 { font-size: var(--fs-16); line-height: 24px; }
+.see .ln { display: flex; justify-content: space-between; gap: var(--sp-3); } .see .ln span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.see .tot { padding-top: var(--sp-3); border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); }
+.see .hint { padding: 6px 10px; border-radius: var(--r-md); background: var(--surface-2); }
+.see .is-new { background: var(--wash-accent); border-radius: var(--r-sm); box-shadow: 0 0 0 4px var(--wash-accent); }
+.step { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .step li { padding-top: 8px; border-top: 4px solid var(--surface-2); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .step li.is-on { border-color: var(--primary); color: var(--text); font-weight: var(--fw-medium); }
+#msg:not(:empty) { margin-bottom: var(--sp-5); }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { position: static; } }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .r { grid-template-columns: minmax(0, 1fr) auto; padding: var(--sp-4); } .r .n { padding-top: 0; } .r .v { grid-column: 1 / -1; grid-row: 2; } .r .x { grid-column: 2; grid-row: 1; margin: -4px -8px 0 0; } .r .w { grid-column: 1 / -1; } .add { padding: var(--sp-3) var(--sp-4); } .go > .ui-btn { justify-self: stretch; min-height: 48px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1 id="title"></h1><span id="st"></span></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" data-ui-dialog="d-name">Rename</button></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <div id="msg" tabindex="-1"></div>
+  <div class="two">
+    <section aria-label="Changes in this bundle">
+      <div class="box"><div id="rows"></div><div class="add" id="add"><button class="ui-btn ui-btn--sm" data-ui-menu="more"><i data-ui-icon="plus sm"></i>Add a change</button></div></div>
+      <div class="go" id="go"></div>
+    </section>
+    <aside class="side" aria-label="Try it">
+      <span class="ui-segment" role="group" aria-label="Show the basket" id="seg"><button data-value="now" aria-pressed="false">Without the changes</button><button data-value="new" aria-pressed="true">With them</button></span>
+      <div class="box see" id="see"></div>
+      <p class="ui-small ui-muted" id="see-n">Only you and your team see this.</p>
+    </aside>
+  </div>
+</main>
+<div class="ui-menu" id="more" popover></div>
+<dialog class="ui-dialog ui-dialog--sm" id="d-name" aria-labelledby="dn-t"><form method="dialog" id="f-name"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dn-t">Name this bundle</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autocomplete="off" autofocus></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Save name</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same people and settings in every option of this type; you are Tamsin */
+  const $ = (id) => document.getElementById(id), h = ui.escape, { icon, toast } = ui;
+  const ALL = [
+    { k: 'free', n: 'Free delivery from', t: 'Setting', from: '$150', to: '$120' },
+    { k: 'days', n: 'Delivery time', t: 'Setting', from: '3 to 5 days', to: '2 to 3 days' },
+    { k: 'line', n: 'Line in the basket', t: 'Text', from: 'Free delivery over $150', to: 'Free delivery over $120' },
+    { k: 'mail', n: 'First line of the order email', t: 'Text', from: 'Your order arrives in 3 to 5 days.', to: 'Your order arrives in 2 to 3 days.' },
+    { k: 'fee', n: 'Card surcharge', t: 'Setting', from: '1.0%', to: '1.0%', spare: 1 }, { k: 'limit', n: 'Refund limit', t: 'Setting', from: '$200', to: '$200', spare: 1 }, { k: 'terms', n: 'Payment terms', t: 'Setting', from: '14 days', to: '14 days', spare: 1 }];
+  let C, phase, way, view = 'new', name;
+  const get = (k, which = view) => { const c = C.find((x) => x.k === k), d = ALL.find((x) => x.k === k); return c && which === 'new' ? c.to : c?.from ?? d.from; };
+  const num = (s) => +String(s).replace(/[^\d.]/g, ''), many = (n) => `${n} ${n === 1 ? 'change' : 'changes'}`;
+  const clash = () => C.filter((c) => c.hit).length;
+  /* a text that names another amount or time than its setting */
+  const odd = (c) => { const pair = { line: ['free', /\$[\d,.]+/], mail: ['days', /\d+ to \d+ days/] }[c.k]; if (!pair) return ''; const m = c.to.match(pair[1])?.[0], v = get(pair[0], 'new'); return m && m.replace(/\.$/, '') !== v ? `The text says ${m}, the setting says ${v}.` : ''; };
+  const row = (c) => phase === 'edit' ? `<div class="r" data-k="${c.k}"><div class="n" id="n-${c.k}">${c.n}<small>${c.t}</small></div><div class="v"><input class="ui-input" id="in-${c.k}" aria-labelledby="n-${c.k}" aria-describedby="w-${c.k}" value="${h(c.to)}" autocomplete="off"><span class="was" id="w-${c.k}">Live now: <span data-from>${h(c.from)}</span></span></div><button class="ui-btn ui-btn--ghost ui-btn--icon x" data-out="${c.k}" aria-label="Take ${c.n} out of the bundle"><i data-ui-icon="x sm"></i></button><div class="w" ${c.hit ? '' : 'hidden'}></div></div>`
+    : `<div class="r"><div class="n">${c.n}<small>${c.t}</small></div><div class="v"><div class="new">${h(c.to)}</div><span class="was">Before: <s>${h(c.from)}</s></span></div></div>`;
+  const warn = () => C.forEach((c) => { const w = document.querySelector(`[data-k="${c.k}"] .w`); if (!w) return; const o = odd(c); w.hidden = !(c.hit || o); if (c.hit) { if (!w.querySelector('button')) w.innerHTML = `<span>Owen changed live from ${c.hit} to ${h(c.from)} today, after you added this.</span><button class="ui-btn ui-btn--sm" data-mine="${c.k}">Keep ${h(c.to)}</button><button class="ui-btn ui-btn--sm" data-his="${c.k}">Use ${h(c.from)}</button>`; } else w.textContent = o; });
+  const see = () => { const sum = 132, free = num(get('free')), del = sum >= free ? 0 : 9, old = num(get('free', 'now')) > sum ? 9 : 0, nw = (k) => view === 'new' && get(k, 'new') !== get(k, 'now') ? ' is-new' : '';
+    $('see').innerHTML = `<h2 class="ui-strong">Basket</h2><div class="ln"><span>Desk lamp, 2 pieces</span><span>$132.00</span></div><div class="ln${view === 'new' && del !== old ? ' is-new' : ''}"><span>Delivery</span><span>${del ? '$9.00' : 'Free'}</span></div><p class="ui-small${nw('days')}">Arrives in ${h(get('days'))}</p><p class="hint ui-small${nw('line')}">${h(get('line'))}</p><div class="ln tot"><span>Total</span><span>$${(sum + del).toFixed(2)}</span></div><div><p class="ui-small ui-muted">Order email</p><p class="ui-small${nw('mail')}">${h(get('mail'))}</p></div>`; };
+  const foot = () => { const g = $('go'), n = C.length, c = clash();
+    if (phase === 'edit') g.innerHTML = n ? `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Who sees it">${[['all', 'Everybody at once', 'All of it changes in the same moment.'], ['step', 'Step by step', '10% of customers first, then half, then everybody.']].map(([v, a, b]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${v}"${way === v ? ' checked' : ''}><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</div><button class="ui-btn ui-btn--primary ui-btn--lg" id="live">${label()}</button>` : '';
+    else if (phase === 'live') g.innerHTML = '';
+    else g.innerHTML = `<ol class="step" aria-label="Steps">${[['10', '10% of customers'], ['50', 'Half'], ['live', 'Everybody']].map(([v, t]) => `<li class="${v === '10' || phase === '50' && v === '50' ? 'is-on' : ''}"${v === phase ? ' aria-current="step"' : ''}>${t}</li>`).join('')}</ol><p class="ui-small ui-muted">${phase === '10' ? '214 of 2,140 customers. 9 orders so far, no questions.' : '1,070 of 2,140 customers. 41 orders so far, 1 question.'} A customer who has seen it keeps seeing it.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">${phase === '10' ? 'Show it to half' : 'Show it to everybody'}</button>`; };
+  const label = () => clash() ? 'Settle 1 change first' : way === 'all' ? `Put ${many(C.length)} live` : 'Start with 10% of customers';
+  const draw = () => { $('title').textContent = name; const n = C.length;
+    $('st').innerHTML = phase === 'edit' ? '<span class="ui-status">Not live</span>' : phase === 'live' ? '<span class="ui-status ui-status--done">Live</span>' : `<span class="ui-status ui-status--part">Live for ${phase === '10' ? '10%' : 'half'}</span>`;
+    $('lead').textContent = phase === 'edit' ? `${n ? many(n) : 'No changes yet'}. Customers see nothing until you put the bundle live.` : `${many(n)}, by Tamsin Ferreira`;
+    $('msg').innerHTML = phase === 'edit' ? '' : `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${phase === 'live' ? `${many(n)} went live together` : `${phase === '10' ? '10%' : 'Half'} of customers have all ${many(n)}`}</p><p>${phase === 'live' ? 'Just now, for every customer.' : 'The others have none of them.'}</p></div><button class="ui-btn ui-btn--sm" id="back">Take all back</button></div>`;
+    $('rows').innerHTML = n ? C.map(row).join('') : '<div class="ui-empty"><h3>Nothing in this bundle yet</h3><p>Add the settings and texts that have to change together.</p></div>';
+    $('add').hidden = phase !== 'edit'; const left = ALL.filter((a) => !C.some((c) => c.k === a.k)); $('more').innerHTML = left.map((a) => `<button class="ui-menu__item" data-in="${a.k}"><span>${a.n}</span><span class="ui-menu__end">${a.t}</span></button>`).join(''); $('add').firstElementChild.disabled = !left.length;
+    $('see-n').textContent = phase === 'live' ? 'This is what every customer sees.' : 'Only you and your team see this.'; warn(); foot(); see(); };
+  document.addEventListener('input', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; C.find((c) => c.k === k).to = e.target.value; warn(); see(); });
+  document.addEventListener('change', (e) => { if (e.target.name === 'way') { way = e.target.value; $('live').textContent = label(); return; }
+    const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; const c = C.find((x) => x.k === k); if (!e.target.value.trim()) { c.to = c.from; ui.write(e.target, c.from); toast(`${c.n} cannot be empty`, { kind: 'bad' }); } else if (k === 'free' && num(c.to)) { c.to = `$${num(c.to).toLocaleString('en-AU')}`; ui.write(e.target, c.to); } warn(); see(); });
+  $('seg').addEventListener('ui:change', (e) => { view = e.detail.value; see(); });
+  $('f-name').addEventListener('submit', () => { name = $('nm').value.trim() || name; draw(); }); $('d-name').addEventListener('ui:open', () => { $('nm').value = name; $('nm').select(); });
+  const to = (p, say) => { phase = p; draw(); $('msg').focus({ preventScroll: true }); $('msg').scrollIntoView({ block: 'nearest' }); ui.settle($('go')); ui.say(say); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.in) { const a = ALL.find((x) => x.k === d.in); ui.hide($('more')); C.push({ ...a }); draw(); $(`in-${a.k}`).focus(); }
+    if (d.out) { const i = C.findIndex((c) => c.k === d.out), [c] = C.splice(i, 1); draw(); document.querySelector('#add button').focus(); toast(`${c.n} is out of the bundle`, { action: 'Undo', onAction() { C.splice(i, 0, c); draw(); $(`in-${c.k}`).focus(); } }); }
+    if (d.mine || d.his) { const c = C.find((x) => x.k === (d.mine || d.his)); if (d.his) c.to = c.from; delete c.hit; draw(); $(`in-${c.k}`).focus(); }
+    if (b.id === 'live') { if (clash()) document.querySelector('[data-mine]').focus(); else { C.forEach((c) => { c.to = c.to.trim() || c.from; }); way === 'all' ? to('live', `${many(C.length)} are live`) : to('10', '10% of customers have all changes'); } }
+    if (b.id === 'next') phase === '10' ? to('50', 'Half of the customers have all changes') : to('live', 'Everybody has all changes');
+    if (b.id === 'back') { phase = 'edit'; draw(); $('live').focus(); toast('All taken back. Customers see the old settings and texts, and the bundle is kept.'); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; toast.clear(); name = 'Cheaper delivery in January'; C = structuredClone(ALL.filter((a) => !a.spare)); way = s === 'step-by-step' ? 'step' : 'all'; phase = { 'step-by-step': '10', live: 'live' }[s] ?? 'edit'; if (s === 'changed-meanwhile') Object.assign(C[0], { from: '$140', hit: '$150' }); if (s === 'text-does-not-fit') C[2].to = 'Free delivery over $150'; if (s === 'empty') { C = []; name = 'New bundle'; } draw(); });
+}
+</script>
+</body>
+</html>

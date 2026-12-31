@@ -3,7 +3,7 @@
 
 The text in the middle, comments and checks beside it, and Schedule at the top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blogs, news and help centres where one person writes and another reads it before it goes live
@@ -94,3 +94,4 @@ Only the text, with the tools at the bottom above the keyboard. Two buttons, "Co
 - [Comments beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
 - [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - [Publish checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
+- Alternative to [Content brief for the writer](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/brief-for-the-writer.md): Set the question, reader, points and sources first; beside the draft, each covered point is ticked.

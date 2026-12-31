@@ -3,7 +3,7 @@
 
 A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product with connections that end by themselves: accounting, banks, mail, calendars, shops.
@@ -87,5 +87,5 @@ The notice stands above the list, its two buttons side by side. The dialog comes
 - [Failed payment recovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
 - [Offline banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/offline-banner.md) in Offline, sync and live presence: A line at the top says you are offline, what still works, and when it tries again.
 - Alternative to [Calendar sync and feed address](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/subscribe-to-a-calendar.md) in Calendar toolbar, mini calendar, events and search: Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
+- Alternative to [Personal or shared connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/whose-sign-in-it-uses.md): Choose the company’s sign-in or your own while connecting, and hand it over when someone leaves.
 - Alternative to [Account list with a switch per kind of data](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-setup/account-list-with-switches.md) in Setting up a sync: Every account with switches for mail, calendar, contacts and files. Add one by its provider.
-- Alternative to [Another app in a frame](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/other-app-in-a-frame.md) in Embedded content and consent: A whole tool runs inside your page. The head says whose it is; the frame grows or scrolls.

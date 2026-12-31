@@ -3,7 +3,7 @@
 
 One part per page, with a list of parts on top and the next part named at the end.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Guides, courses and manuals read in order, or where search brings people straight to one part.

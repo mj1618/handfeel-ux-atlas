@@ -3,8 +3,8 @@
 
 Pay for an order with as few questions as possible, and be sure it worked.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: checkouts/phone-number-pay-on-phone.
-8 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: checkout page, payment form, payment page, one page checkout, guest checkout, express checkout, one-click checkout, shipping options, delivery method, click and collect, store pickup, multi-page checkout, buy on account, B2B checkout, net 30, order review, pay by phone number, mobile payment request, push payment, approve in app, app-to-app payment, phone number checkout.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: checkouts/phone-number-pay-on-phone, checkouts/delivery-per-shipment.
+9 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: checkout page, payment form, payment page, one page checkout, guest checkout, express checkout, one-click checkout, shipping options, delivery method, click and collect, store pickup, multi-page checkout, buy on account, B2B checkout, net 30, order review, pay by phone number, mobile payment request, push payment, approve in app, app-to-app payment, phone number checkout, split shipping, multiple shipments, delivery per shipment, split order, ship together, partial shipment checkout.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If signed-in customers buy again and again: **Returning customer checkout** (`returning-customer-checkout`). Three lines to check and one press. Everybody else gets one page.
 - If companies buy and pay by invoice: **Purchase order checkout** (`on-account`). The order number, the credit and the approval are what their purchase depends on.
 - If people buy on a computer, and most have a payment app tied to their phone number: **Type a phone number, pay on the phone** (`phone-number-pay-on-phone`). Ten digits replace the address and the card, on any browser. Only where such an app is common, and with card payment beside it.
+- If one order often comes in parts: back orders, makers, several warehouses: **Several shipments at checkout** (`delivery-per-shipment`). Each parcel shows its goods and day, and people can speed up one or wait for all.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Returning customer checkout | Nothing, from last order | Three lines to check | 1: Pay | On the line it belongs to | Best: fits one screen |
 | Type a phone number, pay on the phone | A phone number | One field and a phone | 2: send, approve | At the number or in-app | Opens the app, no number |
 | Purchase order checkout | Order number and cost centre | Company form, no card | 1: Send, then wait | At the field, before sending | Good, above all to approve |
+| Several shipments at checkout | One choice per parcel | Parcels with goods and days | 2: continue, Pay | At the parcel it belongs to | Good: parcels stack |
 
 ## Options
 
@@ -73,6 +75,11 @@ Enter only your mobile number. The request appears on your phone; approve it the
 Companies give an order number instead of a card, and a manager approves. Best for: Selling to companies, schools and councils that are invoiced and have rules on who may spend what. Avoid when: Buyers pay for themselves, or small firms without order numbers. Offer cards beside it. In the test: A proper company order: you know before sending who has to say yes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/on-account.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/previews/on-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/previews/on-account-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/on-account.html)
 
+### 9. Several shipments at checkout (`delivery-per-shipment`)
+
+The order is shown as parcels, each with its goods, day and own delivery choice. Best for: Shops where part of an order comes later or from somewhere else: back orders, makers, several stores. Avoid when: Everything leaves together. Then one list of delivery ways is enough, and this must not appear.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/delivery-per-shipment.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/previews/delivery-per-shipment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/previews/delivery-per-shipment-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/checkouts/delivery-per-shipment.html)
+
 ## Pitfalls
 
 - An account before paying. Let guests through, say "guest" in words, and offer the account after the order.
@@ -87,6 +94,7 @@ Companies give an order number instead of a card, and a manager approves. Best f
 - A large empty box for discount codes. It sends people away to look for one; a small link is enough.
 - Pickup hidden in the basket, so people at the delivery step never learn of it.
 - Showing a wallet button on a device that has no wallet.
+- An order that comes in two parcels without a word before paying. People write in about the missing half.
 
 ## Test results
 
@@ -118,6 +126,6 @@ Goals:
 
 ## Often used with it
 
-[Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md)
+[Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Shipments and transfers](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=checkouts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.json

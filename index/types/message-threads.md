@@ -3,8 +3,8 @@
 
 Let people follow what was said, see what is new, and answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: message-threads/private-notes-between-mails, message-threads/likely-abuse-kept-apart.
-10 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: chat, message list, chat window, conversation view, thread, direct messages, DM, group chat, team chat, channel, email thread, email chain, reply in thread, video call, video meeting, message request, chat UI, chat messages, conversation thread, direct message, thread notes, email notes, note to self, private notes, sticky notes on email, hidden requests, hidden messages, harassment filter, filtered folder, abusive messages, offensive message filter.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: message-threads/private-notes-between-mails, message-threads/who-really-sent-it, message-threads/likely-abuse-kept-apart.
+11 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: chat, message list, chat window, conversation view, thread, direct messages, DM, group chat, team chat, channel, email thread, email chain, reply in thread, video call, video meeting, message request, chat UI, chat messages, conversation thread, direct message, thread notes, email notes, note to self, private notes, sticky notes on email, hidden requests, hidden messages, harassment filter, filtered folder, abusive messages, offensive message filter, email sender details, external sender warning, verified sender, BIMI logo, phishing warning, spoofed sender, sender authentication, SPF DKIM DMARC.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If every message belongs to an order, a case or a job, and people come back after hours or days: **Channel with topics** (`topics-in-a-channel`). You read topic by topic with one button and can skip whole ones. Each new one needs a name first.
 - If one person handles a matter by email and phone over weeks: **Private notes between the emails** (`private-notes-between-mails`). What was said on the phone stands between the emails it belongs to. Add it to the email thread.
 - If people who answer the public get insults or threats among real questions: **Likely abuse in its own folder** (`likely-abuse-kept-apart`). They choose when to read it, and a rude message with a real question is still found.
+- If emails from outside ask for money, papers or passwords: **Who really sent it** (`who-really-sent-it`). A false address behind a known name is seen before anybody answers. Add it to the email thread.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Private notes between the emails | One subject only | Your notes tell what happened | Read the newest | Full page, files in notes | Good, note button at the end | Taken for something that is sent |
 | Channel with topics | Best: one place for each | Best: Next, topic by topic | Last lines show your name | Good, wide lines | Topic list, then topic | Messages in the wrong topic |
 | Message requests | One person at a time | New people wait in a list | One decision for each person | Files held back until accepted | List, then the person | A real customer waits unseen |
+| Who really sent it | One subject only | Marks in the list | Warnings say what to do | Files held back until sure | Strip on top, details unfold | Too many warnings, nobody reads them |
 | Chat with open questions on top | Mixed, but questions stand apart | Questions on top, then scroll back | Best: a list, no search | Good, wide lines | List takes a third | Wrong or forgotten questions |
 | Likely abuse in its own folder | One person at a time | Waits covered, no alert | A summary says what it wants | Shown on request | List, then the person | A real customer sorted out |
 
@@ -77,12 +79,17 @@ Every message belongs to a named topic; read one topic at a time. Best for: Room
 A new person waits until you accept, decline or block them. Best for: Public profiles, marketplaces and work addresses that strangers can write to. Avoid when: Every message is a customer who must get an answer, as on a support line. In the test: One clear question for each new person, with the facts above it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/message-requests.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/message-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/message-requests-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/message-requests.html)
 
-### 9. Chat with open questions on top (`open-questions`)
+### 9. Who really sent it (`who-really-sent-it`)
+
+The real address under the name, the checks behind it, and a warning when something is off. Best for: Mail to people who pay invoices, change bank details or hold customer data. Any inbox that takes mail from outside. Avoid when: Everybody in it is signed in, as in a team chat. There the profile is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/who-really-sent-it.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/who-really-sent-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/who-really-sent-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/who-really-sent-it.html)
+
+### 10. Chat with open questions on top (`open-questions`)
 
 New idea, not seen in a product yet. Questions to you stay on top of the chat until you answer them. Best for: Teams who ask each other for things in chat all day, and people who are often away for hours. Avoid when: The chat is mostly news and small talk, or a task list already holds what people ask for. In the test: The only one that tells you who waits. For everything else it is a channel with less room.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/open-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/open-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/open-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/open-questions.html)
 
-### 10. Likely abuse in its own folder (`likely-abuse-kept-apart`)
+### 11. Likely abuse in its own folder (`likely-abuse-kept-apart`)
 
 Hurtful messages skip your chats. They wait covered in a folder until you choose to read them. Best for: Shops, public people, councils and support teams who get insults or threats among real questions. Avoid when: A small team that knows everybody who writes. Muting or blocking one person is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/likely-abuse-kept-apart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/likely-abuse-kept-apart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/likely-abuse-kept-apart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/likely-abuse-kept-apart.html)
@@ -103,6 +110,7 @@ Hurtful messages skip your chats. They wait covered in a folder until you choose
 - A private note that looks like an email, or a box where the two can be mixed up. Give it another colour, a lock and the words, and never quote it.
 - Showing the first words of a hurtful message in a list or in an alert. Show the kind and the number instead.
 - Hiding likely abuse without saying where. A real customer with strong words then waits for ever.
+- A name without its address. Anybody can write any name.
 
 ## Test results
 

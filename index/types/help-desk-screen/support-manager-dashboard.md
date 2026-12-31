@@ -3,7 +3,7 @@
 
 Who waits too long, what everybody writes about, and who has too much, with a button for each.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Leads of teams over five who look in several times a day and share out the work
@@ -89,6 +89,7 @@ One column. The button is full width under the title, figures are two by two, th
 - [Swimlane board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
 - [Team workload by week](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/team-workload-by-week.md) in Project management pages: People down, weeks across: planned hours against the hours each person has.
 - Alternative to [AI answer review](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/ai-answer-review.md) in AI product pages: What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
+- Alternative to [Calls waiting and who is free](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/calls-waiting-now.md): Per queue: how many wait, the longest wait and who is free; move somebody to another queue in two presses.
 
 ## Tested by agents, not by people
 

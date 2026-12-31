@@ -3,7 +3,7 @@
  "name": "Conversations and threads",
  "section": "messaging",
  "job": "Let people follow what was said, see what is new, and answer.",
- "summary": "Chat bubbles, channel rows, side threads, topics, email threads, notes, calls, new people, likely abuse kept apart.",
+ "summary": "Chat bubbles, channel rows, side threads, topics, email threads, notes, calls, real senders, new people, abuse apart.",
  "usefulness": 68,
  "aka": [
   "chat",
@@ -36,7 +36,15 @@
   "harassment filter",
   "filtered folder",
   "abusive messages",
-  "offensive message filter"
+  "offensive message filter",
+  "email sender details",
+  "external sender warning",
+  "verified sender",
+  "BIMI logo",
+  "phishing warning",
+  "spoofed sender",
+  "sender authentication",
+  "SPF DKIM DMARC"
  ],
  "tags": [
   "chat",
@@ -54,7 +62,10 @@
   "notes",
   "private",
   "abuse",
-  "safety"
+  "safety",
+  "phishing",
+  "sender",
+  "trust"
  ],
  "decide": [
   {
@@ -106,6 +117,11 @@
    "if": "People who answer the public get insults or threats among real questions",
    "use": "likely-abuse-kept-apart",
    "because": "They choose when to read it, and a rude message with a real question is still found."
+  },
+  {
+   "if": "Emails from outside ask for money, papers or passwords",
+   "use": "who-really-sent-it",
+   "because": "A false address behind a known name is seen before anybody answers. Add it to the email thread."
   }
  ],
  "compare": {
@@ -197,6 +213,14 @@
     "Shown on request",
     "List, then the person",
     "A real customer sorted out"
+   ],
+   "who-really-sent-it": [
+    "One subject only",
+    "Marks in the list",
+    "Warnings say what to do",
+    "Files held back until sure",
+    "Strip on top, details unfold",
+    "Too many warnings, nobody reads them"
    ]
   }
  },
@@ -226,7 +250,8 @@
   "Losing half-written text when somebody presses Edit, opens another thread or changes the tab. Keep a draft for each place.",
   "A private note that looks like an email, or a box where the two can be mixed up. Give it another colour, a lock and the words, and never quote it.",
   "Showing the first words of a hurtful message in a list or in an alert. Show the kind and the number instead.",
-  "Hiding likely abuse without saying where. A real customer with strong words then waits for ever."
+  "Hiding likely abuse without saying where. A real customer with strong words then waits for ever.",
+  "A name without its address. Anybody can write any name."
  ],
  "usedIn": [
   "mail-inbox",
@@ -401,6 +426,30 @@
    "url": "https://www.makeuseof.com/instagram-hidden-requests-folder/",
    "publisher": "MakeUseOf",
    "howUsed": "Offensive messages go to a hidden folder; accept moves one out, block and report stand beside it, and people can add own words. Basis for likely-abuse-kept-apart.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Check if your Gmail message is authenticated",
+   "url": "https://support.google.com/mail/answer/180707",
+   "publisher": "Gmail Help",
+   "howUsed": "A question mark beside a sender that cannot be confirmed, and “mailed by” and “signed by” in the details under the name. Basis for who-really-sent-it.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Learn about verified emails",
+   "url": "https://support.google.com/mail/answer/13130196",
+   "publisher": "Gmail Help",
+   "howUsed": "A tick for senders whose address and logo were checked (BIMI, certificate, DMARC). Basis for the verified company in who-really-sent-it.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Control Gmail external recipient warnings",
+   "url": "https://support.google.com/a/answer/7380041",
+   "publisher": "Google Workspace Help",
+   "howUsed": "A warning for people outside the company, left out for those in the address book. Basis for the outside strip in who-really-sent-it.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1459,6 +1508,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "message-threads/who-really-sent-it",
+     "as": "alternative"
+    },
+    {
      "ref": "message-threads/likely-abuse-kept-apart",
      "as": "alternative"
     }
@@ -1470,6 +1523,133 @@
     800
    ],
    "previewPhone": "web/messaging/message-threads/previews/message-requests-phone.jpg"
+  },
+  {
+   "id": "who-really-sent-it",
+   "name": "Who really sent it",
+   "usefulness": 39,
+   "idea": "The real address under the name, the checks behind it, and a warning when something is off.",
+   "bestFor": "Mail to people who pay invoices, change bank details or hold customer data. Any inbox that takes mail from outside.",
+   "avoidWhen": "Everybody in it is signed in, as in a team chat. There the profile is enough.",
+   "tradeoffs": {
+    "gains": [
+     "A copied name is seen before money moves",
+     "The way to ask back is in the warning",
+     "Checks in plain words, not in a header"
+    ],
+    "costs": [
+     "A warning on every outside mail is soon ignored",
+     "“Checks passed” can be taken for “honest”"
+    ]
+   },
+   "seenIn": [
+    "Gmail",
+    "Google Workspace"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "In the list, one small line under the subject only when there is something to say: New address for this name, Verified company, Outside, Sender not proved",
+     "In the email: name, and under it always the real address with the part that matters marked",
+     "“Who sent this?” unfolds: name shown, real address, where answers go, sent through; then the checks, each with a plain sentence and the technical name in brackets",
+     "Warning strip above the sender: what is wrong, what to do, and at most three buttons",
+     "Files of a doubtful email: held back, with “Show anyway”"
+    ],
+    "flow": [
+     "Open the email. If something is off, the strip says what: “Colleen has never written from this address”",
+     "Press “Ask her at the old address”: an answer opens to the address you know, not to this one",
+     "Or “Report as fraud”: the email goes and the sender is blocked for the company, with Undo",
+     "Or “It is her new address”: the strip goes, the address is kept with the person, with Undo",
+     "Unfold the details at any time, on every email"
+    ],
+    "behaviour": [
+     "Four levels: nothing (colleague), quiet word (outside, verified), yellow strip (known name with another address), red strip (checks failed)",
+     "The first email from an outside address gets a strip; later ones only the word Outside",
+     "A tick is shown only when a certificate office has checked company and logo",
+     "Checks passed mean that the address is real, not that the person is honest. So a new address for a known name warns even when all checks pass",
+     "Checks failed: links and pictures are switched off",
+     "A plain reply to an address you have never written to says so above the text",
+     "Known means: you wrote to it, or it is in the address book of the company"
+    ],
+    "states": [
+     "Default: known name, other address, details open",
+     "Verified company with tick",
+     "Outside, first email",
+     "Not proved: checks failed, links off",
+     "Colleague: no mark",
+     "Asking: answer to the known address",
+     "Trusted: strip gone, address kept"
+    ],
+    "keyboard": [
+     "Up and down in the list, Enter opens",
+     "Tab: strip buttons first, then “Who sent this?”",
+     "Enter unfolds and folds the details"
+    ],
+    "phone": "The list and the email are two screens. The strip stands on top with its buttons under each other; the address is never cut off.",
+    "a11y": [
+     "The strip comes before the sender and the text in the reading order",
+     "Each check says yes or no in words; the sign is only added",
+     "The details button says whether they are open"
+    ],
+    "copy": [
+     "Say the fact, then the advice: “Her 7 emails came from … Ask her before you pay.”",
+     "Never only “Be careful”",
+     "Plain words first, (SPF), (DKIM), (BIMI) after them"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Press the name to see address and checks in a sheet; the strip stays in the email"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "tablet/mail-inbox-on-tablet",
+     "how": "List at the left with the small line, email with the strip at the right"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "watch/mail-inbox-on-watch",
+     "how": "Only the warning, with “Read it on the phone”"
+    },
+    {
+     "formFactor": "car",
+     "ref": "car/mail-inbox-on-car",
+     "how": "A doubtful email is not read out; it says that one waits"
+    }
+   ],
+   "alternatives": [
+    "message-requests",
+    "likely-abuse-kept-apart",
+    "feed-controls/verified-badge",
+    "send-money/scam-check-before-paying"
+   ],
+   "states": [
+    "default",
+    "verified",
+    "outside",
+    "not-proved",
+    "colleague",
+    "asking",
+    "trusted"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any",
+    "accounting",
+    "support",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/messaging/message-threads/who-really-sent-it.html",
+   "preview": "web/messaging/message-threads/previews/who-really-sent-it.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/messaging/message-threads/previews/who-really-sent-it-phone.jpg"
   },
   {
    "id": "open-questions",
@@ -1724,7 +1904,12 @@
     "education",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "message-threads/who-really-sent-it",
+     "as": "alternative"
+    }
+   ],
    "path": "web/messaging/message-threads/likely-abuse-kept-apart.html",
    "preview": "web/messaging/message-threads/previews/likely-abuse-kept-apart.jpg",
    "previewSize": [

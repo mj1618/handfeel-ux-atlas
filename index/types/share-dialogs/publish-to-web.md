@@ -3,7 +3,7 @@
 
 Make a public page from a private document, with a preview of what everybody will see.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Help pages, price lists, job adverts, reports and notes that start as an internal document.

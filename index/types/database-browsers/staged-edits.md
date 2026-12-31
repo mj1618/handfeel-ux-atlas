@@ -3,7 +3,7 @@
 
 Edit cells in place. Changes are only marked until you review and save them together.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Live databases, and edits that belong together.

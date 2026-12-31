@@ -3,7 +3,7 @@
 
 Press the picture and it fills the screen; pinch, scroll or press to go closer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nearly every shop. The one way that works the same on all devices.

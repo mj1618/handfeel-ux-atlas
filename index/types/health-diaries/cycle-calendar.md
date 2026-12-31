@@ -3,7 +3,7 @@
 
 A month with past, expected and fertile days as bands; press a day to note how you feel.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Period trackers, trying for a baby, and anybody who brings dates to a doctor.

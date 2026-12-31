@@ -3,7 +3,7 @@
 
 All sections on one page. Press Change to edit a line in place.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Memberships, newsletters and small shops with a handful of things to look after

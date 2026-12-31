@@ -3,7 +3,7 @@
   "name": "Editable tables",
   "section": "tables",
   "job": "Change or add many values right in the table, and know that they are saved.",
-  "summary": "Edit by cell, row, column or like a spreadsheet, sum up selected cells, add rows, review changes, paste lists, fill.",
+  "summary": "Edit by cell, row, column or like a spreadsheet, add rows, paste lists, sum, format numbers and clean up data.",
   "usefulness": 72,
   "aka": [
     "inline editing table",
@@ -28,7 +28,19 @@
     "quick calculations",
     "range selection",
     "cell range selection",
-    "autosum"
+    "autosum",
+    "number format",
+    "cell format",
+    "format cells",
+    "custom number format",
+    "currency format",
+    "decimal places",
+    "data cleaning",
+    "smart cleanup",
+    "clean-up suggestions",
+    "find duplicates in a table",
+    "normalise values",
+    "split text into columns"
   ],
   "tags": [
     "inline edit",
@@ -88,6 +100,16 @@
       "if": "A text column can be put together from words already in the other columns",
       "use": "show-it-how",
       "because": "Two typed titles filled 14 more in the test, and one press corrected the rows with a second reading. For numbers it does nothing."
+    },
+    {
+      "if": "Columns hold raw figures and people want them as money, percent, dates or with fewer decimals",
+      "use": "number-format-menu",
+      "because": "Only the look changes, and each choice is written with their own figure. If a column always means money, set it for them instead."
+    },
+    {
+      "if": "The table was imported or typed by many hands, and nobody knows what is wrong in it",
+      "use": "clean-up-suggestions",
+      "because": "The table finds the faults and shows each repair before it is made. If you already know the fault, bulk editing is quicker."
     }
   ],
   "compare": {
@@ -179,6 +201,22 @@
         "A little: drag, Shift",
         "Works: tap, pull the handle",
         "Medium: selection, keys, scrolling"
+      ],
+      "number-format-menu": [
+        "The look of a whole column",
+        "Choosing a format, at once",
+        "Values never change, Undo",
+        "Little; own codes need practice",
+        "Good: sheet from below",
+        "Medium: codes, dates, mixed cells"
+      ],
+      "clean-up-suggestions": [
+        "Faults nobody has looked for",
+        "One press per suggestion",
+        "Before and after shown, Undo",
+        "Nothing: read, press Fix",
+        "Good: list first, table below",
+        "High: checks without false alarms"
       ]
     }
   },
@@ -205,7 +243,10 @@
     "Arrow keys move between cells while somebody is correcting a word inside one",
     "A message under the active cell covers the next cell down, just where the person is heading. Put it beside the cell",
     "A list in another order is pasted by position, and prices land on the wrong products without a word. Look for codes in what was pasted",
-    "A new row jumps to its sorted or filtered place the moment it is added and is gone from view. Leave it where it was typed until the next sort"
+    "A new row jumps to its sorted or filtered place the moment it is added and is gone from view. Leave it where it was typed until the next sort",
+    "A format hides decimals and the sum no longer seems to add up. Sums use the stored values, so show the stored value of the active cell",
+    "Percent is put on a column that holds 12 for 12%, and it reads 1,200%. A sample with the person’s own figure in the menu shows it before the press",
+    "A clean-up button that fixes doubles and odd values together with extra spaces. Only repairs that cannot lose anything belong in one press"
   ],
   "usedIn": [
     "stock-control",
@@ -222,7 +263,8 @@
     "saving-changes",
     "table-filters",
     "number-fields",
-    "imports-exports"
+    "imports-exports",
+    "numbers-as-text"
   ],
   "sources": [
     {
@@ -430,6 +472,46 @@
       "url": "https://dbeaver.com/docs/dbeaver/Panels/",
       "publisher": "DBeaver",
       "howUsed": "A Calc panel works out count, sum and average of the selected data in a side panel.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Format numbers in a spreadsheet",
+      "url": "https://support.google.com/docs/answer/56470?hl=en",
+      "publisher": "Google",
+      "howUsed": "Presets under Format, Number, then own currency, date and number formats with up to four parts.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Number format codes",
+      "url": "https://support.microsoft.com/en-us/office/number-format-codes-in-excel-for-mac-5026bbd6-04bc-48cd-bf33-80f18b4eae68",
+      "publisher": "Microsoft",
+      "howUsed": "Sections for positive, negative, zero and text, and the signs 0, #, comma, percent and colour.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Use Sheets smart cleanup to prepare your data for analysis",
+      "url": "https://support.google.com/docs/answer/10098582?hl=en",
+      "publisher": "Google",
+      "howUsed": "Suggestions per column in a side panel; pointing at one marks its cells.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Clean data in Excel",
+      "url": "https://support.microsoft.com/office/clean-data-in-excel-7fe20d89-3f57-46d3-b659-e8f3ee853bda",
+      "publisher": "Microsoft",
+      "howUsed": "Cards in a pane for inconsistent text, numbers stored as text and extra spaces.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Cell editing",
+      "url": "https://openrefine.org/docs/manual/cellediting",
+      "publisher": "OpenRefine",
+      "howUsed": "Spellings that belong together are grouped; a person picks or types the one to keep.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1705,6 +1787,275 @@
         "crm",
         "analytics",
         "content"
+      ]
+    },
+    {
+      "id": "number-format-menu",
+      "name": "Number format menu",
+      "usefulness": 44,
+      "idea": "Pick currency, percent, date or decimals from a menu that shows each one with your own figure.",
+      "bestFor": "Tables where people bring their own columns: spreadsheets, databases, report builders, pivot tables",
+      "avoidWhen": "The product knows what a column means. Then it formats prices and dates itself and offers nothing",
+      "tradeoffs": {
+        "gains": [
+          "The value stays exact while the table becomes readable",
+          "The sample in the menu shows a wrong choice before it is made",
+          "One press for a whole column",
+          "Own codes cover units, thousands and brackets without new buttons"
+        ],
+        "costs": [
+          "What is shown and what is stored differ, and somebody will add up the shown figures",
+          "Own codes are a small language that few people know",
+          "Two people can give one column different looks"
+        ]
+      },
+      "seenIn": [
+        "Google Sheets: menu of presets, then own formats",
+        "Excel: list of formats, dialog with a sample, and own codes"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Above the table: a button with the name of the format of the selected cells (“Currency”, “Percent”, “Mixed formats”), then two buttons, one decimal fewer and one more, then Undo",
+          "The menu: first a line “19 cells, shown with the first one”, then Automatic, Number, Whole number, Currency, Currency without cents, Percent. At the end of each line stands the first selected figure in that format. Last: More formats…",
+          "For a column of dates the same menu lists orders of day, month and year, again with the person’s own date",
+          "The dialog behind More formats: Number, Currency, Percent or Own code at the top; on the left the settings (decimals, below zero, zero, comma between thousands); on the right a table “Your own figures” with highest, lowest and zero, each as stored and as shown; under it the code that the settings make",
+          "A line under the table: which cells, and “Stored 0.1243, shown 12.4%”"
+        ],
+        "flow": [
+          "Press a column heading, or select cells",
+          "Open the menu and read the samples: 0.1243, 0.12, $0.12, 12.4%",
+          "Press Percent. The column changes at once, and a message says that the values are the same, with Undo",
+          "Press the decimals buttons to add or take away one",
+          "For anything else: More formats, change the settings and watch the own figures, then Apply to 19 cells",
+          "Or choose Own code. It starts with the code of the settings, so people change an example instead of starting with an empty box"
+        ],
+        "behaviour": [
+          "Only the look changes. Sums, sorting, filters, formulas and copies as plain values use what is stored",
+          "The format belongs to the cells, for everybody who sees the table, and new rows take the format of their column",
+          "Only formats that fit are offered: a column of numbers never offers dates, so 18 cannot turn into a day in 1900",
+          "Text and empty cells in the selection stay as they are and are counted: “1 without a figure stays as it is”",
+          "Several formats selected: the button says “Mixed formats”, nothing is ticked, and one choice makes them alike",
+          "The decimals buttons work on each format as it is, 0 to 6. In an automatic column all cells get the same number of decimals, one more or less than the longest",
+          "Automatic shows the figure as stored, without commas",
+          "Rounding is half away from zero and for the eye only. A small negative that rounds to zero is shown without a minus",
+          "If there is nothing below zero or no zero in the cells, the sample table shows an invented one, called “If below zero”",
+          "A code has up to three parts with a semicolon between them: above zero, below zero, zero. 0 is a digit that is always shown, #,##0 adds commas, a comma at the end divides by a thousand, % multiplies by a hundred, words stand in quote marks, [Red] colours. For dates: d, m and y, more letters for longer forms",
+          "The code is checked at every key. While it is wrong the samples show a dash, and Apply goes back to the box",
+          "A code where below zero differs only by colour is allowed, with advice to add a minus or brackets"
+        ],
+        "states": [
+          "Default: a raw column and the open menu",
+          "Percent chosen, the column formatted",
+          "Dialog with settings and own figures",
+          "Own code, here 46 pcs",
+          "Own code with a mistake: “Put words in quote marks, like \"pcs\".”",
+          "A column of dates: the menu lists dates",
+          "Mixed formats selected",
+          "Text selected: the button is off and says Text"
+        ],
+        "keyboard": [
+          "Arrow keys: move. With Shift: select more. With Ctrl or Cmd: to the end",
+          "Ctrl + Space: the whole column",
+          "Ctrl + Shift + 1, 4, 5: number, currency, percent. In dates Ctrl + Shift + 3: day, month, year",
+          "In the menu: arrow keys, Enter, Escape. After a choice the focus goes back to the table",
+          "Ctrl or Cmd + Z: put the format back"
+        ],
+        "phone": "Name and Undo on the first line, the format button and the decimals on the second. The menu comes up from below with large rows and the samples at the right. In the dialog the own figures stand above the settings.",
+        "a11y": [
+          "The button is named with its value: “Number format: Percent”",
+          "Menu items are radio items and their name includes the sample: “Percent 12.4%”",
+          "The error of a code is tied to the box and says how to put it right",
+          "Red is never the only sign of a negative figure in the ready-made formats"
+        ],
+        "copy": [
+          "Names people say: Currency, Percent, Whole number. Not General, Accounting or Scientific",
+          "“Stored 0.1243, shown 12.4%”",
+          "“19 cells shown as percent. The values are the same.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A sheet with large samples; own codes are left to the computer"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same menu, opened from the heading of the column"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A list in the ribbon and a window with a sample, reached with Ctrl or Cmd + 1"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Show sales as a percentage with one decimal”"
+        }
+      ],
+      "alternatives": [
+        "editable-grids/like-a-spreadsheet",
+        "numbers-as-text/full-and-lined-up",
+        "numbers-as-text/short-with-exact-on-demand",
+        "saved-views/from-the-column-itself"
+      ],
+      "states": [
+        "default",
+        "chosen",
+        "dialog",
+        "own-code",
+        "code-error",
+        "dates",
+        "mixed"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "accounting",
+        "commerce",
+        "projects"
+      ]
+    },
+    {
+      "id": "clean-up-suggestions",
+      "name": "Data clean-up suggestions",
+      "usefulness": 42,
+      "idea": "The table finds doubles, odd spellings and gaps itself. Look at each repair, then press Fix.",
+      "bestFor": "After an import, or in lists that many people type into: products, contacts, suppliers, stock",
+      "avoidWhen": "Bad values can be stopped when they are typed or imported. Do that first, it is cheaper",
+      "tradeoffs": {
+        "gains": [
+          "Finds faults nobody was looking for",
+          "Old and new stand in the cell before anything changes",
+          "Clear cases go in one press, doubtful ones are asked",
+          "The same list can be read by kind of fault or by column"
+        ],
+        "costs": [
+          "A few false alarms and people stop reading",
+          "It cannot know whether a rare value is wrong",
+          "The panel takes a third of the width",
+          "Checks on large tables take time and must run in the background"
+        ]
+      },
+      "seenIn": [
+        "Google Sheets: clean-up suggestions in a side panel",
+        "Excel: Clean Data, cards by kind of fault",
+        "OpenRefine: groups of spellings that belong together"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The table on the left. A heading with faults carries their number, and pressing it opens them",
+          "A panel on the right: “7 things to tidy up”, a button “Fix the 10 clear cases”, a switch By kind or By column",
+          "One line per kind of fault with its number: 4 supplier names spelled another way, 3 cells with extra spaces, 3 prices stored as text, 1 price far from the others, 1 product in the list twice, 2 suppliers missing, Product holds two values",
+          "Lines that need a decision end in “Your call”",
+          "One line is open: a sentence why it matters, the repairs, Fix 4 cells, and Leave as they are",
+          "In the table the cells of the open line are tinted and show the old value crossed out and the new one after it"
+        ],
+        "flow": [
+          "Open the table. The first suggestion is open and its cells are marked",
+          "Read the repairs, untick one or choose another value. The table follows",
+          "Press Fix 4 cells. The next suggestion opens, and a message offers Undo",
+          "Or press “Fix the 10 clear cases” and go on with those that need a decision",
+          "At the end: “This table is tidy”"
+        ],
+        "behaviour": [
+          "Nothing changes before a press",
+          "Clear cases are repairs that lose nothing: extra spaces, figures stored as text, other spellings of a name. Far-off values, doubles, gaps and splitting are never part of the one press for all",
+          "Spelling: names that are the same without capitals, spaces and punctuation, with & read as “and”, or that differ by one letter, belong together. The one used most is suggested, and any of them can be chosen",
+          "Extra spaces are drawn as a red sign, as nobody can see them otherwise",
+          "Text that is a figure: currency signs are dropped, and a comma before two last digits is a decimal comma",
+          "Far from the others: more than five times or less than a fifth of the middle price of the same product. The sentence names what it was compared with. If moving the decimal point by two places fits, that is suggested, otherwise the middle price",
+          "Doubles: the same code. The panel says what differs and asks which to keep, or whether to add them up. The table shows which row goes",
+          "Gaps: a value is suggested only from similar rows, and “Leave empty” is always a choice",
+          "Two values in one column: only when every row has the same separator. The new column is shown in the table, marked New, before it is made",
+          "Unticked repairs are left alone when the others are fixed. What was left is not suggested again, and a line at the end brings it back",
+          "The checks run again after every change, so a repair can uncover the next fault: a price turned into a figure is compared with the others",
+          "By column sorts the same suggestions under their columns, and doubles under Whole rows. The count at the top stays the number of kinds",
+          "Undo takes back one press, also a whole “Fix the clear cases”",
+          "Large tables: check in the background, show what is found so far, and stop showing single repairs above about 50, with “and 212 more”"
+        ],
+        "states": [
+          "Default: first suggestion open, cells marked",
+          "By column",
+          "A double: which one to keep",
+          "A price far from the others",
+          "Missing values with a suggestion for each",
+          "Splitting a column, with the new column shown",
+          "Checking: grey lines, the table can be used",
+          "Tidy: nothing left"
+        ],
+        "keyboard": [
+          "Tab: through the panel; Enter opens or closes a line",
+          "Space: untick a repair",
+          "After Fix or Leave the focus goes to the next suggestion",
+          "Ctrl or Cmd + Z: undo the last press"
+        ],
+        "phone": "The list comes first and the table under it, scrolling sideways. Each repair shows old and new in the list itself, so nobody has to look at the table. Fix and Leave share the width.",
+        "a11y": [
+          "Lines are buttons with aria-expanded inside headings",
+          "Old and new are del and ins with “becomes” between them, not only colour",
+          "The number at a heading is a button: “4 suggestions for Price”",
+          "After a press the result is read out, and the focus stays in the list"
+        ],
+        "copy": [
+          "Say what is wrong and how often: “3 prices stored as text”. No scores and no “data quality 82%”",
+          "“Your call”, where a person has to know the answer",
+          "“Leave as it is”, not “Ignore”",
+          "Say what a suggestion rests on: “The other 3 stoneware mugs cost $18.00”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "One suggestion per screen, with old and new, Fix and Leave at the bottom"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The panel slides over the table and is pushed aside to look at the cells"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A pane at the right of the window"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A numbered list of faults; y, n or edit for each, and a dry run by default"
+        }
+      ],
+      "alternatives": [
+        "editable-grids/show-it-how",
+        "customer-profiles/merge-duplicate-contacts",
+        "bulk-actions/change-many-at-once",
+        "editable-grids/change-now-apply-later",
+        "imports-exports"
+      ],
+      "states": [
+        "default",
+        "by-column",
+        "twice",
+        "odd-price",
+        "missing",
+        "split",
+        "checking",
+        "clean"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "crm",
+        "accounting",
+        "analytics",
+        "hr"
       ]
     }
   ],

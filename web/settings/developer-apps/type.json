@@ -2,8 +2,8 @@
   "id": "developer-apps",
   "name": "Developer apps and service accounts",
   "section": "settings",
-  "job": "Give a program its own name, rights and keys so that it can use your data.",
-  "summary": "Register an app by form, steps or manifest, send it for review, and look after service accounts.",
+  "job": "Give a program its own name, rights, keys and limits so that it can use your data.",
+  "summary": "Register an app by form, steps or manifest, send it for review, service accounts, and call limits per key.",
   "usefulness": 35,
   "aka": [
     "OAuth app",
@@ -21,7 +21,15 @@
     "service accounts",
     "machine users",
     "bot accounts",
-    "app users"
+    "app users",
+    "rate limit settings",
+    "rate limiting",
+    "rate limit rules",
+    "API limits",
+    "throttling",
+    "API quota",
+    "usage plans",
+    "traffic rules for an API"
   ],
   "tags": [
     "oauth",
@@ -29,7 +37,9 @@
     "api",
     "keys",
     "service account",
-    "integration"
+    "integration",
+    "rate limit",
+    "quota"
   ],
   "decide": [
     {
@@ -61,6 +71,11 @@
       "if": "The same app is set up in several places, or its settings live in a repository",
       "use": "app-manifest",
       "because": "Paste one file, read what it will be, create it."
+    },
+    {
+      "if": "Programs of others call your API, and one of them must not slow the rest",
+      "use": "limits-per-key",
+      "because": "The limit is a line over last week’s calls, so you see who would be turned away before you save."
     }
   ],
   "compare": {
@@ -113,6 +128,13 @@
         "Client ID and secret",
         "By line, as you type",
         "The file format"
+      ],
+      "limits-per-key": [
+        "Nobody new, it limits",
+        "Two numbers and a rule",
+        "A limit that fits",
+        "As you type, on last week",
+        "Calls a minute, nothing else"
       ]
     }
   },
@@ -123,7 +145,9 @@
     "YAML beside JSON in the manifest",
     "A warning by email 14, 7 and 1 days before a key ends",
     "The example command in several languages",
-    "Service accounts grouped by team or project"
+    "Service accounts grouped by team or project",
+    "A limit for a single address of the API, such as sign-in",
+    "A short burst above the limit, for programs that start with many calls at once"
   ],
   "pitfalls": [
     "Showing the secret again later, or sending it by email. Show it once, then only its last four letters.",
@@ -135,7 +159,9 @@
     "Keys that never end, and keys that end without a word. Give an end date and write before it comes.",
     "Giving a secret to an app on a phone or in the browser, where anybody can read it.",
     "A review that says \"rejected\". Say which item, what is wrong with it, and that the rest is fine.",
-    "Technical words without the everyday one. Write \"Return address\" and name callback and redirect URL below it."
+    "Technical words without the everyday one. Write \"Return address\" and name callback and redirect URL below it.",
+    "Turning calls away without saying when to try again. Send 429 with Retry-After.",
+    "A limit field without the real use beside it. People then guess, or never change it."
   ],
   "usedIn": [
     "settings-pages",
@@ -146,7 +172,8 @@
     "app-authorisation",
     "connected-app-access",
     "permissions",
-    "security-settings"
+    "security-settings",
+    "usage-limits"
   ],
   "sources": [
     {
@@ -186,6 +213,38 @@
       "url": "https://docs.cloud.google.com/iam/docs/service-accounts-create",
       "publisher": "Google Cloud",
       "howUsed": "Name, ID made from it, description, then roles, and people who may use or manage the account.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Usage plans and API keys",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html",
+      "publisher": "Amazon Web Services",
+      "howUsed": "Plans with a rate and a quota, keys that follow a plan, limits are not exact",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Key and identity rate limits",
+      "url": "https://www.unkey.com/docs/platform/apis/features/ratelimiting/overview",
+      "publisher": "Unkey",
+      "howUsed": "A limit a minute and a monthly amount on each key, the answer 429, changes without a new release",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Rate limiting rules",
+      "url": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+      "publisher": "Cloudflare",
+      "howUsed": "Period, requests per period, and what happens above: block or slow down",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Rate limits for the REST API",
+      "url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "publisher": "GitHub",
+      "howUsed": "Different limits for different kinds of callers, explained to developers",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -513,6 +572,121 @@
         "name-taken",
         "created",
         "key-used"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "limits-per-key",
+      "name": "Call limits per key",
+      "usefulness": 34,
+      "idea": "Set how many calls a key or plan may make, as a line over the calls it really made last week.",
+      "bestFor": "Products with a public API and more than a handful of keys.",
+      "avoidWhen": "You want customers to see what is left of their plan. That is a usage page.",
+      "tradeoffs": {
+        "gains": [
+          "You see the effect of a limit before it holds",
+          "Most keys follow a plan, exceptions are marked"
+        ],
+        "costs": [
+          "Needs calls per minute for each key, kept for a week",
+          "Counts are not exact when many servers count"
+        ]
+      },
+      "seenIn": [
+        "Amazon API Gateway",
+        "Unkey",
+        "Cloudflare"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left: plans (Basic, Plus, Partner) with calls a minute, a month and how many keys",
+          "Under them the keys: name, busiest minute of its limit (“812 of 600”), what that means, plan or Own limits",
+          "Right: name and last four letters of the key",
+          "Bars: the busiest minute in each 4 hours of the last 7 days, with the limit as a line and the part above it in red",
+          "One sentence: “With 600 a minute, 411 calls of the last 7 days were turned away, at 3 busy times.”",
+          "As in plan Plus / Its own",
+          "Calls a minute, calls a month with what is used so far, what happens above the limit",
+          "Folded: what the program gets back, as it is sent",
+          "Save bar when something changed"
+        ],
+        "flow": [
+          "Keys that hit their limit stand on top. Press one",
+          "Choose Its own and type a number. Line, red parts and sentence change at each key",
+          "Choose what happens above: turn away, slow down for up to 10 seconds, or let through and email us",
+          "Save. It takes effect within a minute, with Undo",
+          "Change a plan the same way: the bars show its busiest key and the bar says how many keys change"
+        ],
+        "behaviour": [
+          "Order of the keys: turned away, then more than 90% of the month, then the others",
+          "A key follows its plan until it has its own limits. As in plan takes them away again",
+          "Changing a plan does not touch keys with their own limits",
+          "Up and Down change the number in steps that suit its size: 10 at 600, 100 at 3,000",
+          "0 calls a month means no limit, and the help says so",
+          "The sentence counts calls above the limit in the last 7 days. For a key without calls it says that the limit holds from the first one",
+          "Going to another key with a change open keeps it: Bring it back",
+          "The answer has status 429, the seconds to wait, and one plain sentence",
+          "An email about a key goes out once an hour at most"
+        ],
+        "states": [
+          "Default: a key that hit its limit three times",
+          "Plan: a lower limit is tried",
+          "Own limit: a higher one, nothing would be turned away",
+          "Not used: a key without calls",
+          "What comes back: the answer unfolded",
+          "Read-only: only owners can change limits"
+        ],
+        "keyboard": [
+          "Tab: list, then the fields",
+          "Up and Down in a number: more and fewer",
+          "Enter: saves",
+          "Ctrl or Command Z: undoes in the field"
+        ],
+        "phone": "First the list. A key opens as its own page with All keys on top. The fields stand below each other, Save stays at the bottom.",
+        "a11y": [
+          "The chart has its two numbers as text, and the sentence says the result",
+          "The sentence is read out when it changes",
+          "Red parts lie above the line, so colour is not needed to see them"
+        ],
+        "copy": [
+          "“Calls a minute”, not “Requests per interval”",
+          "“Turn the call away, with an answer that says when to try again”",
+          "“Limit reached. Try again in 18 seconds.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The list with what was turned away, and a higher limit in an emergency"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "Show and set the limits of a key by name"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "To the owner of the key when it reaches 80% and 100%"
+        }
+      ],
+      "alternatives": [
+        "usage-limits/meters-with-a-date",
+        "developer-apps/service-account-list",
+        "usage-limits/your-own-ceiling"
+      ],
+      "states": [
+        "default",
+        "plan",
+        "own-limit",
+        "not-used",
+        "what-comes-back",
+        "read-only"
       ],
       "height": 820,
       "width": "full",

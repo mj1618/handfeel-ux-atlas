@@ -81,3 +81,4 @@ There is no pointing: a tap opens the panel and it stays. The target is 44 px hi
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - [Numbers in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/in-plain-words.md): About 3 in 10, or two weeks of stock, in place of a bare figure.
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- Alternative to [Number format menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/number-format-menu.md) in Editable tables: Pick currency, percent, date or decimals from a menu that shows each one with your own figure.

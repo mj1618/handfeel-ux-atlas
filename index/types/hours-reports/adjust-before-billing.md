@@ -3,7 +3,7 @@
 
 Change the hours a customer pays for, line by line, with a reason; the log stays as it was.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Law, accounting, design and advice, where a partner looks at every invoice before it goes out.

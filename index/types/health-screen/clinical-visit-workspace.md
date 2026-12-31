@@ -3,7 +3,7 @@
 
 Patient facts on the left, today’s note in the middle, tests and next visits on the right.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Doctors, nurses, therapists and vets who see a patient and write at the same time, on a computer
@@ -99,4 +99,4 @@ Patient bar and allergy stay on top. Under them three buttons: Patient, Note, Ne
 - [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
 - [Account record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
 - Alternative to [Referral form](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/referral-form.md) in Posting a job: Send a patient to another service with the reason, how soon, and the papers they need.
-- Alternative to [Video visit with notes beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-with-notes.md) in Patient registration and requests: The patient on the left, your note, the record and messages on the right.
+- Alternative to [Today's patients with open notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/day-list-with-open-notes.md): The doctor’s day in order; each visit says what is still missing in its note, with a button to finish it.

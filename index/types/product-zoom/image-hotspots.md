@@ -3,7 +3,7 @@
 
 Numbers on the picture; press one to go close and read what is special there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products whose parts justify the price: bags, bikes, coffee machines, jackets.
@@ -71,3 +71,4 @@ The picture stays at the top while the list scrolls below. A press on a number b
 
 - [Scrolling story product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
 - [Hover zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/hover-zoom.md): Point at the picture and a panel beside it shows that part enlarged.
+- Alternative to [Turn a 3D model](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/turn-a-3d-model.md): Drag to see it from any side, open it to look inside, change its colour, or follow named stops.

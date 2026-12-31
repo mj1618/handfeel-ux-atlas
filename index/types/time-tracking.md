@@ -3,8 +3,8 @@
 
 Record how long work took, correct it easily, and get it approved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: timesheet, time sheet, timer, time clock, punch clock, clock in, clock out, hours log, work log, log work, attendance, time entry, billable hours, timesheet approval.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: time-tracking/work-in-rounds, time-tracking/join-or-cut-entries.
+9 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: timesheet, time sheet, timer, time clock, punch clock, clock in, clock out, hours log, work log, log work, attendance, time entry, billable hours, timesheet approval, pomodoro timer, pomodoro, tomato timer, focus timer, focus session, study timer, split time entry, merge time entries, combine entries, split entry.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a roster exists and most weeks go as planned: **Timesheet filled from the plan** (`confirm-planned-hours`). A normal week needs one press and no typing.
 - If people are paid for being there, in one place: **Clock-in kiosk** (`clock-in-here`). Real times are taken at the door, on one shared device.
 - If somebody approves ten or more sheets a week: **Timesheet exceptions review** (`only-the-odd-ones`). Combine it with any option above. It leaves only the cases that need a person.
+- If people find it hard to start, or forget to take breaks: **Work in timed rounds** (`work-in-rounds`). One task, a clock that counts down, then a rest. Finished rounds are logged by themselves.
+- If recorded entries are right in sum but wrong in shape: **Join or cut entries** (`join-or-cut-entries`). Two pieces of one job become one, and a long one is cut where the work changed.
 
 ## Compare
 
@@ -28,6 +30,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Timesheet filled from the plan | Each person | The roster | One press | The plan still stands | Planned, unless changed | Confirmed; only changes are checked | Very good |
 | Clock-in kiosk | Each person, one device | The press at the door | Six presses each time, with PIN | Asked at the next clock-in | Yes, to the minute | Not here, it feeds the approver | Own phone, without PIN |
 | Timesheet exceptions review | The approver | Plan against recorded | One press plus the cases | Shown as a case | Compared side by side | This is the approval | Good, one column |
+| Work in timed rounds | One person at a desk | Finished rounds | One press per round | Only the round is lost | Yes | Not here | Very good, made for it |
+| Join or cut entries | Each person, or the office | Entries that exist | None, only for repairs | Long entry cut at the gap | Yes, to five minutes | Before sending; take back after | Cut in a sheet, no bar |
 
 ## Options
 
@@ -66,6 +70,16 @@ Tap your name on a shared tablet, enter a PIN, and press one large button. Best 
 For the approver: one press for all weeks that match the plan, a closer look at the rest. Best for: Team leads and payroll with ten or more timesheets a week and a plan to compare with. Avoid when: There are three people, or no roster: then a plain list is enough. In the test: Short and clear. You read three reasons instead of 22 sheets, and each button says what will be paid.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/only-the-odd-ones.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/only-the-odd-ones.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/only-the-odd-ones-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/only-the-odd-ones.html)
 
+### 8. Work in timed rounds (`work-in-rounds`)
+
+A clock counts down 25 minutes of work on one task, then a short rest, and notes the round. Best for: People who work alone at a desk, study, or find it hard to start: writing, drawing, coding, learning. Avoid when: Work is made of calls, customers or meetings. A round would never finish.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/work-in-rounds.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/work-in-rounds.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/work-in-rounds-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/work-in-rounds.html)
+
+### 9. Join or cut entries (`join-or-cut-entries`)
+
+Tick two entries to join them; press a bar to cut it there, or cut out a quiet gap. Best for: Anyone whose time is recorded by a timer, a clock or a device, and who tidies it before sending. Avoid when: People type only lengths, without start and end. Then changing two numbers is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/join-or-cut-entries.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/join-or-cut-entries.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/join-or-cut-entries-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/join-or-cut-entries.html)
+
 ## Pitfalls
 
 - Accepting only one way to write a length. 7:30, 7.5, 7h 30m and 90m are all normal.
@@ -78,6 +92,7 @@ For the approver: one press for all weeks that match the plan, a closer look at 
 - Reporting missing hours for days that are not over, or for holidays and leave.
 - Approve all without saying what it leaves out.
 - Locked weeks that give no name to ask.
+- Joining two entries and counting the gap between them without asking.
 
 ## Test results
 
@@ -110,6 +125,6 @@ Goals:
 
 ## Often used with it
 
-[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Hours reports and unbilled work](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md)
+[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Hours reports and unbilled work](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=time-tracking. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.json

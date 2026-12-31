@@ -3,7 +3,7 @@
 
 The header stays; messages, parts, files and money each get a tab.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Records that own four or more kinds of things: messages, parts, files, money, other jobs.

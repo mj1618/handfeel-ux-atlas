@@ -3,7 +3,7 @@
 
 Everything on one page in groups. A bar of group names stays on top and jumps.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Restaurants, cafes, services and small shops with up to about 60 things.

@@ -70,5 +70,5 @@ Full width and 560 px high at most, so that there is page to scroll beside it. B
 ## Also consider
 
 - [Static post card](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/static-post-card.md): A saved copy of the post in your own look, with a link to the original.
-- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people, groups and websites I follow have posted, answer, and know when I am up to date.
 - [Live embedded post](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/live-social-post.md): The network’s own post in your page, with today’s likes, replies and Follow.

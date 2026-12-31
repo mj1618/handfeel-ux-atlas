@@ -73,7 +73,7 @@ The same strip, full width. The button is 44 px high. Who did what wraps under t
 
 ## The same job elsewhere
 
-- phone: Pull down to load, or a small button at the top with the number of new items. See [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- phone: Pull down to load, or a small button at the top with the number of new items. See [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people, groups and websites I follow have posted, answer, and know when I am up to date.
 - watch: No button. The list is loaded new each time the wrist is raised.
 - tv: A wall screen changes by itself, because nobody presses there, and marks new rows for a minute.
 - eink: The page changes only when somebody turns it, with the time of the last data at the edge. See [List on e-paper](https://mj1618.github.io/handfeel-ux-atlas/components/eink/stacked-lists-on-eink/component.json): A list in whole pages that never scrolls, with days as tabs on the edge and boxes you tick with a pen. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/stacked-lists-on-eink/)

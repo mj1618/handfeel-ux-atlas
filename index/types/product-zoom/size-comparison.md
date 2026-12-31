@@ -3,7 +3,7 @@
 
 Shows the product to scale on a person of your height or beside things you know.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bags, furniture, lamps, screens, plants: whatever is returned for its size.

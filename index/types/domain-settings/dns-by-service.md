@@ -3,7 +3,7 @@
 
 Website, email, shop: each service is one line that says if it works and holds its records.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Website builders, shops and registrars whose customers are not technical.
@@ -79,3 +79,4 @@ The state moves under the name. Records are stacked: type at the left, name and 
 - [DNS records table](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/dns-records-table.md): Every record is a row. Press the pencil and it opens into fields in the same place.
 - [Automatic DNS setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/automatic-dns.md) in Connecting and verifying domains, banks and email: We find your domain host. You approve the changes there once, and nothing is copied.
 - [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
+- Alternative to [Find a domain name](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/find-a-domain-name.md): Type a name or describe the business. See which endings are free and what they cost now and later.

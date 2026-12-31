@@ -3,7 +3,7 @@
  "name": "Checkouts",
  "section": "storefront",
  "job": "Pay for an order with as few questions as possible, and be sure it worked.",
- "summary": "One page, steps, folding steps, wallets, pay on the phone, delivery choice, repeat and company orders.",
+ "summary": "One page, steps, folding steps, wallets, pay on the phone, delivery, several parcels, repeat and company orders.",
  "usefulness": 72,
  "aka": [
   "checkout page",
@@ -27,7 +27,13 @@
   "push payment",
   "approve in app",
   "app-to-app payment",
-  "phone number checkout"
+  "phone number checkout",
+  "split shipping",
+  "multiple shipments",
+  "delivery per shipment",
+  "split order",
+  "ship together",
+  "partial shipment checkout"
  ],
  "tags": [
   "checkout",
@@ -44,7 +50,8 @@
   "discount code",
   "gift card",
   "phone number",
-  "mobile payment"
+  "mobile payment",
+  "shipments"
  ],
  "decide": [
   {
@@ -86,6 +93,11 @@
    "if": "People buy on a computer, and most have a payment app tied to their phone number",
    "use": "phone-number-pay-on-phone",
    "because": "Ten digits replace the address and the card, on any browser. Only where such an app is common, and with card payment beside it."
+  },
+  {
+   "if": "One order often comes in parts: back orders, makers, several warehouses",
+   "use": "delivery-per-shipment",
+   "because": "Each parcel shows its goods and day, and people can speed up one or wait for all."
   }
  ],
  "compare": {
@@ -152,6 +164,13 @@
     "2: send, approve",
     "At the number or in-app",
     "Opens the app, no number"
+   ],
+   "delivery-per-shipment": [
+    "One choice per parcel",
+    "Parcels with goods and days",
+    "2: continue, Pay",
+    "At the parcel it belongs to",
+    "Good: parcels stack"
    ]
   }
  },
@@ -179,7 +198,8 @@
   "Asking for a phone number without a reason. Make it optional or say what it is for.",
   "A large empty box for discount codes. It sends people away to look for one; a small link is enough.",
   "Pickup hidden in the basket, so people at the delivery step never learn of it.",
-  "Showing a wallet button on a device that has no wallet."
+  "Showing a wallet button on a device that has no wallet.",
+  "An order that comes in two parcels without a word before paying. People write in about the missing half."
  ],
  "usedIn": [
   "storefront-screen"
@@ -194,7 +214,8 @@
   "multi-step-forms",
   "customer-account-pages",
   "approvals",
-  "payment-fields"
+  "payment-fields",
+  "shipments"
  ],
  "sources": [
   {
@@ -322,6 +343,14 @@
    "url": "https://developer.vippsmobilepay.com/docs/APIs/epayment-api/how-it-works/express/",
    "publisher": "Vipps MobilePay",
    "howUsed": "On a desktop the customer enters a phone number and gets the request in the app; on a phone the app opens by itself. Address and delivery are chosen there. Basis for phone-number-pay-on-phone.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Split shipping in checkout",
+   "url": "https://help.shopify.com/en/manual/checkout-settings/split-shipping",
+   "publisher": "Shopify",
+   "howUsed": "Cheapest way for each shipment is chosen, a choice per shipment behind More options, goods and day per shipment, rates added up.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1434,6 +1463,116 @@
     901
    ],
    "previewPhone": "web/storefront/checkouts/previews/on-account-phone.jpg"
+  },
+  {
+   "id": "delivery-per-shipment",
+   "name": "Several shipments at checkout",
+   "usefulness": 36,
+   "idea": "The order is shown as parcels, each with its goods, day and own delivery choice.",
+   "bestFor": "Shops where part of an order comes later or from somewhere else: back orders, makers, several stores.",
+   "avoidWhen": "Everything leaves together. Then one list of delivery ways is enough, and this must not appear.",
+   "tradeoffs": {
+    "gains": [
+     "People know what comes when, so they do not ask where the rest is",
+     "The urgent parcel can go express without paying for both",
+     "Waiting for one parcel is an open choice with its price"
+    ],
+    "costs": [
+     "One more thing to understand in the checkout",
+     "Stock dates for each item have to be right"
+    ]
+   },
+   "seenIn": [
+    "Shopify: split shipping in the checkout"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title “How should we send your parcels?” and one line that says why: “The wooden spoons are not here yet. Everything else can leave today.”",
+     "Two boxes: “Each when it is ready” and “All together, later”, each with number of parcels, first day and price",
+     "A block per parcel: “Parcel 1 of 2”, its goods with pictures, why it goes alone, then its ways as day, name and price",
+     "Order at the side, grouped by parcel, with a delivery line for each"
+    ],
+    "flow": [
+     "The cheapest way is chosen for each parcel, so Continue works at once",
+     "Choose express for the urgent one: its day, the sum and the box above change",
+     "Or choose All together: the blocks become one, with the later day and one price",
+     "Continue to payment. You pay once for everything"
+    ],
+    "behaviour": [
+     "Days are dates, never “3 to 5 days”",
+     "A parcel with one possible way shows it as a line without a choice",
+     "A parcel sent by its maker stays apart, also in “As few parcels as possible”",
+     "Choices for each parcel are kept when you look at All together and come back",
+     "With one parcel this whole step is one plain list, without the two boxes",
+     "The most common reason first: ready now, then back in stock, then sent by the maker",
+     "Each parcel gets its own tracking link. The card is charged once"
+    ],
+    "states": [
+     "Default: two parcels, cheapest each",
+     "Mixed: the first by express",
+     "All together: one parcel, later",
+     "Three parcels: one comes from its maker and has no choice",
+     "One parcel: nothing to split, a plain list"
+    ],
+    "keyboard": [
+     "Tab goes to the two boxes, then from parcel to parcel. Arrows choose inside each",
+     "Enter continues"
+    ],
+    "phone": "Boxes and blocks stack. In a row the day stands above the name of the way, the price at the right. The order folds to one line with the total.",
+    "a11y": [
+     "Each parcel is a group with its number as the name",
+     "The new total for delivery is read out after each choice"
+    ],
+    "copy": [
+     "“Parcel”, not “shipment” or “fulfilment group”",
+     "Say why it is split, in one line, before asking anything",
+     "“First one Wed 6 to Fri 8 January”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same, stacked"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The confirmation lists the parcels with their days, and each sends its own message when it leaves"
+    },
+    {
+     "formFactor": "phone home screen",
+     "ref": "cutout-activity-pill",
+     "how": "The parcel that arrives next"
+    }
+   ],
+   "alternatives": [
+    "checkouts/delivery-and-pickup-options",
+    "baskets/split-by-seller",
+    "baskets/by-arrival-day",
+    "shipments/partial-fulfilment"
+   ],
+   "states": [
+    "default",
+    "mixed",
+    "all-together",
+    "three-parcels",
+    "one-parcel"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/storefront/checkouts/delivery-per-shipment.html",
+   "preview": "web/storefront/checkouts/previews/delivery-per-shipment.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/storefront/checkouts/previews/delivery-per-shipment-phone.jpg"
   }
  ],
  "created": "2026-12-28",

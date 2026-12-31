@@ -3,7 +3,7 @@
 
 Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: First automations, small teams, and products where most customers need the same ten to thirty.
@@ -92,6 +92,7 @@ One card per row. In a template the email stands below the sentence, and Turn on
 - [Sentence rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
 - [Template preview and use](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
 - Alternative to [Integration directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
+- Alternative to [Trigger and action picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/search-for-a-trigger.md): One search over all apps and events; the chosen one shows a real example of what it brings along.
 - Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
 
 ## Tested by agents, not by people

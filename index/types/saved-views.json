@@ -3,7 +3,7 @@
  "name": "Saved views and columns",
  "section": "tables",
  "job": "Come back to the same way of looking at a list, with only the columns you need.",
- "summary": "Views as tabs, in a menu, in a sidebar or kept by themselves, with changes marked, and four ways to choose columns.",
+ "summary": "Views as tabs, in a menu, a sidebar or kept by themselves, changes marked or sent, and three ways to choose columns.",
  "usefulness": 72,
  "aka": [
   "custom views",
@@ -27,7 +27,13 @@
   "recent filters",
   "new since last visit",
   "what changed in this list",
-  "compare list with a past date"
+  "compare list with a past date",
+  "saved search alert",
+  "subscribe to a view",
+  "view alerts",
+  "notify me when a list changes",
+  "filter subscription",
+  "threshold alert"
  ],
  "tags": [
   "table",
@@ -77,6 +83,11 @@
    "if": "People open the same view every morning to see what is different",
    "use": "changes-since-last-opened",
    "because": "New and changed rows were marked on arrival, and one press named what was gone. The dropdown and recent views could not show it. Put it on top of tabs, a menu or a sidebar."
+  },
+  {
+   "if": "People open a view only to check whether something has turned up, or worry that they miss it",
+   "use": "tell-me-when-it-changes",
+   "because": "The view comes to them. Offer it on top of any way to switch views. If they work in the list daily anyway, mark the changes there instead."
   }
  ],
  "compare": {
@@ -152,6 +163,14 @@
     "Up to about 15 changes",
     "No, marks are personal",
     "Line on top, cards marked"
+   ],
+   "tell-me-when-it-changes": [
+    "Hearing about changes while away",
+    "2 to turn on",
+    "Whether an alert is on",
+    "About 10 alerts per person",
+    "No, only you",
+    "Sheet, and a phone message"
    ]
   }
  },
@@ -178,7 +197,10 @@
   "Changing or deleting a shared view without telling those who use it.",
   "Offering saved views without a way to order columns, or a column chooser without saved views. They solve different halves of the job; large tables need one of each.",
   "Counting what is new in a view without saying which rows, or letting rows drop out of a filter without a word.",
-  "Clearing the marks of what is new when the page is loaded again, before anybody has read them."
+  "Clearing the marks of what is new when the page is loaded again, before anybody has read them.",
+  "An alert on a busy view that sends 20 messages a day, so people switch off all of them. Say how many it would have sent, before it is turned on",
+  "A digest that comes every day although nothing changed",
+  "An alert that fires for a hundred rows because somebody edited the filters of the view"
  ],
  "usedIn": [
   "index-pages",
@@ -190,7 +212,8 @@
   "bulk-actions",
   "small-screen-tables",
   "pagination",
-  "tabs"
+  "tabs",
+  "notification-preferences"
  ],
  "sources": [
   {
@@ -237,8 +260,8 @@
    "title": "Custom views",
    "url": "https://linear.app/docs/custom-views",
    "publisher": "Linear",
-   "howUsed": "Any filtered list can be saved, copied, starred and shared; starred views show in the sidebar.",
-   "accessed": "2026-12-28",
+   "howUsed": "Any filtered list can be saved, copied, starred and shared; starred views show in the sidebar. Subscribe on a view: told when an issue is added, or completed or cancelled, never about own changes.",
+   "accessed": "2026-12-31",
    "verified": true
   },
   {
@@ -359,6 +382,22 @@
    "publisher": "Salesforce Ben",
    "howUsed": "Changes of the last seven days are marked in the list, and figures for New, Moved in and Moved out filter it when pressed.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Airtable automation trigger: when record enters view",
+   "url": "https://support.airtable.com/docs/when-record-enters-a-view-trigger",
+   "publisher": "Airtable",
+   "howUsed": "What counts as entering a view, and what happens when its filters are edited.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "When a record enters a view",
+   "url": "https://help.zoho.com/portal/en/kb/tables/automation/triggers/articles/when-a-record-enters-a-view",
+   "publisher": "Zoho Tables",
+   "howUsed": "A row that starts to fit the filters of a view starts an action.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1066,7 +1105,12 @@
     "commerce",
     "hr"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "saved-views/tell-me-when-it-changes",
+     "as": "alternative"
+    }
+   ],
    "path": "web/tables/saved-views/changes-since-last-opened.html",
    "preview": "web/tables/saved-views/previews/changes-since-last-opened.jpg",
    "previewSize": [
@@ -1195,6 +1239,10 @@
     {
      "ref": "saved-views/display-options",
      "as": "alternative"
+    },
+    {
+     "ref": "editable-grids/number-format-menu",
+     "as": "alternative"
     }
    ],
    "path": "web/tables/saved-views/from-the-column-itself.html",
@@ -1204,6 +1252,153 @@
     612
    ],
    "previewPhone": "web/tables/saved-views/previews/from-the-column-itself-phone.jpg"
+  },
+  {
+   "id": "tell-me-when-it-changes",
+   "name": "Alert on a saved view",
+   "usefulness": 49,
+   "idea": "A message comes when a row enters or leaves the view: at once, daily or above a number.",
+   "bestFor": "Lists that must not be missed but are quiet for hours: overdue invoices, large orders, urgent tickets, low stock",
+   "avoidWhen": "The view changes all day, or people have it open anyway. Then mark changes in the list",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to open the list to find out",
+     "The filters people already saved are the rule, so there is nothing new to learn",
+     "Says before it is turned on how many messages it would have sent",
+     "One alert can stand for a hundred rows: above a number"
+    ],
+    "costs": [
+     "One more source of messages",
+     "The server has to check every alert whenever a row changes",
+     "People forget which alerts they have, so there must be a list",
+     "Says nothing about what to do with the row"
+    ]
+   },
+   "seenIn": [
+    "Linear: subscribe to a view",
+    "Airtable and Zoho Tables: a row that enters a view starts an action"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Beside the name of the view a button with a bell: “Alert me”. When it is on it is tinted and says how: “At once”, “Daily, 8:00 am”, “Above 15”",
+     "It opens a small form, “Alert on “My unpaid””. Send me a message: At once (one for each invoice), Once a day (all changes in one, none on quiet days), Only above a number (one when the view grows past it)",
+     "Under it what belongs to the choice: day and time, or “More than 15 invoices” or dollars, with how many there are now",
+     "When an invoice: comes in, goes out, changes in it. Not shown for a number",
+     "Where: in the app, email, phone",
+     "A sample of the message with a real row, and the forecast: “The last 7 days would have sent 8 messages.”",
+     "Turn on alert, and a link to all my alerts. When it is on: Save, Turn off"
+    ],
+    "flow": [
+     "Press “Alert me”. At once, comes in and goes out are already chosen",
+     "Change something and read how the sample and the forecast follow",
+     "Press Turn on alert. The button beside the name now says how, and Undo is offered",
+     "Malik moves an invoice to you: “New in My unpaid: Harper Building Supplies. $1,640.00, from Malik”, with Show",
+     "Show opens the view with that row marked New and the reason under the name",
+     "To stop it: press the bell and Turn off, or the link in the message itself"
+    ],
+    "behaviour": [
+     "The alert follows the saved filters of the view, not a change that is not saved",
+     "It belongs to one person. Everybody sets their own, on shared views too. Only the owner of a team list can switch one on for others",
+     "In: the row fits now and did not before, whether it was created, changed, or time passed (it became overdue). Out: the other way round. The message always says why",
+     "Changed counts for status, dates, person and amounts, only in columns of the view",
+     "Your own changes never send a message",
+     "At once waits two minutes and puts everything from that time into one message, so an import of 200 rows is one message: “200 new in My unpaid”",
+     "A row that goes out and comes back within that time is not mentioned",
+     "Once a day: everything since the last message, nothing when nothing changed. A row that came and went is left out",
+     "Above a number: one message when the count or the sum goes past it. The next comes only after it was at or below it again",
+     "The forecast is worked out from the change log: 7 days for messages, 30 days for a number. From about 5 a day it offers once a day instead",
+     "If somebody edits the filters of the view, the rows that move because of it send nothing. Those with an alert get one message: “Priya changed the filters of Overdue. It has 40 invoices now.”",
+     "If the view is deleted or no longer shared with you, one message says so and the alert ends",
+     "At night phone messages wait for the morning by the quiet hours in the notification settings",
+     "Every email ends with why it came, and with links to change or stop it that work without signing in",
+     "All my alerts lists each view with its rule and a switch. A switched off alert keeps its settings"
+    ],
+    "states": [
+     "Default: the form, at once",
+     "Once a day, with time",
+     "Above a number, with the number now",
+     "A message has arrived and the row is marked",
+     "The daily message",
+     "A busy view: the forecast warns and offers once a day",
+     "All my alerts",
+     "Mistakes: nothing chosen, or no number: “Type a whole number, such as 15.”"
+    ],
+    "keyboard": [
+     "Enter on the bell: open the form, with the focus on the chosen way",
+     "Up and down: at once, daily, number. Tab: on to the rest",
+     "Enter in the form: turn on or save",
+     "Escape: close without a change; the focus goes back to the bell"
+    ],
+    "phone": "The form comes up from below with the button over the full width. The message is a normal phone notification, and pressing it opens the view at the row.",
+    "a11y": [
+     "The bell is a button named “Alert is on: At once. Change it”",
+     "The three ways are radio buttons with their explanation as part of the name",
+     "The forecast is a status, read out when it changes",
+     "An alert in the app is announced politely and stays until it is closed"
+    ],
+    "copy": [
+     "Start with what and where: “New in My unpaid: Garden City Florist”",
+     "Then the amount and the reason: “$4,580.00. From Priya”",
+     "“Comes in” and “goes out”, not “matches the filter”",
+     "The daily subject holds the numbers: “My unpaid: 1 in, 3 out”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "notification-centres-on-phone",
+     "how": "The message as a notification with Open and Stop this alert"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A tap on the wrist with the name and the amount, only for alerts at once"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "stat-tiles-on-tv",
+     "how": "The figure of the view turns to a warning when it passes the number"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“You have three new messages about My unpaid”, on request only"
+    }
+   ],
+   "alternatives": [
+    "saved-views/changes-since-last-opened",
+    "notification-preferences/grid-of-kinds",
+    "notification-preferences/changed-from-the-message",
+    "notification-centres"
+   ],
+   "states": [
+    "default",
+    "daily",
+    "above",
+    "message-arrived",
+    "daily-message",
+    "busy",
+    "my-alerts"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "crm",
+    "support",
+    "projects",
+    "commerce",
+    "hr"
+   ],
+   "linkedFrom": [],
+   "path": "web/tables/saved-views/tell-me-when-it-changes.html",
+   "preview": "web/tables/saved-views/previews/tell-me-when-it-changes.jpg",
+   "previewSize": [
+    1020,
+    646
+   ],
+   "previewPhone": "web/tables/saved-views/previews/tell-me-when-it-changes-phone.jpg"
   },
   {
    "id": "views-in-the-sidebar",

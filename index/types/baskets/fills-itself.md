@@ -3,7 +3,7 @@
 
 Set a rule once, by date or price. The cart fills by itself; you only check and pay.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things that run out: paper, coffee, pet food, filters, and things people buy when they are cheap.
@@ -82,5 +82,5 @@ One column: lines, rules, summary. The rule opens as a sheet. The total and Chec
 ## Also consider
 
 - [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md): Say how often something happens, when it stops, and which dates a change touches.
-- [Subscribe or buy once](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-or-once.md) in Subscribe, offer, bid and ask on a product: Two choices with their prices: only this time, or again by itself for less.
+- [Subscribe or buy once](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-or-once.md) in Subscribe, offer, bid, name a price and ask on a product: Two choices with their prices: only this time, or again by itself for less.
 - [Full cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.

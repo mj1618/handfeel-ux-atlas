@@ -3,7 +3,7 @@
 
 We find your domain host. You approve the changes there once, and nothing is copied.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers without technical knowledge whose domain is at a host that supports Domain Connect or a similar link.
@@ -87,3 +87,4 @@ Add or Change stands above each purpose, and the values take the full width. The
 - [OAuth connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/let-them-do-it.md): Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
 - [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/send-to-helper.md): Send a link that shows only these steps. You both see which ones are done.
 - Alternative to [Change the workspace address](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/change-the-address.md) in Organisation and branch settings: Type a new web address, see if it is free, what follows by itself and what you must change.
+- Alternative to [Find a domain name](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/find-a-domain-name.md) in Domain and network settings: Type a name or describe the business. See which endings are free and what they cost now and later.

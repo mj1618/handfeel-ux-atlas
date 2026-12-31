@@ -3,7 +3,7 @@
 
 The child asks for 15, 30 or 60 minutes with a reason; the parent answers with one press.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product that stops a child at a limit.
@@ -80,5 +80,6 @@ In the demo one device at a time, with a switch. In use each side is a full scre
 
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Parental controls with a card per child](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/card-per-child.md): One card for each child: time left today, what they ask for, Pause, and their limits.
+- Alternative to [Parental consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/parent-must-agree.md): The child enters a parent’s email and waits. The parent proves to be an adult and says yes or no.
 - Alternative to [Daily screen time limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/daily-time-limits.md): A bar for each day of the week; drag it up or down. School days move together.
 - Alternative to [No card: pays from my account and asks](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help/pay-from-my-account.md) in Lost cards and extra cardholders: Someone pays from your account with their phone. Above a cap, you say yes or no first.

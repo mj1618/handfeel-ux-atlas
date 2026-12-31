@@ -3,8 +3,8 @@
 
 See where you are and get to the main pages, search and your account.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: navbars/utility-bar-on-top, navbars/hides-going-down, navbars/floating-bar.
-10 options, most useful first. Usefulness 95 of 100, which is how likely a normal product needs this. Also called: top nav, header, navigation bar, mega menu, dropdown navbar, site header, app bar, top bar, priority navigation, sticky header, utility bar, utility navigation, top strip, secondary navigation, eyebrow bar, service navigation, auto-hide header, hide on scroll, headroom, floating header, smart sticky header, floating navbar, pill navbar, pill header, island header, detached header.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: navbars/utility-bar-on-top, navbars/hides-going-down, navbars/floating-bar, navbars/who-are-you-switch, navbars/full-screen-menu, navbars/bar-shared-by-sister-sites.
+13 options, most useful first. Usefulness 95 of 100, which is how likely a normal product needs this. Also called: top nav, header, navigation bar, mega menu, dropdown navbar, site header, app bar, top bar, priority navigation, sticky header, utility bar, utility navigation, top strip, secondary navigation, eyebrow bar, service navigation, auto-hide header, hide on scroll, headroom, floating header, smart sticky header, floating navbar, pill navbar, pill header, island header, detached header, audience navigation, persona menu, private and business switch, i am a, full-screen menu, overlay menu, fullscreen navigation, hamburger menu, network bar, universal navigation, suite header, cross-site bar.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people scroll long lists or feeds, above all on a phone: **Hide-on-scroll navbar** (`hides-going-down`). The page gets the whole screen, and the menu is a small move up away.
 - If the page is a long read with one main action: **Shrinking sticky navbar** (`slims-down`). A slim line keeps the title and the button in view while people read.
 - If a public site has three to five links and a picture that fills the top: **Floating navbar (pill header)** (`floating-bar`). The picture reaches the edge, and the menu stays in view as a small rounded bar.
+- If two or more groups need other pages and prices, such as private and business: **Switch by kind of visitor (Private / Business)** (`who-are-you-switch`). Each side gets a short menu of its own, and one press changes sides.
+- If a small site with up to seven pages wants all attention on its pictures: **Full-screen menu (overlay menu)** (`full-screen-menu`). The bar holds one button, and the menu has room for large words, a picture and the phone number.
+- If one organisation has several sites, and people use more than one of them: **Bar shared by sister sites (network bar)** (`bar-shared-by-sister-sites`). The same thin bar on all of them leads across, with one sign-in.
 
 ## Compare
 
@@ -34,6 +37,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Priority-plus navbar | 5 to 12 | As many as fit | 1, or 2 under More | 56 px | 2 or 3 links and More | Always |
 | Floating navbar (pill header) | 3 to 5 | All links | 2 | 52 px, 12 px from the edge | Rounded bar, menu as a card | In the menu only |
 | Shrinking sticky navbar | 3 to 6 | All, except while scrolling down | 2 | 72 px, 44 while reading | Title, button and menu while reading | Yes, as a title while scrolling |
+| Switch by kind of visitor (Private / Business) | 3 to 6 for each side | Both sides, links of one | 2 | 104 px, 60 after scrolling | Switch on top, then Menu | In the menu only |
+| Full-screen menu (overlay menu) | 4 to 7 | None | 2, or 3 in a list | 68 px, whole page open | The same, without the picture | In the menu only |
+| Bar shared by sister sites (network bar) | 3 sites, all in a list | Sites, links of this one | 2, or 3 across sites | 100 px, 60 after scrolling | Button with a list, then Menu | In the menu only |
 
 ## Options
 
@@ -86,6 +92,21 @@ A rounded bar with space around it; the page runs on behind and beside it. Best 
 
 Shrinks to a slim title bar as you scroll down, and returns when you scroll up. Best for: Long articles, guides and product pages, above all on phones. Avoid when: Pages are short, or people jump between pages all the time, as in a work tool. Take page-headers/shrinks-and-stays when the title and button of one page must stay; this one when the menu of the whole site must stay in reach. In the test: Calm for a long read. The title stays, and the menu button brings the links back.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/slims-down.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/slims-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/slims-down-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/slims-down.html)
+
+### 11. Switch by kind of visitor (Private / Business) (`who-are-you-switch`)
+
+Private or Business: one press changes the whole menu, the prices and the pages. Best for: Shops, telecoms, banks and energy companies that sell the same things to people and to companies. Avoid when: People can belong to both groups, or do not know which one is theirs. Then name the links after things, not after people.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/who-are-you-switch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/who-are-you-switch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/who-are-you-switch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/who-are-you-switch.html)
+
+### 12. Full-screen menu (overlay menu) (`full-screen-menu`)
+
+One button covers the page with a few large words, a picture and how to reach you. Best for: Studios, restaurants, hotels, events and portfolios: few pages, strong pictures. Avoid when: People come to work, buy or compare. On a wide screen hidden links are used less than links in view.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/full-screen-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/full-screen-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/full-screen-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/full-screen-menu.html)
+
+### 13. Bar shared by sister sites (network bar) (`bar-shared-by-sister-sites`)
+
+The same thin dark bar on every site of a company: go across, and stay signed in. Best for: Groups, universities, cities and publishers with several sites, each with its own menu and name. Avoid when: It is one product with several areas. Then two rows or an app launcher say so better.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/bar-shared-by-sister-sites.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/bar-shared-by-sister-sites.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/previews/bar-shared-by-sister-sites-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/navbars/bar-shared-by-sister-sites.html)
 
 ## Pitfalls
 

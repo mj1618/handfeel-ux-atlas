@@ -3,8 +3,8 @@
 
 Let someone finish one short job without leaving the page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: dialogs/dialog-or-sheet.
-7 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: modal, modal dialog, popup, lightbox, overlay, window, alert dialog, full screen dialog, wizard, picker, floating window, non-modal dialog, responsive dialog, responsive modal, drawer dialog, dialog or drawer, bottom sheet on mobile.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: dialogs/dialog-or-sheet, dialogs/blocks-only-its-part, dialogs/pause-screen.
+9 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: modal, modal dialog, popup, lightbox, overlay, window, alert dialog, full screen dialog, wizard, picker, floating window, non-modal dialog, responsive dialog, responsive modal, drawer dialog, dialog or drawer, bottom sheet on mobile, pause menu, pause screen, game menu overlay, resume countdown, backdrop, scrim, dimmer, overlay scrim, blanket, dim layer, lightbox shade, block UI, tab-modal dialog, panel dialog.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,7 +15,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people pick from things that already exist: people, products, files: **Picker dialog** (`choose-from-a-list`). Search, tick boxes and a count let them add many at once.
 - If the content is longer than a screen but ends in one yes or no: **Scrollable dialog with sticky footer** (`long-with-fixed-ends`). The buttons stay in reach while the text scrolls.
 - If it takes two to four steps and the result is something to look at: **Wizard dialog with live preview** (`preview-then-act`). Every choice shows in the preview at once.
-- If people need the page while the window is open: **Floating window (non-modal)** (`floats-beside-the-work`). It is the only one here that does not lock the page.
+- If people need the page while the window is open: **Floating window (non-modal)** (`floats-beside-the-work`). It locks nothing: the whole page stays usable, and the window can be moved out of the way.
+- If a clock, test, lesson or game is running and people must be able to stop it: **Pause screen** (`pause-screen`). It stops everything, hides the work and counts down before it goes on.
+- If the question is about one panel, and the answer may be elsewhere on the page: **Dialog that blocks one panel** (`blocks-only-its-part`). Only that panel waits. People can look things up and work on in the others.
 
 ## Compare
 
@@ -27,7 +29,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Picker dialog | Search and tick | About half a minute | Locked, half covered | Cancel clears, the cross keeps | Fills the screen |
 | Scrollable dialog with sticky footer | Read, then accept | One to three minutes | Locked, half covered | Keeps place and text | Fills the screen |
 | Wizard dialog with live preview | Choose in two to four steps | One to five minutes | Locked, mostly covered | Keeps a draft, bin discards | Fills the screen, preview on top |
+| Dialog that blocks one panel | Answer about one panel | Seconds, or later | One panel locked, rest usable | Waits until it is answered | Stays with its tab, a dot |
 | Floating window (non-modal) | Switch between page and window | As long as needed | Fully usable | Keeps a draft, bin discards | Panel docked to the bottom |
+| Pause screen | Stop, then continue or leave | Seconds to days | Stopped and blurred | Escape goes on, after a countdown | Same, with large buttons |
 
 ## Options
 
@@ -61,10 +65,20 @@ Long text scrolls in the middle while the title and buttons stay in place. Best 
 A large window with a few steps on the left and the result on the right. Best for: Creating an invoice, export, label or template from a page. Avoid when: It takes longer than about five minutes or people do it all day. Give it a page of its own. In the test: Reassuring: the invoice is there from the first second and every change shows at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/preview-then-act.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/preview-then-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/preview-then-act-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/preview-then-act.html)
 
-### 7. Floating window (non-modal) (`floats-beside-the-work`)
+### 7. Dialog that blocks one panel (`blocks-only-its-part`)
+
+Only the panel the question is about goes dark; the rest of the page can still be used. Best for: Pages with several independent parts: tasks beside files, consoles with tabs, dashboards, editors with panels. Avoid when: The answer changes the whole page, or the panel is narrower than about 320 px.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/blocks-only-its-part.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/blocks-only-its-part.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/blocks-only-its-part-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/blocks-only-its-part.html)
+
+### 8. Floating window (non-modal) (`floats-beside-the-work`)
 
 A small window you can move and minimise while you keep using the page. Best for: Writing a message, notes, find and replace, or a chat while looking at the page. Avoid when: The page is full to the edges, or most people use a phone. Use a side panel. In the test: Free. You keep reading and clicking the page while the message waits, but it always sits on something.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/floats-beside-the-work.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/floats-beside-the-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/floats-beside-the-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/floats-beside-the-work.html)
+
+### 9. Pause screen (`pause-screen`)
+
+Stops what is running and covers it: continue after a countdown, change options, or leave. Best for: Tests with a clock, lessons, exercise and training sessions, presentations, games. Avoid when: Nothing runs by itself, or a video only needs its play button.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/pause-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/pause-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/previews/pause-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/dialogs/pause-screen.html)
 
 ## Pitfalls
 
@@ -77,6 +91,8 @@ A small window you can move and minimise while you keep using the page. Best for
 - A long form in a small window. More than about eight fields belong on a page.
 - Buttons that scroll away, or hide under the phone keyboard.
 - Text that stops at a hidden limit. Say how much is left, or let people type and tell them what is too long.
+- Going on the moment Continue is pressed. Eyes and hands need three seconds to find the place again.
+- A shade over the whole page for a question about one panel.
 
 ## Test results
 

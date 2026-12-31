@@ -3,7 +3,7 @@
   "name": "Profile and account security",
   "section": "settings",
   "job": "Let someone keep their own details, look and sign-in right and safe.",
-  "summary": "Edit yourself, change your email, manage sign-in and devices, choose a look, or delete the account.",
+  "summary": "Edit yourself, change your email, manage sign-in and devices, find a lost one, choose a look, or delete the account.",
   "usefulness": 75,
   "aka": [
     "account page",
@@ -19,7 +19,13 @@
     "dark mode setting",
     "language settings",
     "delete account",
-    "close account"
+    "close account",
+    "find my device",
+    "find my phone",
+    "lost mode",
+    "device locator",
+    "remote wipe",
+    "remote lock"
   ],
   "tags": [
     "avatar upload",
@@ -32,7 +38,10 @@
     "theme",
     "density",
     "date format",
-    "grace period"
+    "grace period",
+    "lost device",
+    "map",
+    "remote lock"
   ],
   "decide": [
     {
@@ -64,6 +73,11 @@
       "if": "People signed up by themselves",
       "use": "leaving",
       "because": "Many privacy laws ask for deletion on request, and 30 days to return saves regret."
+    },
+    {
+      "if": "Your app runs on phones, tablets or trackers that people lose",
+      "use": "find-a-lost-device",
+      "because": "It shows where the thing is, and lets it ring, lock and ask for a call before anything is wiped."
     }
   ],
   "compare": {
@@ -123,6 +137,14 @@
         "Password",
         "Sign in within 30 days",
         "One column, full-width buttons"
+      ],
+      "find-a-lost-device": [
+        "One lost device",
+        "Ring, lock, then wipe",
+        "At once, or when online",
+        "Password if not used recently",
+        "Unlock it; wiping is final",
+        "Map above, actions below"
       ]
     }
   },
@@ -151,7 +173,8 @@
     "Dates and numbers tied to the language. Many people read English and write 28.12.2026. Follow the language, but let them set formats separately.",
     "A wrong language cannot be undone by somebody who cannot read it. Write Undo in the old language and keep it in view.",
     "The delete page only says “this cannot be undone”. List what goes and what stays, and offer a copy first.",
-    "Visibility settings on another page than the field. Put “who can see your phone” beside the phone."
+    "Visibility settings on another page than the field. Put “who can see your phone” beside the phone.",
+    "Offering to wipe a lost device first. After that it can no longer be found: put ring and lock before it, and say so in the question."
   ],
   "usedIn": [
     "settings-pages/menu-and-page",
@@ -167,7 +190,8 @@
     "avatars",
     "saving-changes",
     "confirmations",
-    "public-profile-pages"
+    "public-profile-pages",
+    "maps"
   ],
   "sources": [
     {
@@ -272,6 +296,22 @@
       "publisher": "Clerk",
       "howUsed": "Profile and security settings offered together in one account screen",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Find, secure, or erase a lost Android device",
+      "url": "https://support.google.com/accounts/answer/6160491?hl=en",
+      "publisher": "Google",
+      "howUsed": "Play sound at full volume for five minutes even on silent, mark as lost with a message and contact, factory reset after which the device no longer shows. Basis for find-a-lost-device.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to find your lost iPhone or iPad",
+      "url": "https://support.apple.com/en-us/101593",
+      "publisher": "Apple",
+      "howUsed": "Lost Mode locks with the passcode, stops payment cards and shows a message and number; erasing is the last step and waits until the device is online.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -985,6 +1025,131 @@
       "width": "container",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "find-a-lost-device",
+      "name": "Find my device (map, ring, lock, wipe)",
+      "usefulness": 38,
+      "idea": "See the lost device on a map, then make it ring, lock it with a message, or wipe it.",
+      "bestFor": "Phone makers, company device management, trackers, vehicles, tools and tills that move about.",
+      "avoidWhen": "You only have a website. You can sign a browser out, not find it: use the list of signed-in devices.",
+      "tradeoffs": {
+        "gains": [
+          "Most devices are only behind the sofa, and ringing solves that",
+          "A finder can call without opening the phone",
+          "Steps go from harmless to final, in that order"
+        ],
+        "costs": [
+          "Needs an app or system on the device with permission for its place",
+          "Shows where somebody is, so it needs strict limits",
+          "Nothing happens while the device is off"
+        ]
+      },
+      "seenIn": [
+        "Apple Find My",
+        "Google Find Hub"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Side: title, then the devices. Each has its name, place in words and how long ago",
+          "The chosen device opens in the list: how exact the place is, battery, “Look again”",
+          "Three actions in this order: Make it ring, “Lock it, show a message”, Wipe it. Each has one line that says what it does",
+          "When locked: the message and number that are on its screen, Change message, and “I have it back”",
+          "Map with every device as a round mark with its name, the chosen one larger, with a circle for how exact it is. Zoom in, zoom out, back to the device",
+          "Dialog for the message: number to call, message, and a picture of the lost screen that changes while you type",
+          "Dialog for wiping: what goes, what can no longer be done, what stays, and the last backup"
+        ],
+        "flow": [
+          "The page opens on the phone, or on the device that was pressed in the list of signed-in devices",
+          "Look at the map. Press Ring if it must be close",
+          "Not found: Lock, check number and message, “Lock and show”",
+          "A finder calls, or the place changes. Press “I have it back”",
+          "No hope left: Wipe, read what that means, confirm"
+        ],
+        "behaviour": [
+          "Ring is loud also on silent, stops after 5 minutes, on Stop, or when somebody opens the device",
+          "Locking uses the passcode the device has. If it has none, ask for a new one here",
+          "Locking also stops payments with the device, and hides notifications",
+          "The place is a circle, never only a point. “Within about 46 m”",
+          "Offline: the last place with its age. What is pressed waits, says so, and can be cancelled until the device is online",
+          "Wiping keeps the device tied to the account, so nobody else can set it up",
+          "After wiping it is gone from the map, and ring is no longer possible",
+          "The device itself shows that it was looked for",
+          "Ask for the password first if it was not given in the last minutes. A second step by text to the lost phone is no use, so offer another way",
+          "Only your own devices, or those of people who agreed to share"
+        ],
+        "states": [
+          "Found, 4 minutes ago",
+          "Ringing",
+          "The message is being written",
+          "Locked, message on its screen",
+          "Offline: last seen 3 days ago, actions wait",
+          "Asking before wiping",
+          "Wiped"
+        ],
+        "keyboard": [
+          "Tab: devices, actions, then the marks on the map and the zoom buttons",
+          "Enter on a device or mark: choose it and move the map there",
+          "Escape: close a dialog. Nothing is sent",
+          "In the wipe dialog the focus starts on Keep it"
+        ],
+        "phone": "The map on top at a fixed height, devices and actions below. Both dialogs come up from the bottom, with the picture of the lost screen under the fields.",
+        "a11y": [
+          "Everything on the map is also in the list as text: place, age, how exact",
+          "Marks are buttons with the name of the device",
+          "Ringing, stopping and a new place are read out",
+          "With reduced motion the ringing mark has a still ring"
+        ],
+        "copy": [
+          "Say what it does: “Loud, also when it is on silent”",
+          "“Not the number of the lost phone.”",
+          "“Lock it first and show a message: many lost phones come back that way.”",
+          "Offline: “What you choose now happens when it comes back.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page on a friend’s phone. Allow signing in for this one thing without a code to the lost phone"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "One button that makes the paired phone ring"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Where is my phone?” rings it, or says the place"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "A message at the end of the trip: your phone is still in the car"
+        }
+      ],
+      "alternatives": [
+        "where-you-are-signed-in",
+        "location-sharing",
+        "maps"
+      ],
+      "states": [
+        "default",
+        "ringing",
+        "message",
+        "locked",
+        "offline",
+        "wipe",
+        "wiped"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "any",
+        "logistics"
       ]
     }
   ],

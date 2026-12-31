@@ -3,7 +3,7 @@
 
 You ask, another admin sees old and new value and says yes. Until then nothing changes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payout accounts, sign-in rules, deleting data, permissions: changes that cost a lot when one person is wrong or tricked.

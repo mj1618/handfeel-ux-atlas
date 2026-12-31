@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel permissions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.page { width: 100%; max-width: 1064px; margin-inline: auto; padding: 32px 32px 0; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; overflow-wrap: anywhere; } h2 { font-size: var(--fs-16); line-height: 24px; }
+.sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.priv { display: flex; align-items: center; gap: 16px; margin: 20px 0 24px; padding: 16px 0; border-block: 1px solid var(--line); } .priv > div { flex: 1; min-width: 0; } .priv label { font-weight: var(--fw-strong); }
+.lay { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 40px; align-items: start; }
+.subs__h { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 36px; margin-bottom: 6px; } .subs button.s { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 10px; align-items: center; width: 100%; min-height: 48px; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .subs button.s:hover { background: var(--wash-1); } .subs button.s[aria-current="true"] { background: var(--wash-accent); } .s > .ui-icon { color: var(--text-muted); margin: 0 2px; } .s small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .s .nm { overflow-wrap: anywhere; line-height: 20px; }
+.rh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-height: 36px; } .rt { display: grid; grid-template-columns: minmax(0, 1fr) 276px 108px; gap: 0 20px; align-items: center; border-bottom: 1px solid var(--line); min-height: 53px; padding: 6px 0; } .rt.h { min-height: 32px; font-size: var(--fs-13); color: var(--text-muted); border-color: var(--line-press); }
+.rt .ui-segment { display: flex; } .rt .ui-segment > button { flex: 1 1 0; padding-inline: 4px; } .res { display: flex; align-items: center; gap: 6px; } .res .ui-icon { width: 16px; height: 16px; flex: none; } .res.n { color: var(--text-muted); } .res.y .ui-icon { color: var(--good); }
+.words { margin-top: 24px; padding: 16px 20px; border-radius: var(--r-lg); background: var(--bg); } .words p { margin-top: 4px; text-wrap: pretty; } .one { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); } .one .ui-select { flex: 0 1 260px; min-width: 0; } .one p { flex-basis: 100%; margin: 0; }
+.gap { height: 32px; }
+@media (max-width: 800px) { .lay { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 640px) { .page { padding: 16px 16px 0; } h1 { font-size: 22px; line-height: 28px; } .rt.h { display: none; } .rt { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 12px 0; } .rt .ui-segment { grid-column: 1 / -1; grid-row: 2; } .words { padding: 16px; } .one .ui-select { flex-basis: 100%; } .ui-savebar { flex-wrap: wrap; } .ui-savebar > p { flex-basis: 100%; } .ui-savebar .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1># supplier-prices</h1><p class="sub">Permissions in this channel only. Roles stay as they are everywhere else.</p>
+  <div class="priv"><div><label for="pv">Private channel</label><p class="sub" id="pv-t"></p></div><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="pv" aria-describedby="pv-t"></div>
+  <div class="lay">
+    <section class="subs" aria-labelledby="sh"><div class="subs__h"><h2 id="sh">Own rules for</h2><button class="ui-btn ui-btn--sm" data-ui-menu="add" data-ui-align="end"><i data-ui-icon="plus sm"></i>Add</button></div><ul id="subs"></ul></section>
+    <section aria-labelledby="rn"><div class="rh"><h2 id="rn" tabindex="-1" style="outline:0"></h2><button class="ui-btn ui-btn--sm" id="rm"></button></div><div class="rt h" aria-hidden="true"><span></span><span>Rule in this channel</span><span>Result</span></div><div id="rts"></div>
+      <div class="words"><h2>In words</h2><p id="say" aria-live="polite"></p><div class="one"><label for="who">Check one person</label><span class="ui-select"><select id="who"></select></span><p id="one" aria-live="polite"></p></div></div></section>
+  </div>
+  <div class="gap"></div>
+  <div class="ui-savebar" id="sb" hidden><p id="sb-t"></p><button class="ui-btn" id="drop">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="add" popover aria-label="Add a role or person"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Role or person" aria-label="Find a role or person"></label><div role="menu" aria-label="Roles and people" id="add-l" style="max-height:300px;overflow:auto"></div><p class="ui-menu__none" hidden>Nobody by that name</p></div>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people, 7 roles and 44 permissions. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const small = matchMedia('(max-width: 860px)');
+const ROLES = [
+  ['owner', 'Owner', 'Can do everything, including billing and closing the account.'],
+  ['manager', 'Manager', 'Runs the business day to day. Everything except bank details and billing.'],
+  ['sales', 'Sales', 'Creates orders and quotes, and looks after their own customers.'],
+  ['service', 'Customer service', 'Answers customers, changes orders and gives refunds up to $200.'],
+  ['warehouse', 'Warehouse', 'Packs orders, receives deliveries and counts stock.'],
+  ['accounts', 'Accounts', 'Handles invoices, payments, refunds and reports.'],
+  ['viewer', 'Viewer', 'Looks at orders, stock and sales. Changes nothing.'],
+].map(([id, name, does]) => ({ id, name, does }));
+/* area, then: id, words, who has it (M S C W A V, small letter = only their own), needs, ! = sensitive */
+const AREAS = [
+  ['orders', 'Orders', [
+    ['o.view', 'See orders', 'MSCWAV'], ['o.create', 'Create orders', 'MSC', 'o.view c.view'], ['o.edit', 'Change orders before they ship', 'MsC', 'o.view'],
+    ['o.pack', 'Pack and dispatch orders', 'MW', 'o.view s.view'], ['o.cancel', 'Cancel orders', 'MsC', 'o.edit'], ['o.refund', 'Refund up to $200', 'MSCA', 'o.view'],
+    ['o.refundany', 'Refund any amount', 'MA', 'o.refund', 1], ['o.export', 'Export orders', 'MA', 'o.view']]],
+  ['customers', 'Customers', [
+    ['c.view', 'See customers', 'MSCWAV'], ['c.edit', 'Add and edit customers', 'MsC', 'c.view'], ['c.notes', 'Write notes on customers', 'MSCA', 'c.view'],
+    ['c.credit', 'Change credit limits', 'MA', 'c.edit m.view', 1], ['c.export', 'Export customer lists', 'M', 'c.view', 1], ['c.delete', 'Delete customers', 'M', 'c.edit', 1]]],
+  ['products', 'Products', [
+    ['p.view', 'See products', 'MSCWAV'], ['p.edit', 'Add and edit products', 'MW', 'p.view'], ['p.price', 'Change selling prices', 'M', 'p.edit'],
+    ['p.cost', 'See cost prices and margins', 'MA', 'p.view', 1], ['p.discount', 'Create discount codes', 'MS', 'p.view']]],
+  ['stock', 'Stock', [
+    ['s.view', 'See stock levels', 'MSCWAV', 'p.view'], ['s.count', 'Correct stock counts', 'MW', 's.view'], ['s.move', 'Move stock between locations', 'MW', 's.view'],
+    ['s.receive', 'Receive deliveries', 'MW', 's.view'], ['s.buy', 'Order from suppliers', 'M', 's.view p.cost']]],
+  ['money', 'Invoices and payments', [
+    ['m.view', 'See invoices', 'MSCA', 'c.view'], ['m.send', 'Create and send invoices', 'MSA', 'm.view'], ['m.pay', 'Record payments', 'MA', 'm.view'], ['m.credit', 'Issue credit notes', 'MA', 'm.send'],
+    ['m.payout', 'See payouts and bank balance', 'MA', '', 1], ['m.bank', 'Change bank details', '', 'm.payout', 1]]],
+  ['reports', 'Reports', [
+    ['r.sales', 'See sales reports', 'MSAV', 'o.view'], ['r.profit', 'See profit reports', 'MA', 'r.sales p.cost', 1], ['r.staff', 'See figures for each person', 'M', 'r.sales'], ['r.export', 'Export reports', 'MA', 'r.sales']]],
+  ['team', 'Team', [
+    ['t.view', 'See the team list', 'MSCWAV'], ['t.invite', 'Invite and remove people', 'M', 't.view', 1], ['t.roles', 'Change roles and permissions', 'M', 't.view', 1], ['t.log', 'See the activity log', 'M', 't.view']]],
+  ['settings', 'Settings', [
+    ['g.shop', 'Change store details', 'M'], ['g.ship', 'Change delivery and tax', 'M'], ['g.apps', 'Connect other apps', 'M', '', 1], ['g.brand', 'Change logo and emails', 'M'], ['g.bill', 'Change the plan and pay for it', '', '', 1], ['g.close', 'Close the account', '', '', 1]]],
+].map(([id, name, rows]) => ({ id, name, rights: rows.map(([r, words, who, needs = '', hot = 0]) => ({ id: r, area: id, words, who, needs: needs.split(' ').filter(Boolean), hot: !!hot })) }));
+const RIGHTS = AREAS.flatMap((a) => a.rights), right = (id) => RIGHTS.find((r) => r.id === id), role = (id) => ROLES.find((r) => r.id === id);
+const LETTER = { manager: 'M', sales: 'S', service: 'C', warehouse: 'W', accounts: 'A', viewer: 'V' };
+/* 'all', 'own' or '' */
+const has = (roleId, r) => { r = typeof r === 'string' ? right(r) : r; const l = LETTER[roleId]; return !l || r.who.includes(l) ? 'all' : r.who.includes(l.toLowerCase()) ? 'own' : ''; };
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager'], ['Marcus Webb', 'owner', 'Director'], ['Priya Raghunathan', 'manager', 'Sales lead'], ['Dylan Foster', 'manager', 'Warehouse manager'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'service', 'Customer service'], ['Fatima Siddiqui', 'service', 'Customer service'], ['Hannah Brooks', 'service', 'Customer service'],
+  ['Grace Whitlock', 'sales', 'Sales'], ['Luca Moretti', 'sales', 'Sales'], ['Oscar Reyes', 'sales', 'Sales'], ['Tom Abara', 'sales', 'Sales'], ['Chloe Nguyen', 'sales', 'Marketing'], ['Daniel Kim', 'sales', 'Marketing'],
+  ['Ben Carter', 'warehouse', 'Warehouse'], ['Jack Sullivan', 'warehouse', 'Warehouse'], ['Noah Lindqvist', 'warehouse', 'Warehouse'], ['Suresh', 'warehouse', 'Warehouse'], ['Elena Petrova', 'warehouse', 'Purchasing'], ['Mei Nakamura', 'warehouse', 'Purchasing'],
+  ['Amira Haddad', 'accounts', 'Accounts'], ['Henry Doyle', 'viewer', 'Board'], ['Ruth Okonkwo', 'viewer', 'Board'], ['Sam Whitaker', 'viewer', 'Outside accountant'], ['Zoe Campbell', 'viewer', 'Trainee'],
+].map(([name, role, job], i) => ({ id: i + 1, name, role, job, first: name.split(' ')[0] }));
+const person = (id) => PEOPLE.find((p) => p.id === +id), byName = (n) => PEOPLE.find((p) => p.name === n), inRole = (id) => PEOPLE.filter((p) => p.role === id);
+const initials = (n) => n.split(/[\s-]+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+</script>
+<script>
+const R7 = [['see', 'See the channel', 'see the channel'], ['read', 'Read older messages', 'read older messages'], ['write', 'Write messages', 'write'], ['files', 'Add files', 'add files'], ['all', 'Notify everybody with @all', 'notify everybody'], ['invite', 'Add people', 'add people'], ['del', 'Delete messages of others', 'delete messages of others']].map(([id, name, say]) => ({ id, name, say }));
+const BASE = { owner: 'see read write files all invite del', manager: 'see read write files all invite del', sales: 'see read write files invite', service: 'see read write files invite', warehouse: 'see read write files invite', accounts: 'see read write files invite', viewer: 'see read' };
+const base = (ro, id) => BASE[ro].split(' ').includes(id);
+/* rules[subject][right] = 'no' | 'yes'; nothing means: as the role. Subjects: all, r:role, p:number */
+const EL = 'p:' + byName('Elena Petrova').id, START = { all: {}, 'r:warehouse': { write: 'no', files: 'no' }, [EL]: { write: 'yes', files: 'yes' }, 'r:viewer': { see: 'no' } };
+let saved = structuredClone(START), d = structuredClone(START), cur = 'r:warehouse', who = byName('Ben Carter').id;
+const S = ui.state;
+if (S === 'private') { d = saved = { all: { see: 'no' }, 'r:warehouse': { see: 'yes' }, ['p:' + byName('Priya Raghunathan').id]: { see: 'yes' } }; saved = structuredClone(d); cur = 'all'; }
+if (S === 'person') cur = EL;
+if (S === 'no-rules') { d = { all: {} }; saved = { all: {} }; cur = 'all'; }
+if (S === 'hidden') cur = 'r:viewer';
+const nameOf = (s) => s === 'all' ? 'Everybody' : s[0] === 'r' ? role(s.slice(2)).name : person(s.slice(2)).name;
+/* The closest rule wins: person, then role, then Everybody, then what the role may do anywhere */
+function direct(chain, id, ro) { for (const s of chain) if (d[s]?.[id]) return { yes: d[s][id] === 'yes', by: s }; return { yes: ro ? base(ro, id) : null, by: '' }; }
+function solve(chain, id, ro) {
+  if (ro === 'owner') return { yes: true, by: 'owner' };
+  for (const n of id === 'see' ? [] : ['files', 'all'].includes(id) ? ['see', 'write'] : ['see']) { const x = direct(chain, n, ro); if (x.yes === false) return { yes: false, by: x.by, needs: n }; }
+  return direct(chain, id, ro);
+}
+const chainOf = (s) => s === 'all' ? ['all'] : s[0] === 'r' ? [s, 'all'] : [s, 'r:' + person(s.slice(2)).role, 'all'], roOf = (s) => s === 'all' ? '' : s[0] === 'r' ? s.slice(2) : person(s.slice(2)).role;
+const pc = (p) => ['p:' + p.id, 'r:' + p.role, 'all'], sees = () => PEOPLE.filter((p) => solve(pc(p), 'see', p.role).yes);
+const sum = (s) => { const x = R7.filter((r) => d[s][r.id]); return x.length ? x.slice(0, 2).map((r) => `${d[s][r.id] === 'yes' ? 'Can' : 'Cannot'} ${r.say}`).join(', ').replace(/, C(an(?:not)?)/g, ', c$1') + (x.length > 2 ? `, +${x.length - 2}` : '') : 'As their role'; };
+const because = (x) => x.by === 'owner' ? 'owners always can' : x.by ? `rule for ${nameOf(x.by)}` : 'from the role';
+function draw() {
+  const pv = d.all.see === 'no', n = sees().length; $('pv').checked = pv; $('pv-t').textContent = pv ? `Only who is allowed below, and owners: ${n} of ${PEOPLE.length} people see it.` : `${n} of ${PEOPLE.length} people see this channel.`;
+  $('subs').innerHTML = Object.keys(d).map((s) => `<li><button class="s" data-s="${s}"${s === cur ? ' aria-current="true"' : ''}>${s === 'all' ? ui.icon('globe') : s[0] === 'r' ? ui.icon('users') : avatar(nameOf(s), 'xs')}<span class="nm">${esc(nameOf(s))}<small>${sum(s)}</small></span></button></li>`).join('');
+  const ro = roOf(cur), ch = chainOf(cur); $('rn').textContent = nameOf(cur) + (cur[0] === 'r' ? `, ${many(inRole(ro).length, 'person', 'people')}` : cur[0] === 'p' ? `, ${role(ro).name}` : '');
+  $('rm').hidden = cur === 'all' ? !Object.keys(d.all).length : false; $('rm').textContent = cur === 'all' ? 'Clear rules' : 'Remove own rules';
+  $('rts').innerHTML = R7.map((r) => { const v = d[cur][r.id] ?? '', x = solve(ch, r.id, ro), out = x.yes === null ? ['', 'As role'] : x.yes ? ['y', 'Can'] : ['n', 'Cannot'];
+    return `<div class="rt"><span>${r.name}${x.needs ? `<small class="sub" style="display:block">${x.needs === 'see' ? 'The channel is hidden' : 'Needs “Write messages”'}</small>` : ''}</span><span class="ui-segment" role="group" aria-label="${r.name}" data-r="${r.id}">${[['no', 'Deny'], ['', 'As role'], ['yes', 'Allow']].map(([a, b]) => `<button data-value="${a || 'role'}" aria-pressed="${v === a}">${b}</button>`).join('')}</span><span class="res ${out[0]}">${out[0] ? ui.icon(out[0] === 'y' ? 'check' : 'x', 'sm') : ''}${out[1]}</span></div>`; }).join('');
+  const can = R7.filter((r) => solve(ch, r.id, ro).yes).map((r) => r.say), not = R7.filter((r) => solve(ch, r.id, ro).yes === false).map((r) => r.say);
+  const other = cur[0] === 'r' ? Object.keys(d).filter((s) => s[0] === 'p' && person(s.slice(2)).role === ro) : [], sub = cur === 'all' ? 'Everybody' : cur[0] === 'r' ? `${nameOf(cur)}` : nameOf(cur);
+  const seeNo = solve(ch, 'see', ro).yes === false;
+  $('say').textContent = cur === 'all' ? (seeNo ? 'Nobody sees this channel unless their role or their name is allowed here. Owners always do.' : not.length ? `Whatever their role says, people cannot ${list(not)} here, unless a rule below allows it.` : can.length ? `Everybody can ${list(can)} here. The rest is as their role says.` : 'No own rules. Everybody can do here what their role says.') : seeNo ? `${sub} does not see this channel at all.` : `${sub} can ${list(can)}.${not.length ? ` Cannot ${not.length > 1 ? `${not.slice(0, -1).join(', ')} or ${not.at(-1)}` : not[0]}.` : ''}${other.length ? ` ${list(other.map(nameOf))} ${other.length > 1 ? 'have their' : 'has'} own rules, and ${other.length > 1 ? 'those count' : 'they count'} first.` : ''}`;
+  const p = person(who), w = R7.map((r) => [r, solve(pc(p), r.id, p.role)]), sn = w[0][1]; $('one').textContent = !sn.yes ? `${p.first} does not see the channel: ${because(sn)}.` : `${p.first} can ${list(w.filter((x) => x[1].yes).map((x) => x[0].say))}.${w.some((x) => !x[1].yes) ? ` Cannot ${[...new Set(w.filter((x) => !x[1].yes).map((x) => because(x[1])))].map((b) => `${list(w.filter((x) => !x[1].yes && because(x[1]) === b).map((x) => x[0].say)).replace(' and ', ' or ')} (${b})`).join(', nor ')}.` : ''}`;
+  $('add-l').innerHTML = `<div class="ui-menu__label">Roles</div>${ROLES.filter((r) => r.id !== 'owner' && !d['r:' + r.id]).map((r) => `<button class="ui-menu__item" data-add="r:${r.id}">${ui.icon('users')}<span>${r.name}</span></button>`).join('')}<div class="ui-menu__label">People</div>${PEOPLE.filter((x) => x.role !== 'owner' && !d['p:' + x.id]).map((x) => `<button class="ui-menu__item" data-add="p:${x.id}">${avatar(x.name, 'xs')}<span>${esc(x.name)}</span></button>`).join('')}`;
+  $('sb').hidden = JSON.stringify(d) === JSON.stringify(saved); const was = d; d = saved; const n0 = sees().length; d = was; $('sb-t').textContent = n === n0 ? 'Changes are not saved' : `Not saved. ${n0} people see the channel now, then ${n}.`;
+}
+$('who').innerHTML = PEOPLE.map((p) => `<option value="${p.id}"${p.id === who ? ' selected' : ''}>${esc(p.name)}, ${role(p.role).name}</option>`).join(''); $('who').onchange = () => { who = +$('who').value; draw(); };
+$('subs').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; cur = b.dataset.s; draw(); if (innerWidth <= 800) $('rn').scrollIntoView({ block: 'start' }); $(innerWidth <= 800 ? 'rn' : 'subs').focus?.({ preventScroll: true }); if (innerWidth > 800) $('subs').querySelector(`[data-s="${cur}"]`).focus({ preventScroll: true }); });
+$('rts').addEventListener('ui:change', (e) => { const id = e.target.closest('[data-r]').dataset.r, v = e.detail.value; if (v === 'role') delete d[cur][id]; else d[cur][id] = v; draw(); $('rts').querySelector(`[data-r="${id}"] [data-value="${v}"]`).focus({ preventScroll: true }); });
+$('pv').onchange = () => { if ($('pv').checked) d.all.see = 'no'; else delete d.all.see; if ($('pv').checked) cur = 'all'; draw(); };
+$('add').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; cur = b.dataset.add; d[cur] = d.all.see === 'no' ? { see: 'yes' } : {}; ui.hide($('add')); draw(); setTimeout(() => $('rn').focus({ preventScroll: innerWidth > 800 })); });
+$('rm').onclick = () => { const was = structuredClone(d), c = cur; if (cur === 'all') d.all = {}; else { delete d[cur]; cur = 'all'; } draw(); $('rn').focus({ preventScroll: true }); ui.toast(`${nameOf(c)}: as ${c === 'all' ? 'their role' : 'the role'} again`, { action: 'Undo', onAction() { d = was; cur = c; draw(); } }); };
+$('drop').onclick = () => { const was = d; d = structuredClone(saved); if (!d[cur]) cur = 'all'; draw(); $('rn').focus({ preventScroll: true }); ui.toast('Changes discarded', { action: 'Undo', onAction() { d = was; draw(); } }); };
+$('save').onclick = () => { const was = saved; saved = structuredClone(d); draw(); $('rn').focus({ preventScroll: true }); ui.toast('Saved for this channel', { kind: 'good', action: 'Undo', onAction() { saved = was; d = structuredClone(was); if (!d[cur]) cur = 'all'; draw(); } }); };
+draw();
+</script>
+</body>
+</html>

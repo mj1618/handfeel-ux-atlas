@@ -4,7 +4,7 @@
 Say which version runs, whether it is up to date and what to tell support.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: about page, about dialog, about modal, about window, version info, version number, system information, environment information, about and legal page, about this device, open source licences, third-party notices, acknowledgements, credits, check for updates, copy for support, what is new.
+7 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: about page, about dialog, about modal, about window, version info, version number, system information, environment information, about and legal page, about this device, open source licences, third-party notices, acknowledgements, credits, check for updates, copy for support, what is new, upgrade wizard, upgrade assistant, migration wizard, move to a new version, switch to the new version, major upgrade, rollback.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If support keeps asking for browser, workspace and error number: **System information to copy for support** (`system-information-for-support`). One press copies every answer, and people see exactly what they hand over.
 - If people must update themselves, or an old tab causes faults: **Update status with what is new** (`update-status-with-whats-new`). The headline says whether there is something to do, and what they get for it.
 - If you ship open source code and must show its notices: **Open source licences page** (`open-source-licences`). A long list needs search and one text at a time, not a wall of text.
+- If the next version changes things people rely on, and going back must be possible: **Move to a new version** (`move-to-a-new-version`). It finds what will break, lets people try a copy, and keeps the way back open for some days.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | System information to copy for support | The copy button | Help, error messages | Best: copy or send | None | Medium |
 | Version line in the help menu | Help items, version last | Help button | Good: one press | None | Very low |
 | Update status with what is new | Up to date, or not | Update notice, About | Weak: version only | None | Medium: update steps |
+| Move to a new version | What needs you first | Update notice, settings | Weak: an error number | None | High: checks, copy, way back |
 | Open source licences page | Search and package list | About, footer | None | Made for it | Medium: list from the build |
 
 ## Options
@@ -54,7 +56,12 @@ The version is the last line of the help menu. Press it to copy. Best for: Web a
 A headline says whether you are up to date, with one button and what the update brings. Best for: Installed apps, own servers and web apps that stay open for days, where an old version causes faults. Avoid when: The product updates itself on every visit. Then there is nothing to decide.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/update-status-with-whats-new.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/about-and-version/previews/update-status-with-whats-new.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/about-and-version/previews/update-status-with-whats-new-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/about-and-version/update-status-with-whats-new.html)
 
-### 6. Open source licences page (`open-source-licences`)
+### 6. Move to a new version (`move-to-a-new-version`)
+
+Checks what will break, tries it on a copy, then moves, with a way back for 14 days. Best for: Accounting, shop and database products with a large new version, own servers, and moves to another plan or system. Avoid when: The update breaks nothing. Then one button is enough (update status).
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/move-to-a-new-version.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/about-and-version/previews/move-to-a-new-version.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/about-and-version/previews/move-to-a-new-version-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/about-and-version/move-to-a-new-version.html)
+
+### 7. Open source licences page (`open-source-licences`)
 
 A list of every package you can search; open one to read its licence. Best for: Any product that ships open source code. Most licences ask you to pass their notice on. Avoid when: Fewer than about five packages. Put them in the about window.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/open-source-licences.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/about-and-version/previews/open-source-licences.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/about-and-version/previews/open-source-licences-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/about-and-version/open-source-licences.html)
@@ -69,9 +76,10 @@ A list of every package you can search; open one to read its licence. Best for: 
 - Reloading for an update while something is not saved. Save it first, and say so.
 - Licence texts in one endless block. Nobody can find one package in it.
 - A list of licences kept by hand. Build it from the packages, or it is wrong after a month.
+- Finding out after the move what no longer works. Check first, and say what to do about each thing.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Licence keys and activation](https://mj1618.github.io/handfeel-ux-atlas/index/types/licence-keys.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md), [Licence keys and activation](https://mj1618.github.io/handfeel-ux-atlas/index/types/licence-keys.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=about-and-version. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.json

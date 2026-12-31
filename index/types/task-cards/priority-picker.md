@@ -3,7 +3,7 @@
 
 Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium or Low.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Issue lists, support queues and backlogs that somebody goes through from top to bottom.
@@ -78,3 +78,4 @@ The menu is a sheet from the bottom. The key hints are left out. The target is 4
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [Priority mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/priority-mark.md): Bars, a flag, a word or a code that shows the level, and stays clear without colour.
+- Alternative to [Effort estimate](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/effort-estimate.md): A small button says how big a task is, in points, sizes or hours, and the column adds them up.

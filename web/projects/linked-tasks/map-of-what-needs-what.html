@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map of what needs what</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; } ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus { outline: 0; }
+  .late { color: var(--bad); } .id { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ui-page { max-width: 1240px; margin-inline: auto; gap: var(--sp-5); align-content: start; } .lay { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: var(--sp-6); align-items: start; } .lead { color: var(--text-muted); }
+  .scr { overflow-x: auto; min-width: 0; padding: 4px; margin: -4px; } .map { position: relative; display: flex; gap: 30px; align-items: stretch; width: 100%; min-width: calc(var(--n, 1) * 148px - 30px); } .map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .lv { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 20px; flex: 1 1 0; min-width: 0; max-width: 170px; min-height: 380px; }
+  .bx { display: grid; gap: 4px; width: 100%; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .bx:hover { background: var(--wash-1); } .bx small { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: center; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; }
+  .bx.is-me { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .bx.is-me small { color: inherit; font-weight: var(--fw-regular); } .bx.is-stop { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); font-weight: var(--fw-medium); } .bx.is-need { border-color: var(--text); font-weight: var(--fw-medium); } .has .bx:not(.is-me, .is-stop, .is-need) { border-style: dashed; border-color: var(--line); color: var(--text-muted); } .bx.is-ring { border-color: var(--bad); }
+  .hide .bx:not(.is-me, .is-stop, .is-need) { display: none; }
+  path.ln { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .has path.ln { stroke: var(--line); } path.ln.is-on { stroke: var(--primary); stroke-width: 2.5; } path.ln.is-up { stroke: var(--text); stroke-width: 1.5; } path.ln.is-ring { stroke: var(--bad); stroke-width: 2.5; stroke-dasharray: 5 4; }
+  .pan { display: grid; gap: var(--sp-5); } .pan h2 { font-size: var(--fs-16); line-height: 24px; } .pan h3 { padding-bottom: 6px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-14); line-height: 20px; } .pan li button { width: 100%; min-height: 36px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .pan li button:hover { text-decoration: underline; text-underline-offset: 3px; } .big { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; }
+  @media (max-width: 1160px) { .lay { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) { .scr { overflow: visible; } .map { flex-direction: column; min-width: 0; } .lv { flex-direction: row; flex-wrap: wrap; min-height: 0; max-width: none; flex: none; gap: 24px 10px; } .bx { width: auto; flex: 0 1 calc(33.33% - 7px); padding: 8px; min-height: 44px; min-width: 0; } .lay { gap: var(--sp-6); } .pan li button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">New website</a></li><li aria-current="page">What needs what</li></ol></nav><div class="ui-pagehead__title"><h1>What needs what</h1></div><div class="ui-pagehead__actions"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="only"><span>Hide the rest</span></label></div><p class="ui-pagehead__lead">Each task needs the ones before it. Press one to see what stops with it.</p></header>
+  <div id="ring" hidden></div>
+  <div class="lay"><div class="scr" id="scr"><div class="map" id="map"></div></div><aside class="pan" id="pan" aria-live="polite" aria-label="The chosen task"></aside></div>
+</main>
+<script>
+{
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], E = ui.escape, D = ui.date, day = (n) => D.text(D.addDays(D.today(), n), false).replace(' ', '\u00a0'), some = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`;
+  const ST = { todo: 'To do', doing: 'In progress', review: 'In review', done: 'Done' };
+  // task: name, status, due in days, what it needs first
+  const WEB = { 'WEB-15': ['Contract with the payment provider', 'review', -4, []], 'WEB-14': ['Take card payments', 'doing', 4, ['WEB-15']], 'WEB-23': ['Show what is in stock', 'todo', 8, []], 'WEB-32': ['Send old addresses to the new pages', 'doing', -3, []], 'WEB-16': ['Order confirmation email', 'todo', 9, ['WEB-14', 'WEB-23']], 'WEB-18': ['Refund an order from the admin', 'todo', 15, ['WEB-14']], 'WEB-33': ['Rewrite the help pages', 'doing', -1, ['WEB-32']], 'WEB-41': ['Test with ten customers', 'todo', 29, ['WEB-16', 'WEB-18', 'WEB-33']], 'WEB-53': ['Privacy page needs a new text', 'todo', 12, []], 'WEB-42': ['Tell customers about the new shop', 'todo', 35, ['WEB-41', 'WEB-53']], 'WEB-40': ['Launch', 'todo', 39, ['WEB-42']] };
+  const MORE = { 'WEB-61': ['Choose a photo service', 'done', -9, []], 'WEB-62': ['Photos of 340 products', 'doing', 6, ['WEB-61']], 'WEB-63': ['Texts of 340 products', 'todo', 7, []], 'WEB-64': ['Import all products', 'todo', 13, ['WEB-62', 'WEB-63']], 'WEB-65': ['Search in the shop', 'todo', 18, ['WEB-64']], 'WEB-66': ['Filters by size and colour', 'todo', 19, ['WEB-64']], 'WEB-67': ['Speed test with all products', 'todo', 24, ['WEB-65', 'WEB-66']], 'WEB-68': ['New server', 'doing', 5, []], 'WEB-69': ['Move the domain', 'todo', 36, ['WEB-41', 'WEB-68']] };
+  let T, me, lv, ring;
+  document.addEventListener('ui:state', () => { const s = ui.state; T = structuredClone(s === 'many-tasks' ? { ...WEB, ...MORE } : s === 'nothing-linked' ? {} : WEB); if (s === 'many-tasks') { T['WEB-41'][3].push('WEB-67'); T['WEB-40'][3].push('WEB-69'); } if (s === 'a-circle') T['WEB-14'][3].push('WEB-18'); me = s === 'nothing-pressed' || s === 'nothing-linked' ? '' : s === 'last-one' ? 'WEB-40' : s === 'many-tasks' ? 'WEB-62' : 'WEB-14'; $('#only').checked = false; build(); });
+  const next = (id) => Object.keys(T).filter((k) => T[k][3].includes(id));
+  const walk = (id, f, seen = new Set()) => { for (const k of f(id)) if (T[k] && !seen.has(k)) { seen.add(k); walk(k, f, seen); } return seen; };
+  function build() {
+    ring = Object.keys(T).filter((k) => walk(k, next).has(k)); const R = (a, b) => ring.includes(a) && ring.includes(b);
+    // a task stands just before the first one that needs it
+    const memo = {}, deep = (k) => memo[k] ??= Math.max(0, ...next(k).filter((n) => !R(k, n) || n !== 'WEB-14').map((n) => deep(n) + 1)); const far = Object.keys(T).map((k) => [k, deep(k)]), top = Math.max(0, ...far.map((f) => f[1])); lv = Array.from({ length: top + 1 }, (_, i) => far.filter((f) => top - f[1] === i).map((f) => f[0]));
+    // each column in the order of what it is tied to, from right to left, so few lines cross
+    for (let i = lv.length - 2; i >= 0; i--) { const at = (k) => { const n = next(k).filter((x) => lv[i + 1].includes(x)); return n.length ? n.reduce((a, x) => a + lv[i + 1].indexOf(x), 0) / n.length : 9; }; lv[i].sort((a, b) => at(a) - at(b)); }
+    $('#map').style.setProperty('--n', lv.length); $('#map').innerHTML = `<svg aria-hidden="true"></svg>` + lv.map((c) => `<div class="lv">${c.map((k) => { const [n, s, d] = T[k]; return `<button class="bx" id="${k}" aria-pressed="false">${n}<small>${s === 'done' ? 'Done' : d < 0 ? `<span class="${me === k ? '' : 'lt'}">Late, ${day(d)}</span>` : `${ST[s]}, ${day(d)}`}</small></button>`; }).join('')}</div>`).join('');
+    $('#ring').hidden = !ring.length; $('#ring').innerHTML = ring.length ? `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${some(ring.length, 'task')} wait for each other</p><p>${ring.map((k) => T[k][0]).join(' and ')} can never start. Take one link away.</p></div><button class="ui-btn ui-btn--sm" id="cut">Take away the newest link</button></div>` : '';
+    if (!Object.keys(T).length) $('#map').innerHTML = '<div class="ui-empty" style="margin:auto"><h3>No task needs another yet</h3><p>Say on a task what has to be finished first, and it shows here.</p></div>'; $('#only').closest('label').hidden = !Object.keys(T).length; light();
+  }
+  function light(follow) {
+    const down = me ? walk(me, next) : new Set(), up = me ? walk(me, (k) => T[k][3]) : new Set(); down.delete(me); up.delete(me); const M = $('#map'); M.classList.toggle('has', !!me); M.classList.toggle('hide', !!me && $('#only').checked); $('#only').disabled = !me;
+    for (const b of $$('.bx')) { const k = b.id, r = k === me ? 'is-me' : down.has(k) ? 'is-stop' : up.has(k) ? 'is-need' : ''; b.className = `bx ${r}${ring.includes(k) ? ' is-ring' : ''}`; b.setAttribute('aria-pressed', String(k === me)); b.setAttribute('aria-label', `${b.firstChild.textContent}, ${b.querySelector('small').textContent}${r === 'is-stop' ? '. Stops with the chosen one' : r === 'is-need' ? '. Needed by the chosen one' : ''}`); const l = b.querySelector('.lt'); if (l) l.className = 'lt' + (k === me ? '' : ' late'); }
+    lines(down, up); const list = (s) => Object.keys(T).filter((k) => s.has(k)).sort((a, b) => T[a][2] - T[b][2]).map((k) => `<li><button data-go="${k}">${T[k][0]}</button></li>`).join(''), over = [...up].filter((k) => T[k][1] !== 'done');
+    $('#pan').hidden = !Object.keys(T).length; $('#pan').innerHTML = me ? `<div><h2>${T[me][0]}</h2><p class="ui-muted">${me}, ${ST[T[me][1]].toLowerCase()}</p></div>${down.size ? `<div><p class="big">${some(down.size, 'task')}</p><p>${down.size === 1 ? 'stops' : 'stop'} with it${down.has('WEB-40') ? ', the launch too' : ''}</p></div><div><h3>Would stop</h3><ul>${list(down)}</ul></div>` : '<p>Nothing waits for this task.</p>'}${over.length ? `<div><h3>Needed first</h3><ul>${list(new Set(over))}</ul></div>` : '<p class="ui-muted">Nothing has to be done first.</p>'}<div><button class="ui-btn" id="open">Open the task</button></div>` : '<p class="ui-muted">Nothing pressed. All tasks weigh the same.</p>';
+    if (follow) document.getElementById(me)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+  function lines(down = me ? walk(me, next) : new Set(), up = me ? walk(me, (k) => T[k][3]) : new Set()) { const m = $('#map'), svg = m.querySelector('svg'); if (!svg || !Object.keys(T).length) return; const o = m.getBoundingClientRect(), stack = matchMedia('(max-width: 860px)').matches, P = [];
+    for (const k in T) for (const p of T[k][3]) { const a = document.getElementById(p).getBoundingClientRect(), b = document.getElementById(k).getBoundingClientRect(); if (!a.width || !b.width) continue; const on = (p === me || down.has(p)) && down.has(k), u = (k === me || up.has(k)) && up.has(p), r = ring.includes(k) && ring.includes(p); let d;
+      if (stack) { const x1 = a.x + a.width / 2 - o.x, y1 = a.bottom - o.y, x2 = b.x + b.width / 2 - o.x, y2 = b.y - o.y, h = Math.min(30, Math.max(14, (y2 - y1) / 2)); d = `M${x1} ${y1}C${x1} ${y1 + h} ${x2} ${y2 - h} ${x2} ${y2}`; } else { const x1 = a.right - o.x, y1 = a.y + a.height / 2 - o.y, x2 = b.x - o.x, y2 = b.y + b.height / 2 - o.y, h = Math.min(60, Math.max(16, Math.abs(x2 - x1) / 2)); d = `M${x1} ${y1}C${x1 + h} ${y1} ${x2 - h} ${y2} ${x2} ${y2}`; }
+      P.push([r ? 3 : on ? 2 : u ? 1 : 0, `<path class="ln${r ? ' is-ring' : on ? ' is-on' : u ? ' is-up' : ''}" d="${d}"/>`]); } svg.innerHTML = P.sort((a, b) => a[0] - b[0]).map((p) => p[1]).join(''); }
+  new ResizeObserver(() => T && lines()).observe($('#map'));
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) { if (e.target.closest('#map') && me) { me = ''; light(); } return; } if (b.classList.contains('bx')) { me = me === b.id ? '' : b.id; light(); } if (b.dataset.go) { me = b.dataset.go; light(true); document.getElementById(me).focus({ preventScroll: true }); } if (b.id === 'open') ui.toast('Opens the page of the task'); if (b.id === 'cut') { const was = T['WEB-14'][3]; T['WEB-14'][3] = ['WEB-15']; build(); document.getElementById('WEB-14').focus({ preventScroll: true }); ui.toast('Link taken away', { action: 'Undo', onAction() { T['WEB-14'][3] = was; build(); } }); } });
+  $('#only').addEventListener('change', () => light());
+  // arrows walk along the links and within a column
+  $('#map').addEventListener('keydown', (e) => { const b = e.target.closest('.bx'); if (e.key === 'Escape' && me) { me = ''; return light(); } if (!b || !e.key.startsWith('Arrow')) return; const st = matchMedia('(max-width: 860px)').matches, k = { ArrowRight: st ? 'n' : 'f', ArrowLeft: st ? 'p' : 'b', ArrowDown: st ? 'f' : 'n', ArrowUp: st ? 'b' : 'p' }[e.key], c = lv.find((x) => x.includes(b.id)), see = (x) => x && document.getElementById(x)?.offsetWidth; const to = k === 'f' ? next(b.id).find(see) : k === 'b' ? T[b.id][3].find(see) : c[c.indexOf(b.id) + (k === 'n' ? 1 : -1)]; e.preventDefault(); if (see(to)) document.getElementById(to).focus(); });
+}
+</script>
+</body>
+</html>

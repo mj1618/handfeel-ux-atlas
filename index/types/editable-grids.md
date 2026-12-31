@@ -3,8 +3,8 @@
 
 Change or add many values right in the table, and know that they are saved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: editable-grids/quick-add-row, editable-grids/sum-of-selected-cells.
-10 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: inline editing table, editable data grid, data grid, spreadsheet, table editor, bulk editor, edit in place table, editable table, paste by SKU, match on paste, bulk price update, add row, new row, insert row, inline add, quick add, sum of selected, selection sum, status bar totals, quick calculations, range selection, cell range selection, autosum.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: editable-grids/quick-add-row, editable-grids/sum-of-selected-cells, editable-grids/number-format-menu, editable-grids/clean-up-suggestions.
+12 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: inline editing table, editable data grid, data grid, spreadsheet, table editor, bulk editor, edit in place table, editable table, paste by SKU, match on paste, bulk price update, add row, new row, insert row, inline add, quick add, sum of selected, selection sum, status bar totals, quick calculations, range selection, cell range selection, autosum, number format, cell format, format cells, custom number format, currency format, decimal places, data cleaning, smart cleanup, clean-up suggestions, find duplicates in a table, normalise values, split text into columns.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If new values arrive as a list with codes or names, in another order than the table: **Paste and match by SKU or name** (`paste-and-match`). Each value finds its own row: ten prices took three presses, against 22 or more by hand. Add it to any grid that people paste into.
 - If the same change often belongs to variants or items at the same price: **Apply edit to similar rows** (`same-for-similar-rows`). Add it to inline cell editing. Four equal prices took three presses, against five one by one, and it can be ignored.
 - If a text column can be put together from words already in the other columns: **Fill from examples** (`show-it-how`). Two typed titles filled 14 more in the test, and one press corrected the rows with a second reading. For numbers it does nothing.
+- If columns hold raw figures and people want them as money, percent, dates or with fewer decimals: **Number format menu** (`number-format-menu`). Only the look changes, and each choice is written with their own figure. If a column always means money, set it for them instead.
+- If the table was imported or typed by many hands, and nobody knows what is wrong in it: **Data clean-up suggestions** (`clean-up-suggestions`). The table finds the faults and shows each repair before it is made. If you already know the fault, bulk editing is quicker.
 
 ## Compare
 
@@ -33,6 +35,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Batch edits with review | Many changes, one decision | Apply, after a review | Odd ones first in a review | A little: nothing is live yet | Good: review fills the screen | High: drafts, conflicts, dates |
 | Paste and match by SKU or name | A list from somebody else | One press, after looking | Only exact matches; doubts are asked | Nothing: paste as usual | Good: paste box, then cards | High: matching, doubts, columns |
 | Apply edit to similar rows | Same change, many variants | Cell at once, others on a press | Shown first, Undo step by step | Nothing: it offers itself | Good: bar at the bottom | Medium: rules for similar |
+| Number format menu | The look of a whole column | Choosing a format, at once | Values never change, Undo | Little; own codes need practice | Good: sheet from below | Medium: codes, dates, mixed cells |
+| Data clean-up suggestions | Faults nobody has looked for | One press per suggestion | Before and after shown, Undo | Nothing: read, press Fix | Good: list first, table below | High: checks without false alarms |
 | Fill from examples | Filling a whole text column | Keep, after looking | Doubtful held back; slips are not | A little: type two first | Good, for short lists | High: finding the pattern |
 
 ## Options
@@ -82,7 +86,17 @@ New idea, not seen in a product yet. Paste codes and new values in any order, an
 Change one price and the table offers the same change for similar rows. Best for: Variants, categories and repeated entries, where one change is rarely alone. Avoid when: Rows have little in common, or a wrong extra change would go unnoticed. In the test: Inline editing that thinks along: it saves your edit, then offers the obvious rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/same-for-similar-rows.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/same-for-similar-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/same-for-similar-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/same-for-similar-rows.html)
 
-### 10. Fill from examples (`show-it-how`)
+### 10. Number format menu (`number-format-menu`)
+
+Pick currency, percent, date or decimals from a menu that shows each one with your own figure. Best for: Tables where people bring their own columns: spreadsheets, databases, report builders, pivot tables. Avoid when: The product knows what a column means. Then it formats prices and dates itself and offers nothing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/number-format-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/number-format-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/number-format-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/number-format-menu.html)
+
+### 11. Data clean-up suggestions (`clean-up-suggestions`)
+
+The table finds doubles, odd spellings and gaps itself. Look at each repair, then press Fix. Best for: After an import, or in lists that many people type into: products, contacts, suppliers, stock. Avoid when: Bad values can be stopped when they are typed or imported. Do that first, it is cheaper.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/clean-up-suggestions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/clean-up-suggestions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/clean-up-suggestions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/clean-up-suggestions.html)
+
+### 12. Fill from examples (`show-it-how`)
 
 Type two values by hand and the rest of the column is suggested in grey. Best for: Building or cleaning a text column from other columns: titles, codes, names, addresses. Avoid when: A fixed rule exists already (use a formula or a default), or the text needs judgement. In the test: Feels like a shortcut that explains itself, as long as the words are already in the row.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/show-it-how.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/show-it-how.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/show-it-how-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/show-it-how.html)
@@ -103,6 +117,9 @@ Type two values by hand and the rest of the column is suggested in grey. Best fo
 - A message under the active cell covers the next cell down, just where the person is heading. Put it beside the cell
 - A list in another order is pasted by position, and prices land on the wrong products without a word. Look for codes in what was pasted
 - A new row jumps to its sorted or filtered place the moment it is added and is gone from view. Leave it where it was typed until the next sort
+- A format hides decimals and the sum no longer seems to add up. Sums use the stored values, so show the stored value of the active cell
+- Percent is put on a column that holds 12 for 12%, and it reads 1,200%. A sample with the person’s own figure in the menu shows it before the press
+- A clean-up button that fixes doubles and odd values together with extra spaces. Only repairs that cannot lose anything belong in one press
 
 ## Test results
 
@@ -139,6 +156,6 @@ Goals:
 
 ## Often used with it
 
-[Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Table cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Sorting a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md), [Focus rings and keyboard focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md)
+[Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Table cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Sorting a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md), [Focus rings and keyboard focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=editable-grids. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.json

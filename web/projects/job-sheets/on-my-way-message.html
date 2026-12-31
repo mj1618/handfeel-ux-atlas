@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On my way message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, dl, dd { margin: 0; text-wrap: pretty; } h1:focus, h2:focus { outline: 0; }
+  .pg { max-width: 960px; width: 100%; margin-inline: auto; } .lay { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; }
+  .me { display: grid; gap: var(--sp-6); } .where { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); align-items: center; padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); } .where p { line-height: 22px; }
+  .eta { display: grid; gap: var(--sp-1); } .eta b { font: var(--fw-strong) 44px/52px var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .eta__r { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); } .eta .ui-btn-group { flex: none; }
+  .go { display: grid; gap: var(--sp-3); } .go .ui-btn--xl { min-height: 60px; font-size: var(--fs-16); justify-content: center; } .late { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .late .ui-btn { min-height: 52px; justify-content: center; padding-inline: 6px; } .is-bad { color: var(--bad); }
+  .her { display: grid; gap: var(--sp-3); } .her h2, .go h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .phone { display: grid; align-content: start; gap: var(--sp-3); min-height: 340px; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: 24px; background: var(--surface); } .phone__h { padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); text-align: center; font-weight: var(--fw-strong); } .next { border: 1px dashed var(--line-field); background: none; }
+  .bub { justify-self: start; max-width: 92%; } .phone .ui-chat { padding: 0; } .phone .ui-bubble { max-width: 94%; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .lay { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .phone { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#today">Today’s jobs</a></li><li aria-current="page">JOB-1184</li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1" id="t">Boiler loses pressure</h1></div></header>
+  <div class="lay"><div class="me"><div class="where"><p><b>Helen Marsh</b><br>14 Carlisle Street, Thornbury<br><span class="ui-muted">Promised between 9:00 and 11:00 am</span></p><a class="ui-btn" href="#way" data-next="Opens the way in the maps app"><i data-ui-icon="map-pin"></i>Directions</a></div><div id="act" class="me"></div></div>
+    <aside class="her" aria-labelledby="her-h"><h2 id="her-h">On Helen’s phone</h2><div class="phone"><p class="phone__h">Fernhill Heating</p><div class="ui-chat" id="chat" role="log" aria-label="Messages to Helen"></div></div></aside></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), NOW = 8 * 60 + 47, DRIVE = 18, UNTIL = 11 * 60;
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+let S, wait;
+const first = () => S.eta > UNTIL ? `Hello Helen, Malik from Fernhill Heating is on his way. Sorry, he is later than we said: he should be with you at about ${clock(S.eta)}.` : `Hello Helen, Malik from Fernhill Heating is on his way. He should be with you at about ${clock(S.eta)}.`;
+const later = (e) => `Sorry Helen, Malik is running late. He should now be with you at about ${clock(e)}.`;
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(wait); S = { step: 'ready', eta: s === 'later-than-promised' ? 11 * 60 + 20 : NOW + DRIVE, drive: s === 'later-than-promised' ? 153 : DRIVE, m: [], why: '', phone: s !== 'no-mobile' };
+  if (['sent', 'running-late', 'arrived'].includes(s)) { S.m.push(['out', first(), '8:47 am']); S.step = 'sent'; S.m.push(['in', 'Thanks. The side gate is open.', '8:52 am']); }
+  if (s === 'running-late' || s === 'arrived') { S.eta += 20; S.m.push(['out', later(S.eta), '8:58 am']); S.late = 20; } if (s === 'arrived') S.step = 'here'; if (s === 'not-delivered') { S.step = 'failed'; S.m.push(['out', first(), 'Not delivered']); } draw(); });
+function draw(focus) {
+  const over = S.eta > UNTIL, a = $('#act');
+  if (S.step === 'ready') a.innerHTML = `<div class="eta"><span class="ui-muted">You arrive at about</span><div class="eta__r"><b id="eta" aria-live="polite">${clock(S.eta)}</b><span class="ui-btn-group" role="group" aria-label="Change the time"><button class="ui-btn ui-btn--lg ui-btn--icon" data-by="-5" aria-label="5 minutes earlier">${ui.icon('minus')}</button><button class="ui-btn ui-btn--lg ui-btn--icon" data-by="5" aria-label="5 minutes later">${ui.icon('plus')}</button></span></div><p id="drive"></p></div><div class="go">${S.phone ? `<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">${ui.icon('send')}On my way</button><p class="ui-small ui-muted">Helen gets a text message.</p>` : `<div class="ui-alert">${ui.icon('phone')}<div class="ui-alert__body"><p class="ui-alert__title">Helen has no mobile number here</p><p>A text cannot reach 03 5550 0142. Call her, or add a mobile number.</p></div></div><a class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" href="#call" data-next="Calls 03 5550 0142" data-called>${ui.icon('phone')}Call Helen</a><button class="ui-btn ui-btn--block" id="add">Add a mobile number</button>`}</div>`;
+  if (S.step === 'sending') a.innerHTML = `<div class="eta"><span class="ui-muted">Helen will hear</span><b>${clock(S.eta)}</b></div><div class="go"><button class="ui-btn ui-btn--xl ui-btn--block" id="undo">Sending. Undo</button><p class="ui-small ui-muted">It goes out in 5 seconds.</p></div>`;
+  if (S.step === 'sent') a.innerHTML = `<div class="eta"><span class="ui-muted">Helen expects you at about</span><b>${clock(S.eta)}</b><p${over ? ' class="is-bad"' : ' class="ui-muted"'}>${S.late ? `${S.late} minutes later than you first said` : over ? 'Later than promised. She knows.' : 'Within the time we promised'}</p></div><div class="go"><h2>Running late?</h2><div class="late">${[10, 20, 30].map((x) => `<button class="ui-btn ui-btn--lg" data-late="${x}">${x} min</button>`).join('')}</div><p class="ui-small ui-muted">One press tells Helen the new time.</p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="here">I am here</button>`;
+  if (S.step === 'here') a.innerHTML = `<div class="eta"><span class="ui-muted">Arrived</span><b>${clock(S.eta - 2)}</b><p class="ui-muted">Written on the job sheet as your start</p></div><a class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" href="#sheet" data-next="Opens the job sheet">Open the job sheet</a>`;
+  if (S.step === 'failed') a.innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Helen did not get the message</p><p>Her number did not answer. Call her instead.</p></div></div><div class="go"><a class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" href="#call" data-next="Calls Helen" data-called>${ui.icon('phone')}Call Helen</a><button class="ui-btn ui-btn--block" id="again">Try the message again</button></div>`;
+  if (S.step === 'called') a.innerHTML = `<div class="eta"><span class="ui-muted">You told Helen</span><b>${clock(S.eta)}</b><p class="ui-muted">Called at ${clock(NOW)}</p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="here">I am here</button>`;
+  if (S.step === 'ready') drive(); chat(); if (focus) { ui.settle(a); $('.go button, .go a, #here', a)?.focus({ preventScroll: true }); }
+}
+const drive = () => { const over = S.eta > UNTIL; $('#drive').className = over ? 'is-bad' : 'ui-muted'; $('#drive').textContent = over ? 'Later than the time we promised' : `${S.eta - NOW} minutes from now, by the traffic`; $('#eta').textContent = clock(S.eta); };
+function chat() { $('#chat').innerHTML = S.m.map(([d, t, at]) => d === 'out' ? `<div class="ui-bubble">${ui.escape(t)}</div><span class="ui-chat__meta${at === 'Not delivered' ? ' is-bad' : ''}">${at}</span>` : `<div class="ui-bubble ui-bubble--me">${ui.escape(t)}</div><span class="ui-chat__meta ui-chat__meta--me">Helen, ${at}</span>`).join('') + ((S.step === 'ready' || S.step === 'sending') && S.phone ? `<div class="ui-bubble next" id="next">${first()}</div><span class="ui-chat__meta">${S.step === 'ready' ? 'Not sent yet' : 'Sending'}</span>` : !S.m.length ? '<p class="ui-muted">Nothing. She has no mobile number.</p>' : ''); }
+const send = () => { S.step = 'sending'; draw(true); ui.say('Sending in 5 seconds'); wait = setTimeout(() => { S.m.push(['out', first(), clock(NOW)]); S.step = 'sent'; draw(); ui.say(`Sent. Helen expects you at about ${clock(S.eta)}`); wait = setTimeout(() => { if (S.step !== 'sent' || S.m.length > 1) return; S.m.push(['in', 'Thanks. The side gate is open.', '8:52 am']); chat(); ui.toast('Helen: Thanks. The side gate is open.'); }, 3500); }, 5000); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return;
+  if (b.dataset.next) { e.preventDefault(); ui.toast(b.dataset.next); if ('called' in b.dataset) { S.step = 'called'; draw(true); } return; }
+  if (b.dataset.by) { S.eta = Math.max(NOW + 5, S.eta + +b.dataset.by); drive(); chat(); }
+  if (b.id === 'go') send(); if (b.id === 'again') { S.m = []; send(); }
+  if (b.id === 'undo') { clearTimeout(wait); S.step = 'ready'; draw(true); ui.toast('Not sent'); }
+  if (b.dataset.late) { const msg = ['out', later(S.eta + +b.dataset.late), 'Just now']; S.eta += +b.dataset.late; S.late = (S.late || 0) + +b.dataset.late; S.m.push(msg); draw(); ui.settle($('.late')); $(`[data-late="${b.dataset.late}"]`)?.focus({ preventScroll: true }); ui.toast(`Helen knows: about ${clock(S.eta)}`, { kind: 'good' }); }
+  if (b.id === 'here') { clearTimeout(wait); S.step = 'here'; draw(); ui.settle($('#act')); $('#t').focus({ preventScroll: true }); }
+  if (b.id === 'add') { b.outerHTML = '<div class="ui-field"><label class="ui-label" for="mob">Helen’s mobile number</label><div class="ui-row"><input class="ui-input" id="mob" type="tel" placeholder="04.."><button class="ui-btn ui-btn--lg" id="mob-ok">Save</button></div><p class="ui-error" id="mob-e" hidden><span>A mobile number has 10 digits and starts with 04</span></p></div>'; $('#mob').focus(); }
+  if (b.id === 'mob-ok') { const ok = /^04\d{8}$/.test($('#mob').value.replace(/\D/g, '')); $('#mob-e').hidden = ok; $('#mob').setAttribute('aria-invalid', String(!ok)); if (ok) { S.phone = true; draw(true); } else $('#mob').focus(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'mob') $('#mob-ok').click(); });
+</script>
+</body>
+</html>

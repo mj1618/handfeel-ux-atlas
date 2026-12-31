@@ -3,7 +3,7 @@
 
 A bar with Previous, Next and "7 of 23" walks through the list you came from.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Looking at many records in a row and deciding the same thing on each.

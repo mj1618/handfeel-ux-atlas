@@ -88,7 +88,7 @@ The strip shows two facts and stays at the top, with a short button "3 new" at i
 
 - [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md): Find out whose side a problem is on and when it will work again, or tell people about it.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
-- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people, groups and websites I follow have posted, answer, and know when I am up to date.
 - [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
 - Alternative to [News front page](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/newspaper-front-page.md) in Blog and news front pages: Stories in different sizes, placed by an editor: the biggest matters most.
 - Alternative to [Topic page for one running story](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/one-running-story.md) in Blog and news front pages: Everything on one story at one address: where it stands, latest posts, background, dates and people.

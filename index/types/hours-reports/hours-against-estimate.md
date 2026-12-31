@@ -3,7 +3,7 @@
 
 Logged hours plus hours still needed, on one bar with a line at the estimate.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies and trades that sell projects on an estimate or a fixed price.
@@ -77,4 +77,5 @@ Name, bar and verdict under each other. Each task is a small card with the field
 - [Progress against time](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/progress-against-time.md) in Goals and project progress: A mark for today on every bar shows which projects have less work done than time gone.
 - [Log time on a task](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/log-time-on-a-task.md) in Time tracking and timesheets: Type "1h 30m" on the task itself and see what is left of the estimate.
 - Alternative to [Budget against progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios/budget-against-progress.md) in Project portfolios: One bar per project: money spent, with a mark for work done; red is money ahead of the work.
+- Alternative to [Retainer hours left](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/bought-hours-left.md): Hours bought for the month: how many are left, the day they run out, and what moves on.
 - Alternative to [Retainer with a top-up level](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/retainer-with-top-up.md) in Customer credit and write-offs: A sum paid ahead runs down as you work. Below the agreed level you ask for more.

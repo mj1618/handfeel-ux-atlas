@@ -3,8 +3,8 @@
   "name": "Linked, parent and duplicate tasks",
   "section": "projects",
   "usefulness": 36,
-  "job": "See which tasks belong together, how far the whole is, and turn duplicates into one.",
-  "summary": "Epic progress, epic lists, linked tasks by kind, merging duplicates and similar tasks while typing.",
+  "job": "See which tasks, code and teams belong together, how far the whole is, and turn duplicates into one.",
+  "summary": "Epics, links by kind, dependency map, code on a task, asking a team, merging duplicates.",
   "aka": [
     "epic",
     "parent issue",
@@ -22,14 +22,29 @@
     "duplicate issue",
     "merge duplicates",
     "mark as duplicate",
-    "similar issues"
+    "similar issues",
+    "dependency graph",
+    "dependency map",
+    "impact view",
+    "depends on",
+    "lineage",
+    "development panel",
+    "linked pull requests",
+    "branches on a task",
+    "require action",
+    "ask for input on a task",
+    "request action",
+    "cross-team request"
   ],
   "tags": [
     "tasks",
     "progress",
     "relations",
     "duplicates",
-    "epic"
+    "epic",
+    "dependencies",
+    "code",
+    "teams"
   ],
   "decide": [
     {
@@ -56,6 +71,21 @@
       "if": "Many people report the same things",
       "use": "similar-while-typing",
       "because": "It stops the duplicate before it exists."
+    },
+    {
+      "if": "The task is finished by code",
+      "use": "code-changes-on-the-task",
+      "because": "State, tests and approvals come from the code and nobody types them."
+    },
+    {
+      "if": "You need to know what else stops when one task is late",
+      "use": "map-of-what-needs-what",
+      "because": "It follows the chain to the end, not only one step."
+    },
+    {
+      "if": "You need one small thing from another team",
+      "use": "ask-another-team",
+      "because": "They get only that request, and your task does not leave your list."
     }
   ],
   "compare": {
@@ -101,6 +131,27 @@
         "Is it already there?",
         "None, a glance",
         "Medium: a good search"
+      ],
+      "code-changes-on-the-task": [
+        "Open pull requests, failed tests",
+        "Section on every task",
+        "Is it built and live?",
+        "Task number in the name",
+        "High: code host, rules"
+      ],
+      "map-of-what-needs-what": [
+        "Boxes, lines and a lit path",
+        "Page of the project",
+        "What stops with it?",
+        "Keep the links up to date",
+        "High: layout, lines, circles"
+      ],
+      "ask-another-team": [
+        "Requests and their state",
+        "Your task and their list",
+        "Did they do their part?",
+        "Write one sentence",
+        "Medium: two lists, messages"
       ]
     }
   },
@@ -120,18 +171,22 @@
     "Letting two tasks block each other, also through a third one.",
     "Closing a duplicate without saying where the work goes on.",
     "Losing the reporter when tasks are merged. They have to hear when it is done.",
-    "Stopping people from making a task because something looks similar. Suggest, never block."
+    "Stopping people from making a task because something looks similar. Suggest, never block.",
+    "Handing the whole task to another team to get one answer. It leaves your list and nobody brings it back.",
+    "Moving a task to Done on the first merge while a second pull request is still open."
   ],
   "usedIn": [
     "task-lists",
     "project-home-pages",
-    "kanban"
+    "kanban",
+    "projects-screen"
   ],
   "goesWith": [
     "task-lists",
     "kanban",
     "gantt",
-    "task-project-creation"
+    "task-project-creation",
+    "pull-requests"
   ],
   "sources": [
     {
@@ -203,6 +258,46 @@
       "url": "https://linear.app/docs/triage-intelligence",
       "publisher": "Linear",
       "howUsed": "Suggested duplicates and relations that a person accepts or dismisses",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Viewing the development information for an issue",
+      "url": "https://confluence.atlassian.com/jirasoftwareserver/viewing-the-development-information-for-an-issue-938845580.html",
+      "publisher": "Atlassian",
+      "howUsed": "Branches, commits, pull requests and builds show on the task that they name. Basis for code-changes-on-the-task.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Linking a pull request to an issue",
+      "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue",
+      "publisher": "GitHub",
+      "howUsed": "A merge into the main branch closes the linked task.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Manage required actions on a task",
+      "url": "https://docs.strangebee.com/thehive/user-guides/analyst-corner/tasks/manage-required-actions-on-a-task/",
+      "publisher": "StrangeBee",
+      "howUsed": "Another team is asked for an action, with or without a note, and the task keeps its status. Basis for ask-another-team.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Lineage application",
+      "url": "https://docs.byteplus.com/en/docs/dataleap/Lineage_Application",
+      "publisher": "BytePlus",
+      "howUsed": "Pressing a box lights its path and dims the others; pressing empty space clears it. Basis for map-of-what-needs-what.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Data lineage",
+      "url": "https://docs.datadoghq.com/data_observability/lineage/",
+      "publisher": "Datadog",
+      "howUsed": "What comes before and after a chosen item, and a list of everything affected.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -729,6 +824,337 @@
       "apps": [
         "projects",
         "support"
+      ]
+    },
+    {
+      "id": "code-changes-on-the-task",
+      "name": "Code changes on the task",
+      "usefulness": 31,
+      "idea": "Pull requests, branches and tests that name the task show on it and move it on by themselves.",
+      "bestFor": "Software teams whose tasks and code live in two places.",
+      "avoidWhen": "The people who read the tasks do not work with code.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody writes \"it is in review now\"",
+          "What holds the task up is named: one test, one approval",
+          "You see whether it runs for customers yet"
+        ],
+        "costs": [
+          "Without the task number in the name nothing shows",
+          "People without access see only a count",
+          "A status that moves by itself surprises at first"
+        ]
+      },
+      "seenIn": [
+        "Jira: development panel",
+        "GitHub: pull requests linked to an issue"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Task title, status, person, due date",
+          "Code, with the button Start a branch",
+          "Pull requests: mark, title, number, person, time, approvals, tests. At the right the state and the one next step",
+          "Branches without a pull request, with Open a pull request",
+          "Where it runs: test site and live",
+          "Two switches: what moves this task by itself",
+          "History that says what moved it"
+        ],
+        "flow": [
+          "Start a branch: the name is ready with the task number in it. Create or copy it",
+          "Push. Branch and pull request turn up here by themselves",
+          "A test fails: its name stands in red. Run tests again",
+          "All approved and passed: the button becomes Merge",
+          "After the merge the task moves to Done, with Move back in the note"
+        ],
+        "behaviour": [
+          "Anything whose name, title or commit message has WEB-14 belongs to the task. WEB-140 does not",
+          "Open pull requests first, then merged ones, newest first",
+          "A branch with a pull request is not listed twice",
+          "The task moves to Done only when no pull request is open any more",
+          "A branch moves To do to In progress, a request for review moves it to In review",
+          "It never moves a task backwards",
+          "Each automatic step is in the history with its cause"
+        ],
+        "states": [
+          "One test failed",
+          "Ready to merge",
+          "Merged, task done",
+          "No code yet: how to make it show",
+          "No access: only the counts and whom to ask"
+        ],
+        "keyboard": [
+          "Tab through titles and buttons",
+          "The focus goes from Run tests again to Merge when they pass"
+        ],
+        "phone": "State and button go under each title. Branch names wrap.",
+        "a11y": [
+          "States are words, the marks are only decoration",
+          "The running test sets the button to busy",
+          "Results are read out"
+        ],
+        "copy": [
+          "\"1 test failed: Pays with a saved card\", not \"Build #4417 failed\"",
+          "\"Moved to Done by itself: #231 was merged\"",
+          "\"Without web-14 it will not show here\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Read the state, approve and merge. No branches"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "\"All tests passed. Merge?\""
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The task number and its status after each push"
+        }
+      ],
+      "alternatives": [
+        "pull-requests/merge-box",
+        "pull-requests/pull-request-list",
+        "linked-tasks/linked-by-relation"
+      ],
+      "states": [
+        "default",
+        "ready-to-merge",
+        "merged",
+        "nothing-yet",
+        "no-access"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "projects"
+      ]
+    },
+    {
+      "id": "map-of-what-needs-what",
+      "name": "Map of what needs what",
+      "usefulness": 30,
+      "idea": "Boxes from left to right. Press one and everything that would stop with it lights up.",
+      "bestFor": "A launch or a move with 10 to 40 tasks that wait for each other.",
+      "avoidWhen": "Few tasks are linked, or people ask about dates: a time plan says more.",
+      "tradeoffs": {
+        "gains": [
+          "Shows the whole chain, not only the next step",
+          "The count makes clear what is urgent",
+          "A circle of tasks shows at once"
+        ],
+        "costs": [
+          "Useless when links are not kept up",
+          "Hard to read above about 40 boxes",
+          "Says nothing about how long things take"
+        ]
+      },
+      "seenIn": [
+        "Datadog: lineage with what comes after",
+        "BytePlus DataLeap: the path lights up, the rest is dimmed"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, one sentence, switch Hide the rest",
+          "Boxes in columns from left to right: name, status, day",
+          "Lines from each task to those that need it",
+          "At the right the chosen task: how many stop with it, whether the launch does, the list by date, and what is needed first"
+        ],
+        "flow": [
+          "Look at the map: what is on the left comes first",
+          "Press a box. It is filled, everything after it is tinted with thick lines, everything before it has a dark edge",
+          "Read the count and the list at the right. Press a name there to go on to it",
+          "Hide the rest leaves only this chain",
+          "Press again, press empty space or Escape: nothing is chosen"
+        ],
+        "behaviour": [
+          "A task stands just before the first one that needs it, so no line runs backwards",
+          "Inside a column boxes are sorted to cross few lines",
+          "It follows the chain to its end in both directions, not only one step",
+          "The rest keeps readable text and gets a pale dashed edge. It is not faded",
+          "Finished tasks stay in the map but are left out of Needed first",
+          "Two tasks that need each other get a red dashed line and a note with the way out",
+          "Links are made on the task page, not here"
+        ],
+        "states": [
+          "One task chosen",
+          "Nothing pressed",
+          "The last one chosen: only what is needed first",
+          "Many tasks: the map scrolls sideways",
+          "A circle",
+          "Nothing linked: one sentence"
+        ],
+        "keyboard": [
+          "Tab goes through the boxes",
+          "Left and right follow a line, up and down move in the column",
+          "Enter chooses, Escape clears"
+        ],
+        "phone": "The map runs from top to bottom with up to three boxes in a row. What stops with the chosen task stands below it.",
+        "a11y": [
+          "Boxes are buttons with aria-pressed and say \"Stops with the chosen one\" or \"Needed by the chosen one\"",
+          "The panel is a live region",
+          "The lines are decoration: the two lists say the same"
+        ],
+        "copy": [
+          "\"5 tasks stop with it, the launch too\"",
+          "\"Would stop\" and \"Needed first\", not \"downstream\" and \"upstream\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "task-lists/what-waits-for-what",
+          "how": "Two lists, before and after, when the map is too much"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The map to move with a finger, the panel at the side"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The map in the project room with late tasks in red"
+        }
+      ],
+      "alternatives": [
+        "task-lists/what-waits-for-what",
+        "linked-tasks/linked-by-relation",
+        "gantt/bars-and-links"
+      ],
+      "states": [
+        "default",
+        "nothing-pressed",
+        "last-one",
+        "many-tasks",
+        "a-circle",
+        "nothing-linked"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "projects",
+        "any"
+      ]
+    },
+    {
+      "id": "ask-another-team",
+      "name": "Ask another team for one thing",
+      "usefulness": 28,
+      "idea": "Your task stays yours. Another team gets one request in its list and marks it done.",
+      "bestFor": "One answer, check or approval from finance, legal or design in the middle of your task.",
+      "avoidWhen": "The other team has days of work with it: make a task of its own and link it.",
+      "tradeoffs": {
+        "gains": [
+          "Task, person and status stay as they are",
+          "The other team sees only its part",
+          "The answer stands on the task"
+        ],
+        "costs": [
+          "A second list for the other team",
+          "Requests without a note come back as questions",
+          "Big work hides as a small request"
+        ]
+      },
+      "seenIn": [
+        "TheHive: Require action, with or without a note"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Your task with its status",
+          "Asked from other teams, with the button Ask a team",
+          "Each request: what, team, by when, whether it was seen, the note, its state",
+          "A form: team, what they should do, why (optional), by when (optional)",
+          "The other team’s list, Asked of finance: what, who asks and for which task, by when, the note, Answer",
+          "The answer: a text field, Mark as done, We cannot do it"
+        ],
+        "flow": [
+          "Press Ask a team, choose the team, write one thing, press Ask",
+          "It is on their list at once. Your task stays in progress",
+          "They open it, press Answer, write what you should know, Mark as done",
+          "The answer stands under your request and you get a message",
+          "Not enough: Ask again brings the form back, filled in"
+        ],
+        "behaviour": [
+          "A request goes to a team, not to a person. The first who opens it is named as having seen it",
+          "The status of the task never changes through a request",
+          "The note is optional for asking and for done. For We cannot do it a reason is needed",
+          "Remind works once a day",
+          "Take back removes it from their list, with Undo",
+          "Waiting requests stand above finished ones",
+          "The other team can read the task and comment, not change it",
+          "Date order in the other team’s list, without a date last"
+        ],
+        "states": [
+          "One waiting, one done",
+          "Asking: the form is open",
+          "Their list",
+          "Marking as done",
+          "Done, with the answer",
+          "They cannot do it, with the reason",
+          "Asked without a note",
+          "Nothing asked"
+        ],
+        "keyboard": [
+          "Arrows choose the team, Tab goes on, Enter in the line sends",
+          "After sending the focus is back on Ask a team"
+        ],
+        "phone": "One column. The state stands under the title of each request, buttons are 44 px high.",
+        "a11y": [
+          "Each request is an article with a heading",
+          "State is in words",
+          "A missing reason is said at the field and gets the focus"
+        ],
+        "copy": [
+          "\"Waiting for Finance\", not \"Pending\"",
+          "\"What should they do?\" with \"One thing, such as: check the text\"",
+          "\"The task stays yours and in progress.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The other team answers from the message: Done, or a reason"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The request with two buttons, for teams that do not use the app"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "\"Finance: open a test account. Done?\""
+        }
+      ],
+      "alternatives": [
+        "linked-tasks/linked-by-relation",
+        "approvals/yes-no-or-ask",
+        "task-lists/a-page-for-a-task"
+      ],
+      "states": [
+        "default",
+        "asking",
+        "their-list",
+        "marking-done",
+        "done",
+        "cannot-do-it",
+        "without-a-note",
+        "nothing-asked"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "projects",
+        "support",
+        "any"
       ]
     }
   ],

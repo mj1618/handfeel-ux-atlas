@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check addresses before sending</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: 840px; margin: 0 auto; padding: var(--sp-6); }
+  h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } h1:focus { outline: 0; }
+  .note { margin: 4px 0 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  .head { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px 12px; margin-bottom: var(--sp-5); } .head > div { flex: 1; min-width: 200px; }
+  #paste { width: 100%; min-height: 260px; font-family: var(--font-mono); font-size: var(--fs-13); line-height: 22px; resize: vertical; }
+  .go { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; }
+  .run { max-width: 460px; padding: 48px 0; } .run p { margin: 0 0 12px; } .run .ui-btn { margin-top: 16px; }
+  .ui-figs { margin-bottom: 4px; }
+  .ls { margin: 0; padding: 0; list-style: none; } .ls li { display: flex; align-items: center; gap: 8px 16px; min-height: 56px; padding: 9px 0; border-bottom: 1px solid var(--line); } .ls .ui-two { flex: 1; min-width: 0; } .ls .ui-two > * { white-space: normal; overflow-wrap: anywhere; } .ls .does { display: flex; gap: 8px; } .ls del { color: var(--text-muted); } .ls ins { text-decoration: none; font-weight: var(--fw-medium); }
+  .band { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); } .band p { flex: 1; min-width: 180px; margin: 0; }
+  .end { position: sticky; bottom: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin: 0 calc(var(--sp-6) * -1); padding: 14px var(--sp-6); border-top: 1px solid var(--line); background: var(--surface); } .end .ui-choice { flex: 1; min-width: 220px; } .end .ui-error { flex-basis: 100%; margin: 0; }
+  .fix { display: flex; gap: 8px; flex: 1; min-width: 0; } .fix .ui-input { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .wrap { padding: 16px; } .ls li { gap: 8px 12px; } .fix { flex-wrap: wrap; } .fix .ui-input { flex: 1 1 100%; } .end { margin: 0 -16px; padding: 12px 16px; } .end .ui-btn { flex: 1 1 100%; } .go .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="page"></main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), esc = ui.escape, page = $('#page'), s_ = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  /* ---- What the check knows. In a real product the mail service answers this; the demo has a small table ---- */
+  const KNOWN = ['ashdownjoinery.example', 'harlow.example', 'bairdfreight.example', 'vosscouriers.example', 'oharaprint.example', 'pinehillschool.example', 'cartwrightcycles.example', 'moritadesign.example', 'castellanooptical.example', 'whitlockdental.example', 'mbekiaccounting.example', 'northernriversfamilylaw.example', 'rahimipharmacy.example', 'westgateschool.example', 'hartleyphysio.example', 'bellbird.example', 'oldmillcafe.example'];
+  const GONE = ['kenji@moritadesign.example', 'reception@westgateschool.example'], CATCH = ['bellbird.example'], BLOCKED = { 'jo.hartley@hartleyphysio.example': 'Marked your mail as spam on 4 Nov' }, THROW = ['ten-minutes.example'], ENDS = { exmaple: 'example', exampel: 'example', exampl: 'example' };
+  const PASTE = `Priya Raman <priya@harlow.example>\ntom@ashdownjoinery.example\ntom@ashdwonjoinery.example\ncallum@bairdfreight.example\ningrid@vosscouriers.example\nbridget@oharaprint.example\nsofia@pinehillschool.exmaple\nliam@cartwrightcycles.example\nkenji@moritadesign.example\nowen@castellanooptical.example\ndana@whitlockdental.example\ngrace@mbekiaccounting.example\nmarguerite.okonkwo-fitzgerald@northernriversfamilylaw.example\ninfo@rahimipharmacy.example\nahmed@rahimipharmacy.example\noffice@bellbird.example\nreception@westgateschool.example\njo.hartley@hartleyphysio.example\nliam@cartwrightcycles.example\nwinner99@ten-minutes.example\nisla.ferguson.example\nhelen@marshjoinery-old.example`;
+  const FINE = PASTE.split('\n').filter((l) => /harlow|ashdown|baird|voss|ohara|castellano|whitlock/.test(l)).join('\n');
+  const apart = (a, b) => { let row = [...b, 0].map((_, i) => i); for (let i = 1; i <= a.length; i++) { const now = [i]; for (let j = 1; j <= b.length; j++) now[j] = Math.min(row[j] + 1, now[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = now; } return row[b.length]; };
+  /* One address, one answer: good, doubt or bad, the reason, and a better spelling when there is one */
+  function judge(mail) {
+    const [who, dom = ''] = mail.split('@'), end = dom.split('.').pop();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return { v: 'bad', why: mail.includes('@') ? 'Not a whole address' : 'The @ is missing' };
+    if (BLOCKED[mail]) return { v: 'bad', why: BLOCKED[mail] }; if (GONE.includes(mail)) return { v: 'bad', why: 'This mailbox no longer exists' }; if (THROW.includes(dom)) return { v: 'bad', why: 'Throw-away address, gone after ten minutes' };
+    if (!KNOWN.includes(dom)) { const fixed = ENDS[end] ? dom.replace(/[^.]+$/, ENDS[end]) : dom, near = KNOWN.find((k) => k === fixed) ?? KNOWN.find((k) => apart(k, dom) <= 2); return near ? { v: 'bad', why: 'Typing error', to: `${who}@${near}` } : { v: 'bad', why: `There is no ${dom}` }; }
+    if (/^(info|office|admin|sales|hello)$/.test(who)) return { v: 'doubt', why: CATCH.includes(dom) ? 'Accepts every address, so nobody can tell if it is read' : 'Shared by several people. One of them may complain' };
+    return { v: 'good', why: 'Mail arrives' };
+  }
+  let list = [], twice = 0, tab = 'bad', text = PASTE, timer, edit = '', okd = false;
+  const of = (v) => list.filter((x) => x.v === v);
+  const split = (t) => t.split(/[\n,;]+/).map((l) => (/<([^>]+)>/.exec(l)?.[1] ?? l).trim().toLowerCase()).filter(Boolean);
+  function check() { const all = split(text), one = [...new Set(all)]; twice = all.length - one.length; list = one.map((mail) => ({ mail, ...judge(mail) })); tab = of('bad').length ? 'bad' : of('doubt').length ? 'doubt' : 'good'; okd = false; }
+
+  /* ---- Paste, wait, answer, done ---- */
+  function paste() {
+    page.innerHTML = `<div class="head"><div><h1 tabindex="-1">Check addresses</h1><p class="note">We ask each mail server if the mailbox is there. Nobody gets a mail.</p></div></div><div class="ui-field"><label class="ui-label" for="paste">Addresses, one per line or with commas</label><textarea class="ui-textarea" id="paste" spellcheck="false" autocapitalize="off" placeholder="name@company.example">${esc(text)}</textarea></div><div class="go"><button class="ui-btn ui-btn--primary" id="go"></button><span class="ui-small ui-muted">Names in front, as in Priya Raman &lt;priya@harlow.example&gt;, are fine.</span></div>`;
+    const count = () => { text = $('#paste').value; const n = split(text).length; $('#go').textContent = n ? `Check ${s_(n, 'address', 'addresses')}` : 'Check addresses'; $('#go').disabled = !n; }; $('#paste').addEventListener('input', count); count(); $('#go').onclick = () => { check(); run(); };
+  }
+  function run(stay) {
+    const n = list.length, bar = () => `<div class="run" role="status"><p><b id="n">0 of ${n}</b> checked</p><progress class="ui-progress" id="bar" max="${n}" value="0" aria-label="Checking"></progress><p class="note">You can leave this page. The answer waits for you.</p><button class="ui-btn" id="stop">Stop</button></div>`;
+    page.innerHTML = `<div class="head"><div><h1 tabindex="-1">Checking ${s_(n, 'address', 'addresses')}</h1></div></div>${bar()}`; $('h1').focus({ focusVisible: false }); let i = stay ? 9 : 0; const show = () => { $('#n').textContent = `${i} of ${n}`; $('#bar').value = i; }; show(); $('#stop').onclick = () => { clearInterval(timer); paste(); $('#go').focus(); };
+    if (!stay) timer = setInterval(() => { i = Math.min(n, i + 1); show(); if (i === n) { clearInterval(timer); setTimeout(() => { answer(); $('h1').focus({ focusVisible: false }); ui.say(`${of('good').length} good, ${of('doubt').length} doubtful, ${of('bad').length} bad`); }, 200); } }, 60);
+  }
+  const NOTE = { good: 'Mail arrives here.', doubt: 'These may arrive. They are left out unless you keep them.', bad: 'Mail would come back. None of these is added.' };
+  function row(x) {
+    if (edit === x.mail) return `<li><form class="fix" data-m="${esc(x.mail)}"><input class="ui-input" aria-label="Correct ${esc(x.mail)}" value="${esc(x.to ?? x.mail)}" type="text" inputmode="email" autocapitalize="off" spellcheck="false"><button class="ui-btn ui-btn--lg">Check</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--lg" data-do="cancel">Cancel</button></form></li>`;
+    const b = (d, t, l) => `<button class="ui-btn ui-btn--sm" data-do="${d}" data-m="${esc(x.mail)}" aria-label="${l ?? t} ${esc(x.mail)}">${t}</button>`;
+    return `<li><span class="ui-two"><span>${x.to ? `<del>${esc(x.mail)}</del>` : esc(x.mail)}</span><small>${esc(x.why)}${x.to ? `. Did you mean <ins>${esc(x.to)}</ins>?` : ''}</small></span><span class="does">${x.v === 'bad' ? (x.to ? b('use', 'Correct') : /spam/.test(x.why) ? '' : b('edit', 'Edit')) : x.v === 'doubt' ? b('keep', 'Keep') : ''}</span></li>`;
+  }
+  function answer() {
+    const n = { good: of('good').length, doubt: of('doubt').length, bad: of('bad').length }, l = of(tab), typo = of('bad').filter((x) => x.to).length;
+    page.innerHTML = `<div class="head"><div><h1 tabindex="-1">${s_(list.length, 'address', 'addresses')} checked</h1><p class="note">${twice ? `${twice === 1 ? 'One was' : `${twice} were`} in the list twice and counted once.` : 'None was in the list twice.'}</p></div><button class="ui-btn" id="again">Check another list</button></div>
+      <div class="ui-figs" role="tablist" aria-label="Result">${[['good', 'Good', ''], ['doubt', 'Doubtful', ''], ['bad', 'Bad', n.bad ? ' ui-fig--bad' : '']].map(([k, t, c]) => `<button class="ui-fig${c}" role="tab" data-value="${k}" aria-selected="${k === tab}" aria-controls="panel"><b>${n[k]}</b><span>${t}</span></button>`).join('')}</div>
+      <div id="panel"><div class="band"><p class="ui-small ui-muted">${l.length ? NOTE[tab] : tab === 'bad' ? 'No bad address in this list.' : tab === 'doubt' ? 'No doubtful address in this list.' : 'No good address in this list yet.'}</p>${tab === 'bad' && typo > 1 ? `<button class="ui-btn ui-btn--sm" data-do="all">Correct ${typo} typing errors</button>` : ''}${tab === 'bad' && n.bad ? '<button class="ui-btn ui-btn--sm" data-do="drop">Remove the bad ones</button>' : ''}</div><ul class="ls">${l.map(row).join('')}</ul></div>
+      ${n.good ? `<div class="end"><label class="ui-choice"><input class="ui-check" type="checkbox" id="ok"${okd ? ' checked' : ''}><span>These people agreed to get our mail</span></label><button class="ui-btn ui-btn--primary" id="add">Add ${s_(n.good, 'good address', 'good addresses')}</button><p class="ui-error" id="ok-e" hidden>${ui.icon('alert', 'sm')}<span>Tick this first. A working address is not yet a yes to your newsletter.</span></p></div>` : ''}`;
+    $('#again').onclick = () => { paste(); $('#paste').focus(); $('#paste').select(); };
+    if (n.good) { $('#ok').onchange = () => { okd = $('#ok').checked; $('#ok-e').hidden = true; $('#ok').removeAttribute('aria-invalid'); }; $('#add').onclick = () => { if (!okd) { $('#ok-e').hidden = false; $('#ok').setAttribute('aria-invalid', 'true'); $('#ok').focus(); return; } done(n); }; }
+  }
+  function done(n) { page.innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3 tabindex="-1">${s_(n.good, 'address', 'addresses')} added to your subscribers</h3><p>${n.bad + n.doubt ? `${s_(n.bad + n.doubt, 'address was', 'addresses were')} left out.` : 'None was left out.'}</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Check another list</button></div></div>`; $('h3').focus({ focusVisible: false }); $('#again').onclick = () => { text = ''; paste(); $('#paste').focus(); }; }
+  /* Every change can be taken back, and moves one row from one figure to another */
+  function change(fn, say, focus) { const was = list; list = fn(list); edit = ''; answer(); (focus ? $(focus) : $('#panel .does .ui-btn') ?? $('.ui-fig[aria-selected="true"]'))?.focus({ focusVisible: false }); ui.toast(say, { action: 'Undo', onAction() { list = was; answer(); $('.ui-fig[aria-selected="true"]').focus({ focusVisible: false }); } }); }
+  const swap = (l, from, to) => l.some((y) => y.mail === to) ? l.filter((y) => y.mail !== from) : l.map((y) => (y.mail === from ? { mail: to, ...judge(to) } : y));
+  page.addEventListener('ui:change', (e) => { const v = e.detail?.value; if (!e.target.closest?.('.ui-figs') || !v || v === tab) return; tab = v; edit = ''; answer(); $('.ui-fig[aria-selected="true"]').focus({ focusVisible: false }); });
+  page.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const m = b.dataset.m, x = list.find((y) => y.mail === m);
+    if (b.dataset.do === 'use') change((l) => swap(l, m, x.to), list.some((y) => y.mail === x.to) ? `${x.to} was in the list already` : `Corrected to ${x.to}`);
+    if (b.dataset.do === 'all') { const t = of('bad').filter((y) => y.to); change((l) => t.reduce((a, y) => swap(a, y.mail, y.to), l), `${t.length} typing errors corrected`); }
+    if (b.dataset.do === 'drop') { const n = of('bad').length; change((l) => l.filter((y) => y.v !== 'bad'), `${s_(n, 'bad address', 'bad addresses')} removed`); }
+    if (b.dataset.do === 'keep') change((l) => l.map((y) => (y.mail === m ? { ...y, v: 'good', why: 'Kept by you' } : y)), `${m} is kept`);
+    if (b.dataset.do === 'edit') { edit = m; answer(); const i = $('.fix input'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+    if (b.dataset.do === 'cancel') { const was = edit; edit = ''; answer(); $(`[data-do="edit"][data-m="${CSS.escape(was)}"]`)?.focus(); }
+  });
+  page.addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.closest('.fix')) $('[data-do="cancel"]').click(); });
+  page.addEventListener('submit', (e) => { const f = e.target.closest('.fix'); if (!f) return; e.preventDefault(); const v = $('.fix input').value.trim().toLowerCase(), was = f.dataset.m, r = judge(v); change((l) => swap(l, was, v), r.v === 'good' ? `${v} is good` : `${v}: ${r.why.toLowerCase()}`); });
+  document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); if (s === 'paste') return paste(); if (s === 'empty') { text = ''; return paste(); } if (s === 'all-good') text = FINE.split('\n').filter((l) => !l.includes('ashdwon')).join('\n'); check(); if (s === 'checking') return run(true); if (s === 'doubtful') tab = 'doubt'; if (s === 'added') return done({ good: of('good').length, doubt: of('doubt').length, bad: of('bad').length }); answer(); });
+})();
+</script>
+</body>
+</html>

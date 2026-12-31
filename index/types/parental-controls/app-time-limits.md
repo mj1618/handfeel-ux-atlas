@@ -3,7 +3,7 @@
 
 All apps with today’s use; for each one choose minutes a day, always allowed or blocked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Children with a device of their own, where one or two apps take all the time.

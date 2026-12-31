@@ -88,3 +88,4 @@ The same order in one column, Pause and Stop all under the title. The list of fi
 - [Background upload queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
 - Alternative to [Go on where it stopped](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/go-on-where-it-stopped.md): A job that broke off shows how far it came. Go on from there, or begin again.
+- Alternative to [Tip of the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/tip-now-and-then.md) in Product tours, hints and what’s new: A small card teaches one trick at the start of the day, while loading, or in an empty corner.

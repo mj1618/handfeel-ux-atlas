@@ -3,7 +3,7 @@
 
 The row shows only the tools for the thing you selected: text, table or picture.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Editors for pages, documents, emails, forms and designs, where each kind of thing has its own few tools.

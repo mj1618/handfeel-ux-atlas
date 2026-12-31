@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store credit in several pots</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+main { max-width: 1040px; margin-inline: auto; padding: 40px 32px 56px; display: grid; gap: 32px; } main > * { min-width: 0; } p { text-wrap: pretty; }
+h1 { font-size: var(--fs-16); font-weight: var(--fw-medium); } .left { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .q { color: var(--text-muted); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px 48px; align-items: start; } .two[data-one] { grid-template-columns: minmax(0, 640px); }
+.pots { margin-top: 8px; border-bottom: 1px solid var(--line); } .pot { border-top: 1px solid var(--line); } .pot summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; gap: 2px 16px; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; } .pot summary::-webkit-details-marker { display: none; } .pot summary:hover .nm { text-decoration: underline; text-underline-offset: 3px; }
+.pot .nm { font-weight: var(--fw-medium); } .pot .amt { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .pot small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pot .soon { color: var(--warn); font-weight: var(--fw-medium); } .pot .ui-icon { transition: rotate var(--dur-2) var(--ease-out); } .pot[open] .ui-icon { rotate: 180deg; }
+.log { padding: 0 32px 14px 0; } .log li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font-size: var(--fs-13); line-height: 20px; } .log + p { padding: 0 32px 14px 0; font-size: var(--fs-13); line-height: 20px; }
+.try { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; } .try > * { min-width: 0; } .use li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); } .use .ui-choice { min-height: 24px; align-items: start; } .use .no { color: var(--text-muted); } .use small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.pay { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; border-top: 1px solid var(--line-press); font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .try .ui-segment { width: 100%; } .try .ui-segment button { flex: 1; }
+.ended { margin-top: 12px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .try { max-width: 560px; } }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; gap: 24px; } .try { padding: 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <div><h1 tabindex="-1">Your credit</h1><p class="left" id="left"></p><p id="say"></p><a class="ui-btn" id="more" href="#add" hidden style="margin-top:16px">Add a gift card</a></div>
+  <div class="two" id="two">
+    <section aria-labelledby="pt"><h2 id="pt"></h2><p class="q ui-small" id="rule">What ends first is spent first.</p><div class="pots" id="pots"></div><p class="q ui-small ended" id="ended"></p></section>
+    <section class="try" id="try" aria-labelledby="tt"><h2 id="tt">What it pays on your next order</h2>
+      <span class="ui-segment" role="group" aria-label="What you buy" id="what"><button type="button" aria-pressed="true" data-value="r">Dinner</button><button type="button" aria-pressed="false" data-value="s">Kitchen shop</button></span>
+      <div class="ui-field"><label class="ui-label" for="sum">Order total</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal" autocomplete="off" aria-describedby="sum-e"></div><p class="ui-error" id="sum-e" hidden><i data-ui-icon="alert sm"></i><span>Write an amount, such as 85</span></p></div>
+      <ul class="use" id="use"></ul><p class="pay"><span>You still pay</span><span id="pay" role="status"></span></p></section>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, money } = ui, D = ui.date, today = D.today();
+const day = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]}${d.getFullYear() > 2027 ? ` ${d.getFullYear()}` : ''}`; };
+/* id, name, amount, last day, where (r restaurant, s kitchen shop), history */
+const POTS = [
+  { id: 'meal', name: 'Staff meals, December', n: 40, end: '2026-12-31', on: 'r', from: 'From your employer. A new $60.00 comes on 1 January.', log: [['1 Dec', 'December amount', 60], ['11 Dec', 'Lunch', -20]] },
+  { id: 'bday', name: 'Birthday credit', n: 20, end: '2027-01-17', on: 'rs', from: 'A present from us.', log: [['17 Dec', 'Happy birthday', 20]] },
+  { id: 'gift', name: 'Gift card from Daniel', n: 4.5, end: '2029-12-02', on: 'rs', from: 'Card HK7Q.', log: [['2 Dec', 'Card added', 50], ['19 Dec', 'Order 4471, cookware', -45.5]] },
+  { id: 'back', name: 'Refund for order 4390', n: 32, end: '', on: 'rs', from: 'You can also have this back on your card.', log: [['14 Nov', 'Saucepan sent back', 32]] }];
+let pots = [], what = 'r', keep = new Set();
+const WHERE = { r: 'Restaurant only', s: 'Kitchen shop only', rs: 'Restaurant and kitchen shop' };
+const days = (p) => p.end ? Math.round((D.fromIso(p.end) - today) / 864e5) : 1e6, order = () => [...pots].sort((a, b) => days(a) - days(b) || a.on.length - b.on.length || a.n - b.n);
+const ends = (p) => { const n = days(p); return !p.end ? 'Never ends' : !n ? 'Ends today at midnight' : n === 1 ? 'Ends tomorrow' : n <= 21 ? `Ends ${day(p.end)}, in ${n} days` : `Ends ${day(p.end)}`; };
+const val = () => { const t = $('#sum').value.replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$/.test(t) && +t > 0 ? +t : null; };
+function drawPots() {
+  const all = pots.reduce((s, p) => s + p.n, 0), o = order(), first = o.find((p) => days(p) <= 21);
+  $('#left').textContent = money(all); $('#say').innerHTML = !all ? 'Refunds, presents and gift cards gather here.' : first ? `<b>${money(first.n)}</b> of it ${ends(first).replace('Ends', 'ends')}.` : 'None of it ends soon.';
+  $('#pt').textContent = pots.length === 1 ? 'Where it comes from' : `In ${pots.length} pots`; $('#pots').parentElement.hidden = !all; $('#try').hidden = !all; $('#more').hidden = !!all; $('#two').toggleAttribute('data-one', !all); $('#rule').hidden = pots.length < 2;
+  $('#pots').innerHTML = o.map((p) => `<details class="pot" name="pot"><summary><span><span class="nm">${p.name}</span><small><span class="${days(p) <= 7 ? 'soon' : ''}">${ends(p)}</span></small><small>${WHERE[p.on]}</small></span><span class="amt">${money(p.n)}</span>${icon('chevron-down', 'sm')}</summary><ul class="log">${p.log.map(([d, t, a]) => `<li><span>${d}, ${t}</span><span class="ui-num">${a > 0 ? '+' : ''}${money(a)}</span></li>`).join('')}</ul><p class="q">${p.from}</p></details>`).join('');
+}
+/* Pots pay in the order they end. A pot that is not for this kind of order, or is kept, is passed over. */
+function drawUse() {
+  const total = val(); $('#pay').textContent = total === null ? '' : ''; if (total === null) { $('#use').innerHTML = ''; $('#pay').textContent = 'Nothing yet'; return; }
+  let rest = Math.round(total * 100); const id = document.activeElement?.dataset?.pot;
+  $('#use').innerHTML = order().map((p) => {
+    const ok = p.on.includes(what), on = ok && !keep.has(p.id), n = on ? Math.min(rest, Math.round(p.n * 100)) : 0; rest -= n; const left = Math.round(p.n * 100) - n;
+    const why = !ok ? WHERE[p.on] : keep.has(p.id) ? 'Kept for later' : !n ? 'Not needed' : left ? `${money(left / 100)} stays` : '';
+    return `<li class="${n ? '' : 'no'}"><label class="ui-choice"><input class="ui-check" type="checkbox" data-pot="${p.id}" ${on ? 'checked' : ''} ${ok ? '' : 'disabled'}><span class="ui-choice__text"><span>${p.name}</span>${why ? `<small>${why}</small>` : ''}</span></label><span class="ui-num">${n ? money(-n / 100) : ''}</span></li>`; }).join('');
+  $('#pay').textContent = rest ? money(rest / 100) : 'Nothing'; if (id) $(`[data-pot="${id}"]`)?.focus();
+}
+const err = (on) => { $('#sum-e').hidden = !on; $('#sum').setAttribute('aria-invalid', String(on)); };
+$('#what').addEventListener('ui:change', (e) => { what = e.detail.value; drawUse(); });
+$('#sum').addEventListener('input', () => { err(false); drawUse(); }); $('#sum').addEventListener('change', () => { const n = val(); err(n === null); if (n !== null) ui.write($('#sum'), n.toFixed(2)); });
+$('#use').addEventListener('change', (e) => { const id = e.target.dataset.pot; e.target.checked ? keep.delete(id) : keep.add(id); drawUse(); });
+document.addEventListener('ui:state', () => { const s = ui.state; keep = new Set(s === 'kept-for-later' ? ['bday'] : []); what = s === 'shop-order' ? 's' : 'r'; $$('#what button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === what)));
+  pots = s === 'empty' ? [] : s === 'one-pot' ? [POTS[3]] : POTS.map((p) => ({ ...p, end: s === 'ends-today' && p.id === 'meal' ? '2026-12-28' : p.end })); $('#sum').value = { 'covers-all': '54.00', 'shop-order': '74.00', 'one-pot': '85.00' }[s] ?? '120.00';
+  $('#ended').textContent = s === 'empty' || s === 'one-pot' ? '' : 'Ended on 30 November: $10.00 welcome credit.'; err(false); drawPots(); drawUse(); if (s === 'pot-open') $('.pot:nth-child(3)').open = true; });
+</script>
+</body>
+</html>

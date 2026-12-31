@@ -3,7 +3,7 @@
  "name": "Health app screens",
  "section": "page-examples",
  "job": "Prepare a patient visit, write it down, and make sure the next step happens.",
- "summary": "Five whole pages: visit workspace, patient portal, check-in form, results inbox and AI note review.",
+ "summary": "Six whole pages: visit workspace, day list, patient portal, check-in form, results inbox and AI note review.",
  "usefulness": 40,
  "aka": [
   "clinic software",
@@ -16,7 +16,13 @@
   "medical dashboard",
   "practice management",
   "healthcare UI",
-  "doctor dashboard"
+  "doctor dashboard",
+  "clinic day list",
+  "today's patients",
+  "doctor's day",
+  "unsigned notes",
+  "open charts",
+  "appointments list for a clinic"
  ],
  "tags": [
   "health",
@@ -28,7 +34,8 @@
   "test results",
   "check-in",
   "privacy",
-  "page layout"
+  "page layout",
+  "day list"
  ],
  "decide": [
   {
@@ -55,6 +62,11 @@
    "if": "The visit is recorded and an AI writes the note",
    "use": "ai-visit-note-review",
    "because": "It sends the eye to the few sentences that do not match what was said, instead of asking people to reread everything."
+  },
+  {
+   "if": "Notes stay open after the visits and doctors finish them in the evening",
+   "use": "day-list-with-open-notes",
+   "because": "It counts what is left, names the missing part, and leads from one note to the next."
   }
  ],
  "compare": {
@@ -90,6 +102,14 @@
     "Every medicine answered one by one",
     "Made for it",
     "Low: a form with memory"
+   ],
+   "day-list-with-open-notes": [
+    "The doctor, all day",
+    "What is left to write?",
+    "Seconds, then the evening round",
+    "No signature with empty parts",
+    "Good: one block a visit",
+    "Medium: rules for complete notes"
    ],
    "test-results-inbox": [
     "Whoever ordered the tests",
@@ -300,6 +320,33 @@
    "howUsed": "Reminders for a visit, test or screening that the doctor asked for and that patients can book themselves. Basis for “For you to do”.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "Processing unsigned clinical notes",
+   "url": "https://learn.dentrixascend.com/courses/clinical-essentials-for-teams/lessons/charting/topic/processing-unsigned-clinical-notes/",
+   "publisher": "Dentrix Ascend",
+   "howUsed": "A list of unsigned notes, today first, to go through every day in the evening or the morning. Basis for day-list-with-open-notes.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "Dentrix Ascend"
+  },
+  {
+   "title": "Sign-off stage",
+   "url": "https://help.athenahealth.com/ohelp/Content/5_4C_Sign-off_Stage_PH.htm",
+   "publisher": "athenahealth",
+   "howUsed": "Signing as the last stage of a visit, after the documentation is complete.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "athenaClinicals"
+  },
+  {
+   "title": "Appointments",
+   "url": "https://preclinic.dreamstechnologies.com/html/template/appointments.html",
+   "publisher": "Preclinic",
+   "howUsed": "The usual appointments table of a clinic with doctor, patient, time and status. It does not say what is left to write.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "Preclinic"
   }
  ],
  "variants": [
@@ -439,7 +486,7 @@
      "as": "alternative"
     },
     {
-     "ref": "patient-forms/video-visit-with-notes",
+     "ref": "health-screen/day-list-with-open-notes",
      "as": "alternative"
     }
    ],
@@ -742,6 +789,121 @@
    "previewPhone": "web/page-examples/health-screen/previews/pre-visit-check-in-phone.jpg"
   },
   {
+   "id": "day-list-with-open-notes",
+   "name": "Today's patients with open notes",
+   "usefulness": 36,
+   "idea": "The doctor’s day in order; each visit says what is still missing in its note, with a button to finish it.",
+   "bestFor": "Doctors, therapists and vets who see many patients and write part of the notes later.",
+   "avoidWhen": "Reception needs to see who has arrived. That is a front desk, not this list.",
+   "tradeoffs": {
+    "gains": [
+     "The end of the day is a number that goes to zero",
+     "Says what is missing, not only \"open\"",
+     "Finishing one note opens the next"
+    ],
+    "costs": [
+     "Works only if the product knows which parts a note needs",
+     "Signing several at once invites signing unread"
+    ]
+   },
+   "seenIn": [
+    "Dentrix Ascend",
+    "athenaClinicals",
+    "Preclinic"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: \"6 notes left to finish\", below it the time and how many patients are still to come",
+     "Button \"Sign the 2 that are written\"",
+     "A strip for a note from an earlier day",
+     "Tabs: All visits, To finish",
+     "Rows by time: time, name and reason, what is missing, button. A line marks now",
+     "Side panel: the note with its empty parts as fields, and \"Sign and open next\""
+    ],
+    "flow": [
+     "Look at the title between two patients or at the end of the day",
+     "Press Finish note: the panel opens with the cursor in the empty part",
+     "Write it, sign a waiting prescription, and press Sign and open next",
+     "The next open note comes up, until none is left",
+     "Or sign all notes that only lack the signature, after one look at each"
+    ],
+    "behaviour": [
+     "Order is the order of the day and never changes. Signed visits stay, in grey",
+     "What can be missing: a part of the note, a prescription to sign, the signature",
+     "Sign is off until nothing else is missing, and the foot says how many parts are",
+     "A patient who did not come needs no note",
+     "A note from an earlier day stands above the list until it is done, with its age",
+     "What is typed is kept when the panel closes",
+     "Signing can be undone from the toast"
+    ],
+    "states": [
+     "Default: 4:40 pm, 5 open today and one from last week",
+     "To finish: only the open ones",
+     "Note open: the empty part has the cursor",
+     "Morning: nobody seen yet, nothing open",
+     "Day finished: \"You are done for today\""
+    ],
+    "keyboard": [
+     "Tab to a button, Enter opens the note",
+     "Escape closes the panel, focus goes back to the row"
+    ],
+    "phone": "Each visit is a block: time at the left; name, what is missing and the button below each other. The note fills the screen.",
+    "a11y": [
+     "What is missing is text with an icon, never colour alone",
+     "The foot of the note announces how many parts are missing",
+     "Buttons carry the name of the patient"
+    ],
+    "copy": [
+     "\"Plan is empty\", \"Written, not signed\", \"Prescription not signed\"",
+     "\"Finish note\", not \"Edit\"",
+     "\"You are done for today\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "For the way home: only To finish, with dictation"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "task-lists-on-watch",
+     "how": "How many notes are open"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Plan for Joan: nose spray, back in 2 weeks\" fills the part"
+    }
+   ],
+   "alternatives": [
+    "clinical-visit-workspace",
+    "booking-screen/front-desk",
+    "ai-visit-note-review"
+   ],
+   "states": [
+    "default",
+    "to-finish",
+    "note-open",
+    "morning",
+    "day-finished"
+   ],
+   "height": 1000,
+   "width": "full",
+   "apps": [
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/health-screen/day-list-with-open-notes.html",
+   "preview": "web/page-examples/health-screen/previews/day-list-with-open-notes.jpg",
+   "previewSize": [
+    1020,
+    850
+   ],
+   "previewPhone": "web/page-examples/health-screen/previews/day-list-with-open-notes-phone.jpg"
+  },
+  {
    "id": "test-results-inbox",
    "name": "Test results inbox",
    "usefulness": 34,
@@ -1023,7 +1185,7 @@
      "as": "alternative"
     },
     {
-     "ref": "medical-notes/dictate-by-field",
+     "ref": "health-screen/day-list-with-open-notes",
      "as": "alternative"
     }
    ],

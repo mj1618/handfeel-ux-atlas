@@ -84,6 +84,7 @@ Stays beside the button, that is the point of it: same 300 px panel (272 px on t
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
 - [Popover form](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
 - Alternative to [Two-press confirm button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/press-again-to-confirm.md) in Buttons: The first press turns it red and asks. The second press does it.
+- Alternative to [Dialog that blocks one panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/blocks-only-its-part.md) in Dialogs: Only the panel the question is about goes dark; the rest of the page can still be used.
 
 ## Tested by agents, not by people
 

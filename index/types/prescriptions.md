@@ -4,7 +4,7 @@
 Prescribe safely, agree on a treatment, and note how it goes.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: e-prescribing, eRx, prescription writer, prescription form, prescription print, drug order form, write a prescription, prescribing, sig builder, informed consent, procedure consent, treatment consent form, shared decision making, symptom diary, symptom tracker, pain log, pain diary, body chart, pregnancy tracker, pregnancy app, due date calculator, pregnancy wheel, antenatal record, maternity notes, prenatal record.
+9 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: e-prescribing, eRx, prescription writer, prescription form, prescription print, drug order form, write a prescription, prescribing, sig builder, informed consent, procedure consent, treatment consent form, shared decision making, symptom diary, symptom tracker, pain log, pain diary, body chart, pregnancy tracker, pregnancy app, due date calculator, pregnancy wheel, antenatal record, maternity notes, prenatal record, CPOE, clinical order entry, order entry, order basket, order set, test ordering, lab orders, clinical orders.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If expecting parents open the app every week: **Pregnancy week by week** (`pregnancy-week-by-week`). One screen per week: the size, what changes and what to arrange.
 - If somebody needs the due date, or has two dates that disagree: **Due date calculator with wheel** (`due-date-wheel`). It counts from a period, a scan or a transfer, and says which date to keep.
 - If a midwife or doctor follows a pregnancy over many visits: **Antenatal record timeline** (`antenatal-record`). Every visit is in order of weeks, with the measurements and what comes next.
+- If one visit leads to tests, medicines and care together: **Order basket for tests and medicines** (`basket-of-orders`). Everything is gathered in one place, checked for doubles and signed once.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Symptom log with chips and strength | How do I feel today? | Patients | Symptoms to press | A symptom, then strength | 10 to 20 seconds | Best place for it |
 | Treatment plan consent | Which treatment do I want? | Patients | Three choices with dots | Choose and sign | Minutes, once | Long page, stacked |
 | Pain body map | Where does it hurt? | Patients, physiotherapists | The coloured place | A place on the body | 20 to 30 seconds | Good, one side a time |
+| Order basket for tests and medicines | What does this patient need now? | Doctors on wards, in clinics | The basket and its warnings | Sign all orders | One to two minutes | Good, basket below |
 | Due date calculator with wheel | When is the baby due? | Parents, midwives | The due date | Type a date or turn | Seconds | Good, wheel below |
 | Antenatal record timeline | Is everything all right? | Midwives, doctors, parents | Visits by week | Add visit | A minute a visit | Good, same timeline |
 | One-line prescription entry | The same, but typed | Fast prescribers | The line you type | Enter, then sign | A few seconds | Works, needs typing |
@@ -58,17 +60,22 @@ Compare the treatments as 100 dots each, ask your question, then sign for the on
 Press the place on a body, front or back, then slide to how strong it is. Best for: Physiotherapy, pain clinics, sports injuries, and before a first visit. Avoid when: People log many things that have no place, such as tiredness.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/pain-body-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/pain-body-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/pain-body-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/pain-body-map.html)
 
-### 6. Due date calculator with wheel (`due-date-wheel`)
+### 6. Order basket for tests and medicines (`basket-of-orders`)
+
+Tests, medicines, diet and nursing gather in one basket; a ready set fills it, one signature sends it. Best for: Hospitals and clinics where one decision leads to several orders to different places. Avoid when: You only prescribe medicines. The form with the label beside it is shorter.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/basket-of-orders.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/basket-of-orders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/basket-of-orders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/basket-of-orders.html)
+
+### 7. Due date calculator with wheel (`due-date-wheel`)
 
 Type a date or turn the wheel; it shows the due date, the week today and the scan dates. Best for: Clinics, midwives and health websites, as one page or inside a record. Avoid when: People need this only once in an app: ask for the due date and leave the wheel out.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/due-date-wheel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/due-date-wheel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/due-date-wheel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/due-date-wheel.html)
 
-### 7. Antenatal record timeline (`antenatal-record`)
+### 8. Antenatal record timeline (`antenatal-record`)
 
 Every visit and scan in order of weeks, what is planned below today, high values in red. Best for: Midwives, clinics and the booklet parents carry with them. Avoid when: Parents only want to know what happens this week.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/antenatal-record.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/antenatal-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/antenatal-record-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/antenatal-record.html)
 
-### 8. One-line prescription entry (`one-line-prescription`)
+### 9. One-line prescription entry (`one-line-prescription`)
 
 Type “cefalexin 500 1 bd 7d”; it shows what it understood, and Enter adds it. Best for: Hospital doctors and busy clinics, where people write many prescriptions and know the short forms. Avoid when: People prescribe rarely, or work mostly by touch.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/one-line-prescription.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/one-line-prescription.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/one-line-prescription-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/one-line-prescription.html)
@@ -89,6 +96,6 @@ Type “cefalexin 500 1 bd 7d”; it shows what it understood, and Enter adds it
 
 ## Often used with it
 
-[Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md), [Diagnoses and medical codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists.md), [Medical calculators and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators.md), [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md)
+[Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md), [Diagnoses and medical codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists.md), [Medical calculators and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators.md), [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=prescriptions. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.json

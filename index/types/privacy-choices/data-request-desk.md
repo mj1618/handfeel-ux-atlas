@@ -3,7 +3,7 @@
 
 Staff side: requests sorted by legal date, each with identity check, search and reply.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that get more than a few requests a month, or whose data lies in several systems and on paper.
@@ -89,6 +89,7 @@ The list first. A request opens over the whole screen with “All requests” to
 - [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Queue with a stop line](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/safe-to-stop.md) in Work queues and triage: Say when you are back. A line in the list shows how far you must get before you can stop.
 - [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+- Alternative to [Consent record (proof of consent)](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/proof-of-consent.md): Staff side: every yes and no of a person with date, place and the exact text they saw.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Icon, name and Install at the top, large pictures of the app under it, then reviews.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: App stores, add-on directories and marketplaces where people see an app for the first time.

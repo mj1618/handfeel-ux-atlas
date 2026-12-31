@@ -3,7 +3,7 @@
 
 One post under another, newest first, with a clear end after the new ones.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and middle-sized communities, team news, and anything mostly read on a phone.

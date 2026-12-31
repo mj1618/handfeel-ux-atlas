@@ -3,7 +3,7 @@
 
 Each setting has a test value and a live value. Tick what differs and move it to live.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prices, tax, checkout, automations: settings that customers feel and that can be tried out first.
@@ -78,3 +78,4 @@ Each setting is a block: name and tick, below it Test and Live side by side with
 - [Draft and publish](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
 - [A/B tests and feature rollouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md): Show a change to some people first, compare, then give it to everybody or take it back.
 - [Approval by a second admin](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes/second-admin-approval.md): You ask, another admin sees old and new value and says yes. Until then nothing changes.
+- Alternative to [Several changes put live together](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes/several-changes-as-one.md): Collect linked settings and texts under one name, try them as one, then put all live or take all back.

@@ -67,6 +67,6 @@ Fill in a short form, then see who is checking it and when you get an answer. Be
 
 ## Often used with it
 
-[First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md)
+[First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md), [Changes to important settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=test-and-live-mode. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.json

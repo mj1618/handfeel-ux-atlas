@@ -85,7 +85,7 @@ Trade above the tabs. Initials go, place and vote button stay at the left and ri
 
 - [Curated collections directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/curated-collections-directory.md): An editor's themed picks come first, each with a reason. Categories follow.
 - [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
-- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people, groups and websites I follow have posted, answer, and know when I am up to date.
 - [Filterable directory list](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/filterable-directory-list.md): Every entry in one table, with filters at the side to make it short.
 - Alternative to [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/public-roadmap-with-shipped-items.md) in Changelog and release pages: Ideas, plans, current work and shipped items stand side by side, and people vote.
 - Alternative to [Leaderboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/leaderboard.md) in Lists and feeds: People in order of their score: the top five, then your own place with its neighbours.

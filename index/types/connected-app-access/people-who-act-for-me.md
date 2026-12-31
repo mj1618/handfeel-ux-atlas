@@ -77,4 +77,4 @@ Rows in one column, Change and Stop share the width. The window comes up from th
 
 - [Switch to act for someone](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/switch-to-act-for-someone.md): Choose a person you act for. A bar says so until you switch back, and work is signed for both.
 - [Temporary access](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
-- [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md): Ask for time off, answer requests, and see who is away.
+- [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md): Ask for time off, answer requests, see who is away, and set the rules.

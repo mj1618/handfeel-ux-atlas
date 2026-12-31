@@ -3,7 +3,7 @@
 
 Connect your old app and tick what should come over: customers, orders, notes.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: Winning customers from a few known competitors, where records belong together.
@@ -88,7 +88,7 @@ Everything in one column. The time span goes under its kind, and progress bars u
 
 - [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
 - [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.
 - Alternative to [OAuth connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
 - Alternative to [Connect your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/connect-your-data.md) in First-run questions and templates: Link the calendar, bank or shop you already use; your own records appear beside the button.
 - Alternative to [Set up from your website](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/from-your-website.md) in First-run questions and templates: Enter your web address; name, logo, hours and services are found for you to check.

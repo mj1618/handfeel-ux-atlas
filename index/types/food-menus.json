@@ -3,7 +3,7 @@
  "name": "Restaurant menus and dish options",
  "section": "storefront",
  "job": "Choose a dish that suits you and order it the way you want it.",
- "summary": "Food menus for guests, with sections, pictures or an allergen filter, and ways to change a dish.",
+ "summary": "Food menus for guests: with sections, pictures, an allergen filter or only today's dishes, and ways to change a dish.",
  "usefulness": 55,
  "aka": [
   "food menu",
@@ -19,7 +19,13 @@
   "modifier groups",
   "item customisation",
   "food customizer",
-  "order at table"
+  "order at table",
+  "daily specials",
+  "specials board",
+  "dish of the day",
+  "lunch menu",
+  "menu of the week",
+  "sold out dishes"
  ],
  "tags": [
   "restaurant",
@@ -58,6 +64,11 @@
    "if": "Dishes are fixed recipes that people like to change",
    "use": "take-out-and-add",
    "because": "It starts from the finished dish, so most people change one thing or nothing."
+  },
+  {
+   "if": "The kitchen cooks something else every day",
+   "use": "todays-menu",
+   "because": "It shows only what is on today, and says at once when a dish is gone."
   }
  ],
  "compare": {
@@ -110,6 +121,13 @@
     "Follows every change",
     "Good, a longer page",
     "High: ingredients per dish"
+   ],
+   "todays-menu": [
+    "What is on today",
+    "4, or a week",
+    "Words under each dish",
+    "Very good",
+    "Daily: dishes and portions"
    ]
   }
  },
@@ -122,7 +140,9 @@
   "A chef’s choice or most ordered mark on one or two dishes",
   "Another menu for lunch and dinner, chosen by the clock",
   "A second language under each name",
-  "Prices with or without the currency sign"
+  "Prices with or without the currency sign",
+  "One menu a day, or a new one for lunch and one for dinner",
+  "The number of portions left always, or only for the last five"
  ],
  "pitfalls": [
   "A PDF as the only menu. On a phone people must zoom, it cannot be searched, and screen readers struggle.",
@@ -134,7 +154,8 @@
   "A price that drops from $21 to $17 in people’s heads when they leave out the cheese. Say once that the price stays the same.",
   "An allergy typed into the note for the kitchen. Notes get missed: have a field of its own, and ask people to tell staff.",
   "Breakfast dishes that can be ordered at 3 pm. Show the hours and move the section to the end when it is over.",
-  "Preselecting something that costs more. Choose for people only where a wrong guess does no harm."
+  "Preselecting something that costs more. Choose for people only where a wrong guess does no harm.",
+  "Yesterday’s menu still there at noon. Let the page change by date, and say when a day has no menu yet."
  ],
  "usedIn": [
   "restaurant-page-designs",
@@ -147,7 +168,8 @@
   "cart-pay-buttons",
   "status-trackers",
   "number-fields",
-  "choice-lists"
+  "choice-lists",
+  "stock-delivery-messages"
  ],
  "sources": [
   {
@@ -196,6 +218,22 @@
    "publisher": "Baymard Institute",
    "howUsed": "Reports that dietary needs had no supported path at any decision point and that options were not described on the item page.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "86 an Item",
+   "url": "https://support.toasttab.com/en/article/86-an-Item",
+   "publisher": "Toast",
+   "howUsed": "A sold-out dish can no longer be ordered online, and it stays so until it is set in stock again.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Daily Menu",
+   "url": "https://en-nz.wordpress.org/plugins/daily-menu/",
+   "publisher": "WordPress.org",
+   "howUsed": "The menu of the day changes by itself after a set hour, and the same dishes are shown as a week.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -320,11 +358,11 @@
      "as": "alternative"
     },
     {
-     "ref": "food-delivery/menu-editor-with-sections",
+     "ref": "food-menus/todays-menu",
      "as": "alternative"
     },
     {
-     "ref": "till-and-table/order-at-the-table",
+     "ref": "food-delivery/menu-editor-with-sections",
      "as": "alternative"
     }
    ],
@@ -933,7 +971,12 @@
     "commerce",
     "content"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "food-menus/todays-menu",
+     "as": "alternative"
+    }
+   ],
    "path": "web/storefront/food-menus/printed-menu-sheet.html",
    "preview": "web/storefront/food-menus/previews/printed-menu-sheet.jpg",
    "previewSize": [
@@ -941,6 +984,123 @@
     676
    ],
    "previewPhone": "web/storefront/food-menus/previews/printed-menu-sheet-phone.jpg"
+  },
+  {
+   "id": "todays-menu",
+   "name": "Today's menu and the week",
+   "usefulness": 49,
+   "idea": "Only what is on today, other days one press away, and sold-out dishes struck through as it happens.",
+   "bestFor": "Lunch places, canteens and pubs with a few dishes that change every day.",
+   "avoidWhen": "The menu is the same all year: use the menu with a bar of sections.",
+   "tradeoffs": {
+    "gains": [
+     "Four dishes instead of a long card",
+     "Nobody orders what is gone",
+     "The week lets people plan"
+    ],
+    "costs": [
+     "Somebody has to keep it right every day",
+     "Portions must be counted at the till"
+    ]
+   },
+   "seenIn": [
+    "Toast: a dish marked as sold out cannot be ordered online",
+    "Daily Menu for WordPress: today's menu, the next day's after a set hour, and the week"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name of the place and one line: lunch menu, new every day",
+     "Tabs: Today, the next days by weekday and date, Whole week",
+     "Until when lunch is served",
+     "One row for each kind: dish of the day, without meat, pizza, dessert",
+     "In a row: picture, name, description, allergens, price, how many are left",
+     "The week as a table: kinds down, days across"
+    ],
+    "flow": [
+     "The page opens on today.",
+     "Press a dish to read about it and to order it.",
+     "Press another day, or Whole week, to plan.",
+     "When the last portion goes, the row is struck through while people look at it."
+    ],
+    "behaviour": [
+     "The number left shows only for the last five portions",
+     "A sold-out row stays in its place, so nothing jumps under the finger",
+     "Portions in somebody's order are held for them",
+     "An open dish changes too: the button goes and the reason stands there",
+     "Other days can be read, not ordered",
+     "After lunch the page says when the evening menu starts"
+    ],
+    "states": [
+     "Lunch: dishes with what is left",
+     "Before lunch: from when people can order",
+     "Nearly gone: two dishes struck through",
+     "Another day: to read only",
+     "Whole week",
+     "Closed day: why, and when it opens",
+     "Lunch is over"
+    ],
+    "keyboard": [
+     "Tab goes to the days, arrow keys move between them",
+     "Tab goes on to the dishes, Enter opens one",
+     "Escape closes the dish, and the focus returns to its row"
+    ],
+    "phone": "The days scroll sideways. A dish opens as a sheet from below. The week becomes a list for each day.",
+    "a11y": [
+     "The days are tabs, today is the first",
+     "A sold-out dish says \"Sold out\" before its name, not only by a line through it",
+     "A dish that sells out is announced once"
+    ],
+    "copy": [
+     "\"Sold out at 1:12 pm\"",
+     "\"Last 3\"",
+     "\"Lunch is over. The evening menu starts at 5:30 pm\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The board above the counter: four dishes in large type, sold-out ones struck through."
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "The week on one sheet for the door."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Says the dish of the day and what is sold out."
+    }
+   ],
+   "alternatives": [
+    "menu-with-section-bar",
+    "printed-menu-sheet",
+    "stock-delivery-messages"
+   ],
+   "states": [
+    "default",
+    "before-lunch",
+    "nearly-gone",
+    "another-day",
+    "whole-week",
+    "closed-day",
+    "lunch-over"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/storefront/food-menus/todays-menu.html",
+   "preview": "web/storefront/food-menus/previews/todays-menu.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/storefront/food-menus/previews/todays-menu-phone.jpg"
   }
  ],
  "linkedFrom": [

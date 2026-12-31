@@ -4,7 +4,7 @@
 Note something about yourself every day, and see what it shows.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: calorie log, food log, calorie counter, mood journal, mood check-in, mental health diary, period tracker, symptom diary, health tracker, smiley scale, self tracking.
+9 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: calorie log, food log, calorie counter, mood journal, mood check-in, mental health diary, period tracker, symptom diary, health tracker, smiley scale, self tracking, portion size picker, serving size, portion size pictures, how much did you eat.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If only one thing counts: where am I in my cycle today: **Cycle ring** (`cycle-ring`). The ring shows it at a glance, without a calendar.
 - If counting would do harm or takes too long: **Photo food diary** (`photo-food-diary`). A photo and a time are enough, and gaps between meals show by themselves.
 - If "Good" and "bad" are too rough, as in therapy or coaching: **Mood meter with feeling words** (`mood-meter`). Pleasant or not, and how much energy, lead to an exact word.
+- If people have to say how much they ate and do not know grams: **Portion size by picture** (`portion-by-picture`). They recognise a plate or half a tin at once. Open it from the amount in the food search.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Faces scale | One face | Seconds | Nothing by itself | Low | Very good | Low |
 | Cycle calendar | Bleeding, symptoms, temperature | Seconds | Next period, fertile days, ovulation | Medium: an estimate | Good | High: forecast and correction |
 | Food search and add | Several foods at once | Seconds a food | The sum before adding | High | Very good, with barcode | High: search, units, barcodes |
+| Portion size by picture | How much of one food | One press | Grams and calories of it | Medium: a good guess | Very good | Medium: pictures per food |
 | Cycle ring | Start of a period | Seconds | Today’s place in the cycle | Medium: an estimate | Very good | Medium |
 | Photo food diary | A photo and a time | Seconds | When and how regularly you eat | Low: no figures | Made for it | Medium |
 | Mood meter with feeling words | One word, and why | Half a minute | Where your feelings gather | High for feelings | Good, in two steps | Low |
@@ -58,17 +60,22 @@ A month with past, expected and fertile days as bands; press a day to note how y
 Search, scan or pick recent foods; plus takes the usual amount, and several go in at once. Best for: Any food diary, recipe tool, canteen or hospital meal order with a large list of foods. Avoid when: People choose from a short, fixed menu. Then show the menu.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/food-search-and-add.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/food-search-and-add.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/food-search-and-add-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/food-search-and-add.html)
 
-### 6. Cycle ring (`cycle-ring`)
+### 6. Portion size by picture (`portion-by-picture`)
+
+Press the plate that looks like yours, a part of the pack, or type grams; the calories follow. Best for: Food diaries, diabetes and diet apps where people eat home-made or served food. Avoid when: Food comes in fixed pieces, such as one banana. Then a number of pieces is faster.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/portion-by-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/portion-by-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/portion-by-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/portion-by-picture.html)
+
+### 7. Cycle ring (`cycle-ring`)
 
 The cycle is a ring with a mark for today; the middle says how many days to your period. Best for: The home screen of a period tracker, a tile, or a watch. Avoid when: People plan by date or have very irregular cycles. A calendar is more honest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/cycle-ring.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/cycle-ring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/cycle-ring-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/cycle-ring.html)
 
-### 7. Photo food diary (`photo-food-diary`)
+### 8. Photo food diary (`photo-food-diary`)
 
 Photos of meals by the hour, no counting; a week view shows when you eat. Best for: Regular meals, eating disorders in treatment, coaching, allergies, people tired of counting. Avoid when: Exact figures are needed, as with insulin or kidney diets.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/photo-food-diary.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/photo-food-diary.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/photo-food-diary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/photo-food-diary.html)
 
-### 8. Mood meter with feeling words (`mood-meter`)
+### 9. Mood meter with feeling words (`mood-meter`)
 
 Feelings on a field: right is pleasant, up is high energy; press the word that fits. Best for: Therapy, coaching, schools and teams that learn to name feelings. Avoid when: A quick daily check-in. Thirty-six words are too many for that.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/mood-meter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/mood-meter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/mood-meter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/mood-meter.html)
@@ -85,6 +92,7 @@ Feelings on a field: right is pleasant, up is high energy; press the word that f
 - A "Good" face marked from the start. People leave it, and the data is worthless.
 - No way to fill in yesterday.
 - Health data sent to advertisers or synced without asking. Say where it is kept.
+- Portion pictures with plates of different sizes. Same plate, same fork, only the food changes.
 
 ## Often used with it
 

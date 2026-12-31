@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go to an exact place, Mistral Street Clinic</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 6px; margin-bottom: 8px; font-weight: var(--fw-strong); }
+  body { overflow: hidden; } .ui-main { display: flex; flex-direction: column; min-width: 0; }
+  .top { display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 0 32px; border-bottom: 1px solid var(--line); } .top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .place { font-variant-numeric: tabular-nums; }
+  .view { position: relative; flex: 1; min-height: 0; overflow: auto; padding: 24px 32px 48px; overscroll-behavior: contain; } .view:focus-visible { outline-offset: -3px; }
+  /* The box: what you type, what is there, and two or three places people go to all the time */
+  .goto { width: 380px; } .goto form { display: flex; gap: 8px; margin-top: 6px; } .goto .ui-input { flex: 1; min-width: 0; font-size: var(--fs-16); }
+  .say { display: flex; gap: 8px; min-height: 44px; margin: 12px 0 0; } .say > .ui-icon { flex: none; margin-top: 0; color: var(--text-muted); } .say b { font-weight: var(--fw-strong); } .say b, .say small { display: block; overflow-wrap: anywhere; } .say small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .say.is-bad, .say.is-bad > .ui-icon { color: var(--bad); }
+  .often { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  /* What was gone to lights up once */
+  .is-hit { animation: hit 1.8s var(--ease-out); } @keyframes hit { 0%, 45% { background: var(--wash-accent); box-shadow: 0 0 0 2px var(--accent); } }
+  @media (prefers-reduced-motion: reduce) { .is-hit { animation: none; background: var(--wash-accent); } }
+  .leaf { max-width: 680px; margin: 0 auto 20px; padding: 40px 48px 20px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); scroll-margin-top: 16px; } .is-paper { background: var(--bg); } .leaf p { margin: 0; line-height: 24px; } .leaf h2 { margin: 2px 0 12px; font-size: var(--fs-20); line-height: 28px; } .leaf .chap { color: var(--text-muted); font-size: var(--fs-13); } .leaf footer { margin-top: 72px; text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; min-height: 420px; border: 1px solid var(--line); background: var(--line); border-radius: var(--r-md); overflow: hidden; } .week section { padding: 12px; background: var(--surface); } .week h2 { margin: 0 0 12px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .week h2 b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); color: var(--text); } .week .is-day { box-shadow: inset 0 3px 0 var(--accent); }
+  .week p { margin: 0 0 8px; padding: 8px 10px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; } .week p b { display: block; font-weight: var(--fw-medium); } .week .shut { background: none; padding: 0; color: var(--text-muted); }
+  .view.is-sheet { padding: 0; } .cells { border-collapse: separate; border-spacing: 0; min-width: 100%; font-size: var(--fs-13); line-height: 20px; } .cells :is(th, td) { height: 34px; padding: 0 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); text-align: left; white-space: nowrap; font-weight: var(--fw-regular); } .cells th { background: var(--surface-2); color: var(--text-muted); text-align: center; } .cells thead th { position: sticky; top: 0; z-index: 2; } .cells tbody th { position: sticky; left: 0; z-index: 1; font-variant-numeric: tabular-nums; } .cells .n { text-align: right; font-variant-numeric: tabular-nums; } .cells .is-cell { box-shadow: inset 0 0 0 2px var(--accent); } .cells th.is-on { color: var(--text); font-weight: var(--fw-strong); background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .ui-tabbar { display: none; }
+  @media (max-width: 860px) {
+    .top { min-height: 60px; padding: 0 16px; } .view { padding: 16px 16px 96px; } .view.is-sheet { padding-bottom: 72px; } .leaf { padding: 24px 20px 16px; } .leaf footer { margin-top: 40px; } .goto { width: auto; } .ui-tabbar { display: flex; } .top .back span { display: none; } .top .ui-btn { min-height: 44px; }
+    .week { grid-template-columns: minmax(0, 1fr); min-height: 0; } .week section { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 12px; } .week h2 { grid-row: 1 / span 6; margin: 0; } .week p:last-child { margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="ui-app ui-app--fit">
+  <aside class="ui-sidebar">
+    <div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">M</span><span>Mistral Street Clinic</span></div>
+    <nav aria-label="Main"><ul class="ui-nav" id="nav"></ul></nav>
+    <div class="ui-sidebar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--3">BT</span><span class="ui-two"><span>Bea Toomey</span><small>Front desk</small></span></span></div>
+  </aside>
+  <main class="ui-main">
+    <header class="top"><h1 id="title" class="ui-truncate"></h1>
+      <button type="button" class="ui-btn ui-btn--ghost back" id="back" hidden><i data-ui-icon="arrow-left sm"></i><span id="back-to"></span></button>
+      <button type="button" class="ui-btn place" id="place" data-ui-popover="goto" data-ui-align="end" data-ui-key="g" aria-haspopup="dialog"><span id="now"></span><i data-ui-icon="chevron-down sm"></i></button></header>
+    <div class="view" id="view" tabindex="0" role="region"></div>
+  </main>
+</div>
+<nav class="ui-tabbar" aria-label="Main on a phone" id="tabs"></nav>
+<div class="ui-popover ui-popover--sheet goto" id="goto" popover role="dialog" aria-labelledby="label">
+  <label class="ui-label" for="to" id="label"></label>
+  <form id="form" novalidate><input class="ui-input" id="to" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" autofocus aria-describedby="say"><button class="ui-btn ui-btn--primary ui-btn--lg">Go</button></form>
+  <div class="say" id="say" aria-live="polite"></div>
+  <div class="often" id="often"></div>
+</div>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), esc = ui.escape, D = ui.date, TODAY = D.today(), phone = matchMedia('(max-width: 860px)');
+  const good = (id, b, small) => ({ id, b, small }), bad = (b, small = '') => ({ b, small });
+  const rel = (re, q, at) => { const m = re.exec(q); return m ? at + (m[1] === '-' ? -1 : 1) * m[2] : null; };
+  /* ---- Handbook: pages, and sections such as 4.2 ---- */
+  const BOOK = [
+    ['Opening the clinic', [['Lights, heating and alarm', 'The first person in switches off the alarm within one minute, then the heating and the lights in the waiting room.'], ['The waiting room', 'Put out water, today’s paper and the clean toys. Check that every chair is dry and nothing blocks the door.'], ['Reading the day', 'Look at today’s list together at 8:20 am. Say who needs a room on the ground floor and who comes for the first time.'], ['When somebody is ill', 'Call Hana before 7:30 am. She moves the bookings, and the front desk writes to the patients.']]],
+    ['At the front desk', [['Saying hello', 'Look up, say the person’s name and tell them how long the wait is. If it changes, tell them again.'], ['Checking somebody in', 'Ask for the name and the date of birth, never read them out yourself. Then mark the booking as arrived.'], ['New patients', 'Give them the form ten minutes before the booking. Help anybody who asks, in the small room if they prefer.'], ['Interpreters', 'Book the interpreter for the same time as the patient, plus ten minutes. The number is on the wall behind the desk.']]],
+    ['Phone and mail', [['Answering the phone', 'Pick up by the third ring. Say the clinic’s name, then yours, then ask how you can help.'], ['Taking a message', 'Write down who called, the number and what it is about. Read the number back before you hang up.'], ['Letters that come in', 'Open, stamp and scan them before 11 am. The paper goes into the tray of the person it is for.'], ['What not to say', 'Never tell a caller whether somebody is a patient here, not even a partner or a parent of an adult.']]],
+    ['Bookings', [['New bookings', 'Offer two times, not ten. Repeat day, time and name at the end, then send the message with the address.'], ['Moving a booking', 'Move it, do not delete it. The old time is offered to the waiting list by itself.'], ['Late and missing', 'After ten minutes call once. After fifteen, ask the practitioner whether to see the person or to move the booking.'], ['The waiting list', 'Start at the top. Call two people at most for one free time, and write down who said no.']]],
+    ['Money', [['Taking a payment', 'Say the amount before you hand over the machine. The receipt goes out by mail, on paper only if asked.'], ['Invoices', 'Send them the same day. A draft that is older than a week shows up in red on Monday.'], ['Reminders', 'A friendly line after seven days, a call after twenty-one. Nobody is reminded in the waiting room.'], ['Giving money back', 'Up to $200 the front desk decides. Above that, ask the practice manager and note the reason.']]],
+    ['Closing the clinic', [['Counting the drawer', 'Two people count, one writes. The difference goes on the sheet even when it is ten cents.'], ['Rooms and laundry', 'Linen into the blue bags, bins to the back door. Leave the windows closed.'], ['Locking up', 'Walk through every room, then set the alarm. You have thirty seconds to reach the door.'], ['Who to call at night', 'The list hangs inside the key cupboard. Begin with Jonas, he lives closest.']]],
+  ].flatMap(([chap, l], c) => l.map(([t, x], i) => ({ chap: `${c + 1} ${chap}`, no: `${c + 1}.${i + 1}`, t, x })));
+  /* ---- Calendar: weeks that are made up the same way every time ---- */
+  const WHO = ['Ondine Marchetti', 'Theo Marsh', 'Marisol Quintero', 'Sam Okoye', 'Anneliese Vandersloot-Papadimitriou', 'Martin Abara', 'Iris Delacourt', 'Kofi Lindgren', 'Wren Halloran', 'Dev Castellan', 'Noor Whitlock', 'Marnie Folau'], AT = ['9:00 am', '9:45 am', '10:30 am', '11:15 am', '1:00 pm', '2:00 pm'];
+  const dayNo = (d) => Math.round((d - TODAY) / 864e5), shut = (d) => ['2026-12-25', '2027-01-01', '2027-01-26'].includes(D.iso(d)) || d.getDay() % 6 === 0, full = (d) => `${D.DAYS[d.getDay()]} ${D.text(d)}`;
+  const monday = (d) => D.addDays(d, d.getDay() === 0 ? 1 : 1 - d.getDay()), booked = (d) => { const n = Math.abs(dayNo(d)); return shut(d) ? [] : AT.filter((_, i) => (n * 7 + i * 5) % 3 !== 1 && (n < 60 || i % 3 === 0)).map((t, i) => [t, WHO[(n * 5 + i * 3) % 12]]); };
+  const away = (d) => { const n = dayNo(d), a = Math.abs(n), w = Math.round(a / 7), t = a < 14 ? `${a} days` : `${w} weeks`; return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : n > 0 ? `In ${t}` : `${t} ago`; };
+  /* ---- Stock list: rows and columns ---- */
+  const COL = ['Item', 'Size', 'Shelf', 'In stock', 'Order at', 'Supplier'], ROWS = [['Gloves', 'S,M,L,XL', 'Pacmed'], ['Tape', '2 cm,4 cm,5 cm,8 cm', 'Rollwell'], ['Bandage', '6 cm,8 cm,10 cm,12 cm', 'Rollwell'], ['Towel', 'Hand,Face,Bath,Sheet', 'Linen House'], ['Exercise band', 'Yellow,Red,Green,Blue', 'Movewell'], ['Ice pack', 'Small,Medium,Large,Collar', 'Pacmed'], ['Paper roll', '40 cm,50 cm,60 cm,70 cm', 'Paperworks'], ['Cushion', 'Wedge,Half roll,Full roll,Neck', 'Movewell'], ['Hand soap', '250 ml,500 ml,1 litre,5 litres', 'Pacmed'], ['Envelope', 'C6,C5,C4,Padded', 'Paperworks'], ['Folder', 'Blue,Green,Red,Grey', 'Paperworks'], ['Cup', 'Paper,Glass,Mug,Child', 'Linen House'], ['Battery', 'AA,AAA,C,9 V', 'Rollwell'], ['Bin bag', '20 litres,35 litres,60 litres,120 litres', 'Linen House'], ['Label', 'Name,Address,Fragile,Date', 'Paperworks']].flatMap(([a, s, b], i) => s.split(',').map((z, j) => [a, z, `${'ABCDE'[i % 5]}${j + 1}`, (i * 17 + j * 31) % 90, 10 + (i % 4) * 5, b]));
+  /* ---- Files: folders by their path ---- */
+  const MONTHS = Object.fromEntries(D.MONTHS.map((m) => [m, {}])), TREE = { Forms: { 'New patients': {}, Consent: {} }, Letters: { 2025: MONTHS, 2026: MONTHS, Templates: {} }, Invoices: { 2025: MONTHS, 2026: MONTHS }, Pictures: { Building: {}, Team: {} } };
+  const walk = (q) => { const parts = q.split('/').map((x) => x.trim()).filter(Boolean), path = []; let at = TREE; for (const p of parts) { const k = Object.keys(at).find((x) => x.toLowerCase() === p.toLowerCase()); if (!k) return { path, at, miss: p }; path.push(k); at = at[k]; } return { path, at }; };
+  const files = (path) => ({ 'Letters/2026/December': ['Referral to Dr Amara Voss.pdf', 'Progress report for Coastline Insurance.pdf', 'Return to work letter.pdf'], 'Letters/2026/November': ['Letter to Green Street School.pdf', 'Thank you to Dr Okafor.pdf'] })[path] ?? [];
+
+  /* ---- One box, four kinds of place. Each says how it reads what is typed, and how it goes there ---- */
+  const KINDS = {
+    handbook: { name: 'Handbook', icon: 'file', at: 3, ask: 'Page or section', ph: '31, 4.2 or +2', mode: 'numeric', often: [['First page', '1'], ['Last page', '24']], now: (p) => `Page ${p} of 24`, short: (p) => `page ${p}`,
+      read(q, at) { const s = BOOK.findIndex((x) => x.no === q); if (s >= 0) return good(s + 1, `Page ${s + 1}, ${BOOK[s].t}`, `Section ${q} of ${BOOK[s].chap.replace(/^\d /, '')}`); const n = rel(/^([+-])\s*(\d+)$/, q, at) ?? (/^(page\s*)?\d+$/i.test(q) ? +q.match(/\d+/)[0] : NaN); if (Number.isNaN(n)) return bad(/^\d\.\d*$/.test(q) ? `There is no section ${q}` : 'Type a page such as 12, or a section such as 4.2', /^\d\.\d/.test(q) ? 'Each chapter has four, from 1.1 to 6.4' : ''); return n >= 1 && n <= 24 ? good(n, `Page ${n}, ${BOOK[n - 1].t}`, `Section ${BOOK[n - 1].no}`) : bad(`There is no page ${n}`, 'The handbook has 24 pages'); },
+      draw: () => BOOK.map((x, i) => `<article class="leaf" id="p${i + 1}" aria-label="Page ${i + 1}"><div class="chap">${x.chap}</div><h2>${x.no} ${x.t}</h2><p>${x.x}</p><footer>${i + 1}</footer></article>`).join(''), spot: (p) => $(`#p${p}`), block: 'start' },
+    calendar: { name: 'Calendar', icon: 'calendar', at: TODAY, ask: 'Date', ph: '14 mar, fri or +3 weeks', often: [['Today', 'today'], ['In 4 weeks', '+4 weeks'], ['In 3 months', '+3 months']], now: (d) => (phone.matches ? D.text(d) : `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d)}`), short: (d) => D.text(d, false),
+      read(q, at) { const m = /^([+-])\s*(\d{1,3})\s*(d|w|m)?[a-z]*$/i.exec(q); let d = m ? (m[3]?.toLowerCase() === 'm' ? D.addMonths(TODAY, (m[1] + m[2]) * 1) : D.addDays(TODAY, (m[1] + m[2]) * (m[3]?.toLowerCase() === 'w' ? 7 : 1))) : D.parse(q); if (d && !m && !/\d{4}|\d+\W+\w+\W+\d+/.test(q) && dayNo(d) < -183) d = D.addMonths(d, 12); /* without a year: the one that is closest */ if (!d || Number.isNaN(+d)) return bad('This is not a date yet', 'Write it like 14 mar, 14/3/27, fri or +3 weeks'); const n = booked(d).length; return good(d, full(d), `${away(d)}, ${shut(d) ? 'the clinic is closed' : `${n} ${n === 1 ? 'booking' : 'bookings'}`}`); },
+      draw: (at) => `<div class="week">${[0, 1, 2, 3, 4].map((i) => { const d = D.addDays(monday(at), i); return `<section${D.iso(d) === D.iso(at) ? ' class="is-day" aria-current="date"' : ''} id="d${i}"><h2>${D.DAYS[d.getDay()].slice(0, 3)}<b>${D.text(d, false)}</b></h2>${shut(d) ? '<p class="shut">Closed</p>' : booked(d).map(([t, w]) => `<p>${t}<b>${w}</b></p>`).join('')}</section>`; }).join('')}</div>`, spot: () => $('.week .is-day') ?? $('.week'), block: 'nearest', again: true },
+    stock: { name: 'Stock list', icon: 'table', at: 'A1', ask: 'Cell or row', ph: 'D48 or 48', often: [['Top', 'A1'], ['Last row', 'A60']], now: (c) => `Cell ${c}`, short: (c) => c,
+      read(q) { const m = /^([a-z]?)\s*(\d+)$/i.exec(q); if (!m) return bad('Type a cell such as D48, or only the row', ''); const c = (m[1] || 'A').toUpperCase(), i = 'ABCDEF'.indexOf(c), r = +m[2]; if (i < 0) return bad(`There is no column ${c}`, 'The columns go from A to F'); const x = ROWS[r - 1]; return x ? good(c + r, `${c}${r}, ${COL[i]}: ${x[i]}`, `${x[0]}, ${x[1]}`) : bad(`There is no row ${r}`, `The last one is ${ROWS.length}`); },
+      draw: () => `<table class="cells"><thead><tr><th></th>${COL.map((c, i) => `<th data-c="${'ABCDEF'[i]}">${'ABCDEF'[i]}<span class="ui-sr"> ${c}</span></th>`).join('')}</tr></thead><tbody>${ROWS.map((r, i) => `<tr><th data-r="${i + 1}">${i + 1}</th>${r.map((v, j) => `<td id="${'ABCDEF'[j]}${i + 1}"${typeof v === 'number' ? ' class="n"' : ''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`, spot: (c) => $(`#${c}`), block: 'center' },
+    files: { name: 'Files', icon: 'folder', at: 'Letters', ask: 'Folder', ph: 'Letters/2026/December', often: [['All files', '/'], ['This month', 'Letters/2026/December']], now: (p) => (phone.matches ? p.split('/').pop() : p) || 'All files', short: (p) => p.split('/').pop() || 'All files',
+      read(q) { const w = walk(q), p = w.path.join('/'), kids = Object.keys(w.at), n = files(p).length; if (w.miss) { const near = kids.filter((k) => k.toLowerCase().startsWith(w.miss.toLowerCase())); return { ...bad(near.length ? 'Which one?' : `There is no “${w.miss}” in ${w.path.at(-1) ?? 'All files'}`, near.length ? '' : `In it: ${kids.slice(0, 6).join(', ') || 'nothing'}`), fill: near.slice(0, 4).map((k) => [...w.path, k].join('/')), only: near.length === 1 }; } return good(p, p ? p.split('/').join(' / ') : 'All files', kids.length ? `${kids.length} folders` : n ? `${n} files` : 'Empty'); },
+      draw: (p) => { const kids = Object.keys(walk(p).at), f = files(p), parts = p ? p.split('/') : []; return `<nav aria-label="Path"><ol class="ui-crumbs">${['All files', ...parts].map((x, i, a) => `<li${i === a.length - 1 ? ' aria-current="page"' : ''}>${i === a.length - 1 ? x : `<a href="#${i}" data-path="${parts.slice(0, i).join('/')}">${x}</a>`}</li>`).join('')}</ol></nav>${kids.length + f.length ? `<ul class="ui-list ui-list--flush" style="margin-top:12px">${kids.map((k) => `<li><a class="ui-list__row" href="#f" data-path="${[...parts, k].join('/')}">${ui.icon('folder')}<span class="ui-two"><span>${k}</span></span></a></li>`).join('')}${f.map((k) => `<li class="ui-list__row">${ui.icon('file')}<span class="ui-two"><span>${k}</span></span></li>`).join('')}</ul>` : '<div class="ui-empty"><h3>This folder is empty</h3></div>'}`; }, spot: () => $('#view .ui-list'), block: 'nearest', again: true },
+  };
+  let kind = 'handbook', last = null; const to = $('#to'), view = $('#view'), box = $('#goto');
+  const K = () => KINDS[kind];
+  function frame() {
+    $('#title').textContent = K().name; view.setAttribute('aria-label', K().name); $('#now').textContent = K().now(K().at); $('#place').setAttribute('aria-label', `${K().now(K().at)}, go to another place`);
+    $('#back').hidden = !last || last.kind !== kind; if (last) { $('#back-to').textContent = `Back to ${K().short(last.at)}`; $('#back').setAttribute('aria-label', `Back to ${K().short(last.at)}`); }
+    document.querySelectorAll('[data-kind]').forEach((a) => (a.dataset.kind === kind ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  }
+  function cell(c) { view.querySelectorAll('.is-cell, .is-on').forEach((x) => x.classList.remove('is-cell', 'is-on')); $(`#${c}`).classList.add('is-cell'); $(`[data-c="${c[0]}"]`).classList.add('is-on'); $(`[data-r="${c.slice(1)}"]`).classList.add('is-on'); }
+  function open(k) { kind = k; last = null; view.className = `view${k === 'handbook' ? ' is-paper' : k === 'stock' ? ' is-sheet' : ''}`; view.innerHTML = K().draw(K().at); view.scrollTop = 0; quiet = true; if (k === 'stock') cell(K().at); K().spot(K().at)?.scrollIntoView({ block: K().block }); frame(); requestAnimationFrame(() => { quiet = false; }); }
+  let quiet = false;
+  /* Landing: the place comes into view, lights up once, and the way back stands beside the box */
+  function land(at, back) {
+    const was = K().at; last = back || K().short(was) === K().short(at) ? null : { kind, at: was }; K().at = at; if (K().again) view.innerHTML = K().draw(at); if (kind === 'stock') cell(at);
+    quiet = true; const s = K().spot(at); s?.scrollIntoView({ block: K().block, inline: 'nearest' }); s?.classList.remove('is-hit'); void s?.offsetWidth; s?.classList.add('is-hit'); frame(); setTimeout(() => { quiet = false; }, 120); view.focus({ preventScroll: true, focusVisible: false }); ui.say(`${K().now(at)}`);
+  }
+  let found = null;
+  function read(pressed) {
+    const q = to.value.trim(), s = $('#say'); found = q ? K().read(q, K().at) : null; const wrong = found && !('id' in found);
+    s.className = `say${wrong && pressed ? ' is-bad' : ''}`; if (wrong && pressed) to.setAttribute('aria-invalid', 'true'); else to.removeAttribute('aria-invalid');
+    s.innerHTML = !q ? `${ui.icon('info')}<span><b>You are at: ${esc(K().now(K().at))}</b><small>For example ${K().ph}</small></span>` : `${ui.icon(!wrong ? 'check' : found.fill?.length || !pressed ? 'info' : 'alert')}<span><b>${esc(found.b)}</b>${found.small ? `<small>${esc(found.small)}</small>` : ''}${found.fill?.length ? `<span class="ui-row ui-row--wrap" style="margin-top:6px">${found.fill.map((p) => `<button type="button" class="ui-btn ui-btn--sm" data-v="${esc(p)}">${esc(p.split('/').pop())}</button>`).join('')}</span>` : ''}</span>`;
+  }
+  box.addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; $('#label').textContent = `Go to ${{ handbook: 'page or section', calendar: 'date', stock: 'cell or row', files: 'folder' }[kind]}`; to.placeholder = K().ph; to.inputMode = K().mode ?? 'text'; to.value = ''; $('#often').innerHTML = K().often.map(([n, v]) => `<button type="button" class="ui-btn ui-btn--sm" data-v="${v}">${n}</button>`).join(''); read(); });
+  to.addEventListener('input', () => read());
+  to.addEventListener('keydown', (e) => { if (e.key === 'Tab' && !e.shiftKey && found?.fill?.length) { e.preventDefault(); ui.write(to, found.fill[0]); read(); } });
+  $('#form').addEventListener('submit', (e) => { e.preventDefault(); if (!to.value.trim()) return to.focus(); read(true); if (found.only) found = K().read(found.fill[0]); if (!('id' in found)) { to.focus(); to.select(); return; } ui.hide(box); land(found.id); });
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; const f = K().read(b.dataset.v === '/' ? '' : b.dataset.v, K().at); ui.hide(box); land(f.id); });
+  $('#back').addEventListener('click', () => land(last.at, true));
+  // Reading on by hand moves the place too, so that the button always tells the truth
+  view.addEventListener('scroll', () => { if (kind !== 'handbook' || quiet) return; const y = view.getBoundingClientRect().top + 120, n = [...view.children].findIndex((x) => x.getBoundingClientRect().bottom > y) + 1; if (n && n !== K().at) { K().at = n; frame(); } }, { passive: true });
+  view.addEventListener('click', (e) => { const p = e.target.closest('[data-path]'), td = e.target.closest('td'); if (p) { e.preventDefault(); land(p.dataset.path); } else if (td) { K().at = td.id; cell(td.id); frame(); } });
+  $('#nav').innerHTML = Object.entries(KINDS).map(([k, x]) => `<li><a class="ui-nav__item" href="#${k}" data-kind="${k}">${ui.icon(x.icon)}<span>${x.name}</span></a></li>`).join('');
+  $('#tabs').innerHTML = Object.entries(KINDS).map(([k, x]) => `<a href="#${k}" data-kind="${k}">${ui.icon(x.icon)}<span>${x.name}</span></a>`).join('');
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-kind]'); if (a) { e.preventDefault(); open(a.dataset.kind); } });
+  addEventListener('DOMContentLoaded', () => {
+    const [k, v] = { default: ['handbook', '14'], date: ['calendar', '12 mar'], cell: ['stock', 'D48'], folder: ['files', 'Letters/2026/Nov'], 'not-there': ['handbook', '31'], closed: ['handbook'], landed: ['stock', 'D48'] }[ui.state] ?? ['handbook'];
+    open(k); if (!v) return; if (ui.state === 'landed') return land(v);
+    setTimeout(() => { $('#place').click(); setTimeout(() => { to.value = v; read(ui.state === 'not-there'); }, 60); }, 60);
+  });
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Shows when each person last opened it. After 90 days without use, access pauses.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Lists go stale because removing people feels risky, and a fixed end date cuts off people who still need it. Here use decides, and coming back costs one press. Closest: Microsoft Entra, where an admin's review blocks guests who do not sign in, and Android, which resets permissions of unused apps. We found neither for a single document. Weak where people come once a year, do not want their last visit seen, or a stolen account wakes old access: then let the owner say yes first.
@@ -103,6 +103,7 @@ A sheet from the bottom. The role moves under the field. Rows are 60 px high and
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
 - [Access by source](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/where-access-comes-from.md): Shows how each person gets in: added, through the project, or by working here.
 - [Request access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/ask-to-get-in.md): Somebody without access asks for it. The owner lets them in or says no.
+- Alternative to [All links given out](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/all-links-given-out.md): Every open link of the team in one table. Tick the old ones and switch them off together.
 
 ## Tested by agents, not by people
 

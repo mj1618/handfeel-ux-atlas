@@ -4,7 +4,7 @@
   "section": "storefront",
   "usefulness": 70,
   "job": "See what something really costs and whether it is a good price.",
-  "summary": "Price and sale price, per unit, from price, with or without tax, member price, quantity discount, badges, instalments.",
+  "summary": "Sale price, per unit, from price, tax, member price, quantity discount, a first price, badges and instalments.",
   "aka": [
     "price tag",
     "price display",
@@ -31,7 +31,13 @@
     "sold out badge",
     "bestseller label",
     "pay in 4",
-    "buy now pay later message"
+    "buy now pay later message",
+    "introductory price",
+    "intro offer",
+    "first months cheaper",
+    "promotional price then regular price",
+    "win-back offer",
+    "price after trial"
   ],
   "tags": [
     "price",
@@ -81,6 +87,11 @@
       "if": "Things cost some hundred dollars and you take payment in parts",
       "use": "instalment-price",
       "because": "It shows the small amount beside the whole one, before the checkout."
+    },
+    {
+      "if": "A subscription costs less at the start and more later",
+      "use": "first-price-then-later",
+      "because": "Both prices and the day of the change stand together, so nobody is surprised by the second bill."
     }
   ],
   "compare": {
@@ -147,6 +158,13 @@
         "Price and quantity",
         "Short form only",
         "Hides the full cost"
+      ],
+      "first-price-then-later": [
+        "The price after it",
+        "2 and a date",
+        "Time: the first months end",
+        "Yes, as a second line",
+        "A later price nobody saw"
       ]
     }
   },
@@ -160,7 +178,8 @@
     "Delivery cost as a second line: \"plus $9.50 delivery\"",
     "Price per month for a subscription",
     "A deposit or a returnable bottle as an extra line",
-    "Lowest price of the last 30 days as a line of its own"
+    "Lowest price of the last 30 days as a line of its own",
+    "Free first, one cheaper year, or a price to win somebody back"
   ],
   "pitfalls": [
     "An old price that was never asked, or only for a day. In the EU it has to be the lowest one of the last 30 days.",
@@ -174,7 +193,8 @@
     "A member price in large type, and the real one of today in small type.",
     "\"Only 2 left\" that is always there.",
     "Sale, New, Bestseller and Free delivery on one picture.",
-    "An instalment in larger type than the whole price."
+    "An instalment in larger type than the whole price.",
+    "The later price in small grey type or behind a star. Put it beside the first one, with the day it starts."
   ],
   "usedIn": [
     "product-pages",
@@ -191,7 +211,8 @@
     "promotion-sections",
     "status-labels",
     "comparisons",
-    "number-fields"
+    "number-fields",
+    "plan-pickers"
   ],
   "sources": [
     {
@@ -264,6 +285,14 @@
       "publisher": "Afterpay",
       "howUsed": "The message stands right under the price, follows every change of it, also works for the cart total, and is hidden when the amount does not qualify.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Auto-renewable subscriptions",
+      "url": "https://developer.apple.com/app-store/subscriptions/",
+      "publisher": "Apple",
+      "howUsed": "How a first offer is shown: the amount billed is the clearest, with how long it lasts and the full price after it.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1060,6 +1089,108 @@
         "too-much"
       ],
       "height": 640,
+      "width": "container",
+      "apps": [
+        "commerce"
+      ]
+    },
+    {
+      "id": "first-price-then-later",
+      "name": "First price, then the later price",
+      "usefulness": 50,
+      "idea": "What it costs now, for how long, what it costs after that, and the day it changes.",
+      "bestFor": "Subscriptions and repeat orders with a trial, cheaper first months or an offer to come back.",
+      "avoidWhen": "The price stays the same: show one price.",
+      "tradeoffs": {
+        "gains": [
+          "No surprise on the second bill",
+          "The whole first year is one honest sum"
+        ],
+        "costs": [
+          "The higher price is seen before buying",
+          "Two figures and a date on a small card"
+        ]
+      },
+      "seenIn": [
+        "App Store: full price after the first offer, shown clearly beside it"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Now: the first price and for how long",
+          "Then: the later price and the date it starts",
+          "A strip of twelve months, low and high",
+          "What the first year costs in all",
+          "Every payment as a list, behind a link",
+          "The button with the amount of today"
+        ],
+        "flow": [
+          "Read what you pay now and from when it is more.",
+          "Switch between monthly and yearly.",
+          "Open the list of payments to see each date.",
+          "Start. The page repeats the date of the change and says that a note comes before it."
+        ],
+        "behaviour": [
+          "The later price is as dark as the first one, a size smaller, never in grey",
+          "The date is written out, not \"after 3 months\" only",
+          "The button names what is charged today",
+          "A note goes out seven days before the change",
+          "Who had the offer before sees the normal price and the reason"
+        ],
+        "states": [
+          "Monthly: three cheaper months",
+          "Yearly: one cheaper year",
+          "Every payment: the list open",
+          "Started: what happens next",
+          "Used before: the normal price"
+        ],
+        "keyboard": [
+          "Tab: monthly or yearly, list of payments, Start",
+          "Arrow keys move between monthly and yearly",
+          "Escape closes the list"
+        ],
+        "phone": "One column. Both prices stay above the button without scrolling, and the list opens as a sheet.",
+        "a11y": [
+          "The words \"now\" and \"then\" stand before the prices, so the order is clear when read aloud",
+          "The strip of months is decoration. Its content is in the text",
+          "The list of payments is a table with dates"
+        ],
+        "copy": [
+          "\"$19.00 a month for 3 months\"",
+          "\"Then $29.00 a month from 28 March 2027\"",
+          "\"Your first year $318.00\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A note seven days before: the new price, the date and a link to stop."
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same two lines above the buy button of the app store."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Says both prices and the date before it asks for a yes."
+        }
+      ],
+      "alternatives": [
+        "was-and-now",
+        "instalment-price",
+        "plan-pickers"
+      ],
+      "states": [
+        "default",
+        "yearly",
+        "every-payment",
+        "started",
+        "used-before"
+      ],
+      "height": 760,
       "width": "container",
       "apps": [
         "commerce"

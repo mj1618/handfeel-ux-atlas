@@ -3,7 +3,7 @@
 
 What is left, what to bring and when: the next visit is booked before the van leaves.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Repairs with parts to order, and work that takes more than one visit.
@@ -83,3 +83,4 @@ One column in the same order. The button with the day stays at the bottom.
 - [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md): Tell someone about a thing again when they can act on it.
 - [Create task from a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/create-task-from-a-message.md) in Create task and create project forms: Press Make a task on an email or chat message; title and date are filled in from its words.
 - [Corrective action from a failed check](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/corrective-action.md) in Inspections and safety checklists: Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
+- Alternative to [Parts and hours used](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/parts-and-hours.md): Scan a part, press a usual one or add a whole kit, then type the hours.

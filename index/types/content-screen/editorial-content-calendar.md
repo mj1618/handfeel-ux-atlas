@@ -3,7 +3,7 @@
 
 Four weeks of articles on their go-live days. Empty days are marked and can be filled.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that promise something new on fixed days: blogs, newsletters, magazines, social channels

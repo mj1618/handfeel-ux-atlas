@@ -3,7 +3,7 @@
 
 The whole price, and under it what each payment would be.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things from about $100 to $1,500 where you offer payment in parts
@@ -73,4 +73,5 @@ The same line, it may take two. The window is a sheet from the bottom.
 
 - [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
 - [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
+- Alternative to [First price, then the later price](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/first-price-then-later.md): What it costs now, for how long, what it costs after that, and the day it changes.
 - Alternative to [Buy now, pay later choice](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/pay-later-choice.md) in Gifts, tips and other basket choices: Pay now, in 4 parts or by month, with every date and the full cost shown before you choose.

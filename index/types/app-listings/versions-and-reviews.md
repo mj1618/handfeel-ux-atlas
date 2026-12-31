@@ -3,7 +3,7 @@
 
 Pick a version to see what changed, if it works for you, and what people say about it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plug-ins, themes and extensions for technical products, where a bad update can stop the work.

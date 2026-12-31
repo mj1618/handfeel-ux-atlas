@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File permissions (chmod)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.page { width: 100%; max-width: 760px; margin-inline: auto; padding: 32px 32px 40px; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; overflow-wrap: anywhere; } .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 24px; } .top > div { min-width: 0; }
+.code { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 16px; margin: 24px 0 20px; } .code .ui-input { font-family: var(--font-mono); font-size: 24px; height: 56px; letter-spacing: .08em; } .code .ui-help, .code .ui-error { grid-column: 1 / -1; }
+.t { width: 100%; border-collapse: collapse; } .t th, .t td { border-bottom: 1px solid var(--line); height: 64px; padding: 0; } .t thead th { height: 40px; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); border-color: var(--line-press); } .t tbody th { text-align: left; font-weight: var(--fw-strong); padding-right: 12px; } .t tbody th small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.t td { width: 104px; text-align: center; } .t td label { display: grid; place-items: center; min-height: 63px; cursor: pointer; } .t td label:hover { background: var(--wash-1); } .t td.d, .t th.d { width: 72px; text-align: right; font-family: var(--font-mono); font-size: var(--fs-20); } .t th.d { font-family: inherit; font-size: var(--fs-13); }
+.pre { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; } .words { margin: 20px 0; padding: 16px 20px; border-radius: var(--r-lg); background: var(--bg); } .words li { line-height: 24px; text-wrap: pretty; } .words li b { font-weight: var(--fw-strong); }
+.cmd .ui-code pre { white-space: pre-wrap; overflow-wrap: anywhere; } details.sp { margin-top: 16px; } .sp summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 6px; } .sp summary .ui-icon { transition: rotate var(--dur-2); } .sp[open] summary .ui-icon { rotate: 90deg; }
+@media (max-width: 640px) { .page { padding: 16px 16px 32px; } h1 { font-size: 22px; line-height: 28px; } .code { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; margin: 18px 0 12px; } .code .ui-input { font-size: 20px; padding-inline: 10px; letter-spacing: .03em; } .t td { width: 60px; } .t td.d, .t th.d { width: 40px; } .words { padding: 14px 16px; } .sp summary { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top"><div><h1 id="fn"></h1><p class="sub">Owner amira, group accounts</p></div><span class="ui-segment" role="group" aria-label="Kind" id="kd"><button data-value="file" aria-pressed="true">File</button><button data-value="folder" aria-pressed="false">Folder</button></span></div>
+  <div class="code"><div class="ui-field"><label class="ui-label" for="num">Number</label><input class="ui-input" id="num" inputmode="numeric" maxlength="4" autocomplete="off" spellcheck="false" aria-describedby="err"></div><div class="ui-field"><label class="ui-label" for="let">Letters</label><input class="ui-input" id="let" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="err"></div><p class="ui-error" id="err" hidden></p></div>
+  <table class="t"><thead><tr><th scope="col"><span class="ui-sr">Who</span></th><th scope="col">Read</th><th scope="col">Change</th><th scope="col" id="xh">Run</th><th scope="col" class="d">Digit</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="pre" role="group" aria-label="Common settings" id="pre"></div>
+  <div id="warn"></div>
+  <ul class="words" id="words" aria-live="polite"></ul>
+  <div class="cmd"><div class="ui-code"><div class="ui-code__head">Command<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#snip">Copy</button></div><pre id="snip" tabindex="0"></pre></div></div>
+  <details class="sp" id="sp"><summary><i data-ui-icon="chevron-right sm"></i>Special rights</summary><div class="ui-choices" id="spl"></div></details>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), WHO = [['Owner', 'amira'], ['Group', 'accounts: 3 people'], ['Everybody else', 'Anyone on this server']], BIT = [4, 2, 1];
+let folder = ui.state === 'folder', n = { folder: [7, 5, 0], open: [7, 7, 7], program: [7, 5, 5] }[ui.state === 'open-to-all' ? 'open' : ui.state] ?? [6, 4, 0], sp = 0;
+const letters = () => n.map((v, i) => { const s = sp & BIT[i], x = v & 1; return (v & 4 ? 'r' : '-') + (v & 2 ? 'w' : '-') + (s ? (x ? 'sst' : 'SST')[i] : x ? 'x' : '-'); }).join('');
+const code = () => (sp || '') + n.join('');
+const PRE = { file: [['600', 'Only me'], ['640', 'Group reads'], ['660', 'Group edits'], ['644', 'Everybody reads'], ['755', 'Program']], folder: [['700', 'Only me'], ['750', 'Group opens'], ['770', 'Group edits'], ['755', 'Everybody opens']] };
+const SPEC = [[4, 'Run as the owner', 'setuid. Whoever starts it has the owner’s rights'], [2, 'Run as the group', 'setgid. In a folder: new files belong to the folder’s group'], [1, 'Only the owner deletes', 'Sticky bit. For shared folders such as /tmp']];
+$('tb').innerHTML = WHO.map(([w, s], i) => `<tr><th scope="row">${w}<small>${s}</small></th>${BIT.map((b, j) => `<td><label><input class="ui-check ui-check--lg" type="checkbox" data-i="${i}" data-b="${b}" aria-label="${w}: ${['read', 'change', 'run'][j]}"></label></td>`).join('')}<td class="d" id="d${i}"></td></tr>`).join('');
+$('spl').innerHTML = SPEC.map(([b, t, s]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-sp="${b}"><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${s}</span></span></label>`).join('');
+function does(v) {
+  if (!v) return 'nothing at all';
+  if (folder) return v & 1 ? v & 4 ? v & 2 ? 'see the list, open files, and add, rename or delete them' : 'see the list and open files' : v & 2 ? 'open files by exact name, and add or delete them, but not see the list' : 'open a file only by its exact name' : v & 4 ? 'see the names, but not open anything' : 'nothing: Change needs Open in a folder';
+  const w = [v & 4 && 'read', v & 2 && 'change', v & 1 && 'run'].filter(Boolean); return `${w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w.at(-1)}` : w[0]} it`;
+}
+/* Drawing a button again between press and release would swallow the click, so only what is new is written */
+const put = (id, html) => { if ($(id).dataset.was !== html) { $(id).innerHTML = html; $(id).dataset.was = html; } };
+/* from: the field being typed in, which must not be written to */
+function draw(from) {
+  const c = code(), name = folder ? 'price-lists' : ui.state === 'program' ? 'nightly-backup.sh' : 'price-list-2027.csv', x = folder ? 'Open' : 'Run';
+  $('fn').textContent = name; $('xh').textContent = x; $('kd').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.value === 'folder') === folder)));
+  if (from !== 'num') $('num').value = c; if (from !== 'let') $('let').value = letters();
+  $('tb').querySelectorAll('input').forEach((b) => { b.checked = !!(n[b.dataset.i] & b.dataset.b); if (b.dataset.b === '1') b.setAttribute('aria-label', `${WHO[b.dataset.i][0]}: ${x.toLowerCase()}`); }); n.forEach((v, i) => { $('d' + i).textContent = v; });
+  $('spl').querySelectorAll('input').forEach((b) => { b.checked = !!(sp & b.dataset.sp); }); if (sp) $('sp').open = true;
+  put('pre', PRE[folder ? 'folder' : 'file'].map(([v, t]) => `<button class="ui-btn ui-btn--sm" data-p="${v}" aria-pressed="${v === c}"${v === c ? ' style="background:var(--wash-accent);border-color:var(--accent)"' : ''}>${t} <span class="ui-mono ui-muted">${v}</span></button>`).join(''));
+  put('words', [['The owner, amira,', 0], ['The group accounts', 1], ['Everybody else', 2]].map(([w, i]) => `<li><b>${w}</b> can ${n[i] ? '' : 'do '}${does(n[i])}.</li>`).join(''));
+  put('warn', n[2] & 2 && !(folder && sp & 1) ? `<div class="ui-alert ui-alert--warn" style="margin-top:20px">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Anyone on this server can change ${folder ? 'what is in this folder' : 'this file'}</p></div><button class="ui-btn ui-btn--sm" data-fix>Take that away</button></div>` : '');
+  $('snip').textContent = `chmod ${c} ${name}`; bad('');
+}
+function bad(text, el) { for (const f of ['num', 'let']) if (text && f === el) $(f).setAttribute('aria-invalid', 'true'); else $(f).removeAttribute('aria-invalid'); $('err').hidden = !text; $('err').innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; }
+function readNum(done) { const v = $('num').value.trim(); if (/^[0-7]{3,4}$/.test(v)) { sp = v.length === 4 ? +v[0] : 0; n = [...v.slice(-3)].map(Number); draw(done ? '' : 'num'); return; } if (/[^0-7]/.test(v)) bad('Only the digits 0 to 7, for example 640', 'num'); else if (done) bad('Three digits: owner, group, everybody else. For example 640', 'num'); else bad(''); }
+function readLet(done) { let v = $('let').value.trim(); if (v.length === 10) v = v.slice(1); if (/^([r-][w-][xsS-]){2}[r-][w-][xtT-]$/.test(v)) { sp = 0; n = [0, 1, 2].map((i) => { const g = v.slice(i * 3, i * 3 + 3); if (/[st]/i.test(g[2])) sp += BIT[i]; return (g[0] === 'r' ? 4 : 0) + (g[1] === 'w' ? 2 : 0) + (/[xst]/.test(g[2]) ? 1 : 0); }); draw(done ? '' : 'let'); return; } if (done || v.length >= 9) bad('Nine places, r w x three times, with - for no. For example rw-r-----', 'let'); else bad(''); }
+$('num').oninput = () => readNum(); $('num').onchange = () => readNum(1); $('let').oninput = () => readLet(); $('let').onchange = () => readLet(1);
+$('tb').addEventListener('change', (e) => { const { i, b } = e.target.dataset; n[i] ^= +b; draw(); }); $('spl').addEventListener('change', (e) => { sp ^= +e.target.dataset.sp; draw(); });
+$('pre').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; n = [...b.dataset.p].map(Number); sp = 0; draw(); $('pre').querySelector(`[data-p="${b.dataset.p}"]`).focus(); });
+$('warn').addEventListener('click', (e) => { if (!e.target.closest('[data-fix]')) return; n[2] &= ~2; draw(); $('num').focus({ preventScroll: true }); });
+$('kd').addEventListener('ui:change', (e) => { folder = e.detail.value === 'folder'; const was = PRE[folder ? 'file' : 'folder'].findIndex((p) => p[0] === code()); if (was >= 0 && was < 3) n = [...PRE[folder ? 'folder' : 'file'][was][0]].map(Number); draw(); });
+draw(); if (ui.state === 'wrong-code') { $('num').value = '680'; readNum(); }
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Pick amount, design and date in a form; the card beside it shows what they will get.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Almost every shop, restaurant or salon that sells gift cards online.

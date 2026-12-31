@@ -3,7 +3,7 @@
 
 Every message belongs to a named topic; read one topic at a time.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 - Best for: Rooms where messages are about orders, cases or jobs, and people come back after hours or days.

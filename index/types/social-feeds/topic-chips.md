@@ -3,7 +3,7 @@
 
 A row of topics on top; press one and the feed shows only that.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Feeds, news and shops with 5 to 15 subjects where people want one of them for a moment and then everything again.

@@ -3,7 +3,7 @@
 
 Press the nine-dot button and pick an app from a grid of icons.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Suites of five or more separate apps, where each app needs the full width and has no shared sidebar.
@@ -82,6 +82,7 @@ The same button opens the panel as a sheet from the bottom, as wide as the scree
 - tablet: The same grid as a popover, or the home screen of the tablet when each app is installed.
 - tv: One row of large app tiles, moved through with the remote.
 - desktop: Type the first letters of an app instead of looking for its icon. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/action-panel-launcher/)
+- Equivalent to [Bar shared by sister sites (network bar)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/bar-shared-by-sister-sites.md) in Navbars: The same thin dark bar on every site of a company: go across, and stay signed in.
 
 ## Also consider
 

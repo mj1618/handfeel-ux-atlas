@@ -3,7 +3,7 @@
 
 The item has the card: its photo with marked damage, its shelf, and the one next step.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Repair shops: bikes, phones, pumps, shoes, tools, computers.

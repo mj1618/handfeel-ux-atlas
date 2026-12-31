@@ -3,7 +3,7 @@
 
 Name, company details, people, done. Every step after the name can be skipped.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that need a team and company details to be useful: accounting, HR, help desk, projects.
@@ -83,3 +83,4 @@ Only the current step shows its name. Role goes under the email, and the main bu
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
 - [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
+- Alternative to [Data residency choice](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/country-for-the-data.md): Pick the country your data is kept in, and see what is stored elsewhere anyway.

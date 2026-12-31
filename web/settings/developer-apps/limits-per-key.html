@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call limits per key</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .ui-page { max-width: 1120px; margin-inline: auto; } h2 { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .both { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .both > * { min-width: 0; }
+  .side h3 { margin: 0 0 var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); } .side h3 + ul { margin-bottom: var(--sp-6); } .side ul { padding: 0; margin: 0; list-style: none; }
+  .it { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); width: 100%; min-height: 52px; padding: 9px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .it:hover { background: var(--wash-1); } .it[aria-current="true"] { background: var(--wash-accent); }
+  .it b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .it small { color: var(--text-muted); font-size: var(--fs-13); } .it .r { text-align: right; font-variant-numeric: tabular-nums; } .it small.w { color: var(--text); font-weight: var(--fw-medium); }
+  .det { display: grid; gap: var(--sp-6); } .top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: baseline; justify-content: space-between; }
+  .ch { position: relative; } .ch svg { display: block; width: 100%; height: 200px; overflow: visible; } .ch .b { fill: color-mix(in oklab, var(--c1) 55%, var(--surface)); } .ch .o { fill: var(--bad); } .ch .l { stroke: var(--text); stroke-width: 2; } .ch .z { stroke: var(--line); }
+  .ch .tag { position: absolute; right: 0; padding: 1px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); font-variant-numeric: tabular-nums; transform: translateY(-50%); }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding-top: 6px; color: var(--text-muted); font-size: var(--fs-13); text-align: center; }
+  .what { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .what .bad { color: var(--bad); font-weight: var(--fw-strong); }
+  form { display: grid; gap: var(--sp-6); } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); align-items: start; }
+  .two progress { margin-top: 2px; } .ui-code pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; } .back { display: none; }
+  @media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); } .both:not(.in) .det, .both.in .side { display: none; } .back { display: inline-flex; justify-self: start; } .in-page .ui-pagehead { display: none; } .ch svg { height: 160px; } }
+  @media (max-width: 480px) { .two { grid-template-columns: minmax(0, 1fr); } .ui-savebar { flex-wrap: wrap; } .ui-savebar p { flex-basis: 100%; } .ui-savebar .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Call limits</h1></div><p class="ui-pagehead__lead">How many calls each API key may make, beside what it really made.</p></header>
+  <div class="ui-alert" id="locked" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Only owners can change limits. Ask Imogen Kaur.</p></div></div>
+  <div class="both" id="both">
+    <nav class="side" aria-label="Keys and plans"><h3>Plans</h3><ul id="plans"></ul><h3>Keys</h3><ul id="keys"></ul></nav>
+    <section class="det" id="det" aria-labelledby="d-t">
+      <button class="ui-btn ui-btn--ghost back" id="back"><i data-ui-icon="chevron-left sm"></i>All keys</button>
+      <div class="top"><h2 id="d-t" tabindex="-1"></h2><span class="ui-muted" id="d-s"></span></div>
+      <div><p class="ui-small ui-muted" id="cap" style="padding-bottom:var(--sp-4)"></p><div class="ch" id="ch"></div><div class="days" aria-hidden="true" id="days"></div></div>
+      <p class="what" id="what" role="status"></p>
+      <form id="f" novalidate><fieldset id="fs" style="all:unset;display:grid;gap:var(--sp-6)">
+        <fieldset class="ui-choices" id="from"><legend>Limits</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="own" value="0"><span id="as"></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="own" value="1"><span>Its own</span></label></fieldset>
+        <div class="two"><div class="ui-field"><label class="ui-label" for="min">Calls a minute</label><div class="ui-control"><input class="ui-input ui-input--num" id="min" inputmode="numeric" aria-describedby="min-e"></div><p class="ui-error" id="min-e" hidden><span>Write a whole number from 1 to 100,000</span></p></div>
+          <div class="ui-field"><label class="ui-label" for="mon">Calls a month</label><div class="ui-control"><input class="ui-input ui-input--num" id="mon" inputmode="numeric" aria-describedby="mon-h mon-e"></div><p class="ui-help" id="mon-h"></p><p class="ui-error" id="mon-e" hidden><span>Write a whole number, or 0 for no limit</span></p></div></div>
+        <div class="ui-field"><label class="ui-label" for="over">Above the limit</label><span class="ui-select"><select id="over"><option value="stop">Turn the call away, with an answer that says when to try again</option><option value="slow">Slow it down: hold the call for up to 10 seconds</option><option value="tell">Let it through and email us</option></select></span></div>
+        <details class="ui-accordion" id="ans"><summary class="ui-link" style="cursor:pointer">What the program gets back</summary><div class="ui-code" style="margin-top:var(--sp-3)"><pre tabindex="0"><code id="code"></code></pre></div></details>
+      </fieldset>
+      <div class="ui-savebar" id="bar" hidden><p id="bar-t"></p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div></form>
+    </section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), num = (n) => Math.round(n).toLocaleString('en-AU');
+// Busiest minute in each block of 4 hours, 7 days: 22 to 28 December.
+const wave = (top, shape, spike = {}) => Array.from({ length: 42 }, (_, i) => (i > 38 ? 0 : spike[i] ?? Math.round(top * shape[i % 6] * (.82 + ((i * 7) % 5) * .045))));
+const DAYTIME = [.06, .12, .8, 1, .9, .3], NIGHT = [1, .5, .05, .04, .04, .3], FLAT = [.8, .78, .9, .95, .92, .85];
+const PLANS = { basic: { name: 'Basic', min: 60, mon: 10000, over: 'stop' }, plus: { name: 'Plus', min: 600, mon: 500000, over: 'stop' }, partner: { name: 'Partner', min: 3000, mon: 0, over: 'slow' } };
+const KEYS = { stock: { name: 'Stock Sync', end: 'a91c', plan: 'plus', calls: wave(520, DAYTIME, { 27: 812, 28: 744, 33: 655 }), month: 462180 }, erp: { name: 'Nightly invoice export', end: '4c0e', plan: 'plus', calls: wave(310, NIGHT), month: 71400 }, scan: { name: 'Warehouse scanner', end: '77d2', plan: 'plus', own: { min: 1200, mon: 900000, over: 'tell' }, calls: wave(880, DAYTIME), month: 538900 },
+  dash: { name: 'Sales figures for the dashboard', end: 'e015', plan: 'basic', calls: wave(24, FLAT), month: 9240 }, ship: { name: 'Label printer', end: '10b8', plan: 'basic', calls: wave(41, DAYTIME), month: 2210 }, market: { name: 'Marketplace partner', end: 'd6f3', plan: 'partner', calls: wave(1900, FLAT), month: 4180300 }, test: { name: 'Test runner for the shop app', end: '02aa', plan: 'basic', calls: wave(0, FLAT), month: 0 } };
+let plans, keys, at, draft, base;
+const lim = (k) => k.own ?? plans[k.plan], over = (calls, m) => calls.reduce((s, c) => s + Math.max(0, c - m), 0), same = () => JSON.stringify(draft) === JSON.stringify(base);
+const isPlan = () => at in plans, on = (p) => Object.values(keys).filter((k) => k.plan === p);
+function side() { const cur = (id) => (id === at ? ' aria-current="true"' : '');
+  $('plans').innerHTML = Object.entries(plans).map(([id, p]) => `<li><button class="it" data-id="${id}"${cur(id)}><b>${p.name}</b><span class="r">${num(p.min)} a minute</span><small>${on(id).length} ${on(id).length === 1 ? 'key' : 'keys'}</small><small class="r">${p.mon ? `${num(p.mon)} a month` : 'No monthly limit'}</small></button></li>`).join('');
+  $('keys').innerHTML = Object.entries(keys).map(([id, k]) => { const l = lim(k), top = Math.max(...k.calls), o = l.over === 'tell' ? 0 : over(k.calls, l.min), full = l.mon && k.month / l.mon > .9; return { id, k, l, top, o, full, w: o ? 2 : full ? 1 : 0 }; }).sort((a, b) => b.w - a.w).map(({ id, k, l, top, o, full }) => `<li><button class="it" data-id="${id}"${cur(id)}><b>${k.name}</b><span class="r">${num(top)} of ${num(l.min)}</span><small class="${o || full ? 'w' : ''}">${o ? `${num(o)} calls ${l.over === 'slow' ? 'slowed down' : 'turned away'}` : full ? `${Math.round(k.month / l.mon * 100)}% of the month used` : top ? 'Fits' : 'Not used yet'}</small><small class="r">${k.own ? 'Own limits' : plans[k.plan].name}</small></button></li>`).join(''); }
+const data = () => (isPlan() ? on(at).filter((k) => !k.own).reduce((a, k) => a.map((v, i) => Math.max(v, k.calls[i])), Array(42).fill(0)) : keys[at].calls);
+function chart() { const c = data(), m = draft.min || 0, top = Math.max(...c, m, 10) * 1.12, H = 200, y = (v) => H - v / top * H;
+  $('ch').innerHTML = `<svg viewBox="0 0 700 ${H}" preserveAspectRatio="none" role="img" aria-label="Busiest minute, ${num(Math.max(...c))} calls. Limit ${num(m)}.">${c.map((v, i) => { const x = Math.floor(i / 6) * 100 + 8 + (i % 6) * 14, lo = Math.min(v, m); return v ? `<rect class="b" x="${x}" y="${y(lo)}" width="11" height="${H - y(lo)}"/>${v > m ? `<rect class="o" x="${x}" y="${y(v)}" width="11" height="${y(m) - y(v)}"/>` : ''}` : ''; }).join('')}<line class="z" x1="0" x2="700" y1="${H}" y2="${H}" vector-effect="non-scaling-stroke"/><line class="l" x1="0" x2="700" y1="${y(m)}" y2="${y(m)}" vector-effect="non-scaling-stroke"/></svg><span class="tag" style="top:${y(m) / H * 100}%">Limit ${num(m)}</span>`;
+  const was = isPlan() ? null : KEYS[at].own ?? PLANS[KEYS[at].plan], now = was && draft.min === was.min && draft.over === was.over, o = over(c, m), blocks = c.filter((v) => v > m).length, peak = Math.max(...c), verb = { stop: 'turned away', slow: 'slowed down', tell: 'let through, and we get an email' }[draft.over], who = isPlan() ? 'the busiest key on this plan' : 'this key';
+  $('what').innerHTML = !peak ? 'No calls yet. The limit holds from the first one.' : o ? `With <b>${num(m)} a minute</b>, <span class="${draft.over === 'stop' ? 'bad' : ''}">${num(o)} calls</span> of the last 7 days ${now ? 'were' : 'would have been'} ${verb}, at ${blocks} busy ${blocks === 1 ? 'time' : 'times'}.` : `With <b>${num(m)} a minute</b>, every call of the last 7 days ${now ? 'went' : 'goes'} through. ${m / peak >= 1.95 ? `The busiest minute of ${who} had ${num(peak)}.` : `${num(m - peak)} to spare in the busiest minute.`}`; }
+function text() { const wait = 'Retry-After: 18'; $('code').textContent = draft.over === 'stop' ? `HTTP 429 Too Many Requests\n${wait}\n\n{ "error": "limit_reached", "limit": ${draft.min || 0}, "per": "minute",\n  "message": "Limit reached. Try again in 18 seconds." }` : draft.over === 'slow' ? `HTTP 200 OK, up to 10 seconds later\n\nAfter 10 seconds: HTTP 429 Too Many Requests\n${wait}` : 'HTTP 200 OK\n\nEmail to imogen@harrowstreet.example, once an hour at most:\n"Stock Sync made more calls than its limit allows."'.replace('Stock Sync', isPlan() ? 'A key on this plan' : keys[at].name); }
+function note() { const k = keys[at]; $('mon-h').textContent = !draft.mon ? 'No limit for the month.' : isPlan() ? 'Counted from the 1st, for each key.' : `${num(k.month)} used since 1 December, ${Math.round(k.month / draft.mon * 100)}%.`; }
+function mark() { const n = isPlan() ? on(at).filter((k) => !k.own).length : 0; $('bar').hidden = same(); $('bar-t').textContent = isPlan() ? `Changes ${n} ${n === 1 ? 'key' : 'keys'} within a minute` : 'Takes effect within a minute'; }
+const own = () => isPlan() || document.querySelector('[name="own"]:checked').value === '1';
+function lock() { const o = own(); ['min', 'mon', 'over'].forEach((i) => { $(i).disabled = !o; }); }
+function fill() { $('min').value = num(draft.min); $('mon').value = num(draft.mon); $('over').value = draft.over; ['min', 'mon'].forEach((i) => bad(i, false)); }
+const bad = (i, b) => { $(`${i}-e`).hidden = !b; if (b) $(i).setAttribute('aria-invalid', 'true'); else $(i).removeAttribute('aria-invalid'); return b; };
+function open(id, focus) { at = id; const p = isPlan(), k = keys[id], x = p ? plans[id] : lim(k); draft = { min: x.min, mon: x.mon, over: x.over, own: p || !!k.own }; base = { ...draft }; const ex = p ? on(id).filter((y) => y.own).length : 0;
+  $('d-t').textContent = p ? `Plan ${x.name}` : k.name; $('d-s').textContent = p ? `${on(id).length} ${on(id).length === 1 ? 'key' : 'keys'}${ex ? `, ${ex} with its own limits` : ''}` : `Key ending in ${k.end}`; $('cap').textContent = p ? 'Most calls in one minute by any key on this plan, last 7 days' : 'Most calls in one minute, last 7 days'; $('days').innerHTML = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Today'].map((d) => `<span>${d}</span>`).join('');
+  $('from').hidden = p; if (!p) { $('as').textContent = `As in plan ${plans[k.plan].name}`; document.querySelectorAll('[name="own"]').forEach((r) => { r.checked = (r.value === '1') === !!k.own; }); }
+  fill(); side(); all(); if (focus) { $('both').classList.add('in'); $('page').classList.add('in-page'); ui.settle($('det')); $('d-t').focus({ preventScroll: true }); if (innerWidth <= 860) scrollTo(0, 0); } }
+function all() { lock(); chart(); text(); note(); mark(); }
+const read = (i) => { const t = $(i).value.replace(/[\s,]/g, ''), v = +t; return /^\d+$/.test(t) && v <= 1e9 && (i === 'mon' || (v > 0 && v <= 1e5)) ? v : null; };
+['min', 'mon'].forEach((i) => { $(i).addEventListener('input', () => { const v = read(i); if (v !== null) { draft[i] = v; bad(i, false); all(); } }); $(i).addEventListener('change', () => { const v = read(i); if (!bad(i, v === null)) ui.write($(i), num(v)); });
+  $(i).addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (!d) return; e.preventDefault(); const s = 10 ** Math.max(0, String(draft[i]).length - 2); ui.write($(i), num(Math.max(i === 'min' ? 1 : 0, draft[i] + d * s))); draft[i] = read(i) ?? draft[i]; all(); }); });
+$('over').onchange = () => { draft.over = $('over').value; all(); };
+$('from').onchange = () => { draft.own = own(); if (!draft.own) { const p = plans[keys[at].plan]; Object.assign(draft, { min: p.min, mon: p.mon, over: p.over }); fill(); } all(); if (draft.own) $('min').focus(); };
+$('undo').onclick = () => open(at);
+$('f').onsubmit = (e) => { e.preventDefault(); const w = ['min', 'mon'].filter((i) => bad(i, read(i) === null)); if (w.length) return $(w[0]).focus(); if (same()) return; const id = at, oldP = structuredClone(plans), oldK = structuredClone(keys), v = { min: draft.min, mon: draft.mon, over: draft.over }; if (isPlan()) Object.assign(plans[id], v); else if (draft.own) keys[id].own = v; else delete keys[id].own; open(id); $('d-t').focus({ preventScroll: true }); ui.toast(`Limits of ${$('d-t').textContent} saved`, { kind: 'good', action: 'Undo', onAction() { plans = oldP; keys = oldK; open(id); } }); };
+document.querySelector('.side').addEventListener('click', (e) => { const b = e.target.closest('.it'); if (!b || b.dataset.id === at && innerWidth > 860) return; const go = () => open(b.dataset.id, true); if (!same()) { const d = { ...draft }, id = at; go(); ui.toast('Your change was not saved', { action: 'Bring it back', onAction() { open(id, true); document.querySelectorAll('[name="own"]').forEach((r) => { r.checked = (r.value === '1') === !!d.own; }); draft = d; fill(); all(); } }); } else go(); });
+$('back').onclick = () => { $('both').classList.remove('in'); $('page').classList.remove('in-page'); document.querySelector(`.it[data-id="${at}"]`).focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; plans = structuredClone(PLANS); keys = structuredClone(KEYS); $('locked').hidden = s !== 'read-only'; $('fs').disabled = s === 'read-only'; $('both').classList.remove('in'); $('page').classList.remove('in-page'); $('ans').open = s === 'what-comes-back'; const inside = s !== 'default' && s !== 'read-only';
+  open({ plan: 'plus', 'own-limit': 'stock', 'not-used': 'test', 'what-comes-back': 'market' }[s] ?? 'stock'); if (inside) { $('both').classList.add('in'); $('page').classList.add('in-page'); }
+  if (s === 'own-limit') { document.querySelector('[name="own"][value="1"]').checked = true; draft.own = true; draft.min = 1000; fill(); all(); } if (s === 'plan') { draft.min = 300; fill(); all(); } });
+</script>
+</body>
+</html>

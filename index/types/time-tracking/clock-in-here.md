@@ -3,7 +3,7 @@
 
 Tap your name on a shared tablet, enter a PIN, and press one large button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, workshops, kitchens, care and building sites, where hours are paid by presence.

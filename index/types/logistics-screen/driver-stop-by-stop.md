@@ -3,7 +3,7 @@
 
 One stop fills the screen: where to go in, what to take, then the proof. The next stop follows by itself.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Drivers and couriers with 5 to 60 stops who use a phone with one hand, often in a hurry

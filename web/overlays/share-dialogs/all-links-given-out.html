@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>All links given out</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 860px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+  .back h1 { margin: 2px 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .doc { max-width: 640px; padding-top: var(--sp-5); } .doc h2 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; } .doc p { margin: 0 0 var(--sp-3); }
+  .ui-dialog .ui-dialog__body { padding-top: var(--sp-3); } .ui-dialog__title:focus, [tabindex="-1"]:focus { outline: 0; }
+  p { text-wrap: pretty; }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+  .ui-page { gap: var(--sp-5); max-width: 1120px; margin-inline: auto; } .ui-page > * { min-width: 0; } .ui-page p { margin: 0; }
+  .old { color: var(--warn); } .ui-toolbar .ui-control { flex: 0 1 320px; } .nm { font-weight: var(--fw-medium); } td .ui-two > * { white-space: normal; overflow-wrap: anywhere; } td.is-act { text-align: right; }
+  .is-off .nm { color: var(--text-muted); text-decoration: line-through; }
+  .ui-bulk { flex-wrap: wrap; }
+  @media (max-width: 640px) { .ui-toolbar .ui-control { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Links given out</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-figs" role="tablist" aria-label="Links" id="figs"></div>
+  <div id="panel" class="ui-stack">
+    <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="File, person or client" aria-label="Find a link"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="by" aria-label="Given out by"><option value="">By anybody</option><option value="me">By me</option></select></span></div>
+    <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" type="button" id="off">Switch off</button><button class="ui-btn ui-btn--sm" type="button" id="end">End in 30 days</button></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" id="tb" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Link to</th><th>Given out by</th><th>Who can open it</th><th>Last opened</th><th>Ends</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div id="none"></div>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m" popover><div class="ui-menu__label" id="m-t"></div><button class="ui-menu__item" data-do="copy"><i data-ui-icon="link"></i><span>Copy link</span></button><button class="ui-menu__item" data-do="file"><i data-ui-icon="external"></i><span>Open the file</span></button><button class="ui-menu__item" data-do="end"><i data-ui-icon="calendar"></i><span>End in 30 days</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="off"><i data-ui-icon="x-circle"></i><span></span></button></div>
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, T = D.today(), day = (n) => D.text(D.addDays(T, n), D.addDays(T, n).getFullYear() !== T.getFullYear());
+  /* file, for whom, by, given out (days ago), who can open, last opened (days ago, null = never), ends (days from now, null = no end), leaver */
+  const ALL = [
+    ['Website proposal', 'Bellbird Foods', 'Imogen Kerr', 1, 'With password', 0, 30], ['Price list 2024', 'Harlow Freight', 'Tom Reyes', 702, 'Anyone', 214, null, 1], ['Staff handbook', 'New starters', 'Tom Reyes', 611, 'Anyone', null, null, 1],
+    ['Photos of the shop front, all sizes', 'Okafor and Daughters Removals', 'Malik Osei', 268, 'Anyone', 131, null], ['Invoice export, July to September', 'Fenwick & Tran Accountants', 'Priya Raghunathan', 88, 'With password', 61, null], ['Logo files', 'Pico Print', 'Imogen Kerr', 390, 'Anyone', 96, null],
+    ['Project plan', 'Bellbird Foods', 'Malik Osei', 19, 'Anyone', 2, 41], ['Contract, signed', 'Brandt Joinery', 'Priya Raghunathan', 12, 'With password', 11, 3], ['Meeting notes, December', 'Lumen Yoga', 'Imogen Kerr', 6, 'Anyone', 4, 24], ['Design review', 'Calder & Voss Architects', 'Malik Osei', 33, 'Anyone', 9, 57], ['Quote for new signs', 'Saltwater Physio', 'Imogen Kerr', 24, 'With password', 20, 6]
+  ].map(([file, to, by, since, who, last, ends, left], id) => ({ id, file, to, by, since, who, last, ends, left, off: false }));
+  let A = ALL.map((r) => ({ ...r })), tab = 'all', at = null;
+  const idle = (r) => (r.last ?? r.since) >= 90, live = () => A.filter((r) => !r.off);
+  const TABS = { all: ['Open links', () => true], old: ['Not opened for 90 days', idle], noend: ['No end date', (r) => r.ends === null], off: ['Switched off', (r) => r.off] };
+  const ini = (n) => n.split(' ').map((w) => w[0]).join(''), tone = (n) => ([...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6) + 1;
+  const ago = (n) => (n === null ? 'Never' : n === 0 ? 'Today' : n === 1 ? 'Yesterday' : day(-n));
+  function draw() {
+    const L = live(), old = L.filter(idle).length; $('lead').textContent = L.length ? `${L.length} ${L.length === 1 ? 'link lets' : 'links let'} people outside open files of Northfield Studio.` : '';
+    $('figs').innerHTML = Object.entries(TABS).map(([k, [n, f]]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="panel" aria-selected="${k === tab}"><b>${(k === 'off' ? A : L).filter(f).length}</b><span>${n}</span></button>`).join('');
+    const q = $('q').value.trim(), l = (tab === 'off' ? A : L).filter((r) => TABS[tab][1](r) && (!$('by').value || r.by === 'Imogen Kerr') && ui.matches([r.file, r.to, r.by].join(' '), q)).sort((a, b) => (b.last ?? 9999) - (a.last ?? 9999));
+    $('rows').innerHTML = l.map((r) => `<tr class="${r.off ? 'is-off' : ''}" data-id="${r.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select the link to ${esc(r.file)}"></td><td data-m="title"><span class="ui-two ui-two--wrap"><span class="nm">${ui.mark(r.file, q)}</span><small>For ${ui.mark(r.to, q)}</small></span></td><td data-m="meta"><span class="ui-two ui-two--wrap"><span>${ui.mark(r.by, q)}</span><small>${r.left ? '<span class="old">Left the company</span>' : `Since ${day(-r.since)}`}</small></span></td><td data-m="status">${r.who === 'Anyone' ? 'Anyone with it' : r.who}</td><td data-m="meta-end"><span class="${idle(r) && !r.off ? 'old' : ''}">${ago(r.last)}</span></td><td>${r.off ? 'Off since today' : r.ends === null ? 'No end date' : day(r.ends)}</td><td class="is-act" data-m="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="m" data-ui-align="end" data-more="${r.id}" aria-label="Actions for the link to ${esc(r.file)}">${ui.icon('more')}</button></td></tr>`).join('');
+    $('wrap').hidden = !l.length; $('bulk').hidden = true; $('off').textContent = tab === 'off' ? 'Switch on again' : 'Switch off'; $('end').hidden = tab === 'off'; document.querySelectorAll('[data-ui-all]').forEach((b) => { b.checked = b.indeterminate = false; });
+    $('none').innerHTML = l.length ? '' : !A.length ? `<div class="ui-empty"><i data-ui-art="files"></i><h3>No links given out</h3><p>When somebody in the team shares a file by link, it stands here until the link ends.</p></div>` : q || $('by').value ? '<div class="ui-empty"><h3>No link fits</h3><div class="ui-empty__actions"><button class="ui-btn" type="button" id="clear">Show all links</button></div></div>' : `<div class="ui-empty"><h3>${{ all: 'No link is open', old: 'Every open link is in use', noend: 'Every link has an end date', off: 'Nothing was switched off' }[tab]}</h3><p>${tab === 'off' ? 'Links you switch off stay here for 30 days.' : 'Nothing to clean up here.'}</p></div>`;
+  }
+  /** One change, one Undo, whatever the number of links. */
+  function change(ids, f, said) { const was = A.filter((r) => ids.includes(r.id)).map((r) => ({ ...r })); A.forEach((r) => ids.includes(r.id) && f(r)); draw(); $('figs').querySelector('[aria-selected="true"]').focus({ preventScroll: true }); ui.toast(said, { action: 'Undo', ms: 10000, onAction() { was.forEach((w) => { A[A.findIndex((r) => r.id === w.id)] = w; }); draw(); } }); }
+  const many = (n) => `${n} ${n === 1 ? 'link' : 'links'}`, picked = () => [...document.querySelectorAll('#rows tr')].filter((t) => t.querySelector('input').checked).map((t) => +t.dataset.id);
+  const off = (ids) => { const on = tab === 'off'; change(ids, (r) => { r.off = !on; }, on ? `${many(ids.length)} ${ids.length === 1 ? 'works' : 'work'} again` : `${many(ids.length)} switched off. The files are still there.`); };
+  const end = (ids) => change(ids, (r) => { r.ends = 30; }, `${many(ids.length)} ${ids.length === 1 ? 'ends' : 'end'} on ${day(30)}`);
+  $('off').onclick = () => off(picked()); $('end').onclick = () => end(picked());
+  $('figs').addEventListener('ui:change', (e) => { if (e.detail.value !== tab) { tab = e.detail.value; draw(); $('figs').querySelector('[aria-selected="true"]').focus(); } }); $('q').addEventListener('input', draw); $('by').onchange = draw;
+  document.addEventListener('click', (e) => { const more = e.target.closest('[data-more]'); if (more) { at = A.find((r) => r.id === +more.dataset.more); $('m-t').textContent = at.file; $('m').querySelector('[data-do="off"] span').textContent = at.off ? 'Switch on again' : 'Switch off'; $('m').querySelector('[data-do="copy"]').hidden = $('m').querySelector('[data-do="end"]').hidden = at.off; return; }
+    if (e.target.closest('#clear')) { $('q').value = $('by').value = ''; tab = 'all'; draw(); $('q').focus(); } const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide($('m'));
+    if (d === 'off') off([at.id]); if (d === 'end') end([at.id]); if (d === 'copy') { navigator.clipboard?.writeText(`https://northfield.example/s/${at.id}k7Qm`).catch(() => {}); ui.toast('Link copied'); } if (d === 'file') ui.toast(`Opens ${at.file}`, { kind: 'info' }); });
+  document.addEventListener('ui:state', () => { const s = ui.state; A = s === 'empty' ? [] : ALL.map((r) => ({ ...r })); tab = { 'old-links': 'old', chosen: 'old', 'no-end-date': 'noend', 'switched-off': 'off' }[s] ?? 'all'; $('by').value = s === 'only-mine' ? 'me' : ''; if (s === 'switched-off') A.forEach((r) => { r.off = idle(r); }); draw(); ui.enhance(document.body); if (s === 'chosen') setTimeout(() => document.querySelector('#wrap [data-ui-all]').click()); });
+  draw();
+</script>
+</body>
+</html>

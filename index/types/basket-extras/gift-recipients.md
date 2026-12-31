@@ -3,7 +3,7 @@
 
 Say who gets which present. Type their address, or let them fill it in by a link.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Christmas, staff and customer presents, and people whose address you do not know

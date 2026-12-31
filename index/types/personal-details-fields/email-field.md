@@ -81,7 +81,7 @@ The same. The keyboard has @ and dot, and starts without a capital. The two butt
 
 ## Also consider
 
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md): Let someone create an account and start using the product quickly.
 - [Text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 - [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.

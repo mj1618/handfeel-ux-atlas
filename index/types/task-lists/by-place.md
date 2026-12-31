@@ -3,7 +3,7 @@
 
 Tasks grouped by where they can be done, nearest place first, as a list or on a map.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Errands and field work: post office, shop, bank, sites. “I am in town anyway, what else can I do here?”

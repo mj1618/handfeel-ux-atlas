@@ -3,7 +3,7 @@
 
 The whole year on one page: drag over days, add several leaves, request them together.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Planning the year in January, families with school holidays, and teams that must hand in all leave at once.

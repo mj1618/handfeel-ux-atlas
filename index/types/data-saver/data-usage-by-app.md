@@ -79,4 +79,5 @@ The bars in the app list go, the amounts stay. Day columns keep the full width.
 
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - [Storage by kind](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/storage-by-kind.md) in Storage, backups and deletion: One bar shows what fills the space. Open a kind to see its largest files first.
+- Alternative to [Clear stored copies (cache)](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/clear-stored-copies.md) in Storage, backups and deletion: Something looks old: clear the copy of one address, one kind of copies, or all of them.
 - Alternative to [Data saver switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-saver/data-saver-switch.md): One switch for the whole app. Below it stands what changes and how much each part saves.

@@ -3,7 +3,7 @@
 
 All accounts for programs with owner, rights and last use. What needs a look stands on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/developer-apps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/developer-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies with more than five scripts, servers or partners that work with the data.
@@ -82,3 +82,4 @@ Each account is a block: name, job, reason, owner, last use at the right. The pa
 - [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
 - [App access for the whole company](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/company-app-access.md) in Apps and people with access: All apps people have let in, one row each, with a rule for new ones and requests to approve.
 - [API key manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
+- Alternative to [Call limits per key](https://mj1618.github.io/handfeel-ux-atlas/index/types/developer-apps/limits-per-key.md): Set how many calls a key or plan may make, as a line over the calls it really made last week.

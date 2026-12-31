@@ -3,7 +3,7 @@
 
 See the product as that customer sees it, under a bar with a timer and a Stop button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where “it does not work” can only be understood on the customer’s own screen

@@ -4,7 +4,7 @@
 Write once for many readers, see how it will look, and send it at the right time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: create post, status update, compose post, social media composer, social media scheduler, social media calendar, content calendar, announcement, broadcast message, broadcast list, thread composer, sms composer, text blast, bulk sms, start a topic, new topic, new thread, ask a question, ask the community, similar topics, duplicate question check, forum post form, question form.
+11 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: create post, status update, compose post, social media composer, social media scheduler, social media calendar, content calendar, announcement, broadcast message, broadcast list, thread composer, sms composer, text blast, bulk sms, start a topic, new topic, new thread, ask a question, ask the community, similar topics, duplicate question check, forum post form, question form, content warning, NSFW tag, sensitive content, mature content toggle, spoiler warning, content rating, safety level, collab post, co-authored post, joint post, invite collaborator, collaboration post.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several people plan weeks ahead for several networks: **Social media calendar** (`social-media-calendar`). Gaps and pile-ups are seen, and a post moves by dragging.
 - If one person wants to post steadily without choosing times: **Post queue with fixed times** (`post-queue`). Each new post takes the next free time by itself.
 - If the message must arrive on any phone, within minutes: **SMS composer** (`sms-composer`). Parts and price are counted while you write, before anything is sent.
+- If posts can show injuries, nudity, violence or the end of a story: **Mark as sensitive** (`mark-as-sensitive`). The writer knows best what it shows, and sees the cover before posting. Add it to any of the others.
+- If two or more shops or people did it together: **Post with others** (`post-with-others`). One post reaches all their followers, and everybody has agreed to it.
 
 ## Compare
 
@@ -32,6 +34,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | SMS composer | Customers with a phone number | Words, few | At once or later | A phone, parts, cost | Good | Medium |
 | Thread composer | Followers in one feed | A longer text | At once or later | All posts in a row | Good | Medium |
 | Post queue with fixed times | Followers on one network | A supply of posts | At the next free time | Order, and your page | Good | Medium |
+| Post with others | Followers of each of you | Words, and the names | When all have answered, or now | Each profile | Good, preview below | High: invitations and states |
+| Mark as sensitive | Everybody, after a cover | Words or a photo | At once | The cover, as readers meet it | Good, choices under the text | Low to medium |
 
 ## Options
 
@@ -80,6 +84,16 @@ Write several short posts under each other and send them as one thread. Best for
 Set the times once; every new post takes the next free one. Best for: One person who writes several posts at a time and wants them spread out. Avoid when: Most posts belong to a certain day, such as events and launches.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/post-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/post-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/post-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/post-queue.html)
 
+### 10. Post with others (`post-with-others`)
+
+Invite others while you write; once they accept, one post stands on all your profiles. Best for: Shops, makers, teams or writers who did something together and want both circles to see it. Avoid when: Somebody is only shown or thanked. Name them in the text instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/post-with-others.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/post-with-others.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/post-with-others-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/post-with-others.html)
+
+### 11. Mark as sensitive (`mark-as-sensitive`)
+
+Say what the post shows before it goes out, and see the cover readers will meet. Best for: Any place where people post photos or stories in public: communities, networks, galleries, news. Avoid when: Everything posted is seen by a small team that knows it. A word in the text will do.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/mark-as-sensitive.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/mark-as-sensitive.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/mark-as-sensitive-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/mark-as-sensitive.html)
+
 ## Pitfalls
 
 - Losing the text on a wrong press. Keep a draft at every letter, and offer to go on with it.
@@ -97,9 +111,11 @@ Set the times once; every new post takes the next free one. Best for: One person
 - Texts at night, or without a way to stop them.
 - Pictures without a description, because the field is hidden behind a menu.
 - Similar topics that cannot be brought back once closed, or that push the field away while somebody types.
+- A cover that says only “sensitive”. Say what it shows.
+- Naming partners before they have agreed, or changing the words after they did.
 
 ## Often used with it
 
-[Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Social posts and likes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Subscriber lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md), [Stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories.md), [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md), [Feed controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls.md), [Social media dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md)
+[Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Social posts and likes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Feed controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Subscriber lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md), [Stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories.md), [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md), [Social media dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md), [Text, captions and watermarks on photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=post-composers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.json

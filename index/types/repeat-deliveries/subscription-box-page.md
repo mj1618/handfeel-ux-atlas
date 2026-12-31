@@ -75,6 +75,6 @@ Picture first but low, then the questions in the same order. How often stands in
 
 ## Also consider
 
-- [Subscribe or buy once](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-or-once.md) in Subscribe, offer, bid and ask on a product: Two choices with their prices: only this time, or again by itself for less.
+- [Subscribe or buy once](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-or-once.md) in Subscribe, offer, bid, name a price and ask on a product: Two choices with their prices: only this time, or again by itself for less.
 - [Taste quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/taste-quiz.md): Four easy questions with pictures, then a box made for you with a reason for each thing.
 - Alternative to [Gift subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/gift-subscription.md): Choose how many boxes, write the card, pay once. The other person does the rest.

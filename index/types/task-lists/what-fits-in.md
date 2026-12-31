@@ -3,7 +3,7 @@
 
 Move tasks from the backlog into the next two weeks until the days are full.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: A team that plans fixed periods and estimates its tasks.
@@ -82,9 +82,9 @@ One list at a time with a switch for Backlog and Sprint. The bar stays at the bo
 - [Workload heatmap](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
 - [Grouped issue list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- Alternative to [Effort estimate](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/effort-estimate.md) in Task cards, due dates and priority: A small button says how big a task is, in points, sizes or hours, and the column adds them up.
 - Alternative to [Queue with a stop line](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/safe-to-stop.md) in Work queues and triage: Say when you are back. A line in the list shows how far you must get before you can stop.
 - Alternative to [Reschedule overdue items](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
-- Alternative to [Ranked list with a cut-off line](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/ranked-list-cut-line.md) in Putting ideas and tasks in order of importance: Drag ideas into order. A line shows how far your weeks reach; what is below it waits.
 
 ## Tested by agents, not by people
 

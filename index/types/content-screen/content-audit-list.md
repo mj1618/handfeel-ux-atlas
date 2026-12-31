@@ -3,7 +3,7 @@
 
 Live articles that may be wrong, most read first, each with the reason and four decisions.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blogs, help centres and manuals with more than 50 live pages and facts that change
@@ -87,3 +87,4 @@ The list is the page. A press opens the article over it, with "All articles" at 
 - [Verified pages with owners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/verified-knowledge-pages.md) in Team wiki pages: A bar on each page says who checked it and when. Old pages go back to their owner.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Content brief for the writer](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/brief-for-the-writer.md): Set the question, reader, points and sources first; beside the draft, each covered point is ticked.

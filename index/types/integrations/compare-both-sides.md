@@ -3,7 +3,7 @@
 
 Put both systems side by side and see which records are missing or different.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Money, stock and orders kept in two systems that must agree, above all before closing a month.

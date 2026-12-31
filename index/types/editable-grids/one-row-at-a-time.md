@@ -3,7 +3,7 @@
 
 Press Edit and the whole row turns into fields, with Save and Cancel.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Short records whose values must fit together, and admin tables edited now and then.

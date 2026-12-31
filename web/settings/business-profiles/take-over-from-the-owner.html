@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take over a listing somebody else holds</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 920px; margin-inline: auto; } h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); text-wrap: balance; } .head { display: grid; gap: var(--sp-2); max-width: 640px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-10); align-items: start; }
+  .firm { display: grid; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); } .firm dl { display: grid; gap: var(--sp-3); margin: 0; } .firm dt { color: var(--text-muted); font-size: var(--fs-13); } .firm dd { margin: 0; overflow-wrap: anywhere; }
+  .ui-timeline b { font-size: var(--fs-16); line-height: var(--lh-16); } .ui-timeline .acts { margin-top: var(--sp-3); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); } form { display: grid; gap: var(--sp-6); }
+  .ui-choices--list > :is(.more, .ring) + .ui-choice { border-top: 1px solid var(--line); } .more { padding: 0 var(--sp-3) var(--sp-3) 40px; } .try { padding-top: var(--sp-5); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .try .ui-link { font-size: inherit; min-height: 24px; }
+  .ui-input--code { max-width: 220px; } .letter { max-width: 560px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { order: 2; } }
+  @media (max-width: 640px) { .more { padding-left: var(--sp-3); } .acts > .ui-btn--primary { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="head"><h1 tabindex="-1" id="t"></h1><p class="ui-muted" id="p"></p></div>
+  <div class="cols"><div id="box" class="ui-stack ui-stack--lg"></div>
+    <aside class="side firm" id="side" aria-label="The listing"><b>Kerr &amp; Daughters Plumbing</b><dl><div><dt>Address</dt><dd>18 Tanner Lane, Brunswick VIC 3056</dd></div><div><dt>Run by</dt><dd id="by"></dd></div><div><dt>Customers see</dt><dd>47 reviews, an old phone number</dd></div></dl><button class="ui-btn ui-btn--sm" id="fix">Suggest the right phone number</button></aside></div>
+  <p class="try" id="try"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape; let paper = '', view, me, way, tries, refused, reminded;
+const li = (c, a, b, more = '') => `<li class="${c}">${c === 'is-now' ? `<b>${a}</b>` : `<span>${a}</span>`}<time>${b}</time>${more}</li>`;
+const radio = (n, v, a, b, on) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${n}" value="${v}"${on ? ' checked' : ''}><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`;
+const link = (v, t) => `<button class="ui-link" type="button" data-view="${v}">${t}</button>`;
+const WAYS = { post: ['Postcard to 18 Tanner Lane', '5 to 8 working days. The code is on the card', 'Send the postcard'], phone: ['Call (03) 5550 4182', 'The number on your website, not the old one on the listing', 'Call me now'], paper: ['Send a paper', 'A bill, lease or registration with name and address. Read within 2 working days', 'Send the paper'] };
+const VIEWS = {
+  ask: () => ['Somebody else runs this listing', 'We ask them for you. They have 3 days to answer, and after that you can prove that it is yours.', `<form id="ask" novalidate>
+      <div class="ui-field"><span class="ui-label" id="l1">What do you need?</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="l1">${radio('need', 'own', 'Take it over', 'You become the owner, they lose access', me.need === 'own')}${radio('need', 'help', 'Run it together', 'They stay the owner, you can change it too', me.need === 'help')}</div></div>
+      <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="who">Your name</label><input class="ui-input" id="who" autocomplete="name" value="${esc(me.name)}" aria-describedby="who-e"><p class="ui-error" id="who-e" hidden><span>They need to know who asks</span></p></div>
+        <div class="ui-field is-half"><label class="ui-label" for="role">What are you there?</label><span class="ui-select"><select id="role">${['Owner', 'Employee', 'Agency for the business'].map((r) => `<option${r === me.role ? ' selected' : ''}>${r}</option>`).join('')}</select></span></div>
+        <div class="ui-field"><label class="ui-label" for="msg">Message to them <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="msg" rows="3" maxlength="300">${esc(me.msg)}</textarea><p class="ui-help">They see your name, role and message. Not your phone number.</p></div></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Ask them</button></div></form>`, ''],
+  waiting: () => ['The present owner has until Thursday to answer', `We asked them today. You get an email when they answer, or when it is your turn.`, `<ol class="ui-timeline">
+      ${li('is-done', me.need === 'own' ? 'You asked to take it over' : 'You asked to run it together', 'Mon 28 Dec, 10:20 am')}
+      ${li('is-now', 'The present owner answers', 'Until Thu 31 Dec, 10:20 am', `<div class="acts"><button class="ui-btn" id="remind"${reminded ? ' disabled' : ''}>${reminded ? 'Reminded just now' : 'Remind them'}</button><button class="ui-btn ui-btn--ghost" id="back">Take the request back</button></div>`)}
+      ${li('is-next', 'No answer? You prove that it is yours', 'By post, phone or paper')}${li('is-next', me.need === 'own' ? 'You run the listing' : 'You run it together', 'With all 47 reviews')}</ol>`, `Demo: ${link('letter', 'see what the owner gets')}, or ${link('prove', 'skip to 31 December')}.`],
+  letter: () => ['Somebody asks for your listing', 'This is the page the present owner opens from the email.', `<div class="ui-card letter"><div class="ui-card__body ui-stack"><p><b>${esc(me.name || 'Moira Kerr')}</b>, ${me.role.toLowerCase()}, wants to ${me.need === 'own' ? 'take over' : 'run together with you'} <b>Kerr &amp; Daughters Plumbing</b>.</p>${me.msg ? `<p class="ui-muted">“${esc(me.msg)}”</p>` : ''}<p>Answer until <b>Thursday 31 December, 10:20 am</b>. If you do not, they may prove that it is theirs.</p></div>
+      <div class="ui-card__foot acts"><button class="ui-btn ui-btn--primary" data-view="yours">${me.need === 'own' ? 'Hand it over' : 'Let them in'}</button>${me.need === 'own' ? '<button class="ui-btn" id="share">Keep it, let them help</button>' : ''}<button class="ui-btn ui-btn--danger-quiet" data-view="refused">Say no</button></div></div>`, `Demo: ${link('waiting', 'back to your own page')}.`],
+  prove: () => [refused ? 'Show us that it is yours' : 'No answer. Now you can prove that it is yours', refused ? 'A person reads this and decides. Until then nothing changes.' : 'Their 3 days are over. One proof is enough.', `<form id="prove" novalidate><div class="ui-field"><span class="ui-label" id="l2">How do you want to prove it?</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="l2">
+      ${Object.entries(WAYS).filter(([k]) => !refused || k === 'paper').map(([k, w]) => radio('way', k, w[0], w[1], k === way) + (k === 'paper' ? `<div class="more" id="paper"${way === 'paper' ? '' : ' hidden'}><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b>${paper ? esc(paper) : 'Choose a paper'}</b><span>PDF or photo, up to 10 MB</span><input type="file" id="file" aria-label="Choose a paper"></label><p class="ui-help">Cover bank details and tax numbers. We delete it after 30 days.</p><p class="ui-error" id="file-e" hidden><span>Choose a file first</span></p></div>` : '')).join('')}</div></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">${WAYS[way][2]}</button></div></form>`, ''],
+  code: () => ['Enter the code', way === 'post' ? 'It is on the postcard, under the address. It works until 27 January.' : 'We are calling (03) 5550 4182. Pick up, and write down the six digits.', `<form id="cf" novalidate><div class="ui-field"><label class="ui-label" for="code">6-digit code</label><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-describedby="code-e"><p class="ui-error" id="code-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Confirm</button><button class="ui-btn ui-btn--lg" type="button" data-view="prove">Another way</button></div></form>`, 'Demo: the code is 482 913.'],
+  sent: () => [way === 'post' ? 'Your postcard is on its way' : 'We are reading your paper', way === 'post' ? 'It comes between 5 and 8 January, if you ask today.' : 'Usually within 2 working days. We email you, so you can close this page.', `<ol class="ui-timeline">${li('is-done', refused ? 'The present owner said no' : 'The present owner did not answer', 'Thu 31 Dec, 10:20 am')}${li('is-now', way === 'post' ? 'Postcard to 18 Tanner Lane' : 'Your paper is being read', way === 'post' ? 'Then type the code from it here' : 'Until Mon 4 Jan', way === 'post' ? '<div class="acts"><button class="ui-btn ui-btn--primary" data-view="code">Enter the code</button><button class="ui-btn ui-btn--ghost" data-view="prove">Another way</button></div>' : '')}${li('is-next', 'You run the listing', 'The present owner is told, and can object for 7 days')}</ol>`, way === 'post' ? '' : `Demo: ${link('yours', 'the paper is accepted')}.`],
+  refused: () => ['The owner said no', 'Nothing has changed. If the business is yours, a paper with its name and address decides.', `<ol class="ui-timeline">${li('is-done', 'You asked', 'Mon 28 Dec, 10:20 am')}${li('is-bad', 'The present owner said no', 'Tue 29 Dec, 8:05 am')}${li('is-next', 'You can object with a paper', 'Until Tue 12 Jan')}</ol><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="object">Object with a paper</button><button class="ui-btn ui-btn--lg" id="fix2">Only suggest a correction</button></div>`, ''],
+  yours: () => [me.need === 'own' ? 'The listing is yours' : 'You run the listing together', me.need === 'own' ? 'The former owner has no access any more. Reviews and pictures stayed.' : 'They stay the owner. You can change everything but the owner.', `<ul class="ui-list ui-list--flush">${(me.need === 'own' ? [['The phone number is old', 'Put yours in'], ['1 other person still has access', 'See who']] : [['The phone number is old', 'Put yours in']]).map(([a, b]) => `<li><div class="ui-list__row"><span class="ui-list__main">${a}</span><button class="ui-btn" data-say="${b}">${b}</button></div></li>`).join('')}</ul>`, ''] };
+function show(v, focus = true) { view = v; const [t, p, html, demo] = VIEWS[v](); $('t').textContent = t; $('p').textContent = p; $('box').innerHTML = html; $('try').innerHTML = demo; $('try').hidden = !demo; $('side').hidden = v === 'letter'; $('by').textContent = v === 'yours' ? (me.need === 'own' ? 'You, since today' : 'j•••••@bayweb.example and you') : 'j•••••@bayweb.example since March 2019'; $('fix').hidden = v === 'yours';
+  if (focus) { ui.settle($('box')); ($('code') || $('t')).focus({ preventScroll: true }); scrollTo(0, 0); } }
+const suggest = (b) => { b.disabled = true; b.textContent = 'Suggested, being checked'; ui.say('Suggested. It is being checked.'); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.view) { if (b.dataset.view === 'refused') refused = true; show(b.dataset.view); }
+  else if (b.dataset.say) ui.toast(`Next: ${b.dataset.say.toLowerCase()}`);
+  else if (b.id === 'remind') { reminded = true; b.textContent = 'Reminded just now'; b.disabled = true; ui.say('We wrote to them again'); }
+  else if (b.id === 'back') { show('ask'); ui.toast('Request taken back', { action: 'Undo', onAction() { show('waiting'); } }); }
+  else if (b.id === 'share') { me.need = 'help'; show('yours'); } else if (b.id === 'object') { way = 'paper'; show('prove'); }
+  else if (b.id === 'fix' || b.id === 'fix2') suggest(b); });
+document.addEventListener('change', (e) => { if (e.target.name === 'way') { way = e.target.value; $('paper').hidden = way !== 'paper'; $('go').textContent = WAYS[way][2]; } });
+document.addEventListener('ui:files', (e) => { paper = e.detail.files[0]?.name ?? ''; if (!paper) return; e.target.querySelector('b').textContent = paper; $('file-e').hidden = true; });
+document.addEventListener('submit', (e) => { e.preventDefault(); const f = e.target.id;
+  if (f === 'ask') { me = { need: document.querySelector('[name="need"]:checked').value, name: $('who').value.trim(), role: $('role').value, msg: $('msg').value.trim() }; if (!me.name) { $('who-e').hidden = false; $('who').setAttribute('aria-invalid', 'true'); return $('who').focus(); } reminded = false; ui.toast.clear(); show('waiting'); }
+  if (f === 'prove') { if (way === 'paper' && !paper) { $('file-e').hidden = false; return $('file').focus(); } show(way === 'phone' ? 'code' : 'sent'); }
+  if (f === 'cf') { const v = $('code').value.replace(/\D/g, ''); if (v === '482913') return show('yours'); tries++; $('code-e').hidden = false; $('code').setAttribute('aria-invalid', 'true'); $('code-e').querySelector('span').textContent = v.length < 6 ? 'The code has 6 digits' : tries > 3 ? 'Too many tries. Choose another way' : 'That is not the code. Look again'; $('code').select(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; me = { need: 'own', name: 'Moira Kerr', role: 'Owner', msg: 'Bayweb built our first website. We left them in 2021 and the phone number is wrong.' }; way = 'post'; tries = 0; refused = s === 'refused'; reminded = false; if (s === 'paper-being-read') way = 'paper';
+  show({ default: 'waiting', ask: 'ask', 'what-the-owner-sees': 'letter', 'no-answer': 'prove', 'postcard-sent': 'sent', 'paper-being-read': 'sent', refused: 'refused', yours: 'yours' }[s] ?? 'waiting', false); });
+</script>
+</body>
+</html>

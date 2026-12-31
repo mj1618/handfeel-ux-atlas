@@ -3,7 +3,7 @@
 
 Tables on the left, rows on the right. Press a row to change it in a form.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Looking things up and mending single rows. The version everybody expects.
@@ -87,3 +87,4 @@ The table list becomes a select on top. The grid scrolls sideways. The form fill
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - Alternative to [Linked rows side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/linked-rows.md): Open a row and press a link: the linked row opens beside it, column after column.
+- Alternative to [Record types and data model editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/record-types-and-links.md): Add kinds of record, give them fields and link them in plain sentences. See it all as a diagram.

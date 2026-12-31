@@ -3,7 +3,7 @@
 
 Terms stand on one line of the year. Drag an end or type the dates.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Schools, colleges, training and childcare, where timetables, reports and fees follow terms.
@@ -77,3 +77,4 @@ The line is only a picture. Dates are set in the rows below, each with its name 
 ## Also consider
 
 - [Financial year and period locks](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/financial-year-periods.md): Say when the year starts, then lock the months that are finished, one by one.
+- Alternative to [Public holidays per office](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/public-holidays.md): Choose a region and its days off are filled in. Untick those you work, add your own.

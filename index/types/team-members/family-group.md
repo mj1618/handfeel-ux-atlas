@@ -3,7 +3,7 @@
 
 The places of a shared plan as rows: who is in, who is invited, and which are still free.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Consumer plans that one person pays for a household: storage, music, passwords, learning, fitness.

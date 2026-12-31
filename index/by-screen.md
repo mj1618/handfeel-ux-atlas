@@ -25,7 +25,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - page-layouts (Page layouts, grids and sections; page layout): page-headers, list-and-detail, cards, dividers, content-sections, form-layouts, scroll-areas, footers
 - error-pages (404 page; page not found): search-boxes, saving-changes, inline-messages, share-dialogs
 - search-results-pages (SERP; AI overview): launchers, search-boxes, table-filters, pagination
-- policy-pages (terms and conditions; legal page): wayfinding, accordions, change-history, terms-consent, footers
+- policy-pages (terms and conditions; legal page): wayfinding, accordions, change-history, terms-consent, ai-settings, footers
 - public-profile-pages (member page; creator page): navbars, tabs, avatars, card-grids, timelines, ratings, menus
 - directory-pages (listings; listing site): search-boxes, table-filters, pagination, card-grids, ratings
 - shared-item-pages (Shared link and password; public share): extra-checks, share-dialogs
@@ -35,7 +35,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - status-pages (uptime page; incident page): timelines, status-labels, alert-watch
 - course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, stat-tiles
 - health-topic-pages (medical page; condition page): wayfinding, accordions, inline-messages
-- in-between-pages (Open in app and leaving; interstitial): text-links, quick-contact-marks, menus
+- in-between-pages (Open in app and leaving; interstitial): text-links, quick-contact-marks, menus, dialogs
 - closed-or-not-eligible-pages (deadline passed; no longer accepting responses): checkers-calculators, multi-step-forms
 - health-record-pages (test results; medical history): timelines, trend-charts, description-lists, small-screen-tables, share-dialogs
 - windows-and-panels (split view; side by side): side-panels, list-and-detail, launchers, tabs, saved-views, menus
@@ -43,13 +43,13 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 ## Settings
 
-- settings-pages (preferences; configuration page): launchers, saving-changes, team-members, permissions, checkboxes-switches, search-boxes, display-density
-- profile-security (account page; personal info): extra-checks, avatars, saving-changes, confirmations
+- settings-pages (preferences; configuration page): launchers, saving-changes, team-members, permissions, checkboxes-switches, search-boxes, display-density, first-run
+- profile-security (account page; personal info): extra-checks, avatars, saving-changes, maps, confirmations
 - notification-preferences (alert settings; preference centre): checkboxes-switches, saving-changes, date-time-fields, campaigns, working-hours, connect-and-verify, alert-watch
-- admin-panels (back office; internal tool): data-tables, change-history, table-filters, permissions, team-members, log-explorers, confirmations
-- privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, footers, confirmations
-- about-and-version (system information; about this device): help-blocks, menus, dialogs
-- client-accounts (agency account; reseller console): switchers, team-members, permissions, bulk-actions, confirmations
+- admin-panels (back office; internal tool): data-tables, change-history, table-filters, permissions, team-members, log-explorers, seller-onboarding, confirmations
+- privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, terms-consent, footers, confirmations
+- about-and-version (system information; about this device): help-blocks, multi-step-forms, storage-and-backups, menus, dialogs, long-jobs
+- client-accounts (agency account; reseller console): switchers, team-members, permissions, bulk-actions, calendars, confirmations
 - visibility-settings (Who can see and reach you; private account): connected-app-access, device-permission-prompts, feed-controls, content-moderation, share-dialogs
 
 ## Dashboards
@@ -112,7 +112,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - approvals (approval workflow; sign-off): status-trackers, bulk-actions, triage-queues, rule-builders, permissions, change-history, status-labels
 - projects-screen (Project management; team workspace): list-and-detail, kanban, task-lists, gantt, project-home-pages, comments, avatars, saved-views
 - automation-runs (run history; execution log): automation-builders, integrations, table-filters, change-history, bulk-actions, long-jobs
-- goals-pages (Goals and project progress; OKR): gantt, kanban, budgets-forecasts, bar-share-charts
+- goals-pages (Goals and project progress; OKR): gantt, kanban, budgets-forecasts, bar-share-charts, stat-tiles
 - property-screen (Property: homes, rents and repairs; rental management): list-and-detail, kanban, triage-queues, getting-paid, status-trackers, record-pages, maps, payment-fields
 - project-portfolios (portfolio of projects; programme overview): gantt, hours-reports, table-filters
 
@@ -161,30 +161,31 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 ## Storefront
 
-- checkouts (checkout page; payment form): address-fields, choice-lists, form-validation, multi-step-forms, payment-fields, inline-messages
-- product-listings (Product lists and shop filters; PLP): navbars, table-filters, pagination, search-boxes, comparisons, address-fields, shop-promises
+- checkouts (checkout page; payment form): address-fields, choice-lists, form-validation, multi-step-forms, payment-fields, shipments, inline-messages
+- product-listings (Product lists and shop filters; PLP): navbars, table-filters, pagination, search-boxes, comparisons, address-fields, shop-promises, ratings
 - product-pages (PDP; item page): wayfinding, choice-lists, number-fields, accordions, product-zoom, related-products, tabs, description-lists
-- baskets (Shopping carts; cart): number-fields, promotion-sections, discounts, text-fields, voice-input-fields, repeat-rules, drawers
-- customer-account-pages (self-service account; member area): status-trackers, address-fields, returns-refunds, accordions
+- baskets (Shopping carts; cart): number-fields, promotion-sections, discounts, text-fields, voice-input-fields, repeat-rules, paying-in-person, drawers
+- customer-account-pages (self-service account; member area): status-trackers, address-fields, returns-refunds, accordions, team-members
 - order-detail-pages (single order view; purchase details): status-trackers, returns-refunds, transactional-emails, timelines, extra-checks
 - order-confirmation-pages (thank you; success page): status-trackers, timelines, getting-paid, returns-refunds, inline-messages
 - order-history-pages (my orders; past purchases): status-trackers, returns-refunds, data-tables, table-filters, pagination, search-boxes, drawers
-- shop-home-pages (store homepage; online store landing): navbars, search-boxes, heroes, selling-forms, enquiry-forms, comparisons, footers
+- shop-home-pages (store homepage; online store landing): navbars, search-boxes, heroes, enquiry-forms, comparisons, footers
 - storefront-screen (Storefront: finding and buying; ecommerce page): navbars, product-listings, product-pages, baskets, checkouts, order-confirmation-pages, search-boxes, table-filters
-- shop-category-pages (Shop categories: menu and; subcategory page): navbars, phone-navigation, wayfinding, search-boxes
+- shop-category-pages (Shop categories: menu and; subcategory page): navbars, phone-navigation, wayfinding, search-boxes, gift-registries
 - saved-items-pages (wishlist; wish list): comparisons, card-grids, share-dialogs
 - listing-detail-pages (Property and rental listings: search and; real estate listing): date-ranges, maps, description-lists, tabs, ratings, comparisons, table-filters, share-dialogs
-- rewards-referrals (Loyalty points, referrals and delivery pass; refer a friend): discounts, usage-limits, plan-pickers, share-dialogs
-- buying-choices (Subscribe, offer, bid and ask on a product; repeat delivery): price-displays, related-products
+- rewards-referrals (Loyalty points, referrals and delivery pass; refer a friend): discounts, usage-limits, plan-pickers, checkers-calculators, share-dialogs
+- buying-choices (Subscribe, offer, bid, name a price and ask on a product; repeat delivery): price-displays, related-products
+- selling-forms (sell an item; create listing): identity-checks, connect-and-verify, payouts, search-boxes, multi-step-forms, setup-checklists, advert-slots
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
 - gift-vouchers (buy a gift card; print at home voucher): discounts, loyalty-cards, payment-fields, booking-forms
 - digital-downloads (asset store; stock media licence): product-galleries, licence-keys, file-lists, text-links, long-jobs, sync-presence
 - fundraising-pages (crowdfunding page; campaign page): ways-to-give, meters-gauges, payment-fields, proof-sections, share-dialogs
-- app-listings (App pages and install prompts; plugin detail): app-download-designs, quick-contact-marks, plugin-managers, connected-app-access, device-permission-prompts
+- app-listings (App pages and install prompts; plugin detail): launchers, app-download-designs, quick-contact-marks, plugin-managers, connected-app-access, device-permission-prompts
 - campaign-pages (sale landing; seasonal page): promotion-sections, discounts, price-displays
 - recipe-pages (cooking page; cook mode): number-fields, tabs
 - vehicle-listings (car listing; used cars): table-filters, comparisons, product-galleries, maps
-- trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, selling-forms, pickup-dropoff
+- trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, pickup-dropoff
 - book-pages (look inside; read sample): product-galleries, calls-to-action, related-products
 
 ## CRM and support
@@ -240,9 +241,11 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## People and HR
 
 - people-directories (Staff directories and org charts; employee directory): list-and-detail, avatars, search-boxes, table-filters, stacked-lists, description-lists, trees-reordering, leave
-- job-board-pages (careers page; open positions): list-and-detail, table-filters, stacked-lists, multi-step-forms, form-validation, hiring
+- pay-runs (payroll; payslip): time-tracking, leave, editable-grids, rosters, status-trackers, stat-tiles, tax-returns, confirmations
+- hiring (Hiring and performance reviews; applicant tracking): triage-queues, kanban, comments, multi-step-forms, stat-tiles, job-posting
+- job-board-pages (careers page; open positions): list-and-detail, table-filters, stacked-lists, multi-step-forms, form-validation, ratings
 - hr-screen (HR dashboard; HR portal): leave, rosters, people-directories, approvals, time-tracking, attention-insights, setup-checklists, permissions
-- candidate-pages (Candidates and job offers; applicant profile): hiring, signature-requests, signature-fields, event-editors, comments
-- attendance (Attendance and staff activity; who's in today): leave, rosters, time-tracking, pay-runs, table-filters, sales-targets
+- candidate-pages (Candidates and job offers; applicant profile): signature-requests, signature-fields, event-editors, comments
+- attendance (Attendance and staff activity; who's in today): leave, rosters, time-tracking, table-filters, sales-targets
 - medicines-and-interactions (Medicines and interaction warnings; medicine leaflet): prescriptions, vaccinations-allergies, comboboxes, dialogs
 - hospital-boards (Ward, bed and theatre boards; nurse dashboard): patient-lists, patient-records, vital-signs, rosters, status-labels

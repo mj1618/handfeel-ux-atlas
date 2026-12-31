@@ -3,7 +3,7 @@
 
 A headline says whether you are up to date, with one button and what the update brings.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Installed apps, own servers and web apps that stay open for days, where an old version causes faults.
@@ -76,3 +76,4 @@ One column, buttons across the full width, the filled one on top.
 - [Changelog stream by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
 - [About page in settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/about-page-in-settings.md): A page in the settings: version on top, facts for support, then legal documents.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- Alternative to [Move to a new version](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/move-to-a-new-version.md): Checks what will break, tries it on a copy, then moves, with a way back for 14 days.

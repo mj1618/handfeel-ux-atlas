@@ -4,7 +4,7 @@
 Settle the small choices of an order without slowing down the people who do not need them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: store notices, cart notices, gratuity, add a tip, tip selector, gift wrapping, gift message, this is a gift, saved for later, move to wishlist, buy now pay later, bnpl, pay in 4, pay in parts, substitution preferences, item replacement, out of stock choice, order options, cart extras.
+10 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: store notices, cart notices, gratuity, add a tip, tip selector, gift wrapping, gift message, this is a gift, saved for later, move to wishlist, buy now pay later, bnpl, pay in 4, pay in parts, substitution preferences, item replacement, out of stock choice, order options, cart extras, insurance at checkout, embedded insurance, shipping protection, parcel insurance, travel insurance add-on, device protection plan, extended warranty offer.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If orders are often above $50 and you offer payment in parts: **Buy now, pay later choice** (`pay-later-choice`). Dates, sum and cost are seen before anybody commits.
 - If you sell fresh food, and stock is only certain when you pack: **Substitution preferences** (`substitution-preferences`). One rule covers the order, and only risky items ask for more.
 - If a person packs the order and customers are reachable while they do: **Approve replacements while they pack** (`approve-replacements`). People answer one real question instead of twenty possible ones.
+- If you offer insurance for a parcel, a trip or a device: **Insurance offer at checkout** (`cover-for-this-order`). An open question with a fair no sells it honestly. A ticked box is banned in some countries.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Approve replacements while they pack | While packing | 0, your rule applies | 1 | A packer who writes | No answer in time |
 | Gifts for several people, by address or link | Before payment | Not shown | 3 per person | Split parcels, link page | A link never answered |
 | Tip after delivery, shared by person | After delivery | 0, close the page | 1 to 4 | Card kept for a week | Few come back |
+| Insurance offer at checkout | At the checkout | 1, No | 1 | An insurer and its terms | One more question for everybody |
 
 ## Options
 
@@ -80,6 +82,11 @@ Say who gets which present. Type their address, or let them fill it in by a link
 After the order arrives, choose an amount and move it between the people who helped. Best for: Deliveries, rides, restaurants and salons where several people serve. Avoid when: Paying in a shop, where nobody comes back to the page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/tip-after-service.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/tip-after-service.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/tip-after-service-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/tip-after-service.html)
 
+### 10. Insurance offer at checkout (`cover-for-this-order`)
+
+Price, three facts, then Yes and No the same size, with neither chosen for you. Best for: Fragile or dear parcels, trips and devices, where some people want insurance and many do not. Avoid when: The shop pays for lost and broken parcels anyway. Then say that, and sell nothing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/cover-for-this-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/cover-for-this-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/previews/cover-for-this-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/basket-extras/cover-for-this-order.html)
+
 ## Pitfalls
 
 - A tip chosen beforehand. People feel tricked and take it off, or do not come back.
@@ -92,9 +99,10 @@ After the order arrives, choose an amount and move it between the people who hel
 - “Save for later” hidden behind a swipe or a menu. Swiping is an extra, never the only way.
 - Showing only the small part of a payment plan, without the sum, the dates and the cost of being late.
 - Asking for a second choice for every item. Baymard saw shoppers spend ten minutes on it, or leave.
+- Insurance that is in the total until somebody takes it out.
 
 ## Often used with it
 
-[Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Gift registries](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md), [Personalised products](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md)
+[Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Gift registries](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md), [Personalised products](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=basket-extras. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.json

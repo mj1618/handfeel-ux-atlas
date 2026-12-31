@@ -3,7 +3,7 @@
 
 Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Margins, stock, returns, response times, grades, budgets: figures people scan for what is out of line

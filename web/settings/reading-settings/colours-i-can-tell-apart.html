@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour-blind settings with samples</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.page { width: 100%; max-width: 1064px; margin-inline: auto; padding: 28px 32px 40px; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } h2 { font-size: var(--fs-16); line-height: 24px; } .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 16px 0 0; padding: 0; border: 0; min-width: 0; } .cd { position: relative; display: grid; gap: 10px; align-content: start; padding: 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; min-width: 0; } .cd:hover { background: var(--wash-1); } .cd:has(:checked) { outline: 2px solid var(--accent); outline-offset: 1px; } .cd:has(:focus-visible) { outline-width: 4px; } .cd svg { width: 100%; height: auto; display: block; } .cd .nm { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; align-items: start; line-height: 20px; } .cd .nm b { font-weight: var(--fw-strong); } .cd small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.sw { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 20px 0 28px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.own { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: start; } .own h2 { margin-bottom: 8px; } .ch { width: 100%; height: auto; display: block; overflow: visible; } .ch text { font: 400 12px var(--font-ui); fill: var(--text-muted); } .ch line { stroke: var(--line); } .lg { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 4px 0 12px; } .lg li, .lab { display: inline-flex; align-items: center; gap: 8px; line-height: 20px; } .mk { width: 16px; height: 16px; flex: none; }
+.od li { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 12px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); line-height: 20px; overflow-wrap: anywhere; } .od small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.edge { stroke: var(--surface); stroke-width: 1.5; } .hard .edge { stroke: var(--text); }
+@media (max-width: 860px) { .own { grid-template-columns: minmax(0, 1fr); gap: 28px; } .cards { grid-template-columns: 1fr 1fr; gap: 12px; } }
+@media (max-width: 640px) { .page { padding: 16px 16px 32px; } h1 { font-size: 22px; line-height: 28px; } .cd { padding: 10px; } .cd .nm { grid-template-columns: minmax(0, 1fr); } .cd .nm input { position: absolute; opacity: 0; } .sw { display: grid; margin: 16px 0 20px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<main class="page">
+  <h1 id="h">Colours</h1><p>Choose the sample in which you can tell all four colours apart.</p>
+  <fieldset class="cards" id="cards" aria-labelledby="h"></fieldset>
+  <div class="sw"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="pat"><span>Patterns as well as colours</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="hard"><span>Line around every colour</span></label></div>
+  <div class="own" id="own"><section aria-labelledby="c-h"><h2 id="c-h">Your orders by week</h2><ul class="lg" id="lg"></ul><svg class="ch" id="ch" viewBox="0 0 520 250" role="img"></svg></section><section aria-labelledby="o-h"><h2 id="o-h">Latest orders</h2><ul class="od" id="od"></ul></section></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), S = ui.state, KEY = 'colour-sample';
+const ST = ['Sent', 'To pack', 'Late', 'Returned'];
+/* Each set differs in lightness too, not only in hue */
+const SETS = [
+  { id: 'std', name: 'Standard', say: 'Green, orange, red, purple', c: ['oklch(.60 .14 150)', 'oklch(.74 .15 70)', 'oklch(.56 .19 27)', 'oklch(.48 .15 300)'] },
+  { id: 'rg', name: 'Red and green', say: 'When these two look alike', c: ['oklch(.42 .13 255)', 'oklch(.86 .14 92)', 'oklch(.62 .17 45)', 'oklch(.76 .10 235)'] },
+  { id: 'by', name: 'Blue and yellow', say: 'When these two look alike', c: ['oklch(.46 .09 195)', 'oklch(.86 .07 190)', 'oklch(.55 .21 22)', 'oklch(.78 .11 12)'] },
+  { id: 'mono', name: 'No colours', say: 'Greys with patterns', c: ['oklch(.90 0 0)', 'oklch(.70 0 0)', 'oklch(.30 0 0)', 'oklch(.50 0 0)'] }];
+let st = { set: 'std', pat: false, hard: false }; if (S === 'default' && !hf.preview) try { st = { ...st, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
+if (S === 'red-green' || hf.preview) st.set = 'rg'; if (S === 'patterns') st = { set: 'rg', pat: true, hard: false }; if (S === 'no-colours') st = { set: 'mono', pat: true, hard: true };
+/* One pattern per meaning: none, slanted lines, cross lines, dots. The ink is dark on light colours and light on dark ones */
+const ink = (c) => (+c.match(/\((\.\d+)/)[1] > .61 ? 'oklch(.2 0 0)' : 'oklch(1 0 0)');
+$('defs').innerHTML = SETS.flatMap((s) => s.c.map((c, i) => `<pattern id="p-${s.id}-${i}" width="8" height="8" patternUnits="userSpaceOnUse"${i === 1 ? ' patternTransform="rotate(45)"' : ''}><rect width="8" height="8" style="fill:${c}"/>${i === 1 ? `<path d="M0 0V8" style="stroke:${ink(c)};stroke-width:3"/>` : i === 2 ? `<path d="M0 4H8M4 0V8" style="stroke:${ink(c)};stroke-width:1.4"/>` : i === 3 ? `<circle cx="4" cy="4" r="1.7" style="fill:${ink(c)}"/>` : ''}</pattern>`)).join('');
+const fill = (s, i, pat) => (pat ? `url(#p-${s.id}-${i})` : s.c[i]), isPat = (s) => st.pat || s.id === 'mono';
+const mark = (i) => { const s = SETS.find((x) => x.id === st.set); return `<svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><rect class="edge" x="1" y="1" width="14" height="14" rx="3" style="fill:${fill(s, i, isPat(s))}"/></svg>`; };
+const W = [[31, 9, 3, 4], [34, 12, 5, 3], [29, 8, 9, 5], [38, 14, 4, 6], [41, 11, 7, 4], [36, 16, 11, 5], [44, 18, 6, 7], [27, 22, 8, 3]], DAY = ['9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec', '28 Dec'];
+const OR = [['Harbour Café', '#4182', 1], ['Bellbird Primary School', '#4181', 2], ['Okafor and Daughters', '#4180', 0], ['Mill Lane Clinic', '#4179', 0], ['North Point Community Library', '#4178', 3], ['Quayside Hotel', '#4177', 2]];
+$('cards').innerHTML = SETS.map((s) => `<label class="cd"><svg viewBox="0 0 200 84" aria-hidden="true">${s.c.map((c, i) => `<rect x="${i * 50}" y="0" width="50" height="84" style="fill:${fill(s, i, s.id === 'mono')}"/>`).join('')}</svg><span class="nm"><input class="ui-radio" type="radio" name="set" value="${s.id}"><span><b>${s.name}</b><small>${s.say}</small></span></span></label>`).join('');
+$('ch').setAttribute('aria-label', `Orders in eight weeks. This week: ${ST.map((t, i) => `${W[7][i]} ${t.toLowerCase()}`).join(', ')}`);
+const narrow = matchMedia('(max-width: 640px)'); narrow.addEventListener('change', () => draw());
+function draw() {
+  const s = SETS.find((x) => x.id === st.set), pat = isPat(s); document.querySelector(`[value="${s.id}"]`).checked = true; $('pat').checked = pat; $('pat').disabled = s.id === 'mono'; $('hard').checked = st.hard; $('own').classList.toggle('hard', st.hard);
+  $('lg').innerHTML = ST.map((t, i) => `<li>${mark(i)}${t}</li>`).join('');
+  const slim = narrow.matches, wide = slim ? 350 : 520, step = slim ? 40 : 61, bw = slim ? 28 : 40, y = (n) => 220 - n * 2.6; $('ch').setAttribute('viewBox', `0 0 ${wide} 250`);
+  $('ch').innerHTML = [0, 20, 40, 60, 80].map((n) => `<line x1="28" x2="${wide}" y1="${y(n)}" y2="${y(n)}"/><text x="20" y="${y(n) + 4}" text-anchor="end">${n}</text>`).join('') + W.map((w, k) => { let sum = 0; const x = (slim ? 32 : 38) + k * step; return w.map((n, i) => { const top = y(sum + n), h = n * 2.6; sum += n; return `<rect class="edge" x="${x}" y="${top}" width="${bw}" height="${h}" style="fill:${fill(s, i, pat)}"><title>${DAY[k]}: ${n} ${ST[i].toLowerCase()}</title></rect>`; }).join('') + (slim && k % 2 === 0 ? '' : `<text x="${x + bw / 2}" y="240" text-anchor="${slim && k === 7 ? 'end' : 'middle'}"${slim && k === 7 ? ` dx="${bw / 2}"` : ''}>${DAY[k]}</text>`); }).join('');
+  $('od').innerHTML = OR.map(([n, o, i]) => `<li><span>${n}<small>${o}</small></span><span class="lab">${mark(i)}${ST[i]}</span></li>`).join('');
+}
+function set(change, say) { const was = { ...st }; Object.assign(st, change); draw(); keep(); ui.toast(say, { replace: true, action: 'Undo', onAction() { st = was; draw(); keep(); } }); }
+const keep = () => { if (S === 'default' && !hf.preview) try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+$('cards').addEventListener('change', (e) => { const s = SETS.find((x) => x.id === e.target.value); set({ set: s.id }, `Saved: ${s.name}. Used in every chart and list.`); });
+$('pat').onchange = (e) => set({ pat: e.target.checked }, e.target.checked ? 'Patterns are on' : 'Patterns are off'); $('hard').onchange = (e) => set({ hard: e.target.checked }, e.target.checked ? 'Lines are on' : 'Lines are off');
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready sets to start from</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+.page { max-width: 1080px; width: 100%; margin-inline: auto; }
+.two { display: grid; grid-template-columns: 288px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.sets h2, .grp { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+.sets .ui-choices { margin: 6px 0 var(--sp-5); } .sets .ui-choice__text { min-width: 0; }
+.pick { display: none; }
+.top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding-bottom: var(--sp-5); }
+.top h2 { font-size: var(--fs-20); line-height: 28px; display: flex; flex-wrap: wrap; gap: 4px var(--sp-3); align-items: center; } .top > div { min-width: 0; } .top p { margin-top: 2px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.grp { padding: var(--sp-4) 0 6px; border-bottom: 1px solid var(--line-press); } .grp:first-child { padding-top: 0; }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) 210px 190px; gap: var(--sp-4); align-items: center; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.r > * { min-width: 0; } .r .now { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .r.is-diff label { font-weight: var(--fw-strong); }
+.never { margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .sets { display: none; } .pick { display: grid; } }
+@media (max-width: 640px) { .r { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px var(--sp-3); } .r .now { grid-column: 1 / -1; } .r .now:empty { display: none; } .acts { width: 100%; } .acts .ui-btn { flex: 1 1 auto; min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Ready sets</li></ol></nav><div class="ui-pagehead__title"><h1>Start from a ready set</h1></div><p class="ui-pagehead__lead">Nothing changes until you press Use this set.</p></header>
+  <div class="two">
+    <section class="sets" id="sets" aria-label="Sets"></section>
+    <div class="ui-field pick"><label class="ui-label" for="pick">Set</label><span class="ui-select"><select id="pick"></select></span></div>
+    <section aria-label="What the set contains"><div class="top"><div><h2 id="t" tabindex="-1"></h2><p id="d" aria-live="polite"></p></div><div class="acts" id="acts"></div></div><div id="rows"></div><p class="never">Sets never touch payments, taxes, or who may do what.</p></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="d-own" aria-labelledby="do-t"><form id="f-own" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="do-t">Save as my own set</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="own">Name</label><input class="ui-input" id="own" autocomplete="off" placeholder="Winter sale" aria-describedby="own-e" autofocus><p class="ui-error" id="own-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save set</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same shop as in the other options: Northfield Supply Co. */
+  const $ = (id) => document.getElementById(id), h = ui.escape;
+  const S = [
+    ['Returns', 'days', 'Return window', ['14 days', '30 days', '60 days', '90 days']], ['Returns', 'pays', 'Return shipping paid by', ['The customer', 'The store']], ['Returns', 'to', 'Refund to', ['Original payment method', 'Store credit']], ['Returns', 'fee', 'Restocking fee', ['0%', '10%', '15%']],
+    ['Checkout and shipping', 'acc', 'Customer accounts', ['Off', 'Optional', 'Required']], ['Checkout and shipping', 'free', 'Free delivery from', ['$100', '$150', '$250', 'Never']], ['Checkout and shipping', 'hold', 'Hold orders for a check over', ['$500', '$1,000', 'Never']],
+    ['Stock', 'low', 'Low stock alert', ['5 items', '10 items', '25 items']], ['Stock', 'sell', 'Keep selling when out of stock', ['Off', 'On']]];
+  const K = S.map((s) => s[1]), v = (...a) => Object.fromEntries(K.map((k, i) => [k, a[i]]));
+  const READY = [
+    { id: 'std', g: 'Ready sets', n: 'Standard', d: 'Fits most shops', v: v('30 days', 'The customer', 'Original payment method', '0%', 'Optional', '$150', 'Never', '10 items', 'Off') },
+    { id: 'easy', g: 'Ready sets', n: 'Easy on customers', d: 'Long returns, cheap delivery', v: v('60 days', 'The store', 'Original payment method', '0%', 'Off', '$100', 'Never', '25 items', 'Off') },
+    { id: 'care', g: 'Ready sets', n: 'Careful with money', d: 'Short returns, large orders checked', v: v('14 days', 'The customer', 'Store credit', '10%', 'Required', '$250', '$500', '10 items', 'Off') },
+    { id: 'cloth', g: 'For your trade', n: 'Clothing and shoes', d: 'People order two sizes', v: v('30 days', 'The store', 'Original payment method', '0%', 'Optional', '$100', 'Never', '5 items', 'Off') },
+    { id: 'elec', g: 'For your trade', n: 'Electronics', d: 'Opened boxes cost a fee', v: v('14 days', 'The customer', 'Original payment method', '15%', 'Optional', '$150', '$1,000', '5 items', 'Off') },
+    { id: 'made', g: 'For your trade', n: 'Made to order', d: 'Sell first, then make it', v: v('14 days', 'The customer', 'Store credit', '15%', 'Optional', 'Never', '$1,000', '5 items', 'On') }];
+  const XMAS = { id: 'xmas', g: 'Yours', n: 'Christmas season', d: 'Saved by you, 14 November', v: v('90 days', 'The customer', 'Original payment method', '0%', 'Optional', '$100', '$1,000', '25 items', 'Off') };
+  let sets, cur, used, sel, draft;
+  const at = (id) => sets.find((s) => s.id === id), diff = (a, b) => K.filter((k) => a[k] !== b[k]).length, n = (x) => `${x} ${x === 1 ? 'setting' : 'settings'}`;
+  const mark = (s) => s.id !== used ? s.d : `In use${diff(cur, s.v) ? `, ${diff(cur, s.v)} changed` : ''}`;
+  const list = () => { const gs = [...new Set(sets.map((s) => s.g))];
+    $('sets').innerHTML = gs.map((g, i) => `<h2 id="g${i}">${g}</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="g${i}">${sets.filter((s) => s.g === g).map((s) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="set" value="${s.id}"${s.id === sel ? ' checked' : ''}><span class="ui-choice__text"><span>${h(s.n)}</span><span class="ui-small ${s.id === used ? 'ui-strong' : 'ui-muted'}">${mark(s)}</span></span></label>`).join('')}</div>`).join('');
+    $('pick').innerHTML = gs.map((g) => `<optgroup label="${g}">${sets.filter((s) => s.g === g).map((s) => `<option value="${s.id}"${s.id === sel ? ' selected' : ''}>${h(s.n)}${s.id === used ? ' (in use)' : ''}</option>`).join('')}</optgroup>`).join(''); };
+  const head = () => { const s = at(sel), mine = diff(draft, s.v), c = diff(draft, cur), same = !c && used === sel;
+    $('t').innerHTML = `${h(s.n)}${used === sel ? '<span class="ui-badge">In use</span>' : ''}`;
+    $('d').textContent = same ? (mine ? `You use this set, with ${n(mine)} changed by you.` : 'This is what you use now.') : `${c ? `Changes ${c} of your ${K.length} settings` : 'Has the same values as you use now'}${mine ? `, ${mine} of them ${mine === 1 ? 'is' : 'are'} your own choice` : ''}.`;
+    if (mine && c && diff(s.v, cur) === 0) $('d').textContent = `Changes ${n(c)}.`;
+    $('acts').innerHTML = `${mine ? '<button class="ui-btn" id="back">Back to the set</button>' : ''}${mine ? '<button class="ui-btn" id="save">Save as my own set</button>' : ''}${s.g === 'Yours' && !mine ? '<button class="ui-btn ui-btn--danger-quiet" id="del">Delete set</button>' : ''}${same ? '' : `<button class="ui-btn ui-btn--primary" id="use">${used === sel ? 'Use with my changes' : 'Use this set'}</button>`}`;
+    K.forEach((k) => { const r = document.querySelector(`[data-k="${k}"]`), d = draft[k] !== cur[k]; r.classList.toggle('is-diff', d); r.querySelector('.now').textContent = d ? `Now: ${cur[k]}` : draft[k] !== s.v[k] ? `In the set: ${s.v[k]}` : ''; }); };
+  const rows = () => { let g = ''; $('rows').innerHTML = S.map(([a, k, t, o]) => `${a !== g ? `<h3 class="grp">${g = a}</h3>` : ''}<div class="r" data-k="${k}"><label for="s-${k}">${t}</label><span class="ui-select"><select id="s-${k}" aria-describedby="n-${k}">${o.map((x) => `<option${x === draft[k] ? ' selected' : ''}>${x}</option>`).join('')}</select></span><span class="now" id="n-${k}"></span></div>`).join(''); };
+  const all = () => { list(); rows(); head(); };
+  const go = (id) => { sel = id; draft = { ...(id === used ? cur : at(id).v) }; rows(); head(); };
+  document.addEventListener('change', (e) => { const t = e.target; if (t.name === 'set') { go(t.value); $('pick').value = t.value; } else if (t.id === 'pick') { go(t.value); list(); } else if (t.id.startsWith('s-')) { draft[t.id.slice(2)] = t.value; head(); } });
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); return; } const id = e.target.closest('button')?.id;
+    if (id === 'use') { const old = { cur, used }, c = diff(draft, cur); cur = { ...draft }; used = sel; list(); head(); $('t').focus(); ui.toast(`${at(sel).n} is in use. ${c ? `${n(c)} changed.` : ''}`, { action: 'Undo', ms: 10000, onAction() { ({ cur, used } = old); go(used); list(); $('t').focus(); } }); }
+    if (id === 'back') { draft = { ...at(sel).v }; rows(); head(); $('t').focus(); }
+    if (id === 'save') { $('own').value = ''; bad(); ui.open('d-own', e.target); }
+    if (id === 'del') { const i = sets.findIndex((s) => s.id === sel), gone = sets[i], was = used; sets.splice(i, 1); if (used === gone.id) used = null; go(used ?? 'std'); list(); $('t').focus(); ui.toast(`${gone.n} is deleted. Your settings stay as they are.`, { action: 'Undo', onAction() { sets.splice(i, 0, gone); used = was; go(gone.id); list(); } }); } });
+  const bad = (t) => { $('own-e').hidden = !t; $('own-e').lastElementChild.textContent = t ?? ''; t ? $('own').setAttribute('aria-invalid', 'true') : $('own').removeAttribute('aria-invalid'); if (t) $('own').focus(); };
+  $('own').addEventListener('input', () => bad());
+  $('f-own').addEventListener('submit', (e) => { e.preventDefault(); const t = $('own').value.trim(); if (!t) return bad('Give it a name'); if (sets.some((s) => s.n.toLowerCase() === t.toLowerCase())) return bad('There is a set with this name'); const s = { id: `own${sets.length}${t.length}`, g: 'Yours', n: t, d: 'Saved by you, today', v: { ...draft } }; sets.push(s); if (used === sel && !diff(draft, cur)) used = s.id; sel = s.id; ui.close('d-own'); list(); head(); setTimeout(() => $('t').focus(), 0); ui.toast(`Saved as ${t}`); });
+  document.addEventListener('ui:state', () => { const s = ui.state; ui.toast.clear(); sets = [...READY, XMAS]; cur = { ...READY[0].v }; used = 'std'; sel = 'easy'; if (s === 'own-set') sel = 'xmas'; if (s === 'in-use') used = 'easy'; if (s === 'by-trade') sel = 'elec'; if (s === 'in-use') cur = { ...at('easy').v }; draft = { ...at(sel).v }; if (s === 'adjusted') Object.assign(draft, { pays: 'The customer', low: '10 items' }); all(); });
+}
+</script>
+</body>
+</html>

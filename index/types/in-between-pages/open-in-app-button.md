@@ -3,7 +3,7 @@
 
 A button in the page hands this file to the app that can work on it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Files, designs, calls and code that people look at in the browser and work on in the app

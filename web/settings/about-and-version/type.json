@@ -3,7 +3,7 @@
   "name": "About and version pages",
   "section": "settings",
   "job": "Say which version runs, whether it is up to date and what to tell support.",
-  "summary": "About window, about page, version line, system information, update status and licences, side by side.",
+  "summary": "About window and page, version line, system information, update status, move to a new version, licences.",
   "usefulness": 41,
   "aka": [
     "about page",
@@ -22,7 +22,14 @@
     "credits",
     "check for updates",
     "copy for support",
-    "what is new"
+    "what is new",
+    "upgrade wizard",
+    "upgrade assistant",
+    "migration wizard",
+    "move to a new version",
+    "switch to the new version",
+    "major upgrade",
+    "rollback"
   ],
   "tags": [
     "version",
@@ -30,7 +37,9 @@
     "legal",
     "licences",
     "update",
-    "copy"
+    "copy",
+    "upgrade",
+    "migration"
   ],
   "decide": [
     {
@@ -62,6 +71,11 @@
       "if": "You ship open source code and must show its notices",
       "use": "open-source-licences",
       "because": "A long list needs search and one text at a time, not a wall of text."
+    },
+    {
+      "if": "The next version changes things people rely on, and going back must be possible",
+      "use": "move-to-a-new-version",
+      "because": "It finds what will break, lets people try a copy, and keeps the way back open for some days."
     }
   ],
   "compare": {
@@ -114,6 +128,13 @@
         "None",
         "Made for it",
         "Medium: list from the build"
+      ],
+      "move-to-a-new-version": [
+        "What needs you first",
+        "Update notice, settings",
+        "Weak: an error number",
+        "None",
+        "High: checks, copy, way back"
       ]
     }
   },
@@ -124,7 +145,8 @@
     "A short support code to read out on the phone",
     "The version in the footer or at the foot of the sidebar",
     "Credits with the names of the team",
-    "A pale test label beside the version, for early versions"
+    "A pale test label beside the version, for early versions",
+    "7, 14 or 30 days to go back"
   ],
   "pitfalls": [
     "A version that cannot be copied. People type it from a picture and get it wrong.",
@@ -134,7 +156,8 @@
     "Only a build number such as 20261221.4. Give people a short version they can read out.",
     "Reloading for an update while something is not saved. Save it first, and say so.",
     "Licence texts in one endless block. Nobody can find one package in it.",
-    "A list of licences kept by hand. Build it from the packages, or it is wrong after a month."
+    "A list of licences kept by hand. Build it from the packages, or it is wrong after a month.",
+    "Finding out after the move what no longer works. Check first, and say what to do about each thing."
   ],
   "usedIn": [
     "settings-pages",
@@ -146,7 +169,10 @@
     "policy-pages",
     "menus",
     "dialogs",
-    "settings-pages"
+    "settings-pages",
+    "multi-step-forms",
+    "long-jobs",
+    "storage-and-backups"
   ],
   "sources": [
     {
@@ -229,6 +255,33 @@
       "accessed": "2026-12-31",
       "verified": true,
       "product": "Google Play services"
+    },
+    {
+      "title": "Upgrade the major version of a cluster",
+      "url": "https://www.mongodb.com/docs/atlas/tutorial/major-version-change/",
+      "product": "MongoDB",
+      "publisher": "MongoDB",
+      "howUsed": "Try the new version on a second cluster first; the old behaviour can be held for some weeks to go back.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Before you upgrade",
+      "url": "https://docs.gitlab.com/update/plan_your_upgrade/",
+      "product": "GitLab",
+      "publisher": "GitLab",
+      "howUsed": "Health checks, a test on a clone, and a written way back before a move.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Upgrading a Postgres database",
+      "url": "https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases",
+      "product": "Heroku",
+      "publisher": "Heroku",
+      "howUsed": "A test on a copy, a short time without work, and the old database stays until it is removed.",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "variants": [
@@ -829,6 +882,123 @@
       "width": "container",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "move-to-a-new-version",
+      "name": "Move to a new version",
+      "usefulness": 36,
+      "idea": "Checks what will break, tries it on a copy, then moves, with a way back for 14 days.",
+      "bestFor": "Accounting, shop and database products with a large new version, own servers, and moves to another plan or system.",
+      "avoidWhen": "The update breaks nothing. Then one button is enough (update status).",
+      "tradeoffs": {
+        "gains": [
+          "No surprises: each problem has its own button before the move",
+          "People see their own data in the new version first",
+          "Fear goes down, because they can return"
+        ],
+        "costs": [
+          "Expensive to build: a copy and a way back must really work",
+          "Takes days instead of seconds",
+          "Two versions must be looked after for a while"
+        ]
+      },
+      "seenIn": [
+        "MongoDB Atlas",
+        "Heroku Postgres",
+        "GitLab"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Four steps on top: Check, Try a copy, Move, Way back",
+          "Headline with the state: “3 things need you before the move”",
+          "Check: each problem with what would happen and one button that solves it; what comes along as it is, folded",
+          "Copy: three things to try, “Open the copy”, the day it is deleted",
+          "Move: tonight or now, how long, who is told, how long the way back is open",
+          "After: what came along, and “Go back to 8”"
+        ],
+        "flow": [
+          "Open it from the update notice: the check has run already",
+          "Press the button beside a problem, read what will be done, confirm: the line turns into a tick",
+          "“Try it on a copy”: a bar runs, then open the copy",
+          "“Go on to the move”, choose tonight or now",
+          "“Move tonight at 8 pm”: everybody gets a message",
+          "Afterwards 14 days with “Go back to 8.42.1”"
+        ],
+        "behaviour": [
+          "Nothing changes in the real data until the move",
+          "The copy sends no emails and makes no payments, says “Copy” across the top, and is deleted after 14 days",
+          "Moving with open problems is possible, but the button is no longer the filled one and the problem is named",
+          "Trying the copy can be skipped only when nothing is open",
+          "The old version is saved first. If the move fails it is still there",
+          "What was written since the move comes along on the way back; what only the new version can hold is named before",
+          "After 14 days the old version is deleted, with a message two days before"
+        ],
+        "states": [
+          "Check with three problems",
+          "All ready",
+          "Copy ready",
+          "When",
+          "When, with one problem left",
+          "Moved, way back open",
+          "Failed: what still works, error number",
+          "Went back"
+        ],
+        "keyboard": [
+          "Tab: problems, then the buttons of the step",
+          "After each step the focus goes to the headline",
+          "In “Go back?” the focus is on “Stay on 9”"
+        ],
+        "phone": "One column. Steps show only the present one in words, buttons across the full width.",
+        "a11y": [
+          "The line under the headline is a status",
+          "Bars have names; the end is announced by the new headline",
+          "Buttons that have just appeared take no press for half a second"
+        ],
+        "copy": [
+          "Say what would happen: “It would print without your logo”",
+          "“You are still on 8.42.1 and nothing is lost.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Reading the check and saying yes to tonight. Trying the copy is for the computer"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same page"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "“You have version 9” when the move is done"
+        }
+      ],
+      "alternatives": [
+        "update-status-with-whats-new",
+        "changelog-pages/upcoming-changes-by-deadline",
+        "imports-exports"
+      ],
+      "states": [
+        "default",
+        "all-ready",
+        "copy-ready",
+        "when",
+        "when-not-ready",
+        "moved",
+        "failed",
+        "went-back"
+      ],
+      "height": 680,
+      "width": "container",
+      "apps": [
+        "any",
+        "accounting",
+        "commerce"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 A few links on top. Those with an arrow open a short menu right under them.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Sites and products with eight to 25 pages in two to five clear groups.

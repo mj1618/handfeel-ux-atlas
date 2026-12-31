@@ -83,7 +83,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Skip link `skip-link` | element | 60 | built | `wayfinding` `keyboard-focus` | 1 of 5 | Lets keyboard users jump past the menu to the content |
 | Stack `stack-layout` | layout | 60 | built | `page-layouts` | 4 of 4 | Even space between things in a row or column |
 | Type to confirm `type-to-confirm` | component | 60 | reviewed | `confirmations` | 1 of 3 | You type the name before something large is deleted |
-| Backdrop `backdrop` | element | 59 | mapped |  | 0 of 4 | Dims the page so the thing in front stands out |
+| Backdrop `backdrop` | element | 59 | reviewed | `dialogs` | 2 of 4 | Dims the page so the thing in front stands out |
 | Back to top `back-to-top` | element | 58 | built | `scroll-areas` | 2 of 4 | Jumps to the start of a long page |
 | Editor layout `editor-layout` | layout | 58 | reviewed | `app-shells` | 1 of 4 | Work in the middle, tools and settings around it, using the full screen |
 | Hover card `hover-card` | component | 58 | reviewed | `popovers-tooltips` `avatars` | 2 of 4 | Main facts of a person, record or link when you point at it |
@@ -126,7 +126,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Anchor target in a page `anchor-target-in-a-page` | component | 45 | built | `wayfinding` | 1 of 2 | A named spot in a page that links can jump to |
 | Page dots `page-dots` | element | 45 | built | `step-indicators` | 1 of 3 | Shows which slide or screen of a few you are on |
 | Pull to refresh `pull-to-refresh` | component | 45 | built | `loading` | 1 of 4 | Pull a list down to load what is new |
-| Saved searches `saved-searches` | component | 45 | reviewed | `saved-views` | 0 of 4 | Keep a search and hear of new matches |
+| Saved searches `saved-searches` | component | 45 | built | `saved-views` | 0 of 4 | Keep a search and hear of new matches |
 | Stage bar on a record `stage-bar` | component | 45 | reviewed | `record-pages` `status-trackers` | 2 of 6 | Where a document or deal stands, with the next step to press |
 | Start screen of a tool `start-screen` | screen | 45 | reviewed | `template-gallery-pages` | 1 of 5 | New from a template or open a recent file |
 | Tiles you move and resize `tile-manager` | layout | 45 | reviewed | `dashboards` | 1 of 6 | A page of boxes people arrange themselves |
@@ -158,10 +158,10 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Swipe between pages `swipe-pages` | component | 40 | reviewed | `phone-navigation` | 1 of 3 | Moves sideways between main screens or tabs with a finger |
 | Test or live mode mark `environment-banner` | component | 39 | reviewed | `switchers` | 1 of 5 | Says which system or data you are in, and lets you change it |
 | Reading progress `reading-progress` | element | 39 | built | `scroll-areas` | 2 of 4 | Shows how much of a long page you have read |
-| Thing inspector `thing-inspector` | component | 39 | reviewed | `record-pages` | 0 of 0 | Window on one business thing with sections |
+| Thing inspector `thing-inspector` | component | 39 | built | `record-pages` | 0 of 0 | Window on one business thing with sections |
 | A to Z page `a-to-z-page` | page | 38 | reviewed | `directory-pages` | 1 of 3 | All topics or entries under their first letter |
 | App footer `app-footer` | section | 38 | reviewed | `footers` | 1 of 3 | Version, legal links and help at the end of an app's pages |
-| Choose who you are `audience-navigation` | component | 38 | mapped |  | 1 of 3 | Leads each group of people to its own part |
+| Choose who you are `audience-navigation` | component | 38 | reviewed | `navbars` `heroes` | 2 of 3 | Leads each group of people to its own part |
 | Home screen made of doors `hub-screen` | screen | 38 | reviewed | `phone-navigation` | 1 of 3 | The first screen is a grid or list of separate parts; you return to it |
 | Page tools `page-tools` | component | 38 | reviewed | `article-parts` `share-dialogs` | 2 of 4 | Print, share, copy the link or save this page |
 | You are looking at a preview `preview-bar` | section | 38 | built | `draft-previews` | 1 of 4 | Tells you this is a draft or preview, and offers edit, share and publish |
@@ -177,24 +177,24 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Speed dial `speed-dial` | component | 36 | built | `phone-main-actions` | 1 of 7 | A floating button that opens a few named actions |
 | Number on an app icon `icon-badge` | element | 35 | built | `count-badges` | 1 of 5 | Shows on the icon that something waits in the app |
 | Back and forward `back-forward` | element | 34 | built | `back-and-history` | 3 of 3 | Goes to where you were before, inside one app |
-| Full-screen menu `full-screen-menu` | component | 34 | mapped |  | 0 of 3 | A menu that covers the whole page with large links |
-| Go to box `go-to-dialog` | component | 34 | mapped |  | 0 of 3 | Jumps to an exact place by number, date, name or address |
-| Menu of a menu row `menu-row-actions` | component | 34 | mapped |  | 0 of 4 | Rename, move, copy or delete a page right in the sidebar |
-| Status bar `status-bar` | section | 34 | mapped |  | 0 of 5 | Counts, state and small switches at the bottom of an app |
+| Full-screen menu `full-screen-menu` | component | 34 | built | `navbars` | 1 of 3 | A menu that covers the whole page with large links |
+| Go to box `go-to-dialog` | component | 34 | built | `launchers` | 1 of 3 | Jumps to an exact place by number, date, name or address |
+| Menu of a menu row `menu-row-actions` | component | 34 | built | `sidebars` | 1 of 5 | Rename, move, copy or delete a page right in the sidebar |
+| Status bar `status-bar` | section | 34 | built | `toolbars` | 1 of 5 | Counts, state and small switches at the bottom of an app |
 | Swipe back `swipe-back` | flow | 34 | reviewed | `predictive-back-peek` | 0 of 3 | Goes back from the screen edge, with a look at what you return to |
-| Marquee selection `marquee-selection` | component | 33 | mapped |  | 0 of 5 | Drag round several things to choose them |
+| Marquee selection `marquee-selection` | component | 33 | built | `bulk-actions` | 1 of 5 | Drag round several things to choose them |
 | Search in the sidebar `menu-filter` | component | 33 | reviewed | `search-boxes-on-tablet` | 1 of 3 | Finds a page in a long menu by typing |
 | Transition between pages `page-transition` | flow | 33 | built | `list-and-detail` | 1 of 4 | Movement that shows how two pages belong together |
-| Shortcuts on an app icon `app-shortcuts` | component | 32 | mapped |  | 0 of 3 | Hold an icon for its usual actions |
-| Browser inside an app `browser-style-bar` | component | 32 | mapped |  | 0 of 3 | Opens a web page without leaving the app, with address and close |
+| Shortcuts on an app icon `app-shortcuts` | component | 32 | built | `app-listings` | 1 of 3 | Hold an icon for its usual actions |
+| Browser inside an app `browser-style-bar` | component | 32 | built | `in-between-pages` | 1 of 3 | Opens a web page without leaving the app, with address and close |
 | History page `history-page` | page | 32 | built | `back-and-history` | 3 of 3 | What you opened, by day, with search and removal |
 | Tab stuck to the page edge `side-tab-handle` | component | 32 | built | `quick-contact-marks` | 1 of 3 | A small handle at the side that opens feedback, chat or filters |
-| Step by step guide over many pages `step-by-step-navigation` | component | 32 | mapped |  | 0 of 5 | Lists the steps of a long real-life process and links to each page |
+| Step by step guide over many pages `step-by-step-navigation` | component | 32 | built | `wayfinding` | 1 of 6 | Lists the steps of a long real-life process and links to each page |
 | Embedded page in a frame `embedded-page` | layout | 30 | built | `embeds` | 1 of 3 | Shows another app or page inside yours, with its own size and scroll |
-| Find a command in the menus `menu-search` | component | 30 | mapped |  | 1 of 3 | Type a command and see where in the menus it lives |
-| Bar shared by sister sites `network-bar` | section | 30 | mapped |  | 0 of 3 | The same thin bar on every site or service of one organisation |
+| Find a command in the menus `menu-search` | component | 30 | reviewed | `launchers` | 2 of 3 | Type a command and see where in the menus it lives |
+| Bar shared by sister sites `network-bar` | section | 30 | built | `navbars` | 1 of 3 | The same thin bar on every site or service of one organisation |
 | Open in its own window `pop-out-window` | component | 30 | built | `windows-and-panels` | 1 of 5 | Takes a part of the page to a new window or second screen |
-| Scroll hint `scroll-cue` | element | 30 | mapped |  | 0 of 3 | Says there is more below or beside |
+| Scroll hint `scroll-cue` | element | 30 | built | `scroll-areas` | 1 of 4 | Says there is more below or beside |
 | Dialog from a dialog `stacked-dialogs` | component | 30 | reviewed | `drawers` | 1 of 4 | Opens a second question or picker without losing the first |
 | System bar with clock and signs `system-panel` | section | 30 | mapped |  | 0 of 2 | Clock, battery, net and quiet programs along a screen edge |
 | Leave this site quickly `quick-exit` | component | 29 | reviewed | `app-shells` | 1 of 6 | Get people in danger off a page at once |
@@ -202,14 +202,14 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Dockable panels `dockable-panels` | layout | 28 | built | `windows-and-panels` | 1 of 9 | Panels people move, stack, float and dock round their work |
 | Go to what needs me next `go-to-next-waiting` | element | 28 | built | `triage-queues` | 1 of 2 | One key or count that opens the next job waiting for my answer, at the exact spot, and steps back |
 | Saved work layouts `saved-layouts` | component | 28 | built | `windows-and-panels` | 1 of 7 | Keeps arrangements of panels under a name and brings them back |
-| Side dots for page sections `section-dots` | component | 28 | mapped |  | 0 of 3 | Dots at the edge that jump between the bands of a long page |
+| Side dots for page sections `section-dots` | component | 28 | built | `wayfinding` | 1 of 4 | Dots at the edge that jump between the bands of a long page |
 | Two tabs side by side `split-tabs` | layout | 28 | built | `windows-and-panels` | 1 of 4 | Shows two open items next to each other in one app |
 | Text in columns `text-columns` | layout | 28 | built | `content-sections` | 0 of 3 | Runs long text in newspaper columns |
 | Window `window` | component | 28 | built | `windows-and-panels` | 1 of 4 | Frame of a desktop app |
 | Ribbon `ribbon` | component | 27 | reviewed | `toolbars` | 1 of 3 | Large named tools in groups, behind tabs |
-| Mode switch of a large tool `app-modes` | component | 26 | mapped |  | 0 of 3 | Moves between stages of work in one app, such as edit, colour and deliver |
+| Mode switch of a large tool `app-modes` | component | 26 | built | `windows-and-panels` | 1 of 4 | Moves between stages of work in one app, such as edit, colour and deliver |
 | Companion apps at the side `companion-apps-rail` | component | 26 | mapped |  | 1 of 2 | Icons at the edge that open calendar, tasks or notes |
-| Shown only to some people or times `conditional-display` | component | 26 | mapped |  | 0 of 3 | Shows a part by role, date or answer |
+| Shown only to some people or times `conditional-display` | component | 26 | built | `page-builders` | 1 of 4 | Shows a part by role, date or answer |
 | Next article loads by itself `endless-next-article` | flow | 26 | mapped |  | 0 of 3 | At the end of one piece the next one follows |
 | Floating bubble `floating-bubble` | component | 26 | mapped |  | 0 of 1 | A small button people can drag around the screen edge |
 | Two pages that scroll together `linked-scroll` | layout | 26 | mapped |  | 0 of 5 | Compares or translates two texts side by side at the same place |
@@ -255,7 +255,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Tab search `tab-search` | component | 20 | mapped |  | 0 of 2 | Finds one open page by name |
 | Address bar `address-bar` | component | 18 | mapped |  | 0 of 3 | Types an address or a search in one field, with ideas below |
 | App card in system search `app-card-in-search` | component | 18 | mapped |  | 0 of 2 | Shows a small live part of an app in the phone's own search |
-| Go by code `code-navigation` | component | 18 | mapped |  | 0 of 3 | Experts type a short code to open a screen |
+| Go by code `code-navigation` | component | 18 | mapped, brief ready |  | 0 of 3 | Experts type a short code to open a screen |
 | Home of large pictures for children `kids-home` | screen | 18 | mapped |  | 0 of 3 | Pictures and voice in place of words |
 | Linked panels `linked-panels` | component | 18 | mapped |  | 0 of 2 | Panels in one group follow the same item |
 | One-handed reach `one-handed-mode` | layout | 18 | mapped |  | 0 of 3 | Brings the top of a large phone within reach of the thumb |

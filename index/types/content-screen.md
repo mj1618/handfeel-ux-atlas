@@ -4,7 +4,7 @@
 Know what is being written, finish it, publish it on time and keep it right.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: CMS page, content management system, blog admin, posts list, article editor, editorial calendar, content calendar, content workflow, headless CMS editor, content audit, publishing dashboard.
+7 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: CMS page, content management system, blog admin, posts list, article editor, editorial calendar, content calendar, content workflow, headless CMS editor, content audit, publishing dashboard, content brief, article brief, SEO brief, writer's brief, brief template.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If three or more people hand pieces to each other and some get stuck: **Editorial workflow board** (`editorial-workflow-board`). It says who has each piece and for how long. Each step asks for the next person.
 - If more than about 50 pages are live, and prices, rules or screens in them change: **Content audit list** (`content-audit-list`). Old pages do harm quietly. It names the reason and asks for one of four decisions.
 - If you want list, board and calendar as three views of the same articles: **Article list with quick edit** (`article-list-with-quick-edit`). Start with the list, and add the calendar next. The board pays off only with several people.
+- If one person plans the article and another one writes it: **Content brief for the writer** (`brief-for-the-writer`). The question, the points and the sources are settled before the first line, and stay beside the draft.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Editorial content calendar | What appears when | Four weeks | Whoever plans | Best: drag to a day | A day with nothing new | Good: a list of days | Medium: drag, dates, gaps |
 | Content fields with live preview | How will the page look | Fields and the real page | Marketing, many similar pages | Not here | A broken layout | Fair: fields or preview | High: preview needs your site |
 | Editorial workflow board | Who has it now | 13 pieces in five steps | Teams of 3 to 15 | When a step asks | Pieces that lie around | Good: one step at once | Medium: steps with questions |
+| Content brief for the writer | What must it say | The brief, later beside draft | Planners and their writers | In the brief | Articles that miss the point | Good: list as bottom bar | Medium: matching points to text |
 | Content audit list | What is no longer right | One old page, its problem | Whoever owns the site | No | Wrong facts that stay live | Good: list, then decide | Medium: needs reader figures |
 
 ## Options
@@ -55,7 +57,12 @@ Fill in fields at the left and see the real page change at the right; click the 
 One column per step from idea to live; moving a card asks who has it next, and by when. Best for: Teams of 3 to 15 where writing, checking and approving are done by different people. Avoid when: One or two writers: the columns add work and answer nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/editorial-workflow-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/content-screen/previews/editorial-workflow-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/content-screen/previews/editorial-workflow-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/content-screen/editorial-workflow-board.html)
 
-### 6. Content audit list (`content-audit-list`)
+### 6. Content brief for the writer (`brief-for-the-writer`)
+
+Set the question, reader, points and sources first; beside the draft, each covered point is ticked. Best for: Teams where one person plans an article and another writes it, also with outside writers. Avoid when: One person plans and writes, or most pieces are short news.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/brief-for-the-writer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/content-screen/previews/brief-for-the-writer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/content-screen/previews/brief-for-the-writer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/content-screen/brief-for-the-writer.html)
+
+### 7. Content audit list (`content-audit-list`)
 
 Live articles that may be wrong, most read first, each with the reason and four decisions. Best for: Blogs, help centres and manuals with more than 50 live pages and facts that change. Avoid when: A young site: with 20 pages somebody can read them all.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/content-audit-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/content-screen/previews/content-audit-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/content-screen/previews/content-audit-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/content-screen/content-audit-list.html)
@@ -73,6 +80,7 @@ Live articles that may be wrong, most read first, each with the reason and four 
 - A board where a card is in the next column and nobody knows it is theirs. Ask who has it next.
 - Deleting old pages. Send their readers somewhere, and keep the text.
 - Times without a time zone. Say it once, where the time is chosen.
+- A brief of three pages. Six points and one question get read, the rest does not.
 
 ## Often used with it
 

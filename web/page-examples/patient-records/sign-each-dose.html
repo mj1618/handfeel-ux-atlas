@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicine chart: sign for each dose</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+.pb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-6);padding:var(--sp-3) var(--sp-8);border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+.pb__who{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--sp-3);min-width:0}.pb__who b{font-size:var(--fs-16)}
+.pb__al{display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--bad);font-weight:var(--fw-medium)}
+.page{max-width:1240px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-10);display:grid;gap:var(--sp-5)}
+.page>*{min-width:0}
+.mar{border-collapse:separate;border-spacing:0;width:100%;min-width:1020px;font-variant-numeric:tabular-nums}
+.mar th,.mar td{border-bottom:1px solid var(--line);padding:0;text-align:left;vertical-align:middle;font-weight:var(--fw-regular)}
+.mar thead th{padding:var(--sp-2);color:var(--text-muted);font-size:var(--fs-13);white-space:nowrap}.mar thead th.is-now{color:var(--text);font-weight:var(--fw-strong)}
+.mar .med{position:sticky;left:0;background:var(--surface);z-index:2;width:216px;padding:var(--sp-2) var(--sp-3)!important}.mar .med b{font-weight:var(--fw-strong)}.mar .med small{display:block;color:var(--text-muted);font-size:var(--fs-13);line-height:18px}
+.mar .at{padding:0 var(--sp-3);white-space:nowrap;width:72px}.mar .is-now{background:var(--wash-1)}
+.c{display:grid;align-content:center;width:100%;min-height:56px;padding:var(--sp-1) var(--sp-2);border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.c:hover{background:var(--wash-2)}.c:focus-visible{outline-offset:-2px}
+.c small{font-size:var(--fs-12);line-height:16px;color:var(--text-muted);white-space:nowrap}.c b{font-weight:var(--fw-medium)}.c .warn,.warn{color:var(--warn)}.c .bad,.bad{color:var(--bad)}
+.c--due{margin:var(--sp-2);width:calc(100% - var(--sp-4));min-height:40px;border:1px solid var(--accent);border-radius:var(--r-md);background:var(--surface);color:var(--accent);font-weight:var(--fw-strong);text-align:center}
+.c--none{display:grid;align-content:center;min-height:56px;padding:0 var(--sp-2);color:var(--text-muted);font-size:var(--fs-13)}
+.list h2{font-size:var(--fs-16);line-height:var(--lh-16);margin-bottom:var(--sp-1)}.list{display:grid;gap:var(--sp-6);max-width:720px}.list li{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:var(--sp-3) 0}.list li>:first-child{flex:1 1 220px;min-width:0}.do{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.steps{display:grid;gap:0}.step{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--sp-2) var(--sp-3);padding:var(--sp-4) 0;border-bottom:1px solid var(--line)}.step:first-child{padding-top:0}.step>.ui-icon{color:var(--good)}.step>.n{width:22px;height:22px;border:1.5px solid var(--line-field);border-radius:50%;display:grid;place-items:center;font-size:var(--fs-12)}.step h3{font-size:var(--fs-14);line-height:22px;font-weight:var(--fw-strong)}.step p{color:var(--text-muted);font-size:var(--fs-13);line-height:18px}.step.is-off h3{color:var(--text-muted);font-weight:var(--fw-regular)}
+.scan{display:flex;gap:var(--sp-2);margin-top:var(--sp-2)}.scan .ui-control{flex:1;min-width:0}
+.list small.bad{color:var(--bad)}.list small.warn{color:var(--warn)}.keys{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-5);font-size:var(--fs-13);color:var(--text-muted)}.keys b{color:var(--text)}
+@media(max-width:640px){.pb{padding:var(--sp-3) var(--sp-4)}.page{padding:var(--sp-5) var(--sp-4) var(--sp-8)}.mar .med{width:136px;min-width:136px}.list .do .ui-btn{flex:1 1 auto;min-height:44px}.list .do{width:100%}#scan{width:100%}.ui-spread>.ui-row{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header class="pb" aria-label="Patient"><div class="pb__who"><b>Rosalind Achterberg</b><span class="ui-muted">67, female. Born 14 Mar 1959. No. 40822. Ward 4, bed 12</span></div><span class="pb__al"><i data-ui-icon="alert sm"></i>Allergic to penicillin</span></header>
+<main class="page">
+  <div class="ui-spread"><div><h1 class="ui-title">Medicine chart</h1><p class="ui-small ui-muted" id="sub" role="status"></p></div>
+    <div class="ui-row ui-row--wrap"><span class="ui-segment" role="group" aria-label="View" id="view"><button data-value="chart" aria-pressed="true">Chart</button><button data-value="due" aria-pressed="false">Due now</button></span><button class="ui-btn ui-btn--primary" id="scan"><i data-ui-icon="barcode"></i>Scan to give</button></div></div>
+  <div id="body"></div>
+  <p class="ui-small ui-muted">Example data, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="give" data-ui-strict aria-labelledby="give-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="give-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="give-b"></div><div class="ui-dialog__foot" id="give-f"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, ic = ui.icon, st = ui.state
+const NURSE = { MO: 'Malik Osei', HS: 'Hana Sato', BK: 'Ben Kowalski' }, ME = 'MO', NOW = '8:20 am'
+const DAYS = ['Tue 22', 'Wed 23', 'Thu 24', 'Fri 25', 'Sat 26', 'Sun 27', 'Mon 28'], T = 6
+/* code: what the bars on the pack say. */
+const MEDS = [
+  { id: 'per', name: 'Perindopril', dose: '5 mg', how: '1 tablet, by mouth', code: 'P5', at: ['8 am'] },
+  { id: 'aml', name: 'Amlodipine', dose: '5 mg', how: '1 tablet, by mouth', code: 'A5', at: ['8 am'] },
+  { id: 'met', name: 'Metformin', dose: '500 mg', how: '1 tablet, with food', code: 'M500', at: ['8 am', '6 pm'] },
+  { id: 'ato', name: 'Atorvastatin', dose: '40 mg', how: '1 tablet, by mouth', code: 'T40', at: ['10 pm'] }]
+const PRN = { id: 'par', name: 'Paracetamol', dose: '500 mg', how: '2 tablets, when in pain', code: 'PCM', at: ['needed'] }
+const PACKS = { M1000: 'metformin 1,000 mg', AMX: 'amoxicillin 500 mg, a penicillin' }, WHY = ['Refused', 'Asleep', 'Not to eat or drink', 'Being sick', 'Not in stock', 'Doctor said to hold', 'Other']
+const log = {}, key = (m, t, d) => `${m}|${t}|${d}`, find = id => id === 'par' ? PRN : MEDS.find(m => m.id === id)
+const TIMES = { '8 am': ['8:05 am', '8:10 am', '7:55 am', '8:15 am', '8:02 am', '8:20 am'], '6 pm': ['6:05 pm', '6:00 pm', '6:10 pm', '5:55 pm', '6:05 pm', ''], '10 pm': ['10:00 pm', '10:05 pm', '9:55 pm', '10:10 pm', '11:25 pm', '10:00 pm'] }, WHO = { '8 am': 'MO HS HS MO MO HS', '6 pm': 'HS BK HS HS BK BK', '10 pm': 'BK BK HS BK BK BK' }
+for (const m of MEDS) for (const t of m.at) for (let d = 0; d < T; d++) log[key(m.id, t, d)] = { by: WHO[t].split(' ')[d], at: TIMES[t][d] }
+log['met|6 pm|3'] = { by: 'HS', at: '6:10 pm', not: 'Refused', note: 'Feels sick after the Christmas lunch.' }; log['met|6 pm|5'] = null; log['ato|10 pm|4'].late = true; log['per|8 am|6'] = { by: ME, at: '8:12 am' }
+let prn = [{ by: 'BK', at: '1:10 am' }]
+if (st === 'all-signed') { ['aml', 'met'].forEach(m => { log[`${m}|8 am|6`] = { by: ME, at: '8:16 am' } }); log['met|6 pm|5'] = { by: 'BK', at: '6:05 pm' } }
+let view = st === 'due-list' || (innerWidth < 700 && st !== 'chart') ? 'due' : 'chart', cur = null, who = false, pack = false, mode = 'give', err = ''
+const due = () => MEDS.filter(m => m.at.includes('8 am') && !log[key(m.id, '8 am', T)]), full = m => `${m.name} ${m.dose}`
+function cell(m, t, d) { const x = log[key(m.id, t, d)], at = `data-c="${key(m.id, t, d)}"`, say = `${full(m)}, ${DAYS[d]} December, ${t}`
+  if (!x) return d === T ? (t === '8 am' ? `<button class="c c--due" ${at} aria-label="${say}. Due. Give or sign">Due ${t}</button>` : `<span class="c--none">Later, ${t}</span>`) : `<button class="c" ${at} aria-label="${say}. Not signed"><b class="bad">Not signed</b><small>${asked ? 'Ben was asked' : 'Nobody wrote why'}</small></button>`
+  return `<button class="c" ${at} aria-label="${say}. ${x.not ? `Not given: ${x.not}` : 'Given'}, ${NURSE[x.by]}, ${x.at}">${x.not ? `<b class="warn">${x.not}</b>` : `<span>${x.by}</span>`}<small class="${x.late ? 'warn' : ''}">${x.not ? `${x.by} ` : ''}${x.at}${x.late ? ', late' : ''}</small></button>` }
+let asked = false; const hist = {}
+const chart = () => `<div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Medicines by day" id="scr"><table class="mar"><thead><tr><th class="med">Medicine</th><th>Due</th>${DAYS.map((d, i) => `<th class="${i === T ? 'is-now' : ''}">${i === T ? 'Today, ' : ''}${d}</th>`).join('')}</tr></thead><tbody>${MEDS.map(m => m.at.map((t, i) => `<tr>${i ? '' : `<th class="med" scope="row" rowspan="${m.at.length}"><b>${m.name}</b> ${m.dose}<small>${m.how}</small></th>`}<td class="at">${t}</td>${DAYS.map((_, d) => `<td class="${d === T ? 'is-now' : ''}">${cell(m, t, d)}</td>`).join('')}</tr>`).join('')).join('')}</tbody></table></div>`
+const need = () => { const l = prn.at(-1), done = l.at === NOW; return `<li><span class="ui-two ui-two--wrap"><span>${full(PRN)}</span><small>${PRN.how}. Last ${l.at} by ${NURSE[l.by]}. ${prn.length} of 4 in 24 hours</small></span>${done ? '<span class="ui-muted">Again from 12:20 pm</span>' : '<button class="ui-btn" data-c="par|needed|6">Give</button>'}</li>` }
+function draw(focus) {
+  const n = due().length; $('#sub').textContent = `Mon 28 Dec, ${NOW}. ${n ? `${n === 1 ? '1 dose' : `${n} doses`} due before 9 am` : 'All morning doses are signed. Next: 6 pm'}`
+  $$('#view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view)); $('#scan').classList.toggle('ui-btn--primary', n > 0)
+  const gap = !log['met|6 pm|5']
+  $('#body').innerHTML = view === 'chart' ? `<div style="display:grid;gap:var(--sp-5)">${chart()}<p class="keys">${Object.entries(NURSE).map(([k, v]) => `<span><b>${k}</b> ${v}${k === ME ? ', you' : ''}</span>`).join('')}</p><section class="list"><div><h2>When needed</h2><ul>${need()}</ul></div></section></div>`
+    : `<div class="list">${n ? `<section><h2>Due now</h2><ul>${due().map(m => `<li><span class="ui-two ui-two--wrap"><span>${full(m)}</span><small>${m.how}. Due 8 am</small></span><span class="do"><button class="ui-btn" data-not="${m.id}|8 am|6" aria-label="Not given: ${full(m)}">Not given</button><button class="ui-btn" data-c="${m.id}|8 am|6" aria-label="Give ${full(m)}">Give</button></span></li>`).join('')}</ul></section>` : ''}${gap ? `<section><h2>Not signed</h2><ul><li><span class="ui-two ui-two--wrap"><span>Metformin 500 mg</span><small class="bad">Yesterday, 6 pm. ${asked ? 'Ben was asked' : 'Nobody wrote why'}</small></span><button class="ui-btn" data-c="met|6 pm|5">Look</button></li></ul></section>` : ''}<section><h2>When needed</h2><ul>${need()}</ul></section><section><h2>Later today</h2><ul><li><span class="ui-two"><span>Metformin 500 mg</span><small>1 tablet, with food</small></span><span class="ui-num">6 pm</span></li><li><span class="ui-two"><span>Atorvastatin 40 mg</span><small>1 tablet, by mouth</small></span><span class="ui-num">10 pm</span></li></ul></section><section><h2>Signed this morning</h2><ul>${MEDS.filter(m => log[key(m.id, '8 am', T)]).map(m => { const x = log[key(m.id, '8 am', T)]; return `<li><span class="ui-two"><span>${full(m)}</span><small class="${x.not ? 'warn' : ''}">${x.not ? `Not given: ${x.not}` : 'Given'}, ${x.at}, ${NURSE[x.by]}</small></span><button class="ui-btn ui-btn--ghost" data-c="${key(m.id, '8 am', T)}" aria-label="Details: ${full(m)}">Details</button></li>` }).join('')}</ul></section></div>`
+  const s = $('#scr'); if (s) s.scrollLeft = s.scrollWidth; if (focus) ($(`[data-c="${focus}"]`) || $('#scan')).focus() }
+/* the bedside check: wristband, pack, sign. Without a chosen dose the pack decides which one it is */
+const scanBox = (id, label, hint) => `<div class="scan"><div class="ui-control"><i data-ui-icon="barcode"></i><input class="ui-input" id="${id}" aria-label="${label}" aria-describedby="${id}-h" autocomplete="off" ${err ? 'aria-invalid="true"' : ''}></div><button class="ui-btn ui-btn--lg" id="${id}-go">Scan</button></div>${err ? `<p class="ui-error" id="${id}-h" role="alert" style="margin-top:var(--sp-2);color:var(--bad)">${ic('alert', 'sm')}<span>${err}</span></p>` : `<p id="${id}-h" style="margin-top:var(--sp-1)">${hint}</p>`}`
+const step = (n, ok, off, title, body) => `<div class="step ${off ? 'is-off' : ''}">${ok ? ic('check-circle') : `<span class="n">${n}</span>`}<div><h3>${title}</h3>${body}</div></div>`
+function sheet() {
+  const m = cur && find(cur.split('|')[0]), isPrn = m === PRN, foot = $('#give-f')
+  $('#give-t').textContent = m ? (mode === 'not' ? `Not given: ${full(m)}` : full(m)) : 'Scan to give'
+  if (mode === 'not') { $('#give-b').innerHTML = `<div class="ui-stack"><fieldset class="ui-choices"><legend>Why not?</legend>${WHY.map(w => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="${w}"><span>${w}</span></label>`).join('')}</fieldset><p class="ui-error" id="why-e" hidden>${ic('alert', 'sm')}<span>Choose a reason</span></p><div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint" id="note-o">Optional</span></label><textarea class="ui-textarea" id="note" rows="2"></textarea><p class="ui-error" id="note-e" hidden>${ic('alert', 'sm')}<span>Write what happened</span></p></div></div>`
+    foot.innerHTML = '<button class="ui-btn is-start" id="to-give">Give it after all</button><button class="ui-btn ui-btn--primary" id="sign-not">Sign: not given</button>'
+    $('#give-b').onchange = e => { if (e.target.name !== 'why') return; $('#why-e').hidden = true; $('#note-o').hidden = e.target.value === 'Other' }; $('#to-give').onclick = () => { mode = 'give'; sheet() }; $('#sign-not').onclick = signNot; $('[name=why]').focus(); return }
+  $('#give-b').innerHTML = `${hist[cur] ? `<p class="ui-small ui-muted" style="margin-bottom:var(--sp-4)">${E(hist[cur])}</p>` : ''}<div class="steps">${step(1, who, false, who ? 'Rosalind Achterberg' : 'Scan the wristband', who ? `<p>Born 14 Mar 1959, no. 40822.</p>` : scanBox('band', 'Number on the wristband', 'Or type the number and press Enter: 40822'))}${step(2, pack, !who, pack ? `${full(m)} is the right pack` : `Scan the pack${m ? ` of ${full(m).toLowerCase()}` : ''}`, pack ? `<p>${m.how}</p>` : who ? scanBox('pack', 'Number on the pack', `Or type the number and press Enter: ${m ? m.code : 'A5 or M500'}`) : '')}${step(3, false, !pack, 'Give it and sign', pack ? `<p>${isPrn ? `Last ${prn.at(-1).at}. This is ${prn.length + 1} of 4 in 24 hours.` : `Due 8 am, now ${NOW}. Last dose: ${m.id === 'met' ? 'Sunday 8:20 am. Sunday 6 pm is not signed.' : 'Sunday 8:20 am.'}`} Allergy checked: penicillin.</p>` : '')}</div>`
+  foot.innerHTML = `${m && !isPrn ? '<button class="ui-btn is-start" id="to-not">Not given</button>' : ''}<button class="ui-btn ${pack ? 'ui-btn--primary' : ''}" id="sign" ${pack ? '' : 'disabled'}>Sign: given ${NOW}</button>`
+  $('#to-not')?.addEventListener('click', () => { mode = 'not'; sheet() }); $('#sign').onclick = sign
+  const box = $('#band') || $('#pack'); if (box) { const go = v => (who ? readPack : readBand)(v.trim().toUpperCase(), v); box.onkeydown = e => { if (e.key === 'Enter' && box.value.trim()) { go(box.value) } }; $(`#${box.id}-go`).onclick = () => go(who ? (m || due()[0] || PRN).code : '40822'); box.focus() } else { ui.settle(foot); $('#sign').focus() } }
+function readBand(v) { if (v === '40822') { who = true; err = '' } else if (v === '40282') err = 'This is Rosalie Achterberg, born 1995. You are in the chart of Rosalind, born 1959.'; else err = 'This number is not Rosalind’s. Check the bed and scan again.'; sheet(); if (who) ui.say('Right patient') }
+function readPack(v) { const m = [...MEDS, PRN].find(x => x.code === v), want = cur && find(cur.split('|')[0]); err = ''
+  if (!m) err = PACKS[v] ? (v === 'AMX' ? 'Stop. This is amoxicillin, a penicillin. She is allergic to it.' : `This is ${PACKS[v]}. The dose is ${want ? want.dose : '500 mg'}. Do not give it.`) : 'No medicine of hers has this number. Scan the bars on the box or strip.'
+  else if (want && m !== want) err = `This is ${full(m).toLowerCase()}. You are giving ${full(want).toLowerCase()}.`
+  else if (!want) { const x = log[key(m.id, '8 am', T)]; if (m === PRN && prn.at(-1).at === NOW) err = 'Given just now. Again from 12:20 pm.'; else if (m !== PRN && !m.at.includes('8 am')) err = `${full(m)} is due at ${m.at[0]}, not now.`; else if (x) err = `${full(m)} is already signed: ${x.at}, ${NURSE[x.by]}.`; else cur = key(m.id, m === PRN ? 'needed' : '8 am', T) }
+  pack = !err; sheet(); if (pack) ui.say('Right pack') }
+function open(c, how = 'give') { cur = c; mode = how; who = pack = false; err = ''; ui.open('give'); sheet() }
+function after(c, text, undo) { const next = due()[0]; draw(); if (next && who) { cur = key(next.id, '8 am', T); pack = false; err = ''; mode = 'give'; sheet(); ui.settle($('#give')) } else { ui.close('give'); setTimeout(() => ($(`[data-c="${c}"]`) || $('#scan')).focus(), 30) } ui.toast(text, { kind: 'good', action: 'Undo', onAction() { undo(); ui.close('give'); draw(c) } }) }
+function sign() { const c = cur, m = find(c.split('|')[0]); if (m === PRN) { prn.push({ by: ME, at: NOW }); return after(c, 'Paracetamol signed', () => prn.pop()) } log[c] = { by: ME, at: NOW }; after(c, `${full(m)} signed`, () => { log[c] = null }) }
+function signNot() { const w = $('[name=why]:checked')?.value, note = $('#note').value.trim(); $('#why-e').hidden = !!w; $('#note-e').hidden = !(w === 'Other' && !note); if (!w) return $('[name=why]').focus(); if (w === 'Other' && !note) return $('#note').focus(); const c = cur; log[c] = { by: ME, at: NOW, not: w, note }; after(c, `Signed: not given, ${w.toLowerCase()}`, () => { log[c] = null }) }
+/* a signed dose, or one that nobody signed */
+function detail(c) { const [id, t, d] = c.split('|'), m = find(id), x = log[c], f = $('#give-f'); cur = c; $('#give-t').textContent = `${full(m)}, ${DAYS[d]} Dec, ${t}`
+  if (!x) { $('#give-b').innerHTML = `<p>Nobody signed this dose, and nobody wrote why it was not given. Ben Kowalski was on duty.</p><p class="ui-small ui-muted" style="margin-top:var(--sp-2)">Only the person who gave a dose can sign for it.</p>`; f.innerHTML = `<button class="ui-btn ${asked ? 'ui-btn--done' : 'ui-btn--primary'}" id="ask" ${asked ? 'aria-disabled="true"' : ''}>${asked ? `${ic('check')}Ben was asked` : 'Ask Ben to sign or explain'}</button>`; $('#ask').onclick = () => { if (asked) return; asked = true; draw(); detail(c); $('#ask').focus(); ui.say('Ben was asked') } }
+  else { $('#give-b').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>${x.not ? 'Not given' : 'Given'}</dt><dd>${x.not ? x.not : x.at}${x.late ? ', 85 min late' : ''}</dd></div><div><dt>Signed by</dt><dd>${NURSE[x.by]}${x.not ? `, ${x.at}` : ''}</dd></div>${x.not ? '' : '<div><dt>Checked</dt><dd>Wristband and pack scanned</dd></div>'}${x.note ? `<div><dt>Note</dt><dd>${E(x.note)}</dd></div>` : ''}</dl>${x.by === ME ? '<div class="ui-field" id="strike-f" hidden style="margin-top:var(--sp-4)"><label class="ui-label" for="strike">Why is it wrong?</label><input class="ui-input" id="strike"><p class="ui-help">Your entry stays in the history, crossed out.</p></div>' : `<p class="ui-small ui-muted" style="margin-top:var(--sp-3)">Only ${NURSE[x.by]} can correct this.</p>`}`
+    f.innerHTML = `${x.by === ME ? '<button class="ui-btn ui-btn--danger-quiet is-start" id="cross">Cross out</button>' : ''}<button class="ui-btn" data-ui-close>Close</button>`
+    if ($('#cross')) $('#cross').onclick = () => { const s = $('#strike-f'); if (s.hidden) { s.hidden = false; $('#strike').focus(); return } if (!$('#strike').value.trim()) return $('#strike').focus(); const was = log[c]; hist[c] = `Crossed out: ${was.at}, ${NURSE[was.by]}. ${$('#strike').value.trim()}`; log[c] = null; draw(); ui.close('give'); ui.toast('Crossed out. The dose is open again', { action: 'Undo', onAction() { log[c] = was; delete hist[c]; draw(c) } }) } }
+  ui.open('give') }
+$('#body').addEventListener('click', e => { const b = e.target.closest('[data-c],[data-not]'); if (!b) return; if (b.dataset.not) return open(b.dataset.not, 'not'); const c = b.dataset.c, d = +c.split('|')[2]; c.startsWith('par') || (d === T && !log[c]) ? open(c) : detail(c) })
+$('#body').addEventListener('keydown', e => { const td = e.target.closest('.mar td'), k = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!td || !k) return; e.preventDefault(); const rows = $$('.mar tbody tr'), r = rows.indexOf(td.parentElement), i = [...td.parentElement.children].reverse().indexOf(td), to = rows[r + k[0]]; let n = i - k[1]; while (to && n >= 0 && n < T + 1) { const b = $('button', [...to.children].reverse()[n]); if (b) { b.focus(); return } if (!k[1]) return; n -= k[1] } })
+$('#view').addEventListener('ui:change', e => { view = e.detail.value; draw() })
+$('#scan').onclick = () => open(null)
+draw()
+const later = f => document.addEventListener('ui:state', () => queueMicrotask(f), { once: true })
+if (st === 'at-the-bedside') later(() => { open('met|8 am|6'); who = true; sheet() })
+if (st === 'wrong-pack') later(() => { open('met|8 am|6'); who = true; readPack('M1000') })
+if (st === 'not-given') later(() => open('met|8 am|6', 'not'))
+if (st === 'nobody-signed') later(() => detail('met|6 pm|5'))
+</script>
+</body>
+</html>

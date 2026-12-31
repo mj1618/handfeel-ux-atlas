@@ -3,7 +3,7 @@
 
 Eight large icons with a word or two each, and a button that shows every fact.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages about one place where facts share the space with photos, prices and booking.

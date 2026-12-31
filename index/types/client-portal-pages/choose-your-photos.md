@@ -82,3 +82,4 @@ Two photos side by side, the bar stays at the bottom. The large view fills the s
 
 - [Shared files with document requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/shared-files-portal.md): Missing documents on top, each with its own upload box. Shared folders below.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Photo report from site](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/photo-report.md) in Inspections and safety checklists: Take many photos first, then sort them by area, draw on them, add a note. The report is ready.

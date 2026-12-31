@@ -3,7 +3,7 @@
 
 The current set fills the screen; one big button, then the rest counts down.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Beginners, coached plans, and phones that lie on the floor or stand on a machine.
@@ -78,3 +78,4 @@ Weight and repeats stand under each other, the main button is 68 px high at the 
 
 - [Workout log with a table per exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/workout-log.md): Each set has weight and repeats from last time filled in; tick it when done.
 - [Home exercises with feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/home-exercises.md): Watch the movement, tick each set, then say how much it hurt.
+- Alternative to [Breathing exercise with a moving shape](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/breathe-with-the-shape.md): Breathe in while the shape grows and out while it shrinks, for the minutes you set.

@@ -3,7 +3,7 @@
 
 You type key words. Afterwards each is filled in from the transcript, in a lighter colour.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with many calls who take their own notes: account managers, recruiters, researchers, advisers.
@@ -76,3 +76,4 @@ The same order. Added lines are 44 px high. During the meeting the field fills t
 
 - [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/summary-with-transcript.md): Press any line of the summary and the transcript beside it shows the words behind it.
 - [Inline autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/it-goes-on-for-you.md) in Writing and filling-in help: Grey words finish your sentence; Tab takes them, typing on ignores them.
+- Alternative to [Notes by kind of meeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/notes-by-kind-of-meeting.md): Each kind of meeting has its own parts and things to listen for; the calendar title picks the kind.

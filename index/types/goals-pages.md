@@ -4,7 +4,7 @@
 Show how far goals and projects are, what they cost, and what is in danger.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: OKR, objectives and key results, goal tracking, team goals, goal tree, OKR tree, cascading goals, alignment map, percent done, project completion, task progress, project budget, cost tracking, budget burn, project health.
+8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: OKR, objectives and key results, goal tracking, team goals, goal tree, OKR tree, cascading goals, alignment map, percent done, project completion, task progress, project budget, cost tracking, budget burn, project health, set a target, target editor, goal set-up, sales target, monthly targets, metric goal.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the question is whether projects will be ready on their date: **Progress against time** (`progress-against-time`). 54% done says nothing until you see that 66% of the time is gone.
 - If tasks do not show how far the work really is: **Progress set by hand with a reason** (`progress-set-by-hand`). Somebody who knows gives the figure, with a reason that others can read.
 - If a project has money to spend and somebody answers for it: **Project budget: spent, promised and left** (`project-budget-page`). Spent is not enough: orders and work still to come decide where it ends.
+- If a figure is already measured, and somebody wants to say how high it should be: **Set a goal from the figure** (`goal-from-a-figure`). The goal starts from last year, is spread over the months, and has a date and a person.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Progress against time | Are we late? | Counted tasks and dates | None, if dates are true | About 20 projects | Good, stacked rows | Low to medium |
 | Project budget: spent, promised and left | Will the money last? | Hours, bills, orders, estimates | Estimates to keep true | One project, 10 parts | Fair: each row a card | High: costs from several places |
 | Goal tree from company to person | Whose goal helps which? | Results, per goal | Each goal needs a parent | 50 or more goals | Good, indented rows | Medium |
+| Set a goal from the figure | How much should it be? | The measured figure, last year | Once a year, months if needed | One figure, 12 months | Good, months as rows | Medium |
 | Progress set by hand with a reason | What does the lead think? | A person, with a reason | Weekly | One project | Very good | Low |
 | Goal map with lines between goals | What is loose or thin? | Results, per goal | Each goal needs a parent | About 20 boxes | One company goal at once | High: layout and dragging |
 
@@ -56,12 +58,17 @@ One bar for spent, promised and still to come, then every phase or person as a r
 Goals as an indented table: open a company goal to see the teams and people below it. Best for: Companies of 30 to 500 people where each team and some people have goals that should serve a company goal. Avoid when: One team with a handful of goals: a flat list is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goal-tree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goal-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goal-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/goal-tree.html)
 
-### 6. Progress set by hand with a reason (`progress-set-by-hand`)
+### 6. Set a goal from the figure (`goal-from-a-figure`)
+
+See last year month by month, add a percent, and get a goal for each month with a date and an owner. Best for: Figures the system already measures: sales, new customers, orders, bookings, hours. Avoid when: The goal is not a number the system knows, or it is a sentence. Use goals and key results.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goal-from-a-figure.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goal-from-a-figure.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goal-from-a-figure-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/goal-from-a-figure.html)
+
+### 7. Progress set by hand with a reason (`progress-set-by-hand`)
 
 Drag a slider to say how far it is; when it falls or looks odd, it asks why. Best for: Research, design, sales and building work, where the person in charge knows more than the task list. Avoid when: Every step is a task that gets ticked: then count.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/progress-set-by-hand.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/progress-set-by-hand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/progress-set-by-hand-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/progress-set-by-hand.html)
 
-### 7. Goal map with lines between goals (`goal-map`)
+### 8. Goal map with lines between goals (`goal-map`)
 
 Goals as boxes joined by lines, company on top; drag a loose goal onto the one it helps. Best for: Planning meetings and all-hands talks, for up to about 20 goals. Avoid when: Daily work or many goals: boxes take a lot of room and a table is faster to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goal-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goal-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goal-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/goal-map.html)
@@ -83,6 +90,6 @@ Goals as boxes joined by lines, company on top; drag a loose goal onto the one i
 
 ## Often used with it
 
-[Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md), [Sales targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Putting ideas and tasks in order of importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md)
+[Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md), [Sales targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Putting ideas and tasks in order of importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=goals-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.json

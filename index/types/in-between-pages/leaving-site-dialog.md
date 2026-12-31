@@ -3,7 +3,7 @@
 
 A small window names the other site before the link opens.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites that must make clear whose page it is: government, health, banks, insurers. Also in the middle of a form
@@ -75,3 +75,4 @@ Same dialog. The buttons are as wide as it is, Open in new tab on top.
 - [External link warning page](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/link-warning-page.md): A page shows where a link really leads before you follow it.
 - [External link](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/external-link.md) in Links: A small arrow and the words "opens in new tab" say that you leave this site.
 - [Alert dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
+- Alternative to [Web page inside the app (in-app browser)](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/web-page-inside-the-app.md): A link opens over the app, with address, close and Open in browser. Close brings you back.

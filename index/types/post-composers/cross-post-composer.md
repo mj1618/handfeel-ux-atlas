@@ -3,7 +3,7 @@
 
 Write once for all networks, change it for one where needed, and see each result.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who posts the same news on two or more networks.
@@ -88,4 +88,4 @@ One column: networks, tabs, text, then the previews. Post stays at the bottom, w
 - [Block email editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/built-in-blocks.md) in Email campaigns and sequences: Build the email from blocks: add, drag and type right in it, with settings at the side.
 - Alternative to [Full-screen photo post](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/photo-post-in-steps.md): Pictures first: choose, crop, then write the caption, one step per screen.
 - Alternative to [Thread composer](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/thread-composer.md): Write several short posts under each other and send them as one thread.
-- Alternative to [Hashtag suggestions while typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/hashtag-suggestions.md) in Social media dashboards: Type # and a few letters: matching hashtags appear with how often they are used.
+- Alternative to [Post with others](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/post-with-others.md): Invite others while you write; once they accept, one post stands on all your profiles.

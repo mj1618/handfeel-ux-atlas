@@ -4,7 +4,7 @@
 Help someone understand a condition, treat it, and know when to get help.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: medical page, condition page, health A to Z page, symptoms and treatment page, illness page, patient information page, medical web page, disease page, health article.
+6 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: medical page, condition page, health A to Z page, symptoms and treatment page, illness page, patient information page, medical web page, disease page, health article, how to prepare for your procedure, surgery preparation checklist, pre-op instructions, before your operation, fasting before surgery.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the topic is long, and people come back for one part: **Health topic in parts** (`health-topic-in-parts`). Each part has its own address and answers one question.
 - If there are several real treatments and the person has a say: **Treatment options compared** (`treatment-options-compared`). The same questions are answered for each treatment, and what matters to them comes first.
 - If people already know what they have and wonder if it is healing normally: **Recovery day by day** (`recovery-day-by-day`). They put in the date and read what is normal today.
+- If people have a date for an operation or test and must prepare for it: **Countdown to an operation** (`count-down-to-the-procedure`). It turns "6 hours before" into a day and a time, and puts the next step on top.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Symptom checklist by urgency | How urgent it is | Tick signs, get one answer | Short | Weak: only urgency | Very good: answer stays in view | Medium, needs clinical sign-off |
 | Health topic in parts | One question per page | Pick a part, or press Next | Short per page | Very good: each has an address | Good, one press more | High: every part stands alone |
 | Treatment options compared | Which treatment suits you | Say what matters, read across | Medium table | Good: same row for all | Fair: two at a time | High: evidence per cell |
+| Countdown to an operation | What to do next, by when | Put in date and time | Short steps | Good for times | Very good | High: rules per procedure |
 | Recovery day by day | What is normal today | Put in a date | Short per stage | Weak: only recovery | Good | Medium |
 
 ## Options
@@ -47,7 +49,12 @@ Each question has its own short page: symptoms, help, treatment, recovery. Next 
 Treatments side by side; say what matters most to you, and that row comes first. Best for: Conditions with a real choice: joint pain, contraception, prostate, back pain, dental work. Avoid when: There is one right treatment, or the choice is only the doctor’s.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages/treatment-options-compared.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-topic-pages/previews/treatment-options-compared.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-topic-pages/previews/treatment-options-compared-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-topic-pages/treatment-options-compared.html)
 
-### 5. Recovery day by day (`recovery-day-by-day`)
+### 5. Countdown to an operation (`count-down-to-the-procedure`)
+
+Put in the date and time; the list counts back to when to ring, pack, stop eating and stop drinking. Best for: Hospitals and clinics that send people instructions before an operation or a test. Avoid when: The date is not known yet, or the steps are the same whatever the time.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages/count-down-to-the-procedure.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-topic-pages/previews/count-down-to-the-procedure.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-topic-pages/previews/count-down-to-the-procedure-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-topic-pages/count-down-to-the-procedure.html)
+
+### 6. Recovery day by day (`recovery-day-by-day`)
 
 Put in the date it happened, and read what is normal today and what to do. Best for: After an injury, an operation, a birth or a vaccination, when people ask "is this normal?". Avoid when: Recovery differs too much from person to person to name stages.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages/recovery-day-by-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-topic-pages/previews/recovery-day-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-topic-pages/previews/recovery-day-by-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-topic-pages/recovery-day-by-day.html)
@@ -63,6 +70,7 @@ Put in the date it happened, and read what is normal today and what to do. Best 
 - Links inside an emergency card. Only the call belongs there.
 - Percentages without the number they are taken from. Write "2 in 100 people".
 - A phone number that belongs to another country. Show the one for where the reader is.
+- "Nil by mouth from 6 hours before". Give the clock time, and say what is still allowed.
 
 ## Often used with it
 

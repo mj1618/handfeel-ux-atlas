@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a number for texts and calls</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1:focus { outline: 0; }
+  .ui-page { max-width: 760px; margin-inline: auto; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .head { display: grid; gap: var(--sp-2); }
+  #seg { justify-self: start; }
+  .ask { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: end; } .ask > .ui-field { flex: 1 1 180px; } .ask .can { flex: 0 1 auto; min-height: 40px; display: flex; gap: var(--sp-4); align-items: center; }
+  .nums { border: 1px solid var(--line-press); border-radius: var(--r-md); } .num { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 2px var(--sp-4); align-items: center; padding: 12px 14px; cursor: pointer; } .num + .num { border-top: 1px solid var(--line); } .num:has(:checked) { background: var(--wash-accent); }
+  .num b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .num span { color: var(--text-muted); font-size: var(--fs-13); } .num .pr { color: var(--text); text-align: right; font-size: var(--fs-14); }
+  .buy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); } .buy p { flex: 1 1 240px; }
+  form { display: grid; gap: var(--sp-5); } .own { max-width: 480px; }
+  .part { display: grid; gap: var(--sp-4); padding-top: var(--sp-6); border-top: 1px solid var(--line); } .part h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+  .send { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: end; } .send .ui-field { flex: 1 1 220px; max-width: 280px; }
+  .ui-choices--list > :is(.more, .ring) + .ui-choice { border-top: 1px solid var(--line); } .ring { display: flex; flex-wrap: wrap; gap: var(--sp-3); padding: 0 12px 12px 40px; }
+  @media (max-width: 640px) { .num { grid-template-columns: auto minmax(0, 1fr) auto; } .num .cn { grid-column: 2; grid-row: 2; } .num .pr { grid-row: 1; grid-column: 3; } .foot { position: sticky; bottom: 0; margin-inline: calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } .buy .ui-btn, .send .ui-btn { flex: 1 1 100%; } .buy p { flex-basis: 100%; } .send .ui-field { max-width: none; flex-basis: 100%; } .ask > .ui-field { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <section id="v-get" class="ui-stack ui-stack--lg">
+    <div class="head"><h1 tabindex="-1">Get a number</h1><p class="ui-muted">Bramble Books texts and calls customers from it.</p></div>
+    <span class="ui-segment" role="group" aria-label="Where the number comes from" id="seg"><button aria-pressed="true" data-value="buy">New number</button><button aria-pressed="false" data-value="own">Our own provider</button></span>
+    <div id="p-buy" class="ui-stack ui-stack--lg">
+      <div class="ask"><div class="ui-field"><label class="ui-label" for="area">Area</label><span class="ui-select"><select id="area"><option value="mob">Mobile (04)</option><option value="vic">Melbourne (03)</option><option value="nsw">Sydney (02)</option><option value="qld">Brisbane (07)</option><option value="free">Free to call (1800)</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="has">Digits you would like <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="has" inputmode="numeric" placeholder="157" maxlength="6" autocomplete="off"></div>
+        <div class="can" role="group" aria-label="It must be able to"><label class="ui-choice"><input class="ui-check" type="checkbox" id="txt" checked><span>Texts</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="cal" checked><span>Calls</span></label></div></div>
+      <div id="list" class="nums" role="radiogroup" aria-label="Free numbers"></div>
+      <div class="ui-empty" id="none" hidden><h3 id="none-t"></h3><p id="none-p"></p><div class="ui-empty__actions"><button class="ui-btn" id="wide"></button></div></div>
+      <div class="foot buy" id="foot"><p id="sum"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="buy"></button></div>
+    </div>
+    <form id="p-own" class="own" novalidate hidden>
+      <div class="ui-field"><label class="ui-label" for="prov">Provider</label><span class="ui-select"><select id="prov"><option>Wavelink</option><option>Cellgate</option><option>Another, by web request</option></select></span></div>
+      <div class="ui-field" id="u-f" hidden><label class="ui-label" for="url">Address we send to</label><input class="ui-input" id="url" value="https://sms.cellworks.example/send"></div>
+      <div class="ui-field"><label class="ui-label" for="acc">Account ID</label><input class="ui-input ui-mono" id="acc" value="BB-20418" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="key">Key</label><div class="ui-control"><input class="ui-input" id="key" type="password" autocomplete="off" aria-describedby="key-h key-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="key" aria-label="Show key"><i data-ui-icon="eye"></i></button></div><p class="ui-help" id="key-h">In your provider’s account under API keys. It needs the right to send.</p><p class="ui-error" id="key-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="conn">Connect and find numbers</button></div>
+      <p class="ui-small ui-muted">Your provider bills you for texts and calls. Demo: a key with 8 letters or more works.</p>
+    </form>
+    <div id="p-pick" class="ui-stack ui-stack--lg" hidden><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Connected to <span id="pn"></span></p><p>2 numbers found. Which one should customers see?</p></div></div><div class="nums" role="radiogroup" aria-label="Your numbers" id="mine"></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="use">Use this number</button><button class="ui-btn ui-btn--lg" id="off">Disconnect</button></div></div>
+  </section>
+  <section id="v-set" class="ui-stack ui-stack--lg" hidden>
+    <div class="head"><h1 tabindex="-1" id="num"></h1><p class="ui-muted" id="num-p"></p></div>
+    <div class="part"><h2>Send a test</h2><div class="send"><div class="ui-field"><label class="ui-label" for="to">Your own mobile</label><input class="ui-input" id="to" type="tel" value="0491 570 006" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden><span>Write a mobile, such as 0491 570 006</span></p></div><button class="ui-btn ui-btn--lg" id="t-txt">Text me</button><button class="ui-btn ui-btn--lg" id="t-cal">Call me</button></div><div id="res" role="status"></div></div>
+    <form class="part" id="ans"><h2 id="ans-t">Who answers when a customer calls?</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="ans-t">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="all" checked><span class="ui-choice__text"><span>Everybody at the shop</span><span class="ui-small ui-muted">4 phones ring together. The first to pick up has the call</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="turn"><span class="ui-choice__text"><span>One after the other</span><span class="ui-small ui-muted">20 seconds each, then the next</span></span></label>
+      <div class="ring" id="turn" hidden><span class="ui-select"><select aria-label="First"><option>Imogen Kaur</option><option>Malik Osei</option></select></span><span class="ui-select"><select aria-label="Then"><option>Malik Osei</option><option>Imogen Kaur</option></select></span></div>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="none"><span class="ui-choice__text"><span>Nobody</span><span class="ui-small ui-muted">A voice says that this number only sends, and gives your shop’s number</span></span></label></div>
+      <div class="ui-field" id="nobody"><label class="ui-label" for="miss">If nobody picks up</label><span class="ui-select"><select id="miss"><option>Take a message and email it to the shop</option><option>Text the caller: “We ring you back”</option><option>Say when the shop opens</option></select></span></div>
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg">Save</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="drop"></button></div></form>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const n = (no, can, pr, pay) => ({ no, can, pr, pay });
+const FREE = { mob: [n('0491 570 156', 'tc', 9, '8c a text, 5c a minute'), n('0491 570 157', 'tc', 9, '8c a text, 5c a minute'), n('0491 570 158', 'tc', 9, '8c a text, 5c a minute'), n('0491 570 159', 't', 6, '8c a text'), n('0491 570 110', 't', 6, '8c a text')],
+  vic: [n('(03) 5550 4101', 'c', 5, '3c a minute'), n('(03) 5550 4120', 'c', 5, '3c a minute'), n('(03) 5550 1570', 'c', 5, '3c a minute'), n('(03) 5550 8181', 'c', 12, '3c a minute')], nsw: [n('(02) 5550 7244', 'c', 5, '3c a minute'), n('(02) 5550 7300', 'c', 5, '3c a minute')], qld: [n('(07) 5550 2090', 'c', 5, '3c a minute'), n('(07) 5550 2114', 'c', 5, '3c a minute')], free: [n('1800 975 707', 'c', 24, 'You pay 7c a minute'), n('1800 975 710', 'c', 24, 'You pay 7c a minute')] };
+const OWN = [n('0491 571 266', 'tc', 0, ''), n('BRAMBLE', 't', 0, '')];
+const CAN = { tc: 'Texts and calls', t: 'Texts only', c: 'Calls only' }, money = (x) => ui.money(x);
+let sel, own, timer;
+const row = (x, on, name, price) => `<label class="num"><input class="ui-radio" type="radio" name="${name}" value="${x.no}"${on ? ' checked' : ''}><b>${ui.mark(x.no, name === 'n' ? $('has').value.trim() : '')}</b><span class="cn">${x.no === 'BRAMBLE' ? 'Texts only, nobody can answer them' : CAN[x.can]}</span><span class="pr">${price}</span></label>`;
+function list() { const a = $('area').value, d = $('has').value.replace(/\D/g, ''), t = $('txt').checked, c = $('cal').checked, hit = FREE[a].filter((x) => (!t || x.can.includes('t')) && (!c || x.can.includes('c')) && x.no.replace(/\D/g, '').includes(d));
+  if (!hit.some((x) => x === sel)) sel = hit[0]; $('list').innerHTML = hit.map((x) => row(x, x === sel, 'n', `${money(x.pr)} a month`)).join(''); $('list').hidden = !hit.length; $('foot').hidden = !hit.length; $('none').hidden = !!hit.length;
+  if (!hit.length) { const cannot = t && a !== 'mob'; $('none-t').textContent = cannot ? 'These numbers cannot text' : `No free number with ${d}`; $('none-p').textContent = cannot ? 'Only mobile numbers send texts here. Take a mobile, or leave texts out.' : 'Try fewer digits. New numbers come in every day.'; $('wide').textContent = cannot ? 'Show mobiles' : 'Show all numbers'; $('wide').dataset.do = cannot ? 'mob' : 'all'; } else sum(); }
+function sum() { $('sum').innerHTML = `<b>${money(sel.pr)} a month</b><br><span class="ui-small ui-muted">${sel.pay}. Cancel any month.</span>`; $('buy').textContent = `Buy ${sel.no}`; }
+const tab = (v) => { own = v === 'own'; $('p-buy').hidden = own; $('p-own').hidden = !own; $('p-pick').hidden = true; $('seg').hidden = false; $('seg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+const keyErr = (t) => { $('key-e').hidden = !t; $('key-e').querySelector('span').textContent = t; if (t) $('key').setAttribute('aria-invalid', 'true'); else $('key').removeAttribute('aria-invalid'); };
+function pickOwn() { $('p-own').hidden = true; $('seg').hidden = true; $('p-pick').hidden = false; $('pn').textContent = $('prov').value.replace(/, by.*/, ' provider'); $('mine').innerHTML = OWN.map((x, i) => row(x, !i, 'o', '')).join(''); }
+function set(x, focus = true) { sel = x; $('v-get').hidden = true; $('v-set').hidden = false; $('num').textContent = own ? `Customers see ${x.no}` : `${x.no} is yours`; $('num-p').textContent = own ? `Sent through ${$('prov').value.replace(/, by.*/, ' provider')}.` : `${money(x.pr)} a month from today. ${CAN[x.can]}.`; const t = x.can.includes('t'), c = x.can.includes('c'); $('t-txt').hidden = !t; $('t-cal').hidden = !c; $('ans').querySelectorAll('.ui-choices, .ui-field, h2').forEach((e) => { e.hidden = !c; }); $('res').innerHTML = ''; $('drop').textContent = own ? 'Disconnect' : 'Give the number back'; turn(); if (focus) { ui.settle($('v-set')); $('num').focus({ preventScroll: true }); scrollTo(0, 0); } }
+const turn = () => { const v = document.querySelector('[name="a"]:checked').value; $('turn').hidden = v !== 'turn'; $('nobody').hidden = v === 'none' || !sel?.can.includes('c'); };
+const say = (kind, icon, a, b) => { $('res').innerHTML = `<div class="ui-alert ${kind}">${icon}<div class="ui-alert__body"><p class="ui-alert__title">${a}</p>${b ? `<p>${b}</p>` : ''}</div></div>`; };
+function test(kind) { const d = $('to').value.replace(/\D/g, ''), ok = d.length === 10 && d.startsWith('04'); $('to-e').hidden = ok; if (!ok) { $('to').setAttribute('aria-invalid', 'true'); return $('to').focus(); } $('to').removeAttribute('aria-invalid'); clearTimeout(timer); const txt = kind === 'txt';
+  say('', '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Sending"></span>', txt ? 'On its way' : 'Calling you', ''); timer = setTimeout(() => (ui.state === 'test-failed' ? failed() : say('ui-alert--good', ui.icon('check-circle'), txt ? 'Delivered after 3 seconds' : 'You picked up. Calls work', txt ? `It says: “Test from Bramble Books.” It came from ${sel.no}.` : `Your phone showed ${sel.no}.`)), 1400); }
+const failed = () => say('ui-alert--bad', ui.icon('x-circle'), 'The text did not arrive', 'The network says the phone is off or has no signal. Your number is fine. Try again, or use another phone.');
+['area', 'txt', 'cal'].forEach((i) => $(i).addEventListener('change', list)); $('has').addEventListener('input', list);
+$('list').onchange = (e) => { sel = FREE[$('area').value].find((x) => x.no === e.target.value); sum(); };
+$('wide').onclick = (e) => { if (e.currentTarget.dataset.do === 'mob') $('area').value = 'mob'; else $('has').value = ''; list(); $('list').querySelector('input:checked')?.focus(); };
+$('seg').addEventListener('ui:change', (e) => tab(e.detail.value)); $('prov').onchange = () => { $('u-f').hidden = !$('prov').value.startsWith('Another'); };
+$('buy').onclick = () => { $('buy').setAttribute('aria-busy', 'true'); setTimeout(() => { $('buy').removeAttribute('aria-busy'); set(sel); }, 700); };
+$('p-own').onsubmit = (e) => { e.preventDefault(); const v = $('key').value.trim(); if (v.length < 8) { keyErr(v ? `${$('prov').value.replace(/, by.*/, '')} says: this key is not valid. Copy it again, all of it` : 'Paste the key from your provider'); return $('key').focus(); } keyErr(''); $('conn').setAttribute('aria-busy', 'true'); setTimeout(() => { $('conn').removeAttribute('aria-busy'); pickOwn(); ui.settle($('p-pick')); $('mine').querySelector('input').focus(); }, 800); };
+$('key').oninput = () => keyErr(''); $('use').onclick = () => set(OWN.find((x) => x.no === document.querySelector('[name="o"]:checked').value)); $('off').onclick = () => { tab('own'); $('key').value = ''; $('key').focus(); };
+$('t-txt').onclick = () => test('txt'); $('t-cal').onclick = () => test('cal'); document.querySelectorAll('[name="a"]').forEach((r) => r.addEventListener('change', turn));
+$('ans').onsubmit = (e) => { e.preventDefault(); ui.toast('Saved. The number is in use now.', { kind: 'good' }); };
+$('drop').onclick = () => { const x = sel; $('v-set').hidden = true; $('v-get').hidden = false; tab(own ? 'own' : 'buy'); if (!own) list(); $('v-get').querySelector('h1').focus(); ui.toast(own ? 'Disconnected' : `${x.no} goes back at the end of the month`, { action: 'Undo', onAction() { set(x); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); $('v-get').hidden = false; $('v-set').hidden = true; $('area').value = s === 'cannot-text' ? 'vic' : 'mob'; $('has').value = ''; $('txt').checked = $('cal').checked = true; sel = FREE.mob[1]; $('key').value = ''; keyErr(''); tab(['own-provider', 'key-refused', 'own-numbers'].includes(s) ? 'own' : 'buy'); list();
+  if (s === 'key-refused') { $('key').value = 'wl-31'; keyErr('Wavelink says: this key is not valid. Copy it again, all of it'); } if (s === 'own-numbers') pickOwn(); if (s === 'bought' || s === 'test-failed') { set(FREE.mob[1], false); if (s === 'test-failed') failed(); else say('ui-alert--good', ui.icon('check-circle'), 'Delivered after 3 seconds', 'It says: “Test from Bramble Books.” It came from 0491 570 157.'); } });
+</script>
+</body>
+</html>

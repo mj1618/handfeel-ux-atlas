@@ -3,7 +3,7 @@
 
 Each level has a menu, so you can switch customer and stay on the same page.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Many records with the same pages: customers, projects, companies, shops, sites.

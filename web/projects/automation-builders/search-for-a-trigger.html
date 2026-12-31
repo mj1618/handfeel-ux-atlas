@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trigger picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid var(--line); } .top p { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  body { background: var(--surface); }
+  .pg { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 0 56px; max-width: 1120px; margin: 0 auto; padding: 32px 32px 80px; align-items: start; } .pg > * { min-width: 0; }
+  .ask { grid-column: 1 / -1; margin-bottom: 20px; } .ask h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .ask h1:focus { outline: 0; } .ask p { margin: 4px 0 0; color: var(--text-muted); }
+  .apps { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
+  .list { max-height: none; padding: 0; border: 0; box-shadow: none; background: none; } .grp { padding: 14px 8px 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-medium); }
+  .ev { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 8px; border-radius: var(--r-md); cursor: pointer; line-height: 20px; } .ev:hover { background: var(--wash-1); } .ev[aria-selected="true"] { background: var(--wash-accent); } .ev small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .ev > span:last-child { font-size: var(--fs-13); color: var(--text-muted); text-align: right; } .ev b { font-weight: var(--fw-medium); }
+  .pic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-md); background: var(--surface-2); }
+  .none { padding: 16px 8px; line-height: 21px; } .none p { margin: 0 0 12px; }
+  /* what it brings along */
+  .side { position: sticky; top: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; } .side h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .side p { margin: 0; line-height: 21px; text-wrap: pretty; } .quiet { color: var(--text-muted); font-size: var(--fs-13); }
+  .ex { display: flex; gap: 8px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 12px; } .ex > span:first-child { min-width: 0; } .ex b { display: block; font-weight: var(--fw-medium); }
+  .fields { margin: 0; display: grid; } .fields div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); line-height: 20px; } .fields dt { color: var(--text-muted); } .fields dd { margin: 0; overflow-wrap: anywhere; }
+  .has { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); margin-top: 16px; max-width: 520px; } .has > span:nth-child(2) { flex: 1; min-width: 0; }
+  #back { display: none; }
+  @media (max-width: 860px) { .top { padding: 10px 16px; } .pg { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 40px; } .side { position: static; border: 0; padding: 0; } .is-open :is(.find, .ask) { display: none; } .pg:not(.is-open) .side { display: none; } #back { display: inline-flex; justify-self: start; } .side .ui-btn--primary { position: sticky; bottom: 12px; } }
+</style>
+</head>
+<body>
+<header class="top"><p>New automation</p><span class="ui-small ui-muted" id="stepn"></span></header>
+<main class="pg" id="pg">
+  <header class="ask"><h1 id="h" tabindex="-1"></h1><p id="sub"></p><div id="has"></div></header>
+  <section class="find" aria-label="Find it">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="list" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <div class="apps" id="apps" role="group" aria-label="Only one app"></div>
+    <div class="ui-listbox list" id="list" role="listbox" aria-label="What can start it"></div><div class="none" id="none" hidden></div>
+  </section>
+  <aside class="side" id="side" aria-label="What it brings along"></aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), { icon, escape: esc } = ui, S = ui.state;
+const HAN = { 'First name': 'Hannah', 'Last name': 'Whitfield', Email: 'hannah@whitfieldjoinery.example', Company: 'Whitfield Joinery', Subject: 'Price for 40 desks', Page: 'Office desks' };
+const PETE = { 'First name': 'Marcus', 'Last name': 'Chen', Email: 'marcus.chen@parkway.example', Company: '', Subject: 'Do you deliver on Saturdays?', Page: 'Delivery' }, AOI = { 'First name': 'Aoife', 'Last name': 'Gallagher-Montgomery', Email: 'aoife@gallagher.example', Company: 'Gallagher and Partners', Subject: 'Chairs for a waiting room', Page: 'Chairs' };
+const form = [['Hannah Whitfield', 'today, 9:40 am', HAN], ['Marcus Chen', 'yesterday, 4:12 pm', PETE], ['Aoife Gallagher-Montgomery', '24 December', AOI]];
+const deal = (st) => [['40 desks, Whitfield Joinery', 'today, 10:05 am', { Deal: '40 desks', Company: 'Whitfield Joinery', Value: '$18,400.00', Stage: st, Owner: 'Sam Okoro' }], ['Meeting room, Parkway Dental', '22 December', { Deal: 'Meeting room', Company: 'Parkway Dental', Value: '$6,150.00', Stage: st, Owner: 'Priya Nair' }]];
+const inv = (st) => [['INV-2046', '23 December', { Number: 'INV-2046', Customer: 'Bellbird Primary School', Total: '$4,290.00', Due: '20 December', State: st }]];
+/* id, app, icon, name, what it means, times in 30 days (null: a time or a link), examples, other words */
+const START = [
+  ['contact', 'Website forms', 'chat', 'Contact form is sent', 'Every time somebody presses Send', 38, form, 'enquiry message lead new customer'], ['quote', 'Website forms', 'chat', 'Quote request is sent', 'The form on every product page', 12, form.slice(2), 'price enquiry'], ['news', 'Website forms', 'chat', 'Newsletter sign-up is sent', 'After they confirmed the email', 96, form.slice(1), 'subscribe'],
+  ['dnew', 'Deals', 'briefcase', 'Deal is added', 'Only once for each deal', 21, deal('New'), 'created opportunity new customer'], ['dchg', 'Deals', 'briefcase', 'Deal is added or changed', 'Again at every change, also small ones', 164, deal('Quote sent'), 'updated edited'], ['dwon', 'Deals', 'briefcase', 'Deal is won', 'When its stage becomes Won', 6, deal('Won'), 'closed sold'], ['dlost', 'Deals', 'briefcase', 'Deal is put on hold', 'When its stage becomes On hold', 0, [['Example', 'made up', { Deal: 'Name of the deal', Company: 'Name of the company', Value: '$1,000.00', Stage: 'On hold', Owner: 'Name of the owner' }]], 'paused'],
+  ['paid', 'Invoices', 'receipt', 'Invoice is paid', 'When the whole amount is in', 44, inv('Paid'), 'payment money received'], ['late', 'Invoices', 'receipt', 'Invoice is overdue', 'On the morning after the last day', 5, inv('Overdue'), 'late unpaid payment'],
+  ['meet', 'Calendar', 'calendar', 'Meeting is booked', 'Through your booking page', -1, [['Example', 'made up', { Title: 'Showroom visit', Starts: 'Mon 4 Jan, 10:00 am', Guest: 'Name of the guest', Place: 'Showroom' }]], 'appointment event'],
+  ['day', 'Time and links', 'clock', 'Every day at a time', 'You choose the time and the days', null, [['Tomorrow, 8:00 am', 'then every day', { Date: 'Tue 29 December 2026', Time: '8:00 am', Weekday: 'Tuesday' }]], 'schedule clock weekly monday date'], ['hook', 'Time and links', 'external', 'Another program calls a web address', 'For programs that are not in this list', null, [['Example', 'made up', { 'Sent text': '{ "order": 4182 }', Time: 'When it is called' }]], 'webhook api url http'],
+];
+const DO = [
+  ['email', 'Messages', 'mail', 'Send email', 'To the person who wrote, or to a colleague', '', (x) => `Email “Thanks for your enquiry${x['First name'] ? `, ${x['First name']}` : ''}”`, 'mail reply'], ['team', 'Messages', 'chat', 'Message the team', 'In a channel you choose', '', (x) => `“${x['First name'] ?? x.Company ?? x.Customer ?? 'Something'} needs an answer” in the channel Sales`, 'notify chat'], ['text', 'Messages', 'mobile', 'Send text message', 'To a mobile number', '', () => 'Text “We got your message and call you today”', 'sms'],
+  ['task', 'Work', 'check-circle', 'Create task', 'For a person, with a day', '', (x) => `Task “Call ${x['First name'] ?? x.Company ?? x.Customer ?? 'them'}” for Sam Okoro, due tomorrow`, 'to do reminder'], ['deal', 'Work', 'briefcase', 'Add a deal', 'In the first stage', '', (x) => `Deal “${x.Subject ?? x.Deal ?? x.Title ?? 'New deal'}”, stage New`, 'opportunity'], ['tag', 'Work', 'tag', 'Add tag', 'On the contact', '', () => 'Tag “Website” on the contact', 'label'],
+];
+let mode = 'start', app = '', sel = '', n = 0, start = null, linked = false;
+const A = () => (mode === 'start' ? START : DO), times = (x) => (mode !== 'start' ? '' : x[5] === null ? '' : x[5] === -1 ? (linked ? '9 in 30 days' : 'Not connected') : x[5] ? `${x[5]} in 30 days` : 'Never yet'), narrow = matchMedia('(max-width: 860px)');
+const nav = ui.listbox($('q'), $('list'), { first: false, pick(o) { choose(o.dataset.id, true); } });
+function heads() {
+  $('h').textContent = mode === 'start' ? 'What starts it?' : mode === 'do' ? 'What should happen then?' : 'Both parts are there'; $('stepn').textContent = mode === 'start' ? 'Step 1 of 2' : mode === 'do' ? 'Step 2 of 2' : 'Off until you turn it on';
+  $('sub').textContent = mode === 'start' ? 'Search every app at once, or choose one app.' : mode === 'do' ? 'You can add more steps later.' : 'Try it on one person before you turn it on.';
+  $('q').placeholder = mode === 'start' ? 'paid, new customer, every Monday' : 'email, task, tag'; $('q').setAttribute('aria-label', $('h').textContent); $('list').setAttribute('aria-label', mode === 'start' ? 'What can start it' : 'What can happen');
+  $('has').innerHTML = start ? `<div class="has"><span class="pic">${icon(start[2])}</span><span class="ui-two ui-two--wrap"><span>When: ${start[3]}</span><small>${start[1]}</small></span><button type="button" class="ui-btn ui-btn--sm" id="chg">Change</button></div>${mode === 'end' ? `<div class="has"><span class="pic">${icon(act[2])}</span><span class="ui-two ui-two--wrap"><span>Then: ${act[3]}</span><small>${esc(act[6](start[6][0][2]))}</small></span></div>` : ''}` : '';
+}
+function draw() {
+  const q = $('q').value.trim(), L = A().filter((x) => (!app || x[1] === app) && (!q || ui.matches(`${x[3]} ${x[1]} ${x[4]} ${x[7]}`, q))), all = [...new Set(A().map((x) => x[1]))];
+  $('apps').innerHTML = ['', ...all].map((a) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--toggle" aria-pressed="${a === app}" data-app="${a}">${a || 'All'}</button>`).join('');
+  $('list').innerHTML = all.map((a) => { const G = L.filter((x) => x[1] === a); return G.length ? `<div class="grp" role="presentation">${a}</div>${G.map((x) => `<div class="ev" role="option" id="e-${x[0]}" data-id="${x[0]}" aria-selected="${x[0] === sel}"><span class="pic">${icon(x[2])}</span><span><b>${q ? ui.mark(x[3], q) : x[3]}</b><small>${x[4]}</small></span><span>${times(x)}</span></div>`).join('')}` : ''; }).join('');
+  $('list').hidden = !L.length; $('none').hidden = !!L.length; if (!L.length) $('none').innerHTML = `<p>Nothing for “${esc(q)}”${app ? ` in ${app}` : ''}.</p>${app ? '<button type="button" class="ui-btn" data-app="">Search all apps</button>' : mode === 'start' ? '<button type="button" class="ui-btn" data-other="day">Start it at a time instead</button> <button type="button" class="ui-btn" data-other="hook">Let another program start it</button>' : ''}`;
+  nav.refresh();
+}
+function side() {
+  const x = A().find((y) => y[0] === sel), pg = $('pg'); pg.classList.toggle('is-open', !!x && narrow.matches && opened);
+  $('side').hidden = mode === 'end'; if (!x) { $('side').innerHTML = `<h2>${mode === 'start' ? 'What it brings along' : 'What it would do'}</h2><p class="ui-muted">Choose a line. You see a real example here before you decide.</p>`; return; }
+  const back = `<button type="button" class="ui-btn ui-btn--ghost" id="back">${icon('arrow-left')}All choices</button>`;
+  if (mode === 'do') { $('side').innerHTML = `${back}<div><h2>${x[3]}</h2><p class="ui-muted">${x[4]}</p></div><div class="ex" style="display:block"><p class="quiet">For ${esc(start[6][0][0])} it would be</p><p>${esc(x[6](start[6][0][2]))}</p></div><p class="quiet">You write the words in the next step. Nothing is sent yet.</p><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="use">Add this step</button>`; return; }
+  const E = x[6], [who, at, f] = E[n % E.length], off = x[5] === -1 && !linked, made = who === 'Example';
+  $('side').innerHTML = `${back}<div><h2>${x[3]}</h2><p class="ui-muted">${x[4]}.</p></div>${x[0] === 'dchg' ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p>Starts about 5 times a day. For new deals only, use “Deal is added”.</p><p style="padding-top:8px"><button type="button" class="ui-btn ui-btn--sm" data-other="dnew">Use Deal is added</button></p></div></div>` : ''}
+    <div><div class="ex"><span><span class="quiet">${made ? (off ? 'Not connected, so this is made up' : 'Never happened yet, so this is made up') : x[1] === 'Time and links' ? 'Next time' : 'A real example'}</span><b>${esc(made ? 'Example' : who)}</b>${made ? '' : `<span class="quiet">${at}</span>`}</span>${E.length > 1 ? `<span class="ui-row"><button type="button" class="ui-btn ui-btn--icon ui-btn--sm" data-n="-1" aria-label="Newer example" ${n ? '' : 'disabled'}>${icon('chevron-left', 'sm')}</button><button type="button" class="ui-btn ui-btn--icon ui-btn--sm" data-n="1" aria-label="Older example" ${n < E.length - 1 ? '' : 'disabled'}>${icon('chevron-right', 'sm')}</button></span>` : ''}</div>
+    <dl class="fields" style="margin-top:10px">${Object.entries(f).map(([k, v]) => `<div><dt>${k}</dt><dd>${v ? esc(v) : '<span class="ui-muted">Empty here. Not everybody fills it in</span>'}</dd></div>`).join('')}</dl></div>
+    ${off ? `<button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="join">Connect Calendar</button><p class="quiet">It may read your bookings, and change nothing.</p>` : `<button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="use">Start with this</button><p class="quiet">Later steps can use all of these details.</p>`}`;
+}
+let opened = false, act = null;
+function choose(id, jump) { sel = id; n = 0; opened = true; document.querySelectorAll('.ev').forEach((o) => o.setAttribute('aria-selected', o.dataset.id === id)); side(); if (narrow.matches) { scrollTo({ top: 0 }); ui.settle($('side')); $('back')?.focus(); } else if (jump) ui.say(`${A().find((x) => x[0] === id)[3]}. The example is beside the list.`); }
+/* on a wide screen the example follows the arrow keys */
+$('list').addEventListener('ui:active', () => { if (nav.active && !narrow.matches && nav.active.dataset.id !== sel) choose(nav.active.dataset.id); });
+$('q').addEventListener('input', draw);
+$('q').addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && sel && nav.active?.dataset.id === sel && !narrow.matches) { ev.preventDefault(); $('side').querySelector('.ui-btn--primary')?.focus(); } });
+document.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('app' in d) { app = d.app; draw(); document.querySelector(`#apps [data-app="${app}"]`)?.focus(); }
+  if (d.other) { $('q').value = ''; app = ''; draw(); choose(d.other); $('use')?.focus(); }
+  if (d.n) { n += +d.n; side(); (document.querySelector(`[data-n="${d.n}"]:not(:disabled)`) ?? document.querySelector('[data-n]:not(:disabled)'))?.focus(); ui.say($('side').querySelector('.ex b').textContent); }
+  if (b.id === 'back') { const was = sel; opened = false; side(); $('q').focus({ preventScroll: true }); document.getElementById(`e-${was}`)?.scrollIntoView({ block: 'center' }); }
+  if (b.id === 'join') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { linked = true; const M = START.find((x) => x[0] === 'meet'); M[6] = [['Showroom visit, Hannah Whitfield', 'booked yesterday, 2:30 pm', { Title: 'Showroom visit', Starts: 'Mon 4 Jan, 10:00 am', Guest: 'Hannah Whitfield', Place: 'Showroom' }]]; draw(); side(); $('use').focus(); ui.toast('Calendar is connected', { kind: 'good' }); }, 700); }
+  if (b.id === 'use') { if (mode === 'start') { start = A().find((x) => x[0] === sel); mode = 'do'; } else { act = A().find((x) => x[0] === sel); mode = 'end'; } sel = ''; app = ''; opened = false; $('q').value = ''; all(); $('h').focus(); scrollTo({ top: 0 }); ui.settle($('pg')); }
+  if (b.id === 'chg') { mode = 'start'; sel = start[0]; start = null; opened = false; all(); $('q').focus(); } });
+narrow.addEventListener('change', side);
+function all() { heads(); document.querySelector('.find').hidden = mode === 'end'; if (mode !== 'end') draw(); side(); }
+if (S === 'default' || !S) sel = 'contact';
+if (S === 'one-search') { $('q').value = 'paid'; sel = 'paid'; } if (S === 'not-connected') { sel = 'meet'; opened = true; } if (S === 'starts-too-often') { app = 'Deals'; sel = 'dchg'; opened = true; } if (S === 'nothing-found') $('q').value = 'parcel delivered'; if (S === 'then-what') { start = START[0]; mode = 'do'; sel = 'email'; }
+all();
+</script>
+</body>
+</html>

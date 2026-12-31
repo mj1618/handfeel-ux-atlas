@@ -131,7 +131,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Continue an interrupted job `resume-job` | component | 32 | built | `long-jobs` | 1 of 4 | Picks up an upload, import or run where it stopped |
 | Streak `streak` | component | 32 | built | `badges-and-streaks` | 2 of 6 | Days in a row, and how to keep it going |
 | Mute an alert `mute-alert` | component | 31 | reviewed | `alert-watch` `notification-centres-on-panel` | 1 of 7 | Quiets one alert for a time, with a reason |
-| Used elsewhere warning `where-used` | component | 31 | mapped |  | 1 of 2 | What else depends on this before you change it |
+| Used elsewhere warning `where-used` | component | 31 | reviewed | `record-pages` `confirmations` | 2 of 2 | What else depends on this before you change it |
 | Year in review `year-in-review` | flow | 31 | built | `year-in-review` | 4 of 7 | A playful look back at your own numbers |
 | Crash report prompt `crash-report` | component | 30 | built | `problem-reports` | 1 of 3 | Asks to send details after a crash |
 | First sync `first-sync` | screen | 30 | reviewed | `empty-states` | 1 of 3 | Gets everything from a connected account for the first time |
@@ -143,20 +143,20 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Data saver and network use `data-saver` | component | 28 | built | `data-saver` | 5 of 5 | Use less mobile data |
 | Points and levels `points-levels` | component | 28 | built | `badges-and-streaks` | 1 of 4 | Rank and points earned by use, and what they bring |
 | Research invitation `research-invite` | component | 28 | built | `feedback-forms` | 1 of 3 | Asks people to join a study or an interview |
-| Tip of the day `tips` | component | 28 | mapped |  | 0 of 4 | A small lesson shown now and then |
-| Your idea was built `feedback-follow-up` | component | 27 | mapped |  | 0 of 3 | Tells people what became of their feedback |
-| Leaving this site notice `leaving-site` | component | 27 | mapped |  | 0 of 5 | Says that a link goes to another site |
+| Tip of the day `tips` | component | 28 | built | `product-tours` | 1 of 4 | A small lesson shown now and then |
+| Your idea was built `feedback-follow-up` | component | 27 | mapped, brief ready |  | 0 of 3 | Tells people what became of their feedback |
+| Leaving this site notice `leaving-site` | component | 27 | built | `in-between-pages` | 1 of 6 | Says that a link goes to another site |
 | Follow-up of a low score `low-score-follow-up` | flow | 27 | mapped |  | 0 of 3 | A bad rating goes to a person who answers, puts it right and notes the outcome |
-| Give support access `support-access` | component | 27 | mapped |  | 0 of 3 | Lets a support person look at your account for a time |
+| Give support access `support-access` | component | 27 | mapped, brief ready |  | 0 of 3 | Lets a support person look at your account for a time |
 | Something is blocked in your browser `blocked-by-browser` | component | 26 | mapped |  | 0 of 3 | Pop-up, script or storage is off, and how to allow it |
 | Device idle status `device-idle-status` | element | 26 | mapped |  | 0 of 0 | Shows that someone is away |
 | Account closing for inactivity notice `inactive-account-warning` | component | 26 | mapped |  | 0 of 1 | Warns that an unused account will be deleted, by when, and what to do to keep it |
-| Page not responding `not-responding` | component | 26 | mapped |  | 0 of 2 | Wait for or leave something that is stuck |
+| Page not responding `not-responding` | component | 26 | reviewed | `loading` | 1 of 3 | Wait for or leave something that is stuck |
 | Weather warning list `weather-warning-list` | component | 26 | mapped |  | 0 of 0 | Warnings by area, level and time |
 | Ad blocker notice `adblock-notice` | component | 25 | mapped |  | 0 of 5 | Asks people to allow ads or to pay |
 | Alarm history `alarm-history` | screen | 25 | mapped |  | 1 of 2 | Past alarms with times and who answered |
 | Empty canvas hint `empty-canvas-hint` | component | 25 | mapped |  | 0 of 3 | Faint words and arrows on a blank page show where to begin |
-| File changed outside `file-changed-outside` | component | 25 | mapped |  | 0 of 2 | Another program changed the open file |
+| File changed outside `file-changed-outside` | component | 25 | reviewed | `saving-changes` | 1 of 3 | Another program changed the open file |
 | Recording indicator `recording-indicator` | element | 25 | reviewed | `voice-attention-ring` | 0 of 4 | Shows that camera, microphone or screen is in use, with stop |
 | Keep this change? `revert-countdown` | component | 25 | mapped |  | 0 of 2 | Goes back by itself unless you confirm in time |
 | Is this a scam? checker `scam-checker` | component | 25 | mapped |  | 0 of 3 | Hand in a message, link, number or screenshot and hear if it looks like a scam and what to do |
@@ -165,7 +165,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Full-screen alert `critical-alert` | screen | 24 | mapped |  | 1 of 3 | Breaks through silence for alarms and danger |
 | Daily goals `daily-quest` | component | 24 | mapped |  | 0 of 3 | Small goals for today with a count or reward |
 | Light version for rush hours `light-version-for-rush-hours` | screen | 24 | mapped |  | 0 of 2 | When far too many people are in, a plainer home keeps the main job working and leaves out the rest |
-| Signpost note on object `signpost-note-on-object` | component | 24 | mapped |  | 0 of 0 | Note that opens beside a small icon |
+| Signpost note on object `signpost-note-on-object` | component | 24 | reviewed | `popovers-tooltips` | 1 of 1 | Note that opens beside a small icon |
 | Status mark in the footer `system-status-mark` | element | 24 | mapped |  | 0 of 2 | One dot tells whether everything works, and links to more |
 | Interface sounds `ui-sounds` | element | 24 | mapped |  | 0 of 7 | Small sounds for presses, success and errors |
 | Browser and connection error page `browser-error` | page | 23 | mapped |  | 0 of 3 | The browser cannot reach or open the page |

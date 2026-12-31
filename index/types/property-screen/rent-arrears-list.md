@@ -3,7 +3,7 @@
 
 Who is late, by how many days, and the one step to take today: text, call, letter or notice.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Whoever looks after late rent, a few minutes every morning

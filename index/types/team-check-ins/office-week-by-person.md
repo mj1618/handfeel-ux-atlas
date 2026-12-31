@@ -79,4 +79,4 @@ Five day buttons with the number who are in. Under them your own place on that d
 - [Office days with limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins/office-days-with-limits.md): Each day shows the places left; a full day has a waiting list, and the rule for days is counted.
 - [Status and availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status.md): Tell others whether you can be reached, and see it of them.
 - [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md): Plan who works when, fill the gaps, and tell people their shifts.
-- [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md): Ask for time off, answer requests, and see who is away.
+- [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md): Ask for time off, answer requests, see who is away, and set the rules.

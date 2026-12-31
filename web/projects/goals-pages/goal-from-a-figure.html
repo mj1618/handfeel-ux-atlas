@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set a goal from a figure</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+/* this option */
+.pg { max-width: 1040px; margin-inline: auto; width: 100%; }
+h1:focus, h2:focus { outline: 0; }
+.fig { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: end; } .fig > div:first-child { flex: 1 1 300px; min-width: 0; } .fig h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .fig b { display: inline-block; font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .fig p { color: var(--text-muted); }
+.how { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); align-items: end; padding-top: var(--sp-5); border-top: 1px solid var(--line-press); } .how .ui-field { min-width: 0; } .how .ui-stepper { width: 148px; } .pg .is { margin-left: auto; text-align: right; line-height: 20px; color: var(--text-muted); } .is b { display: block; color: var(--text); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.mos { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 8px; margin: 0; padding: 0; list-style: none; }
+.mo { display: grid; gap: 6px; min-width: 0; text-align: center; } .bars { display: flex; gap: 3px; align-items: end; justify-content: center; height: 168px; border-bottom: 1px solid var(--line-press); } .bars i { position: relative; width: 38%; max-width: 26px; height: calc(var(--v) * 1%); border-radius: 2px 2px 0 0; background: var(--line-field); } .bars .g { background: var(--primary); }
+.mo > span { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .mo .ui-input { padding-inline: 4px; text-align: center; font-variant-numeric: tabular-nums; } .mo .ui-input[data-pin] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); font-weight: var(--fw-medium); } .mo output { font-variant-numeric: tabular-nums; }
+.key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); align-items: center; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; gap: 6px; align-items: center; } .key i { width: 12px; height: 12px; border-radius: 2px; background: var(--line-field); } .key .g { background: var(--primary); }
+.end { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: end; padding-top: var(--sp-4); border-top: 1px solid var(--line); } .end .ui-field { flex: 0 1 220px; } .end .do { margin-left: auto; display: flex; gap: 8px; }
+.is-warn { color: var(--warn); } .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 760px) {
+  .pg .is { margin: 0; text-align: left; width: 100%; } .how .ui-field:first-child, .how .ui-segment { width: 100%; } .how .ui-segment button { flex: 1 1 auto; padding-inline: 6px; }
+  .mos { grid-template-columns: minmax(0, 1fr); gap: 8px; } .mo { grid-template-columns: 36px minmax(0, 1fr) 72px; align-items: center; text-align: left; gap: 10px; } .mo > span { order: -1; } .bars { flex-direction: column; align-items: start; justify-content: center; height: 40px; border: 0; border-left: 1px solid var(--line-press); } .bars i { width: calc(var(--v) * 1%); height: 12px; max-width: none; border-radius: 0 2px 2px 0; } .mo output { text-align: right; }
+  .end .ui-field { flex: 1 1 100%; } .end .do { width: 100%; } .end .do .ui-btn--primary { flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <header class="fig"><div><h1 id="h" tabindex="-1">New customers</h1><b id="big"></b> <p id="cmp"></p></div><div id="acts" class="ui-row"></div></header>
+  <form id="f" novalidate class="ui-stack ui-stack--lg" hidden>
+    <div class="how">
+      <div class="ui-field"><span class="ui-label" id="hl">Goal for 2027</span><span class="ui-segment" role="group" aria-labelledby="hl" id="way"><button type="button" aria-pressed="true" data-value="pct">2026 plus</button><button type="button" aria-pressed="false" data-value="own">Own total</button><button type="button" aria-pressed="false" data-value="same">Same each month</button></span></div>
+      <div class="ui-field"><label class="ui-label" for="amt" id="al"></label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="amt" type="number" min="0" max="9999" aria-describedby="hint"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More"><i data-ui-icon="plus sm"></i></button></div></div>
+      <p class="is" role="status"><b id="tot"></b><span id="more"></span></p>
+    </div>
+    <p id="hint"></p>
+  </form>
+  <section aria-label="Month by month"><ol class="mos" id="mos"></ol></section>
+  <div class="ui-spread"><div class="key" id="key"></div><button type="button" class="ui-btn ui-btn--sm" id="free" hidden>Spread them again</button></div>
+  <div class="end" id="end" hidden>
+    <div class="ui-field"><label class="ui-label" for="by">Reach it by</label><span class="ui-select"><select id="by"><option value="12">31 December 2027</option><option value="6">30 June 2027</option><option value="3">31 March 2027</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="who">Who looks after it</label><span class="ui-select"><select id="who"><option value="">Choose a person</option><option>Tomás Rivera</option><option>Malik Osei</option><option>Imogen Kerr</option><option>Priya Raghunathan</option></select></span><p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span>Choose who looks after it</span></p></div>
+    <div class="do"><button type="button" class="ui-btn" id="no">Cancel</button><button type="button" class="ui-btn ui-btn--primary" id="set">Set this goal</button></div>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), S = ui.state, sum = (a) => a.reduce((x, y) => x + y, 0), MON = ui.date.MONTHS.map((m) => m.slice(0, 3));
+const Y26 = [31, 28, 36, 33, 38, 41, 35, 30, 44, 47, 52, 49], Y25 = 414, GREW = '12%', NEW = S === 'no-past';
+let mode = 'edit', way = 'pct', amt = { pct: 15, own: 530, same: 45 }, n = 12, pin = {}, goal = [], who = '', saved = null;
+if (S === 'no-goal') mode = 'look'; if (S === 'month-by-hand') pin = { 6: 28, 7: 24 }; if (S === 'very-high') amt.pct = 60; if (S === 'goal-set') who = 'Tomás Rivera'; if (NEW) way = 'own', amt.own = 120;
+const last = () => (NEW ? Array(n).fill(0) : Y26.slice(0, n));
+/* the total stays; months typed by hand stay; the others share what is left, in the shape of last year */
+function work() {
+  const L = last(), T = way === 'pct' ? Math.round(sum(L) * (1 + amt.pct / 100)) : way === 'same' ? amt.same * n : amt.own, open = [...L.keys()].filter((i) => !(i in pin)), rest = T - sum(Object.entries(pin).filter(([i]) => i < n).map(([, v]) => v));
+  const w = open.map((i) => (way === 'same' || NEW ? 1 : L[i])), W = sum(w), raw = w.map((x) => (rest > 0 && W ? rest * x / W : 0)), out = raw.map(Math.floor); let left = Math.max(0, rest) - sum(out);
+  raw.map((x, j) => [x - Math.floor(x), j]).sort((a, b) => b[0] - a[0]).forEach(([, j]) => { if (left-- > 0) out[j]++; });
+  goal = L.map((_, i) => (i in pin ? pin[i] : out[open.indexOf(i)])); return { T, over: rest < 0 || (!open.length && rest !== 0), rest, L };
+}
+function shape() { const g = mode !== 'look'; $('mos').style.setProperty('--n', mode === 'look' ? 12 : n); $('mos').innerHTML = (mode === 'look' ? Y26 : last()).map((_, i) => `<li class="mo"><div class="bars" aria-hidden="true">${NEW ? '' : '<i class="l"></i>'}${g ? '<i class="g"></i>' : ''}</div><span>${MON[i]}</span>${mode === 'edit' ? `<input class="ui-input ui-input--sm" inputmode="numeric" data-m="${i}" aria-label="${ui.date.MONTHS[i]}" autocomplete="off">` : `<output data-o="${i}"></output>`}</li>`).join(''); }
+function fill(but) {
+  const look = mode === 'look', { T, over, rest, L } = work(), src = look ? Y26 : L, top = Math.max(...src, ...(look ? [] : goal), 1);
+  document.querySelectorAll('.mo').forEach((m, i) => { m.querySelector('.l')?.style.setProperty('--v', src[i] / top * 100); m.querySelector('.g')?.style.setProperty('--v', goal[i] / top * 100); const f = m.querySelector('input'), o = m.querySelector('output'); if (f) { if (f !== but) f.value = goal[i]; f.toggleAttribute('data-pin', i in pin); if (!NEW) f.title = `${src[i]} in 2026`; } if (o) o.textContent = look ? src[i] : goal[i]; });
+  const more = T - sum(L); $('tot').textContent = `${T.toLocaleString('en-AU')} new customers`; $('more').textContent = NEW ? `About ${Math.round(T / n)} a month` : `${Math.abs(more)} ${more < 0 ? 'fewer' : 'more'} than ${n === 12 ? 'in 2026' : 'in the same months of 2026'}`;
+  const p = NEW ? 0 : (T / sum(L) - 1) * 100, bad = over ? (rest < 0 ? `The months you typed already make ${T - rest}. Raise the total or lower a month.` : `The months make ${T - rest}, not ${T}. Change a month or the total.`) : '';
+  $('hint').className = bad ? 'ui-error' : p > 25 ? 'is-warn' : 'quiet'; $('hint').textContent = bad || (NEW ? 'There is no past to start from. Begin with a guess, and look at it again after three months.' : p > 25 ? `That is ${Math.round(p)}% more. The best year so far brought 12%. Say what will be different.` : `It grew by ${GREW} in 2026 and by 9% in 2025.`);
+  $('set').disabled = !!bad; $('amt').max = way === 'pct' ? 300 : 99999; $('al').textContent = way === 'pct' ? 'Percent more' : way === 'own' ? 'Total' : 'Each month'; if (document.activeElement !== $('amt')) $('amt').value = amt[way];
+  const pins = Object.keys(pin).filter((i) => i < n).length; $('free').hidden = mode !== 'edit' || !pins; $('key').innerHTML = `${NEW ? '' : '<span><i></i>2026</span>'}${look ? '' : '<span><i class="g"></i>Goal 2027</span>'}${mode === 'edit' ? `<span>${pins ? `${pins} ${pins === 1 ? 'month' : 'months'} set by hand, the others share the rest` : 'Type in a month to set it by hand'}</span>` : ''}`;
+  $('big').textContent = mode === 'set' ? `0 of ${T.toLocaleString('en-AU')}` : NEW ? 'No past yet' : '464'; $('cmp').textContent = mode === 'set' ? `Goal until ${$('by').selectedOptions[0].text}. ${who} looks after it. It starts on 1 January${NEW ? '' : ', 2026 brought 464'}.` : NEW ? 'The first customers are counted from January 2027.' : `in 2026, ${464 - Y25} more than in 2025`;
+}
+function draw(f) { $('f').hidden = $('end').hidden = mode !== 'edit'; $('way').querySelector('[data-value=pct]').hidden = NEW; $('way').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === way));
+  $('acts').innerHTML = mode === 'look' ? '<button type="button" class="ui-btn ui-btn--primary" id="go">Set a goal</button>' : mode === 'set' ? '<button type="button" class="ui-btn" id="go">Change goal</button><button type="button" class="ui-btn ui-btn--ghost" id="del">Remove</button>' : ''; shape(); fill(); if (f) $(f)?.focus(); }
+$('way').addEventListener('ui:change', (e) => { const T = work().T; way = e.detail.value; if (way === 'own') amt.own = T; if (way === 'same') amt.same = Math.round(T / n); if (way === 'pct') amt.pct = Math.max(0, Math.round((T / sum(last()) - 1) * 100)); fill(); });
+['input', 'change'].forEach((t) => $('amt').addEventListener(t, () => { const v = parseInt($('amt').value, 10); if (v >= 0) { amt[way] = v; fill(); } }));
+$('amt').addEventListener('blur', () => { $('amt').value = amt[way]; });
+$('mos').addEventListener('input', (e) => { const i = e.target.dataset.m, v = e.target.value.trim(); if (/^\d{1,5}$/.test(v)) pin[i] = +v; else delete pin[i]; fill(e.target); });
+$('mos').addEventListener('focusout', (e) => { if (e.target.dataset.m) e.target.value = goal[e.target.dataset.m]; });
+$('mos').addEventListener('keydown', (e) => { const i = +e.target.dataset.m, d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (d && e.target.dataset.m) { e.preventDefault(); pin[i] = Math.max(0, goal[i] + d); fill(); } if (e.key === 'Enter') { e.preventDefault(); document.querySelector(`[data-m="${i + 1}"]`)?.select(); } });
+$('free').onclick = () => { pin = {}; fill(); $('mos').querySelector('input').focus(); ui.say('All months share the total again'); };
+$('by').onchange = () => { const old = n; n = +$('by').value; if (way === 'own') amt.own = Math.max(1, Math.round(amt.own * (NEW ? n / old : sum(Y26.slice(0, n)) / sum(Y26.slice(0, old))))); shape(); fill(); };
+$('who').onchange = () => { who = $('who').value; $('who-e').hidden = !!who; if (who) $('who').removeAttribute('aria-invalid'); };
+const keep = () => ({ way, amt: { ...amt }, n, pin: { ...pin }, who, mode });
+const back = (s) => { ({ way, n, who, mode } = s); amt = { ...s.amt }; pin = { ...s.pin }; $('by').value = n; $('who').value = who; };
+$('set').onclick = () => { if (!who) { $('who-e').hidden = false; $('who').setAttribute('aria-invalid', 'true'); $('who').focus(); return; } mode = 'set'; saved = keep(); draw('h'); scrollTo({ top: 0 }); ui.toast(`Goal set. ${who.split(' ')[0]} was told.`, { kind: 'good' }); };
+$('no').onclick = () => { if (saved) back(saved); else mode = 'look'; draw('go'); };
+$('f').onsubmit = (e) => e.preventDefault();
+$('acts').onclick = (e) => { const id = e.target.closest('button')?.id; if (id === 'go') { mode = 'edit'; draw('amt'); } if (id === 'del') { const s = saved; saved = null; mode = 'look'; draw('go'); ui.toast('Goal removed', { action: 'Undo', onAction() { saved = s; back(s); draw('go'); } }); } };
+if (S === 'goal-set') { mode = 'set'; saved = keep(); $('who').value = who; }
+draw();
+</script>
+</body>
+</html>

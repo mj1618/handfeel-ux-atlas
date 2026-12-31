@@ -3,7 +3,7 @@
 
 Four short steps: name and birth date, limits for that age, sign-in without email, a code.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product where children under 13 may take part under a parent.
@@ -81,4 +81,5 @@ One column. The button takes the full width, the steps show only the present one
 - [Parental control settings by age](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/settings-by-age.md): Choose an age and every limit follows; the next age group’s limits are shown beside it.
 - [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- Alternative to [Parental consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/parent-must-agree.md): The child enters a parent’s email and waits. The parent proves to be an adult and says yes or no.
 - Alternative to [Add another cardholder](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help/add-cardholder.md) in Lost cards and extra cardholders: Name, mobile number and a monthly limit. They get a text message and do the rest.

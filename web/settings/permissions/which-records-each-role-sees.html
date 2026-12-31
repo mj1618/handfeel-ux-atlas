@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record visibility by role</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.ui-page { max-width: 1240px; margin-inline: auto; gap: 20px; padding-bottom: 0; }
+.who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .who .ui-select { width: 200px; }
+.lay { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 9fr); gap: 48px; align-items: start; }
+.kinds { border-top: 1px solid var(--line-press); } .k { border-bottom: 1px solid var(--line); }
+.k__r, .k__h { display: grid; grid-template-columns: minmax(0, 1fr) 256px 116px; gap: 16px; align-items: center; } .k__r { min-height: 60px; } .k__h { padding-bottom: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+.k__n { display: flex; align-items: center; gap: 6px; min-height: 40px; border: 0; background: none; padding: 0; font: inherit; font-weight: var(--fw-strong); color: inherit; text-align: left; cursor: pointer; } .k__n .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .k__n[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+.k .ui-segment { display: flex; } .k .ui-segment > button { flex: 1; padding-inline: 4px; }
+.k__m { display: grid; gap: 14px; padding: 2px 0 20px 22px; } .rule { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .rule .ui-select { width: 128px; } .hidef { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+.see { background: var(--bg); border-radius: var(--r-lg); padding: 20px; min-width: 0; } .see h2 { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .see .ui-select { width: 100%; margin-top: 4px; }
+.sum { margin: 18px 0 4px; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .g { margin-top: 14px; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+.rec li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .rec .ui-icon { width: 16px; height: 16px; color: var(--text-muted); } .rec small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .rec .r { text-align: right; } .rec .off { color: var(--text-muted); } .rec .n { overflow-wrap: anywhere; }
+.gap { height: 24px; }
+@media (max-width: 960px) { .lay { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 640px) { .who .ui-select { width: 100%; } .k__h { display: none; } .k__r { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 8px 0 14px; } .k__m { padding-left: 0; } .chg { display: flex; align-items: center; gap: 12px; } .chg::before { content: 'May change'; flex: 1; } .chg .ui-select { width: 128px; } .see { margin-inline: -16px; border-radius: 0; padding: 20px 16px; } .ui-savebar { flex-wrap: wrap; } .ui-savebar > p { flex-basis: 100%; } .ui-savebar .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Records each role sees</h1></div><p class="ui-pagehead__lead">Own: records the person looks after. Team: records of anyone in their team.</p></header>
+  <div class="who"><label for="role">Role</label><span class="ui-select"><select id="role"></select></span><span class="ui-small ui-muted" id="n"></span></div>
+  <div class="lay"><section aria-label="Rules"><div class="k__h" aria-hidden="true"><span>Records</span><span>May see</span><span>May change</span></div><div class="kinds" id="kinds"></div></section>
+    <aside class="see" aria-label="Check with a person"><h2 id="see-h">Check with a person</h2><span class="ui-select"><select id="as" aria-labelledby="see-h"></select></span><div id="out" aria-live="polite"></div></aside></div>
+  <div class="gap"></div>
+  <div class="ui-savebar" id="sb" hidden><p id="sb-t"></p><button class="ui-btn" id="drop">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save rules</button></div>
+</main>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people, 7 roles and 44 permissions. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const small = matchMedia('(max-width: 860px)');
+const ROLES = [
+  ['owner', 'Owner', 'Can do everything, including billing and closing the account.'],
+  ['manager', 'Manager', 'Runs the business day to day. Everything except bank details and billing.'],
+  ['sales', 'Sales', 'Creates orders and quotes, and looks after their own customers.'],
+  ['service', 'Customer service', 'Answers customers, changes orders and gives refunds up to $200.'],
+  ['warehouse', 'Warehouse', 'Packs orders, receives deliveries and counts stock.'],
+  ['accounts', 'Accounts', 'Handles invoices, payments, refunds and reports.'],
+  ['viewer', 'Viewer', 'Looks at orders, stock and sales. Changes nothing.'],
+].map(([id, name, does]) => ({ id, name, does }));
+/* area, then: id, words, who has it (M S C W A V, small letter = only their own), needs, ! = sensitive */
+const AREAS = [
+  ['orders', 'Orders', [
+    ['o.view', 'See orders', 'MSCWAV'], ['o.create', 'Create orders', 'MSC', 'o.view c.view'], ['o.edit', 'Change orders before they ship', 'MsC', 'o.view'],
+    ['o.pack', 'Pack and dispatch orders', 'MW', 'o.view s.view'], ['o.cancel', 'Cancel orders', 'MsC', 'o.edit'], ['o.refund', 'Refund up to $200', 'MSCA', 'o.view'],
+    ['o.refundany', 'Refund any amount', 'MA', 'o.refund', 1], ['o.export', 'Export orders', 'MA', 'o.view']]],
+  ['customers', 'Customers', [
+    ['c.view', 'See customers', 'MSCWAV'], ['c.edit', 'Add and edit customers', 'MsC', 'c.view'], ['c.notes', 'Write notes on customers', 'MSCA', 'c.view'],
+    ['c.credit', 'Change credit limits', 'MA', 'c.edit m.view', 1], ['c.export', 'Export customer lists', 'M', 'c.view', 1], ['c.delete', 'Delete customers', 'M', 'c.edit', 1]]],
+  ['products', 'Products', [
+    ['p.view', 'See products', 'MSCWAV'], ['p.edit', 'Add and edit products', 'MW', 'p.view'], ['p.price', 'Change selling prices', 'M', 'p.edit'],
+    ['p.cost', 'See cost prices and margins', 'MA', 'p.view', 1], ['p.discount', 'Create discount codes', 'MS', 'p.view']]],
+  ['stock', 'Stock', [
+    ['s.view', 'See stock levels', 'MSCWAV', 'p.view'], ['s.count', 'Correct stock counts', 'MW', 's.view'], ['s.move', 'Move stock between locations', 'MW', 's.view'],
+    ['s.receive', 'Receive deliveries', 'MW', 's.view'], ['s.buy', 'Order from suppliers', 'M', 's.view p.cost']]],
+  ['money', 'Invoices and payments', [
+    ['m.view', 'See invoices', 'MSCA', 'c.view'], ['m.send', 'Create and send invoices', 'MSA', 'm.view'], ['m.pay', 'Record payments', 'MA', 'm.view'], ['m.credit', 'Issue credit notes', 'MA', 'm.send'],
+    ['m.payout', 'See payouts and bank balance', 'MA', '', 1], ['m.bank', 'Change bank details', '', 'm.payout', 1]]],
+  ['reports', 'Reports', [
+    ['r.sales', 'See sales reports', 'MSAV', 'o.view'], ['r.profit', 'See profit reports', 'MA', 'r.sales p.cost', 1], ['r.staff', 'See figures for each person', 'M', 'r.sales'], ['r.export', 'Export reports', 'MA', 'r.sales']]],
+  ['team', 'Team', [
+    ['t.view', 'See the team list', 'MSCWAV'], ['t.invite', 'Invite and remove people', 'M', 't.view', 1], ['t.roles', 'Change roles and permissions', 'M', 't.view', 1], ['t.log', 'See the activity log', 'M', 't.view']]],
+  ['settings', 'Settings', [
+    ['g.shop', 'Change store details', 'M'], ['g.ship', 'Change delivery and tax', 'M'], ['g.apps', 'Connect other apps', 'M', '', 1], ['g.brand', 'Change logo and emails', 'M'], ['g.bill', 'Change the plan and pay for it', '', '', 1], ['g.close', 'Close the account', '', '', 1]]],
+].map(([id, name, rows]) => ({ id, name, rights: rows.map(([r, words, who, needs = '', hot = 0]) => ({ id: r, area: id, words, who, needs: needs.split(' ').filter(Boolean), hot: !!hot })) }));
+const RIGHTS = AREAS.flatMap((a) => a.rights), right = (id) => RIGHTS.find((r) => r.id === id), role = (id) => ROLES.find((r) => r.id === id);
+const LETTER = { manager: 'M', sales: 'S', service: 'C', warehouse: 'W', accounts: 'A', viewer: 'V' };
+/* 'all', 'own' or '' */
+const has = (roleId, r) => { r = typeof r === 'string' ? right(r) : r; const l = LETTER[roleId]; return !l || r.who.includes(l) ? 'all' : r.who.includes(l.toLowerCase()) ? 'own' : ''; };
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager'], ['Marcus Webb', 'owner', 'Director'], ['Priya Raghunathan', 'manager', 'Sales lead'], ['Dylan Foster', 'manager', 'Warehouse manager'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'service', 'Customer service'], ['Fatima Siddiqui', 'service', 'Customer service'], ['Hannah Brooks', 'service', 'Customer service'],
+  ['Grace Whitlock', 'sales', 'Sales'], ['Luca Moretti', 'sales', 'Sales'], ['Oscar Reyes', 'sales', 'Sales'], ['Tom Abara', 'sales', 'Sales'], ['Chloe Nguyen', 'sales', 'Marketing'], ['Daniel Kim', 'sales', 'Marketing'],
+  ['Ben Carter', 'warehouse', 'Warehouse'], ['Jack Sullivan', 'warehouse', 'Warehouse'], ['Noah Lindqvist', 'warehouse', 'Warehouse'], ['Suresh', 'warehouse', 'Warehouse'], ['Elena Petrova', 'warehouse', 'Purchasing'], ['Mei Nakamura', 'warehouse', 'Purchasing'],
+  ['Amira Haddad', 'accounts', 'Accounts'], ['Henry Doyle', 'viewer', 'Board'], ['Ruth Okonkwo', 'viewer', 'Board'], ['Sam Whitaker', 'viewer', 'Outside accountant'], ['Zoe Campbell', 'viewer', 'Trainee'],
+].map(([name, role, job], i) => ({ id: i + 1, name, role, job, first: name.split(' ')[0] }));
+const person = (id) => PEOPLE.find((p) => p.id === +id), byName = (n) => PEOPLE.find((p) => p.name === n), inRole = (id) => PEOPLE.filter((p) => p.role === id);
+const initials = (n) => n.split(/[\s-]+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+</script>
+<script>
+/* Who looks after what: 12 customers of Larkfield, and one order, quote and invoice of each */
+const TEAM = { 'Grace Whitlock': 'North', 'Luca Moretti': 'North', 'Chloe Nguyen': 'North', 'Oscar Reyes': 'South', 'Tom Abara': 'South', 'Daniel Kim': 'South' };
+const G = 'Grace Whitlock', L = 'Luca Moretti', O = 'Oscar Reyes', T = 'Tom Abara';
+const C = [['Harbour Café', G, 'North', 412.5, 34], ['Bellbird Primary School', G, 'North', 1290, 28], ['Okafor and Daughters', L, 'North', 86.4, 41], ['Mill Lane Clinic', L, 'North', 640, 31], ['North Point Community Library', G, 'North', 218.75, 37], ['Riverbend Veterinary and Boarding Kennels', L, 'North', 1875, 22], ['Cassidy Physiotherapy', O, 'South', 330, 36], ['Tidewater Dental', O, 'South', 954.2, 29], ['Fennimore Accountants', T, 'South', 148.9, 40], ['Quayside Hotel', T, 'South', 2460, 19], ['Ashgrove Nursery', '', 'South', 275, 33], ['Lindfield Joinery', '', 'North', 120.6, 38]];
+const KINDS = [['orders', 'Orders', 'order', ['To pack', 'Sent'], (i) => `Order ${4182 - i}`], ['customers', 'Customers', 'customer', ['Active', 'On hold'], () => ''], ['quotes', 'Quotes', 'quote', ['Open', 'Accepted'], (i) => `Quote ${618 - i}`], ['invoices', 'Invoices', 'invoice', ['Unpaid', 'Paid'], (i) => `Invoice ${2046 - i}`]].map(([id, name, one, status, no]) => ({ id, name, one, status, recs: C.map(([cust, owner, region, total, margin], i) => ({ cust, owner, region, total, margin, no: no(i), status: status[id === 'customers' ? +(i === 8) : id === 'orders' ? +![0, 1, 7, 10].includes(i) : i % 3 ? 1 : 0] })) }));
+const kind = (id) => KINDS.find((k) => k.id === id), LV = [['none', 'None'], ['own', 'Own'], ['team', 'Team'], ['all', 'All']], rank = (v) => LV.findIndex((x) => x[0] === v);
+const r = (see, change, o = {}) => ({ see, change, free: false, when: null, hide: [], ...o });
+let saved = {
+  owner: Object.fromEntries(KINDS.map((k) => [k.id, r('all', 'all')])), manager: Object.fromEntries(KINDS.map((k) => [k.id, r('all', 'all')])),
+  sales: { orders: r('own', 'own', { hide: ['margin'] }), customers: r('own', 'own', { free: true }), quotes: r('team', 'own'), invoices: r('own', 'none') },
+  service: { orders: r('all', 'all', { hide: ['margin'] }), customers: r('all', 'all'), quotes: r('none', 'none'), invoices: r('all', 'none', { hide: ['margin'] }) },
+  warehouse: { orders: r('none', 'none', { when: ['status', 'To pack'], hide: ['margin', 'total'] }), customers: r('none', 'none'), quotes: r('none', 'none'), invoices: r('none', 'none') },
+  accounts: { orders: r('all', 'none'), customers: r('all', 'none'), quotes: r('none', 'none'), invoices: r('all', 'all') },
+  viewer: Object.fromEntries(KINDS.map((k) => [k.id, r('all', 'none', { hide: ['margin'] })])),
+}, d = structuredClone(saved), ro = 'sales', open = 'orders', as = byName(G).id;
+const S = ui.state;
+if (S === 'changed') d.sales.orders.see = 'team';
+if (S === 'field-rule') { ro = 'warehouse'; as = inRole(ro)[0].id; }
+if (S === 'sees-nothing') { ro = 'warehouse'; open = 'quotes'; as = inRole(ro)[0].id; }
+if (S === 'fixed-role') { ro = 'owner'; as = inRole(ro)[0].id; }
+/* Why somebody sees a record, or '' */
+function why(p, x, rule) {
+  if (rule.see === 'all') return x.owner === p.name ? 'Own' : 'All records';
+  if (rule.see !== 'none' && x.owner === p.name) return 'Own';
+  if (rule.see === 'team' && x.owner && TEAM[x.owner] === TEAM[p.name]) return `${x.owner.split(' ')[0]}, same team`;
+  if (!x.owner && rule.free && rule.see !== 'none') return 'Nobody looks after it';
+  if (rule.when && x[rule.when[0]] === rule.when[1]) return `${rule.when[0] === 'status' ? 'Status' : 'Region'}: ${rule.when[1]}`;
+  return '';
+}
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const sel = (at, list, v, label, off) => `<span class="ui-select ui-select--sm"><select ${at} aria-label="${label}"${off ? ' disabled' : ''}>${list.map(([a, b, no]) => `<option value="${a}"${a === v ? ' selected' : ''}${no ? ' disabled' : ''}>${b}</option>`).join('')}</select></span>`;
+function drawKinds() {
+  const fixed = ro === 'owner';
+  document.getElementById('n').textContent = `${many(inRole(ro).length, 'person has', 'people have')} this role${fixed ? '. Owners always see everything.' : ''}`;
+  $('kinds').innerHTML = KINDS.map((k) => { const x = d[ro][k.id], on = open === k.id;
+    return `<div class="k" data-k="${k.id}"><div class="k__r"><button class="k__n" data-open aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}${k.name}</button>
+      <span class="ui-segment" role="group" aria-label="${k.name}: may see">${LV.map(([v, t]) => `<button data-value="${v}" aria-pressed="${x.see === v}"${fixed ? ' disabled' : ''}>${t}</button>`).join('')}</span>
+      <div class="chg">${sel('data-change', LV.map(([v, t]) => [v, t, rank(v) > rank(x.see)]), x.change, `${k.name}: may change`, fixed)}</div></div>
+      ${on && !fixed ? `<div class="k__m">
+        ${x.see === 'own' || x.see === 'team' ? `<label class="ui-choice"><input class="ui-check" type="checkbox" data-free${x.free ? ' checked' : ''}><span>Also ${k.name.toLowerCase()} nobody looks after yet</span></label>` : ''}
+        ${x.when ? `<div class="rule"><span>${x.see === 'none' ? 'Only when' : 'Also when'}</span>${sel('data-f', [['region', 'Region'], ['status', 'Status']], x.when[0], 'Field')}<span>is</span>${sel('data-v', (x.when[0] === 'status' ? k.status : ['North', 'South']).map((v) => [v, v]), x.when[1], 'Value')}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-norule aria-label="Remove this rule">${ui.icon('x', 'sm')}</button></div>` : `<div><button class="ui-btn ui-btn--sm" data-rule>${ui.icon('plus', 'sm')}Add a rule on a field</button></div>`}
+        <div class="hidef" role="group" aria-label="Hidden fields"><span>Hide the field</span>${[['total', k.id === 'customers' ? 'Yearly sales' : 'Total'], ['margin', 'Margin']].map(([f, t]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-hide="${f}"${x.hide.includes(f) ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></div>` : ''}</div>`; }).join('');
+}
+function drawSee() {
+  const k = kind(open), p = person(as), rule = d[ro][open], old = saved[ro][open], rows = k.recs.map((x) => ({ x, now: why(p, x, rule), was: why(p, x, old) })), yes = rows.filter((q) => q.now), no = rows.filter((q) => !q.now);
+  const fig = (x) => [rule.hide.includes('total') ? '' : ui.money(x.total), rule.hide.includes('margin') ? '' : `${x.margin}% margin`].filter(Boolean);
+  const row = ({ x, now, was }) => `<li class="${now ? '' : 'off'}">${ui.icon(now ? 'eye' : 'lock', 'sm')}<span class="n">${esc(x.cust)}<small>${[x.no, x.status].filter(Boolean).join(', ')}</small></span><span class="r"><span class="ui-num">${now ? fig(x)[0] ?? '' : ''}</span>${now && !was ? '<span class="ui-badge ui-badge--accent">New</span> ' : !now && was ? '<span class="ui-badge">No longer</span> ' : ''}<small>${now || (x.owner ? `${x.owner.split(' ')[0]}’s${TEAM[x.owner] ? `, ${TEAM[x.owner]}` : ''}` : 'Nobody’s')}</small></span></li>`;
+  $('out').innerHTML = `<p class="sum">${p.first} sees ${yes.length === rows.length ? `all ${rows.length}` : yes.length ? `${yes.length} of ${rows.length}` : 'no'} ${k.name.toLowerCase()}</p>
+    ${yes.length ? `<ul class="rec" aria-label="Sees">${yes.map(row).join('')}</ul>` : `<p class="ui-small ui-muted">${k.name} is not in ${p.first}’s menu at all.</p>`}${no.length ? `<h3 class="g">Does not see ${no.length}</h3><ul class="rec" aria-label="Does not see">${no.map(row).join('')}</ul>` : ''}`;
+}
+function bar() {
+  const c = ROLES.filter((x) => !same(d[x.id], saved[x.id])); $('sb').hidden = !c.length;
+  $('sb-t').textContent = c.length ? `Not saved: ${c.map((x) => `${x.name}, ${KINDS.filter((k) => !same(d[x.id][k.id], saved[x.id][k.id])).map((k) => k.name.toLowerCase()).join(' and ')}`).join('. ')}. Counts for ${many(c.reduce((s, x) => s + inRole(x.id).length, 0), 'person', 'people')}.` : '';
+}
+function people() { const l = inRole(ro); if (!l.some((p) => p.id === as)) as = l[0].id; $('as').innerHTML = l.map((p) => `<option value="${p.id}"${p.id === as ? ' selected' : ''}>${esc(p.name)}${TEAM[p.name] ? `, team ${TEAM[p.name]}` : ''}</option>`).join(''); }
+const all = () => { drawKinds(); people(); drawSee(); bar(); };
+/* Drawing again must not lose the focus: find the same control again */
+function again(sel) { drawKinds(); drawSee(); bar(); if (sel) $('kinds').querySelector(sel)?.focus({ preventScroll: true }); }
+$('role').innerHTML = ROLES.map((x) => `<option value="${x.id}"${x.id === ro ? ' selected' : ''}>${x.name}</option>`).join('');
+$('role').onchange = () => { ro = $('role').value; all(); }; $('as').onchange = () => { as = +$('as').value; drawSee(); };
+$('kinds').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.closest('.k').dataset.k, x = d[ro][id], at = `[data-k="${id}"] `;
+  if ('open' in b.dataset) { open = id; again(at + '[data-open]'); }
+  else if ('rule' in b.dataset) { x.when = ['region', 'South']; again(at + '[data-f]'); }
+  else if ('norule' in b.dataset) { x.when = null; again(at + '[data-rule]'); }
+});
+$('kinds').addEventListener('ui:change', (e) => { const v = e.detail.value, k = e.target.closest('.k').dataset.k, x = d[ro][k]; x.see = v; if (rank(x.change) > rank(v)) x.change = v; open = k; again(`[data-k="${k}"] [data-value="${v}"]`); });
+$('kinds').addEventListener('change', (e) => {
+  const t = e.target, k = t.closest('.k').dataset.k, x = d[ro][k], s = t.dataset; open = k; let back = '';
+  if ('change' in s) { x.change = t.value; back = '[data-change]'; } if ('free' in s) { x.free = t.checked; back = '[data-free]'; }
+  if ('f' in s) { x.when = [t.value, t.value === 'status' ? kind(k).status[0] : 'North']; back = '[data-f]'; } if ('v' in s) { x.when[1] = t.value; back = '[data-v]'; }
+  if (s.hide) { x.hide = t.checked ? [...x.hide, s.hide].sort() : x.hide.filter((h) => h !== s.hide); back = `[data-hide="${s.hide}"]`; }
+  again(`[data-k="${k}"] ${back}`);
+});
+$('drop').onclick = () => { const was = d; d = structuredClone(saved); all(); $('role').focus({ preventScroll: true }); ui.toast('Changes discarded', { action: 'Undo', onAction() { d = was; all(); } }); };
+$('save').onclick = () => { const was = saved; saved = structuredClone(d); all(); $('role').focus({ preventScroll: true }); ui.toast('Rules saved. They count from the next page people open.', { kind: 'good', action: 'Undo', onAction() { saved = was; d = structuredClone(was); all(); } }); };
+all();
+</script>
+</body>
+</html>

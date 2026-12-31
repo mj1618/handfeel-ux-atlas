@@ -3,7 +3,7 @@
 
 Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records with 12 to 60 fields that different people read differently: products, employees, properties, shipments
@@ -87,3 +87,4 @@ Still a table. The name column is 148 px with the name on up to two lines. The s
 - [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md): Click a row to unfold its details underneath, without leaving the table.
 - Alternative to [Table with column groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/column-groups.md): One heading spans the columns that belong together. Press it to fold the group to one column.
+- Alternative to [Transposed table (swap rows and columns)](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/swap-rows-and-columns.md): One button turns the table: each product becomes a column and its facts become the rows.

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions and answers about a place</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1104px; margin-inline: auto; padding: 32px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 2px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 20px; } .head h1 { font-size: 22px; } }
+/* this option */
+.wrap { max-width: 824px; } .find { display: grid; gap: 12px; } .find .ui-control { min-width: 0; }
+.short { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px 20px; display: grid; gap: 8px; } .short h2 { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-medium); color: var(--text-muted); } .short > p:first-of-type { font-size: var(--fs-16); line-height: 24px; } .src { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-13); }
+.q { padding: 20px 0; border-top: 1px solid var(--line); display: grid; gap: 12px; } .q > h2 { font-size: var(--fs-16); line-height: 24px; } .q > h2:focus { outline: 0; }
+.a { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; } .a + .a { margin-top: 16px; } .a__w { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; min-height: 24px; } .a__w small { color: var(--text-muted); font-size: var(--fs-13); } .a p { max-width: 62ch; } .a.is-hit { background: var(--wash-accent); box-shadow: -12px 0 0 var(--wash-accent), 12px 0 0 var(--wash-accent); }
+.form { display: grid; gap: 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; } .form h2 { font-size: var(--fs-16); } .btns { display: flex; flex-wrap: wrap; gap: 8px; } .wait { color: var(--text-muted); } .q > .btns { margin-left: 36px; } .q > .wait ~ .btns { margin-left: 0; } .q > .btns > .ui-btn--ghost:first-child { margin-left: -8px; }
+@media (max-width: 640px) { .form .btns .ui-btn { flex: 1 1 auto; } .short, .form { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1>Questions about Marlow Street Cafe</h1><p id="sub"></p></div></header>
+<div class="find"><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input ui-input--xl" id="find" type="search" aria-label="Ask or search" placeholder="Ask or search, such as: are dogs allowed inside?" autocomplete="off" maxlength="140"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><div id="top"></div></div>
+<div id="list"></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, icon = (n, s) => String(ui.icon(n, s)), st = ui.state;
+/* who: '' is the cafe. up: people who found it helpful. also: other words for the same thing */
+let QS = [
+  { id: 'dog', q: 'Can I bring my dog?', also: 'dogs pet pets puppy animal allowed inside', short: 'Yes, in the courtyard. Inside only assistance dogs.', a: [{ who: '', on: '14 October', t: 'Dogs are welcome in the courtyard. Inside we can only have assistance dogs.', up: 31 }, { who: 'Aroha N.', on: '19 December', t: 'They asked us to sit in the courtyard, and brought a bowl of water.', up: 9 }] },
+  { id: 'book', q: 'Do I need to book?', also: 'reserve reservation booking table wait queue group', short: 'Only for five or more. On Saturdays expect to wait about 20 minutes.', a: [{ who: '', on: '2 November', t: 'You can book for five or more. For fewer, just come in.', up: 24 }, { who: 'Tom H.', on: '26 December', t: 'We waited 20 minutes on a Saturday at 10:30. At 9 there was no line.', up: 17 }] },
+  { id: 'cash', q: 'Do you take cash?', also: 'pay paying payment card cards money', short: 'No. Cards only since March 2026.', a: [{ who: '', on: '3 March', t: 'No, cards only since March. A phone or a watch works too.', up: 22 }, { who: 'Lucia F.', on: '5 December', t: 'Cards only. No exceptions.', up: 4 }] },
+  { id: 'park', q: 'Where can I park?', also: 'parking car cars street space disabled', short: 'On the street, $4 an hour until 6 pm. There is no car park.', a: [{ who: '', on: '12 November', t: 'We have no car park. The street costs $4 an hour until 6 pm. One marked space for disabled people is 40 m from the door.', up: 19 }] },
+  { id: 'work', q: 'Is it quiet enough to work?', also: 'laptop wifi wi-fi noise noisy loud socket study', short: 'Until 9 am and after 2 pm. Loud from 10 to 1.', a: [{ who: 'Tom H.', on: '26 December', t: 'Quiet until 9. From 10 to 1 you cannot hear yourself.', up: 15 }, { who: 'Jonas W.', on: '22 November', t: 'Fine on a weekday afternoon. The sockets are at the window tables.', up: 11 }] },
+  { id: 'free', q: 'Do you have gluten-free cake?', also: 'gluten coeliac celiac allergy flour cakes', short: 'Yes, two kinds most days. They are made in the same kitchen as the others.', a: [{ who: '', on: '20 November', t: 'Two kinds most days. We bake everything in one kitchen, so there can be traces of flour.', up: 13 }, { who: 'Mei T.', on: '8 June 2024', t: 'They had none when I asked.', up: 1, old: '2 years old' }] },
+  { id: 'heat', q: 'Are the outside tables heated in winter?', also: 'heater heaters warm courtyard cold outdoor', by: 'Ines D.', on: '25 December', a: [] }];
+if (st === 'no-questions') QS = [];
+const open = new Set(), mine = new Set(); let text = { 'short-answer': 'are dogs allowed inside?', 'nobody-asked': 'Do you make birthday cakes?' }[st] || '', asking = false, answering = null;
+const NO = new Set('a an the is are do does can could i you we they my your it there to in on at of for and or have has with what where when how much any be if this that need'.split(' ')), words = (t) => t.toLowerCase().replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter((w) => w.length > 1 && !NO.has(w)).map((w) => w.replace(/(ing|s)$/, ''));
+/* how well a question fits what was typed: its own words count double */
+const fit = (x) => { const own = words(x.q), all = words(`${x.also || ''} ${x.a.map((y) => y.t).join(' ')}`); return words(text).reduce((n, w) => n + (own.some((o) => o.startsWith(w)) ? 2 : all.some((o) => o.startsWith(w)) ? 1 : 0), 0); };
+const mark = (t) => { const w = words(text); return w.length ? esc(t).replace(/[A-Za-z0-9-]+/g, (m) => (w.some((x) => m.toLowerCase().startsWith(x)) ? `<mark>${m}</mark>` : m)) : esc(t); };
+const sorted = (x) => x.a.map((y, i) => [y, i]).sort(([a], [b]) => !!a.who - !!b.who || b.up - a.up);
+const answer = (x, [y, i]) => `<div class="a" id="a-${x.id}-${i}"><span class="ui-avatar ui-avatar--sm ${y.who ? '' : 'ui-avatar--square ui-avatar--mark'}" aria-hidden="true">${y.who ? y.who.replace(/[^A-Z]/g, '').slice(0, 2) || 'Y' : 'M'}</span><div><div class="a__w"><b>${y.who ? esc(y.who) : 'Marlow Street Cafe'}</b>${y.who ? `<small>${y.who === 'You' ? '' : 'Visitor, '}${y.on}</small>` : `<span class="ui-badge">Owner</span><small>${y.on}</small>`}${y.old ? `<span class="ui-badge ui-badge--warn">${y.old}</span>` : ''}</div><p>${mark(y.t)}</p>${y.who === 'You' ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-del="${x.id}|${i}" style="margin-left:-8px">Take it back</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" style="margin-left:-8px" data-up="${x.id}|${i}" aria-pressed="${!!y.me}">${icon('thumb-up', 'sm')}Helpful <span class="ui-num">${y.up}</span></button>`}</div></div>`;
+function item(x) { const all = sorted(x), on = open.has(x.id), show = on ? all : all.slice(0, 1), more = all.length - 1;
+  return `<section class="q ${on ? 'is-open' : ''}" id="q-${x.id}"><h2 tabindex="-1">${mark(x.q)}</h2>${all.length ? `<div>${show.map((y) => answer(x, y)).join('')}</div>` : `<p class="wait">${mine.has(x.id) ? 'You asked this just now. The cafe usually answers within a day. People who were here this month are asked too.' : `No answer yet. ${esc(x.by)} asked on ${x.on}.`}</p>`}
+    ${answering === x.id ? `<form class="form" data-form="${x.id}" novalidate><div class="ui-field"><label class="ui-label" for="ans">Your answer</label><textarea class="ui-textarea" id="ans" rows="2" maxlength="300"></textarea><p class="ui-help">Say what you saw, and when. Everybody can read it.</p><p class="ui-error" id="ans-e" hidden>${icon('alert', 'sm')}<span>Write a few words first</span></p></div><div class="btns"><button class="ui-btn ui-btn--primary">Post answer</button><button class="ui-btn" type="button" data-cancel="${x.id}">Cancel</button></div></form>` : `<div class="btns">${more > 0 ? `<button class="ui-btn ui-btn--sm" data-more="${x.id}" aria-expanded="${on}">${on ? 'Show one answer' : `${more} more ${more === 1 ? 'answer' : 'answers'}`}</button>` : ''}${mine.has(x.id) ? `<button class="ui-btn ui-btn--sm" data-back="${x.id}">Take the question back</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ans="${x.id}">${all.length ? 'Add an answer' : 'I know this'}</button>`}</div>`}</section>`; }
+/* the part under the box: a short answer with its sources, or the way to ask */
+function head(hits) { const best = hits[0], sure = best && best.short && fit(best) >= 2, el = $('#top');
+  if (!text.trim()) { el.innerHTML = ''; return; }
+  if (asking) { el.innerHTML = `<form class="form" id="ask" novalidate><h2>Ask the cafe and its visitors</h2><div class="ui-field"><label class="ui-label" for="ask-q">Your question</label><textarea class="ui-textarea" id="ask-q" rows="2" maxlength="140">${esc(text)}</textarea><p class="ui-help">Everybody can read it. The cafe usually answers within a day.</p><p class="ui-error" id="ask-e" hidden>${icon('alert', 'sm')}<span>Write a whole question, such as “Do you make birthday cakes?”</span></p></div><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Email me when there is an answer</span></label><div class="btns"><button class="ui-btn ui-btn--primary">Post question</button><button class="ui-btn" type="button" id="ask-no">Cancel</button></div></form>`; return; }
+  const n = best ? best.a.filter((y) => y.who).length : 0;
+  el.innerHTML = (sure ? `<section class="short" aria-label="Short answer"><h2>Short answer</h2><p>${esc(best.short)}</p><p class="src"><span class="ui-muted">Put together from</span>${sorted(best).map(([y, i]) => `<button class="ui-link" data-src="${best.id}|${i}">${y.who ? esc(y.who) : 'the cafe'}, ${y.on}</button>`).join('')}</p></section>` : '')
+    + `<div class="ui-row ui-row--wrap" style="margin-top:${sure ? 12 : 0}px"><span class="ui-muted">${hits.length ? 'Not what you wanted to know?' : `Nobody has asked “${esc(text.trim())}” yet.`}</span><button class="ui-btn ${hits.length ? 'ui-btn--sm' : 'ui-btn--primary'}" id="ask-go">Ask this question</button></div>`; }
+function draw() { const has = text.trim(), hits = has ? QS.map((x) => [x, fit(x)]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).map(([x]) => x) : QS; head(hits);
+  $('#sub').textContent = QS.length ? `${QS.length} questions. The cafe usually answers within a day` : 'Nobody has asked anything yet';
+  $('#list').innerHTML = hits.length ? hits.map(item).join('') : QS.length ? '' : '<div class="ui-empty"><h3>Be the first to ask</h3><p>Write your question in the box above. The cafe usually answers within a day.</p></div>'; }
+const get = (v) => { const [id, i] = v.split('|'), x = QS.find((y) => y.id === id); return [x, x?.a[i], +i]; };
+$('#find').addEventListener('input', (e) => { text = e.target.value; asking = false; draw(); });
+$('#find').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !text.trim()) return; e.preventDefault(); const s = $('.short [data-src]') || $('#ask-go'); s?.focus(); });
+$('#top').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'ask-go') { asking = true; draw(); $('#ask-q').focus(); } if (b.id === 'ask-no') { asking = false; draw(); $('#ask-go').focus(); }
+  if (b.dataset.src) { const [x, , i] = get(b.dataset.src); open.add(x.id); draw(); const a = $(`#a-${x.id}-${i}`); a.classList.add('is-hit'); a.scrollIntoView({ block: 'center' }); $(`#q-${x.id} h2`).focus({ preventScroll: true }); } });
+$('#top').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#ask-q').value.trim(); if (t.length < 8) { $('#ask-e').hidden = false; return $('#ask-q').focus(); } post(t); $('#list h2').focus(); ui.say('Question posted'); });
+function post(t) { const id = `m${Date.now()}`; QS.unshift({ id, q: t.endsWith('?') ? t : `${t}?`, a: [] }); mine.add(id); text = $('#find').value = ''; $('[data-ui-clear]').hidden = true; asking = false; draw(); }
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.more) { open.has(d.more) ? open.delete(d.more) : open.add(d.more); draw(); $(`[data-more="${d.more}"]`).focus(); }
+  if (d.up) { const [, y] = get(d.up); y.me = !y.me; y.up += y.me ? 1 : -1; b.setAttribute('aria-pressed', y.me); $('.ui-num', b).textContent = y.up; }
+  if (d.ans) { answering = d.ans; draw(); $('#ans').focus(); } if (d.cancel) { answering = null; draw(); $(`[data-ans="${d.cancel}"]`).focus(); }
+  if (d.back) { const i = QS.findIndex((x) => x.id === d.back), [x] = QS.splice(i, 1); draw(); $('#find').focus(); ui.toast('Question taken back', { action: 'Undo', onAction() { QS.splice(i, 0, x); draw(); } }); }
+  if (d.del) { const [x, , i] = get(d.del); x.a.splice(i, 1); draw(); $(`#q-${x.id} h2`).focus(); ui.toast('Answer taken back'); } });
+$('#list').addEventListener('submit', (e) => { e.preventDefault(); const x = QS.find((y) => y.id === e.target.dataset.form), t = $('#ans').value.trim(); if (t.length < 3) { $('#ans-e').hidden = false; return $('#ans').focus(); } x.a.push({ who: 'You', on: 'just now', t, up: 0 }); open.add(x.id); answering = null; draw(); $(`#q-${x.id} h2`).focus(); ui.toast('Answer posted', { kind: 'good' }); });
+$('#find').value = text; if (st === 'asked') post('Do you make birthday cakes?'); draw();
+</script>
+</body>
+</html>

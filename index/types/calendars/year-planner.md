@@ -91,7 +91,7 @@ One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. T
 
 - [Month view](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
 - [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
-- [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md): Ask for time off, answer requests, and see who is away.
+- [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md): Ask for time off, answer requests, see who is away, and set the rules.
 - [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
 - [Year calendar leave planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/year-calendar-leave-planner.md) in Leave and absence: The whole year on one page: drag over days, add several leaves, request them together.
 - Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.

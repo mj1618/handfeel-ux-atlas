@@ -3,7 +3,7 @@
 
 A count in the top bar opens a short dated list of changes, each with Try it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that change every few weeks and are used every day.
@@ -86,4 +86,5 @@ A gift icon with the count in the top bar. The panel comes up as a sheet of up t
 - [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/announcement-dialog.md): One big piece of news in the middle of the screen, with a picture and one button.
 - [Dismissible announcement bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
 - Alternative to [New version (beta) banner with a way back](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/new-version-with-a-way-back.md) in Banners and site-wide notices: A line under the header says the version is new, asks for feedback and leads back to the old one.
+- Alternative to [Tip of the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/tip-now-and-then.md): A small card teaches one trick at the start of the day, while loading, or in an empty corner.
 - Alternative to [Game news and updates for players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites/game-news-for-players.md) in Band and video game websites: The latest update on top, if online play works, coming events and known problems with a way round.

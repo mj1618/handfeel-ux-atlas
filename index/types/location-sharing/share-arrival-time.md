@@ -81,3 +81,4 @@ The map on top, the time directly under it, then the people.
 - [Arrival check-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/arrival-check-in.md): Your contact hears when you arrive, and gets your place only if you do not answer.
 - [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight or car is now, whether it is late, and what to do next.
 - [Parcel tracking and missing parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md): See where all your parcels are, and get hold of one that did not reach you.
+- Alternative to [Location in a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/location-in-a-message.md) in Special messages in a chat: Send a map with one place, or let the other person see you move for a set time.

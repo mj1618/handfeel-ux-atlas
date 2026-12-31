@@ -3,7 +3,7 @@
 
 Fill in fields at the left and see the real page change at the right; click the page to find a field.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Many pages of one kind with a set design: customer stories, landing pages, products, events, staff

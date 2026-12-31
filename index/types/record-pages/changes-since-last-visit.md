@@ -3,7 +3,7 @@
 
 A line says what others changed since you last opened it, and marks each change.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, cases and projects that several people work on, and that each of them opens again every few days.

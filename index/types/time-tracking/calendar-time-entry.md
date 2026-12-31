@@ -3,7 +3,7 @@
 
 Drag over the hours you worked. Your meetings are there already, one press logs them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Consultants, designers and managers whose day is full of meetings and who fill gaps afterwards.
@@ -96,6 +96,7 @@ One day at a time, with a strip of the five days and their totals. One hour is 6
 - [Week time grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
 - [Calendar of missing entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.
 - Alternative to [Time log by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/time-log-by-day.md) in Hours reports and unbilled work: All entries under their day with a total; change text, project or time right in the row.
+- Alternative to [Join or cut entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/join-or-cut-entries.md): Tick two entries to join them; press a bar to cut it there, or cut out a quiet gap.
 
 ## Tested by agents, not by people
 

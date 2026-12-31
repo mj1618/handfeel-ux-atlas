@@ -3,7 +3,7 @@
 
 Choose a real person and see every email and task they would get, with nothing sent.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything that reaches customers or costs money, and people who build an automation a few times a year.
@@ -94,8 +94,8 @@ First the list of people, then the result over the whole width, with Try somebod
 - [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
 - [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
 - Alternative to [AI assistant builder with test chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/ai-assistant-builder.md) in AI product pages: Set up a chatbot at the left and talk to it at the right; a wrong answer is corrected on the spot.
+- Alternative to [Draft beside the live flow](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/draft-beside-the-live-flow.md): The live steps left, your draft right with each change marked; swap them when it is ready.
 - Alternative to [Run detail by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-detail.md) in Automation overviews and runs: One run from top to bottom, opened at the step that failed, with the field to repair it.
-- Alternative to [Backfill past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/backfill.md) in Automation overviews and runs: After a rule changes, see every older record it got wrong, before and after, and correct them.
 
 ## Tested by agents, not by people
 

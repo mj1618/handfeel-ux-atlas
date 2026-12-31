@@ -3,7 +3,7 @@
 
 Fill in one page on the left; the advert builds itself on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offices that post jobs every month and care how the advert reads
@@ -82,3 +82,4 @@ One column. The advert opens from “See advert” in the bottom bar as a sheet 
 - [Reuse an earlier job post](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/repost-earlier-job.md): Pick a job you posted before and answer only what has gone out of date.
 - [Job advert page](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-advert.md) in Job board and careers pages: One job on its own page: pay, hours and place on top, the text below, Apply always in reach.
 - Alternative to [Pay with its period](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/pay-with-its-period.md) in Number, money and slider fields: Pay or a pay range, with per hour, week or year chosen in the same box and converted.
+- Alternative to [Job requisition form](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/ask-to-open-a-role.md): Ask whether you may hire: the role, why, what it costs the budget, and who has to agree.

@@ -3,7 +3,7 @@
 
 Type two values by hand and the rest of the column is suggested in grey.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Building or cleaning a text column from other columns: titles, codes, names, addresses.
@@ -87,6 +87,8 @@ Each product is a block with the title in a box under it. Doubtful ones have the
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md): Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/same-for-similar-rows.md): Change one price and the table offers the same change for similar rows.
 - [Bulk edit form](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+- Alternative to [Data clean-up suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/clean-up-suggestions.md): The table finds doubles, odd spellings and gaps itself. Look at each repair, then press Fix.
+- Alternative to [Record and repeat (macro recorder)](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/show-it-once.md) in Automation builders: Press Record, do the task on one row yourself, correct the steps it took down, run it over the rest.
 
 ## Tested by agents, not by people
 

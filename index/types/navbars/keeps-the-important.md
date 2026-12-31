@@ -3,7 +3,7 @@
 
 Links that do not fit move into a More menu, least used first.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Five to twelve links on widths you cannot predict: side-by-side windows, zoom, long translations.

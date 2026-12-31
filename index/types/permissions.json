@@ -3,7 +3,7 @@
  "name": "Roles and permissions",
  "section": "settings",
  "job": "Decide who may see and do what, and check that it is right.",
- "summary": "Predefined and custom roles, levels per area, a matrix, view as user, temporary access, AI autonomy and reviews.",
+ "summary": "Roles, levels, a matrix, record and channel rules, an access checker, file rights, temporary access and reviews.",
  "usefulness": 68,
  "aka": [
   "access control",
@@ -30,7 +30,22 @@
   "time-limited role",
   "access expiry",
   "elevated access",
-  "privileged access"
+  "privileged access",
+  "record visibility",
+  "sharing rules",
+  "row-level security",
+  "data scope",
+  "who sees which rows",
+  "policy simulator",
+  "effective permissions",
+  "access checker",
+  "who can do what",
+  "channel permissions",
+  "permission overrides",
+  "private channel",
+  "file permissions",
+  "chmod calculator",
+  "rwx"
  ],
  "tags": [
   "roles",
@@ -40,7 +55,11 @@
   "own records",
   "lockout",
   "audit",
-  "expiry"
+  "expiry",
+  "record scope",
+  "inherit",
+  "deny",
+  "chmod"
  ],
  "decide": [
   {
@@ -82,6 +101,26 @@
    "if": "The team is above about 20 people, or you must prove who had access",
    "use": "access-review",
    "because": "It finds access that nobody would think of removing, asks only about the odd cases, and leaves a record."
+  },
+  {
+   "if": "People in one role must see different records: their own customers, their region",
+   "use": "which-records-each-role-sees",
+   "because": "Own, Team or All per kind of record covers most cases, and the check shows what one person is left with."
+  },
+  {
+   "if": "Support asks “why can she do that?” or “why can he not?”",
+   "use": "can-this-person-do-this",
+   "because": "One question gives yes or no, the way it comes about, and the change that would fix it."
+  },
+  {
+   "if": "One channel, folder or project needs other rules than the rest",
+   "use": "own-rules-for-one-room",
+   "because": "Only what differs is set there. Everything else goes on following the role."
+  },
+  {
+   "if": "Files lie on a server and people know codes like 640",
+   "use": "owner-group-everyone",
+   "because": "Ticks, number and letters are one thing, so whichever somebody knows will do."
   }
  ],
  "compare": {
@@ -166,6 +205,42 @@
     "Only the odd cases",
     "Good",
     "Keep all without reading"
+   ],
+   "which-records-each-role-sees": [
+    "Which records a role sees",
+    "One per kind of record",
+    "High: Own, Team, All",
+    "By a rule on a field",
+    "One person at a time",
+    "Good: rules, then check",
+    "Records nobody can see"
+   ],
+   "can-this-person-do-this": [
+    "One person, one action",
+    "None, you ask",
+    "High: yes or no",
+    "Shows and adds them",
+    "One look, by name",
+    "Good: steps stacked",
+    "Answer differs from the product"
+   ],
+   "own-rules-for-one-room": [
+    "One channel or folder",
+    "One per right that differs",
+    "Medium: three states",
+    "Yes, per role and person",
+    "One person at a time",
+    "Good, but long",
+    "Nobody knows which rule wins"
+   ],
+   "owner-group-everyone": [
+    "One file or folder",
+    "Nine ticks or a code",
+    "Low, helped by the sentences",
+    "Only through the group",
+    "By class, not by name",
+    "Good",
+    "Open to everybody by 777"
    ]
   }
  },
@@ -178,7 +253,9 @@
   "A description for each permission, always shown or on request",
   "Export of the matrix as a file for an auditor",
   "Groups or teams that hold a role, in place of single persons (see team-members)",
-  "Length of the ready ends, and the longest time that is allowed"
+  "Length of the ready ends, and the longest time that is allowed",
+  "Teams, regions or branches in place of Own, Team and All",
+  "The number code first, or the ticks first, for file rights"
  ],
  "pitfalls": [
   "Naming permissions after the code, such as orders.write. Say what a person can do: Change orders before they ship.",
@@ -195,7 +272,9 @@
   "Hiding a button and leaving the server open. The interface only explains the rule; the server has to enforce it.",
   "Not saying who is affected. A role change reaches everybody in the role at once.",
   "Letting people move the end of their own extra access as often as they like. Allow it once, then somebody else decides.",
-  "Ending the access and leaving API keys, links and scheduled jobs that were made with it."
+  "Ending the access and leaving API keys, links and scheduled jobs that were made with it.",
+  "Setting which records a role sees without showing the result for one real person. Nobody can tell from the words Own and Team what is left.",
+  "Deny, allow and inherit without saying which rule wins. Write the result beside each rule."
  ],
  "usedIn": [
   "settings-pages",
@@ -215,7 +294,9 @@
   "integrations",
   "ai-permissions",
   "change-history",
-  "error-pages"
+  "error-pages",
+  "file-managers",
+  "community-groups"
  ],
  "sources": [
   {
@@ -387,6 +468,54 @@
    "product": "Ping Identity",
    "howUsed": "Start and end date are part of the request, access is removed on the end date, and a later end needs a reason and the owner’s yes. Informed Start later and asking for longer in temporary-access.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Row Level Security",
+   "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+   "publisher": "Supabase",
+   "howUsed": "A policy works like a condition added to every query, one for each kind of action, and is tested by acting as another user. Informed the rule on a field and the check with a person.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "IAM policy testing with the IAM policy simulator",
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html",
+   "publisher": "Amazon Web Services",
+   "howUsed": "Choose an identity, actions and resources; the answer is allowed or denied with the statement that decided it, and nothing is really carried out. Basis for can-this-person-do-this.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Permissions",
+   "url": "https://docs.discord.com/developers/topics/permissions",
+   "publisher": "Discord",
+   "howUsed": "Order in which channel rules count: everybody, then roles, then the member; hiding a channel or denying writing takes other rights along. Basis for own-rules-for-one-room.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Private channels in Microsoft Teams",
+   "url": "https://learn.microsoft.com/en-us/microsoftteams/private-channels",
+   "publisher": "Microsoft",
+   "howUsed": "Only the people added see a private channel, marked with a lock. Informed the private switch.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Chmod Calculator",
+   "url": "https://chmod-calculator.com/",
+   "publisher": "chmod-calculator.com",
+   "howUsed": "Read, write and execute for owner, group and public, tied to the number and the letters in both directions. Basis for owner-group-everyone.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "chmod",
+   "url": "https://en.wikipedia.org/wiki/Chmod",
+   "publisher": "Wikipedia",
+   "howUsed": "Read is 4, write 2, execute 1, one digit for each class, and a fourth digit for the special bits. Checked the sums.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1092,6 +1221,131 @@
    "previewPhone": "web/settings/permissions/previews/temporary-access-phone.jpg"
   },
   {
+   "id": "which-records-each-role-sees",
+   "name": "Record visibility rules (own, team, all)",
+   "usefulness": 49,
+   "idea": "Set None, Own, Team or All for each kind of record, and see the list one person is left with.",
+   "bestFor": "CRM, sales, help desk and clinic software where everybody uses the same pages but not the same records.",
+   "avoidWhen": "Everybody may see everything, or access is given record by record. Then a share dialog is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Four words cover most companies",
+     "The list beside it shows each record with the reason why it is seen or not",
+     "A rule on a field handles the special case without a new role"
+    ],
+    "costs": [
+     "Every record needs an owner, and every person a team",
+     "Every list, search, report and export has to obey the same rule",
+     "Rules on fields pile up and are hard to read later"
+    ]
+   },
+   "seenIn": [
+    "HubSpot: all, their team’s or their own, with a box for unassigned",
+    "Supabase: a rule for each table and action"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and one line that explains Own and Team",
+     "Role as a select, with the number of people who have it",
+     "One row per kind of record: name, May see as None, Own, Team, All, and May change as a select",
+     "The open row also has: “Also orders nobody looks after yet”, one rule on a field, and fields to hide",
+     "Beside it “Check with a person”: a select with the people in this role, “Grace sees 3 of 12 orders”, the records seen, then those not seen",
+     "Each record: name, number and status, amount, and the reason: Own, “Luca, same team”, “Status: To pack”, or whose it is",
+     "Save bar with the role, the kinds changed and the number of people"
+    ],
+    "flow": [
+     "Choose the role",
+     "Press Own, Team or All for a kind of record. That row opens and the list beside it changes at once",
+     "Records that come in are marked New, those that go “No longer”",
+     "If needed add a rule on a field, such as Status is To pack",
+     "Choose another person to check",
+     "Save rules. The message has Undo"
+    ],
+    "behaviour": [
+     "May change can never reach further than may see. Lowering one lowers the other, and larger choices are switched off in the select",
+     "Own means the owner field of the record is this person. Team means the owner is in the same team",
+     "Records without an owner are seen with All, and with Own or Team only when the box is ticked",
+     "A rule on a field adds records. It never takes any away. With None it reads “Only when”",
+     "A hidden field is missing in lists, on the record, in exports and in search",
+     "A kind of record with None is not in the menu at all",
+     "Changes in several roles are collected and saved together",
+     "Owners of the account always see everything, and their rows cannot be changed",
+     "The same rule counts in every list, search, report, export and in the API"
+    ],
+    "states": [
+     "Default: Sales, own orders",
+     "Changed: Team chosen, new records marked, save bar",
+     "Rule on a field: Warehouse sees only orders to pack",
+     "Sees nothing: a kind the role has no access to",
+     "Fixed role: Owner"
+    ],
+    "keyboard": [
+     "Tab: role, then row by row",
+     "Enter or Space on a level: set it. The focus stays there",
+     "Enter on the name of a kind: open the row",
+     "Tab from the rules to the check"
+    ],
+    "phone": "Each kind is a block: name, the four levels across the full width, may change under it. The check with a person follows below.",
+    "a11y": [
+     "Each group of levels is named “Orders: may see”",
+     "The result is read out when it changes",
+     "Seen and not seen have an icon, a heading and a reason, not only a grey text"
+    ],
+    "copy": [
+     "Own, Team, All. Not Private, Shared, Public",
+     "“Grace sees 3 of 12 orders”",
+     "“Also orders nobody looks after yet”",
+     "The reason in two or three words: “Luca, same team”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same rows as blocks, the check on a page of its own"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desktop, with the check under the rules when upright"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A rule file per table, and a command that lists what one user would see"
+    }
+   ],
+   "alternatives": [
+    "access-levels-by-area",
+    "can-this-person-do-this",
+    "share-dialogs/where-access-comes-from"
+   ],
+   "states": [
+    "default",
+    "changed",
+    "field-rule",
+    "sees-nothing",
+    "fixed-role"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "any",
+    "crm",
+    "support",
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/permissions/which-records-each-role-sees.html",
+   "preview": "web/settings/permissions/previews/which-records-each-role-sees.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/settings/permissions/previews/which-records-each-role-sees-phone.jpg"
+  },
+  {
    "id": "view-as-user",
    "name": "View as another user",
    "usefulness": 45,
@@ -1366,6 +1620,257 @@
    "previewPhone": "web/settings/permissions/previews/autonomy-per-task-phone.jpg"
   },
   {
+   "id": "can-this-person-do-this",
+   "name": "Access checker (can this person do this?)",
+   "usefulness": 42,
+   "idea": "Choose a person, an action and a record. You get yes or no, and the path that leads there.",
+   "bestFor": "Products with several roles, groups and extras per person, where nobody can add up the rules in their head.",
+   "avoidWhen": "Everybody has exactly one role. The role page answers it.",
+   "tradeoffs": {
+    "gains": [
+     "Answers in one sentence, with the rule that decided",
+     "Shows every way a right comes in, so taking away one is not mistaken for the end of it",
+     "The fix is beside the answer, from smallest to largest"
+    ],
+    "costs": [
+     "Has to use the very same check as the product, or it lies",
+     "Answers one question at a time. It gives no overview",
+     "You have to know what to ask"
+    ]
+   },
+   "seenIn": [
+    "AWS IAM policy simulator"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Three fields in a row that read as a question: Person, Wants to, With",
+     "The answer: a mark, one sentence with the name (“No, Fatima cannot refund order 4181”), one line why, and Allow it when that can help",
+     "“Where it stops” or “Where it comes from”: one row of boxes per way, from person to role or group, to permission, to record",
+     "The box where it stops has a red line and the reason. What comes after it is dashed",
+     "Under a second role or an extra: “Take away”",
+     "“6 other people can”, as names to press",
+     "Dialog Allow: only this person until 6 pm today, only this person until taken away, or everybody with the role and how many that is"
+    ],
+    "flow": [
+     "Choose or type a person, then what they want to do. The answer changes at once, without a button",
+     "Choose the record, when the action is about one",
+     "Read the answer and the row under it",
+     "Allow it, or take a way away. The answer changes in place, and Undo is in the message",
+     "Or press the name of somebody who can, to see how"
+    ],
+    "behaviour": [
+     "Nothing is really done. Only the check runs",
+     "The answer comes from the same function that guards the product",
+     "Order of the tests: a block, then the state of the record, then the limit, then whose record it is",
+     "A block in one group wins over everything that allows it",
+     "Several ways are all shown, those that work first. “In 2 ways. Take away one, and Hannah still can.”",
+     "When the reason has nothing to do with access (the order was already sent), it says so and offers no change",
+     "Rights that only owners can have are explained, and cannot be given",
+     "The record field is left out when the action is not about one record",
+     "Up to six other names, then “and 7 more”",
+     "Each change goes into the activity log"
+    ],
+    "states": [
+     "No: over the limit",
+     "Yes, through the role",
+     "Yes, in two ways",
+     "Blocked by a group",
+     "Not their own record",
+     "The role does not have it"
+    ],
+    "keyboard": [
+     "Type to filter people and actions, arrows and Enter to choose",
+     "Tab: person, action, record, then Allow it",
+     "Escape: close the list or the dialog",
+     "After a change the focus is on the answer"
+    ],
+    "phone": "The three fields and the boxes of a way stand under each other, joined by a line. Allow it has the full width.",
+    "a11y": [
+     "The answer is a heading and is read out after each change",
+     "The boxes are a list in reading order, with the reason as text",
+     "Yes and no have a mark and a word, not only a colour"
+    ],
+    "copy": [
+     "Always a full sentence with the name: “Yes, Hannah can create orders”",
+     "Say the limit: “Fatima can refund up to $200. This order is $1,290.00.”",
+     "“This is not about access. Nobody can, once an order has been sent.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same question in three fields, the path from top to bottom"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A command with person, action and record that prints allowed or denied and the rule"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Can Fatima refund order 4181?” answers in one sentence"
+    }
+   ],
+   "alternatives": [
+    "view-as-user",
+    "share-dialogs/where-access-comes-from",
+    "error-pages/not-allowed-ask"
+   ],
+   "states": [
+    "default",
+    "yes",
+    "two-ways",
+    "blocked",
+    "not-their-own",
+    "missing"
+   ],
+   "height": 720,
+   "width": "container",
+   "apps": [
+    "any",
+    "support",
+    "projects"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "permissions/which-records-each-role-sees",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/settings/permissions/can-this-person-do-this.html",
+   "preview": "web/settings/permissions/previews/can-this-person-do-this.jpg",
+   "previewSize": [
+    968,
+    544
+   ],
+   "previewPhone": "web/settings/permissions/previews/can-this-person-do-this-phone.jpg"
+  },
+  {
+   "id": "own-rules-for-one-room",
+   "name": "Channel permission overrides",
+   "usefulness": 40,
+   "idea": "In one channel, deny, allow or leave each right as the role has it, for a role or a person.",
+   "bestFor": "Team chat, communities, folders and projects where a few places are more private or read-only.",
+   "avoidWhen": "More places have own rules than not. Then the roles are wrong.",
+   "tradeoffs": {
+    "gains": [
+     "Roles stay few, because exceptions live where they belong",
+     "As role is the normal state, so later changes to the role still arrive",
+     "A private switch does the most common case in one press"
+    ],
+    "costs": [
+     "Three states and three layers have to be explained",
+     "Exceptions are out of sight, in the settings of each channel",
+     "One rule too many hides the channel from people who need it"
+    ]
+   },
+   "seenIn": [
+    "Discord: allow, inherit or deny for each role and member",
+    "Microsoft Teams: private channels"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name of the channel and “Permissions in this channel only”",
+     "Private channel as a switch, with how many of all people see the channel",
+     "List “Own rules for”: Everybody first, then roles and people, each with a short line of what differs, and Add",
+     "For the chosen one: each right with Deny, As role, Allow, and the result beside it: Can or Cannot",
+     "“In words”: one or two sentences on what this role or person can do here",
+     "“Check one person”: a select and one sentence with the reason for each no",
+     "Save bar, with how many people see the channel now and then"
+    ],
+    "flow": [
+     "For the simple case turn on Private channel, then Add who belongs in",
+     "Otherwise Add a role or a person, or choose one in the list",
+     "Set Deny or Allow only where it differs. The result and the words change at once",
+     "Check one person",
+     "Save. The message has Undo"
+    ],
+    "behaviour": [
+     "The closest rule wins: person, then role, then Everybody, then what the role may do everywhere",
+     "As role stores nothing, so a later change of the role counts here too",
+     "Without See the channel nothing else works, and each right says “The channel is hidden”. Without Write messages there are no files and no @all",
+     "Private denies See to Everybody. Whoever is added while it is on is allowed to see it at once",
+     "Turning Private off takes only that rule away. The others stay",
+     "Owners of the account always see everything and are not in the list",
+     "If a person has several roles, an Allow in one role beats a Deny in another, and a rule for the person beats both",
+     "Remove own rules takes the entry away and gives back the role’s rights",
+     "A channel with own rules has a lock or a mark in the list of channels"
+    ],
+    "states": [
+     "Default: a role that may read but not write",
+     "Private channel",
+     "One person with own rules",
+     "No own rules yet",
+     "A role that does not see the channel"
+    ],
+    "keyboard": [
+     "Tab: switch, list, then right by right",
+     "Enter or Space on Deny, As role or Allow: set it. The focus stays",
+     "In Add: type a name, arrows and Enter"
+    ],
+    "phone": "The list stands above the rights. Each right has its name and result in one line and the three states across the full width below. Choosing in the list scrolls to the rights.",
+    "a11y": [
+     "Each group of three is named after the right",
+     "Can and Cannot are words with a mark",
+     "The sentences are read out after a change",
+     "The switch is described by the number of people who see the channel"
+    ],
+    "copy": [
+     "Deny, As role, Allow. Not a cross, a slash and a tick alone",
+     "“Warehouse can see the channel … Elena Petrova has own rules, and they count first.”",
+     "“Not saved. 20 people see the channel now, then 2.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "List of roles and people first, the rights on the next page"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Both columns, as on a desktop"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The same page in the settings window of the channel"
+    }
+   ],
+   "alternatives": [
+    "grid-of-rights",
+    "share-dialogs/where-access-comes-from",
+    "access-levels-by-area"
+   ],
+   "states": [
+    "default",
+    "private",
+    "person",
+    "no-rules",
+    "hidden"
+   ],
+   "height": 860,
+   "width": "container",
+   "apps": [
+    "any",
+    "projects",
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/permissions/own-rules-for-one-room.html",
+   "preview": "web/settings/permissions/previews/own-rules-for-one-room.jpg",
+   "previewSize": [
+    891,
+    743
+   ],
+   "previewPhone": "web/settings/permissions/previews/own-rules-for-one-room-phone.jpg"
+  },
+  {
    "id": "access-review",
    "name": "Access review",
    "usefulness": 38,
@@ -1497,6 +2002,124 @@
     784
    ],
    "previewPhone": "web/settings/permissions/previews/access-review-phone.jpg"
+  },
+  {
+   "id": "owner-group-everyone",
+   "name": "File permissions editor (chmod calculator)",
+   "usefulness": 30,
+   "idea": "Tick read, change and run for owner, group and everybody. The code 640 follows, and the other way round.",
+   "bestFor": "Hosting panels, file managers for servers, deployment tools and developer help pages.",
+   "avoidWhen": "People share files by name. Use a share dialog.",
+   "tradeoffs": {
+    "gains": [
+     "Works from either end: ticks, number or letters",
+     "Each line says in words what the code means",
+     "The command is ready to copy"
+    ],
+    "costs": [
+     "Only three classes. One more person needs a new group",
+     "Run means something else for a folder and has to be explained",
+     "The special rights are rarely needed and easy to get wrong"
+    ]
+   },
+   "seenIn": [
+    "chmod-calculator.com"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "File name, owner and group, and File or Folder",
+     "Two fields: Number (640) and Letters (rw-r-----)",
+     "Table: Owner, Group, Everybody else down; Read, Change, Run across; the digit at the end of each row",
+     "Buttons with the usual settings and their number: Only me 600, Group reads 640, Group edits 660, Everybody reads 644, Program 755",
+     "A warning when everybody can change it, with “Take that away”",
+     "Three sentences: what the owner, the group and everybody else can do",
+     "The command, with Copy",
+     "Folded: Special rights"
+    ],
+    "flow": [
+     "Tick boxes, press a usual setting, or type a number or letters",
+     "Everything else on the page follows at once",
+     "Read the three sentences",
+     "Copy the command, or press Save where the tool can change the file itself"
+    ],
+    "behaviour": [
+     "Read counts 4, change 2, run 1. Each row adds up to its digit",
+     "The field being typed in is never rewritten. The other one follows as soon as the code is complete",
+     "Three or four digits from 0 to 7 are accepted, and nine letters, or ten with the d or - of a list in front",
+     "A digit 8 or 9 is reported at once, a code that is too short only on leaving the field. The ticks stay as they were until the code is right",
+     "For a folder Run is called Open, and the sentences change: see the list, open files, add and delete them",
+     "Switching to Folder turns the same usual setting into its folder form: 640 becomes 750",
+     "The warning comes when everybody else can change it, except in a folder where only the owner deletes",
+     "A fourth digit in front appears only when a special right is on, and the letters show s, S, t or T"
+    ],
+    "states": [
+     "A file with 640",
+     "A folder with 750",
+     "Open to everybody, 777, with the warning",
+     "A program, 755",
+     "A wrong code"
+    ],
+    "keyboard": [
+     "Tab: number, letters, then the nine boxes row by row",
+     "Space: tick",
+     "Typing 640 in Number sets all nine"
+    ],
+    "phone": "The same table with narrower columns. The usual settings wrap, and the command wraps too.",
+    "a11y": [
+     "Each box is named with its row and column: “Group: read”",
+     "Digits are text beside the row",
+     "The sentences are read out after a change",
+     "The error is tied to its field"
+    ],
+    "copy": [
+     "Read, Change, Run in place of r, w, x. The letters stand in their own field",
+     "“Everybody else can do nothing at all.”",
+     "“Anyone on this server can change this file”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same table, the command to copy or share"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "chmod 640 file, and ls -l to read it back"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A tab Permissions in the information window of a file"
+    }
+   ],
+   "alternatives": [
+    "grid-of-rights",
+    "file-managers",
+    "api-explorers"
+   ],
+   "states": [
+    "default",
+    "folder",
+    "open-to-all",
+    "program",
+    "wrong-code"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/permissions/owner-group-everyone.html",
+   "preview": "web/settings/permissions/previews/owner-group-everyone.jpg",
+   "previewSize": [
+    744,
+    776
+   ],
+   "previewPhone": "web/settings/permissions/previews/owner-group-everyone-phone.jpg"
   }
  ],
  "created": "2026-12-28",

@@ -3,7 +3,7 @@
 
 Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: People who know spreadsheets and change one column at a time.
@@ -85,6 +85,7 @@ The table stays a table: the first column is fixed and the rest scrolls sideways
 - [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
 - Alternative to [Sortable column headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/click-the-column-heading.md) in Sorting a list: Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
 - Alternative to [Display options menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/display-options.md): One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
+- Alternative to [Number format menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/number-format-menu.md) in Editable tables: Pick currency, percent, date or decimals from a menu that shows each one with your own figure.
 
 ## Tested by agents, not by people
 

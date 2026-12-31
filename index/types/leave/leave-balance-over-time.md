@@ -3,7 +3,7 @@
 
 A line shows the balance day by day: earned, taken, and what ends with the leave year.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Leave that is earned month by month, limits on what moves into the next year, and anybody saving up for a long trip.
@@ -85,6 +85,7 @@ The answer, the field, the line at full width with every third month named, then
 - [Leave request with balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-request-with-balance.md): A short form; beside it the days it costs, what is left, and who else is away.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - [Suggested leave dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/suggested-leave-dates.md): Say how long you want to be away; get dates that use the fewest leave days and fit the team.
+- Alternative to [Leave types setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/kinds-of-leave.md): The rules behind time off: days a year, how they build up, what ends, who says yes, and what one person gets.
 - Alternative to [Final pay calculation](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/final-pay-calculation.md) in Offboarding: Set the last day, leave and notice, and see the last payment add up line by line.
 
 ## Tested by agents, not by people

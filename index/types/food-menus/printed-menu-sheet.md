@@ -3,7 +3,7 @@
 
 The whole menu on one sheet without pictures, in columns, quick to read and to print.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Menus people read before they come, tables with staff who take the order, and places that also hang the menu in the window.
@@ -77,3 +77,4 @@ One column in the same order, 14 px text or 18 px large. The key stays at the en
 - [Menu with a section bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/menu-with-section-bar.md): One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
 - [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
 - [Restaurant page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md): Give a restaurant, cafe or food stall a page that looks like the place.
+- Alternative to [Today's menu and the week](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/todays-menu.md): Only what is on today, other days one press away, and sold-out dishes struck through as it happens.

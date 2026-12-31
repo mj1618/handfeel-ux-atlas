@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order basket</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.warnline { display: flex; gap: 6px; margin: 4px 0 0; color: var(--bad); font-weight: var(--fw-medium); } .warnline .ui-icon { flex: none; margin-top: 1px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 64px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+.pick { display: grid; gap: var(--sp-5); }
+.rows { list-style: none; margin: var(--sp-2) 0 0; padding: 0; border-top: 1px solid var(--line-press); } .rows > li { border-bottom: 1px solid var(--line); }
+.add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; width: 100%; min-height: 52px; padding: 8px 4px; border: 0; background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .add:hover, .add.is-active { background: var(--wash-1); } .add small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .add > span:last-child { display: flex; gap: 6px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); }
+.set { padding: 4px 4px var(--sp-4); display: grid; gap: var(--sp-3); } .set .ui-btn { justify-self: start; }
+.bask { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-3); }
+.bask h3 { margin: var(--sp-2) 0 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .bask ul { list-style: none; margin: 0; padding: 0; }
+.it { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px var(--sp-2); align-items: center; padding: 6px 0; border-top: 1px solid var(--line); } .it b { font-weight: var(--fw-medium); } .it small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .it .ui-select { width: 124px; } .it.is-hit { background: var(--wash-accent); }
+.dbl { grid-column: 1 / -1; display: grid; gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); line-height: 20px; } .dbl p { margin: 0; }
+.done { max-width: 600px; display: grid; gap: var(--sp-4); } .done h1 { display: flex; gap: 10px; } .done h1 .ui-icon { color: var(--good); margin-top: 6px; flex: none; }
+#stop:empty { display: none; } #jump { display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } #jump:not([hidden]) { display: flex; position: sticky; bottom: 12px; z-index: 2; justify-content: space-between; box-shadow: var(--shadow); } }
+@media (max-width: 640px) { .bask { padding: var(--sp-4); } .it { grid-template-columns: minmax(0, 1fr) auto; } .it > div:first-child { grid-column: 1; } .it .ui-select { grid-column: 1; grid-row: 2; width: 160px; } .it > .ui-btn { grid-row: 1; grid-column: 2; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="write">
+  <header><h1 class="h1" tabindex="-1" id="h">Orders for Priya Raghunathan</h1><p class="p">34, 20 weeks pregnant</p><p class="warnline"><i data-ui-icon="alert"></i><span>Allergic to penicillin</span></p></header>
+  <div class="two">
+    <section class="pick" aria-label="Add orders">
+      <div class="ui-field"><label class="ui-label" for="q">Add a test, medicine, diet or care</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" autocomplete="off" placeholder="blood count, iron, blood pressure" role="combobox" aria-expanded="false" aria-controls="res" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+      <div id="stop" role="alert"></div>
+      <div id="found" hidden><div class="rows" id="res" role="listbox" aria-label="Found"></div><p class="quiet" id="none" style="padding-top:8px" hidden></p></div>
+      <div id="sets"><h2 class="h2">Ready sets</h2><ul class="rows" id="setl"></ul></div>
+      <div id="often"><h2 class="h2">You order often</h2><ul class="rows" id="oftl"></ul></div>
+      <button type="button" class="ui-btn ui-btn--lg ui-btn--block" id="jump"><span></span><i data-ui-icon="arrow-down"></i></button>
+    </section>
+    <section class="bask" aria-labelledby="bh"><h2 class="h2" id="bh" tabindex="-1"></h2><div id="list"></div><div id="foot"></div></section>
+  </div>
+</main>
+<main class="wrap" id="sent" hidden><div class="done"><h1 class="h1" tabindex="-1" id="sent-h"></h1><ul class="rows" id="sent-l"></ul><div class="acts"><button class="ui-btn ui-btn--primary" id="more">Order something else</button></div></div></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="pin" aria-labelledby="pin-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="pf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pin-t">Sign as Dr Malik Osei</h2></div><div class="ui-dialog__body ui-stack"><p class="p" id="pin-s"></p>
+  <div class="ui-field"><label class="ui-label" for="code">Signing code <span class="ui-label__hint">Any 4 digits here</span></label><input class="ui-input ui-input--code" id="code" inputmode="numeric" maxlength="4" autocomplete="off" autofocus aria-describedby="code-e"><p class="ui-error" id="code-e" hidden><i data-ui-icon="alert sm"></i><span>Type your 4 digits</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Go back</button><button class="ui-btn ui-btn--primary">Sign and send</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), e = ui.escape, icon = ui.icon, S = ui.state;
+const KIND = { test: ['Tests', 'test', 'Northside laboratory'], med: ['Medicines', 'medicine', 'Harbour Pharmacy'], diet: ['Diet', 'diet order', 'Dietitian, Rosa Lindqvist'], care: ['Nursing', 'nursing order', 'Midwife, Hannah Lindqvist'] };
+const WHEN = { test: ['Today', 'This week', 'In 4 weeks'], med: ['Start today', 'Start tomorrow'], diet: ['Today', 'Next visit'], care: ['Today', 'This week', 'Next visit'] };
+/* A teaching list. A real product takes orders, doses and warnings from its own licensed sources. */
+const O = Object.fromEntries([
+  ['fbc', 'test', 'Full blood count', 'Blood, one tube', 'cbc fbc haemoglobin iron'], ['ferritin', 'test', 'Iron stores (ferritin)', 'Blood, one tube', 'iron'], ['urine', 'test', 'Urine culture', 'Urine, clean catch', 'infection msu'], ['glucose', 'test', 'Glucose tolerance test', 'Two hours, not after breakfast', 'sugar diabetes ogtt'],
+  ['ferrous', 'med', 'Ferrous fumarate 210 mg', '1 tablet once a day for 28 days', 'iron'], ['cefalexin', 'med', 'Cefalexin 500 mg', '1 capsule 2 times a day for 7 days', 'antibiotic infection urinary'], ['amox', 'med', 'Amoxicillin 500 mg', '1 capsule 3 times a day for 7 days', 'antibiotic infection penicillin'], ['paracetamol', 'med', 'Paracetamol 500 mg', '2 tablets when needed, for 3 days', 'pain fever'],
+  ['irondiet', 'diet', 'Food rich in iron', 'Talk and a sheet to take home', 'iron eating'], ['fluids', 'diet', 'Drink more', 'Goal for each day, on a sheet', 'water fluids'],
+  ['bp', 'care', 'Blood pressure', 'Once, sitting, left arm', 'pressure bp'], ['call', 'care', 'Phone call after two weeks', 'Ask about tablets and side effects', 'iron follow up'], ['weight', 'care', 'Weight', 'At each visit', 'scales'],
+].map(([id, k, n, d, w]) => [id, { id, k, n, d, w }]));
+const SETS = [['iron', 'Low iron in pregnancy', ['fbc', 'ferritin', 'ferrous', 'irondiet', 'call']], ['uti', 'Urinary infection', ['urine', 'cefalexin', 'fluids']], ['sugar', 'Check for diabetes', ['glucose', 'weight', 'irondiet']]];
+const DONE = { fbc: ['Already done on 21 December', 'The result is back: haemoglobin is low. Order it again only if you need a newer one.'] };
+let B = [], okd = new Set(), open = S === 'set-open' ? 'uti' : '', off = new Set(), hit = '';
+const put = (id) => B.push({ id, when: WHEN[O[id].k][0] });
+if (!['empty', 'set-open'].includes(S)) SETS[0][2].forEach(put);
+if (S === 'set-open') ['fbc', 'cefalexin'].forEach(put);
+if (S === 'ready-to-sign' || S === 'signed') okd.add('fbc');
+const has = (id) => B.some((x) => x.id === id), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const row = (id, tag = 'button') => { const o = O[id]; return `<${tag} ${tag === 'button' ? 'type="button"' : `role="option" id="o-${id}"`} class="add" data-add="${id}"><span>${o.n}<small>${o.d}</small></span><span>${has(id) ? icon('check', 'sm') + 'In the basket' : tag === 'button' ? icon('plus', 'sm') + 'Add' : KIND[o.k][0]}</span></${tag}>`; };
+function left() {
+  const a = document.activeElement?.dataset?.f;
+  $('setl').innerHTML = SETS.map(([id, n, ids]) => { const free = ids.filter((x) => !has(x)), on = open === id;
+    return `<li><button type="button" class="add" data-set="${id}" data-f="s-${id}" aria-expanded="${on}"><span>${n}<small>${free.length ? many(ids.length, 'order') : 'All in the basket'}</small></span><span>${icon(on ? 'chevron-up' : 'chevron-down', 'sm')}</span></button>${on ? `<div class="set"><div class="ui-choices">${ids.map((x) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-f="c-${x}" data-c="${x}" ${has(x) ? 'checked disabled' : off.has(x) ? '' : 'checked'}><span class="ui-choice__text"><span>${O[x].n}</span><span class="ui-small ui-muted">${has(x) ? 'In the basket already' : O[x].d}</span></span></label>`).join('')}</div><button type="button" class="ui-btn" data-addset="${id}" ${free.filter((x) => !off.has(x)).length ? '' : 'disabled'}>Add ${many(free.filter((x) => !off.has(x)).length, 'order')}</button></div>` : ''}</li>`; }).join('');
+  $('oftl').innerHTML = ['bp', 'urine', 'paracetamol'].map((x) => `<li>${row(x)}</li>`).join('');
+  if (a) document.querySelector(`[data-f="${a}"]`)?.focus();
+}
+function right() {
+  const doubt = B.filter((x) => DONE[x.id] && !okd.has(x.id));
+  $('bh').textContent = B.length ? `${many(B.length, 'order')}, not signed yet` : 'Nothing in the basket';
+  $('jump').hidden = !B.length; $('jump').firstElementChild.textContent = `${many(B.length, 'order')} in the basket`;
+  $('list').innerHTML = B.length ? Object.entries(KIND).map(([k, [n]]) => { const L = B.filter((x) => O[x.id].k === k); return L.length ? `<h3>${n}</h3><ul>${L.map((x) => { const o = O[x.id], w = DONE[x.id] && !okd.has(x.id) && DONE[x.id];
+    return `<li class="it${hit === x.id ? ' is-hit' : ''}"><div><b>${o.n}</b><small>${o.d}</small></div><span class="ui-select ui-select--sm"><select data-when="${x.id}" aria-label="When: ${o.n}">${WHEN[k].map((v) => `<option${v === x.when ? ' selected' : ''}>${v}</option>`).join('')}</select></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-rm="${x.id}" aria-label="Remove ${o.n}">${icon('x', 'sm')}</button>${w ? `<div class="dbl"><p><b>${w[0]}</b><br>${w[1]}</p><div class="acts"><button type="button" class="ui-btn ui-btn--sm" data-rm="${x.id}">Leave it out</button><button type="button" class="ui-btn ui-btn--sm" data-ok="${x.id}">Order it again</button></div></div>` : ''}</li>`; }).join('')}</ul>` : ''; }).join('') : '<p class="quiet">Search on the page, or open a ready set. You sign everything once at the end.</p>';
+  $('foot').innerHTML = B.length ? `<button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="sign">Sign ${many(B.length, 'order')}</button>${doubt.length ? '<p class="quiet" id="why" role="status" style="padding-top:8px">Decide about the double order first.</p>' : ''}` : '';
+}
+const draw = () => { left(); right(); };
+function add(id) {
+  if (id === 'amox') { $('stop').innerHTML = `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Priya is allergic to penicillin</p><p>Amoxicillin is a penicillin. In February 2025 she had a rash and a swollen face.</p><div class="acts" style="padding-top:12px"><button type="button" class="ui-btn" data-instead>Add cefalexin instead</button><button type="button" class="ui-btn ui-btn--ghost" data-never>Leave it out</button></div></div></div>`; return false; }
+  if (has(id)) { hit = id; right(); document.querySelector('.is-hit')?.scrollIntoView({ block: 'nearest' }); hit = ''; ui.say(`${O[id].n} is in the basket already`); ui.toast(`${O[id].n} is in the basket already`); return false; }
+  put(id); hit = id; draw(); hit = ''; ui.say(`${O[id].n} added. ${many(B.length, 'order')} in the basket.`); return true;
+}
+/* search: arrows and Enter, the cursor stays in the field */
+const nav = ui.listbox($('q'), $('res'), { first: true, pick(o) { add(o.dataset.add); $('q').value = ''; look(); $('q').focus(); } });
+function look() { const q = $('q').value.trim(); if (q) $('stop').innerHTML = ''; $('found').hidden = !q; $('sets').hidden = $('often').hidden = !!q; $('q').setAttribute('aria-expanded', !!q); if (!q) return;
+  const L = Object.values(O).filter((o) => ui.matches(`${o.n} ${o.w} ${KIND[o.k][0]}`, q)); $('res').innerHTML = L.map((o) => row(o.id, 'div')).join(''); $('res').hidden = !L.length; $('none').hidden = !!L.length; $('none').textContent = `Nothing called “${q}”. Try the plain name, such as iron or urine.`; nav.refresh(); }
+$('q').addEventListener('input', look);
+$('res').addEventListener('ui:active', () => { document.querySelectorAll('#res .add').forEach((x) => x.classList.toggle('is-active', x === nav.active)); });
+document.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.add) { add(d.add); document.querySelector(`#oftl [data-add="${d.add}"]`)?.focus(); }
+  if (d.set) { open = open === d.set ? '' : d.set; off.clear(); left(); }
+  if (d.addset) { const ids = SETS.find(([x]) => x === d.addset)[2].filter((x) => !has(x) && !off.has(x)); ids.forEach(put); open = ''; draw(); $('bh').focus(); ui.toast(`${many(ids.length, 'order')} added`, { action: 'Undo', onAction() { B = B.filter((x) => !ids.includes(x.id)); draw(); } }); }
+  if (d.rm) { const i = B.findIndex((x) => x.id === d.rm), was = B[i]; B.splice(i, 1); draw(); $('bh').focus({ preventScroll: true }); ui.toast(`${O[was.id].n} left out`, { action: 'Undo', onAction() { B.splice(i, 0, was); draw(); } }); }
+  if (d.ok) { okd.add(d.ok); right(); $('sign').focus({ preventScroll: true }); }
+  if ('instead' in d) { $('stop').innerHTML = ''; add('cefalexin'); $('q').focus(); } if ('never' in d) { $('stop').innerHTML = ''; $('q').focus(); }
+  if (b.id === 'sign') { if ($('why')) { const x = document.querySelector('.dbl button'); x.scrollIntoView({ block: 'center' }); x.focus(); return; } $('pin-s').textContent = `${B.map((x) => O[x.id].n).join(', ')}. For Priya Raghunathan.`; $('code').value = ''; $('code-e').hidden = true; ui.open('pin', b); }
+  if (b.id === 'jump') { $('bh').scrollIntoView({ block: 'start' }); $('bh').focus({ preventScroll: true }); }
+  if (b.id === 'more') { B = []; okd.clear(); $('sent').hidden = true; $('write').hidden = false; draw(); $('q').focus(); } });
+$('setl').addEventListener('change', (ev) => { const c = ev.target.dataset.c; if (!c) return; ev.target.checked ? off.delete(c) : off.add(c); left(); });
+$('list').addEventListener('change', (ev) => { const w = ev.target.dataset.when; if (w) B.find((x) => x.id === w).when = ev.target.value; });
+$('pf').addEventListener('submit', (ev) => { ev.preventDefault(); const ok = /^\d{4}$/.test($('code').value); $('code-e').hidden = ok; if (!ok) return $('code').focus(); ui.close('pin'); finish(); });
+function finish() { $('write').hidden = true; $('sent').hidden = false; $('sent-h').innerHTML = `${icon('check-circle')}<span>${many(B.length, 'order')} signed and sent</span>`; $('sent-l').innerHTML = Object.entries(KIND).map(([k, [, w, to]]) => { const L = B.filter((x) => O[x.id].k === k); return L.length ? `<li style="padding:12px 4px;line-height:21px">${L.map((x) => O[x.id].n).join(', ')}<br><span class="quiet">${to}</span></li>` : ''; }).join(''); $('sent-h').focus(); ui.settle($('sent')); }
+draw();
+if (S === 'signed') finish();
+if (S === 'allergy') add('amox');
+</script>
+</body>
+</html>

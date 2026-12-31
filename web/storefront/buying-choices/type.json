@@ -1,9 +1,9 @@
 {
   "id": "buying-choices",
-  "name": "Subscribe, offer, bid and ask on a product",
+  "name": "Subscribe, offer, bid, name a price and ask on a product",
   "section": "storefront",
   "job": "Buy in another way than once at the full price, and ask before buying.",
-  "summary": "Subscribe or buy once, make or send an offer, bid in an auction, and ask questions about a product.",
+  "summary": "Subscribe or buy once, make an offer, name your price, bid and follow your bids, and ask about a product.",
   "usefulness": 49,
   "aka": [
     "subscribe and save",
@@ -28,7 +28,19 @@
     "offer to watchers",
     "send offer to buyers",
     "private discount",
-    "price drop for people who saved it"
+    "price drop for people who saved it",
+    "my bids",
+    "my offers",
+    "bid history",
+    "auction history",
+    "outbid list",
+    "bids and offers page",
+    "pay what you want",
+    "name your price",
+    "name your own price",
+    "choose your price",
+    "pwyw",
+    "sliding scale pricing"
   ],
   "tags": [
     "product page",
@@ -36,7 +48,9 @@
     "negotiation",
     "auction",
     "questions",
-    "marketplace"
+    "marketplace",
+    "bids",
+    "pay what you want"
   ],
   "decide": [
     {
@@ -83,6 +97,16 @@
       "if": "Many people saved a thing and nobody buys it",
       "use": "lower-price-to-those-who-saved-it",
       "because": "The seller starts the talk with a price, instead of waiting for an offer."
+    },
+    {
+      "if": "People bid or make offers on several things at a time",
+      "use": "my-bids",
+      "because": "One page says where they lead, where they were outbid and what they have to pay."
+    },
+    {
+      "if": "You sell files, classes or tickets, and would rather have a small payment than none",
+      "use": "name-your-own-price",
+      "because": "The buyer decides and has it at once. The usual price in the field sets the level."
     }
   ],
   "compare": {
@@ -156,6 +180,20 @@
         "1",
         "No, the message comes",
         "Saved often, not sold"
+      ],
+      "my-bids": [
+        "Not here, it only follows",
+        "Days, until all end",
+        "1, for what you won",
+        "Yes, it is the place",
+        "Many bids at a time"
+      ],
+      "name-your-own-price": [
+        "The buyer, above a lowest",
+        "At once",
+        "1",
+        "No",
+        "Files, classes, tickets"
       ]
     }
   },
@@ -179,14 +217,17 @@
     "A question field that does not say who answers and when.",
     "Old questions about an earlier version of the thing, still on top.",
     "A search that finds nothing and leaves people there. Turn the words into a question.",
-    "A \"private\" lower price sent again every few days. People learn to save and wait."
+    "A \"private\" lower price sent again every few days. People learn to save and wait.",
+    "A list of bids by date, with the one that needs payment somewhere in the middle.",
+    "A field for the price with no hint what others pay."
   ],
   "usedIn": [
     "product-pages",
     "baskets",
     "seller-shop-pages",
     "order-confirmation-pages",
-    "listing-detail-pages"
+    "listing-detail-pages",
+    "customer-account-pages"
   ],
   "goesWith": [
     "product-pages",
@@ -195,7 +236,9 @@
     "countdowns",
     "seller-shop-pages",
     "related-products",
-    "saved-items-pages"
+    "saved-items-pages",
+    "order-history-pages",
+    "customer-account-pages"
   ],
   "sources": [
     {
@@ -283,6 +326,30 @@
       "url": "https://docs.nifty.ai/automation/automatic-offers/automatic-offers-poshmark",
       "publisher": "Nifty",
       "howUsed": "Offers to people who liked a thing need at least 10% off, a cheaper delivery is optional, and they can go out some time after the like.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Bidding",
+      "url": "https://www.ebay.com/help/buying/bidding/bidding?id=4003",
+      "publisher": "eBay",
+      "howUsed": "One place for what you bid on, what you did not win and your offers. A bid is binding, and a limit can be named once.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Pay what you want",
+      "url": "https://docs.lemonsqueezy.com/help/products/pay-what-you-want",
+      "publisher": "Lemon Squeezy",
+      "howUsed": "A lowest and a suggested price. The suggested one stands in the field and can be changed, never below the lowest.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Name Your Price",
+      "url": "https://woocommerce.com/document/?p=1649",
+      "publisher": "WooCommerce",
+      "howUsed": "Ready amounts beside an own amount, with a lowest and a highest price.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1255,6 +1322,211 @@
       "width": "container",
       "apps": [
         "commerce"
+      ]
+    },
+    {
+      "id": "my-bids",
+      "name": "My bids and offers",
+      "usefulness": 31,
+      "idea": "All your bids and offers on one page, sorted by what you have to do next.",
+      "bestFor": "Auction sites and marketplaces where people bid or make offers on several things at once.",
+      "avoidWhen": "People bid once a year. Then a message and the product page are enough.",
+      "tradeoffs": {
+        "gains": [
+          "What needs an answer stands first: pay, answer, bid again",
+          "A limit is raised on the page, without opening each auction",
+          "Says what you owe at most if you win everything"
+        ],
+        "costs": [
+          "Prices and times must be live",
+          "Wins, offers and bids have different deadlines, which takes care in the wording"
+        ]
+      },
+      "seenIn": [
+        "eBay: Bids and offers in My eBay"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, and beside it “If you win both you lead, you pay at most $218”",
+          "Groups, each only when it has something: You won. Now pay. The seller answered you. Somebody bid more. You have the highest bid.",
+          "A row: picture, name, price now with your limit under it, time left with day and hour under it, one button",
+          "“Over, 1 you did not get”, closed, at the end"
+        ],
+        "flow": [
+          "Open the page: the first row is the one that needs you most",
+          "Bid more: a field opens under the row, “The most you would pay”, with the lowest amount that counts",
+          "Send it: you lead and the row moves to that group, or somebody has a higher limit and the row says the new price",
+          "Accept an answer from the seller: the row moves to Now pay",
+          "Pay goes to the checkout for that one thing"
+        ],
+        "behaviour": [
+          "Group order: pay, answer, outbid, leading, over. In a group what ends first is first",
+          "Your limit is only shown to you",
+          "A new limit must be a step above the price, and above your old limit when you lead",
+          "A bid cannot be taken back here. No on an offer can be undone for a few seconds",
+          "Under an hour the time counts down in minutes and seconds",
+          "Things that are over stay for 60 days"
+        ],
+        "states": [
+          "Default: one of each",
+          "Raising: the field is open under the row",
+          "Leading again: after a higher limit",
+          "All over: only what you did not get, with similar things",
+          "Nothing yet: what will stand here, and what ends today"
+        ],
+        "keyboard": [
+          "Enter sends the bid. Escape closes the field and goes back to the button",
+          "Tab goes row by row: name, then button"
+        ],
+        "phone": "Each row stacks: name, price and time side by side, the button under them. The field takes the whole width.",
+        "a11y": [
+          "After a move to another group the focus goes with the row, and the result is read out",
+          "Outbid is said in words, not only by a red price"
+        ],
+        "copy": [
+          "“Somebody bid more”, not “Outbid (1)”",
+          "“The most you would pay”, not “Max bid”",
+          "Always the day and hour beside the time left"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "notification-centres-on-phone",
+          "how": "A message when somebody bids more, with Bid more in it"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "confirmations-on-watch",
+          "how": "Outbid, with the next step as one button"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A daily summary of what ends today"
+        }
+      ],
+      "alternatives": [
+        "buying-choices/auction-page",
+        "buying-choices/offers-inbox",
+        "saved-items-pages/price-and-stock-watch-list",
+        "order-history-pages"
+      ],
+      "states": [
+        "default",
+        "raising",
+        "leading-again",
+        "all-over",
+        "nothing-yet"
+      ],
+      "height": 820,
+      "width": "container",
+      "apps": [
+        "commerce"
+      ]
+    },
+    {
+      "id": "name-your-own-price",
+      "name": "Name your price",
+      "usefulness": 28,
+      "idea": "The buyer types what to pay, sees the lowest and the usual price, and gets it at once.",
+      "bestFor": "Files, music, guides, classes and events, where one more buyer costs you almost nothing.",
+      "avoidWhen": "Each piece costs you money, or the seller has to agree. Then use an offer.",
+      "tradeoffs": {
+        "gains": [
+          "People with little money can still buy",
+          "Some pay more than you would have asked",
+          "No talk and no waiting"
+        ],
+        "costs": [
+          "Income is hard to plan",
+          "A bad usual price pulls all payments down"
+        ]
+      },
+      "seenIn": [
+        "Lemon Squeezy: pay what you want",
+        "WooCommerce Name Your Price"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The product",
+          "Field “Name your price”, filled with the usual price",
+          "Under it: “$5 or more. Most people pay $12.”",
+          "Three ready amounts: lowest, usual, generous",
+          "The button repeats the sum: “Pay $12.00 and get the guide”"
+        ],
+        "flow": [
+          "The usual price is in the field. Keep it, press another, or type",
+          "The button changes with each key",
+          "Below the lowest: “The lowest price is $5.” when you leave the field or press Pay",
+          "Pay: it is yours at once, no answer from a seller is needed"
+        ],
+        "behaviour": [
+          "The lowest price can be zero. Then the button says “Get it for free” and asks for no card",
+          "If you give no lowest price, still say the usual one, or people do not know where to start",
+          "Far more than usual (here above $200): asks once if it is right, the second press pays",
+          "Dollars and cents, with or without the sign. 7.5 becomes 7.50",
+          "The usual price is a real figure from past sales, not a wish",
+          "For a class or a ticket, three set prices replace the field: less, what it costs, more",
+          "The amount is never shown to others"
+        ],
+        "states": [
+          "Default: the usual price is filled in",
+          "Too low: the lowest price in the message",
+          "Very high: asks if it is right",
+          "Nothing typed: asks for an amount",
+          "Bought: thanks, and the download"
+        ],
+        "keyboard": [
+          "Enter in the field pays",
+          "Typing replaces the amount that is marked"
+        ],
+        "phone": "Same order. The field opens the number keys, the three amounts share one row.",
+        "a11y": [
+          "The lowest and usual price are the field’s description",
+          "The message is read out and the focus goes back to the field"
+        ],
+        "copy": [
+          "“$5 or more. Most people pay $12.”",
+          "Never “Is that all?” for a low amount"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same with number keys"
+        },
+        {
+          "formFactor": "till",
+          "ref": "",
+          "how": "The buyer types on the customer’s screen, the usual price is filled in"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "A printed code with “Pay what you want, usually $12”"
+        }
+      ],
+      "alternatives": [
+        "buying-choices/make-an-offer",
+        "ways-to-give/donation-form",
+        "basket-extras/tip-picker"
+      ],
+      "states": [
+        "default",
+        "too-low",
+        "very-high",
+        "nothing-typed",
+        "bought"
+      ],
+      "height": 620,
+      "width": "container",
+      "apps": [
+        "commerce",
+        "content"
       ]
     }
   ]

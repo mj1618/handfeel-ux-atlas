@@ -3,7 +3,7 @@
 
 Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Flows with many paths that split and meet again, built by specialists at a desk.

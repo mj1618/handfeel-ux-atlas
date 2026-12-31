@@ -3,7 +3,7 @@
 
 Group hours by client, project or person, then open a row to see what is in it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Monthly look back, a talk with a customer, or a question such as "how much time went into Okafor?"

@@ -3,8 +3,8 @@
 
 Decide who may see and do what, and check that it is right.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: access control, RBAC, role-based access, role editor, custom roles, permission matrix, user rights, user permissions, staff permissions, access levels, impersonation, view as, login as user, AI agent permissions, access certification, permission grid, access rights, role management, temporary access, just-in-time access, JIT access, time-limited role, access expiry, elevated access, privileged access.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: permissions/which-records-each-role-sees, permissions/can-this-person-do-this, permissions/own-rules-for-one-room, permissions/owner-group-everyone.
+12 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: access control, RBAC, role-based access, role editor, custom roles, permission matrix, user rights, user permissions, staff permissions, access levels, impersonation, view as, login as user, AI agent permissions, access certification, permission grid, access rights, role management, temporary access, just-in-time access, JIT access, time-limited role, access expiry, elevated access, privileged access, record visibility, sharing rules, row-level security, data scope, who sees which rows, policy simulator, effective permissions, access checker, who can do what, channel permissions, permission overrides, private channel, file permissions, chmod calculator, rwx.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an AI assistant acts in the product: **Autonomy level per task** (`autonomy-per-task`). Yes or no is too coarse. Trust grows task by task, from what it did so far.
 - If somebody covers for a colleague, or needs a risky right now and then: **Temporary access** (`temporary-access`). You set the end when you give it. It stops by itself and the old role is still there.
 - If the team is above about 20 people, or you must prove who had access: **Access review** (`access-review`). It finds access that nobody would think of removing, asks only about the odd cases, and leaves a record.
+- If people in one role must see different records: their own customers, their region: **Record visibility rules (own, team, all)** (`which-records-each-role-sees`). Own, Team or All per kind of record covers most cases, and the check shows what one person is left with.
+- If support asks “why can she do that?” or “why can he not?”: **Access checker (can this person do this?)** (`can-this-person-do-this`). One question gives yes or no, the way it comes about, and the change that would fix it.
+- If one channel, folder or project needs other rules than the rest: **Channel permission overrides** (`own-rules-for-one-room`). Only what differs is set there. Everything else goes on following the role.
+- If files lie on a server and people know codes like 640: **File permissions editor (chmod calculator)** (`owner-group-everyone`). Ticks, number and letters are one thing, so whichever somebody knows will do.
 
 ## Compare
 
@@ -27,9 +31,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Access level per area | One person or role | One per area | High: four levels | Per person, in big steps | Not shown | Very good | A level gives too much |
 | Permission matrix | All roles at once | One per cell | Medium: dense, plain words | Yes, for a group | One look, by role | One or two roles | A wrong cell goes unseen |
 | Temporary access | How long extra access lasts | Who, what, until when | High: the end in words | Yes, for a set time | Only who has extra | Good: list, then form | Ends in the middle of work |
+| Record visibility rules (own, team, all) | Which records a role sees | One per kind of record | High: Own, Team, All | By a rule on a field | One person at a time | Good: rules, then check | Records nobody can see |
 | View as another user | What one person sees | None, you look | High: the real screens | Finds and adds them | Names the roles | Good | Shows private data |
 | Autonomy level per task | How freely it acts | One per kind of task | High: four plain levels | Limits by amount | Only the assistant | Good | Trust given too early |
+| Access checker (can this person do this?) | One person, one action | None, you ask | High: yes or no | Shows and adds them | One look, by name | Good: steps stacked | Answer differs from the product |
+| Channel permission overrides | One channel or folder | One per right that differs | Medium: three states | Yes, per role and person | One person at a time | Good, but long | Nobody knows which rule wins |
 | Access review | Who still needs access | One per odd case | High: reason and button | Removes old ones | Only the odd cases | Good | Keep all without reading |
+| File permissions editor (chmod calculator) | One file or folder | Nine ticks or a code | Low, helped by the sentences | Only through the group | By class, not by name | Good | Open to everybody by 777 |
 
 ## Options
 
@@ -58,20 +66,40 @@ Permissions down, roles across. Press a cell to change it. Best for: Admins, aud
 Give extra access until a set day or hour. It ends by itself. Best for: Covering a holiday, outside helpers, busy weeks, and risky rights that are needed for minutes. Avoid when: The need has no end: change the role. Or the team is so small that everybody is an owner. In the test: You say when it stops in the same breath as you give it, and then you can forget about it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/temporary-access.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/temporary-access.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/temporary-access-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/temporary-access.html)
 
-### 6. View as another user (`view-as-user`)
+### 6. Record visibility rules (own, team, all) (`which-records-each-role-sees`)
+
+Set None, Own, Team or All for each kind of record, and see the list one person is left with. Best for: CRM, sales, help desk and clinic software where everybody uses the same pages but not the same records. Avoid when: Everybody may see everything, or access is given record by record. Then a share dialog is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/which-records-each-role-sees.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/which-records-each-role-sees.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/which-records-each-role-sees-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/which-records-each-role-sees.html)
+
+### 7. View as another user (`view-as-user`)
 
 See the product with somebody else’s access, and ask why something is hidden. Best for: Checking a new role before giving it out, and answering “I cannot find Reports”. Avoid when: Screens hold private messages, health or pay data that an admin must not see. In the test: The surest check there is: you look at the real screen, and each gap explains itself and can be filled on the spot.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/view-as-user.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/view-as-user.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/view-as-user-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/view-as-user.html)
 
-### 7. Autonomy level per task (`autonomy-per-task`)
+### 8. Autonomy level per task (`autonomy-per-task`)
 
 Choose per task whether the assistant acts alone, tells you, asks first or never does it. Best for: Products with an AI assistant or automation that does real work. Also for new staff whose work is checked at first. Avoid when: It only writes drafts, or you need to say who may see what. In the test: Plain words for how freely it acts, with the counts beside them, so letting go of a task feels earned.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/autonomy-per-task.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/autonomy-per-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/autonomy-per-task-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/autonomy-per-task.html)
 
-### 8. Access review (`access-review`)
+### 9. Access checker (can this person do this?) (`can-this-person-do-this`)
+
+Choose a person, an action and a record. You get yes or no, and the path that leads there. Best for: Products with several roles, groups and extras per person, where nobody can add up the rules in their head. Avoid when: Everybody has exactly one role. The role page answers it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/can-this-person-do-this.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/can-this-person-do-this.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/can-this-person-do-this-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/can-this-person-do-this.html)
+
+### 10. Channel permission overrides (`own-rules-for-one-room`)
+
+In one channel, deny, allow or leave each right as the role has it, for a role or a person. Best for: Team chat, communities, folders and projects where a few places are more private or read-only. Avoid when: More places have own rules than not. Then the roles are wrong.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/own-rules-for-one-room.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/own-rules-for-one-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/own-rules-for-one-room-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/own-rules-for-one-room.html)
+
+### 11. Access review (`access-review`)
 
 Every few months, keep or remove access, with the odd cases listed first. Best for: Teams above about 20 people, and firms that must prove who had access. Avoid when: Small teams where one person knows everybody. In the test: Somebody has done the detective work: a reason, a date and two buttons. The whole team was finished in eight presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/access-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/access-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/access-review.html)
+
+### 12. File permissions editor (chmod calculator) (`owner-group-everyone`)
+
+Tick read, change and run for owner, group and everybody. The code 640 follows, and the other way round. Best for: Hosting panels, file managers for servers, deployment tools and developer help pages. Avoid when: People share files by name. Use a share dialog.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/owner-group-everyone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/owner-group-everyone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/owner-group-everyone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/owner-group-everyone.html)
 
 ## Pitfalls
 
@@ -90,6 +118,8 @@ Every few months, keep or remove access, with the odd cases listed first. Best f
 - Not saying who is affected. A role change reaches everybody in the role at once.
 - Letting people move the end of their own extra access as often as they like. Allow it once, then somebody else decides.
 - Ending the access and leaving API keys, links and scheduled jobs that were made with it.
+- Setting which records a role sees without showing the result for one real person. Nobody can tell from the words Own and Team what is left.
+- Deny, allow and inherit without saying which rule wins. Write the result beside each rule.
 
 ## Test results
 
@@ -128,6 +158,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md), [Read-only and disabled forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md), [Read-only and disabled forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=permissions. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.json

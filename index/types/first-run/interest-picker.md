@@ -3,7 +3,7 @@
 
 Press the topics you like; your home page fills with more of the same.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Things to read, watch, learn or buy, where the first page is a choice out of thousands
@@ -83,7 +83,7 @@ Two tiles per row. The preview comes below the tiles, and the count and the butt
 
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
-- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people, groups and websites I follow have posted, answer, and know when I am up to date.
 - [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md): Get visitors quickly to a product they want, or show new ones what the shop sells.
 
 ## Tested by agents, not by people

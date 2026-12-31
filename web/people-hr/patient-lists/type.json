@@ -3,7 +3,7 @@
   "name": "Patient lists",
   "section": "people-hr",
   "job": "See who is here, who is worst and what is due",
-  "summary": "Patient list, ward list by warning score, flags as badges, pop-up or strip, results with range bar or arrow.",
+  "summary": "Patient list, ward list, whom to call back, flags as badges, pop-up or strip, results with range bar or arrow.",
   "usefulness": 37,
   "aka": [
     "patient list",
@@ -20,7 +20,15 @@
     "lab result bar",
     "vitals range chart",
     "early warning score",
-    "NEWS2"
+    "NEWS2",
+    "recall list",
+    "dental recall list",
+    "follow-up due list",
+    "due for check-up",
+    "hygiene recall",
+    "patient recall",
+    "callback list",
+    "overdue patients"
   ],
   "tags": [
     "health",
@@ -30,7 +38,10 @@
     "nurse",
     "doctor",
     "lab",
-    "alerts"
+    "alerts",
+    "recall",
+    "reminders",
+    "phone calls"
   ],
   "decide": [
     {
@@ -67,6 +78,11 @@
       "if": "Trained staff read many results at once",
       "use": "high-low-flag",
       "because": "A word and an arrow per row, twenty rows on a screen."
+    },
+    {
+      "if": "Somebody calls or texts the people who are due and have no visit",
+      "use": "due-but-not-booked",
+      "because": "It keeps who was tried, when and what they said, and takes them off the list for a week."
     }
   ],
   "compare": {
@@ -126,6 +142,13 @@
         "Red words",
         "Easier in long tables",
         "One table row"
+      ],
+      "due-but-not-booked": [
+        "Whom do I call next?",
+        "Reception, practice nurses",
+        "The person who is latest",
+        "Nobody: they come back",
+        "A whole page"
       ]
     }
   },
@@ -148,7 +171,8 @@
     "High and low by colour alone. Use the word or an arrow.",
     "One normal range for everybody. It depends on age, sex and laboratory.",
     "Bars whose scale starts at zero: the normal range becomes a thin line.",
-    "All medical limits here are examples. Take yours from your laboratory and clinicians."
+    "All medical limits here are examples. Take yours from your laboratory and clinicians.",
+    "Calling somebody who was called yesterday by a colleague. Write down each try, and hide the person for some days."
   ],
   "usedIn": [
     "health-screen",
@@ -161,7 +185,11 @@
     "vaccinations-allergies",
     "patient-forms",
     "alert-watch",
-    "small-marks"
+    "small-marks",
+    "slot-pickers",
+    "call-centre",
+    "filling-appointment-gaps",
+    "reminders"
   ],
   "sources": [
     {
@@ -257,6 +285,30 @@
       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC11347896&resultType=core&format=json",
       "publisher": "Systematic review 2024, abstract at Europe PMC",
       "howUsed": "Recommends horizontal bars with a reference range or a personal goal.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Open Dental: recall list",
+      "url": "https://www.opendental.com/manual243/recalllist.html",
+      "publisher": "Open Dental",
+      "howUsed": "Columns, number of reminders, and that people who were contacted leave the list for some days.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Using the recall list",
+      "url": "https://help.carestreamdental.com/rh/web/server/Sensei_Cloud/projects_responsive/CM305_SCWorkbook_UK/Using_the_Recall_List.htm",
+      "publisher": "Carestream Dental",
+      "howUsed": "That people stay on the list until the next visit is booked, with call, book and note in the row.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Getting started with recalls",
+      "url": "https://help.dentally.com/en/articles/11874989-getting-started-with-recalls-in-dentally",
+      "publisher": "Dentally",
+      "howUsed": "Messages that go out by themselves to people without a visit.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -954,6 +1006,113 @@
       "width": "full",
       "apps": [
         "health"
+      ]
+    },
+    {
+      "id": "due-but-not-booked",
+      "name": "Recall list",
+      "usefulness": 32,
+      "idea": "Who is due for a check and has no visit: call, text or book in the row. Whoever books leaves the list.",
+      "bestFor": "Practices, dentists, clinics and vets, for the half hour a day when somebody calls people back.",
+      "avoidWhen": "A message goes out by itself and nearly all book online. Then show only those who did not.",
+      "tradeoffs": {
+        "gains": [
+          "Call, answer and next step happen in one row",
+          "Nobody is called twice in a week, as people who were tried wait off the list"
+        ],
+        "costs": [
+          "Only as good as the due dates",
+          "Takes somebody’s time each day"
+        ]
+      },
+      "seenIn": [
+        "Open Dental",
+        "Sensei Cloud",
+        "Dentally"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Three figures that are also tabs: to contact, waiting for an answer, booked today",
+          "Row: patient with birth date, what is due and how late, what was tried, then Call, Text and Book",
+          "Under a row after Call: the number, what was tried, and four answers",
+          "Bar for several people at once"
+        ],
+        "flow": [
+          "Press Call: the number stands large under the row",
+          "Say how it went: Book a visit, No answer, Call again on, or Does not want it",
+          "No answer: the person waits a week, then comes back",
+          "Text: the message is ready, change it or send it",
+          "Tick several and text them together",
+          "Book: choose one of the first free times. The person moves to Booked today"
+        ],
+        "behaviour": [
+          "The latest due first; people who asked to be called today above them",
+          "After each answer the focus goes to the next person",
+          "After three tries it says: Send a letter?",
+          "The text does not say what the check is for",
+          "Who does not want texts cannot be texted or ticked",
+          "Everything can be undone from the message"
+        ],
+        "states": [
+          "Default: 6 to contact",
+          "Calling",
+          "Waiting for an answer",
+          "Three tries",
+          "Several chosen",
+          "Nobody due"
+        ],
+        "keyboard": [
+          "Tab: row by row, Call, Text, Book",
+          "Enter on Call: opens the row, again closes it",
+          "Left and Right: between the three lists"
+        ],
+        "phone": "Each patient is a block with the three buttons below. The number is a link that calls.",
+        "a11y": [
+          "Every button carries the name",
+          "Lateness is written as days, not only red"
+        ],
+        "copy": [
+          "“26 days late”, not “Overdue”",
+          "“Back on the list 4 Jan”",
+          "“It is time for your next check”, without the illness"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Blocks with Call, Text and Book"
+        },
+        {
+          "formFactor": "sms",
+          "ref": "reminders",
+          "how": "The message itself, with a link to book"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "call-centre",
+          "how": "Next person, with the number dialled"
+        }
+      ],
+      "alternatives": [
+        "patient-table",
+        "filling-appointment-gaps",
+        "call-centre"
+      ],
+      "states": [
+        "default",
+        "calling",
+        "waiting",
+        "three-tries",
+        "several-chosen",
+        "nobody-due"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "health",
+        "booking"
       ]
     }
   ],

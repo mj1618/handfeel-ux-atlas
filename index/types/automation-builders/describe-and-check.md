@@ -3,7 +3,7 @@
 
 Write what should happen in your own words, then answer questions about the drafted steps.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with many kinds of steps, and people who know the result they want but not what the steps are called.
@@ -94,9 +94,9 @@ The steps come first, with what was asked and Ask for a change below them. Answe
 - [Automation templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/ready-recipes.md): Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
 - [AI rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
 - [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- Alternative to [Trigger and action picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/search-for-a-trigger.md): One search over all apps and events; the chosen one shows a real example of what it brings along.
 - Alternative to [Conversational builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/conversational-builder.md) in AI assistant setup: Say what it should do. It drafts every part, and you accept or correct each one.
-- Alternative to [Rule written in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/rule-in-plain-words.md) in Mail rules, spam and away replies: Write what should happen in one sentence, then press the messages it got wrong.
-- Alternative to [Flow chart from a description](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/describe-in-words.md) in Diagram editors: Write how it works in a few sentences; the app draws it and asks what is missing.
+- Alternative to [Record and repeat (macro recorder)](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/show-it-once.md): Press Record, do the task on one row yourself, correct the steps it took down, run it over the rest.
 
 ## Tested by agents, not by people
 

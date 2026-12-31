@@ -81,4 +81,5 @@ The graph becomes a list from top to bottom. Steps that run side by side stand c
 - [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md): See that automations work, find out why one did not, and put it right.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Deployment list with the live version on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/deployment-list.md): What is live now stands large on top with Roll back; every earlier version is below.
+- Alternative to [Data lineage map](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/where-the-data-goes.md) in Integrations, API keys and webhooks: Sources, steps and reports as boxes and lines. Press one to see all that depends on it.
 - Alternative to [Versions by environment](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/environments.md): A table of parts by test, staging and live. Tinted cells have something ready to move.

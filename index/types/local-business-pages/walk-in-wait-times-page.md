@@ -90,6 +90,7 @@ The panels stand under each other, so two waits and two buttons fit on one scree
 - [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/booking-first-page.md): The next free times are on the first screen. Press one, add name and mobile, done.
 - [Office locations page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
 - Alternative to [Open now badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/open-now-badge.md) in Call bars, app badges and open-now marks: One word, open or closed, with the time it changes. Press it to see the week.
+- Alternative to [Popular times: busy by hour, and now](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/how-busy-by-hour.md) in Facts and photos of a place: A bar for each hour of the day, the present hour marked, and a sentence that names the quiet times.
 
 ## Tested by agents, not by people
 

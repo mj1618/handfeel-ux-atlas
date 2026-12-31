@@ -3,8 +3,8 @@
 
 Let someone find a setting, change it, and see that it was saved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: settings-pages/accessibility-settings, settings-pages/keyboard-shortcuts.
-8 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings, settings modal, settings search, inherited settings, visual settings editor, live preview settings, invoice template settings, accessibility settings, accessibility preferences, text size setting, high contrast mode, reduce motion setting, captions setting, keyboard shortcut settings, keybindings, hotkeys, key map, shortcut editor, customize keyboard shortcuts.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: settings-pages/accessibility-settings, settings-pages/keyboard-shortcuts, settings-pages/ready-sets-to-start-from, settings-pages/simple-or-advanced.
+10 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings, settings modal, settings search, inherited settings, visual settings editor, live preview settings, invoice template settings, accessibility settings, accessibility preferences, text size setting, high contrast mode, reduce motion setting, captions setting, keyboard shortcut settings, keybindings, hotkeys, key map, shortcut editor, customize keyboard shortcuts, settings presets, settings profiles, recommended setup, expert mode, basic mode, beginner mode, interface level, advanced settings toggle, profiles, settings templates, pro mode.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the settings are few and personal, such as theme and text size: **Settings dialog** (`in-a-window`). The page stays behind the dialog and shows each change at once.
 - If branches or teams share most settings and differ in a few: **Inherited settings with overrides** (`set-for-everyone-or-here`). It shows where each value comes from and what a shared change affects.
 - If people work by keyboard all day, or come from a product with other keys: **Keyboard shortcut settings** (`keyboard-shortcuts`). Every action is in one list, and a clash is settled where it happens.
+- If new customers face many settings and do not know what is usual for them: **Settings presets: ready sets to start from** (`ready-sets-to-start-from`). They choose what sounds like them, see what it changes, and adjust a few.
+- If beginners and experts use the same product: **Simple or advanced view** (`simple-or-advanced`). One switch keeps the beginner’s page short, and takes nothing from the expert.
 
 ## Compare
 
@@ -30,6 +32,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Settings dialog | In the controls | Fine: each shows its effect | Four topics, nothing to search | Automatically, with Reset | Full screen, effect is hidden |
 | Inherited settings with overrides | On every row, with its origin | Slow: one row at a time | One page per store | On Save, one row | Tabs, three lines per row |
 | Keyboard shortcut settings | Keys beside every action | Fine: each counts at once | By word, or by pressing keys | Automatically, with Undo | Read it, needs a keyboard |
+| Settings presets: ready sets to start from | Beside each new value | Best: one press for all | One short page | On Use this set, with Undo | Set in a list, settings below |
+| Simple or advanced view | In the controls | Fine within what is shown | Short page, rest one press away | Automatically, with Undo | Good: a shorter page |
 
 ## Options
 
@@ -73,6 +77,16 @@ Each store follows the shared settings, and every row says what was changed ther
 Every action with its keys. Press Change, then the new keys, and see at once if they are taken. Best for: Tools people use all day by keyboard: mail, help desks, order desks, editors, trading. Avoid when: There are fewer than about ten shortcuts. Show them in a help window and leave them fixed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/keyboard-shortcuts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/keyboard-shortcuts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/keyboard-shortcuts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/keyboard-shortcuts.html)
 
+### 9. Settings presets: ready sets to start from (`ready-sets-to-start-from`)
+
+Choose a ready set, see which settings it changes, adjust a few, and keep it as your own set. Best for: Set-up of a shop, a tool or a machine with settings that belong together, and people who switch between a few situations. Avoid when: The settings have nothing to do with each other. A set called “Recommended” that changes everything only makes people nervous.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/ready-sets-to-start-from.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/ready-sets-to-start-from.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/ready-sets-to-start-from-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/ready-sets-to-start-from.html)
+
+### 10. Simple or advanced view (`simple-or-advanced`)
+
+One switch for the whole product: a few settings with safe values, or everything. Best for: Products with many settings that are used by beginners and by experts, such as routers, shops, printers and accounting. Avoid when: There are fewer than about 15 settings, or everybody needs a different few of them. Search helps more then.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/simple-or-advanced.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/simple-or-advanced.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/simple-or-advanced-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/simple-or-advanced.html)
+
 ## Pitfalls
 
 - Names that only make sense under their heading, such as “Until”. Write “Same-day cut-off”, so it also works in search and in the save bar.
@@ -88,6 +102,8 @@ Every action with its keys. Press Change, then the new keys, and see at once if 
 - A switch for less motion or more contrast that ignores the device. Start with what the device asks for, and let people choose otherwise.
 - A shortcut that the browser keeps for itself, such as Ctrl+T. Say so when it is chosen, not when it fails.
 - Single-letter shortcuts that cannot be turned off. Somebody who dictates sets off one after the other.
+- A simple view that hides a setting somebody changed. It still counts, so say what it is and where.
+- A ready set that is applied without showing what it changes, or that cannot be taken back.
 
 ## Test results
 
@@ -124,6 +140,6 @@ Goals:
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Row density and display settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md)
+[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Row density and display settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Numbering, currency and unit settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=settings-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.json

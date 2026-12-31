@@ -2,8 +2,8 @@
   "id": "leave",
   "name": "Leave and absence",
   "section": "people-hr",
-  "job": "Ask for time off, answer requests, and see who is away.",
-  "summary": "Request with balance, approval with the team, who is away, many people at once, a year planner, balance, dates.",
+  "job": "Ask for time off, answer requests, see who is away, and set the rules.",
+  "summary": "Request with balance, approval, who is away, many people at once, year planner, balance, dates, and the rules behind.",
   "usefulness": 54,
   "aka": [
     "time off request",
@@ -24,7 +24,15 @@
     "office closure",
     "company shutdown days",
     "record leave for several employees",
-    "time-off calendar"
+    "time-off calendar",
+    "leave types",
+    "leave types setup",
+    "leave policy",
+    "leave settings",
+    "accrual rules",
+    "carry-over rules",
+    "time off policy",
+    "entitlement"
   ],
   "tags": [
     "leave",
@@ -35,7 +43,10 @@
     "team calendar",
     "half day",
     "public holidays",
-    "carry over"
+    "carry over",
+    "policy",
+    "settings",
+    "accrual"
   ],
   "decide": [
     {
@@ -72,6 +83,11 @@
       "if": "Dates are free and requests are often declined",
       "use": "suggested-leave-dates",
       "because": "It only shows dates with enough leave and enough people. Offer it as a way into the request form."
+    },
+    {
+      "if": "Somebody has to set how many days there are, how they build up and what ends",
+      "use": "kinds-of-leave",
+      "because": "It asks the rule in plain words and shows what one person gets from it. All other options here follow it."
     }
   ],
   "compare": {
@@ -139,6 +155,14 @@
         "After saving, for each person",
         "Many, for many people",
         "Two lists instead of the grid"
+      ],
+      "kinds-of-leave": [
+        "HR, once a year",
+        "A kind of leave",
+        "No",
+        "For one person, by date",
+        "One rule, for everybody",
+        "List, then one page each"
       ]
     }
   },
@@ -164,7 +188,8 @@
     "Not holding requested days, so the same days are planned twice.",
     "Sick days during leave that still use up annual leave. Whether they come back depends on the country: make it a rule you can set.",
     "First come, first served at Christmas. Collect wishes until a date, then answer them together.",
-    "Entering a closed week for everybody without leaving out people who are away or do not work then. They lose the days twice."
+    "Entering a closed week for everybody without leaving out people who are away or do not work then. They lose the days twice.",
+    "Changing a rule in the middle of the year for days people already have. Let it count from the next leave year."
   ],
   "usedIn": [
     "hr-screen",
@@ -179,7 +204,10 @@
     "people-directories",
     "pay-runs",
     "notification-centres",
-    "bulk-actions"
+    "bulk-actions",
+    "organisation-settings",
+    "settings-pages",
+    "workspace-defaults"
   ],
   "sources": [
     {
@@ -283,6 +311,30 @@
       "url": "https://www.brightpay.co.uk/docs/24-25/annual-leave/batch-processing-of-employee-annual-leave-on-the-calendar/",
       "publisher": "BrightPay",
       "howUsed": "Several dates chosen on the calendar, then set for several employees in one go, and unset in the same way.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Leave type",
+      "url": "https://docs.frappe.io/hr/leave-type",
+      "publisher": "Frappe",
+      "howUsed": "Limits, moving days on until a date, and earning by the month.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Leave policies",
+      "url": "https://help.peopleforce.io/en/articles/6668070-leave-policies",
+      "publisher": "PeopleForce",
+      "howUsed": "Several rules per kind, building up and who approves.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "SmartHR: leave types",
+      "url": "https://smarthr.dreamstechnologies.com/html/leave-type.html",
+      "publisher": "Dreams Technologies",
+      "howUsed": "The ordinary table of kinds in an admin template.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -795,6 +847,108 @@
       "apps": [
         "hr",
         "accounting"
+      ]
+    },
+    {
+      "id": "kinds-of-leave",
+      "name": "Leave types setup",
+      "usefulness": 44,
+      "idea": "The rules behind time off: days a year, how they build up, what ends, who says yes, and what one person gets.",
+      "bestFor": "Whoever sets up time off for a company, and changes a rule once a year.",
+      "avoidWhen": "You have one kind of leave and the same rule for everybody: two fields in the settings are enough.",
+      "tradeoffs": {
+        "gains": [
+          "Shows what a rule does to a real person before it is saved",
+          "Every kind has the same few questions"
+        ],
+        "costs": [
+          "Laws and contracts can need rules that do not fit the form",
+          "A mistake reaches everybody at once"
+        ]
+      },
+      "seenIn": [
+        "Frappe HR",
+        "PeopleForce",
+        "SmartHR"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "List of kinds with days and rule in one line",
+          "Form: name, paid, days a year or no limit, part time, how they build up, what happens to days left, who says yes",
+          "Result for one person you choose, as a small list of dates",
+          "Bar with whom a change reaches, from when, Discard and Save"
+        ],
+        "flow": [
+          "Choose a kind",
+          "Change a rule. The result beside it changes with it",
+          "Choose somebody who works part time or starts in September, and look again",
+          "Save. It counts from the next leave year"
+        ],
+        "behaviour": [
+          "Questions that make no sense are gone: with No limit nothing builds up and nothing ends",
+          "The result shows the old number beside the new one",
+          "The bar says when people get fewer days",
+          "A kind is not deleted but taken out of use, so that old leave keeps its name",
+          "Going to another kind with changes open: they can be brought back from the message"
+        ],
+        "states": [
+          "Default: annual leave",
+          "Sick leave: all moves on, nobody has to agree",
+          "No limit",
+          "New kind",
+          "Changed, not saved: fewer days",
+          "A fault: more days move on than there are"
+        ],
+        "keyboard": [
+          "Tab: list, form, person",
+          "Arrow keys: between the answers for days left",
+          "Enter: save"
+        ],
+        "phone": "The list first, then one kind on its own page with Back. The result stands under the form.",
+        "a11y": [
+          "The result is read out after a change",
+          "A day that ends is said in words, not only in red"
+        ],
+        "copy": [
+          "“Days left on 31 March: up to 5 move on”, not “Carry-forward cap”",
+          "“62 people get fewer days, from 1 April 2027”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "List, then one kind per page"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same page"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Tells staff about a new rule, with their own number"
+        }
+      ],
+      "alternatives": [
+        "leave-balance-over-time",
+        "workspace-defaults",
+        "settings-pages"
+      ],
+      "states": [
+        "default",
+        "sick-leave",
+        "no-limit",
+        "new-kind",
+        "changed",
+        "errors"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "hr"
       ]
     },
     {

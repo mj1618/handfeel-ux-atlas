@@ -86,7 +86,7 @@ Fields first, then the figures, then one card per value with old and new below e
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
 - Alternative to [What I changed today](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/what-i-changed-today.md): A list of your own changes today on every record, with "Put back" in each row.
 - Alternative to [Review changes by kind](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/changes-by-kind.md) in Imports and exports: Changes to records you already have are grouped by kind; tick the kinds to save.
-- Alternative to [Undo log of an agent](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls/agent-undo-log.md) in Controls for AI agents: Every change it made is one line with its own Undo. It warns when somebody else changed it since.
+- Alternative to [Record page with where-used list](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/used-in-these-places.md) in Record pages and their headers: A count and a list say what depends on this record, before you change or remove it.
 
 ## Tested by agents, not by people
 

@@ -87,3 +87,4 @@ The button stands at the top right of the row with a target of 44 px, and the me
 - [Notification volume review](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/volume-review.md): See which kinds sent the most last week, how many you opened, and turn those down.
 - [Notification switch list](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- Alternative to [Alert on a saved view](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/tell-me-when-it-changes.md) in Saved views and columns: A message comes when a row enters or leaves the view: at once, daily or above a number.

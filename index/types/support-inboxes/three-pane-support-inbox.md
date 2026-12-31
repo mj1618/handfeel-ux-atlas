@@ -93,7 +93,7 @@ One pane at a time: list, then conversation with a back arrow. Customer and orde
 - [Three-pane layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
 - Alternative to [Ticket table for managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
 - Alternative to [Collapsed email thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/collapsed-email-thread.md) in Conversations and threads: Older emails fold to one line each; the newest is open to read.
-- Alternative to [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
+- Alternative to [Closed record with Reopen](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/closed-with-reopen.md) in Record pages and their headers: A banner says who closed it and why; Reopen asks for a reason and the step it goes back to.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Entrances such as "Too hot at night" or "Guest room" stand beside the usual groups.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops where one problem or occasion takes several products: home, health, sport, gifts, hardware.
@@ -76,4 +76,5 @@ Needs come first, two across. "By product" beside the title jumps to the list at
 - [Category page with a buying guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/category-with-buying-guide.md): Explains the two or three kinds in plain words, each with a button to its shelf.
 - [Shop the look page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- Alternative to [Gift guide by person and price](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/gifts-by-person-and-price.md): Choose who the gift is for, a price limit and the occasion. The same page narrows each time.
 - Alternative to [Manufacturer website by use](https://mj1618.github.io/handfeel-ux-atlas/index/types/manufacturer-and-it-firm-websites/manufacturer-website-by-use.md) in Manufacturer and IT firm websites: Choose where it will stand; read what that place asks for and which products fit.

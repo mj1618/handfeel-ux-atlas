@@ -4,7 +4,7 @@
 Find, check and correct the customers and records of your product from the staff side.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: admin panel, back office, admin console, internal tool, admin dashboard, CRUD admin, tenants list, tenant management, customer account admin, super admin, staff tool, impersonation, login as user, support console, account health.
+7 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: admin panel, back office, admin console, internal tool, admin dashboard, CRUD admin, tenants list, tenant management, customer account admin, super admin, staff tool, impersonation, login as user, support console, account health, vendor management, seller management, marketplace admin, commission rules, vendor commission, seller approval.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If staff start from something a customer sent: an email, an ID, a card number: **Search by any ID, email or number** (`search-any-id`). One field takes it all, so nobody has to know which table it lives in.
 - If customers describe problems that staff cannot see from the data: **Log in as a user (impersonation)** (`log-in-as-user`). Seeing their screen takes a minute. A look-only session keeps it safe.
 - If you want to reach customers before they leave or call: **Accounts at risk, by reason** (`accounts-that-need-help`). It lists only those with a problem, with the reason and the next step in the row.
+- If other firms sell on your marketplace and you keep a part: **Sellers and fees for the marketplace owner** (`sellers-and-their-fees`). Approving, fees and pausing are together, and open orders are seen before a shop stops. Not tested yet.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Search by any ID, email or number | A pasted ID or email | Going from clue to customer | None: it only finds | Good, paste works | High: search across all records |
 | Accounts at risk, by reason | Whoever has a problem | Acting before they leave | Low: messages and calls | Good, call from the row | Medium: rules and checks |
 | Log in as a user (impersonation) | One person | Seeing what they mean | High without look only | Works, bar takes room | High: every action needs a rule |
+| Sellers and fees for the marketplace owner | A shop, or the queue | Fees, approving and pausing sellers | Medium: effect and orders shown first | Good, one card each | Medium: fees, checks and orders |
 
 ## Options
 
@@ -59,6 +61,11 @@ Failed payments, stuck trials and quiet firms, each with why and the next step i
 See the product as that customer sees it, under a bar with a timer and a Stop button. Best for: Products where “it does not work” can only be understood on the customer’s own screen. Avoid when: Screens hold health, bank or private messages that staff must not see, and you cannot hide them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/log-in-as-user.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/log-in-as-user.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/log-in-as-user-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/log-in-as-user.html)
 
+### 7. Sellers and fees for the marketplace owner (`sellers-and-their-fees`)
+
+Approve new shops, set the fee for one or a group, and pause a shop with its open orders in view. Best for: Marketplaces where other firms sell and you keep a part of each sale. Avoid when: You sell only your own goods. Customers with a plan belong in the customer accounts list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/sellers-and-their-fees.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/sellers-and-their-fees.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/previews/sellers-and-their-fees-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/admin-panels/sellers-and-their-fees.html)
+
 ## Pitfalls
 
 - An admin nobody designed. Staff use it all day: give it the same care as the product.
@@ -73,9 +80,10 @@ See the product as that customer sees it, under a bar with a timer and a Stop bu
 - Red for everything. If 40 of 48 accounts have a coloured label, nobody sees the 3 that matter.
 - No way to copy an ID. Staff paste them into tickets all day.
 - Live and test data that look the same. Say on every page which one it is.
+- Pausing a seller and forgetting the orders buyers have paid for. Show them and ask what happens to them.
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md)
+[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Becoming a seller](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-onboarding.md), [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md), [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=admin-panels. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.json

@@ -3,7 +3,7 @@
 
 Pick an app and see all it may use, each with its reason and its own answer.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, desktops, browsers and platforms with apps that reach camera, files, contacts or location
@@ -76,3 +76,4 @@ The list first. An app opens over it with All apps as the way back, and the focu
 - [Permissions by type, with recent use](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/permissions-by-type.md): Choose camera or location and see which apps used it today, when, and may they again.
 - [Connected apps list](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/connected-apps-list.md) in Apps and people with access: Every app that can use my account: what it sees and changes, its last use, and Remove access.
 - [Permission on click](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
+- Alternative to [Site permissions panel at the address bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/this-site-only.md): A small panel at the address: camera, microphone, alerts and sound of the site you are on.

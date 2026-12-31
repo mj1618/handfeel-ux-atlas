@@ -3,7 +3,7 @@
 
 The video plays without sound when it is in view, with captions and the time left.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short films of up to a minute: how something works, a visit, a greeting.

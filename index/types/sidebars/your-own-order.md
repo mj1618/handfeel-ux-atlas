@@ -3,7 +3,7 @@
 
 Pin, reorder and hide items. Hidden ones move under More.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
 - Best for: Large products that many roles share, where each uses a different eight of thirty pages.
@@ -89,8 +89,8 @@ The menu is a drawer without the three dots: there is no hover, and a wrong pres
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
 - Alternative to [Star and a Favourites group in the sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites/star-to-sidebar.md) in Favourites and pins: Press the star beside a title, and the page stands under Favourites in the sidebar.
+- Alternative to [Editable page tree in the sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/edit-pages-in-the-menu.md): Rename, add, copy, move or delete a page right in its menu row, without opening it.
 - Alternative to [Closable document tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/open-documents.md) in Tabs: Each record you open gets a tab you can close, pin, move and reopen.
-- Alternative to [Pin to top, sort the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pin-and-sort-the-rest.md) in Trees and reordering: Pin a few items at the top in your own order. A rule sorts everything below.
 
 ## Tested by agents, not by people
 

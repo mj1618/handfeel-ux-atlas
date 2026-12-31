@@ -3,7 +3,7 @@
 
 A row per person. Type hours, overtime and extras, and the net pay beside them follows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hourly pay, overtime, commission: many figures that differ each time, entered by somebody who does it often.

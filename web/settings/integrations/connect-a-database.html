@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect a database</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+.page { max-width: 1072px; margin-inline: auto; width: 100%; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 376px; gap: var(--sp-12); align-items: start; }
+.kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); border: 0; margin: 0; padding: 0; min-width: 0; } .kinds legend { padding: 0 0 6px; font-weight: var(--fw-medium); } .kind { position: relative; display: grid; justify-items: center; gap: 6px; padding: var(--sp-3) var(--sp-2); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; text-align: center; } .kind:hover { background: var(--wash-1); } .kind input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .kind:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); font-weight: var(--fw-medium); } .kind:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: var(--sp-3); } .row--even { grid-template-columns: repeat(2, minmax(0, 1fr)); } .row > * { align-self: start; }
+#url { font-family: var(--font-mono); font-size: var(--fs-14); }
+.test { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); position: sticky; top: 24px; } .test h2 { font-size: var(--fs-16); line-height: 24px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; } .steps li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px var(--sp-3); padding: 9px 0; } .steps li + li { border-top: 1px solid var(--line); } .steps li > :first-child { width: 20px; height: 20px; display: grid; place-items: center; margin-top: 1px; } .dot { border: 1.5px solid var(--line-press); border-radius: 50%; } .steps .is-ok .ui-icon { color: var(--good); } .steps .is-bad > .ui-icon { color: var(--bad); } .steps .is-bad b { color: var(--bad); } .steps .is-off { color: var(--text-muted); }
+.fix { grid-column: 2; display: grid; gap: var(--sp-2); padding-bottom: 4px; } .fix p { overflow-wrap: anywhere; } .ip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .ip code { padding: 4px 8px; border-radius: var(--r-sm); background: var(--surface-2); font-family: var(--font-mono); }
+.act { display: flex; gap: var(--sp-2); } .act > * { flex: 1; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .test { position: static; } }
+@media (max-width: 640px) { .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kind { min-height: 44px; grid-template-columns: 20px auto; justify-content: center; align-items: center; } .row { grid-template-columns: minmax(0, 1fr) 92px; } .row--even { grid-template-columns: minmax(0, 1fr); } #url { font-size: 16px; } }
+@media (max-width: 640px) { .page { padding-bottom: 104px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Integrations</a></li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1">Connect a database</h1></div></header>
+  <div class="cols">
+    <form class="ui-stack ui-stack--lg" id="f" novalidate autocomplete="off">
+      <div class="ui-field"><label class="ui-label" for="url">Paste the connection address</label><div class="ui-control ui-control--xl"><i data-ui-icon="link"></i><input class="ui-input" id="url" spellcheck="false" autocapitalize="off" aria-describedby="url-h url-e" placeholder="quarry://user:password@host:5432/name"></div><p class="ui-help" id="url-h"></p><p class="ui-error" id="url-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-divider ui-divider--label">or fill it in</div>
+      <fieldset class="kinds" id="kinds"><legend>Kind of database</legend></fieldset>
+      <div class="ui-stack">
+        <div class="row"><div class="ui-field"><label class="ui-label" for="host">Server (host)</label><input class="ui-input" id="host" spellcheck="false" autocapitalize="off"></div><div class="ui-field"><label class="ui-label" for="port">Port</label><input class="ui-input" id="port" inputmode="numeric"></div></div>
+        <div class="ui-field"><label class="ui-label" for="db">Database name</label><input class="ui-input" id="db" spellcheck="false" autocapitalize="off"></div>
+        <div class="row row--even"><div class="ui-field"><label class="ui-label" for="user">User</label><input class="ui-input" id="user" spellcheck="false" autocapitalize="off"></div><div class="ui-field"><label class="ui-label" for="pw">Password</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div></div></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="tls" checked><span>Encrypt the connection (TLS)</span></label>
+      </div>
+      <div class="ui-row ui-row--wrap"><span class="ui-small ui-muted">Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="ex">Paste an address that works</button></div>
+    </form>
+    <section class="test" aria-labelledby="t-t"><h2 id="t-t" tabindex="-1"></h2><ol class="steps" id="steps"></ol><div id="after"></div><div class="act" id="act"></div></section>
+  </div>
+</main>
+<script>
+/* Larkfield Supplies, an invented office supplier, as in the other options. The kinds of database are invented too. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const KINDS = { quarry: ['Quarry', 5432], basalt: ['Basalt', 3306], slate: ['Slate Server', 1433], heap: ['Heap', 27017] }, F = ['host', 'port', 'db', 'user', 'pw'];
+const GOOD = { kind: 'quarry', host: 'db.larkfield.example', port: '5432', db: 'shop', user: 'reports', pw: 'sunny-paper-42' }, OURS = '203.0.113.24';
+const HELP = 'Your host shows it as “connection string” or “URL”. We split it into the fields below.';
+const STEPS = ['Find the server', 'Reach it on its port', 'Sign in', 'Open the database', 'Read a table'];
+let kind = 'quarry', open = true, at = -1, fail = null, busy = false, stale = false, saved = false, run = 0;
+$('kinds').insertAdjacentHTML('beforeend', Object.entries(KINDS).map(([k, [n]]) => `<label class="kind"><input type="radio" name="kind" value="${k}">${ui.icon('layers')}<span>${n}</span></label>`).join(''));
+const setKind = (k) => { kind = k; document.querySelector(`[name=kind][value=${k}]`).checked = true; };
+function start(s) {
+  run++; busy = stale = saved = false; at = -1; fail = null; open = s !== 'blocked-by-firewall'; $('url').value = ''; urlBad(''); $('url-h').textContent = HELP; $('tls').checked = true; marks();
+  const v = s === 'empty' ? { host: '', port: '5432', db: '', user: '', pw: '' } : { ...GOOD, ...{ 'server-not-found': { host: 'db.larkfeild.example' }, default: { pw: 'sunny-paper-24' } }[s] }; F.forEach((k) => { $(k).value = v[k]; }); setKind('quarry');
+  if (s !== 'empty') { $('url').value = `quarry://${v.user}:••••••••@${v.host}:${v.port}/${v.db}`; $('url-h').textContent = 'Split into 5 fields. The password is hidden here.'; for (let i = 0; i < 5; i++) { fail = check(i); if (fail) { at = i; break; } at = i + 1; } } draw();
+}
+/* What each step finds out, in the order in which a real connection fails */
+function check(i) {
+  const host = $('host').value.trim().toLowerCase(), port = $('port').value.trim(), db = $('db').value.trim(), usual = KINDS[kind][1];
+  if (i === 0) return !host ? ['host', 'No server yet', 'Fill in the address of the server.'] : /^(localhost|127\.|::1)/.test(host) ? ['host', 'This name means our own computer', '“localhost” only works on the computer where the database runs. Use its public name.'] : host !== GOOD.host ? ['host', `No server called ${host}`, 'Look for a typing mistake in the name.', host.includes('larkf') ? ['host', GOOD.host] : null] : null;
+  if (i === 1) return port !== '5432' ? ['port', `Nothing answers on port ${port || '(empty)'}`, `${KINDS[kind][0]} usually listens on ${usual}.`, port !== String(usual) ? ['port', String(usual)] : ['kind', 'quarry']] : !open ? ['', 'A firewall blocks us', 'The server is there but does not let us in. Allow this address on port 5432, at your host under “Network” or “Allowed addresses”:', null, true] : kind !== 'quarry' ? ['', `This is not a ${KINDS[kind][0]} database`, 'The server answers like Quarry.', ['kind', 'quarry']] : null;
+  if (i === 2) return $('user').value.trim() !== GOOD.user ? ['user', `The user “${$('user').value.trim()}” is not known`, 'Names of users tell capitals apart.'] : $('pw').value !== GOOD.pw ? ['pw', 'The password is wrong', `The server knows the user “${GOOD.user}”, but not with this password.`] : null;
+  if (i === 3) return db !== 'shop' ? ['db', `There is no database “${db}”`, 'This user can open:', ['db', 'shop']] : null;
+  return null;
+}
+const marks = () => F.forEach((k) => $(k).removeAttribute('aria-invalid'));
+function draw() {
+  const ok = at === 5 && !fail; marks(); if (fail?.[0]) $(fail[0]).setAttribute('aria-invalid', 'true');
+  $('t-t').textContent = saved ? 'Shop database is connected' : busy ? 'Testing' : stale ? 'Changed since the last test' : fail ? `Stopped at step ${at + 1} of 5` : ok ? 'Everything works' : 'Not tested yet';
+  $('steps').innerHTML = STEPS.map((t, i) => { const bad = fail && i === at, good = i < at, now = busy && i === at; const [, h, p, sug, ip] = bad ? fail : [];
+    return `<li class="${good ? 'is-ok' : bad ? 'is-bad' : now ? '' : 'is-off'}">${good ? ui.icon('check') : bad ? ui.icon('x') : now ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Now"></span>' : '<span class="dot"></span>'}<span>${bad ? `<b>${esc(h)}</b>` : t}<span class="ui-sr">${good ? ', works' : bad ? ', failed' : ''}</span></span>${bad ? `<div class="fix"><p>${esc(p)}</p>${ip ? `<div class="ip"><code>${OURS}</code><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="${OURS}">Copy</button></div>` : ''}${sug ? `<div><button class="ui-btn ui-btn--sm" type="button" data-use="${sug[0]}" data-to="${sug[1]}">Use ${sug[0] === 'kind' ? KINDS[sug[1]][0] : esc(sug[1])}</button></div>` : fail[0] ? `<div><button class="ui-btn ui-btn--sm" type="button" data-go="${fail[0]}">${fail[0] === 'pw' ? 'Type it again' : 'Go to the field'}</button></div>` : ''}</div>` : ''}</li>`; }).join('');
+  $('after').hidden = !ok || busy; $('after').innerHTML = '<p>14 tables found. This user can only read, so nothing in your database can be changed from here.</p>';
+  $('act').innerHTML = saved ? '<button class="ui-btn ui-btn--lg" type="button" data-tables>Choose tables</button>' : ok && !busy ? '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-save>Save connection</button>' : `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-test ${busy ? 'aria-busy="true"' : ''}><span>${fail || stale ? 'Test again' : 'Test connection'}</span></button>`;
+}
+async function test() {
+  if (busy) return; const gap = F.find((k) => !$(k).value.trim()); if (gap) { $(gap).setAttribute('aria-invalid', 'true'); $(gap).focus(); return ui.toast(`Fill in ${{ host: 'the server', port: 'the port', db: 'the database name', user: 'the user', pw: 'the password' }[gap]} first`, { replace: true }); }
+  const mine = ++run; busy = true; stale = false; fail = null; at = 0; draw(); $('t-t').focus({ preventScroll: true });
+  for (let i = 0; i < 5; i++) { at = i; draw(); await wait(380); if (mine !== run) return; fail = check(i); if (fail) break; at = i + 1; }
+  busy = false; draw(); ui.say(fail ? `Stopped: ${fail[1]}. ${fail[2]}` : 'Everything works'); const r = $('t-t').getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight - 120) $('t-t').scrollIntoView({ block: 'start' }); if (document.activeElement === document.body || $('t-t') === document.activeElement) $('act').querySelector('button').focus({ preventScroll: true });
+}
+const changed = () => { if (busy) { run++; busy = false; } if (at < 0 && !fail) return; at = -1; fail = null; stale = true; saved = false; draw(); };
+const urlBad = (t) => { $('url-e').hidden = !t; $('url-e').lastElementChild.textContent = t; $('url-h').hidden = !!t; if (t) $('url').setAttribute('aria-invalid', 'true'); else $('url').removeAttribute('aria-invalid'); };
+function split() {
+  const v = $('url').value.trim(); if (!v || v.includes('••••')) return urlBad('');
+  const m = v.match(/^([a-z+]+):\/\/(?:([^:@/]*)(?::(.*))?@)?([^:/?#@]+)(?::(\d+))?(?:\/([^?#]*))?/i); if (!m) return urlBad('This is not a whole address. It begins with the kind, such as quarry://');
+  const k = Object.keys(KINDS).find((x) => m[1].toLowerCase().startsWith(x)); if (!k) return urlBad(`We do not know the kind “${m[1]}”. Choose one below and fill in the fields.`);
+  urlBad(''); setKind(k); const un = (s) => { try { return decodeURIComponent(s || ''); } catch { return s; } }, val = { host: m[4], port: m[5] || String(KINDS[k][1]), db: un(m[6]), user: un(m[2]), pw: un(m[3]) }; F.forEach((x) => { $(x).value = val[x]; });
+  if (m[3]) $('url').value = v.replace(`:${m[3]}@`, ':••••••••@'); const gaps = F.filter((x) => !val[x]); $('url-h').textContent = gaps.length ? `Still missing: ${gaps.map((x) => ({ db: 'database name', user: 'user', pw: 'password' }[x])).join(', ')}.` : 'Split into 5 fields. The password is hidden here.'; ui.say($('url-h').textContent); changed(); marks();
+}
+$('url').addEventListener('paste', () => setTimeout(split)); $('url').addEventListener('change', split); $('url').addEventListener('input', () => { urlBad(''); if (!$('url').value) $('url-h').textContent = HELP; });
+$('url').addEventListener('focus', () => { if ($('url').value) $('url').select(); });
+F.forEach((k) => $(k).addEventListener('input', () => { $(k).removeAttribute('aria-invalid'); changed(); })); $('tls').onchange = changed;
+$('kinds').addEventListener('change', (e) => { const old = String(KINDS[kind][1]); kind = e.target.value; if (!$('port').value || $('port').value === old) $('port').value = KINDS[kind][1]; changed(); });
+$('f').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.ui-input')) { e.preventDefault(); if (e.target === $('url')) split(); test(); } });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button, a'); if (!b) return; const d = b.dataset;
+  if (b.id === 'ex') { open = true; $('url').value = `quarry://${GOOD.user}:${GOOD.pw}@${GOOD.host}:${GOOD.port}/${GOOD.db}`; split(); $('url').focus({ preventScroll: true }); }
+  if ('test' in d) { if (!open) open = true; test(); } if (d.go) { $(d.go).focus(); $(d.go).select(); }
+  if (d.use) { if (d.use === 'kind') { setKind(d.to); $('port').value = KINDS[d.to][1]; } else $(d.use).value = d.to; changed(); test(); }
+  if ('save' in d) { saved = true; draw(); $('t-t').focus({ preventScroll: true }); ui.toast('Saved. The password is stored encrypted and never shown again', { kind: 'good' }); }
+  if ('tables' in d) ui.toast('This opens the list of 14 tables'); if (b.matches('a[href="#x"]')) e.preventDefault();
+});
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

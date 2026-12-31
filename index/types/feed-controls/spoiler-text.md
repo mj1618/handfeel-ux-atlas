@@ -74,3 +74,4 @@ The same. The line height leaves room for a finger, and Show both is a full butt
 - [Sensitive content cover](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/sensitive-content-cover.md): The photo is blurred and says why. Press Show to see it, Cover to hide it again.
 - [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
 - [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md): Let people skim what there is and open only what they need.
+- Alternative to [Mark as sensitive](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/mark-as-sensitive.md) in Post and broadcast composers: Say what the post shows before it goes out, and see the cover readers will meet.

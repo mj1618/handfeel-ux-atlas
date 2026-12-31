@@ -4,7 +4,7 @@
 Know what was decided and who does what by when, without listening to the meeting again.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: meeting summary, meeting minutes, meeting recap, AI meeting notes, notetaker, call summary, action items, follow-ups, decision log, agenda, transcript, 1-on-1 notes, standup notes.
+7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: meeting summary, meeting minutes, meeting recap, AI meeting notes, notetaker, call summary, action items, follow-ups, decision log, agenda, transcript, 1-on-1 notes, standup notes, meeting type template, meeting note template, call profile, AI notes template, note template by meeting type, meeting types.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same people meet every week or two: **Recurring meeting notes** (`recurring-meeting-notes`). What is still open stands on top, before anybody writes anything new.
 - If one person takes notes for themselves and types only key words: **Your notes, completed by AI** (`your-notes-completed-by-ai`). It keeps their choice of what mattered and fills in the rest.
 - If the recap goes to customers or people who were not there: **Review and share the recap** (`review-and-share`). Names, gaps and private remarks are dealt with before anything is sent.
+- If the same people have sales calls, interviews and team meetings, and one summary fits none of them: **Notes by kind of meeting** (`notes-by-kind-of-meeting`). Each kind keeps its own parts, and the calendar title picks it, so nobody has to remember.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Recurring meeting notes | During, on one long page | What is still open | No | Some typing | Old tasks pile up | Good, without the date list |
 | Your notes, completed by AI | Key words, then AI | Your own words | Yes | Key words only | Missed what you did not type | Good for reading, typing is slower |
 | Review and share the recap | After, corrected by the host | Three things to check | Usually | None | Waits for the host | Good, with a send bar |
+| Notes by kind of meeting | Set up once, before | The parts you chose | Works with or without | None | Title picks the wrong kind | One kind at a time |
 
 ## Options
 
@@ -59,6 +61,11 @@ You type key words. Afterwards each is filled in from the transcript, in a light
 The host answers a few questions, keeps private lines out and chooses who gets it. Best for: Recaps for customers, boards and people who were not there. Avoid when: Small teams who trust each other. The extra step only delays the notes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/review-and-share.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/review-and-share.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/review-and-share-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/review-and-share.html)
 
+### 7. Notes by kind of meeting (`notes-by-kind-of-meeting`)
+
+Each kind of meeting has its own parts and things to listen for; the calendar title picks the kind. Best for: People whose week mixes customer calls, interviews, one-on-ones and team meetings, with notes written by AI or into a template. Avoid when: All meetings are alike, or there are only a few a month. One good summary is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/notes-by-kind-of-meeting.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/notes-by-kind-of-meeting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/notes-by-kind-of-meeting-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/notes-by-kind-of-meeting.html)
+
 ## Pitfalls
 
 - A summary with no way to the words behind it. People either trust it blindly or listen to everything again.
@@ -71,6 +78,7 @@ The host answers a few questions, keeps private lines out and chooses who gets i
 - Action items that stay in the notes and never reach the list where people work.
 - Not saying that a meeting is recorded, or hiding how to stop it.
 - Recurring notes copied by hand, so tasks exist twice and one copy is never ticked.
+- A template people must pick before each meeting. They forget: let the title pick it and allow a change.
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
 
 The newest signed update is the page: On track or At risk, one sentence, the reasons.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Projects that managers, clients or other teams follow without working in them.

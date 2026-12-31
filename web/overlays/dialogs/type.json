@@ -3,7 +3,7 @@
   "name": "Dialogs",
   "section": "overlays",
   "job": "Let someone finish one short job without leaving the page.",
-  "summary": "Windows over the page: small form, dialog that becomes a sheet, alert, picker, long text, wizard, floating.",
+  "summary": "Windows over the page: small form, sheet, alert, picker, long text, wizard, floating, pause screen, one part only.",
   "usefulness": 93,
   "aka": [
     "modal",
@@ -22,7 +22,21 @@
     "responsive modal",
     "drawer dialog",
     "dialog or drawer",
-    "bottom sheet on mobile"
+    "bottom sheet on mobile",
+    "pause menu",
+    "pause screen",
+    "game menu overlay",
+    "resume countdown",
+    "backdrop",
+    "scrim",
+    "dimmer",
+    "overlay scrim",
+    "blanket",
+    "dim layer",
+    "lightbox shade",
+    "block UI",
+    "tab-modal dialog",
+    "panel dialog"
   ],
   "tags": [
     "modal",
@@ -33,7 +47,9 @@
     "wizard",
     "floating",
     "sheet",
-    "responsive"
+    "responsive",
+    "pause",
+    "backdrop"
   ],
   "decide": [
     {
@@ -69,7 +85,17 @@
     {
       "if": "People need the page while the window is open",
       "use": "floats-beside-the-work",
-      "because": "It is the only one here that does not lock the page."
+      "because": "It locks nothing: the whole page stays usable, and the window can be moved out of the way."
+    },
+    {
+      "if": "A clock, test, lesson or game is running and people must be able to stop it",
+      "use": "pause-screen",
+      "because": "It stops everything, hides the work and counts down before it goes on."
+    },
+    {
+      "if": "The question is about one panel, and the answer may be elsewhere on the page",
+      "use": "blocks-only-its-part",
+      "because": "Only that panel waits. People can look things up and work on in the others."
     }
   ],
   "compare": {
@@ -129,6 +155,20 @@
         "Fully usable",
         "Keeps a draft, bin discards",
         "Panel docked to the bottom"
+      ],
+      "pause-screen": [
+        "Stop, then continue or leave",
+        "Seconds to days",
+        "Stopped and blurred",
+        "Escape goes on, after a countdown",
+        "Same, with large buttons"
+      ],
+      "blocks-only-its-part": [
+        "Answer about one panel",
+        "Seconds, or later",
+        "One panel locked, rest usable",
+        "Waits until it is answered",
+        "Stays with its tab, a dot"
       ]
     }
   },
@@ -139,7 +179,8 @@
     "An icon or picture above the title.",
     "A tick box \"Add another\" beside the main button, for people who add ten in a row.",
     "Lines or only space between title, content and buttons.",
-    "Steps at the side or across the top."
+    "Steps at the side or across the top.",
+    "The shade behind a dialog: dark, blurred, or clear but blocking. Dark is the usual one; clear only when a border and shadow make the window plain."
   ],
   "pitfalls": [
     "A dialog that opens a dialog. Change the content in the same window, or use a page.",
@@ -150,7 +191,9 @@
     "Focus that stays on the page behind, or is lost after closing.",
     "A long form in a small window. More than about eight fields belong on a page.",
     "Buttons that scroll away, or hide under the phone keyboard.",
-    "Text that stops at a hidden limit. Say how much is left, or let people type and tell them what is too long."
+    "Text that stops at a hidden limit. Say how much is left, or let people type and tell them what is too long.",
+    "Going on the moment Continue is pressed. Eyes and hands need three seconds to find the place again.",
+    "A shade over the whole page for a question about one panel."
   ],
   "usedIn": [],
   "goesWith": [
@@ -248,6 +291,46 @@
       "publisher": "Nielsen Norman Group",
       "howUsed": "A sheet keeps the page in sight and is near the thumb, but needs a clear way to close it besides the handle. Reason for the cross in the sheet.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Game Menu",
+      "url": "https://minecraft.wiki/w/Pause_menu",
+      "publisher": "Minecraft Wiki",
+      "howUsed": "The pause menu over the game: back to the game, options, save and quit; the game stands still behind it",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Understanding Success Criterion 2.2.1: Timing Adjustable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+      "publisher": "W3C WAI",
+      "howUsed": "People must be able to turn off, adjust or extend a time limit",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "2 timers, allow 1 to run while game is paused?",
+      "url": "https://forums.unrealengine.com/t/2-timers-allow-1-to-run-while-game-is-paused/755475",
+      "publisher": "Epic Developer Community",
+      "howUsed": "A countdown of 3 seconds before the timer of the level runs, and why it needs its own clock",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tab-Modality and You",
+      "url": "https://blog.chromium.org/2009/12/tab-modality-and-you.html",
+      "publisher": "Chromium Blog",
+      "howUsed": "Why a question should block only the part that needs the answer, first used for sign-in sheets of one tab",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "BlockUI",
+      "url": "https://primeng.org/blockui",
+      "publisher": "PrimeNG",
+      "howUsed": "Blocks one panel or the whole page, and marks it as busy",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1077,6 +1160,243 @@
         "support",
         "projects",
         "accounting"
+      ]
+    },
+    {
+      "id": "blocks-only-its-part",
+      "name": "Dialog that blocks one panel",
+      "usefulness": 45,
+      "idea": "Only the panel the question is about goes dark; the rest of the page can still be used.",
+      "bestFor": "Pages with several independent parts: tasks beside files, consoles with tabs, dashboards, editors with panels.",
+      "avoidWhen": "The answer changes the whole page, or the panel is narrower than about 320 px.",
+      "tradeoffs": {
+        "gains": [
+          "People can look up the answer on the same page",
+          "Other work goes on; nothing is lost by waiting",
+          "It is plain which part the question belongs to"
+        ],
+        "costs": [
+          "Easy to leave unanswered",
+          "Two places want attention at once",
+          "Harder to build well: focus, Escape and closing the panel need rules"
+        ]
+      },
+      "seenIn": [
+        "Chromium (sign-in window of one tab)",
+        "PrimeNG BlockUI (one panel)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The page with its parts side by side: Tasks at the left, Files at the right",
+          "A shade over Files only, cut at its rounded corners",
+          "The window in the middle of that part, at most 400 px wide: question as title, the facts for the answer, two or three buttons",
+          "Tasks beside it: no shade, all of it works"
+        ],
+        "flow": [
+          "Add a file that is already there. Files goes dark and asks: replace it, keep both, or cancel",
+          "Tick a task, add a task, scroll: the question waits",
+          "Answer. The shade goes, the list shows the result, a message says what was done"
+        ],
+        "behaviour": [
+          "Only one question at a time in a part. Two parts can each have one",
+          "The content under the shade cannot be reached by mouse, touch, keyboard or screen reader. Its height does not change",
+          "A press on the shade does not close it: the window moves a little and gets the focus",
+          "When the person opened it, the focus goes to the safe button. When it comes by itself, the focus stays where it is",
+          "Tab leaves the window for the rest of the page: nothing is held",
+          "Escape cancels only while the focus is in this part. Elsewhere it does what it always does",
+          "Leaving the page or closing the part counts as Cancel",
+          "It does not wait for ever: if what it asks about has gone, it closes and says why",
+          "Shade: dark is the usual one. Blurred hides what must not be read. Clear blocks as well, but needs a strong border and shadow, because nothing else shows that the part is locked",
+          "If any other part could change what is asked about, lock the page with a normal dialog instead"
+        ],
+        "states": [
+          "No question",
+          "Same file: replace, keep both or cancel",
+          "Delete: a dangerous answer",
+          "Shade dark, blurred or clear",
+          "On a phone: other tab open, dot on Files"
+        ],
+        "keyboard": [
+          "Tab: through the buttons, then on to the rest of the page",
+          "Escape in this part: cancel",
+          "Enter: presses the focused button"
+        ],
+        "phone": "The parts are tabs. The shade and the window belong to their tab; the other tabs work, and a dot on the tab says that a question waits. Buttons are stacked, the main one on top.",
+        "a11y": [
+          "Role dialog without aria-modal, named by its title and described by the facts",
+          "The locked content is inert",
+          "The tab says \"a question is waiting\"",
+          "After the answer the focus returns to what opened it, or to the first button of the part"
+        ],
+        "copy": [
+          "Put the thing in the title: \"home-page.pdf is already here\"",
+          "Show both versions with size and date, so nobody has to open them",
+          "Buttons say the result: Replace, Keep both"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The question stays inside its tab, with a dot on the tab"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "One of two panes is dimmed, the other works"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A sheet attached to one window; other windows stay free"
+        }
+      ],
+      "alternatives": [
+        "floats-beside-the-work",
+        "one-short-job",
+        "one-thing-to-know",
+        "confirmations/ask-beside-the-button",
+        "drawers/beside-the-page"
+      ],
+      "states": [
+        "default",
+        "blurred",
+        "clear",
+        "delete",
+        "closed"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "pause-screen",
+      "name": "Pause screen",
+      "usefulness": 37,
+      "idea": "Stops what is running and covers it: continue after a countdown, change options, or leave.",
+      "bestFor": "Tests with a clock, lessons, exercise and training sessions, presentations, games.",
+      "avoidWhen": "Nothing runs by itself, or a video only needs its play button.",
+      "tradeoffs": {
+        "gains": [
+          "Time stands still, so nobody has to hurry",
+          "Says what is kept, so leaving is no risk",
+          "The countdown gives time to look at the right place again"
+        ],
+        "costs": [
+          "Three seconds before every return",
+          "In a test it can be used to think longer",
+          "Everything that runs has to be able to stop"
+        ]
+      },
+      "seenIn": [
+        "Minecraft (game menu)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "While running: a bar with the name, the time left and a Pause button with its word",
+          "Paused: the whole screen is covered and blurred, so that nothing can be read",
+          "In the middle: \"Paused\", time left and how much is done, \"Your answers are saved\"",
+          "Three large buttons under each other: Continue, Options, Leave the test",
+          "Options in the same window: show the clock, tell me when one minute is left, large text; Back",
+          "Leave: what waits for you and until when; Stay, Leave and finish later",
+          "Countdown: \"Question 7 goes on in\", a large 3, 2, 1, and Stay paused"
+        ],
+        "flow": [
+          "Press Pause or Escape. Clock, sound and movement stop at once",
+          "Rest, or change an option",
+          "Press Continue. 3, 2, 1, then the clock runs and the question is there again",
+          "Or leave. The list of tests shows it with the time left and \"Go on with the test\", which starts with the countdown"
+        ],
+        "behaviour": [
+          "Everything stops in the same moment: clock, sound, video, movement",
+          "It pauses by itself when the window is hidden, a call comes in or the device goes to sleep, and says so. It never goes on by itself",
+          "The work behind is covered, not only dimmed. In a game or film, where nothing is secret, a dark shade is enough",
+          "One window: Options and Leave replace its content, they do not open a second one",
+          "The countdown runs on its own clock and can be stopped until the last second. The time left does not move during it",
+          "Escape goes one step back. From the first page it means Continue, with the countdown",
+          "A press beside the window does nothing",
+          "What is done is saved at every answer, so leaving needs no other question",
+          "If pauses are limited, say how many are left before the press"
+        ],
+        "states": [
+          "Running",
+          "Paused",
+          "Paused by itself, with the reason",
+          "Options",
+          "Leave",
+          "Countdown",
+          "Left: waiting in the list"
+        ],
+        "keyboard": [
+          "Escape: pause; again: go on, or one step back",
+          "Tab and Enter: the buttons. Continue has the focus",
+          "Space: switch an option"
+        ],
+        "phone": "The same, with buttons over the full width. Pause stays in the bar at the top. The countdown fills the middle.",
+        "a11y": [
+          "A modal dialog named Paused; the focus goes to Continue and afterwards back to the question",
+          "\"Goes on in 3 seconds\" is read out once, not every number",
+          "With reduced motion the numbers change without growing",
+          "The pause itself helps people who need more time"
+        ],
+        "copy": [
+          "\"Continue\", \"Options\", \"Leave the test\": the same words every time",
+          "Always say what is kept, with numbers: \"12:34 left, 6 of 10 answered\"",
+          "\"Leave and finish later\" when it can be finished later; \"End the test\" when it cannot"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Pause button at the top, large buttons in the middle; an incoming call pauses it"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Play/pause on the remote opens it; up and down between three lines"
+        },
+        {
+          "formFactor": "console",
+          "ref": "",
+          "how": "The menu button opens it; continue, options, leave, with the pad"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A press on the side button or both buttons pauses a workout: resume and end"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Pause\" and \"go on\"; it says how much is left"
+        }
+      ],
+      "alternatives": [
+        "one-thing-to-know",
+        "media-players/tap-controls",
+        "quizzes/test-with-question-navigator",
+        "confirmations/interruption-page"
+      ],
+      "states": [
+        "default",
+        "running",
+        "options",
+        "counting",
+        "leave",
+        "by-itself",
+        "left"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "education",
+        "health",
+        "any"
       ]
     }
   ],

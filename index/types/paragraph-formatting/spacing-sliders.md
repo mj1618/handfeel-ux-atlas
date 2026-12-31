@@ -70,7 +70,7 @@ The panel is a low sheet at the bottom. Both sliders are in reach of the thumb a
 ## The same job elsewhere
 
 - phone and tablet: The same sheet, the usual form in design apps.
-- reading an article: The reader sets line spacing for their own screen. See [Reading comfort and accessibility reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md): Make text easier to read, keep it that way, and fix what stops people.
+- reading an article: The reader sets line spacing for their own screen. See [Reading comfort and accessibility reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md): Make text and colours easier to read, keep it that way, and fix what stops people.
 - Equivalent to [Paragraph dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/paragraph-formatting/paragraph-dialog.md): Type exact points before and after, and choose a line rule. The text changes while you type.
 
 ## Also consider

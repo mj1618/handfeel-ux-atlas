@@ -4,7 +4,7 @@
 Move around something larger than the screen, and look at it closely.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: zoom controls, zoom buttons, pinch to zoom, pinch to zoom view, pan and zoom surface, zoomable canvas, infinite canvas, drag to pan, double tap to zoom, wheel zoom, scroll to zoom, ctrl scroll zoom, cooperative gestures, minimap, overview map, bird’s eye view, zoom to fit, zoom to area, optical zoom, image zoom, map navigation.
+6 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: zoom controls, zoom buttons, pinch to zoom, pinch to zoom view, pan and zoom surface, zoomable canvas, infinite canvas, drag to pan, double tap to zoom, wheel zoom, scroll to zoom, ctrl scroll zoom, cooperative gestures, minimap, overview map, bird’s eye view, zoom to fit, zoom to area, optical zoom, image zoom, map navigation, hand tool, pan tool, space and drag, space-drag, grab to move, middle mouse button pan, pan mode, select tool.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the plan or map is one part of a page that scrolls: **Ctrl and wheel zoom in a page** (`wheel-zoom-in-a-page`). The page keeps scrolling. A map that takes the wheel traps the reader.
 - If people work close up for a long time in something very large: **Minimap** (`overview-map`). The small map says where they are, and one drag goes to the other end.
 - If it has clear parts, such as rooms, areas or steps: **Press an area to zoom to it** (`zoom-to-area`). One press shows a part in full. Nobody has to aim, drag or get lost.
+- If a plain drag already does something else: it selects, moves or draws: **Hand tool, or Space and drag** (`hand-tool`). The hand moves the view without touching the work, and Space borrows it for a second.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Zoom buttons and drag | Buttons, wheel, pinch, keys | Percentage | Yes | No, wants the screen | Medium |
 | Pinch and double tap | Fingers on the picture | Nothing | Yes, double tap | Only opened in full | High: gestures must feel right |
 | Ctrl and wheel zoom in a page | Ctrl and wheel, or buttons | Nothing | Yes, buttons | Yes, made for it | Medium |
+| Hand tool, or Space and drag | Buttons, wheel, pinch, keys | Percentage | Yes, hand button | No, wants the screen | High: tools must take turns |
 | Minimap | Buttons, wheel, pinch, keys | Frame on a small map | Yes | No, wants the screen | High: second drawing |
 | Press an area to zoom to it | Press a part or its name | Name of the part, way back | Yes | Yes | Medium: parts need data |
 
@@ -42,12 +44,17 @@ No buttons: pinch to any size, or double tap a spot to go in and again to come b
 The wheel scrolls the page past the plan. With Ctrl it zooms where the pointer is. Best for: Maps, plans and diagrams inside an article, a contact page or a record. Avoid when: The plan is the whole screen: let the wheel work without a key.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/wheel-zoom-in-a-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/previews/wheel-zoom-in-a-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/previews/wheel-zoom-in-a-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/wheel-zoom-in-a-page.html)
 
-### 4. Minimap (`overview-map`)
+### 4. Hand tool, or Space and drag (`hand-tool`)
+
+Pick the hand, or hold Space, and a drag moves the view, never the things on it. Best for: Editors where a plain drag already selects, moves or draws. Avoid when: People only look at it. Then a plain drag should move the view.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/hand-tool.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/previews/hand-tool.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/previews/hand-tool-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/hand-tool.html)
+
+### 5. Minimap (`overview-map`)
 
 A small map in the corner shows all of it. Drag its frame to go somewhere else. Best for: Large boards, flows, site plans and drawings worked on close up. Avoid when: It fits on two screens, or is mostly viewed on phones.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/overview-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/previews/overview-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/previews/overview-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/overview-map.html)
 
-### 5. Press an area to zoom to it (`zoom-to-area`)
+### 6. Press an area to zoom to it (`zoom-to-area`)
 
 Press a room, on the plan or in the list, and it fills the view. One button leads back. Best for: Things with clear parts: floors, venues, sites, body maps, process charts, org charts. Avoid when: People need any spot at any size, as in drawings and photos.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/zoom-to-area.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/previews/zoom-to-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/previews/zoom-to-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/zoom-to-area.html)
@@ -64,6 +71,7 @@ Press a room, on the plan or in the list, and it fills the view. One button lead
 - Steps of 10%: ten presses for one look. Half as large again is right
 - Labels that grow to giant size or shrink to dust. Keep names readable at every size
 - A blurred picture up close, because only the small one was loaded
+- A plain drag that sometimes moves the view and sometimes the work. Say which, and give the view a way of its own
 
 ## Often used with it
 

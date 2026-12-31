@@ -92,6 +92,7 @@ A sheet of nearly full height. Each choice moves under its row, the count stands
 - [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/cancel-and-settle.md): One dialog asks why, and what happens to the money, the booked time and the customer.
 - Alternative to [Close with a result (resolution)](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/close-with-a-result.md): Closing asks how it ended: done, duplicate, will not do. Then the one thing that result needs.
 - Alternative to [Delete account flow](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
+- Alternative to [Record page with where-used list](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/used-in-these-places.md) in Record pages and their headers: A count and a list say what depends on this record, before you change or remove it.
 
 ## Tested by agents, not by people
 

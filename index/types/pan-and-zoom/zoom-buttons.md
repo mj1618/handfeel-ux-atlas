@@ -3,7 +3,7 @@
 
 Minus, percentage and plus in a corner. Drag to move, or use the wheel, a pinch or keys.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans, boards, diagrams and maps that fill the screen
@@ -81,4 +81,5 @@ One finger moves, two zoom. The bar stays at the bottom right with 44 px buttons
 - [Ctrl and wheel zoom in a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/wheel-zoom-in-a-page.md): The wheel scrolls the page past the plan. With Ctrl it zooms where the pointer is.
 - [Zoom control](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/zoom-control.md) in Row density and display settings: Minus, slider and plus under the sheet make everything in it smaller or larger.
 - Alternative to [Pinch to zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/pinch-to-zoom.md) in Touch gestures: Two fingers apart make it larger, a double tap jumps to a spot, one finger moves it.
+- Alternative to [Hand tool, or Space and drag](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/hand-tool.md): Pick the hand, or hold Space, and a drag moves the view, never the things on it.
 - Alternative to [Press an area to zoom to it](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/zoom-to-area.md): Press a room, on the plan or in the list, and it fills the view. One button leads back.

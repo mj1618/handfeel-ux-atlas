@@ -4,7 +4,7 @@
 See who changed an important setting, have a second person agree, and put it back.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: settings change history, configuration history, settings audit, settings audit log, revert setting, roll back settings, two-person approval, four eyes, four-eyes principle, dual control, dual approval, multi-party approval, quorum, settings change with approval, maker checker, transport dialog, staging to production, promote configuration, manager PIN, security delay, cooling-off period.
+7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: settings change history, configuration history, settings audit, settings audit log, revert setting, roll back settings, two-person approval, four eyes, four-eyes principle, dual control, dual approval, multi-party approval, quorum, settings change with approval, maker checker, transport dialog, staging to production, promote configuration, manager PIN, security delay, cooling-off period, release bundle, change set, content release, staged configuration, staged rollout of settings, publish together.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a setting changes what customers pay or see, and can be tried first: **Move settings from test to live** (`test-to-live`). You try it in test, then move only the settings that are ready.
 - If the second person stands beside you and it has to happen now: **Second person signs in with you** (`second-person-signs-in`). Their own code on your screen settles it in half a minute.
 - If there is no second person who is always there: **Waiting period that anyone can stop** (`waiting-period`). Time does the checking: everybody is told, and anybody can stop it.
+- If a setting and the texts about it have to change in the same moment: **Several changes put live together** (`several-changes-as-one`). They are collected under one name, tried together, and go live or come back as one.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Settings change log with undo | After the change | Not needed | At once | One press per line | Finding any change | Medium: every value in words |
 | Last-changed note under a setting | After the change | Not needed | At once | One press at the setting | One setting that looks wrong | Low |
 | Approval by a second admin | Before the change | Yes, from anywhere | When somebody agrees | Ask again | Money, access, deleting | Medium: requests and messages |
+| Several changes put live together | Before the change | Optional | When the bundle goes live | One press for the bundle | Settings with their texts | High: preview and steps |
 | Move settings from test to live | Before the change | Optional | When you move it | One press for the whole move | Settings customers feel | High: a real test copy |
 | Second person signs in with you | Before the change | Yes, beside you | At once | Do it again together | Shops and counters | Low: codes and a lock |
 | Waiting period that anyone can stop | Before the change | Not needed | After two days | Stop it before the day | Small teams, sole owners | Medium: timer and messages |
@@ -44,17 +46,22 @@ Under each setting: who changed it, when, what it was, and a button to put it ba
 You ask, another admin sees old and new value and says yes. Until then nothing changes. Best for: Payout accounts, sign-in rules, deleting data, permissions: changes that cost a lot when one person is wrong or tricked. Avoid when: Only one person has the rights, or the change cannot wait for somebody to answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes/second-admin-approval.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/previews/second-admin-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/previews/second-admin-approval-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/second-admin-approval.html)
 
-### 4. Move settings from test to live (`test-to-live`)
+### 4. Several changes put live together (`several-changes-as-one`)
+
+Collect linked settings and texts under one name, try them as one, then put all live or take all back. Best for: Changes that only make sense together: a delivery limit with the line in the basket and the email that mention it. Avoid when: One setting changes on its own. A name and a bundle for one value is only extra work.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes/several-changes-as-one.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/previews/several-changes-as-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/previews/several-changes-as-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/several-changes-as-one.html)
+
+### 5. Move settings from test to live (`test-to-live`)
 
 Each setting has a test value and a live value. Tick what differs and move it to live. Best for: Prices, tax, checkout, automations: settings that customers feel and that can be tried out first. Avoid when: There is no test place where the setting really does something. A copy nobody tries is only extra work.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes/test-to-live.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/previews/test-to-live.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/previews/test-to-live-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/test-to-live.html)
 
-### 5. Second person signs in with you (`second-person-signs-in`)
+### 6. Second person signs in with you (`second-person-signs-in`)
 
 Somebody beside you types their own code on your screen, and the change counts at once. Best for: Shops, warehouses, clinics and offices where the second person is a few steps away and the change is needed now. Avoid when: People work from different places, or codes get shared. Then ask for approval instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes/second-person-signs-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/previews/second-person-signs-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/previews/second-person-signs-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/second-person-signs-in.html)
 
-### 6. Waiting period that anyone can stop (`waiting-period`)
+### 7. Waiting period that anyone can stop (`waiting-period`)
 
 The change is announced now and counts in two days. Anybody who was told can stop it. Best for: Small teams and owners on their own, where no second person is always there to agree: payout account, owner, sign-in email. Avoid when: The change is urgent, or stopping it later is just as easy as stopping it now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes/waiting-period.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/previews/waiting-period.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/previews/waiting-period-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/setting-changes/waiting-period.html)
@@ -69,9 +76,10 @@ The change is announced now and counts in two days. Anybody who was told can sto
 - Sending the warning only to the address that was just changed.
 - A setting that can lock everybody out, such as an address rule, needs a way back by itself: undo it after a minute unless somebody confirms.
 - A request that waits for ever. Give it an end and say so at the start.
+- A bundle that overwrites what somebody else changed meanwhile, without asking.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [A/B tests and feature rollouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md), [Sample data and going live](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=setting-changes. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.json

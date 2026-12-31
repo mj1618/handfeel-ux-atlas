@@ -3,7 +3,7 @@
 
 One page with photos, title, condition, price and delivery, and the buyer's view beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces for everything, and people who sell often.
@@ -86,6 +86,6 @@ One column, photos three in a row, no preview at the side. The camera opens from
 - [Photo first, filled in for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/photo-first-listing.md): Take a photo. Title, category, text and price are written for you to check.
 - [Two-column product editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/page-with-side-facts.md) in Product and variant editors: What shoppers see on the left. Status, places to sell and grouping on the right.
 - [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/copy-and-change.md) in Product and variant editors: Copy a similar product, then see what must differ and what still fits the old one.
+- Alternative to [My adverts and how they do](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/my-adverts.md): All your adverts with views, saves and questions, and one next step for each.
 - Alternative to [Match the catalogue](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/match-the-catalogue.md): Find the exact product by name or barcode, then add only its condition and your price.
 - Alternative to [One question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/one-question-per-screen.md): Six short questions, one at a time, then an overview before it goes up for sale.
-- Alternative to [First listing, then the account](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-onboarding/first-listing-then-account.md) in Becoming a seller: Write the listing first; email comes at Publish, bank and ID at the first sale.

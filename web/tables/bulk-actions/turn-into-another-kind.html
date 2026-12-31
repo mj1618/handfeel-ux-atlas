@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn orders into another kind of record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .kind { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 48px; align-items: start; } .two > * { min-width: 0; } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .map { display: grid; margin-top: 8px; } .map__row { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 220px); gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .map__row > * { min-width: 0; } .map__row > .ui-icon { color: var(--text-muted); } .map__row .ui-select, .map__row .ui-control { width: 100%; } .map__row .ui-error { grid-column: 3; margin: 0; } .map__row small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .map__row.sub { padding-left: 20px; border-top: 0; padding-top: 0; } .map__row b { font-weight: var(--fw-medium); }
+  .new { color: var(--text-muted); font-size: var(--fs-13); } details { border-block: 1px solid var(--line); } summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; } details p { margin: 0 0 12px; color: var(--text-muted); text-wrap: pretty; }
+  .one { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .one__head { display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); } .one__head h2 { flex: 1; min-width: 0; } .one dl { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px 12px; margin: 0; padding: 12px 16px 16px; } .one dt { color: var(--text-muted); } .one dd { margin: 0; overflow-wrap: anywhere; } .one dd.was { text-decoration: line-through; color: var(--bad); } .one dt.cut { color: var(--bad); }
+  .one mark { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); color: inherit; border-radius: 3px; box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 14%, var(--surface)); }
+  .stay { margin-top: 16px; } .go { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 12px 0; border-top: 1px solid var(--line); background: var(--bg); } .go p { flex: 1; min-width: 0; margin: 0; } .go .lost { color: var(--bad); font-weight: var(--fw-medium); }
+  .done { max-width: 640px; } .done td .ui-icon { vertical-align: middle; color: var(--text-muted); }
+  @media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+  @media (max-width: 560px) { .map__row { grid-template-columns: minmax(0, 1fr); } .map__row > .ui-icon { display: none; } .map__row .ui-error { grid-column: 1; } .go { flex-wrap: wrap; margin-inline: -16px; padding: 10px 16px; } .go p { flex: 1 1 100%; } .go .ui-btn { flex: 1; } main.ui-page { padding-bottom: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#orders" data-soon>Open orders</a></li><li aria-current="page">Turn into</li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1" id="h"></h1></div></header>
+  <div id="work">
+    <div class="kind"><span id="kl">Turn them into</span><span class="ui-segment" role="group" aria-labelledby="kl" id="kind"><button data-value="quote" aria-pressed="true">Quotes</button><button data-value="repeat" aria-pressed="false">Repeat orders</button></span></div>
+    <div class="two" style="margin-top:24px"><section aria-labelledby="mh"><h2 id="mh">These do not fit by themselves</h2><div class="map" id="map"></div><details><summary id="fits"></summary><p id="fitl"></p></details><div id="stay" class="stay"></div></section><section class="one" aria-labelledby="oh" id="one"></section></div>
+    <div class="go" data-ui-foot><p id="lost" role="status"></p><button class="ui-btn ui-btn--lg" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+  </div>
+  <div class="done ui-stack" id="done" hidden></div>
+</main>
+<script>
+  // An online shop: 318 orders, the same in every option. 230 are open, 88 have been shipped.
+  const COMPANIES = ['Harbour Cafe', 'Northside Dental', 'Green Street Bakery', 'St Mary’s Primary School Parents and Friends Association', 'Riverside Property Management', 'Lake Road Medical Centre', 'Brightside Childcare', 'City Gym'];
+  const PEOPLE = ['Sarah Mitchell', 'Daniel Wong', 'Emma O’Connor', 'Tom Baker', 'Olivia Brown', 'Ahmed Hassan', 'Grace Taylor', 'Lucas Martin'];
+  const STAFF = ['Mia Chen', 'Jack Wilson', 'Priya Patel', 'Tom Harris', 'Ella Nguyen', 'Sam Carter'], WAREHOUSES = ['Sydney', 'Melbourne'];
+  const TODAY = ui.date.today();
+  const ORDERS = (() => {
+    let s = 20261228; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)], out = [];
+    for (let i = 0; i < 318; i++) {
+      const sent = i < 88, day = sent ? -28 + Math.floor(i * 20 / 88) : -7 + Math.floor((i - 88) * 8 / 230), firm = sent || rnd() < .45, items = 1 + Math.floor(rnd() * 6);
+      out.push({ day, date: ui.date.addDays(TODAY, day), mins: day ? 420 + Math.floor(rnd() * 840) : 420 + Math.floor(rnd() * 420), customer: firm ? COMPANIES[(i * 3 + Math.floor(rnd() * 3)) % 8] : PEOPLE[(i * 5 + Math.floor(rnd() * 3)) % 8], firm, items,
+        total: Math.round(items * (18 + rnd() * 74) * 20) / 20, wh: rnd() < .58 ? 'Sydney' : 'Melbourne', who: sent || rnd() < .75 ? pick(STAFF) : null, email: rnd() > .06,
+        state: sent ? (i < 61 ? 'Invoiced' : 'Shipped') : rnd() < .72 + day / 12 ? 'To pack' : 'Packed', tags: [firm ? 'Wholesale' : 'Retail'], note: '' });
+    }
+    return out.sort((a, b) => a.day - b.day || a.mins - b.mins).map((t, i) => ({ ...t, id: 4101 + i, ship: ui.date.addDays(t.date, t.items > 3 ? 9 : 8), inv: t.state === 'Invoiced' ? `INV-${2170 + i}` : null,
+      hold: i === 64 || i === 73 ? 'Refund still open' : i === 69 ? 'No billing address' : null })).reverse();   // newest first
+  })();
+  const esc = ui.escape, by = (id) => document.getElementById(id);
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  const dayText = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const orders = (n) => `${n.toLocaleString('en-AU')} order${n === 1 ? '' : 's'}`, pieces = (t) => `${t.items} item${t.items === 1 ? '' : 's'}`;
+  const STATUS = { 'To pack': '', Packed: ' ui-status--part', Shipped: ' ui-status--done', Invoiced: ' ui-status--done', Cancelled: ' ui-status--stopped' };
+  const statusOf = (t) => `<span class="ui-status${STATUS[t.state]}">${t.state}</span>`;
+
+const S = ORDERS.filter((t) => t.state === 'To pack' || t.state === 'Packed'), PICK = [3, 5, 8, 11, 14, 16].map((i, k) => Object.assign(S[i], { po: k % 2 ? null : `PO-${6200 + S[i].id % 100}`, label: k === 5, who: S[i].who ?? 'Ella Nguyen', note: k === 0 ? 'Leave at reception.' : '' }));
+if (!PICK.some((t) => t.state === 'Packed' && !t.label)) PICK[1].state = 'Packed'; PICK[0].state = 'To pack'; PICK[5].state = 'Packed';
+const GO = PICK.filter((t) => !t.label), STAY = PICK.filter((t) => t.label), NOTE = 'note', OUT = 'out', $ = (s, el = document) => el.querySelector(s);
+/** What each order field can become. "note" writes it into the note, "out" loses it. The first choice never loses anything. */
+const FIELDS = { ship: ['Ship by', (t) => dayText(t.ship)], wh: ['Warehouse', (t) => t.wh], po: ['Their order number', (t) => t.po] };
+const KIND = {
+  quote: { one: 'quote', many: 'quotes', code: 'Q-', start: 1031, owner: 'Owner', fits: ['Customer', 'Items and prices', 'Assigned to, as Owner', 'Tags', 'Note', 'Messages and files'], status: ['Draft', 'Sent', 'Accepted'], put: { ship: 'Delivery date' }, need: 'until', needName: 'Valid until', needWhy: 'Every quote needs one' },
+  repeat: { one: 'repeat order', many: 'repeat orders', code: 'R-', start: 208, owner: 'Assigned to', fits: ['Customer', 'Items and prices', 'Assigned to', 'Warehouse', 'Tags', 'Note', 'Messages and files'], status: ['Active', 'Paused'], put: { ship: 'First delivery' }, same: ['wh'], need: 'often', needName: 'How often', needWhy: 'Every repeat order needs one' } };
+const fresh = () => ({ quote: { ship: 'put', wh: OUT, po: NOTE, state: { 'To pack': 'Draft', Packed: 'Draft' }, need: '2027-01-27' }, repeat: { ship: 'put', wh: 'same', po: NOTE, state: { 'To pack': 'Active', Packed: 'Active' }, need: '' } });
+let kind = 'quote', choice = fresh(), at = 0, tried = false; const K = () => KIND[kind], C = () => choice[kind], asked = () => Object.keys(FIELDS).filter((f) => !(K().same ?? []).includes(f)), tally = (f) => Object.entries(Object.groupBy(GO.filter((t) => FIELDS[f][1](t)), (t) => FIELDS[f][1](t))).map(([v, l]) => `${v} ${l.length}`);
+const needText = () => (kind === 'quote' ? (C().need ? dayText(ui.date.fromIso(C().need)) : '') : C().need), lost = () => asked().filter((f) => C()[f] === OUT);
+function opts(f) { const name = FIELDS[f][0], p = K().put[f]; return [p && ['put', p], [NOTE, 'Write it into the note'], [OUT, 'Leave it out']].filter(Boolean).map(([v, t]) => `<option value="${v}"${C()[f] === v ? ' selected' : ''}>${t}</option>`).join(''); }
+const arrow = ui.icon('arrow-right', 'sm'), row = (name, small, ctl, cls = '') => `<div class="map__row ${cls}"><div><b>${name}</b>${small ? `<small>${small}</small>` : ''}</div>${arrow}${ctl}</div>`;
+function map() {
+  const states = Object.groupBy(GO, (t) => t.state);
+  by('map').innerHTML = Object.entries(states).map(([s, l]) => row(`Status “${s}”`, orders(l.length), `<span class="ui-select"><select data-s="${s}" aria-label="Status ${s} becomes">${K().status.map((x) => `<option${C().state[s] === x ? ' selected' : ''}>${x}</option>`).join('')}</select></span>`)).join('')
+    + asked().map((f) => { const l = tally(f), n = GO.filter((t) => FIELDS[f][1](t)).length; return row(FIELDS[f][0], l.length < 3 ? l.join(', ') : `on ${orders(n)}`, `<span class="ui-select"><select data-f="${f}" aria-label="${FIELDS[f][0]} goes to">${opts(f)}</select></span>`); }).join('')
+    + `<div class="map__row"><label for="need"><b>${K().needName}</b><small>${K().needWhy}</small></label><span class="ui-icon"></span>${kind === 'quote' ? `<div class="ui-control" data-ui-date><input class="ui-input" id="need" data-value="${C().need}" data-min="2026-12-28" placeholder="Such as 27 Jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div>` : `<span class="ui-select"><select id="need"><option value=""${C().need ? '' : ' selected'} disabled>Choose</option>${['Every week', 'Every 2 weeks', 'Every month'].map((x) => `<option${C().need === x ? ' selected' : ''}>${x}</option>`).join('')}</select></span>`}<p class="ui-error" id="nerr" hidden>${ui.icon('alert', 'sm')}<span>${kind === 'quote' ? 'Say until when the price holds.' : 'Say how often it is delivered.'}</span></p></div>`;
+  by('fits').textContent = `${K().fits.length} fields fit as they are`; by('fitl').textContent = K().fits.join(', ') + '.';
+  by('stay').innerHTML = STAY.map((t) => `<div class="ui-alert ui-alert--warn">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">#${t.id}, ${esc(t.customer)}, stays an order</p><p>Its shipping label is printed. Cancel the label first.</p></div></div>`).join('');
+}
+function look() {
+  const t = GO[at], c = C(), extra = asked().filter((f) => c[f] === NOTE && FIELDS[f][1](t)).map((f) => `${FIELDS[f][0]}: ${FIELDS[f][1](t)}.`), hit = (x) => `<mark>${x}</mark>`, line = (a, b) => `<dt>${a}</dt><dd>${b}</dd>`;
+  by('one').innerHTML = `<div class="one__head"><h2 id="oh">#${t.id} becomes ${K().code}${K().start + at}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="pb" aria-label="Order before" ${at ? '' : 'disabled'}>${ui.icon('chevron-left')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="nb" aria-label="Next order" ${at < GO.length - 1 ? '' : 'disabled'}>${ui.icon('chevron-right')}</button></div><dl>${line('Customer', esc(t.customer))}${line('Items', `${pieces(t)}, ${ui.money(t.total)}`)}${line('Status', hit(c.state[t.state]))}${line(K().owner, esc(t.who))}${asked().filter((f) => c[f] === 'put').map((f) => line(K().put[f], hit(FIELDS[f][1](t)))).join('')}${(K().same ?? []).map((f) => line(FIELDS[f][0], FIELDS[f][1](t))).join('')}${line(K().needName, needText() ? hit(needText()) : '<span class="ui-muted">Not set yet</span>')}${line('Tags', t.tags.join(', '))}${line('Note', [esc(t.note), extra.length ? hit(esc(extra.join(' '))) : ''].filter(Boolean).join(' ') || '<span class="ui-muted">None</span>')}${lost().filter((f) => FIELDS[f][1](t)).map((f) => `<dt class="cut">${FIELDS[f][0]}</dt><dd class="was"><span class="ui-sr">Lost: </span>${FIELDS[f][1](t)}</dd>`).join('')}</dl>`;
+  const l = lost(); by('lost').className = l.length ? 'lost' : 'ui-muted'; const say = l.length ? `Lost: ${l.map((f) => `${FIELDS[f][0].toLowerCase()} on ${orders(GO.filter((x) => FIELDS[f][1](x)).length)}`).join(', ')}` : 'Nothing is lost'; if (by('lost').textContent !== say) by('lost').textContent = say;
+  by('h').textContent = `Turn ${orders(GO.length)} into ${K().many}`; by('go').textContent = `Turn ${GO.length} into ${K().many}`;
+}
+const err = (on) => { by('nerr').hidden = !on; by('need').setAttribute('aria-invalid', on); on ? by('need').setAttribute('aria-describedby', 'nerr') : by('need').removeAttribute('aria-describedby'); };
+function setKind(k) { kind = k; by('kind').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); map(); look(); }
+function finish() {
+  if (!C().need || by('need').getAttribute('aria-invalid') === 'true') { err(true); by('need').focus(); return; }
+  by('work').hidden = true; by('done').hidden = false; by('h').textContent = `${GO.length} orders are ${K().many} now`;
+  by('done').innerHTML = `<table class="ui-table"><thead><tr><th>Was</th><th>Is now</th><th>Customer</th></tr></thead><tbody>${GO.map((t, i) => `<tr><td class="ui-num">#${t.id}</td><td><a class="ui-link ui-num" href="#new" data-soon>${K().code}${K().start + i}</a></td><td>${esc(t.customer)}</td></tr>`).join('')}</tbody></table><p class="ui-muted" style="margin:0">Links to the old numbers open the ${K().one}. ${lost().length ? 'What was left out stays in the history of each one.' : ''} You can turn them back until 27 January.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" id="undo">Turn them back into orders</button></div>`;
+  by('undo').onclick = () => { by('done').hidden = true; by('work').hidden = false; look(); by('h').focus({ focusVisible: false }); ui.toast(`${orders(GO.length)} restored, with every field`); }; scrollTo(0, 0); by('h').focus({ focusVisible: false }); ui.settle(by('done'));
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const s = ui.state; if (s === 'nothing-lost') choice.quote.wh = NOTE; if (s === 'answer-missing') choice.quote.need = ''; setKind(s === 'repeat-orders' ? 'repeat' : 'quote');
+  by('kind').addEventListener('ui:change', (e) => setKind(e.detail.value));
+  by('map').addEventListener('change', (e) => { const { f, s: st } = e.target.dataset; if (f) C()[f] = e.target.value; else if (st) C().state[st] = e.target.value; else if (e.target.matches('select')) { C().need = e.target.value; err(false); } look(); });
+  by('map').addEventListener('ui:change', (e) => { C().need = e.detail.value ?? ''; if (C().need) err(false); look(); });
+  by('one').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; at += b.id === 'nb' ? 1 : -1; look(); const same = by(b.id); (same.disabled ? by(b.id === 'nb' ? 'pb' : 'nb') : same).focus(); });
+  by('go').onclick = finish; by('cancel').onclick = () => { choice = fresh(); at = 0; setKind(kind); ui.toast('Nothing was changed. The orders stay orders.'); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-soon]')) { e.preventDefault(); ui.toast('Not part of this demo'); } });
+  if (s === 'answer-missing') queueMicrotask(() => err(true)); if (s === 'done') finish();
+});
+</script>
+</body>
+</html>

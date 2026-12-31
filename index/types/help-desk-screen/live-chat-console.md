@@ -3,7 +3,7 @@
 
 Up to four chats side by side, each with its own reply box and a clock for who waits.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: People on chat duty who hold two to four short conversations at once

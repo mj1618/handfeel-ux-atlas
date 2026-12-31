@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave types setup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all leave options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 112px; } .h1 { font-size: 22px; line-height: 29px; } }
+
+  /* ---- this option ---- */
+  [hidden] { display: none !important; }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-6); }
+  .cols { display: grid; grid-template-columns: 236px minmax(0, 1fr) 300px; gap: var(--sp-8); align-items: start; } .cols > * { min-width: 0; }
+  .kinds .ui-list__row { width: 100%; text-align: left; } .kinds .ui-list { margin-left: calc(-1 * var(--sp-3)); } .kinds .off { color: var(--text-muted); }
+  .set { padding: 0 var(--sp-8); border-inline: 1px solid var(--line); min-height: 560px; } .set .ui-fields { margin-top: var(--sp-5); }
+  .set fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .set legend { padding: 0; margin-bottom: 6px; font-weight: var(--fw-medium); } .inl { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .inl .ui-input { width: 64px; } .opts { display: grid; gap: 4px; } .opts > .ui-choice { min-height: 36px; align-items: center; } .days { display: grid; grid-template-columns: 110px auto; gap: var(--sp-4); align-items: center; }
+  .res .ui-select { margin: var(--sp-3) 0 var(--sp-5); width: 100%; } .big { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+  .run { width: 100%; border-collapse: collapse; margin-top: var(--sp-4); font-variant-numeric: tabular-nums; } .run td, .run th { padding: 7px 0; border-top: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .run td:last-child { text-align: right; padding-left: 12px; white-space: nowrap; } .run small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .run .end td, .run .end th { color: var(--bad); }
+  .res .quiet { margin-top: var(--sp-3); } .backb { display: none; } .last { margin-top: var(--sp-10); }
+  .off-b { margin: var(--sp-6) 0; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 210px minmax(0, 1fr); } .res { grid-column: 2; padding: var(--sp-6) 0 0 var(--sp-8); border-top: 1px solid var(--line); } .set { border-right: 0; padding-right: 0; min-height: 0; } }
+  @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .set { padding: 0; border: 0; } .res { grid-column: 1; padding-left: 0; } .cols:not(.is-open) :is(.set, .res), .cols.is-open .kinds { display: none; } .cols:not(.is-open) .set { display: none; } .backb { display: inline-flex; margin: 0 0 var(--sp-3) -12px; } .page-open .head { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <header class="head"><div><h1 class="h1">Kinds of leave</h1><p class="quiet">For 62 people. The leave year runs from 1 April to 31 March.</p></div><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add a kind</button></header>
+  <div class="cols" id="cols">
+    <nav class="kinds" aria-label="Kinds of leave"><ul class="ui-list" id="list"></ul></nav>
+    <form class="set" id="form" novalidate>
+      <button class="ui-btn ui-btn--ghost backb" type="button" id="back"><i data-ui-icon="arrow-left"></i>Kinds of leave</button>
+      <h2 class="h2" id="ft" tabindex="-1"></h2>
+      <div class="ui-fields">
+        <div class="ui-field"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name"></div>
+        <div class="ui-field"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="paid"><span>Paid</span></label></div>
+        <div class="ui-field" id="daysf"><label class="ui-label" for="days">Days a year, full time</label><div class="days"><input class="ui-input ui-input--num" id="days" inputmode="decimal"><label class="ui-choice"><input class="ui-check" type="checkbox" id="nolimit"><span>No limit</span></label></div></div>
+        <div class="ui-field lim"><label class="ui-choice"><input class="ui-check" type="checkbox" id="part"><span>Fewer for people who work part time</span></label></div>
+        <div class="ui-field lim"><label class="ui-label" for="build">How they build up</label><span class="ui-select"><select id="build"><option value="month">A twelfth on the 1st of each month</option><option value="year">All on 1 April</option><option value="tenure">All on 1 April, one more day each 2 years</option></select></span></div>
+        <fieldset class="ui-field lim" id="restf"><legend>Days left on 31 March</legend><div class="opts">
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="rest" value="end"><span>End</span></label>
+          <div class="ui-choice"><input class="ui-radio" type="radio" name="rest" value="some" id="some"><span class="inl"><label for="some">Up to</label><input class="ui-input ui-input--num ui-input--sm" id="keep" inputmode="decimal" aria-label="Most days that move on"><label for="some">move on</label></span></div>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="rest" value="all"><span>All move on</span></label></div></fieldset>
+        <div class="ui-field"><label class="ui-label" for="who">Who says yes</label><span class="ui-select"><select id="who"><option value="none">Nobody, it is only recorded</option><option value="lead">The person’s manager</option><option value="hr">The manager, then HR</option></select></span></div>
+      </div>
+      <button class="ui-btn ui-btn--danger-quiet off-b" type="button" id="off"></button>
+      <div class="ui-savebar" id="bar" hidden><p id="bart"></p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div>
+    </form>
+    <section class="res" aria-labelledby="rt"><h2 class="h2" id="rt">What it gives</h2><span class="ui-select"><select id="person" aria-label="Employee to check with"><option value="mei">Mei-Lin Hartono, 3 days a week</option><option value="tom">Tom Abernathy, full time, here 5 years</option><option value="new">New person, full time, from 1 Sep</option></select></span><div id="res" aria-live="polite"></div></section>
+  </div>
+  <p class="quiet last">Example rules, not legal advice. The law of each country sets the least you can give.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, r1 = (n) => Math.round(n * 10) / 10, S = ui.state, ds = (n) => `${r1(n)} ${r1(n) === 1 ? 'day' : 'days'}`;
+const K = [
+  { name: 'Annual leave', paid: true, days: 20, nolimit: false, part: true, build: 'month', rest: 'some', keep: 5, who: 'lead', on: true },
+  { name: 'Sick leave', paid: true, days: 10, nolimit: false, part: true, build: 'year', rest: 'all', keep: 5, who: 'none', on: true },
+  { name: 'Study leave', paid: true, days: 3, nolimit: false, part: false, build: 'year', rest: 'end', keep: 0, who: 'hr', on: true },
+  { name: 'Moving house', paid: true, days: 1, nolimit: false, part: false, build: 'year', rest: 'end', keep: 0, who: 'lead', on: true },
+  { name: 'Unpaid leave', paid: false, days: 0, nolimit: true, part: false, build: 'year', rest: 'end', keep: 0, who: 'hr', on: true },
+  { name: 'Birthday off', paid: true, days: 1, nolimit: false, part: false, build: 'year', rest: 'end', keep: 0, who: 'none', on: false }];
+const P = { mei: { f: 'Mei-Lin', part: .6, from: 0, years: 1 }, tom: { f: 'Tom', part: 1, from: 0, years: 5 }, new: { f: 'The new person', part: 1, from: 5, years: 0 } };
+let cur = 0, k = { ...K[0] }, fresh = false;
+const words = (t) => !t.on ? 'Not in use' : t.nolimit ? 'No limit, unpaid'.replace(', unpaid', t.paid ? '' : ', unpaid') : `${ds(t.days)}, ${t.build === 'month' ? 'monthly' : 'on 1 April'}`;
+/* A whole leave year for one person who takes nothing */
+function year(t, p) { const full = (t.days + (t.build === 'tenure' ? Math.floor(p.years / 2) : 0)) * (t.part ? p.part : 1), months = 12 - p.from, all = full * months / 12, at = (m) => m < p.from ? 0 : t.build === 'month' ? full / 12 * (m - p.from + 1) : all, on = t.rest === 'all' ? all : t.rest === 'some' ? Math.min(all, t.keep) : 0; return { full, all, at, on, end: all - on }; }
+function list() { $('list').innerHTML = K.map((t, i) => `<li><button class="ui-list__row ui-list__row--link" type="button" data-i="${i}"${i === cur && !fresh ? ' aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span class="${t.on ? '' : 'off'}">${esc(t.name)}</span><small>${words(t)}</small></span></button></li>`).join(''); }
+function fill() {
+  $('ft').textContent = fresh ? 'New kind of leave' : K[cur].name; for (const id of ['name', 'days', 'build', 'keep', 'who']) $(id).value = id === 'days' && k.nolimit ? '' : k[id]; for (const id of ['paid', 'nolimit', 'part']) $(id).checked = k[id];
+  document.querySelector(`[name="rest"][value="${k.rest}"]`).checked = true; $('off').hidden = fresh; $('off').textContent = K[cur].on ? 'Stop using it' : 'Use it again'; errs(true); show();
+}
+function errs(clear) {
+  const t = clear ? {} : { name: !k.name.trim() && 'Give it a name', days: !k.nolimit && !(k.days > 0 && k.days <= 366) && 'Write a number of days, such as 20', keep: !k.nolimit && k.rest === 'some' && k.keep > k.days && `This is more than the ${ds(k.days)} of a year` };
+  for (const id of ['name', 'days', 'keep']) { const box = $(id).closest('.ui-field'); let e = $(`${id}-e`); if (t[id]) { if (!e) { box.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${id}-e">${ui.icon('alert', 'sm')}<span></span></p>`); e = $(`${id}-e`); } e.lastElementChild.textContent = t[id]; $(id).setAttribute('aria-invalid', 'true'); $(id).setAttribute('aria-describedby', `${id}-e`); } else { e?.remove(); $(id).removeAttribute('aria-invalid'); $(id).removeAttribute('aria-describedby'); } }
+  return ['name', 'days', 'keep'].find((id) => t[id]);
+}
+function show() {
+  document.querySelectorAll('.lim').forEach((e) => { e.hidden = k.nolimit; }); $('days').disabled = k.nolimit; $('keep').disabled = k.rest !== 'some';
+  const p = P[$('person').value], y = year(k, p), old = fresh ? null : year(K[cur], p), box = $('res');
+  const line = (d, w, n, c = '') => `<tr class="${c}"><th scope="row">${d}${w ? `<small>${w}</small>` : ''}</th><td>${n}</td></tr>`;
+  if (k.nolimit) box.innerHTML = `<p class="big">No limit</p><p class="quiet">Every request is counted${k.paid ? '' : ' and taken off the pay'}. Nothing builds up and nothing is left over.</p>`;
+  else if (!(k.days > 0)) box.innerHTML = '<p class="quiet">Write the days a year to see the result.</p>';
+  else box.innerHTML = `<p class="big">${ds(y.all)} <small>${old && !K[cur].nolimit && r1(old.all) !== r1(y.all) ? `was ${r1(old.all)}` : p.from ? 'for 7 months' : 'a year'}</small></p><table class="run"><caption class="ui-sr">The leave year of ${p.f}, if no day is taken</caption><tbody>${k.build === 'month' ? line(p.from ? '1 September 2027' : '1 April 2027', 'and on the 1st of each month', `+${r1(y.full / 12)}`) + (p.from ? '' : line('1 October 2027', '', r1(y.at(6)))) + line('1 January 2028', '', r1(y.at(9))) : line(p.from ? '1 September 2027' : '1 April 2027', p.from ? 'for the rest of the year' : 'all at once', `+${r1(y.all)}`)}${line('31 March 2028', 'if no day is taken', r1(y.all))}${y.end > .04 ? line('Ends that day', '', `−${r1(y.end)}`, 'end') : ''}${line('Moves on', '', r1(y.on))}</tbody></table><p class="quiet">${k.part && p.part < 1 ? `${p.f} works 3 of 5 days, so ${r1(y.full)} of ${r1(y.full / p.part)}.` : !k.part && p.part < 1 ? 'The same number as somebody full time.' : k.build === 'tenure' && p.years > 1 ? `${k.days} days and ${Math.floor(p.years / 2)} more for 5 years here.` : ''}</p>`;
+  const was = JSON.stringify(fresh ? BLANK : K[cur]), dirty = JSON.stringify(k) !== was; $('bar').hidden = !dirty && !fresh; const fewer = !fresh && !k.nolimit && !K[cur].nolimit && k.days < K[cur].days && k.days > 0;
+  $('bart').textContent = fresh ? 'Nobody can choose it before you save' : fewer ? `62 people get fewer days, from 1 April 2027` : 'Counts for 62 people from 1 April 2027'; $('save').textContent = fresh ? 'Add it' : 'Save';
+}
+const BLANK = { name: '', paid: true, days: 0, nolimit: false, part: true, build: 'year', rest: 'end', keep: 5, who: 'lead', on: true };
+$('form').addEventListener('input', (e) => { const t = e.target, id = t.id; if (t.name === 'rest') k.rest = t.value; else if (/^(days|keep)$/.test(id)) k[id] = Number(t.value.replace(',', '.')) || 0; else if (id in k) k[id] = t.type === 'checkbox' ? t.checked : t.value; if (id === 'nolimit' && !t.checked && !k.days) $('days').value = k.days = K[cur].days || 5; show(); if (document.querySelector('.set .ui-error')) errs(); });
+$('person').addEventListener('change', show);
+$('form').addEventListener('submit', (e) => { e.preventDefault(); const bad = errs(); if (bad) return $(bad).focus(); const old = fresh ? null : K[cur], at = fresh ? K.length : cur; K[at] = { ...k }; cur = at; const was = fresh; fresh = false; list(); fill(); $('ft').focus(); ui.toast(was ? `${k.name} can be chosen now` : `${k.name} is saved. It counts from 1 April 2027.`, { action: 'Undo', onAction() { if (old) K[at] = old; else { K.splice(at, 1); cur = 0; } k = { ...K[cur] }; list(); fill(); } }); });
+$('undo').onclick = () => { fresh = false; k = { ...K[cur] }; list(); fill(); $('ft').focus(); };
+function open(i, focus) { const go = () => { fresh = i < 0; if (!fresh) cur = i; k = { ...(fresh ? BLANK : K[i]) }; list(); fill(); $('cols').classList.add('is-open'); $('wrap').classList.add('page-open'); if (fresh) { $('days').value = ''; $('name').focus(); } else if (focus) { if (matchMedia('(max-width: 760px)').matches) { scrollTo(0, 0); $('ft').focus(); } else document.querySelector(`[data-i="${i}"]`).focus(); } };
+  if (!$('bar').hidden && focus) { const draft = { ...k }, c = cur, f = fresh; go(); ui.toast(`Changes to ${draft.name || 'the new kind'} were not saved`, { action: 'Bring back', onAction() { cur = c; fresh = f; k = draft; list(); fill(); } }); } else go(); }
+$('list').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) open(Number(b.dataset.i), true); };
+$('add').onclick = () => open(-1, true); $('back').onclick = () => { $('cols').classList.remove('is-open'); $('wrap').classList.remove('page-open'); if (!fresh) document.querySelector(`[data-i="${cur}"]`).focus(); };
+$('off').onclick = () => { const t = K[cur], i = cur; t.on = !t.on; k.on = t.on; list(); fill(); ui.toast(t.on ? `${t.name} can be chosen again` : `${t.name} can no longer be chosen. Leave already booked stays.`, { action: 'Undo', onAction() { t.on = !t.on; if (cur === i) k.on = t.on; list(); fill(); } }); };
+/* ---- start ---- */
+const PICK = { 'sick-leave': 1, 'no-limit': 4 }; k = { ...K[PICK[S] ?? 0] }; cur = PICK[S] ?? 0; if (S === 'new-kind') { fresh = true; k = { ...BLANK }; } if (S === 'changed') Object.assign(k, { days: 18, keep: 3 }); if (S === 'errors') Object.assign(k, { keep: 25 });
+list(); fill(); if (fresh) $('days').value = ''; if (S === 'errors') errs(); if (S && S !== 'default') { $('cols').classList.add('is-open'); $('wrap').classList.add('page-open'); }
+</script>
+</body>
+</html>

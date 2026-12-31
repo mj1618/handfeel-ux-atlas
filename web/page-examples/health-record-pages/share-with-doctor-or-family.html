@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share your health record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); min-height: 100dvh; display: flex; flex-direction: column; }
+  h1, h2, h3, p, ul { margin: 0; } ul.bare { list-style: none; padding: 0; }
+  h1 { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em; } h2 { font-size: 16px; line-height: 24px; font-weight: 600; } h3 { font-size: 14px; line-height: 20px; font-weight: 600; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .fine { font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .topline { border-bottom: 1px solid var(--line); } .topline .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; } .brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; min-width: 0; font-size: 15px; font-weight: 600; } .brand svg { width: 24px; height: 24px; flex: none; color: var(--accent); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: var(--sp-8) 0 var(--sp-6); } .head h1:focus { outline: 0; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-12); align-items: start; padding-bottom: var(--sp-12); }
+  .form { display: grid; gap: var(--sp-8); } fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } legend { margin-bottom: 10px; padding: 0; font-size: 16px; font-weight: 600; line-height: 24px; }
+  .form .ui-segment { display: flex; } .form .ui-segment button { flex: 1; min-width: 0; } .form .ui-field { margin-top: 14px; }
+  .parts li { border-bottom: 1px solid var(--line); } .parts li:last-child { border: 0; } .parts .ui-choice { min-height: 46px; align-items: center; } .parts .ui-choice__text { flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; } .parts .fine { align-self: center; }
+  .note { display: flex; gap: 8px; margin-top: 10px; font-size: 14px; line-height: 20px; } .note .ui-icon { flex: none; color: var(--warn); } .note .ui-link { font: inherit; }
+  .see { position: sticky; top: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; } .see > header { display: flex; align-items: center; gap: 10px; padding: 14px 20px; background: var(--surface-2); } .see > header h2 { min-width: 0; } .see .in { display: grid; gap: 18px; padding: 20px; } .see dl { margin: 6px 0 0; } .see dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 5px 0; font-size: 14px; line-height: 20px; } .see dt { min-width: 0; } .see dd { margin: 0; color: var(--text-muted); } .see .who { font-size: 18px; line-height: 24px; font-weight: 600; } .see footer { padding: 14px 20px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; } .see .al { color: var(--bad); font-weight: 600; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .list { max-width: 760px; padding-bottom: var(--sp-12); } .list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); } .list b { font-weight: 600; } .list p { font-size: 14px; line-height: 20px; } .list .btns { display: flex; gap: 8px; grid-row: span 1; } .list .code { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); font-size: 14px; line-height: 20px; } .list .code strong { font-size: 20px; letter-spacing: .08em; font-variant-numeric: tabular-nums; } .list .off b { color: var(--text-muted); } .list + h2, .looks { margin-top: var(--sp-8); } .looks li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 20px; }
+  .foot { margin-top: auto; border-top: 1px solid var(--line); padding: 16px 0; }
+  .m { display: none; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 24px; line-height: 30px; } .head { padding: 20px 0; } .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .see { position: static; } .topline .ui-person .ui-two { display: none; } .list li { grid-template-columns: minmax(0, 1fr); } .list .btns { justify-self: start; } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="topline"><div class="wrap"><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M12 6.500v11M6.500 12h11" stroke="var(--surface)" stroke-width="3" stroke-linecap="round"/></svg>Meadow Street Medical Centre</span><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">HM</span><span class="ui-two"><span>Helen Marsh</span><small>You, 54</small></span></span></div></header>
+<main class="wrap" id="app"></main>
+<footer class="foot"><div class="wrap"><p class="fine">Example data, not medical advice.</p></div></footer>
+<script>
+const $ = id => document.getElementById(id), T = ui.date.today(), day = d => ui.date.text(d), plus = n => ui.date.addDays(T, n);
+const PART = { // name, what is in it, rows the other person sees; a row can give away a condition
+  allergies: ['Allergies', '1', [['Penicillin', 'Rash and swollen face within an hour', 1]]],
+  medicines: ['Medicines', '3', [['Perindopril 5 mg', 'One tablet every morning'], ['Iron tablets, 325 mg', 'One tablet every second day'], ['Salbutamol puffer', 'Two puffs when you cough in cold air']]],
+  visits: ['Appointments', '3 to come', [['Blood pressure check', 'Tue 19 Jan, 8:20 am'], ['Iron blood test', 'Week of 22 March'], ['Yearly check', 'December 2027']]],
+  conditions: ['Conditions', '3', [['High blood pressure', 'Since December 2022'], ['Mild asthma', 'Since childhood'], ['Low iron', 'Found on 22 December']]],
+  results: ['Test results', '14', [['Iron stores', '18 µg/L, low'], ['Vitamin D', 'Not read by a doctor yet'], ['Liver', '38 U/L, slightly high'], ['And 11 more', 'Since 2022']]],
+  vaccines: ['Vaccinations', '3', [['Flu', '20 April 2026'], ['COVID-19', '10 October 2026'], ['Tetanus', '30 September 2019']]],
+  letters: ['Letters and visit notes', '21', [['Northside Hospital, chest x-ray', '4 May 2026'], ['Eastgate Physio, shoulder', '9 September 2026'], ['And 19 more', 'Since 2003']]] };
+const KIND = {
+  doctor: { on: ['allergies', 'medicines', 'conditions', 'results'], lock: ['allergies'], until: '30' },
+  family: { on: ['medicines', 'visits'], lock: [], until: 'stop' },
+  paper: { on: ['allergies', 'medicines', 'conditions', 'results'], lock: ['allergies'], until: '' } };
+const CLINICS = [['Dr Karl Osei', 'Heart specialist, Northside Hospital'], ['Eastgate Physio', 'Physiotherapy, Eastgate'], ['Lakeside Eye Clinic', 'Eye doctors, Lakeside'], ['Dr Miriam Albrecht', 'Skin specialist, Harcourt Street']];
+let kind = 'doctor', on = [], until = '30', date = '', who = '', mail = '', view = 'new', err = '', shares, edit = null;
+const FIRST = () => [
+  { id: 'hosp', name: 'Northside Hospital', on: ['allergies', 'medicines', 'conditions', 'results', 'letters'], till: 'Only while you are treated there', last: 'Never opened' },
+  { id: 'sam', name: 'Sam Marsh', kind: 'family', on: ['visits', 'medicines'], till: 'Until you stop it', last: 'Last opened Sat 26 Dec' },
+  { id: 'phy', name: 'Eastgate Physio', kind: 'doctor', on: ['letters'], till: 'Until 31 Dec 2026', end: '2026-12-31', last: 'Last opened Wed 9 Sep' }];
+const reset = k => { kind = k; on = [...KIND[k].on]; until = KIND[k].until; who = ''; mail = ''; date = ''; err = ''; };
+const untilText = () => ({ 7: `Until ${day(plus(7))}`, 30: `Until ${day(plus(30))}`, stop: 'Until you stop it', day: date ? `Until ${day(ui.date.fromIso(date))}` : 'Choose the day' })[until] || '';
+const first = () => kind === 'paper' ? 'whoever holds it' : !who.trim() ? (kind === 'doctor' ? 'the doctor' : 'they') : kind === 'doctor' ? who.trim() : who.trim().split(' ')[0];
+function form() {
+  const n = { doctor: `<div class="ui-field"><label class="ui-label" for="w">Doctor or clinic</label><div class="ui-combo" data-ui-combo id="wc"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="w" placeholder="Name or place" autocomplete="off" aria-describedby="we"></div><div class="ui-listbox" role="listbox" aria-label="Doctors and clinics">${CLINICS.map(([a, b]) => `<div class="ui-option" role="option" data-value="${a}" data-label="${a}" aria-selected="${a === who}"><span class="ui-two"><span>${a}</span><small>${b}</small></span></div>`).join('')}</div></div><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Choose who you want to share with</span></p></div>`,
+    family: `<div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="w">Name</label><input class="ui-input" id="w" autocomplete="off" value="${ui.escape(who)}" aria-describedby="we"><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Type a name</span></p></div><div class="ui-field is-half"><label class="ui-label" for="ml">Email</label><input class="ui-input" id="ml" type="email" autocomplete="off" value="${ui.escape(mail)}" aria-describedby="me"><p class="ui-error" id="me" hidden><i data-ui-icon="alert sm"></i><span>Type an email address, such as anna@post.example</span></p></div></div>`,
+    paper: '<p class="fine" style="margin-top:12px">For somebody without an account. You print it or save it as a PDF, and hand it over yourself.</p>' }[kind];
+  return `<div class="head"><h1 id="h1" tabindex="-1">${edit ? 'Change what is shared' : 'Share your record'}</h1><button class="ui-btn" type="button" id="tolist"><i data-ui-icon="users"></i>${shares.filter(s => !s.off).length} can see it now</button></div>
+  <div class="split"><form class="form" id="form" novalidate>
+    <fieldset><legend>Who may see it?</legend><span class="ui-segment" role="group" aria-label="Kind of person" id="kind">${[['doctor', 'Doctor'], ['family', 'Family'], ['paper', 'On paper']].map(([k, l]) => `<button type="button" aria-pressed="${k === kind}" data-value="${k}">${l}</button>`).join('')}</span>${n}</fieldset>
+    <fieldset><legend>Which parts?</legend><ul class="bare parts" id="parts">${Object.entries(PART).map(([k, [l, c]]) => { const lock = KIND[kind].lock.includes(k); return `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-p="${k}" ${on.includes(k) ? 'checked' : ''} ${lock ? 'disabled' : ''}><span class="ui-choice__text"><span>${l}</span><span class="fine">${lock ? 'Always included, for your safety' : c}</span></span></label></li>`; }).join('')}</ul><div id="hint" role="status"></div></fieldset>
+    ${kind === 'paper' ? '' : `<fieldset><legend>Until when?</legend><span class="ui-segment" role="group" aria-label="Until when" id="until">${[['7', '1 week'], ['30', '30 days'], ['day', 'A day'], ['stop', 'I stop it']].map(([k, l]) => `<button type="button" aria-pressed="${k === until}" data-value="${k}">${l}</button>`).join('')}</span><div class="ui-field" id="dayf" style="max-width:240px" ${until === 'day' ? '' : 'hidden'}><label class="ui-label" for="dt">Last day</label><div class="ui-control" data-ui-date id="dbox"><input class="ui-input" id="dt" data-min="2026-12-28" ${date ? `data-value="${date}"` : ''} aria-describedby="de"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="de" hidden><i data-ui-icon="alert sm"></i><span>Choose the last day</span></p></div></fieldset>`}
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button>${edit ? '<button class="ui-btn ui-btn--lg" type="button" id="cancel">Cancel</button>' : ''}</div></form>
+    <section class="see" id="see" aria-label="Preview"></section></div>`;
+}
+function preview() {
+  const cond = on.includes('conditions'), order = Object.keys(PART).filter(k => on.includes(k)), off = Object.keys(PART).filter(k => !on.includes(k)).map(k => PART[k][0]);
+  $('see').innerHTML = `<header>${ui.icon(kind === 'paper' ? 'printer' : 'eye')}<h2>What ${ui.escape(first())} ${kind === 'family' && !who.trim() ? 'see' : 'sees'}</h2></header><div class="in"><div><p class="who">Helen Marsh</p><p class="fine">Born 12 March 1972. ${kind === 'paper' ? `Printed ${day(T)}` : untilText()}</p></div>${order.map(k => `<div><h3>${PART[k][0]}</h3><dl>${PART[k][2].map(([a, b, bad]) => `<div><dt class="${bad ? 'al' : ''}">${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>`).join('') || '<p class="ui-muted">Nothing yet. Tick at least one part.</p>'}${off.length && order.length && kind !== 'family' ? '<p class="fine">The patient left out some parts of this record.</p>' : ''}</div>${off.length && order.length ? `<footer><b>Left out:</b> ${off.map((x, i) => i ? x.toLowerCase() : x).join(', ')}. <span class="ui-muted">${kind === 'family' ? 'They are not told.' : `${kind === 'paper' ? 'The page says' : 'The doctor reads'} that something is missing, not what.`}</span></footer>` : ''}`;
+  $('hint').innerHTML = on.includes('medicines') && !cond ? `<p class="note">${ui.icon('info', 'sm')}<span>Medicines can give away a condition, such as high blood pressure.</span></p>` : !on.length ? `<p class="note">${ui.icon('info', 'sm')}<span>Tick at least one part.</span></p>` : '';
+  $('send').innerHTML = edit ? 'Save changes' : kind === 'paper' ? `${ui.icon('download')}Make the PDF` : who.trim() ? `Share with ${ui.escape(first())}` : 'Share'; $('send').disabled = !on.length;
+}
+function list() {
+  const names = s => s.on.map((k, i) => i ? PART[k][0].toLowerCase() : PART[k][0]).join(', '), live = shares.filter(s => !s.off);
+  return `<div class="head"><h1 id="h1" tabindex="-1">${live.length ? `${live.length} can see your record` : 'Nobody can see your record'}</h1><button class="ui-btn ui-btn--primary" type="button" id="tonew"><i data-ui-icon="plus"></i>Share with someone</button></div>
+  <div class="list"><ul class="bare" id="list">${shares.map(s => s.off ? `<li class="off"><div><b>${ui.escape(s.name)}</b><p class="ui-muted">Stopped just now. They see nothing from now on, but may have kept a copy.</p></div><div class="btns"><button class="ui-btn" type="button" data-back="${s.id}">Share again</button></div></li>` : `<li><div><b>${ui.escape(s.name)}</b><p>${names(s)}</p><p class="ui-muted">${s.till}. ${s.last}.</p></div><div class="btns">${s.kind ? `<button class="ui-btn" type="button" data-edit="${s.id}" aria-label="Change what ${ui.escape(s.name)} sees">Change</button>` : ''}<button class="ui-btn" type="button" data-stop="${s.id}" aria-label="Stop sharing with ${ui.escape(s.name)}">Stop</button></div>${s.code ? `<div class="code"><strong>${s.code}</strong><span>Tell ${ui.escape(s.kind === 'doctor' ? s.name : s.name.split(' ')[0])} this code yourself. Without it the link in the ${s.kind === 'doctor' ? 'message' : 'email'} does not open.</span></div>` : ''}</li>`).join('')}</ul>
+  <div class="looks"><h2>Who looked</h2><ul class="bare"><li><span>You</span><span class="ui-muted">Today, 7:52 am</span></li><li><span>Sam Marsh, appointments</span><span class="ui-muted">Sat 26 Dec, 6:15 pm</span></li><li><span>Dr Priya Nair, your blood test</span><span class="ui-muted">Tue 22 Dec, 5:10 pm</span></li></ul></div></div>`;
+}
+function draw(focus) { $('app').innerHTML = view === 'new' ? form() : list(); if (view === 'new') preview(); if (focus) { $('h1').focus({ preventScroll: true }); scrollTo(0, 0); } }
+const app = $('app');
+app.addEventListener('ui:change', e => { const seg = e.target.closest('.ui-segment'); if (seg?.id === 'kind') { reset(e.detail.value); draw(); app.querySelector('#kind [aria-pressed="true"]').focus({ preventScroll: true }); } else if (seg?.id === 'until') { until = e.detail.value; $('dayf').hidden = until !== 'day'; preview(); } else if (e.target.closest('#wc')) { who = e.detail.value || ''; $('we').hidden = true; $('w').removeAttribute('aria-invalid'); preview(); } else if (e.target.closest('#dbox')) { date = e.detail.bad ? '' : e.detail.value; if (date) $('de').hidden = true; preview(); } });
+app.addEventListener('input', e => { if (e.target.id === 'w' && kind === 'family') { who = e.target.value; preview(); } if (e.target.id === 'ml') mail = e.target.value; const p = e.target.dataset.p; if (p) { on = Object.keys(PART).filter(k => k === p ? e.target.checked : on.includes(k)); preview(); } });
+app.addEventListener('submit', e => {
+  e.preventDefault(); const bad = (id, er, is) => { $(er).hidden = !is; is ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'); return is ? id : ''; };
+  if (kind === 'paper') return ui.toast('Demo only: the PDF would be saved now');
+  const f = [bad('w', 'we', !who.trim()), kind === 'family' && !edit && bad('ml', 'me', !/^\S+@\S+\.\S+$/.test(mail)), until === 'day' && bad('dt', 'de', !date)].filter(Boolean)[0]; if (f) return $(f).focus();
+  const rec = { name: who.trim(), kind, on: [...on], till: untilText(), end: until === 'day' ? date : until === 'stop' ? '' : ui.date.iso(plus(+until)) };
+  if (edit) { Object.assign(shares.find(s => s.id === edit), rec); edit = null; view = 'list'; draw(true); ui.toast('Changed. It counts from now'); }
+  else { shares.unshift({ id: 'n' + Date.now(), ...rec, last: 'Not opened yet', code: '482 710' }); view = 'list'; draw(true); ui.settle(app); }
+});
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const s = k => shares.find(x => x.id === b.dataset[k]);
+  if (b.id === 'tolist' || b.id === 'cancel') { edit = null; view = 'list'; draw(true); } else if (b.id === 'tonew') { reset('doctor'); view = 'new'; draw(true); }
+  else if (b.dataset.stop) { const x = s('stop'); x.off = true; draw(); app.querySelector(`[data-back="${x.id}"]`).focus({ preventScroll: true }); ui.say(`Stopped sharing with ${x.name}`); }
+  else if (b.dataset.back) { const x = s('back'); x.off = false; draw(); app.querySelector(`[data-stop="${x.id}"]`).focus({ preventScroll: true }); ui.say(`Sharing with ${x.name} again`); }
+  else if (b.dataset.edit) { const x = s('edit'); edit = x.id; reset(x.kind); who = x.name; on = [...x.on]; until = x.end ? 'day' : 'stop'; date = x.end || ''; view = 'new'; draw(true); }
+});
+document.addEventListener('ui:state', () => { const s = ui.state; shares = FIRST(); edit = null; view = ['who-can-see-it', 'just-shared', 'stopped'].includes(s) ? 'list' : 'new'; reset(s === 'family' ? 'family' : s === 'on-paper' ? 'paper' : 'doctor'); if (s === 'family') { who = 'Anna Kowalczyk'; mail = 'anna@post.example'; } else if (s === 'default') who = 'Dr Karl Osei'; if (s === 'just-shared') shares.unshift({ id: 'n', name: 'Dr Karl Osei', kind: 'doctor', on: ['allergies', 'medicines', 'conditions', 'results'], till: `Until ${day(plus(30))}`, end: ui.date.iso(plus(30)), last: 'Not opened yet', code: '482 710' }); if (s === 'stopped') shares[1].off = true; draw(); });
+shares = FIRST(); reset('doctor'); who = 'Dr Karl Osei'; draw();
+</script>
+</body>
+</html>

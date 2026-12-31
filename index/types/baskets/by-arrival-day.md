@@ -3,7 +3,7 @@
 
 Say when you need it. The cart shows what comes too late and what fixes it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Shops show an arrival day per line, or a choice of speed for the whole order at the checkout, and people compare the days in their head. Here they give the day, and the cart does the comparing and offers the cheapest set of fixes in one press. The closest found is the delivery date in ServiceNow's shopping hub: buyers set a date per line, but are not told which lines miss it or what helps. It fails if the promised days are not reliable, or if a replacement is not really the same.
@@ -82,6 +82,7 @@ Days in two rows of two. The box and its button come before the lines, so most p
 - [Cart with issue resolution](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/sorts-out-trouble.md): What changed since last time stands on top, each with buttons that settle it.
 - [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
 - [Full cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
+- Alternative to [Several shipments at checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/delivery-per-shipment.md) in Checkouts: The order is shown as parcels, each with its goods, day and own delivery choice.
 
 ## Tested by agents, not by people
 

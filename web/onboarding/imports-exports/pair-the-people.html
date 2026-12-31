@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match people between two systems</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The import page: a head that says where you are, the work, and a foot with the one main button */
+  .imp { display: flex; flex-direction: column; min-height: 100dvh; background: var(--surface); }
+  .imp__head { display: flex; align-items: center; gap: var(--sp-6); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); }
+  .imp__head h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); white-space: nowrap; } .imp__head .ui-steps { flex: 0 1 600px; margin: 0 auto; white-space: nowrap; }
+  .imp__body { flex: 1; width: 100%; max-width: 1104px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); } .imp__body h2 { margin: 0; } .imp__lead { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+  html { scroll-padding-bottom: 80px; } .ui-toasts { bottom: 76px; }
+  .imp__foot { position: sticky; z-index: 5; bottom: 0; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-top: 1px solid var(--line); background: var(--surface); } .imp__foot p { flex: 1; min-width: 0; margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 639px) {
+    .imp__head { flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); } .imp__head h1 { flex: 1; white-space: normal; } .imp__head .ui-steps { order: 3; flex: 1 0 100%; margin: 0; } .imp__head .ui-steps > li:not([aria-current]) { flex: 0 1 40px !important; }
+    .imp__body { padding: var(--sp-5) var(--sp-4) var(--sp-8); } html { scroll-padding-bottom: 150px; } .ui-toasts { bottom: 132px; }
+    .imp__foot { flex-wrap: wrap; padding: var(--sp-3) var(--sp-4); } .imp__foot p { flex: 1 0 100%; } .imp__foot .ui-btn--primary { flex: 1; }
+  }
+  .tabs { margin: var(--sp-5) 0 0; } .cap { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1.25fr); gap: var(--sp-4); padding: var(--sp-4) 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); } .cap :last-child { grid-column: 3; }
+  .pairs { margin: 0; padding: 0; list-style: none; } .pairs > li { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1.25fr); gap: var(--sp-4); align-items: center; min-height: 72px; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+  .pairs > li:last-child { border-bottom: 1px solid var(--line); } .pairs > li > .ui-icon { color: var(--text-muted); } .pairs.is-tight > li { min-height: 56px; padding: 6px 0; }
+  .there { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; } .there .ui-two { flex: 1; min-width: 0; } .there .ui-num { color: var(--text-muted); font-size: var(--fs-13); }
+  .here { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); min-width: 0; } .here > .ui-person { flex: 1 1 200px; min-width: 0; } .here > .what { flex: 1 1 200px; min-width: 0; } .here .ui-row { flex: none; } .what { display: flex; align-items: center; gap: var(--sp-3); } .what > .ui-icon { flex: none; margin: 0 6px; color: var(--text-muted); }
+  .why { flex: 1 0 100%; margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .why b { color: var(--text); font-weight: var(--fw-medium); }
+  .find { max-width: 320px; margin: var(--sp-4) 0 0; } .none { padding: var(--sp-8) 0; color: var(--text-muted); } #who { width: 320px; } #who [role="menu"] { max-height: 300px; overflow-y: auto; }
+  .end { max-width: 480px; margin: 12vh auto 0; outline: 0; }
+  @media (max-width: 639px) { .cap { display: none; } .pairs { margin-top: var(--sp-4); } .pairs > li, .pairs.is-tight > li { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-4) 0; } .pairs > li > .ui-icon { display: none; } .here { padding-left: var(--sp-3); border-left: 2px solid var(--line-press); } .tabs .ui-fig { flex: 1 1 0; min-width: 0; padding-inline: 8px 2px; } .is-tight .here { flex-wrap: nowrap; } }
+</style>
+</head>
+<body>
+<div class="imp">
+  <header class="imp__head"><h1>Import from Tradebook</h1><ol class="ui-steps" id="steps"></ol><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="leave" aria-label="Leave the import"><i data-ui-icon="x"></i></button></header>
+  <main class="imp__body">
+    <section id="work">
+      <h2 class="ui-title">Who is who?</h2>
+      <p class="imp__lead" id="lead"></p>
+      <div class="ui-figs tabs" id="tabs" role="tablist" aria-label="People"><button class="ui-fig" role="tab" data-value="open" aria-controls="panel"><b></b><span>To decide</span></button><button class="ui-fig" role="tab" data-value="paired" aria-controls="panel"><b></b><span>Paired for you</span></button><button class="ui-fig" role="tab" data-value="alone" aria-controls="panel"><b></b><span>Only here</span></button></div>
+      <div id="panel"><div class="ui-control find" id="find-box" hidden><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a person" placeholder="Find a person"></div><div class="cap" id="cap"><span>In Tradebook</span><span>In Harrow Street</span></div><ul class="pairs" id="list"></ul></div>
+    </section>
+    <section class="end" id="end" hidden tabindex="-1"></section>
+  </main>
+  <footer class="imp__foot" id="foot"><p id="says" role="status"></p><button class="ui-btn" type="button" id="before">Back</button><button class="ui-btn ui-btn--primary" type="button" id="go">Import 1,240 orders</button></footer>
+</div>
+<div class="ui-menu" id="who" popover aria-label="Pair with"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a person" aria-label="Find a person in Harrow Street"></label><div role="menu" aria-label="People in Harrow Street" id="who-list"></div><p class="ui-menu__none" hidden>Nobody by that name. You can invite them.</p></div>
+<script>
+const el = (i) => document.getElementById(i), esc = ui.escape, many = (n, one, more = `${one}s`) => `${new Intl.NumberFormat('en-AU').format(n)} ${n === 1 ? one : more}`;
+/* ---------- The people of both systems ---------- */
+const team = ['Priya Raghunathan', 'Marcus Webb', 'Hannah Fischer', 'Omar Haddad', 'Grace Okafor', 'Liam O’Brien', 'Sofia Castellano', 'Daniel Nguyen', 'Mei Lin', 'Thomas Whitfield', 'Aisha Rahman', 'Ruben de Vries', 'Chloe Morgan', 'Samuel Sutherland', 'Ingrid Larsen', 'Hugo Bennett', 'Nadia Petrov', 'Patrick Gallagher', 'Farah Aziz', 'Elliot Marsh', 'Leila Hosseini', 'Jasper Cole', 'Rosa Moretti', 'Kenji Tanaka', 'Maeve Doyle', 'Anika Sharma', 'Felix Novak', 'Bronwyn Pritchard', 'Marcus Weber', 'Zoë Vandersloot-Papadimitriou'];
+const mail = (n) => `${n.split(' ')[0].normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase()}@harrow.example`, face = (n) => `<span class="ui-avatar ui-avatar--${1 + team.indexOf(n) % 6}">${esc(n.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase())}</span>`;
+const mailOf = (n) => n === 'Marcus Weber' ? 'm.weber@harrow.example' : mail(n);
+// Five that need a person to decide: a likely name, two that fit, somebody new, somebody who left, a shared sign-in
+const OPEN = () => [
+  { n: 'Grace O.', m: 'grace.okafor@oldmail.example', k: 214, maybe: ['Grace Okafor'], why: 'Same first name, and the same phone number.' },
+  { n: 'M. Webb', m: 'mw@tradebook.example', k: 96, maybe: ['Marcus Webb', 'Marcus Weber'], why: 'Two people could be meant.' },
+  { n: 'Callum Kerr', m: 'callum@harrow.example', k: 58, maybe: [], why: 'Nobody here has this email or name.' },
+  { n: 'Tess Fraser', m: 'tess@harrow.example', k: 31, maybe: [], left: true, why: 'Closed in Tradebook since March 2024.' },
+  { n: 'Front desk', m: 'No email, a shared sign-in', k: 12, maybe: [], shared: true, why: 'Used by several people, so nobody can be invited.' }];
+const PAIRED = () => team.filter((n) => !['Grace Okafor', 'Marcus Webb', 'Marcus Weber', 'Kenji Tanaka', 'Anika Sharma', 'Felix Novak'].includes(n)).map((n, i) => ({ n: i % 7 === 3 ? `${n[0]}. ${n.split(' ').slice(1).join(' ')}` : n, m: mailOf(n), k: 8 + (i * 17) % 43, to: n, how: 'Same email' }));
+let open = [], paired = [], tab = 'open', target = null, word = '';
+const taken = () => [...open, ...paired].filter((p) => p.to).map((p) => p.to), alone = () => team.filter((n) => !taken().includes(n));
+const done = (p) => p.to || p.act;
+/* ---------- One row ---------- */
+const there = (p) => `<div class="there"><span class="ui-two"><span>${esc(p.n)}</span><small>${esc(p.m)}</small></span><span class="ui-num">${many(p.k, 'order')}</span></div>`;
+const person = (n, small = mailOf(n)) => `<span class="ui-person">${face(n)}<span class="ui-two"><span>${esc(n)}</span><small>${esc(small)}</small></span></span>`;
+function here(p, i, list) {
+  const at = `data-list="${list}" data-i="${i}"`, name = `<span class="ui-sr"> ${esc(p.n)}</span>`;
+  if (p.to) { const twice = taken().filter((x) => x === p.to).length > 1; return `${person(p.to, twice ? 'Gets the orders of two people' : list === 'paired' && p.how ? p.how : 'Paired by you')}<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" ${at} data-act="${list === 'paired' ? 'other' : 'undo'}">Change${name}</button>`; }
+  if (p.act) return `<span class="what">${ui.icon(p.act === 'invite' ? 'mail' : 'user')}<span class="ui-two ui-two--wrap"><span>${p.act === 'invite' ? 'Invited when the import starts' : 'Not a person here'}</span><small>${p.act === 'invite' ? esc(p.m) : `The orders say “${esc(p.n)}”`}</small></span></span><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" ${at} data-act="undo">Change${name}</button>`;
+  const other = `<button class="ui-btn ui-btn--sm" type="button" ${at} data-act="other">${p.maybe.length ? 'Somebody else' : 'Pair with'}<i data-ui-icon="chevron-down sm"></i>${name}</button>`, invite = p.shared || p.left ? '' : `<button class="ui-btn ui-btn--sm" type="button" ${at} data-act="invite">Invite${name}</button>`, leave = `<button class="ui-btn ui-btn--sm" type="button" ${at} data-act="keep">Keep the name only${name}</button>`;
+  return `<p class="why">${esc(p.why)}</p>${p.maybe.map((n) => `${person(n)}<button class="ui-btn ui-btn--sm ui-btn--soft" type="button" ${at} data-act="pair" data-to="${esc(n)}">Pair<span class="ui-sr"> ${esc(p.n)} with ${esc(n)}</span></button>`).join('<span style="flex:1 0 100%"></span>')}<div class="ui-row ui-row--wrap" style="flex:1 0 100%">${p.left ? leave + other : p.maybe.length ? other + leave : p.shared ? leave + other : invite + other + leave}</div>`;
+}
+function draw() {
+  const left = open.filter((p) => !done(p)).length, solo = alone();
+  [left, paired.length, solo.length].forEach((n, i) => { el('tabs').children[i].firstElementChild.textContent = n; });
+  el('lead').textContent = `${open.length + paired.length} people wrote orders in Tradebook. ${paired.length} have the same email here and are paired.`;
+  el('find-box').hidden = tab !== 'paired'; el('cap').hidden = tab === 'alone';
+  const L = el('list'); L.className = `pairs${tab === 'open' ? '' : ' is-tight'}`;
+  if (tab === 'open') L.innerHTML = open.map((p, i) => `<li data-row="${i}">${there(p)}${ui.icon('arrow-right', 'sm')}<div class="here">${here(p, i, 'open')}</div></li>`).join('');
+  if (tab === 'paired') { const rows = paired.map((p, i) => [p, i]).filter(([p]) => ui.matches(`${p.n} ${p.m} ${p.to}`, word)); L.innerHTML = rows.map(([p, i]) => `<li data-row="${i}">${there(p)}${ui.icon('arrow-right', 'sm')}<div class="here">${here(p, i, 'paired')}</div></li>`).join('') || `<li class="none" style="display:block">Nobody called “${esc(word)}”</li>`; }
+  if (tab === 'alone') L.innerHTML = solo.map((n) => `<li style="grid-template-columns:minmax(0,1fr)">${person(n)}</li>`).join('') || '<li class="none" style="display:block">Everybody here has a partner</li>';
+  const inv = open.filter((p) => p.act === 'invite').length, w = open.filter((p) => !done(p)).reduce((a, p) => a + p.k, 0);
+  el('says').textContent = `${left ? `${left} still to decide: ${many(w, 'order')} would keep the name only. You can pair them later.` : 'Everybody is settled.'}${inv ? ` ${many(inv, 'invitation')} go out at the start.`.replace('1 invitation go', '1 invitation goes') : ''}`;
+}
+function settle(list, i, set, words) {
+  const p = (list === 'paired' ? paired : open)[i]; Object.assign(p, { to: null, act: null }, set); draw(); ui.say(words);
+  const rows = [...el('list').children], next = list === 'open' && done(p) ? rows.slice(i + 1).concat(rows).find((r) => r.querySelector('[data-act="pair"], [data-act="keep"]')) : null;
+  (next ?? el('list').querySelector(`[data-row="${i}"]`))?.querySelector('button')?.focus();
+}
+/* ---------- Choosing somebody else ---------- */
+function choose(b) {
+  target = { list: b.dataset.list, i: +b.dataset.i }; const solo = alone(), row = (n) => `<button class="ui-menu__item" type="button" data-pick="${esc(n)}"><span class="ui-two"><span>${esc(n)}</span><small>${esc(mailOf(n))}</small></span></button>`;
+  el('who-list').innerHTML = `<div class="ui-menu__label">Not paired yet</div>${solo.map(row).join('')}<div class="ui-menu__label">Already paired</div>${team.filter((n) => !solo.includes(n)).map(row).join('')}`;
+  const find = el('who').querySelector('input'); find.value = ''; find.dispatchEvent(new Event('input', { bubbles: true })); ui.show(el('who'), b, { align: 'start' }); find.focus();
+}
+el('who').addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (!b) return; ui.hide(el('who')); const t = target, p = (t.list === 'paired' ? paired : open)[t.i]; settle(t.list, t.i, { to: b.dataset.pick, how: '' }, `${p.n} is ${b.dataset.pick}`); });
+el('list').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const { list, act, to } = b.dataset, i = +b.dataset.i, p = (list === 'paired' ? paired : open)[i];
+  if (act === 'other') choose(b); else if (act === 'pair') settle(list, i, { to }, `${p.n} is ${to}`); else if (act === 'undo') settle(list, i, {}, `${p.n} is open again`); else settle(list, i, { act }, act === 'invite' ? `${p.n} will be invited` : `${p.n} stays a name`); });
+el('tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); });
+el('find').addEventListener('input', (e) => { word = e.target.value; draw(); });
+el('leave').onclick = el('before').onclick = () => ui.toast('This would leave the page. Your pairs are kept.', { kind: 'info' });
+const steps = (n) => { el('steps').innerHTML = ['App', 'What to bring', 'People', 'Import'].map((s, i) => `<li ${i < n ? 'class="is-done"' : i === n ? 'aria-current="step"' : ''}>${s}</li>`).join(''); };
+function finish() { const list = [...open, ...paired], sum = (f) => list.filter(f).reduce((a, p) => a + p.k, 0), names = list.filter((p) => !p.to && p.act !== 'invite'); el('work').hidden = el('foot').hidden = true; steps(3); const e = el('end'); e.hidden = false;
+  e.innerHTML = `<h2 class="ui-title">1,240 orders imported</h2><dl class="ui-dl" style="margin:var(--sp-5) 0"><dt>With a person here</dt><dd class="ui-num">${sum((p) => p.to).toLocaleString('en-AU')}</dd><dt>Waiting for an invited person</dt><dd class="ui-num">${sum((p) => p.act === 'invite').toLocaleString('en-AU')}</dd><dt>With a name only</dt><dd class="ui-num">${sum((p) => !p.to && p.act !== 'invite').toLocaleString('en-AU')}</dd></dl>${names.length ? `<p class="imp__lead">Name only: ${esc(names.map((p) => p.n).join(', '))}. Pair them any time under Settings, People.</p>` : ''}<p style="margin-top:var(--sp-5)"><button class="ui-btn" type="button" id="again">Pair people</button></p>`; e.focus({ preventScroll: true }); ui.settle(e); el('again').onclick = () => { show(); el('go').focus(); }; }
+function show() { el('work').hidden = el('foot').hidden = false; el('end').hidden = true; steps(2); draw(); }
+el('go').onclick = finish;
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; open = OPEN(); paired = PAIRED(); const rest = 1240 - [...open, ...paired].reduce((a, p) => a + p.k, 0); paired[0].k += rest; tab = s === 'paired' ? 'paired' : s === 'only-here' ? 'alone' : 'open'; word = ''; el('find').value = '';
+  if (s === 'settled' || s === 'done') { open[0].to = 'Grace Okafor'; open[1].to = 'Marcus Webb'; open[2].act = 'invite'; open[3].act = open[4].act = 'keep'; }
+  [...el('tabs').children].forEach((t) => { const on = t.dataset.value === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; }); show(); if (s === 'done') finish(); }));
+</script>
+</body>
+</html>

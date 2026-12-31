@@ -3,7 +3,7 @@
 
 Put in the date it happened, and read what is normal today and what to do.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: After an injury, an operation, a birth or a vaccination, when people ask "is this normal?"
@@ -73,3 +73,4 @@ Today’s stage comes first under the date. All stages follow as a list of four 
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 - [Care plan with daily tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/care-plan-page.md) in Health record and test result pages: Today's tasks to tick off, what the clinic does and when, and how close the goals are.
 - [Health topic page](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages/health-topic-page.md): One page: symptoms, when to get help, treatment, how long it takes and causes, in that order.
+- Alternative to [Countdown to an operation](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages/count-down-to-the-procedure.md): Put in the date and time; the list counts back to when to ring, pack, stop eating and stop drinking.

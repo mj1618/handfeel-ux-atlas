@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data clean-up suggestions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .all { display: grid; grid-template-columns: minmax(0, 1fr) 384px; height: 100dvh; min-height: 480px; }
+  .left { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; } .bar { display: flex; align-items: center; gap: var(--sp-3); padding: 12px 20px; min-height: 60px; } .bar h1 { flex: 1; min-width: 0; }
+  #sc { overflow: auto; border-top: 1px solid var(--line-press); } #sc:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .grid { width: 100%; min-width: 780px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+  .grid :is(th, td) { height: 36px; padding: 0 12px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: left; white-space: pre; font-weight: var(--fw-regular); background: var(--surface); }
+  .grid thead th { position: sticky; top: 0; z-index: 2; background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); } .grid .n { text-align: right; }
+  .head { display: inline-flex; align-items: center; gap: 6px; } .head button { min-width: 22px; height: 22px; padding: 0 6px; border: 0; border-radius: 11px; background: var(--wash-3); color: var(--text); font: inherit; font-size: var(--fs-12); cursor: pointer; position: relative; } .head button::after { content: ""; position: absolute; inset: -9px; } .head button:hover { background: var(--wash-accent); }
+  .grid .hit { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); } .grid .gone { background: var(--bg); color: var(--text-muted); text-decoration: line-through; } .grid .new { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); }
+  del { color: var(--text-muted); text-decoration: line-through; } ins { text-decoration: none; font-weight: var(--fw-strong); } .sp { color: var(--bad); font-weight: var(--fw-strong); text-decoration: none; display: inline-block; } .none { color: var(--text-muted); }
+  .fresh { animation: fresh 1.6s var(--ease-out); } @keyframes fresh { 0%, 40% { background-color: color-mix(in oklab, var(--accent) 22%, var(--surface)); } } @media (prefers-reduced-motion: reduce) { .fresh { animation: none; } }
+  /* The panel */
+  .panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--line-press); } .top { display: grid; gap: 12px; padding: 14px 20px 16px; border-bottom: 1px solid var(--line); } .top h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .top p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .top .ui-segment { display: flex; } .top .ui-segment button { flex: 1; }
+  #list { flex: 1; min-height: 0; overflow: auto; padding-bottom: 72px; } .by { margin: 0; padding: 14px 20px 4px; font-size: var(--fs-13); font-weight: var(--fw-strong); }
+  .card { border-bottom: 1px solid var(--line); } .card h3 { margin: 0; font: inherit; } .fold { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 20px; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .fold:hover { background: var(--wash-1); } .fold:focus-visible { outline-offset: -2px; }
+  .fold > span:nth-of-type(1) { flex: 1; min-width: 0; } .fold .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-1); } .fold[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  .in { display: grid; gap: 12px; padding: 0 20px 18px 46px; } .in > p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .in .ui-row { flex-wrap: wrap; }
+  .fixes { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; } .fixes .ui-choice { align-items: flex-start; padding-block: 5px; } .fixes .chg { display: block; white-space: pre-wrap; overflow-wrap: anywhere; } .fixes small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .fixes .ui-field { padding-block: 5px; }
+  .rest { padding: 14px 20px; font-size: var(--fs-13); color: var(--text-muted); } .panel .ui-empty { padding-block: 56px; }
+  @media (max-width: 860px) {
+    .all { display: flex; flex-direction: column-reverse; justify-content: flex-end; height: auto; } .panel { border: 0; } #list { padding: 0; overflow: visible; } .left { border-top: 8px solid var(--bg); } #sc { overflow-x: auto; } .top { padding-inline: 16px; } .fold { padding-inline: 16px; min-height: 52px; } .in { padding: 0 16px 18px; } .by, .rest { padding-inline: 16px; } .bar { padding-inline: 16px; } .in .ui-row .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="all">
+  <section class="left" aria-label="Table"><div class="bar"><h1 class="ui-title">Products <span class="ui-small ui-muted" id="size"></span></h1><button class="ui-btn ui-btn--sm" id="undo" disabled><i data-ui-icon="undo sm"></i>Undo</button></div>
+    <div id="sc" tabindex="0" role="region" aria-label="Products"><table class="grid"><thead id="hd"></thead><tbody id="rows"></tbody></table></div></section>
+  <aside class="panel" aria-label="Clean-up suggestions"><div class="top" id="top"></div><div id="list" tabindex="-1"></div></aside>
+</main>
+<script>
+{
+  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, icon = ui.icon;
+  const RAW = [['Stoneware mug, White', 'MUG-WHT', 'Clayworks Studio', 18, 46], ['Stoneware mug, Slate', 'MUG-SLT', 'Clayworks studio', 18, 31], ['Stoneware mug, Sage', 'MUG-SGE', 'Clayworks Studio', '$18.00', 8], ['Stoneware mug, Clay', 'MUG-CLY', 'Clay works Studio', 1800, 24], ['Small bowl, White', 'BWL-WHT', 'Clayworks Studio', 24, 52], ['Small bowl, Slate', 'BWL-SLT', '', 24, 19], ['Dinner plate, White', 'PLT-WHT', 'Clayworks Studio', 32, 64], ['Dinner plate, Slate', 'PLT-SLT', 'Clayworks Studio', 32, 40], ['Linen apron, Oat', 'APR-OAT', 'Harbour Textiles', 49, 17], ['Linen apron,  Navy', 'APR-NVY', 'Harbour Textiles ', 49, 22], ['Linen apron, Charcoal', 'APR-CHR', 'Harbour Textiles', '49,00', 12], ['Tea towel, Striped', 'TWL-STR', 'Harbor Textiles', 12, 90], ['Tea towel, Checked', ' TWL-CHK', 'Harbour Textiles', 12, 73], ['Linen apron, Oat', 'APR-OAT', 'Harbour Textiles', 49, 9], ['Oak serving board, Small', 'BRD-SML', 'Oak and Iron', 42, 21], ['Oak serving board, Medium', 'BRD-MED', 'Oak and Iron', 56, 13], ['Oak serving board, Large', 'BRD-LRG', 'Oak & Iron', '$79', 6], ['Soy candle, Fig', 'CND-FIG', 'Northgate Trading', 22, 35], ['Soy candle, Cedar', 'CND-CDR', '', 22, 41], ['Water carafe, 1 litre', 'CRF-100', 'Northgate Trading', 34, 26]];
+  const NAMES = { name: 'Product', opt: 'Colour or size', sku: 'SKU', supplier: 'Supplier', price: 'Price', stock: 'In stock' };
+  let rows = RAW.map(([name, sku, supplier, price, stock], i) => ({ id: i, name, sku, supplier, price, stock })), cols = ['name', 'sku', 'supplier', 'price', 'stock'];
+  let left = new Set(), off = new Set(), pick = {}, by = 'kind', open = 'spelling', fresh = new Set(), busy = false; const past = [];
+  const n = (x, one, many = `${one}s`) => `${x} ${x === 1 ? one : many}`, tidy = (t) => t.trim().replace(/\s+/g, ' '), key = (t) => tidy(t).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+  const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; return a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i + 1); };
+  const figure = (v) => { if (typeof v === 'number') return v; const t = String(v).replace(/[$\s]/g, '').replace(/,(\d\d)$/, '.$1').replace(/,/g, ''); return t && !isNaN(t) ? +t : null; };
+  const label = (r) => `${tidy(r.name)}${r.opt ? `, ${r.opt}` : ''}`, base = (r) => tidy(r.name).split(', ')[0], median = (a) => [...a].sort((x, y) => x - y)[Math.floor((a.length - 1) / 2)];
+
+  /* ---- the checks. Each finds cells and what they should hold; they run again after every change ---- */
+  const KINDS = {
+    spelling: { sure: true, title: (k) => `${n(k, 'supplier name')} spelled another way`, why: 'The spelling used most often is suggested.' },
+    spaces: { sure: true, title: (k) => `${n(k, 'cell')} with extra spaces`, why: 'Search and filters treat them as another value.' },
+    text: { sure: true, title: (k) => `${n(k, 'price')} stored as text`, why: 'Text is left out of sums and sorts wrongly.' },
+    odd: { title: (k) => `${n(k, 'price')} far from the others` },
+    twice: { title: (k) => `${n(k, 'product')} in the list twice` },
+    gap: { title: (k) => `${n(k, 'supplier')} missing`, why: 'Suggested from products whose SKU starts the same.' },
+    split: { title: () => 'Product holds two values', why: 'Every name has a comma. Split it, and people can filter by colour or size.' },
+  };
+  function find() {
+    const out = [], add = (kind, col, r, to, more) => { const id = `${kind}|${col}|${r.id}`; if (!left.has(id)) out.push({ id, kind, col, r, from: r[col], to, ...more }); };
+    const count = {}; for (const r of rows) if (r.supplier.trim()) count[tidy(r.supplier)] = (count[tidy(r.supplier)] ?? 0) + 1;
+    const groups = []; for (const [v] of Object.entries(count).sort((a, b) => b[1] - a[1])) { const g = groups.find((x) => key(x[0]) === key(v) || near(key(x[0]), key(v))); if (g) g.push(v); else groups.push([v]); }
+    for (const g of groups) if (g.length > 1) { const to = pick[`s|${g[0]}`] ?? g[0]; for (const r of rows) if (g.includes(tidy(r.supplier)) && tidy(r.supplier) !== to) add('spelling', 'supplier', r, to, { group: g }); }
+    for (const r of rows) for (const c of cols) if (typeof r[c] === 'string' && r[c] !== tidy(r[c]) && c !== 'price') add('spaces', c, r, tidy(r[c]));
+    for (const r of rows) if (typeof r.price === 'string' && figure(r.price) != null) add('text', 'price', r, figure(r.price));
+    for (const r of rows) { const like = rows.filter((x) => x !== r && base(x) === base(r)).map((x) => figure(x.price)), m = like.length > 1 && median(like), v = figure(r.price); if (m && (v > m * 5 || v < m / 5)) add('odd', 'price', r, Math.abs(v / 100 - m) < m * .5 ? v / 100 : m, { why: `The other ${n(like.length, base(r).toLowerCase())} cost ${ui.money(m)}. The decimal point may be missing.` }); }
+    const seen = {}; for (const r of rows) { const k = key(r.sku); if (seen[k]) add('twice', 'row', r, null, { first: seen[k] }); else seen[k] = r; }
+    for (const r of rows) if (!r.supplier.trim()) { const like = rows.find((x) => x.supplier.trim() && x.sku.trim().slice(0, 3) === r.sku.trim().slice(0, 3)); add('gap', 'supplier', r, pick[`g|${r.id}`] ?? (like ? groups.find((g) => g.includes(tidy(like.supplier)))[0] : ''), { like }); }
+    if (!cols.includes('opt') && rows.every((r) => r.name.includes(', '))) for (const r of rows) add('split', 'name', r, tidy(r.name).split(', '));
+    return out;
+  }
+  const SUPPLIERS = ['Clayworks Studio', 'Harbour Textiles', 'Northgate Trading', 'Oak and Iron'];
+  function cards(all) {
+    const map = new Map(); for (const f of all) { const id = by === 'kind' ? f.kind : `${f.col}-${f.kind}`; if (!map.has(id)) map.set(id, { id, kind: f.kind, col: f.col, list: [] }); map.get(id).list.push(f); }
+    const list = [...map.values()], rank = Object.keys(KINDS); return by === 'kind' ? list.sort((a, b) => rank.indexOf(a.kind) - rank.indexOf(b.kind)) : list.sort((a, b) => [...cols, 'row'].indexOf(a.col) - [...cols, 'row'].indexOf(b.col) || rank.indexOf(a.kind) - rank.indexOf(b.kind));
+  }
+
+  const dots = (t) => esc(t).replace(/^ +| +$|(?<= ) +/g, (m) => `<span class="sp" title="Extra space">${'␣'.repeat(m.length)}</span>`);
+  const write = (v, c) => (v === '' || v == null ? '<span class="none">Empty</span>' : typeof v === 'number' && c === 'price' ? ui.money(v) : esc(String(v)));
+  const from = (f) => (f.kind === 'spaces' ? dots(f.from) : write(f.from, f.col)), active = (c) => c.list.filter((f) => !off.has(f.id));
+  function inside(c) {
+    const K = KINDS[c.kind], on = active(c), arrow = ' <span aria-hidden="true">→</span><span class="ui-sr">becomes</span> ', foot = (words, dis) => `<div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--sm" data-fix="${c.id}"${dis ? ' disabled' : ''}>${words}</button><button class="ui-btn ui-btn--sm" data-leave="${c.id}">Leave as ${c.list.length === 1 ? 'it is' : 'they are'}</button></div>`;
+    const ticks = `<ul class="fixes">${c.list.map((f) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-off="${f.id}"${off.has(f.id) ? '' : ' checked'}><span><span class="chg"><del>${from(f)}</del>${arrow}<ins>${write(f.to, f.col)}</ins></span><small>${c.kind === 'spaces' && by === 'kind' ? `${NAMES[f.col]}, ` : ''}${esc(label(f.r))}</small></span></label></li>`).join('')}</ul>`;
+    if (c.kind === 'spelling') { const gs = [...new Map(c.list.map((f) => [f.group[0], f.group])).values()]; return `<p>${K.why}</p><ul class="fixes">${gs.map((g, i) => `<li class="ui-field"><label class="ui-label" for="g${i}"><span>${g.map((v) => `${esc(v)} (${rows.filter((r) => tidy(r.supplier) === v).length})`).join(', ')}</span></label><span class="ui-select ui-select--sm"><select id="g${i}" data-group="${esc(g[0])}">${g.map((v) => `<option${v === (pick[`s|${g[0]}`] ?? g[0]) ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></span></li>`).join('')}</ul>${foot(`Fix ${n(on.length, 'cell')}`)}`; }
+    if (c.kind === 'odd') return c.list.map((f) => `<p>${esc(label(f.r))}: ${f.why}</p>`).join('') + ticks + foot(on.length === 1 ? `Change to ${ui.money(on[0].to)}` : `Change ${on.length}`, !on.length);
+    if (c.kind === 'twice') { const f = c.list[0], a = f.first.stock, b = f.r.stock, now = pick.twice ?? 'a'; return `<p>${esc(label(f.r))}, SKU ${esc(tidy(f.r.sku))}. Only the stock differs.</p><div class="ui-choices" role="radiogroup" aria-label="Which stock to keep">${[['a', `Keep ${a}, from row ${rows.indexOf(f.first) + 1}`], ['b', `Keep ${b}, from row ${rows.indexOf(f.r) + 1}`], ['sum', `Add them up: ${a + b}`]].map(([v, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="tw" value="${v}"${v === now ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>${foot('Make it one row')}`; }
+    if (c.kind === 'gap') return `<p>${K.why}</p><ul class="fixes">${c.list.map((f, i) => `<li class="ui-field"><label class="ui-label" for="p${i}">${esc(label(f.r))}</label><span class="ui-select ui-select--sm"><select id="p${i}" data-gap="${f.r.id}"><option value=""${f.to ? '' : ' selected'}>Leave empty</option>${SUPPLIERS.map((v) => `<option${v === f.to ? ' selected' : ''}>${v}</option>`).join('')}</select></span></li>`).join('')}</ul>${foot(`Fill in ${c.list.filter((f) => f.to).length}`, !c.list.some((f) => f.to))}`;
+    if (c.kind === 'split') return `<p>${K.why}</p><p><del>${esc(c.list[0].from)}</del>${arrow}<ins>${esc(c.list[0].to[0])}</ins> and <ins>${esc(c.list[0].to[1])}</ins></p>${foot('Split into two columns')}`;
+    return `<p>${K.why}</p>${ticks}${foot(`Fix ${n(on.length, 'cell')}`, !on.length)}`;
+  }
+
+  /* ---- drawing ---- */
+  function table(all, list) {
+    const c = list.find((x) => x.id === open), hit = new Map((c ? active(c) : []).map((f) => [`${f.r.id}|${f.col}`, f])), split = c?.kind === 'split', two = c?.kind === 'twice' && c.list[0], cs = split ? [cols[0], 'opt', ...cols.slice(1)] : cols;
+    const per = {}; for (const f of all) if (f.kind !== 'split') per[f.col] = (per[f.col] ?? 0) + 1;
+    $('#hd').innerHTML = `<tr>${cs.map((k) => `<th scope="col" class="${k === 'price' || k === 'stock' ? 'n' : ''}${split && k === 'opt' ? ' new' : ''}"><span class="head">${NAMES[k]}${split && k === 'opt' ? ' <span class="ui-badge ui-badge--accent">New</span>' : ''}${per[k] ? `<button type="button" data-col="${k}" aria-label="${n(per[k], 'suggestion')} for ${NAMES[k]}" title="${n(per[k], 'suggestion')}">${per[k]}</button>` : ''}</span></th>`).join('')}</tr>`;
+    $('#rows').innerHTML = rows.map((r) => { const loses = two && (two.r === r), keeps = two && two.first === r; return `<tr data-r="${r.id}">${cs.map((k) => {
+      const f = hit.get(`${r.id}|${k}`), num = k === 'stock' || (k === 'price' && typeof r[k] === 'number'); let v = write(r[k], k), cl = num ? 'n' : '';
+      if (split && k === 'name') v = esc(tidy(r.name).split(', ')[0]); else if (split && k === 'opt') { v = esc(tidy(r.name).split(', ')[1]); cl += ' new'; }
+      else if (loses) cl += ' gone'; else if (keeps) { cl += ' hit'; if (k === 'stock' && (pick.twice ?? 'a') !== 'a') v = `<del>${r.stock}</del> <ins>${pick.twice === 'b' ? two.r.stock : r.stock + two.r.stock}</ins>`; }
+      else if (f && f.kind !== 'split') { cl += ' hit'; v = f.to === '' ? v : `<del>${f.from === '' ? '' : from(f)}</del>${f.from === '' ? '' : ' '}<ins>${write(f.to, k)}</ins>`; }
+      return `<td class="${cl}${fresh.has(`${r.id}|${k}`) ? ' fresh' : ''}">${v}</td>`; }).join('')}</tr>`; }).join('');
+    $('#size').textContent = n(rows.length, 'row'); $('#undo').disabled = !past.length;
+  }
+  function draw(jump) {
+    if (busy) { $('#top').innerHTML = '<h2>Looking for things to tidy up</h2><p role="status">Checking 5 columns, 20 rows</p>'; $('#list').innerHTML = [70, 55, 62].map((w) => `<div class="card"><div class="fold"><span class="ui-skel" style="flex:0 1 ${w}%"></span></div></div>`).join(''); table([], []); return; }
+    const all = find(), list = cards(all), sure = all.filter((f) => KINDS[f.kind].sure && !off.has(f.id)), hold = document.activeElement?.closest?.('.panel') && { id: document.activeElement.id, d: JSON.stringify(document.activeElement.dataset), v: document.activeElement.value, t: document.activeElement.type };
+    const same = $('#top h2') && document.activeElement?.closest?.('#kind'); const head = list.length ? `${n(new Set(all.map((f) => f.kind)).size, 'thing')} to tidy up` : 'Nothing left to tidy up';
+    if (!$('#kind') || !list.length) $('#top').innerHTML = `<h2></h2><button class="ui-btn ui-btn--block" id="sure"></button>${list.length ? `<span class="ui-segment" role="group" aria-label="Sort the suggestions" id="kind"><button type="button" data-value="kind" aria-pressed="${by === 'kind'}">By kind</button><button type="button" data-value="col" aria-pressed="${by === 'col'}">By column</button></span>` : ''}`;
+    $('#top h2').textContent = head; $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); $('#sure').hidden = !sure.length; $('#sure').textContent = `Fix the ${n(sure.length, 'clear case')}`;
+    let last = ''; $('#list').innerHTML = list.map((c) => { const h = by === 'col' && c.col !== last ? `<p class="by">${c.col === 'row' ? 'Whole rows' : NAMES[c.col]}</p>` : ''; last = c.col; const on = c.id === open; return `${h}<section class="card"><h3><button class="fold" id="f-${c.id}" aria-expanded="${on}" data-open="${c.id}">${icon('chevron-right', 'sm')}<span>${KINDS[c.kind].title(c.list.length)}</span>${KINDS[c.kind].sure ? '' : '<span class="ui-badge">Your call</span>'}</button></h3>${on ? `<div class="in">${inside(c)}</div>` : ''}</section>`; }).join('')
+      + (list.length ? '' : `<div class="ui-empty"><i data-ui-art="done"></i><h3>This table is tidy</h3><p>New rows are checked as they come in.</p></div>`) + (left.size ? `<p class="rest">${n(left.size, 'suggestion')} left as ${left.size === 1 ? 'it is' : 'they are'}. <button class="ui-link" id="again">Show again</button></p>` : '');
+    table(all, list); fresh = new Set();
+    if (hold) { const e = (hold.id && document.getElementById(hold.id)) || $$('.panel input, .panel button, .panel select').find((x) => JSON.stringify(x.dataset) === hold.d && x.type === hold.t && (x.type !== 'radio' || x.value === hold.v)); e?.focus({ preventScroll: true, focusVisible: false }); }
+    if (jump) { const x = $('#rows .hit, #rows .new, #rows .gone'), s = $('#sc'); if (x && innerWidth > 860) { const y = x.offsetTop - 80; if (y < s.scrollTop || y > s.scrollTop + s.clientHeight - 160) s.scrollTop = Math.max(0, y); s.scrollLeft = Math.max(0, x.offsetLeft + x.offsetWidth - s.clientWidth + 12); } }
+  }
+  const keep = () => past.push({ rows: rows.map((r) => ({ ...r })), cols: [...cols], left: new Set(left), off: new Set(off), pick: { ...pick }, open });
+  function undo() { const p = past.pop(); if (!p) return; ({ rows, cols, left, off, pick, open } = p); ui.toast.clear(); draw(true); ui.say('Put back'); }
+  function apply(fixes) { for (const f of fixes) { const r = rows.find((x) => x.id === f.r.id); if (!r) continue;
+    if (f.kind === 'split') { [r.name, r.opt] = f.to; if (!cols.includes('opt')) cols.splice(1, 0, 'opt'); fresh.add(`${r.id}|opt`); }
+    else if (f.kind === 'twice') { const a = rows.find((x) => x.id === f.first.id), how = pick.twice ?? 'a'; a.stock = how === 'a' ? a.stock : how === 'b' ? r.stock : a.stock + r.stock; rows = rows.filter((x) => x !== r); fresh.add(`${a.id}|stock`); }
+    else if (f.to !== '') { r[f.col] = typeof r[f.col] === 'string' && f.kind === 'spaces' ? tidy(r[f.col]) : f.to; fresh.add(`${r.id}|${f.col}`); } } }
+  const spare = (l) => l.forEach((f) => { if (off.delete(f.id)) left.add(f.id); }); // unticked and then fixed: the rest was left on purpose
+  function next(at) { const l = cards(find()); open = (l[at] ?? l[0])?.id ?? ''; draw(true); (document.getElementById(`f-${open}`) ?? $('#list')).focus?.({ focusVisible: false, preventScroll: innerWidth > 860 }); ui.settle($('#list')); }
+  $('.panel').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const list = cards(find()), at = list.findIndex((c) => c.id === (b.dataset.fix ?? b.dataset.leave)), c = list[at];
+    if (b.dataset.open) { open = open === b.dataset.open ? '' : b.dataset.open; draw(true); $(`[data-open="${b.dataset.open}"]`).scrollIntoView({ block: 'nearest' }); }
+    else if (b.dataset.fix) { keep(); const f = active(c); spare(c.list); apply(f); next(at); ui.toast(c.kind === 'split' ? 'Product split into two columns' : c.kind === 'twice' ? 'Two rows made into one' : `${n(f.filter((x) => x.to !== '').length, 'cell')} fixed`, { action: 'Undo', onAction: undo }); }
+    else if (b.dataset.leave) { keep(); c.list.forEach((f) => left.add(f.id)); next(at); ui.toast('Left as it is. It will not be suggested again.', { action: 'Undo', onAction: undo }); }
+    else if (b.id === 'sure') { keep(); let k = 0; for (const kind of ['spaces', 'spelling', 'text']) { const l = find().filter((x) => x.kind === kind), f = l.filter((x) => !off.has(x.id)); k += f.length; spare(l); apply(f); } next(0); ui.toast(`${n(k, 'clear case')} fixed`, { action: 'Undo', onAction: undo }); }
+    else if (b.id === 'again') { keep(); left = new Set(); next(0); }
+  });
+  $('.panel').addEventListener('ui:change', (e) => { if (!e.target.closest('#kind')) return; const c = cards(find()).find((x) => x.id === open); by = e.detail.value; open = c ? cards(find()).find((x) => x.kind === c.kind)?.id ?? '' : ''; draw(true); });
+  $('.panel').addEventListener('change', (e) => { const t = e.target, d = t.dataset; if (d.off) { if (t.checked) off.delete(d.off); else off.add(d.off); } else if (d.group) pick[`s|${d.group}`] = t.value; else if (d.gap) pick[`g|${d.gap}`] = t.value; else if (t.name === 'tw') pick.twice = t.value; else return; draw(); });
+  $('#hd').addEventListener('click', (e) => { const b = e.target.closest('[data-col]'); if (!b) return; by = 'col'; open = cards(find()).find((c) => c.col === b.dataset.col)?.id ?? ''; draw(true); const f = document.getElementById(`f-${open}`); f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'start' }); });
+  $('#undo').onclick = undo; document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); } });
+  const NOW = { 'by-column': () => { by = 'col'; open = 'price-text'; }, twice: () => { open = 'twice'; }, 'odd-price': () => { open = 'odd'; }, missing: () => { open = 'gap'; }, split: () => { open = 'split'; }, checking: () => { busy = true; }, clean: () => { apply(find().filter((f) => f.kind === 'spaces')); for (const k of ['spelling', 'text', 'odd', 'twice', 'gap', 'split']) apply(find().filter((f) => f.kind === k)); fresh = new Set(); } };
+  NOW[ui.state]?.(); draw(true);
+}
+</script>
+</body>
+</html>

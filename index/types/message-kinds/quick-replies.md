@@ -3,7 +3,7 @@
 
 Ready answers as buttons under the last message; tap one instead of typing.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bots, order questions, bookings, and people who answer from a phone.
@@ -80,3 +80,4 @@ Made for it: buttons are 44 px high and wrap to new lines. They do not scroll si
 - [Card with facts and buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/card-with-buttons.md): A message with a question, the facts and buttons; the answer stays in the card.
 - [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
 - [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
+- Alternative to [Form in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/form-in-a-chat.md): Fill in a few fields without leaving the chat; your answers stay there as one message.

@@ -3,7 +3,7 @@
 
 A written page: why, key links, what counts as done, the plan. Work sits in tabs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Projects with several teams, partners or new members, and as the default when you do not know who will visit.

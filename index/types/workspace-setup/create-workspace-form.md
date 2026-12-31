@@ -3,7 +3,7 @@
 
 Type a name; the web address fills itself in and says if it is free.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first minute after sign-up, in any product used by a team.
@@ -84,3 +84,4 @@ The same column with full-width fields. The fixed end of the address stays visib
 - [Join your team or create new](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/join-or-create.md): See the workspaces your colleagues already have, and join one or create your own.
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
 - Alternative to [Create workspace from the switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/create-workspace-dialog.md): Create workspace in the switcher opens a small dialog, then the new space.
+- Alternative to [Data residency choice](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/country-for-the-data.md): Pick the country your data is kept in, and see what is stored elsewhere anyway.

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last night's sleep in stages</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  h1, h2, h3, p { margin: 0; }
+  .top { display: flex; align-items: center; gap: 4px; color: var(--text-muted); } .top h1 { min-width: 0; padding: 0 8px; color: var(--text); font-size: 16px; font-weight: 600; line-height: 1.35; text-align: center; } .top h1 span { font-weight: 400; color: var(--text-muted); }
+  .say { max-width: 720px; margin-top: var(--sp-5); } .say h2 { font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; } .say p { margin-top: 10px; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+  .night { margin-top: var(--sp-8); } .read { min-height: 24px; margin-bottom: 8px; font-size: 15px; line-height: 24px; } .read span { color: var(--text-muted); }
+  .graph { display: grid; grid-template-columns: 68px minmax(0, 1fr); } .names { display: grid; grid-template-rows: repeat(4, 46px); align-items: center; font-size: 14px; }
+  .plot { position: relative; height: 184px; border-radius: var(--r-md); background: linear-gradient(var(--line), var(--line)) 0 46px / 100% 1px no-repeat, linear-gradient(var(--line), var(--line)) 0 92px / 100% 1px no-repeat, linear-gradient(var(--line), var(--line)) 0 138px / 100% 1px no-repeat; cursor: crosshair; touch-action: pan-y; }
+  .plot i { position: absolute; height: 28px; min-width: 2px; border-radius: 5px; background: var(--col); } .plot u { position: absolute; width: 1px; background: var(--line-press); }
+  .A { --col: var(--text-muted); --row: 0; } .R { --col: color-mix(in oklab, var(--accent) 50%, var(--surface)); --row: 1; } .L { --col: color-mix(in oklab, var(--accent) 28%, var(--surface)); --row: 2; } .D { --col: var(--accent); --row: 3; }
+  .plot.is-one i:not(.is-on) { background: var(--surface-2); } .plot.is-one u { background: var(--line); }
+  .plot b { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; }
+  .hours { grid-column: 2; position: relative; height: 26px; color: var(--text-muted); font-size: 13px; } .hours span { position: absolute; top: 8px; transform: translateX(-50%); white-space: nowrap; } .hours span:first-child { transform: none; } .hours span:last-child { transform: translateX(-100%); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); margin-top: var(--sp-8); } h3 { font-size: 16px; font-weight: 600; line-height: 1.4; } h3 span { color: var(--text-muted); font-weight: 400; font-size: 14px; }
+  .st { margin: 8px 0 0; padding: 0; list-style: none; } .st li { border-bottom: 1px solid var(--line); } .st button { display: grid; grid-template-columns: 14px 56px 88px minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 8px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; } .st button:hover { background: var(--wash-1); } .st button[aria-pressed="true"] { background: var(--wash-accent); }
+  .st .dot { width: 14px; height: 14px; border-radius: 4px; background: var(--col); } .st b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rng { position: relative; display: block; height: 14px; } .rng::before { content: ""; position: absolute; inset: 6px 0; background: var(--line); } .rng em { position: absolute; top: 2px; bottom: 2px; border-radius: 5px; background: var(--line-press); } .rng s { position: absolute; top: -1px; bottom: -1px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--text); } .rng.out s { background: var(--warn); }
+  .key { margin-top: 10px; color: var(--text-muted); font-size: 13px; }
+  .wk { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 12px; } .wk button { display: grid; gap: 4px; justify-items: center; min-width: 0; padding: 4px 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; font-size: 13px; line-height: 1.3; cursor: pointer; } .wk button:hover { background: var(--wash-1); } .wk .col { position: relative; width: 100%; height: 132px; } .wk .col i { position: absolute; inset-inline: 22%; border-radius: 5px; background: var(--line-press); } .wk [aria-pressed="true"] { color: var(--text); font-weight: 600; } .wk [aria-pressed="true"] .col i { background: var(--accent); } .wk .col.gone::after { content: ""; position: absolute; inset: 24% 22%; border: 1.5px dashed var(--line-field); border-radius: 5px; }
+  .by { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: var(--sp-5); } .by .ui-field { width: 150px; }
+  .foot { margin-top: var(--sp-10); color: var(--text-muted); font-size: 13px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .top { justify-content: space-between; } .say { margin-top: var(--sp-4); } .say h2 { font-size: 26px; } .say p { font-size: 16px; } .night { margin-top: var(--sp-6); } .graph { grid-template-columns: 50px minmax(0, 1fr); } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .plot i { border-radius: 3px; } .st button { padding-inline: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" type="button" aria-label="Night before"><i data-ui-icon="chevron-left"></i></button><h1 id="h"></h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" type="button" aria-label="Next night"><i data-ui-icon="chevron-right"></i></button></div>
+  <section class="say" id="say" aria-live="polite"></section>
+  <section class="night" id="night" aria-label="The night by stage"><p class="read" id="read"></p>
+    <div class="graph"><div class="names" aria-hidden="true"><span>Awake</span><span>REM</span><span>Light</span><span>Deep</span></div><div class="plot" id="plot" role="slider" tabindex="0" aria-label="Go through the night" aria-valuemin="1"></div><div class="hours" id="hours" aria-hidden="true"></div></div></section>
+  <div class="two"><section id="stages"><h3>Stages <span id="against"></span></h3><ul class="st" id="st"></ul><p class="key" id="key"></p></section>
+    <section><h3>Your last 7 nights <span>from bed to up</span></h3><div class="wk" id="wk"></div></section></div>
+  <p class="foot">A watch works out stages from movement and heartbeat, so they are an estimate. Example data, not medical advice.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id), NAME = { A: 'Awake', R: 'REM', L: 'Light', D: 'Deep' }, LONG = { A: 'awake', R: 'REM sleep', L: 'light sleep', D: 'deep sleep' };
+const USUAL = { total: 445, bed: -55, A: [15, 40], R: [90, 125], L: [215, 275], D: [70, 105] }, MAX = { A: 60, R: 160, L: 320, D: 140 };
+// minutes counted from midnight; a night is [stage, minutes] in order
+const make = total => { const out = [['A', 8]]; let sum = 0; for (let i = 0; i < 5; i++) { const c = total / 5, d = Math.round(c * [.36, .28, .2, .1, .04][i]), r = Math.round(c * [.08, .18, .26, .32, .36][i]), l = Math.round(c) - d - r, a = Math.round(l * .4); out.push(['L', a], ['D', d], ['L', l - a], ['R', r]); sum += Math.round(c); if (i < 4 && i % 2) out.push(['A', 4 + i]); } out[out.length - 1][1] += total - sum; return out; };
+const NIGHTS = [['2026-12-22', -50, make(440)], ['2026-12-23', -65, make(455)], ['2026-12-24', -40, make(430)], ['2026-12-25', -55, make(450)], ['2026-12-26', -30, make(470)], ['2026-12-27', -60, make(445)],
+  ['2026-12-28', 65, [['A', 8], ['L', 22], ['D', 40], ['L', 18], ['R', 12], ['L', 35], ['D', 28], ['L', 30], ['R', 24], ['A', 9], ['L', 38], ['D', 14], ['L', 24], ['R', 30], ['L', 20], ['A', 4], ['L', 15]]]].map(([day, bed, seg]) => ({ day, bed, seg }));
+let n = 6, stage = '', at = -1, own = null;
+const clock = m => { m = (m + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`, words = m => { const h = Math.floor(m / 60), r = m % 60; return [h && `${h} hour${h > 1 ? 's' : ''}`, r && `${r} minutes`].filter(Boolean).join(' '); };
+const sum = (s, k) => s.seg.reduce((a, [x, m]) => a + (k ? x === k : x !== 'A') * m, 0), len = s => s.seg.reduce((a, [, m]) => a + m, 0);
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1), cap = t => t[0].toUpperCase() + t.slice(1);
+const few = () => ui.state === 'first-nights', off = i => ui.state === 'not-worn' && i === 6, gone = i => few() && i < 4;
+function say(s) {
+  if (off(n)) return own ? [`About ${words(own.up - own.bed)} in bed`, `From ${clock(own.bed)} to ${clock(own.up)}, as you typed it. There are no stages, because the watch was off.`] : ['No sleep measured last night', 'The watch was off from 10:40 pm. If you remember the times, type them, so your weeks stay complete.'];
+  const t = sum(s), d = t - USUAL.total, late = s.bed - USUAL.bed;
+  if (few()) return [`You slept ${words(t)}`, `This was your ${n - 3 === 1 ? 'first' : n - 3 === 2 ? 'second' : 'third'} night. After 7 nights you see here what was unusual for you.`];
+  const low = ['L', 'R', 'D'].filter(k => sum(s, k) < USUAL[k][0]).map(k => LONG[k]), high = ['L', 'R', 'D', 'A'].filter(k => sum(s, k) > USUAL[k][1]).map(k => LONG[k]);
+  const h = Math.abs(d) <= 30 ? 'A usual night' : `You slept ${words(Math.abs(d))} ${d < 0 ? 'less' : 'more'} than usual`;
+  const p = [Math.abs(late) >= 45 ? `You went to bed at ${clock(s.bed)}, ${words(Math.abs(late))} ${late > 0 ? 'later' : 'earlier'} than usual.` : `${dur(t)} asleep. Your usual is ${dur(USUAL.total)}.`, low.length ? `${cap(list(low))} came up short${low.length < 3 && !low.includes('deep sleep') ? ', deep sleep did not' : ''}.` : high.length ? `${cap(list(high))} took longer than usual.` : 'Every stage was in your usual range.'];
+  return [h, p.join(' ')];
+}
+function draw() {
+  const s = NIGHTS[n], no = off(n), a = ui.date.fromIso(s.day), b = ui.date.addDays(a, -1), [h, p] = say(s), D = ui.date.DAYS;
+  $('h').innerHTML = `${n === 6 ? 'Last night' : D[b.getDay()] + ' night'} <span>${b.getDate()} to ${ui.date.text(a, false)}</span>`;
+  $('prev').disabled = n === (few() ? 4 : 0); $('next').disabled = n === 6;
+  $('say').innerHTML = `<h2>${h}</h2><p>${p}</p>` + (no ? `<form class="by" id="by"><div class="ui-field"><label class="ui-label" for="t1">Went to bed</label><div class="ui-combo" data-ui-time="15"><div class="ui-control"><input class="ui-input" id="t1" data-value="11:00 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div><div class="ui-field"><label class="ui-label" for="t2">Got up</label><div class="ui-combo" data-ui-time="15"><div class="ui-control"><input class="ui-input" id="t2" data-value="6:45 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div><button class="ui-btn ui-btn--lg ${own ? '' : 'ui-btn--primary'}">${own ? 'Change' : 'Save times'}</button></form>` : '');
+  $('night').hidden = $('stages').hidden = no;
+  if (!no) { graph(); rows(); }
+  $('wk').innerHTML = NIGHTS.map((x, i) => { const g = gone(i) || (off(i) && !own), bed = off(i) && own ? own.bed : x.bed, up = off(i) && own ? own.up : x.bed + len(x), y = m => (m + 120) / 660 * 100, d = D[ui.date.fromIso(x.day).getDay()]; return `<button type="button" data-n="${i}" aria-pressed="${i === n}" ${gone(i) ? 'disabled' : ''} aria-label="${gone(i) ? 'No data' : `Morning of ${d}: ${g ? 'not measured' : `${dur(off(i) ? up - bed : sum(x))}, ${clock(bed)} to ${clock(up)}`}`}"><span class="col ${g ? 'gone' : ''}">${g ? '' : `<i style="top:${y(bed)}%;height:${(up - bed) / 6.6}%"></i>`}</span><span>${d.slice(0, 3)}</span><span class="ui-num">${g ? 'None' : `${Math.floor((off(i) ? up - bed : sum(x)) / 60)}:${String((off(i) ? up - bed : sum(x)) % 60).padStart(2, '0')}`}</span></button>`; }).join('');
+}
+function graph() {
+  const s = NIGHTS[n], T = len(s); let t = 0, last = '', html = ''; const ROW = { A: 0, R: 1, L: 2, D: 3 };
+  s.seg.forEach(([k, m], i) => { const x = t / T * 100; if (last) { const a = Math.min(ROW[k], ROW[last]), b = Math.max(ROW[k], ROW[last]); html += `<u style="left:${x}%;top:${a * 46 + 23}px;height:${(b - a) * 46}px"></u>`; } html += `<i class="${k} ${k === stage ? 'is-on' : ''}" style="left:${x}%;width:${m / T * 100}%;top:${ROW[k] * 46 + 9}px"></i>`; t += m; last = k; });
+  $('plot').innerHTML = html + '<b id="line" hidden></b>'; $('plot').classList.toggle('is-one', !!stage); $('plot').setAttribute('aria-valuemax', s.seg.length);
+  const marks = [[0, clock(s.bed)]]; const sm = innerWidth < 640; for (let h = Math.ceil((s.bed + (sm ? 85 : 50)) / 60) * 60; h < s.bed + T - (sm ? 80 : 45); h += sm ? 120 : 60) marks.push([(h - s.bed) / T * 100, clock(h).replace(':00', '')]); marks.push([100, clock(s.bed + T)]);
+  $('hours').innerHTML = marks.map(([x, l]) => `<span style="left:${x}%">${l}</span>`).join(''); point();
+}
+function point(x) {
+  const s = NIGHTS[n], T = len(s), line = $('line');
+  if (at < 0) { line.hidden = true; $('plot').setAttribute('aria-valuenow', 1); $('plot').setAttribute('aria-valuetext', `Whole night, ${dur(sum(s))} asleep`); $('read').innerHTML = stage ? `<b>${NAME[stage]}: ${dur(sum(s, stage))}</b> <span>in ${s.seg.filter(q => q[0] === stage).length} parts</span>` : `<b>${dur(sum(s))} asleep</b> <span>of ${dur(T)} in bed</span>`; return; }
+  let t = 0; for (let i = 0; i < at; i++) t += s.seg[i][1]; const [k, m] = s.seg[at], txt = `${clock(s.bed + t)} to ${clock(s.bed + t + m)}`;
+  line.hidden = false; line.style.left = (x ?? (t + m / 2) / T * 100) + '%'; $('read').innerHTML = `<b>${NAME[k]}, ${dur(m)}</b> <span>${txt}</span>`; $('plot').setAttribute('aria-valuenow', at + 1); $('plot').setAttribute('aria-valuetext', `${NAME[k]}, ${dur(m)}, ${txt}`);
+}
+function rows() {
+  const s = NIGHTS[n], cmp = !few(); $('against').textContent = cmp ? 'against your last 4 weeks' : '';
+  $('st').innerHTML = ['D', 'R', 'L', 'A'].map(k => { const v = sum(s, k), [a, b] = USUAL[k], w = v < a ? 'less than usual' : v > b ? 'more than usual' : 'usual', p = x => Math.min(98, x / MAX[k] * 100); return `<li><button type="button" class="${k}" data-k="${k}" aria-pressed="${k === stage}"><span class="dot"></span><span>${NAME[k]}</span><b>${dur(v)}</b>${cmp ? `<span class="rng ${w === 'usual' ? '' : 'out'}" role="img" aria-label="${w}, ${dur(a)} to ${dur(b)}"><em style="left:${p(a)}%;width:${p(b) - p(a)}%"></em><s style="left:${p(v)}%"></s></span>` : ''}</button></li>`; }).join('');
+  $('key').textContent = cmp ? 'The grey block is where most of your nights are. Press a stage to see it alone.' : 'Press a stage to see it alone.';
+}
+const go = i => { n = i; at = -1; draw(); };
+$('prev').onclick = () => go(n - 1); $('next').onclick = () => go(n + 1);
+$('wk').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { go(+b.dataset.n); $('wk').querySelector(`[data-n="${n}"]`).focus(); } };
+$('st').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; stage = stage === b.dataset.k ? '' : b.dataset.k; at = -1; graph(); rows(); $('st').querySelector(`[data-k="${b.dataset.k}"]`).focus(); };
+const plot = $('plot'), aim = e => { const r = plot.getBoundingClientRect(), x = Math.min(99.9, Math.max(0, (e.clientX - r.left) / r.width * 100)), s = NIGHTS[n]; let t = x / 100 * len(s), i = 0; while (t > s.seg[i][1]) t -= s.seg[i++][1]; at = i; point(x); };
+plot.onpointermove = plot.onpointerdown = aim; plot.onpointerleave = e => { if (e.pointerType === 'mouse') { at = -1; point(); } };
+plot.onkeydown = e => { const l = NIGHTS[n].seg.length, to = { ArrowRight: at + 1, ArrowUp: at + 1, ArrowLeft: Math.max(0, at - 1), ArrowDown: Math.max(0, at - 1), Home: 0, End: l - 1, Escape: -1 }[e.key]; if (to === undefined) return; e.preventDefault(); at = Math.min(l - 1, to); point(); };
+document.addEventListener('submit', e => { e.preventDefault(); const v = id => { const m = /(\d+):(\d+) (am|pm)/.exec($(id).value); return m && (m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2]; }; let a = v('t1'), b = v('t2'); if (a == null || b == null) return; if (a >= 720) a -= 1440; if (b <= a) b += 1440; own = { bed: a, up: b }; draw(); ui.toast('Times saved'); });
+document.addEventListener('ui:state', () => { const s = ui.state; n = s === 'usual-night' ? 5 : 6; stage = s === 'deep-sleep' ? 'D' : ''; at = -1; own = null; draw(); });
+addEventListener('resize', () => { if (!off(n)) graph(); }); draw();
+</script>
+</body>
+</html>

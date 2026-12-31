@@ -3,8 +3,8 @@
 
 See who has access, let people in, and take access away cleanly.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: team-members/pending-invites, team-members/user-groups, team-members/approve-new-members, team-members/scan-the-code-beside-you, team-members/family-group.
-11 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: user management, manage users, invite members, invite teammates, team settings, seats, members table, staff accounts, users and permissions, offboarding, SCIM, access management, add user, remove user, invite people, team management, pending invites, resend invitation, revoke invitation, invitation status, approve members, join requests, access requests, member approval, user groups, teams, group permissions, dynamic groups, family plan, family account, family sharing, household, shared subscription, family group, QR code invite, scan to join, invite in person, join by QR code.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: team-members/pending-invites, team-members/user-groups, team-members/approve-new-members, team-members/scan-the-code-beside-you, team-members/all-invite-links, team-members/family-group, team-members/claim-company-accounts.
+13 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: user management, manage users, invite members, invite teammates, team settings, seats, members table, staff accounts, users and permissions, offboarding, SCIM, access management, add user, remove user, invite people, team management, pending invites, resend invitation, revoke invitation, invitation status, approve members, join requests, access requests, member approval, user groups, teams, group permissions, dynamic groups, family plan, family account, family sharing, household, shared subscription, family group, QR code invite, scan to join, invite in person, join by QR code, domain capture, domain control, claim accounts, managed users, account takeover by the company, invite link manager, manage invite links, revoke invite link, expiring invite link, invite settings, revoke invite links, claim a company domain.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your customers are companies with their own staff directory: **Directory groups mapped to roles** (`directory-groups`). Joining, changing role and leaving then follow the directory, with nothing to forget.
 - If one person pays for a household, and up to about ten people share the plan: **Family plan members** (`family-group`). Places, shared space and privacy are what a family asks about. Roles are not.
 - If the new person stands next to you, and has a phone: **Invite with a QR code on the screen** (`scan-the-code-beside-you`). No address is typed, and you both see at once that it worked.
+- If several people make invite links, and nobody knows which ones still let people in: **All invite links** (`all-invite-links`). All links with role, end and who came stand in one list, and one press withdraws them.
+- If staff already use the product with their work address, each on their own: **Claim accounts with your email domain** (`claim-company-accounts`). You find these accounts, and their owners choose to join or to keep them private.
 
 ## Compare
 
@@ -34,8 +36,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Approve new members | People who asked to join | Checking who comes in | One by one, colleagues together | On Accept, with undo | Requests wait, nobody looks | Good: made for a phone |
 | Invite link and domain join | A rule, not persons | Open or unknown groups | Any number | When they join | Link reaches the wrong people | Good: copy and share |
 | Invite with a QR code on the screen | A code on your screen | Somebody beside you | One, or several in turn | When they press Join | Somebody else scans it first | Best: phone to phone |
+| All invite links | Every link that was made | Knowing who came by which link | One link, or all | At once, with undo | People stay when a link goes | Good: rows become cards |
 | Family plan members | Places in a household | Sharing one plan at home | One by one, up to six | When they accept; removing has undo | Fear that the payer sees everything | Best: made for a phone |
 | Directory groups mapped to roles | Groups, not single persons | Large companies | Hundreds | After Apply, then by itself | One change reaches many | For checking, not set-up |
+| Claim accounts with your email domain | Accounts made outside your team | Bringing scattered accounts together | Everybody at your domain | When they answer, or time ends | People feel taken over | Good: one long page |
 
 ## Options
 
@@ -84,15 +88,25 @@ Share one link, or let anybody with your company email join, within limits you s
 Show a QR code. The person beside you scans it with their phone and is in the team. Best for: Shops, building sites, workshops, classes and first days at work: you stand next to the person and do not know their address. Avoid when: The person is somewhere else: send an invitation or a link. Take team-members/link-or-domain when many people join over days.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/scan-the-code-beside-you.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/scan-the-code-beside-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/scan-the-code-beside-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/scan-the-code-beside-you.html)
 
-### 10. Family plan members (`family-group`)
+### 10. All invite links (`all-invite-links`)
+
+Every link that lets people in: its role, end, who came through it, and Withdraw for one or all. Best for: Teams, communities and schools where several people make links and share them in chats, emails and on posters. Avoid when: There is only ever one link. Its own card with role and limits is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/all-invite-links.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/all-invite-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/all-invite-links-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/all-invite-links.html)
+
+### 11. Family plan members (`family-group`)
 
 The places of a shared plan as rows: who is in, who is invited, and which are still free. Best for: Consumer plans that one person pays for a household: storage, music, passwords, learning, fitness. Avoid when: People at work need roles and access. A household has one organiser and no roles.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/family-group.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/family-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/family-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/family-group.html)
 
-### 11. Directory groups mapped to roles (`directory-groups`)
+### 12. Directory groups mapped to roles (`directory-groups`)
 
 Give each company directory group a role. People come, change and go with the group. Best for: Products sold to companies with a few hundred staff and an IT team that runs a directory. Avoid when: Small teams, or customers without a staff directory. In the test: Sober and safe: nothing happens until you have read how many people it touches.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/directory-groups.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/directory-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/directory-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/directory-groups.html)
+
+### 13. Claim accounts with your email domain (`claim-company-accounts`)
+
+Find accounts staff made alone with their work address, and let each one join or move away. Best for: Products that spread from person to person before the company buys them: files, notes, design, chat. Avoid when: Accounts cannot exist outside a team, or the domain belongs to several companies.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/claim-company-accounts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/claim-company-accounts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/claim-company-accounts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/claim-company-accounts.html)
 
 ## Pitfalls
 
@@ -113,6 +127,8 @@ Give each company directory group a role. People come, change and go with the gr
 - Accepting somebody by name alone. Show the address, how they came and whether the name is already in the team.
 - A remove button on a person who is in a group by rule: the rule puts them back.
 - A family plan that does not say what the organiser can see. People then do not join.
+- Taking over somebody’s own account without telling them first. Give them time, and a way to keep it private.
+- Withdrawing a link and leaving open whether the people who came through it stay.
 
 ## Test results
 
@@ -143,6 +159,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Domain and network settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=team-members. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.json

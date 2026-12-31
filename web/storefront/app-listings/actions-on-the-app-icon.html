@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actions on the app icon</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+main { max-width: 1140px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-6) 56px; align-items: start; }
+main > section { min-width: 0; } .cap { margin-bottom: var(--sp-3); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .cap span { display: block; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+.scr { position: relative; overflow: hidden; border: 1px solid var(--line-press); background: color-mix(in oklab, var(--accent) 14%, var(--surface-2)); }
+.phone { height: 560px; border-radius: 32px; } .desk { height: 420px; border-radius: var(--r-lg); }
+.home { position: absolute; inset: 0; padding: 44px 22px 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 10px; align-content: start; }
+.app { display: grid; justify-items: center; gap: 4px; padding: 4px 0; border: 0; background: none; font: inherit; font-size: var(--fs-12); line-height: 16px; color: var(--text); cursor: pointer; border-radius: var(--r-md); -webkit-touch-callout: none; user-select: none; touch-action: manipulation; }
+.app:focus-visible, .dock button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.appicon { display: inline-grid; place-items: center; flex: none; width: var(--s, 54px); height: var(--s, 54px); border-radius: 23%; background: var(--primary); color: var(--on-primary); } .appicon svg { width: 56%; height: 56%; }
+.other .appicon { background: color-mix(in oklab, var(--text) 16%, var(--surface)); color: var(--text); } .other { cursor: default; }
+.is-held .home > .other { filter: blur(3px); } .is-held .app.me .appicon { transform: scale(1.1); } .app .appicon { transition: transform var(--dur-2); }
+.jobs { position: absolute; z-index: 3; width: 252px; padding: 5px; border-radius: 14px; background: var(--surface-float); box-shadow: var(--shadow); display: grid; } .jobs[hidden] { display: none; }
+.jobs { grid-template-columns: minmax(0, 1fr); } .jobs button { display: flex; min-width: 0; align-items: center; gap: 12px; min-height: 44px; padding: 6px 10px; border: 0; border-radius: 9px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .jobs button:hover, .jobs button:focus { background: var(--wash-2); outline: 0; } .jobs button:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.jobs .ui-two { flex: 1; min-width: 0; } .jobs hr { height: 1px; margin: 5px 10px; border: 0; background: var(--line); } .jobs h3 { padding: 8px 10px 2px; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-medium); color: var(--text-muted); } .jobs .sys { color: var(--text-muted); }
+.desk .jobs { width: 264px; border-radius: 10px; bottom: 82px; left: 50%; margin-left: -96px; } .desk .jobs button { min-height: 36px; }
+.dock { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; padding: 8px 12px; border-radius: 16px; background: var(--surface-float); border: 1px solid var(--line); } .dock button { padding: 0; border: 0; background: none; border-radius: 12px; cursor: pointer; line-height: 0; } .dock .appicon { --s: 44px; } .dock .other { line-height: 0; }
+.open { position: absolute; inset: 0; z-index: 4; background: var(--surface); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; } .open[hidden] { display: none; } .desk .open { inset: 24px 40px 84px; border: 1px solid var(--line-press); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; }
+.open header { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); } .phone .open header { padding-top: 18px; } .open__b { padding: 18px 16px; overflow: auto; display: grid; gap: 14px; align-content: start; } .open footer { padding: 10px 16px 14px; } .open h2 { font-size: var(--fs-16); line-height: 24px; }
+.li { display: flex; gap: 12px; min-height: 44px; align-items: center; border-top: 1px solid var(--line); } .li span { flex: 1; min-width: 0; } .li b { font-variant-numeric: tabular-nums; } .cam { height: 150px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); display: grid; place-items: center; }
+.tip { margin-top: var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-8); } .phone { max-width: 360px; } .desk { height: 380px; } .desk .open { inset: 12px 12px 82px; } .desk .jobs { margin-left: -132px; } .desk .jobs button { min-height: 44px; } .desk { height: 440px; } }
+@media (max-width: 400px) { .dock { gap: 6px; padding: 8px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="box" viewBox="0 0 20 20"><path d="M3 7.500 10 4l7 3.500v6L10 17l-7-3.500zM3 7.500l7 3.500 7-3.500M10 11v6"/><circle cx="16" cy="4.500" r="2.200" fill="currentColor"/></symbol></svg>
+<main>
+<h1 class="ui-sr">Actions on the app icon</h1>
+<section aria-labelledby="c1"><h2 class="cap" id="c1">On a phone <span>Hold the icon. A short press opens the app.</span></h2>
+  <div class="scr phone" id="phone"><div class="home" id="home"></div><div class="jobs" id="j1" role="menu" aria-label="Stock Alerts" hidden></div><div class="open" id="o1" hidden></div></div></section>
+<section aria-labelledby="c2"><h2 class="cap" id="c2">On a computer <span>Right-click the icon in the dock. Below the jobs stand the things you had open last.</span></h2>
+  <div class="scr desk" id="desk"><div class="jobs" id="j2" role="menu" aria-label="Stock Alerts" hidden></div><div class="dock" id="dock"></div><div class="open" id="o2" hidden></div></div></section>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, ic = ui.icon;
+const mark = (s = '') => `<span class="appicon"${s} aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#box"/></svg></span>`, fake = i => `<span class="appicon" aria-hidden="true">${ic(i)}</span>`;
+const JOBS = [['scan', 'barcode', 'Scan a barcode'], ['add', 'plus', 'New alert'], ['low', 'alert', 'Running low', '4 products'], ['find', 'search', 'Search products']];
+let recent = S === 'nothing-recent' ? [] : [['apron', 'Linen apron, navy'], ['beans', 'Coffee beans, 1 kg'], ['mug', 'Ceramic mug, white, set of four with gift box']], out = S === 'signed-out';
+const others = [['calendar', 'Calendar'], ['image', 'Photos'], ['pin', 'Maps'], ['mail', 'Mail'], ['sun', 'Weather'], ['clock', 'Clock'], ['list-check', 'Notes']];
+$('#home').innerHTML = others.slice(0, 5).map(([i, t]) => `<div class="app other">${fake(i)}<span>${t}</span></div>`).join('') + `<button class="app me" id="a1" aria-haspopup="menu" aria-expanded="false">${mark()}<span>Stock Alerts</span></button>` + others.slice(5).map(([i, t]) => `<div class="app other">${fake(i)}<span>${t}</span></div>`).join('');
+$('#dock').innerHTML = `<span class="other">${fake('folder')}</span><span class="other">${fake('globe')}</span><button id="a2" aria-label="Stock Alerts" aria-haspopup="menu" aria-expanded="false">${mark()}</button><span class="other">${fake('mail')}</span><span class="other">${fake('trash')}</span>`;
+const item = ([id, i, t, sub], cls = '') => `<button role="menuitem" tabindex="-1" data-go="${id}" class="${cls}">${ic(i)}${sub ? `<span class="ui-two"><span>${t}</span><small>${sub}</small></span>` : `<span class="ui-truncate">${t}</span>`}</button>`;
+const V = { 1: { icon: $('#a1'), menu: $('#j1'), app: $('#o1'), box: $('#phone') }, 2: { icon: $('#a2'), menu: $('#j2'), app: $('#o2'), box: $('#desk') } };
+function hold(k, focus) { const v = V[k]; if (!v.menu.hidden) return;
+  v.menu.innerHTML = k === 1 ? JOBS.map(j => item(j)).join('') + '<hr>' + item(['remove', 'trash', 'Remove app'], 'sys') : JOBS.slice(0, 2).map(j => item(j)).join('') + (recent.length ? '<h3>Opened last</h3>' + recent.map(([id, t]) => item([id, 'tag', t])).join('') : '') + '<hr>' + item(['quit', 'x', 'Quit'], 'sys');
+  v.menu.hidden = false; v.icon.setAttribute('aria-expanded', 'true'); v.box.classList.add('is-held');
+  if (k === 1) { const b = v.icon.getBoundingClientRect(), p = v.box.getBoundingClientRect(); v.menu.style.left = Math.max(12, Math.min(b.left - p.left, p.width - 266)) + 'px'; v.menu.style.top = b.bottom - p.top + 6 + 'px'; }
+  if (focus) v.menu.querySelector('button').focus(); }
+function drop(k, back) { const v = V[k]; if (v.menu.hidden) return; v.menu.hidden = true; v.icon.setAttribute('aria-expanded', 'false'); v.box.classList.remove('is-held'); if (back) v.icon.focus(); }
+const low = [['Linen apron, navy', 9], ['Coffee beans, 1 kg', 6], ['Notebook A5, dotted', 2], ['Ceramic mug, white, set of four with gift box', 9]].map(([t, n]) => `<div class="li"><span>${t}</span><b>${n} left</b></div>`).join('');
+const VIEW = { home: ['Products', () => low], scan: ['Scan a barcode', () => '<div class="cam">' + ic('barcode') + '</div><p class="ui-muted">Hold the code in front of the camera.</p>'], add: ['New alert', () => '<div class="ui-field"><label class="ui-label" for="pf">Product</label><input class="ui-input" id="pf" placeholder="Name or barcode"></div>'], low: ['4 products are running low', () => low], find: ['Search products', () => '<div class="ui-field"><label class="ui-label" for="pf">Name or barcode</label><input class="ui-input" id="pf" type="search"></div>'] };
+function go(k, id, quiet) { const v = V[k]; drop(k); if (id === 'remove' || id === 'quit') { v.icon.focus(); ui.toast(id === 'quit' ? 'Stock Alerts is not open' : 'Your phone asks before it removes an app'); return; }
+  const r = recent.find(x => x[0] === id), w = VIEW[id] || [r[1], () => `<div class="li"><span>In stock</span><b>${r[0] === 'beans' ? 6 : 9} left</b></div><div class="li"><span>Alert when fewer than</span><b>10</b></div>`];
+  if (r) recent = [r, ...recent.filter(x => x !== r)];
+  const need = out && id !== 'home';
+  v.app.innerHTML = `<header>${mark(' style="--s:24px"')}Stock Alerts</header><div class="open__b"><h2 tabindex="-1">${need ? 'Sign in to go on' : w[0]}</h2>${need ? `<p>Then we take you straight to “${w[0]}”.</p><button class="ui-btn ui-btn--primary" data-in="${id}">Sign in</button>` : w[1]()}</div><footer><button class="ui-btn ui-btn--sm" data-home>${k === 1 ? 'Back to the Home Screen' : 'Close window'}</button></footer>`;
+  v.app.hidden = false; if (!quiet) { (v.app.querySelector('input') || v.app.querySelector('h2')).focus(); ui.settle(v.app); } }
+for (const k of [1, 2]) { const v = V[k]; let t = 0, held = false, x = 0, y = 0;
+  v.icon.addEventListener('pointerdown', e => { held = false; x = e.clientX; y = e.clientY; if (e.button) return; clearTimeout(t); t = setTimeout(() => { held = true; hold(k); navigator.vibrate?.(8); }, 450); });
+  v.icon.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - x, e.clientY - y) > 10) clearTimeout(t); }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) v.icon.addEventListener(n, () => clearTimeout(t));
+  v.icon.addEventListener('contextmenu', e => { e.preventDefault(); clearTimeout(t); hold(k, !e.pointerType || e.button !== 2 && e.pointerType !== 'touch'); });
+  v.icon.addEventListener('click', () => { if (held) { held = false; return; } if (!v.menu.hidden) return drop(k); go(k, 'home'); });
+  v.icon.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'ContextMenu' || e.shiftKey && e.key === 'F10') { e.preventDefault(); if (v.menu.hidden) hold(k, true); else v.menu.querySelector('button').focus(); } if (e.key === 'Escape') drop(k, true); });
+  v.menu.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(k, b.dataset.go); });
+  v.menu.addEventListener('keydown', e => { const L = [...v.menu.querySelectorAll('button')], i = L.indexOf(document.activeElement), to = { ArrowDown: (i + 1) % L.length, ArrowUp: (i + L.length - 1) % L.length, Home: 0, End: L.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); L[to].focus(); } if (e.key === 'Escape') drop(k, true); if (e.key === 'Tab') drop(k); });
+  v.app.addEventListener('click', e => { if (e.target.closest('[data-home]')) { v.app.hidden = true; v.icon.focus(); } const b = e.target.closest('[data-in]'); if (b) { out = false; go(k, b.dataset.in); } }); }
+document.addEventListener('pointerdown', e => { for (const k of [1, 2]) if (!e.target.closest('.jobs') && !V[k].icon.contains(e.target)) drop(k); });
+if (S === 'opened') { go(1, 'low', true); go(2, 'apron', true); } else if (S === 'signed-out') { go(1, 'add', true); hold(2); } else if (S !== 'icon-only') { hold(1); hold(2); }
+</script>
+</body>
+</html>

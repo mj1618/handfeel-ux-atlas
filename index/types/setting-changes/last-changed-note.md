@@ -3,7 +3,7 @@
 
 Under each setting: who changed it, when, what it was, and a button to put it back.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings pages where a changed value causes calls: limits, prices, terms, who may do what.

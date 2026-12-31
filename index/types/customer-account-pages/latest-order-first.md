@@ -3,7 +3,7 @@
 
 Opens on the current order: delivery date, tracking and items. The rest is below.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops where most visits ask where the parcel is, and links from "your order has shipped" emails

@@ -3,7 +3,7 @@
 
 A clean report for the customer: what was done, photos, price, and a box to sign beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work at the customer’s place that is paid by time and parts, or argued about later.

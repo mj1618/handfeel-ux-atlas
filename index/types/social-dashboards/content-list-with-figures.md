@@ -81,4 +81,5 @@ Rows become cards: picture and title, views at the right, date and comments unde
 - [Article list with quick edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/article-list-with-quick-edit.md) in Content management pages: All articles in one table by state; change title, day or writer right in the row.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md): Find the right picture, see if it may be used, and put it to work.
+- Alternative to [Figures under my own post (post insights)](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/figures-under-my-post.md) in Social posts and likes: Only the writer sees a line with views, saves and shares. A press shows where readers came from.
 - Alternative to [One post in full: where people stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/one-post-in-full.md): One article or episode: a curve of who is still there, and the part where most leave.

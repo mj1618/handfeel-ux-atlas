@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parental consent: the child asks, a parent agrees</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: var(--sp-10); align-items: start; } .duo > section { display: grid; gap: var(--sp-3); min-width: 0; } .duo h2 { font-size: var(--fs-16); line-height: 24px; }
+  .dev { border: 10px solid var(--strong); background: var(--surface); overflow: hidden; } .tab { border-radius: 28px; min-height: 480px; display: grid; } .ph { border-radius: 40px; min-height: 620px; display: grid; }
+  .kid { display: grid; align-content: center; justify-items: center; gap: var(--sp-5); text-align: center; padding: var(--sp-6); } .kid > * { max-width: 400px; } .kid h3 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; overflow-wrap: anywhere; } .kid p { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .kid .ui-field { width: 100%; text-align: left; } .kid .ui-field p { font-size: var(--fs-13); line-height: 20px; } .kid form { display: grid; gap: var(--sp-4); width: 100%; } .acts2 { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; }
+  .par { padding: 24px 18px 18px; display: grid; gap: var(--sp-4); align-content: start; } .par h3 { font-size: 22px; line-height: 29px; font-weight: var(--fw-strong); letter-spacing: -.014em; } .par h4 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .par .acts { display: grid; gap: var(--sp-2); } .from { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .know { list-style: none; margin: 0; padding: 0; } .know li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-2); padding: 7px 0; border-top: 1px solid var(--line); } .know .ui-icon { color: var(--text-muted); } .par .sw1 { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 9px 0; border-block: 1px solid var(--line); }
+  [data-pol] { display: inline-block; padding-block: 3px; } .half { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+  .sw.ui-segment { display: none; }
+  @media (max-width: 900px) { .sw.ui-segment { display: flex; } .sw > * { flex: 1; } .duo { grid-template-columns: minmax(0, 1fr); gap: 0; } .duo h2 { display: none; } .duo[data-show=parent] .k, .duo[data-show=kid] .p { display: none; } .dev { border-width: 6px; } .tab, .ph { min-height: 520px; border-radius: 26px; } .kid { padding: var(--sp-5) var(--sp-4); } }
+@media (max-width: 640px) { .page { padding-bottom: 104px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>A parent must agree</h1></div></header>
+  <span class="ui-segment sw" role="group" aria-label="Show" id="sw"><button aria-pressed="true" data-value="parent">Parent’s phone</button><button aria-pressed="false" data-value="kid">Leo’s tablet</button></span>
+  <div class="duo" id="duo" data-show="parent"><section class="k" aria-label="Leo’s tablet"><h2>Leo’s tablet</h2><div class="dev tab" id="kid" aria-live="polite"></div></section><section class="p" aria-label="Parent’s phone"><h2>Parent’s phone</h2><div class="dev ph" id="par" aria-live="polite"></div></section></div>
+</main>
+<script>
+/* Leo, 11, from the other options, wants to use Pageturn, an invented reading app. Priya is his mother. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let st, to, way, chat, how, days, done, run = 0;
+const ORDER = { 'child-asks': 'ask', 'prove-adult': 'prove', 'code-to-phone': 'code', 'no-answer': 'nothing', yes: 'yes', no: 'no', 'each-purchase': 'buy' };
+function start(s) { run++; to = 'priya@raghunathan.example'; way = 'card'; chat = false; how = 'With a card'; days = 0; done = ''; show(s === 'child-asks' || s === 'no-answer' ? 'kid' : 'parent'); go(ORDER[s] || 'sent'); }
+const kid = {
+  ask: () => `<div class="kid"><h3>You need a parent for this</h3><p>You are 11. Pageturn asks a parent first when somebody is under 13.</p><form id="f-ask" novalidate><div class="ui-field"><label class="ui-label" for="to">Email of your mum, dad or guardian</label><input class="ui-input ui-input--xl" id="to" type="email" autocomplete="off" value="${esc(to)}" aria-describedby="to-h to-e"><p class="ui-help" id="to-h">We use it only to ask, and delete it if nobody answers.</p><p class="ui-error" id="to-e" hidden>Write the whole address, with @ and an ending</p></div><button class="ui-btn ui-btn--primary ui-btn--xl">Ask them</button></form></div>`,
+  sent: () => `<div class="kid"><h3>We asked your parent</h3><p>The email went to <b>${esc(to)}</b>.</p><p class="ui-muted">Until they say yes, you can read the 12 free books. Nothing about you is saved.</p><div class="acts2"><button class="ui-btn ui-btn--lg" data-read>Read the free books</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-go="ask">Wrong address?</button></div></div>`,
+  nothing: () => `<div class="kid"><h3>No answer yet</h3><p>We asked <b>${esc(to)}</b> two days ago. The question ends in 5 days.</p><div class="acts2"><button class="ui-btn ui-btn--primary ui-btn--lg" data-resend>Ask again</button><button class="ui-btn ui-btn--lg" data-go="ask">Another address</button></div><p class="ui-muted">Tell them to look in the junk folder too.</p></div>`,
+  yes: () => `<div class="kid"><h3>Your parent said yes</h3><p>Your books and your place in them are saved from now on.${chat ? ' You can write in book clubs too.' : ''}</p><div class="acts2"><button class="ui-btn ui-btn--primary ui-btn--lg" data-read>Start reading</button><button class="ui-btn ui-btn--lg" data-go="buy">Get “The Last Lighthouse”, $4.99</button></div></div>`,
+  no: () => `<div class="kid"><h3>Your parent said no</h3><p>Talk to them about it. You can still read the 12 free books.</p><div class="acts2"><button class="ui-btn ui-btn--lg" data-read>Read the free books</button></div></div>`,
+  buy: () => `<div class="kid"><h3>You asked for a book</h3><p>“The Last Lighthouse” costs $4.99. Your parent has it on the phone.</p><button class="ui-btn ui-btn--ghost ui-btn--lg" data-go="yes">Never mind</button></div>`,
+  bought: () => `<div class="kid"><h3>${done === 'yes' ? 'The book is yours' : 'Not this one'}</h3><p>${done === 'yes' ? '“The Last Lighthouse” is on your shelf.' : 'Your parent said no to “The Last Lighthouse”.'}</p><button class="ui-btn ui-btn--lg" data-read>Back to my books</button></div>`
+};
+const from = (t) => `<p class="from">Pageturn to ${esc(to)}<br>${t}</p>`;
+const par = {
+  ask: () => `<div class="par"><p class="ui-muted">No message yet</p></div>`,
+  sent: () => `<div class="par">${from(days ? '2 days ago' : 'Now')}<h3>Leo wants to use Pageturn</h3><p>A reading app. Leo is 11, so nothing is saved about him until you agree.</p><div><h4>If you say yes, we keep</h4><ul class="know"><li>${ui.icon('user')}<span>First name and year of birth</span></li><li>${ui.icon('bookmark')}<span>Books he reads, and how far he is</span></li><li>${ui.icon('lock')}<span>No advertising, nothing sold or passed on</span></li></ul></div><label class="sw1"><span>He may write in book clubs</span><input class="ui-switch" type="checkbox" role="switch" id="chat" ${chat ? 'checked' : ''}></label><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="prove">Yes, go on</button><button class="ui-btn ui-btn--lg" data-go="no">No</button></div><p class="from">You do not know a Leo? Say no, and we delete your address. <button class="ui-link" data-pol>Privacy</button></p></div>`,
+  prove: () => `<div class="par"><h3 tabindex="-1">Show that you are an adult</h3><p>Otherwise Leo could answer for you. Once is enough.</p><div class="ui-choices" role="radiogroup" aria-label="How">${[['card', 'With a card', '50 cents, back within 2 days'], ['code', 'Code to my phone', 'If you have a Pageturn account'], ['id', 'Photo of an ID', 'Checked, then deleted']].map(([k, t, d]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${k}" ${k === way ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${d}</span></span></label>`).join('')}</div><form id="f-prove" class="ui-stack" novalidate>${proof()}</form></div>`,
+  code: () => `<div class="par"><h3 tabindex="-1">Type the code</h3><p>We sent it to your phone, the number ending in 177.</p><form id="f-code" class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="code">6 digits</label><input class="ui-input ui-input--code" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-describedby="code-e"><p class="ui-error" id="code-e" hidden>Type all 6 digits</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Agree for Leo</button><button class="ui-btn ui-btn--lg" type="button" data-go="prove">Another way</button></div></form><p class="from">Demo: any 6 digits work.</p></div>`,
+  yes: () => `<div class="par">${from('Now')}<h3 tabindex="-1">Leo can use Pageturn</h3><dl class="ui-dl ui-dl--rows"><div><dt>You agreed</dt><dd>Today, 4:40 pm</dd></div><div><dt>Shown to be adult</dt><dd>${how}</dd></div><div><dt>Book clubs</dt><dd>${chat ? 'Yes' : 'No'}</dd></div><div><dt>Purchases</dt><dd>You are asked each time</dd></div></dl><p>Keep this email. With it you can see what is saved, or change your mind.</p><div class="acts"><button class="ui-btn ui-btn--lg" data-back>Take my consent back</button></div></div>`,
+  no: () => `<div class="par"><h3 tabindex="-1">${done === 'back' ? 'You took it back' : 'You said no'}</h3><p>${done === 'back' ? 'Leo’s name and reading are deleted today.' : 'Leo has been told. Nothing about him was saved, and your address is deleted today.'}</p><div class="acts"><button class="ui-btn ui-btn--lg" data-go="sent">Change my answer</button></div></div>`,
+  buy: () => `<div class="par">${from('Now')}<h3>Leo asks for a book</h3><div><b>The Last Lighthouse</b><p class="ui-muted">Adventure, from 10 years</p></div><dl class="ui-dl ui-dl--rows"><div><dt>Price</dt><dd class="ui-num">$4.99</dd></div><div><dt>Paid with</dt><dd>Your card ending 4471</dd></div><div><dt>This month</dt><dd>$9.98 so far</dd></div></dl><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-buy="yes">Buy for $4.99</button><button class="ui-btn ui-btn--lg" data-buy="no">Not this one</button></div></div>`,
+  bought: () => `<div class="par"><h3 tabindex="-1">${done === 'yes' ? 'Bought for Leo' : 'You said not this one'}</h3><p>${done === 'yes' ? '$4.99 from your card ending 4471. The receipt is in your email.' : 'Leo has been told. Nothing was paid.'}</p></div>`
+};
+par.nothing = () => { days = 2; return par.sent(); }; kid.prove = kid.code = () => kid.sent();
+const proof = () => way === 'card' ? `<div class="ui-field"><label class="ui-label" for="cn">Card number</label><input class="ui-input" id="cn" inputmode="numeric" autocomplete="off" placeholder="Demo: any 16 digits" aria-describedby="cn-e"><p class="ui-error" id="cn-e" hidden>Type all 16 digits</p></div><div class="half"><div class="ui-field"><label class="ui-label" for="ex">Expires</label><input class="ui-input" id="ex" autocomplete="off" placeholder="MM/YY"></div><div class="ui-field"><label class="ui-label" for="cv">Code</label><input class="ui-input" id="cv" inputmode="numeric" maxlength="4" autocomplete="off"></div></div><button class="ui-btn ui-btn--primary ui-btn--lg"><span>Agree for Leo</span></button>`
+  : way === 'code' ? '<button class="ui-btn ui-btn--primary ui-btn--lg"><span>Send me a code</span></button>' : '<label class="ui-drop ui-drop--sm"><i data-ui-icon="image"></i><b>Take or choose a photo</b><input type="file" accept="image/*" aria-label="Photo of an ID"></label><p class="from" id="idn">We read only the year of birth.</p><button class="ui-btn ui-btn--primary ui-btn--lg"><span>Agree for Leo</span></button>';
+const show = (v) => { $('duo').dataset.show = v; $('sw').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+function go(s, side) { st = s; if (s !== 'nothing') days = 0; $('kid').innerHTML = kid[s](); $('par').innerHTML = par[s](); ui.enhance($('kid')); ui.enhance($('par')); if (side) { const box = $(side), f = box.querySelector('#to, #code') || box.querySelector('h3, p'); if (!f.matches('input')) f.tabIndex = -1; f.focus({ preventScroll: true }); ui.settle(box); if (innerWidth <= 900) scrollTo(0, 0); } }
+$('sw').addEventListener('ui:change', (e) => { $('duo').dataset.show = e.detail.value; });
+const tell = (t, v) => { if (innerWidth <= 900) ui.toast(t, { action: 'Show', onAction: () => show(v), replace: true }); };
+$('duo').addEventListener('change', (e) => { if (e.target.id === 'chat') chat = e.target.checked; if (e.target.name === 'way') { way = e.target.value; $('f-prove').innerHTML = proof(); ui.enhance($('f-prove')); } });
+$('duo').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, side = $('kid').contains(b) ? 'kid' : 'par';
+  if (d.go) { if (d.go === 'no') done = ''; go(d.go, side); if (d.go === 'buy') tell('Parent’s phone: Leo asks for a book', 'parent'); if (d.go === 'no') tell('Leo has been told', 'kid'); }
+  if ('resend' in d) { go('sent', 'kid'); ui.toast('Asked again'); } if ('read' in d) ui.toast('This opens the books'); if ('pol' in d) ui.toast('This opens the privacy page');
+  if ('back' in d) { done = 'back'; go('no', 'par'); } if (d.buy) { done = d.buy; go('bought', 'par'); tell('Leo has been told', 'kid'); }
+});
+$('duo').addEventListener('submit', async (e) => {
+  e.preventDefault(); const f = e.target, bad = (id) => { $(`${id}-e`).hidden = false; $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); };
+  if (f.id === 'f-ask') { if (!/^\S+@\S+\.\S+$/.test($('to').value.trim())) return bad('to'); to = $('to').value.trim(); go('sent', 'kid'); tell('Parent’s phone: a message from Pageturn', 'parent'); return; }
+  if (f.id === 'f-code') { if (!/^\d{6}$/.test($('code').value)) return bad('code'); how = 'Code to your phone'; go('yes', 'par'); return tell('Leo can start', 'kid'); }
+  if (way === 'code') return go('code', 'par'); if (way === 'card' && $('cn').value.replace(/\D/g, '').length !== 16) return bad('cn');
+  const btn = f.querySelector('.ui-btn--primary'), mine = run; if (btn.getAttribute('aria-busy')) return; btn.setAttribute('aria-busy', 'true'); await wait(900); if (mine !== run || st !== 'prove') return; how = way === 'card' ? 'With a card' : 'Photo of an ID'; go('yes', 'par'); tell('Leo can start', 'kid');
+});
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

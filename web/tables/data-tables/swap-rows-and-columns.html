@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table that swaps rows and columns</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-toolbar .ui-control { max-width: 260px; } .wrap { overflow: auto; max-width: 100%; border-block: 1px solid var(--line); outline-offset: 2px; } table { border-collapse: separate; border-spacing: 0; min-width: 100%; }
+  th, td { padding: 9px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); white-space: nowrap; background: var(--surface); } tbody tr:last-child > * { border-bottom: 0; } .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pin { position: sticky; left: 0; z-index: 2; box-shadow: 1px 0 0 var(--line); } thead th { position: sticky; top: 0; z-index: 1; vertical-align: bottom; font-weight: var(--fw-medium); color: var(--text-muted); border-bottom-color: var(--line-press); } thead .pin { z-index: 3; }
+  .rec { color: var(--text); font-weight: var(--fw-strong); } .up .rec { min-width: 150px; max-width: 210px; white-space: normal; text-wrap: balance; } .up td { min-width: 150px; max-width: 210px; white-space: normal; } .down .rec { min-width: 180px; max-width: 280px; white-space: normal; } .up tbody th { color: var(--text-muted); }
+  th button { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; margin: -2px -6px; padding: 2px 6px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; } th button:hover { background: var(--wash-1); } th button .ui-icon { flex: none; } th[data-on] button { color: var(--text); font-weight: var(--fw-strong); }
+  .grp td { padding-top: 18px; color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-13); } .grp td span { position: sticky; left: 16px; } .is-on { background: color-mix(in oklab, var(--accent) 9%, var(--surface)); } .warn { color: var(--bad); font-weight: var(--fw-medium); } .none { padding: 48px 16px; text-align: center; } .none p { margin: 0 0 12px; }
+  @media (max-width: 640px) { th, td { padding: 9px 10px; } .up .rec, .up td { min-width: 128px; max-width: 150px; } .up .pin { max-width: 108px; min-width: 96px; white-space: normal; } .down .rec { min-width: 132px; max-width: 150px; } .ui-toolbar .ui-control { max-width: none; } .grp td span { left: 10px; } th button { min-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Products to reorder</h1></div></header>
+  <div class="ui-stack ui-stack--sm">
+    <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" aria-label="Find a product" placeholder="Product or supplier"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear search"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn ui-btn--toggle" id="swap" aria-pressed="false" data-ui-key="t"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V4.500A1.500 1.500 0 0 1 4.500 3H8M11 3h4.500A1.500 1.500 0 0 1 17 4.500V8M6 17V9.500A3.500 3.500 0 0 1 9.500 6H13M11 3.500 13.500 6 11 8.500M3.500 14.500 6 17l2.500-2.500"/></svg>Swap rows and columns</button><span class="ui-small ui-muted ui-num" id="n" role="status"></span></div>
+    <div class="wrap" id="wrap" tabindex="0" role="region" aria-label="Products to reorder"></div>
+  </div>
+</main>
+<script>
+  const L = `Cotton towel, sage|1042|Bathroom|Northgate Trading|5|20|60|2026-12-22|2027-01-05|25|11.20|0.45|100% cotton
+Bathrobe, sand|1077|Clothing|Lindqvist and Daughters|6|10|24|2026-12-21|2027-01-05|99|44.50|1.10|Organic cotton
+Waterproof hooded rain jacket with taped seams|1103|Clothing|Harbour Textiles|12|15|40|||159|71.80|0.78|Recycled polyester
+Wool rug, natural|1118|Decor|Paper Lane|2|4|6|2026-12-18|2027-01-10|249|118.00|6.40|100% wool
+Shoe rack, black|1125|Furniture|Lindqvist and Daughters|8|10|20|2026-12-21|2027-01-05|79|33.10|5.20|Powder-coated steel
+Linen cushion cover|1131|Decor|Harbour Textiles|0|25|80|2026-12-14|2027-01-02|39|14.60|0.20|100% linen
+Table lamp, brass|1140|Lighting|Brightside Lighting|3|8|16|2026-12-20|2027-01-14|129|58.00|2.30|Brass, linen shade
+Oak stool|1152|Furniture|Oak and Iron|4|6|12|||145|66.40|3.90|Solid oak
+Stoneware mug, set of 4|1160|Kitchen|Clayworks Studio|9|30|96|2026-12-23|2027-01-08|56|21.90|1.60|Stoneware
+Bath mat, grey|1171|Bathroom|Northgate Trading|7|20|48|2026-12-22|2027-01-05|35|13.40|0.90|100% cotton
+Wall mirror, round|1183|Decor|Oak and Iron|1|3|6|2026-12-16|2027-01-20|189|84.00|7.10|Glass, oak frame
+Kids’ raincoat, yellow|1196|Clothing|Harbour Textiles|11|15|30|||69|29.50|0.42|Recycled polyester`.split('\n').map((l) => { const [name, sku, cat, sup, stock, min, order, sent, due, price, cost, kg, made] = l.split('|'); return { name, sku, cat, sup, stock: +stock, min: +min, order: +order, sent, due, price: +price, cost: +cost, kg: +kg, made }; });
+  const $ = (id) => document.getElementById(id), day = (s) => (s ? `${ui.date.fromIso(s).getDate()} ${ui.date.MONTHS[ui.date.fromIso(s).getMonth()].slice(0, 3)}` : '<span class="ui-muted">Not yet</span>');
+  const F = [['Stock'], ['stock', 'In stock', 1, (p) => (p.stock < p.min / 4 ? `<span class="warn">${p.stock}, very low</span>` : p.stock)], ['min', 'Reorder below', 1], ['order', 'Order quantity', 1], ['Delivery'], ['sup', 'Supplier'], ['sent', 'Ordered on', 0, (p) => day(p.sent)], ['due', 'Arrives', 0, (p) => day(p.due)], ['Price'], ['price', 'Price', 1, (p) => ui.money(p.price)], ['cost', 'Cost', 1, (p) => ui.money(p.cost)], ['margin', 'Margin', 1, (p) => `${Math.round((1 - p.cost / p.price) * 100)}%`], ['Product'], ['sku', 'SKU'], ['cat', 'Category'], ['made', 'Material'], ['kg', 'Weight', 1, (p) => `${p.kg.toFixed(2)} kg`]], FACTS = F.filter((f) => f.length > 1);
+  let up = true, sort = null, on = null, some = 5; const val = (p, k) => (k === 'margin' ? 1 - p.cost / p.price : p[k]), show = (p, [k, , , f]) => (f ? f(p) : ui.escape(String(p[k])));
+  function list() { const q = $('q').value, l = L.slice(0, some).filter((p) => ui.matches(`${p.name} ${p.sup} ${p.cat}`, q)); if (!sort) return l; const [k, d] = sort; return [...l].sort((a, b) => { const x = val(a, k), y = val(b, k); return x === '' ? 1 : y === '' ? -1 : (x > y ? 1 : x < y ? -1 : 0) * d; }); }
+  const arrow = (k) => (sort?.[0] === k ? ui.icon(up ? (sort[1] > 0 ? 'arrow-right' : 'arrow-left') : sort[1] > 0 ? 'arrow-up' : 'arrow-down', 'sm') : '');
+  const fact = (f, cls, scope) => `<th scope="${scope}" class="${cls}" ${sort?.[0] === f[0] ? `data-on aria-sort="${sort[1] > 0 ? 'ascending' : 'descending'}"` : ''}><button data-k="${f[0]}" aria-label="${f[1]}, sort the products by it">${f[1]}${arrow(f[0])}</button></th>`;
+  const rec = (p, cls, scope) => `<th scope="${scope}" class="rec ${cls} ${on === p.sku ? 'is-on' : ''}"><button data-r="${p.sku}" aria-pressed="${on === p.sku}" aria-label="${ui.escape(p.name)}, mark it">${ui.escape(p.name)}</button></th>`, hit = (p) => (on === p.sku ? ' is-on' : '');
+  function draw() {
+    const l = list(); $('swap').setAttribute('aria-pressed', up); $('n').textContent = `${l.length} product${l.length === 1 ? '' : 's'}`;
+    $('wrap').innerHTML = !l.length ? '<div class="none"><p>No product matches this search.</p><button class="ui-btn" id="un">Clear search</button></div>'
+      : up ? `<table class="up"><caption class="ui-sr">One product in each column</caption><thead><tr><td class="pin"></td>${l.map((p) => rec(p, '', 'col')).join('')}</tr></thead><tbody>${F.map((f) => (f.length === 1 ? `<tr class="grp"><td colspan="${l.length + 1}"><span>${f[0]}</span></td></tr>` : `<tr>${fact(f, 'pin', 'row')}${l.map((p) => `<td class="${hit(p)}">${show(p, f)}</td>`).join('')}</tr>`)).join('')}</tbody></table>`
+        : `<table class="down"><caption class="ui-sr">One product in each row</caption><thead><tr><th scope="col" class="pin">Product</th>${FACTS.map((f) => fact(f, f[2] ? 'num' : '', 'col')).join('')}</tr></thead><tbody>${l.map((p) => `<tr>${rec(p, 'pin', 'row')}${FACTS.map((f) => `<td class="${f[2] ? 'num' : ''}${hit(p)}">${show(p, f)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  /** After turning, the marked product is brought back into view. */
+  const reach = () => { const w = $('wrap'), c = on && w.querySelector(`[data-r="${on}"]`)?.closest('th'); w.scrollTo(0, 0); if (!c) return; const pin = w.querySelector('.pin').offsetWidth; if (up && c.offsetLeft + c.offsetWidth > w.clientWidth) w.scrollLeft = c.offsetLeft - pin - 8; if (!up) c.scrollIntoView({ block: 'nearest' }); };
+  document.addEventListener('DOMContentLoaded', () => {
+    const s = ui.state; if (s === 'as-usual') up = false; if (s === 'sorted') { sort = ['stock', 1]; on = '1118'; } if (s === 'twelve') some = 12; if (s === 'no-match') $('q').value = 'curtain'; draw();
+    $('q').oninput = draw; $('swap').onclick = () => { up = !up; draw(); reach(); ui.say(up ? 'One product in each column' : 'One product in each row'); };
+    $('wrap').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'un') { $('q').value = ''; draw(); $('q').focus(); return; } const { k, r } = b.dataset; if (k) sort = sort?.[0] !== k ? [k, 1] : sort[1] > 0 ? [k, -1] : null; if (r) on = on === r ? null : r; const x = $('wrap').scrollLeft; draw(); $('wrap').scrollLeft = x; $('wrap').querySelector(k ? `[data-k="${k}"]` : `[data-r="${r}"]`).focus({ preventScroll: true }); if (k) ui.say(sort ? `Sorted by ${FACTS.find((f) => f[0] === k)[1]}, ${sort[1] > 0 ? 'lowest' : 'highest'} first` : 'Usual order'); };
+  });
+</script>
+</body>
+</html>

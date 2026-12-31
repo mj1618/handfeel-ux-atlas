@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft beside the live flow</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .bar { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar__name { flex: 1 1 200px; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; } .bar h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar h1:focus { outline: 0; } .bar__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pg { max-width: 1000px; margin: 0 auto; padding: 24px 24px 96px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; } .pair > * { min-width: 0; }
+  .heads { margin-bottom: 16px; } .heads h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .heads p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .step { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; width: 100%; min-height: 60px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; } button.step { cursor: pointer; border-color: var(--line-press); } button.step:hover { border-color: var(--text-muted); }
+  .step__i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-md); background: var(--surface-2); } .step__t { min-width: 0; display: grid; overflow-wrap: anywhere; line-height: 20px; } .step__t b { font-weight: var(--fw-medium); } .step__t small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .step.is-changed, .step.is-new { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .step.is-gone { border-style: dashed; border-color: var(--line-field); background: none; } .is-gone b { text-decoration: line-through; font-weight: var(--fw-regular) !important; }
+  .gap { border-radius: var(--r-lg); border: 1px dashed var(--line); display: grid; place-items: center; min-height: 60px; color: var(--text-muted); font-size: var(--fs-13); }
+  .join { position: relative; height: 32px; display: grid; place-items: center; } .join::before { content: ""; position: absolute; inset: 0 auto; left: 28px; width: 1px; background: var(--line-field); } .plus { position: relative; justify-self: start; margin-left: 16px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text-muted); cursor: pointer; } .plus:is(:hover, [aria-expanded="true"]) { border-color: var(--accent); color: var(--accent); } .plus::after { content: ""; position: absolute; inset: -4px -10px; }
+  .seg { display: none; margin-bottom: 16px; }
+  .where { list-style: none; margin: 0; padding: 0 0 0 30px; display: grid; gap: 6px; } .where li { line-height: 20px; } .where small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .solo .pair { grid-template-columns: minmax(0, 520px); justify-content: center; } .solo .d { display: none !important; }
+  @media (max-width: 760px) { .bar { padding: 10px 16px; } .bar__acts > .ui-btn--primary { flex: 1; } .bar__acts { width: 100%; } .pg { padding: 16px 16px 96px; } .pair { grid-template-columns: minmax(0, 1fr); } .pg:not(.solo) .seg { display: flex; } .seg button { flex: 1; } .pg:not(.solo).show-d .l, .show-l .d { display: none !important; } .plus { width: 28px; height: 28px; margin-left: 14px; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar__name"><h1 id="h" tabindex="-1">New enquiry follow-up</h1><span class="ui-badge ui-badge--good">On</span><span class="ui-small ui-muted" id="sum" role="status"></span></div><div class="bar__acts" id="acts"></div></header>
+<main class="pg show-d" id="pg">
+  <span class="ui-segment seg" role="group" aria-label="Show"><button aria-pressed="false" data-value="l">Live</button><button aria-pressed="true" data-value="d">Draft</button></span>
+  <div class="pair heads"><div class="l" id="lh"></div><div class="d" id="dh"></div></div>
+  <div id="flow"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="add" popover aria-label="Add a step"><button class="ui-menu__item" data-kind="email"><i data-ui-icon="mail"></i><span>Send email</span></button><button class="ui-menu__item" data-kind="task"><i data-ui-icon="check-circle"></i><span>Create task</span></button><button class="ui-menu__item" data-kind="wait"><i data-ui-icon="clock"></i><span>Wait</span></button><button class="ui-menu__item" data-kind="tag"><i data-ui-icon="tag"></i><span>Add tag</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="old" popover aria-label="Versions"><div class="ui-menu__label">Earlier versions</div><button class="ui-menu__item" data-v="3"><span class="ui-two"><span>Version 3</span><small>Live 9 Nov to 2 Dec, Sam Okoro</small></span></button><button class="ui-menu__item" data-v="2"><span class="ui-two"><span>Version 2</span><small>Live 12 Oct to 9 Nov, Priya Nair</small></span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="edit" aria-labelledby="edit-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="ef"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edit-t"></h2></div><div class="ui-dialog__body ui-stack" id="edit-b"></div><div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--danger-quiet is-start" id="rm">Remove step</button><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Change in draft</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="pub" aria-labelledby="pub-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pub-t">Make the draft live?</h2></div><div class="ui-dialog__body ui-stack"><p style="margin:0" id="pub-s"></p>
+  <div class="ui-choices" role="radiogroup" aria-label="The 14 people half way through"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="old" checked><span class="ui-choice__text"><span>The 14 people finish the old way</span><span class="ui-small ui-muted">Both run side by side until the last one is done, about 4 January</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="new"><span class="ui-choice__text"><span>The 14 people go on in the draft</span><span class="ui-small ui-muted">From where they are now. Nothing is sent twice</span></span></label></div><ul class="where" id="where" hidden></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Make it live</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), { icon, escape: esc } = ui, S = ui.state, clone = (x) => JSON.parse(JSON.stringify(x));
+const IC = { start: 'bolt', email: 'mail', task: 'check-circle', wait: 'clock', tag: 'tag', stage: 'columns' }, KIND = { start: 'When this happens', email: 'Send email', task: 'Create task', wait: 'Wait', tag: 'Add tag', stage: 'Change stage' };
+const LIVE0 = [{ id: 1, k: 'start', t: 'Contact form is sent' }, { id: 2, k: 'email', t: 'Thanks for your enquiry' }, { id: 3, k: 'task', t: 'Call them back' }, { id: 4, k: 'wait', t: 2, in: 9 }, { id: 5, k: 'email', t: 'Are you still looking?' }, { id: 6, k: 'wait', t: 5, in: 5 }, { id: 7, k: 'stage', t: 'Closed, no reply' }];
+let live = clone(LIVE0), ver = 4, since = 'since 2 December, Sam Okoro', people = 14, draft = null, cur = null, at = 0, nid = 20, tail = '';
+const begin = () => { draft = clone(live); };
+if (!['only-live', 'swapped'].includes(S)) { begin(); draft.find((s) => s.id === 4).t = 3; draft.splice(2, 1); draft.splice(4, 0, { id: 19, k: 'task', t: 'Call a second time' }); }
+if (S === 'step-with-people-removed') draft = draft.filter((s) => s.id !== 6);
+const say = (s) => ({ start: () => ['When the ' + s.t[0].toLowerCase() + s.t.slice(1), 'Once per person in 30 days'], email: () => [`Email “${s.t}”`, 'To the person who wrote'], task: () => [`Task “${s.t}”`, 'For Sam Okoro, next day'], wait: () => [`Wait ${s.t} ${+s.t === 1 ? 'day' : 'days'}`, 'Counts weekends'], tag: () => [`Add tag “${s.t}”`, 'On the contact'], stage: () => [`Move to “${s.t}”`, 'In the sales pipeline'] })[s.k]();
+/* one row per step of either side: the order of the draft, with what was removed left in its old place */
+function rows() { if (!draft) return live.map((l) => ({ l })); const R = draft.map((d) => ({ d, l: live.find((x) => x.id === d.id) }));
+  live.forEach((l, i) => { if (draft.some((d) => d.id === l.id)) return; let p = i - 1, j = -1; while (p >= 0 && j < 0) { j = R.findIndex((r) => r.l?.id === live[p].id); p--; } R.splice(j + 1, 0, { l }); }); return R; }
+const state = (r) => (!r.d ? 'gone' : !r.l ? 'new' : String(r.d.t) !== String(r.l.t) ? 'changed' : ''), diffs = () => (draft ? rows().filter((r) => state(r)) : []);
+const face = (s, right = '', was = '') => { const [a, b] = say(s); return `<span class="step__i">${icon(IC[s.k])}</span><span class="step__t"><b>${esc(a)}</b><small>${was || b}</small></span>${right}`; };
+const inn = (s) => (s.in && people ? `<span class="ui-badge">${s.in} here now</span>` : '');
+function draw(focus) {
+  const R = rows(), n = diffs().length, w = { gone: 'Removed', new: 'New', changed: 'Changed' }; $('pg').classList.toggle('solo', !draft);
+  $('sum').textContent = draft ? 'The live flow goes on while you change the draft' : '';
+  $('acts').innerHTML = `<button type="button" class="ui-btn" data-ui-menu="old" data-ui-align="end">Versions</button>${draft ? `<button type="button" class="ui-btn" id="drop">Discard draft</button><button type="button" class="ui-btn ui-btn--primary" id="swap" ${n ? '' : 'disabled'}>Make it live</button>` : '<button type="button" class="ui-btn ui-btn--primary" id="start">Change it</button>'}`;
+  $('lh').innerHTML = `<h2>Live, version ${ver}</h2><p>${since}. ${people ? `${people} people are` : 'Nobody is'} in it${people ? '' : ' yet'}${tail}</p>`; $('dh').innerHTML = `<h2>Draft</h2><p>${n ? `${n} ${n === 1 ? 'change' : 'changes'}. Press a step to change it` : 'The same as live. Press a step to change it'}</p>`;
+  $('flow').innerHTML = R.map((r, i) => { const s = state(r), after = r.d ? draft.indexOf(r.d) + 1 : 0, was = s === 'changed' ? `Live: ${esc(say(r.l)[0])}` : '', last = i === R.length - 1;
+    return `<div class="pair"><div class="l">${r.l ? `<div class="step">${face(r.l, inn(r.l))}</div>` : '<div class="gap">Not in the live flow</div>'}</div>${draft ? `<div class="d">${s === 'gone' ? `<div class="step is-gone">${face(r.l, `<button type="button" class="ui-btn ui-btn--sm" data-put="${r.l.id}">Put back</button>`, 'Removed in the draft')}</div>` : `<button type="button" class="step${s ? ` is-${s}` : ''}" data-id="${r.d.id}" ${r.d.k === 'start' ? 'data-first' : ''}>${face(r.d, s ? `<span class="ui-badge ui-badge--accent">${w[s]}</span>` : '', was)}</button>`}</div>` : ''}</div>${last ? '' : `<div class="pair"><div class="join l"></div>${draft ? `<div class="join d">${r.d ? `<button type="button" class="plus" data-ui-menu="add" data-at="${after}" aria-label="Add a step after ${esc(say(r.d)[0])}">${icon('plus', 'sm')}</button>` : ''}</div>` : ''}</div>`}`; }).join('');
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+}
+const FIELD = { email: ['Subject', 'text'], task: ['What to do', 'text'], wait: ['Days', 'number'], tag: ['Tag', 'text'], stage: ['Stage', 'text'] };
+function edit(id, by) { cur = draft.find((s) => s.id === id); const l = live.find((s) => s.id === id); $('edit-t').textContent = KIND[cur.k]; $('edit-b').innerHTML = `<div class="ui-field"><label class="ui-label" for="v">${FIELD[cur.k][0]}</label><input class="ui-input${cur.k === 'wait' ? ' ui-input--num' : ''}" id="v" type="${FIELD[cur.k][1]}" ${cur.k === 'wait' ? 'min="1" max="90"' : ''} required value="${esc(String(cur.t))}" autofocus>${l ? `<p class="ui-help">Live: ${esc(say(l)[0])}</p>` : ''}</div>`; ui.open('edit', by); }
+$('flow').addEventListener('click', (ev) => { const b = ev.target.closest('[data-id]'), p = ev.target.closest('[data-put]');
+  if (b) { if ('first' in b.dataset) return ui.toast('What starts it stays the same. For another start, make a new automation.', { kind: 'info' }); edit(+b.dataset.id, b); }
+  if (p) { const id = +p.dataset.put, R = rows(), i = R.findIndex((r) => r.l?.id === id), before = R.slice(0, i).filter((r) => r.d).length; draft.splice(before, 0, clone(live.find((s) => s.id === id))); draw(`[data-id="${id}"]`); ui.say('Put back'); } });
+$('ef').addEventListener('submit', (ev) => { ev.preventDefault(); const v = $('v').value.trim(); if (!v) return; cur.t = cur.k === 'wait' ? Math.min(90, Math.max(1, parseInt(v, 10) || 1)) : v; ui.close('edit'); draw(`[data-id="${cur.id}"]`); });
+$('rm').addEventListener('click', () => { const i = draft.indexOf(cur), was = cur; draft.splice(i, 1); ui.close('edit'); draw(); setTimeout(() => (document.querySelector(`[data-put="${was.id}"]`) ?? $('swap')).focus()); ui.toast('Removed from the draft', { action: 'Undo', onAction() { draft.splice(i, 0, was); draw(`[data-id="${was.id}"]`); } }); });
+['click', 'focusin'].forEach((t) => document.addEventListener(t, (ev) => { const b = ev.target.closest?.('.plus'); if (b) at = +b.dataset.at; }, true));
+$('add').addEventListener('click', (ev) => { const k = ev.target.closest('[data-kind]')?.dataset.kind; if (!k) return; ui.hide($('add')); const s = { id: ++nid, k, t: { email: 'One more thing', task: 'Look at it again', wait: 1, tag: 'Follow up' }[k] }; draft.splice(at, 0, s); setTimeout(() => { draw(); edit(s.id, document.querySelector(`[data-id="${s.id}"]`)); }); });
+$('old').addEventListener('click', (ev) => { const v = ev.target.closest('[data-v]')?.dataset.v; if (!v) return; ui.hide($('old')); const had = draft; draft = clone(LIVE0).filter((s) => v === '3' || s.id !== 3); draft.find((s) => s.id === 5).t = v === '3' ? 'Can we still help?' : 'Did you get our email?'; draft.find((s) => s.id === 4).t = v === '3' ? 2 : 1; setTimeout(() => { draw(); $('h').focus(); ui.toast(`Version ${v} is your draft now. Nothing is live yet.`, { action: 'Undo', onAction() { draft = had; draw(); } }); }); });
+$('acts').addEventListener('click', (ev) => { const id = ev.target.closest('button')?.id; if (id === 'start') { begin(); draw('[data-id="2"]'); }
+  if (id === 'drop') { const had = draft; draft = null; draw('#start'); ui.toast('Draft discarded', { action: 'Undo', onAction() { draft = had; draw(); } }); }
+  if (id === 'swap') publish(ev.target); });
+/* what it means for each group of people, step by step */
+function publish(by) { const R = rows(); $('pub-s').textContent = `${diffs().length} ${diffs().length === 1 ? 'change' : 'changes'}. New enquiries follow the draft from now on.`; $('pub').querySelector('.ui-choices').hidden = !people;
+  $('where').innerHTML = live.filter((l) => l.in).map((l) => { const i = R.findIndex((r) => r.l?.id === l.id), r = R[i], s = state(r), nx = R.slice(i + 1).find((x) => x.d); return `<li><b>${l.in} people</b> in “${esc(say(l)[0])}”<small>${s === 'gone' ? `That step is gone. They go on with ${nx ? esc(say(nx.d)[0]) : 'nothing, and are finished'}` : s === 'changed' ? `Now it says: ${esc(say(r.d)[0])}, counted from when they came in` : 'Nothing changes for them here'}</small></li>`; }).join(''); $('where').hidden = $('pub').querySelector('[value=new]').checked === false; ui.open('pub', by); }
+$('pub').addEventListener('change', (ev) => { $('where').hidden = ev.target.value !== 'new'; });
+function swap(keep) { const R = rows(); R.forEach((r, i) => { if (!r.d && r.l.in) { const nx = R.slice(i + 1).find((x) => x.d); if (nx) nx.d.in = (nx.d.in || 0) + r.l.in; } }); live = clone(draft); live.forEach((s) => { if (keep) delete s.in; }); draft = null; const before = ver; ver++; since = 'since just now, you'; if (keep) { people = 0; tail = `. ${14} are finishing version ${before}`; } else tail = ''; }
+$('pub').addEventListener('close', () => { if ($('pub').returnValue !== 'yes') return; const keep = $('pub').querySelector('[value=old]').checked && people > 0, had = [live, draft, ver, since, people, tail]; swap(keep); draw(); $('h').focus(); ui.toast(`Version ${ver} is live`, { kind: 'good', ms: 10000, action: 'Go back', onAction() { [live, draft, ver, since, people, tail] = had; draw(); $('h').focus(); } }); });
+$('pg').addEventListener('ui:change', (ev) => { const v = ev.detail.value; if (v === 'l' || v === 'd') { $('pg').classList.toggle('show-l', v === 'l'); $('pg').classList.toggle('show-d', v === 'd'); } });
+if (S === 'swapped') { begin(); draft.find((s) => s.id === 4).t = 3; swap(true); }
+draw();
+if (S === 'make-it-live' || S === 'step-with-people-removed') queueMicrotask(() => { $('pub').querySelector('[value=new]').checked = S !== 'make-it-live'; publish($('swap')); });
+</script>
+</body>
+</html>

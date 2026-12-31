@@ -3,7 +3,7 @@
 
 Hurtful messages skip your chats. They wait covered in a folder until you choose to read them.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, public people, councils and support teams who get insults or threats among real questions
@@ -86,3 +86,4 @@ List first, then the talk with Back. The three answers stay at the bottom, Block
 - [Mute and block list](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/mute-and-block.md) in Reporting and moderating content: Hide words, people or threads for yourself, and see all of it in one list.
 - [Moderation queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-queue.md) in Reporting and moderating content: A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
 - [Split inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/split-by-kind.md) in Inbox pages: Tabs for People, Updates, Receipts and Reading, each shown its own way.
+- Alternative to [Who really sent it](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/who-really-sent-it.md): The real address under the name, the checks behind it, and a warning when something is off.

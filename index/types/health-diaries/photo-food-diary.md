@@ -3,7 +3,7 @@
 
 Photos of meals by the hour, no counting; a week view shows when you eat.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Regular meals, eating disorders in treatment, coaching, allergies, people tired of counting.
@@ -75,3 +75,4 @@ Photos at the left with the text beside them. Add photo stays at the bottom. The
 - [Food diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/food-diary.md): Calories left stand at the top; each meal lists its foods and has its own Add food.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md): Find the right picture, see if it may be used, and put it to work.
+- Alternative to [Portion size by picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/portion-by-picture.md): Press the plate that looks like yours, a part of the pack, or type grams; the calories follow.

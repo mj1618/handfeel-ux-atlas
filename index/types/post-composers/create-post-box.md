@@ -3,7 +3,7 @@
 
 One line above the feed that opens into a text field with photo, link and poll.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Communities, intranets, company pages and any product with its own feed.
@@ -92,4 +92,4 @@ Opens over the whole screen, with Close left, New post, and Post right at the to
 - [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
 - Alternative to [New topic form with similar topics](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/start-a-topic.md): As you type the title, topics like it appear with their answers. The form asks what each board needs.
 - Alternative to [Who can see and reply picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/post-audience-picker.md) in Feed controls: A button beside Post says who will see it. Press it to change that, and who may reply.
-- Alternative to [Close friends list](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/close-friends-list.md) in Subscriber lists: Keep one private list of people, and choose it as the audience while you post.
+- Alternative to [Post with others](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/post-with-others.md): Invite others while you write; once they accept, one post stands on all your profiles.

@@ -4,7 +4,7 @@
 Set up a shared space for a team or company and get the first people in.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: create workspace, new workspace, create organisation, create organization, create team, new company, add organisation, business details setup, company details step, tenant setup, account setup, workspace url, subdomain picker, company lookup, business register search, ABN lookup, clone workspace, duplicate workspace, workspace template, join your team, workspace onboarding.
+7 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: create workspace, new workspace, create organisation, create organization, create team, new company, add organisation, business details setup, company details step, tenant setup, account setup, workspace url, subdomain picker, company lookup, business register search, ABN lookup, clone workspace, duplicate workspace, workspace template, join your team, workspace onboarding, data residency, data region, hosting region, data location, data location notice, where is my data stored, data centre choice.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you need the legal name, tax number and address: **Company lookup** (`company-lookup`). People pick their company from the public register instead of typing five fields.
 - If new spaces should be set up like one that works well: **Duplicate a workspace** (`duplicate-workspace`). It takes settings, roles and lists along and leaves customers and invoices behind.
 - If colleagues often start a second workspace by mistake: **Join your team or create new** (`join-or-create`). After the email is confirmed it shows the team that is already there.
+- If customers ask in which country their data is kept, or a contract demands one: **Data residency choice** (`country-for-the-data`). It is chosen once, before the first record, with what stays elsewhere said on the same page.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Join your team or create new | Nothing, if you join | The list of teams | Yes, that is its point | After the email is confirmed | Yes | Medium: domains, requests |
 | Create workspace from the switcher | Name | Address | Afterwards | Inside the product | Only your own names | Low |
 | Company lookup | Company name or tax number | Name, tax number, address | Afterwards | After sign-up, or in settings | By tax number, if you check | High: a register per country |
+| Data residency choice | Country for the data | Country of the company | Afterwards | After sign-up; later in settings | No | Very high: servers in each country |
 | Duplicate a workspace | Source, name, what to take | Settings, roles, lists, templates | If you tick People | Inside the product | No | High: copying, part failures |
 
 ## Options
@@ -54,7 +56,12 @@ Create workspace in the switcher opens a small dialog, then the new space. Best 
 Type your company’s name, pick it, and tax number and address are filled in. Best for: Accounting, banking, invoicing and supplier sign-up in countries with an open business register. Avoid when: Customers are private people, clubs or firms from many countries without one register.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/company-lookup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/previews/company-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/previews/company-lookup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/company-lookup.html)
 
-### 6. Duplicate a workspace (`duplicate-workspace`)
+### 6. Data residency choice (`country-for-the-data`)
+
+Pick the country your data is kept in, and see what is stored elsewhere anyway. Best for: Products for companies, schools, clinics and public offices that must say where records are kept. Avoid when: You run in one place only. Then say so in one line and do not ask.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/country-for-the-data.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/previews/country-for-the-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/previews/country-for-the-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/country-for-the-data.html)
+
+### 7. Duplicate a workspace (`duplicate-workspace`)
 
 Tick what to take from an existing workspace; its records stay behind. Best for: Groups, agencies and accountants who open a new space every few weeks, and test copies. Avoid when: It is the first workspace. Offer ready-made templates there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/duplicate-workspace.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/previews/duplicate-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/previews/duplicate-workspace-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/workspace-setup/duplicate-workspace.html)
@@ -71,9 +78,11 @@ Tick what to take from an existing workspace; its records stay behind. Best for:
 - Making the tax number compulsory at the start. New firms do not have one yet.
 - Trusting the register blindly. The registered address is often the accountant’s: ask if it is right for invoices.
 - Copying automations switched on, or people without saying so. Both send email the same minute.
+- Promising that all data stays in one country when sign-ins, emails or support go through another. List what does not.
+- A choice of country that cannot be found again. Show it in the settings, with the date and a way to move.
 
 ## Often used with it
 
-[First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md), [Business profile editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles.md)
+[First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md), [Business profiles and listings](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=workspace-setup. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.json

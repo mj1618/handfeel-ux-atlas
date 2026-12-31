@@ -75,3 +75,4 @@ The map takes the top 40% of the screen, the panel scrolls below it, and the two
 - [Load detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/load-detail.md): One page for a load: when it arrives, its stops, goods, rate and papers.
 - [Live team map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/live-fleet.md) in Maps and locations: Vans move on the map as they drive. Type an address to see who is closest in minutes.
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- Alternative to [Shipment list with place and arrival](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/all-loads-with-arrival.md) in Logistics and delivery pages: Every load of the day in one table: where it is, when it arrives, and how late that is.

@@ -3,7 +3,7 @@
 
 One important message in the middle, with a button to answer it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: News that changes what someone does now: a new deadline, a moved meeting, a session about to end.
@@ -83,7 +83,7 @@ Stays a small window in the middle with 16 px on each side. Two buttons share th
 - [Alert box](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - Alternative to [Help popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
 - Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
-- Alternative to [About dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/about-dialog.md) in About and version pages: A small window with name, version, one copy button and three links.
+- Alternative to [Dialog that blocks one panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/blocks-only-its-part.md): Only the panel the question is about goes dark; the rest of the page can still be used.
 
 ## Tested by agents, not by people
 

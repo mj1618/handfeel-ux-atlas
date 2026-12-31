@@ -3,7 +3,7 @@
 
 Quote, order, invoice and payment in one row, with the missing one marked.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, jobs, purchases and projects that turn into a fixed series of documents, where people keep asking: sent, billed, paid?
@@ -96,6 +96,7 @@ One line instead of the row: "Picked up, not invoiced", with the gap in bold. Th
 - [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md): The header stays; messages, parts, files and money each get a tab.
 - [Order detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
 - [Two-part status badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/several-parts-of-one-state.md) in Status badges and tags: Two statuses in one badge: payment on the left, delivery on the right.
+- Alternative to [Record page with where-used list](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/used-in-these-places.md): A count and a list say what depends on this record, before you change or remove it.
 
 ## Tested by agents, not by people
 

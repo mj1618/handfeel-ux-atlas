@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact card in the chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(760px, 100%); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .stage--fit { position: relative; height: min(720px, calc(100dvh - 48px)); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); width: min(1160px, 100%); } .two > section { display: flex; flex-direction: column; min-width: 0; } .two .stage { flex: 1; width: 100%; } .cap { margin: 0 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); } .cap + p { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .top { display: flex; flex: none; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-3) 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top > .ui-two { flex: 1; min-width: 0; } .top h1, .top h2 { margin: 0; overflow: hidden; font-size: var(--fs-16); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+  .feed { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-3) 0 var(--sp-4); } .feed:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); } .who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; } .who b { font-weight: var(--fw-strong); } .who time, .who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; } .txt { margin: 0; overflow-wrap: anywhere; }
+  .day { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-3) var(--sp-4) var(--sp-1); color: var(--text-muted); font-size: var(--fs-12); } .day::before, .day::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+  .write { display: flex; flex: none; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .bub { display: flex; flex-direction: column; gap: 4px; max-width: 82%; margin: 0 var(--sp-4) var(--sp-3); } .bub--me { align-items: flex-end; margin-left: auto; } .bub .ui-bubble { max-width: 100%; margin: 0; align-self: flex-start; } .bub--me .ui-bubble { align-self: flex-end; } .bub > small { color: var(--text-muted); font-size: var(--fs-12); }
+  .pic .a { fill: color-mix(in oklab, var(--k) 14%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--k) 28%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--k) 78%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--k) 78%, var(--surface)); stroke-width: 4; }
+  @media (max-width: 860px) { body { display: block; padding: 0; } .stage { width: 100%; border: 0; border-radius: 0; } .stage--fit { height: 100dvh; } .two { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .two .stage { border: 1px solid var(--line); border-radius: var(--r-lg); } }
+  .pad h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .pad .ui-choices { margin: 0; } .pad { display: grid; align-content: start; gap: var(--sp-4); flex: 1; padding: var(--sp-4); } .foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); }
+  .who1 { display: flex; align-items: center; gap: var(--sp-3); } .who1 .ui-two { flex: 1; min-width: 0; }
+  .contact { width: 340px; max-width: 100%; overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .contact.is-draft { border-style: dashed; } .contact__h { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); } .contact__h .ui-two { min-width: 0; } .contact__h b { font-size: var(--fs-16); line-height: var(--lh-16); }
+  .contact ul { margin: 0; padding: 0 var(--sp-4) var(--sp-3); list-style: none; } .contact li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); padding: 3px 0; } .contact li small { color: var(--text-muted); font-size: var(--fs-13); } .contact li span { overflow-wrap: anywhere; }
+  .contact__do { display: flex; border-top: 1px solid var(--line); } .contact__do .ui-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding-inline: 6px; border-radius: 0; } .contact__do .ui-btn + .ui-btn { border-left: 1px solid var(--line); } .contact__n { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); } .contact__n svg { flex: none; color: var(--good); } .contact__n span { flex: 1; }
+  .two .stage { min-height: 560px; } .two .bub { max-width: 100%; } .found { margin: 0; padding: 0; list-style: none; } .found button { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+</style>
+</head>
+<body>
+<main class="two">
+  <section><h1 class="cap">You choose what goes along</h1><p>Work details are ticked, private ones are not</p><div class="stage"><form id="form" style="display:contents"><div class="pad" id="left"></div><div class="foot" id="foot"></div></form></div></section>
+  <section><h1 class="cap">What Rosa gets</h1><p>One press saves, calls or writes</p><div class="stage"><header class="top"><span class="ui-avatar ui-avatar--1" aria-hidden="true">IK</span><span class="ui-two"><h2>Imogen Kerr</h2><small>Harrow Lighting</small></span></header><div class="feed" id="right" role="region" aria-label="Rosa’s chat with Imogen"></div></div></section>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, icon = ui.icon;
+const P = {
+  priya: { n: 'Priya Raman', r: 'Warehouse lead, Harrow Lighting', i: 'PR', c: 5, d: [['Work phone', '03 5550 0142'], ['Work email', 'priya.raman@harrow.example'], ['Hours', 'Monday to Friday, 7 am to 3 pm'], ['Private mobile', '0491 570 156', 1]] },
+  malik: { n: 'Malik Osei', r: 'Purchasing, Harrow Lighting', i: 'MO', c: 2, d: [['Work phone', '03 5550 0117'], ['Work email', 'malik.osei@harrow.example'], ['Private mobile', '0491 570 157', 1]] },
+  camille: { n: 'Camille Durand', r: 'Owner, Bellwether Cafe', i: 'CD', c: 6, d: [['Phone', '03 5550 0188'], ['Email', 'camille@bellwether.example']] } };
+let who = 'priya', on = new Set(), sent = null, saved = '', picking = false, bad = false;
+const work = (p) => new Set(P[p].d.map((x, i) => (x[2] ? -1 : i)).filter((i) => i >= 0));
+const face = (p, s = '') => `<span class="ui-avatar ${s} ui-avatar--${P[p].c}" aria-hidden="true">${P[p].i}</span>`;
+function left(focus) { const p = P[who];
+  $('#left').innerHTML = picking ? `<h2>Send a contact to Rosa</h2><div class="ui-field"><label class="ui-label" for="find">Who?</label><div class="ui-control">${icon('search')}<input class="ui-input" id="find" type="search" autocomplete="off" placeholder="Name or company"></div></div><ul class="ui-list ui-list--flush found" id="found"></ul>`
+    : `<h2>Send a contact to Rosa</h2><div class="who1">${face(who, 'ui-avatar--lg')}<span class="ui-two"><b>${p.n}</b><small>${p.r}</small></span><button class="ui-btn ui-btn--sm" type="button" data-other>Change</button></div><fieldset class="ui-choices"><legend>Details to send</legend>${p.d.map((x, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-i="${i}" ${on.has(i) ? 'checked' : ''}><span class="ui-choice__text"><span>${x[1]}</span><span class="ui-small ui-muted">${x[0]}${x[2] ? '. Only you and the team have it' : ''}</span></span></label>`).join('')}</fieldset><p class="ui-error" id="none" ${bad ? '' : 'hidden'}>${icon('alert', 'sm')}<span>Tick at least one way to reach ${p.n.split(' ')[0]}</span></p>`;
+  $('#foot').innerHTML = picking ? '<button class="ui-btn" type="button" data-keep>Back</button>' : sent ? `<button class="ui-btn ui-btn--done" type="button" aria-disabled="true">${icon('check')}Sent</button><button class="ui-btn" type="button" data-next>Send another</button>` : '<button class="ui-btn ui-btn--primary" id="send">Send contact</button>';
+  if (picking) { find(); } if (sent) $$('#left input, #left [data-other]').forEach((x) => { x.disabled = true; }); if (focus) $(focus)?.focus(); }
+function find() { const q = $('#find').value, hit = Object.keys(P).filter((k) => ui.matches(`${P[k].n} ${P[k].r}`, q)); $('#found').innerHTML = hit.length ? hit.map((k) => `<li><button class="ui-list__row" type="button" data-who="${k}">${face(k)}<span class="ui-two"><span>${ui.mark(P[k].n, q)}</span><small>${P[k].r}</small></span></button></li>`).join('') : `<li><p class="ui-muted" style="margin:0">Nobody by that name in your contacts</p></li>`; }
+function card(p, set, draft) { const x = P[p], rows = x.d.filter((_, i) => set.has(i)), first = x.n.split(' ')[0], tel = rows.some((r) => /phone|mobile/i.test(r[0])), known = saved === 'known';
+  const note = saved === 'saved' ? `<div class="contact__n">${icon('check-circle')}<span>Saved to your contacts</span><button class="ui-btn ui-btn--sm" data-undo>Undo</button></div>` : saved === 'updated' ? `<div class="contact__n">${icon('check-circle')}<span>Work phone added to ${first}</span><button class="ui-btn ui-btn--sm" data-undo>Undo</button></div>` : known ? `<div class="contact__n"><span>You know ${first} already. The work phone is new.</span></div>` : '';
+  return `<div class="contact ${draft ? 'is-draft' : ''}" id="card"><div class="contact__h">${face(p, 'ui-avatar--lg')}<span class="ui-two ui-two--wrap"><b>${x.n}</b><small>${x.r}</small></span></div>${rows.length ? `<ul>${rows.map((r) => `<li><small>${r[0]}</small><span>${r[1]}</span></li>`).join('')}</ul>` : ''}${note}<div class="contact__do">${saved && !known ? '' : `<button class="ui-btn ui-btn--ghost" data-save ${draft ? 'disabled' : ''}>${icon('user-plus', 'sm')}${known ? 'Add number' : 'Save'}</button>`}${tel ? `<button class="ui-btn ui-btn--ghost" data-call ${draft ? 'disabled' : ''}>${icon('phone', 'sm')}Call</button>` : ''}<button class="ui-btn ui-btn--ghost" data-msg ${draft ? 'disabled' : ''}>${icon('chat', 'sm')}Write</button></div></div>`; }
+function right(focus) { const s = sent ?? { p: who, on };
+  $('#right').innerHTML = `<div class="bub bub--me"><div class="ui-bubble ui-bubble--me">Who can I call about the pick-up on Thursday?</div><small>9:14 am</small></div><div class="bub"><div class="ui-bubble">Our warehouse lead. Here are the details.</div><small>9:15 am</small></div><div class="bub">${card(s.p, s.on, !sent)}<small>${sent ? '9:16 am' : 'Not sent yet'}</small></div>`; $('#right').scrollTop = 9e3; if (focus) $(focus)?.focus(); }
+document.addEventListener('change', (e) => { const i = e.target.dataset?.i; if (i == null) return; e.target.checked ? on.add(+i) : on.delete(+i); bad = false; $('#none').hidden = true; right(); });
+document.addEventListener('input', (e) => { if (e.target.id === 'find') find(); });
+$('#form').onsubmit = (e) => { e.preventDefault(); if (picking || sent) return; const d = P[who].d; if (![...on].some((i) => /phone|mobile|email/i.test(d[i][0]))) { bad = true; $('#none').hidden = false; return $('#left input').focus(); } sent = { p: who, on: new Set(on) }; saved = ''; left('[data-next]'); right(); ui.settle($('#foot')); ui.say('Contact sent'); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('other' in d) { picking = true; left('#find'); } if ('keep' in d) { picking = false; left('[data-other]'); } if (d.who) { who = d.who; on = work(who); picking = false; left('[data-other]'); right(); } if ('next' in d) { sent = null; saved = ''; picking = true; on = work(who); left('#find'); right(); }
+  const p = P[(sent ?? { p: who }).p]; if ('save' in d) { saved = saved === 'known' ? 'updated' : 'saved'; right('[data-undo]'); ui.settle($('#card')); ui.say('Saved'); } if ('undo' in d) { saved = saved === 'updated' ? 'known' : ''; right('[data-save]'); } if ('call' in d) ui.toast(`Calls ${p.n}, ${p.d.find((r) => /phone|mobile/i.test(r[0]))[1]}`); if ('msg' in d) ui.toast(`Opens a new message to ${p.n}`); });
+document.addEventListener('ui:state', () => { const s = ui.state; who = 'priya'; on = work(who); picking = s === 'choosing-a-person'; bad = s === 'nothing-ticked'; if (bad) on = new Set(); saved = { saved: 'saved', 'known-already': 'known' }[s] ?? ''; sent = ['sent', 'saved', 'known-already'].includes(s) ? { p: who, on: new Set(on) } : null; left(); right(); });
+</script>
+</body>
+</html>

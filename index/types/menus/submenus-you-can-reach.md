@@ -86,6 +86,7 @@ The menu is a sheet from the bottom. A row with an arrow slides its rows over th
 - [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - Alternative to [Mega menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
 - Alternative to [Menu bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/everything-by-name.md) in Toolbars and menu bars: A row of words such as File, Edit and View, each opening a menu of commands.
+- Alternative to [Menu search that shows the place](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/shows-where-it-is-in-the-menu.md) in Launchers and command menus: Type a command. Its menu opens and an arrow points at it. Enter runs it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Pay now, in 4 parts or by month, with every date and the full cost shown before you choose.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Orders from about $50 to $1,500 with a lending partner
@@ -82,3 +82,4 @@ The dates stand below each other with the amounts at the right. The button and t
 - [Price in instalments](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/instalment-price.md) in Prices and sale badges: The whole price, and under it what each payment would be.
 - [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
 - [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
+- Alternative to [Insurance offer at checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/cover-for-this-order.md): Price, three facts, then Yes and No the same size, with neither chosen for you.

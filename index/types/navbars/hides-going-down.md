@@ -3,7 +3,7 @@
 
 The bar slides away as you scroll down and is back as soon as you scroll up.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists, feeds, product pages and articles, above all on phones, where 60 px of bar is a tenth of the screen.

@@ -3,7 +3,7 @@
 
 The packer suggests something else in a chat, and you press yes, another one, or leave it out.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Same-day orders packed by a person while the customer has the phone at hand

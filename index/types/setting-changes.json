@@ -3,7 +3,7 @@
  "name": "Changes to important settings",
  "section": "settings",
  "job": "See who changed an important setting, have a second person agree, and put it back.",
- "summary": "Change log with undo, a note under the setting, approval by a second person, test to live, waiting period.",
+ "summary": "Change log with undo, approval by a second person, test to live, several changes put live together, waiting period.",
  "usefulness": 36,
  "aka": [
   "settings change history",
@@ -26,7 +26,13 @@
   "promote configuration",
   "manager PIN",
   "security delay",
-  "cooling-off period"
+  "cooling-off period",
+  "release bundle",
+  "change set",
+  "content release",
+  "staged configuration",
+  "staged rollout of settings",
+  "publish together"
  ],
  "tags": [
   "admin",
@@ -65,6 +71,11 @@
    "if": "There is no second person who is always there",
    "use": "waiting-period",
    "because": "Time does the checking: everybody is told, and anybody can stop it."
+  },
+  {
+   "if": "A setting and the texts about it have to change in the same moment",
+   "use": "several-changes-as-one",
+   "because": "They are collected under one name, tried together, and go live or come back as one."
   }
  ],
  "compare": {
@@ -124,6 +135,14 @@
     "Stop it before the day",
     "Small teams, sole owners",
     "Medium: timer and messages"
+   ],
+   "several-changes-as-one": [
+    "Before the change",
+    "Optional",
+    "When the bundle goes live",
+    "One press for the bundle",
+    "Settings with their texts",
+    "High: preview and steps"
    ]
   }
  },
@@ -133,7 +152,9 @@
   "PIN, badge or passkey for the second person",
   "Notes on every setting, or only on the ones that matter",
   "Asking for a reason always, or only for money and access",
-  "Export of the log as a file"
+  "Export of the log as a file",
+  "A bundle that goes live on a date instead of at a press",
+  "The steps of a rollout: 10%, half, everybody, or by region or store"
  ],
  "pitfalls": [
   "Writing only “Settings updated” in the log. Without the old value nobody can put it back.",
@@ -143,7 +164,8 @@
   "Showing bank details, keys or passwords in full in the history.",
   "Sending the warning only to the address that was just changed.",
   "A setting that can lock everybody out, such as an address rule, needs a way back by itself: undo it after a minute unless somebody confirms.",
-  "A request that waits for ever. Give it an end and say so at the start."
+  "A request that waits for ever. Give it an end and say so at the start.",
+  "A bundle that overwrites what somebody else changed meanwhile, without asking."
  ],
  "usedIn": [
   "settings-pages",
@@ -155,7 +177,9 @@
   "approvals",
   "saving-changes",
   "permissions",
-  "extra-checks"
+  "extra-checks",
+  "experiments-rollouts",
+  "test-and-live-mode"
  ],
  "sources": [
   {
@@ -254,6 +278,22 @@
    "product": "iPhone",
    "publisher": "Apple",
    "howUsed": "Some security changes wait an hour and are then confirmed again. Informed waiting-period.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Getting started with Releases",
+   "url": "https://fin.ai/help/en/articles/18242233-getting-started-with-releases.md",
+   "publisher": "Fin",
+   "howUsed": "Related changes in one release, previewed together, published at once, on a date or to a share of conversations, and blocked while an item was changed elsewhere",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Releases",
+   "url": "https://docs.strapi.io/cms/features/releases",
+   "publisher": "Strapi",
+   "howUsed": "Entries added to a named release, a Ready or Blocked mark, and one press that publishes all",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -601,6 +641,129 @@
    "previewPhone": "web/settings/setting-changes/previews/second-admin-approval-phone.jpg"
   },
   {
+   "id": "several-changes-as-one",
+   "name": "Several changes put live together",
+   "usefulness": 31,
+   "idea": "Collect linked settings and texts under one name, try them as one, then put all live or take all back.",
+   "bestFor": "Changes that only make sense together: a delivery limit with the line in the basket and the email that mention it.",
+   "avoidWhen": "One setting changes on its own. A name and a bundle for one value is only extra work.",
+   "tradeoffs": {
+    "gains": [
+     "Customers never see half of a change",
+     "One press takes everything back",
+     "Several bundles can be prepared at the same time"
+    ],
+    "costs": [
+     "Needs a preview that uses values which are not live",
+     "Somebody may change the same setting meanwhile",
+     "More to explain than a Save button"
+    ]
+   },
+   "seenIn": [
+    "Fin",
+    "Strapi"
+   ],
+   "spec": {
+    "anatomy": [
+     "Name of the bundle, its state (Not live, Live for 10%, Live), Rename",
+     "One row for each change: name, whether it is a setting or a text, the new value in a field, “Live now: …” below, a cross to take it out",
+     "“Add a change”: a menu of settings and texts that are not in the bundle yet",
+     "Beside it a preview of the place where the changes show, with “Without the changes” and “With them”. What differs has a tint",
+     "“Everybody at once” or “Step by step”, then one button that counts: “Put 4 changes live”"
+    ],
+    "flow": [
+     "Name the bundle and add the settings and texts that belong together",
+     "Type the new values. The preview follows at every key",
+     "Switch between without and with, and read it as a customer would",
+     "Press “Put 4 changes live”, or start with 10% of customers",
+     "A box says what went live, with “Take all back”"
+    ],
+    "behaviour": [
+     "Nothing in the bundle counts anywhere until it goes live. Then all of it counts in the same moment, or none of it",
+     "Step by step goes 10%, half, everybody, each at a press. A customer gets all changes or none, and keeps what they have seen",
+     "Once live, or partly live, the fields turn into text. To edit, take it back first",
+     "“Take all back” restores every old value and keeps the bundle, so it can be put right and used again",
+     "If somebody changed one of these settings live meanwhile, the row says who, from what to what, and offers “Keep $120” or “Use $140”. The main button reads “Settle 1 change first” and leads there",
+     "A text that names another amount or time than its setting gets a warning in its row. It does not block",
+     "An empty value is refused and the live one returns",
+     "In the change log the bundle is one line that opens to its changes"
+    ],
+    "states": [
+     "default: four changes, not live",
+     "step-by-step: live for 10%, with a button to go on to half",
+     "changed-meanwhile: a colleague changed one of the settings live",
+     "text-does-not-fit: the text still names the old amount",
+     "live: all changes are live, with the way back",
+     "empty: nothing in the bundle yet"
+    ],
+    "keyboard": [
+     "Tab: field, cross, next row",
+     "Escape: closes the menu and the name dialog",
+     "Enter in the name dialog: saves the name"
+    ],
+    "phone": "One column: rows first, then who sees it with a full-width button, then the preview. The cross stands at the top right of its row.",
+    "a11y": [
+     "Each field is named after its setting and described by the live value",
+     "The tint in the preview is never the only sign: the switch says which version is shown",
+     "After going live focus moves to the box that says so",
+     "After taking a change out focus goes to “Add a change”"
+    ],
+    "copy": [
+     "“Put 4 changes live”, “Take all back”: the words say that it is all or nothing",
+     "“Live now: $150” under the field, not “Old value”",
+     "“Owen changed live from $150 to $140 today, after you added this.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Good for checking the preview, going live and taking back. Preparing is desk work"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same two columns"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A change set in a file that is applied or rolled back as one"
+    }
+   ],
+   "alternatives": [
+    "setting-changes/test-to-live",
+    "saving-changes/draft-and-publish",
+    "saving-changes/starts-on-a-day",
+    "experiments-rollouts/staged-rollout"
+   ],
+   "states": [
+    "default",
+    "step-by-step",
+    "changed-meanwhile",
+    "text-does-not-fit",
+    "live",
+    "empty"
+   ],
+   "height": 740,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "content",
+    "support",
+    "any"
+   ],
+   "origin": "sourced",
+   "linkedFrom": [],
+   "path": "web/settings/setting-changes/several-changes-as-one.html",
+   "preview": "web/settings/setting-changes/previews/several-changes-as-one.jpg",
+   "previewSize": [
+    1120,
+    756
+   ],
+   "previewPhone": "web/settings/setting-changes/previews/several-changes-as-one-phone.jpg"
+  },
+  {
    "id": "test-to-live",
    "name": "Move settings from test to live",
    "usefulness": 30,
@@ -701,7 +864,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "setting-changes/several-changes-as-one",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/setting-changes/test-to-live.html",
    "preview": "web/settings/setting-changes/previews/test-to-live.jpg",
    "previewSize": [

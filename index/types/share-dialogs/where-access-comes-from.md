@@ -3,7 +3,7 @@
 
 Shows how each person gets in: added, through the project, or by working here.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Files and records in folders, projects or teams, where people get access without being invited to the item.
@@ -92,9 +92,9 @@ A sheet from the bottom that keeps its height while you search. A person opens a
 - [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/directory-groups.md) in Team members and invitations: Give each company directory group a role. People come, change and go with the group.
 - [Member page with access by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
+- Alternative to [Record visibility rules (own, team, all)](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/which-records-each-role-sees.md) in Roles and permissions: Set None, Own, Team or All for each kind of record, and see the list one person is left with.
 - Alternative to [People and recent changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-recent-changes.md): Press the faces: who is here now, what changed since your last visit, who has access.
-- Alternative to [Access that pauses when unused](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/pauses-when-unused.md): Shows when each person last opened it. After 90 days without use, access pauses.
-- Alternative to [Sealed or masked item](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/sealed-item.md): Others do not find it in lists, search or counts, or see only a line without a name.
+- Alternative to [Access checker (can this person do this?)](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/can-this-person-do-this.md) in Roles and permissions: Choose a person, an action and a record. You get yes or no, and the path that leads there.
 
 ## Tested by agents, not by people
 

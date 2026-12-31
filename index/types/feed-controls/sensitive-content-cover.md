@@ -76,3 +76,4 @@ The photo takes the full width. The words and the button stay inside it.
 - [Spoiler text](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/spoiler-text.md): Some words are blacked out. Press them to read, press again to hide.
 - [Mute and block list](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/mute-and-block.md) in Reporting and moderating content: Hide words, people or threads for yourself, and see all of it in one list.
 - [Picture post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/picture-post.md) in Social posts and likes: The picture fills the width, one or up to four in a grid, with the text below.
+- Alternative to [Mark as sensitive](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/mark-as-sensitive.md) in Post and broadcast composers: Say what the post shows before it goes out, and see the cover readers will meet.

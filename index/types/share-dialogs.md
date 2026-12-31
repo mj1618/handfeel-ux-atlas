@@ -3,8 +3,8 @@
 
 Let the right people see or change something, and be sure nobody else can.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: share-dialogs/share-a-dashboard, share-dialogs/people-and-recent-changes, share-dialogs/sealed-item.
-13 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: share modal, share dialog, permissions dialog, invite dialog, link sharing, general access, access request, manage access, publish to web, access checker, share menu, share button, share panel, share sheet, embed code, QR code sharing, unique link per recipient, tracked link, inactive access, access expiry, share dashboard dialog, publish dashboard, embed dashboard, public dashboard link, collaboration popover, who is here, shared item activity, recent changes popover, sealed record, confidential item, hidden from search, masked record, restricted visibility, hide that it exists, break the glass.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: share-dialogs/share-a-dashboard, share-dialogs/people-and-recent-changes, share-dialogs/all-links-given-out, share-dialogs/sealed-item, share-dialogs/share-as-a-picture, share-dialogs/badge-for-other-sites, share-dialogs/opens-only-once, share-dialogs/lock-the-file-itself, share-dialogs/to-somebody-beside-you, share-dialogs/how-others-may-use-it.
+20 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: share modal, share dialog, permissions dialog, invite dialog, link sharing, general access, access request, manage access, publish to web, access checker, share menu, share button, share panel, share sheet, embed code, QR code sharing, unique link per recipient, tracked link, inactive access, access expiry, share dashboard dialog, publish dashboard, embed dashboard, public dashboard link, collaboration popover, who is here, shared item activity, recent changes popover, sealed record, confidential item, hidden from search, masked record, restricted visibility, hide that it exists, break the glass, share link manager, all shared links, public links list, links overview, share card, quote image, social card, result image, embeddable widget, embed badge, review badge, one-time secret, self-destructing note, burn after reading, share a password safely, protect PDF, password protected file, AirDrop, nearby share, send to a device near you, license picker, creative commons chooser, usage rights.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If what you share is a dashboard or report with live figures: **Share a dashboard** (`share-a-dashboard`). People, link, embed and PDF differ in one thing that matters: whether figures stay new. It shows that, and lets you leave tiles out.
 - If several people work in it and ask what happened since they last looked: **People and recent changes** (`people-and-recent-changes`). It answers who is here and what changed in one look, and leads to each place. Access is one press further.
 - If even the name, or that it exists, tells too much: salaries, complaints, protected people: **Sealed or masked item** (`sealed-item`). It takes the item out of lists, search and counts, and shows you what is left. Not tested yet.
+- If the team has given out links for years and nobody knows which still work: **All links given out** (`all-links-given-out`). One table for all files, the longest unused first, and old ones go together. Not tested yet.
+- If people want to post a sentence or a result: **Share as a picture** (`share-as-a-picture`). A picture is seen where a link is only an address. You see it before it is saved. Not tested yet.
+- If others should show your score or status on their own website: **Badge for other websites** (`badge-for-other-sites`). The badge stays right by itself, and people see it on a light and a dark page first. Not tested yet.
+- If it is a password or a code that must not stay in a chat: **Link that opens once** (`opens-only-once`). It shows once and is gone. The other links point to something that stays. Not tested yet.
+- If the document leaves your product and gets passed on as a file: **Password on the file itself** (`lock-the-file-itself`). The lock travels with every copy. A password on a link protects only the way to it. Not tested yet.
+- If the other person stands beside you: **Share with somebody beside you** (`to-somebody-beside-you`). No address and no link: press a face, or let them scan a code. Not tested yet.
+- If everybody may see it, and the question is what they may do with it: **Licence picker (how others may use it)** (`how-others-may-use-it`). Three questions give a licence in plain words. It decides use, not access. Not tested yet.
 
 ## Compare
 
@@ -39,7 +46,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | People and recent changes | Shows who is in already | Yes, or a guest account | Yes, by name and time | People feel watched while reading | Yes, one level deeper | The faces in the page head | High: presence and change texts |
 | Access by source | Shows who is in already | Does not matter | Yes, by name | More detail than most need | Yes, closes every way in | Manage access | High: must work out rights |
 | Access that pauses when unused | People you name who use it | Yes, or a guest account | Yes, with the last day | Rare visitors get paused | Yes, unless a project lets them in | The Share button | Medium: needs last opened |
+| All links given out | Shows links that are out already | Your team, yes | Last time only, no names | It is opened too seldom | No, but any link at once | The files page | Medium: needs last opened |
 | Sealed or masked item | Only people added; others find nothing | Yes | Yes, every opening is logged | Nobody knows it exists | Yes, and hides it too | The document | High: every list and count |
+| Share as a picture | Whoever sees the picture | No | No | Words without their context | No, it is out | Marked words or a figure | Medium: draws a picture |
+| Badge for other websites | Every visitor of that website | No | No | A bad score shows too | No | A public score or status | Medium: live picture, kept for years |
+| Link that opens once | The first who opens it | No | The time, not who | Wrong person opens it first | Yes, delete it before | A password or note | Medium: text must really go |
+| Password on the file itself | Whoever has file and password | No | No | Password lost or sent along | No, it is out | The document | Medium: encrypts the file |
+| Share with somebody beside you | One person in the room | No, with the code | Yes, they accept | The wrong device | Yes, before they accept | The Share button | High: finding near devices |
+| Licence picker (how others may use it) | Does not decide it | No | No | Cannot be taken back | No | Publishing your own work | Low |
 
 ## Options
 
@@ -103,10 +117,45 @@ Shows how each person gets in: added, through the project, or by working here. B
 New idea, not seen in a product yet. Shows when each person last opened it. After 90 days without use, access pauses. Best for: Shared folders, projects, client spaces and reports that live for years and collect people. Avoid when: Access must end on a fixed day, as in a contract: use link-with-limits. Or people open it once a year and it has to work at once. In the test: The familiar list, but it tidies itself. The two headings answer who gets in without any thought.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/pauses-when-unused.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/pauses-when-unused.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/pauses-when-unused-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/pauses-when-unused.html)
 
-### 13. Sealed or masked item (`sealed-item`)
+### 13. All links given out (`all-links-given-out`)
+
+Every open link of the team in one table. Tick the old ones and switch them off together. Best for: Teams that send files by link every week: agencies, sales, accountants, property managers. Avoid when: You share one thing now and then. The dialog of that file is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/all-links-given-out.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/all-links-given-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/all-links-given-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/all-links-given-out.html)
+
+### 14. Sealed or masked item (`sealed-item`)
 
 Others do not find it in lists, search or counts, or see only a line without a name. Best for: Records whose mere existence tells something: salary reviews, complaints, takeovers, adoption, protected patients. Avoid when: It is only private. Then a closed list of people is enough, and others should be able to find it and ask.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/sealed-item.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/sealed-item.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/sealed-item-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/sealed-item.html)
+
+### 15. Share as a picture (`share-as-a-picture`)
+
+Mark words or press a figure. It becomes a picture in the right shape for a post. Best for: Articles, reviews, results and yearly reports that people want to post or put into a chat. Avoid when: Others need to read on, copy or check it. A picture leads nowhere: send a link.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-as-a-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/share-as-a-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/share-as-a-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/share-as-a-picture.html)
+
+### 16. Badge for other websites (`badge-for-other-sites`)
+
+Choose what the badge shows, see it on a light and a dark page, then copy the code. Best for: Review scores, certificates, status and results that others should show on their own website. Avoid when: They want the whole page or a form inside theirs. That is the embed code of the share menu.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/badge-for-other-sites.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/badge-for-other-sites.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/badge-for-other-sites-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/badge-for-other-sites.html)
+
+### 17. Link that opens once (`opens-only-once`)
+
+Paste a password or note and get a link that shows it once. Then the text is gone. Best for: Sending a password, a door code or a private note to somebody without a shared password manager. Avoid when: They need it again next month, or several people need it. Use a password vault.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/opens-only-once.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/opens-only-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/opens-only-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/opens-only-once.html)
+
+### 18. Password on the file itself (`lock-the-file-itself`)
+
+Lock a copy of the document. It asks for the password wherever it is opened. Best for: Payslips, contracts, medical letters and statements that go out by email and are passed on. Avoid when: You may want to take it back or change it later. Then send a link with an end date.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/lock-the-file-itself.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/lock-the-file-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/lock-the-file-itself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/lock-the-file-itself.html)
+
+### 19. Share with somebody beside you (`to-somebody-beside-you`)
+
+Press the face of a person near you. They accept on their screen and have it. Best for: Meetings, classrooms, counters and events, where the other person stands beside you. Avoid when: They are somewhere else, or should always see the latest version. Send a link.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/to-somebody-beside-you.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/to-somebody-beside-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/to-somebody-beside-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/to-somebody-beside-you.html)
+
+### 20. Licence picker (how others may use it) (`how-others-may-use-it`)
+
+Three questions lead to a licence in plain words that stands beside your work. Best for: Places where people publish photos, texts, templates, music or teaching material for others. Avoid when: Only invited people see it. Then access is the question, not a licence.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/how-others-may-use-it.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/how-others-may-use-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/how-others-may-use-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/how-others-may-use-it.html)
 
 ## Pitfalls
 
@@ -125,6 +174,8 @@ Others do not find it in lists, search or counts, or see only a line without a n
 - Embedding a dashboard without saying that it makes the figures public.
 - A list of changes that reads “edited, edited, edited”. Say what is different, and lead to the place.
 - A sealed item that still counts: “4 documents” above a list of three tells everybody that something is hidden.
+- A one-time link that is used up by the preview of a chat program. Show the text only after a press.
+- A password sent in the same email as the locked file.
 
 ## Test results
 
@@ -166,6 +217,6 @@ Goals:
 
 ## Often used with it
 
-[File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md)
+[File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Password managers and vaults](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=share-dialogs. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.json

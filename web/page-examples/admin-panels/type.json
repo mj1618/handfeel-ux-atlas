@@ -3,7 +3,7 @@
   "name": "Admin panels and customer accounts",
   "section": "page-examples",
   "job": "Find, check and correct the customers and records of your product from the staff side.",
-  "summary": "Record tables, an account list, an account page, search by ID, logging in as a user, and accounts at risk.",
+  "summary": "Record tables, an account list, an account page, search by ID, logging in as a user, risks, and sellers.",
   "usefulness": 62,
   "aka": [
     "admin panel",
@@ -20,7 +20,13 @@
     "impersonation",
     "login as user",
     "support console",
-    "account health"
+    "account health",
+    "vendor management",
+    "seller management",
+    "marketplace admin",
+    "commission rules",
+    "vendor commission",
+    "seller approval"
   ],
   "tags": [
     "admin",
@@ -30,7 +36,10 @@
     "support",
     "audit",
     "impersonate",
-    "crud"
+    "crud",
+    "marketplace",
+    "sellers",
+    "fees"
   ],
   "decide": [
     {
@@ -62,6 +71,11 @@
       "if": "You want to reach customers before they leave or call",
       "use": "accounts-that-need-help",
       "because": "It lists only those with a problem, with the reason and the next step in the row."
+    },
+    {
+      "if": "Other firms sell on your marketplace and you keep a part",
+      "use": "sellers-and-their-fees",
+      "because": "Approving, fees and pausing are together, and open orders are seen before a shop stops. Not tested yet."
     }
   ],
   "compare": {
@@ -114,6 +128,13 @@
         "Low: messages and calls",
         "Good, call from the row",
         "Medium: rules and checks"
+      ],
+      "sellers-and-their-fees": [
+        "A shop, or the queue",
+        "Fees, approving and pausing sellers",
+        "Medium: effect and orders shown first",
+        "Good, one card each",
+        "Medium: fees, checks and orders"
       ]
     }
   },
@@ -140,7 +161,8 @@
     "Saying “not found” when one part of the search failed. Say which part could not be searched.",
     "Red for everything. If 40 of 48 accounts have a coloured label, nobody sees the 3 that matter.",
     "No way to copy an ID. Staff paste them into tickets all day.",
-    "Live and test data that look the same. Say on every page which one it is."
+    "Live and test data that look the same. Say on every page which one it is.",
+    "Pausing a seller and forgetting the orders buyers have paid for. Show them and ask what happens to them."
   ],
   "usedIn": [
     "app-shells",
@@ -156,7 +178,9 @@
     "confirmations",
     "billing-pages",
     "log-explorers",
-    "support-inboxes"
+    "support-inboxes",
+    "seller-onboarding",
+    "payouts"
   ],
   "sources": [
     {
@@ -213,6 +237,30 @@
       "publisher": "Stripe",
       "howUsed": "A customer list with filters; a customer opens with subscriptions, payments, methods and invoices on one page. Informed account-with-actions.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Managing vendor’s selling capabilities",
+      "url": "https://dokan.co/docs/wordpress/all-vendors/managing-sellers-products/",
+      "publisher": "Dokan",
+      "howUsed": "A list with approved and pending vendors, approve or disable selling, and a commission for one vendor. Basis for sellers-and-their-fees.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Platform pricing tool",
+      "url": "https://docs.stripe.com/connect/platform-pricing-tools",
+      "publisher": "Stripe",
+      "howUsed": "Pricing groups give some connected accounts another fee.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Selling options",
+      "url": "https://dokan.co/docs/wordpress/settings/selling-options/",
+      "publisher": "Dokan",
+      "howUsed": "A commission as a percentage: 10 for the marketplace leaves 90 for the vendor.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -915,6 +963,120 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "sellers-and-their-fees",
+      "name": "Sellers and fees for the marketplace owner",
+      "usefulness": 34,
+      "origin": "sourced",
+      "idea": "Approve new shops, set the fee for one or a group, and pause a shop with its open orders in view.",
+      "bestFor": "Marketplaces where other firms sell and you keep a part of each sale.",
+      "avoidWhen": "You sell only your own goods. Customers with a plan belong in the customer accounts list.",
+      "tradeoffs": {
+        "gains": [
+          "Approving, fees and pausing stand in one place",
+          "Each change says in money what it means",
+          "Nobody pauses a shop without seeing the orders"
+        ],
+        "costs": [
+          "Two kinds of fee, group and own, need explaining",
+          "Checks of identity and bank must come from somewhere",
+          "Only of use to marketplaces"
+        ]
+      },
+      "seenIn": [
+        "Dokan: a list of vendors with approved and pending, approve or disable selling, and a commission for one vendor",
+        "Stripe Connect: pricing groups that give some accounts another fee"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title and one line: 7 shops sold for $39,390.00 in 30 days, and how much of it was ours",
+          "Figures that are also filters: All shops, To approve, Selling, Paused",
+          "Table: shop with owner and city, state, our fee with its group or Own fee, sold in 30 days, we earned, open orders, menu",
+          "To approve: one row for each new shop with what the checks found, the fee it will pay, Approve and Refuse",
+          "Button at the top: Fees by group"
+        ],
+        "flow": [
+          "Open To approve. Read what the checks found, press Approve or Refuse. A refusal needs a sentence that says what to do",
+          "Press a fee in the table: the fee of the group, or its own. An example shows the split of $100.00 and what last month would have been",
+          "Fees by group: change a number and see how many shops it touches and what it costs or brings",
+          "Pause shop: see its open orders, choose whether they are still sent or paid back, give a reason"
+        ],
+        "behaviour": [
+          "Order: most sold first. To approve: newest first",
+          "A new shop starts with the fee of its group. Its own fee stays when the group changes",
+          "Fees go from 0 to 30 percent and count for new orders only. Orders already placed keep their fee",
+          "Pausing takes the products away at once. The seller can still sign in, send and answer",
+          "Default for open orders: the shop still sends them. Paying back is a choice of its own, with the sum in the button",
+          "Pausing can be undone. Money that went back cannot",
+          "A paused shop shows the reason in the table",
+          "Nobody can sell before they are approved. An approved shop is in the list at once",
+          "A refused shop gets the text by email 10 minutes later, so that Undo is still possible, and can apply again",
+          "Every approval, fee and pause goes into the admin log with name and time"
+        ],
+        "states": [
+          "All shops",
+          "To approve, one with problems",
+          "Fee of one shop",
+          "Fees by group with a change",
+          "Pausing a shop with open orders",
+          "No sellers yet",
+          "No hit: Show all shops"
+        ],
+        "keyboard": [
+          "/ goes to the search",
+          "Left and right: move between the figures",
+          "Enter on a fee: change it",
+          "After Approve the focus is on Undo in the same row"
+        ],
+        "phone": "Each shop is a card with name, state, fee and sales. The menu, fees and pausing come up as sheets. Approve and Refuse are two wide buttons under the checks.",
+        "a11y": [
+          "A fee is a button named with the shop and the number",
+          "What a change means is read out after each change",
+          "Problems have a sign and a sentence, not only red"
+        ],
+        "copy": [
+          "“Of a $100.00 sale we keep $8.00, the shop gets $92.00”",
+          "“The shop still sends them. Buyers notice nothing”",
+          "Pause shop, not Deactivate vendor"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The queue first: one new shop at a time with Approve and Refuse"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "One message a day: 3 shops wait, one has a problem"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same table without the earnings"
+        }
+      ],
+      "alternatives": [
+        "customer-accounts-list",
+        "account-with-actions",
+        "seller-onboarding",
+        "payouts"
+      ],
+      "states": [
+        "all-shops",
+        "to-approve",
+        "fee-of-one-shop",
+        "fees-by-group",
+        "pause-a-shop",
+        "empty"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce"
       ]
     }
   ]

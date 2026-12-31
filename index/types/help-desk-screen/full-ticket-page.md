@@ -3,7 +3,7 @@
 
 One case fills the page: open tasks on top, then the whole history, with details beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Business customers, IT and repairs: cases with several people, several steps and more than one day

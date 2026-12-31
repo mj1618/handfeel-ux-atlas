@@ -3,7 +3,7 @@
 
 One text line per post with votes and answers, about 22 on a screen.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Forums, questions and links, where busy readers pick two titles and skip twenty.
@@ -83,7 +83,7 @@ Two or three lines for each row: title (two lines at most), then answers, age an
 - [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - [Daily digest](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/daily-digest-feed.md): Once a day, one finished page: open questions, the best posts, the rest as titles.
 - Alternative to [Text post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/text-post.md) in Social posts and likes: Person, time and text, cut after six lines, with like, comment and share below.
-- Alternative to [Status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories/status-list.md) in Stories: Names in a list, new ones first; press one and its story plays beside the list.
+- Alternative to [Reader for websites you follow](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/websites-you-follow.md): Add any website by its address; new articles from all of them arrive in one list.
 
 ## Tested by agents, not by people
 

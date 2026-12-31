@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code changes on the task</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; } ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus { outline: 0; }
+  .late { color: var(--bad); } .id { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ui-page { max-width: 860px; margin-inline: auto; gap: var(--sp-6); align-content: start; padding-bottom: 120px; } .top { display: grid; gap: var(--sp-2); } .by { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); }
+  .kind { margin-top: var(--sp-5); } .kind h3 { padding-bottom: var(--sp-1); border-bottom: 1px solid var(--line-press); font-size: var(--fs-14); line-height: 24px; font-weight: var(--fw-strong); }
+  .row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); } .row > .ui-icon { justify-self: center; color: var(--text-muted); } .row > .ui-icon.is-bad { color: var(--bad); } .row a { color: inherit; text-decoration: none; overflow-wrap: anywhere; } .row a:hover { text-decoration: underline; text-underline-offset: 3px; } .row small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .row small .is-bad { color: var(--bad); } .row__e { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; } .mono { font-family: var(--font-mono); font-size: var(--fs-13); }
+  .ui-heading .ui-btn { margin-left: auto; } .rule { display: grid; gap: var(--sp-2); } .rule h2, .hist h2 { font-size: var(--fs-16); line-height: 24px; } .hist li { display: flex; gap: 12px; padding: 6px 0; } .hist time { flex: 0 0 72px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .row { align-items: start; } .row > .ui-icon { margin-top: 2px; } .row__e { grid-column: 2 / 4; justify-content: flex-start; } .row__e:empty { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">New website</a></li><li aria-current="page">WEB-14</li></ol></nav><h1 tabindex="-1" id="t">Take card payments</h1><p class="by" id="by"></p></header>
+  <section aria-labelledby="c-h"><div class="ui-heading"><h2 id="c-h">Code</h2><button class="ui-btn ui-btn--sm" data-ui-popover="start" data-ui-align="end" id="new"><i data-ui-icon="plus sm"></i>Start a branch</button></div><div id="list"></div></section>
+  <section class="rule" aria-labelledby="r-h" id="rule"><h2 id="r-h">Move this task by itself</h2><div class="ui-choices"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked data-r="review"><span>To In review, when a pull request asks for review</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked data-r="done"><span>To Done, when the last open pull request is merged</span></label></div></section>
+  <section class="hist" aria-labelledby="h-h" id="hs"><h2 id="h-h">History</h2><ol id="hist"></ol></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="start" popover aria-label="Start a branch"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="bn">Branch name</label><input class="ui-input mono" id="bn" value="web-14-take-card-payments" aria-describedby="bn-h"><p class="ui-help" id="bn-h">Keep web-14 in it. That is how it finds this task.</p><p class="ui-error" id="bn-e" hidden><span>Without web-14 it will not show here</span></p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="mk">Create branch</button><button class="ui-btn" id="cp">Copy name</button></div></div></div>
+<script>
+{
+  const $ = (s) => document.querySelector(s), { icon, toast } = ui, E = ui.escape;
+  let S, timer;
+  const BASE = () => ({ st: 'review', changes: [
+    { n: 231, t: 'Card form and payment request', who: 'Priya Nair', st: 'open', ok: 2, need: 2, build: 'bad', fail: 'Pays with a saved card', when: '40 minutes ago' },
+    { n: 226, t: 'Card fields that work on phones', who: 'Grace Lin', st: 'merged', build: 'ok', when: '23 Dec' }], branches: [{ n: 'web-14-wallet-buttons', c: 3, who: 'Daniel Okafor', when: '2 hours ago' }], out: [['Test site', '#226, 23 Dec'], ['Live shop', '']], hist: [['11:20 am', 'Moved to In review by itself: Priya asked for review of #231', 'review'], ['23 Dec', 'Grace merged #226. Nothing moved: #231 was still open']] });
+  document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); S = BASE();
+    if (s === 'nothing-yet') Object.assign(S, { st: 'todo', changes: [], branches: [], out: [], hist: [] }); if (s === 'ready-to-merge') { S.changes[0].build = 'ok'; } if (s === 'no-access') S.locked = true;
+    if (s === 'merged') { S.changes[0].build = 'ok'; S.branches = []; merge(true); } draw(); });
+  const NAME = { todo: ['To do', ''], doing: ['In progress', ' ui-status--part'], review: ['In review', ' ui-status--part'], done: ['Done', ' ui-status--done'] };
+  const git = (k) => `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${k === 'branch' ? '<circle cx="6" cy="4.500" r="2"/><circle cx="6" cy="15.500" r="2"/><circle cx="14" cy="6.500" r="2"/><path d="M6 6.500v7M14 8.500c0 3-8 2-8 5"/>' : k === 'merged' ? '<circle cx="6" cy="4.500" r="2"/><circle cx="6" cy="15.500" r="2"/><circle cx="14" cy="11" r="2"/><path d="M6 6.500v7M6 6.500c0 3 3 4.500 6 4.500"/>' : '<circle cx="6" cy="4.500" r="2"/><circle cx="6" cy="15.500" r="2"/><circle cx="14" cy="15.500" r="2"/><path d="M6 6.500v7M14 13.500V8c0-2-1-3-3-3H9.500M11.500 3l-2 2 2 2"/>'}</svg>`;
+  const build = (c) => c.build === 'bad' ? `<span class="is-bad">1 test failed: ${c.fail}</span>` : c.build === 'run' ? 'Tests are running' : 'Tests passed';
+  function draw() {
+    $('#by').innerHTML = `<span class="ui-status${NAME[S.st][1]}">${NAME[S.st][0]}</span><span class="ui-avatar ui-avatar--xs ui-avatar--5" aria-hidden="true">PN</span> Priya Nair <span aria-hidden="true">·</span> Due 1 Jan`;
+    $('#new').hidden = !!S.locked; $('#hs').hidden = !S.hist.length || S.locked; $('#rule').hidden = !!S.locked;
+    if (S.locked) { $('#list').innerHTML = `<ul><li class="row">${icon('lock')}<span>2 pull requests and 1 branch<small>You have no access to the code. Ask Priya Nair if you need it.</small></span><span class="row__e"><span class="ui-badge">1 open</span></span></li></ul>`; return; }
+    if (!S.changes.length && !S.branches.length) { $('#list').innerHTML = '<div class="ui-empty"><h3>No code yet</h3><p>Write <b>WEB-14</b> in a branch, a commit or the title of a pull request, and it shows here by itself.</p></div>'; return; }
+    const sec = (t, rows) => rows.length ? `<section class="kind"><h3>${t} <span class="ui-muted">${rows.length}</span></h3><ul>${rows.join('')}</ul></section>` : '';
+    $('#list').innerHTML = sec('Pull requests', S.changes.map((c) => `<li class="row">${git(c.st === 'merged' ? 'merged' : 'open')}<span><a href="#pr-${c.n}" data-out="Opens #${c.n} where the code lives">${c.t}</a><small>#${c.n}, ${c.who}, ${c.when}${c.st === 'open' ? ` · ${c.ok} of ${c.need} approved · ${build(c)}` : ''}</small></span><span class="row__e">${c.st === 'merged' ? '<span class="ui-badge">Merged</span>' : c.build === 'bad' ? '<button class="ui-btn ui-btn--sm" id="again">Run tests again</button>' : c.build === 'run' ? '<button class="ui-btn ui-btn--sm" aria-busy="true" id="again">Run tests again</button>' : '<button class="ui-btn ui-btn--sm ui-btn--primary" id="merge">Merge</button>'}${c.st === 'open' ? '<span class="ui-badge ui-badge--outline">Open</span>' : ''}</span></li>`))
+      + sec('Branches without a pull request', S.branches.map((b) => `<li class="row">${git('branch')}<span><a class="mono" href="#b" data-out="Opens the branch where the code lives">${E(b.n)}</a><small>${b.c ? `${b.c} commits, ${b.who}, ${b.when}` : 'Nothing in it yet'}</small></span><span class="row__e">${b.c ? '<button class="ui-btn ui-btn--sm" data-out="Opens a new pull request, with WEB-14 in the title">Open a pull request</button>' : ''}</span></li>`))
+      + sec('Where it runs', S.out.map(([n, w]) => `<li class="row">${icon(w ? 'check-circle' : 'clock')}<span>${n}<small>${w ? `Has ${w}` : 'Nothing of this task yet'}</small></span><span class="row__e"></span></li>`));
+    $('#hist').innerHTML = S.hist.map(([t, x]) => `<li><time>${t}</time><span>${x}</span></li>`).join('');
+  }
+  function merge(quiet) { const c = S.changes[0], was = S.st; c.st = 'merged'; c.when = 'just now'; S.out[0][1] = '#231 and #226, just now'; const auto = quiet || $('[data-r="done"]').checked; if (auto) S.st = 'done'; S.hist.unshift(['11:42 am', auto ? 'Moved to Done by itself: #231 was merged' : '#231 was merged. The task stayed where it is']); if (quiet) return; draw(); $('#t').focus({ preventScroll: true });
+    toast(auto ? 'Merged. WEB-14 moved to Done' : 'Merged', auto ? { action: 'Move back', ms: 10000, onAction() { S.st = was; S.hist.unshift(['11:42 am', 'You moved it back to In review']); draw(); } } : {}); }
+  document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return;
+    if (b.dataset.out) { e.preventDefault(); toast(b.dataset.out); }
+    if (b.id === 'again' && S.changes[0].build === 'bad') { S.changes[0].build = 'run'; draw(); $('#again').focus({ preventScroll: true }); ui.say('Tests are running'); timer = setTimeout(() => { const f = document.activeElement?.id === 'again'; S.changes[0].build = 'ok'; draw(); if (f) $('#merge').focus({ preventScroll: true }); ui.settle($('#list')); toast('#231: all tests passed', { kind: 'good' }); }, 2200); }
+    if (b.id === 'merge') merge();
+    if (b.id === 'mk' || b.id === 'cp') { const v = $('#bn').value.trim(), ok = /web-14(?!\d)/i.test(v); $('#bn-e').hidden = ok; $('#bn').setAttribute('aria-invalid', String(!ok)); if (!ok) return $('#bn').focus(); if (b.id === 'cp') { navigator.clipboard?.writeText(v).catch(() => {}); return toast('Name copied'); } if (S.branches.some((x) => x.n === v)) return toast('This branch exists already', { kind: 'warn' }); S.branches.push({ n: v, c: 0 }); if (S.st === 'todo') { S.st = 'doing'; S.hist.unshift(['11:42 am', 'Moved to In progress by itself: a branch was made']); } draw(); ui.hide($('#start')); $('#new').focus({ preventScroll: true }); toast(`Branch ${v} created`, { kind: 'good' }); } });
+  document.addEventListener('change', (e) => { if (e.target.dataset.r) toast(e.target.checked ? 'The task moves by itself' : 'You move the task yourself'); });
+}
+</script>
+</body>
+</html>

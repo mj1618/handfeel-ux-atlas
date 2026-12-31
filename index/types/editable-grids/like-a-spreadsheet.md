@@ -3,7 +3,7 @@
 
 Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: People who live in spreadsheets and change dozens of values at a desk: price lists, budgets, plans.

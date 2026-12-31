@@ -3,7 +3,7 @@
 
 Link the calendar, bank or shop you already use; your own records appear beside the button.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that are useless without data from elsewhere: a calendar, a bank, a mailbox, an online shop

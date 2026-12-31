@@ -3,7 +3,7 @@
 
 Press the circle: the line is crossed out, waits a moment with Undo, then joins the finished ones.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Personal lists and shared lists where several tasks are finished in a row.

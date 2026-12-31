@@ -3,7 +3,7 @@
 
 Set it once for all accounts. Each setting says where it comes from and who has their own.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rules that should hold everywhere, with a few exceptions: sign-in, data, reminders.

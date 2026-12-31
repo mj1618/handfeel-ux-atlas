@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forwarding address: emails become bills</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, dl { margin: 0; }
+.page { max-width: 1072px; margin-inline: auto; width: 100%; }
+.addr { display: grid; gap: var(--sp-2); } .addr__row { display: flex; gap: var(--sp-2); } .addr__row output { flex: 0 1 460px; min-width: 0; display: flex; align-items: center; min-height: var(--h-xl); padding: 6px 14px; border-radius: var(--r-md); background: var(--surface-2); font-family: var(--font-mono); font-size: var(--fs-16); overflow-wrap: anywhere; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: var(--sp-10); align-items: start; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); gap: var(--sp-3); align-items: center; } .pair > section { align-self: stretch; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: var(--sp-3); align-content: start; } .pair h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .pair b { overflow-wrap: anywhere; } .pair > .ui-icon { color: var(--text-muted); }
+.files { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--fs-13); } .files li { display: flex; gap: 6px; align-items: center; overflow-wrap: anywhere; } .files .ui-icon { flex: none; }
+.wait { min-height: 208px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-3); align-content: center; justify-items: center; text-align: center; } .wait p { max-width: 400px; }
+.mail { width: 100%; border: 0; font: inherit; color: inherit; text-align: left; background: none; cursor: pointer; } .mail:hover { background: var(--wash-1); } .mail[aria-current="true"] { background: var(--wash-2); }
+.mail .ui-list__end { display: grid; justify-items: end; gap: 0; font-size: var(--fs-13); } .mail time { color: var(--text-muted); }
+.who { display: grid; gap: var(--sp-3); } .who .extra { display: grid; gap: var(--sp-2); padding-left: 28px; } .tokens { display: flex; flex-wrap: wrap; gap: 6px; } .tokens .ui-token { max-width: 100%; } .add { display: flex; gap: var(--sp-2); } .add .ui-input { min-width: 0; flex: 1; }
+#renew { display: inline-block; padding-block: 3px; } .demo { justify-content: center; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+@media (max-width: 640px) { .addr__row { flex-wrap: wrap; } .addr__row output { flex: 1 1 100%; } .addr__row .ui-btn { flex: 1; } .pair { grid-template-columns: minmax(0, 1fr); } .pair > .ui-icon { justify-self: center; transform: rotate(90deg); } }
+@media (max-width: 640px) { .page { padding-bottom: 104px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Integrations</a></li></ol></nav><div class="ui-pagehead__title"><h1>Bills by email</h1></div><p class="ui-pagehead__lead">Forward a supplier’s bill to this address, and it becomes a draft bill.</p></header>
+  <section class="addr" aria-label="Your address"><div class="addr__row"><output id="addr"></output><button class="ui-btn ui-btn--primary ui-btn--xl" id="copy"><i data-ui-icon="copy"></i>Copy address</button><button class="ui-btn ui-btn--xl" id="test">Test it</button></div>
+    <p class="ui-small ui-muted"><span id="addr-note"></span> <button class="ui-link" id="renew" type="button" data-ui-dialog="d-new">Make a new address</button></p></section>
+  <div class="cols">
+    <div class="ui-stack ui-stack--lg">
+      <section class="ui-stack ui-stack--sm" id="one" aria-live="polite"></section>
+      <section class="ui-stack ui-stack--sm" id="box"><div class="ui-heading"><h2>Arrived</h2></div><ul class="ui-list" id="list"></ul></section>
+    </div>
+    <aside class="who"><div class="ui-heading"><h2 id="who-t">Who may send</h2></div>
+      <div class="ui-choices" role="radiogroup" aria-labelledby="who-t">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="team"><span class="ui-choice__text"><span>Your team</span><span class="ui-small ui-muted">8 people at larkfield.example</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="list"><span class="ui-choice__text"><span>Your team and these</span><span class="ui-small ui-muted">So suppliers can send directly</span></span></label></div>
+      <div class="extra" id="extra"><div class="tokens" id="tokens"></div><form class="ui-field" id="f-add" novalidate><label class="ui-label ui-sr" for="new">Address to allow</label><div class="add"><input class="ui-input" id="new" placeholder="name@supplier.example" autocomplete="off" aria-describedby="new-e"><button class="ui-btn ui-btn--lg">Add</button></div><p class="ui-error" id="new-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></form></div>
+      <div class="ui-choices" role="radiogroup" aria-labelledby="who-t"><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="any"><span class="ui-choice__text"><span>Anybody</span><span class="ui-small ui-muted">Expect some junk to check</span></span></label></div>
+      <p class="ui-small ui-muted" id="who-n">Email from others is held back for you to look at. It is not lost.</p></aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-new"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Make a new address?</h2></div><div class="ui-dialog__body"><p>Do this when the address got into the wrong hands. The old one keeps working for 7 days, so that you can tell your suppliers. After that, senders get their email back with a note.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep this one</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Make a new one</button></div></dialog>
+<script>
+/* Larkfield Supplies, an invented office supplier, as in the other options. It is Monday 28 December, 2:40 pm. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const MAILS = () => [
+  { id: 1, from: 'chloe.nguyen@larkfield.example', name: 'Chloe Nguyen', subj: 'Fwd: Invoice 88214', at: 'Today, 2:31 pm', files: ['invoice-88214.pdf'], got: 'ok', bills: [['Ridgeway Paper', '88214', '21 January', 1284.7]] },
+  { id: 2, from: 'billing@northline.example', name: 'Northline Couriers', subj: 'Freight for December', at: 'Today, 11:08 am', files: ['NL-5520.pdf'], got: 'held', bills: [['Northline Couriers', 'NL-5520', '11 January', 642.15]] },
+  { id: 3, from: 'marcus.webb@larkfield.example', name: 'Marcus Webb', subj: 'Fwd: two bills from the electrician', at: 'Thu 24 Dec', files: ['bill-301.pdf', 'bill-302.pdf'], got: 'ok', bills: [['Brightside Electrical', '301', '7 January', 380], ['Brightside Electrical', '302', '7 January', 1120.5]] },
+  { id: 4, from: 'isobel.tan@larkfield.example', name: 'Isobel Tan', subj: 'Receipt, packing tape', at: 'Wed 23 Dec', files: ['photo-0412.jpg'], got: 'gap', bills: [['Corner Hardware', 'None', 'Paid', null]] },
+  { id: 5, from: 'accounts@ridgewaypaper.example', name: 'Ridgeway Paper', subj: 'Invoice 88102', at: 'Tue 22 Dec', files: ['invoice-88102.pdf'], got: 'twice', bills: [['Ridgeway Paper', '88102', '14 January', 96.4]] }];
+const SAYS = { ok: ['ui-status--done', (m) => m.bills.length > 1 ? `${m.bills.length} draft bills` : 'Draft bill'], held: ['ui-status--stopped ui-status--warn', () => 'Held back'], gap: ['ui-status--part ui-status--warn', () => 'Total missing'], twice: ['ui-status--done', () => 'Was here already'], no: ['ui-status--stopped', () => 'Thrown away'] };
+let mails, cur, allow, rule, code, waiting, run = 0;
+const address = () => `bills-${code}@in.larkfield.example`;
+function start(s) {
+  run++; if ($('d-new').open) ui.close('d-new'); mails = s === 'first-use' ? [] : MAILS(); cur = { 'held-back': 2, 'total-missing': 4, 'two-bills': 3 }[s] || 1; allow = ['accounts@ridgewaypaper.example']; rule = 'list'; code = '7k2m'; waiting = s === 'first-use'; $('new').value = ''; bad('');
+  $('addr-note').textContent = 'Anybody who knows it can write to it. Keep it to people you trust.'; drawAddr(); drawWho(); draw();
+}
+const drawAddr = () => { $('addr').textContent = address(); };
+function drawWho() { document.querySelectorAll('[name=who]').forEach((r) => { r.checked = r.value === rule; }); $('extra').hidden = rule !== 'list'; $('who-n').hidden = rule === 'any'; $('tokens').innerHTML = allow.map((a) => `<span class="ui-token"><span class="ui-truncate">${esc(a)}</span><button type="button" data-off="${esc(a)}" aria-label="Remove ${esc(a)}">${ui.icon('x', 'sm')}</button></span>`).join(''); }
+const bill = (b, m) => `<dl class="ui-dl ui-dl--start"><dt>Supplier</dt><dd>${esc(b[0])}</dd><dt>Number</dt><dd>${esc(b[1])}</dd><dt>Due</dt><dd>${esc(b[2])}</dd><dt>Total</dt><dd class="ui-num">${b[3] === null ? '<span class="ui-muted">Not found</span>' : ui.money(b[3])}</dd></dl>`;
+function draw() {
+  $('box').hidden = !mails.length;
+  $('list').innerHTML = mails.map((m) => `<li><button class="ui-list__row mail" data-mail="${m.id}" ${!waiting && m.id === cur ? 'aria-current="true"' : ''}><span class="ui-two"><span>${esc(m.subj)}</span><small>${esc(m.name)}</small></span><span class="ui-list__end"><span class="ui-status ${SAYS[m.got][0]}">${SAYS[m.got][1](m)}</span><time>${m.at}</time></span></button></li>`).join('');
+  if (waiting) { $('one').innerHTML = `<div class="wait"><span class="ui-spinner" role="img" aria-label="Waiting"></span><h2 class="ui-title" tabindex="-1">Waiting for your email</h2><p class="ui-muted">Forward any bill with a PDF or a photo to the address. It shows up here, usually within a minute.</p>${mails.length ? '<button class="ui-btn ui-btn--ghost" data-stop>Stop waiting</button>' : ''}</div><div class="ui-row demo"><span class="ui-small ui-muted">Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-arrive>Forward a bill</button></div>`; return; }
+  const m = mails.find((x) => x.id === cur);
+  const right = m.got === 'held' ? `<h3>Not a bill yet</h3><div><b>${esc(m.from)} is not on your list</b><p class="ui-muted">Allow it, and the next ones go through by themselves.</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" data-allow>Allow and make the bill</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-bin>Throw away</button></div>`
+    : m.got === 'no' ? '<h3>No bill</h3><p>You threw this email away.</p><div><button class="ui-btn ui-btn--sm" data-back>Bring it back</button></div>'
+    : m.got === 'twice' ? `<h3>No second bill</h3>${bill(m.bills[0])}<p class="ui-small ui-muted">This number was entered on 21 December. The PDF was added to that bill.</p>`
+    : m.got === 'gap' ? `<h3>Draft bill, not complete</h3>${bill(m.bills[0]).replace(/<dt>Total[\s\S]*<\/dd>/, '')}<form class="ui-field" id="f-sum" novalidate><label class="ui-label" for="sum">Total on the photo</label><div class="add"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal" autocomplete="off" aria-describedby="sum-e"></div><button class="ui-btn ui-btn--lg">Save</button></div><p class="ui-error" id="sum-e" hidden>Write an amount, such as 24.90</p></form>`
+    : `<h3>${m.bills.length > 1 ? `${m.bills.length} draft bills, one per file` : 'Draft bill'}</h3>${m.bills.map((b) => bill(b)).join('<hr class="ui-divider">')}<div><button class="ui-btn ui-btn--sm" data-open>${m.bills.length > 1 ? 'Open the bills' : 'Open the bill'}</button></div>`;
+  $('one').innerHTML = `<div class="ui-heading"><h2 tabindex="-1" id="one-t">${{ ok: m.id === mails[0].id ? 'The last email became a bill' : m.bills.length > 1 ? 'This email became two bills' : 'This email became a bill', held: 'This email is held back', gap: 'This bill needs its total', twice: 'This bill was here already', no: 'This email was thrown away' }[m.got]}</h2></div><div class="pair"><section aria-label="The email"><h3>Email, ${m.at}</h3><div><b>${esc(m.subj)}</b><p class="ui-small ui-muted" style="overflow-wrap:anywhere">${esc(m.from)}</p></div><ul class="files">${m.files.map((f) => `<li>${ui.icon('paperclip', 'sm')}${f}</li>`).join('')}</ul></section>${ui.icon('arrow-right')}<section aria-label="What it became">${right}</section></div>`;
+}
+const show = (id) => { cur = id; waiting = false; draw(); $('one-t').focus({ preventScroll: true }); if ($('one').getBoundingClientRect().top < 0) $('one').scrollIntoView({ block: 'start' }); };
+const bad = (t) => { $('new-e').hidden = !t; $('new-e').lastElementChild.textContent = t; $('new').toggleAttribute('aria-invalid', false); if (t) $('new').setAttribute('aria-invalid', 'true'); };
+function permit(a) { if (!allow.includes(a)) allow.push(a); if (rule === 'team') rule = 'list'; drawWho(); }
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button, a'); if (!b) return; const d = b.dataset, m = mails.find((x) => x.id === cur);
+  if (b.id === 'copy') { try { await navigator.clipboard.writeText(address()); } catch {} ui.toast('Address copied', { replace: true }); }
+  if (b.id === 'test') { waiting = true; draw(); $('one').querySelector('h2').focus(); }
+  if (d.mail) show(+d.mail);
+  if ('stop' in d) { waiting = false; draw(); $('test').focus(); }
+  if ('arrive' in d) { const mine = run; b.setAttribute('aria-busy', 'true'); await wait(900); if (mine !== run || !waiting) return; mails.unshift({ id: 10 + mails.length, from: 'isobel.tan@larkfield.example', name: 'Isobel Tan', subj: 'Fwd: Invoice T-1190', at: 'Today, 2:41 pm', files: ['T-1190.pdf'], got: 'ok', bills: [['Tandem Office Chairs', 'T-1190', '27 January', 2310]] }); show(mails[0].id); ui.toast('It works. Your email became a draft bill', { kind: 'good' }); }
+  if ('allow' in d) { const was = [[...allow], rule]; permit(m.from); m.got = 'ok'; draw(); $('one-t').focus({ preventScroll: true }); ui.toast(`Bill made. ${m.name} may send from now on`, { action: 'Undo', onAction() { [allow, rule] = was; m.got = 'held'; drawWho(); draw(); } }); }
+  if ('bin' in d) { m.got = 'no'; draw(); $('one-t').focus({ preventScroll: true }); } if ('back' in d) { m.got = 'held'; draw(); $('one-t').focus({ preventScroll: true }); }
+  if ('open' in d) ui.toast('This opens the draft, with the PDF beside it');
+  if (d.off) { const was = [...allow]; allow = allow.filter((a) => a !== d.off); drawWho(); $('new').focus(); ui.toast(`${d.off} can no longer send`, { action: 'Undo', onAction() { allow = was; drawWho(); } }); }
+  if (b.matches('a[href="#x"]')) e.preventDefault();
+});
+document.querySelectorAll('[name=who]').forEach((r) => r.addEventListener('change', () => { rule = r.value; drawWho(); document.querySelector('[name=who]:checked').focus(); }));
+$('f-add').onsubmit = (e) => { e.preventDefault(); const v = $('new').value.trim().toLowerCase(); if (!/^[^\s@]*@[^\s@]+\.[^\s@]+$/.test(v)) { bad('Write a whole address, or @supplier.example for everybody there'); return $('new').focus(); } bad(''); permit(v); $('new').value = ''; $('new').focus(); ui.say(`${v} may send`); };
+$('new').addEventListener('input', () => bad(''));
+document.addEventListener('submit', (e) => { if (e.target.id !== 'f-sum') return; e.preventDefault(); const n = +$('sum').value.replace(/[$,\s]/g, ''); if (!(n > 0)) { $('sum-e').hidden = false; $('sum').setAttribute('aria-invalid', 'true'); return $('sum').focus(); } const m = mails.find((x) => x.id === cur); m.bills[0][3] = n; m.got = 'ok'; draw(); $('one-t').focus({ preventScroll: true }); });
+$('d-new').addEventListener('close', () => { if ($('d-new').returnValue !== 'yes') return; const old = address(); code = code === '7k2m' ? 'q94x' : '7k2m'; drawAddr(); $('addr-note').textContent = `The old one, ${old}, works until 4 January.`; ui.toast('This is your new address'); });
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

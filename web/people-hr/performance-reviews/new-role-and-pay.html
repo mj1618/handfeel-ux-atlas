@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promotion or change of role</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-10); align-items: start; margin-top: var(--sp-6); } .cols > * { min-width: 0; }
+  /* old beside new */
+  .chg { width: 100%; border-collapse: collapse; } .chg :is(th, td) { text-align: left; vertical-align: middle; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .chg thead th { font-weight: var(--fw-strong); border-color: var(--line-press); vertical-align: bottom; } .chg tbody th { width: 104px; font-weight: var(--fw-regular); color: var(--text-muted); } .chg td:nth-child(2) { width: 30%; } .chg td:last-child { padding-right: 0; }
+  .chg .is-new td:nth-child(2) { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--line-field); } .chg tbody tr { height: 56px; } .chg small { display: block; font-size: var(--fs-13); color: var(--text-muted); text-decoration: none; margin-top: 4px; } .chg .is-over { color: var(--bad); }
+  .when { display: grid; gap: 6px; font-weight: var(--fw-regular); max-width: 260px; } .chg b { font-weight: var(--fw-strong); }
+  .side { display: grid; gap: var(--sp-6); }
+  .ok { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .ok li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; padding: 10px 0; border-top: 1px solid var(--line); line-height: 20px; } .ok small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .letter { margin-top: var(--sp-2); padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); line-height: 21px; text-wrap: pretty; } .letter p { margin: 0 0 10px; } .letter p:last-child { margin: 0; }
+  .foot { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; margin-top: var(--sp-6); }
+  #say:not(:empty) { margin-top: var(--sp-5); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; }
+    .chg, .chg :is(tbody, tr, th, td, thead) { display: block; } .chg thead th:not(:last-child) { display: none; } .chg thead th { border: 0; } .when { max-width: none; } .chg tbody tr { height: auto; padding: 12px 0; border-bottom: 1px solid var(--line); } .chg tbody :is(th, td) { width: auto !important; border: 0; padding: 2px 0; } .chg tbody th { color: var(--text); font-weight: var(--fw-strong); } .chg tbody td:nth-child(2)::before { content: "Now: "; } .chg .is-new td:nth-child(2) { text-decoration: none; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" tabindex="-1" id="h">New role for Priya Raghunathan</h1><p class="lead" id="lead"></p></header>
+  <div id="say" role="status"></div>
+  <div class="cols">
+    <form id="f" novalidate>
+      <table class="chg" aria-label="What changes"><thead><tr><th scope="col"><span class="ui-sr">What</span></th><th scope="col">Now</th><th scope="col"><div class="when"><label for="from">From</label><div class="ui-control" data-ui-date id="date"><input class="ui-input" id="from" data-value="2027-02-01" data-min="2026-12-01"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><small id="from-h" style="margin:0"></small></div></th></tr></thead><tbody id="rows"></tbody></table>
+      <div class="foot" id="foot"></div>
+    </form>
+    <div class="side">
+      <section><h2 class="h2">Who has to approve</h2><ul class="ok" id="ok"></ul></section>
+      <section><h2 class="h2">What Priya is told</h2><p class="quiet" id="told"></p><div class="letter" id="letter"></div></section>
+    </div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="stop"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Withdraw this change?</h2></div><div class="ui-dialog__body"><p style="margin:0">Everybody who was asked is told. Priya keeps her role and her pay.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Withdraw</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), e = ui.escape, D = ui.date, S = ui.state;
+/* the pay ranges and the limit for a second yes are invented */
+const JOB = { 'Support agent': [58, 72], 'Senior support agent': [66, 80], 'Support team lead': [76, 92], 'Customer success manager': [78, 96] };
+const OLD = { job: 'Senior support agent', team: 'Support', boss: 'Grace Nakamura', hours: '38 hours a week', pay: 74000 };
+const LIST = { job: Object.keys(JOB), team: ['Support', 'Customer success', 'Operations'], boss: ['Grace Nakamura', 'Omar Haddad', 'Hannah Lindqvist'], hours: ['38 hours a week', '32 hours a week', '24 hours a week'] };
+let N = { ...OLD, job: 'Support team lead', boss: 'Omar Haddad', pay: 82000 }, mode = 'edit', yes = 0, asked = false;
+if (S === 'above-the-range') N.pay = 98000;
+if (S === 'nothing-changed') N = { ...OLD };
+if (S === 'waiting') { mode = 'wait'; yes = 1; }
+if (S === 'approved') { mode = 'done'; yes = 9; }
+const NAME = { job: 'Role', team: 'Team', boss: 'Manager', hours: 'Hours', pay: 'Salary a year' };
+const $$$ = (n) => '$' + n.toLocaleString('en-AU');
+const changed = () => Object.keys(OLD).filter((k) => OLD[k] !== N[k]);
+const day = () => { const v = $('date').uiValue ?? '2027-02-01'; return v ? D.fromIso(v) : null; };
+const dt = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const pct = () => ((N.pay - OLD.pay) / OLD.pay) * 100;
+function people() {
+  const c = changed(), out = [];
+  if (c.length) out.push(['Grace Nakamura', 'Her manager now']);
+  if (N.boss !== OLD.boss) out.push([N.boss, 'Her new manager']);
+  if (N.pay !== OLD.pay) out.push(['Aisha Bello', 'HR, checks the pay']);
+  if (pct() > 10 || N.pay > JOB[N.job][1] * 1000) out.push(['Liam Doyle', pct() > 10 ? 'Finance, because the raise is over 10%' : 'Finance, because the pay is above the range']);
+  return out;
+}
+const col = (n) => [...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6 + 1;
+function payHint() { const [lo, hi] = JOB[N.job].map((x) => x * 1000), d = N.pay - OLD.pay, over = N.pay > hi, under = N.pay < lo;
+  return `${d ? `${d > 0 ? '+' : '−'}${$$$(Math.abs(d))}, ${pct() > 0 ? '+' : '−'}${Math.abs(pct()).toFixed(1)}%. ` : ''}<span class="${over || under ? 'is-over' : ''}">${over ? 'Above' : under ? 'Below' : 'In'} the range for this role: ${$$$(lo)} to ${$$$(hi)}</span>`; }
+function rows() {
+  const ro = mode !== 'edit';
+  $('rows').innerHTML = Object.keys(OLD).map((k) => { const diff = N[k] !== OLD[k], show = (v) => (k === 'pay' ? $$$(v) : v);
+    return `<tr data-r="${k}" class="${diff ? 'is-new' : ''}"><th scope="row">${NAME[k]}</th><td>${show(OLD[k])}</td><td>${ro ? (diff ? `<b>${show(N[k])}</b>` : '<span class="ui-muted">Stays the same</span>') : k === 'pay' ? `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="pay" inputmode="numeric" value="${N.pay.toLocaleString('en-AU')}" aria-label="New salary a year" aria-describedby="pay-h"></div>` : `<span class="ui-select"><select data-k="${k}" aria-label="New ${NAME[k].toLowerCase()}">${LIST[k].map((v) => `<option${v === N[k] ? ' selected' : ''}>${v}</option>`).join('')}</select></span>`}${k === 'pay' ? `<small id="pay-h">${payHint()}</small>` : ''}</td></tr>`; }).join('');
+}
+function tell() {
+  const c = changed(), d = day(), A = people(), ro = mode !== 'edit', today = D.today();
+  $('lead').textContent = 'Agreed in her half-year review on 21 December. She works here since March 2022.';
+  Object.keys(OLD).forEach((k) => document.querySelector(`[data-r="${k}"]`).classList.toggle('is-new', N[k] !== OLD[k])); $('pay-h').innerHTML = payHint();
+  $('from-h').textContent = !d ? '' : d < today ? 'In the past: the difference is paid with the next pay' : d.getDate() !== 1 ? 'In the middle of a month: that pay is split by days' : 'Until then nothing changes'; $('from').disabled = ro; $('date').querySelector('button').hidden = ro;
+  $('ok').innerHTML = A.length ? A.map(([n, r], i) => `<li><span class="ui-avatar ui-avatar--sm ui-avatar--${col(n)}" aria-hidden="true">${n.split(' ').map((x) => x[0]).join('')}</span><span>${n}<small>${r}</small></span>${ro ? i < yes ? '<span class="ui-status ui-status--done">Yes</span>' : i === yes ? '<span class="ui-status ui-status--part">Asked</span>' : '<span class="ui-status">Next</span>' : ''}</li>`).join('') : '<li style="display:block"><small>Nobody, as long as nothing changes.</small></li>';
+  const L = []; if (N.job !== OLD.job) L.push(`you are our ${N.job.toLowerCase()}`); if (N.team !== OLD.team) L.push(`you belong to the team ${N.team}`); if (N.boss !== OLD.boss) L.push(`${N.boss} is your manager`); if (N.hours !== OLD.hours) L.push(`you work ${N.hours}`); if (N.pay !== OLD.pay) L.push(`your salary is ${$$$(N.pay)} a year`);
+  $('told').textContent = mode === 'done' ? 'Sent today. She has read it.' : 'Goes to her when everybody has said yes, not before.';
+  $('letter').innerHTML = c.length ? `<p>Dear Priya,</p><p>From ${d ? dt(d) : '…'} ${L.length > 1 ? L.slice(0, -1).join(', ') + ' and ' + L.at(-1) : L[0]}.</p><p>Everything else in your contract stays as it is.</p>` : '<p class="ui-muted">Nothing to tell her yet.</p>';
+  $('foot').innerHTML = mode === 'edit' ? `<button class="ui-btn ui-btn--primary" type="submit" ${c.length ? '' : 'disabled'}>Send for approval</button><span class="quiet">${c.length ? `${c.length} of 5 ${c.length === 1 ? 'changes' : 'change'}` : 'Change something first'}</span>` : mode === 'wait' ? `<button class="ui-btn" type="button" id="ping">${asked ? 'Reminded' : `Remind ${A[yes][0].split(' ')[0]}`}</button><button class="ui-btn ui-btn--ghost" type="button" data-ui-dialog="stop">Withdraw</button><button class="ui-btn ui-btn--ghost" type="button" id="play">Try it: ${A[yes][0].split(' ')[0]} says yes</button>` : '<button class="ui-btn" type="button" data-ui-dialog="stop">Withdraw before it starts</button>';
+  $('say').innerHTML = mode === 'wait' ? `<div class="ui-alert ui-alert--info">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Waiting for ${A[yes][0]}</p><p>${yes} of ${A.length} have said yes. Priya does not know yet.</p></div></div>` : mode === 'done' ? `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Approved. It starts by itself on ${d ? dt(d) : ''}</p><p>Role, manager and pay change that day. Until then her record shows both.</p></div></div>` : mode === 'gone' ? `<div class="ui-alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Withdrawn</p><p>Priya keeps her role and her pay. Your draft is still here.</p></div></div>` : '';
+}
+const all = () => { rows(); tell(); };
+$('rows').addEventListener('change', (ev) => { const k = ev.target.dataset.k; if (k) { N[k] = ev.target.value; tell(); } if (ev.target.id === 'pay') { const v = parseInt(ev.target.value.replace(/[^\d]/g, ''), 10); N.pay = v || OLD.pay; ui.write(ev.target, N.pay.toLocaleString('en-AU')); tell(); } });
+$('rows').addEventListener('input', (ev) => { if (ev.target.id !== 'pay') return; const v = parseInt(ev.target.value.replace(/[^\d]/g, ''), 10); if (v >= 10000) { N.pay = v; tell(); } });
+$('date').addEventListener('ui:change', () => tell());
+$('f').addEventListener('submit', (ev) => { ev.preventDefault(); if (mode !== 'edit' || !changed().length || !day()) { if (!day()) $('from').focus(); return; } mode = 'wait'; yes = 0; asked = false; all(); $('h').focus(); scrollTo({ top: 0 }); ui.settle($('foot')); });
+$('foot').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return;
+  if (b.id === 'ping' && !asked) { asked = true; tell(); $('ping').focus(); ui.toast(`${people()[yes][0].split(' ')[0]} got a message`); }
+  if (b.id === 'play') { yes++; asked = false; if (yes >= people().length) { mode = 'done'; all(); $('h').focus(); scrollTo({ top: 0 }); } else { tell(); $('play').focus(); } } });
+$('stop').addEventListener('close', () => { if ($('stop').returnValue !== 'yes') return; mode = 'edit'; yes = 0; all(); $('say').innerHTML = `<div class="ui-alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Withdrawn</p><p>Priya keeps her role and her pay. Your draft is still here.</p></div></div>`; $('h').focus(); });
+document.addEventListener('ui:state', () => queueMicrotask(tell), { once: true });
+all();
+</script>
+</body>
+</html>

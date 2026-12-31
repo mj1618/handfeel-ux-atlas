@@ -3,7 +3,7 @@
 
 See the real invoice or email, and click any part of it to change its settings.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Settings with a visible result: invoices, receipts, emails, a checkout, a booking page.

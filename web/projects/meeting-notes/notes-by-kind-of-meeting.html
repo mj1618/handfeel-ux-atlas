@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes by kind of meeting</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.plain { list-style: none; padding: 0; }
+.km { display: grid; grid-template-columns: 208px minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+.kinds { display: grid; gap: 8px; } .kinds .ui-nav__item { width: 100%; text-align: left; color: var(--text); border: 0; font: inherit; cursor: pointer; } .kinds .ui-nav__item:not([aria-current], :hover) { background: none; } .kinds .ui-nav__item[aria-current] { font-weight: 500; }
+.ed { display: grid; gap: 28px; min-width: 0; }
+.ed h2, .next h2 { font-size: var(--fs-16); line-height: 24px; }
+.ed .hint { color: var(--text-muted); margin-bottom: 10px; }
+.top { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; } .top .ui-field { flex: 1 1 220px; }
+.words { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .words form { flex: 1 1 180px; max-width: 260px; }
+.part { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.part:first-child { border-top: 1px solid var(--line); }
+.part > b { color: var(--text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.part input { width: 100%; border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; padding: 3px 6px; margin-left: -6px; min-width: 0; }
+.part input:hover { border-color: var(--line-press); } .part input:focus { border-color: var(--accent); outline: 1px solid var(--accent); background: var(--surface); }
+.part input.t { font-weight: 600; } .part input.d { color: var(--text-muted); font-size: var(--fs-13); }
+.next { border-left: 1px solid var(--line); padding-left: 24px; min-width: 0; }
+.next li { padding: 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .next li:last-child { border: 0; }
+.next .ui-btn { margin: 2px 0 0 -10px; max-width: 100%; } .next small { color: var(--text-muted); font-size: var(--fs-13); }
+.next mark { padding: 0; }
+.sample h3 { font-size: var(--fs-14); margin-top: 20px; } .sample h3:first-child { margin-top: 0; } .sample li { padding: 3px 0; }
+.pick { display: none; }
+@media (max-width: 1023px) { .km { grid-template-columns: 190px minmax(0, 1fr); gap: 32px; } .next { grid-column: 1 / -1; border: 0; border-top: 1px solid var(--line-press); padding: 20px 0 0; } }
+@media (max-width: 767px) { .km { grid-template-columns: minmax(0, 1fr); gap: 24px; } .kinds { display: none; } .pick { display: flex; gap: 8px; } .pick .ui-select { flex: 1; min-width: 0; } .part { padding: 8px 0; } .part input { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="max-width:1200px">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Meetings</a></li><li aria-current="page">Kinds of meeting</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Kinds of meeting</h1></div>
+    <p class="ui-pagehead__lead">Each kind has its own notes. The title in your calendar picks the kind.</p>
+  </header>
+  <div class="pick"><span class="ui-select"><select id="sel" aria-label="Kind of meeting"></select></span><button class="ui-btn ui-btn--lg" data-ui-menu="new">New</button></div>
+  <div class="km">
+    <div class="kinds"><nav aria-label="Kinds of meeting"><ul class="ui-nav" id="kinds"></ul></nav><button class="ui-btn" data-ui-menu="new"><i data-ui-icon="plus"></i>New kind</button></div>
+    <section class="ed" id="ed" aria-label="The chosen kind"></section>
+    <aside class="next" aria-labelledby="nh"><h2 id="nh">Today</h2><div id="next"></div></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="new" popover aria-label="Start from"></div>
+<div class="ui-menu ui-menu--sheet" id="other" popover aria-label="Kind of this meeting"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ex"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ex-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body sample" id="ex-b"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// What the last meeting would give for a part with this name
+const SAID = {
+  Decisions: ['Launch on Tuesday 19 January. No second change', 'The old portal stays open until 31 March, read only'],
+  'Action items': ['Priya tells the 12 pilot customers the new date, by Wed 30 Dec', 'Malik fixes the import for files over 500 rows, by Fri 8 Jan'],
+  'Still open': ['Final icons from the agency, open for 2 meetings'],
+  'What they need': ['Orders from six cafés in one place, without phone calls'], 'Price and budget': ['Up to $400 a month. The owner signs, not the manager'],
+  'Doubts and objections': ['Afraid of moving 1,900 customers over by hand'], 'Promises and next steps': ['We send a quote by Friday', 'They send an example file'],
+  'How it is going': ['Busy, but the new rota helps'], 'What is in the way': ['Waits for access to the test system'], 'What we agreed': ['Two mornings a week without meetings'],
+  Experience: ['Four years in support, two as team lead'], 'Answers that stood out': ['Would call the customer before writing the report'], 'Their questions': ['How is weekend work shared out?'],
+  'Main points': ['The import still fails on large files']
+};
+const DEF = [
+  { id: 'team', n: 'Weekly team', own: false, words: ['weekly', 'team meeting'], listen: ['Dates that move', 'Who does what'], parts: [['Decisions', 'What was settled, one line each'], ['Action items', 'Who does what by when'], ['Still open', 'Left from last time']] },
+  { id: 'cust', n: 'Customer call', own: false, words: ['first call', 'demo', 'sales call'], listen: ['Prices and budget', 'Other products they name', 'Promises we make'], parts: [['What they need', 'In their own words'], ['Price and budget', 'Amounts, and who decides'], ['Doubts and objections', 'What holds them back'], ['Promises and next steps', 'From us and from them, with a date']] },
+  { id: 'one', n: 'One-on-one', own: false, words: ['1:1', 'one-on-one'], listen: ['Workload', 'Wishes and worries'], parts: [['How it is going', 'Good and bad, in their words'], ['What is in the way', 'What I can clear up'], ['What we agreed', 'With a date if there is one']] },
+  { id: 'int', n: 'Interview', own: false, words: ['interview'], listen: ['Examples from past work', 'Start date and pay'], parts: [['Experience', 'What they did, not what they say they are'], ['Answers that stood out', 'With the moment in the call'], ['Their questions', 'What they wanted to know']] },
+  { id: 'any', n: 'Everything else', own: false, words: [], listen: [], parts: [['Main points', 'Five lines at most'], ['Action items', 'Who does what by when']] }
+];
+const MEET = [['10:00 am', 'Customer portal, weekly'], ['11:30 am', 'Harbour Bakery, first call'], ['2:00 pm', '1:1 Priya and Malik'], ['3:30 pm', 'Interview for support lead'], ['4:30 pm', 'Coffee with the agency']];
+let kinds, cur, hand, clash, nextId = 0, forMeet = 0;
+const K = (id) => kinds.find((k) => k.id === id), me = () => K(cur);
+// The longest word found in the title wins; no word: Everything else
+function pick(title) {
+  let best = null; for (const k of kinds) for (const w of k.words) if (new RegExp(`(^|[^\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'iu').test(title) && (!best || w.length > best.w.length)) best = { k, w }; return best ?? { k: K('any') };
+}
+function side() {
+  $('#kinds').innerHTML = kinds.map((k) => `<li><button class="ui-nav__item" data-kind="${k.id}" ${k.id === cur ? 'aria-current="true"' : ''}><span>${esc(k.n || 'No name yet')}</span></button></li>`).join('');
+  $('#sel').innerHTML = kinds.map((k) => `<option value="${k.id}" ${k.id === cur ? 'selected' : ''}>${esc(k.n || 'No name yet')}</option>`).join('');
+  $('#new').innerHTML = `<div class="ui-menu__label">Start from a copy of</div>${kinds.map((k) => `<button class="ui-menu__item" data-copy="${k.id}"><span>${esc(k.n)}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-copy=""><span>An empty one</span></button>`;
+}
+function next() {
+  if (ui.state === 'no-calendar') { $('#next').innerHTML = '<p class="ui-muted" style="margin:8px 0 12px">Connect your calendar and the kind is picked by title. Until then you choose it when a meeting starts.</p><button class="ui-btn" data-cal>Connect calendar</button>'; return; }
+  $('#next').innerHTML = `<ul class="plain">${MEET.map(([t, n], i) => { const p = pick(n), k = K(hand[i]) ?? p.k; return `<li><small>${t}</small><div>${p.w && !K(hand[i]) ? ui.mark(n, p.w) : esc(n)}</div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="other" data-meet="${i}" aria-label="${esc(n)} gets the notes of ${esc(k.n)}. Change"><span class="ui-truncate">${esc(k.n)}${K(hand[i]) ? ', chosen by you' : ''}</span>${ui.icon('chevron-down', 'sm')}</button></li>`; }).join('')}</ul>`;
+}
+const token = (w, i, what) => `<span class="ui-token">${esc(w)}<button type="button" data-rm="${what}" data-i="${i}" aria-label="Remove ${esc(w)}">${ui.icon('x', 'sm')}</button></span>`;
+const partRow = ([t, d], i, all) => `<li class="part" data-p="${i}"><b>${i + 1}</b><span><input class="t" value="${esc(t)}" aria-label="Name of part ${i + 1}" autocomplete="off"><input class="d" value="${esc(d)}" placeholder="What goes here?" aria-label="What goes into part ${i + 1}" autocomplete="off"></span><span class="ui-row" style="gap:0"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-up ${i ? '' : 'disabled'} aria-label="Move ${esc(t || 'this part')} up">${ui.icon('arrow-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del ${all.length > 1 ? '' : 'disabled'} aria-label="Remove ${esc(t || 'this part')}">${ui.icon('x')}</button></span></li>`;
+function edit() {
+  const k = me(), any = k.id === 'any';
+  $('#ed').innerHTML = `<div class="top"><div class="ui-field"><label class="ui-label" for="kn">Name</label><input class="ui-input" id="kn" value="${esc(k.n)}" autocomplete="off" ${any ? 'readonly' : ''}></div><button class="ui-btn ui-btn--lg" data-ex>See an example</button>${k.own ? `<button class="ui-btn ui-btn--lg ui-btn--danger-quiet" data-kill>Delete</button>` : ''}</div>
+  <div><h2 id="wh">Used when the title contains</h2>${any ? '<p class="ui-muted">Used when no other kind fits the title.</p>' : `<div class="words" style="margin-top:8px"><span class="words" id="words">${k.words.map((w, i) => token(w, i, 'words')).join('')}</span><form data-add="words"><input class="ui-input ui-input--sm" aria-labelledby="wh" placeholder="Add a word" autocomplete="off"></form></div><div id="clash" role="status"></div>`}</div>
+  <div><h2>Parts of the notes</h2><p class="hint">In this order. A part nobody talked about is left out.</p><ol class="plain" id="parts">${k.parts.map(partRow).join('')}</ol><button class="ui-btn ui-btn--ghost" style="margin:8px 0 0 -12px" data-more>${ui.icon('plus')}Add a part</button></div>
+  <div><h2 id="lh">Listen for</h2><div class="words" style="margin-top:8px"><span class="words" id="listen">${k.listen.map((w, i) => token(w, i, 'listen')).join('')}</span><form data-add="listen"><input class="ui-input ui-input--sm" aria-labelledby="lh" placeholder="Add something" autocomplete="off"></form></div></div>`;
+  warn();
+}
+function warn() { const c = $('#clash'); if (c) c.innerHTML = clash ? `<div class="ui-alert ui-alert--warn" style="margin-top:12px">${ui.icon('alert')}<div class="ui-alert__body"><p>“${esc(clash.w)}” already picks ${esc(clash.k.n)}.</p></div><button class="ui-btn ui-btn--sm" data-take>Use it here instead</button></div>` : ''; }
+function list(what) { $(`#${what}`).innerHTML = me()[what].map((w, i) => token(w, i, what)).join(''); }
+const parts = () => { $('#parts').innerHTML = me().parts.map(partRow).join(''); };
+function go(id) { cur = id; clash = null; side(); edit(); next(); }
+function addWord(w) { const k = kinds.find((x) => x.words.some((y) => y.toLowerCase() === w.toLowerCase())); if (k === me()) return; clash = k ? { w, k } : null; if (!k) me().words.push(w); list('words'); warn(); next(); if (!k) ui.say(`Added ${w}`); }
+function undoable(text, change) { const was = JSON.stringify([kinds, cur, hand]); change(); ui.toast(text, { action: 'Undo', onAction() { [kinds, cur, hand] = JSON.parse(was); go(cur); } }); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, row = b.closest('[data-p]'), i = +row?.dataset.p;
+  if (d.kind) { go(d.kind); $(`[data-kind="${cur}"]`).focus(); }
+  if ('copy' in d) { ui.hide($('#new')); const from = K(d.copy), id = `own${++nextId}`; kinds.splice(-1, 0, { id, own: true, n: from ? `${from.n}, copy` : 'New kind', words: [], listen: [...(from?.listen ?? [])], parts: from ? from.parts.map((p) => [...p]) : [['Main points', '']] }); go(id); setTimeout(() => { $('#kn').focus(); $('#kn').select(); }, 30); }
+  if (d.rm) { const n = +d.i; undoable('Removed', () => { me()[d.rm].splice(n, 1); list(d.rm); next(); }); $(`[data-add="${d.rm}"] input`).focus(); }
+  if ('up' in d) { const p = me().parts; [p[i - 1], p[i]] = [p[i], p[i - 1]]; parts(); const r = $(`[data-p="${i - 1}"]`); (i > 1 ? $('[data-up]', r) : $('.t', r)).focus(); ui.say(`Now part ${i}`); }
+  if ('del' in d) { undoable('Part removed', () => { me().parts.splice(i, 1); parts(); }); $$('#parts .t')[Math.min(i, me().parts.length - 1)].focus(); }
+  if ('more' in d) { me().parts.push(['', '']); parts(); $$('#parts .t').at(-1).focus(); }
+  if ('take' in d) { const c = clash; clash = null; undoable(`“${c.w}” now picks ${me().n}`, () => { c.k.words = c.k.words.filter((w) => w.toLowerCase() !== c.w.toLowerCase()); me().words.push(c.w); go(cur); }); $('[data-add="words"] input').focus(); }
+  if ('kill' in d) { const n = me().n; undoable(`${n} deleted`, () => { kinds = kinds.filter((k) => k.id !== cur); go('cust'); }); $('#kn').focus(); }
+  if ('meet' in d) { forMeet = +d.meet; const p = pick(MEET[forMeet][1]).k; $('#other').innerHTML = `<div class="ui-menu__label">Only for this meeting</div>${kinds.map((k) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k.id === (K(hand[forMeet]) ? hand[forMeet] : p.id)}" data-for="${k.id}">${ui.icon('check')}<span>${esc(k.n)}</span>${k === p ? '<span class="ui-menu__end">By title</span>' : ''}</button>`).join('')}`; }
+  if (d.for) { ui.hide($('#other')); if (pick(MEET[forMeet][1]).k.id === d.for) delete hand[forMeet]; else hand[forMeet] = d.for; next(); setTimeout(() => $(`[data-meet="${forMeet}"]`)?.focus(), 30); }
+  if ('cal' in d) ui.setState('default');
+  if ('ex' in d) { $('#ex-t').textContent = `Example: ${me().n}`; $('#ex-b').innerHTML = me().parts.filter((p) => p[0].trim()).map(([t, x]) => `<h3>${esc(t)}</h3>${SAID[t] ? `<ul class="plain">${SAID[t].map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : `<p class="ui-muted">${esc(x || 'Filled from what is said in the next meeting')}</p>`}`).join('') || '<p>Give a part a name first.</p>'; ui.open('ex', b); }
+}, true);
+document.addEventListener('submit', (e) => { e.preventDefault(); const what = e.target.dataset.add, f = $('input', e.target), w = f.value.trim(); if (!w) return; f.value = ''; if (what === 'words') addWord(w); else if (!me().listen.includes(w)) { me().listen.push(w); list('listen'); ui.say(`Added ${w}`); } });
+document.addEventListener('input', (e) => { const row = e.target.closest('[data-p]'); if (row) me().parts[+row.dataset.p][e.target.matches('.t') ? 0 : 1] = e.target.value; if (e.target.id === 'kn') { me().n = e.target.value; side(); next(); } });
+document.addEventListener('focusout', (e) => { if (e.target.id === 'kn' && !me().n.trim()) { me().n = e.target.value = 'No name yet'; side(); next(); } });
+$('#sel').addEventListener('change', (e) => go(e.target.value));
+document.addEventListener('ui:state', () => {
+  kinds = structuredClone(DEF); hand = {}; cur = 'cust'; clash = null;
+  if (ui.state === 'own-kind') { kinds.splice(4, 0, { id: 'own0', own: true, n: 'Agency catch-up', words: ['agency'], listen: ['Extra costs', 'Dates they give'], parts: [['Decisions', 'What was settled, one line each'], ['Extra costs', 'Anything outside the contract'], ['Action items', 'Who does what by when']] }); cur = 'own0'; }
+  go(cur); if (ui.state === 'word-taken') addWord('weekly'); if (ui.state === 'example') queueMicrotask(() => $('[data-ex]').click());
+});
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
   "name": "Team members and invitations",
   "section": "settings",
   "job": "See who has access, let people in, and take access away cleanly.",
-  "summary": "A members table, bulk and QR code invites, pending ones, join requests, groups, offboarding, family plans.",
+  "summary": "Members table, bulk, link and QR invites, join requests, groups, claimed company accounts, offboarding, family plans.",
   "usefulness": 78,
   "aka": [
     "user management",
@@ -43,7 +43,19 @@
     "QR code invite",
     "scan to join",
     "invite in person",
-    "join by QR code"
+    "join by QR code",
+    "domain capture",
+    "domain control",
+    "claim accounts",
+    "managed users",
+    "account takeover by the company",
+    "invite link manager",
+    "manage invite links",
+    "revoke invite link",
+    "expiring invite link",
+    "invite settings",
+    "revoke invite links",
+    "claim a company domain"
   ],
   "tags": [
     "roles",
@@ -54,7 +66,8 @@
     "guests",
     "domains",
     "requests",
-    "groups"
+    "groups",
+    "invite links"
   ],
   "decide": [
     {
@@ -111,6 +124,16 @@
       "if": "The new person stands next to you, and has a phone",
       "use": "scan-the-code-beside-you",
       "because": "No address is typed, and you both see at once that it worked."
+    },
+    {
+      "if": "Several people make invite links, and nobody knows which ones still let people in",
+      "use": "all-invite-links",
+      "because": "All links with role, end and who came stand in one list, and one press withdraws them."
+    },
+    {
+      "if": "Staff already use the product with their work address, each on their own",
+      "use": "claim-company-accounts",
+      "because": "You find these accounts, and their owners choose to join or to keep them private."
     }
   ],
   "compare": {
@@ -210,6 +233,22 @@
         "When they press Join",
         "Somebody else scans it first",
         "Best: phone to phone"
+      ],
+      "all-invite-links": [
+        "Every link that was made",
+        "Knowing who came by which link",
+        "One link, or all",
+        "At once, with undo",
+        "People stay when a link goes",
+        "Good: rows become cards"
+      ],
+      "claim-company-accounts": [
+        "Accounts made outside your team",
+        "Bringing scattered accounts together",
+        "Everybody at your domain",
+        "When they answer, or time ends",
+        "People feel taken over",
+        "Good: one long page"
       ]
     }
   },
@@ -220,7 +259,8 @@
     "Tick boxes to change or remove several people (see bulk-actions)",
     "CSV upload next to the paste box, with a sample file",
     "A short personal message in the invitation",
-    "A QR code of the lasting invite link, for a poster; for the person beside you see team-members/scan-the-code-beside-you"
+    "A QR code of the lasting invite link, for a poster; for the person beside you see team-members/scan-the-code-beside-you",
+    "Who made a link in its own column, or as the second line under its name"
   ],
   "pitfalls": [
     "Letting the last owner leave or lose the role. Block it, and say to make somebody else an owner first.",
@@ -239,7 +279,9 @@
     "Moving a row away the moment somebody presses Send again. It should stay where it is and say that it was sent.",
     "Accepting somebody by name alone. Show the address, how they came and whether the name is already in the team.",
     "A remove button on a person who is in a group by rule: the rule puts them back.",
-    "A family plan that does not say what the organiser can see. People then do not join."
+    "A family plan that does not say what the organiser can see. People then do not join.",
+    "Taking over somebody’s own account without telling them first. Give them time, and a way to keep it private.",
+    "Withdrawing a link and leaving open whether the people who came through it stay."
   ],
   "usedIn": [
     "settings-pages",
@@ -258,7 +300,9 @@
     "avatars",
     "billing-pages",
     "extra-checks",
-    "approvals"
+    "approvals",
+    "connect-and-verify",
+    "domain-settings"
   ],
   "sources": [
     {
@@ -429,6 +473,38 @@
       "url": "https://delta.chat/en/help",
       "publisher": "Delta Chat",
       "howUsed": "Face to face, one shows the QR code and the other scans it with the app; for somebody far away the same thing is an invite link.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Domain insights and account capture",
+      "url": "https://help.dropbox.com/account-access/domain-insights-account-capture",
+      "publisher": "Dropbox",
+      "howUsed": "Verify the domain, see how many personal accounts use it, write to them, and let them move the account or change its address",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Domain Capture in Apple Business",
+      "url": "https://support.apple.com/guide/business/axm512ce43c3/web",
+      "publisher": "Apple",
+      "howUsed": "30 days to choose between handing over and keeping the account, and what happens to those who do not answer",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Invite links",
+      "url": "https://core.telegram.org/api/invites",
+      "publisher": "Telegram",
+      "howUsed": "Links with end date and limit, who joined by which link, links for each admin, and withdrawn ones",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Invites",
+      "url": "https://docs.rocket.chat/docs/invites",
+      "publisher": "Rocket.Chat",
+      "howUsed": "A list of invites for admins where removing the entry withdraws the link",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1709,6 +1785,234 @@
         "health",
         "any"
       ]
+    },
+    {
+      "id": "all-invite-links",
+      "name": "All invite links",
+      "usefulness": 46,
+      "idea": "Every link that lets people in: its role, end, who came through it, and Withdraw for one or all.",
+      "bestFor": "Teams, communities and schools where several people make links and share them in chats, emails and on posters.",
+      "avoidWhen": "There is only ever one link. Its own card with role and limits is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Shows which door is still open, and who left it open",
+          "A leaked link is closed in one press",
+          "Answers how somebody came in"
+        ],
+        "costs": [
+          "One more page that somebody has to look at",
+          "Useful only if links have a name or a maker",
+          "Does not show who has the link but has not used it"
+        ]
+      },
+      "seenIn": [
+        "Telegram",
+        "Rocket.Chat",
+        "Discord"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title, “New link”, and one line: how many links let people in, and how many of them never end",
+          "Switch: Working, Ended, By person. At the right “Withdraw all”",
+          "A row for each link: its name, who made it and the end of its code; the role; how many joined of how many, with a thin bar; when it ends; Who came, Copy, Withdraw",
+          "“Who came” opens the row: each person, when they joined, and Remove",
+          "By person: how many came through the links of each maker, how many of their links work, when the last one came"
+        ],
+        "flow": [
+          "Open the page and see at once which link never ends",
+          "Press “Who came” to see whom it brought",
+          "Press Withdraw. The link stops, and a message says that the people stay, with Undo",
+          "If a link got into the wrong hands and you do not know which: “Withdraw all”"
+        ],
+        "behaviour": [
+          "Links that never end stand first, then the newest. A link without a name shows its code",
+          "Never ends is the only thing marked in colour. A full link moves to Ended by itself",
+          "Withdrawing counts at once, also where the link was shared. It never removes people",
+          "Withdraw for one link has no question but 10 seconds of Undo. Withdraw all asks first",
+          "Removing a person says when the link they came by still works",
+          "Copy says as what the next person joins",
+          "A new link starts with the lowest role, 7 days and 10 people, and is copied when it is made",
+          "Admins see all links, others only their own. Ended links stay in the list for a year",
+          "The code is shown only in part, so that a screen picture does not give it away"
+        ],
+        "states": [
+          "default: four working links, one never ends",
+          "who-came: one link opened, with the people",
+          "by-person: counted by who made the links",
+          "ended: full and expired links",
+          "all-withdrawn: no link works",
+          "empty: no link was ever made"
+        ],
+        "keyboard": [
+          "Tab: switch, then the buttons of each row",
+          "Enter on Who came: opens and closes the row",
+          "After Withdraw focus goes to the next Withdraw"
+        ],
+        "phone": "Each link is a block: name, maker, then one line “Viewer, 12 of 40 joined, ends 4 Jan”, and three buttons. “Withdraw all” is as wide as the page.",
+        "a11y": [
+          "Every button carries the name of its link",
+          "“Who came” says whether it is open",
+          "The bar is decoration: “12 of 40” is text",
+          "Messages are read out"
+        ],
+        "copy": [
+          "“Withdraw”, not “Delete”: the entry stays under Ended",
+          "“The 12 people who came stay.”",
+          "“Never ends”, not “No expiry”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list from the group’s own page, Withdraw by swiping"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same table"
+        },
+        {
+          "formFactor": "desktop app",
+          "ref": "",
+          "how": "The same table in the settings of the server or team"
+        }
+      ],
+      "alternatives": [
+        "team-members/link-or-domain",
+        "team-members/pending-invites",
+        "share-dialogs/all-links-given-out"
+      ],
+      "states": [
+        "default",
+        "who-came",
+        "by-person",
+        "ended",
+        "all-withdrawn",
+        "empty"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "projects",
+        "education",
+        "any"
+      ],
+      "origin": "sourced"
+    },
+    {
+      "id": "claim-company-accounts",
+      "name": "Claim accounts with your email domain",
+      "usefulness": 37,
+      "idea": "Find accounts staff made alone with their work address, and let each one join or move away.",
+      "bestFor": "Products that spread from person to person before the company buys them: files, notes, design, chat.",
+      "avoidWhen": "Accounts cannot exist outside a team, or the domain belongs to several companies.",
+      "tradeoffs": {
+        "gains": [
+          "Company work comes back under company rules",
+          "Nobody pays twice for the same product",
+          "Staff keep what is private"
+        ],
+        "costs": [
+          "People can feel taken over",
+          "Takes weeks, because people need time to answer",
+          "Somebody has to reach the domain settings or its mailbox"
+        ]
+      },
+      "seenIn": [
+        "Dropbox",
+        "Apple Business"
+      ],
+      "spec": {
+        "anatomy": [
+          "Before the domain is confirmed: two ways to show that it is yours, a code by email to admin@ or a record in the domain settings",
+          "Then: the domain with Confirmed, and “5 accounts outside your team”",
+          "A row for each account: address, plan and age, last day of use, and what should happen to it",
+          "Time to answer, seats this may take, and the button “Tell 4 people”",
+          "Beside it: the message they get, with their two choices and the day",
+          "After sending: how many joined, kept it private, or have not answered, and the same rows with their answers"
+        ],
+        "flow": [
+          "Confirm the domain with the code or the record",
+          "Look through the accounts and choose for each: Let them choose, Has to change the address, Leave as it is",
+          "Read the message at the right as they will read it",
+          "Press “Tell 4 people”",
+          "Watch the answers come in, remind the rest once"
+        ],
+        "behaviour": [
+          "Nothing happens to an account before its owner was told and had time: 30 days as a start, 14 or 60 as a choice",
+          "The owner decides. Joining brings the work along and says that admins can then see it. Keeping it private needs another address",
+          "“Has to change the address” is for people who left. They are not offered a place",
+          "No answer in time: the account and its content stay with the person. Only the company address is taken off, and they sign in with a temporary name",
+          "The admin sees address, plan and last day of use, never what is in the account",
+          "A plan somebody paid alone ends when they join, and the rest of the time is paid back",
+          "The line about seats counts only those who may join, and gives the price above the seats you have",
+          "Accounts that already belong to another team are not listed. They need that team’s owner",
+          "Stop ends the matter for everybody who has not answered, and tells them so",
+          "A public mail domain is refused. Somebody who signs up later with the domain is listed here, and you get an email"
+        ],
+        "states": [
+          "default: domain confirmed, five accounts to decide on",
+          "domain-not-confirmed: code by email or record",
+          "told: one joined, three have not answered",
+          "time-is-over: every account is settled",
+          "nobody: everybody is in the team"
+        ],
+        "keyboard": [
+          "Tab: the choice of each account, time, button",
+          "Enter in the code field: confirms",
+          "Focus goes to the title when the step changes"
+        ],
+        "phone": "One column. The choice stands under each address, the button is as wide as the page, and the message they get comes last.",
+        "a11y": [
+          "Each choice is named after its address",
+          "A wrong code is said in words under the field and keeps the focus there",
+          "Answers are words with a mark, never only a colour"
+        ],
+        "copy": [
+          "“Let them choose”, not “Capture”",
+          "The message says who asks, by when, and what each choice means for their work",
+          "“Tell 4 people”, because that is what the press does"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The owner’s side: a message with the two choices, answered in the app"
+        },
+        {
+          "formFactor": "desktop app",
+          "ref": "",
+          "how": "The owner’s side: a notice at the next sign-in"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same page"
+        }
+      ],
+      "alternatives": [
+        "team-members/link-or-domain",
+        "team-members/directory-groups",
+        "sign-up/finds-your-team",
+        "connect-and-verify/copy-and-check"
+      ],
+      "states": [
+        "default",
+        "domain-not-confirmed",
+        "told",
+        "time-is-over",
+        "nobody"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "projects",
+        "content",
+        "any"
+      ],
+      "origin": "sourced"
     }
   ],
   "created": "2026-12-28"

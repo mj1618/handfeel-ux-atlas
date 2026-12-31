@@ -79,6 +79,7 @@ The map in the upper 40 percent, the choice and the buttons below it.
 
 - [Share arrival time (ETA)](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/share-arrival-time.md): Friends see when you arrive, in large figures, and where you are on the way.
 - [Exact or approximate location per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/exact-or-approximate-per-person.md): Choose for each person: exact place, an area, only the city, or nothing.
-- [Special messages in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md): Show and send what is not plain talk: cards that act, system notes, forwards, translations and videos.
+- [Special messages in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md): Show and send what is not plain talk: cards, forms, places, contacts, money, forwards, translations and videos.
+- Alternative to [Location in a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/location-in-a-message.md) in Special messages in a chat: Send a map with one place, or let the other person see you move for a set time.
 - Alternative to [Ask for a location by text link](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/ask-by-text-link.md): Text a link to a caller. One press on their phone shows you where they are, once.
 - Alternative to [Arrival check-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/arrival-check-in.md): Your contact hears when you arrive, and gets your place only if you do not answer.

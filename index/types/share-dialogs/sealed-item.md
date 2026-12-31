@@ -3,7 +3,7 @@
 
 Others do not find it in lists, search or counts, or see only a line without a name.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records whose mere existence tells something: salary reviews, complaints, takeovers, adoption, protected patients.
@@ -89,3 +89,4 @@ A sheet from the bottom: levels, people, then what they see. The buttons stay at
 - [General access selector](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
 - [Access by source](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/where-access-comes-from.md): Shows how each person gets in: added, through the project, or by working here.
 - [Who viewed my record](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/access-log.md) in Privacy settings and data requests: A list of people and apps that opened your record, when and why. Ask, or stop them.
+- Alternative to [Password on the file itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/lock-the-file-itself.md): Lock a copy of the document. It asks for the password wherever it is opened.

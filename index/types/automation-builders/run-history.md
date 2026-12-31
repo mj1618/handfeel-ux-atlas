@@ -3,7 +3,7 @@
 
 One row per person, one column per step: see who got what, who is stuck, and carry on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that rely on automations with customers, and support staff who are asked why somebody got no answer.

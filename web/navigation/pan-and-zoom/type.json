@@ -3,7 +3,7 @@
   "name": "Pan and zoom",
   "section": "navigation",
   "job": "Move around something larger than the screen, and look at it closely.",
-  "summary": "Five ways: zoom buttons, pinch and double tap, wheel zoom in a page, minimap, press an area.",
+  "summary": "Six ways: zoom buttons, pinch and double tap, wheel zoom in a page, hand tool, minimap, press an area.",
   "usefulness": 41,
   "aka": [
     "zoom controls",
@@ -26,7 +26,15 @@
     "zoom to area",
     "optical zoom",
     "image zoom",
-    "map navigation"
+    "map navigation",
+    "hand tool",
+    "pan tool",
+    "space and drag",
+    "space-drag",
+    "grab to move",
+    "middle mouse button pan",
+    "pan mode",
+    "select tool"
   ],
   "tags": [
     "canvas",
@@ -61,6 +69,11 @@
       "if": "It has clear parts, such as rooms, areas or steps",
       "use": "zoom-to-area",
       "because": "One press shows a part in full. Nobody has to aim, drag or get lost."
+    },
+    {
+      "if": "A plain drag already does something else: it selects, moves or draws",
+      "use": "hand-tool",
+      "because": "The hand moves the view without touching the work, and Space borrows it for a second."
     }
   ],
   "compare": {
@@ -106,6 +119,13 @@
         "Yes",
         "Yes",
         "Medium: parts need data"
+      ],
+      "hand-tool": [
+        "Buttons, wheel, pinch, keys",
+        "Percentage",
+        "Yes, hand button",
+        "No, wants the screen",
+        "High: tools must take turns"
       ]
     }
   },
@@ -113,7 +133,6 @@
     "Buttons in a row or upright, in any corner that does not cover the main thing",
     "100% as real size, or as all of it in view: say which",
     "A slider between the buttons",
-    "Hold Space and drag to move, in editors where dragging does something else",
     "Drag a box to zoom to it, with Shift or a magnifier tool",
     "Zoom to what is selected",
     "A magnifier beside a product picture: see product-zoom/hover-zoom",
@@ -130,7 +149,8 @@
     "Being able to drag everything out of view",
     "Steps of 10%: ten presses for one look. Half as large again is right",
     "Labels that grow to giant size or shrink to dust. Keep names readable at every size",
-    "A blurred picture up close, because only the small one was loaded"
+    "A blurred picture up close, because only the small one was loaded",
+    "A plain drag that sometimes moves the view and sometimes the work. Say which, and give the view a way of its own"
   ],
   "usedIn": [
     "maps",
@@ -225,6 +245,30 @@
       "url": "https://docs.qgis.org/latest/en/docs/user_manual/map_views/map_view.html",
       "publisher": "QGIS",
       "howUsed": "Second map views as an overview or a magnified view that follows the main one.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Access design tools from the toolbar",
+      "url": "https://help.figma.com/hc/en-us/articles/360041064174",
+      "publisher": "Figma",
+      "howUsed": "The hand tool moves around a file without selecting or moving objects. Holding the space bar turns it on for a moment, and on touch screens it lets fingers move the file",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Panning and Zooming",
+      "url": "https://reactflow.dev/learn/concepts/the-viewport",
+      "publisher": "React Flow",
+      "howUsed": "The controls of design tools as a setting: a plain drag selects, Space and drag, the middle button or the wheel move the view",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tools",
+      "url": "https://tldraw.dev/sdk-features/tools",
+      "publisher": "tldraw",
+      "howUsed": "Select and hand are tools that take all input in turn: with the hand, a drag moves the camera",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -543,6 +587,114 @@
         "content",
         "commerce",
         "booking",
+        "any"
+      ]
+    },
+    {
+      "id": "hand-tool",
+      "name": "Hand tool, or Space and drag",
+      "usefulness": 34,
+      "idea": "Pick the hand, or hold Space, and a drag moves the view, never the things on it.",
+      "bestFor": "Editors where a plain drag already selects, moves or draws",
+      "avoidWhen": "People only look at it. Then a plain drag should move the view",
+      "tradeoffs": {
+        "gains": [
+          "Nobody moves a desk by accident",
+          "Space works in the middle of any tool, and the tool comes back by itself",
+          "One finger works, two fingers always move the view"
+        ],
+        "costs": [
+          "A mode: people drag and the wrong thing happens",
+          "Nobody finds the Space bar without being told"
+        ]
+      },
+      "seenIn": [
+        "Figma",
+        "tldraw",
+        "React Flow"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The surface, over the full screen",
+          "One toolbar at the bottom in the middle: Select, Hand, a thin line, minus, percentage, plus",
+          "A line above the toolbar says what a drag does now: \"Drag moves desks. Hold Space to move the plan\"",
+          "Selected things have a thick outline in the accent colour"
+        ],
+        "flow": [
+          "Select is on: drag a desk and it moves. Drag the empty floor and a box selects what it touches",
+          "Hold Space: the hand lights up in the toolbar, the pointer becomes a hand, the line above it changes",
+          "Drag: the plan moves, also when the drag starts on a desk",
+          "Let go of Space: Select is on again and the selection is as it was",
+          "Or press Hand and drag as often as you like, until you press Select"
+        ],
+        "behaviour": [
+          "Space borrows the hand only while it is held. A drag keeps the job it began with, even if Space is let go halfway",
+          "Space does nothing special while a button, a field or a menu has the focus, and is let go when the window loses the focus",
+          "The middle mouse button moves the view in every tool. So do the wheel, and Shift with the wheel sideways",
+          "Ctrl or Cmd with the wheel zooms at the pointer. Double click with the hand: twice as large there",
+          "Two fingers move and zoom in every tool. If the second finger lands while a desk moves, the desk goes back",
+          "A drag starts after 4 px with a mouse and 8 px with a finger. Shift adds to the selection",
+          "Moving a desk is confirmed with Undo. Moving the view is not an edit: Undo skips it",
+          "The tool chosen last is on at the next visit"
+        ],
+        "states": [
+          "Hand on",
+          "Select on, nothing selected",
+          "Several desks selected",
+          "Space held: Hand lit, Select waits"
+        ],
+        "keyboard": [
+          "H: hand. V: select",
+          "Space held: hand, until it is let go",
+          "Arrow keys: move the plan. With a desk selected: move the desk by 10",
+          "Enter: selects the desk nearest to the middle. Escape: lets go of it",
+          "+ and -: zoom. 0: all of it. Ctrl or Cmd and Z: undo"
+        ],
+        "phone": "The same toolbar with 44 px buttons. One finger does what the tool does, two fingers always move and zoom, and the line above the toolbar says so. No Space bar, so the hand button matters more.",
+        "a11y": [
+          "Select and Hand are toggle buttons in a toolbar, with aria-pressed. A borrowed hand shows there too",
+          "The change of tool is announced",
+          "Everything a drag does also works with the arrow keys"
+        ],
+        "copy": [
+          "Name the thing: \"Drag moves the plan\", not \"Pan mode\"",
+          "Name both ways in the same line, once: \"Hold Space to move the plan\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The pen works on the drawing, fingers move it: no tool to choose"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "pan-and-zoom/pinch-and-double-tap",
+          "how": "To look only, two fingers and no tools"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Arrow keys move the view, OK selects"
+        }
+      ],
+      "alternatives": [
+        "zoom-buttons",
+        "overview-map"
+      ],
+      "states": [
+        "default",
+        "select-tool",
+        "desks-selected",
+        "space-held"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "projects",
+        "content",
+        "logistics",
         "any"
       ]
     },

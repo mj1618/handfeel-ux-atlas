@@ -3,7 +3,7 @@
 
 Five steps on one page. The last one signs in for real and names the step that fails.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/developer-apps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/developer-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Platforms whose developers are often beginners, or where support answers the same OAuth questions.
@@ -78,7 +78,7 @@ The same list. Addresses that differ stand below each other, buttons below them.
 ## Also consider
 
 - [Register an app](https://mj1618.github.io/handfeel-ux-atlas/index/types/developer-apps/register-an-app.md): A short form for name, return address and rights. The next page shows the client ID and the secret.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.
 - [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/one-yes-with-plain-rights.md) in Allow an app to use your account (OAuth consent): One page says who asks, what it can and cannot do, then Allow or Cancel.
 - Alternative to [Send an app for review](https://mj1618.github.io/handfeel-ux-atlas/index/types/developer-apps/send-app-for-review.md): A list of what the reviewer needs, what is still missing, and where the app stands on its way to public.
 - Alternative to [Create an app from a manifest](https://mj1618.github.io/handfeel-ux-atlas/index/types/developer-apps/app-manifest.md): Paste a file that describes the app, read in plain words what it will be, and create it.

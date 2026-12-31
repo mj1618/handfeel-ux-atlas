@@ -76,3 +76,4 @@ Boxes show only names and run from top to bottom, two side by side. Links and fi
 - [Visual table designer on a diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/design-on-diagram.md): Drag from one table to another to link them; it asks in words how they belong.
 - [Diagram from text (schema as code)](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/diagram-from-text.md): Type tables and fields as short lines; the diagram beside them draws itself.
 - [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md): Let someone explain how something works, with shapes, lines and few words.
+- Alternative to [Record types and data model editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/record-types-and-links.md) in Database browsers: Add kinds of record, give them fields and link them in plain sentences. See it all as a diagram.

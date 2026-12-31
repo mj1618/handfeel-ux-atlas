@@ -3,7 +3,7 @@
 
 Type "1h 30m" on the task itself and see what is left of the estimate.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Project and support tools where work already lives in tasks or tickets, and estimates matter.
@@ -86,6 +86,8 @@ The same block. Time and day share a row, the note and the button take the full 
 - [Timer with idle correction](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
 - [Weekly timesheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.
 - [Task detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
+- Alternative to [Effort estimate](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/effort-estimate.md) in Task cards, due dates and priority: A small button says how big a task is, in points, sizes or hours, and the column adds them up.
+- Alternative to [Work in timed rounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/work-in-rounds.md): A clock counts down 25 minutes of work on one task, then a short rest, and notes the round.
 
 ## Tested by agents, not by people
 

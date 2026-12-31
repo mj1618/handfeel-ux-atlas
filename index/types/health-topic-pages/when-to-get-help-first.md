@@ -3,7 +3,7 @@
 
 Tick what you have in red, amber and green lists, and one answer says where to go.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Injuries, fever in children, chest pain, bites: topics where people come to ask "do I need help now?"

@@ -3,7 +3,7 @@
 
 Several people add their own things to one order; one person closes it and pays.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Offices, classes, clubs and families: lunches, supplies, uniforms, equipment for new staff.

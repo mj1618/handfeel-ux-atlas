@@ -3,7 +3,7 @@
 
 Everybody who has not accepted yet, with Send again, Copy link and Cancel in each row.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that invite in waves, pay per seat, or see invitations get lost in spam filters.
@@ -91,3 +91,4 @@ Each row becomes a card: email, inviter, role, sent, end, and the three actions 
 - [Members table with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
 - [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/invite-many.md): Paste a list of addresses, check who it found, and send all invitations at once.
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
+- Alternative to [All invite links](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/all-invite-links.md): Every link that lets people in: its role, end, who came through it, and Withdraw for one or all.

@@ -3,7 +3,7 @@
 
 Enter only your mobile number. The request appears on your phone; approve it there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Countries where nearly everybody has the same payment app, and shops with many buyers at a computer.

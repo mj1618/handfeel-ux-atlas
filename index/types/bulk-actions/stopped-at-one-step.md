@@ -3,7 +3,7 @@
 
 One press runs four steps. If one fails, it is named, and you carry on from there.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Actions that touch other systems: ship, invoice and send, close the month, start a new employee

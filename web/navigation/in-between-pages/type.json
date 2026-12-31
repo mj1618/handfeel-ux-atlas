@@ -3,7 +3,7 @@
   "name": "Open in app and leaving pages",
   "section": "navigation",
   "job": "Take someone from this page to an app or another site without losing them.",
-  "summary": "Pages, a dialog and buttons that open an app, offer the browser instead, or say that a link leaves the site.",
+  "summary": "Pages, a dialog, buttons and a browser inside the app: open an app, stay in it, or leave the site knowingly.",
   "usefulness": 40,
   "aka": [
     "interstitial",
@@ -17,7 +17,13 @@
     "leaving notice",
     "external link warning",
     "exit notice",
-    "redirect page"
+    "redirect page",
+    "in-app browser",
+    "web view",
+    "custom tab",
+    "embedded browser",
+    "web page inside an app",
+    "browser bar"
   ],
   "tags": [
     "deep link",
@@ -55,6 +61,11 @@
       "if": "Other people write the links: comments, messages, forums",
       "use": "link-warning-page",
       "because": "It has room for the true address and can stop a dangerous one."
+    },
+    {
+      "if": "People look at an outside page for a moment and then go on in your app",
+      "use": "web-page-inside-the-app",
+      "because": "It lies over the app. Closing it brings them back to the same line."
     },
     {
       "if": "The link is your own and leads somewhere harmless",
@@ -112,6 +123,13 @@
         "Not about apps",
         "Fake and dangerous links",
         "Same page"
+      ],
+      "web-page-inside-the-app": [
+        "Over the app",
+        "One",
+        "You are in it",
+        "Losing your place",
+        "Sheet, pulled down to close"
       ]
     }
   },
@@ -141,7 +159,8 @@
     "text-links",
     "download-pages",
     "quick-contact-marks/smart-app-banner",
-    "menus"
+    "menus",
+    "dialogs"
   ],
   "sources": [
     {
@@ -173,6 +192,22 @@
       "url": "https://pages.nist.gov/leaveNotice/",
       "publisher": "NIST",
       "howUsed": "Names the site you leave and the full address, closes with Cancel or Escape, may go on by itself after some seconds, but not into a new window. Not shown again on the way back.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Overview of Android Custom Tabs",
+      "url": "https://developer.chrome.com/docs/android/custom-tabs",
+      "publisher": "Google",
+      "howUsed": "A browser inside the app that keeps the person’s own sign-ins, with a bar in the colours of the app. Why it beats sending people away or drawing pages yourself. Basis for web-page-inside-the-app.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Web views",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/web-views.md",
+      "publisher": "Apple",
+      "howUsed": "Fine for a short look at a website, with back when people visit several pages, but not a second browser. Basis for the few buttons in the bar.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -753,6 +788,123 @@
         "any",
         "support",
         "content"
+      ]
+    },
+    {
+      "id": "web-page-inside-the-app",
+      "name": "Web page inside the app (in-app browser)",
+      "usefulness": 34,
+      "idea": "A link opens over the app, with address, close and Open in browser. Close brings you back.",
+      "bestFor": "Apps with messages, feeds or orders, where people follow a link for a minute and come back.",
+      "avoidWhen": "The page needs a sign-in, a payment or a long read. Open the real browser: passwords, tabs and history are there.",
+      "tradeoffs": {
+        "gains": [
+          "Back is one press, and the place is kept",
+          "Nobody ends up lost among browser tabs",
+          "The address stays in view, so it is clear whose page it is"
+        ],
+        "costs": [
+          "No tabs, bookmarks or extensions",
+          "People may not be signed in there",
+          "On the web many sites refuse to be shown inside another"
+        ]
+      },
+      "seenIn": [
+        "Android apps with Custom Tabs",
+        "iPhone apps with a web view"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The app stays visible at the top edge, darkened",
+          "Bar of the app, 52 px: Close (a cross), Page before (only from the second page on), the name of the site with a lock, Open in browser",
+          "A thin line under the bar while the page loads",
+          "The other company’s page, which scrolls by itself"
+        ],
+        "flow": [
+          "Press a link in a message: the page rises over the app and loads",
+          "Read, scroll, follow a link: the arrow for the page before appears",
+          "Press the cross, Escape or the dark part, or pull the sheet down: the app is exactly where it was, and the message with the link lights up once",
+          "Or Open in browser: the page moves there and the sheet closes"
+        ],
+        "behaviour": [
+          "Only for links to other sites. Your own pages open as pages of the app",
+          "The bar shows the name of the site, never the title the page gives itself. A press shows the whole address and copies it",
+          "The cross always closes everything, however many pages somebody went. The arrow goes one page back",
+          "Nothing is added to the other page, and what people type there is not read",
+          "Cmd or Ctrl with a click goes straight to the real browser. A setting makes that the rule",
+          "On phones use the browser view of the system, not a bare web view: sign-ins and saved passwords work there",
+          "On the web a frame works only for sites that allow it. Ask first on the server; if not allowed, open a new tab at once",
+          "Sites that ask for a sign-in or a payment are on a list and open in the browser"
+        ],
+        "states": [
+          "Open",
+          "Closed: the app",
+          "Loading: grey lines, the bar works already",
+          "Second page, with the arrow",
+          "This site opens only in your browser",
+          "Did not load: Try again or Open in browser"
+        ],
+        "keyboard": [
+          "Enter on a link: open. The focus is on Close",
+          "Tab: through the bar, then into the page",
+          "Escape: close, the focus is back on the link"
+        ],
+        "phone": "A sheet from below that leaves 64 px of the app in view, with a handle to pull it down. Open in browser is an icon only.",
+        "a11y": [
+          "A dialog named after the site",
+          "Close says where it goes: \"Close and go back to order 4182\"",
+          "The page is its own region: \"Page of another site\""
+        ],
+        "copy": [
+          "\"Open in browser\", not \"Open externally\"",
+          "\"This page is not part of Harrow Kitchen\"",
+          "Reason and way out in one: \"This site opens only in your browser\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The browser view of the system, as a full page or as a sheet"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "A sheet in the middle, or the page beside the app"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "A code to go on with the phone"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Not shown while driving. The link is kept for later"
+        }
+      ],
+      "alternatives": [
+        "text-links/external-link",
+        "leaving-site-dialog",
+        "link-warning-page",
+        "app-shells/browser-button-popup"
+      ],
+      "states": [
+        "default",
+        "closed",
+        "loading",
+        "second-page",
+        "browser-only",
+        "failed"
+      ],
+      "height": 680,
+      "width": "full",
+      "apps": [
+        "any",
+        "support",
+        "commerce",
+        "projects"
       ]
     }
   ],

@@ -83,3 +83,4 @@ Figures two by two, the curve lower, part buttons 44 px high, then parts and sou
 - [Content list with figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/content-list-with-figures.md): One row per video or post: who can see it, views, and comments to answer.
 - [Funnels and retention](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md): See where people drop out, and whether customers stay.
 - [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.
+- Alternative to [Figures under my own post (post insights)](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/figures-under-my-post.md) in Social posts and likes: Only the writer sees a line with views, saves and shares. A press shows where readers came from.

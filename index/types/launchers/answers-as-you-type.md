@@ -3,7 +3,7 @@
 
 Type a sum, a unit, a currency, a time or a date. The answer is the first row, Enter copies it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where people work with amounts, measures and dates all day: accounting, trade, clinics, travel.

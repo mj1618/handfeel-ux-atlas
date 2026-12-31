@@ -3,7 +3,7 @@
 
 Doors side by side by the hour, with a list of trucks that wait, are late or come next and one button for each.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: A warehouse with 3 to 15 doors and trucks that book a time

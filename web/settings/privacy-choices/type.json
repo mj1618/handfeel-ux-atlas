@@ -3,7 +3,7 @@
   "name": "Privacy settings and data requests",
   "section": "settings",
   "job": "See what is kept about me, change what it is used for, and get a copy or have it deleted.",
-  "summary": "Consent page, levels, what leaves the device, download, data overview, activity, auto-delete, access log, requests.",
+  "summary": "Consent page and record, levels, what leaves the device, download, overview, activity, auto-delete, log, requests.",
   "usefulness": 56,
   "aka": [
     "privacy settings",
@@ -38,7 +38,11 @@
     "balanced or strict",
     "site exceptions",
     "exception per website",
-    "allow list"
+    "allow list",
+    "consent record",
+    "consent log",
+    "proof of consent",
+    "consent receipt"
   ],
   "tags": [
     "privacy",
@@ -49,7 +53,8 @@
     "delete data",
     "retention",
     "access log",
-    "compliance"
+    "compliance",
+    "consent log"
   ],
   "decide": [
     {
@@ -101,6 +106,11 @@
       "if": "There are many technical settings, and most people only want more or less protection",
       "use": "levels-with-exceptions",
       "because": "One choice sets them all, and one partner or site can differ when something breaks. Not tested yet."
+    },
+    {
+      "if": "Somebody asks “when did I agree to that?”, or you have changed the wording",
+      "use": "proof-of-consent",
+      "because": "Each yes and no is kept with its date, place and exact text, and shows who has not answered the new one."
     }
   ],
   "compare": {
@@ -192,6 +202,14 @@
         "The level of one partner",
         "Good: one level at a time",
         "Medium: every level must hold"
+      ],
+      "proof-of-consent": [
+        "Who agreed to what, and when?",
+        "Your own staff",
+        "When asked, or new wording",
+        "One answer is added, never changed",
+        "Works; list, then person",
+        "Medium: keep every version"
       ]
     }
   },
@@ -216,7 +234,9 @@
     "Asking for an identity card when the person is already signed in. A password or a code is enough.",
     "A file with everything about somebody that anyone with the link can open. Ask for the sign-in, and let the link end.",
     "Periods and rights written as if one law held everywhere. Take the days and the reasons from the law that applies to you.",
-    "Levels with nice names and no list of what they do. People choose the middle and learn what it meant when something breaks."
+    "Levels with nice names and no list of what they do. People choose the middle and learn what it meant when something breaks.",
+    "Storing only a yes or a no. Without the wording, the date and the place nobody can say later what the yes was for.",
+    "Taking an old yes as a yes to a new text. Ask again, and keep to the old limits until there is an answer."
   ],
   "usedIn": [
     "settings-pages/menu-and-page",
@@ -233,7 +253,8 @@
     "confirmations",
     "notification-preferences",
     "integrations",
-    "change-history"
+    "change-history",
+    "terms-consent"
   ],
   "sources": [
     {
@@ -409,6 +430,22 @@
       "url": "https://support.microsoft.com/en-us/microsoft-edge/learn-about-tracking-prevention-in-microsoft-edge-5ac125e8-9b90-8d59-fa2c-7f2e9a44d869",
       "publisher": "Microsoft",
       "howUsed": "Three levels with one recommended, and an exception for a trusted site from the settings or from the address bar. Basis for levels-with-exceptions.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Art. 7 GDPR: Conditions for consent",
+      "url": "https://gdpr-info.eu/art-7-gdpr/",
+      "publisher": "intersoft consulting",
+      "howUsed": "Whoever uses the data has to be able to show that the person agreed, and taking it back must be as easy as giving it. The reason for proof-of-consent.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Consent Database: JS documentation",
+      "url": "https://www.iubenda.com/en/help/6473-consent-solution-getting-started",
+      "publisher": "iubenda",
+      "howUsed": "Each record holds the person, the notices with their version, the choices, and as proof the content of the form. Basis for the entries in proof-of-consent.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1594,6 +1631,124 @@
         "any",
         "health",
         "content"
+      ]
+    },
+    {
+      "id": "proof-of-consent",
+      "name": "Consent record (proof of consent)",
+      "usefulness": 39,
+      "origin": "sourced",
+      "idea": "Staff side: every yes and no of a person with date, place and the exact text they saw.",
+      "bestFor": "Shops, clinics, schools and newsletters that need consent and may have to show it.",
+      "avoidWhen": "You only use what is needed to deliver, so nobody has to agree to anything.",
+      "tradeoffs": {
+        "gains": [
+          "A question from a customer is answered in a minute, with the wording",
+          "New wording has a list of people who still have to answer",
+          "Answers by phone or on paper stand in the same place"
+        ],
+        "costs": [
+          "Every version of every text has to be kept",
+          "One more store of personal data, with its own limits",
+          "Old answers without a wording cannot be mended"
+        ]
+      },
+      "seenIn": [
+        "iubenda Consent Database"
+      ],
+      "spec": {
+        "anatomy": [
+          "Three tabs: By person, By text, Not answered with a number",
+          "By person: search by name or email, people, and the chosen one",
+          "Person: a short table of what counts now (use, Yes or No, since when), then every answer, newest first",
+          "An open answer: a copy of what was on the screen or paper with the pressed button marked, version of the text, page, who, number of the entry, and “Copy as proof”",
+          "By text: each wording with its dates, what changed marked in it, how many said yes, no, or have not answered",
+          "Not answered: person, which version they agreed to, when they were asked, days waited, and Ask again or Set to No",
+          "“Add an answer”: for what, the text to read out, Yes or No, how they told you"
+        ],
+        "flow": [
+          "Search the person and open the answer in question",
+          "Read what they saw, and copy the proof into the reply",
+          "Somebody calls to say no: Add an answer, read the text out, choose No, By phone",
+          "After new wording: open Not answered, ask all again, and set to No whoever has waited too long"
+        ],
+        "behaviour": [
+          "Entries are only ever added. A mistake is mended by a new entry, and the old one stays",
+          "What counts is the newest answer for each use. No answer counts as No",
+          "An answer belongs to the version shown at that moment, not to the newest one",
+          "A yes to an older text keeps its old limits until the newest one is answered",
+          "The number of days before no answer becomes No is set by the company. In the demo it is 21",
+          "Asking again is possible once a day per person",
+          "Sorted by longest wait first. Overdue ones are red with the number of days",
+          "“Copy as proof” gives one paragraph of plain text: entry, person, answer, date, time, place, version and wording",
+          "Entries are deleted with the person’s data, or when your own period ends",
+          "Only staff who handle privacy requests can open this page, and each opening is logged"
+        ],
+        "states": [
+          "A person with an open answer",
+          "Nothing recorded: everything is off",
+          "By text, with the changes marked",
+          "Not answered, two overdue",
+          "Adding an answer",
+          "Nobody by that name",
+          "Everybody has answered"
+        ],
+        "keyboard": [
+          "Arrow keys: between the tabs",
+          "Tab: search, people, then answers",
+          "Enter on an answer: open or close it",
+          "Escape: close the dialog"
+        ],
+        "phone": "First search and people, then the person on a page of its own with a way back. In an answer the copy of the screen stands above the details. The table becomes cards.",
+        "a11y": [
+          "Answers are buttons that say whether they are open",
+          "The marked button in the copy is also said in words: “Answer given: Yes”",
+          "Changes in a text are real ins and del elements, underlined and struck through",
+          "Overdue is a word with a number, not only red"
+        ],
+        "copy": [
+          "Yes and No, the words on the button",
+          "“What was on the screen”, “What was on the paper”, “What was read out”",
+          "“Never answered, so it counts as No”",
+          "“Added to the record. Earlier answers stay as they were.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "People first, then one person. Good for looking something up during a call"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "A form to sign in the shop, which writes its own entry with the wording"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "The signed form, scanned and tied to the entry"
+        }
+      ],
+      "alternatives": [
+        "consent-settings-page",
+        "data-request-desk",
+        "terms-consent"
+      ],
+      "states": [
+        "default",
+        "nothing-recorded",
+        "by-text",
+        "not-answered",
+        "adding"
+      ],
+      "height": 840,
+      "width": "full",
+      "apps": [
+        "any",
+        "commerce",
+        "health",
+        "education"
       ]
     }
   ],

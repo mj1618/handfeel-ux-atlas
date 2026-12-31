@@ -5,12 +5,12 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Shop: products, orders, stock, checkout
 
-- Screens: product-listings, product-pages, baskets, shop-home-pages, shop-category-pages, point-of-sale, buying-choices, campaign-pages
-- Parts: product-option-pickers, promotion-sections, basket-extras, selling-forms, pickup-dropoff, product-personalisers, virtual-try-on, beauty-furniture-and-flower-shops
+- Screens: product-listings, product-pages, baskets, shop-category-pages, point-of-sale, buying-choices, selling-forms, campaign-pages
+- Parts: price-displays, product-option-pickers, promotion-sections, product-zoom, basket-extras, pickup-dropoff, product-personalisers, virtual-try-on
 
 ## Accounting: invoices, bills, bank, reports
 
-- Screens: customer-profiles, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, stock-dashboards
+- Screens: approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, pay-runs, automation-runs, stock-dashboards
 - Parts: invoice-editors, bank-reconciliation, financial-reports, chart-of-accounts, tax-returns, expense-logs, closing-the-books, correct-transactions
 
 ## CRM: contacts, deals, quotes
@@ -26,7 +26,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: invoice-editors, gantt, project-settings, hours-reports, sales-targets, prioritise-ideas, job-costing, transcription
+- Parts: gantt, project-settings, hours-reports, job-sheets, sales-targets, linked-tasks, prioritise-ideas, job-costing
 
 ## Booking: appointments, reservations, calendars
 
@@ -35,13 +35,13 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Banking: accounts, payments, cards
 
-- Screens: faq-pages, help-centres, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals
+- Screens: faq-pages, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals, selling-forms
 - Parts: company-cards, send-money, savings-goals, expense-logs, scheduled-payments, virtual-cards, account-top-ups, bank-card-help
 
 ## HR: staff, leave, rosters, pay
 
-- Screens: team-wiki-pages, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages, candidate-pages, attendance
-- Parts: leave, pay-runs, hiring, performance-reviews, staff-news, quizzes, course-builders, staff-recognition
+- Screens: team-wiki-pages, pay-runs, hiring, hr-screen, job-board-pages, course-home-pages, candidate-pages, attendance
+- Parts: change-history, leave, rosters, performance-reviews, staff-news, quizzes, course-builders, staff-recognition
 
 ## Analytics: reports, charts, metrics
 
@@ -60,12 +60,12 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Education: courses, lessons, students
 
-- Screens: social-feeds, event-pages, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages, video-galleries
-- Parts: text-editors, content-moderation, campaigns, media-players, hiring, quizzes, door-check-in, student-records
+- Screens: social-feeds, event-pages, page-builders, hiring, education-screen, course-home-pages, forum-home-pages, lesson-pages
+- Parts: text-editors, share-dialogs, content-moderation, campaigns, media-players, quizzes, door-check-in, student-records
 
 ## Property: listings, tenants, viewings
 
-- Screens: approvals, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
+- Screens: project-home-pages, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
 - Parts: getting-paid, bills-expenses, map-parts, inspections, job-sheets, model-and-plan-viewers, place-facts-and-photos, price-history-and-advice
 
 ## Logistics: shipments, routes, warehouse

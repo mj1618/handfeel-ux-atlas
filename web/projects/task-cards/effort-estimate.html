@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effort estimate</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 32px; align-content: start; }
+  .cap { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .stage p, .stage ul { margin: 0; padding: 0; list-style: none; }
+/* how big a task is */
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .col__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 0 2px 10px; min-height: 34px; } .col__h h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; margin-right: auto; } .sum { font-size: var(--fs-16); font-weight: 600; font-variant-numeric: tabular-nums; } .sum.is-new { animation: flash 1.2s ease-out; } @keyframes flash { 0%, 40% { background: var(--wash-accent); box-shadow: 0 0 0 4px var(--wash-accent); } }
+  .open { flex-basis: 100%; text-align: right; font-size: var(--fs-13); color: var(--text-muted); min-height: 18px; line-height: 18px; }
+  .cards { display: grid; gap: 8px; }
+  .card { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow-wrap: anywhere; } .card > div { display: flex; align-items: center; gap: 8px; } .card .ui-avatar { margin-left: auto; }
+  .size { min-width: 36px; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; } .size:hover, .size[aria-expanded="true"] { background: var(--wash-2); } .size.none { font-weight: 400; border-style: dashed; color: var(--text-muted); } span.size { display: inline-grid; place-items: center; border-color: transparent; background: var(--wash-1); cursor: default; }
+  .real { display: grid; } .real li { display: grid; grid-template-columns: minmax(0, 1fr) 200px 132px; gap: 4px 20px; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--line); } .real li:last-child { border: 0; }
+  .track { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); } .track i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--line-field); } .track b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+  .real small { font-size: var(--fs-13); text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); } .real .over { color: var(--bad); }
+  #m { min-width: 236px; } #rng { width: 300px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 639px) { .stage { padding: 20px 16px 32px; gap: 28px; } .cols { grid-template-columns: minmax(0, 1fr); } .size { min-height: 44px; min-width: 48px; } .real li { grid-template-columns: minmax(0, 1fr) auto; } .track { grid-row: 2; grid-column: 1 / -1; } #rng { width: auto; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="top"><h1 class="cap">How big is each task?</h1><span class="ui-segment" role="group" aria-label="Estimate in" id="unit"><button data-value="points" aria-pressed="true">Points</button><button data-value="sizes" aria-pressed="false">Sizes</button><button data-value="range" aria-pressed="false">Hours, from to</button></span></div>
+  <div class="cols" id="cols"></div>
+  <section><h2 class="cap" style="margin-bottom:4px">Afterwards: the estimate next to the real time</h2><ul class="real" id="real"></ul></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m" popover aria-label="Estimate"></div>
+<div class="ui-popover ui-popover--sheet" id="rng" popover aria-label="Estimate in hours"></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const TEAM = { dana: ['Dana Whitlock', 'DW', 1], malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], tom: ['Tom Becker', 'TB', 3] };
+const face = (id) => id ? `<span class="ui-avatar ui-avatar--xs ui-avatar--${TEAM[id][2]}" title="${TEAM[id][0]}">${TEAM[id][1]}</span>` : '';
+const many = (n, one) => `${n} ${n === 1 ? one : `${one}s`}`;
+// One scale of five steps; points and sizes are two names for the same step
+const PTS = [1, 2, 3, 5, 8], SIZES = ['XS', 'S', 'M', 'L', 'XL'], MEAN = ['An hour or two', 'Half a day', 'One day', 'Two or three days', 'A week. Better split it'];
+const FROM = [[1, 2], [3, 5], [6, 9], [14, 24], [30, 50]]; // hours suggested for a step
+const COLS = ['This week', 'Next week'];
+const T = [['Fix the contact form on the Bellbird site', 0, 1, 'malik'], ['Send the proposal to Okafor and Daughters', 0, 0, 'dana'], ['Move the site to the new server', 0, 3, 'malik'], ['Check that every old page address still leads somewhere sensible after the move', 0, null, 'tom'],
+  ['Design the new home page', 1, 3, 'priya'], ['Write the text for the pricing page', 1, 2, 'dana'], ['Collect logos and photos from the client', 1, null, '']].map(([t, col, s, who], i) => ({ i, t, col, s, who, r: s === null ? null : [...FROM[s]] }));
+const REAL = [['Set up the test site', 3, 3.5], ['Import 240 products', 5, 8.5], ['Write the help page about signing in', 4, 2.5]];
+let unit = 'points', cur = null;
+const has = (x) => (unit === 'range' ? x.r : x.s !== null), text = (x) => !has(x) ? 'Estimate' : unit === 'points' ? PTS[x.s] : unit === 'sizes' ? SIZES[x.s] : x.r[0] === x.r[1] ? `${x.r[0]} h` : `${x.r[0]} to ${x.r[1]} h`;
+const said = (x) => !has(x) ? 'No estimate' : unit === 'points' ? many(PTS[x.s], 'point') : unit === 'sizes' ? `Size ${SIZES[x.s]}` : `${x.r[0]} to ${x.r[1]} hours`;
+function sum(col) {
+  const l = T.filter((x) => x.col === col && has(x)); if (!l.length) return 'Nothing yet';
+  if (unit === 'points') return many(l.reduce((n, x) => n + PTS[x.s], 0), 'point');
+  if (unit === 'sizes') return SIZES.map((s, i) => [l.filter((x) => x.s === i).length, s]).filter(([n]) => n).reverse().map(([n, s]) => `${n} ${s}`).join(', ');
+  return `${l.reduce((n, x) => n + x.r[0], 0)} to ${l.reduce((n, x) => n + x.r[1], 0)} hours`;
+}
+const button = (x) => ui.state === 'view-only' ? `<span class="size" role="img" aria-label="${said(x)}">${has(x) ? text(x) : 'None'}</span>` : `<button type="button" class="size${has(x) ? '' : ' none'}" data-i="${x.i}" aria-haspopup="${unit === 'range' ? 'dialog' : 'menu'}" aria-label="${said(x)}. Change the estimate of ${esc(x.t)}">${text(x)}</button>`;
+function heads(flash) { COLS.forEach((_, c) => { const s = $(`[data-sum="${c}"]`), t = sum(c), n = T.filter((x) => x.col === c && !has(x)).length; if (s.textContent !== t) { s.textContent = t; if (flash) { s.classList.remove('is-new'); void s.offsetWidth; s.classList.add('is-new'); ui.say(`${COLS[c]}: ${t}`); } } $(`[data-open="${c}"]`).textContent = n ? `${many(n, 'task')} not counted, no estimate` : ''; }); }
+function draw() {
+  $('#cols').innerHTML = COLS.map((c, n) => `<section aria-label="${c}"><div class="col__h"><h2>${c}</h2><span class="sum" data-sum="${n}"></span><span class="open" data-open="${n}"></span></div><ul class="cards">${T.filter((x) => x.col === n).map((x) => `<li class="card"><span>${esc(x.t)}</span><div data-at="${x.i}">${button(x)}${face(x.who)}</div></li>`).join('')}</ul></section>`).join(''); heads();
+}
+const put = (x) => { $(`[data-at="${x.i}"] .size`).outerHTML = button(x); heads(true); $(`[data-at="${x.i}"] .size`).focus({ preventScroll: true }); };
+function set(x, change) { const was = [x.s, x.r && [...x.r]]; change(); if (JSON.stringify(was) === JSON.stringify([x.s, x.r])) return $(`[data-at="${x.i}"] .size`).focus(); put(x); ui.toast(has(x) ? `Now ${said(x).toLowerCase().replace(/size (\w+)/, (_, s) => `size ${s.toUpperCase()}`)}` : 'Estimate taken off', { action: 'Undo', onAction() { [x.s, x.r] = was; put(x); } }); }
+const step = (x, s) => set(x, () => { x.s = s; x.r = s === null ? null : [...FROM[s]]; });
+let shut = 0; for (const p of [$('#m'), $('#rng')]) p.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') shut = performance.now(); });
+function openAt(b) {
+  if (cur?.b === b && performance.now() - shut < 250) return; const x = T[+b.dataset.i]; cur = { b, x };
+  if (unit !== 'range') {
+    $('#m').innerHTML = PTS.map((p, i) => `<button type="button" class="ui-menu__item" role="menuitemradio" data-s="${i}" aria-checked="${x.s === i}">${ui.icon('check')}<span><b>${unit === 'points' ? p : SIZES[i]}</b></span><span class="ui-menu__end">${MEAN[i]}</span></button>`).join('') + `<div class="ui-menu__sep"></div><button type="button" class="ui-menu__item" role="menuitemradio" data-s="" aria-checked="${x.s === null}">${ui.icon('check')}<span>No estimate</span></button>`;
+    ui.show($('#m'), b); queueMicrotask(() => ($('[aria-checked="true"]', $('#m')) ?? $('button', $('#m'))).focus()); return;
+  }
+  $('#rng').innerHTML = `<form class="ui-stack"><div class="pair"><div class="ui-field"><label class="ui-label" for="lo">If all goes well</label><div class="ui-control"><input class="ui-input ui-input--num" id="lo" inputmode="decimal" value="${x.r?.[0] ?? ''}" autofocus autocomplete="off"><span class="ui-control__affix">h</span></div></div><div class="ui-field"><label class="ui-label" for="hi">If it goes badly</label><div class="ui-control"><input class="ui-input ui-input--num" id="hi" inputmode="decimal" value="${x.r?.[1] ?? ''}" autocomplete="off"><span class="ui-control__affix">h</span></div></div></div><p class="ui-help" id="rh" role="status">Far apart? Then something is not clear yet.</p><div class="ui-row" style="justify-content:flex-end">${x.r ? '<button class="ui-btn ui-btn--ghost" type="button" data-off>No estimate</button>' : ''}<button class="ui-btn ui-btn--primary">Set</button></div></form>`;
+  ui.show($('#rng'), b); queueMicrotask(() => { $('#lo').focus(); $('#lo').select(); });
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.matches('.size')) openAt(b); if (b.dataset.s !== undefined) { ui.hide($('#m')); step(cur.x, b.dataset.s === '' ? null : +b.dataset.s); } if ('off' in b.dataset) { ui.hide($('#rng')); set(cur.x, () => { cur.x.r = null; cur.x.s = null; }); } });
+$('#rng').addEventListener('submit', (e) => { e.preventDefault(); const f = [$('#lo'), $('#hi')], v = f.map((i) => Number(i.value.trim().replace(',', '.').replace(/h$/, ''))); const bad = f.findIndex((i, n) => !i.value.trim() || !(v[n] > 0)); if (bad >= 0) { f[bad].setAttribute('aria-invalid', 'true'); f[bad].focus(); $('#rh').className = 'ui-error'; $('#rh').textContent = 'Write both as hours, such as 6 or 1.5'; return; } v.sort((a, b) => a - b); ui.hide($('#rng')); set(cur.x, () => { cur.x.r = v; const mid = (v[0] + v[1]) / 2, n = FROM.findIndex(([, b]) => mid <= b); cur.x.s = n < 0 ? 4 : n; }); });
+$('#rng').addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
+// On a focused estimate: the number of points (or 1 to 5 for XS to XL) sets it, 0 takes it off, E opens
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const inMenu = e.target.closest?.('#m'), b = e.target.closest?.('button.size'); if (!inMenu && !b) return; const x = inMenu ? cur.x : T[+b.dataset.i];
+  const s = e.key === '0' ? null : unit === 'points' ? PTS.indexOf(+e.key) : /^[1-5]$/.test(e.key) ? +e.key - 1 : -1;
+  if (/^\d$/.test(e.key) && s !== -1 && unit !== 'range') { e.preventDefault(); e.stopPropagation(); if (inMenu) ui.hide($('#m')); step(x, s); } else if (b && e.key.toLowerCase() === 'e') { e.preventDefault(); b.click(); } }, true);
+$('#unit').addEventListener('ui:change', (e) => { unit = e.detail.value; draw(); });
+const h = (n) => `${n} h`;
+$('#real').innerHTML = REAL.map(([t, est, real]) => { const top = 10, d = real - est; return `<li><span>${t}</span><span class="track" role="img" aria-label="Estimated ${est} hours, took ${real}"><i style="width:${real / top * 100}%"></i><b style="left:${est / top * 100}%"></b></span><small>${h(real)} of ${h(est)}<br><span class="${d > est * .25 ? 'over' : ''}">${d > 0 ? `${h(d)} over` : `${h(-d)} under`}</span></small></li>`; }).join('');
+const show = () => $('[data-i="2"]').click();
+document.addEventListener('ui:state', () => { unit = { sizes: 'sizes', range: 'range', 'range-open': 'range' }[ui.state] ?? 'points'; $$('#unit button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === unit)); draw(); });
+if (window.hf?.preview || /open$/.test(ui.state)) addEventListener('load', () => setTimeout(show, 60));
+</script>
+</body>
+</html>

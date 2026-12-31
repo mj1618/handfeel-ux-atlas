@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn a 3D model</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== The shop's frame, the same in every option ==== */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1280px; margin-inline: auto; padding-inline: 32px; }
+.bar { display: flex; align-items: center; gap: 28px; height: 60px; padding-inline: 32px; border-bottom: 1px solid var(--line); }
+.bar__brand { color: var(--text); font-size: 18px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-decoration: none; padding-block: 8px; }
+a.ui-link { display: inline-block; padding-block: 2px; }
+.bar nav { display: flex; gap: 2px; } .bar nav a { padding: 8px 10px; border-radius: var(--r-md); color: var(--text); text-decoration: none; } .bar nav a:hover { background: var(--wash-1); }
+.bar__basket { margin-left: auto; gap: 6px; } .bar__basket b:empty { display: none; }
+.lines li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .lines .pic { width: 56px; height: 56px; border-radius: var(--r-md); }
+.sums { display: grid; gap: 6px; width: 100%; } .sums div { display: flex; justify-content: space-between; gap: 16px; } .sums .is-total { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; min-height: 24px; }
+.pic { display: block; background: var(--tile); overflow: hidden; } .art { display: block; width: 100%; height: 100%; }
+@media (max-width: 720px) { .wrap { padding-inline: 16px; } .bar { height: 56px; padding-inline: 16px 8px; } .bar nav { display: none; } button.ui-link { min-height: 36px; } }
+/* ==== Drawings, coloured from the theme. --ink stays dark and --paper light in every theme. ==== */
+:root { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), color-mix(in oklab, var(--text) 92%, var(--bg))); --warm: color-mix(in oklab, var(--warn) 72%, var(--bad)); }
+:root { --tile: light-dark(color-mix(in oklab, var(--warm) 7%, var(--surface-2)), color-mix(in oklab, var(--ink) 24%, var(--paper))); --band: light-dark(color-mix(in oklab, var(--warm) 7%, var(--surface-2)), color-mix(in oklab, var(--text) 12%, var(--surface))); }
+:root { --navy: color-mix(in oklab, var(--c1) 48%, var(--ink)); --clay: color-mix(in oklab, var(--warm) 62%, color-mix(in oklab, var(--paper) 40%, var(--ink))); --olive: color-mix(in oklab, var(--good) 34%, color-mix(in oklab, var(--ink) 58%, var(--paper))); --sand: color-mix(in oklab, var(--warm) 26%, color-mix(in oklab, var(--paper) 84%, var(--ink))); --coal: color-mix(in oklab, var(--ink) 78%, var(--paper)); --sky: color-mix(in oklab, var(--c1) 42%, color-mix(in oklab, var(--paper) 76%, var(--ink))); }
+.art .b { fill: var(--b); } .art .d { fill: color-mix(in oklab, var(--b) 80%, var(--ink)); } .art .dd { fill: color-mix(in oklab, var(--b) 58%, var(--ink)); } .art .l { fill: color-mix(in oklab, var(--b) 86%, var(--paper)); }
+.art .m { fill: color-mix(in oklab, var(--ink) 34%, var(--paper)); } .art .p { fill: var(--paper); } .art .k { fill: var(--coal); } .art .sh { fill: color-mix(in oklab, var(--ink) 16%, var(--tile)); }
+.art .s { fill: none; stroke: color-mix(in oklab, var(--b) 62%, var(--paper)); stroke-width: 1; stroke-dasharray: 3 2; } .art .z { fill: none; stroke: color-mix(in oklab, var(--b) 50%, var(--ink)); stroke-width: 2.4; stroke-linecap: round; } .art .h { fill: none; stroke: color-mix(in oklab, var(--b) 58%, var(--ink)); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; } .art .mm { fill: none; stroke: color-mix(in oklab, var(--ink) 40%, var(--paper)); stroke-width: 5; stroke-linejoin: round; }
+/* ==== The product page around it, the same in every option ==== */
+.pdp { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 48px; align-items: start; padding-block: 24px 48px; }
+.buy { display: grid; gap: 16px; } .buy h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .buy .price { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .buy .ui-btn { width: 100%; }
+.buy ul { display: grid; gap: 6px; padding-top: 16px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .buy li { display: flex; gap: 8px; } .buy li .ui-icon { flex: none; }
+.thumbs { display: flex; gap: 10px; } .thumbs button { flex: 0 1 96px; min-width: 0; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--r-md); background: var(--tile); overflow: hidden; cursor: pointer; } .thumbs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .thumbs [aria-current] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+.art text { font-family: var(--font-ui); fill: var(--coal); } .weave { fill: none; stroke: color-mix(in oklab, var(--navy) 78%, var(--paper)); stroke-width: .5; } .mesh { fill: color-mix(in oklab, var(--navy) 54%, var(--ink)); }
+.art .teeth { fill: none; stroke: color-mix(in oklab, var(--ink) 30%, var(--paper)); stroke-width: 5; stroke-dasharray: 1.6 1.6; } .art .tape { fill: none; stroke: color-mix(in oklab, var(--b) 56%, var(--ink)); stroke-width: 12; stroke-linecap: round; } .art .st { fill: none; stroke: color-mix(in oklab, var(--b) 55%, var(--paper)); stroke-width: 1.3; stroke-dasharray: 5 3; } .art .in { fill: color-mix(in oklab, var(--warm) 34%, color-mix(in oklab, var(--paper) 78%, var(--ink))); } .art .in2 { fill: color-mix(in oklab, var(--warm) 38%, color-mix(in oklab, var(--paper) 56%, var(--ink))); }
+.art .skin { fill: color-mix(in oklab, var(--warm) 34%, color-mix(in oklab, var(--paper) 82%, var(--ink))); } .art .hair { fill: color-mix(in oklab, var(--warm) 22%, color-mix(in oklab, var(--ink) 82%, var(--paper))); } .art .shirt { fill: color-mix(in oklab, var(--warm) 14%, color-mix(in oklab, var(--paper) 88%, var(--ink))); } .art .shirt2 { fill: color-mix(in oklab, var(--warm) 14%, color-mix(in oklab, var(--paper) 78%, var(--ink))); } .art .trouser { fill: color-mix(in oklab, var(--ink) 58%, var(--paper)); }
+@media (max-width: 860px) { .pdp { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 0 40px; } .thumbs button { flex-basis: 60px; } }
+.shot { position: relative; height: min(600px, calc(100vw - 32px)); border-radius: var(--r-lg); background: var(--tile); overflow: hidden; } .left { display: grid; gap: 12px; min-width: 0; }
+@media (max-width: 720px) { .left > .shot { margin-inline: -16px; height: min(100vw, 460px); border-radius: 0; } }
+/* ==== This option ==== */
+.shot { touch-action: pan-y; cursor: grab; } .left > .shot { height: min(540px, calc(100vw - 32px)); } .shot.is-turning { cursor: grabbing; } .shot canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .shot[data-flat] { cursor: default; touch-action: auto; display: grid; place-items: center; }
+.hint { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: flex; align-items: center; gap: 6px; padding: 6px 14px 6px 10px; border-radius: 99px; background: var(--surface); font-size: var(--fs-13); font-weight: 500; line-height: 20px; white-space: nowrap; pointer-events: none; } .hint[hidden], .load[hidden] { display: none; }
+.near { position: absolute; right: 12px; top: 12px; display: grid; gap: 4px; } .near .ui-btn { background: var(--surface); }
+.load { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: grid; gap: 6px; width: min(280px, calc(100% - 32px)); padding: 10px 14px; border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-13); }
+.stops { display: flex; gap: 8px; align-items: center; min-width: 0; } .stops .ui-segment { min-width: 0; overflow-x: auto; scrollbar-width: none; } .stops .ui-segment button { white-space: nowrap; flex: none; } .word { min-height: 44px; margin: 0; text-wrap: pretty; } .word b { font-weight: var(--fw-strong); }
+.dots { display: flex; gap: 8px; } .dots label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; } .dots input { appearance: none; position: absolute; inset: 0; margin: 0; cursor: pointer; border-radius: 50%; } .dots span { width: 30px; height: 30px; border-radius: 50%; background: var(--dot); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 30%, transparent); } .dots :checked + span { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); } .dots input:focus-visible { outline: 2px solid var(--accent); } .buy .opts { display: grid; gap: 14px; } .buy .opts .ui-label { display: block; } .buy .dots { margin: 2px 0 0 -7px; } .buy .ui-choice { justify-self: start; }
+.left { grid-template-columns: minmax(0, 1fr); } @media (max-width: 720px) { #l, #r { display: none; } .left > .shot { height: min(100vw, 460px); } .stops .ui-segment { flex: 1; } .hint { bottom: 10px; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="bar__brand" href="#x">Halden</a><nav aria-label="Shop"><a href="#x">New</a><a href="#x">Backpacks</a><a href="#x">Travel</a><a href="#x">Work</a><a href="#x">Sale</a></nav><button class="ui-btn ui-btn--ghost bar__basket" id="basket-open" data-ui-dialog="basket"><i data-ui-icon="cart"></i><span>Basket</span><b class="ui-num" id="basket-n"></b></button></header>
+<main class="wrap pdp"><div class="left"><div class="shot" id="shot" tabindex="0" role="application" aria-roledescription="3D model" aria-label="Weekday backpack in 3D. Arrow keys turn it, plus and minus zoom, 0 goes back to the front."><canvas id="cv" aria-hidden="true"></canvas><span class="hint" id="hint"><i data-ui-icon="refresh sm"></i><span id="how">Drag to turn, any way</span></span><div class="near" id="near"><button class="ui-btn ui-btn--icon" id="in" aria-label="Closer"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--icon" id="out" aria-label="Further away"><i data-ui-icon="minus"></i></button></div><div class="load" id="load" hidden><span id="load-n" role="status"></span><progress class="ui-progress" id="bar" max="100" value="0" aria-label="Loading"></progress></div></div>
+  <div id="under"><div class="stops"><button class="ui-btn ui-btn--icon" id="l" aria-label="Stop before"><i data-ui-icon="chevron-left"></i></button><span class="ui-segment" role="group" aria-label="Go to" id="stops"></span><button class="ui-btn ui-btn--icon" id="r" aria-label="Next stop"><i data-ui-icon="chevron-right"></i></button></div><p class="word" id="word" role="status" style="margin-top:12px"></p></div></div><div class="buy" id="buy"></div></main>
+<dialog class="ui-dialog ui-dialog--drawer" id="basket"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Your basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="basket-body"></div><div class="ui-dialog__foot" id="basket-foot"></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const cash = (n) => ui.money(n).replace(/\.00$/, '');
+const svg = (box, inside, tint, label) => `<svg class="art" viewBox="${box}" style="--b:var(--${tint})" ${label ? `role="img" aria-label="${ui.escape(label)}"` : 'aria-hidden="true"'}>${inside}</svg>`;
+const BAGS = {
+  pack: '<ellipse class="sh" cx="100" cy="180" rx="62" ry="6"/><path class="h" d="M84 30c0-16 32-16 32 0"/><path class="d" d="M42 96h10v62H42c-4 0-6-3-6-8v-44c0-6 2-10 6-10zM148 96h10c4 0 6 4 6 10v44c0 5-2 8-6 8h-10z"/><path class="b" d="M48 74c0-34 20-48 52-48s52 14 52 48v88c0 11-6 17-17 17H65c-11 0-17-6-17-17z"/><path class="z" d="M58 80c2-26 16-38 42-38s40 12 42 38"/><path class="l" d="M60 108h80v48c0 8-4 12-12 12H72c-8 0-12-4-12-12z"/><path class="z" d="M62 118h76"/><path class="s" d="M64 124v32c0 6 2 8 8 8h56c6 0 8-2 8-8v-32"/><path class="m" d="M66 116h4v9h-4z"/><path class="p" d="M89 136h22v10H89z"/>',
+  case: '<ellipse class="sh" cx="100" cy="184" rx="56" ry="5"/><path class="mm" d="M84 44V14h32v30"/><path class="k" d="M64 172h12v10H64zM124 172h12v10h-12z"/><rect class="b" x="52" y="40" width="96" height="136" rx="13"/><path class="d" d="M66 42h4v132h-4zM81 41h4v134h-4zM98 41h4v134h-4zM115 41h4v134h-4zM130 42h4v132h-4z"/><path class="k" d="M84 40h32v5H84z"/><path class="m" d="M144 98h7v20h-7z"/><path class="p" d="M88 58h24v9H88z"/>',
+  weekender: '<ellipse class="sh" cx="100" cy="172" rx="86" ry="6"/><path class="h" d="M66 88V64c0-22 68-22 68 0v24"/><path class="b" d="M18 104c0-18 12-26 30-26h104c18 0 30 8 30 26l-4 54c-1 8-6 12-14 12H36c-8 0-13-4-14-12z"/><path class="dd" d="M20 138h160l-2 20c-1 8-6 12-14 12H36c-8 0-13-4-14-12z"/><path class="z" d="M36 90h128"/><path class="d" d="M58 90h15v48H58zM127 90h15v48h-15z"/><path class="s" d="M60 92v45M71 92v45M129 92v45M140 92v45"/><path class="m" d="M156 86h10v9h-10z"/><path class="p" d="M88 112h24v11H88z"/>',
+  tote: '<ellipse class="sh" cx="100" cy="180" rx="62" ry="5"/><path class="h" d="M74 78V42c0-24 52-24 52 0v36"/><path class="b" d="M38 70h124l-10 100c-1 6-4 9-10 9H58c-6 0-9-3-10-9z"/><path class="d" d="M38 70h124l-1 11H39z"/><path class="dd" d="M69 70h11v34H69zM120 70h11v34h-11z"/><path class="s" d="M71 72v30M78 72v30M122 72v30M129 72v30M48 164h104"/><path class="p" d="M88 126h24v11H88z"/>',
+  sleeve: '<ellipse class="sh" cx="100" cy="158" rx="78" ry="5"/><rect class="b" x="24" y="52" width="152" height="104" rx="11"/><path class="z" d="M34 66h132"/><path class="m" d="M146 62h15v7h-15z"/><rect class="s" x="32" y="76" width="136" height="72" rx="6"/><path class="p" d="M134 126h24v11h-24z"/>',
+  wash: '<ellipse class="sh" cx="100" cy="166" rx="66" ry="5"/><path class="h" d="M156 104c22 0 22 28 2 30"/><path class="b" d="M42 88c0-10 6-15 15-15h86c9 0 15 5 15 15v62c0 9-5 14-14 14H56c-9 0-14-5-14-14z"/><path class="d" d="M42 88c0-10 6-15 15-15h86c9 0 15 5 15 15v11H42z"/><path class="z" d="M48 99h104"/><path class="m" d="M54 95h13v8H54z"/><path class="p" d="M88 124h24v11H88z"/>',
+  cubes: '<ellipse class="sh" cx="100" cy="176" rx="70" ry="5"/><rect class="b" x="36" y="124" width="128" height="50" rx="8"/><rect class="l" x="46" y="80" width="108" height="43" rx="8"/><rect class="d" x="60" y="46" width="80" height="33" rx="7"/><path class="z" d="M44 136h112M54 91h92M67 56h66"/><path class="s" d="M46 144h108v22H46zM56 98h88v18H56z"/><path class="m" d="M140 132h11v7h-11zM132 87h11v7h-11zM120 53h10v6h-10z"/>',
+  sling: '<path class="h" d="M44 134C20 84 62 18 130 22c34 2 38 40 22 74"/><ellipse class="sh" cx="100" cy="176" rx="62" ry="5"/><path class="b" d="M36 124c0-20 18-32 44-32h48c24 0 38 12 38 32v16c0 21-14 34-38 34H78c-26 0-42-13-42-34z"/><path class="z" d="M50 114h102"/><path class="l" d="M58 126h84v14c0 15-9 23-24 23H84c-17 0-26-8-26-23z"/><path class="m" d="M136 109h13v8h-13z"/><path class="p" d="M88 140h24v10H88z"/>',
+  pouch: '<ellipse class="sh" cx="100" cy="158" rx="52" ry="5"/><rect class="b" x="50" y="82" width="100" height="74" rx="12"/><path class="z" d="M58 98h84"/><path class="m" d="M126 94h12v8h-12z"/><path class="s" d="M58 108h84v40H58z"/><path class="p" d="M88 122h24v10H88z"/>',
+};
+const P = { pack: ['Weekday backpack 22 L', 160, 'navy'], case: ['Carry-on case 38 L', 280, 'clay'], weekender: ['Weekender bag 45 L', 220, 'olive'], tote: ['Canvas tote', 70, 'sand'], sleeve: ['Laptop sleeve, 14 inch', 60, 'coal'], wash: ['Wash bag', 45, 'sky'], cubes: ['Packing cubes, set of 3', 55, 'sand'], sling: ['Sling bag 4 L', 85, 'clay'], pouch: ['Cable pouch', 35, 'olive'] };
+for (const k in P) P[k] = { id: k, name: P[k][0], price: P[k][1], tint: P[k][2] };
+const art = (id, label) => svg('0 0 200 200', BAGS[id], P[id].tint, label);
+/* The basket. A page can set shop.priceOf, shop.off and shop.changed. */
+const shop = { lines: {}, priceOf: (id) => P[id].price, off: () => null, changed() {},
+  count() { return Object.values(this.lines).reduce((a, n) => a + n, 0); },
+  sum() { return Object.entries(this.lines).reduce((a, [id, n]) => a + n * this.priceOf(id), 0); },
+  add(id, n = 1) { this.lines[id] = (this.lines[id] || 0) + n; if (this.lines[id] < 1) delete this.lines[id]; this.draw(); },
+  set(lines) { this.lines = { ...lines }; this.draw(); },
+  draw() {
+    const n = this.count(), off = this.off(), sum = this.sum();
+    $('#basket-n').textContent = n || ''; $('#basket-open').setAttribute('aria-label', n ? `Basket, ${n} ${n === 1 ? 'item' : 'items'}` : 'Basket, empty');
+    $('#basket-body').innerHTML = n ? `<ul class="lines">${Object.entries(this.lines).map(([id, q]) => `<li><span class="pic">${art(id)}</span><span class="ui-two ui-two--wrap"><span>${P[id].name}</span><small>${q} x ${cash(this.priceOf(id))}</small></span><span style="text-align:right"><b class="ui-num">${cash(q * this.priceOf(id))}</b><br><button class="ui-link ui-small" data-off="${id}" aria-label="Remove ${P[id].name}">Remove</button></span></li>`).join('')}</ul>` : '<div class="ui-empty"><i data-ui-art="box"></i><h3>Your basket is empty</h3><p>What you add shows up here.</p></div>';
+    $('#basket-foot').hidden = !n; $('#basket-foot').innerHTML = `<div class="sums">${off ? `<div><span>Items</span><span class="ui-num">${cash(sum)}</span></div><div><span>${off.name}</span><span class="ui-num">${off.words || `−${cash(off.amount)}`}</span></div>` : ''}<div class="is-total"><span>Total</span><span class="ui-num">${cash(sum - (off ? off.amount : 0))}</span></div></div>`;
+    ui.enhance($('#basket-body')); this.changed();
+  } };
+$('#basket-body').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; const id = b.dataset.off, was = { ...shop.lines }; delete shop.lines[id]; shop.draw(); $('#basket [data-ui-close]').focus(); ui.toast(`${P[id].name} removed`, { action: 'Undo', onAction: () => shop.set(was) }); });
+/* The button itself says it happened. Presses in the next second are ignored, so a double press adds one. */
+function addWith(btn, id) {
+  if (btn.dataset.busy) return; btn.dataset.busy = 1; const old = btn.innerHTML; btn.innerHTML = `${ui.icon('check')}<span>Added</span>`; shop.add(id); ui.say(`${P[id].name} added. ${shop.count()} in your basket`);
+  setTimeout(() => { delete btn.dataset.busy; if (btn.isConnected) btn.innerHTML = old; }, 1300);
+}
+document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) { e.preventDefault(); ui.toast('This example only has this one section'); } const b = e.target.closest('[data-add]'); if (b) addWith(b, b.dataset.add); });
+/* ==== The backpack. Every picture is drawn, 600 by 600, so it stays sharp however far you zoom. ==== */
+/* ---- a small 3D engine: rounded boxes, cylinders and own shapes in metres, one sun with soft shadows. Your product would load a glTF file instead ---- */
+function space3d(canvas) {
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true }); if (!gl) return null;
+  const VS = `#version 300 es
+  in vec3 p; in vec3 n; uniform mat4 M, V, S; out vec3 vN, vP, vL; out vec4 vS;
+  void main(){ vec4 w = M * vec4(p, 1.); vP = w.xyz; vL = p; vN = mat3(M) * n; vS = S * w; gl_Position = V * w; }`;
+  const FS = `#version 300 es
+  precision highp float; precision highp sampler2DShadow; in vec3 vN, vP, vL; in vec4 vS; uniform vec3 C, L, E, sky, low, sun, G; uniform float A, grain, gloss, glow, soft; uniform int mode, R; uniform sampler2DShadow D; out vec4 o;
+  float h(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
+  float nz(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+  float lit(vec3 N){ vec3 q = vS.xyz / vS.w * .5 + .5; if (q.x < 0. || q.x > 1. || q.y < 0. || q.y > 1. || q.z > 1.) return 1.; float b = (.0004 + .0016 * (1. - max(dot(N, L), 0.))) * max(1., soft * .5), s = 0.; for (int x = -R; x <= R; x++) for (int y = -R; y <= R; y++) s += texture(D, vec3(q.xy + vec2(x, y) * soft * 3. / float(R) / 2048., q.z - b)); return s / float((2 * R + 1) * (2 * R + 1)); }
+  void main(){ vec3 N = normalize(vN); if (mode == 1) { o = vec4(1); return; }
+    if (mode == 2) { float a = (1. - lit(N)) * A * smoothstep(3.2, .8, length(vP.xz)); o = vec4(0, 0, 0, a); return; }
+    vec3 c = C; if (grain > 0.) { float g = nz(vec2(vL.x * 1.6, vL.z * 34. + nz(vL.xz * vec2(1.4, 5.)) * 5.)) * .65 + nz(vec2(vL.x * 9., vL.z * 160.)) * .35; c *= 1. - grain * g; }
+    float d = max(dot(N, L), 0.) * lit(N); vec3 H = normalize(L + normalize(E - vP)); vec3 k = c * (mix(low, sky, N.y * .5 + .5) * (1. + .09 * N.x - .06 * N.z) + sun * d) + gloss * pow(max(dot(N, H), 0.), 40.) * d;
+    k = mix(pow(k, vec3(1. / 2.2)), G, glow); o = vec4(k * A, A); }`;
+  const prog = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(prog, x); }
+  gl.bindAttribLocation(prog, 0, 'p'); gl.bindAttribLocation(prog, 1, 'n'); gl.linkProgram(prog); gl.useProgram(prog);
+  const U = {}; for (let i = 0; i < gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i++) { const a = gl.getActiveUniform(prog, i); U[a.name] = gl.getUniformLocation(prog, a.name); }
+  const SM = 2048, tex = gl.createTexture(), fb = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SM, SM, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const info = gl.getExtension('WEBGL_debug_renderer_info'), slow = /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); /* no graphics chip: fewer samples */
+  /* shapes */
+  const cache = new Map(), sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); };
+  function box([w, h, d], r) {
+    const H = [w / 2, h / 2, d / 2], v = [], n = [], ix = []; r = Math.min(r, ...H); const st = [0, 0.29, 0.62, 1];
+    for (let a = 0; a < 3; a++) for (const s of [-1, 1]) { const u = (a + 1) % 3, q = (a + 2) % 3, t = (m) => r < 0.0006 ? [-H[m], H[m]] : [...st.map((k) => -H[m] + r * k), ...st.map((k) => H[m] - r * (1 - k))], tu = t(u), tq = t(q), at = v.length / 3;
+      for (const x of tu) for (const y of tq) { const p = []; p[a] = s * H[a]; p[u] = x; p[q] = y; if (r < 0.0006) { const m = [0, 0, 0]; m[a] = s; v.push(...p); n.push(...m); } else { const c = p.map((k, i) => Math.max(-(H[i] - r), Math.min(H[i] - r, k))), m = unit(sub(p, c)); v.push(...c.map((k, i) => k + m[i] * r)); n.push(...m); } }
+      const Q = tq.length; for (let i = 0; i < tu.length - 1; i++) for (let j = 0; j < Q - 1; j++) { const k = at + i * Q + j, f = s > 0 ? [k, k + Q, k + 1, k + 1, k + Q, k + Q + 1] : [k, k + 1, k + Q, k + 1, k + Q + 1, k + Q]; ix.push(...f); } }
+    return { v, n, ix };
+  }
+  function cyl([d1, h, d2], ax) {
+    const v = [], n = [], ix = [], N = 40, a = d1 / 2, b = (d2 || d1) / 2, turn = (p) => ax === 'x' ? [p[1], -p[0], p[2]] : ax === 'z' ? [p[0], -p[2], p[1]] : p, sl = (b - a) / h;
+    for (let i = 0; i <= N; i++) { const t = i / N * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), m = unit([c, sl, s]); v.push(...turn([a * c, h / 2, a * s]), ...turn([b * c, -h / 2, b * s])); n.push(...turn(m), ...turn(m)); if (i < N) { const k = i * 2; ix.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
+    for (const [y, r, m] of [[h / 2, a, 1], [-h / 2, b, -1]]) { const at = v.length / 3; v.push(...turn([0, y, 0])); n.push(...turn([0, m, 0])); for (let i = 0; i <= N; i++) { const t = i / N * Math.PI * 2; v.push(...turn([r * Math.cos(t), y, r * Math.sin(t)])); n.push(...turn([0, m, 0])); if (i < N) ix.push(at, ...(m > 0 ? [at + i + 2, at + i + 1] : [at + i + 1, at + i + 2])); } }
+    return { v, n, ix };
+  }
+  function mesh(o) {
+    const key = o.key || [o.cyl ? 'c' + (o.ax || 'y') : 'b', ...o.size.map((v) => v.toFixed(4)), o.r ?? 0.006].join(); if (cache.has(key)) return cache.get(key);
+    if (cache.size > 400) { for (const m of cache.values()) { gl.deleteVertexArray(m.vao); m.b.forEach((b) => gl.deleteBuffer(b)); } cache.clear(); }
+    const g = o.key ? o.make() : o.cyl ? cyl(o.size, o.ax) : box(o.size, o.r ?? 0.006), vao = gl.createVertexArray(); gl.bindVertexArray(vao); const b = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
+    [g.v, g.n].forEach((a, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, b[i]); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 0, 0); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(g.ix), gl.STATIC_DRAW);
+    const m = { vao, b, count: g.ix.length }; cache.set(key, m); return m;
+  }
+  /* cameras */
+  const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+  const look = (e, t, up = [0, 1, 0]) => { const z = unit(sub(e, t)), x = unit(cross(up, z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); };
+  const persp = (f, a, n, r) => { const t = 1 / Math.tan(f / 2); return new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0]); };
+  const ortho = (s, n, f) => new Float32Array([1 / s, 0, 0, 0, 0, 1 / s, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]);
+  const place = (o) => { const c = Math.cos(o.turn || 0), s = Math.sin(o.turn || 0), ct = Math.cos(o.tilt || 0), st = Math.sin(o.tilt || 0); return new Float32Array([c, 0, -s, 0, s * st, ct, c * st, 0, s * ct, -st, c * ct, 0, ...o.at, 1]); };
+  const T = { gl, eye: [0, 0, 0], vp: null, items: [] };
+  /* o: { items, eye, target, fov, light, span (half the width the shadows cover), ground (0 to 1), sky, low, sun, accent, soft } */
+  T.draw = (o) => {
+    const dpr = Math.min(slow ? 1 : 2, devicePixelRatio || 1), cw = o.w || canvas.clientWidth, ch = o.h || canvas.clientHeight, W = Math.max(1, Math.round(cw * dpr)), H = Math.max(1, Math.round(ch * dpr)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const L = unit(o.light || [0.45, 1, 0.55]), t = o.shadowAt || [0, 0.3, 0], sp = o.span || 2, S = mul(ortho(sp, 0.1, 24), look(t.map((v, i) => v + L[i] * 10), t, Math.abs(L[1]) > 0.98 ? [0, 0, 1] : [0, 1, 0]));
+    T.vp = mul(persp((o.fov || 32) * Math.PI / 180, W / H, o.near || 0.05, 60), look(o.eye, o.target)); T.eye = o.eye; T.target = o.target; T.cw = cw; T.ch = ch; T.items = o.items;
+    gl.useProgram(prog); gl.enable(gl.DEPTH_TEST); gl.uniformMatrix4fv(U.S, false, S); const draw = (it) => { const m = mesh(it); gl.uniformMatrix4fv(U.M, false, place(it)); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0); };
+    if (T.shadowOf !== o.items || T.shadowKey !== S.join()) { T.shadowOf = o.items; T.shadowKey = S.join(); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniform1i(U.mode, 1); gl.uniformMatrix4fv(U.V, false, S); gl.disable(gl.BLEND); for (const it of o.items) if (!it.noShadow && (it.a ?? 1) > 0.5) draw(it); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, tex); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(U.V, false, T.vp);
+    gl.uniform3fv(U.L, L); gl.uniform3fv(U.E, o.eye); gl.uniform3fv(U.sky, o.sky || [0.62, 0.64, 0.68]); gl.uniform3fv(U.low, o.low || [0.3, 0.29, 0.28]); gl.uniform3fv(U.sun, o.sun || [0.62, 0.6, 0.56]); gl.uniform3fv(U.G, o.accent || [0, 0.4, 0.6]); gl.uniform1f(U.soft, o.soft || 1.6); gl.uniform1i(U.R, slow ? 2 : 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const mid = (it) => Math.hypot(...sub(it.at, o.eye)), solid = o.items.filter((i) => (i.a ?? 1) >= 1).sort((a, b) => mid(a) - mid(b)), glass = o.items.filter((i) => (i.a ?? 1) < 1 && (i.a ?? 1) > 0.01).sort((a, b) => mid(b) - mid(a));
+    const paint = (it) => { gl.uniform1i(U.mode, 0); gl.uniform3fv(U.C, it.c); gl.uniform1f(U.A, it.a ?? 1); gl.uniform1f(U.grain, it.grain || 0); gl.uniform1f(U.gloss, it.gloss || 0); gl.uniform1f(U.glow, it.glow || 0); draw(it); };
+    solid.forEach(paint); if (o.ground) { gl.uniform1i(U.mode, 2); gl.uniform1f(U.A, o.ground); gl.depthMask(false); draw({ at: [0, -0.001, 0], size: [8, 0.0002, 8], r: 0 }); gl.depthMask(true); } gl.depthMask(false); glass.forEach(paint); gl.depthMask(true);
+  };
+  /* a point in the room to a point on the screen, and back to the thing under the pointer */
+  T.project = ([x, y, z]) => { const m = T.vp, w = m[3] * x + m[7] * y + m[11] * z + m[15]; return { x: ((m[0] * x + m[4] * y + m[8] * z + m[12]) / w * 0.5 + 0.5) * T.cw, y: (0.5 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w * 0.5) * T.ch, front: w > 0 }; };
+  T.hit = (from, dir, skip) => { let best = null; for (const it of T.items) { if (skip && skip(it) || (it.a ?? 1) < 0.3) continue; const c = Math.cos(-(it.turn || 0)), s = Math.sin(-(it.turn || 0)), r = (v) => [c * v[0] + s * v[2], v[1], -s * v[0] + c * v[2]], e = r(sub(from, it.at)), d = r(dir), sz = it.cyl ? (it.ax === 'x' ? [it.size[1], it.size[0], it.size[0]] : it.ax === 'z' ? [it.size[0], it.size[0], it.size[1]] : [it.size[0], it.size[1], it.size[0]]) : it.size; let a = -1e9, b = 1e9; for (let i = 0; i < 3; i++) { const p = (-sz[i] / 2 - e[i]) / d[i], q = (sz[i] / 2 - e[i]) / d[i]; a = Math.max(a, Math.min(p, q)); b = Math.min(b, Math.max(p, q)); } if (a <= b && b > 0 && a > 0.0001 && (!best || a < best.t)) best = { t: a, it }; } return best; };
+  T.ray = (px, py, fov) => { const f = unit(sub(T.target, T.eye)), x = unit(cross(f, [0, 1, 0])), y = cross(x, f), k = Math.tan((fov || 32) * Math.PI / 360), u = (px / T.cw * 2 - 1) * k * T.cw / T.ch, v = (1 - py / T.ch * 2) * k; return unit(f.map((q, i) => q + x[i] * u + y[i] * v)); };
+  return T;
+}
+
+/* ---- turning and zooming: drag, arrows, two fingers, wheel once the model has the focus ---- */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function orbit(el, o) {
+  const at = { yaw: o.yaw, pitch: o.pitch, dist: o.dist }, home = { ...at }, lim = { low: o.low ?? 0.02, high: o.high ?? 1.5, near: o.near, far: o.far }, fingers = new Map(); let vx = 0, vy = 0, go = null, raf = 0, moved = 0, pinch = 0;
+  const keep = () => { at.pitch = Math.max(lim.low, Math.min(lim.high, at.pitch)); at.dist = Math.max(lim.near, Math.min(lim.far, at.dist)); };
+  const O = { at, home, lim, busy: () => fingers.size > 0, eye: (t) => [t[0] + Math.sin(at.yaw) * Math.cos(at.pitch) * at.dist, t[1] + Math.sin(at.pitch) * at.dist, t[2] + Math.cos(at.yaw) * Math.cos(at.pitch) * at.dist], draw: () => { if (!raf) raf = requestAnimationFrame(step); } };
+  function step() {
+    raf = 0; let more = false;
+    if (go) { const k = Math.min(1, (performance.now() - go.t) / (calm ? 1 : 520)), e = 1 - (1 - k) ** 3; for (const a of Object.keys(go.to)) at[a] = go.from[a] + (go.to[a] - go.from[a]) * e; if (k < 1) more = true; else go = null; }
+    else if (!fingers.size && Math.hypot(vx, vy) > 0.0004 && !calm) { at.yaw += vx; at.pitch += vy; vx *= 0.9; vy *= 0.9; keep(); more = true; }
+    o.draw(); if (more) O.draw();
+  }
+  O.to = (v) => { const to = { ...v }; if ('yaw' in to) { const T = Math.PI * 2; to.yaw = at.yaw + ((((to.yaw - at.yaw) % T) + T * 1.5) % T) - Math.PI; } vx = vy = 0; go = { from: { ...at }, to, t: performance.now() }; O.draw(); };
+  O.zoom = (k) => O.to({ dist: Math.max(lim.near, Math.min(lim.far, (go?.to.dist ?? at.dist) * k)) }); O.reset = () => O.to({ ...O.home });
+  el.addEventListener('pointerdown', (e) => { if (e.target.closest('button, a, input, select, .ui-popover') || e.button) return; fingers.set(e.pointerId, [e.clientX, e.clientY]); el.setPointerCapture(e.pointerId); moved = 0; vx = vy = 0; go = null; el.classList.add('is-turning'); });
+  el.addEventListener('pointermove', (e) => { const p = fingers.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (fingers.size === 2) { const [a, b] = [...fingers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) at.dist *= pinch / d; pinch = d; } else { vx = -dx * 0.0075; vy = dy * 0.0065; at.yaw += vx; at.pitch += vy; moved += Math.abs(dx) + Math.abs(dy); if (moved > 6) o.turned?.(); } keep(); O.draw(); });
+  const up = (e) => { if (!fingers.delete(e.pointerId)) return; pinch = 0; vx = Math.max(-0.05, Math.min(0.05, vx)); vy = Math.max(-0.02, Math.min(0.02, vy)); if (!fingers.size) { el.classList.remove('is-turning'); if (e.type === 'pointerup' && moved < 6) { vx = vy = 0; o.press?.(e); } O.draw(); } }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey && !el.contains(document.activeElement)) return; e.preventDefault(); go = null; at.dist *= Math.exp(e.deltaY * (e.ctrlKey ? 0.01 : 0.0012)); keep(); O.draw(); }, { passive: false });
+  el.addEventListener('keydown', (e) => { if (e.target !== el || e.metaKey || e.ctrlKey || e.altKey) return; const s = Math.PI / 12, now = go?.to || {}, y = now.yaw ?? at.yaw, p = now.pitch ?? at.pitch; const k = { ArrowLeft: () => O.to({ yaw: y - s }), ArrowRight: () => O.to({ yaw: y + s }), ArrowUp: () => O.to({ pitch: Math.min(lim.high, p + s) }), ArrowDown: () => O.to({ pitch: Math.max(lim.low, p - s) }), '+': () => O.zoom(0.8), '=': () => O.zoom(0.8), '-': () => O.zoom(1.25), 0: () => O.reset() }[e.key]; if (k) { e.preventDefault(); k(); o.turned?.(); } });
+  new ResizeObserver(() => { o.fit?.(O); o.draw(); }).observe(el);
+  return O;
+}
+
+/* ==== The bag. Every part is made from its measures in metres: x to the right, y up, z to the front. ==== */
+const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+/* outline of the bag seen from the front: half width at a height, round at the top */
+const N = 72, W2 = .155, HT = .45;
+const EDGE = (() => { const p = [], top = .125, low = .045, arc = (cx, cy, r, a, b, n) => { for (let i = 0; i <= n; i++) { const t = a + (b - a) * i / n; p.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); } }, q = Math.PI / 2; arc(W2 - top, HT - top, top, 0, q, 18); arc(-W2 + top, HT - top, top, q, 2 * q, 18); arc(-W2 + low, low, low, 2 * q, 3 * q, 10); arc(W2 - low, low, low, 3 * q, 4 * q, 10); return p; })();
+const smooth = (v, ix) => { const n = new Array(v.length).fill(0); for (let i = 0; i < ix.length; i += 3) { const [a, b, c] = [ix[i] * 3, ix[i + 1] * 3, ix[i + 2] * 3], u = [0, 1, 2].map((k) => v[b + k] - v[a + k]), w = [0, 1, 2].map((k) => v[c + k] - v[a + k]), f = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; for (const j of [a, b, c]) for (let k = 0; k < 3; k++) n[j + k] += f[k]; } for (let i = 0; i < n.length; i += 3) { const l = Math.hypot(n[i], n[i + 1], n[i + 2]) || 1; n[i] /= l; n[i + 1] /= l; n[i + 2] /= l; } return { v, n, ix }; };
+/* a domed cushion over an outline: k makes it smaller, up is how far it swells; its middle is at 0,0 */
+function cushion(k, up, side = 1, line = EDGE, my = HT / 2) { return () => { const v = [0, 0, up * side], ix = [], R = 9, M = line.length; for (let r = 1; r <= R; r++) { const s = r / R, z = up * Math.pow(1 - Math.pow(s, 3.2), .55); for (const [x, y] of line) v.push(x * k * s, (y - my) * k * s, z * side); } for (let i = 0; i < M; i++) { const j = (i + 1) % M; side > 0 ? ix.push(0, 1 + i, 1 + j) : ix.push(0, 1 + j, 1 + i); for (let r = 0; r < R - 1; r++) { const a = 1 + r * M + i, b = 1 + r * M + j, c = a + M, d = b + M; side > 0 ? ix.push(a, c, b, b, c, d) : ix.push(a, b, c, b, d, c); } } return smooth(v, ix); }; }
+/* the wall that runs round the outline, seen from outside or from inside */
+function wall(k, deep, side = 1, bulge = .006) { return () => { const v = [], ix = [], M = EDGE.length, Q = 6; for (let q = 0; q <= Q; q++) { const t = q / Q, b = 1 + bulge * Math.sin(Math.PI * t) / W2; for (const [x, y] of EDGE) v.push(x * k * b, (y - HT / 2) * k * b, deep * (t - .5)); } for (let q = 0; q < Q; q++) for (let i = 0; i < M; i++) { const j = (i + 1) % M, a = q * M + i, b = q * M + j, c = a + M, d = b + M; side > 0 ? ix.push(a, b, c, b, d, c) : ix.push(a, c, b, b, c, d); } return smooth(v, ix); }; }
+const box2 = (w, h, r) => { const p = [], q = Math.PI / 2; [[w / 2 - r, h / 2 - r, 0], [-w / 2 + r, h / 2 - r, 1], [-w / 2 + r, -h / 2 + r, 2], [w / 2 - r, -h / 2 + r, 3]].forEach(([x, y, a]) => { for (let i = 0; i <= 8; i++) { const t = (a + i / 8) * q; p.push([x + r * Math.cos(t), y + r * Math.sin(t)]); } }); return p; };
+/* a cord through points, as short cylinders with round joints */
+function cord(pts, d, c, more = {}) { const out = []; for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], v = b.map((x, k) => x - a[k]), l = Math.hypot(...v); out.push({ at: mix(a, b, .5), size: [d, l * 1.04, d], cyl: true, turn: Math.atan2(v[0], v[2]), tilt: Math.acos(Math.max(-1, Math.min(1, v[1] / l))), c, ...more }); if (i) out.push({ at: a, size: [d * .98, d * .98, d * .98], r: d / 2, c, ...more }); } return out; }
+const bend = (a, b, c, n = 10) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return a.map((_, k) => u * u * a[k] + 2 * u * t * b[k] + t * t * c[k]); });
+const TINT = { navy: [.022, .068, .135], clay: [.36, .125, .062], olive: [.105, .115, .045] }, DOT = { navy: 'Navy', clay: 'Clay', olive: 'Olive' }, METAL = [.5, .5, .5], DARK = [.022, .023, .026], INSIDE = [.46, .33, .2], CREAM = [.72, .67, .56];
+const DEEP = .15, Z = DEEP / 2, HINGE = .03;
+/* open: 0 shut, 1 the front lies forward, turning at the bottom */
+function bag(tint, open, full) {
+  const c = TINT[tint], low = mix(c, [0, 0, 0], .28), pale = mix(c, [1, 1, 1], .035), mid = HT / 2, P = [], add = (o) => P.push(o), t = open * 1.42;
+  const own = (key, make, at, col, more) => add({ key, make, at, size: [1, 1, 1], c: col, gloss: .05, ...more });
+  own('back', cushion(1, .022, -1), [0, mid, -Z], low); own('back-in', cushion(.985, .004, 1), [0, mid, -Z + .004], INSIDE); own('wall', wall(1, DEEP), [0, mid, 0], c); own('wall-in', wall(.975, DEEP - .002, -1), [0, mid, 0], INSIDE);
+  P.push(...cord([...EDGE, EDGE[0]].map(([x, y]) => [x, y, -Z]), .006, low));
+  /* the front and all that is sewn on it turns together round the hinge */
+  const cs = Math.cos(t), sn = Math.sin(t), F = (o) => { const y = o.at[1] - HINGE, z = o.at[2] - Z; P.push({ ...o, at: [o.at[0], HINGE + y * cs - z * sn, Z + y * sn + z * cs], tiltFront: 1 }); };
+  const turnF = (l) => l.forEach((o) => { if (!o.cyl || o.flat) return F({ ...o, tilt: t }); /* a cylinder is laid between its turned ends */ const y = o.at[1] - HINGE, z = o.at[2] - Z, dir = [Math.sin(o.turn) * Math.sin(o.tilt), Math.cos(o.tilt), Math.cos(o.turn) * Math.sin(o.tilt)], d = [dir[0], dir[1] * cs - dir[2] * sn, dir[1] * sn + dir[2] * cs]; P.push({ ...o, at: [o.at[0], HINGE + y * cs - z * sn, Z + y * sn + z * cs], turn: Math.atan2(d[0], d[2]), tilt: Math.acos(Math.max(-1, Math.min(1, d[1]))) }); });
+  const f = (key, make, at, col, more) => turnF([{ key, make, at, size: [1, 1, 1], c: col, gloss: .05, ...more }]);
+  f('front', cushion(1, .03, 1), [0, mid, Z], c); f('front-in', cushion(.985, .003, -1), [0, mid, Z - .003], INSIDE); turnF(cord([...EDGE, EDGE[0]].map(([x, y]) => [x, y, Z]), .007, DARK));
+  const pk = box2(.225, .17, .03); f('pocket', cushion(1, .034, 1, pk, 0), [0, .125, Z + .022], pale); turnF(cord([...pk, pk[0]].map(([x, y]) => [x, y + .125, Z + .023]), .005, low)); turnF(cord([[-.088, .176, Z + .049], [0, .179, Z + .052], [.088, .176, Z + .049]], .005, DARK)); turnF([{ at: [-.08, .166, Z + .056], size: [.006, .024, .005], r: .002, c: METAL, gloss: .5 }, { at: [0, .118, Z + .056], size: [.062, .036, .004], r: .002, c: CREAM }]);
+  for (const y of [.111, .121]) turnF([{ at: [0, y, Z + .0585], size: [y > .12 ? .036 : .026, .003, .001], r: 0, c: DARK }]);
+  f('net', cushion(1, .008, -1, box2(.2, .13, .02), 0), [0, .2, Z - .006], DARK, { a: .82 });
+  /* pullers of the main zip, side pockets, handle, straps, feet */
+  if (open < .5) P.push(...[-1, 1].map((k) => ({ at: [k * .02, HT + .001, Z + .012], size: [.007, .006, .026], r: .002, c: METAL, gloss: .5 })));
+  for (const k of [-1, 1]) { own('side' + k, () => { const g = cushion(1, .022, 1, box2(.12, .15, .025), 0)(); const turn = (a) => { const o = []; for (let i = 0; i < a.length; i += 3) o.push(k * a[i + 2], a[i + 1], -k * a[i]); return o; }; return { v: turn(g.v), n: turn(g.n), ix: g.ix }; }, [k * (W2 + .002), .108, -.004], low); P.push(...cord([[k * (W2 + .008), .183, -.058], [k * (W2 + .02), .184, 0], [k * (W2 + .008), .183, .05]], .006, DARK)); }
+  P.push(...cord(bend([-.045, HT - .004, -Z + .012], [0, HT + .085, -Z + .012], [.045, HT - .004, -Z + .012]), .014, DARK));
+  for (const k of [-1, 1]) { for (const d of [-.014, 0, .014]) P.push(...cord([...bend([k * .05 + d, HT - .03, -Z - .012], [k * .075 + d, HT - .05, -Z - .125], [k * .1 + d, .19, -Z - .062], 9), ...bend([k * .1 + d, .19, -Z - .062], [k * .118 + d, .1, -Z - .03], [k * .128 + d, .03, -Z - .006], 5).slice(1)], .015, d ? low : DARK)); add({ at: [k * .1, .2, -Z - .072], size: [.05, .016, .014], r: .004, c: DARK, gloss: .3 }); }
+  add({ at: [0, .245, -Z - .022], size: [.24, .045, .008], r: .003, c: DARK }); for (const x of [-.1, .1]) for (const z of [-.045, .045]) add({ at: [x, -.004, z], size: [.046, .012, .028], r: .004, c: DARK });
+  /* inside: the padded sleeve, and what people carry */
+  add({ at: [0, .175, -Z + .034], size: [.268, .29, .008], r: .004, c: mix(INSIDE, [0, 0, 0], .28) }); add({ at: [0, .318, -Z + .037], size: [.27, .012, .013], r: .004, c: DARK });
+  if (full) { add({ at: [0, .205, -Z + .021], size: [.245, .345, .013], r: .005, c: [.5, .51, .53], gloss: .4 }); add({ at: [-.055, .125, -.012], size: [.14, .21, .03], r: .003, c: [.62, .16, .09] }); add({ at: [-.055, .125, -.012], size: [.134, .204, .033], r: .001, c: [.82, .8, .74] }); add({ at: [-.04, .11, .024], size: [.15, .18, .018], r: .004, c: [.06, .2, .25] }); add({ at: [.09, .1, .0], size: [.09, .16, .075], r: .03, c: [.75, .55, .2] }); add({ at: [W2 + .018, .165, -.004], size: [.06, .2, .06], cyl: true, c: [.62, .66, .68], gloss: .5 }); add({ at: [W2 + .018, .275, -.004], size: [.042, .03, .042], cyl: true, c: DARK }); }
+  return P;
+}
+/* ==== The view ==== */
+const calmly = matchMedia('(prefers-reduced-motion: reduce)').matches, SM = innerWidth < 720;
+const STOPS = [
+  { id: 'front', name: 'Front', yaw: .5, pitch: .16, near: 1, open: 0, word: '<b>Recycled nylon.</b> The front pocket holds a phone, keys and a passport.' },
+  { id: 'side', name: 'Side', yaw: 1.62, pitch: .12, near: .82, open: 0, word: '<b>15 cm deep.</b> A stretch pocket on each side holds a 1-litre bottle.' },
+  { id: 'back', name: 'Back', yaw: Math.PI + .45, pitch: .14, near: .9, open: 0, word: '<b>A strap across the back</b> slides over the handle of a suitcase.' },
+  { id: 'inside', name: 'Inside', yaw: .3, pitch: .74, near: 1.26, open: 1, word: '<b>Opens flat to the bottom.</b> The padded sleeve holds a 16-inch laptop, and stops 2 cm above the ground.' },
+  { id: 'under', name: 'Underneath', yaw: .5, pitch: -.98, near: .86, open: 0, word: '<b>Four rubber feet</b> keep the fabric off a wet floor.' }];
+/* a finger that moves up or down scrolls the page, so there it turns sideways only; Inside and Underneath are one press away */
+if (matchMedia('(pointer: coarse)').matches) $('#how').textContent = 'Drag sideways to turn';
+let tint = 'navy', full = false, open = 0, at = 0, parts, key = '', raf = 0;
+const shot = $('#shot'), T = ui.state === 'no-3d' ? null : space3d($('#cv'));
+$('#buy').innerHTML = `<h1>Weekday backpack 22 L</h1><p class="price">$160</p><div class="opts"><div role="radiogroup" aria-labelledby="cl"><span class="ui-label" id="cl">Colour: <span id="cn">Navy</span></span><div class="dots">${Object.entries(DOT).map(([k, n]) => `<label><input type="radio" name="tint" value="${k}" aria-label="${n}"><span style="--dot:rgb(${TINT[k].map((v) => Math.round(255 * Math.pow(v * 1.7, 1 / 2.2)))})"></span></label>`).join('')}</div></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="full"><span>Show it packed</span></label></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-add="pack">Add to basket</button><ul><li>${ui.icon('truck', 'sm')}<span>Arrives Thursday 31 December, free</span></li><li>${ui.icon('refresh', 'sm')}<span>30 days to return</span></li></ul>`; ui.enhance($('#buy'));
+$('#stops').innerHTML = STOPS.map((s, i) => `<button type="button" data-value="${i}" aria-pressed="false">${s.name}</button>`).join('');
+const aim = [0, .225, 0], base = 1.5; let far = base;
+const cam = T && orbit(shot, { yaw: STOPS[0].yaw, pitch: STOPS[0].pitch, dist: base, low: -1.35, high: 1.45, near: .55, far: 2.6, draw: paint, turned() { $('#hint').hidden = true; mark(-1); }, fit(O) { const a = shot.clientWidth / shot.clientHeight, d = base * Math.max(1, .98 / a), k = d / far; far = d; O.home.dist = d; O.at.dist *= k; } });
+function paint() {
+  if (!T || !shot.clientWidth) return; const k = [tint, open.toFixed(3), full].join(); if (k !== key) { key = k; parts = bag(tint, open, full); }
+  const target = [0, aim[1] - open * .07, open * .11], eye = cam.eye(target); T.draw({ items: parts, eye, target, fov: 26, near: .05, ground: eye[1] > 0 ? .3 * Math.min(1, eye[1] * 12) : 0, span: .62, shadowAt: [0, .2, .1], light: eye[1] < 0 ? [.4, -.5, .9] : [.5, 1, .75], soft: 3, sky: [.86, .88, .93], low: [.5, .48, .46], sun: [.95, .92, .86] });
+}
+/* the front opens and shuts in a third of a second */
+function swing(to) { const from = open, t0 = performance.now(); cancelAnimationFrame(raf); if (from === to) return; const step = () => { const k = Math.min(1, (performance.now() - t0) / (calmly ? 1 : 420)), e = 1 - (1 - k) ** 3; open = from + (to - from) * e; paint(); if (k < 1) raf = requestAnimationFrame(step); }; step(); }
+const mark = (i) => { $$('#stops button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); };
+function go(i, now) { at = (i + STOPS.length) % STOPS.length; const s = STOPS[at]; mark(at); $('#stops').children[at].scrollIntoView({ block: 'nearest', inline: 'nearest' }); $('#word').innerHTML = s.word; if (!cam) return; const to = { yaw: s.yaw, pitch: s.pitch, dist: far * s.near }; if (now) { Object.assign(cam.at, to); open = s.open; paint(); } else { cam.to(to); swing(s.open); } }
+$('#stops').addEventListener('ui:change', (e) => { $('#hint').hidden = true; go(+e.detail.value); }); $('#l').onclick = () => { $('#hint').hidden = true; go(at - 1); }; $('#r').onclick = () => { $('#hint').hidden = true; go(at + 1); };
+$('#in').onclick = () => cam.zoom(.78); $('#out').onclick = () => cam.zoom(1.28); shot.addEventListener('dblclick', (e) => { if (cam && !e.target.closest('button')) go(0); }); shot.addEventListener('keydown', (e) => { if (e.key === '0' && e.target === shot) setTimeout(() => go(0)); });
+$('#buy').addEventListener('change', (e) => { if (e.target.name === 'tint') { tint = e.target.value; $('#cn').textContent = DOT[tint]; if (!T) flat(); } if (e.target.id === 'full') { full = e.target.checked; if (full && at !== 3) { $('#hint').hidden = true; go(3); } } paint(); });
+function flat() { shot.dataset.flat = ''; ['tabindex', 'role', 'aria-roledescription'].forEach((a) => shot.removeAttribute(a)); shot.setAttribute('aria-label', 'Picture of the backpack'); shot.innerHTML = svg('0 0 200 200', BAGS.pack, { navy: 'navy', clay: 'clay', olive: 'olive' }[tint]); $('#under').innerHTML = `<p class="ui-muted">This browser cannot show it in 3D. What you would see:</p><ul style="margin-top:8px;display:grid;gap:6px">${STOPS.map((s) => `<li>${s.word}</li>`).join('')}</ul>`; }
+let tick; document.addEventListener('ui:state', () => { clearInterval(tick); const s = ui.state, wait = s === 'loading'; tint = s === 'another-colour' ? 'clay' : 'navy'; full = s === 'packed'; $(`[name="tint"][value="${tint}"]`).checked = true; $('#cn').textContent = DOT[tint]; $('#full').checked = full; if (!T) return flat();
+  $('#load').hidden = !wait; $('#hint').hidden = wait || ['inside', 'packed', 'underneath'].includes(s); $('#near').hidden = $('#under').hidden = wait; $('#cv').hidden = wait; $('#poster')?.remove();
+  if (wait) { shot.insertAdjacentHTML('afterbegin', `<div id="poster" style="position:absolute;inset:0">${svg('0 0 200 200', BAGS.pack, tint)}</div>`); let p = 34; const say = () => { $('#bar').value = p; $('#load-n').textContent = `Loading in 3D, ${(p * .031).toFixed(1)} of 3.1 MB`; }; say(); }
+  requestAnimationFrame(() => go(s === 'inside' || s === 'packed' ? 3 : s === 'underneath' ? 4 : 0, true)); });
+hf.on('theme', paint);
+</script>
+</body>
+</html>

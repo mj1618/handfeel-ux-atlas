@@ -3,7 +3,7 @@
 
 One small card above your name shows plan use, trial days, set-up steps or news.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a plan limit, a trial or a set-up that people must keep an eye on while they do something else.

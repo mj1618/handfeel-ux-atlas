@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear stored copies</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h2, h3, p { margin: 0; text-wrap: pretty; }
+.h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .h2 + p { margin-top: 2px; color: var(--text-muted); }
+.find { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); align-items: flex-start; } .find .ui-field { flex: 1; min-width: 0; }
+.hit { margin-top: var(--sp-4); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-5); align-items: center; } .hit p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .hit b { overflow-wrap: anywhere; }
+.rows { margin-top: var(--sp-3); border-top: 1px solid var(--line-press); }
+.k { display: grid; grid-template-columns: minmax(0, 1fr) 72px 92px; gap: 2px var(--sp-4); align-items: center; min-height: 68px; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.k h3 { font-size: var(--fs-14); line-height: var(--lh-14); } .k p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .k .s { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .k .ui-btn { justify-self: end; }
+.k .ui-progress { width: 100%; max-width: 280px; margin-top: 6px; }
+.all { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .all > div { flex: 1 1 320px; min-width: 0; }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .find { flex-direction: column; align-items: stretch; } .find .ui-field { flex: none; } .hit { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .k { grid-template-columns: minmax(0, 1fr) auto; } .k > div { grid-row: 1 / 3; } .k .s { grid-column: 2; align-self: end; } .k .ui-btn { grid-column: 2; } .all .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Storage</a></li><li aria-current="page">Stored copies</li></ol></nav><div class="ui-pagehead__title"><h1>Clear stored copies (cache)</h1></div><p class="ui-pagehead__lead">For when something looks old. Orders, files and settings stay: only copies go, and they fill up again.</p></header>
+  <div id="msg" tabindex="-1"></div>
+  <section aria-labelledby="h1"><h2 class="h2" id="h1">One page or picture</h2><p>Try this first. Everything else stays fast.</p>
+    <form class="find" id="f" novalidate><div class="ui-field"><input class="ui-input" id="url" aria-label="Address of the page or picture" placeholder="Paste the address that looks old" autocomplete="off" inputmode="url" aria-describedby="url-e"><p class="ui-error" id="url-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--lg">Look it up</button></form><div id="hit" aria-live="polite"></div></section>
+  <section aria-labelledby="h2"><h2 class="h2" id="h2">One kind</h2><div class="rows" id="rows"></div></section>
+  <section class="all" aria-labelledby="h3"><div><h2 class="h2" id="h3">Everything</h2><p id="all-p"></p></div><button class="ui-btn ui-btn--danger-quiet" id="all"></button></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure" aria-labelledby="sure-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t">Clear all stored copies?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p>The shop is slower for about 20 minutes, for the 31 people in it now too. Nothing is lost.</p><p class="ui-muted">At 3 am hardly anybody is there.</p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet" data-ui-close="now">Clear all now</button><button class="ui-btn ui-btn--primary" data-ui-close="night" autofocus>Clear tonight at 3 am</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* The same workspace in every option of this type: Marlow Supply, on a Monday afternoon, 2:14 pm */
+  const $ = (id) => document.getElementById(id), h = ui.escape;
+  const DEF = [
+    { k: 'pics', n: 'Pictures', mb: 1240, w: 'Pictures load slower for about 15 minutes.', end: '2:29 pm' }, { k: 'rep', n: 'Reports', mb: 420, w: 'Each report takes up to a minute the first time it is opened.', end: '2:40 pm' },
+    { k: 'pages', n: 'Pages and texts', mb: 138, w: 'Pages open a second later for about 5 minutes.', end: '2:19 pm' }, { k: 'find', n: 'Search results', mb: 64, w: 'Search is slower for about 5 minutes.', end: '2:19 pm' }, { k: 'price', n: 'Prices and stock', mb: 12, w: 'Hardly noticeable. Renewed every 5 minutes anyway.', end: '2:15 pm' }];
+  const KNOWN = { '/products/desk-lamp': ['Desk lamp, product page', '9:12 am', '1:58 pm'], '/pictures/desk-lamp-front.jpg': ['Desk lamp, front picture', '23 December', '1:57 pm'], '/delivery': ['Delivery and returns', '2:02 pm', ''] };
+  let R, hit, night, timer;
+  const size = (mb) => mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB` : `${mb} MB`, sum = () => R.reduce((s, r) => s + (r.fill == null ? r.mb : 0), 0);
+  const rows = () => { $('rows').innerHTML = R.map((r) => `<div class="k"><div><h3>${r.n}</h3><p>${r.fill == null ? r.w : `Cleared just now. Filling up again, a little slower until ${r.end}.`}</p>${r.fill == null ? '' : `<progress class="ui-progress" max="100" value="${r.fill}" aria-label="${r.n} filling up again"></progress>`}</div><span class="s">${r.fill == null ? size(r.mb) : size(Math.round(r.mb * r.fill / 100))}</span>${r.fill == null ? `<button class="ui-btn ui-btn--sm" data-k="${r.k}" aria-label="Clear ${r.n.toLowerCase()}, ${size(r.mb)}">Clear</button>` : `<button class="ui-btn ui-btn--sm ui-btn--done" aria-disabled="true" data-k="${r.k}">${ui.icon('check', 'sm')}Cleared</button>`}</div>`).join('');
+    const s = sum(); $('all').textContent = s ? `Clear everything, ${size(s)}` : 'Everything is cleared'; $('all').disabled = !s; $('all-p').textContent = s ? 'Only if the two ways above did not help. The whole shop is slower for about 20 minutes.' : 'The shop is a little slower until 2:40 pm.'; };
+  const msg = () => { $('msg').innerHTML = night ? `<div class="ui-alert ui-alert--info">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">All stored copies are cleared tonight at 3 am</p><p>You can still clear one page or kind now.</p></div><button class="ui-btn ui-btn--sm" id="stop">Do not clear</button></div>` : ''; };
+  const show = () => { if (!hit) { $('hit').innerHTML = ''; return; } const [n, a, b] = hit.d; $('hit').innerHTML = `<div class="hit"><div><b>${h(n)}</b><p>${hit.done ? 'The next visitor gets the newest version. If it still looks old to you, reload the page.' : b ? `People see the copy from ${a}. The page was changed at ${b}, so the copy is old.` : `The copy from ${a} is the newest version. Clearing it changes nothing.`}</p></div>${hit.done ? `<span class="ui-btn ui-btn--done">${ui.icon('check')}Cleared</span>` : `<button class="ui-btn${b ? ' ui-btn--primary' : ''}" id="one">Clear this copy</button>`}</div>`; };
+  const bad = (t) => { $('url-e').hidden = !t; $('url-e').lastElementChild.textContent = t ?? ''; t ? $('url').setAttribute('aria-invalid', 'true') : $('url').removeAttribute('aria-invalid'); if (t) { hit = null; show(); $('url').focus(); } };
+  const look = (t) => { const p = t.trim().replace(/^https?:\/\//, '').replace(/^(www\.)?marlow\.example/, '').replace(/[?#].*$/, '').replace(/\/$/, ''); if (!t.trim()) return bad('Paste an address first'); if (/^[^/]+\.[a-z]+(\/|$)/.test(p)) return bad('This address is not on marlow.example'); bad(); hit = KNOWN[p] ? { d: KNOWN[p] } : null; if (!hit) return bad('There is no stored copy of this address, so nothing is old here'); show(); };
+  const clear = (list) => { list.forEach((r) => { r.fill = 4; }); rows(); clearInterval(timer); timer = setInterval(() => { R.forEach((r) => { if (r.fill != null && r.fill < 96) r.fill += 2; }); R.forEach((r, i) => { const p = $('rows').children[i].querySelector('progress'); if (p) { p.value = r.fill; $('rows').children[i].querySelector('.s').textContent = size(Math.round(r.mb * r.fill / 100)); } }); }, 900); };
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); look($('url').value); }); $('url').addEventListener('input', () => { if ($('url').getAttribute('aria-invalid')) bad(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled')) return;
+    if (b.dataset.k) { const r = R.find((x) => x.k === b.dataset.k); clear([r]); document.querySelector(`[data-k="${r.k}"]`).focus(); ui.say(`${r.n} cleared. A little slower until ${r.end}.`); }
+    if (b.id === 'one') { hit.done = 1; show(); $('url').focus(); ui.say('Copy cleared'); }
+    if (b.id === 'all') ui.open('sure', b);
+    if (b.id === 'stop') { night = 0; msg(); $('all').focus(); ui.toast('Nothing is cleared tonight'); } });
+  $('sure').addEventListener('close', () => { const v = $('sure').returnValue; if (v === 'now') { night = 0; msg(); clear(R.filter((r) => r.fill == null)); ui.toast('All stored copies are cleared. They fill up again by themselves.'); } if (v === 'night') { night = 1; msg(); setTimeout(() => { $('msg').focus({ preventScroll: true }); $('msg').scrollIntoView({ block: 'nearest' }); }, 0); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); ui.toast.clear(); R = structuredClone(DEF); hit = null; night = s === 'cleared-tonight'; $('url').value = ''; bad(); show();
+    if (s === 'old-copy-found') { $('url').value = 'https://marlow.example/products/desk-lamp'; look($('url').value); } if (s === 'all-cleared') { R.forEach((r, i) => { r.fill = 22 + i * 14; }); } msg(); rows(); });
+}
+</script>
+</body>
+</html>

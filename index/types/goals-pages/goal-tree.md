@@ -3,7 +3,7 @@
 
 Goals as an indented table: open a company goal to see the teams and people below it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies of 30 to 500 people where each team and some people have goals that should serve a company goal.

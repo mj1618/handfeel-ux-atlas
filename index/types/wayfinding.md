@@ -3,8 +3,8 @@
 
 Show people where they are, and take them a level up, back, or to a part of the page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: wayfinding/link-to-a-heading.
-9 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: breadcrumbs, breadcrumb trail, back link, back button, table of contents, TOC, on this page, in-page navigation, anchor navigation, scrollspy, section nav, jump links, skip link, previous and next, dropdown breadcrumbs, sibling navigation, chapter navigation, recently viewed, recent items, recent records, history menu, resume draft, unfinished work, heading anchor link, permalink, heading with anchor, hash link button, deep link to heading, section link, anchor target, copy link to section.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: wayfinding/link-to-a-heading, wayfinding/steps-across-many-pages, wayfinding/dots-at-the-side.
+11 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: breadcrumbs, breadcrumb trail, back link, back button, table of contents, TOC, on this page, in-page navigation, anchor navigation, scrollspy, section nav, jump links, skip link, previous and next, dropdown breadcrumbs, sibling navigation, chapter navigation, recently viewed, recent items, recent records, history menu, resume draft, unfinished work, heading anchor link, permalink, heading with anchor, hash link button, deep link to heading, section link, anchor target, copy link to section, step by step navigation, step-by-step guide, journey navigation, process navigation, life event journey, subway navigation, you are here, steps on a line, dot navigation, side dots, section dots, scroll dots, bullet navigation, one page navigation, full page scroll navigation, side navigation dots, scroll navigation lines.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people check the same page for one customer or project after another: **Breadcrumbs with dropdowns** (`breadcrumb-dropdowns`). Two presses change the customer and keep the page. Plain breadcrumbs take three.
 - If a long guide is read in order, or search brings people straight to one part: **Guide split into pages** (`guide-in-pages`). Short pages, and the next part is named where the text ends.
 - If people send each other to one part of a long page: **Link to a heading (anchor link)** (`link-to-a-heading`). The link opens at the right heading instead of "scroll down to Sick leave".
+- If a long process runs over pages and forms of several teams: **Step-by-step navigation** (`steps-across-many-pages`). The pages stay as they are, and each one says which step it is and what comes next.
+- If a long page has three to eight large parts that people look through like a story: **Side dot navigation** (`dots-at-the-side`). Dots take no room and show how much is left. For looking things up, use words.
 
 ## Compare
 
@@ -32,6 +34,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Breadcrumbs with dropdowns | What else is at each level | 2 presses to a sibling | One line | Records with the same pages | One line opens a sheet |
 | Guide split into pages | Which part, and what is next | 1 press to any part | List on top, two links | 4 to 20 parts | List folds, Next comes first |
 | Link to a heading (anchor link) | Which part the link meant | 1 press, from anywhere | One icon beside a heading | Pages that people quote | Icon always shown, 44 px |
+| Step-by-step navigation | Which step, what comes next | 2 presses to any page | A column of 340 px | 3 to 8 steps, many pages | Bar with step opens a sheet |
+| Side dot navigation | How many parts, which one now | 1 press to any part | A few dots at the edge | 3 to 8 large parts | Dots stay, name while moving |
 
 ## Options
 
@@ -79,6 +83,16 @@ One part per page, with a list of parts on top and the next part named at the en
 
 A link icon beside each heading copies an address that opens the page right there. Best for: Handbooks, help, policies, specifications: pages that people quote to each other. Avoid when: The page is shorter than two screens, or its parts have no lasting names.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/link-to-a-heading.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/link-to-a-heading.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/link-to-a-heading-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/link-to-a-heading.html)
+
+### 10. Step-by-step navigation (`steps-across-many-pages`)
+
+A list of numbered steps joins separate pages, and each page shows which step it belongs to. Best for: A long real-life process whose pages and forms belong to different teams or services. Avoid when: One form does it all, or the pages can be read in any order.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/steps-across-many-pages.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/steps-across-many-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/steps-across-many-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/steps-across-many-pages.html)
+
+### 11. Side dot navigation (`dots-at-the-side`)
+
+One dot for each part at the edge of a long page; point at it for its name, press to jump. Best for: Pages made of 3 to 8 large, picture-like parts: a yearly report, a product page, a story. Avoid when: People look for a certain part by name. Dots say how many, not what.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/dots-at-the-side.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/dots-at-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/dots-at-the-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/dots-at-the-side.html)
 
 ## Pitfalls
 

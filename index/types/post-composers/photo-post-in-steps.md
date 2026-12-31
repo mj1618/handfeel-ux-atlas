@@ -3,7 +3,7 @@
 
 Pictures first: choose, crop, then write the caption, one step per screen.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, food, travel and portfolios, where the picture says most of it. Phones above all.
@@ -82,3 +82,4 @@ Picture above, controls below, buttons in the top bar. On a desktop the controls
 - [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - [Cross-post composer with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.
 - Alternative to [Story editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories/story-editor.md) in Stories: Choose a picture, put words on it, say who sees it, and post it for a day.
+- Alternative to [Post with others](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/post-with-others.md): Invite others while you write; once they accept, one post stands on all your profiles.

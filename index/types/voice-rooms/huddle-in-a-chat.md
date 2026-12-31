@@ -78,5 +78,5 @@ The strip takes the full width: faces, the line, then the buttons side by side. 
 
 - [Voice channel with people listed](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms/voice-channel.md): Rooms in the side list with the names of who is in them. One press and you are in.
 - [Call card in the corner](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/call-card-in-the-corner.md) in Voice and video calls: A small card or a bar on top holds the call while you go on working.
-- [Special messages in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md): Show and send what is not plain talk: cards that act, system notes, forwards, translations and videos.
+- [Special messages in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md): Show and send what is not plain talk: cards, forms, places, contacts, money, forwards, translations and videos.
 - Alternative to [Always-on channel with push to talk](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms/push-to-talk.md): Hold the big button and everybody on the channel hears you. Let go to listen.

@@ -3,7 +3,7 @@
 
 We text, call or message a 6-digit code to your number, and you type it here.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Numbers for alerts, deliveries and call-backs, a second step at sign-in, and marketplaces where people phone each other.
@@ -97,4 +97,6 @@ One column. The number pad opens for both fields, and the browser fills the code
 - [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - [Two-factor setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/set-it-up.md) in Second factor and extra checks: Scan a QR code with your app, type one code to test it, save ten recovery codes.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- Alternative to [Find, claim or add your business](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/claim-or-add.md) in Business profiles and listings: Search whether you are listed already. Press “This is mine”, or add it, and prove it with a code.
 - Alternative to [Notification channels](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/ways-to-reach-me.md) in Notification preferences: Each way to reach you as a row: whether it works, a test button, and how to repair it.
+- Alternative to [Get a number for texts and calls](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/get-a-sending-number.md): Pick a free number by area and digits, or connect your own provider, then send yourself a test.

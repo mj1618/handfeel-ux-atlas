@@ -3,7 +3,7 @@
   "name": "Gifts, tips and other basket choices",
   "section": "storefront",
   "job": "Settle the small choices of an order without slowing down the people who do not need them.",
-  "summary": "Shop notices, tips, gift options, save for later, pay later and what to do when something is sold out.",
+  "summary": "Shop notices, tips, gifts, insurance, save for later, pay later and what to do when something is sold out.",
   "usefulness": 48,
   "aka": [
     "store notices",
@@ -24,7 +24,14 @@
     "item replacement",
     "out of stock choice",
     "order options",
-    "cart extras"
+    "cart extras",
+    "insurance at checkout",
+    "embedded insurance",
+    "shipping protection",
+    "parcel insurance",
+    "travel insurance add-on",
+    "device protection plan",
+    "extended warranty offer"
   ],
   "tags": [
     "cart",
@@ -33,7 +40,8 @@
     "gifts",
     "substitutions",
     "instalments",
-    "notices"
+    "notices",
+    "insurance"
   ],
   "decide": [
     {
@@ -80,6 +88,11 @@
       "if": "A person packs the order and customers are reachable while they do",
       "use": "approve-replacements",
       "because": "People answer one real question instead of twenty possible ones."
+    },
+    {
+      "if": "You offer insurance for a parcel, a trip or a device",
+      "use": "cover-for-this-order",
+      "because": "An open question with a fair no sells it honestly. A ticked box is banned in some countries."
     }
   ],
   "compare": {
@@ -153,6 +166,13 @@
         "1 to 4",
         "Card kept for a week",
         "Few come back"
+      ],
+      "cover-for-this-order": [
+        "At the checkout",
+        "1, No",
+        "1",
+        "An insurer and its terms",
+        "One more question for everybody"
       ]
     }
   },
@@ -175,7 +195,8 @@
     "A receipt with prices in the parcel of a gift.",
     "“Save for later” hidden behind a swipe or a menu. Swiping is an extra, never the only way.",
     "Showing only the small part of a payment plan, without the sum, the dates and the cost of being late.",
-    "Asking for a second choice for every item. Baymard saw shoppers spend ten minutes on it, or leave."
+    "Asking for a second choice for every item. Baymard saw shoppers spend ten minutes on it, or leave.",
+    "Insurance that is in the total until somebody takes it out."
   ],
   "usedIn": [
     "baskets",
@@ -189,7 +210,8 @@
     "saved-items-pages",
     "stock-delivery-messages",
     "payment-fields",
-    "order-confirmation-pages"
+    "order-confirmation-pages",
+    "choice-lists"
   ],
   "sources": [
     {
@@ -262,6 +284,22 @@
       "publisher": "Uber",
       "howUsed": "A tip is asked for after the ride and stays possible for 30 days. Basis for tip-after-service.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Getting consent for additional charges when selling online",
+      "url": "https://www.gov.uk/government/publications/getting-consent-for-additional-charges-when-selling-online/getting-consent-for-additional-charges-when-selling-online",
+      "publisher": "Competition and Markets Authority, GOV.UK",
+      "howUsed": "No boxes ticked beforehand for paid extras such as insurance, and nothing put in the basket by itself.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Shipping Insurance Manager",
+      "url": "https://woocommerce.com/products/shipping-insurance-manager/",
+      "publisher": "WooCommerce",
+      "howUsed": "A choice above the order total that starts on no insurance, priced as a fixed fee or a share of the order.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1244,6 +1282,109 @@
         "too-late"
       ],
       "height": 640,
+      "width": "container",
+      "apps": [
+        "commerce",
+        "booking"
+      ]
+    },
+    {
+      "id": "cover-for-this-order",
+      "name": "Insurance offer at checkout",
+      "usefulness": 29,
+      "idea": "Price, three facts, then Yes and No the same size, with neither chosen for you.",
+      "bestFor": "Fragile or dear parcels, trips and devices, where some people want insurance and many do not.",
+      "avoidWhen": "The shop pays for lost and broken parcels anyway. Then say that, and sell nothing.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody finds insurance on the bill that they did not choose",
+          "People see what is not covered before they pay",
+          "No is as easy as Yes, so few complaints and refunds"
+        ],
+        "costs": [
+          "Everybody has to answer one more question",
+          "Fewer people buy than with a box ticked beforehand, which is not allowed everywhere"
+        ]
+      },
+      "seenIn": [
+        "WooCommerce Shipping Insurance Manager: a choice above the total that starts on no insurance"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Question as a title, “Insure this parcel?”, with the price at the right",
+          "Three facts: what it pays and up to how much, what it does not cover, and what you have without it",
+          "Two equal boxes: “Yes, insure it + $2.40” and “No, thank you + $0.00”",
+          "The insurer, and a link to all terms",
+          "In the sum: a line Insurance, “Not answered yet” until it is"
+        ],
+        "flow": [
+          "Read the price and three facts",
+          "Press Yes or No: the total and the Pay button change at once",
+          "Pay without an answer: “Choose yes or no to go on” under the boxes, and the focus goes there",
+          "After paying: the policy comes by email, or nothing more is said"
+        ],
+        "behaviour": [
+          "Nothing is chosen beforehand and nothing is added by itself",
+          "The total without an answer is the total without insurance",
+          "No is remembered for this order. No second question, no “Are you sure?”",
+          "The limit follows the price of the items. When the cart changes, price and limit change, and the answer stays",
+          "Not shown when it makes no sense: collected orders, small sums, things that are never covered",
+          "A trip or a device asks the same way. With several lengths, No is one of the boxes in the row",
+          "In a cart it is one line with Add, never an item that is already in"
+        ],
+        "states": [
+          "Default: not answered",
+          "Yes: $2.40 in the sum",
+          "No: “None” in the sum",
+          "Not answered: the message after pressing Pay",
+          "Terms: all of it in a window"
+        ],
+        "keyboard": [
+          "Tab to the boxes, arrows or Space to choose",
+          "Escape closes the terms"
+        ],
+        "phone": "Same order in one column. The two boxes stay beside each other so that neither comes first. Terms come up from the bottom.",
+        "a11y": [
+          "The boxes are one radio group with the question as its name",
+          "The message is tied to the group and read out"
+        ],
+        "copy": [
+          "“No, thank you”, not “No, I will risk it”",
+          "Say what is not covered as plainly as what is",
+          "“Without it, we still replace what arrives broken”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Same block above the total"
+        },
+        {
+          "formFactor": "till",
+          "ref": "",
+          "how": "The seller asks once, the customer’s screen shows price and facts"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "For a trip: the offer again before departure, only if nobody said no"
+        }
+      ],
+      "alternatives": [
+        "basket-extras/pay-later-choice",
+        "choice-lists/cards-with-facts",
+        "checkouts"
+      ],
+      "states": [
+        "default",
+        "yes",
+        "no",
+        "not-answered",
+        "terms"
+      ],
+      "height": 860,
       "width": "container",
       "apps": [
         "commerce",

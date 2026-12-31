@@ -3,7 +3,7 @@
 
 The steps of the work across the top, with what the current step still needs.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Work with a known path: repairs, sales, hiring, claims, permits, onboarding.
@@ -93,6 +93,7 @@ All five steps stay visible as five equal cells with the mark above a 12 px name
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 - [Record page with related documents bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/related-documents-bar.md): Quote, order, invoice and payment in one row, with the missing one marked.
+- Alternative to [Closed record with Reopen](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/closed-with-reopen.md): A banner says who closed it and why; Reopen asks for a reason and the step it goes back to.
 - Alternative to [Full ticket page](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/full-ticket-page.md) in Help desk pages: One case fills the page: open tasks on top, then the whole history, with details beside it.
 - Alternative to [Deal page with closing plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/deal-page-with-closing-plan.md) in CRM screens: Dated steps to the start, in two columns: what we do and what the customer does.
 

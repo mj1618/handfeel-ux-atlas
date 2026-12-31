@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move to a new phone number</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, p { margin: 0; text-wrap: pretty; } h1:focus { outline: none; } ul { margin: 0; padding: 0; list-style: none; }
+  .page { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-6) var(--sp-12); align-items: start; }
+  .main { display: grid; gap: var(--sp-6); min-width: 0; } .main h1 { font-size: 28px; line-height: 1.2; } .main h1 + p { margin-top: var(--sp-2); color: var(--text-muted); }
+  .main h2, .see h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: var(--sp-3); } .see h2 { font-size: var(--fs-14); font-weight: 600; margin-bottom: 8px; }
+  .tel { max-width: 340px; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .see { border-left: 1px solid var(--line); padding-left: var(--sp-6); display: grid; gap: var(--sp-6); min-width: 0; }
+  .phone { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); } .phone > header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-weight: 600; } .phone .ui-chat { padding: 14px; } .chg { align-self: center; justify-self: center; text-align: center; font-size: var(--fs-13); color: var(--text-muted); padding: 6px 10px; border-radius: var(--r-md); background: var(--surface-2); max-width: 90%; } .chg button { padding: 4px 6px; } .chg b { color: var(--text); font-weight: 500; }
+  .keep li { display: flex; gap: 10px; padding: 4px 0; } .keep .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); }
+  .people { max-height: 264px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-md); margin-top: 8px; } .people label { padding: 8px 12px; width: 100%; border-bottom: 1px solid var(--line); align-items: center; } .people li:last-child label { border: 0; }
+  .code { max-width: 200px; } .was { font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); } .see { border: 0; border-top: 1px solid var(--line); padding: var(--sp-6) 0 0; } }
+  @media (max-width: 639px) { .page { padding: var(--sp-4); } .main h1 { font-size: 24px; } .tel, .code { max-width: none; } .acts .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page"><div class="main" id="main"></div><aside class="see" id="see"></aside></main>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, h = ui.escape;
+  const OLD = '0491 570 156', NEW = '0491 570 737', TAKEN = '0491 570 158', CODE = '482913';
+  const PEOPLE = [['Malik Osei', 1], ['Ailsa McKinnon', 1], ['Dad', 1], ['Tomás Herrera-Villanueva', 1], ['Harbour Bakery', 1], ['Dentist, Dr Okafor', 0], ['Grace Lin', 0], ['Old landlord', 0], ['School office', 0]], CHATS = 18, ALL = 64;
+  let view, phone, old, neu, who, off, tries, left, timer;
+  const digits = (t) => t.replace(/^\+61\s*/, '0').replace(/\D/g, ''), nice = (t) => digits(t).replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
+  const fault = (input, text) => { const box = input.closest('.ui-field'); let p = box.querySelector('.ui-error'); if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); return false; } if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = `${input.id}-e`; box.append(p); } p.innerHTML = `${icon('alert', 'sm')}<span>${text}</span>`; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', p.id); return true; };
+  const told = () => who === 'chats' ? CHATS : who === 'all' ? ALL : who === 'some' ? PEOPLE.length - off.size : 0;
+  const top = (t, l) => `<div><h1 tabindex="-1">${t}</h1><p>${l}</p></div>`;
+  const VIEW = {
+    numbers: () => `${top('Move to a new phone number', 'Your chats, groups and profile stay. Only the number changes.')}
+      <form class="main" id="f" novalidate><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Which phone do you use?"><label class="ui-choice"><input class="ui-radio" type="radio" name="ph" value="same" ${phone === 'same' ? 'checked' : ''}><span class="ui-choice__text"><span>Same phone, new number</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="ph" value="new" ${phone === 'new' ? 'checked' : ''}><span class="ui-choice__text"><span>New phone as well</span></span></label></div>
+      ${phone === 'new' ? `<div class="ui-alert ui-alert--info">${icon('mobile')}<div class="ui-alert__body"><p class="ui-alert__title">First bring your chats to the new phone</p><p>Do it while both phones are with you and the old number still works. Then change the number on the new phone.</p></div></div>` : `<div class="ui-field tel"><label class="ui-label" for="old">Old number</label><input class="ui-input ui-input--xl" id="old" type="tel" autocomplete="off" value="${h(old)}"></div><div class="ui-field tel"><label class="ui-label" for="new">New number</label><input class="ui-input ui-input--xl" id="new" type="tel" autocomplete="off" value="${h(neu)}" placeholder="0400 000 000"></div>`}
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">${phone === 'new' ? 'Bring chats to the new phone' : 'Next'}</button></div></form>`,
+    who: () => `${top('Who should know your new number?', `<span class="was">${h(old)}</span> becomes <span class="was">${h(neu)}</span>.`)}
+      <form class="main" id="f"><div><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Who is told">${[['chats', 'People I have a chat with', `${CHATS} people`], ['all', 'Everybody in my contacts', `${ALL} people`], ['some', 'Only the people I choose', ''], ['none', 'Nobody', 'They still find you by the name on your profile']].map(([v, t, d]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="${v}" ${who === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${d ? `<span class="ui-small ui-muted">${d}</span>` : ''}</span></label>`).join('')}</div>${who === 'some' ? `<ul class="people" tabindex="0" aria-label="People">${PEOPLE.map(([n], i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-p="${i}" ${off.has(i) ? '' : 'checked'}><span>${n}</span></label></li>`).join('')}</ul>` : ''}</div>
+      <p class="ui-muted">Your 6 groups always see it. The 2 people you blocked never do.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send code to ${h(neu)}</button><button class="ui-btn ui-btn--lg" type="button" data-go="numbers">Back</button></div></form>`,
+    code: () => `${top('Type the code from the new number', `We sent 6 digits to <span class="was">${h(neu)}</span>. Until they are right, nothing changes.`)}
+      <form class="main" id="f" novalidate><div class="ui-field code"><label class="ui-label" for="code">Code</label><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Change my number</button><button class="ui-btn ui-btn--lg" type="button" data-go="numbers">Wrong number?</button></div><p class="ui-muted ui-small" id="again"></p></form><p class="ui-muted ui-small">In this example the code is ${CODE}.</p>`,
+    done: () => `${top('Your number is changed', `You are now on <span class="was">${h(neu)}</span>. ${told() ? `${told()} people and 6 groups have been told.` : 'Only your 6 groups see it.'}`)}
+      <ul class="keep"><li>${icon('check', 'sm')}<span>${CHATS} chats, 6 groups and your profile are here</span></li><li>${icon('lock', 'sm')}<span><span class="was">${h(old)}</span> no longer opens this account</span></li></ul><div><h2>Still on the old number elsewhere?</h2><p class="ui-muted">Bank, email and other apps may send codes to it. Change it there before the old card stops working.</p></div><div class="acts"><button class="ui-btn ui-btn--lg" data-chats>Back to my chats</button></div>`
+  };
+  function see() {
+    const n = view === 'who' && !told(), num = digits(neu).length === 10 ? nice(neu) : 'the new number';
+    $('#see').innerHTML = `<div><h2>What ${n ? 'your groups see' : 'people see'}</h2><div class="phone"><header><span class="ui-avatar ui-avatar--sm ui-avatar--5">${n ? 'BC' : 'PR'}</span>${n ? 'Book club' : 'Priya Raghunathan'}</header><div class="ui-chat"><div class="ui-bubble">See you on Thursday then.</div><div class="chg"><b>Priya changed her number</b><br>${n ? 'Messages arrive as before' : `${h(num)}<br><button class="ui-link" type="button" data-save>Update contact</button>`}</div></div></div></div>${view === 'numbers' ? `<div><h2>What stays</h2><ul class="keep"><li>${icon('check', 'sm')}<span>${CHATS} chats and 6 groups</span></li><li>${icon('check', 'sm')}<span>Name, picture and settings</span></li><li>${icon('check', 'sm')}<span>Your computer stays signed in</span></li></ul></div>` : ''}`;
+  }
+  function wait(n = 30) { clearInterval(timer); left = n; const show = () => { const a = $('#again'); if (!a) return clearInterval(timer); a.innerHTML = left > 0 ? `New code in ${left} seconds` : '<button class="ui-link" type="button" data-again>Send a new code</button> or <button class="ui-link" type="button" data-again="call">let us call you</button>'; if (left-- <= 0) clearInterval(timer); }; show(); timer = setInterval(show, 1000); }
+  function draw() { $('#main').innerHTML = VIEW[view](); see(); if (view === 'code') wait(); }
+  const go = (v, field) => { view = v; draw(); scrollTo(0, 0); const f = field && $(field); (f || $('h1')).focus({ preventScroll: true }); ui.settle($('#main')); };
+  function check() {
+    const a = $('#old'), b = $('#new'), x = digits(a.value), y = digits(b.value);
+    const bad = [fault(a, x === digits(OLD) ? '' : 'This is not the number of this account'), fault(b, y.length !== 10 ? 'Write all 10 digits, such as 0400 000 000' : y === digits(OLD) ? 'This is the number you have now' : y === digits(TAKEN) ? 'This number already has an account. Sign in there and close it first, or use another number' : '')].indexOf(true); if (bad >= 0) return [a, b][bad].focus();
+    old = nice(a.value); neu = nice(b.value); go('who');
+  }
+  document.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (view === 'numbers') { if (phone === 'new') return ui.toast('Opens “Bring chats to a new phone”'); return check(); }
+    if (view === 'who') { if (who === 'some' && !told()) who = 'none'; const b = $('#send'); b.setAttribute('aria-busy', 'true'); return setTimeout(() => go('code', '#code'), 600); }
+    const c = $('#code'), v = c.value.replace(/\D/g, ''); if (v.length < 6) { fault(c, 'The code has 6 digits'); return c.focus(); }
+    if (v !== CODE) { tries++; fault(c, tries > 2 ? 'Still not right. Send a new code below' : 'That is not the code. Look at the newest message'); if (tries > 2) wait(0); c.select(); return; } clearInterval(timer); go('done');
+  });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go) go(b.dataset.go, '#new'); if ('again' in b.dataset) { ui.toast(b.dataset.again ? `We are calling ${neu}` : 'New code sent'); tries = 0; fault($('#code')); wait(); $('#code').focus(); } if ('save' in b.dataset) ui.toast('This is what your contacts can press'); if ('chats' in b.dataset) ui.toast('Opens your chats'); });
+  document.addEventListener('change', (e) => { const t = e.target; if (t.name === 'ph') { if ($('#new')) { old = $('#old').value; neu = $('#new').value; } phone = t.value; draw(); $(`[name="ph"][value="${phone}"]`).focus(); } if (t.name === 'who') { who = t.value; draw(); $(`[name="who"][value="${who}"]`).focus(); } if (t.dataset.p) { t.checked ? off.delete(+t.dataset.p) : off.add(+t.dataset.p); see(); } if (t.type === 'tel') ui.write(t, nice(t.value)); });
+  document.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid')) fault(e.target); if (e.target.id === 'new') { neu = e.target.value; see(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; phone = s === 'new-phone-too' ? 'new' : 'same'; old = OLD; neu = s === 'default' || s === 'new-phone-too' ? '' : s === 'number-taken' ? TAKEN : NEW; who = s === 'nobody-told' ? 'none' : 'chats'; off = new Set(PEOPLE.map((p, i) => p[1] ? -1 : i).filter((i) => i >= 0)); tries = 0; clearInterval(timer);
+    view = { 'who-is-told': 'who', 'nobody-told': 'who', code: 'code', 'wrong-code': 'code', done: 'done' }[s] ?? 'numbers'; draw(); if (s === 'number-taken') check(); if (s === 'wrong-code') { const c = $('#code'); c.value = '482931'; tries = 1; fault(c, 'That is not the code. Look at the newest message'); } });
+}
+</script>
+</body>
+</html>

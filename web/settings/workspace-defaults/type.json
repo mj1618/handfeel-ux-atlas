@@ -3,8 +3,8 @@
   "name": "Defaults, layouts and shortcuts",
   "section": "settings",
   "usefulness": 38,
-  "job": "Set how things start: page layout, filled-in values, the year, keys and a widget.",
-  "summary": "Record layouts, website widgets, default values, financial years, school terms and keyboard shortcuts.",
+  "job": "Set how things start: page layout, filled-in values, the year, days off, keys and a widget.",
+  "summary": "Record layouts, website widgets, default values, years, school terms, public holidays and keyboard shortcuts.",
   "aka": [
     "page layout editor",
     "form layout",
@@ -22,7 +22,13 @@
     "custom shortcuts",
     "widget builder",
     "embed code generator",
-    "chat widget settings"
+    "chat widget settings",
+    "public holidays",
+    "bank holidays",
+    "holiday calendar",
+    "office closed days",
+    "company holidays",
+    "non-working days"
   ],
   "tags": [
     "settings",
@@ -33,7 +39,8 @@
     "fiscal year",
     "terms",
     "widget",
-    "embed"
+    "embed",
+    "public holidays"
   ],
   "decide": [
     {
@@ -70,6 +77,11 @@
       "if": "A school or course provider plans its year",
       "use": "academic-year-terms",
       "because": "Terms, holidays and days off are checked against each other on one line."
+    },
+    {
+      "if": "People in several offices or countries take leave, or customers book by day",
+      "use": "public-holidays",
+      "because": "The official days come ready, and each office unticks only what it works."
     }
   ],
   "compare": {
@@ -129,6 +141,13 @@
         "A line of the year",
         "After Save",
         "Dates that overlap"
+      ],
+      "public-holidays": [
+        "Days off per region",
+        "Each office",
+        "A list with the sum",
+        "After Save",
+        "Keeping every region’s list current"
       ]
     }
   },
@@ -141,7 +160,9 @@
     "Year named FY27, 2026–27 or 2027",
     "13 periods of four weeks instead of months",
     "Keyboards for other languages, or with a number pad",
-    "Tick “Remember this” instead of the pin button"
+    "Tick “Remember this” instead of the pin button",
+    "Holidays as a list or marked in a year calendar",
+    "Swapping a worked holiday for another day off"
   ],
   "pitfalls": [
     "Calling a hidden field protected. Hiding tidies the page, only permissions keep a value secret",
@@ -156,19 +177,24 @@
     "Changing the start month without showing the short year",
     "Taking a key from another action without saying so",
     "A widget preview that is a picture and not the widget",
-    "Code that has to be pasted again after each change of colour"
+    "Code that has to be pasted again after each change of colour",
+    "A holiday list for the whole country when regions differ",
+    "Counting an official holiday on a Sunday as a day off"
   ],
   "usedIn": [
     "settings-pages",
     "organisation-settings",
-    "company-defaults"
+    "company-defaults",
+    "leave"
   ],
   "goesWith": [
     "settings-pages",
     "company-defaults",
     "permissions",
     "embeds",
-    "form-layouts"
+    "form-layouts",
+    "leave",
+    "calendar-parts"
   ],
   "sources": [
     {
@@ -290,6 +316,46 @@
       "howUsed": "A drawn keyboard that shows used and free keys. Read in search results only, the page refused our request.",
       "accessed": "2026-12-31",
       "verified": false
+    },
+    {
+      "title": "Public holidays",
+      "url": "https://hrvey.com/kb/public-holidays/",
+      "publisher": "Hrvey",
+      "howUsed": "Holidays per office, filled in from the country, switched off one by one, own days added.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Managing holiday calendars",
+      "url": "https://help.workable.com/hc/en-us/articles/15935846902935",
+      "publisher": "Workable",
+      "howUsed": "Import by country and region for the next years, manual days beside it, calendars per location.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "NSW public holidays",
+      "url": "https://www.nsw.gov.au/about-nsw/public-holidays",
+      "publisher": "NSW Government",
+      "howUsed": "The 2027 dates for Sydney in the demo.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Public holidays",
+      "url": "https://www.qld.gov.au/recreation/travel/holidays/public",
+      "publisher": "Queensland Government",
+      "howUsed": "The 2027 dates for Brisbane, with the one day for its area only.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "UK bank holidays",
+      "url": "https://www.gov.uk/bank-holidays",
+      "publisher": "GOV.UK",
+      "howUsed": "The 2027 dates for England and Wales.",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "variants": [
@@ -1024,6 +1090,116 @@
         "semesters",
         "overlap",
         "no-days"
+      ]
+    },
+    {
+      "id": "public-holidays",
+      "name": "Public holidays per office",
+      "usefulness": 32,
+      "idea": "Choose a region and its days off are filled in. Untick those you work, add your own.",
+      "bestFor": "HR, leave, booking and support tools, where a day off changes leave, opening hours or answer times.",
+      "avoidWhen": "Everybody works by their own roster. Then days off belong to the shift, not to the office.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody types dates that a government has published",
+          "Each office has its own list on one page",
+          "Your own days stand between the official ones"
+        ],
+        "costs": [
+          "The lists must be kept up to date for every region",
+          "A region is not always enough: some days count in one city only"
+        ]
+      },
+      "seenIn": [
+        "Hrvey: holidays per office, built-in ones can be switched off",
+        "Workable: import by country and region, then edit"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and the year",
+          "A tab for each office",
+          "“Holidays of”: country or region, grouped by country, with the sum beside it: “10 days off for 14 people in Sydney”",
+          "List by date: tick box, date with weekday, name. Under the name only what is special: “Added by you”, “Only in the Brisbane area”",
+          "“5 more on a weekend”, closed",
+          "Row to add your own day: date and name",
+          "Save bar"
+        ],
+        "flow": [
+          "Choose the region of an office: the days are filled in, with Undo",
+          "Untick a day that this office works: it goes grey, says “A normal working day here”, and the sum drops",
+          "If somebody has booked leave on that day, the row says who and that it would now count as leave",
+          "Add your own day: it lands in the list at its date",
+          "Save holidays: calendars and leave requests use the new days, and the message says how many calendars"
+        ],
+        "behaviour": [
+          "A day counts in the sum when it is ticked and on a weekday",
+          "Official days on a weekend are listed apart, for reading only. The extra day in the week is in the list like any other",
+          "Changing the region keeps your own days, and keeps a day unticked if the new region has it too",
+          "Adding a date that is on the list already ticks it again and says its name. No doubles",
+          "Next year comes filled in once it is published. Unticked days stay unticked by name",
+          "All offices are saved together. The bar names the offices that changed"
+        ],
+        "states": [
+          "Default: Sydney, 9 official days and 1 own day",
+          "Some worked: two days unticked, one of them with booked leave",
+          "Other office: Brisbane has other dates, and one day only for its area",
+          "Not saved yet: the bar says that calendars still show the old days",
+          "New office: no region, so an empty list says what to do",
+          "Not published: next year’s list is not out, and we say when it comes"
+        ],
+        "keyboard": [
+          "Left and right: other office",
+          "Space on a row: work or day off",
+          "Enter in the last row: adds the day and goes back to the date field"
+        ],
+        "phone": "One column. Each row shows the date small above the name, the tick box at the left. The add row stacks.",
+        "a11y": [
+          "The whole row is the label of its tick box",
+          "The sum is read out after each change",
+          "The note about booked leave is part of the row’s label"
+        ],
+        "copy": [
+          "“Holidays of”, not “Holiday calendar source”",
+          "“A normal working day here”, not “Excluded”",
+          "Name the region: “New South Wales”, not “AU-NSW”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Same list with one row per day; mostly for looking up, rarely for setting up"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Same page"
+        },
+        {
+          "formFactor": "calendar",
+          "ref": "",
+          "how": "A feed of the ticked days that people add to their own calendar"
+        }
+      ],
+      "alternatives": [
+        "academic-year-terms",
+        "leave",
+        "financial-year-periods"
+      ],
+      "states": [
+        "default",
+        "some-worked",
+        "other-office",
+        "not-saved",
+        "new-office",
+        "not-published"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "hr",
+        "booking"
       ]
     }
   ],

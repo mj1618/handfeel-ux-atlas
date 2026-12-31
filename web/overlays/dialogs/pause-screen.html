@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pause screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: var(--sp-4); min-height: 60px; padding: var(--sp-2) var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); } .clock { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .clock.is-low { color: var(--bad); }
+  .bar + .ui-progress { display: block; width: 100%; border-radius: 0; }
+  .test { width: min(640px, 100% - 32px); margin: var(--sp-10) auto var(--sp-12); display: grid; gap: var(--sp-5); } .test h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; text-wrap: pretty; } .test .ui-choice { min-height: 56px; } .test footer { display: flex; justify-content: space-between; gap: var(--sp-3); } body.big .test { font-size: 18px; } body.big .test h2 { font-size: 26px; line-height: 34px; }
+  /* Paused: the work behind is covered, not only dimmed, so that nobody goes on reading while the clock stands */
+  #pause { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: var(--sp-6) var(--sp-4); border: 0; border-radius: 0; background: color-mix(in oklab, var(--bg) 45%, transparent); backdrop-filter: blur(9px); color: var(--text); box-shadow: none; } #pause::backdrop { background: none; } #pause:not([open]) { display: none; } #pause[open] { display: grid; place-items: center; overflow-y: auto; }
+  .box { width: min(400px, 100%); padding: var(--sp-8) var(--sp-6) var(--sp-6); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); display: grid; gap: var(--sp-6); text-align: center; } .box h2 { margin: 0; font-size: var(--fs-32); line-height: 40px; outline: 0; } .box .left { margin: var(--sp-1) 0 0; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .box .kept { display: flex; justify-content: center; align-items: center; gap: 6px; margin: var(--sp-1) 0 0; color: var(--text-muted); } .acts { display: grid; gap: var(--sp-2); } .acts .ui-btn { justify-content: center; } .acts .ui-btn:not(.ui-btn--primary):not(.ui-btn--ghost) { background: var(--surface); }
+  .opts { text-align: left; border-block: 1px solid var(--line); } .opts label { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; } .opts label + label { border-top: 1px solid var(--line); }
+  .count { display: grid; justify-items: center; gap: var(--sp-5); } .count b { font-size: 120px; line-height: 1; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } @media (prefers-reduced-motion: no-preference) { .count b { animation: beat 1s var(--ease-out); } @keyframes beat { from { scale: 1.25; opacity: .2; } 30% { scale: 1; opacity: 1; } } }
+  .home { width: min(560px, 100% - 32px); margin: var(--sp-12) auto; display: grid; gap: var(--sp-5); } .home h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; outline: 0; } .home .ui-card { padding: var(--sp-5); display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-4); } .home .ui-two { flex: 1 1 220px; }
+  @media (max-width: 639px) { .bar { padding-inline: var(--sp-4); gap: var(--sp-3); } .test { margin-top: var(--sp-6); } }
+</style>
+</head>
+<body>
+<div id="work">
+  <header class="bar"><h1 class="ui-truncate">Office safety test</h1><span class="clock" id="clock" role="timer" aria-label="Time left"></span><button class="ui-btn" type="button" id="stop"><i data-ui-icon="pause"></i>Pause</button></header>
+  <progress class="ui-progress" id="bar" max="10" aria-label="Questions answered"></progress>
+  <main class="test"><p class="ui-muted" style="margin:0" id="num"></p><h2 id="q" tabindex="-1"></h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="q" id="answers"></div><footer><button class="ui-btn" type="button" id="prev">Back</button><button class="ui-btn ui-btn--primary" type="button" id="next">Next question</button></footer></main>
+</div>
+<main class="home" id="home" hidden></main>
+<dialog id="pause" aria-labelledby="pt" data-ui-strict><div class="box" id="box"></div></dialog>
+<script>
+const el = (i) => document.getElementById(i), esc = ui.escape;
+const QS = [['Where do you find the first-aid kit?', ['In the kitchen, beside the fridge', 'At the front desk', 'In the store room', 'In every meeting room']], ['The alarm rings and you are in a meeting. What do you do first?', ['Finish the sentence and save the file', 'Leave by the nearest marked exit', 'Take the lift to the ground floor', 'Phone the front desk and ask']], ['Who may move a cabinet that is heavier than you can lift?', ['Two people together', 'Anybody with gloves', 'The building team, with a trolley', 'Nobody, it stays where it is']], ['A cable lies across the walkway. What is right?', ['Step over it', 'Cover it with paper', 'Move it to the wall or tape it down', 'Leave a note']], ['How often is the exit drill?', ['Every month', 'Twice a year', 'Every two years', 'Only for new people']], ['A colleague feels dizzy. Who do you call first?', ['The first-aid person on your floor', 'Their manager', 'The building team', 'Nobody, wait ten minutes']], ['A visitor walks through the office without a badge. What do you do?', ['Ask if you can help and take them to the front desk', 'Nothing, somebody will know them', 'Lock your screen and leave', 'Write an email to everybody']], ['Where do people meet after leaving the building?', ['At the bus stop', 'In the car park, under the green sign', 'At their cars', 'In front of the main door']], ['What do you do with a broken plug?', ['Use it carefully', 'Pull it out and report it', 'Repair it with tape', 'Hide it behind the desk']], ['Which fire extinguisher is for a screen or a computer?', ['The one with water', 'The one marked for electrical fires', 'Any of them', 'None, open a window']]];
+let left = 0, at = 6, got = [], running = false, last = 0, view = 'menu', n = 0, count = 0, opt = { warn: true, clock: true, big: false }, away = false;
+const time = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, done = () => got.filter((x) => x !== undefined).length;
+/* ---------- The test ---------- */
+function clock() { const c = el('clock'); c.hidden = !opt.clock; c.innerHTML = `${ui.icon('clock', 'sm')}${time(left)}`; c.classList.toggle('is-low', left < 60); }
+function draw() { const [q, a] = QS[at]; el('num').textContent = `Question ${at + 1} of ${QS.length}`; el('q').textContent = q; el('answers').innerHTML = a.map((t, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="${i}" ${got[at] === i ? 'checked' : ''}><span>${esc(t)}</span></label>`).join(''); el('bar').value = done(); el('prev').disabled = at === 0; el('next').textContent = at === QS.length - 1 ? 'Finish test' : 'Next question'; document.body.classList.toggle('big', opt.big); clock(); }
+el('answers').addEventListener('change', (e) => { got[at] = +e.target.value; el('bar').value = done(); });
+el('prev').onclick = () => { at--; draw(); el('q').focus({ preventScroll: true }); }; el('next').onclick = () => { if (at === QS.length - 1) { ui.toast(`This would hand in ${done()} of ${QS.length} answers`); return; } at++; draw(); el('q').focus({ preventScroll: true }); };
+setInterval(() => { const now = performance.now(), d = (now - last) / 1000; last = now; if (!running || hf.preview) return; const was = left; left = Math.max(0, left - d); if (Math.floor(was) !== Math.floor(left)) { clock(); if (opt.warn && was > 60 && left <= 60) ui.toast('One minute left', { kind: 'warn' }); if (!left) { running = false; ui.toast('Time is up. Your answers are handed in.', { ms: 0 }); } } }, 200);
+/* ---------- The pause ---------- */
+const kept = () => `<p class="left">${time(left)} left, ${done()} of ${QS.length} answered</p><p class="kept">${ui.icon('check', 'sm')}Your answers are saved</p>`;
+function paint(focus = true) {
+  const b = el('box');
+  if (view === 'menu') b.innerHTML = `<header><h2 id="pt">Paused</h2>${kept()}${away ? '<p class="kept">You were in another window, so the clock was stopped.</p>' : ''}</header><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-go="on">Continue</button><button class="ui-btn ui-btn--xl" type="button" data-go="options">Options</button><button class="ui-btn ui-btn--xl" type="button" data-go="leave">Leave the test</button></div>`;
+  if (view === 'options') b.innerHTML = `<h2 id="pt">Options</h2><div class="opts"><label><span>Show the clock</span><input class="ui-switch" type="checkbox" role="switch" data-opt="clock"></label><label><span>Tell me when one minute is left</span><input class="ui-switch" type="checkbox" role="switch" data-opt="warn"></label><label><span>Large text</span><input class="ui-switch" type="checkbox" role="switch" data-opt="big"></label></div><div class="acts"><button class="ui-btn ui-btn--xl" type="button" data-go="menu">Back</button></div>`;
+  if (view === 'leave') b.innerHTML = `<header><h2 id="pt">Leave the test?</h2><p class="left">Your ${done()} answers and ${time(left)} wait for you.</p><p class="kept">Finish by Friday, 8 January.</p></header><div class="acts"><button class="ui-btn ui-btn--xl" type="button" data-go="menu">Stay</button><button class="ui-btn ui-btn--xl" type="button" data-go="out">Leave and finish later</button></div>`;
+  if (view === 'count') b.innerHTML = `<div class="count"><h2 id="pt" class="ui-sr">Going on</h2><span class="ui-muted">Question ${at + 1} goes on in</span><b>${n}</b><button class="ui-btn ui-btn--lg" type="button" data-go="menu">Stay paused</button></div>`;
+  b.querySelectorAll('[data-opt]').forEach((i) => { i.checked = opt[i.dataset.opt]; }); if (focus) b.querySelector('[data-opt], button')?.focus({ preventScroll: true });
+}
+function halt(auto) { if (el('pause').open) { if (view === 'count') menu(); return; } running = false; away = !!auto; view = 'menu'; paint(false); ui.open('pause', el('stop')); el('box').querySelector('button').focus({ preventScroll: true }); ui.settle(el('box')); }
+function menu(from) { clearInterval(count); const old = view; view = 'menu'; paint(); if (old === 'options' || old === 'leave') el('box').querySelector(`[data-go="${old}"]`).focus({ preventScroll: true }); ui.settle(el('box')); }
+function goOn(still) { view = 'count'; n = 3; away = false; paint(); ui.say('Goes on in 3 seconds'); ui.settle(el('box')); if (still || hf.preview) return; clearInterval(count); count = setInterval(() => { n--; if (n) { const b = el('box').querySelector('b'), c = b.cloneNode(); c.textContent = n; b.replaceWith(c); return; } clearInterval(count); ui.close('pause'); running = true; last = performance.now(); (el('answers').querySelector(':checked') ?? el('q')).focus({ preventScroll: true }); }, 1000); }
+el('stop').onclick = () => halt();
+el('box').addEventListener('click', (e) => { const g = e.target.closest('[data-go]')?.dataset.go; if (g === 'on') goOn(); if (g === 'menu') menu(); if (g === 'options' || g === 'leave') { view = g; paint(); ui.settle(el('box').querySelector('.acts')); } if (g === 'out') out(); });
+el('box').addEventListener('change', (e) => { const k = e.target.dataset.opt; if (!k) return; opt[k] = e.target.checked; draw(); });
+el('pause').addEventListener('cancel', (e) => { e.preventDefault(); if (view === 'menu') goOn(); else menu(); });   // Escape: one step back; from the menu it goes on
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !el('pause').open && !el('work').hidden) { e.preventDefault(); halt(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && running) halt(true); });
+function out() { ui.close('pause'); el('work').hidden = true; const h = el('home'); h.hidden = false; h.innerHTML = `<h1 tabindex="-1">Your tests</h1><div class="ui-card"><span class="ui-two ui-two--wrap"><b>Office safety test</b><small>${done()} of ${QS.length} answered, ${time(left)} left. Finish by Friday, 8 January.</small></span><button class="ui-btn ui-btn--primary" type="button" id="resume">Go on with the test</button></div>`; h.querySelector('h1').focus(); ui.settle(h); el('resume').onclick = () => { h.hidden = true; el('work').hidden = false; view = 'menu'; ui.open('pause', el('stop')); goOn(); }; }
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; clearInterval(count); running = false; left = 754; at = 6; got = [1, 1, 2, 2, 1, 0]; opt = { warn: true, clock: true, big: false }; away = false; el('home').hidden = true; el('work').hidden = false; draw(); if (s === 'running') { last = performance.now(); running = true; return; } if (s === 'left') { out(); return; }
+  view = { options: 'options', leave: 'leave' }[s] ?? 'menu'; away = s === 'by-itself'; paint(false); ui.open('pause', el('stop')); if (s === 'counting') goOn(true); }));
+</script>
+</body>
+</html>

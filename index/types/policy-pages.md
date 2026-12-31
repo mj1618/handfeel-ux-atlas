@@ -3,8 +3,8 @@
 
 Read what applies to me, find one point, and see what changed.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: policy-pages/cookies-page, policy-pages/accessibility-statement.
-7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: privacy policy, terms and conditions, terms of service, terms of use, legal page, legal text, cookie policy, returns policy, refund policy, privacy notice, plain language terms, TL;DR terms, layered privacy notice, terms update, redline, legal centre, trust centre, policy library, changelog of terms, terms summary, legal hub, cookies page, cookie notice page, cookie settings, accessibility statement, accessibility policy, accessibility page, VPAT summary.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: policy-pages/cookies-page, policy-pages/who-runs-this-site, policy-pages/accessibility-statement, policy-pages/ai-use-by-feature, policy-pages/signed-statement-by-year.
+10 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: privacy policy, terms and conditions, terms of service, terms of use, legal page, legal text, cookie policy, returns policy, refund policy, privacy notice, plain language terms, TL;DR terms, layered privacy notice, terms update, redline, legal centre, trust centre, policy library, changelog of terms, terms summary, legal hub, cookies page, cookie notice page, cookie settings, accessibility statement, accessibility policy, accessibility page, VPAT summary, imprint, impressum, legal notice, company information, company registration details, who runs this site, how we use AI, AI policy, AI transparency page, AI page, model card page, modern slavery statement, policy statement, code of conduct page, governance documents, company statement.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you have more than about five documents, or several kinds of reader: **Policy hub** (`policy-hub`). One address and one search for them all, also by clause number. Most things in a long document took a press more.
 - If your website sets cookies that are not strictly needed: **Cookies page** (`cookies-page`). It explains, lists and asks in one place, also for people without an account. Not tested yet.
 - If you must say how accessible your site is, or people report barriers: **Accessibility statement** (`accessibility-statement`). People who are stuck find another way and a person to tell. Not tested yet.
+- If people need your legal name, address or tax number, or the law asks you to show them: **Company details page (imprint)** (`who-runs-this-site`). Every fact is a row that can be copied, for the right company in each country. Not tested yet.
+- If your product has several AI features and people ask what happens to their data: **AI use by feature page** (`ai-use-by-feature`). Each feature answers the same questions, and can be turned off right there. Not tested yet.
+- If a board has to approve and sign a statement every year: **Signed statement by year** (`signed-statement-by-year`). It keeps every year as it was signed, with date, name and signature. Not tested yet.
 
 ## Compare
 
@@ -25,9 +28,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Plain summary beside legal text | Everyday sentence beside each section | Good: section menu, two presses | Best: covers every section | Short list, links to clauses | Longest page: summary, then text | High: two texts in step |
 | Layered policy page | Six points, one line each | Fair: key points, or full text | Fastest, but only six points | Short list, links to clauses | Best: fits on one screen | Medium: points and links |
 | Cookies page | Every kind, with Yes and No | Good: kinds, then cookie names | Good: one sentence per kind | Date only | Long: one block per cookie | Medium: list every new cookie |
+| Company details page (imprint) | Legal name, address and numbers | No clauses, facts in rows | Best: facts only | Only after a move | Good: label above value | Low: few facts, one owner |
 | Policy changes page | What changed, and from when | Slow, unless that clause changed | Good, for the changes | Best: old beside new | Good: old above new | High: every version kept |
 | Accessibility statement | What works, and whom to call | Good: filter the known problems | Good: two sentences and a list | Fixed problems, folded | Good: one column | High: true after each release |
 | Policy hub | List of all documents | Good: search across all documents | One line about each document | Date, then list in document | Good: plain list | Medium: dates and audiences |
+| AI use by feature page | Features, and who checks them | Good: by feature, then More | Good: one line per feature | Date only | Long: one block per feature | High: true for every release |
+| Signed statement by year | Year, board date, who signed | Fair: same headings every year | Good: three figures on top | Whole years, not marked changes | Good: years as tabs | Low: one text a year |
 
 ## Options
 
@@ -51,20 +57,35 @@ Six key points that open to more, then to the exact clauses, then the full text.
 Names every cookie by kind, with a Yes or No beside each kind and one Save button. Best for: Every public website that uses more than the cookies it needs. It is where the footer and the cookie banner lead. Avoid when: You use only necessary cookies: then a table without choices is enough. For signed-in people with many uses of their data, take privacy-choices/consent-settings-page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/cookies-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/cookies-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/cookies-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/cookies-page.html)
 
-### 5. Policy changes page (`policy-changes-page`)
+### 5. Company details page (imprint) (`who-runs-this-site`)
+
+Legal name, address, register and tax numbers in rows, each with a copy button. Best for: Every business website, above all in countries that ask for a legal notice, and customers who fill in a supplier form. Avoid when: You only want people to reach you: that is a contact page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/who-runs-this-site.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/who-runs-this-site.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/who-runs-this-site-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/who-runs-this-site.html)
+
+### 6. Policy changes page (`policy-changes-page`)
 
 Shows only what changed, old wording beside new, and asks you to agree. Best for: Existing customers when terms change, above all when a change needs a new yes. Avoid when: Somebody reads the terms for the first time, or no earlier wording was kept. In the test: Direct and fair about bad news. Excellent for what changed, slow for the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-changes-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/policy-changes-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/policy-changes-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/policy-changes-page.html)
 
-### 6. Accessibility statement (`accessibility-statement`)
+### 7. Accessibility statement (`accessibility-statement`)
 
 What works, what does not yet and what to do instead, and how to tell you. Best for: Public bodies, shops and services that must publish one by law, and every product that people with disabilities have to use for work. Avoid when: Nobody has tested the product and nobody will answer. Test first: an empty promise is worse than a short honest page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/accessibility-statement.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/accessibility-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/accessibility-statement-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/accessibility-statement.html)
 
-### 7. Policy hub (`policy-hub`)
+### 8. Policy hub (`policy-hub`)
 
 One page lists every policy with its purpose, its readers and its date. Best for: Companies with more than about five documents, or with customers, partners and developers to serve. Avoid when: There are only terms and a privacy policy. Two links in the footer do it. In the test: Orderly and quick to scan. Search reads like an answer list; without it you must pick the right document.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-hub.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/policy-hub.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/policy-hub-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/policy-hub.html)
+
+### 9. AI use by feature page (`ai-use-by-feature`)
+
+One row for each AI feature: what it does, what it sees, who checks it, and a switch. Best for: Products with three or more AI features, and customers who have to approve AI before they buy. Avoid when: There is one AI feature: a sentence beside it says more than a page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/ai-use-by-feature.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/ai-use-by-feature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/ai-use-by-feature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/ai-use-by-feature.html)
+
+### 10. Signed statement by year (`signed-statement-by-year`)
+
+One approved text for one year, with board date and signature, and earlier years beside it. Best for: Statements a board must approve each year: modern slavery, tax strategy, environment, pay gap. Avoid when: The text is a contract with your customers: then show what changed and ask for a yes.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/signed-statement-by-year.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/signed-statement-by-year.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/previews/signed-statement-by-year-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/policy-pages/signed-statement-by-year.html)
 
 ## Pitfalls
 
@@ -82,6 +103,9 @@ One page lists every policy with its purpose, its readers and its date. Best for
 - A find field that does not know clause numbers, although people quote them: "8.3" must go to clause 8.3.
 - A cookies page that explains and has no choice, or a choice that is only in a banner nobody can open again.
 - An accessibility statement that claims everything works. List the known problems with another way to do each.
+- A page about AI that talks about principles and names no feature. People want to know what it does with their data.
+- Company details as a picture, or without the register the number belongs to. Nobody can copy or check them.
+- A yearly statement that replaces the old one at the same address. Give each year its own.
 
 ## Test results
 
@@ -110,6 +134,6 @@ Goals:
 
 ## Often used with it
 
-[Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md)
+[Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=policy-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.json

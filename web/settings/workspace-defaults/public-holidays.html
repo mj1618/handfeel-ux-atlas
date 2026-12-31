@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public holidays that count</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, p, ul { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1000px; margin-inline: auto; }
+.set { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--sp-3) var(--sp-8); align-items: end; } .sum { text-wrap: pretty; } .sum b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.days { list-style: none; padding: 0; border-top: 1px solid var(--line-press); }
+.d { display: grid; grid-template-columns: 20px 132px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); }
+.d label { display: contents; cursor: pointer; } .d .w { padding: 6px 0; overflow-wrap: anywhere; } .d small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .d small.care { color: var(--warn); }
+.d.is-off .w > span, .d.is-off .n { color: var(--text-muted); } .d .n { font-variant-numeric: tabular-nums; } .d:has(label:hover) { background: var(--wash-1); }
+.add { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: end; }
+.none { padding: var(--sp-8) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); text-align: center; display: grid; gap: var(--sp-2); justify-items: center; }
+@media (max-width: 640px) { .set, .add { grid-template-columns: minmax(0, 1fr); } .d { grid-template-columns: 24px minmax(0, 1fr) auto; padding: 6px 0; } .d .n { grid-column: 2; grid-row: 1; font-size: var(--fs-13); color: var(--text-muted); } .d .w { grid-column: 2; grid-row: 2; padding: 0; } .d input, .d > .ui-btn { grid-row: 1 / 3; } .d > .ui-btn { grid-column: 3; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <div class="ui-spread"><h1 id="h" tabindex="-1">Public holidays</h1><div class="ui-row"><label class="ui-label" for="year">Year</label><span class="ui-select"><select id="year"><option>2027</option><option>2028</option></select></span></div></div>
+  <div class="ui-tabs" role="tablist" aria-label="Office" id="tabs"><button class="ui-tab" role="tab" aria-controls="office" data-value="syd">Sydney</button><button class="ui-tab" role="tab" aria-controls="office" data-value="bne">Brisbane</button><button class="ui-tab" role="tab" aria-controls="office" data-value="lon">London</button></div>
+  <div id="office" class="ui-stack ui-stack--lg">
+    <div class="set"><div class="ui-field"><label class="ui-label" for="from">Holidays of</label><span class="ui-select"><select id="from"><option value="">Choose a country or region</option><optgroup label="Australia"><option value="nsw">New South Wales</option><option value="qld">Queensland, Brisbane area</option></optgroup><optgroup label="United Kingdom"><option value="eng">England and Wales</option></optgroup></select></span></div><p class="sum" id="sum" role="status"></p></div>
+    <div id="body"></div>
+    <form class="add" id="add" novalidate><div class="ui-field"><label class="ui-label" for="dd">Your own day off</label><div class="ui-control" data-ui-date id="ddb"><input class="ui-input" id="dd" data-min="2027-01-01" data-max="2027-12-31" placeholder="Fri 24 December"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="dn">Name</label><input class="ui-input" id="dn" maxlength="50" placeholder="Company day"></div><button class="ui-btn ui-btn--lg">Add day</button></form>
+  </div>
+  <div class="ui-savebar" id="bar" hidden><p id="bp"></p><button type="button" class="ui-btn" id="disc">Discard</button><button type="button" class="ui-btn ui-btn--primary" id="save">Save holidays</button></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), D = ui.date, S = ui.state, esc = ui.escape, copy = o => JSON.parse(JSON.stringify(o));
+/* 2027, from the public lists of the NSW, Queensland and UK governments. A day on a weekend is given only to say so. */
+const REG = {
+  nsw: ['New South Wales', [['01-01', 'New Year’s Day'], ['01-26', 'Australia Day'], ['03-26', 'Good Friday'], ['03-27', 'Easter Saturday'], ['03-28', 'Easter Sunday'], ['03-29', 'Easter Monday'], ['04-25', 'Anzac Day'], ['04-26', 'Anzac Day, extra day'], ['06-14', 'King’s Birthday'], ['10-04', 'Labour Day'], ['12-25', 'Christmas Day'], ['12-26', 'Boxing Day'], ['12-27', 'Christmas Day, extra day'], ['12-28', 'Boxing Day, extra day']]],
+  qld: ['Queensland', [['01-01', 'New Year’s Day'], ['01-26', 'Australia Day'], ['03-26', 'Good Friday'], ['03-27', 'Day after Good Friday'], ['03-28', 'Easter Sunday'], ['03-29', 'Easter Monday'], ['04-26', 'Anzac Day'], ['05-03', 'Labour Day'], ['08-11', 'Royal Queensland Show', 'Only in the Brisbane area'], ['10-04', 'King’s Birthday'], ['12-25', 'Christmas Day'], ['12-26', 'Boxing Day'], ['12-27', 'Christmas Day, extra day'], ['12-28', 'Boxing Day, extra day']]],
+  eng: ['England and Wales', [['01-01', 'New Year’s Day'], ['03-26', 'Good Friday'], ['03-29', 'Easter Monday'], ['05-03', 'Early May bank holiday'], ['05-31', 'Spring bank holiday'], ['08-30', 'Summer bank holiday'], ['12-27', 'Christmas Day, substitute day'], ['12-28', 'Boxing Day, substitute day']]] };
+const LEAVE = { '2027-01-26': 'Priya and Tom have booked leave that day. It would count as leave.' };
+const start = { syd: { name: 'Sydney', people: 14, reg: 'nsw', work: [], own: [['2027-12-24', 'Office closed']] }, bne: { name: 'Brisbane', people: 6, reg: 'qld', work: [], own: [] }, lon: { name: 'London', people: 9, reg: 'eng', work: [], own: [] } };
+if (S === 'some-worked') start.syd.work = ['2027-01-26', '2027-06-14'];
+if (S === 'new-office') start.syd = { ...start.syd, reg: '', own: [] };
+let saved = copy(start), now = copy(start), at = S === 'other-office' ? 'bne' : 'syd', year = S === 'not-published' ? '2028' : '2027', wk = false;
+if (S === 'not-saved') now.syd.work = ['2027-01-26'];
+const me = () => now[at], we = d => [0, 6].includes(D.fromIso(d).getDay()), W = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const say = d => { const x = D.fromIso(d); return `${W[x.getDay()]} ${x.getDate()} ${M[x.getMonth()]}`; }, n = (k, a, b = a + 's') => `${k} ${k === 1 ? a : b}`;
+const list = o => [...(o.reg ? REG[o.reg][1].map(([d, t, x]) => ({ d: '2027-' + d, t, x })) : []), ...o.own.map(([d, t]) => ({ d, t, own: true }))].sort((a, b) => a.d < b.d ? -1 : 1);
+const row = r => { const off = me().work.includes(r.d), note = off ? LEAVE[r.d] && at === 'syd' ? `<small class="care">${LEAVE[r.d]}</small>` : '<small>A normal working day here</small>' : r.own ? `<small>Added by you${we(r.d) ? ', on a weekend, so it does not count' : ''}</small>` : r.x ? `<small>${r.x}</small>` : '';
+  return `<li class="d${off ? ' is-off' : ''}"><label><input class="ui-check" type="checkbox" data-d="${r.d}" id="c${r.d}"${off ? '' : ' checked'}><span class="n">${say(r.d)}</span><span class="w"><span>${esc(r.t)}</span>${note}</span></label>${r.own ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${r.d}" aria-label="Remove ${esc(r.t)}">${ui.icon('x', 'sm')}</button>` : ''}</li>`; };
+function draw() {
+  const o = me(), id = document.activeElement?.id, all = list(o), wd = all.filter(r => r.own || !we(r.d)), end = all.filter(r => !r.own && we(r.d)), off = wd.filter(r => !we(r.d) && !o.work.includes(r.d)).length, out = year === '2028';
+  $('#from').value = o.reg; $('#year').value = year; $('#add').hidden = out || !o.reg;
+  $('#sum').innerHTML = out || !o.reg ? '' : `<b>${n(off, 'day')} off</b> for ${n(o.people, 'person', 'people')} in ${o.name}`;
+  $('#body').innerHTML = out ? `<div class="none"><h2 class="ui-heading">The 2028 list is not out yet</h2><p class="ui-muted">We fill it in when ${o.reg ? REG[o.reg][0] : 'the government'} publishes it, and tell you. The days you work now stay unticked.</p></div>`
+    : !o.reg ? '<div class="none"><h2 class="ui-heading">No holidays yet</h2><p class="ui-muted">Choose where this office is. The days off of 2027 are filled in for you.</p></div>'
+    : `<h2 class="ui-sr">Days off in ${o.name}. Untick a day you work.</h2><ul class="days">${wd.map(row).join('')}</ul>${end.length ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--fold" id="wk" aria-expanded="${wk}" style="margin-top:8px">${ui.icon(wk ? 'chevron-down' : 'chevron-right', 'sm')}${end.length} more on a weekend</button>${wk ? `<ul class="days">${end.map(r => `<li class="d"><span></span><span class="n ui-muted">${say(r.d)}</span><span class="w ui-muted">${r.t}</span></li>`).join('')}</ul>` : ''}` : ''}`;
+  const ch = Object.keys(now).filter(k => JSON.stringify(now[k]) !== JSON.stringify(saved[k])); $('#bar').hidden = !ch.length; $('#bp').textContent = ch.length ? `${ch.map(k => now[k].name).join(' and ')}: calendars still show the old days` : '';
+  if (id && document.activeElement?.id !== id) document.getElementById(id)?.focus();
+}
+const undo = (t, was) => ui.toast(t, { action: 'Undo', onAction() { now = was; draw(); } });
+document.addEventListener('change', e => { const t = e.target, was = copy(now), o = me();
+  if (t.dataset.d) { const d = t.dataset.d; o.work = t.checked ? o.work.filter(x => x !== d) : [...o.work, d].sort(); draw(); }
+  if (t.id === 'year') { year = t.value; draw(); }
+  if (t.id === 'from') { o.reg = t.value; o.work = o.work.filter(d => list(o).some(r => r.d === d)); draw(); if (o.reg) undo(`Holidays of ${REG[o.reg][0]} filled in${o.own.length ? '. Your own days stayed' : ''}`, was); } });
+$('#tabs').addEventListener('ui:change', e => { if (e.detail.value && e.detail.value !== at) { at = e.detail.value; draw(); } });
+$('#office').addEventListener('click', e => { if (e.target.closest('#wk')) { wk = !wk; draw(); $('#wk').focus(); return; } const d = e.target.closest('[data-del]')?.dataset.del; if (!d) return; const was = copy(now), t = me().own.find(x => x[0] === d)[1]; me().own = me().own.filter(x => x[0] !== d); me().work = me().work.filter(x => x !== d); draw(); $('#dd').focus(); undo(`${t} removed`, was); });
+$('#add').addEventListener('submit', e => { e.preventDefault(); const v = $('#ddb').uiValue, o = me(); if (!v) { $('#dd').focus(); return; } const has = list(o).find(r => r.d === v);
+  if (has) { o.work = o.work.filter(x => x !== v); draw(); ui.toast(`${say(v)} is on the list already: ${has.t}`); $('#dd').focus(); return; }
+  o.own = [...o.own, [v, $('#dn').value.trim() || 'Company day']]; draw(); $('#ddb').uiSet(''); $('#dn').value = ''; $('#dd').focus(); ui.say(`${say(v)} added`); });
+$('#save').onclick = () => { const c = Object.keys(now).filter(k => JSON.stringify(now[k]) !== JSON.stringify(saved[k])).reduce((s, k) => s + now[k].people, 0); saved = copy(now); draw(); $('#h').focus(); ui.toast(`Saved. ${n(c, 'calendar')} and all leave requests use these days.`); };
+$('#disc').onclick = () => { now = copy(saved); draw(); $('#h').focus(); };
+if (at !== 'syd') document.querySelector(`[data-value="${at}"]`).setAttribute('aria-selected', 'true');
+draw();
+</script>
+</body>
+</html>

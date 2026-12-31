@@ -3,7 +3,7 @@
 
 Every home in one list, the ones that need something on top, and one home open beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Property managers with about 10 to 300 homes who answer the phone and do a bit of everything
@@ -97,6 +97,7 @@ The list is the page. A row opens the home as its own page with “Homes” as t
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - Alternative to [Maintenance request board](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/maintenance-request-board.md): Repair requests as cards in four columns, from new to done. Moving one asks who comes.
+- Alternative to [Lease record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/one-lease-on-a-page.md): One tenancy on a page: how long it runs, what to decide next, rent, deposit, papers, people.
 - Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/rent-arrears-list.md): Who is late, by how many days, and the one step to take today: text, call, letter or notice.
 
 ## Tested by agents, not by people

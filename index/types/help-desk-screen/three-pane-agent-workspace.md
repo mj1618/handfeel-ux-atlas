@@ -3,7 +3,7 @@
 
 Queue, conversation and order side by side; an exchange or refund goes out with the reply.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of 2 to 30 at a shop or service who answer email, forms and chat for most of the day

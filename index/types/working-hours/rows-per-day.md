@@ -93,7 +93,7 @@ The day, the plus and the copy button share a line, with the time fields under i
 - [Do not disturb schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/quiet-times.md) in Notification preferences: Set the days and hours notifications may arrive; the rest waits.
 - Alternative to [Special hours and holidays](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/days-that-differ.md): A list of single days that differ from the week, with the visits already booked on them.
 - Alternative to [Weekday picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/weekday-picker.md) in Repeat and weekday pickers: Seven buttons, one per day. Press the days you want.
-- Alternative to [Form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/form-with-preview.md) in Business profile editors: Fill in one form on the left and watch the public profile change on the right.
+- Alternative to [Form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/form-with-preview.md) in Business profiles and listings: Fill in one form on the left and watch the public profile change on the right.
 
 ## Tested by agents, not by people
 

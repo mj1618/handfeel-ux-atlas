@@ -3,7 +3,7 @@
 
 Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Boxes, memberships and repeat orders: food, coffee, pet food, contact lenses, medicine

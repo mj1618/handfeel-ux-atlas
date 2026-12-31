@@ -4,7 +4,7 @@
 See who is here, who is worst and what is due
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: patient list, my patients, ward list, ward whiteboard, patient flags, patient alert badge, clinical alerts, chart alerts, reference range bar, normal range, result with reference range, lab result bar, vitals range chart, early warning score, NEWS2.
+8 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: patient list, my patients, ward list, ward whiteboard, patient flags, patient alert badge, clinical alerts, chart alerts, reference range bar, normal range, result with reference range, lab result bar, vitals range chart, early warning score, NEWS2, recall list, dental recall list, follow-up due list, due for check-up, hygiene recall, patient recall, callback list, overdue patients.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people scroll and work in one long record for minutes: **Alert strip at the side** (`alert-side-strip`). The warnings stay in sight on every tab.
 - If patients read the result, or it is near a limit: **Reference range bar** (`reference-range-bar`). You see how far outside it is, and where it gets dangerous.
 - If trained staff read many results at once: **High and low flags** (`high-low-flag`). A word and an arrow per row, twenty rows on a screen.
+- If somebody calls or texts the people who are due and have no visit: **Recall list** (`due-but-not-booked`). It keeps who was tried, when and what they said, and takes them off the list for a week.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Reference range bar | How far from normal? | Patients, doctors | The dot outside the green | Hardly | 62 px per result |
 | High and low flags | Which ones are off? | Trained staff | Red words | Easier in long tables | One table row |
 | Pop-up alert on opening | What before I go in? | Everybody who opens it | The warning, large | No, until used too often | None |
+| Recall list | Whom do I call next? | Reception, practice nurses | The person who is latest | Nobody: they come back | A whole page |
 | Alert strip at the side | What must I know, still? | People working in the record | Red tiles at the side | No, it stays | A column |
 
 ## Options
@@ -61,7 +63,12 @@ A table of results. An arrow and a word mark only those outside the normal range
 Opening the record first shows the warning, large. You go on after “I have read this”. Best for: A few warnings where not knowing hurts somebody: violence, infection, no resuscitation. Avoid when: It would come up on most records. People then press it away without reading.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/alert-on-open.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/previews/alert-on-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/previews/alert-on-open-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/alert-on-open.html)
 
-### 7. Alert strip at the side (`alert-side-strip`)
+### 7. Recall list (`due-but-not-booked`)
+
+Who is due for a check and has no visit: call, text or book in the row. Whoever books leaves the list. Best for: Practices, dentists, clinics and vets, for the half hour a day when somebody calls people back. Avoid when: A message goes out by itself and nearly all book online. Then show only those who did not.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/due-but-not-booked.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/previews/due-but-not-booked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/previews/due-but-not-booked-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/due-but-not-booked.html)
+
+### 8. Alert strip at the side (`alert-side-strip`)
 
 Warnings stand in a column beside the record and stay there while you scroll and change tabs. Best for: Doctors and nurses who read and write in one record for minutes. Avoid when: The record is short, or the screen is mostly a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/alert-side-strip.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/previews/alert-side-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/previews/alert-side-strip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/alert-side-strip.html)
@@ -78,9 +85,10 @@ Warnings stand in a column beside the record and stay there while you scroll and
 - One normal range for everybody. It depends on age, sex and laboratory.
 - Bars whose scale starts at zero: the normal range becomes a thin line.
 - All medical limits here are examples. Take yours from your laboratory and clinicians.
+- Calling somebody who was called yesterday by a colleague. Write down each try, and hide the person for some days.
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [QR codes, barcodes, date tiles, icon tiles and level marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md), [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md), [Diagnoses and medical codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists.md), [Ward, bed and theatre boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md), [Medical calculators and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators.md), [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md), [Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [QR codes, barcodes, date tiles, icon tiles and level marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Call centre tools for agents](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md), [Filling empty appointments](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md), [Diagnoses and medical codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists.md), [Ward, bed and theatre boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md), [Medical calculators and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators.md), [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md), [Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=patient-lists. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.json

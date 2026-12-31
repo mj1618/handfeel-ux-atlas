@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag a box round photos to select them</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 40px; } .tools__end { margin-left: auto; } .ui-segment .only-touch { display: none; } .hint { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .area { position: relative; margin-inline: -16px; padding: 8px 16px 24px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; border-radius: var(--r-lg); } .area.draws { touch-action: none; cursor: crosshair; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  .ph { position: relative; border-radius: var(--r-lg); outline: none; cursor: default; } .ph .pic { display: block; aspect-ratio: 4 / 3; border-radius: var(--r-md); background: oklch(.945 .007 85); overflow: hidden; } .ph svg:not(.ui-icon) { display: block; width: 100%; height: 100%; pointer-events: none; } .ph b { display: block; margin-top: 6px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ph::before { content: ''; position: absolute; inset: -6px; border-radius: var(--r-lg); } .ph[aria-selected="true"]::before { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .ph > * { position: relative; } .ph:focus-visible::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  .tick { position: absolute !important; top: 6px; left: 6px; display: none; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--primary); color: var(--on-primary); } .ph[aria-selected="true"] .tick { display: grid; }
+  .draw { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; } .draw :is(rect, path) { fill: color-mix(in oklab, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+  .bar { position: sticky; bottom: 16px; z-index: 5; display: flex; width: fit-content; max-width: 100%; margin: 0 auto; padding: 6px; box-shadow: var(--shadow); border-radius: var(--r-lg); } .bar[hidden] { display: none; } .bar b { margin: 0 8px 0 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  body { min-height: 100vh; } .none { padding: 48px 0; text-align: center; color: var(--text-muted); }
+  @media (pointer: coarse), (max-width: 640px) { .ui-segment .only-touch { display: inline-flex; } .hint.keys { display: none; } }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; } .ph b { font-size: 12px; } .tools__end { margin-left: 0; } .bar { flex-wrap: wrap; bottom: 8px; width: auto; height: auto; } .bar .ui-bulk__sep { display: none; } .bar .ui-btn { flex: 1; } .bar b { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Product photos</h1></div></header>
+  <div>
+    <div class="tools"><span class="ui-segment" role="group" aria-label="Select by" id="tool"><button data-value="tap" class="only-touch" aria-pressed="false">Tap</button><button data-value="box" aria-pressed="true">Box</button><button data-value="line" aria-pressed="false">Free line</button></span>
+      <span class="ui-segment" role="group" aria-label="What counts" id="rule"><button data-value="touch" aria-pressed="true">Touched</button><button data-value="inside" aria-pressed="false">Fully inside</button></span>
+      <p class="hint keys tools__end" id="hint"><kbd class="ui-kbd">Shift</kbd> adds, <kbd class="ui-kbd">Alt</kbd> takes away</p></div>
+    <div class="area" id="area"><ul class="grid" id="grid" role="listbox" aria-multiselectable="true" aria-label="Photos"></ul><svg class="draw" id="draw" aria-hidden="true"></svg></div>
+    <div class="ui-bulk bar" id="bar" role="region" aria-label="Actions for the selected photos" hidden><b id="n"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="web">Show in shop</button><button class="ui-btn ui-btn--sm" id="del">Delete</button><button class="ui-btn ui-btn--sm" id="clear">Clear</button></div>
+  </div>
+</main>
+<script>
+  const C = { white: '.985 .003 90', oat: '.88 .025 80', sage: '.74 .045 145', clay: '.66 .085 45', navy: '.38 .06 260', sky: '.81 .045 235', coal: '.45 .01 260', blush: '.85 .045 25', gold: '.8 .1 85', wood: '.72 .06 65' };
+  let uid = 0; const ok = (c, l = 0) => { const [a, b, h] = C[c].split(' '); return 'oklch(' + Math.min(1, Math.max(0, +a + l)).toFixed(3) + ' ' + b + ' ' + h + ')'; };
+  const PAT = { stripe: (c) => ['<path d="M0 0v12" stroke="' + c + '" stroke-width="2.4"/>', 9, 12], check: (c) => ['<path d="M0 5h20M5 0v20" stroke="' + c + '" stroke-width="5" opacity=".55"/>', 20, 20], dots: (c) => ['<circle cx="5" cy="5" r="2.6" fill="' + c + '"/><circle cx="14" cy="14" r="2.6" fill="' + c + '"/>', 18, 18], stars: (c) => ['<path d="M8 2l1.700 4 4.300.3-3.300 2.800 1 4.200L8 11l-3.700 2.300 1-4.200L2 6.300 6.300 6z" fill="' + c + '"/>', 20, 19], leaf: (c) => ['<path d="M4 18Q6 9 13 4M7 12q-5 0-5-5 5 0 5 5zM10 8q5 2 8-2-5-3-8 2z" fill="' + c + '" stroke="' + c + '" stroke-width=".8"/>', 22, 22] };
+  function art(kind, c = 'white', pat = '', pc = 'navy') {
+    const id = 'pt' + (++uid), A = ok(c), S = ok(c, -.07), T = ok(c, -.14), H = ok(c, .035), p = pat && PAT[pat](ok(pc)), P = p ? 'url(#' + id + ')' : A;
+    const defs = p ? '<defs><pattern id="' + id + '" width="' + p[1] + '" height="' + p[2] + '" patternUnits="userSpaceOnUse"><rect width="' + p[1] + '" height="' + p[2] + '" fill="' + A + '"/>' + p[0] + '</pattern></defs>' : '';
+    const floor = (y, rx = 78) => '<ellipse cx="100" cy="' + y + '" rx="' + rx + '" ry="7" fill="oklch(.88 .01 80)"/>', pillow = (x, y, w, h, f, s) => '<path d="M' + (x + 8) + ' ' + (y + 3) + 'q' + (w / 2 - 8) + '-7 ' + (w - 16) + ' 0 9 1 7 9-5 ' + (h / 2 - 9) + ' 0 ' + (h - 18) + ' 2 9-8 9-' + (w / 2 - 8) + ' 6-' + (w - 14) + ' 0-10 0-8-9 5-' + (h / 2 - 9) + ' 0-' + (h - 18) + '-2-8 8-9z" fill="' + f + '" stroke="' + s + '" stroke-width="1.200"/>';
+    const bed = (kid) => floor(174) + '<rect x="' + (kid ? 44 : 26) + '" y="44" width="' + (kid ? 112 : 148) + '" height="112" rx="' + (kid ? 26 : 9) + '" fill="' + ok('wood') + '"/><rect x="' + (kid ? 52 : 34) + '" y="52" width="' + (kid ? 96 : 132) + '" height="80" rx="' + (kid ? 19 : 4) + '" fill="' + ok('wood', .05) + '"/><rect x="' + (kid ? 40 : 22) + '" y="156" width="' + (kid ? 120 : 156) + '" height="8" rx="2" fill="' + ok('wood', -.08) + '"/><path d="M' + (kid ? '46 164h7v10h-7zM147 164h7v10h-7z' : '30 164h8v10h-8zM162 164h8v10h-8z') + '" fill="' + ok('wood', -.14) + '"/>' + (kid ? pillow(66, 74, 68, 38, P, T) : pillow(38, 72, 62, 40, P, T) + pillow(100, 72, 62, 40, P, T)) + '<path d="' + (kid ? 'M42 112q58-10 116 0l3 46H39z' : 'M24 112q76-11 152 0l4 46H20z') + '" fill="' + P + '"/><path d="' + (kid ? 'M42 112q58-10 116 0l.8 13q-58-9-117.600 0z' : 'M24 112q76-11 152 0l1 13q-77-10-154 0z') + '" fill="' + H + '"/><path d="' + (kid ? 'M41 125q58-9 118 0M39 158q12-9 8-32M161 158q-12-9-8-32' : 'M23 125q77-10 154 0M20 158q14-9 9-32M180 158q-14-9-9-32M74 157q6-14 2-34M128 157q-5-14-1-34') + '" fill="none" stroke="' + T + '" stroke-width="1.300" opacity=".8"/>';
+    const layer = (y, h, x = 34, w = 132) => '<path d="M' + x + ' ' + y + 'q-17 ' + h / 2 + ' 0 ' + h + 'h' + w + 'q17-' + h / 2 + ' 0-' + h + 'z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M' + (x - 6) + ' ' + (y + h * .72) + 'q' + (w / 2 + 6) + ' 7 ' + (w + 12) + ' 0l-6 ' + h * .28 + 'H' + x + 'z" fill="' + S + '" opacity=".7"/>';
+    const K = {
+      duvet: () => floor(163) + [128, 96, 62].map((y, i) => layer(y, 34) + '<path d="M' + [60, 86, 114, 140].map((x) => x + ' ' + (y + 1) + 'q5 16 0 32').join('M') + '" fill="none" stroke="' + T + '" stroke-width="1.100"/>').join('') + '<path d="M36 63q64-11 128 0" fill="none" stroke="' + H + '" stroke-width="3"/>',
+      pillow: () => floor(160) + '<g transform="rotate(-7 100 90)">' + pillow(40, 40, 122, 76, S, T) + '</g>' + pillow(34, 76, 134, 80, P, T) + '<path d="M48 90q14 6 18 16M154 90q-14 6-18 16M50 144q12-5 18-13M152 144q-12-5-18-13" fill="none" stroke="' + T + '" stroke-width="1.200"/>',
+      bed: () => bed(false), kid: () => bed(true),
+      sheets: () => floor(160) + [142, 124, 106].map((y) => layer(y, 17, 38, 124)).join('') + '<g transform="translate(0 -4)">' + layer(88, 20, 50, 100) + '</g><path d="M94 82h12v77H94z" fill="' + ok('oat', -.1) + '" opacity=".85"/><path d="M100 82q-22-16-24-4t24 4q22-16 24-4t-24 4" fill="none" stroke="' + ok('oat', -.18) + '" stroke-width="3"/>',
+      throw: () => floor(171, 62) + '<path d="M48 40q52-8 104 0l4 112H44z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M100 37l3 115h53L152 40q-26-4-52-3z" fill="' + T + '" opacity=".28"/><path d="M45 128q55 7 110 0" fill="none" stroke="' + T + '" stroke-width="1.200"/><path d="' + Array.from({ length: 19 }, (_, i) => 'M' + (46 + i * 6) + ' 152l' + (i % 2 ? 1 : -1) + ' 15').join('') + '" stroke="' + S + '" stroke-width="2.600" stroke-linecap="round"/>',
+      mattress: () => floor(160) + '<path d="M44 78h112l24 44H20z" fill="' + H + '" stroke="' + T + '" stroke-width="1.200"/><path d="M20 122h160v28q0 6-6 6H26q-6 0-6-6z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M36 93h128M28 108h144M72 78l-14 44M100 78v44M128 78l14 44M20 133q80 5 160 0" fill="none" stroke="' + T + '" stroke-width="1.100"/><path d="M20 122h160" stroke="' + S + '" stroke-width="4"/>',
+      tee: () => floor(172, 60) + '<path d="M72 44q28 18 56 0l34 18-14 30-16-7v80H68V85l-16 7-14-30z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M72 44q28 22 56 0" fill="none" stroke="' + T + '" stroke-width="3"/>',
+      dress: () => floor(176, 56) + '<path d="M80 34q20 14 40 0l12 14-10 38 28 82q-50 10-100 0l28-82-10-38z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M78 86h44M88 92l-14 74M112 92l14 74M100 92v80" fill="none" stroke="' + T + '" stroke-width="1.300"/>',
+      pyjama: () => floor(174, 66) + '<path d="M70 32q30 14 60 0l38 60-20 10-18-26v28H70V76l-18 26-20-10z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M70 110h60l8 60h-28l-10-40-10 40H62z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M100 40v62" stroke="' + T + '" stroke-width="1.300"/><path d="M104 54h.1M104 70h.1M104 86h.1" stroke="' + T + '" stroke-width="4" stroke-linecap="round"/>',
+      boot: () => floor(166, 72) + '<path d="M66 40h50l4 62q34 6 44 24 4 12 2 24H62z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M60 150h108v10H60z" fill="' + ok('coal') + '"/><path d="M96 62l22 4M98 78l22 4M100 94l22 4" stroke="' + H + '" stroke-width="3.500" stroke-linecap="round"/>',
+      flat: () => floor(150, 78) + '<path d="M28 116q30-14 52 4 40 10 78 6 18 4 16 18H32q-8-14-4-28z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M30 116q28 26 62 8" fill="none" stroke="' + T + '" stroke-width="2"/><path d="M30 144h144v5H30z" fill="' + ok('coal') + '"/>',
+      bag: () => floor(170, 60) + '<path d="M80 52q0-22 20-22t20 22" fill="none" stroke="' + T + '" stroke-width="6"/><rect x="50" y="48" width="100" height="118" rx="26" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><rect x="64" y="104" width="72" height="50" rx="10" fill="' + S + '" stroke="' + T + '" stroke-width="1.200"/><path d="M64 118h72" stroke="' + T + '" stroke-width="2"/>',
+      onesie: () => floor(170, 56) + '<path d="M76 42q24 16 48 0l32 24-14 22-12-7v40q0 34-22 40h-16q-22-6-22-40V81l-12 7-14-22z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M76 42q24 20 48 0" fill="none" stroke="' + T + '" stroke-width="3"/><path d="M92 152h.1M100 154h.1M108 152h.1" stroke="' + T + '" stroke-width="5" stroke-linecap="round"/>',
+      towel: () => floor(166, 74) + '<path d="M34 40h132" stroke="' + ok('wood') + '" stroke-width="7" stroke-linecap="round"/><path d="M52 40h54v112H52z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M52 126h54M52 134h54" stroke="' + H + '" stroke-width="3"/><path d="M114 40h36v76h-36z" fill="' + S + '" stroke="' + T + '" stroke-width="1.200"/><path d="M114 98h36" stroke="' + H + '" stroke-width="3"/>',
+      sofa: () => floor(162, 84) + '<rect x="34" y="66" width="132" height="66" rx="16" fill="' + S + '"/><rect x="20" y="92" width="34" height="58" rx="14" fill="' + P + '" stroke="' + T + '"/><rect x="146" y="92" width="34" height="58" rx="14" fill="' + P + '" stroke="' + T + '"/><rect x="50" y="110" width="100" height="40" rx="8" fill="' + P + '" stroke="' + T + '"/><path d="M100 112v36" stroke="' + T + '" stroke-width="1.300"/><path d="M40 150v12M160 150v12" stroke="' + ok('wood') + '" stroke-width="6"/>' + pillow(58, 78, 40, 36, ok('gold'), ok('gold', -.12)),
+      kitchen: () => floor(160, 80) + '<ellipse cx="82" cy="146" rx="56" ry="10" fill="' + H + '" stroke="' + T + '"/><path d="M36 112h92q-4 34-34 36H70q-30-2-34-36z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M132 92h38v52q0 10-10 10h-18q-10 0-10-10z" fill="' + ok('clay') + '"/><path d="M132 104q-18-2-16 14t16 12" fill="none" stroke="' + ok('clay') + '" stroke-width="6"/>',
+      robe: () => floor(174, 70) + '<rect x="44" y="32" width="112" height="132" rx="4" fill="' + ok('wood') + '"/><path d="M50 38h48v120H50zM102 38h48v120h-48z" fill="' + ok('wood', .06) + '"/><path d="M92 92v18M108 92v18" stroke="' + ok('wood', -.22) + '" stroke-width="4" stroke-linecap="round"/><path d="M50 164v10M150 164v10" stroke="' + ok('wood', -.14) + '" stroke-width="7"/>',
+      bottle: () => floor(166, 58) + '<rect x="62" y="70" width="44" height="92" rx="9" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><path d="M78 70V54h12v16M84 54V46h22" fill="none" stroke="' + ok('coal') + '" stroke-width="7"/><rect x="68" y="98" width="32" height="34" rx="2" fill="' + H + '"/><path d="M118 118h34v38q0 6-6 6h-22q-6 0-6-6z" fill="' + ok('blush') + '"/><rect x="115" y="106" width="40" height="14" rx="4" fill="' + ok('white') + '" stroke="' + T + '"/>',
+      candle: () => floor(164, 50) + '<path d="M100 40q14 18 0 30-14-12 0-30z" fill="' + ok('gold') + '"/><path d="M100 66v16" stroke="' + ok('coal') + '" stroke-width="3"/><rect x="64" y="82" width="72" height="78" rx="8" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><ellipse cx="100" cy="84" rx="35" ry="7" fill="' + H + '"/><rect x="78" y="106" width="44" height="30" rx="2" fill="' + ok('white') + '"/>',
+      gift: () => floor(164, 66) + '<rect x="48" y="84" width="104" height="76" rx="4" fill="' + P + '"/><rect x="42" y="68" width="116" height="24" rx="4" fill="' + S + '"/><path d="M92 68h16v92H92z" fill="' + ok('white') + '"/><path d="M100 68q-34-4-30-22t30 22q-4-40 30-22 4 18-30 22z" fill="none" stroke="' + ok('white', -.06) + '" stroke-width="6"/>',
+      tag: () => floor(164, 60) + '<g transform="rotate(-18 100 100)"><path d="M62 66l38-26 38 26v88q0 6-6 6H68q-6 0-6-6z" fill="' + P + '" stroke="' + T + '" stroke-width="1.200"/><circle cx="100" cy="64" r="7" fill="oklch(.945 .007 85)"/><path d="M112 96q-22-10-24 4t14 14 12 14-26 6M100 84v60" fill="none" stroke="' + H + '" stroke-width="6" stroke-linecap="round"/></g>',
+      set: () => bed(false) + '<g transform="translate(96 104) scale(.48)">' + [128, 96].map((y) => layer(y, 34)).join('') + '</g>' };
+    return '<span class="pic" aria-hidden="true"><svg viewBox="0 0 200 200">' + defs + (K[kind] || K.bed)() + '</svg></span>';
+  }
+  const KINDS = [['linen-cover', ['bed sage', 'bed clay', 'bed oat', 'bed white stripe sky']], ['merino-throw', ['throw clay', 'throw oat', 'throw white check navy']], ['cotton-tee', ['tee navy', 'tee white', 'tee sage', 'tee clay']], ['candle-fig', ['candle sage', 'candle clay']], ['bath-towel', ['towel sage', 'towel sky', 'towel white stripe sky', 'towel blush']], ['pyjamas', ['pyjama blush', 'pyjama white check navy', 'pyjama white dots clay']], ['weekend-bag', ['bag navy', 'bag gold', 'bag clay']], ['suede-boot', ['boot clay', 'boot coal']], ['breakfast-set', ['kitchen sky', 'kitchen clay', 'kitchen sage']], ['sheet-set', ['sheets sky', 'sheets sage', 'sheets clay', 'sheets coal']], ['baby-body', ['onesie gold', 'onesie sky']], ['gift-box', ['gift sky', 'gift clay']]];
+  let photos = KINDS.flatMap(([n, l]) => l.map((a, i) => ({ id: `${n}-${i + 1}`, art: a.split(' '), shop: false })));
+  const by = (id) => document.getElementById(id), grid = by('grid'), area = by('area'), svg = by('draw'), many = (n) => `${n} photo${n === 1 ? '' : 's'}`, tiles = () => [...grid.children];
+  let sel = new Set(), tool = matchMedia('(pointer: coarse), (max-width: 640px)').matches ? 'tap' : 'box', rule = 'touch', at = 0, anchor = 0, d = null;
+  function draw() { grid.innerHTML = photos.map((p) => `<li class="ph" role="option" tabindex="-1" data-id="${p.id}" aria-label="${p.id}${p.shop ? ', in the shop' : ''}">${art(...p.art)}<b title="${p.id}.jpg">${p.id}.jpg</b><span class="tick">${ui.icon('check', 'sm')}</span></li>`).join(''); at = Math.min(at, photos.length - 1); mark(); }
+  let saying; function mark(quiet) {
+    tiles().forEach((t, i) => { const on = sel.has(t.dataset.id); if ((t.getAttribute('aria-selected') === 'true') !== on || !t.hasAttribute('aria-selected')) t.setAttribute('aria-selected', on); t.tabIndex = i === at ? 0 : -1; });
+    by('bar').hidden = !sel.size; by('n').textContent = `${sel.size} selected`; clearTimeout(saying); if (!quiet) saying = setTimeout(() => ui.say(sel.size ? `${many(sel.size)} selected` : 'Nothing selected'), 500);
+  }
+  const setTool = (t) => { tool = t; area.classList.toggle('draws', t !== 'tap'); by('tool').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === t)); by('rule').hidden = t === 'tap'; };
+  const spot = (e) => { const r = area.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  /** Places of all photos inside the area, measured once at the start of a drag. */
+  const measure = () => { const r = area.getBoundingClientRect(); return tiles().map((t) => { const b = t.getBoundingClientRect(); return { id: t.dataset.id, l: b.left - r.left, t: b.top - r.top, r: b.right - r.left, b: b.bottom - r.top }; }); };
+  const inLine = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [p, q] = P[j]; if ((b > y) !== (q > y) && x < (p - a) * (y - b) / (q - b) + a) c = !c; } return c; };
+  const caught = () => {
+    if (tool === 'line') { const s = 5; return d.at.filter((k) => { let n = 0; for (let i = 0; i < s; i++) for (let j = 0; j < s; j++) n += inLine(k.l + (k.r - k.l) * (i + .02) / (s - .96), k.t + (k.b - k.t) * (j + .02) / (s - .96), d.path); const edge = d.path.some(([x, y]) => x >= k.l && x <= k.r && y >= k.t && y <= k.b); return rule === 'inside' ? n === s * s && !edge : n > 0 || edge; }); }
+    const [l, r] = [d.a[0], d.z[0]].sort((a, b) => a - b), [t, b] = [d.a[1], d.z[1]].sort((a, b) => a - b); return d.at.filter((k) => (rule === 'inside' ? k.l >= l && k.r <= r && k.t >= t && k.b <= b : k.l < r && k.r > l && k.t < b && k.b > t));
+  };
+  function paint() {
+    if (tool === 'line') svg.innerHTML = `<path d="M${d.path.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L')}Z"/>`;
+    else svg.innerHTML = `<rect x="${Math.min(d.a[0], d.z[0])}" y="${Math.min(d.a[1], d.z[1])}" width="${Math.abs(d.z[0] - d.a[0])}" height="${Math.abs(d.z[1] - d.a[1])}" rx="2"/>`;
+    const now = caught().map((k) => k.id); sel = new Set(d.mode === 'add' ? [...d.was, ...now] : d.mode === 'cut' ? [...d.was].filter((x) => !now.includes(x)) : now); mark();
+  }
+  function move(e) { if (!d) return; d.e = { clientX: e.clientX, clientY: e.clientY }; const p = spot(e); if (!d.on) { if (Math.hypot(p[0] - d.a[0], p[1] - d.a[1]) < 5) return; d.on = true; d.at = measure(); area.setPointerCapture?.(d.id); step(); } d.z = p; if (tool === 'line') d.path.push(p); paint(); }
+  /** Near the top or bottom edge the page scrolls on by itself. */
+  function step() { if (!d?.on) return; const y = d.e.clientY, by2 = y < 48 ? y - 48 : y > innerHeight - 48 ? y - innerHeight + 48 : 0, was = scrollY; if (by2) { scrollBy(0, by2 / 4); if (scrollY !== was) { d.z = spot(d.e); if (tool === 'line') d.path.push(d.z); paint(); } } requestAnimationFrame(step); }
+  function end(back) { if (!d) return; const was = d; d = null; svg.innerHTML = ''; if (back) { sel = was.was; mark(); } return was.on; }
+  function press(i, e) {
+    const id = photos[i].id; if (e.shiftKey) { const [a, b] = [anchor, i].sort((x, y) => x - y); photos.slice(a, b + 1).forEach((p) => sel.add(p.id)); } else if (e.metaKey || e.ctrlKey || e.altKey || tool === 'tap') { sel.has(id) ? sel.delete(id) : sel.add(id); anchor = i; } else { sel = new Set([id]); anchor = i; }
+    at = i; mark(); grid.children[i].focus({ preventScroll: true, focusVisible: false });
+  }
+  area.addEventListener('pointerdown', (e) => { svg.innerHTML = ''; if (e.button || !e.isPrimary) return; if (tool === 'tap') return; d = { id: e.pointerId, a: spot(e), z: spot(e), path: [spot(e)], was: new Set(sel), mode: e.altKey ? 'cut' : e.shiftKey || e.metaKey || e.ctrlKey || e.pointerType === 'touch' ? 'add' : 'new', on: false, hit: e.target.closest('.ph') }; });
+  addEventListener('pointermove', move);
+  addEventListener('pointerup', (e) => { if (!d) return; const hit = d.hit; if (end()) { at = Math.max(0, photos.findIndex((p) => sel.has(p.id))); anchor = at; mark(); return; } if (hit) press(tiles().indexOf(hit), e.pointerType === 'touch' ? { ctrlKey: true } : e); else if (!e.shiftKey && !e.altKey && !e.metaKey && !e.ctrlKey && sel.size) { sel = new Set(); mark(); } });
+  addEventListener('pointercancel', () => end(true));
+  area.addEventListener('click', (e) => { const t = e.target.closest('.ph'); if (tool === 'tap' && t) press(tiles().indexOf(t), {}); });
+  grid.addEventListener('keydown', (e) => {
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length, to = { ArrowRight: at + 1, ArrowLeft: at - 1, ArrowDown: at + cols, ArrowUp: at - cols, Home: 0, End: photos.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); if (!photos[to]) return; at = to; if (e.shiftKey) { const [a, b] = [anchor, to].sort((x, y) => x - y); sel = new Set(photos.slice(a, b + 1).map((p) => p.id)); } else anchor = to; mark(!e.shiftKey); grid.children[to].focus(); }
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); const id = photos[at].id; sel.has(id) ? sel.delete(id) : sel.add(id); anchor = at; mark(); }
+    if (ui.isKey(e, 'mod+a')) { e.preventDefault(); sel = new Set(photos.map((p) => p.id)); mark(); }
+  });
+  addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (d?.on) { end(true); return; } if (sel.size) { sel = new Set(); svg.innerHTML = ''; mark(); } });
+  by('tool').addEventListener('ui:change', (e) => { svg.innerHTML = ''; setTool(e.detail.value); }); by('rule').addEventListener('ui:change', (e) => { rule = e.detail.value; svg.innerHTML = ''; });
+  const back = () => (grid.children[at] ?? by('tool').querySelector('button')).focus({ preventScroll: true, focusVisible: false });
+  by('clear').onclick = () => { const was = sel; sel = new Set(); svg.innerHTML = ''; mark(); back(); if (was.size > 3) ui.toast(`${many(was.size)} no longer selected`, { action: 'Bring back', onAction() { sel = was; mark(); } }); };
+  by('web').onclick = () => { const l = photos.filter((p) => sel.has(p.id)), was = l.map((p) => p.shop); l.forEach((p) => { p.shop = true; }); svg.innerHTML = ''; ui.toast(`${many(l.length)} now in the shop`, { kind: 'good', action: 'Undo', onAction() { l.forEach((p, i) => { p.shop = was[i]; }); draw(); } }); const keep = sel; draw(); sel = keep; mark(true); back(); };
+  by('del').onclick = () => { const was = photos, s = sel; photos = photos.filter((p) => !sel.has(p.id)); sel = new Set(); svg.innerHTML = ''; draw(); back(); ui.toast(`${many(s.size)} deleted`, { ms: 10000, action: 'Undo', onAction() { photos = was; sel = s; draw(); back(); } }); };
+  document.addEventListener('DOMContentLoaded', () => {
+    draw(); const s = ui.state, line = s === 'free-line'; setTool(line ? 'line' : s === 'nothing-selected' || tool === 'tap' && s === 'selected' ? tool : 'box'); if (s === 'nothing-selected') return;
+    // The first picture shows a box as it is being drawn. It goes with the first press.
+    const frame = () => { const k = measure(), cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length, a = k[cols > 3 ? 1 : 0], z = k[cols + (cols > 3 ? 3 : 1)], w = a.r - a.l;
+      if (line) { const L = a.l - 8, R = z.r - w * .45, T = a.t - 6, B = z.t + (z.b - z.t) * .6, P = []; for (let i = 0; i < 48; i++) { const t = i / 48 * Math.PI * 2, c = Math.cos(t), q = Math.sin(t), f = 1 + .05 * Math.sin(3 * t); P.push([(L + R) / 2 + (R - L) / 2 * Math.sign(c) * Math.abs(c) ** .75 * f, (T + B) / 2 + (B - T) / 2 * Math.sign(q) * Math.abs(q) ** .75 * f]); } d = { at: k, path: P, mode: 'new', was: new Set() }; }
+      else d = { at: k, a: [a.l - 10, a.t + 22], z: [z.r - w * .4, z.t + (z.b - z.t) * .62], mode: 'new', was: new Set(), path: [] };
+      paint(); d = null; if (s === 'selected') svg.innerHTML = ''; at = photos.findIndex((p) => sel.has(p.id)); mark(true); };
+    requestAnimationFrame(frame); addEventListener('resize', () => { if (svg.innerHTML && !d) svg.innerHTML = ''; });
+  });
+</script>
+</body>
+</html>

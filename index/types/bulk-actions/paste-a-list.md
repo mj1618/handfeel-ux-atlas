@@ -3,7 +3,7 @@
 
 Paste order numbers from an email: matching rows are ticked, missing ones are named.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists that arrive from outside: a courier, a warehouse, finance or a customer sends 10 to 500 numbers.
@@ -109,6 +109,7 @@ Rebuild it with the product's own components.
 - [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
 - [Paste a list of emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
 - Alternative to [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/paste-and-match.md) in Editable tables: Paste codes and new values in any order, and each value finds its own row.
+- Alternative to [Selection tray across searches (basket)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/collect-across-pages.md): What you tick gathers in a panel beside the list and stays there through every search and page.
 - Alternative to [Select by a rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/select-by-a-rule.md): Type a condition, such as total at least $200, and all matching rows get ticked.
 
 ## Tested by agents, not by people

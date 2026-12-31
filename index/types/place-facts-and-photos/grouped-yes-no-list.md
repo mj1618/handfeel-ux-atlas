@@ -3,7 +3,7 @@
 
 Every fact in groups such as parking and paying, with a tick for yes and a cross for no.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Directories, maps and booking sites with ten to forty facts per place.
@@ -75,4 +75,5 @@ One column with the first three groups. “Show all 20 facts” opens the rest i
 - [Amenity icons with labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/amenity-icons.md): Eight large icons with a word or two each, and a button that shows every fact.
 - [Facts confirmed by visitors](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/facts-confirmed-by-visitors.md): Each fact says how many visitors agree, and asks you one short question at a time.
 - [Must-have checklist listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/must-have-checklist-listing.md) in Property and rental listings: search and pages: Starts with your own list: what fits, what does not, and what is not stated.
+- Alternative to [Questions and answers about a place](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/ask-about-this-place.md): Search what others asked, read answers from the owner and visitors marked apart, or ask a new question.
 - Alternative to [Access guide with photos and measurements](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/access-guide-with-measurements.md): From the street to the toilet: a photo of each stop with the width drawn on it.

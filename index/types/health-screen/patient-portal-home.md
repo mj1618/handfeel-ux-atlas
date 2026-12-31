@@ -3,7 +3,7 @@
 
 The patient’s start page: new result in the doctor’s words, what to do, next visit, ask a question.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patients and carers who sign in now and then: clinics, hospitals, physiotherapy, dentists, vets

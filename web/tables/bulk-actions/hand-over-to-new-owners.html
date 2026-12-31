@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand over orders to new owners</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 48px; align-items: start; } .two > * { min-width: 0; } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .form { display: grid; gap: 24px; } fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .kinds { display: grid; } .kinds label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); } .kinds legend, .lg { padding: 0; margin-bottom: 4px; font-weight: var(--fw-medium); }
+  .away { display: flex; gap: 6px; margin: 6px 0 0; color: var(--warn); font-size: var(--fs-13); line-height: 18px; }
+  .per { display: grid; gap: 0; margin: 12px 0 28px; } .per__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 1fr) 44px; gap: 4px 20px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .per__row:last-child { border-bottom: 1px solid var(--line); }
+  .load { display: flex; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .load i { background: var(--c6, var(--text-muted)); } .load i:first-child { background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); } .load i:last-child { background: var(--accent); } .per__n { text-align: right; } .per__n b { font-weight: var(--fw-strong); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .key span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); } .key span + span::before { background: var(--accent); }
+  .cust { margin-top: 8px; } .cust .ui-select { width: 100%; } .cust td { vertical-align: middle; } .cust td.pick { width: 190px; padding-block: 5px; } .more { margin-top: 8px; }
+  .go { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 24px; padding: 12px 0; border-top: 1px solid var(--line); background: var(--bg); } .go p { margin: 0; flex: 1; min-width: 0; }
+  .wait { padding: 56px 24px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); color: var(--text-muted); text-align: center; text-wrap: balance; } .wait p { margin: 0; } .done { max-width: 640px; } .done .ui-dl { margin: 0; }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 640px) { .per__row { grid-template-columns: minmax(0, 1fr) auto; } .load { grid-column: 1 / -1; order: 3; } .cust td.pick { width: 46%; } .cust .hide { display: none; } .go { flex-wrap: wrap; margin-inline: -16px; padding: 10px 16px; } .go .ui-btn { flex: 1 1 100%; } .go p { flex-basis: 100%; } main.ui-page { padding-bottom: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#orders" data-soon>Open orders</a></li><li aria-current="page">Hand over</li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1">Hand over to new owners</h1></div></header>
+  <div id="work">
+    <div class="two">
+      <form class="form" id="form">
+        <div class="ui-field"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from"></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="to">To <span class="ui-label__hint">One person or several</span></label><div class="ui-combo" data-ui-combo data-ui-multi id="tobox"><div class="ui-control"><input class="ui-input" id="to" placeholder="Add a person" autocomplete="off"></div><div class="ui-listbox" role="listbox" aria-label="People" id="people"></div></div><div id="away"></div></div>
+        <fieldset class="kinds" id="kinds"><legend>What moves</legend></fieldset>
+        <fieldset id="share"><legend class="lg">Share out</legend><div class="ui-choices" role="radiogroup" aria-label="Share out"><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="load" checked><span class="ui-choice__text"><span>So that everybody ends up with the same</span><span class="ui-small ui-muted">Counts what they have already</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="even"><span>The same number each</span></label></div></fieldset>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="keep" checked><span class="ui-choice__text"><span>Tell the new owners</span><span class="ui-small ui-muted">One message each, with their list</span></span></label>
+      </form>
+      <section aria-labelledby="ph"><div id="plan"></div></section>
+    </div>
+    <div class="go" data-ui-foot><p class="ui-small ui-muted" id="gonote"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+  </div>
+  <div class="done ui-stack ui-stack--lg" id="done" hidden></div>
+</main>
+<script>
+  // An online shop: 318 orders, the same in every option. 230 are open, 88 have been shipped.
+  const COMPANIES = ['Harbour Cafe', 'Northside Dental', 'Green Street Bakery', 'St Mary’s Primary School Parents and Friends Association', 'Riverside Property Management', 'Lake Road Medical Centre', 'Brightside Childcare', 'City Gym'];
+  const PEOPLE = ['Sarah Mitchell', 'Daniel Wong', 'Emma O’Connor', 'Tom Baker', 'Olivia Brown', 'Ahmed Hassan', 'Grace Taylor', 'Lucas Martin'];
+  const STAFF = ['Mia Chen', 'Jack Wilson', 'Priya Patel', 'Tom Harris', 'Ella Nguyen', 'Sam Carter'], WAREHOUSES = ['Sydney', 'Melbourne'];
+  const TODAY = ui.date.today();
+  const ORDERS = (() => {
+    let s = 20261228; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)], out = [];
+    for (let i = 0; i < 318; i++) {
+      const sent = i < 88, day = sent ? -28 + Math.floor(i * 20 / 88) : -7 + Math.floor((i - 88) * 8 / 230), firm = sent || rnd() < .45, items = 1 + Math.floor(rnd() * 6);
+      out.push({ day, date: ui.date.addDays(TODAY, day), mins: day ? 420 + Math.floor(rnd() * 840) : 420 + Math.floor(rnd() * 420), customer: firm ? COMPANIES[(i * 3 + Math.floor(rnd() * 3)) % 8] : PEOPLE[(i * 5 + Math.floor(rnd() * 3)) % 8], firm, items,
+        total: Math.round(items * (18 + rnd() * 74) * 20) / 20, wh: rnd() < .58 ? 'Sydney' : 'Melbourne', who: sent || rnd() < .75 ? pick(STAFF) : null, email: rnd() > .06,
+        state: sent ? (i < 61 ? 'Invoiced' : 'Shipped') : rnd() < .72 + day / 12 ? 'To pack' : 'Packed', tags: [firm ? 'Wholesale' : 'Retail'], note: '' });
+    }
+    return out.sort((a, b) => a.day - b.day || a.mins - b.mins).map((t, i) => ({ ...t, id: 4101 + i, ship: ui.date.addDays(t.date, t.items > 3 ? 9 : 8), inv: t.state === 'Invoiced' ? `INV-${2170 + i}` : null,
+      hold: i === 64 || i === 73 ? 'Refund still open' : i === 69 ? 'No billing address' : null })).reverse();   // newest first
+  })();
+  const esc = ui.escape, by = (id) => document.getElementById(id);
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  const dayText = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const orders = (n) => `${n.toLocaleString('en-AU')} order${n === 1 ? '' : 's'}`, pieces = (t) => `${t.items} item${t.items === 1 ? '' : 's'}`;
+  const STATUS = { 'To pack': '', Packed: ' ui-status--part', Shipped: ' ui-status--done', Invoiced: ' ui-status--done', Cancelled: ' ui-status--stopped' };
+  const statusOf = (t) => `<span class="ui-status${STATUS[t.state]}">${t.state}</span>`;
+
+const OPEN = (t) => t.state === 'To pack' || t.state === 'Packed', $ = (s, el = document) => el.querySelector(s);
+const NOTE = { 'Tom Harris': 'on leave until 12 January' }, first = (n) => n.split(' ')[0], count = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/** Work that hangs on an order goes along with it: tasks and unanswered messages. */
+const hangs = (l) => ({ tasks: l.filter((t) => t.id % 5 === 0).length, messages: l.filter((t) => t.id % 7 === 0).length });
+let from = '', to = [], kinds = { pack: true, packed: true, done: false }, how = 'load', fixed = {}, all = false;
+const has = (p) => ORDERS.filter((t) => t.who === p), KIND = [['pack', 'To pack', (t) => t.state === 'To pack'], ['packed', 'Packed, not shipped', (t) => t.state === 'Packed'], ['done', 'Finished: shipped or invoiced', (t) => !OPEN(t)]];
+const moving = () => (from ? has(from).filter((t) => KIND.some(([k, , f]) => kinds[k] && f(t))) : []);
+/** All orders of one customer go to one person. The largest customers are given out first, each to whoever has least. */
+function plan() {
+  const groups = Object.entries(Object.groupBy(moving(), (t) => t.customer)).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])), got = Object.fromEntries(to.map((p) => [p, []])), old = Object.fromEntries(to.map((p) => [p, has(p).filter(OPEN).length]));
+  const rows = groups.map(([c, l]) => ({ c, l, p: to.includes(fixed[c]) ? fixed[c] : null })); rows.filter((r) => r.p).forEach((r) => got[r.p].push(...r.l));
+  for (const r of rows) if (!r.p && to.length) { const w = (p) => got[p].length + (how === 'load' ? old[p] : 0); r.p = [...to].sort((a, b) => w(a) - w(b) || to.indexOf(a) - to.indexOf(b))[0]; got[r.p].push(...r.l); }
+  return { rows, got, old };
+}
+function draw(keep) {
+  const l = moving(), n = l.length, { rows, got, old } = plan(), mine = from ? has(from) : [];
+  by('kinds').querySelectorAll('input').forEach((c) => { const k = KIND.find((x) => x[0] === c.value); c.closest('label').querySelector('.ui-num').textContent = from ? mine.filter(k[2]).length : ''; });
+  by('share').hidden = to.length < 2; const a = to.filter((p) => NOTE[p]); by('away').innerHTML = a.map((p) => `<p class="away">${ui.icon('alert', 'sm')}<span>${p} is ${NOTE[p]}.</span></p>`).join('');
+  const ok = n && to.length; by('go').textContent = ok ? `Hand over ${orders(n)}${to.length > 1 ? ` to ${to.length} people` : ` to ${first(to[0])}`}` : 'Hand over'; by('go').disabled = !ok;
+  const h = hangs(l); by('gonote').textContent = ok ? `${count(h.tasks, 'task')} and ${count(h.messages, 'unanswered message')} on these orders go along.` : '';
+  if (!ok) { by('plan').innerHTML = `<h2 id="ph" class="ui-sr">Who gets what</h2><div class="wait"><p>${!from ? 'Choose whose orders move, and to whom.' : !n ? `${from} has no orders of this kind.` : `${orders(n)} of ${from} ${n === 1 ? 'is' : 'are'} waiting for a new owner.`}</p></div>`; return; }
+  const max = Math.max(...to.map((p) => old[p] + got[p].length)), list = all ? rows : rows.slice(0, 6);
+  by('plan').innerHTML = `<h2 id="ph">Who gets what</h2><div class="per">${to.map((p) => `<div class="per__row"><span class="ui-person"><span class="ui-avatar ui-avatar--${STAFF.indexOf(p) + 1}">${p.split(' ').map((x) => x[0]).join('')}</span><span class="ui-two"><span>${esc(p)}</span><small>has ${old[p]} open now</small></span></span><span class="load" role="img" aria-label="${old[p]} now, ${got[p].length} new"><i style="width:${old[p] / max * 100}%"></i><i style="width:${got[p].length / max * 100}%"></i></span><span class="per__n ui-num"><b>+${got[p].length}</b></span></div>`).join('')}</div>
+    <div class="ui-spread"><h2>By customer</h2><p class="key"><span>Has now</span><span>Gets</span></p></div><table class="ui-table cust"><thead><tr><th>Customer</th><th class="is-num">Orders</th><th class="is-num hide">Total</th><th>New owner</th></tr></thead><tbody>${list.map((r) => `<tr><td>${esc(r.c)}</td><td class="is-num">${r.l.length}</td><td class="is-num hide">${ui.money(r.l.reduce((s, t) => s + t.total, 0))}</td><td class="pick">${to.length > 1 ? `<span class="ui-select ui-select--sm"><select data-c="${esc(r.c)}" aria-label="New owner of ${esc(r.c)}">${to.map((p) => `<option${p === r.p ? ' selected' : ''}>${p}</option>`).join('')}</select></span>` : esc(r.p)}</td></tr>`).join('')}</tbody></table>${rows.length > 6 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm more" type="button" id="more">${all ? 'Show fewer' : `Show all ${rows.length} customers`}</button>` : ''}`;
+  if (keep) by('plan').querySelector(keep)?.focus({ focusVisible: false });
+}
+function fill() {
+  by('from').innerHTML = `<option value="" disabled${from ? '' : ' selected'}>Choose a person</option>` + STAFF.map((p) => `<option${p === from ? ' selected' : ''}>${p}</option>`).join('');
+  by('people').innerHTML = STAFF.filter((p) => p !== from).map((p) => `<div class="ui-option" role="option" data-value="${p}" data-label="${p}" aria-selected="${to.includes(p)}"><span class="ui-two"><span>${p}</span><small>${has(p).filter(OPEN).length} open${NOTE[p] ? `, ${NOTE[p]}` : ''}</small></span></div>`).join('');
+  by('kinds').querySelectorAll('input').forEach((c) => { c.checked = kinds[c.value]; }); document.querySelectorAll('[name="how"]').forEach((r) => { r.checked = r.value === how; });
+}
+function finish() {
+  const l = moving(), { rows, got } = plan(), who = from, tell = by('keep').checked, h = hangs(l); rows.forEach((r) => r.l.forEach((t) => { t.who = r.p; }));
+  by('work').hidden = true; by('done').hidden = false; $('h1').textContent = `${orders(l.length)} handed over`;
+  by('done').innerHTML = `<dl class="ui-dl ui-dl--rows">${to.map((p) => `<div><dt>${esc(p)}</dt><dd>${orders(got[p].length)}${tell ? ', told' : ''}</dd></div>`).join('')}<div><dt>${esc(who)}</dt><dd>${orders(has(who).filter(OPEN).length)} open left</dd></div><div><dt>Went along</dt><dd>${count(h.tasks, 'task')}, ${count(h.messages, 'message')}</dd></div></dl><p class="ui-muted" style="margin:0">Each order says in its history that it came from ${esc(who)}. ${esc(first(who))} can still see them.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" id="undo">Undo the handover</button><button class="ui-btn" id="again">Hand over more</button></div>`;
+  const leave = (msg) => { by('done').hidden = true; by('work').hidden = false; $('h1').textContent = 'Hand over to new owners'; fill(); by('tobox').uiRefresh?.(); draw(); scrollTo(0, 0); $('h1').focus({ focusVisible: false }); if (msg) ui.toast(msg); };
+  by('undo').onclick = () => { l.forEach((t) => { t.who = who; }); leave(`${orders(l.length)} back with ${who}`); }; by('again').onclick = () => { from = ''; to = []; fixed = {}; by('tobox').uiSet([]); leave(); };
+  scrollTo(0, 0); $('h1').focus({ focusVisible: false }); ui.settle(by('done'));
+}
+document.addEventListener('DOMContentLoaded', () => {
+  by('kinds').insertAdjacentHTML('beforeend', KIND.map(([k, t]) => `<label><input class="ui-check" type="checkbox" value="${k}"><span>${t}</span><span class="ui-num ui-muted"></span></label>`).join(''));
+  const s = ui.state; if (s !== 'nobody-chosen') { from = 'Mia Chen'; to = s === 'one-person' ? ['Tom Harris'] : ['Jack Wilson', 'Priya Patel']; } if (s === 'finished-too') { kinds.done = true; all = true; } fill(); draw();
+  by('from').onchange = () => { from = by('from').value; fixed = {}; to = to.filter((p) => p !== from); fill(); by('tobox').uiRefresh(); by('tobox').uiSet([...to]); draw(); };
+  by('tobox').addEventListener('ui:change', (e) => { const v = e.detail.value; to = (Array.isArray(v) ? v : (e.detail.chosen ?? []).map((x) => x.value)).filter(Boolean); draw(); });
+  by('kinds').onchange = (e) => { kinds[e.target.value] = e.target.checked; draw(); }; by('share').onchange = (e) => { how = e.target.value; fixed = {}; draw(); };
+  by('plan').addEventListener('change', (e) => { fixed[e.target.dataset.c] = e.target.value; plan().rows.forEach((r) => { fixed[r.c] ??= by('plan').querySelector(`[data-c="${CSS.escape(r.c)}"]`)?.value ?? r.p; }); draw(`[data-c="${CSS.escape(e.target.dataset.c)}"]`); });
+  by('plan').addEventListener('click', (e) => { if (e.target.closest('#more')) { all = !all; draw('#more'); } });
+  by('form').onsubmit = (e) => e.preventDefault(); by('go').onclick = finish; document.addEventListener('click', (e) => { if (e.target.closest('[data-soon]')) { e.preventDefault(); ui.toast('Not part of this demo'); } });
+  queueMicrotask(() => { by('tobox').uiSet([...to]); if (s === 'done') finish(); });
+});
+</script>
+</body>
+</html>

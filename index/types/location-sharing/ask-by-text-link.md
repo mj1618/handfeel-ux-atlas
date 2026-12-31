@@ -80,4 +80,5 @@ One side at a time, with a switch between you and the phone of the caller.
 - [Live location for a set time](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/live-location-for-a-set-time.md): Choose 15 minutes, 1 hour or 8 hours. The other person sees you move until then.
 - [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.
 - [Call centre tools for agents](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: say when you are ready, get help while you talk, and pass a call on.
-- [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md): Do one job on site or in the workshop, write down what was done, and have it signed off.
+- [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md): Do a job on site or in the workshop, write down what was done, and have it signed off.
+- Alternative to [Location in a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/location-in-a-message.md) in Special messages in a chat: Send a map with one place, or let the other person see you move for a set time.

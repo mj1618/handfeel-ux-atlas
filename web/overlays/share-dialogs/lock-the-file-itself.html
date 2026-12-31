@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Password on the file itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 860px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+  .back h1 { margin: 2px 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .doc { max-width: 640px; padding-top: var(--sp-5); } .doc h2 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; } .doc p { margin: 0 0 var(--sp-3); }
+  .ui-dialog .ui-dialog__body { padding-top: var(--sp-3); } .ui-dialog__title:focus, [tabindex="-1"]:focus { outline: 0; }
+  p { text-wrap: pretty; }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+  #lock { width: min(500px, calc(100vw - 32px)); }
+  .file { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); } .file > .ui-icon { flex: none; color: var(--text-muted); } .file .ui-two { flex: 1; } .file .ui-two > * { white-space: normal; overflow-wrap: anywhere; } .file.is-locked > .ui-icon { color: var(--accent); }
+  .ui-dialog__body { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); } .ui-dialog__body p { margin: 0; }
+  .pass { display: flex; gap: var(--sp-2); } .pass .ui-control { flex: 1; min-width: 0; }
+  .know { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .know li { display: flex; gap: 8px; } .know .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  /* The file, opened in somebody else's program */
+  .strip { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 8px var(--sp-4); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); z-index: 1; }
+  .viewer { min-height: calc(100dvh - 52px); background: var(--surface-2); } .viewer__bar { display: flex; align-items: center; gap: 8px; padding: 10px var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); } .viewer__bar .ui-icon { flex: none; }
+  .viewer__in { display: grid; place-items: center; padding: var(--sp-8) var(--sp-4); } .viewer form { display: grid; gap: var(--sp-4); width: min(360px, 100%); padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface); } .viewer h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .viewer p { margin: 0; }
+  .viewer .ui-paper { width: min(640px, 100%); } .viewer .ui-paper p { margin-top: var(--sp-3); }
+  @media (max-width: 640px) { #lock { width: 100vw; } .ui-dialog__foot { flex-wrap: wrap; } .ui-dialog__foot .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="back" id="page">
+  <header><div><span class="ui-small ui-muted">Bellbird website</span><h1>Website proposal</h1></div><button class="ui-btn ui-btn--primary" type="button" id="open"><i data-ui-icon="lock"></i>Lock a copy</button></header>
+  <article class="doc" id="doc">
+    <p>A new website for Bellbird Foods, with online ordering for shops and cafes, ready before the winter season.</p>
+    <h2>What we will do</h2>
+    <p>We plan the pages with your team in January, design them in February and build them in March. You get a working version to try from week six.</p>
+    <h2>Price</h2>
+    <table class="ui-table"><tbody><tr><td>Planning and design</td><td class="is-num">$14,200.00</td></tr><tr><td>Building and testing</td><td class="is-num">$21,600.00</td></tr><tr><td>Moving the old content</td><td class="is-num">$3,400.00</td></tr></tbody></table>
+  </article>
+</main>
+<section id="other" hidden>
+  <div class="strip"><span>The file on somebody else’s computer</span><button class="ui-btn ui-btn--sm" type="button" id="back">Back to you</button></div>
+  <main class="viewer"><div class="viewer__bar"><i data-ui-icon="file"></i><span class="ui-truncate">Website proposal (locked).pdf</span></div>
+    <div class="viewer__in"><form id="ask" novalidate><div class="ui-two ui-two--wrap"><h1>This file is locked</h1><small>Type its password to open it.</small></div><div class="ui-field"><label class="ui-label" for="try">Password</label><div class="ui-control"><input class="ui-input" id="try" type="password" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="try" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-error" id="try-e" hidden></p></div><button class="ui-btn ui-btn--primary ui-btn--block">Open file</button></form>
+      <article class="ui-paper" id="read" hidden></article></div></main>
+</section>
+<dialog class="ui-dialog ui-dialog--sheet" id="lock" aria-labelledby="t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="t" tabindex="-1">Lock a copy with a password</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="set" novalidate>
+    <div class="ui-dialog__body">
+      <div class="ui-field"><label class="ui-label" for="pw">Password to open the file</label><div class="pass"><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" aria-describedby="pw-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><button class="ui-btn ui-btn--lg" type="button" id="new">Make one up</button></div><p class="ui-help" id="pw-h">At least 10 characters. A short one can be guessed by a program.</p><p class="ui-error" id="pw-e" hidden></p></div>
+      <ul class="know"><li><i data-ui-icon="lock sm"></i><span>Every copy asks for it, also when it is passed on or opened offline.</span></li><li><i data-ui-icon="alert sm"></i><span><b>Nobody can reset it.</b> If it is lost, make a new locked copy.</span></li><li><i data-ui-icon="file sm"></i><span>Your own document stays open as it is.</span></li></ul>
+    </div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go"><i data-ui-icon="lock"></i>Lock and save copy</button></div>
+  </form>
+  <div id="done" hidden>
+    <div class="ui-dialog__body">
+      <div class="file is-locked"><i data-ui-icon="lock"></i><span class="ui-two ui-two--wrap"><b>Website proposal (locked).pdf</b><small>Locked copy, 412 KB</small></span></div>
+      <div class="ui-field"><label class="ui-label" for="show">Its password</label><div class="pass"><div class="ui-control"><input class="ui-input" id="show" readonly aria-describedby="show-h"></div><button class="ui-btn ui-btn--lg" type="button" data-ui-copy="#show"><i data-ui-icon="copy"></i><span>Copy</span></button></div><p class="ui-help" id="show-h">Keep it now: we do not store it. Tell it to people by phone or text, not in the email with the file.</p></div>
+    </div>
+    <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="test">Try to open it</button><button class="ui-btn ui-btn--primary" type="button" id="send"><i data-ui-icon="download"></i>Download</button></div>
+  </div>
+</dialog>
+<script>
+  const $ = (id) => document.getElementById(id); let pass = '', timer;
+  const err = (f, t) => { $(`${f}-e`).hidden = !t; $(`${f}-e`).innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; if (t) $(f).setAttribute('aria-invalid', 'true'); else $(f).removeAttribute('aria-invalid'); };
+  const step = (done) => { $('set').hidden = done; $('done').hidden = !done; $('t').textContent = done ? 'Your locked copy is ready' : 'Lock a copy with a password'; };
+  $('open').onclick = (e) => { clearTimeout(timer); $('go').removeAttribute('aria-busy'); step(!!pass); ui.open('lock', e.currentTarget); (pass ? $('send') : innerWidth > 640 ? $('pw') : $('t')).focus(); };
+  const MADE = ['plum-harbour-4471', 'tidal-lantern-8206', 'maple-orbit-3915']; let k = 0;
+  $('new').onclick = () => { ui.write($('pw'), MADE[k++ % 3]); if ($('pw').type === 'password') $('pw').parentElement.querySelector('[data-ui-reveal]').click(); err('pw', ''); $('pw').focus(); };
+  $('pw').oninput = () => err('pw', '');
+  const why = (v) => (!v ? 'Type a password, or let us make one up' : v.length < 10 ? `Add ${10 - v.length} more ${v.length === 9 ? 'character' : 'characters'}` : /^(.)\1+$|^(1234567890|password)/i.test(v) ? 'This one is guessed first. Use three words instead' : /bellbird|proposal|northfield/i.test(v) ? 'Leave out names that stand in the document' : '');
+  $('set').onsubmit = (e) => { e.preventDefault(); const v = $('pw').value.trim(), w = why(v); if (w) { err('pw', w); $('pw').focus(); return; }
+    $('go').setAttribute('aria-busy', 'true'); timer = setTimeout(() => { $('go').removeAttribute('aria-busy'); if (!$('lock').open) return; lock(v); ui.settle($('done')); $('send').focus(); ui.say('The locked copy is ready'); }, 700); };
+  const lock = (v) => { pass = v; $('show').value = v; step(true); };
+  $('send').onclick = () => { ui.close('lock'); ui.toast('Website proposal (locked).pdf is in your downloads', { kind: 'good', action: 'New password', ms: 10000, onAction() { pass = ''; $('pw').value = ''; $('open').click(); } }); };
+  const view = (on) => { $('other').hidden = !on; $('page').hidden = on; $('ask').hidden = false; $('read').hidden = true; $('try').value = ''; err('try', ''); if (on) $('try').focus(); };
+  $('test').onclick = () => { ui.close('lock'); view(true); };
+  $('back').onclick = () => { view(false); $('open').click(); };
+  $('try').oninput = () => err('try', '');
+  $('ask').onsubmit = (e) => { e.preventDefault(); if ($('try').value !== pass) { err('try', $('try').value ? 'That is not the password. Capital letters count.' : 'Type the password you were given'); $('try').select(); return; } $('ask').hidden = true; $('read').hidden = false; $('read').innerHTML = `<h1 class="ui-title" tabindex="-1">Website proposal</h1>${$('doc').innerHTML}`; $('read').querySelector('h1').focus(); };
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state; if (s === 'too-short') { $('open').click(); $('pw').value = 'bell12'; $('set').requestSubmit(); return; }
+    if (s !== 'set' && s !== 'default') lock(MADE[0]); else { $('pw').value = MADE[0]; setTimeout(() => { if ($('pw').type === 'password') $('pw').parentElement.querySelector('[data-ui-reveal]').click(); }); }
+    if (/opened/.test(s) || s === 'wrong-password') { view(true); if (s === 'wrong-password') { $('try').value = 'plum-harbor'; $('ask').requestSubmit(); } if (s === 'opened-with-password') { $('try').value = pass; $('ask').requestSubmit(); } return; }
+    $('open').click();
+  });
+</script>
+</body>
+</html>

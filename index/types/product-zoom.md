@@ -4,7 +4,7 @@
 Let shoppers see the details and the real size of a product before they buy.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: image zoom, product image viewer, magnifier, lightbox, pinch to zoom, product gallery zoom, enlarge picture, in-scale image, size guide picture, 360 view, image hotspots.
+7 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: image zoom, product image viewer, magnifier, lightbox, pinch to zoom, product gallery zoom, enlarge picture, in-scale image, size guide picture, 360 view, image hotspots, 3D product viewer, 3D model viewer, WebGL product viewer, turn in 3D, look inside.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people send things back because of the size: **Size comparison** (`size-comparison`). It shows the product on somebody of their height, and beside things they own.
 - If the worth is in parts that need a word of explanation: **Image hotspots** (`image-hotspots`). Each number brings the place and one sentence about it together.
 - If the form matters from all sides: shoes, bags, tools: **360-degree spin** (`spin-360`). One drag shows what six separate pictures would.
+- If people want to look inside, from below, or in another colour: **Turn a 3D model** (`turn-a-3d-model`). A model shows every side, opens, and changes colour. Only worth it if you have or can make models.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Size comparison | Choose what to compare with | True to scale | Good | Exact measurements | Is it big enough? |
 | Image hotspots | Press a number | 3 to 4 times, chosen spots | Good | One, plus a text each | What makes it good? |
 | 360-degree spin | Drag sideways | Whole product only | Good | 24 to 72 from all sides | How does the back look? |
+| Turn a 3D model | Drag, or press a stop | 2 to 3 times | Good, 3 MB to load | None: a 3D model | How is it inside and below? |
 
 ## Options
 
@@ -59,6 +61,11 @@ Numbers on the picture; press one to go close and read what is special there. Be
 Drag sideways to turn the product and see it from every side. Best for: Shoes, bags, tools, cars and furniture that is seen from all sides. Avoid when: The product is flat, or the back is of no interest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/spin-360.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/previews/spin-360.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/previews/spin-360-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/spin-360.html)
 
+### 7. Turn a 3D model (`turn-a-3d-model`)
+
+Drag to see it from any side, open it to look inside, change its colour, or follow named stops. Best for: Bags, furniture, shoes and devices whose inside or underside matters, in several colours. Avoid when: You have no models, or the material sells it: photos show cloth and light better.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/turn-a-3d-model.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/previews/turn-a-3d-model.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/previews/turn-a-3d-model-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-zoom/turn-a-3d-model.html)
+
 ## Pitfalls
 
 - Zoom that only makes the same small picture blurred. Offer it only when the original has at least twice as many dots as the picture on the page.
@@ -71,9 +78,10 @@ Drag sideways to turn the product and see it from every side. Best for: Shoes, b
 - Losing the place: after closing, the page shows the picture that was open last.
 - A page that jumps while pictures load. Reserve the space of each picture.
 - Hotspots that hide the only copy of a fact. List the same facts as text.
+- A 3D model in the place of photos. It shows the form, not the cloth: keep the photos beside it.
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=product-zoom. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.json

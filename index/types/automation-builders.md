@@ -3,8 +3,8 @@
 
 Let someone set up work that then happens by itself, and be sure it does the right thing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: workflow builder, automation editor, flow builder, if this then that, trigger and action, workflow automation, zap editor, drip campaign builder, customer journey builder, sequence builder, no-code automation, automation rules, automation log.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: automation-builders/search-for-a-trigger, automation-builders/draft-beside-the-live-flow, automation-builders/show-it-once.
+9 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: workflow builder, automation editor, flow builder, if this then that, trigger and action, workflow automation, zap editor, drip campaign builder, customer journey builder, sequence builder, no-code automation, automation rules, automation log, trigger picker, choose a trigger, event picker, action picker, app search, startup action, publish a flow, draft and live, flow versions, compare versions, macro recorder, step recorder, programming by demonstration, teach by showing, record and repeat.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people ask why somebody did or did not get something: **Automation run history** (`run-history`). One row per person shows which step they reached. Add it to any builder.
 - If people know what they want but not what the steps are called: **AI automation builder** (`describe-and-check`). They write a sentence, also for an exception, and correct a draft. It needs an ordinary builder behind it.
 - If paths split and meet again, and specialists build them: **Workflow canvas** (`free-canvas`). Only a map shows where paths join. Offer a list of the same steps too.
+- If there are many apps and events, and people do not know which one to start with: **Trigger and action picker** (`search-for-a-trigger`). One search covers them all, and a real example shows what the event brings. Use it as the first step of any builder.
+- If an automation that runs has to be changed: **Draft beside the live flow** (`draft-beside-the-live-flow`). The live one goes on, each difference is marked, and you decide about people half way through.
+- If people repeat the same clicks in a table, row after row: **Record and repeat (macro recorder)** (`show-it-once`). They do it once as always and never have to name a step. It then runs over the other rows.
 
 ## Compare
 
@@ -22,9 +25,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Vertical step builder | Make and change | Add steps to a line | Waits, checks, paths that end | Good | Good, settings in a sheet | Medium to high |
 | Automation templates | Make, quickly | Fill blanks in a sentence | What the template has | Very good | Very good | Low, but templates need writing |
+| Trigger and action picker | Choose the start and first step | Search, look at an example | One start, one step | Very good | Good, list then example | Medium: real examples per event |
 | Automation test run | Check before it is on | Choose a person, read the result | Same as its builder | Very good | Very good | Medium: every step needs a preview |
 | Automation run history | Check and repair afterwards | Read a table, open a person | Same as its builder | Good | Good, shows the current step | Medium to high: restart from a step |
+| Draft beside the live flow | Change one that runs | Edit a draft, compare, swap | Same as its builder | Good | Good, draft or live | High: versions and people inside |
 | AI automation builder | Make a first draft | Write a sentence, answer questions | One line of steps | Very good to start | Good, also dictated | High: AI and checks |
+| Record and repeat (macro recorder) | Repeat a task over rows | Do it once, correct the steps | One line of steps | Very good | Fair, rows are tall | High: every action must be recordable |
 | Workflow canvas | Make complex flows | Place boxes, draw links | Any, paths can meet again | Low | Poor as map, fair as list | Very high |
 
 ## Options
@@ -39,22 +45,37 @@ Steps in one line from top to bottom; press a plus to add one, press a step to c
 Pick a ready-made automation written as a sentence, fill in the blanks and turn it on. Best for: First automations, small teams, and products where most customers need the same ten to thirty. Avoid when: Every customer works differently, or an automation has more than about four settings. In the test: The shortest way from wish to working. It ends abruptly as soon as the wish is not one of the blanks.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/ready-recipes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/ready-recipes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/ready-recipes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/ready-recipes.html)
 
-### 3. Automation test run (`try-it-first`)
+### 3. Trigger and action picker (`search-for-a-trigger`)
+
+One search over all apps and events; the chosen one shows a real example of what it brings along. Best for: Builders with more than about ten events, or several connected apps. Avoid when: There are five events or fewer. Show them as a plain list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/search-for-a-trigger.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/search-for-a-trigger.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/search-for-a-trigger-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/search-for-a-trigger.html)
+
+### 4. Automation test run (`try-it-first`)
 
 Choose a real person and see every email and task they would get, with nothing sent. Best for: Anything that reaches customers or costs money, and people who build an automation a few times a year. Avoid when: The automation only touches harmless things inside the team, such as adding a tag. In the test: Reassuring. The real email with the real name answers the question, and the unusual cases find the gap nobody would think of.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/try-it-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/try-it-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/try-it-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/try-it-first.html)
 
-### 4. Automation run history (`run-history`)
+### 5. Automation run history (`run-history`)
 
 One row per person, one column per step: see who got what, who is stuck, and carry on. Best for: Teams that rely on automations with customers, and support staff who are asked why somebody got no answer. Avoid when: Automations that finish in a second and cannot fail in the middle: a line in the ordinary change history is enough. Take automation-runs/run-log when you search the runs of all automations, and automation-runs/record-activity when it is about one customer or order; this one when it is about one automation and everybody in it. In the test: The answer is on the screen before you ask. One repair for three people feels fair, and it says plainly what is not sent again.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/run-history.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/run-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/run-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/run-history.html)
 
-### 5. AI automation builder (`describe-and-check`)
+### 6. Draft beside the live flow (`draft-beside-the-live-flow`)
+
+The live steps left, your draft right with each change marked; swap them when it is ready. Best for: Automations that run all the time and have people half way through: follow-ups, onboarding, reminders. Avoid when: It runs in a second and nobody is ever inside it. Then Save with a history is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/draft-beside-the-live-flow.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/draft-beside-the-live-flow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/draft-beside-the-live-flow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/draft-beside-the-live-flow.html)
+
+### 7. AI automation builder (`describe-and-check`)
 
 Write what should happen in your own words, then answer questions about the drafted steps. Best for: Products with many kinds of steps, and people who know the result they want but not what the steps are called. Avoid when: The usual cases fit ten templates, or nobody would read the draft before turning it on. Take rule-builders/describe-in-words when the result is one rule with conditions; this one when it is several steps over time, such as wait, then send. In the test: Quick when it understands you, and it shows what it understood. You still have to read the steps, because the words decide.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/describe-and-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/describe-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/describe-and-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/describe-and-check.html)
 
-### 6. Workflow canvas (`free-canvas`)
+### 8. Record and repeat (macro recorder) (`show-it-once`)
+
+Press Record, do the task on one row yourself, correct the steps it took down, run it over the rest. Best for: Work in tables and lists that people do by hand, the same few clicks for each row. Avoid when: The task needs a decision in each row, or starts from an event. Use the step builder.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/show-it-once.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/show-it-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/show-it-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/show-it-once.html)
+
+### 9. Workflow canvas (`free-canvas`)
 
 Boxes and lines on a large map; drag from a box to link it, even where paths meet again. Best for: Flows with many paths that split and meet again, built by specialists at a desk. Avoid when: Beginners, phones, or flows that are really one line with a check in it. In the test: Powerful and a little heavy. You see how everything hangs together, but every loose end has to be tied by hand.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/free-canvas.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/free-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/previews/free-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-builders/free-canvas.html)
@@ -101,6 +122,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Key and value editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Key and value editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=automation-builders. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.json

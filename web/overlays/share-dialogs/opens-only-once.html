@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Link that opens once</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 860px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+  .back h1 { margin: 2px 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .doc { max-width: 640px; padding-top: var(--sp-5); } .doc h2 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; } .doc p { margin: 0 0 var(--sp-3); }
+  .ui-dialog .ui-dialog__body { padding-top: var(--sp-3); } .ui-dialog__title:focus, [tabindex="-1"]:focus { outline: 0; }
+  p { text-wrap: pretty; }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+  main.back { max-width: 600px; }
+  .card { display: grid; gap: var(--sp-5); padding-top: var(--sp-5); } .card p { margin: 0; }
+  #text { min-height: 112px; font-family: var(--font-mono); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
+  .link { display: flex; gap: var(--sp-2); } .link > .ui-input { flex: 1; min-width: 0; text-overflow: ellipsis; }
+  .fact { display: flex; gap: 8px; } .fact .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  .got { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) 0; border-block: 1px solid var(--line); } .got > .ui-two { flex: 1 1 200px; } .got small { white-space: normal; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .strip { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 8px var(--sp-4); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); z-index: 1; }
+  .gate { display: grid; place-items: center; min-height: calc(100dvh - 52px); padding: var(--sp-4); background: var(--bg); } .gate > div, .gate form { display: grid; gap: var(--sp-4); width: min(400px, 100%); min-width: 0; } .gate h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .gate p { margin: 0; }
+  #secret { margin: 0; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font: var(--fs-14)/22px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="back" id="mine">
+  <header><div><h1 id="h" tabindex="-1">Send a password or note once</h1></div></header>
+  <form class="card" id="write" novalidate>
+    <div class="ui-field"><label class="ui-label" for="text">Password or note</label><textarea class="ui-textarea" id="text" maxlength="5000" spellcheck="false" autocomplete="off" aria-describedby="text-h"></textarea><p class="ui-help" id="text-h">Leave out what it opens. Say that in another message.</p><p class="ui-error" id="text-e" hidden><i data-ui-icon="alert sm"></i><span>Paste the password or write a note first</span></p></div>
+    <div class="two">
+      <div class="ui-field"><label class="ui-label" for="ends">If nobody opens it, delete it</label><span class="ui-select"><select id="ends"><option value="1 hour">After 1 hour</option><option value="1 day" selected>After 1 day</option><option value="7 days">After 7 days</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="extra">Password for the link <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="extra" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    </div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg"><i data-ui-icon="link"></i>Create link that opens once</button></div>
+  </form>
+  <section class="card" id="made" hidden>
+    <div class="ui-stack ui-stack--sm"><div class="link" id="linkrow"><input class="ui-input" id="url" readonly aria-label="Link that opens once"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="copy" data-ui-copy="#url"><i data-ui-icon="copy"></i><span>Copy link</span></button></div>
+      <p class="fact"><i data-ui-icon="lock sm" id="lk"></i><span id="rule"></span></p></div>
+    <div class="got"><span class="ui-two ui-two--wrap"><b id="st"></b><small id="st2"></small></span><button class="ui-btn ui-btn--danger-quiet" type="button" id="kill">Delete it now</button></div>
+    <div class="acts"><button class="ui-btn" type="button" id="see">Open it as the reader</button><button class="ui-btn ui-btn--ghost" type="button" id="again">Send another</button></div>
+  </section>
+</main>
+<section id="theirs" hidden>
+  <div class="strip"><span>What the reader sees</span><button class="ui-btn ui-btn--sm" type="button" id="back">Back to the sender</button></div>
+  <main class="gate">
+    <form id="closed" novalidate><h1 id="c-h" tabindex="-1">Imogen Kerr sent you a note</h1><p>It can be shown once. Open it when you are ready to save or use it.</p>
+      <div class="ui-field" id="ask" hidden><label class="ui-label" for="try">Password for the link</label><input class="ui-input" id="try" autocomplete="off" autocapitalize="none" spellcheck="false"><p class="ui-error" id="try-e" hidden></p></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Show it now</button></form>
+    <div id="shown" hidden><h1 id="s-h" tabindex="-1">Note from Imogen Kerr</h1><pre id="secret" tabindex="0"></pre><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="take" data-ui-copy="#secret"><i data-ui-icon="copy"></i><span>Copy</span></button><p class="ui-muted">Our copy is deleted. When you close or reload this page, it is gone.</p><button class="ui-btn ui-btn--block" type="button" id="leave">Close the note</button></div>
+    <div id="gone" hidden><h1 id="g-h" tabindex="-1">There is nothing here any more</h1><p>The note was opened, ran out of time or was deleted. We cannot bring it back.</p><p class="ui-muted">You did not open it yourself? Tell Imogen Kerr, so that she can change the password.</p></div>
+  </main>
+</section>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let note = null; // { text, ends, pass, state: 'waiting' | 'opened' | 'deleted' | 'expired', tries }
+  const SAMPLE = 'Website editor for Bellbird Foods\nplum-Harbour-4471-kite';
+  function draw() {
+    const on = !!note; $('write').hidden = on; $('made').hidden = !on; $('h').textContent = on ? 'Your link is ready. It opens once' : 'Send a password or note once'; if (!on) return;
+    const w = note.state === 'waiting'; $('linkrow').hidden = !w; $('kill').hidden = !w; $('rule').closest('p').hidden = !w; $('see').textContent = w ? 'Open it as the reader' : 'See what the link shows now';
+    if (!w) $('h').textContent = { opened: 'Your note was opened', deleted: 'Your note is deleted', expired: 'Your note ran out of time' }[note.state];
+    $('url').value = 'https://northfield.example/once/8fKq2VtR';
+    $('rule').textContent = `Works once${note.pass ? ', with the password you set' : ''}. You cannot read the text here again.`;
+    $('st').textContent = { waiting: 'Not opened yet', opened: 'Opened today, 2:41 pm', deleted: 'Deleted before anybody opened it', expired: 'Nobody opened it' }[note.state];
+    $('st2').textContent = { waiting: `Deleted ${{ '1 hour': 'today at 3:38 pm', '1 day': 'tomorrow at 2:38 pm', '7 days': 'on 4 Jan at 2:38 pm' }[note.ends]} if nobody opens it`, opened: 'The text is deleted. The link shows nothing now.', deleted: 'The link shows nothing now.', expired: 'The text was deleted on 27 Dec at 2:38 pm.' }[note.state];
+  }
+  const make = (o = {}) => { note = { text: $('text').value, ends: $('ends').value, pass: $('extra').value.trim(), state: 'waiting', tries: 0, ...o }; $('text').value = $('extra').value = ''; draw(); };
+  $('write').onsubmit = (e) => { e.preventDefault(); if (!$('text').value.trim()) { $('text-e').hidden = false; $('text').setAttribute('aria-invalid', 'true'); $('text').focus(); return; } make(); $('copy').focus(); ui.say('Link created. It works once.'); };
+  $('text').oninput = () => { $('text-e').hidden = true; $('text').removeAttribute('aria-invalid'); };
+  $('kill').onclick = () => { note.state = 'deleted'; note.text = ''; draw(); $('h').focus(); ui.say('Deleted'); };
+  $('again').onclick = () => { note = null; draw(); $('text').focus(); };
+  /* the reader: opening the page shows nothing, only the press does */
+  function read() {
+    $('mine').hidden = true; $('theirs').hidden = false; const w = note.state === 'waiting';
+    $('closed').hidden = !w; $('gone').hidden = w; $('shown').hidden = true; $('secret').textContent = ''; $('ask').hidden = !note.pass; $('try').value = ''; bad('');
+    (w ? (note.pass ? $('try') : $('c-h')) : $('g-h')).focus();
+  }
+  const bad = (t) => { $('try-e').hidden = !t; $('try-e').textContent = t; if (t) $('try').setAttribute('aria-invalid', 'true'); else $('try').removeAttribute('aria-invalid'); };
+  $('try').oninput = () => bad('');
+  $('closed').onsubmit = (e) => { e.preventDefault();
+    if (note.pass && $('try').value.trim() !== note.pass) { if (!$('try').value.trim()) { bad('Type the password Imogen Kerr gave you'); $('try').focus(); return; } note.tries++; if (note.tries >= 5) { note.state = 'deleted'; note.text = ''; read(); return; } const n = 5 - note.tries; bad(`That is not the password. ${n} ${n === 1 ? 'try' : 'tries'} left, then the note is deleted.`); $('try').select(); return; }
+    $('secret').textContent = note.text; note.text = ''; note.state = 'opened'; $('closed').hidden = true; $('shown').hidden = false; ui.settle($('shown')); $('s-h').focus(); };
+  $('leave').onclick = () => { read(); };
+  $('see').onclick = read;
+  $('back').onclick = () => { $('theirs').hidden = true; $('mine').hidden = false; $('secret').textContent = ''; draw(); $('h').focus(); };
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state; if (s === 'write') { return draw(); }
+    $('text').value = SAMPLE; if (s === 'filled') return draw();
+    make({ pass: s === 'reader-password' ? 'bellbird' : '' });
+    if (s === 'reader' || s === 'reader-password') read();
+    if (s === 'shown') { read(); $('closed').requestSubmit(); }
+    if (s === 'opened') { note.state = 'opened'; draw(); }
+    if (s === 'gone') { note.state = 'opened'; read(); }
+    if (s === 'not-opened-in-time') { note.state = 'expired'; draw(); }
+  });
+</script>
+</body>
+</html>

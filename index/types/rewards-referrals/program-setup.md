@@ -3,7 +3,7 @@
 
 Set points and rewards; beside them, what last month's orders would have cost you.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Setup pages ask for points and rewards and leave the owner to guess what they cost. This one runs the rules on the shop's own last month, and shows how long real customers would wait. The closest things are ROI calculators with typed-in averages. It fails when last month was unusual, or when the owner takes the estimate for a promise.

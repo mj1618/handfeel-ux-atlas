@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>A badge for other websites</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 860px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+  .back h1 { margin: 2px 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .doc { max-width: 640px; padding-top: var(--sp-5); } .doc h2 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; } .doc p { margin: 0 0 var(--sp-3); }
+  .ui-dialog .ui-dialog__body { padding-top: var(--sp-3); } .ui-dialog__title:focus, [tabindex="-1"]:focus { outline: 0; }
+  p { text-wrap: pretty; }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+  #get { width: min(820px, calc(100vw - 32px)); }
+  .revs { display: grid; margin: 0; padding: 0; list-style: none; } .revs li { padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .revs p { margin: 4px 0 0; }
+  .in { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: var(--sp-6); } .set { display: grid; gap: var(--sp-5); align-content: start; } .set fieldset { min-width: 0; margin: 0; } .set .ui-segment { display: flex; } .set .ui-segment > button { flex: 1; } .set .ui-label { margin-bottom: 6px; display: block; }
+  .see { display: grid; gap: var(--sp-3); align-content: start; min-width: 0; }
+  .site { display: grid; gap: 10px; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); } .site > span { font-size: var(--fs-13); } .site > div { display: grid; place-items: center; min-height: 84px; }
+  /* The badge is a picture on somebody else's page: its colours do not follow our theme */
+  .site--light { background: oklch(.985 .003 230); color: oklch(.42 .02 230); } .site--dark { background: oklch(.22 .02 240); color: oklch(.8 .015 230); }
+  .badge { --ink: oklch(.22 .02 230); --soft: oklch(.44 .02 230); --back: oklch(1 0 0); --edge: oklch(.85 .01 230); --star: oklch(.62 .14 65); display: grid; gap: .3em; justify-items: start; max-width: 100%; padding: .8em 1em; border: 1px solid var(--edge); border-radius: .6em; background: var(--back); color: var(--ink); line-height: 1.35; text-decoration: none; }
+  .badge.is-dark { --ink: oklch(.96 .005 230); --soft: oklch(.8 .01 230); --back: oklch(.28 .025 240); --edge: oklch(.45 .02 240); --star: oklch(.82 .14 85); }
+  .badge > span { font-size: max(12px, .8em); color: var(--soft); } .badge b { display: flex; align-items: center; gap: .4em; font-size: 1.35em; line-height: 1.2; } .badge svg { width: 5.2em; height: 1em; fill: var(--star); flex: none; font-size: .8em; } .badge q { max-width: 24em; font-size: max(12px, .9em); quotes: "“" "”"; }
+  .badge--small { font-size: 13px; } .badge--medium { font-size: 16px; } .badge--large { font-size: 21px; }
+  .stay { margin: var(--sp-4) 0 var(--sp-3); } .codebox code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .in { grid-template-columns: minmax(0, 1fr); } .see { order: -1; } } @media (max-width: 640px) { #get { width: 100vw; } .site { padding: var(--sp-3); } .site > div { min-height: 84px; } .set .ui-segment > button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="back">
+  <header><div><span class="ui-small ui-muted">Northfield Studio</span><h1>Client reviews</h1></div><button class="ui-btn ui-btn--primary" type="button" id="open"><i data-ui-icon="code"></i>Put the score on a website</button></header>
+  <div class="doc"><p><b id="big"></b> out of 5, from <span id="cnt"></span> clients</p><ul class="revs" id="revs"><li><b>Rosa Bell, Bellbird Foods</b><p>Orders come in by themselves now. They were done a week early.</p></li><li><b>Chidi Okafor, Okafor and Daughters</b><p>Clear about the price from the first call, and it stayed there.</p></li></ul><p style="margin-top:var(--sp-4)"><button class="ui-btn" type="button" id="new">Add a new review (for this demo)</button></p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="get" aria-labelledby="t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="t" tabindex="-1">Badge for a website</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="in">
+      <div class="set">
+        <fieldset class="ui-choices"><legend>It shows</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="show" value="score"><span>Stars and score</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="show" value="count" checked><span>Score and number of reviews</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="show" value="latest"><span>Score and the latest review</span></label></fieldset>
+        <div><span class="ui-label" id="l-size">Size</span><span class="ui-segment" role="group" aria-labelledby="l-size" id="size"><button type="button" value="small" aria-pressed="false">Small</button><button type="button" value="medium" aria-pressed="true">Medium</button><button type="button" value="large" aria-pressed="false">Large</button></span></div>
+        <div><span class="ui-label" id="l-col">Colours</span><span class="ui-segment" role="group" aria-labelledby="l-col" id="colour"><button type="button" value="auto" aria-pressed="true">Automatic</button><button type="button" value="light" aria-pressed="false">Light</button><button type="button" value="dark" aria-pressed="false">Dark</button></span><p class="ui-help" id="col-h"></p></div>
+      </div>
+      <div class="see"><div class="site site--light"><span>On a light page</span><div id="p-light"></div></div><div class="site site--dark"><span>On a dark page</span><div id="p-dark"></div></div></div>
+    </div>
+    <p class="ui-small stay">The score stays up to date by itself. It is a picture with a link: no script, no cookies. To take it down, delete the code.</p>
+    <div class="ui-code codebox"><div class="ui-code__head">Paste this where the badge should stand</div><pre id="html" tabindex="0" aria-label="Code to paste"><code></code></pre></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" data-ui-copy="#html" id="copy"><i data-ui-icon="copy"></i><span>Copy code</span></button></div>
+</dialog>
+<script>
+  const $ = (id) => document.getElementById(id); const SITE = 'https://reviews.example'; let sum = 604, n = 127, last = 'Orders come in by themselves now. They were done a week early.';
+  const score = () => (n ? (sum / n).toFixed(1) : '0.0'), show = () => document.querySelector('[name="show"]:checked').value, seg = (id) => $(id).querySelector('[aria-pressed="true"]').value;
+  const STAR = 'M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.200 3.500 14.600l.9-5L.8 6.100l5-.7z';
+  const stars = () => `<svg viewBox="0 0 83 16" aria-hidden="true">${[0, 1, 2, 3, 4].map((i) => `<path transform="translate(${i * 16.7})" d="${STAR}"/>`).join('')}</svg>`;
+  function badge(dark) {
+    if (n < 5) return `<span class="badge badge--${seg('size')} ${dark ? 'is-dark' : ''}"><b>New here</b><span>Score after 5 reviews</span></span>`;
+    const s = show(), one = `<b><span class="ui-num">${score()}</span>${stars()}</b>`, name = '<span>Northfield Studio</span>';
+    return `<span class="badge badge--${seg('size')} ${dark ? 'is-dark' : ''}" role="img" aria-label="${score()} out of 5 from ${n} client reviews">${one}${s === 'latest' ? `<q>${last}</q>` : ''}${s === 'score' ? name : `<span>${n} client reviews</span>`}</span>`;
+  }
+  function draw() {
+    $('big').textContent = score(); $('cnt').textContent = n; const c = seg('colour'), q = `show=${show()}&amp;size=${seg('size')}&amp;colours=${c}`;
+    $('p-light').innerHTML = badge(c === 'dark'); $('p-dark').innerHTML = badge(c !== 'light');
+    $('col-h').textContent = { auto: 'Follows the visitor’s light or dark setting.', light: 'Always light, also on a dark page.', dark: 'Always dark, also on a light page.' }[c];
+    $('html').firstElementChild.textContent = `<a href="${SITE}/northfield-studio">\n  <img src="${SITE}/badge/northfield-studio.svg?${q}" alt="Client reviews of Northfield Studio" height="${{ small: 56, medium: 72, large: 96 }[seg('size')] + (show() === 'latest' ? 48 : 0)}">\n</a>`;
+  }
+  $('get').addEventListener('change', draw); $('size').addEventListener('ui:change', draw); $('colour').addEventListener('ui:change', draw);
+  $('open').onclick = (e) => { draw(); ui.open('get', e.currentTarget); $('t').focus(); };
+  $('new').onclick = () => { n++; sum += 3; last = 'Good work, but it took three weeks longer than planned.'; $('revs').insertAdjacentHTML('afterbegin', `<li><b>Emil Brandt, Brandt Joinery</b><p>${last}</p></li>`); $('new').disabled = true; draw(); ui.toast(`The score is ${score()} from ${n} now. Every badge shows it within the hour.`); };
+  const press = (id, v) => $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.value === v));
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state; if (s === 'latest-review') document.querySelector('[value="latest"]').checked = true;
+    if (s === 'large-and-dark') { press('size', 'large'); press('colour', 'dark'); } if (s === 'too-few-reviews') { n = 3; sum = 14; }
+    draw(); if (s !== 'page') $('open').click();
+  });
+</script>
+</body>
+</html>

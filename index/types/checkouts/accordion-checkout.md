@@ -3,7 +3,7 @@
 
 All steps on one page, one open at a time. Finished ones fold to a line.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to five short parts, often on a phone, when you want steps without new pages.

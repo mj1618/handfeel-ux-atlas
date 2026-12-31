@@ -4,7 +4,7 @@
 See where the time went, correct it, and turn it into an invoice.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: time log, time entries, tracked hours, work log, hours report, time report, work report, utilisation report, billable hours, unbilled work, time to invoice, client billing by project, WIP, write down, write off, time and materials.
+8 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: time log, time entries, tracked hours, work log, hours report, time report, work report, utilisation report, billable hours, unbilled work, time to invoice, client billing by project, WIP, write down, write off, time and materials, retainer hours, retainer burn, hours bank, prepaid hours, bought hours, support hours left, rollover hours.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you want hours by client, project or person: **Hours report by client, project and person** (`grouped-hours-report`). Two choices give nearly every report people ask for, and each figure opens to its entries.
 - If finished work has to become an invoice: **Unbilled work by client** (`unbilled-work-by-client`). Ticks on the left build the invoice on the right, so nothing is billed twice or forgotten.
 - If projects tend to take longer than sold: **Hours against the estimate** (`hours-against-estimate`). It counts the hours still needed, so a project turns red before the hours are gone.
+- If clients buy a number of hours each month: **Retainer hours left** (`bought-hours-left`). They and you see the same hours left, and the day they run out.
 - If times have a start and an end, and people forget to log: **Timeline with gaps and overlaps marked** (`timeline-with-gaps`). An hour that is missing can be seen, and is filled with one press.
 - If you lead people who should bill part of their time: **Billable hours by person against a target** (`billable-share`). It splits working hours into billable, not billable and not logged, beside a target.
 - If somebody decides line by line what a customer really pays: **Write hours down or up before billing** (`adjust-before-billing`). The hours stay as logged, and every change has a reason.
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Hours against the estimate | Project lead | Do we stay within it? | Hours still needed | About 20 projects | Good | Medium |
 | Timeline with gaps and overlaps marked | The person who worked | What did I forget? | Gaps, overlaps, times | One or two weeks | Good, as a list | High: time axis |
 | Billable hours by person against a target | Owner, team lead | How much can be billed? | Targets | About 30 people | Good | Medium |
+| Retainer hours left | Office and the client | How long will they last? | Offer hours, rule for extra | About 30 a month | Good | Medium: forecast, client link |
 | Write hours down or up before billing | Whoever signs the invoice | What do they really pay? | Hours to bill, reasons | About 40 lines | Fair: long cards | Medium |
 
 ## Options
@@ -61,7 +63,12 @@ Each day is a strip of time; missing and double hours are marked and fixed with 
 Each person as a bar of working hours: billable, not billable and not logged, with a target. Best for: Owners and team leads of firms that live from billed hours, once a month. Avoid when: Billing by the hour is not how you earn, or the figure would be used to rank people.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/billable-share.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/previews/billable-share.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/previews/billable-share-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/billable-share.html)
 
-### 7. Write hours down or up before billing (`adjust-before-billing`)
+### 7. Retainer hours left (`bought-hours-left`)
+
+Hours bought for the month: how many are left, the day they run out, and what moves on. Best for: Agencies, IT support and advisers who sell a fixed number of hours each month. Avoid when: Work is billed by the hour afterwards, or sold as a project with an estimate.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/bought-hours-left.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/previews/bought-hours-left.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/previews/bought-hours-left-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/bought-hours-left.html)
+
+### 8. Write hours down or up before billing (`adjust-before-billing`)
 
 Change the hours a customer pays for, line by line, with a reason; the log stays as it was. Best for: Law, accounting, design and advice, where a partner looks at every invoice before it goes out. Avoid when: Customers pay exactly what was logged, or prices are fixed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/adjust-before-billing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/previews/adjust-before-billing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/previews/adjust-before-billing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/hours-reports/adjust-before-billing.html)
@@ -79,9 +86,10 @@ Change the hours a customer pays for, line by line, with a reason; the log stays
 - Comparing logged hours with the estimate and forgetting the work still to do.
 - Holding a part-time person or somebody on leave to full-time hours.
 - Watching people. Show projects and totals first, and tell people who can see their entries.
+- Telling a client that the bought hours are gone after they are gone. Say the day they will run out.
 
 ## Often used with it
 
-[Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md)
+[Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Customer credit and write-offs](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=hours-reports. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.json

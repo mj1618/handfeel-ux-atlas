@@ -3,7 +3,7 @@
 
 Press Start and Stop. If it ran too long, it asks when you really stopped.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Desk work that changes between customers during the day and is billed by time.

@@ -3,7 +3,7 @@
 
 A rounded bar with space around it; the page runs on behind and beside it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketing sites, portfolios and shops with a picture or colour at the top and three to five links.
@@ -80,3 +80,4 @@ The bar is as wide as the screen less 12 px on each side: logo, name and a Menu 
 - [Hide-on-scroll navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/hides-going-down.md): The bar slides away as you scroll down and is back as soon as you scroll up.
 - [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/slims-down.md): Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 - [Full-height cover (full-screen section)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/full-height-cover.md) in Page layouts, grids and sections: One message fills the first screen, and the next heading looks in at the bottom.
+- Alternative to [Full-screen menu (overlay menu)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/full-screen-menu.md): One button covers the page with a few large words, a picture and how to reach you.

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter with a search that points into the menus</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: flex; flex-direction: column; height: 100dvh; background: var(--bg); overflow: hidden; }
+  .head { flex: none; background: var(--surface); border-bottom: 1px solid var(--line); } .name { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 16px 0; } .name b { min-width: 0; font-weight: var(--fw-strong); } .name small { color: var(--text-muted); font-size: var(--fs-13); }
+  .menubar { display: flex; align-items: center; gap: 2px; min-height: 48px; padding: 0 16px 0 50px; }
+  .menubar > button { height: 32px; padding: 0 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; cursor: pointer; } .menubar > button:is(:hover, [aria-expanded="true"]) { background: var(--wash-3); }
+  .find { width: 340px; margin-left: auto; } #phone-find { display: none; margin-left: auto; }
+  /* A menu, its second level, and the arrow */
+  .drop { position: fixed; z-index: 20; min-width: 228px; padding: 6px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow), 0 0 0 1px var(--line); } .drop hr { height: 1px; margin: 6px 0; border: 0; background: var(--line); }
+  .it { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 0 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .it > span:first-of-type { flex: 1; min-width: 0; } .it:is(:hover, :focus-visible, [aria-expanded="true"]) { background: var(--wash-2); outline: 0; } .it kbd { color: var(--text-muted); font: inherit; font-size: var(--fs-13); } .it > .ui-icon { color: var(--text-muted); } .it .tick { width: 16px; flex: none; display: flex; } .it[aria-disabled="true"] { color: var(--text-muted); cursor: default; } .it small { font-size: var(--fs-12); }
+  .it.is-there, .it.is-there:hover { background: var(--primary); color: var(--on-primary); } .it.is-there :is(kbd, small, .ui-icon) { color: inherit; }
+  .arrow { position: fixed; z-index: 21; width: 64px; height: 36px; color: var(--accent); pointer-events: none; animation: point .9s var(--ease-out) 2; } .arrow svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 2px var(--surface)); }
+  @keyframes point { 0%, 100% { translate: 0 0; } 45% { translate: 14px 0; } } @media (prefers-reduced-motion: reduce) { .arrow { animation: none; } }
+  .results { position: fixed; z-index: 20; width: 380px; padding: 6px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow), 0 0 0 1px var(--line); } .results .ui-listbox, #p-list { max-height: none; padding: 0; border: 0; box-shadow: none; background: none; } .foot { margin: 6px 0 0; padding: 8px 10px 4px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .none { margin: 0; padding: 12px 10px; }
+  .desk { flex: 1; min-height: 0; overflow: auto; padding: 32px 24px 64px; } .paper { width: min(680px, 100%); min-height: 700px; margin: 0 auto; padding: 56px var(--m, 64px); border: 1px solid var(--line); background: var(--surface); line-height: var(--ls, 24px); text-align: var(--al, left); zoom: var(--z, 1); overflow-wrap: anywhere; } .paper p { margin: 0 0 1em; } .paper hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line-field); } .paper .brk { margin: 24px calc(var(--m, 64px) * -1); padding: 6px; background: var(--bg); color: var(--text-muted); text-align: center; font-size: var(--fs-12); line-height: 16px; } .paper table { width: 100%; margin: 0 0 1em; border-collapse: collapse; text-align: left; } .paper :is(td, th) { height: 32px; padding: 0 10px; border: 1px solid var(--line-press); font-weight: var(--fw-medium); } .paper td { font-weight: inherit; } .paper .no { margin: 48px 0 0; text-align: center; color: var(--text-muted); } .paper .to { margin-bottom: 2em; } .ruler { width: min(680px, 100%); height: 22px; margin: -16px auto 8px; border: 1px solid var(--line); background: repeating-linear-gradient(90deg, var(--line-field) 0 1px, transparent 1px 34px) 0 100% / 100% 8px no-repeat var(--surface); }
+  /* On a phone the menus are a list that folds; the search stands above it and opens the right fold */
+  .folds { padding-top: 8px; } .fold > .it { min-height: 48px; font-weight: var(--fw-medium); font-size: var(--fs-16); } .fold .fold > .it { font-weight: var(--fw-regular); } .folds .it { min-height: 48px; font-size: var(--fs-16); } .folds .in { padding-left: 16px; border-bottom: 1px solid var(--line); } .folds .it.is-there { position: relative; }
+  .folds .tick:empty { display: none; } .folds [data-fold] > .ui-icon { transition: rotate var(--dur-2); } .folds [aria-expanded="true"] > .ui-icon { rotate: 180deg; }
+  .folds .arrow { position: static; flex: none; width: 48px; height: 28px; color: inherit; } .folds .arrow svg { filter: none; }
+  @media (max-width: 1040px) { .menubar { display: none; } .name { min-height: 60px; padding: 0 16px; } .name > span { flex: 1; min-width: 0; } #phone-find { display: inline-flex; } .desk { padding: 16px 16px 64px; } .paper { --m: 24px; padding-block: 32px; } .ruler { margin-top: 0; } }
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="name"><i data-ui-icon="file"></i><span class="ui-two"><b>Referral to Dr Amara Voss</b></span><button type="button" class="ui-btn" id="phone-find" data-ui-dialog="phone"><i data-ui-icon="menu"></i>Menu</button></div>
+  <div class="menubar" id="bar" role="menubar" aria-label="Menu"></div>
+</header>
+<main class="desk" id="desk" tabindex="-1"></main>
+<div class="results" id="results" hidden><div class="ui-listbox" id="list" role="listbox" aria-label="Commands"></div><p class="foot" id="foot"></p></div>
+<dialog class="ui-dialog ui-dialog--full" id="phone" aria-label="Menu">
+  <div class="ui-dialog__head"><div class="ui-control" style="flex:1"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="p-find" role="combobox" aria-expanded="true" aria-controls="p-list" aria-label="Find a command" placeholder="Find a command" autocomplete="off" enterkeyhint="go"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-listbox" id="p-list" role="listbox" aria-label="Commands" hidden></div><div class="folds" id="folds"></div></div>
+</dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  /* ---- The letter: every command below really changes it ---- */
+  const FRESH = { nums: false, table: false, date: false, rule: false, brk: false, address: false, bold: false, italic: false, under: false, al: 'left', ls: 24, m: 64, z: 1, ruler: false };
+  let S = { ...FRESH }, past = [], ahead = [];
+  const set = (o, say) => () => { past.push(S); ahead = []; S = { ...S, ...(typeof o === 'function' ? o() : o) }; draw(); ui.toast(typeof say === 'function' ? say() : say); };
+  const flip = (k, name) => set(() => ({ [k]: !S[k] }), () => `${name} ${S[k] ? 'on' : 'off'}`), TEXT = ['Dear Dr Voss,', 'Thank you for seeing Ondine Marchetti, born 14 March 1984. She fell on her left knee three weeks ago and still cannot walk down stairs without pain.', 'She came to us four times in December. Bending the knee is better than it was, but not yet as far as on the other side. I would be glad if you could have a look at it and arrange a scan.', 'Ondine is free on Tuesdays and Thursdays, and can be reached on 0491 570 006.', 'Kind regards,\nHana Field'];
+  function draw() {
+    const w = (t) => { let h = esc(t).replace('\n', '<br>'); if (S.bold) h = `<b>${h}</b>`; if (S.italic) h = `<i>${h}</i>`; if (S.under) h = `<u>${h}</u>`; return `<p>${h}</p>`; }, t = TEXT.map(w);
+    $('#desk').innerHTML = `${S.ruler ? '<div class="ruler" role="img" aria-label="Ruler"></div>' : ''}<article class="paper" style="--al:${S.al};--ls:${S.ls}px;${S.m === 64 ? '' : `--m:${S.m}px;`}--z:${S.z}">${S.address ? '<p class="to">Dr Amara Voss<br>Voss Orthopaedics<br>4 Quay Street</p>' : ''}${S.date ? '<p>28 December 2026</p>' : ''}${t[0]}${t[1]}${S.table ? '<table><tr><th>Visit</th><th>Result</th></tr><tr><td>1 December</td><td>First visit</td></tr><tr><td>22 December</td><td>Better</td></tr></table>' : ''}${t[2]}${S.rule ? '<hr>' : ''}${S.brk ? '<div class="brk">New page</div>' : ''}${t[3]}${t[4]}${S.nums ? '<p class="no">Page 1 of 1</p>' : ''}</article>`;
+  }
+  /* ---- The menus: [name, other words for it, what it does, extras]. A list instead of a function is a second level ---- */
+  const said = (t) => () => ui.toast(t), al = (k, n) => [n, 'align paragraph justify position', set({ al: k }, `Text stands ${n.toLowerCase()}`), { on: () => S.al === k }];
+  const MENUS = [
+    ['File', [['Print', 'printer paper', said('Sent to the printer at the front desk'), { key: 'mod+p' }], ['Download', '', [['As PDF', 'save export file', said('Referral to Dr Amara Voss.pdf is downloading')], ['As Word file', 'save export docx', said('Referral to Dr Amara Voss.docx is downloading')]]], '-', ['Margins', 'edge white space page set-up', [['Normal margins', 'edge', set({ m: 64 }, 'Normal margins'), { on: () => S.m === 64 }], ['Narrow margins', 'edge small', set({ m: 32 }, 'Narrow margins'), { on: () => S.m === 32 }], ['Wide margins', 'edge big', set({ m: 104 }, 'Wide margins'), { on: () => S.m === 104 }]]]]],
+    ['Edit', [['Undo', 'back mistake', () => { ahead.push(S); S = past.pop(); draw(); ui.toast('Undone'); }, { key: 'mod+z', off: () => !past.length && 'Nothing to undo' }], ['Redo', 'again repeat', () => { past.push(S); S = ahead.pop(); draw(); ui.toast('Done again'); }, { key: 'mod+shift+z', off: () => !ahead.length && 'Nothing to redo' }], '-', ['Copy the whole letter', 'clipboard duplicate', said('The letter is copied')]]],
+    ['View', [['Ruler', 'measure centimetres', flip('ruler', 'Ruler'), { on: () => S.ruler }], ['Zoom', 'bigger smaller size', [['100%', 'zoom normal actual size', set({ z: 1 }, 'Zoom 100%'), { on: () => S.z === 1 }], ['125%', 'zoom bigger larger', set({ z: 1.25 }, 'Zoom 125%'), { on: () => S.z === 1.25 }], ['150%', 'zoom bigger larger', set({ z: 1.5 }, 'Zoom 150%'), { on: () => S.z === 1.5 }]]]]],
+    ['Insert', [['Table', 'grid rows columns', flip('table', 'Table')], ['Date of today', 'day time', flip('date', 'Date')], ['Address', 'recipient street receiver', flip('address', 'Address')], '-', ['Page numbers', 'footer count pages numbering', flip('nums', 'Page numbers'), { on: () => S.nums }], ['Break', '', [['Page break', 'new page', flip('brk', 'Page break')], ['Line across', 'divider rule horizontal', flip('rule', 'Line')]]]]],
+    ['Format', [['Text', '', [['Bold', 'strong thick', flip('bold', 'Bold'), { key: 'mod+b', on: () => S.bold }], ['Italic', 'slanted', flip('italic', 'Italic'), { key: 'mod+i', on: () => S.italic }], ['Underline', 'line under', flip('under', 'Underline'), { key: 'mod+u', on: () => S.under }]]], ['Paragraph', '', [al('left', 'Left'), al('center', 'Centred'), al('right', 'Right'), al('justify', 'On both sides')]], ['Line spacing', 'gap distance height', [['Single', 'line spacing gap 1', set({ ls: 24 }, 'Single line spacing'), { on: () => S.ls === 24 }], ['One and a half', 'line spacing gap 1.5', set({ ls: 32 }, 'Line spacing one and a half'), { on: () => S.ls === 32 }], ['Double', 'line spacing gap 2', set({ ls: 44 }, 'Double line spacing'), { on: () => S.ls === 44 }]]], '-', ['Clear formatting', 'remove plain normal', set(() => ({ bold: false, italic: false, under: false, al: 'left', ls: 24 }), 'Plain text again')]]],
+    ['Tools', [['Word count', 'length characters how many', () => ui.toast(`${TEXT.join(' ').split(/\s+/).length} words`)], ['Check spelling', 'proofread mistakes typos', said('No spelling mistakes found')], ['Lock the letter', 'protect password', () => {}, { off: () => 'Only the author can' }]]],
+  ];
+  const flat = []; MENUS.forEach(([m, items], i) => items.forEach((x, j) => { if (x === '-') return; if (Array.isArray(x[2])) x[2].forEach((y, k) => flat.push({ id: `${i}.${j}.${k}`, name: y[0], words: `${x[0]} ${m} ${y[1]}`, path: [m, x[0]], run: y[2], x: y[3] ?? {} })); else flat.push({ id: `${i}.${j}`, name: x[0], words: `${m} ${x[1]}`, path: [m], run: x[2], x: x[3] ?? {} }); }));
+  const by = (id) => flat.find((f) => f.id === id), run = (f) => { if (f.x.off?.()) { ui.say(f.x.off()); return false; } used = [f.id, ...used.filter((x) => x !== f.id)].slice(0, 3); f.run(); return true; };
+  let used = ['3.1', '4.0.0'];
+  const item = (f) => { const off = f.x.off?.(); return `<button type="button" class="it" role="${f.x.on ? 'menuitemcheckbox' : 'menuitem'}" ${f.x.on ? `aria-checked="${!!f.x.on()}"` : ''} ${off ? 'aria-disabled="true"' : ''} data-id="${f.id}" tabindex="-1"><i class="tick">${f.x.on?.() ? ui.icon('check', 'sm') : ''}</i><span>${esc(f.name)}</span>${off ? `<small>${off}</small>` : f.x.key ? `<kbd>${ui.keyText(f.x.key)}</kbd>` : ''}</button>`; };
+  const rows = (i) => MENUS[i][1].map((x, j) => (x === '-' ? '<hr>' : Array.isArray(x[2]) ? `<button type="button" class="it" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-sub="${i}.${j}" tabindex="-1"><i class="tick"></i><span>${x[0]}</span>${ui.icon('chevron-right', 'sm')}</button>` : item(by(`${i}.${j}`)))).join('');
+  const subRows = (key) => { const [i, j] = key.split('.'); return MENUS[i][1][j][2].map((_, k) => item(by(`${key}.${k}`))).join(''); };
+  const HAND = '<svg viewBox="0 0 64 36" aria-hidden="true"><path d="M2 18 22 3v9h40v12H22v9z" fill="currentColor"/></svg>';
+
+  /* ---- The menu bar: opens on a press, then moves along with the pointer and the arrow keys ---- */
+  const bar = $('#bar'); bar.innerHTML = MENUS.map(([n], i) => `<button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="${i}" tabindex="${i ? -1 : 0}">${n}</button>`).join('') + `<div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" aria-label="Find a command" placeholder="Find a command" autocomplete="off" spellcheck="false" data-ui-key="mod+k"><kbd class="ui-kbd" data-ui-kbd="mod+k"></kbd></div>`;
+  let open = -1, main = null, sub = null, arrow = null;
+  const panel = (html, name) => { const d = document.createElement('div'); d.className = 'drop'; d.setAttribute('role', 'menu'); d.setAttribute('aria-label', name); d.innerHTML = html; document.body.append(d); return d; };
+  function closeMenu() { main?.remove(); sub?.remove(); arrow?.remove(); main = sub = arrow = null; open = -1; $$('[data-menu]').forEach((b) => b.setAttribute('aria-expanded', false)); }
+  function openMenu(i) { if (open === i && !arrow) return; closeMenu(); open = i; const b = $(`[data-menu="${i}"]`), r = b.getBoundingClientRect(); b.setAttribute('aria-expanded', true); main = panel(rows(i), MENUS[i][0]); main.style.left = `${r.left}px`; main.style.top = `${r.bottom + 4}px`; }
+  function openSub(key) { sub?.remove(); sub = null; $$('[data-sub]', main).forEach((x) => x.setAttribute('aria-expanded', x.dataset.sub === key)); if (!key) return; const b = $(`[data-sub="${key}"]`, main), r = b.getBoundingClientRect(); sub = panel(subRows(key), b.textContent.trim()); sub.style.left = `${r.right + 2}px`; sub.style.top = `${r.top - 6}px`; }
+  /* The point of it all: open the menu a command lives in, and point at it */
+  function pointAt(f) { const [i, j, k] = f.id.split('.'); arrow?.remove(); arrow = null; if (open !== +i || !main) openMenu(+i); $$('.is-there').forEach((x) => x.classList.remove('is-there')); openSub(k === undefined ? '' : `${i}.${j}`); const el = $(`[data-id="${f.id}"]`, k === undefined ? main : sub), r = el.getBoundingClientRect(); el.classList.add('is-there'); arrow = document.createElement('div'); arrow.className = 'arrow'; arrow.innerHTML = HAND; arrow.style.left = `${r.right + 12}px`; arrow.style.top = `${r.top + r.height / 2 - 18}px`; document.body.append(arrow); }
+  const buttons = $$('[data-menu]');
+  const focusBar = (i) => { const b = buttons[(i + buttons.length) % buttons.length]; buttons.forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); b.focus(); return +b.dataset.menu; };
+  bar.addEventListener('click', (e) => { const b = e.target.closest('[data-menu]'); if (!b) return; hideList(); const i = +b.dataset.menu; if (open === i) closeMenu(); else openMenu(i); });
+  bar.addEventListener('pointerover', (e) => { const b = e.target.closest('[data-menu]'); if (b && open >= 0 && list.hidden) { openMenu(+b.dataset.menu); } });
+  document.addEventListener('pointerover', (e) => { if (!list.hidden || !e.target.closest) return; const s = e.target.closest('.drop > .it'); if (!s || s.closest('.drop') !== main) return; if (s.dataset.sub) { if (s.getAttribute('aria-expanded') !== 'true') openSub(s.dataset.sub); } else openSub(''); });
+  document.addEventListener('click', (e) => { const it = e.target.closest('.drop .it'); if (it?.dataset.sub) { openSub(it.dataset.sub); return; } if (it) { const f = by(it.dataset.id); if (f.x.off?.()) return; closeMenu(); hideList(true); run(f); buttons[+f.id[0]].focus({ focusVisible: false }); return; } if (!e.target.closest('#bar, .results, .ui-toasts, dialog')) { closeMenu(); hideList(); } });
+  document.addEventListener('keydown', (e) => {
+    const d = document.activeElement, inBar = d.dataset?.menu !== undefined, drop = d.closest?.('.drop'); if (!inBar && !drop) return; const key = e.key; let done = true;
+    const its = drop ? $$('.it', drop) : [], at = its.indexOf(d), i = open >= 0 ? open : +d.dataset.menu;
+    if (key === 'Escape') { if (drop && drop === sub) { const p = $('[data-sub][aria-expanded="true"]', main); openSub(''); p.focus(); } else { closeMenu(); focusBar(i); } }
+    else if (key === 'ArrowDown') { if (inBar) { openMenu(i); $('.it', main).focus(); } else its[(at + 1) % its.length].focus(); }
+    else if (key === 'ArrowUp' && drop) its[(at - 1 + its.length) % its.length].focus();
+    else if (key === 'ArrowRight' && d.dataset.sub) { openSub(d.dataset.sub); $('.it', sub).focus(); }
+    else if (key === 'ArrowLeft' && drop && drop === sub) { const p = $('[data-sub][aria-expanded="true"]', main); openSub(''); p.focus(); }
+    else if (key === 'ArrowRight' || key === 'ArrowLeft') { const was = open >= 0, n = focusBar(i + (key === 'ArrowRight' ? 1 : -1)); if (was) { openMenu(n); if (drop) $('.it', main).focus(); } }
+    else if ((key === 'Enter' || key === ' ') && d.dataset.sub) { openSub(d.dataset.sub); $('.it', sub).focus(); }
+    else if (key === 'Tab') { closeMenu(); done = false; } else done = false;
+    if (done) e.preventDefault();
+  });
+
+  /* ---- Finding: the name first, then other words for the same thing ---- */
+  const look = (q) => { const l = q.toLowerCase().trim(), ws = l.split(/\s+/), sc = (f) => { const n = f.name.toLowerCase(), all = `${n} ${f.words}`.toLowerCase().split(/[\s-]+/); return n.startsWith(l) ? 4 : ws.every((w) => n.split(/\s+/).some((p) => p.startsWith(w))) ? 3 : ws.every((w) => all.some((p) => p.startsWith(w))) ? 1 : 0; }; return flat.map((f) => [sc(f), f]).filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 7).map(([, f]) => f); };
+  const option = (f, q) => `<div class="ui-option" role="option" data-id="${f.id}"><span class="ui-two"><span>${ui.mark(f.name, q)}</span><small>${f.path.join(' › ')}</small></span><span class="ui-option__end">${f.x.off?.() || (f.x.key ? ui.keyText(f.x.key) : '')}</span></div>`;
+  const find = $('#find'), list = $('#results'), listEl = $('#list');
+  const doIt = (f) => { if (f.x.off?.()) return ui.say(f.x.off()); closeMenu(); hideList(true); run(f); find.focus({ focusVisible: false }); };
+  const nav = ui.listbox(find, listEl, { pick: (o) => doIt(by(o.dataset.id)) });
+  function hideList(clear) { list.hidden = true; find.setAttribute('aria-expanded', false); if (clear) find.value = ''; }
+  function showList() {
+    const q = find.value.trim(), hits = q ? look(q) : used.map(by), r = $('.find').getBoundingClientRect(); list.hidden = false; list.style.left = `${r.right - 380}px`; list.style.top = `${r.bottom + 6}px`; find.setAttribute('aria-expanded', true);
+    listEl.innerHTML = (q ? '' : '<div class="ui-listbox__label">Used last</div>') + hits.map((f) => option(f, q)).join('') + (hits.length ? '' : `<p class="none">No command called “${esc(q)}”</p>`);
+    $('#foot').textContent = hits.length ? 'Type what you want to do. An arrow shows where it is.' : 'Try another word, such as size, line or page.'; nav.refresh(); aim();
+  }
+  const aim = () => { if (list.hidden) return; const o = nav.active, f = o && by(o.dataset.id); if (f && find.value.trim()) { pointAt(f); $('#foot').textContent = f.x.off?.() ? `The arrow shows where it is. Not now: ${f.x.off().toLowerCase()}.` : 'The arrow shows where it is. Enter does it.'; } else closeMenu(); };
+  find.addEventListener('focus', () => { if (list.hidden && find.matches(':focus-visible')) { closeMenu(); showList(); } }); find.addEventListener('click', () => { if (list.hidden) { closeMenu(); showList(); } });
+  find.addEventListener('input', showList); listEl.addEventListener('ui:active', aim);
+  listEl.addEventListener('pointermove', (e) => { const o = e.target.closest('.ui-option'); if (o && o !== nav.active) { nav.set(o); aim(); } });
+  find.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); closeMenu(); if (find.value) { find.value = ''; showList(); } else { hideList(); } } else if (e.key === 'Tab') { closeMenu(); hideList(); } });
+  addEventListener('resize', () => { closeMenu(); hideList(); });
+
+  /* ---- Phone: the same menus as folds. A result opens its folds and points; the next tap does it ---- */
+  const folds = $('#folds'), pf = $('#p-find'), pl = $('#p-list'), phone = $('#phone');
+  function drawFolds() { folds.innerHTML = MENUS.map(([m, items], i) => `<div class="fold"><button type="button" class="it" aria-expanded="false" data-fold><span>${m}</span>${ui.icon('chevron-down', 'sm')}</button><div class="in" hidden>${items.map((x, j) => (x === '-' ? '' : Array.isArray(x[2]) ? `<div class="fold"><button type="button" class="it" aria-expanded="false" data-fold><span>${x[0]}</span>${ui.icon('chevron-down', 'sm')}</button><div class="in" hidden>${subRows(`${i}.${j}`)}</div></div>` : item(by(`${i}.${j}`)))).join('')}</div></div>`).join(''); $$('.it', folds).forEach((x) => { x.tabIndex = 0; if (!x.hasAttribute('data-fold')) x.removeAttribute('role'); if (x.hasAttribute('aria-checked')) { x.setAttribute('aria-pressed', x.getAttribute('aria-checked')); x.removeAttribute('aria-checked'); } }); }
+  const unfold = (b, is) => { b.setAttribute('aria-expanded', is); b.nextElementSibling.hidden = !is; };
+  function pShow() { const q = pf.value.trim(); pl.hidden = !q; folds.hidden = !!q; if (!q) return; const h = look(q); pl.innerHTML = h.map((f) => option(f, q)).join('') || `<p class="none">No command called “${esc(q)}”</p>`; pnav.refresh(); }
+  function pPoint(f) { pf.value = ''; pf.dispatchEvent(new Event('input')); drawFolds(); const el = $(`[data-id="${f.id}"]`, folds); for (let x = el.parentElement; x !== folds; x = x.parentElement) if (x.classList.contains('in')) unfold(x.previousElementSibling, true); el.classList.add('is-there'); el.insertAdjacentHTML('beforeend', `<div class="arrow">${HAND}</div>`); el.scrollIntoView({ block: 'center' }); el.focus({ focusVisible: false }); ui.settle(el, 400); ui.say(`${f.name} is in ${f.path.join(', ')}`); }
+  const pnav = ui.listbox(pf, pl, { pick: (o) => pPoint(by(o.dataset.id)) });
+  pf.addEventListener('input', pShow); phone.addEventListener('ui:open', () => { pf.value = ''; pShow(); drawFolds(); });
+  folds.addEventListener('click', (e) => { const b = e.target.closest('.it'); if (!b) return; if (b.hasAttribute('data-fold')) return unfold(b, b.getAttribute('aria-expanded') !== 'true'); if (b.getAttribute('aria-disabled')) return; ui.close('phone'); run(by(b.dataset.id)); });
+
+  addEventListener('DOMContentLoaded', () => {
+    draw(); const small = matchMedia('(max-width: 1040px)').matches, q = { default: 'page numb', 'second-level': 'gap', 'not-possible': 'redo', nothing: 'photo', 'used-last': '' }[ui.state]; if (ui.state === 'done') { run(by('3.4')); return; } if (q === undefined) return;
+    setTimeout(() => { if (small) { ui.open('phone', $('#phone-find')); if (ui.state === 'default' || ui.state === 'second-level') pPoint(look(q)[0]); else { pf.value = q; pShow(); } return; } find.value = q; find.focus(); showList(); }, 80);
+  });
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: A dispatcher with 5 to 40 vans that are on the road and may still swap orders
@@ -96,6 +96,7 @@ A switch between Rounds and Map, the search below it. Rounds has the trouble wit
 - [Dispatch map with routes](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/map-and-rounds.md) in Team and resource planners: Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
 - [Staff day timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
 - [Next best action cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
+- Alternative to [Shipment list with place and arrival](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/all-loads-with-arrival.md): Every load of the day in one table: where it is, when it arrives, and how late that is.
 - Alternative to [Maintenance request board](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/maintenance-request-board.md) in Property: homes, rents and repairs: Repair requests as cards in four columns, from new to done. Moving one asks who comes.
 
 ## Tested by agents, not by people

@@ -3,7 +3,7 @@
 
 A new person waits until you accept, decline or block them.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 - Best for: Public profiles, marketplaces and work addresses that strangers can write to.
@@ -79,6 +79,7 @@ List first, then the request with Back. The buttons stay at the bottom: Accept a
 
 - [Split inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/split-by-kind.md) in Inbox pages: Tabs for People, Updates, Receipts and Reading, each shown its own way.
 - [Request access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
+- Alternative to [Who really sent it](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/who-really-sent-it.md): The real address under the name, the checks behind it, and a warning when something is off.
 - Alternative to [Likely abuse in its own folder](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/likely-abuse-kept-apart.md): Hurtful messages skip your chats. They wait covered in a folder until you choose to read them.
 
 ## Tested by agents, not by people

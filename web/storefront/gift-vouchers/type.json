@@ -3,7 +3,7 @@
   "name": "Gift cards and vouchers",
   "section": "storefront",
   "job": "Buy, send, check and use a gift card or voucher.",
-  "summary": "Buy a gift card, send or print it, gift an experience, check what is left and pay with it.",
+  "summary": "Buy a gift card, send or print it, gift an experience, see what is left or what credit ends when, and pay with it.",
   "usefulness": 41,
   "aka": [
     "gift voucher page",
@@ -18,7 +18,13 @@
     "check gift card balance",
     "redeem gift card",
     "store credit",
-    "split payment"
+    "split payment",
+    "store credit balance",
+    "credits page",
+    "wallet balance",
+    "benefit balance",
+    "credit that expires",
+    "several credits"
   ],
   "tags": [
     "gift card",
@@ -66,6 +72,11 @@
       "if": "Gift cards rarely match the price of an order",
       "use": "pay-part-with-gift-card",
       "because": "It shows what the card pays, what is left on it and what the rest costs."
+    },
+    {
+      "if": "People have credit from several places, and some of it ends",
+      "use": "credits-with-end-dates",
+      "because": "Each pot keeps its own date and use, and the one that ends first is spent first."
     }
   ],
   "compare": {
@@ -125,6 +136,13 @@
         "Helpful",
         "Two payments, one order",
         "High: refunds go both ways"
+      ],
+      "credits-with-end-dates": [
+        "The holder of an account",
+        "See what ends first",
+        "Yes",
+        "Spent in order of end date",
+        "High: a date per amount"
       ]
     }
   },
@@ -136,7 +154,8 @@
     "Code with or without a PIN",
     "One card or many in one go",
     "Name of the thing: gift card, voucher, certificate",
-    "Bonus for a larger amount"
+    "Bonus for a larger amount",
+    "A reminder 14 days before a pot ends, or only on the page"
   ],
   "pitfalls": [
     "Sending the present early by accident. Say the date and hour before and after paying.",
@@ -147,7 +166,8 @@
     "Unlimited tries for number and PIN. Stop after five, or somebody guesses cards.",
     "Asking for a bank card when the gift card pays for everything.",
     "Losing what is left after the first use. Show it on the receipt.",
-    "Letters that look alike in codes: leave out 0, O, 1 and I when you make them."
+    "Letters that look alike in codes: leave out 0, O, 1 and I when you make them.",
+    "One sum for credit with different end dates. People find out at the checkout that part of it has gone. Show the next date beside the sum."
   ],
   "usedIn": [
     "shop-home-pages",
@@ -160,7 +180,8 @@
     "loyalty-cards",
     "checkouts",
     "payment-fields",
-    "booking-forms"
+    "booking-forms",
+    "customer-account-pages"
   ],
   "sources": [
     {
@@ -187,6 +208,14 @@
       "product": "GiftPro",
       "publisher": "Chucs Restaurants",
       "howUsed": "A money voucher can be used many times until its value is reached, within its end date. Informed the rules for what is left on a card.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Store credit",
+      "url": "https://help.shopify.com/en/manual/customers/store-credit",
+      "publisher": "Shopify",
+      "howUsed": "Each credit can have its own end date, the one that ends first is used first, and the account lists them with their dates.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -864,6 +893,113 @@
       ],
       "height": 620,
       "width": "container",
+      "apps": [
+        "commerce"
+      ]
+    },
+    {
+      "id": "credits-with-end-dates",
+      "name": "Store credit in several pots",
+      "usefulness": 41,
+      "idea": "Refunds, gifts and benefits are separate pots with their own end date. What ends first is spent first.",
+      "bestFor": "Shops and employers that give credit for several reasons, with different dates and uses.",
+      "avoidWhen": "All credit is alike and never ends: one balance is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody loses credit by surprise",
+          "It is clear why some of it does not pay for this order"
+        ],
+        "costs": [
+          "More to read than one sum",
+          "The books need a date for each amount"
+        ]
+      },
+      "seenIn": [
+        "Shopify: store credit with an end date each, the first to end is used first"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The sum, and how much of it ends next, and when",
+          "One row for each pot: name, end date, where it is good, amount",
+          "What happened to a pot, opened on its row",
+          "What it pays on the next order: kind of order, total, pots with a tick, what is still to pay",
+          "One line about credit that has ended"
+        ],
+        "flow": [
+          "Read the sum and the next date.",
+          "Open a pot to see where it came from and what it paid for.",
+          "Type the total of an order to see which pots pay.",
+          "Take the tick off a pot to keep it for later. The next ones fill in."
+        ],
+        "behaviour": [
+          "Pots are sorted by end date, those that never end come last",
+          "The date turns to the warning colour in the last seven days",
+          "A pot that is not good for this kind of order stays in the list and says why",
+          "A pot is used in part if that is enough",
+          "The money of a refund goes back to the pot it came from"
+        ],
+        "states": [
+          "Four pots, one ends in 3 days",
+          "Order from the kitchen shop: one pot does not count",
+          "One pot kept for later",
+          "Credit pays for everything",
+          "A pot ends today",
+          "A pot open, with its history",
+          "Only one pot",
+          "No credit"
+        ],
+        "keyboard": [
+          "Tab: pots, kind of order, total, ticks",
+          "Enter or Space opens a pot",
+          "Space sets or takes a tick"
+        ],
+        "phone": "The pots come first, the sum for the next order below. Rows are as wide as the screen.",
+        "a11y": [
+          "Each pot is a button that says whether it is open",
+          "The order of the pots is the order in which they are spent, also for a screen reader",
+          "What is still to pay is announced after a change"
+        ],
+        "copy": [
+          "\"$40.00 of it ends 31 December, in 3 days.\"",
+          "\"What ends first is spent first.\"",
+          "\"Never ends\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list in a wallet, with a note 14 days before a pot ends."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A note before the end: how much, until when, and where it is good."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A code to pay with. It takes the pots in the same order."
+        }
+      ],
+      "alternatives": [
+        "add-to-account-balance",
+        "pay-part-with-gift-card",
+        "rewards-referrals/points-history"
+      ],
+      "states": [
+        "default",
+        "shop-order",
+        "kept-for-later",
+        "covers-all",
+        "ends-today",
+        "pot-open",
+        "one-pot",
+        "empty"
+      ],
+      "height": 760,
+      "width": "full",
       "apps": [
         "commerce"
       ]

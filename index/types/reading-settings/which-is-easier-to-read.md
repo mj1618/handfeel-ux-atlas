@@ -3,7 +3,7 @@
 
 Two versions of the same text, six times. Choose the easier one and get your settings.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. All menus ask people to know that spacing or letters are their problem and to judge numbers. This asks only which text is easier, as an optician does. Closest: the ClearType tuner in Windows, which compares samples to make letters sharp, but not size, spacing or colour. It fails if the test is forced on people, or if the pairs differ so little that every answer is a guess.
@@ -76,3 +76,4 @@ Samples stand one above the other, both in view, five lines each.
 - [Reading menu with sliders (Aa)](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/reading-menu.md): One Aa button opens size, line spacing, line length, letters and page colour.
 - [Ready-made reading styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/reading-styles.md): Cards that each show their own look. One press sets size, spacing, letters and colour.
 - [Accessibility settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.
+- Alternative to [Accessibility toolbar with profiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/start-from-your-need.md): Tick what is hard for you, such as motion or small text, and several settings change together.

@@ -169,7 +169,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | System announcement composer `announcement-manager` | page | 38 | built | `push-campaigns` | 3 of 3 | Write a notice for all or some users, with start and end |
 | Automatic top-up rule `auto-recharge` | component | 38 | reviewed | `usage-limits` | 1 of 2 | Buy more by itself when the balance is low |
 | Record layout editor `form-layout-editor` | page | 38 | built | `workspace-defaults` | 1 of 3 | Which fields show on a record, in what order and for whom |
-| Import text wizard `import-text-wizard` | flow | 38 | mapped |  | 0 of 2 | Set separator and kinds of column, see result |
+| Import text wizard `import-text-wizard` | flow | 38 | built | `imports-exports` | 1 of 2 | Set separator and kinds of column, see result |
 | Licence activation `licence-key` | flow | 38 | built | `licence-keys` | 5 of 5 | Enter a key or sign in to unlock bought software |
 | Reduce motion switch `motion-setting` | component | 38 | built | `settings-pages` | 1 of 2 | Stop or lessen movement |
 | Parental controls `parental-controls` | page | 38 | built | `parental-controls` | 7 of 10 | Limits for a child on time, content, spending and contacts |
@@ -189,7 +189,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Financial or academic year setup `fiscal-year-settings` | component | 36 | built | `workspace-defaults` | 2 of 3 | Start, end and periods of the year, and which are closed |
 | Fraud review `fraud-review` | page | 36 | built | `fraud-reviews` | 6 of 6 | Check risky orders or sign-ups before they go on |
 | Keyboard shortcut editor `keyboard-shortcut-editor` | screen | 36 | built | `workspace-defaults` | 1 of 1 | Find an action, press new keys, see clashes |
-| Overview of links given out `links-given-out` | page | 36 | mapped |  | 0 of 2 | Every open link the team made to its files: what, by whom, since when; change it or switch it off |
+| Overview of links given out `links-given-out` | page | 36 | built | `share-dialogs` | 1 of 2 | Every open link the team made to its files: what, by whom, since when; change it or switch it off |
 | Password manager `password-vault` | page | 36 | built | `password-vaults` | 6 of 6 | Saved logins with search, sharing and checks |
 | Price change notice `price-change-notice` | component | 36 | built | `costs-and-fees` | 3 of 3 | Prices go up: when, how much for me, and my choices |
 | Profile visibility setting `profile-visibility` | component | 36 | built | `visibility-settings` | 4 of 5 | Who can find me and see my profile |
@@ -197,21 +197,21 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Subscription revenue report `subscription-metrics` | page | 36 | built | `subscription-metrics` | 4 of 5 | New, grown, shrunk and lost income per month |
 | Sync direction and conflict rules `sync-conflict-rules` | component | 36 | built | `sync-setup` | 4 of 4 | Which side wins when both changed |
 | System log viewer `system-logs` | page | 36 | reviewed | `log-explorers` | 3 of 3 | Raw lines from the system, with filter |
-| Change phone number `change-phone-number` | flow | 35 | mapped |  | 0 of 3 | Move my account to another number and keep chats, groups and profile |
+| Change phone number `change-phone-number` | flow | 35 | built | `account-changes` | 1 of 4 | Move my account to another number and keep chats, groups and profile |
 | Consent and cookie setup `consent-setup` | page | 35 | built | `site-settings` | 1 of 4 | Texts, purposes and rules of our consent notice |
-| Record types and data model editor `data-model-editor` | page | 35 | mapped |  | 0 of 2 | Create own kinds of record and how they relate |
-| Domain name search `domain-search` | component | 35 | mapped |  | 0 of 6 | Find a free web address and buy it |
+| Record types and data model editor `data-model-editor` | page | 35 | built | `database-browsers` | 1 of 2 | Create own kinds of record and how they relate |
+| Domain name search `domain-search` | component | 35 | built | `domain-settings` | 1 of 7 | Find a free web address and buy it |
 | Give credit or extend a trial `manual-credit` | flow | 35 | built | `admin-panels` | 1 of 2 | Help a customer with days, credit or a higher limit, with a reason |
 | Pay by invoice instead of card `pay-by-invoice` | flow | 35 | reviewed | `checkouts` | 2 of 4 | A company pays by transfer, with order number |
 | Register an app `register-app` | flow | 35 | built | `developer-apps` | 4 of 4 | Create an OAuth app with name, return address and rights |
 | Shortcut recorder `shortcut-recorder` | component | 35 | built | `settings-pages` | 1 of 5 | Press the keys you want and they are noted |
-| Claim a company domain `company-domain-claim` | flow | 34 | mapped |  | 1 of 3 | Proves a company owns its mail domain and brings those accounts under its rules |
+| Claim a company domain `company-domain-claim` | flow | 34 | built | `team-members` `connect-and-verify` | 2 of 3 | Proves a company owns its mail domain and brings those accounts under its rules |
 | Sample data switch `demo-data` | component | 34 | built | `test-and-live-mode` | 3 of 3 | Fill with examples and take them out again |
-| Forwarding address `inbound-email` | component | 34 | mapped |  | 0 of 2 | A mail address that turns messages into records |
+| Forwarding address `inbound-email` | component | 34 | built | `integrations` | 1 of 2 | A mail address that turns messages into records |
 | Rules by customer type and item type `loan-rules-matrix` | screen | 34 | built | `rule-builders` | 1 of 3 | Sets limits, periods and fees for each pair of customer and item type |
 | Merge two accounts `merge-accounts` | flow | 34 | built | `account-changes` | 1 of 2 | One person or company has two accounts: join them |
 | Service accounts `service-accounts` | page | 34 | built | `developer-apps` | 2 of 2 | Accounts for programs instead of people |
-| Settings presets `settings-presets` | component | 34 | mapped |  | 0 of 3 | Start from a ready set and change a little |
+| Settings presets `settings-presets` | component | 34 | built | `settings-pages` | 1 of 3 | Start from a ready set and change a little |
 | Export and import of settings `settings-transfer` | flow | 34 | built | `account-changes` | 4 of 4 | Move a set-up to another account or device |
 | Two-person approval `two-person-approval` | component | 34 | built | `setting-changes` | 2 of 2 | Needs a second person |
 | Unit switch `unit-switch` | element | 34 | built | `numbers-as-text` | 1 of 4 | Show the same figures in other units or currency |
@@ -224,7 +224,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Mail and calendar accounts `online-accounts` | page | 33 | built | `sync-setup` | 1 of 2 | Add accounts whose mail, calendar or files show here |
 | Password check-up `password-checkup` | page | 33 | built | `password-vaults` | 1 of 4 | Which passwords are weak, used twice or leaked |
 | Do not sell my data link `privacy-optout` | element | 33 | built | `privacy-choices` | 0 of 3 | A lasting way to refuse the sale of personal data |
-| Record visibility rules `record-rules` | page | 33 | mapped |  | 0 of 5 | Which records a role may see: own, team or all |
+| Record visibility rules `record-rules` | page | 33 | built | `permissions` | 1 of 5 | Which records a role may see: own, team or all |
 | Restore purchases `restore-purchases` | component | 33 | built | `subscription-changes` | 1 of 2 | Get back what I paid for on a new phone |
 | Screen time limits `screen-time` | page | 33 | built | `parental-controls` | 1 of 5 | Hours per app or kind, and a bedtime |
 | Start page setting `start-page-setting` | component | 33 | reviewed | `app-home-pages` | 2 of 5 | Choose what opens first |
@@ -232,7 +232,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Text shortcuts `text-shortcuts` | page | 33 | built | `text-snippets` | 1 of 3 | Short typing that becomes a longer text |
 | Trial timeline `trial-timeline` | component | 33 | built | `plan-pickers` | 0 of 2 | What happens on which day of a trial |
 | Wi-Fi settings `wifi-settings` | page | 33 | built | `wifi-and-vpn` | 4 of 9 | Nearby networks, join one and manage saved ones |
-| Colour filters and contrast `colour-vision-settings` | component | 32 | mapped |  | 0 of 2 | Change colours so they can be told apart |
+| Colour filters and contrast `colour-vision-settings` | component | 32 | built | `reading-settings` | 1 of 2 | Change colours so they can be told apart |
 | Compliance checklist `compliance-checklist` | screen | 32 | built | `risk-and-compliance` | 3 of 3 | Rules with pass, fail and proof |
 | Custom code settings `custom-code` | page | 32 | built | `site-settings` | 1 of 5 | Add own CSS or scripts to a site or portal |
 | History import choice `data-backfill` | component | 32 | built | `sync-setup` | 3 of 3 | How far back a new connection fetches data |
@@ -245,64 +245,64 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Saved signature settings `saved-signature` | component | 32 | built | `signature-fields` | 1 of 4 | Keep my signature or stamp for documents |
 | Adoption report for admins `adoption-report` | page | 31 | built | `seats-licences` | 2 of 4 | Who uses what we pay for |
 | Clear stored data `clear-stored-data` | flow | 31 | built | `back-and-history` | 1 of 4 | Delete cookies, history or cache of a browser or app |
-| Consent record `consent-record` | page | 31 | mapped |  | 0 of 3 | Prove who agreed to what and when |
-| Find my device `find-my-device` | screen | 31 | mapped |  | 0 of 2 | See where a lost device is, make it ring, lock or wipe it |
-| Introductory offer `introductory-offer` | component | 31 | mapped |  | 0 of 1 | A lower first price, with the later price and date clear |
+| Consent record `consent-record` | page | 31 | built | `privacy-choices` | 1 of 3 | Prove who agreed to what and when |
+| Find my device `find-my-device` | screen | 31 | built | `profile-security` | 1 of 2 | See where a lost device is, make it ring, lock or wipe it |
+| Introductory offer `introductory-offer` | component | 31 | built | `price-displays` | 1 of 1 | A lower first price, with the later price and date clear |
 | Playback settings `playback-settings` | component | 31 | built | `sound-and-voice-settings` | 2 of 3 | Quality, autoplay, speed and joining of songs |
-| Text message and phone number settings `sender-numbers` | page | 31 | mapped |  | 0 of 3 | Which number or service sends texts and calls |
+| Text message and phone number settings `sender-numbers` | page | 31 | built | `connect-and-verify` | 1 of 4 | Which number or service sends texts and calls |
 | Alert sound settings `sound-alert-settings` | component | 31 | built | `sound-and-voice-settings` | 3 of 3 | Which sound or buzz means what |
 | Staff notes on an account `staff-notes` | component | 31 | built | `customer-profiles` | 1 of 3 | Notes about a customer that only staff see |
 | Win-back offer when cancelling `win-back-offer-when-cancelling` | flow | 31 | reviewed | `billing-pages` | 1 of 1 | A pause or lower price before leaving |
 | User profiles on one device `browser-profiles` | component | 30 | reviewed | `switchers` | 1 of 2 | Keep people, or work and home, apart |
 | Change rights of many people `bulk-access-change` | flow | 30 | reviewed | `team-members` | 1 of 2 | Move many members to another role or group at once |
-| Clear cache `clear-cache` | component | 30 | mapped |  | 0 of 4 | Empty stored copies when something looks old |
-| Discreet mode `discreet-mode` | component | 30 | mapped |  | 0 of 4 | Hide the app's name, icon or private figures from others nearby |
-| Access checker `effective-access` | screen | 30 | mapped |  | 1 of 3 | Can this person do this, and through which role |
+| Clear cache `clear-cache` | component | 30 | built | `storage-and-backups` | 1 of 4 | Empty stored copies when something looks old |
+| Discreet mode `discreet-mode` | component | 30 | built | `visibility-settings` | 1 of 4 | Hide the app's name, icon or private figures from others nearby |
+| Access checker `effective-access` | screen | 30 | built | `permissions` | 2 of 3 | Can this person do this, and through which role |
 | Embedded account panel `embedded-account-panel` | section | 30 | mapped |  | 0 of 3 | Ready-made account, team or billing screens placed inside another product |
 | Referral and partner settings `referral-setup` | page | 30 | built | `rewards-referrals` | 1 of 4 | Set rewards for people who bring customers |
-| Bundle of changes released together `release-bundle` | screen | 30 | mapped |  | 0 of 2 | Collect edits to several linked settings or texts, test them as one, then put all live at once |
-| Simple and advanced mode `simple-advanced-mode` | element | 30 | mapped |  | 0 of 3 | One switch for the whole product: fewer controls with safe values, or everything |
+| Bundle of changes released together `release-bundle` | screen | 30 | built | `setting-changes` | 1 of 2 | Collect edits to several linked settings or texts, test them as one, then put all live at once |
+| Simple and advanced mode `simple-advanced-mode` | element | 30 | built | `settings-pages` | 1 of 3 | One switch for the whole product: fewer controls with safe values, or everything |
 | Voice and speech settings `speech-settings` | component | 30 | built | `sound-and-voice-settings` | 3 of 5 | Which voice reads or answers, and how fast |
 | App install requests `app-install-requests` | page | 29 | built | `app-authorisation` | 0 of 2 | Members ask for an add-on, an admin says yes or no |
 | Article limit meter `article-limit-meter` | component | 29 | built | `sign-in-walls` | 1 of 4 | Free reads left before paying |
-| Personal or shared connection `connection-owner` | component | 29 | mapped |  | 0 of 2 | Whose sign-in a connection uses, and what happens when they leave |
+| Personal or shared connection `connection-owner` | component | 29 | built | `integrations` | 1 of 2 | Whose sign-in a connection uses, and what happens when they leave |
 | Open with `open-with` | component | 29 | built | `in-between-pages` | 1 of 5 | Chooses which app or tool opens this file or link |
 | Who viewed my record `record-access-log` | page | 29 | reviewed | `privacy-choices` | 1 of 1 | Everyone who opened a personal record |
 | Percentage rollout `rollout-slider` | component | 29 | built | `experiments-rollouts` | 0 of 2 | Give a change to a share of the people, more each day |
 | Admin bar on the public site `admin-bar` | component | 28 | built | `page-builders` | 1 of 2 | Thin bar with edit links, only for owners |
 | Caption style settings `caption-settings` | component | 28 | built | `media-players` | 1 of 4 | Size, colour and backing of subtitles |
-| Channel permission overrides `channel-permission-overrides` | screen | 28 | mapped |  | 0 of 2 | Give a role or person more or fewer rights in one room only: allow, inherit or deny |
-| Data location choice `data-residency` | component | 28 | mapped |  | 0 of 3 | Say or see in which country data is kept |
+| Channel permission overrides `channel-permission-overrides` | screen | 28 | built | `permissions` | 1 of 2 | Give a role or person more or fewer rights in one room only: allow, inherit or deny |
+| Data location choice `data-residency` | component | 28 | built | `workspace-setup` | 1 of 3 | Say or see in which country data is kept |
 | Emergency contacts `emergency-contacts` | component | 28 | built | `field-helpers` | 1 of 3 | Who to tell if something happens to me |
-| Request an integration `integration-request` | component | 28 | mapped |  | 0 of 2 | Ask for a connection that does not exist, or vote for it |
-| Invite link manager `invite-link-manager` | screen | 28 | mapped |  | 1 of 3 | All invite links with end date, number of uses, role given and who invited whom |
-| Match people between two systems `match-people-between-systems` | component | 28 | mapped |  | 0 of 2 | Pairs names or IDs from another system with our users, so that imported work lands on the right person |
+| Request an integration `integration-request` | component | 28 | built | `integrations` | 1 of 2 | Ask for a connection that does not exist, or vote for it |
+| Invite link manager `invite-link-manager` | screen | 28 | reviewed | `team-members` | 2 of 3 | All invite links with end date, number of uses, role given and who invited whom |
+| Match people between two systems `match-people-between-systems` | component | 28 | built | `imports-exports` | 1 of 2 | Pairs names or IDs from another system with our users, so that imported work lands on the right person |
 | Offline access setting `offline-setting` | component | 28 | built | `digital-downloads` | 1 of 3 | What is kept on this device for use without a connection |
-| One-time secret link `one-time-secret-link` | flow | 28 | mapped |  | 0 of 3 | Paste a password or note, get a link that opens once or for a day, then the text is gone |
-| Rate limit settings `rate-limit-settings` | component | 28 | mapped |  | 0 of 5 | How many calls a client may make |
+| One-time secret link `one-time-secret-link` | flow | 28 | built | `share-dialogs` | 1 of 3 | Paste a password or note, get a link that opens once or for a day, then the text is gone |
+| Rate limit settings `rate-limit-settings` | component | 28 | built | `developer-apps` | 1 of 6 | How many calls a client may make |
 | Self-set limits and breaks `self-limits` | flow | 28 | built | `usage-limits` | 1 of 4 | Cap my own spending or time, or shut myself out |
 | Settings as text `settings-as-text` | screen | 28 | built | `code-editors` | 1 of 3 | Edit all settings as one file, with hints |
-| Site permissions panel `site-permissions` | component | 28 | mapped |  | 0 of 2 | What one site may do, changed from the address bar |
+| Site permissions panel `site-permissions` | component | 28 | built | `visibility-settings` | 1 of 2 | What one site may do, changed from the address bar |
 | VPN connect screen `vpn-screen` | screen | 28 | built | `wifi-and-vpn` | 4 of 8 | Protection on or off, place and speed |
 | Remote device actions `device-remote-actions` | screen | 27 | mapped |  | 0 of 2 | Lock, locate, wipe or restart a device from afar |
-| Discount eligibility proof `discount-eligibility` | flow | 27 | mapped |  | 0 of 3 | Prove to be a student, charity or young firm for a lower price |
-| Give a subscription `gift-subscription` | flow | 27 | mapped |  | 0 of 2 | Pay for someone else's plan |
+| Discount eligibility proof `discount-eligibility` | flow | 27 | built | `plan-pickers` | 1 of 4 | Prove to be a student, charity or young firm for a lower price |
+| Give a subscription `gift-subscription` | flow | 27 | built | `repeat-deliveries` | 1 of 3 | Pay for someone else's plan |
 | Safety check of what I share `sharing-safety-check` | flow | 27 | mapped |  | 0 of 2 | See and quickly stop what people and apps get from me |
-| Vacation mode `vacation-mode` | component | 27 | mapped |  | 0 of 3 | Hide my shop or goals while I am away |
+| Vacation mode `vacation-mode` | component | 27 | built | `site-settings` | 1 of 4 | Hide my shop or goals while I am away |
 | Emergency banner control `emergency-banner-control` | screen | 26 | mapped |  | 0 of 3 | Put an urgent notice on every page, safely |
 | Mobile network and SIM settings `mobile-network` | page | 26 | mapped |  | 0 of 2 | Plans, roaming and which SIM does what |
 | Remote support session `remote-support` | screen | 26 | mapped |  | 0 of 3 | See and steer someone's screen to help |
 | Subprocessor list `subprocessors` | page | 26 | mapped |  | 0 of 3 | Which other firms handle our customers' data |
-| Unlock settings button `unlock-settings-button` | component | 26 | mapped |  | 0 of 0 | Unlocks protected controls after asking for a password |
+| Unlock settings button `unlock-settings-button` | component | 26 | reviewed | `extra-checks` | 1 of 1 | Unlocks protected controls after asking for a password |
 | Validation rules settings `validation-rules-settings` | page | 26 | mapped |  | 0 of 2 | Which entries are refused, and the message shown |
 | Battery and power settings `battery-settings` | page | 25 | mapped |  | 0 of 2 | What drains the battery and how to save |
 | Erase a person but keep the records `erase-person-from-records` | flow | 25 | mapped |  | 0 of 3 | Blank out who somebody was while orders, posts and totals stay |
 | Reset or erase a device `factory-reset` | flow | 25 | mapped |  | 0 of 3 | Start fresh or prepare a device for someone else |
 | Leaked data alert `leak-alert` | screen | 25 | mapped |  | 0 of 6 | Which of my details leaked, where, and what to do now |
 | App catalogue for staff `staff-app-catalogue` | page | 25 | mapped |  | 0 of 2 | Get or ask for company software |
-| Default settings for uploads `upload-defaults` | component | 25 | mapped |  | 0 of 3 | Audience, licence, tags and place that every new upload starts with |
+| Default settings for uploads `upload-defaults` | component | 25 | built | `workspace-defaults` | 1 of 4 | Audience, licence, tags and place that every new upload starts with |
 | App icon picker `app-icon-picker` | screen | 24 | mapped |  | 0 of 1 | Choose another icon for the app |
-| Blocker controls `content-blocker` | component | 24 | mapped |  | 0 of 3 | Turn ad or tracker blocking on or off for a site |
+| Blocker controls `content-blocker` | component | 24 | built | `privacy-choices` | 1 of 4 | Turn ad or tracker blocking on or off for a site |
 | Rename terms `custom-terminology` | component | 24 | mapped |  | 0 of 2 | Call things what our company calls them |
 | Installed apps list `installed-apps` | page | 24 | mapped |  | 0 of 2 | All apps on a device with size, repair and removal |
 | Kiosk mode setup `kiosk-mode` | flow | 24 | mapped |  | 0 of 2 | Lock a device to one app |

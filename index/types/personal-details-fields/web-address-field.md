@@ -80,6 +80,6 @@ The same at full width. The keyboard has a slash and a dot. The page it found ha
 
 - [Short address made from the title](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/short-address-field.md): The address writes itself from the title until you change it (also called a slug).
 - [Auto-formatting field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.
 - Alternative to [Pages list with addresses](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/pages-list.md) in Website settings and menus: All pages with address and state. A panel changes the address and keeps old links working.
 - Alternative to [Change the workspace address](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/change-the-address.md) in Organisation and branch settings: Type a new web address, see if it is free, what follows by itself and what you must change.

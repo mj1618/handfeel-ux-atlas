@@ -3,7 +3,7 @@
 
 Each detail is a row with an Edit button; the email changes only after a code.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md
 Rebuild it with the product's own components. 
 
 - Best for: Almost every account page: a few private details that are read often and changed rarely, one at a time.

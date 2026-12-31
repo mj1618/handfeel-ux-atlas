@@ -3,7 +3,7 @@
 
 A row per person across four weeks, with a bar when they are away. Or a list by day.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Seeing who is away tomorrow and next week, before planning a meeting, a shift or your own leave.

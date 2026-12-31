@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by the toolbar options: the quote being edited, and one row of tools */
+  body { background: var(--bg); }
+  .win { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .tb { display: flex; align-items: center; gap: 2px; min-width: 0; padding: 6px; background: var(--surface); }
+  .win > .tb:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; border-bottom: 1px solid var(--line); }
+  .tb__g { display: flex; align-items: center; gap: 2px; min-width: 0; }
+  .tb__g + .tb__g { margin-left: 6px; padding-left: 7px; border-left: 1px solid var(--line); }
+  .tb .ui-btn { flex: none; } .tb .ui-btn:not(.ui-btn--icon) { padding-inline: 10px; }
+  :is([data-tool], [data-look]).ui-btn:is([aria-pressed="true"], [aria-pressed="mixed"]) { color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+  :is([data-tool], [data-look]).ui-btn[aria-pressed="mixed"] { background: none; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+  .stylebtn > [data-ui-label], .stylebtn > [data-style-now] { min-width: 78px; text-align: left; }
+  .doc { outline: 0; font-size: 15px; line-height: 24px; overflow-wrap: anywhere; }
+  .doc > :first-child { margin-top: 0; } .doc > :last-child { margin-bottom: 0; }
+  .doc p, .doc ul, .doc ol, .doc .tw, .doc figure { margin: 0 0 12px; }
+  .doc h2 { margin: 24px 0 6px; font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); } .doc h3 { margin: 20px 0 4px; font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); }
+  .doc ul, .doc ol { padding-left: 24px; } .doc ul { list-style: disc; } .doc ol { list-style: decimal; } .doc li { padding-left: 4px; }
+  .doc b { font-weight: var(--fw-strong); } .doc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .doc mark { padding: 1px 0; color: inherit; font-weight: inherit; text-decoration: none; background: color-mix(in oklab, var(--warn) 26%, var(--surface)); } .doc mark.cmt { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); border-bottom: 2px solid var(--accent); cursor: pointer; }
+  .doc hr { margin: 20px 0; border: 0; border-top: 1px solid var(--line-press); }
+  .doc table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; } .doc :is(th, td) { height: 36px; padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .doc th { font-size: 13px; font-weight: var(--fw-medium); color: var(--text-muted); border-bottom-color: var(--line-press); } .doc .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; overflow-wrap: normal; }
+  .doc tfoot td { font-weight: var(--fw-strong); border-bottom: 0; }
+  .doc figure { width: 100%; border-radius: var(--r-md); cursor: pointer; } .doc figure svg { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--surface-2); }
+  .doc figure[data-size="small"] { width: 40%; } .doc figure[data-size="medium"] { width: 65%; } .doc figure[data-align="center"] { margin-inline: auto; } .doc figure[data-align="right"] { margin-left: auto; }
+  .doc figure.is-picked { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::highlight(kept) { background-color: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+  .doc ::selection { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+  .ui-menu__item .ui-two small { white-space: normal; }
+  @media (hover: none) { .ui-menu__item > kbd { display: none; } }
+  @media (max-width: 640px) { .doc .n { padding-inline: 4px; } .doc :is(th, td):first-child { padding-left: 0; } .doc :is(th, td):last-child { padding-right: 0; } }
+/* This option */
+  .page { max-width: 1000px; margin: 0 auto; padding: 24px; display: grid; gap: var(--sp-6); } .page > * { min-width: 0; }
+  .cap { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .cap b { color: var(--text); font-weight: var(--fw-strong); }
+  .win { container-type: inline-size; overflow: hidden; }
+  .view { height: 336px; overflow: auto; padding: 20px; background: var(--surface-2); scrollbar-gutter: stable; } .view:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .sheet { width: 640px; margin: 0 auto 16px; padding: 28px 36px; background: var(--surface); border: 1px solid var(--line); min-height: 380px; } .sheet:last-child { margin-bottom: 0; }
+  .doc .sheet > :first-child { margin-top: 0; } #rows td { white-space: nowrap; } #rows td:nth-child(3) { white-space: normal; }
+  .sb { display: flex; align-items: center; gap: 2px; min-height: 36px; padding: 3px 6px; border-top: 1px solid var(--line-press); background: var(--surface); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; }
+  .sb .ui-btn { min-height: 28px; height: 28px; padding: 0 8px; font-size: var(--fs-13); font-weight: var(--fw-regular); gap: 6px; } .sb .ui-btn--icon { width: 28px; padding: 0; } .sb .is-warn { color: var(--warn); font-weight: var(--fw-medium); }
+  .sb__end { margin-left: auto; display: flex; align-items: center; gap: 2px; } .sb__say { padding: 0 8px; min-width: 0; } .sb__say:empty { padding: 0; } .sb #zoom { min-width: 52px; justify-content: center; }
+  .sb--text { gap: 0; padding: 3px 12px; min-height: 34px; } .sb--text span + span:not(.sb__sum) { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--line); } .sb__sum { margin-left: auto; padding-left: 12px; } .sb__sum b { font-weight: var(--fw-strong); }
+  .lang { overflow: hidden; }
+  @container (max-width: 640px) { .d3 { display: none !important; } }
+  @container (max-width: 460px) { .d2 { display: none !important; } }
+  .stat { min-width: 220px; } .stat .ui-dl { margin: 0; }
+  @media (max-width: 640px) { .page { padding: 12px 12px 72px; } .view { height: 440px; padding: 0; } .sheet { width: 100%; padding: 20px 16px; border-width: 0 0 1px; margin-bottom: 8px; } .sb { min-height: 48px; } .sb .ui-btn { height: 44px; min-height: 44px; } .sb .ui-btn--icon { width: 44px; } .sb--text { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-sr">Status bar</h1>
+  <section><p class="cap"><b>With parts you can press</b> under a document</p>
+    <div class="win"><div class="view" id="view" tabindex="0" role="region" aria-label="Quote Q-2046"><div class="sheets doc" id="doc" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Quote text"><div class="sheet">
+<h2>Reception fit-out</h2>
+<p>Thank you for showing us around on <b>14 December</b>. This quote covers a new reception desk, seating and storage for the Northgate clinic.</p>
+<div class="tw"><table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr></thead><tbody>
+<tr><td>Reception desk, oak</td><td class="n">1</td><td class="n">2,850.00</td><td class="n">2,850.00</td></tr>
+<tr><td>Waiting room chair</td><td class="n">8</td><td class="n">185.00</td><td class="n">1,480.00</td></tr>
+<tr><td>Storage cabinet, lockable</td><td class="n">2</td><td class="n">640.00</td><td class="n">1,280.00</td></tr></tbody>
+<tfoot><tr><td colspan="3">Total including GST</td><td class="n">5,610.00</td></tr></tfoot></table></div>
+<h2>Delivery and installation</h2>
+<p>We deliver on Monday 18 January 2027 and need the room empty from 7:30 am. Installation takes one day.</p></div><div class="sheet">
+<h2>Terms</h2>
+<ul><li>A deposit of 30% confirms the date.</li><li>The balance is due 14 days after installation.</li><li>Prices are held until 31 January 2027.</li></ul>
+<figure contenteditable="false" data-size="medium"></figure></div></div></div>
+      <div class="sb" id="sb" role="toolbar" aria-label="Status bar">
+        <button class="ui-btn ui-btn--ghost" type="button" id="saved" data-part="saved" data-ui-popover="savedp"></button>
+        <span class="sb__say" id="say" role="status"></span>
+        <button class="ui-btn ui-btn--ghost" type="button" id="words" data-part="words" data-ui-popover="wordsp"></button>
+        <button class="ui-btn ui-btn--ghost d3" type="button" id="lang" data-part="lang" data-ui-menu="langm" data-ui-tip="Language of the spelling check"><span data-ui-label>English (Australia)</span></button>
+        <span class="sb__end">
+          <button class="ui-btn ui-btn--ghost d2" type="button" id="page" data-part="page" data-ui-menu="pagem" data-ui-align="end"></button>
+          <button class="ui-btn ui-btn--ghost ui-btn--icon d3" type="button" id="less" data-part="zoom" aria-label="Zoom out"><i data-ui-icon="minus sm"></i></button>
+          <button class="ui-btn ui-btn--ghost" type="button" id="zoom" data-part="zoom" data-ui-menu="zoomm" data-ui-align="end"></button>
+          <button class="ui-btn ui-btn--ghost ui-btn--icon d3" type="button" id="more" data-part="zoom" aria-label="Zoom in"><i data-ui-icon="plus sm"></i></button>
+          <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="set" data-ui-menu="setm" data-ui-align="end" data-ui-tip="Choose what this bar shows"><i data-ui-icon="more sm"></i></button>
+        </span></div></div></section>
+  <section><p class="cap"><b>Text only</b> under a list</p>
+    <div class="win"><div class="ui-tablewrap"><table class="ui-table ui-table--compact"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Select all quotes"></th><th>Quote</th><th>Customer</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="sb sb--text" id="sb2" role="status"></div></div></section>
+</main>
+<div class="ui-popover stat" id="savedp" popover></div>
+<div class="ui-popover stat" id="wordsp" popover></div>
+<div class="ui-menu ui-menu--sheet" id="langm" popover aria-label="Language"><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>English (Australia)</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>English (United States)</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>French</span></button></div>
+<div class="ui-menu" id="pagem" popover aria-label="Go to page"><button class="ui-menu__item" data-page="0"><span>Page 1, the quote</span></button><button class="ui-menu__item" data-page="1"><span>Page 2, terms</span></button></div>
+<div class="ui-menu" id="zoomm" popover aria-label="Zoom"></div>
+<div class="ui-menu ui-menu--sheet" id="setm" popover aria-label="Show in the bar"><div class="ui-menu__label">Show in the bar</div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], doc = $('#doc'), view = $('#view'), sheets = $$('.sheet');
+$('figure', doc).innerHTML = '<svg viewBox="0 0 480 200" aria-hidden="true"><g fill="none" stroke="var(--line-press)" stroke-width="2"><path d="M0 164h480"/><path d="M52 34h96v62H52zM100 34v62M52 65h96"/></g><g stroke="var(--text-muted)" stroke-width="2" stroke-linejoin="round"><path fill="color-mix(in oklab, var(--c4) 30%, var(--surface))" d="M186 92h204v72H186z"/><path fill="color-mix(in oklab, var(--c4) 48%, var(--surface))" d="M176 80h224v12H176z"/><path fill="var(--surface)" d="M316 40h52v30h-52z"/><path fill="none" d="M342 70v10M328 80h28M254 92v72M322 92v72"/></g></svg>';
+/* ---- counts ---- */
+const n = (k, one, many = `${one}s`) => `${k.toLocaleString('en-AU')} ${k === 1 ? one : many}`, count = (t) => (t.match(/[\p{L}\p{N}][\p{L}\p{N}\p{Pd}\p{Po}]*/gu) ?? []).length;
+const picked = () => { const s = getSelection(); return s.rangeCount && !s.isCollapsed && doc.contains(s.anchorNode) && doc.contains(s.focusNode) ? s.toString() : ''; };
+let kept = '';
+function words() { const all = count(doc.innerText), sel = count(kept); $('#words').textContent = sel ? `${sel} of ${n(all, 'word')}` : n(all, 'word'); }
+document.addEventListener('selectionchange', () => { const a = document.activeElement; if (a !== doc && !picked()) return; kept = picked(); words(); });
+$('#wordsp').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; const f = (t) => [count(t), t.replace(/\s/g, '').length, t.replace(/\n/g, '').length], a = f(doc.innerText), s = kept && f(kept); $('#wordsp').innerHTML = `<dl class="ui-dl">${['Words', 'Letters and signs', 'With spaces'].map((w, i) => `<dt>${w}</dt><dd class="ui-num">${s ? `${s[i].toLocaleString('en-AU')} of ` : ''}${a[i].toLocaleString('en-AU')}</dd>`).join('')}<dt>Time to read</dt><dd>${Math.max(1, Math.round(a[0] / 230))} min</dd></dl>`; });
+/* ---- saved, saving, offline: the only part that may take colour ---- */
+let state = 'saved', at = '2:41 pm', waiting = 0, timer = 0;
+function saved() { const b = $('#saved'), o = { saved: ['check', 'Saved'], saving: ['refresh', 'Saving'], offline: ['offline', `Offline<span class="d2">, ${n(waiting, 'change')} kept here</span>`] }[state]; b.innerHTML = `${ui.icon(o[0], 'sm')}<span>${o[1]}</span>`; b.classList.toggle('is-warn', state === 'offline'); }
+$('#savedp').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; $('#savedp').innerHTML = state === 'offline' ? `<p class="ui-small" style="margin:0 0 12px;max-width:260px">There is no connection. Your changes stay on this computer and are saved as soon as it is back.</p><button class="ui-btn ui-btn--sm" type="button" id="again">Try again now</button>` : `<dl class="ui-dl"><dt>Last saved</dt><dd>${at}</dd><dt>By</dt><dd>Imogen Kessler</dd><dt>Kept in</dt><dd>Quotes</dd></dl>`; });
+function save() { clearTimeout(timer); state = 'saving'; saved(); timer = setTimeout(() => { state = 'saved'; waiting = 0; at = 'just now'; saved(); }, 900); }
+doc.addEventListener('input', () => { words(); if (state === 'offline') { waiting++; saved(); } else { clearTimeout(timer); timer = setTimeout(save, 500); } });
+document.addEventListener('click', (e) => { if (e.target.closest('#again')) { ui.hide($('#savedp')); save(); $('#saved').focus(); } });
+/* ---- a message takes the place of the counts for four seconds ---- */
+let gone = 0; function say(t) { clearTimeout(gone); $('#say').textContent = t; $$('#words, #lang').forEach((b) => { b.hidden = true; }); gone = setTimeout(() => { $('#say').textContent = ''; parts(); }, 4000); }
+document.addEventListener('copy', () => { const c = count(picked()); if (c) say(`${n(c, 'word')} copied`); });
+$('#langm').addEventListener('click', (e) => { const i = e.target.closest('.ui-menu__item'); if (i) { $('#lang [data-ui-label]').textContent = i.textContent.trim(); say(`Spelling is checked in ${i.textContent.trim()}`); } });
+/* ---- page and zoom ---- */
+const STEPS = [50, 75, 100, 125, 150, 200]; let zoom = 100;
+function setZoom(z) { zoom = z; doc.style.zoom = z / 100; $('#zoom').textContent = `${z}%`; $('#zoom').setAttribute('aria-label', `Zoom, ${z}%`); for (const [id, end] of [['#less', STEPS[0]], ['#more', STEPS.at(-1)]]) z === end ? $(id).setAttribute('aria-disabled', 'true') : $(id).removeAttribute('aria-disabled'); where(); }
+$('#zoomm').innerHTML = STEPS.map((z) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${z === 100}" data-z="${z}">${ui.icon('check')}<span>${z}%</span></button>`).join('') + '<div class="ui-menu__sep"></div><button class="ui-menu__item" data-z="fit"><span>Fit the width</span></button>';
+$('#zoomm').addEventListener('beforetoggle', () => $$('[data-z]', $('#zoomm')).forEach((b) => b.hasAttribute('aria-checked') && b.setAttribute('aria-checked', Number(b.dataset.z) === zoom)));
+$('#zoomm').addEventListener('click', (e) => { const b = e.target.closest('[data-z]'); if (!b) return; if (b.dataset.z === 'fit') setZoom(Math.max(50, Math.min(200, Math.floor((view.clientWidth - (innerWidth > 640 ? 40 : 0)) / (innerWidth > 640 ? 640 : view.clientWidth) * 100)))); else setZoom(Number(b.dataset.z)); });
+$('#less').onclick = () => { const z = STEPS.findLast((x) => x < zoom); if (z) setZoom(z); }; $('#more').onclick = () => { const z = STEPS.find((x) => x > zoom); if (z) setZoom(z); };
+function where() { const v = view.getBoundingClientRect(), i = sheets[1].getBoundingClientRect().top < v.top + v.height / 2 || view.scrollTop + view.clientHeight > view.scrollHeight - 4 && view.scrollTop > 0 ? 1 : 0; $('#page').textContent = `Page ${i + 1} of 2`; }
+view.addEventListener('scroll', where); $('#pagem').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b) { const s = sheets[b.dataset.page]; view.scrollTop += s.getBoundingClientRect().top - view.getBoundingClientRect().top - 12; } });
+/* ---- which parts are shown ---- */
+const PARTS = { saved: 'Saved or not', words: 'Words', lang: 'Language', page: 'Page', zoom: 'Zoom' }, show = { saved: true, words: true, lang: true, page: true, zoom: true };
+function parts() { $$('[data-part]').forEach((b) => { b.hidden = !show[b.dataset.part]; }); one($$('button', $('#sb')).find((b) => b.offsetParent)); }
+$('#setm').insertAdjacentHTML('beforeend', Object.entries(PARTS).map(([k, w]) => `<button class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-show="${k}">${ui.icon('check')}<span>${w}</span></button>`).join(''));
+$('#setm').addEventListener('click', (e) => { const b = e.target.closest('[data-show]'); if (b) { show[b.dataset.show] = !show[b.dataset.show]; b.setAttribute('aria-checked', show[b.dataset.show]); parts(); } });
+$('#sb').addEventListener('contextmenu', (e) => { e.preventDefault(); $('#set').click(); });
+/* ---- one Tab stop; arrows move along; F6 goes between the text and the bar ---- */
+const live = () => $$('button', $('#sb')).filter((b) => b.offsetParent); function one(x) { $$('button', $('#sb')).forEach((b) => { b.tabIndex = b === x ? 0 : -1; }); }
+$('#sb').addEventListener('focusin', (e) => e.target.matches('button') && one(e.target)); addEventListener('resize', () => one(live()[0]));
+$('#sb').addEventListener('keydown', (e) => { const l = live(), i = l.indexOf(e.target), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: l.length - 1 }[e.key]; if (i < 0 || to === undefined) return; e.preventDefault(); l[(to + l.length) % l.length].focus(); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'F6') return; e.preventDefault(); if ($('#sb').contains(document.activeElement)) doc.focus(); else live().find((b) => b.tabIndex === 0)?.focus(); });
+/* ---- the list with a bar of text only ---- */
+const Q = [['Q-2050', 'Bellbird Primary School', 4290], ['Q-2049', 'Okafor and Daughters Accounting', 13777.61], ['Q-2047', 'Riverbend Physiotherapy', 2184.5], ['Q-2046', 'Northgate Dental Clinic', 5610]];
+$('#rows').innerHTML = Q.map((q, i) => `<tr><td class="is-check"><input class="ui-check" type="checkbox" data-q="${i}" aria-label="Select ${q[0]}"${i === 1 || i === 3 ? ' checked' : ''}></td><td>${q[0]}</td><td>${q[1]}</td><td class="is-num">${ui.money(q[2], '')}</td></tr>`).join('');
+function sum() { const on = $$('[data-q]').filter((b) => b.checked).map((b) => Q[b.dataset.q]), l = on.length ? on : Q, t = l.reduce((a, q) => a + q[2], 0); $('#sb2').innerHTML = `<span>${n(Q.length, 'quote')}</span>${on.length ? `<span>${on.length} selected</span>` : ''}<span class="sb__sum">${on.length > 1 ? `<span class="d2">Average ${ui.money(t / l.length)}&emsp;</span>` : ''}${on.length ? 'Selected' : 'Total'} <b>${ui.money(t)}</b></span>`; $('#all').checked = on.length === Q.length; $('#all').indeterminate = !!on.length && on.length < Q.length; }
+$('#rows').addEventListener('change', sum); $('#all').addEventListener('change', () => { $$('[data-q]').forEach((b) => { b.checked = $('#all').checked; }); sum(); });
+/* ---- start ---- */
+const start = () => { const s = ui.state; state = 'saved'; waiting = 0; kept = ''; if (s === 'offline') { state = 'offline'; waiting = 3; } if (s === 'saving') state = 'saving'; if (s === 'words-selected') { const p = $('p', doc), r = document.createRange(); r.selectNodeContents(p); getSelection().removeAllRanges(); getSelection().addRange(r); kept = r.toString(); } saved(); words(); setZoom(100); parts(); sum(); if (s === 'message') { say('24 words copied'); clearTimeout(gone); } if (s === 'fewer-parts') { show.lang = show.page = false; $$('[data-show="lang"], [data-show="page"]').forEach((b) => b.setAttribute('aria-checked', 'false')); parts(); } };
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

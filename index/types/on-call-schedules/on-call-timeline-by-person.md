@@ -77,4 +77,4 @@ Name and count stand above the track, and the six weeks fill the width. Press a 
 
 - [On-call schedule with layers](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-call-schedules/on-call-schedule-with-layers.md): Two weeks as bars: on top what counts, below the cover and turns it is made from.
 - [Weekly roster grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
-- [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md): Ask for time off, answer requests, and see who is away.
+- [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md): Ask for time off, answer requests, see who is away, and set the rules.

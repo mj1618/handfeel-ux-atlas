@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand tool, or Space and drag</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.plan { position: relative; overflow: hidden; background: var(--bg); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .plan > svg { display: block; width: 100%; height: 100%; } .plan.can-move { cursor: grab; } .plan.is-moving { cursor: grabbing; }
+  .plan:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .floor { fill: var(--surface-2); } .wall { fill: var(--surface); stroke: var(--text-muted); stroke-width: 4; } .quiet { fill: color-mix(in oklab, var(--surface-2) 45%, var(--surface)); }
+  .door { stroke: var(--surface); stroke-width: 6; } .desk { fill: color-mix(in oklab, var(--accent) 9%, var(--surface)); stroke: var(--line-press); stroke-width: 1.5; } .line { fill: none; stroke: var(--line-field); stroke-width: 2; }
+  .plan text { fill: var(--text); font-family: var(--font-ui); pointer-events: none; } .plan .near { font-size: 14px; } .plan .ext { fill: var(--text-muted); } .plan .name { font-size: var(--name, 30px); font-weight: 600; }
+  .plan.is-far .near { display: none; }
+  body { background: var(--surface); }
+  .full { height: 100vh; height: 100dvh; min-height: 420px; } .full .plan { height: 100%; }
+  .plan { cursor: default; } .plan.can-move { cursor: default; } .plan.is-hand { cursor: grab; } .plan.is-hand.is-moving, .plan.is-moving { cursor: grabbing; } .plan:not(.is-hand) [data-desk] { cursor: move; }
+  .desk { transition: none; } [data-desk].is-on .desk { fill: var(--wash-accent); stroke: var(--accent); stroke-width: 3; } .box { fill: color-mix(in oklab, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 1; }
+  .tools { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+  .tools hr { width: 1px; height: 24px; margin: 0 4px; border: 0; background: var(--line); } .tools [aria-pressed="true"] { background: var(--primary); color: var(--on-primary); } .pc { min-width: 60px; text-align: center; font-variant-numeric: tabular-nums; font-size: var(--fs-13); }
+  .now { position: absolute; left: 50%; bottom: 84px; translate: -50% 0; width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 7px 14px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); font-size: var(--fs-13); line-height: 20px; text-align: center; pointer-events: none; } .now span { color: var(--text-muted); }
+  @media (max-width: 860px) { html { --toast-bottom: 132px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="full"><div class="plan" id="p" tabindex="0" role="group" aria-label="Office plan, level 2" aria-describedby="now keys">
+  <svg role="img" aria-label="Sales, Blue room, Kitchen and Design at the top. Support, Green room, Lifts and Finance below."><g data-view></g><rect class="box" id="box" hidden width="0" height="0"/></svg>
+  <p class="now" id="now"></p><p class="ui-sr" id="keys">Arrow keys move the plan. Enter selects the desk nearest to the middle, then arrow keys move the desk. Escape lets go of it.</p>
+  <div class="tools" role="toolbar" aria-label="Tools">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" id="t-select" aria-pressed="false" data-ui-tip="Select" data-ui-tip-key="v"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 3l12 5.2-5 1.9-2 5z"/></svg></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" id="t-hand" aria-pressed="true" data-ui-tip="Hand" data-ui-tip-key="h"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 10V5.2a1.2 1.2 0 0 1 2.4 0V9m0-4.8V3.4a1.2 1.2 0 0 1 2.4 0V9m0-4.4a1.2 1.2 0 0 1 2.4 0V10m0-2.8a1.2 1.2 0 0 1 2.3 0v4.6a5.4 5.4 0 0 1-5.4 5.4c-2 0-3.3-.8-4.3-2.3L3.6 11.300a1.200 1.200 0 0 1 2-1.300l.9 1.200"/></svg></button><hr>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" id="out" data-ui-tip="Zoom out"><i data-ui-icon="minus"></i></button><span class="pc" id="pc"></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" id="in" data-ui-tip="Zoom in"><i data-ui-icon="plus"></i></button>
+  </div></div></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+// The office plan, 1600 by 1000, drawn from a short list: room, place, size, desks across and down, or what stands in it.
+  const PEOPLE = 'Priya Nair,Malik Osei,Imogen Clarke,Tom Becker,Aisha Rahman,Leo Fontaine,Grace Okafor,Daniel Kim,Sofia Marino,Noah Walsh,Hana Suzuki,Ben Archer,Chloe Dubois,Omar Haddad,Ruth Abel,Ivan Petrov,Mei Tan,Jack Doyle,Nina Vogel,Samir Patel,Ella Brandt,Hugo Lindqvist,Tara Singh,Paul Weiss,Zoe Hart,Alexandra Papadopoulou,Finn Murray,Lucy Chen,Marco Ricci,Eva Novak,Kofi Mensah,Anna Berg,Will Turner'.split(',');
+  let seat = 0;
+  const ROOMS = [['sales', 'Sales', 40, 40, 480, 400, 3, 3], ['blue', 'Blue room', 520, 40, 240, 400, 'table', '8 seats, screen'], ['kitchen', 'Kitchen', 760, 40, 240, 400, 'round', 'Coffee, fridge'], ['design', 'Design', 1000, 40, 560, 400, 3, 3], ['support', 'Support', 40, 560, 560, 400, 3, 3], ['green', 'Green room', 600, 560, 260, 400, 'table', '6 seats, screen'], ['lifts', 'Lifts', 860, 560, 200, 400, 'lift', ''], ['finance', 'Finance', 1060, 560, 500, 400, 3, 2]]
+    .map(([id, name, x, y, w, h, a, b]) => ({ id, name, x, y, w, h, kind: a > 0 ? 'desks' : a, note: a > 0 ? '' : b, desks: a > 0 ? Array.from({ length: a * b }, (_, i) => ({ who: PEOPLE[seat], ext: 201 + seat++, x: x + 32 + (i % a) * ((w - 64 - 124) / (a - 1)), y: y + 108 + Math.floor(i / a) * 92 })) : [] }));
+  const PLAN = '<rect class="floor" x="40" y="40" width="1520" height="920"/>' + ROOMS.map((r) => {
+    const cx = r.x + r.w / 2, cy = r.y + r.h / 2 + 30, stool = (x, y) => `<circle class="desk" cx="${x}" cy="${y}" r="15"/>`;
+    const inside = r.kind === 'desks' ? ''
+      : r.kind === 'table' ? `<rect class="desk" x="${cx - 42}" y="${cy - 90}" width="84" height="180" rx="8"/>` + [-60, 0, 60].map((d) => stool(cx - 68, cy + d) + stool(cx + 68, cy + d)).join('') + `<text class="near" x="${cx}" y="${cy + 126}" text-anchor="middle">${r.note}</text>`
+      : r.kind === 'round' ? [[-50, -40], [50, 60]].map(([a, b]) => `<circle class="desk" cx="${cx + a}" cy="${cy + b}" r="32"/>` + [[-48, 0], [48, 0], [0, -48], [0, 48]].map(([p, q]) => stool(cx + a + p, cy + b + q)).join('')).join('') + `<text class="near" x="${cx}" y="${cy + 146}" text-anchor="middle">${r.note}</text>`
+      : [-46, 46].map((d) => `<path class="line" d="M${cx + d - 38} ${cy - 60}h76v110h-76zM${cx + d} ${cy - 60}v110"/>`).join('');
+    return `<g class="room" data-room="${r.id}"><rect class="wall ${r.kind === 'desks' ? '' : 'quiet'}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/>${inside}<text class="name" x="${r.x + 24}" y="${r.y + 62}">${r.name}</text></g>`;
+  }).join('') + ROOMS.map((r) => `<path class="door" d="M${r.x + r.w / 2 - 30} ${r.y < 500 ? 440 : 560}h60"/>`).join('');
+  const DESKS = ROOMS.flatMap((r) => r.desks);
+  const desk = (d, i) => { const n = d.who.indexOf(' '); return `<g data-desk="${i}" transform="translate(${d.x} ${d.y})"><rect class="desk" width="124" height="64" rx="5"/><text class="near" x="9" y="20"><tspan>${d.who.slice(0, n)}</tspan><tspan x="9" dy="16">${d.who.slice(n + 1)}</tspan><tspan class="ext" x="9" dy="16">ext. ${d.ext}</tspan></text></g>`; };
+// Moves and enlarges what is inside box. 1 = everything in view. o.pan(event): does this press move the view, or does it belong to the tool?
+  function surface(box, o = {}) {
+    const W = 1600, H = 1000, layer = box.querySelector('[data-view]'), max = o.max ?? 8, calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let v = { x: 0, y: 0, k: 1 }, fit = 1, run = 0, was = [0, 0];
+    const size = () => [box.clientWidth, box.clientHeight], base = () => { const [w, h] = size(); return Math.max(.01, Math.min((w - 24) / W, (h - 24) / H)); };
+    const hold = (n) => { const [w, h] = size(), one = (p, all, len) => (len * n.k <= all ? (all - len * n.k) / 2 : Math.min(24, Math.max(all - len * n.k - 24, p))); return { k: n.k, x: one(n.x, w, W), y: one(n.y, h, H) }; };
+    const draw = (n) => {
+      v = n; layer.setAttribute('transform', `translate(${v.x} ${v.y}) scale(${v.k})`); const s = v.k / fit;
+      box.style.setProperty('--name', Math.max(20, Math.min(42, 15 / v.k)) + 'px'); box.classList.toggle('is-far', v.k * 14 < 7.5); box.classList.toggle('can-move', s > 1.01);
+      o.change?.({ ...v, scale: s, atMin: s < 1.01, atMax: s > max - .02 });
+    };
+    const stop = () => cancelAnimationFrame(run);
+    const go = (to, ms = 260) => {
+      stop(); if (calm.matches || !ms) return draw(to);
+      const a = v, t0 = performance.now(), same = Math.abs(to.k / a.k - 1) < .001, px = same ? 0 : (a.x * to.k - to.x * a.k) / (to.k - a.k), py = same ? 0 : (a.y * to.k - to.y * a.k) / (to.k - a.k);
+      const step = (t) => { const p = Math.min(1, Math.max(0, (t - t0) / ms)), e = 1 - (1 - p) ** 3; if (p >= 1) return draw(to); if (same) draw({ k: a.k, x: a.x + (to.x - a.x) * e, y: a.y + (to.y - a.y) * e }); else { const k = a.k * (to.k / a.k) ** e; draw({ k, x: px + (a.x - px) * k / a.k, y: py + (a.y - py) * k / a.k }); } run = requestAnimationFrame(step); };
+      run = requestAnimationFrame(step);
+    };
+    const near = (scale, at, soft) => { const [w, h] = size(), [px, py] = at ?? [w / 2, h / 2], k = fit * Math.min(soft ? max * 1.3 : max, Math.max(soft ? .7 : 1, scale)), n = { k, x: px - (px - v.x) * k / v.k, y: py - (py - v.y) * k / v.k }; return soft ? n : hold(n); };
+    const spot = (e) => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const api = {
+      get view() { return v; }, get scale() { return v.k / fit; }, max, stop, spot,
+      zoom: (by, at, ms) => go(near(api.scale * by, at), ms), to: (scale, at, ms) => go(near(scale, at), ms), whole: (ms) => go(hold({ k: fit, x: 0, y: 0 }), ms),
+      move: (dx, dy, ms = 0) => go(hold({ k: v.k, x: v.x + dx, y: v.y + dy }), ms),
+      centre: (x, y, scale = api.scale, ms) => { const [w, h] = size(), k = fit * scale; go(hold({ k, x: w / 2 - x * k, y: h / 2 - y * k }), ms); },
+      show: (r, ms = 420) => { const [w, h] = size(), k = Math.min((w - 48) / r.w, (h - 48) / r.h, fit * max); go({ k, x: w / 2 - (r.x + r.w / 2) * k, y: h / 2 - (r.y + r.h / 2) * k }, ms); },
+      seen: () => { const [w, h] = size(); return { x: -v.x / v.k, y: -v.y / v.k, w: w / v.k, h: h / v.k }; },
+    };
+    new ResizeObserver(() => { const [w, h] = size(); if (!w || (w === was[0] && h === was[1])) return; const c = was[0] ? { s: api.scale, x: (was[0] / 2 - v.x) / v.k, y: (was[1] / 2 - v.y) / v.k } : null; was = [w, h]; fit = base(); stop(); if (c && c.s > 1.01) api.centre(c.x, c.y, c.s, 0); else draw(hold({ k: fit, x: 0, y: 0 })); o.resize?.(!c); }).observe(box);
+    if (o.still) return api; // only show() and whole(): nothing to drag
+    // The wheel. A notch is a step of a quarter; a touchpad sends many small ones.
+    box.addEventListener('wheel', (e) => {
+      const ctrl = e.ctrlKey || e.metaKey, u = e.deltaMode === 1 ? 33 : 1, dy = e.deltaY * u, dx = e.deltaX * u;
+      if (ctrl || o.wheel === 'zoom') { e.preventDefault(); stop(); draw(near(api.scale * (Math.abs(dy) >= 50 ? (dy < 0 ? 1.25 : .8) : Math.exp(-dy * .01)), spot(e))); }
+      else if (o.wheel === 'page') o.pass?.();
+      else if (o.wheel === 'move' && api.scale > 1.01) { e.preventDefault(); if (e.shiftKey && !dx) api.move(-dy, 0); else api.move(-dx, -dy); }
+    }, { passive: false });
+    let g0 = 1; box.addEventListener('gesturestart', (e) => { e.preventDefault(); g0 = api.scale; }); box.addEventListener('gesturechange', (e) => { e.preventDefault(); if (!fingers.size) { stop(); draw(near(g0 * e.scale, spot(e))); } }); // Safari: pinch on a touchpad
+    if (o.wheel === 'page') { box.style.touchAction = 'pan-x pan-y'; for (const t of ['touchstart', 'touchmove']) box.addEventListener(t, (e) => { if (e.touches.length > 1) e.preventDefault(); else if (t === 'touchmove') o.pass?.(); }, { passive: false }); }
+    // Fingers and mouse: one moves, two zoom and move, two quick taps zoom to that place, tap and slide zooms with one finger.
+    const fingers = new Map(); let mode = '', from, last, speed, tap = null, moved = false;
+    const two = () => { const [a, b] = [...fingers.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; };
+    box.addEventListener('pointerdown', (e) => {
+      moved = false; if ((e.button && e.button !== 1) || e.target.closest('button, .tools')) return; stop(); fingers.set(e.pointerId, spot(e));
+      if (fingers.size === 2) { o.pinch(); mode = 'pinch'; from = { ...two(), v, s: api.scale }; for (const id of fingers.keys()) box.setPointerCapture(id); return; }
+      if (!o.pan(e)) { mode = 'tool'; return; }
+      const p = spot(e), again = tap && e.timeStamp - tap.t < 350 && Math.hypot(p[0] - tap.p[0], p[1] - tap.p[1]) < 32;
+      mode = again && o.double ? 'second' : 'one'; from = { p, v, s: api.scale }; last = { p, t: e.timeStamp }; speed = [0, 0];
+    });
+    box.addEventListener('pointermove', (e) => {
+      if (!fingers.has(e.pointerId)) return; const p = spot(e); fingers.set(e.pointerId, p);
+      if (mode === 'pinch' && fingers.size === 2) { moved = true; const n = two(), s = Math.min(max * 1.3, Math.max(.7, from.s * n.d / from.d)), k = fit * s; draw({ k, x: n.c[0] - (from.c[0] - from.v.x) * k / from.v.k, y: n.c[1] - (from.c[1] - from.v.y) * k / from.v.k }); return; }
+      if (mode !== 'one' && mode !== 'second') return;
+      if (!moved && Math.hypot(p[0] - from.p[0], p[1] - from.p[1]) < (e.pointerType === 'mouse' ? 4 : 8)) return;
+      if (o.wheel === 'page' && e.pointerType !== 'mouse') return;
+      if (!moved) { moved = true; box.setPointerCapture(e.pointerId); box.classList.add('is-moving'); }
+      if (mode === 'second' && o.slide) { v = from.v; draw(near(from.s * Math.exp((p[1] - from.p[1]) * .008), from.p)); return; }
+      const dt = Math.max(1, e.timeStamp - last.t); speed = [(p[0] - last.p[0]) / dt, (p[1] - last.p[1]) / dt]; last = { p, t: e.timeStamp }; draw(hold({ k: from.v.k, x: from.v.x + p[0] - from.p[0], y: from.v.y + p[1] - from.p[1] }));
+    });
+    const up = (e) => {
+      if (!fingers.delete(e.pointerId)) return; box.classList.remove('is-moving');
+      if (mode === 'pinch') { if (api.scale < 1 || api.scale > max) api.to(api.scale, from.c); else go(hold(v), 160); mode = 'rest'; tap = null; if (fingers.size === 1) { mode = 'one'; from = { p: [...fingers.values()][0], v, s: api.scale }; last = { p: from.p, t: e.timeStamp }; speed = [0, 0]; } return; }
+      if (e.type === 'pointercancel') { mode = ''; tap = null; return; }
+      if (!moved) { if (mode === 'second') { tap = null; o.double(from.p, api); } else if (mode === 'one') tap = { p: from.p, t: e.timeStamp }; }
+      else { tap = null; if (mode === 'one' && e.timeStamp - last.t < 60 && Math.hypot(...speed) > .3 && !calm.matches) { let [sx, sy] = speed, t0 = performance.now(); const glide = (t) => { const d = Math.min(40, Math.max(0, t - t0)); t0 = t; sx *= .994 ** d; sy *= .994 ** d; draw(hold({ k: v.k, x: v.x + sx * d, y: v.y + sy * d })); if (Math.hypot(sx, sy) > .02) run = requestAnimationFrame(glide); }; run = requestAnimationFrame(glide); } }
+      mode = '';
+    };
+    box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+    box.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+    box.addEventListener('keydown', (e) => {
+      if (e.target !== box || e.ctrlKey || e.metaKey || e.altKey) return;
+      const d = { ArrowLeft: [90, 0], ArrowRight: [-90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90] }[e.key];
+      if (d) { if (api.scale > 1.01) { e.preventDefault(); api.move(...d, e.repeat ? 0 : 140); } } else if (e.key === '+' || e.key === '=') { e.preventDefault(); api.zoom(1.5); } else if (e.key === '-') { e.preventDefault(); api.zoom(1 / 1.5); } else if (e.key === '0') { e.preventDefault(); api.whole(); }
+    });
+    return api;
+  }
+  const p = $('#p'), svg = p.querySelector('svg'), box = $('#box'); p.querySelector('[data-view]').innerHTML = PLAN + `<g>${DESKS.map(desk).join('')}</g>`;
+  const groups = [...p.querySelectorAll('[data-desk]')], on = new Set(), finger = matchMedia('(pointer: coarse)'), past = [];
+  let tool = 'hand', space = false, job = null, moving = false;
+  const hand = () => tool === 'hand' || space;
+  const place = (i) => groups[i].setAttribute('transform', `translate(${DESKS[i].x} ${DESKS[i].y})`);
+  const look = () => {
+    p.classList.toggle('is-hand', hand()); $('#t-hand').setAttribute('aria-pressed', hand()); $('#t-select').setAttribute('aria-pressed', !hand()); groups.forEach((g, i) => g.classList.toggle('is-on', on.has(i)));
+    $('#now').innerHTML = hand() ? `Drag moves the plan <span>${space ? 'until you let go of Space' : 'and never a desk'}</span>` : `Drag moves desks <span>${finger.matches ? 'Two fingers move the plan' : 'Hold Space to move the plan'}</span>`;
+  };
+  const pick = (t) => { if (tool !== t) { tool = t; look(); ui.say(t === 'hand' ? 'Hand' : 'Select'); } };
+  const z = surface(p, { wheel: 'move', double: (at, s) => s.zoom(2, at), pan: (e) => moving = hand() || e.button === 1, pinch: () => drop(true), change(s) { $('#pc').textContent = Math.round(s.scale * 100) + '%'; $('#out').setAttribute('aria-disabled', s.atMin); $('#in').setAttribute('aria-disabled', s.atMax); } });
+  // Shifts the chosen desks, all by the same amount, and stops at the walls outside.
+  const shift = (start, dx, dy) => { const xs = start.map((s) => s[1]), ys = start.map((s) => s[2]); dx = Math.min(1552 - 124 - Math.max(...xs), Math.max(48 - Math.min(...xs), dx)); dy = Math.min(952 - 64 - Math.max(...ys), Math.max(48 - Math.min(...ys), dy)); for (const [i, x, y] of start) { DESKS[i].x = x + dx; DESKS[i].y = y + dy; place(i); } };
+  const places = () => [...on].map((i) => [i, DESKS[i].x, DESKS[i].y]);
+  const undo = () => { const last = past.pop(); if (!last) return; for (const [i, x, y] of last) { DESKS[i].x = x; DESKS[i].y = y; place(i); } ui.toast.clear(); ui.say('Desks are back'); };
+  const kept = (start) => { past.push(start); ui.toast(start.length === 1 ? `Desk of ${DESKS[start[0][0]].who} moved` : `${start.length} desks moved`, { action: 'Undo', onAction: undo }); };
+  // The select tool: drag a desk to move it, drag the floor to draw a box around several.
+  p.addEventListener('pointerdown', (e) => {
+    if (job || moving || e.button || !e.isPrimary || e.target.closest('.tools')) return; const g = e.target.closest('[data-desk]'), i = g && +g.dataset.desk;
+    if (g) { if (e.shiftKey) { on.has(i) ? on.delete(i) : on.add(i); } else if (!on.has(i)) { on.clear(); on.add(i); } } else if (!e.shiftKey) on.clear();
+    look(); job = { id: e.pointerId, at: z.spot(e), desk: !!g && on.has(i), start: places(), before: new Set(on), went: false }; p.setPointerCapture(e.pointerId);
+  });
+  p.addEventListener('pointermove', (e) => {
+    if (!job || e.pointerId !== job.id) return; const [x, y] = z.spot(e), [a, b] = job.at, dx = x - a, dy = y - b; if (!job.went && Math.hypot(dx, dy) < (e.pointerType === 'mouse' ? 4 : 8)) return; job.went = true;
+    if (job.desk) return shift(job.start, dx / z.view.k, dy / z.view.k);
+    const [l, t, w, h] = [Math.min(x, a), Math.min(y, b), Math.abs(dx), Math.abs(dy)]; box.removeAttribute('hidden'); for (const [k, n] of [['x', l], ['y', t], ['width', w], ['height', h]]) box.setAttribute(k, n);
+    const v = z.view, r = [(l - v.x) / v.k, (t - v.y) / v.k, (l + w - v.x) / v.k, (t + h - v.y) / v.k]; on.clear(); job.before.forEach((i) => on.add(i)); DESKS.forEach((d, i) => { if (d.x < r[2] && d.x + 124 > r[0] && d.y < r[3] && d.y + 64 > r[1]) on.add(i); }); look();
+  });
+  function drop(back) { const j = job; job = null; box.setAttribute('hidden', ''); if (!j) return; if (back) { if (j.desk) shift(j.start, 0, 0); return; } if (j.desk && j.went) kept(j.start); else if (j.went) ui.say(`${on.size} desks selected`); }
+  p.addEventListener('pointerup', (e) => { if (job?.id === e.pointerId) drop(); }); p.addEventListener('pointercancel', () => drop(true)); p.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });
+  // Space borrows the hand. It does nothing while a button or a field has the focus.
+  addEventListener('keydown', (e) => {
+    if (e.target.closest?.('button, input, .ui-toast')) return; if (e.key === ' ') { e.preventDefault(); if (!space && !job) { space = true; look(); } return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
+  });
+  const letGo = () => { if (space) { space = false; look(); } }; addEventListener('keyup', (e) => { if (e.key === ' ') letGo(); }); addEventListener('blur', letGo);
+  addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === 'v') pick('select'); if (k === 'h') pick('hand'); });
+  // Before the surface hears it: with a desk selected the arrow keys move the desk.
+  addEventListener('keydown', (e) => {
+    if (e.target !== p) return; const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
+    if (d && on.size && !hand()) { e.preventDefault(); e.stopPropagation(); const s = places(); shift(s, ...d); if (!e.repeat) past.push(s); }
+    else if (e.key === 'Escape') { if (job) drop(true); on.clear(); look(); }
+    else if (e.key === 'Enter') { const s = z.seen(), far = (x) => Math.hypot(x.x + 62 - s.x - s.w / 2, x.y + 32 - s.y - s.h / 2), i = DESKS.reduce((a, x, n) => (far(x) < far(DESKS[a]) ? n : a), 0); pick('select'); on.clear(); on.add(i); look(); ui.say(`Desk of ${DESKS[i].who} selected`); }
+  }, true);
+  for (const [id, t] of [['t-select', 'select'], ['t-hand', 'hand']]) $('#' + id).addEventListener('click', (e) => { pick(t); if (e.detail) p.focus({ focusVisible: false }); });
+  $('#in').addEventListener('click', () => z.zoom(1.5)); $('#out').addEventListener('click', () => z.zoom(1 / 1.5));
+  document.addEventListener('ui:state', () => { const s = ui.state; tool = s === 'default' ? 'hand' : 'select'; space = s === 'space-held'; on.clear(); if (s === 'desks-selected') [1, 2, 4, 5].forEach((i) => on.add(i)); look(); requestAnimationFrame(() => requestAnimationFrame(() => z.centre(430, 330, innerWidth < 640 ? 4 : 1.9, 0))); });
+})();
+</script>
+</body>
+</html>

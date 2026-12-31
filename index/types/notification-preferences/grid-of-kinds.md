@@ -89,7 +89,7 @@ No table. Each kind is a row with its channels in words: “Email, desktop”, o
 - [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
 - Alternative to [Notify by email only if not seen](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/email-if-not-seen.md): News shows in the app first, then on the phone, then by email, only while you have not seen it.
 - Alternative to [Switch in settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/settings-switch.md) in Device permission prompts: The site never asks. A switch on the settings page brings the browser’s question.
-- Alternative to [Team notification recipients](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/team-recipients.md): Each work event with the people who are really told about it, and a warning when it is nobody.
+- Alternative to [Alert on a saved view](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/tell-me-when-it-changes.md) in Saved views and columns: A message comes when a row enters or leaves the view: at once, daily or above a number.
 
 ## Tested by agents, not by people
 

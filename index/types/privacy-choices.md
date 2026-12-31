@@ -3,8 +3,8 @@
 
 See what is kept about me, change what it is used for, and get a copy or have it deleted.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: privacy-choices/levels-with-exceptions, privacy-choices/what-leaves-your-device.
-10 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: privacy settings, privacy center, privacy dashboard, data and privacy page, your data, cookie settings page, consent management, preference center, GDPR page, CCPA, do not sell or share, right to be forgotten, right of access, data portability, DSAR, subject access request, withdraw consent, data disclosure table, app privacy label, privacy nutrition label, data safety section, what we send, on-device data, stays on your device, data flow, privacy level, protection level, tracking protection, strict mode, balanced or strict, site exceptions, exception per website, allow list.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: privacy-choices/levels-with-exceptions, privacy-choices/what-leaves-your-device, privacy-choices/proof-of-consent.
+11 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: privacy settings, privacy center, privacy dashboard, data and privacy page, your data, cookie settings page, consent management, preference center, GDPR page, CCPA, do not sell or share, right to be forgotten, right of access, data portability, DSAR, subject access request, withdraw consent, data disclosure table, app privacy label, privacy nutrition label, data safety section, what we send, on-device data, stays on your device, data flow, privacy level, protection level, tracking protection, strict mode, balanced or strict, site exceptions, exception per website, allow list, consent record, consent log, proof of consent, consent receipt.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the settings exist but nobody opens them: **Privacy checkup** (`privacy-checkup`). Five plain questions, one at a time, and it points at access nobody uses any more.
 - If your team answers requests by hand and has a legal date to meet: **Data request desk** (`data-request-desk`). It sorts by days left and goes through the same three steps every time.
 - If there are many technical settings, and most people only want more or less protection: **Privacy level with exceptions** (`levels-with-exceptions`). One choice sets them all, and one partner or site can differ when something breaks. Not tested yet.
+- If somebody asks “when did I agree to that?”, or you have changed the wording: **Consent record (proof of consent)** (`proof-of-consent`). Each yes and no is kept with its date, place and exact text, and shows who has not answered the new one.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Auto-delete settings | How long do you keep it? | Customers, or an administrator | Once | One kind of data | Good | Medium: nightly job, exact counts |
 | Privacy checkup | Is all of this still right? | Everybody with an account | Once a year | One setting per question | Made for it | Low, if the settings exist |
 | Who viewed my record | Who looked at my record? | Patients, clients, parents | After a worry | One person or app | Good | High: log every opening |
+| Consent record (proof of consent) | Who agreed to what, and when? | Your own staff | When asked, or new wording | One answer is added, never changed | Works; list, then person | Medium: keep every version |
 | Data request desk | What must I answer next? | Your own staff | Every week | One step of a request | Works; a desktop job | High: deadlines, tasks, log |
 
 ## Options
@@ -82,7 +84,12 @@ One question per screen about your settings. Keep each answer or change it. Best
 A list of people and apps that opened your record, when and why. Ask, or stop them. Best for: Health, schools, banks, insurance, HR and government: records that many people may open and few should. Avoid when: Only software reads the data, or names would put staff at risk. Then show roles, or answer on request. In the test: Calm until one row has no reason. Then the question is already written, and it goes to somebody other than the person you ask about.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/access-log.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/access-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/access-log-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/access-log.html)
 
-### 10. Data request desk (`data-request-desk`)
+### 10. Consent record (proof of consent) (`proof-of-consent`)
+
+Staff side: every yes and no of a person with date, place and the exact text they saw. Best for: Shops, clinics, schools and newsletters that need consent and may have to show it. Avoid when: You only use what is needed to deliver, so nobody has to agree to anything.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/proof-of-consent.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/proof-of-consent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/proof-of-consent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/proof-of-consent.html)
+
+### 11. Data request desk (`data-request-desk`)
 
 Staff side: requests sorted by legal date, each with identity check, search and reply. Best for: Teams that get more than a few requests a month, or whose data lies in several systems and on paper. Avoid when: There is one system and one request a year. A checklist and a calendar entry do it. In the test: A checklist that knows the date. The next button is the only one that is lit, and it will not send while somebody else’s name is still in it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/data-request-desk.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/data-request-desk.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/data-request-desk-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/data-request-desk.html)
@@ -100,6 +107,8 @@ Staff side: requests sorted by legal date, each with identity check, search and 
 - A file with everything about somebody that anyone with the link can open. Ask for the sign-in, and let the link end.
 - Periods and rights written as if one law held everywhere. Take the days and the reasons from the law that applies to you.
 - Levels with nice names and no list of what they do. People choose the middle and learn what it meant when something breaks.
+- Storing only a yes or a no. Without the wording, the date and the place nobody can say later what the yes was for.
+- Taking an old yes as a yes to a new text. Ask again, and keep to the old limits until there is an answer.
 
 ## Test results
 
@@ -137,6 +146,6 @@ Goals:
 
 ## Often used with it
 
-[Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md)
+[Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=privacy-choices. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.json

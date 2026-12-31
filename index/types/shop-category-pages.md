@@ -4,7 +4,7 @@
 Get shoppers from a broad category to the right shelf.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: category page, category landing page, intermediary category page, subcategory page, department page, collection page, category menu, mega menu, shop by category, shop by room, product categories, all collections, collections list, list of categories, all categories, all departments, shop all categories, category index, categories A to Z, all categories page, department tree.
+8 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: category page, category landing page, intermediary category page, subcategory page, department page, collection page, category menu, mega menu, shop by category, shop by room, product categories, all collections, collections list, list of categories, all categories, all departments, shop all categories, category index, categories A to Z, all categories page, department tree, gift guide, gift finder, gift ideas page, gifts by price, gifts by recipient, shop by recipient, presents page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people come to look around and buy with their eyes: **Category page with a product row per subcategory** (`shelves-per-subcategory`). They see real products and prices of every kind before they choose one.
 - If people do not know the difference between the kinds: **Category page with a buying guide** (`category-with-buying-guide`). It explains two or three kinds in plain words, then opens the right shelf.
 - If one need takes products from several categories: **Shop by need or room** (`by-need-or-room`). "Too hot at night" brings the duvet, the sheet and the pillow together.
+- If people buy for somebody else and know the person and the budget, not the product: **Gift guide by person and price** (`gifts-by-person-and-price`). Person, price limit and occasion narrow one page, and nobody has to think in departments.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | All collections page | Picture, department or first letter | No, categories only | One, or two through a group | A little: pictures and synonyms | Low: made from the data |
 | Category page with a buying guide | What suits them | No | One, after reading | Most of all | High: written and kept true |
 | Shop by need or room | Problem, occasion or room | No | One, to a mixed page | Much, if the need is listed | High: every product gets tags |
+| Gift guide by person and price | Person, budget, occasion | Yes, below the choices | None, it narrows in place | Much: a reason per gift | High: tags for person, occasion |
 
 ## Options
 
@@ -66,6 +68,11 @@ Explains the two or three kinds in plain words, each with a button to its shelf.
 Entrances such as "Too hot at night" or "Guest room" stand beside the usual groups. Best for: Shops where one problem or occasion takes several products: home, health, sport, gifts, hardware. Avoid when: Products are bought one at a time by type, such as books or printer ink.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/by-need-or-room.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/by-need-or-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/by-need-or-room-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/by-need-or-room.html)
 
+### 8. Gift guide by person and price (`gifts-by-person-and-price`)
+
+Choose who the gift is for, a price limit and the occasion. The same page narrows each time. Best for: Shops where many orders are presents: home, fashion, toys, food, books, jewellery, experiences. Avoid when: People buy for themselves, or fewer than about 20 products make good presents. Then a single collection called Gifts is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/gifts-by-person-and-price.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/gifts-by-person-and-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/gifts-by-person-and-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/gifts-by-person-and-price.html)
+
 ## Pitfalls
 
 - A large campaign picture above the subcategories. People came to choose, and have to scroll first.
@@ -78,9 +85,10 @@ Entrances such as "Too hot at night" or "Guest room" stand beside the usual grou
 - Losing the place on the page after going back from a shelf.
 - The same thing filed in one group only. A cot sheet belongs in Sheets and in Kids.
 - A page of all collections that shows empty ones, "Home page" or "Test" because the shop system lists everything. Choose what appears.
+- A gift page that lists prices up to $400 to somebody with $50 in mind. Ask for the limit next to the person.
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Advert slots and sponsored items](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md), [Collection editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md), [AI shopping and picture search](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-shopping.md), [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md), [Book and author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-pages.md), [Room planners and paint previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Gift cards and vouchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md), [Gift registries](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md), [Advert slots and sponsored items](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md), [Collection editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md), [AI shopping and picture search](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-shopping.md), [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md), [Book and author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-pages.md), [Room planners and paint previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=shop-category-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.json

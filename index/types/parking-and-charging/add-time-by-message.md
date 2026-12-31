@@ -75,5 +75,5 @@ This is the real place for it: the messages app fills the screen. As a text mess
 ## Also consider
 
 - [Parking time dial](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/time-dial.md): Turn a ring to set the time. After paying, the same ring runs down, and turning it adds more.
-- [Special messages in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md): Show and send what is not plain talk: cards that act, system notes, forwards, translations and videos.
+- [Special messages in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md): Show and send what is not plain talk: cards, forms, places, contacts, money, forwards, translations and videos.
 - [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.

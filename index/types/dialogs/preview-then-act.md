@@ -3,7 +3,7 @@
 
 A large window with a few steps on the left and the result on the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Creating an invoice, export, label or template from a page.

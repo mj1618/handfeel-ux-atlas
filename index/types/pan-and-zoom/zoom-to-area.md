@@ -3,7 +3,7 @@
 
 Press a room, on the plan or in the list, and it fills the view. One button leads back.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things with clear parts: floors, venues, sites, body maps, process charts, org charts

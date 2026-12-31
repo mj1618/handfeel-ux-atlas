@@ -77,4 +77,5 @@ A menu at the top chooses the table. Each column is a block: name, then type and
 
 - [Visual table designer on a diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/design-on-diagram.md): Drag from one table to another to link them; it asks in words how they belong.
 - [Custom field manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/custom-field-manager.md) in Form and field builders: A table of the fields on your records, with how full each is and where it is used.
+- Alternative to [Record types and data model editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/record-types-and-links.md) in Database browsers: Add kinds of record, give them fields and link them in plain sentences. See it all as a diagram.
 - Alternative to [Schema change preview (migration review)](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/schema-change-preview.md): Each change in words: what breaks, what is lost, then one button to run them all.

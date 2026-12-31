@@ -73,6 +73,6 @@ Small drawing on top, lines below, count and large button near the thumb. Only t
 
 ## Also consider
 
-- [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md): Do one job on site or in the workshop, write down what was done, and have it signed off.
+- [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md): Do a job on site or in the workshop, write down what was done, and have it signed off.
 - [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md): Go through the same checks on the spot, record what is wrong with proof, and get it put right.
 - [Production order](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/production-order-page.md): One batch on a page: how many are made, which parts are missing, what to do next.

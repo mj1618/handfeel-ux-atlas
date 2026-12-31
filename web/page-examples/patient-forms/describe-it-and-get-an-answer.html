@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Describe the problem, get an answer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1,h2,p,ul,ol{margin:0}h1{font-size:var(--fs-24);line-height:1.2}h1[tabindex="-1"]:focus{outline:none}
+.page{max-width:640px;margin:0 auto;padding:var(--sp-8) var(--sp-4) var(--sp-12);display:grid;gap:var(--sp-8)}
+.page>*{min-width:0}.page header{display:grid;gap:var(--sp-2)}
+form{display:grid;gap:var(--sp-8);min-width:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend,.lab{font-size:var(--fs-16);font-weight:var(--fw-strong);padding:0;margin-bottom:var(--sp-3)}
+.signs{padding:0;list-style:none;border-top:1px solid var(--line)}.signs li{padding:var(--sp-3) 0;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--sp-3)}.two .ui-btn{white-space:normal;height:auto;min-height:48px}
+.ok{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2);align-items:center;color:var(--text-muted)}.ok .ui-link{min-height:24px}.ok .ui-icon{color:var(--good);flex:none}
+.segs{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.segs .ui-choice{border:1px solid var(--line-press);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);min-height:44px;align-items:center}.segs .ui-choice:has(:checked){border-color:var(--accent);background:var(--wash-accent)}
+.qs{display:grid;gap:var(--sp-5)}.qs legend{font-size:var(--fs-14);font-weight:var(--fw-medium);margin-bottom:var(--sp-2)}.qs .ui-error,.gap{margin-top:var(--sp-2)}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);padding:0;list-style:none}.pics li{position:relative;display:grid;gap:var(--sp-1);align-content:start}.pics svg.ph,.pics img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-md)}.pics .x{position:absolute;top:var(--sp-1);right:var(--sp-1);background:var(--surface);color:var(--text)}
+.pics label{display:grid;place-items:center;align-content:center;gap:var(--sp-1);aspect-ratio:4/3;border:1px dashed var(--line-field);border-radius:var(--r-md);cursor:pointer;text-align:center;font-weight:var(--fw-medium);font-size:var(--fs-13)}.pics label:hover{background:var(--wash-1)}.pics label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.skin{fill:color-mix(in oklab,color-mix(in oklab,var(--c2) 45%,var(--c4)) 42%,light-dark(var(--surface),var(--text)))}.back{fill:color-mix(in oklab,var(--c1) 22%,light-dark(var(--surface),var(--text)))}.spot{fill:color-mix(in oklab,var(--c2) 62%,light-dark(var(--surface),var(--text)))}.shade{fill:color-mix(in oklab,var(--c2) 30%,color-mix(in oklab,var(--c4) 30%,light-dark(var(--surface),var(--text))))}
+.letter{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5);display:grid;gap:var(--sp-4)}.letter h2{font-size:var(--fs-16)}.letter ul{padding-left:var(--sp-5);display:grid;gap:var(--sp-1)}
+.end{font-size:var(--fs-13);color:var(--text-muted)}
+@media(max-width:640px){.page{padding-top:var(--sp-5);gap:var(--sp-6)}h1{font-size:22px}#send{width:100%}.pics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="page" id="page"></main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], E = ui.escape, st = ui.state, ic = ui.icon
+const SIGNS = ['Lips, mouth, throat or tongue suddenly swollen', 'Breathing very fast, or struggling to breathe', 'Throat feels tight, or hard to swallow', 'Skin, tongue or lips blue, grey or pale', 'Suddenly very confused, drowsy or dizzy', 'Somebody has fainted and cannot be woken']
+const NOW_WORDS = /(can'?t|cannot|can’t|hard to|struggl\w* to|trouble) (breath\w*|swallow\w*)|swollen (tongue|throat|lips?)|chest pain|faint(ed)?\b|passed out/i
+const TOPICS = { skin: 'Skin', back: 'Back or joints', cough: 'Cough or cold', tummy: 'Stomach', other: 'Something else' }
+const COMMON = [['since', 'Since when?', ['Today', '2 or 3 days', 'About a week', 'Longer']], ['fever', 'Do you have a fever?', ['Yes', 'No', 'Not measured']]]
+const ASK = {
+  skin: [COMMON[0], ['feel', 'How does it feel?', ['Itches', 'Hurts', 'Neither']], ['spread', 'Is it spreading?', ['Yes', 'No', 'Not sure']], COMMON[1]],
+  back: [COMMON[0], ['leg', 'Does the pain go down a leg?', ['Yes', 'No']], ['sleep', 'Does it wake you at night?', ['Yes', 'No']]],
+  cough: [COMMON[0], ['wet', 'What kind of cough?', ['Dry', 'With mucus', 'No cough']], COMMON[1]],
+  tummy: [COMMON[0], ['drink', 'Can you keep water down?', ['Yes', 'No']], COMMON[1]],
+  other: [COMMON[0], ['worse', 'Is it getting worse?', ['Yes', 'No', 'Not sure']]] }
+const PH = [(b = '') => `<svg class="ph" viewBox="0 0 200 150" role="img" aria-label="Photo: raised patches on a forearm"><g ${b}><rect class="back" width="200" height="150"/><path class="skin" d="M-10 58C50 34 130 40 210 22v82C140 122 60 128-10 118z"/><path class="shade" d="M-10 104c70 12 150 4 220-14v14C140 122 60 128-10 118z"/><ellipse class="spot" cx="58" cy="78" rx="17" ry="10"/><ellipse class="spot" cx="92" cy="64" rx="12" ry="8"/><ellipse class="spot" cx="104" cy="88" rx="20" ry="9"/><ellipse class="spot" cx="142" cy="66" rx="14" ry="10"/><ellipse class="spot" cx="78" cy="98" rx="8" ry="5"/><ellipse class="spot" cx="160" cy="86" rx="8" ry="6"/></g></svg>`,
+  () => `<svg class="ph" viewBox="0 0 200 150" role="img" aria-label="Photo: one patch from close up"><rect class="skin" width="200" height="150"/><path class="shade" d="M0 132c70 10 140 4 200-10v28H0z"/><ellipse class="spot" cx="96" cy="70" rx="62" ry="38"/><ellipse class="skin" cx="102" cy="68" rx="24" ry="13"/><ellipse class="spot" cx="178" cy="24" rx="20" ry="12"/></svg>`]
+const a = { text: '', topic: '', q: {}, pics: [], tel: '0491 570 156', kind: 'text' }
+const full = () => Object.assign(a, { text: 'Red, raised patches on my left arm since Saturday. They itch and move around. I started a new washing powder last week.', topic: 'skin', q: { since: '2 or 3 days', feel: 'Itches', spread: 'No' }, pics: [{ n: 0 }, { n: 1 }] })
+const show = (html, focus = true) => { $('#page').innerHTML = html; if (focus) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }) } ui.settle($('#page')) }
+const END = '<p class="end">Example data, not medical advice.</p>'
+/* 1: danger signs, before anything is written */
+function check(focus) {
+  show(`<header><h1 tabindex="-1">Does any of this fit right now?</h1><p>For you, or the person you are asking for.</p></header>
+    <ul class="signs">${SIGNS.map(s => `<li>${s}</li>`).join('')}</ul>
+    <div class="two"><button class="ui-btn ui-btn--xl" id="yes">Yes, at least one</button><button class="ui-btn ui-btn--xl" id="no">No, none of these</button></div>${END}`, focus)
+  $('#yes').onclick = () => urgent(); $('#no').onclick = () => write(true) }
+function urgent(focus = true) {
+  show(`<header><h1 tabindex="-1">Call the emergency number now</h1><p>Do not wait for an answer from us. Nobody reads this form in time.</p></header>
+    <div class="two"><a class="ui-btn ui-btn--primary ui-btn--xl" href="#call">${ic('phone')}Call emergency</a><button class="ui-btn ui-btn--xl" id="back">I pressed yes by mistake</button></div>
+    <p>If you can, stay with somebody until help is there.${a.text ? ' What you wrote is kept.' : ''}</p>${END}`, focus)
+  $('#back').onclick = () => check(true); $('[href="#call"]').onclick = e => e.preventDefault() }
+/* 2: the problem, questions about it, photos */
+function write(focus) {
+  show(`<header><h1 tabindex="-1">Describe the problem</h1><p>A doctor or nurse answers in writing by <b>6 pm tomorrow, Tuesday 29 December</b>.</p><p class="ok ui-small">${ic('check-circle', 'sm')}<span>No danger signs</span><button class="ui-link" type="button" id="again">Check again</button></p></header>
+  <form id="f" novalidate>
+    <div class="ui-field"><label class="lab" for="text" style="margin:0">What is wrong, and what have you tried?</label><textarea class="ui-textarea" id="text" rows="3" aria-describedby="text-h text-e">${E(a.text)}</textarea><p class="ui-help" id="text-h">Your own words are fine. Say where it is and what makes it better or worse.</p><p class="ui-error" id="text-e" hidden>${ic('alert', 'sm')}<span>Write a sentence or two, such as “itchy patches on my arm since Saturday”</span></p>
+      <div class="ui-alert ui-alert--bad" id="now" role="alert" hidden>${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Is this happening right now?</p><p>You wrote “<span id="now-w"></span>”.</p></div><button class="ui-btn ui-btn--sm" type="button" id="now-y">Yes, now</button><button class="ui-btn ui-btn--sm" type="button" id="now-n">No</button></div></div>
+    <div role="group" aria-labelledby="pics-l"><p class="lab" id="pics-l">Photos <span class="ui-label__hint">Optional, up to 3</span></p><ul class="pics" id="pics"></ul><p class="ui-help gap">One from an arm’s length and one from close up, in daylight. Only the clinic sees them.</p></div>
+    <fieldset id="topic"><legend>What is it about?</legend><div class="segs">${Object.entries(TOPICS).map(([k, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="topic" value="${k}" ${a.topic === k ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div><p class="ui-error gap" id="topic-e" hidden>${ic('alert', 'sm')}<span>Choose one. It decides which questions follow</span></p></fieldset>
+    <div class="qs" id="qs"></div>
+    <fieldset><legend>How should we answer?</legend><div class="segs"><label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="text" ${a.kind === 'text' ? 'checked' : ''}><span>In writing</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="call" ${a.kind === 'call' ? 'checked' : ''}><span>Call me</span></label></div>
+      <div class="ui-field" style="margin-top:var(--sp-4)"><label class="ui-label" for="tel">Mobile</label><input class="ui-input" id="tel" inputmode="tel" value="${E(a.tel)}" aria-describedby="tel-h"><p class="ui-help" id="tel-h"></p></div></fieldset>
+    <div style="display:grid;gap:var(--sp-3);justify-items:start"><button class="ui-btn ui-btn--primary ui-btn--xl" id="send">Send to the clinic</button><p class="ui-help">This does not book a visit. If you need one, we offer you a time.</p></div>
+  </form>${END}`, focus)
+  questions(); photos(); how()
+  $('#again').onclick = () => check(true)
+  let told = ''
+  $('#text').oninput = e => { a.text = e.target.value; $('#text-e').hidden = true; e.target.removeAttribute('aria-invalid'); const w = a.text.match(NOW_WORDS)?.[0]; if (w && w !== told) { $('#now-w').textContent = w; $('#now').hidden = false } if (!w) $('#now').hidden = true }
+  $('#now-y').onclick = () => urgent(); $('#now-n').onclick = () => { told = a.text.match(NOW_WORDS)?.[0]; $('#now').hidden = true; $('#text').focus() }
+  $('#topic').onchange = e => { a.topic = e.target.value; $('#topic-e').hidden = true; questions() }
+  $('#qs').onchange = e => { a.q[e.target.name] = e.target.value; const r = $(`#e-${e.target.name}`); if (r) r.hidden = true }
+  $$('[name=kind]').forEach(r => r.onchange = () => { a.kind = r.value; how() }); $('#tel').oninput = e => a.tel = e.target.value
+  $('#f').onsubmit = e => { e.preventDefault(); const bad = errors(); if (bad) { bad.focus(); return } if (!$('#now').hidden) { $('#now-y').focus(); return } sent(true) } }
+const how = () => { $('#tel-h').textContent = a.kind === 'call' ? 'We call between 8 am and 6 pm tomorrow, from a hidden number.' : 'You get a text when the answer is there. The answer itself is not in the text.' }
+function questions() { $('#qs').hidden = !a.topic; $('#qs').innerHTML = (ASK[a.topic] || []).map(([k, t, o]) => `<fieldset><legend>${t}</legend><div class="segs">${o.map(x => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${k}" value="${x}" ${a.q[k] === x ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div><p class="ui-error gap" id="e-${k}" hidden>${ic('alert', 'sm')}<span>Choose one</span></p></fieldset>`).join('') }
+function errors() { const no = a.text.trim().length < 12, open = (ASK[a.topic] || []).filter(([k, , o]) => !o.includes(a.q[k])); $('#text-e').hidden = !no; $('#text').setAttribute('aria-invalid', no); $('#topic-e').hidden = !!a.topic; open.forEach(([k]) => $(`#e-${k}`).hidden = false)
+  return no ? $('#text') : !a.topic ? $('[name=topic]') : open.length ? $(`[name="${open[0][0]}"]`) : null }
+const pic = p => p.src ? `<img src="${p.src}" alt="Your photo">` : PH[p.n](p.bad ? 'style="filter:blur(7px)"' : '')
+function photos() { $('#pics').innerHTML = a.pics.map((p, i) => `<li>${pic(p)}<button class="ui-btn ui-btn--sm ui-btn--icon x" type="button" data-x="${i}" aria-label="Remove photo ${i + 1}">${ic('x', 'sm')}</button>${p.bad ? `<p class="ui-error">${ic('alert', 'sm')}<span>Blurred. Hold still and take it again</span></p>` : ''}</li>`).join('') + (a.pics.length < 3 ? `<li><label>${ic('image')}<span>Add a photo</span><input class="ui-sr" type="file" accept="image/*" id="file"></label></li>` : '')
+  $$('[data-x]').forEach(b => b.onclick = () => { const i = +b.dataset.x, [gone] = a.pics.splice(i, 1); photos(); $('#file').focus(); ui.toast('Photo removed', { action: 'Undo', onAction() { a.pics.splice(i, 0, gone); photos() } }) })
+  if ($('#file')) $('#file').onchange = e => { const f = e.target.files[0]; if (!f) return; if (!f.type.startsWith('image/')) { ui.toast('That is not a picture. Choose a JPG, PNG or HEIC file.', { kind: 'bad' }); return } a.pics.push({ src: URL.createObjectURL(f) }); photos(); ($('#file') || $('[data-x]')).focus(); ui.say('Photo added') } }
+/* 3: sent, with the hour of the answer */
+let timer
+const asked = () => `<div><dt>You wrote</dt><dd>${E(a.text)}</dd></div>${(ASK[a.topic] || []).map(([k, t]) => `<div><dt>${t}</dt><dd>${E(a.q[k] || 'Not answered')}</dd></div>`).join('')}<div><dt>Photos</dt><dd>${a.pics.length || 'None'}</dd></div>`
+function sent(focus) {
+  show(`<header><h1 tabindex="-1">Sent. You get an answer by 6 pm tomorrow</h1><p>${a.kind === 'call' ? `We call ${E(a.tel)} on Tuesday 29 December, before 6 pm.` : `We text ${E(a.tel)} when it is there, on Tuesday 29 December at the latest.`} You do not have to do anything.</p></header>
+    <ol class="ui-timeline"><li class="is-done"><span>Sent</span><time>Mon 28 Dec, 11:05 am</time></li><li class="is-now"><b>Waiting for a nurse to read it</b><time>Usually within 2 hours</time></li><li class="is-next"><span>${a.kind === 'call' ? 'Call' : 'Answer in writing'}</span><time>By Tue 29 Dec, 6 pm</time></li></ol>
+    <div class="ui-alert ui-alert--warn">${ic('phone')}<div class="ui-alert__body"><p class="ui-alert__title">If it gets worse, do not wait</p><p>Call 03 5550 1234. With trouble breathing or swelling in the face, call the emergency number.</p></div></div>
+    <section><h2 class="lab">What we got</h2><dl class="ui-dl ui-dl--rows">${asked()}</dl></section>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn" id="add">Add something</button><button class="ui-btn ui-btn--danger-quiet" id="wd">Take it back</button></div>${END}`, focus)
+  $('#add').onclick = () => { clearTimeout(timer); write(true) }; $('#wd').onclick = () => { clearTimeout(timer); show('<div class="ui-empty"><h1 class="ui-title" tabindex="-1">Taken back</h1><p>Nobody at the clinic reads it now. What you wrote is kept for 7 days.</p><div class="ui-empty__actions"><button class="ui-btn" id="re">Open it again</button></div></div>'); $('#re').onclick = () => write(true) }
+  if (focus) timer = setTimeout(() => ui.toast('The clinic has answered', { ms: 0, action: 'Read the answer', onAction: () => answer(true) }), 5000) }
+/* 4: the answer, and one more question */
+function answer(focus) {
+  show(`<header><h1 tabindex="-1">Your answer from the clinic</h1><p class="ui-muted">Dr Amara Nwosu, Monday 28 December, 2:40 pm</p></header>
+    <article class="letter"><p>Hello Rosalind, thank you for the clear photos. This looks like hives. They usually get better within a few days.</p>
+      <div><h2>What you can do</h2><ul><li>Ask a pharmacist about an antihistamine. Tell them which medicines you take.</li><li>Go back to your old washing powder.</li></ul></div>
+      <div><h2>Write or call us if</h2><ul><li>it is no better after 2 days</li><li>it spreads, or keeps coming back</li><li>you get a fever and feel unwell</li></ul></div></article>
+    <div class="ui-field" id="back-f"><label class="ui-label" for="more">Something not clear?</label><textarea class="ui-textarea" id="more" rows="2"></textarea><p class="ui-help">You can write back until Monday 4 January.</p></div>
+    <div class="ui-row ui-row--wrap" id="acts"><button class="ui-btn ui-btn--primary" id="clear">This answers it</button><button class="ui-btn" id="reply">Send a question</button></div>
+    <details><summary>What you sent</summary><dl class="ui-dl ui-dl--rows">${asked()}</dl></details>${END}`, focus)
+  const end = t => { $('#back-f').remove(); $('#acts').innerHTML = `<p class="ok" tabindex="-1" id="fin">${ic('check-circle')}<span>${t}</span></p>`; $('#fin').focus() }
+  $('#clear').onclick = () => end('Closed. The answer stays in your messages.')
+  $('#reply').onclick = () => { const t = $('#more').value.trim(); if (!t) { $('#more').focus(); return } end(`Sent: “${E(t)}”. You get an answer by 6 pm tomorrow.`) } }
+if (st !== 'empty' && st !== 'start') full()
+if (st === 'default') a.q.fever = 'No'
+if (st === 'start') check(false); else if (st === 'call-now') urgent(false); else if (st === 'sent' || st === 'answered') { a.q.fever = 'No'; st === 'sent' ? sent(false) : answer(false) } else write(false)
+if (st === 'errors') { a.text = ''; $('#text').value = ''; errors() }
+if (st === 'blurred-photo') { a.pics[1] = { n: 0, bad: true }; photos() }
+if (st === 'danger-words') { a.text = 'Red patches on my arm, and it is hard to breathe.'; $('#text').value = a.text; $('#text').oninput({ target: $('#text') }) }
+</script>
+</body>
+</html>

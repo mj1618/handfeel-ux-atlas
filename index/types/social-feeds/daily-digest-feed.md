@@ -3,7 +3,7 @@
 
 Once a day, one finished page: open questions, the best posts, the rest as titles.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Busy members, company news and quiet communities where nobody wants to check all day.
@@ -83,6 +83,7 @@ The list of days becomes two buttons on top, "Day before" and "Day after". The l
 - [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - [AI summary inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
 - [Compact headline feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
+- Alternative to [Reader for websites you follow](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/websites-you-follow.md): Add any website by its address; new articles from all of them arrive in one list.
 - Alternative to [Daily briefing with an end](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/daily-briefing-cards.md) in Digests and briefings: Five things for today, one card at a time. After the last one you are done.
 
 ## Tested by agents, not by people

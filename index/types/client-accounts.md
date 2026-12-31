@@ -4,7 +4,7 @@
 Look after many client or branch accounts from one place.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: sub-accounts, agency account, agency dashboard, multi-account, reseller console, partner center, organisations, site list, manage sites, multisite, sites dashboard, tenant management, multi-company, organisation overview, managed accounts.
+6 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: sub-accounts, agency account, agency dashboard, multi-account, reseller console, partner center, organisations, site list, manage sites, multisite, sites dashboard, tenant management, multi-company, organisation overview, managed accounts, practice dashboard, accountant client list, accounting practice management, deadline tracker, due dates by client, compliance calendar, workload board, bookkeeper client list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,12 +14,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If new accounts are mostly alike: **New account from a template** (`new-from-template`). Pages and settings are there at once, and it says what is left to do.
 - If rules should be the same everywhere, with exceptions: **Settings inherited from the parent** (`inherited-settings`). Each value says where it comes from and how many accounts a change reaches.
 - If you pay one bill and pass it on: **One bill split by client** (`one-bill-split`). Each client’s share and what you keep are worked out to the cent.
+- If you do the same jobs for every client, and each has its date: **Deadline grid by client** (`deadline-grid`). One look shows what is late, what waits for the client, and which ones can go together.
 
 ## Compare
 
 | Option | One row is | Main use | Good number of accounts | Changes many at once | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | Client accounts table | A client | Every morning | 5 to several hundred | No, one by one | Very good | Medium |
+| Deadline grid by client | A client, jobs across | Work due, every day | 5 to a few hundred | Yes, one job for many | Good, open jobs per client | High: a job engine |
 | New account from a template | A template | Each new client | Any | No, one new account | Good | Medium |
 | Settings inherited from the parent | A setting | Now and then | 10 to thousands | Yes, all that follow | Good, one account at a time | High: rules for exceptions |
 | Same problem, many clients | A problem, clients inside | Clearing a pile | 10 to thousands | Yes, those you tick | Very good | High: safe bulk actions |
@@ -32,22 +34,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 All clients in one table: what is wrong in each, on top, with the button that fixes it. Best for: Agencies, bookkeepers, IT firms and head offices that start the day with “who needs me?”. Avoid when: You have two or three accounts. A switcher is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/clients-with-problems.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/clients-with-problems.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/clients-with-problems-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/clients-with-problems.html)
 
-### 2. New account from a template (`new-from-template`)
+### 2. Deadline grid by client (`deadline-grid`)
+
+Clients down, jobs across. Each cell has the due date and what holds it up. Tick several, run one job. Best for: Accountants, bookkeepers, payroll and any firm that does the same jobs for many clients. Avoid when: Every client gets different work. Use a project list or a calendar.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/deadline-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/deadline-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/deadline-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/deadline-grid.html)
+
+### 3. New account from a template (`new-from-template`)
 
 Pick a template, type the client’s name, and get an account with pages and settings in it. Best for: Agencies and franchises that set up the same kind of account again and again. Avoid when: Every client is different, or you add one a year.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/new-from-template.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/new-from-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/new-from-template-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/new-from-template.html)
 
-### 3. Settings inherited from the parent (`inherited-settings`)
+### 4. Settings inherited from the parent (`inherited-settings`)
 
 Set it once for all accounts. Each setting says where it comes from and who has their own. Best for: Rules that should hold everywhere, with a few exceptions: sign-in, data, reminders. Avoid when: Accounts have nothing in common, or there is only one level.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/inherited-settings.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/inherited-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/inherited-settings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/inherited-settings.html)
 
-### 4. Same problem, many clients (`same-problem-together`)
+### 5. Same problem, many clients (`same-problem-together`)
 
 One block per problem with every client that has it, and one button that fixes them all. Best for: Teams with many accounts, where cards, domains or updates fail in several at once. Avoid when: You think client by client, or each problem needs its own judgement.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/same-problem-together.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/same-problem-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/same-problem-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/same-problem-together.html)
 
-### 5. One bill split by client (`one-bill-split`)
+### 6. One bill split by client (`one-bill-split`)
 
 The one bill you pay, shared out: what each client costs you and what they pay. Best for: Agencies and head offices that pay for all accounts and pass the cost on. Avoid when: Each client pays the product directly.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/one-bill-split.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/one-bill-split.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/one-bill-split-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/one-bill-split.html)
@@ -63,9 +70,10 @@ The one bill you pay, shared out: what each client costs you and what they pay. 
 - Shares that do not add up to the bill, because each was rounded by itself.
 - Copying customers and messages with a template. Copy pages and settings only.
 - Showing one client’s name in an email to another.
+- A grid of coloured squares. Write the date and what is missing, and colour only what is late.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md), [Handing work over to a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md), [Handing work over to a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=client-accounts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.json

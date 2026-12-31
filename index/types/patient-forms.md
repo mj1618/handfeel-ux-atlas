@@ -4,13 +4,14 @@
 Register, ask for a time or medicine, and be ready before the visit.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: new patient form, patient intake, admission form, demographics form, patient registration form, book an appointment, appointment request, refill request, prescription refill, repeat prescription order, refill reminder and pharmacy order, renewal, telehealth visit, telehealth call, telemedicine, telemed, video consultation, online consultation page, virtual waiting room, consent form, waiver, release form, research consent, informed consent, e-consent, consent for research study.
+10 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: new patient form, patient intake, admission form, demographics form, patient registration form, book an appointment, appointment request, refill request, prescription refill, repeat prescription order, refill reminder and pharmacy order, renewal, telehealth visit, telehealth call, telemedicine, telemed, video consultation, online consultation page, virtual waiting room, consent form, waiver, release form, research consent, informed consent, e-consent, consent for research study, online consultation, contact your surgery, ask a doctor online, e-consult.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If staff type in a new patient at the desk or by phone: **New patient form at the front desk** (`front-desk-registration`). One page, four things needed now, and a list of what can follow.
 - If people should ask for a time, but you do not show your calendar: **Appointment request form** (`appointment-request`). They mark all parts of days that suit them, and know they have no time yet.
+- If many problems can be answered without a visit: **Online consultation: describe it, get an answer** (`describe-it-and-get-an-answer`). Danger signs are checked first, then words, photos and a few questions are enough for an answer in writing by a stated hour.
 - If patients order medicines they already take: **Repeat prescription request** (`repeat-prescription`). It knows what runs out, ticks it, and says when something cannot be ordered.
 - If new patients fill in their own details before the visit: **Patient registration by link, step by step** (`registration-by-link`). One topic per page on a phone, saved as they go, with the card read from a photo.
 - If you need a signed yes to a treatment, an activity or a study: **Consent form with signature** (`consent-and-sign`). The text and the signature are on one page, with a real way to say no.
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Appointment request form | Patient | One page with a time grid | 1 to 2 minutes | Clinic answers with a time | Good | Low |
 | Repeat prescription request | Patient | List with days left | Seconds | Doctor approves, pharmacy packs | Made for it | High: stock, pharmacy |
 | Patient registration by link, step by step | Patient | One topic per page | About 5 minutes | Checked, then sent | Made for it | Medium |
+| Online consultation: describe it, get an answer | Patient | Danger check, then one page | 3 to 5 minutes | Answer in writing by an hour | Good, photos from the camera | High: triage, messages |
 | Consent form with signature | Patient or parent | Text beside signature | 2 to 5 minutes | Signed copy for both | Good, text then signature | Medium |
 | Video visit: device check and waiting room | Patient | Check, wait, call | 1 minute, then waiting | Call opens by itself | Made for it | High: video |
 | Approve repeat prescriptions in a batch | Doctor | Two piles: look, within limits | Very fast | Sent to the pharmacy | Fair, rows stack | High: rules |
@@ -55,27 +57,32 @@ Shows how many days each medicine lasts, ticks what runs out, and orders it. Bes
 One topic per page on your own phone, saved as you go, checked at the end. Best for: New patients before their first visit, from a text message. Avoid when: Somebody stands at the desk and staff can type faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/registration-by-link.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/registration-by-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/registration-by-link-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/registration-by-link.html)
 
-### 5. Consent form with signature (`consent-and-sign`)
+### 5. Online consultation: describe it, get an answer (`describe-it-and-get-an-answer`)
+
+Check for danger signs, describe the problem with photos, and get an answer in writing by a set hour. Best for: Clinics that settle rashes, coughs, questions and results without a visit. Avoid when: Nobody can read requests within a working day, or every request ends in a visit anyway: ask for a time instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/describe-it-and-get-an-answer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/describe-it-and-get-an-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/describe-it-and-get-an-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/describe-it-and-get-an-answer.html)
+
+### 6. Consent form with signature (`consent-and-sign`)
 
 Read what is done and what can go wrong, tick what is true, and sign beside it. Best for: Treatments, waivers and releases that fit on one page. Avoid when: The text is long or the decision hard: add questions to check.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-and-sign.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/consent-and-sign.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/consent-and-sign-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/consent-and-sign.html)
 
-### 6. Video visit: device check and waiting room (`video-visit-waiting-room`)
+### 7. Video visit: device check and waiting room (`video-visit-waiting-room`)
 
 Check camera and sound, wait and see how late it is, then the call opens. Best for: Patients who join a video visit by link, at a booked time. Avoid when: A quick call between colleagues: no waiting room is needed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-waiting-room.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/video-visit-waiting-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/video-visit-waiting-room-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/video-visit-waiting-room.html)
 
-### 7. Approve repeat prescriptions in a batch (`approve-repeats`)
+### 8. Approve repeat prescriptions in a batch (`approve-repeats`)
 
 Requests within your limits go in one press. The others say why they need a look. Best for: Doctors and pharmacists with 10 or more requests a day. Avoid when: A few a week: a plain list is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/approve-repeats.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/approve-repeats.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/approve-repeats-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/approve-repeats.html)
 
-### 8. Video visit with notes beside (`video-visit-with-notes`)
+### 9. Video visit with notes beside (`video-visit-with-notes`)
 
 The patient on the left, your note, the record and messages on the right. Best for: Clinicians who see patients by video and write during the call. Avoid when: Group sessions, or visits where nothing is written down.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-with-notes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/video-visit-with-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/video-visit-with-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/video-visit-with-notes.html)
 
-### 9. Consent with questions to check (`consent-with-questions`)
+### 10. Consent with questions to check (`consent-with-questions`)
 
 One idea per page, then a question. What was not clear goes to the doctor. Best for: Research studies, operations and decisions with serious risks. Avoid when: Small, usual treatments: one page with a signature is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-with-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/consent-with-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/consent-with-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/consent-with-questions.html)

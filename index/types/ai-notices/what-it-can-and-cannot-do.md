@@ -79,3 +79,4 @@ It can first, It cannot below, the box stays at the bottom.
 - [Prompt home with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
 - [AI disclaimer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-disclaimer.md): A short line that says the AI can be wrong, and best of all names what to check.
 - [AI refusal message](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-refusal-message.md): Says what it will not do and why in one sentence, then offers what works or a person.
+- Alternative to [AI use by feature page](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/ai-use-by-feature.md) in Legal and policy pages: One row for each AI feature: what it does, what it sees, who checks it, and a switch.

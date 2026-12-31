@@ -3,7 +3,7 @@
 
 One row per patient: last visit, next visit and what is due. The latest due one is first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Practices, clinics, therapists and vets with patients who come back.
@@ -78,5 +78,6 @@ Each row turns into a block: name and birth date, last visit, what is due; on th
 - [Patient search box](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/find-patient.md) in Patient records and visit notes: One box takes a name, birth date, phone or number and warns about namesakes.
 - [Customers table](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/customers-table.md) in Customer, company and lead lists: Name, contact, orders, spent and last order in one table; a row opens the customer.
 - [Ward list by early warning score](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/ward-list.md): Everybody on the ward with one score. The sickest is on top, late checks are red.
+- Alternative to [Recall list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/due-but-not-booked.md): Who is due for a check and has no visit: call, text or book in the row. Whoever books leaves the list.
 - Alternative to [Student list](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records/student-list.md) in Student lists and records: One row per student: class, what to know, first contact and state. One search box finds them.
 - Alternative to [Batch eligibility check](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/batch-eligibility-check.md) in Medical bills and insurance claims: All of tomorrow’s patients are checked overnight. The few with a problem stand on top.

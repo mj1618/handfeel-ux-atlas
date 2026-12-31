@@ -3,7 +3,7 @@
 
 One row per client firm: plan, state, seats used, monthly price and last activity.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software sold to firms, where staff ask who is on trial, who is late and who stopped using it
@@ -89,3 +89,4 @@ Figures scroll sideways. Each firm is a card with name, owner, price, plan, last
 - [Accounts at risk, by reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/accounts-that-need-help.md): Failed payments, stuck trials and quiet firms, each with why and the next step in the row.
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
 - [Saved view tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
+- Alternative to [Sellers and fees for the marketplace owner](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/sellers-and-their-fees.md): Approve new shops, set the fee for one or a group, and pause a shop with its open orders in view.

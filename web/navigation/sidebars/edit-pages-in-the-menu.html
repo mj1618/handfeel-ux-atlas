@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rename and add pages in the menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .app { display: grid; grid-template-columns: 272px minmax(0, 1fr); min-height: 100dvh; background: var(--surface); } .side { position: sticky; top: 0; display: flex; flex-direction: column; min-width: 0; height: 100dvh; background: var(--bg); border-right: 1px solid var(--line); } .side__top { padding: 12px 12px 8px; display: flex; align-items: center; } .side__scroll { flex: 1; min-height: 0; padding: 0 12px 24px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-press) transparent; } .side__end { padding: 8px 12px 12px; border-top: 1px solid var(--line); }
+  .brand { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 6px; font-weight: var(--fw-strong); } .side__x { display: none; } .side .ui-nav__item:focus-visible { outline-offset: -2px; } .side .ui-nav__item { overflow-wrap: anywhere; }
+  .topbar { display: none; } .page { max-width: 760px; } .page h1:focus { outline: 0; } .page p { font-size: var(--fs-16); line-height: 26px; max-width: 62ch; margin: 0; } .page ul { margin: 0; padding: 0; list-style: none; } .page li { border-top: 1px solid var(--line); } .page li a { display: flex; align-items: center; min-height: 44px; }
+  .label { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 4px; padding-left: 8px; min-height: 28px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+  /* ---- this option: rows with their own actions ---- */
+  .tree, .tree ul { margin: 0; padding: 0; list-style: none; } .tree li { margin-top: 1px; }
+  .row { position: relative; display: flex; align-items: flex-start; border-radius: var(--r-md); --_x: calc(var(--_l, 0) * 16px); } .tree ul { --_l: 1; } .tree ul ul { --_l: 2; } .tree ul ul ul { --_l: 3; } .row:hover, .row:has([aria-expanded="true"].act) { background: var(--wash-1); } .row:has([aria-current]) { background: var(--wash-2); }
+  .row > a { flex: 1; min-width: 0; box-sizing: border-box; min-height: 32px; padding: 6px 4px 6px calc(30px + var(--_x)); line-height: 20px; color: inherit; text-decoration: none; border-radius: var(--r-md); overflow-wrap: anywhere; touch-action: pan-y; } .row > a[aria-current] { font-weight: var(--fw-medium); } .row > a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .twist { position: absolute; z-index: 1; left: calc(3px + var(--_x)); top: 4px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; } .twist:hover { background: var(--wash-3); } .twist .ui-icon { transition: rotate var(--dur-1); } .twist[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  .act { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin: 2px 2px 2px 0; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; opacity: 0; } .act:hover, .act[aria-expanded="true"] { background: var(--wash-3); color: var(--text); } .row:hover .act, .row:focus-within .act, .act[aria-expanded="true"] { opacity: 1; }
+  .row input { flex: 1; min-width: 0; margin: 2px 2px 2px calc(24px + var(--_x)); height: 28px; padding: 0 5px; box-sizing: border-box; border: 1px solid var(--accent); border-radius: var(--r-sm); background: var(--surface); color: var(--text); font: inherit; outline: 2px solid color-mix(in oklab, var(--accent) 30%, transparent); }
+  .row.is-moved { opacity: 1; color: var(--text-muted); } .row[data-drop="in"] { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .row[data-drop="before"]::after, .row[data-drop="after"]::after { content: ""; position: absolute; left: calc(26px + var(--_x)); right: 4px; height: 2px; border-radius: 2px; background: var(--accent); } .row[data-drop="before"]::after { top: -2px; } .row[data-drop="after"]::after { bottom: -2px; }
+  .ghost { position: fixed; z-index: 50; max-width: 220px; padding: 6px 12px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); pointer-events: none; } .is-dragging, .is-dragging * { cursor: grabbing !important; }
+  .none { padding: 4px 8px 4px 30px; color: var(--text-muted); font-size: var(--fs-13); } #to { max-height: 46vh; overflow-y: auto; } #to .ui-choice { padding-left: calc(12px + var(--_l, 0) * 20px); }
+  @media (hover: none), (max-width: 767px) { .act--add { display: none; } #menu kbd { display: none; } #to .ui-choice { min-height: 44px; } .act { opacity: 1; width: 44px; height: 44px; margin: 0; } .row > a { min-height: 44px; padding-block: 12px; padding-left: calc(40px + var(--_x)); } .twist { width: 40px; height: 44px; top: 0; left: var(--_x); } .row input { height: 40px; margin-left: calc(34px + var(--_x)); font-size: 16px; } .label .ui-btn { min-width: 44px; } }
+  @media (max-width: 767px) { .app { display: block; } .topbar { display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; } .topbar b { flex: 1; min-width: 0; } .drawer { background: var(--bg); } .drawer .side { position: static; width: 100%; height: 100%; border: 0; } .drawer .side__x { display: inline-flex; } .page { padding: 20px 16px 40px; } .side .ui-nav__item { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Main">
+    <div class="side__top"><span class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fernhill Home</span><button class="ui-btn ui-btn--ghost ui-btn--icon side__x" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div>
+    <div class="side__scroll"><ul class="ui-nav" id="fixed"></ul>
+      <div class="label"><span id="pl">Shop pages</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="add" data-ui-tip="Add a page"><i data-ui-icon="plus sm"></i></button></div>
+      <ul class="tree" id="tree" aria-labelledby="pl"></ul></div>
+    <div class="side__end"><ul class="ui-nav"><li><a class="ui-nav__item" href="#settings"><i data-ui-icon="gear"></i><span>Settings</span></a></li></ul></div>
+  </nav>
+  <div><div class="topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="drawer" aria-label="Open the menu"><i data-ui-icon="menu"></i></button><b class="ui-truncate">Fernhill Home</b></div><main class="ui-page page" id="main"></main></div>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left drawer" id="drawer" aria-label="Menu"></dialog>
+<div class="ui-menu" id="menu" popover aria-label="Page"></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="move"><button class="ui-sheet__grip" type="button"></button><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="m-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices" role="radiogroup" aria-labelledby="m-t" id="to"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="ok">Move page</button></div></form></dialog>
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, I = ui.icon;
+  const FIXED = [['home', 'Home', 'home'], ['orders', 'Orders', 'receipt'], ['inbox', 'Inbox', 'inbox'], ['products', 'Products', 'tag'], ['customers', 'Customers', 'users']];
+  const P = (id, name, text, kids = [], lock) => ({ id, name, text, kids, lock });
+  const START = () => [P('front', 'Home page', 'The first thing people see: the winter sale, new products and four reviews.', [], true), P('about', 'About us', 'Two sisters, one shop in Bristol and a warehouse behind it.', [P('team', 'Our team', 'Who packs your order and who answers your questions.'), P('stores', 'Visit the shop', 'Opening times, a map and where to park.')]),
+    P('help', 'Help', 'Answers to what people ask most.', [P('delivery', 'Delivery and returns', 'What it costs, how long it takes and how to send something back.'), P('care', 'Care guides', 'How to look after what you bought.', [P('iron', 'Cast iron pans', 'Wash by hand, dry at once, rub in a little oil.'), P('linen', 'Linen', 'Wash at 40 degrees and dry it on a line.'), P('knives', 'Knives', 'Never in the dishwasher. Sharpen them twice a year.')]), P('contact', 'Contact us', 'Email, phone and a form.')]),
+    P('journal', 'Journal', 'Recipes and visits to the people who make our things.'), P('terms', 'Terms for business customers outside the country', 'Prices, taxes and delivery for companies that order from abroad.')];
+  let pages = START(), open = new Set(['about', 'help']), editing = null, at = 'delivery', target = null, made = 0, from = null;
+  /* find a page: its own list, its place in it, and the page it is inside */
+  const find = (id, list = pages, up = null) => { for (const [i, p] of list.entries()) { if (p.id === id) return { p, list, i, up }; const f = find(id, p.kids, p); if (f) return f; } };
+  const size = (p) => 1 + p.kids.reduce((n, k) => n + size(k), 0), holds = (p, id) => p.id === id || p.kids.some((k) => holds(k, id));
+  const row = (p) => { const o = open.has(p.id), k = p.kids.length; return `<li><div class="row" data-id="${p.id}">${k ? `<button class="twist" data-fold="${p.id}" aria-expanded="${o}" aria-label="Pages in ${esc(p.name)}">${I('chevron-right', 'sm')}</button>` : ''}${editing === p.id ? `<input value="${esc(p.name)}" aria-label="Name of the page" maxlength="80" autocomplete="off">` : `<a href="#${p.id}" draggable="false"${p.id === at ? ' aria-current="page"' : ''}>${esc(p.name)}</a><button class="act act--more" data-more="${p.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for ${esc(p.name)}">${I('more', 'sm')}</button><button class="act act--add" data-add="${p.id}" data-ui-tip="Add a page inside" aria-label="Add a page inside ${esc(p.name)}">${I('plus', 'sm')}</button>`}</div>${k && o ? `<ul>${p.kids.map(row).join('')}</ul>` : ''}</li>`; };
+  function draw(focus) { $('#tree').innerHTML = pages.map(row).join(''); $('#fixed').innerHTML = FIXED.map(([id, n, i]) => `<li><a class="ui-nav__item" href="#${id}"${id === at ? ' aria-current="page"' : ''}>${I(i)}<span>${n}</span></a></li>`).join(''); const i = $('#tree input'); if (i) { i.focus(); i.select(); } else if (focus) $(`#tree a[href="#${focus}"]`)?.focus(); }
+  function show(focus) {
+    const f = find(at), x = FIXED.find((y) => y[0] === at), name = f?.p.name ?? x?.[1] ?? 'Settings'; document.title = `${name}, Fernhill Home`;
+    $('#main').innerHTML = `<header class="ui-pagehead">${f?.up ? `<ol class="ui-crumbs"><li><a href="#${f.up.id}">${esc(f.up.name)}</a></li><li aria-current="page">${esc(name)}</li></ol>` : ''}<div class="ui-pagehead__title"><h1 tabindex="-1">${esc(name)}</h1></div></header><p>${esc(f?.p.text ?? 'This part of the shop looks the same as in the other sidebars.')}</p>${f?.p.kids.length ? `<ul aria-label="Pages inside">${f.p.kids.map((k) => `<li><a class="ui-link" href="#${k.id}">${esc(k.name)}</a></li>`).join('')}</ul>` : ''}`; if (focus) $('h1').focus();
+  }
+  const both = (focus) => { draw(focus); show(); }, close = () => ui.hide($('#menu'));
+  /* ---- rename, in the row itself ---- */
+  let fresh = null; const rename = (id) => { editing = id; draw(); };
+  function keep(save, focus = true) {
+    const i = $('#tree input'); if (!i || !editing) return; const id = editing, f = find(id), v = i.value.trim().replace(/\s+/g, ' '), old = f.p.name; editing = null;
+    if (!save && fresh === id) { f.list.splice(f.i, 1); fresh = null; both(f.up?.id); ui.say('No page added'); return; }
+    if (save && v) f.p.name = v; const isNew = fresh === id; fresh = null; both(focus ? id : null);
+    if (isNew) ui.say(`${f.p.name} added`); else if (f.p.name !== old) ui.toast(`Renamed to “${f.p.name}”`, { action: 'Undo', onAction() { f.p.name = old; both(id); } });
+  }
+  $('#tree').addEventListener('keydown', (e) => { if (e.target.matches('input')) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); keep(true); } if (e.key === 'Escape') { e.preventDefault(); keep(false); } } });
+  $('#tree').addEventListener('focusout', (e) => { if (e.target.matches('input') && document.hasFocus()) setTimeout(() => { if (e.target.isConnected && document.activeElement !== e.target) keep(true, false); }); });
+  /* ---- add, copy, delete, move ---- */
+  function add(id) { const list = id ? find(id).p.kids : pages, p = P(`new-${++made}`, 'New page', 'This page is empty. Write something, or add pages inside.'); list.push(p); if (id) open.add(id); fresh = p.id; rename(p.id); }
+  const twin = (p) => P(`${p.id}-${++made}`, p.name, p.text, p.kids.map(twin));
+  function copy(id) { const f = find(id), p = twin(f.p); p.name += ' (copy)'; f.list.splice(f.i + 1, 0, p); both(p.id); ui.toast(`${p.name} is below it, hidden from the shop`, { action: 'Undo', onAction() { const g = find(p.id); g?.list.splice(g.i, 1); both(id); } }); }
+  function remove(id) {
+    const f = find(id), n = size(f.p) - 1, was = at, go = holds(f.p, at) ? f.up?.id ?? 'front' : null; f.list.splice(f.i, 1); if (go) { at = go; history.replaceState(null, '', '#' + go); } both(f.list[Math.min(f.i, f.list.length - 1)]?.id ?? f.up?.id);
+    ui.toast(n ? `${f.p.name} and ${n} ${n === 1 ? 'page' : 'pages'} inside deleted` : `${f.p.name} deleted`, { ms: 10000, action: 'Undo', onAction() { f.list.splice(f.i, 0, f.p); if (go) { at = was; history.replaceState(null, '', '#' + was); } both(id); } });
+  }
+  function put(id, list, i, up) { const f = find(id), back = { list: f.list, i: f.i }; if (f.list === list && f.i < i) i--; if (f.list === list && f.i === i) return; f.list.splice(f.i, 1); list.splice(i, 0, f.p); if (up) open.add(up.id); both(id); ui.toast(up ? `${f.p.name} moved into ${up.name}` : `${f.p.name} moved`, { action: 'Undo', onAction() { const g = find(id); g.list.splice(g.i, 1); back.list.splice(back.i, 0, g.p); both(id); } }); }
+  function moveTo(id) {
+    const f = find(id), l = []; const walk = (list, d) => list.forEach((p) => { if (p.id === id || p.lock) return; l.push([p.id, p.name, d]); walk(p.kids, d + 1); }); walk(pages, 1); target = id; $('#m-t').textContent = `Move ${f.p.name}`;
+    $('#to').innerHTML = [['', 'Top of the menu', 0], ...l].map(([v, n, d]) => `<label class="ui-choice" style="--_l:${d}"><input class="ui-radio" type="radio" name="to" value="${v}"${v === (f.up?.id ?? '') ? ' checked' : ''}><span>${v ? 'Inside ' : ''}${esc(n)}${v === (f.up?.id ?? '') ? ' <span class="ui-muted">(now)</span>' : ''}</span></label>`).join(''); ui.open('move', $(`[data-more="${id}"]`));
+  }
+  $('#move').addEventListener('close', () => { if ($('#move').returnValue !== 'ok') return; const v = $('#to input:checked').value, up = v ? find(v).p : null, list = up ? up.kids : pages; if (list !== find(target).list) setTimeout(() => put(target, list, list.length, up), 30); });
+  /* ---- the menu of a row: three dots, right click, or the menu key ---- */
+  function menu(id, by, point) {
+    const p = find(id).p, it = (act, icon, words, key = '', cls = '') => `<button class="ui-menu__item ${cls}" data-act="${act}">${I(icon)}<span>${words}</span>${key ? `<kbd>${key}</kbd>` : ''}</button>`; target = id; from = by;
+    $('#menu').innerHTML = `<div class="ui-menu__label">${esc(p.name)}</div>${it('rename', 'edit', 'Rename', 'F2')}${it('add', 'plus', 'Add a page inside')}${it('copy', 'copy', 'Copy')}${p.lock ? '' : it('move', 'folder', 'Move to…') + '<div class="ui-menu__sep"></div>' + it('delete', 'trash', 'Delete', '', 'ui-menu__item--danger')}`;
+    ui.show($('#menu'), by, point ? { at: point } : { align: 'start' });
+  }
+  $('#menu').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const id = target; close(); setTimeout(() => ({ rename, add, copy, delete: remove, move: moveTo })[b.dataset.act](id), 20); });
+  $('#side').addEventListener('contextmenu', (e) => { const r = e.target.closest('.row'); if (!r || e.target.matches('input')) return; e.preventDefault(); menu(r.dataset.id, $('.act--more', r), e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : null); });
+  $('#side').addEventListener('click', (e) => {
+    const m = e.target.closest('[data-more]'), a = e.target.closest('[data-add]'), f = e.target.closest('[data-fold]'), l = e.target.closest('a[href]');
+    if (m) menu(m.dataset.more, m); if (a) add(a.dataset.add); if (f) { const id = f.dataset.fold; open.has(id) ? open.delete(id) : open.add(id); draw(); $(`[data-fold="${id}"]`)?.focus({ focusVisible: false }); }
+    if (l && $('#drawer').open) { $('#drawer').close(); }
+  });
+  $('#add').addEventListener('click', () => add(null));
+  $('#tree').addEventListener('keydown', (e) => {
+    if (!e.target.matches('a')) return; const id = e.target.closest('.row').dataset.id, f = find(id), l = $$('#tree .row > a'), i = l.indexOf(e.target); if (e.key === 'F2') { e.preventDefault(); return rename(id); } if (e.key === 'Delete' && !f.p.lock) { e.preventDefault(); return remove(id); }
+    if (!/^Arrow/.test(e.key)) return; e.preventDefault();
+    if (e.altKey) { if (f.p.lock) return; const g = f.up && find(f.up.id), before = f.list[f.i - 1]; if (e.key === 'ArrowUp' && f.i > (f.list === pages ? 1 : 0)) put(id, f.list, f.i - 1, f.up); if (e.key === 'ArrowDown' && f.i < f.list.length - 1) put(id, f.list, f.i + 2, f.up); if (e.key === 'ArrowLeft' && g) put(id, g.list, g.i + 1, g.up); if (e.key === 'ArrowRight' && before && !before.lock) put(id, before.kids, before.kids.length, before); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') l[Math.max(0, Math.min(l.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); else if (f.p.kids.length && open.has(id) !== (e.key === 'ArrowRight')) { open.has(id) ? open.delete(id) : open.add(id); draw(id); }
+  });
+  /* ---- drag with a mouse: the top quarter of a row is before it, the bottom quarter after it, the middle inside it ---- */
+  let drag = null, stop = false; const clear = () => $$('[data-drop]').forEach((r) => r.removeAttribute('data-drop'));
+  $('#tree').addEventListener('pointerdown', (e) => { const a = e.target.closest('.row > a'); stop = false; if (!a || e.button || e.pointerType !== 'mouse') return; const id = a.closest('.row').dataset.id; if (!find(id).p.lock) drag = { id, x: e.clientX, y: e.clientY, on: false }; });
+  addEventListener('pointermove', (e) => {
+    if (!drag) return; if (!drag.on) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return; drag.on = true; drag.ghost = Object.assign(document.createElement('div'), { className: 'ghost ui-truncate', textContent: find(drag.id).p.name }); document.body.append(drag.ghost); document.body.classList.add('is-dragging'); }
+    drag.ghost.style.left = `${e.clientX + 12}px`; drag.ghost.style.top = `${e.clientY + 8}px`; clear(); drag.to = null; const r = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#tree .row'); if (!r || holds(find(drag.id).p, r.dataset.id)) return;
+    const b = r.getBoundingClientRect(), y = (e.clientY - b.top) / b.height, t = find(r.dataset.id).p, how = t.lock ? 'after' : y < .28 ? 'before' : y > .72 && !(t.kids.length && open.has(t.id)) ? 'after' : 'in'; r.dataset.drop = how; drag.to = [t.id, how];
+  });
+  const end = (go) => { if (!drag) return; const d = drag; drag = null; if (!d.on) return; d.ghost.remove(); document.body.classList.remove('is-dragging'); clear(); stop = true; setTimeout(() => { stop = false; }, 50); if (!go || !d.to) return; const t = find(d.to[0]); if (d.to[1] === 'in') put(d.id, t.p.kids, t.p.kids.length, t.p); else put(d.id, t.list, t.i + (d.to[1] === 'after' ? 1 : 0), t.up); };
+  addEventListener('pointerup', () => end(true)); addEventListener('pointercancel', () => end(false)); addEventListener('keydown', (e) => { if (e.key === 'Escape') end(false); });
+  document.addEventListener('click', (e) => { if (stop && e.target.closest('#tree')) { e.preventDefault(); e.stopPropagation(); stop = false; } }, true);
+  /* ---- where you are, and the phone ---- */
+  addEventListener('hashchange', () => { at = location.hash.slice(1) || 'delivery'; draw(); show(true); scrollTo(0, 0); });
+  const narrow = matchMedia('(max-width: 767px)'), mount = () => { if (narrow.matches) $('#drawer').append($('#side')); else { if ($('#drawer').open) $('#drawer').close(); $('.app').prepend($('#side')); } }; narrow.addEventListener('change', mount);
+  document.addEventListener('ui:state', () => { const s = ui.state; pages = START(); open = new Set(['about', 'help']); editing = fresh = null; at = location.hash.slice(1) || 'delivery'; close(); mount(); both(); if (s === 'default' && !hf.preview) return;
+    queueMicrotask(() => { if (narrow.matches) ui.open('drawer'); setTimeout(() => { if (s === 'renaming') rename('care'); else if (s === 'adding') add('care'); else if (s === 'moving') moveTo('care'); else menu('care', $('[data-more="care"]')); }, 60); }); });
+</script>
+</body>
+</html>

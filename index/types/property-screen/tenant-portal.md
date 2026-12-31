@@ -3,7 +3,7 @@
 
 The tenant’s own page: pay the rent, report a repair, and see who comes when.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Tenants of an agency or a landlord with more than a few homes, mostly on a phone
@@ -94,7 +94,7 @@ The normal case. One column: a line that rings the emergency number, rent, repai
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Help with an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/start-from-your-order.md) in Help centres, articles and portals: Pick the order it is about, then what is wrong. The answer has your dates and amounts.
 - [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md): Let a customer see what they owe, trust it, and pay it from a link.
-- [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md): Let customers track orders, change their details and manage a subscription.
+- [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md): Let customers track orders, change their details, manage a subscription, and say who buys for a company.
 - [Landlord portal with monthly statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/owner-portal.md): What a landlord gets this month, home by home, and one question that needs a yes.
 
 ## Tested by agents, not by people

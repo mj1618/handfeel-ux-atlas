@@ -3,7 +3,7 @@
 
 One page for a meeting that repeats. What is still open from earlier dates stands on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weekly team meetings, one-on-ones, project meetings with a customer.
@@ -76,3 +76,4 @@ No list of dates; Earlier at the bottom does that. The date of an open task move
 - [Action items and decisions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/action-items-and-decisions.md): Two short lists: what was decided, and who does what by when. One press sends the tasks on.
 - [Task list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/list-with-detail-panel.md) in Task lists and task pages: The list stays on the left; the task you pick opens beside it, ready to edit.
 - Alternative to [Morning brief](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/morning-brief.md) in AI summaries: What needs you today, gathered from mail, calendar and orders, and a short brief for each meeting.
+- Alternative to [Finish the sprint](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/finish-the-sprint.md) in Task lists and task pages: Close the last two weeks: what was done, what was added, and where each unfinished task goes.

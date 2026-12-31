@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First price, then the later price</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 976px; margin-inline: auto; padding: 32px 24px; display: grid; gap: 32px; }
+  main > *, .top > *, .states > *, .row > * { min-width: 0; }
+  .cap { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .tell { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .tell.is-bad { color: var(--bad); } .tell.is-warn { color: var(--warn); }
+  .tell .ui-link, .orpay .ui-link { padding-block: 4px; }
+  .top { display: grid; grid-template-columns: minmax(0, 372px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; align-content: start; }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px; }
+  .box { padding: 20px; display: grid; gap: 16px; } .box > * { min-width: 0; }
+  .box h3, .card h3 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .pic { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); }
+  .thing { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; } .thing p { margin: 2px 0 0; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 28px; } .top { gap: 28px; } .states, .row { gap: 24px 20px; } .box { padding: 16px; } }
+  @media (max-width: 420px) { .states { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  symbol .k { fill: color-mix(in oklab, var(--text) 78%, var(--surface-2)); } symbol .m { fill: color-mix(in oklab, var(--text) 38%, var(--surface-2)); } symbol .l { fill: var(--surface); } symbol .q { fill: color-mix(in oklab, var(--text) 16%, var(--surface-2)); }
+  symbol .v { fill: var(--v, color-mix(in oklab, var(--text) 38%, var(--surface-2))); } symbol .a { fill: color-mix(in oklab, var(--c1) 82%, var(--surface)); } symbol .b { fill: color-mix(in oklab, var(--c2) 78%, var(--surface)); } symbol .y { fill: color-mix(in oklab, var(--c4) 72%, var(--surface)); }
+  symbol [data-l] { fill: none; stroke: color-mix(in oklab, var(--text) 78%, var(--surface-2)); stroke-linecap: round; stroke-linejoin: round; }
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); align-items: stretch; } .top > section { display: grid; grid-template-rows: auto 1fr; }
+  .buybox { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 24px; padding: 20px; align-items: start; } .buybox .pic { height: 100%; min-height: 220px; } .right { display: grid; gap: 14px; align-content: start; min-width: 0; } .right h3, .right p { margin: 0; } .right h3 { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); } .right .tell { min-height: 18px; }
+  .price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-variant-numeric: tabular-nums; } .price b, .price strong { font-size: var(--fs-32); line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .price s, .price .was { color: var(--text-muted); font-size: var(--fs-16); } .price .ui-badge { align-self: center; } .price small { font-size: var(--fs-14); color: var(--text-muted); font-weight: var(--fw-regular); }
+  .card { padding: 14px; display: grid; gap: 10px; align-content: start; } .card .pic { aspect-ratio: 4 / 3; } .card h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .card p { margin: 0; } .card .price b, .cell .price b { font-size: var(--fs-20); line-height: 26px; letter-spacing: -.01em; } .card .price s, .cell .price s, .cell .price .was { font-size: var(--fs-14); } .card .price, .cell .price { gap: 2px 8px; }
+  .cell .tell { margin-top: 6px; } .buybox .ui-field { gap: 6px; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .top > section + section { max-width: 260px; } }
+  @media (max-width: 640px) { .buybox { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; } .buybox .pic { min-height: 0; height: auto; aspect-ratio: 16 / 9; } }
+  .then { margin: 0; text-wrap: pretty; } .then b { font-weight: var(--fw-strong); } .price b + span { font-size: var(--fs-16); color: var(--text-muted); }
+  .steps12 { display: grid; gap: 6px; margin: 0; } .steps12 div { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; align-items: end; height: 40px; } .steps12 i { display: block; border-radius: 3px; background: color-mix(in oklab, var(--text) 26%, var(--surface-2)); height: var(--h); } .steps12 i.is-first { background: var(--accent); } .steps12 figcaption { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 3px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .steps12 b { color: var(--text); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; display: block; }
+  .year { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); } .plan { list-style: none; margin: 0; padding: 0; } .plan li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); } .plan .is-up { font-weight: var(--fw-strong); } .plan li:last-child { border-top-color: var(--line-press); font-weight: var(--fw-strong); } .right .ui-link { justify-self: start; padding-block: 4px; } .ok { display: grid; gap: 4px; margin: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-paper" viewBox="0 0 64 64"><path class="y" d="M12 24h40v29H12z"/><path class="q" d="M12 24l5-8h30l5 8z"/><path class="l" d="M18 13h28v11H18z"/><path class="q" d="M18 16h28v1H18zM18 19h28v1H18z"/><rect class="l" x="24" y="33" width="16" height="9" rx="1"/></symbol>
+</svg>
+<main>
+<h1 class="ui-sr">First price, then the later price</h1>
+<div class="top"><section aria-label="Beside the buy button"><h2 class="cap">Beside the buy button</h2><div class="ui-card buybox"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-paper"/></svg><div class="right"><h3>Copy paper, 5 packs a month</h3><p class="price"><b id="p"></b><span id="per"></span></p><p class="then" id="then" role="status"></p>
+<figure class="steps12" id="fig" aria-hidden="true"><div id="bars"></div><figcaption id="cap"></figcaption></figure>
+<p class="year" id="yr"><span id="yrL">Your first year</span><b class="ui-num" id="yrN"></b></p>
+<div class="ui-field" id="payF"><span class="ui-label" id="payL">Pay</span><span class="ui-segment" role="group" aria-labelledby="payL" id="pay" style="justify-self:start;max-width:100%"><button type="button" aria-pressed="true" data-value="m">Monthly</button><button type="button" aria-pressed="false" data-value="y">Yearly</button></span></div>
+<button type="button" class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" id="add"></button><button type="button" class="ui-link" data-ui-dialog="all" id="see">See every payment</button></div></div></section>
+<section aria-label="On a product card"><h2 class="cap">On a product card</h2><article class="ui-card card"><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-paper"/></svg><h3>Copy paper, 5 packs a month</h3><p class="price"><b id="cp"></b><small id="cper"></small></p><p class="tell" id="ct"></p></article></section></div>
+<div class="row">
+<section class="cell"><h2 class="cap">Free first</h2><p class="price"><b>Free</b><small>for 14 days</small></p><p class="tell">then $29.00 a month from 11 January</p></section>
+<section class="cell"><h2 class="cap">One cheaper year</h2><p class="price"><b>$228.00</b><small>first year</small></p><p class="tell">then $290.00 a year from 28 December 2027</p></section>
+<section class="cell"><h2 class="cap">To win somebody back</h2><p class="price"><b>$9.00</b><small>first month back</small></p><p class="tell">then $29.00 a month from 28 January, as before</p></section>
+<section class="cell"><h2 class="cap">A price that will go up</h2><p class="price"><b>$29.00</b><small>a month</small></p><p class="tell">$32.00 from 1 March 2027. Order before then and keep $29.00 for a year</p></section>
+</div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="all" aria-labelledby="aT"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="aT">Payments in the first year</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="plan" id="plan"></ul><p id="note"></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" data-ui-close>Close</button></div></dialog>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, t = D.today(), M = ui.money;
+  const day = (d) => d.getDate() + ' ' + D.MONTHS[d.getMonth()] + (d.getFullYear() > t.getFullYear() ? ' ' + d.getFullYear() : '');
+  let used = ui.state === 'used-before', way = ui.state === 'yearly' ? 'y' : 'm', done = ui.state === 'started';
+  /* first price, for how many payments, later price, months between payments */
+  const DEAL = { m: { a: 19, n: 3, b: 29, step: 1, per: 'a month' }, y: { a: 228, n: 1, b: 290, step: 12, per: 'a year' } };
+  function show() {
+    const o = DEAL[way], first = used ? 0 : o.n, up = D.addMonths(t, o.n * o.step), now = used ? o.b : o.a, price = (i) => i < first ? o.a : o.b, count = 12 / o.step, year = Array.from({ length: count }, (_, i) => price(i)), sum = year.reduce((x, y) => x + y, 0);
+    $('#p').textContent = M(now); $('#per').textContent = used ? o.per : way === 'm' ? 'a month for 3 months' : 'for the first year';
+    $('#then').innerHTML = used ? 'You had the first price in 2025. It is for new customers only.' : 'then <b class="ui-num">' + M(o.b) + '</b> ' + o.per + ' from ' + day(up);
+    $('#fig').hidden = way === 'y' || used; $('#bars').innerHTML = year.map((x, i) => '<i class="' + (i < first ? 'is-first' : '') + '" style="--h:' + Math.round(x / o.b * 100) + '%"></i>').join('');
+    $('#cap').innerHTML = '<span style="grid-column:span 3"><b>' + M(o.a) + '</b>until ' + (D.addDays(up, -1).getDate() + ' ' + D.MONTHS[D.addDays(up, -1).getMonth()].slice(0, 3)) + '</span><span style="grid-column:span 9"><b>' + M(o.b) + '</b>every month after</span>';
+    $('#yrL').textContent = way === 'y' ? 'The years after' : 'Your first year'; $('#yrN').textContent = way === 'y' ? M(o.b) : M(sum);
+    $('#add').textContent = done ? 'Started' : 'Start for ' + M(now); $('#add').className = 'ui-btn ui-btn--xl ui-btn--block ' + (done ? 'ui-btn--done' : 'ui-btn--primary'); $('#add').toggleAttribute('data-x', done); if (done) $('#add').setAttribute('aria-disabled', 'true'); else $('#add').removeAttribute('aria-disabled');
+    $('#payF').hidden = done; if (done) $('#then').innerHTML = 'Paid today. <b class="ui-num">' + M(o.b) + '</b> ' + o.per + ' from ' + day(up) + '. We write to you on ' + day(D.addDays(up, -7)) + ', and you can stop until then.';
+    $('#cp').textContent = M(now); $('#cper').textContent = used ? o.per : way === 'm' ? 'a month' : 'first year'; $('#ct').textContent = used ? '' : 'then ' + M(o.b) + ' from ' + day(up);
+    $('#plan').innerHTML = (way === 'y' ? [o.a, o.b] : year).map((x, i) => '<li class="' + (i === first && first ? 'is-up' : '') + '"><span>' + (i ? day(D.addMonths(t, i * o.step)) : 'Today') + (i === first && first ? ', the later price starts' : '') + '</span><span class="ui-num">' + M(way === 'y' && used ? o.b : x) + '</span></li>').join('') + '<li><span>' + (way === 'y' ? 'Two years' : 'First year') + '</span><span class="ui-num">' + M(way === 'y' ? (used ? o.b : o.a) + o.b : sum) + '</span></li>'; $('#aT').textContent = way === 'y' ? 'Payments in two years' : 'Payments in the first year';
+    $('#note').textContent = used ? 'Stop at any time before the next payment.' : 'We write to you 7 days before the price goes up. Stop at any time before the next payment.';
+  }
+  $('#pay').addEventListener('ui:change', (e) => { way = e.detail.value; done = false; show(); });
+  $('#add').addEventListener('click', () => { if (done || $('#add').hasAttribute('aria-busy')) return; $('#add').setAttribute('aria-busy', 'true'); setTimeout(() => { $('#add').removeAttribute('aria-busy'); done = true; show(); }, 600); });
+  $$('#pay button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === way)); show();
+  if (ui.state === 'every-payment') requestAnimationFrame(() => ui.open('all', $('#see')));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sellers and fees for the marketplace owner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 14px; min-width: 0; }
+  .brand .ui-two b { font-weight: var(--fw-strong); }
+  .me { display: flex; align-items: center; gap: 10px; padding: 8px; min-width: 0; }
+  .id { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-muted); white-space: nowrap; }
+  .ui-page { gap: var(--sp-5); } .ui-page > * { min-width: 0; }
+  .rowlink { padding: 3px 0; margin: -3px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+  .rowlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+  tr[data-row] { cursor: pointer; }
+  .effect { display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); }
+  .effect li { display: flex; gap: 8px; } .effect .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  @media (max-width: 860px) { .ui-page { padding-top: var(--sp-4); } }
+  @media (max-width: 640px) { .rowlink { min-height: 24px; } }
+  /* this option */
+  .new { display: grid; } .new > li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); align-items: start; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .new .ui-two > * { white-space: normal; }
+  .checks { display: grid; gap: 4px; } .checks li { display: flex; gap: 8px; } .checks .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); } .checks .is-bad .ui-icon { color: var(--bad); }
+  .do { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: flex-end; } .was { align-self: center; color: var(--text-muted); }
+  .ui-toolbar .ui-control { flex: 0 1 320px; } #wrap td .ui-two > * { white-space: normal; }
+  .oo { display: none; } @media (max-width: 640px) { .oo { display: inline; } }
+  .pay { justify-items: end; } .pay .rowlink { text-align: right; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  .grp { display: grid; } .grp > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .grp .ui-two { flex: 1 1 160px; } .grp .ui-control, .own .ui-control { flex: none; width: 104px; }
+  .body { display: grid; grid-auto-rows: max-content; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); } .own { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+  .hit { display: grid; gap: 0; } .hit li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 8px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) { .new > li { grid-template-columns: minmax(0, 1fr); } .do { justify-content: flex-start; } }
+  @media (max-width: 640px) { .ui-toolbar .ui-control, .ui-toolbar .ui-select { flex: 1 1 100%; } .do .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="ui-app">
+  <aside class="ui-sidebar"><div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">T</span><span class="ui-two"><b>Tallyroom Market</b><small>Staff only, live data</small></span></div>
+    <nav aria-label="Main"><ul class="ui-nav">
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="search"></i><span>Find anything</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="building"></i><span>Accounts</span></a></li>
+      <li><a class="ui-nav__item" href="#" aria-current="page"><i data-ui-icon="store"></i><span>Sellers</span><span class="ui-count" data-wait></span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="cart"></i><span>Orders</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="cash"></i><span>Payouts</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="history"></i><span>Admin log</span></a></li>
+    </ul></nav>
+    <div class="ui-sidebar__end me"><span class="ui-avatar ui-avatar--sm ui-avatar--3" aria-hidden="true">IO</span><span class="ui-two"><span>Ines Okoro</span><small>Marketplace</small></span></div>
+  </aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Sellers</span></div>
+    <div class="ui-page ui-page--wide">
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Sellers</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="fees"><i data-ui-icon="percent"></i>Fees by group</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+      <div class="ui-figs" role="tablist" aria-label="Sellers by state" id="figs"></div>
+      <div id="panel" class="ui-stack">
+        <div class="ui-toolbar" id="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" data-ui-key="/" placeholder="Shop, owner or city" aria-label="Search sellers"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="grp" aria-label="Group"></select></span></div>
+        <ul class="new" id="new"></ul>
+        <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Shop</th><th>State</th><th class="is-num">Our fee</th><th class="is-num">Sold in 30 days</th><th class="is-num">We earned</th><th class="is-num">Open orders</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody id="tb"></tbody></table></div>
+        <div id="none"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body"><div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">T</span><span class="ui-two"><b>Tallyroom Market</b><small>Staff only, live data</small></span></div><nav aria-label="Main menu"><ul class="ui-nav">
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="search"></i><span>Find anything</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="building"></i><span>Accounts</span></a></li>
+      <li><a class="ui-nav__item" href="#" aria-current="page"><i data-ui-icon="store"></i><span>Sellers</span><span class="ui-count" data-wait></span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="cart"></i><span>Orders</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="cash"></i><span>Payouts</span></a></li>
+      <li><a class="ui-nav__item" href="#"><i data-ui-icon="history"></i><span>Admin log</span></a></li>
+    </ul></nav></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="m" popover><div class="ui-menu__label" id="m-t"></div><button class="ui-menu__item" data-do="fee"><i data-ui-icon="percent"></i><span>Change the fee</span></button><button class="ui-menu__item" data-do="orders"><i data-ui-icon="cart"></i><span>See its orders</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="pause"><i data-ui-icon="pause"></i><span></span></button></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="fee" aria-labelledby="fee-t"><form id="fee-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="fee-t" tabindex="-1"></h2></div><div class="ui-dialog__body body">
+  <div class="ui-choices" role="radiogroup" aria-labelledby="fee-t"><label class="ui-choice"><input class="ui-radio" type="radio" name="fee" value="group"><span class="ui-choice__text"><span id="fee-g"></span><span class="ui-small ui-muted">Changes when the group changes</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="fee" value="own"><span class="ui-choice__text"><span>Its own fee</span><span class="ui-small ui-muted">Stays, whatever the group does</span></span></label></div>
+  <div class="ui-field" id="fee-own"><label class="ui-label" for="fee-in">Fee on each sale</label><div class="own"><div class="ui-control"><input class="ui-input ui-input--num" id="fee-in" inputmode="decimal" aria-describedby="fee-e"><span class="ui-control__affix">%</span></div></div><p class="ui-error" id="fee-e" hidden>Write a number from 0 to 30</p></div>
+  <ul class="effect" id="fee-x" aria-live="polite"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save fee</button></div></form></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="groups" aria-labelledby="gr-t"><form id="gr-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="gr-t" tabindex="-1">Fees by group</h2></div><div class="ui-dialog__body body"><div class="grp" id="gr"></div><ul class="effect" id="gr-x" aria-live="polite"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save fees</button></div></form></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="pause" aria-labelledby="pa-t"><form id="pa-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pa-t" tabindex="-1"></h2></div><div class="ui-dialog__body body">
+  <ul class="effect" id="pa-x"></ul><div id="pa-o"><h3 id="pa-h"></h3><ul class="hit" id="pa-l"></ul></div>
+  <fieldset class="ui-choices" id="pa-c"><legend>What happens to these orders?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="ord" value="keep" checked><span class="ui-choice__text"><span>The shop still sends them</span><span class="ui-small ui-muted">Buyers notice nothing</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="ord" value="back"><span class="ui-choice__text"><span>Cancel them and pay the buyers back</span><span class="ui-small ui-muted" id="pa-b"></span></span></label></fieldset>
+  <div class="ui-field"><label class="ui-label" for="pa-in">Reason</label><input class="ui-input" id="pa-in" aria-describedby="pa-n pa-e"><p class="ui-help" id="pa-n">The seller reads this. It also goes in the admin log.</p><p class="ui-error" id="pa-e" hidden>Say why, in a few words</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--danger" id="pa-go"></button></div></form></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="refuse" aria-labelledby="re-t"><form id="re-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="re-t" tabindex="-1"></h2></div><div class="ui-dialog__body body"><div class="ui-field"><label class="ui-label" for="re-in">What is missing or wrong</label><textarea class="ui-textarea" id="re-in" aria-describedby="re-e"></textarea><p class="ui-error" id="re-e" hidden>Say what they can do about it</p></div><p class="ui-small ui-muted">They get this by email and can apply again.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--danger">Refuse and send</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const ini = (n) => n.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2), tone = (n) => (n.length % 6) + 1;
+  const face = (n) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${tone(n)} ui-avatar--square" aria-hidden="true">${h(ini(n))}</span>`;
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* shop, owner, city, group, state, own fee, sold in 30 days, open orders [number, buyer, amount] */
+  const SHOPS = [
+    ['Brandt Joinery', 'Emil Brandt', 'Hobart', 'Handmade', 'Selling', null, 8420, [['#7731', 'Lumen Yoga', 640], ['#7728', 'Quarry Dental', 1180], ['#7719', 'Asha Menon', 95]]],
+    ['Wattle Grove Nursery', 'Colm Haddow', 'Canberra', 'Standard', 'Selling', null, 6115, [['#7733', 'Bellbird Primary School', 212], ['#7730', 'Freya Lindgren', 48]]],
+    ['Pico Print', 'Lucia Conti', 'Melbourne', 'Printing', 'Selling', 9, 12940, [['#7735', 'Harbour Plumbing', 310], ['#7734', 'Saltwater Physio', 86.5], ['#7729', 'Rosella Studios', 455], ['#7722', 'Orchard Catering', 129]]],
+    ['Orchard Books', 'Owen Pryce', 'Melbourne', 'Standard', 'Selling', null, 3260, [['#7726', 'Juniper Street Childcare', 74]]],
+    ['Kestrel Studios Ceramics and Tableware', 'Yusra Karim', 'Sydney', 'Handmade', 'Selling', null, 2875, [['#7725', 'Hana Sato', 148]]],
+    ['Millbrook Signs', 'Marcus Reeve', 'Brisbane', 'Printing', 'Selling', null, 4590, []],
+    ['Tern Cycles', 'Joel Sorensen', 'Perth', 'Standard', 'Paused', null, 0, []],
+    ['Willow Candles', 'Salma Aziz', 'Newcastle', 'Handmade', 'Selling', null, 1190, [['#7721', 'Greta Weiss', 36]]]
+  ].map(([name, owner, city, group, state, own, sold, open], id) => ({ id, name, owner, city, group, state, own, sold, open, why: state === 'Paused' ? 'Moving house until 11 January' : '' }));
+  const ASK = [
+    ['Summit Leather', 'Theo Vance', 'Handmade', 'Bags and belts, 14 products', 'Today', []],
+    ['Union Office Supplies', 'Bridget Quill', 'Standard', 'Paper, pens and desks, 220 products', 'Yesterday', []],
+    ['Verity Phone Cases', 'Pietro Marin', 'Standard', 'Phone cases, 61 products', '26 Dec', ['The bank account is in another name: “P. M. Trading”', '3 pictures show a well-known brand']]
+  ].map(([name, owner, group, sells, when, bad], id) => ({ id: `n${id}`, name, owner, group, sells, when, bad, done: '' }));
+  let S, N, G, tab, at; const clone = structuredClone;
+  const rate = (r) => r.own ?? G[r.group], pct = (n) => `${+n.toFixed(2)}%`, sum = (r) => r.open.reduce((a, o) => a + o[2], 0), wait = () => N.filter((n) => !n.done).length, orders = (n) => `${n} open ${n === 1 ? 'order' : 'orders'}`;
+  const read = (el) => { const t = el.value.trim().replace(',', '.').replace('%', ''); const n = Number(t); return t !== '' && n >= 0 && n <= 30 ? n : null; };
+  const TABS = [['all', 'All shops'], ['new', 'To approve'], ['Selling', 'Selling'], ['Paused', 'Paused']];
+  function draw() {
+    const w = wait(), sell = S.filter((r) => r.state === 'Selling');
+    $$('[data-wait]').forEach((e) => { e.hidden = !w; e.textContent = w; });
+    $('#lead').textContent = S.length ? `${sell.length} shops sold for ${money(S.reduce((a, r) => a + r.sold, 0))} in 30 days. ${money(S.reduce((a, r) => a + r.sold * rate(r) / 100, 0))} of it was ours.` : '';
+    $('#figs').innerHTML = TABS.map(([v, n]) => `<button class="ui-fig" role="tab" aria-selected="${v === tab}" aria-controls="panel" data-value="${v}"><b>${v === 'all' ? S.length : v === 'new' ? w : S.filter((r) => r.state === v).length}</b><span>${n}</span></button>`).join('');
+    list();
+  }
+  function list() {
+    const isNew = tab === 'new', q = $('#q').value.trim(), g = $('#grp').value; $('#bar').hidden = $('#wrap').hidden = isNew; $('#new').hidden = !isNew;
+    if (isNew) {
+      $('#new').innerHTML = N.map((n) => `<li data-n="${n.id}"><span class="ui-person">${face(n.name)}<span class="ui-two ui-two--wrap"><b>${h(n.name)}</b><small>${h(n.owner)}, asked ${n.when.toLowerCase().replace('dec', 'Dec')}</small><small>${n.sells}</small></span></span><ul class="checks">${n.bad.length ? n.bad.map((b) => `<li class="is-bad">${icon('alert', 'sm')}<span>${b}</span></li>`).join('') : `<li>${icon('check', 'sm')}<span>Identity, bank account and pictures are fine</span></li>`}<li>${icon('percent', 'sm')}<span>${n.group}, pays ${pct(G[n.group])}</span></li></ul>${n.done ? `<div class="do"><span class="was">${n.done}</span><button class="ui-btn ui-btn--sm" data-back="${n.id}" aria-label="Undo for ${h(n.name)}">Undo</button></div>` : `<div class="do"><button class="ui-btn" data-yes="${n.id}" aria-label="Approve ${h(n.name)}">Approve</button><button class="ui-btn ui-btn--ghost" data-no="${n.id}" aria-label="Refuse ${h(n.name)}">Refuse</button></div>`}</li>`).join('');
+      $('#none').innerHTML = N.length ? '' : '<div class="ui-empty"><h3>Nobody is waiting</h3><p>New shops stand here until you say yes or no. They cannot sell before that.</p></div>'; return;
+    }
+    const l = S.filter((r) => (tab === 'all' || r.state === tab) && (!g || r.group === g) && ui.matches([r.name, r.owner, r.city].join(' '), q)).sort((a, b) => b.sold - a.sold);
+    $('#tb').innerHTML = l.map((r) => `<tr><td data-m="title"><span class="ui-person">${face(r.name)}<span class="ui-two ui-two--wrap"><b>${ui.mark(r.name, q)}</b><small>${ui.mark(r.owner, q)}, ${ui.mark(r.city, q)}</small></span></span></td><td data-m="status"><span class="ui-two ui-two--wrap"><span>${r.state === 'Paused' ? '<span class="ui-badge ui-badge--warn">Paused</span>' : 'Selling'}</span>${r.why ? `<small>${h(r.why)}</small>` : ''}</span></td><td class="is-num" data-m="meta"><span class="ui-two ui-two--wrap pay"><button class="rowlink ui-num" data-fee="${r.id}" aria-label="Fee of ${h(r.name)}: ${pct(rate(r))}, change">${pct(rate(r))}</button><small>${r.own === null ? r.group : 'Own fee'}</small></span></td><td class="is-num" data-m="end">${money(r.sold)}</td><td class="is-num">${money(r.sold * rate(r) / 100)}</td><td class="is-num" data-m="meta-end">${r.open.length}<span class="oo"> open</span></td><td data-m="status-end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="m" data-ui-align="end" data-more="${r.id}" aria-label="Actions for ${h(r.name)}">${icon('more')}</button></td></tr>`).join('');
+    $('#wrap').hidden = !l.length;
+    $('#none').innerHTML = l.length ? '' : S.length ? '<div class="ui-empty"><h3>No shop fits</h3><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all shops</button></div></div>' : '<div class="ui-empty"><i data-ui-art="box"></i><h3>No sellers yet</h3><p>Set the fees first. Shops that apply stand under To approve.</p></div>';
+  }
+  const li = (a) => a.map((t) => `<li>${icon('arrow-right', 'sm')}<span>${t}</span></li>`).join('');
+  /* the fee of one shop */
+  const which = () => $('[name=fee]:checked').value;
+  function feeFx() { const own = which() === 'own', n = own ? read($('#fee-in')) : G[at.group]; $('#fee-own').hidden = !own; if (n === null) { $('#fee-x').innerHTML = li(['Write a number to see what it means']); return; } $('#fee-x').innerHTML = li([`Of a $100.00 sale we keep ${money(n)}, the shop gets ${money(100 - n)}`, `Last month we would have earned ${money(at.sold * n / 100)}. It was ${money(at.sold * rate(at) / 100)}`, 'For new orders only. The seller is told by email']); }
+  function fee(r, by) { at = r; $('#fee-t').textContent = `Fee for ${r.name}`; $('#fee-g').textContent = `The fee of its group, ${r.group}: ${pct(G[r.group])}`; $(`[name=fee][value=${r.own === null ? 'group' : 'own'}]`).checked = true; $('#fee-in').value = rate(r); $('#fee-e').hidden = true; $('#fee-in').removeAttribute('aria-invalid'); feeFx(); ui.open('fee', by); $('[name=fee]:checked').focus(); }
+  $('#fee-f').addEventListener('change', (e) => { feeFx(); if (e.target.value === 'own') $('#fee-in').focus(); }); $('#fee-in').addEventListener('input', () => { $('#fee-e').hidden = true; $('#fee-in').removeAttribute('aria-invalid'); feeFx(); });
+  $('#fee-f').addEventListener('submit', (e) => { e.preventDefault(); const own = which() === 'own', n = own ? read($('#fee-in')) : null; if (own && n === null) { $('#fee-e').hidden = false; $('#fee-in').setAttribute('aria-invalid', 'true'); $('#fee-in').focus(); return; } const r = at, was = r.own; ui.close('fee'); if (was === n) return; r.own = n; draw(); toast(`${r.name} pays ${pct(rate(r))} on new orders`, { action: 'Undo', onAction() { r.own = was; draw(); } }); });
+  /* the fees of the groups */
+  function groups(by) { $('#gr').innerHTML = Object.entries(G).map(([g, n]) => { const c = S.filter((r) => r.group === g), o = c.filter((r) => r.own !== null).length; return `<div><span class="ui-two ui-two--wrap"><label for="g-${g}"><b>${g}</b></label><small>${c.length} ${c.length === 1 ? 'shop' : 'shops'}${o ? `, ${o} with its own fee` : ''}</small></span><span class="ui-control"><input class="ui-input ui-input--num" id="g-${g}" data-g="${g}" inputmode="decimal" value="${n}"><span class="ui-control__affix">%</span></span></div>`; }).join(''); grFx(); ui.open('groups', by); $('#gr-t').focus(); }
+  function grFx() { const f = $$('#gr input'), bad = f.filter((i) => read(i) === null); f.forEach((i) => (bad.includes(i) ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'))); if (bad.length) { $('#gr-x').innerHTML = li([`Write a number from 0 to 30 for ${bad[0].dataset.g}`]); return false; } const next = Object.fromEntries(f.map((i) => [i.dataset.g, read(i)])), now = S.reduce((a, r) => a + r.sold * rate(r) / 100, 0), then = S.reduce((a, r) => a + r.sold * (r.own ?? next[r.group]) / 100, 0), d = then - now, hit = S.filter((r) => r.own === null && next[r.group] !== G[r.group]).length;
+    $('#gr-x').innerHTML = li(hit ? [`${hit} ${hit === 1 ? 'shop pays' : 'shops pay'} a new fee. Shops with their own fee keep it`, `On last month’s sales: ${money(Math.abs(d))} ${d < 0 ? 'less' : 'more'} for us`, 'For new orders only. The sellers are told by email'] : ['Nothing changed yet']); return next; }
+  $('#fees').onclick = (e) => groups(e.currentTarget); $('#gr').addEventListener('input', grFx);
+  $('#gr-f').addEventListener('submit', (e) => { e.preventDefault(); const next = grFx(); if (!next) { $('#gr [aria-invalid]').focus(); return; } const was = G; ui.close('groups'); if (JSON.stringify(was) === JSON.stringify(next)) return; G = next; draw(); toast('New fees saved for new orders', { action: 'Undo', onAction() { G = was; draw(); } }); });
+  /* pausing a shop */
+  function pause(r, by) { at = r; const n = r.open.length; $('#pa-t').textContent = `Pause ${r.name}?`; $('#pa-go').textContent = 'Pause shop'; $('#pa-x').innerHTML = li(['Its products leave the marketplace now, and nobody can order', 'The seller can still sign in and answer buyers']); $('#pa-o').hidden = $('#pa-c').hidden = !n; $('#pa-h').textContent = `${orders(n)}, ${money(sum(r))}`; $('#pa-l').innerHTML = r.open.map(([no, who, v]) => `<li><span>${no}, ${h(who)}</span><span class="ui-num">${money(v)}</span></li>`).join(''); $('#pa-b').textContent = `${money(sum(r))} goes back. This cannot be undone`; $('[name=ord][value=keep]').checked = true; $('#pa-in').value = ''; clean('#pa'); ui.open('pause', by); $('#pa-t').focus(); }
+  const clean = (p) => { $(`${p}-e`).hidden = true; $(`${p}-in`).removeAttribute('aria-invalid'); }, need = (p) => { const t = $(`${p}-in`).value.trim(); if (!t) { $(`${p}-e`).hidden = false; $(`${p}-in`).setAttribute('aria-invalid', 'true'); $(`${p}-in`).focus(); } return t; };
+  for (const p of ['#pa', '#re']) $(`${p}-in`).addEventListener('input', () => clean(p));
+  $('#pa-c').addEventListener('change', () => { $('#pa-go').textContent = $('[name=ord]:checked').value === 'back' ? `Pause and pay back ${money(sum(at))}` : 'Pause shop'; });
+  $('#pa-f').addEventListener('submit', (e) => { e.preventDefault(); const t = need('#pa'); if (!t) return; const r = at, back = r.open.length && $('[name=ord]:checked').value === 'back', n = r.open.length; r.state = 'Paused'; r.why = t; if (back) r.open = []; ui.close('pause'); draw(); toast(`${r.name} is paused. ${back ? `${n} ${n === 1 ? 'buyer gets' : 'buyers get'} the money back` : n ? `It still sends ${orders(n)}` : ''}`, { action: back ? 'Open shop again' : 'Undo', ms: 10000, onAction() { resume(r); } }); });
+  const resume = (r) => { r.state = 'Selling'; r.why = ''; draw(); };
+  /* approving */
+  const shop = (id) => S.find((r) => String(r.id) === id);
+  let no = null; const did = (n, t) => { n.done = t; draw(); $(`[data-back="${n.id}"]`).focus(); ui.say(`${n.name}: ${t}`); };
+  $('#re-f').addEventListener('submit', (e) => { e.preventDefault(); if (!need('#re')) return; ui.close('refuse'); did(no, 'Refused, email sent in 10 minutes'); });
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if ((x = on('[data-more]'))) { at = shop(x.dataset.more); $('#m-t').textContent = at.name; $('#m [data-do=pause] span').textContent = at.state === 'Paused' ? 'Open the shop again' : 'Pause shop'; return; }
+    if ((x = on('[data-do]'))) { const r = at, by = $(`[data-more="${r.id}"]`); ui.hide($('#m')); if (x.dataset.do === 'fee') fee(r, by); if (x.dataset.do === 'orders') toast(`Opens the ${orders(r.open.length)} of ${r.name}`, { kind: 'info' }); if (x.dataset.do === 'pause') { if (r.state === 'Paused') { const w = r.why; resume(r); toast(`${r.name} sells again`, { action: 'Undo', onAction() { r.state = 'Paused'; r.why = w; draw(); } }); } else pause(r, by); } return; }
+    if ((x = on('[data-fee]'))) fee(shop(x.dataset.fee), x);
+    if ((x = on('[data-yes]'))) { const n = N.find((k) => k.id === x.dataset.yes); S.push({ id: n.id, name: n.name, owner: n.owner, city: 'new today', group: n.group, state: 'Selling', own: null, sold: 0, open: [], why: '' }); did(n, `Approved, can sell now at ${pct(G[n.group])}`); }
+    if ((x = on('[data-back]'))) { const n = N.find((k) => k.id === x.dataset.back); n.done = ''; S = S.filter((r) => r.id !== n.id); draw(); $(`[data-yes="${n.id}"]`).focus(); }
+    if ((x = on('[data-no]'))) { no = N.find((k) => k.id === x.dataset.no); $('#re-t').textContent = `Refuse ${no.name}?`; $('#re-in').value = no.bad.length ? 'Please use a bank account in your own name or your firm’s name, and take out the 3 pictures with a brand that is not yours.' : ''; clean('#re'); ui.open('refuse', x); $('#re-in').focus(); }
+    if (on('#clear')) { $('#q').value = $('#grp').value = ''; tab = 'all'; draw(); $('#q').focus(); } });
+  $('#figs').addEventListener('ui:change', (e) => { if (e.detail.value !== tab) { tab = e.detail.value; list(); } }); $('#q').addEventListener('input', list); $('#grp').addEventListener('change', list);
+  document.addEventListener('ui:state', () => { const s = ui.state; for (const d of ['fee', 'groups', 'pause', 'refuse']) if ($(`#${d}`).open) ui.close(d);
+    S = s === 'empty' ? [] : clone(SHOPS); N = s === 'empty' ? [] : clone(ASK); G = { Standard: 12, Handmade: 8, Printing: 10 }; $('#grp').innerHTML = '<option value="">Every group</option>' + Object.keys(G).map((g) => `<option>${g}</option>`).join(''); $('#q').value = ''; tab = s === 'to-approve' ? 'new' : 'all'; draw();
+    if (s === 'pause-a-shop') pause(S[0], $('[data-more="0"]')); if (s === 'fee-of-one-shop') { fee(S[2], $('[data-fee="2"]')); } if (s === 'fees-by-group') { groups($('#fees')); $('#g-Handmade').value = '7'; grFx(); } });
+}
+</script>
+</body>
+</html>

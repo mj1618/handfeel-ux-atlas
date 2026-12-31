@@ -76,6 +76,6 @@ The same column at full width. The must-read has its button below the text. Writ
 
 - [Weekly staff newsletter](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-news/staff-newsletter.md): One issue a week, main story first, readable in two minutes. A second view shows what was read.
 - [Must-read notice with a confirm button](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-news/read-and-confirm-notice.md): One short text, and at its end a button: I have read this. The writer sees who pressed it.
-- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people, groups and websites I follow have posted, answer, and know when I am up to date.
 - Alternative to [Announcement composer](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-news/announcement-composer.md): Choose who gets it, write it, say whether they must confirm. The phone view is beside it.
 - Alternative to [Kudos feed with points](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-recognition/kudos-feed.md) in Praise, birthdays and work anniversaries: Pick a colleague, say what they did, add points. Everybody sees it in one feed.
