@@ -3,7 +3,7 @@
 
 One machine, a week of hours; drag over the free ones and see how many you have left.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One popular machine that people use in turns: laser cutter, microscope, studio, washing machine.

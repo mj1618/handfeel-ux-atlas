@@ -79,5 +79,5 @@ Questions two by two, the button full width, dinners as a list with the picture 
 
 - [Weekly meal planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/weekly-meal-planner.md): Seven days with lunch and dinner. Drag dishes in, and the shopping list writes itself.
 - [Rotating weekly menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/rotating-weekly-menu.md): A few planned weeks that take turns. The current one is large, the others wait below or above.
-- [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md): Make a few choices and get a finished text, picture or set of slides.
+- [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md): Make a few choices and get a finished text, picture, recording or set of slides.
 - Alternative to [Recipe finder by ingredients](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/recipe-finder-by-ingredients.md): Say what is in the fridge. Dishes you can cook now come first, then those missing one thing.

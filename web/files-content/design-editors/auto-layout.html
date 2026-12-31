@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto layout</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.page { height: 100vh; height: 100dvh; min-height: 560px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
+.left { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.cv { position: relative; flex: 1; min-height: 0; overflow: auto; background: var(--bg); user-select: none; -webkit-user-select: none; }
+.sheet { --accent: #02587d; --on-accent: #fff; --surface: #fff; --text: #24302d; --bad: #b3261e; position: relative; box-sizing: border-box; min-width: calc(100% - 48px); min-height: calc(100% - 48px); width: max-content; margin: 24px; padding: 32px; background: #fbf7f0; box-shadow: 0 0 0 1px var(--line); color: var(--text); }
+.area { position: relative; width: max-content; }
+.grp { box-sizing: border-box; background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgb(0 0 0 / .12); min-width: 48px; min-height: 48px; position: relative; }
+.card { flex: none; box-sizing: border-box; min-width: 0; cursor: grab; outline: none; touch-action: none; border-radius: 6px; }
+.card .pic { height: var(--ph); min-width: var(--pw); border-radius: 6px; overflow: hidden; } .card .pic svg { display: block; width: 100%; height: 100%; }
+.card b, .card small { display: block; white-space: nowrap; font: 600 15px/20px var(--font-ui); } .card b { margin-top: 8px; outline: none; cursor: inherit; min-width: 1ch; min-height: 20px; } .card small { font-weight: 400; font-size: 14px; color: #55605d; }
+.card.is-on { box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--accent); } .card:focus-visible:not(.is-on) { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--accent); } .card.is-up { z-index: 5; cursor: grabbing; background: #fff; box-shadow: 0 0 0 4px #fff, 0 8px 28px rgb(0 0 0 / .28); } .card b[contenteditable] { cursor: text; user-select: text; -webkit-user-select: text; box-shadow: 0 2px 0 var(--accent); } .card.is-fill .pic { width: auto; }
+.frame { position: absolute; inset: -2px; border: 2px solid var(--accent); border-radius: 14px; pointer-events: none; }
+.hd { position: absolute; padding: 0; border: 0; background: none; outline: none; touch-action: none; z-index: 2; } .hd::before { content: ''; position: absolute; inset: 0; } .hd::after { content: ''; position: absolute; left: 50%; top: 50%; border-radius: 3px; box-shadow: 0 0 0 2px #fff; }
+.hd.is-gap::before { background: color-mix(in srgb, var(--bad) 13%, transparent); } .hd.is-gap::after { background: var(--bad); width: 5px; height: 36px; margin: -18px 0 0 -2.5px; } .hd.is-gap.is-row::after { width: 36px; height: 5px; margin: -2.5px 0 0 -18px; } .hd.is-gap { cursor: ew-resize; } .hd.is-gap.is-row { cursor: ns-resize; }
+.hd.is-pad::before { background: color-mix(in srgb, var(--accent) 12%, transparent); opacity: 0; } .hd.is-pad:hover::before, .hd.is-pad.is-live::before, .hd.is-pad:focus-visible::before { opacity: 1; } .hd.is-pad::after { background: var(--accent); width: 4px; height: 24px; margin: -12px 0 0 -2px; } .hd.is-pad.is-row::after { width: 24px; height: 4px; margin: -2px 0 0 -12px; } .hd.is-pad { cursor: ew-resize; } .hd.is-pad.is-row { cursor: ns-resize; }
+.hd.is-size { width: 32px; height: 32px; cursor: nwse-resize; } .hd.is-size::after { width: 11px; height: 11px; margin: -6px 0 0 -6px; background: #fff; box-shadow: 0 0 0 2px var(--accent); border-radius: 2px; }
+.hd.is-gap:hover::before, .hd.is-gap.is-live::before { background: color-mix(in srgb, var(--bad) 28%, transparent); } .hd:focus-visible::after { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--accent); }
+.tag { position: absolute; z-index: 6; translate: -50% -100%; padding: 0 8px; border-radius: 5px; background: var(--text); color: #fff; font: 600 13px/22px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.none { display: grid; place-items: center; min-width: 220px; min-height: 90px; color: #55605d; font-size: 14px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); } .foot .sp { flex: 1; } .foot #add { gap: 0; } .foot #add .ui-icon { margin-right: 6px; }
+.side { border-left: 1px solid var(--line); padding: 20px; overflow: auto; display: grid; align-content: start; gap: 20px; } .side h2 { margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; } .side .ui-segment { display: flex; } .side .ui-segment button { flex: 1; padding-inline: 4px; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 600; min-height: 32px; }
+.two { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: start; }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); width: 132px; height: 108px; border: 1px solid var(--line-field); border-radius: var(--r-md); padding: 4px; box-sizing: border-box; } .pad button { border: 0; background: none; border-radius: 4px; padding: 0; display: grid; place-items: center; cursor: pointer; color: var(--text-muted); } .pad button:hover { background: var(--wash-1); } .pad button:focus-visible { outline: 2px solid var(--accent); } .pad button::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: currentColor; } .pad button[aria-checked=true] { color: var(--accent); background: var(--wash-accent); } .pad button[aria-checked=true]::before { display: none; } .pad svg { display: none; width: 22px; height: 22px; fill: currentColor; } .pad button[aria-checked=true] svg { display: block; } .pad.is-down svg { rotate: 90deg; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; } .fld { display: grid; gap: 4px; font-size: 13px; line-height: 18px; min-width: 0; } .fld .ui-input, .fld .ui-select, .fld .ui-control { width: 100%; box-sizing: border-box; min-width: 0; }
+.side hr { margin: 0; border: 0; border-top: 1px solid var(--line); }
+.off { display: grid; gap: 12px; } .off p { margin: 0; }
+@media (max-width: 860px) { .foot { flex-wrap: nowrap; } .page { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(300px, 1fr) auto; } .side { border: 0; border-top: 1px solid var(--line); padding: 10px 16px 14px; gap: 12px; } .sheet { margin: 12px; padding: 16px; min-width: calc(100% - 24px); min-height: calc(100% - 24px); } .side hr { display: none; } .foot { padding: 8px 12px; } .card b { font-size: 14px; } #sizes, #item, .big { display: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="left" aria-label="Page">
+    <div class="cv" id="cv"><div class="sheet"><div class="area" id="area"><div class="grp" id="g" role="group" aria-label="Group of products"></div><div id="over"></div></div></div></div>
+    <div class="foot"><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add<span class="big">&nbsp;a product</span></button><button class="ui-btn" id="longer">Longer name</button><span class="sp"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-key="mod+z" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-key="mod+shift+z" data-ui-tip="Do it again"><i data-ui-icon="redo"></i></button></div>
+  </section>
+  <section class="side" aria-label="Auto layout">
+    <label class="switch">Auto layout<input class="ui-switch" type="checkbox" role="switch" id="on"></label>
+    <div class="off" id="off" hidden><p class="ui-muted">Everything stays where you put it. Adding or changing one thing moves nothing else.</p><button class="ui-btn" id="turn">Turn on auto layout</button></div>
+    <div id="set" style="display:contents">
+      <div><h2>Direction</h2><span class="ui-segment" role="group" aria-label="Direction" id="dir"><button data-value="across"><i data-ui-icon="arrow-right sm"></i>Across</button><button data-value="down"><i data-ui-icon="arrow-down sm"></i>Down</button><button data-value="wrap"><i data-ui-icon="enter sm"></i>Wrap</button></span></div>
+      <div class="two"><div><h2 id="al">Align</h2><div class="pad" id="pad" role="radiogroup" aria-labelledby="al"></div></div>
+        <div><h2>Gap</h2><div class="ui-control ui-control--sm"><input class="ui-input ui-input--num" id="gap" inputmode="numeric" aria-label="Gap"><span class="ui-control__affix">px</span></div><label class="ui-choice" style="margin-top:10px"><input class="ui-check" type="checkbox" id="auto"><span>Spread out</span></label></div></div>
+      <div><h2>Padding</h2><div class="fields"><label class="fld">Left and right<input class="ui-input ui-input--sm ui-input--num" id="px" inputmode="numeric"></label><label class="fld">Top and bottom<input class="ui-input ui-input--sm ui-input--num" id="py" inputmode="numeric"></label></div></div>
+      <div id="sizes"><h2>Size of the group</h2><div class="fields"><label class="fld">Width<span class="ui-select ui-select--sm"><select id="wm"><option value="fit">Fits content</option><option value="set">Fixed</option></select></span></label><label class="fld">Height<span class="ui-select ui-select--sm"><select id="hm"><option value="fit">Fits content</option><option value="set">Fixed</option></select></span></label><input class="ui-input ui-input--sm ui-input--num" id="wn" inputmode="numeric" aria-label="Width in pixels"><input class="ui-input ui-input--sm ui-input--num" id="hn" inputmode="numeric" aria-label="Height in pixels"></div></div>
+      <div id="item"><h2 id="iname"></h2><span class="ui-segment" role="group" aria-label="Width of this product" id="fill"><button data-value="fit">Fits content</button><button data-value="fill">Fills the room</button></span></div>
+    </div>
+  </section>
+</main>
+<script>
+/* the pictures of the shop, drawn here; a real product shows its own photos */
+const ART = {
+  desk: ['#dfe9e4', '<path d="M14 72h72" stroke="#b9cbc3" stroke-width="1.5"/><rect x="16" y="46" width="68" height="4" rx="1" fill="#c0874f"/><path d="M23 50v22M77 50v22" stroke="#33403c" stroke-width="3"/><rect x="26" y="50" width="20" height="7" fill="#a9733f"/><path d="M33 53.500h6" stroke="#5d3d1e" stroke-width="1.400"/><rect x="42" y="27" width="22" height="14" rx="1.500" fill="#33403c"/><path d="M53 41v4M48 45.500h10" stroke="#33403c" stroke-width="2"/><path d="M72 46v-6" stroke="#33403c"/><path d="M67 36c2-6 9-6 11 0l1 4H66z" fill="#d9694a"/>'],
+  lamp: ['#f3e3cf', '<path d="M38 82h28" stroke="#3a3734" stroke-width="4" stroke-linecap="round"/><path d="M52 82L40 52 62 34" fill="none" stroke="#3a3734" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="52" r="3" fill="#3a3734"/><path d="M56 22l22 14-7 12-25-13z" fill="#d9694a"/><path d="M68 47l4 24H34z" fill="#fff6d8" opacity=".55"/>'],
+  chair: ['#dde4ee', '<path d="M34 20h26c3 0 5 2 5 5l2 27H30l1-27c0-3 1-5 3-5z" fill="#3f5f8a"/><rect x="26" y="52" width="46" height="8" rx="4" fill="#2f4a6e"/><path d="M31 60l-5 24M67 60l5 24M40 60l-1 18M58 60l1 18" stroke="#a9733f" stroke-width="3" stroke-linecap="round"/>'],
+  plant: ['#e7ecd9', '<path d="M50 62C48 40 40 28 26 22c-2 18 8 34 24 40zM50 62c0-24 6-38 22-46 4 20-6 38-22 46zM50 62c-2-18-2-34 0-48 6 14 6 32 0 48z" fill="#4f7d4c"/><path d="M36 60h28l-4 24H40z" fill="#c86f4c"/><path d="M34 58h32v6H34z" fill="#b35f3f"/>'],
+  shelf: ['#efe4e1', '<path d="M22 16v70M78 16v70" stroke="#3a3734" stroke-width="3"/><path d="M20 30h60M20 52h60M20 74h60" stroke="#c0874f" stroke-width="4"/><path d="M28 28V17h5v11zM34 28V14h4v14zM40 28l3-12 4 1-3 11zM58 50V38h14v12zM30 50c-3-8 1-10 5-10s8 2 5 10zM32 72V60h22v12z" fill="#7a8fa8"/><path d="M34 28V14h4v14zM58 50V38h14v12z" fill="#d9694a"/>'],
+  sofa: ['#e6e1ee', '<path d="M18 40c0-6 4-9 9-9h46c5 0 9 3 9 9v14H18z" fill="#7a6aa0"/><path d="M12 48c0-4 3-6 6-6s6 2 6 6v8h52v-8c0-4 3-6 6-6s6 2 6 6v18c0 3-2 5-5 5H17c-3 0-5-2-5-5z" fill="#63548a"/><path d="M20 71v7M80 71v7" stroke="#3a3734" stroke-width="3"/><path d="M50 33v22" stroke="#63548a" stroke-width="1.500"/>'] };
+const art = (k, fit = 'meet') => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid ${fit}" aria-hidden="true" style="background:${ART[k][0]}">${ART[k][1]}</svg>`;
+const $ = (s) => document.querySelector(s), copy = (o) => JSON.parse(JSON.stringify(o)), thin = innerWidth < 640, calm = matchMedia('(prefers-reduced-motion: reduce)');
+const cv = $('#cv'), G = $('#g'), over = $('#over');
+/* width and height of each picture; the name below may make the card wider */
+const GOODS = { desk: ['Desk', '$420', 176, 132], lamp: ['Lamp', '$89', 128, 164], chair: ['Chair', '$210', 128, 132], plant: ['Plant', '$36', 128, 148], shelf: ['Shelf', '$260', 128, 164], sofa: ['Sofa', '$1,150', 176, 132] };
+const LONG = { Desk: 'Standing desk with a drawer', Lamp: 'Reading lamp with a long arm', Chair: 'Chair with a high back', Plant: 'Plant in a clay pot', Shelf: 'Shelf with three boards', Sofa: 'Sofa for two people' };
+const k = thin ? 0.52 : 1; let count = 0;
+const make = (a, more) => ({ id: `c${++count}`, art: a, name: GOODS[a][0], ...more });
+const BASE = { on: true, dir: 'across', ax: 0, ay: 1, gap: thin ? 14 : 24, auto: false, px: thin ? 14 : 24, py: thin ? 14 : 24, w: null, h: null, items: [make('desk'), make('lamp'), make('chair')] };
+let S = copy(BASE), sel = null, act = null, past = [], next = [], editing = null;
+const wide = thin ? 326 : 720;
+({ down: () => { S.dir = 'down'; S.ax = 1; S.items = S.items.slice(0, thin ? 2 : 3); if (!thin) S.items.forEach((o) => { o.small = 1; }); },
+  wrap: () => { S.dir = 'wrap'; S.w = thin ? 270 : 560; S.items.push(make('plant'), make('shelf')); },
+  'spread-out': () => { S.w = wide; S.auto = true; },
+  'long-name': () => { S.items[1].name = LONG.Lamp; },
+  'before-auto-layout': () => { S.on = false; [[24, 40], [236, 16], [396, 92]].forEach(([x, y], i) => { S.items[i].x = x * (thin ? 0.55 : 1); S.items[i].y = y * (thin ? 0.55 : 1); }); },
+  empty: () => { S.items = []; } }[ui.state] || (() => {}))();
+
+const mark = () => { past.push(copy(S)); next = []; if (past.length > 100) past.shift(); };
+const go = (a, b) => { if (!a.length) return; b.push(copy(S)); S = a.pop(); if (!S.items.some((o) => o.id === sel)) sel = null; draw(); };
+const down = () => S.dir === 'down', cards = () => [...G.querySelectorAll('.card')], itemOf = (id) => S.items.find((o) => o.id === id), cardOf = (id) => G.querySelector(`[data-id="${id}"]`);
+
+function draw(move = true) {
+  const was = new Map(cards().map((e) => [e.dataset.id, e.getBoundingClientRect()])), focus = document.activeElement;
+  for (const e of cards()) if (!itemOf(e.dataset.id)) e.remove();
+  G.querySelector('.none')?.remove();
+  S.items.forEach((o, i) => {
+    let e = cardOf(o.id); const g = GOODS[o.art], z = k * (o.small ? 0.68 : 1);
+    if (!e) { e = document.createElement('div'); e.className = 'card'; e.dataset.id = o.id; e.tabIndex = 0; e.setAttribute('role', 'button'); e.innerHTML = `<div class="pic">${art(o.art, 'slice')}</div><b></b><small>${g[1]}</small>`; }
+    if (G.children[i] !== e) G.insertBefore(e, G.children[i] || null);
+    e.style.setProperty('--pw', g[2] * z + 'px'); e.style.setProperty('--ph', g[3] * z + 'px');
+    if (editing !== o.id && e.children[1].textContent !== o.name) e.children[1].textContent = o.name;
+    e.classList.toggle('is-on', sel === o.id); e.classList.toggle('is-fill', !!o.fill);
+    e.setAttribute('aria-pressed', sel === o.id); e.setAttribute('aria-label', `${o.name}, ${i + 1} of ${S.items.length}. Arrow keys move it, Enter edits the name.`);
+    e.style.position = S.on ? 'relative' : 'absolute'; e.style.left = S.on ? '' : o.x + 'px'; e.style.top = S.on ? '' : o.y + 'px';
+    e.style.flex = o.fill && !down() ? '1 1 0' : 'none'; e.style.alignSelf = o.fill && down() ? 'stretch' : ''; if (!act || act.id !== o.id) e.style.transform = '';
+  });
+  if (!S.items.length) G.insertAdjacentHTML('beforeend', '<div class="none">Nothing in here yet</div>');
+  const at = ['flex-start', 'center', 'flex-end'];
+  G.style.cssText = S.on ? `display:flex;flex-direction:${down() ? 'column' : 'row'};flex-wrap:${S.dir === 'wrap' ? 'wrap' : 'nowrap'};gap:${S.gap}px;padding:${S.py}px ${S.px}px;justify-content:${S.auto ? 'space-between' : at[down() ? S.ay : S.ax]};align-items:${at[down() ? S.ax : S.ay]};align-content:flex-start;width:${S.w ? S.w + 'px' : 'max-content'};height:${S.h ? S.h + 'px' : 'auto'}` : 'display:block';
+  if (!S.on) { let w = 48, h = 48; for (const e of cards()) { w = Math.max(w, e.offsetLeft + e.offsetWidth); h = Math.max(h, e.offsetTop + e.offsetHeight); } G.style.width = w + 24 + 'px'; G.style.height = h + 24 + 'px'; }
+  if (focus?.isConnected && document.activeElement !== focus && focus !== document.body) focus.focus({ preventScroll: true });
+  if (move && !calm.matches) for (const e of cards()) { const a = was.get(e.dataset.id), b = e.getBoundingClientRect(); if (e.dataset.id === act?.id) continue; if (!a) e.animate([{ opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1 }], 160); else if (Math.abs(a.left - b.left) + Math.abs(a.top - b.top) > 1) e.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+  handles(); panel();
+}
+/* red: the gap. blue: the padding. white square: the size. Each handle keeps its element, so the focus stays on it. */
+function handles() {
+  const want = [], W = G.offsetWidth, H = G.offsetHeight, c = cards().map((e) => ({ l: e.offsetLeft, t: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight }));
+  if (S.on && !(act?.id && act.went)) {
+    if (c.length) { const px = Math.max(14, S.px), py = Math.max(14, S.py), pad = (key, name, l, t, w, h, row) => want.push({ key, cls: `is-pad${row ? ' is-row' : ''}`, l, t, w, h, name, v: row ? S.py : S.px });
+      pad('pl', 'Padding left and right', 0, 0, px, H); pad('pr', 'Padding left and right, right side', W - px, 0, px, H); pad('pt', 'Padding top and bottom', px, 0, W - 2 * px, py, 1); pad('pb', 'Padding top and bottom, lower side', px, H - py, W - 2 * px, py, 1); }
+    for (let i = 1; i < c.length; i++) { const a = c[i - 1], b = c[i], row = down(); if (!row && b.l < a.l + a.w) continue; const g = row ? b.t - a.t - a.h : b.l - a.l - a.w, size = Math.max(16, g), t = Math.min(a.t, b.t), h = Math.max(a.t + a.h, b.t + b.h) - t;
+      want.push(row ? { key: 'g' + i, i, cls: 'is-gap is-row', l: S.px, t: a.t + a.h + g / 2 - size / 2, w: W - 2 * S.px, h: size, name: 'Gap', v: Math.round(g) } : { key: 'g' + i, i, cls: 'is-gap', l: a.l + a.w + g / 2 - size / 2, t, w: size, h, name: 'Gap', v: Math.round(g) }); }
+    want.push({ key: 'size', cls: 'is-size', l: W - 16, t: H - 16, name: 'Size of the group. Arrow keys change it', v: W });
+  }
+  for (const e of [...over.querySelectorAll('.hd')]) if (!want.some((o) => o.key === e.dataset.k)) e.remove();
+  if (!over.querySelector('.frame')) over.innerHTML = '<div class="frame"></div>'; over.querySelector('.frame').style.cssText = `width:${W}px;height:${H}px;inset:-2px auto auto -2px`;
+  for (const o of want) { let e = over.querySelector(`[data-k="${o.key}"]`); if (!e) { e = document.createElement('button'); e.dataset.k = o.key; e.setAttribute('role', 'slider'); over.append(e); } e.className = `hd ${o.cls}${act?.k === o.key ? ' is-live' : ''}`; e.style.left = o.l + 'px'; e.style.top = o.t + 'px'; if (o.w) { e.style.width = o.w + 'px'; e.style.height = o.h + 'px'; } if (o.i) e.dataset.i = o.i; e.dataset.v = o.v; e.setAttribute('aria-label', o.name); e.setAttribute('aria-valuenow', o.v); e.setAttribute('aria-valuemin', 0); e.setAttribute('aria-valuemax', 2000); e.setAttribute('aria-valuetext', o.key === 'size' ? `${W} by ${H} pixels` : `${o.v} pixels`); }
+  tag();
+}
+function tag() {
+  let e = over.querySelector('.tag'); const h = act?.k ? over.querySelector(`[data-k="${act.k}"]`) : over.querySelector('.hd:hover, .hd:focus-visible'); if (!h) { e?.remove(); return; }
+  if (!e) { e = document.createElement('span'); e.className = 'tag'; e.setAttribute('aria-hidden', 'true'); over.append(e); }
+  const size = h.dataset.k === 'size'; e.textContent = size ? `${G.offsetWidth} × ${G.offsetHeight}` : h.dataset.v; e.style.left = h.offsetLeft + h.offsetWidth / 2 + 'px'; e.style.top = (size ? h.offsetTop + 58 : h.classList.contains('is-row') ? h.offsetTop - 2 : Math.max(-6, h.offsetTop + h.offsetHeight / 2 - 24)) + 'px';
+}
+const PLACE = [['top', 'middle', 'bottom'], ['left', 'centre', 'right']], BARS = '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 4h4v14H3zM9 7h4v8H9zM15 4h4v14h-4z"/></svg>';
+$('#pad').innerHTML = [0, 1, 2].flatMap((y) => [0, 1, 2].map((x) => `<button role="radio" data-x="${x}" data-y="${y}" aria-label="${PLACE[0][y]} ${PLACE[1][x]}">${BARS}</button>`)).join('');
+function panel() {
+  $('#on').checked = S.on; $('#off').hidden = S.on; $('#set').style.display = S.on ? 'contents' : 'none'; $('#undo').disabled = !past.length; $('#redo').disabled = !next.length;
+  for (const b of $('#dir').children) b.setAttribute('aria-pressed', b.dataset.value === S.dir);
+  $('#pad').classList.toggle('is-down', down()); for (const b of $('#pad').children) { const on = +b.dataset.x === S.ax && +b.dataset.y === S.ay; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }
+  const put = (id, v) => { const e = $(id); if (document.activeElement !== e || act) e.value = v; }; put('#gap', S.gap); put('#px', S.px); put('#py', S.py); $('#auto').checked = S.auto;
+  $('#wm').value = S.w ? 'set' : 'fit'; $('#hm').value = S.h ? 'set' : 'fit'; put('#wn', G.offsetWidth); put('#hn', G.offsetHeight); $('#wn').readOnly = !S.w; $('#hn').readOnly = !S.h;
+  const o = itemOf(sel); $('#item').hidden = !o; if (o) { $('#iname').textContent = `Width of “${o.name}”`; for (const b of $('#fill').children) b.setAttribute('aria-pressed', (b.dataset.value === 'fill') === !!o.fill); }
+  $('#longer').disabled = !S.items.length;
+}
+const change = (f, move) => { mark(); f(); draw(move); };
+/* spreading out, wrapping and filling need a width that does not follow the content */
+const hold = () => { if (down() ? !S.h : !S.w) S[down() ? 'h' : 'w'] = down() ? G.offsetHeight + 80 : Math.max(G.offsetWidth, Math.min(G.offsetWidth + 120, cv.clientWidth - (thin ? 58 : 116))); };
+$('#dir').addEventListener('ui:change', (e) => change(() => { const v = e.detail.value; if (v === 'wrap' && !S.w) S.w = G.offsetWidth; if (v === 'down') { S.w = S.h = null; } if (S.dir === 'down') S.h = null; S.dir = v; }));
+$('#pad').onclick = (e) => { const b = e.target.closest('button'); if (b) change(() => { S.ax = +b.dataset.x; S.ay = +b.dataset.y; }); };
+$('#pad').onkeydown = (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); const x = Math.max(0, Math.min(2, S.ax + d[0])), y = Math.max(0, Math.min(2, S.ay + d[1])); change(() => { S.ax = x; S.ay = y; }); $(`#pad [data-x="${x}"][data-y="${y}"]`).focus(); };
+$('#auto').onchange = (e) => change(() => { S.auto = e.target.checked; if (S.auto) hold(); });
+const LIMIT = { gap: 300, px: 300, py: 300, w: 2000, h: 2000 }, clampTo = (p, v) => Math.max(p === 'w' || p === 'h' ? 48 : 0, Math.min(LIMIT[p], Math.round(v)));
+for (const [id, p] of [['#gap', 'gap'], ['#px', 'px'], ['#py', 'py'], ['#wn', 'w'], ['#hn', 'h']]) { const f = $(id), now = () => (p === 'w' ? G.offsetWidth : p === 'h' ? G.offsetHeight : S[p]);
+  f.onchange = () => { const v = parseFloat(f.value.replace(',', '.')); if (Number.isFinite(v) && clampTo(p, v) !== now()) change(() => { S[p] = clampTo(p, v); }); f.value = now(); };
+  f.onkeydown = (e) => { if (f.readOnly) return; if (e.key === 'Enter') f.onchange(); const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); change(() => { S[p] = clampTo(p, now() + d * (e.shiftKey ? 10 : 1)); }, false); f.value = now(); } }; }
+$('#wm').onchange = (e) => change(() => { S.w = e.target.value === 'set' ? G.offsetWidth : null; }); $('#hm').onchange = (e) => change(() => { S.h = e.target.value === 'set' ? G.offsetHeight : null; });
+$('#fill').addEventListener('ui:change', (e) => change(() => { itemOf(sel).fill = e.detail.value === 'fill'; if (itemOf(sel).fill) hold(); }));
+/* on: the direction, the order and the usual gap come from where things stand now. off: everything keeps its place. */
+function turn(on) { mark(); if (on) { const c = S.items.map((o) => { const e = cardOf(o.id); return { o, l: e.offsetLeft, t: e.offsetTop, r: e.offsetLeft + e.offsetWidth, b: e.offsetTop + e.offsetHeight }; }); if (c.length > 1) { const w = Math.max(...c.map((x) => x.r)) - Math.min(...c.map((x) => x.l)), h = Math.max(...c.map((x) => x.b)) - Math.min(...c.map((x) => x.t)); S.dir = w >= h ? 'across' : 'down'; const [a, b] = S.dir === 'across' ? ['l', 'r'] : ['t', 'b']; c.sort((x, y) => x[a] - y[a]); const g = c.slice(1).map((x, i) => x[a] - c[i][b]).sort((x, y) => x - y); S.gap = clampTo('gap', g[g.length >> 1]); S.items = c.map((x) => x.o); } S.w = S.h = null; S.auto = false; } else for (const o of S.items) { const e = cardOf(o.id); o.x = e.offsetLeft; o.y = e.offsetTop; } S.on = on; draw(); ui.say(on ? `Auto layout on, ${S.dir}, gap ${S.gap}` : 'Auto layout off'); }
+$('#on').onchange = (e) => turn(e.target.checked); $('#turn').onclick = () => { turn(true); $('#on').focus(); };
+$('#add').onclick = () => { const all = Object.keys(GOODS), a = all.find((x) => !S.items.some((o) => o.art === x)) || all[S.items.length % 6]; const o = make(a, { small: S.items[0]?.small, x: 24 + S.items.length * 16, y: 24 + S.items.length * 16 }); change(() => S.items.push(o)); cardOf(o.id).scrollIntoView({ block: 'nearest', inline: 'nearest' }); ui.say(`${o.name} added, ${S.items.length} products`); };
+$('#longer').onclick = () => { const o = itemOf(sel) || S.items.find((x) => LONG[x.name]) || S.items[0]; change(() => { o.name = LONG[o.name] || GOODS[o.art][0]; }); };
+$('#undo').onclick = () => go(past, next); $('#redo').onclick = () => go(next, past);
+
+function write(id) { const e = cardOf(id).children[1]; editing = id; mark(); try { e.contentEditable = 'plaintext-only'; } catch { e.contentEditable = 'true'; } e.focus(); getSelection().selectAllChildren(e); e.oninput = () => { itemOf(id).name = e.textContent; handles(); panel(); };
+  e.onblur = () => { e.onblur = e.oninput = null; editing = null; e.removeAttribute('contenteditable'); const t = e.textContent.trim(); itemOf(id).name = t || GOODS[itemOf(id).art][0]; if (JSON.stringify(past.at(-1)) === JSON.stringify(S)) past.pop(); draw(); }; }
+let last = [0, null]; /* two presses on the same thing: write its name */
+cv.addEventListener('pointerdown', (e) => {
+  if (e.button || act) return; const h = e.target.closest('.hd'), c = e.target.closest('.card'); if (c && editing === c.dataset.id) return;
+  if (!h && !c) { if (sel) { sel = null; draw(false); } return; }
+  act = { p: e.pointerId, x: e.clientX, y: e.clientY, was: copy(S) };
+  if (h) { e.preventDefault(); h.focus({ preventScroll: true }); act.k = h.dataset.k; act.v = +h.dataset.v; act.i = +h.dataset.i || 1; act.W = G.offsetWidth; act.H = G.offsetHeight; h.classList.add('is-live'); tag(); }
+  else { act.id = c.dataset.id; sel = act.id; const r = c.getBoundingClientRect(); act.dx = e.clientX - r.left; act.dy = e.clientY - r.top; draw(false); }
+  h?.setPointerCapture(e.pointerId); if (c) cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove', (e) => {
+  if (!act) { if (e.target.closest('.hd') || over.querySelector('.tag')) tag(); return; } if (act.p !== e.pointerId) return; const dx = e.clientX - act.x, dy = e.clientY - act.y; if (!act.went && Math.hypot(dx, dy) < 4) return; act.went = true;
+  if (act.k === 'size') { if (Math.abs(dx) > 3 || act.fw) { act.fw = 1; S.w = clampTo('w', act.W + dx); } if (Math.abs(dy) > 8 || act.fh) { act.fh = 1; S.h = clampTo('h', act.H + dy); } }
+  else if (act.k === 'pl') S.px = clampTo('px', act.v + dx); else if (act.k === 'pr') S.px = clampTo('px', act.v + dx / 1.5); else if (act.k === 'pt') S.py = clampTo('py', act.v + dy); else if (act.k === 'pb') S.py = clampTo('py', act.v + dy / 1.5);
+  else if (act.k) { S.auto = false; S.gap = clampTo('gap', act.v + (down() ? dy : dx) / act.i); }
+  else return lift(e);
+  draw(false);
+});
+/* the thing follows the pointer; the others make room at once */
+function lift(e) {
+  const el = cardOf(act.id), base = G.getBoundingClientRect(); el.classList.add('is-up'); el.style.transform = '';
+  if (!S.on) { const o = itemOf(act.id); o.x = Math.max(0, e.clientX - act.dx - base.left); o.y = Math.max(0, e.clientY - act.dy - base.top); draw(false); return; }
+  const rest = S.items.filter((o) => o.id !== act.id); let to = rest.length; const cx = e.clientX, cy = e.clientY;
+  for (let i = 0; i < rest.length; i++) { const r = cardOf(rest[i].id).getBoundingClientRect(); if (down() ? cy < r.top + r.height / 2 : S.dir === 'wrap' ? cy < r.top || (cy < r.bottom && cx < r.left + r.width / 2) : cx < r.left + r.width / 2) { to = i; break; } }
+  if (S.items[to]?.id !== act.id) { S.items = [...rest.slice(0, to), itemOf(act.id), ...rest.slice(to)]; draw(); }
+  const r = el.getBoundingClientRect(); el.style.transform = `translate(${e.clientX - act.dx - r.left}px,${e.clientY - act.dy - r.top}px)`;
+}
+function end(e) { if (!act || act.p !== e.pointerId) return; const a = act; act = null; cardOf(a.id)?.classList.remove('is-up'); if (e.type === 'pointercancel') S = a.was; else if (a.went && JSON.stringify(a.was) !== JSON.stringify(S)) { past.push(a.was); next = []; } else if (a.id) { cardOf(a.id).focus({ preventScroll: true }); if (last[1] === a.id && e.timeStamp - last[0] < 400) { draw(); last = [0, null]; write(a.id); return; } last = [e.timeStamp, a.id]; } draw(); }
+cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('pointerleave', () => { if (!act) tag(); }); over.addEventListener('focusin', tag); over.addEventListener('focusout', () => setTimeout(tag));
+document.addEventListener('keydown', (e) => {
+  if (e.shiftKey && !e.metaKey && !e.ctrlKey && e.code === 'KeyA' && !e.target.matches('input, [contenteditable]')) { e.preventDefault(); if (!S.on) turn(true); return; }
+  if (e.key === 'Escape' && act) { S = act.was; cardOf(act.id)?.classList.remove('is-up'); act = null; draw(); return; }
+  if (e.target.matches('[contenteditable]')) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); const c = e.target.closest('.card'); e.target.blur(); c.focus(); } return; }
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], h = e.target.closest('.hd'), c = e.target.closest('.card'), n = e.shiftKey ? 10 : 1;
+  if (h && d) { e.preventDefault(); const K = h.dataset.k, v = (d[0] - d[1]) * n; change(() => { if (K === 'size') { if (d[0]) S.w = clampTo('w', G.offsetWidth + d[0] * n); else S.h = clampTo('h', G.offsetHeight + d[1] * n); } else if (K === 'pl' || K === 'pr') S.px = clampTo('px', S.px + v); else if (K === 'pt' || K === 'pb') S.py = clampTo('py', S.py + v); else { S.auto = false; S.gap = clampTo('gap', S.gap + v); } }, false); }
+  else if (c) { const id = c.dataset.id, i = S.items.findIndex((o) => o.id === id);
+    if (e.key === 'Enter') { e.preventDefault(); sel = id; draw(false); write(id); } else if (e.key === ' ') { e.preventDefault(); sel = sel === id ? null : id; draw(false); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); const name = itemOf(id).name; change(() => S.items.splice(i, 1)); sel = null; draw(false); (cards()[Math.min(i, S.items.length - 1)] || $('#add')).focus(); ui.say(`${name} removed`); }
+    else if (d) { e.preventDefault(); if (!S.on) { change(() => { itemOf(id).x = Math.max(0, itemOf(id).x + d[0] * n); itemOf(id).y = Math.max(0, itemOf(id).y + d[1] * n); }, false); return; } const j = i + (d[0] + d[1]); if (j < 0 || j >= S.items.length) return; sel = id; change(() => { const [o] = S.items.splice(i, 1); S.items.splice(j, 0, o); }); cardOf(id).focus(); ui.say(`Place ${j + 1} of ${S.items.length}`); } }
+});
+new ResizeObserver(() => { if (!act) handles(); }).observe(G); draw(false);
+</script>
+</body>
+</html>

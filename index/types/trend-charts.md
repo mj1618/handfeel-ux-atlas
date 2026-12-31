@@ -3,8 +3,8 @@
 
 See how a number changes over time, and read any point exactly.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: trend-charts/range-with-from-and-to, trend-charts/bars-and-line, trend-charts/smooth-line-over-daily-values, trend-charts/find-one-line-among-many, trend-charts/holds-then-jumps.
-14 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line chart, line graph, area chart, time series, trend chart, multi-line chart, year over year chart, small multiples, annotated chart, forecast chart, chart with range slider, stacked area chart, stacked area graph, 100% stacked area chart, indexed chart, rebased chart, percent change chart, growth comparison chart, combo chart, combination chart, bar and line chart, column and line chart, dual axis chart, two axis chart, highlight a line, search in a chart, find a series, one line in colour, grey lines chart, spaghetti chart, range selector, chart range selector, range buttons, period buttons, period tabs, date range chart, from and to dates, 1M 3M 6M YTD 1Y All, stock chart range, time range picker, rolling average, moving average, 7-day average, smoothed line, smooth line chart, trend line over daily values, running mean, step line chart, step chart, stepped line, stepped line graph, stock level chart, price history chart, staircase chart, rate history.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: trend-charts/range-with-from-and-to, trend-charts/bars-and-line, trend-charts/smooth-line-over-daily-values, trend-charts/find-one-line-among-many, trend-charts/holds-then-jumps, trend-charts/price-with-periods, trend-charts/places-in-a-ranking.
+16 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line chart, line graph, area chart, time series, trend chart, multi-line chart, year over year chart, small multiples, annotated chart, forecast chart, chart with range slider, stacked area chart, stacked area graph, 100% stacked area chart, indexed chart, rebased chart, percent change chart, growth comparison chart, combo chart, combination chart, bar and line chart, column and line chart, dual axis chart, two axis chart, highlight a line, search in a chart, find a series, one line in colour, grey lines chart, spaghetti chart, range selector, chart range selector, range buttons, period buttons, period tabs, date range chart, from and to dates, 1M 3M 6M YTD 1Y All, stock chart range, time range picker, rolling average, moving average, 7-day average, smoothed line, smooth line chart, trend line over daily values, running mean, step line chart, step chart, stepped line, stepped line graph, stock level chart, price history chart, staircase chart, rate history, stock price chart, stock chart, share price chart, price chart with period switch, stock price chart with ranges, stock price page, candlestick chart, candles, OHLC chart, bump chart, rank chart, ranking over time, ribbon chart, position chart.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -23,6 +23,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody has to plan stock, staff or cash: **Forecast chart with range** (`what-may-come`). A likely range shows how far off the plan may be. It says little about the past, so keep another chart beside it.
 - If people look for odd stretches in long data and want to go closer: **Line chart with range zoom** (`zoom-into-a-stretch`). They see all three years and drag to the part that looks odd. In the test it could add up 10 May to 20 June. If the dates are known, take range buttons.
 - If there are dozens of lines and each reader looks for their own one: **Line chart with one line highlighted by search** (`find-one-line-among-many`). Typing two letters lights the line up, and the grey rest shows whether it is large or small. Small charts take many screens for that.
+- If a price moves all the time and people ask how much it gained since a day: **Price chart with periods** (`price-with-periods`). Price and gain stand on top for each period, and a drag measures between any two days.
+- If the order matters more than the amounts: who overtook whom: **Bump chart** (`places-in-a-ranking`). Each place has its own height, so lines never lie on top of each other. Bands add the amounts.
 
 ## Compare
 
@@ -42,6 +44,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Indexed line chart | Which grew most since then? | Two to six, and the total | Point: percent and rounded amount | Yes, with 12 months per point | Two years for 12-month points | Good, start is typed |
 | Step line chart | What was it, and how long? | One | Point: value, dates, days held | Yes: every step is real | Date and value of each change | Very good |
 | Line chart with range zoom | What happened that week? | One, or two stretches | Choose a stretch, then point | Yes, after choosing a year earlier | Long, daily or finer | Works, exact dates are typed |
+| Price chart with periods | What is it worth, what gained? | One, or two in percent | Point: large figures on top | Yes, every price is real | Prices during the day | Very good, two ends to measure |
+| Bump chart | Who overtook whom? | Five to fifteen, some lit | Point: place and amount | Only says it is unfinished | One series per name | Good, names beside the chart |
 
 ## Options
 
@@ -114,6 +118,16 @@ The line stays flat until the day a value changes, then jumps, so you see how lo
 
 A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in. Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements. Avoid when: There are fewer than about 60 points. A period menu is enough then. In the test: A tool more than a picture. It asks for a choice first and then answers questions the others cannot.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/zoom-into-a-stretch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/zoom-into-a-stretch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/zoom-into-a-stretch.html)
+
+### 15. Price chart with periods (`price-with-periods`)
+
+The price and its gain stand on top; period buttons change them, and a drag measures between two days. Best for: Shares, funds, currencies, energy and raw materials: a price that moves all the time. Avoid when: You show amounts per day or month, such as sales, or a price that holds for weeks.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/price-with-periods.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/price-with-periods.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/price-with-periods-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/price-with-periods.html)
+
+### 16. Bump chart (`places-in-a-ranking`)
+
+Height is the place, first to twelfth, so you see who overtook whom and when. Best for: Best sellers, leagues, search positions, regions or teams: 5 to 15 things over 4 to 12 periods. Avoid when: It matters how far apart they are: a place says nothing about the distance.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/places-in-a-ranking.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/places-in-a-ranking.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/places-in-a-ranking-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/places-in-a-ranking.html)
 
 ## Pitfalls
 

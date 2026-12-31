@@ -3,7 +3,7 @@
 
 Contracts as bars on a calendar, with a mark on the last day to give notice.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planning a year: seeing which contracts end together and how much money that is.
@@ -74,4 +74,5 @@ The name stands above its bar, so the bar has the full width. Month names appear
 
 - [Contracts list](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contracts-list.md): All contracts in a table that says what comes next for each, with the soonest date on top.
 - [Project timeline by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/bars-by-team.md) in Gantt charts, roadmaps and goals: One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
+- Alternative to [Service contract visits by month](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/visits-over-the-year.md): A row of twelve months per contract: visits done, planned, late or without a job.
 - Alternative to [Contract obligations list](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/duties-and-dates.md): What each side has promised and by when, each with the sentence it comes from.

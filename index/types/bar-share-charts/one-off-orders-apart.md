@@ -3,7 +3,7 @@
 
 Striped parts are single large orders. Switch them off and the ranking changes.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. A ranking hides that one order can carry a row: bed linen seems to grow 28%, but without one hotel order it fell by 2%. The closest thing is a setting in experiment reports that replaces extreme orders with an average, out of sight. Here the order is drawn in its bar, named below, and can be left out. It could fail if people leave out what they dislike, or quote the reduced figure as the real one, so everything counts at the start, outlines stay, and the title says what is missing.

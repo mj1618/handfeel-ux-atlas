@@ -3,7 +3,7 @@
 
 Type the lines of a quote and see beside them what you earn. The customer never does.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams who price each job: trades, agencies, wholesale, B2B sales.

@@ -81,4 +81,5 @@ The panel is a strip at the bottom of the screen, above the keyboard. The card t
 - [Password list with details](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/password-list-and-detail.md): Search the list on the left, copy the user name or password on the right.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
 - [Account chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
+- Alternative to [Autofill suggestions at the field](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/saved-details-offered.md) in Fields for hard-to-type things: Press the field, choose a saved set, and the whole group of fields is filled at once.
 - Alternative to [Logins grouped by site](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/logins-by-site.md): One row per site. Open it to choose between the accounts saved there.

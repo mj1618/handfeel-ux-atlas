@@ -3,7 +3,7 @@
 
 One press from the car park says you have arrived. The answer tells you where to wait.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, vets, kerbside pickup, workshops and offices with visitors by appointment.

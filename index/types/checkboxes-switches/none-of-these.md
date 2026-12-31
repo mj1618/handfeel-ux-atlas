@@ -3,7 +3,7 @@
 
 A separate last box says no to all of them, and unticks the rest.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. 
 
 - Best for: Safety, health, legal and insurance questions where a no has to be on record
@@ -88,6 +88,7 @@ One column, with whole rows of at least 44 px. Continue is full width, and the l
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+- Alternative to [Support needs question (help or format)](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/help-you-need.md) in Fields for hard-to-type things: Tick an interpreter, large print or step-free access, or write it. Next time you only confirm.
 
 ## Tested by agents, not by people
 

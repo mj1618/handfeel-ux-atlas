@@ -3,7 +3,7 @@
 
 Lines with debit and credit that must come out equal; what is missing is always shown.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
 Rebuild it with the product's own components. 
 
 - Best for: Accountants who book month end entries, corrections, depreciation and payments in advance
@@ -96,6 +96,7 @@ One block per line: account, then debit and credit side by side, then the note. 
 - [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - [General ledger account view](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/general-ledger-account-view.md): One account at a time: every entry in date order, with the balance after it.
 - Alternative to [Depreciation run](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/depreciation-run.md) in Asset registers: The month’s depreciation as one amount, what differs from last month, and one button to post.
+- Alternative to [Income spread over months](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/income-spread-over-months.md): Money paid up front, one row per sale and one column per month: earned so far, next, still to come.
 - Alternative to [Opening balances](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/opening-balances.md) in Closing the books: Type or paste the old closing balances until debits and credits are equal.
 
 ## Tested by agents, not by people

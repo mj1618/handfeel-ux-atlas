@@ -3,7 +3,7 @@
 
 See the dates of the free days, the reminder and the first charge on one line.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Free trials that ask for a card at the start, and introductory prices that go up later.

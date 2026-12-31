@@ -3,7 +3,7 @@
 
 The old time struck through, the new one below it, and two answers: keep the ticket or get a refund.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Events, courses, appointments and trips that were booked and then changed.

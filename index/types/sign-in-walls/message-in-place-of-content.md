@@ -3,7 +3,7 @@
 
 The page says what is behind it and why, with sign in and join beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shared links to private things, member areas, order pages and team documents.
@@ -80,3 +80,4 @@ What is inside comes first, cut to three lines and "and 2 more", then the form. 
 - [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
 - [Content fades out (soft wall)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/content-fades-out.md): Read the first part. The text fades into a box, and the rest opens there with your email.
 - [Email and password sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
+- Alternative to [Free articles left (metered wall)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/free-reads-left.md): Read whole articles. A line at the bottom counts down how many free ones are left this month.

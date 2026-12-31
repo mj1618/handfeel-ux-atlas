@@ -3,7 +3,7 @@
 
 Type an amount and see the fee for every way to pay, cheapest first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Percentage fees with several ways to be paid or to pay: cards, transfers, cash, abroad.
@@ -75,3 +75,4 @@ Amount, then the two choices across the full width, then the list. The number ke
 - [Pricing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
 - [Headline rates, then all fees](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/headline-rates-then-details.md): Three large rates up front, what is free below, and all other fees folded.
 - Alternative to [All costs shown at the start](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/all-costs-at-the-start.md) in Costs, fees and price changes: Today, every month and possible extras, before the first step of a task.
+- Alternative to [Exchange rate table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/exchange-rate-table.md): Today's price of each currency to buy and to sell, and your amount worked out on every row.

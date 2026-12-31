@@ -3,7 +3,7 @@
 
 The boxes of the return at the left; press one to see and fix the entries behind it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bookkeepers and accountants who prepare a return from the books every month or quarter

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Till discount with reason and manager code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .till { height: 100dvh; min-height: 560px; display: flex; flex-direction: column; }
+  .bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 4px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { margin: 0; min-width: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .bar h1 span { font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; } .bar .end { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+  .pic { flex: none; width: 40px; height: 40px; color: color-mix(in oklab, var(--text) 64%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; } .pic .n { fill: none; } .pic .w { fill: var(--surface); }
+  .t-coffee { --tone: color-mix(in oklab, color-mix(in oklab, var(--warn) 62%, var(--text)) 46%, var(--surface)); } .t-milk { --tone: color-mix(in oklab, var(--c4) 22%, var(--surface)); } .t-bake { --tone: color-mix(in oklab, var(--warn) 34%, var(--surface)); } .t-cool { --tone: color-mix(in oklab, var(--c1) 24%, var(--surface)); } .t-green { --tone: color-mix(in oklab, var(--good) 30%, var(--surface)); } .t-berry { --tone: color-mix(in oklab, var(--c5) 34%, var(--surface)); } .t-slate { --tone: color-mix(in oklab, var(--text) 30%, var(--surface)); }
+  .sale { display: flex; flex-direction: column; min-height: 0; background: var(--surface); }
+  .sale__head { flex: none; display: flex; align-items: center; gap: 4px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); } .sale__head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .sale__lines { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 4px 0; list-style: none; }
+  .line { border-bottom: 1px solid var(--line); } .line:last-child { border-bottom: 0; }
+  .line__row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 8px; align-items: baseline; width: 100%; min-height: 52px; padding: 8px 20px; border: 0; background: none; color: inherit; text-align: left; font-size: var(--fs-16); line-height: 22px; cursor: pointer; } .line__row:hover { background: var(--wash-1); } .line__row:focus-visible { outline-offset: -2px; } .line__row small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .line__row .q { font-variant-numeric: tabular-nums; color: var(--text-muted); } .line__row .q.many { color: var(--text); font-weight: var(--fw-strong); }
+  .sale__foot { flex: none; padding: 12px 20px 20px; border-top: 1px solid var(--line); } .sale__foot dl { margin: 0 0 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; } .sale__foot dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .sale__foot dt { color: var(--text-muted); } .sale__foot .sum { font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.01em; color: var(--text); } .sale__foot dt.sum { font-size: var(--fs-16); letter-spacing: 0; align-self: end; }
+  .pay { width: 100%; min-height: 60px; --_h: 60px; font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  .sell { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; }
+  .goods { min-width: 0; min-height: 0; overflow: auto; padding: 16px 20px 24px; } .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+  .tile { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 136px; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; text-align: left; cursor: pointer; touch-action: manipulation; } .tile:hover { border-color: var(--text-muted); } .tile:active { background: var(--wash-2); } .tile .pic { width: 48px; height: 48px; margin: 0 0 8px -4px; } .tile b { font-size: var(--fs-16); line-height: 20px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .tile .ui-num { margin-top: auto; padding-top: 4px; color: var(--text-muted); }
+  .tile .in { position: absolute; top: 10px; right: 10px; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px; background: var(--strong); color: var(--on-strong); font-weight: var(--fw-strong); line-height: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+  .sale { border-left: 1px solid var(--line); min-width: 0; } .line__row { overflow-wrap: anywhere; } .line__row s { color: var(--text-muted); font-size: var(--fs-13); margin-right: 6px; }
+  .nothing { padding: 40px 20px; text-align: center; color: var(--text-muted); } .nothing b { display: block; color: var(--text); font-size: var(--fs-16); }
+  @media (max-width: 860px) { .till { min-height: 0; } .sell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; } .goods { padding: 12px 16px; } .tiles { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } .tile { min-height: 104px; padding: 10px; } .tile .pic { width: 36px; height: 36px; margin-bottom: 4px; } .tile b { font-size: var(--fs-14); line-height: 18px; }
+    .sale { border-left: 0; border-top: 1px solid var(--line-press); max-height: 52dvh; } .sale__lines { min-height: 60px; } .sale__foot { padding: 8px 16px 12px; } .sale__foot dl { margin-bottom: 8px; } .sale__head { padding: 6px 8px 6px 16px; } .line__row { padding-inline: 16px; min-height: 44px; } .nothing { padding: 16px; } }
+  .line__row.is-on { background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .line__row s { color: var(--text-muted); font-size: var(--fs-13); display: block; text-align: right; } .line__row .off { color: var(--text); } .sale__foot dt { min-width: 0; }
+  .off__x { margin: -4px 0 6px 48px; }
+  /* the discount: what for, how much, why, and a code when it is above the cashier's limit */
+  .disc { max-width: 640px; margin: 0 auto; display: grid; gap: 20px; } .disc p { margin: 0; } .disc h2 { margin: 0; } .disc h3 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .disc h3 span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .pcts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .key { min-height: 64px; padding: 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; cursor: pointer; } .key b { display: flex; justify-content: center; align-items: center; gap: 6px; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .key small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .key .ui-icon { color: var(--text-muted); } .key:hover { background: var(--wash-1); }
+  .why { display: flex; flex-wrap: wrap; gap: 8px; } .why .key { min-height: 44px; padding: 6px 14px; } .disc [aria-pressed=true]:not(.ui-segment *) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .other { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; } .other .ui-control { width: 160px; }
+  .code { max-width: 320px; margin: 0 auto; display: grid; gap: 16px; text-align: center; } .code h2 { font-size: var(--fs-20); line-height: 28px; } .dots { display: flex; justify-content: center; gap: 16px; height: 20px; align-items: center; } .dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line-field); } .dots i.on { background: var(--text); border-color: var(--text); } .dots.is-bad { animation: no .3s; } @keyframes no { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .pad button { min-height: 60px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font-size: 22px; font-weight: var(--fw-strong); cursor: pointer; } .pad button:hover { background: var(--wash-1); } .pad button:active { background: var(--wash-3); } .pad button:disabled { color: var(--text-muted); cursor: default; background: var(--surface-2); } .pad .ui-icon { margin: 0 auto; } .pad .flat { font-size: var(--fs-14); font-weight: var(--fw-medium); } .code .bad { color: var(--bad); min-height: 20px; }
+  @media (max-width: 860px) { .sale { max-height: 40dvh; } .is-code .sale { display: none; } .sell { grid-template-rows: auto; overflow: auto; display: flex; flex-direction: column; scroll-padding-bottom: 150px; } .goods { overflow: visible; flex: none; } .sale { order: -1; flex: none; max-height: none; border-top: 0; border-bottom: 1px solid var(--line-press); } .sale__lines { overflow: visible; } .sale__foot .pay { display: none; } .key { min-height: 56px; } .go { position: sticky; bottom: 0; margin: 0 -16px -24px; padding: 12px 16px 16px; border-top: 1px solid var(--line-press); background: var(--surface); } }
+</style>
+</head>
+<body>
+<div class="till">
+  <header class="bar"><h1>Linden Street<span>Till 1</span></h1><div class="end"><button class="ui-btn ui-btn--ghost ui-btn--lg"><i data-ui-icon="user"></i>Priya</button></div></header>
+  <main class="sell" id="sell"><section class="goods" id="left" aria-label="Discount" tabindex="-1"></section>
+    <aside class="sale" aria-label="This sale"><div class="sale__head"><h2>Sale 1048</h2></div><ul class="sale__lines" id="lines"></ul><div class="sale__foot" id="foot" data-ui-foot></div></aside></main>
+</div>
+<script>
+  // Linden Street, a cafe that also sells coffee, food and gifts. Monday 28 December 2026, 10:42 am, till 1. All money in cents.
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+  const usd = (c) => ui.money(c / 100), sum = (a, f) => a.reduce((n, x) => n + f(x), 0), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const to5 = (c) => Math.round(c / 5) * 5; // cash has no 1 and 2 cent coins
+  const DRINK = [['Size', [['Regular', 0], ['Large', 70]]], ['Milk', [['Full cream', 0], ['Skim', 0], ['Oat', 80], ['Soy', 80]]], ['Coffee', [['As usual', 0], ['Extra shot', 80], ['Decaf', 0]]]];
+  const TOAST = [['How', [['As it is', 0], ['Toasted', 0], ['Toasted, butter', 50]]]];
+  const GOODS = [
+    ['fw', 'Flat white', 550, 'Coffee', 'cup', 'coffee', '', DRINK], ['la', 'Latte', 550, 'Coffee', 'tall', 'milk', '', DRINK], ['ca', 'Cappuccino', 550, 'Coffee', 'cup', 'milk', '', DRINK], ['lb', 'Long black', 500, 'Coffee', 'cup', 'coffee', '', [DRINK[0], DRINK[2]]],
+    ['es', 'Espresso', 420, 'Coffee', 'cup', 'slate', '', [DRINK[2]]], ['mo', 'Mocha', 620, 'Coffee', 'tall', 'coffee', '', DRINK], ['ch', 'Chai latte', 620, 'Coffee', 'tall', 'bake', '', DRINK.slice(0, 2)], ['bb', 'Batch brew', 480, 'Coffee', 'tall', 'slate', '', [DRINK[0]]],
+    ['il', 'Iced latte', 700, 'Cold drinks', 'glass', 'coffee', '', [DRINK[1]]], ['it', 'Peach iced tea', 650, 'Cold drinks', 'glass', 'bake', ''], ['oj', 'Orange juice', 750, 'Cold drinks', 'glass', 'milk', ''], ['sw', 'Sparkling water 500 ml', 450, 'Cold drinks', 'bottle', 'cool', '9300675024235'],
+    ['ba', 'Banana bread', 650, 'Food', 'slice', 'bake', '', TOAST], ['cr', 'Butter croissant', 580, 'Food', 'croissant', 'bake', '', TOAST], ['ac', 'Almond croissant', 720, 'Food', 'croissant', 'milk', '', TOAST], ['bm', 'Blueberry muffin', 620, 'Food', 'muffin', 'berry', ''],
+    ['cc', 'Choc chip cookie', 450, 'Food', 'cookie', 'bake', ''], ['ht', 'Ham and cheese toastie', 1250, 'Food', 'toastie', 'bake', ''], ['av', 'Avocado on sourdough', 1600, 'Food', 'slice', 'green', ''], ['gb', 'Granola bowl', 1450, 'Food', 'bowl', 'berry', ''],
+    ['hb', 'House blend beans 250 g', 1798, 'Shop', 'bag', 'coffee', '9312345000015', null, 'coffee'], ['db', 'Decaf beans 250 g', 1898, 'Shop', 'bag', 'green', '9312345000022', null, 'coffee'], ['bt', 'Breakfast tea, 50 bags', 1195, 'Shop', 'box', 'cool', '9312345000114'], ['dc', 'Dark chocolate 100 g', 695, 'Shop', 'box', 'slate', '9312345000206'],
+    ['sj', 'Strawberry jam 280 g', 895, 'Shop', 'jar', 'berry', '9312345000305'], ['sm', 'Stoneware mug', 2400, 'Shop', 'mug', 'cool', '9312345000404', null, 'cup'], ['kc', 'Travel cup 340 ml', 3200, 'Shop', 'tall', 'green', '9312345000411', null, 'keep reusable'], ['tb', 'Canvas tote bag', 1500, 'Shop', 'tote', 'milk', '9312345000503'],
+  ].map(([id, name, price, group, pic, tone, code, opts, also = '']) => ({ id, name, price, group, pic, tone, code, opts: opts || [], also }));
+  const good = (id) => GOODS.find((g) => g.id === id);
+  let key = 0;
+  const line = (id, n = 1, pick) => ({ k: ++key, id, n, pick: pick || good(id).opts.map(() => 0) });
+  const lineName = (l) => l.name || good(l.id).name;
+  const each = (l) => (l.id ? good(l.id).price + sum(good(l.id).opts, (o) => o[1][l.pick[good(l.id).opts.indexOf(o)]][1]) : l.price);
+  const lineSum = (l) => l.n * (each(l) || 0);
+  const chosen = (l) => (l.id ? good(l.id).opts.map((o, i) => (l.pick[i] ? o[1][l.pick[i]][0] : '')).filter(Boolean).join(', ') : l.note || '');
+  const SAMPLE = () => [line('fw', 2, [1, 2, 0]), line('ba', 1, [1]), line('hb')]; // $38.48
+  const redraw = (el, html) => { const f = el.contains(document.activeElement) ? document.activeElement.dataset.f : ''; el.innerHTML = html; if (f) (el.querySelector(`[data-f="${f}"]`) || el.querySelector('[data-f]'))?.focus({ preventScroll: true }); };
+  const DRAW = {
+    cup: '<path d="M8 15h20v7a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path class="n" d="M28 17h2.5a3.5 3.5 0 0 1 0 8H27.5M7 34h22M14 11c-1.5-2 1.5-3 0-5M21 11c-1.5-2 1.5-3 0-5"/>',
+    tall: '<path d="M11 13h18l-2 21H13z"/><path class="w" d="M10 9h20v4H10zM13 6h14l1 3H12z"/><path class="n" d="M12.5 20h15M13 27h14"/>',
+    glass: '<path d="M11 14h18l-2 20H13z"/><path class="w" d="M15 18l5-2 2 5-5 2zM20 25l5-1 1 5-5 1z"/><path class="n" d="M22 14l3-9h4"/>',
+    bottle: '<path d="M17 11h6v4c0 2 3 3 3 6v13a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 14 34V21c0-3 3-4 3-6z"/><path class="w" d="M16.5 6h7v5h-7zM14 22h12v7H14z"/>',
+    slice: '<path d="M9 16c-3-1-3-8 4-8h14c7 0 7 7 4 8v15a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z"/><path class="n" d="M15 17v.01M22 15v.01M25 21v.01M18 23v.01M14 27v.01M23 28v.01" stroke-width="2.6"/>',
+    croissant: '<path d="M5 28c0-11 7-18 15-18s15 7 15 18c-3 2-6 1-7-2-1-4-4-7-8-7s-7 3-8 7c-1 3-4 4-7 2z"/><path class="n" d="M10 15l4 7M17 10.5l1 8.5M23 10.5l-1 8.5M30 15l-4 7"/>',
+    muffin: '<path class="w" d="M11 21h18l-3 13H14z"/><path d="M9 21c-3-4 1-8 4-8 1-4 4-6 7-6s6 2 7 6c3 0 7 4 4 8z"/><path class="n" d="M17 24l1 8M23 24l-1 8M16 14v.01M22 12v.01M25 17v.01" /> ',
+    cookie: '<circle cx="20" cy="20" r="13"/><path class="n" d="M15 15v.01M23 13v.01M26 20v.01M19 21v.01M14 23v.01M22 27v.01" stroke-width="3.2"/>',
+    toastie: '<path d="M6 27L20 9l14 18z"/><path class="w" d="M5 27h30v4a1.5 1.5 0 0 1-1.5 1.5h-27A1.5 1.5 0 0 1 5 31z"/><path class="n" d="M15 21l3 3M20 17l4 5"/>',
+    bowl: '<path class="w" d="M6 19h28c0 8-5 14-14 14S6 27 6 19z"/><path d="M9 19c0-4 3-5 5-4 1-4 7-5 9-1 3-2 8 0 8 5z"/>',
+    bag: '<path d="M11 9h18l2 24a1.5 1.5 0 0 1-1.5 1.5h-19A1.5 1.5 0 0 1 9 33z"/><path class="w" d="M11 5.5h18V11H11zM14 18h12v9H14z"/><path class="n" d="M17 22.5h6"/>',
+    box: '<path d="M9 8h22v25H9z"/><path class="w" d="M9 14h22v11H9z"/><path class="n" d="M14 18h12M14 21.5h7"/>',
+    jar: '<path d="M11 13h18a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V15a2 2 0 0 1 2-2z"/><path class="w" d="M11 7h18v6H11zM9 19h22v9H9z"/><path class="n" d="M15 23.5h10"/>',
+    mug: '<path d="M8 10h19v19a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path class="n" d="M27 15h2.5a4.5 4.5 0 0 1 0 11H27M8 15h19"/>',
+    tote: '<path d="M8 15h24l1.5 19h-27z"/><path class="n" d="M14 19v-7c0-7 12-7 12 0v7"/>',
+  };
+  const pic = (g) => `<svg class="pic t-${g.tone}" viewBox="0 0 40 40" aria-hidden="true">${DRAW[g.pic]}</svg>`;
+  /** "50", "50.5", "$1,250.00" to cents; null when it is not an amount */
+  const cents = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$|^\.\d{1,2}$/.test(s) ? Math.round(+s * 100) : null; };
+  // ---- What the shop has set: Priya may give 10 percent, a manager 50. Reasons are a short list, so that reports can count them.
+  const MINE = 10, MOST = 50, PCTS = [5, 10, 15, 20, 25, 50], REASONS = ['Damaged', 'Price match', 'Near its date', 'Regular customer', 'Staff', 'Other'], CODES = { 2580: 'Malik Osei' };
+  const S = { lines: [line('sm'), ...SAMPLE()], on: null, whole: null, pct: 10, unit: '%', typed: '', why: 'Damaged', note: '', code: '', bad: '', tries: 0, step: 'pick' };
+  S.on = S.lines[0].k; // a line's key, or 'all'
+  const lineOff = (l) => l.off ? l.off.c : 0, open = () => S.lines.filter((l) => !l.off), base = () => S.on === 'all' ? sum(open(), lineSum) : lineSum(S.lines.find((l) => l.k === S.on));
+  const wholeOff = () => S.whole ? Math.min(S.whole.unit === '%' ? Math.round(sum(open(), lineSum) * S.whole.v / 100) : S.whole.v, sum(open(), lineSum)) : 0, total = () => sum(S.lines, lineSum) - sum(S.lines, lineOff) - wholeOff();
+  /** What is chosen: value, cents off, and the percentage it comes to */
+  function pickd() { const b = base(); let v = S.pct, unit = '%'; if (S.typed.trim()) { unit = S.unit; v = unit === '$' ? cents(S.typed) : /^\d+([.,]\d+)?\s*%?$/.test(S.typed.trim()) ? parseFloat(S.typed.replace(',', '.')) : null; } if (!v) return { v: v === null || Number.isNaN(v) ? null : 0 }; const c = unit === '%' ? Math.round(b * v / 100) : v; return { v, unit, c, pct: c / b * 100 }; }
+  const target = () => S.on === 'all' ? 'the whole sale' : lineName(S.lines.find((l) => l.k === S.on)), had = () => S.on === 'all' ? S.whole : S.lines.find((l) => l.k === S.on).off;
+  const text = (o) => `${o.unit === '%' ? `${o.v}% off` : `${usd(o.v)} off`}, ${o.why.toLowerCase()}${o.by ? `. Allowed by ${o.by}` : ''}`;
+  function drawPick() {
+    const b = base(), p = pickd(), o = had(), code = p.pct > MINE, skipped = S.lines.length - open().length;
+    redraw($('#left'), `<div class="disc"><h2 class="ui-title">Discount</h2>
+      <div><span class="ui-segment" role="group" aria-label="Discount on" id="onwhat"><button data-value="line" aria-pressed="${S.on !== 'all'}" data-f="s1">One product</button><button data-value="all" aria-pressed="${S.on === 'all'}" data-f="s2">Whole sale</button></span>
+        <p style="margin-top:12px"><b>${S.on === 'all' ? (skipped ? 'Everything without its own discount' : 'Everything in this sale') : target()}</b>, ${usd(b)}${S.on === 'all' ? '' : '. <span class="ui-muted">Press another product in the sale to change.</span>'}</p></div>
+      ${o ? `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${usd(S.on === 'all' ? wholeOff() : o.c)} taken off</p><p>${text(o)}</p></div><button class="ui-btn" data-a="back" data-f="back">Take it back</button></div>` : `
+      <div><h3 id="ph">How much?</h3><div class="pcts" role="group" aria-labelledby="ph">${PCTS.map((n) => `<button type="button" class="key" data-pct="${n}" data-f="p${n}" aria-pressed="${!S.typed && S.pct === n}"><b>${n > MINE ? ui.icon('lock', 'sm') : ''}${n}%</b><small>${usd(-Math.round(b * n / 100))}</small></button>`).join('')}</div>
+        <div class="other"><label for="amt">Another amount</label><div class="ui-control ui-control--lg"><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" value="${esc(S.typed)}"></div><span class="ui-segment" role="group" aria-label="Percent or dollars" id="unit"><button data-value="%" aria-pressed="${S.unit === '%'}">%</button><button data-value="$" aria-pressed="${S.unit === '$'}">$</button></span></div>
+        <p class="ui-muted ui-row" style="margin-top:12px">${ui.icon('lock', 'sm')}<span>Above ${MINE}% a manager types a code.</span></p></div>
+      <div><h3 id="wh">Why?</h3><div class="why" role="group" aria-labelledby="wh">${REASONS.map((r) => `<button type="button" class="key" data-why="${r}" data-f="w${r[0]}" aria-pressed="${S.why === r}">${r}</button>`).join('')}</div>${S.why === 'Other' ? `<div class="ui-field" style="margin-top:12px"><label class="ui-label" for="note">In a few words</label><input class="ui-input" id="note" maxlength="60" value="${esc(S.note)}"></div>` : ''}</div>
+      <div class="go" data-ui-foot><p class="ui-error" id="err" style="margin-bottom:8px" hidden>${ui.icon('alert', 'sm')}<span></span></p><button class="ui-btn ui-btn--primary pay" data-a="take" data-f="main" id="take"></button></div>`}</div>`);
+    if (!o) { label(); $('#amt').oninput = (e) => { S.typed = e.target.value; $$('[data-pct]').forEach((x) => x.setAttribute('aria-pressed', !S.typed && +x.dataset.pct === S.pct)); label(); }; if ($('#note')) $('#note').oninput = (e) => { S.note = e.target.value; label(); }; }
+  }
+  const label = () => { const p = pickd(); $('#take').innerHTML = p.c ? (p.pct > MINE && p.pct <= MOST ? `${ui.icon('lock')}Ask for a code, ${usd(p.c)} off` : `Take ${usd(p.c)} off`) : 'Take it off'; $('#err').hidden = true; };
+  const stop = (t, f) => { $('#err').hidden = false; $('#err span').textContent = t; ui.say(t); f?.focus(); };
+  let wait;
+  function drawCode() {
+    const p = pickd(), locked = S.locked > 0;
+    redraw($('#left'), `<div class="disc code"><h2>A manager allows this</h2><p><b>${usd(p.c)} off ${esc(target())}</b><br><span class="ui-muted">${p.unit === '%' ? `${p.v}%` : `${Math.round(p.pct)}%`}, ${esc((S.why === 'Other' ? S.note : S.why).toLowerCase())}. Priya may give ${MINE}%.</span></p>
+      <div class="dots ${S.bad ? 'is-bad' : ''}" role="img" aria-label="${S.code.length} of 4 digits typed">${[0, 1, 2, 3].map((i) => `<i class="${i < S.code.length ? 'on' : ''}"></i>`).join('')}</div><p class="bad" role="status">${locked ? `Three wrong codes. Try again in ${S.locked} seconds.` : S.bad}</p>
+      <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-d="${n}" data-f="d${n}" ${locked ? 'disabled' : ''}>${n}</button>`).join('')}<button type="button" class="flat" data-a="cancel" data-f="cancel">Cancel</button><button type="button" data-d="0" data-f="d0" ${locked ? 'disabled' : ''}>0</button><button type="button" data-a="del" data-f="del" aria-label="Delete a digit" ${locked ? 'disabled' : ''}>${ui.icon('arrow-left')}</button></div><p class="ui-small ui-muted">In this demo Malik’s code is 2580.</p></div>`);
+  }
+  function draw() {
+    $('#sell').className = `sell is-${S.step}`; S.step === 'code' ? drawCode() : drawPick(); const w = wholeOff(), all = sum(S.lines, lineOff) + w;
+    redraw($('#lines'), S.lines.map((l) => `<li class="line"><button class="line__row ${S.on === l.k ? 'is-on' : ''}" type="button" data-k="${l.k}" data-f="l${l.k}" aria-pressed="${S.on === l.k}"><span class="q${l.n > 1 ? ' many' : ''}">${l.n}</span><span>${lineName(l)}<small>${[chosen(l), l.off ? text(l.off) : ''].filter(Boolean).map(esc).join('<br>')}</small></span><span class="ui-num">${l.off ? `<s>${usd(lineSum(l))}</s>` : ''}${usd(lineSum(l) - lineOff(l))}</span></button></li>`).join(''));
+    redraw($('#foot'), `<dl>${S.whole ? `<dt>Whole sale: ${esc(text(S.whole))}</dt><dd>${usd(-w)}</dd>` : ''}<dt class="sum">Total</dt><dd class="sum">${usd(total())}</dd></dl>${all ? `<p class="ui-muted" style="margin:0 0 12px">${usd(all)} off in all</p>` : ''}<button class="ui-btn pay" data-a="pay">Pay ${usd(total())}</button>`);
+  }
+  function apply(by) {
+    const p = pickd(), o = { v: p.v, unit: p.unit, c: p.c, why: S.why === 'Other' ? S.note.trim() : S.why, by }, on = S.on, l = S.lines.find((x) => x.k === on);
+    if (on === 'all') S.whole = o; else l.off = o; S.step = 'pick'; S.typed = ''; S.code = ''; S.bad = ''; draw(); ui.settle($('#left')); $('[data-f=back]').focus({ preventScroll: true });
+    ui.toast(`${usd(p.c)} off ${on === 'all' ? 'the whole sale' : lineName(l)}${by ? `, allowed by ${by}` : ''}`, { action: 'Undo', onAction() { if (on === 'all') S.whole = null; else delete l.off; draw(); } });
+  }
+  function digit(d) {
+    if (S.locked || S.code.length > 3) return; S.bad = ''; S.code += d; drawCode(); if (S.code.length < 4) return;
+    setTimeout(() => { const who = CODES[S.code]; if (who) { S.tries = 0; return apply(who); } S.code = ''; S.tries++; S.bad = `That code is not known. ${3 - S.tries} ${S.tries === 2 ? 'try' : 'tries'} left.`;
+      if (S.tries > 2) { S.tries = 0; S.bad = ''; S.locked = 30; clearInterval(wait); wait = setInterval(() => { S.locked--; if (!S.locked) clearInterval(wait); if (S.step === 'code') drawCode(); }, 1000); } drawCode(); }, 160);
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const { a, k, pct, why, d } = b.dataset;
+    if (k) { S.on = +k; S.step = 'pick'; S.code = ''; S.bad = ''; draw(); } else if (pct) { S.pct = +pct; S.typed = ''; draw(); } else if (why) { S.why = why; draw(); if (why === 'Other') $('#note').focus(); } else if (d) digit(d);
+    else if (a === 'take') { const p = pickd(); if (!p.c) return stop(p.v === null ? 'Write a number, such as 12' : 'Choose how much', $('#amt')); if (p.pct > MOST) return stop(`The most at this till is ${MOST}%, which is ${usd(Math.floor(base() * MOST / 100))}`, $('#amt')); if (!S.why) return stop('Choose a reason. It is printed on the day’s report', $('[data-why]')); if (S.why === 'Other' && !S.note.trim()) return stop('Say why in a few words', $('#note')); if (p.pct > MINE) { S.step = 'code'; S.code = ''; draw(); ui.settle($('#left')); $('#left').focus({ preventScroll: true }); $('#sell').scrollTop = 0; } else apply(''); }
+    else if (a === 'back') { if (S.on === 'all') S.whole = null; else delete S.lines.find((l) => l.k === S.on).off; draw(); $('[data-f=main]').focus({ preventScroll: true }); }
+    else if (a === 'cancel') { S.step = 'pick'; S.code = ''; S.bad = ''; draw(); $('[data-f=main]').focus(); } else if (a === 'del') { S.code = S.code.slice(0, -1); drawCode(); } else if (a === 'pay') ui.toast('Goes to the payment screen');
+  });
+  $('#left').addEventListener('ui:change', (e) => { const g = e.target.closest('.ui-segment'); if (g?.id === 'onwhat') { S.on = e.detail.value === 'all' ? 'all' : S.lines[0].k; draw(); } else if (g?.id === 'unit') { S.unit = e.detail.value; label(); } });
+  document.addEventListener('keydown', (e) => { if (e.target.matches('input')) { if (e.key === 'Enter') $('#take').click(); return; } if (S.step !== 'code') return; if (/^\d$/.test(e.key)) digit(e.key); if (e.key === 'Backspace') { S.code = S.code.slice(0, -1); drawCode(); } if (e.key === 'Escape') $('[data-a=cancel]').click(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'whole-sale') { S.on = 'all'; S.pct = 5; S.why = 'Regular customer'; } if (s === 'manager-code' || s === 'wrong-code') { S.pct = 25; S.step = 'code'; } if (s === 'wrong-code') { S.tries = 1; S.bad = 'That code is not known. 2 tries left.'; } if (s === 'allowed') { S.lines[0].off = { v: 25, unit: '%', c: 600, why: 'Damaged', by: 'Malik Osei' }; } if (s === 'too-much') { S.typed = '60'; } draw(); if (s === 'too-much') $('#take').click(); });
+</script>
+</body>
+</html>

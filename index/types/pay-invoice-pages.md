@@ -3,8 +3,8 @@
 
 Let a customer see what they owe, trust it, and pay it from a link.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: pay now page, invoice payment page, payment link, hosted invoice, hosted invoice page, online invoice, bill payment, pay by link, payment page, payment request, pay a bill online, customer payment portal, short payment, short pay, invoice dispute, dispute a charge, pay the undisputed amount.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: pay-invoice-pages/code-on-the-paper-bill.
+8 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: pay now page, invoice payment page, payment link, hosted invoice, hosted invoice page, online invoice, bill payment, pay by link, payment page, payment request, pay a bill online, customer payment portal, short payment, short pay, invoice dispute, dispute a charge, pay the undisputed amount, QR bill, QR-bill, GiroCode, payment slip, scan to pay, QR code on an invoice, code on a paper bill, EPC QR code.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the price is paid in steps as the work goes on: **Deposit and instalments** (`part-payment-schedule`). Only the payment due now is open, and the rest stays in view.
 - If customers pay from their bank, not by card: **Bank transfer with details to copy** (`bank-transfer-first`). Every detail is in view at once with its own Copy, and the page explains the days of waiting.
 - If one person checks the invoice and another pays: **Forward to the person who pays** (`approve-then-pay`). One press sends it on, and the approval and the note travel with it.
+- If bills go out on paper, or as a PDF that people print: **QR code on a paper bill** (`code-on-the-paper-bill`). The code fills in the customer’s own bank app. There is no page to build, and nothing to type.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Deposit and instalments | The payment due now | Beside the schedule | Two, or three for everything | Good, but long | In parts, over weeks | Medium: dates that move |
 | Bank transfer with details to copy | Account details | One press, over the page | Two, in a dialog | Good, without the code | In 1 to 2 days | Medium: match by reference |
 | Forward to the person who pays | The invoice, and who pays | Best: it is the first step | Four if you pay yourself | Good, two bars to press | After the second person | High: two pages, messages |
+| QR code on a paper bill | The printed bill | On the same sheet | None: scan, then approve | Best: the phone reads the code | In 1 to 2 days | Low: print a code |
 
 ## Options
 
@@ -66,6 +68,11 @@ Amount, account and reference, each with a Copy button, and a code for the bank 
 New idea, not seen in a product yet. Check the invoice, add a note, and send it to a colleague who pays. Best for: Companies where the person who ordered checks the invoice and somebody in accounts pays it. Avoid when: Consumers and one-person businesses, or companies whose own accounting tool already handles approval. In the test: The best way to hand a bill on, and a detour for somebody who just wants to pay.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/approve-then-pay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/approve-then-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/approve-then-pay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/approve-then-pay.html)
 
+### 8. QR code on a paper bill (`code-on-the-paper-bill`)
+
+Scan the code on the printed bill, and your own bank app opens with everything filled in. Best for: Bills that arrive by post or are handed over: trades, clinics, councils, clubs. Countries where bank apps read a common payment code. Avoid when: Bank apps in your country do not read such a code, or money has to be there at once. Then print a short link to a payment page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/code-on-the-paper-bill.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/code-on-the-paper-bill.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/code-on-the-paper-bill-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/code-on-the-paper-bill.html)
+
 ## Pitfalls
 
 - Card fields before it is clear who asks for the money, for what and by when. That is what a fraud looks like.
@@ -79,6 +86,7 @@ New idea, not seen in a product yet. Check the invoice, add a note, and send it 
 - A second press that charges twice, or that charges at all. Pay stops at the first press, and Pay in a sheet ignores the double tap that opened it.
 - A receipt that goes only to the person who paid. The bookkeeper needs it, with tax and invoice number.
 - Pay all or nothing when one line is wrong. People put the whole invoice aside, or pay an odd amount that nobody can explain.
+- A code on paper without the same details in words beside it. Folded or damp paper cannot be read, and nobody can check where the money goes.
 
 ## Test results
 
@@ -112,6 +120,6 @@ Goals:
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Results, celebrations and error details](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages.md), [Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Results, celebrations and error details](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages.md), [Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=pay-invoice-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.json

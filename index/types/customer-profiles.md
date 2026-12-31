@@ -3,8 +3,8 @@
 
 Know who a customer is and what is going on with them, before you answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: customer-profiles/log-a-call, customer-profiles/lead-details.
-9 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: customer page, contact page, contact record, customer 360, CRM record, account page, company page, context panel, customer sidebar, merge contacts, deduplicate, duplicate contacts, stakeholder map, client card, log a call, log activity, call log, visit report, meeting note, call outcome, lead page, lead record, lead details, prospect page, enquiry details, convert a lead, qualify a lead, contact card, contact details sheet, quick contact.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: customer-profiles/log-a-call, customer-profiles/staff-notes, customer-profiles/lead-details.
+10 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: customer page, contact page, contact record, customer 360, CRM record, account page, company page, context panel, customer sidebar, merge contacts, deduplicate, duplicate contacts, stakeholder map, client card, log a call, log activity, call log, visit report, meeting note, call outcome, lead page, lead record, lead details, prospect page, enquiry details, convert a lead, qualify a lead, contact card, contact details sheet, quick contact, staff notes, internal note, pinned note, admin comment, account flag, customer alert, sticky note on a customer.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your customers are companies with several people or addresses: **Company page with contacts by role** (`company-page-with-contacts`). It says who to contact for orders, invoices and approvals, for each address.
 - If people ask for a price or a demo before they are customers: **Lead details** (`lead-details`). What they asked for, where they came from and what is still unknown stand on one page, and one button makes them a customer.
 - If people answer messages or calls and must not leave them to look things up: **Customer context panel** (`customer-context-panel`). It finds the customer by itself and puts facts into the reply.
+- If colleagues must know something before they call, deliver or take an order: **Staff notes with one pinned on top** (`staff-notes`). One note stands above the name until the day you set, and the rest wait below.
 - If your team calls or visits customers, and colleagues ask what was said: **Log a call, visit or note** (`log-a-call`). The outcome takes one press, and a missed call gets its next step at the same time.
 - If somebody noticed that two contacts are the same person: **Merge duplicate contacts** (`merge-duplicate-contacts`). They choose between the values that differ and see the result first.
 - If an import or years of web orders left dozens of duplicates: **Duplicate review list** (`duplicate-review-list`). Certain pairs go in one press, and doubtful ones take one press each.
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Company page with contacts by role | Whom do I contact here? | Any company name | Companies with 5 to 500 people | Seconds, or a search | Good, locations scroll sideways | Medium |
 | Customer context panel | Who is writing, what is open? | By itself, with the message | Inboxes and calls | A glance | A line that opens a sheet | High: matching the sender |
 | Log a call, visit or note | What came of it, what next? | The customer page, after a call | Sales, account and field teams | Two presses, or a short note | Good, Save stays in reach | Medium |
+| Staff notes with one pinned on top | What must I know first? | The top of the customer page | Things true for days or weeks | A glance to read | Good, the note comes first | Low |
 | Merge duplicate contacts | Which values do we keep? | A pair, or the profile | One pair with real differences | One page to read | Good, two narrow columns | High: moving records, undo |
 | Lead details | What do they want, are they a fit? | The list of leads, a new enquiry | People who have not bought yet | A minute, then a call | Good, actions on top | Medium: matching companies |
 | Duplicate review list | Which contacts are there twice? | A weekly or yearly clean-up | Ten to thousands of pairs | Seconds for each pair | Good, one card each | High: matching and undo |
@@ -55,27 +57,32 @@ A narrow panel beside the message shows who is writing and what is open. Best fo
 After a call, press how it went, write a line, and set the next step in one form. Best for: Sales, account and field teams who call or visit the same customers for months, and share them with colleagues. Avoid when: Calls are recorded and summed up by themselves, or nobody but the caller ever needs to know.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/log-a-call.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/log-a-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/log-a-call-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/log-a-call.html)
 
-### 5. Merge duplicate contacts (`merge-duplicate-contacts`)
+### 5. Staff notes with one pinned on top (`staff-notes`)
+
+Notes only staff see. The important one stands above everything, until the day you set. Best for: Any team where several people deal with the same customer: what a colleague must know before calling, delivering or taking an order. Avoid when: The matter belongs to one order or ticket: write it there. A stop that must hold, such as no more credit, needs a real block, not a note.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/staff-notes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/staff-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/staff-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/staff-notes.html)
+
+### 6. Merge duplicate contacts (`merge-duplicate-contacts`)
 
 Two contacts side by side: choose between what differs and see the result. Best for: One pair where both sides hold something worth keeping. Avoid when: There are dozens of clear pairs: use the review list. For a supplier file against your own data, compare the sources. In the test: Calm and safe: good values are chosen already, and the finished contact is visible before the press.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/merge-duplicate-contacts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/merge-duplicate-contacts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/merge-duplicate-contacts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/merge-duplicate-contacts.html)
 
-### 6. Lead details (`lead-details`)
+### 7. Lead details (`lead-details`)
 
 One new enquiry: what they asked for, how far you are, and a button to make them a customer. Best for: Somebody who asked for a price, a demo or a call and has not bought yet, in a team that answers such enquiries every day. Avoid when: They already buy from you: use the customer profile. Or enquiries need one answer and nothing more: keep them in the inbox.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/lead-details.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/lead-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/lead-details-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/lead-details.html)
 
-### 7. Duplicate review list (`duplicate-review-list`)
+### 8. Duplicate review list (`duplicate-review-list`)
 
 All suspected duplicates in one list: merge the certain ones together, check the rest. Best for: Cleaning up after an import, a takeover or years of online orders. Avoid when: Duplicates turn up now and then: a banner on the contact that leads to the merge page is enough. In the test: Quick and steady. The reason as a title makes most pairs a decision of one look.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/duplicate-review-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/duplicate-review-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/duplicate-review-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/duplicate-review-list.html)
 
-### 8. Relationship map (`relationship-map`)
+### 9. Relationship map (`relationship-map`)
 
 A small chart of the customer’s people: who approves, who orders and who pays. Best for: Large sales, key accounts, families and care, with three to twenty people involved. Avoid when: One person orders and pays, or nobody will keep the map up to date. In the test: Clear picture of who decides. Changing it takes more presses than on the company page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/relationship-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/relationship-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/relationship-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/relationship-map.html)
 
-### 9. Customer details to confirm (`details-to-confirm`)
+### 10. Customer details to confirm (`details-to-confirm`)
 
 New idea, not seen in a product yet. During a call, asks you to check the three details that are old and needed soon. Best for: Teams that lose time or parcels to old addresses, numbers and invoice contacts. Avoid when: Customers keep their own details up to date in an account, or calls are rare and short. In the test: The questions can be read out as they stand, and each takes one press. Little to look at otherwise.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/details-to-confirm.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/details-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/details-to-confirm-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/details-to-confirm.html)
@@ -96,6 +103,7 @@ New idea, not seen in a product yet. During a call, asks you to check the three 
 - A call form with subject, purpose, type, result and duration all empty. People write “called” or nothing. Fill in who, when and how long.
 - A call that is saved without asking what happens next. The promise then lives in one person’s head.
 - A lead that is closed without a reason or a day to try again. Nobody learns from it, and nobody writes in April.
+- A pinned warning from March that is still on top in November. People stop reading the place. Give every pinned note a last day.
 
 ## Test results
 

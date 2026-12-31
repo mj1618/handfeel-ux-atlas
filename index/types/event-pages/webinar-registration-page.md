@@ -3,7 +3,7 @@
 
 Sign up with name and email; the same page later plays the stream and the recording.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Free online talks, product demos, trainings and town halls, live or recorded
@@ -101,7 +101,7 @@ Title, date and city first, then the form; the still picture is left out, becaus
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - Alternative to [Event invitation email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/event-invitation-email.md) in Newsletters and promotion emails: What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
 - Alternative to [Event invitation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-invitation-page.md): Somebody invites you by name; answer Yes, Maybe or No with one press.
-- Alternative to [Free ticket in one step](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/free-ticket-in-one-step.md) in Traveller details and places: Name, email, one button, and the ticket is there. No basket, no card, no clock.
+- Alternative to [Page after the event](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/after-the-event.md): The same address after the day: recordings of each talk, slides and photos, and the date of the next one.
 
 ## Tested by agents, not by people
 

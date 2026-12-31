@@ -3,7 +3,7 @@
 
 Three small boxes for day, month and year, with no calendar.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Dates of birth, issue and expiry dates, anything read off a document.
@@ -86,6 +86,7 @@ The same three boxes in one row. Day and year bring up number keys; the month ke
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
 - Alternative to [Month, quarter or year picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/month-or-quarter.md): Twelve months under a year; switch to quarters or whole years, or type q1 2027.
 - Alternative to [Approximate date field](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/as-exact-as-you-know.md): Give a year, or month and year, when the day is unknown; add About, Before or After.
+- Alternative to [Date in another calendar (Hijri, Persian, era)](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/another-calendar-system.md): Pick the day in the Hijri, Persian, Hebrew or era calendar, with the common date shown beside it.
 
 ## Tested by agents, not by people
 

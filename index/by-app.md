@@ -5,13 +5,13 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Shop: products, orders, stock, checkout
 
-- Screens: product-listings, product-pages, baskets, order-detail-pages, shop-home-pages, shop-category-pages, buying-choices, campaign-pages
+- Screens: product-listings, product-pages, baskets, shop-home-pages, shop-category-pages, point-of-sale, buying-choices, campaign-pages
 - Parts: product-option-pickers, promotion-sections, basket-extras, selling-forms, pickup-dropoff, product-personalisers, virtual-try-on, beauty-furniture-and-flower-shops
 
 ## Accounting: invoices, bills, bank, reports
 
-- Screens: order-history-pages, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, stock-dashboards
-- Parts: invoice-editors, bank-reconciliation, chart-of-accounts, tax-returns, asset-registers, expense-logs, closing-the-books, correct-transactions
+- Screens: customer-profiles, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, stock-dashboards
+- Parts: invoice-editors, bank-reconciliation, financial-reports, chart-of-accounts, tax-returns, expense-logs, closing-the-books, correct-transactions
 
 ## CRM: contacts, deals, quotes
 
@@ -21,17 +21,17 @@ For somebody starting a product. These types have options made for that kind of 
 ## Help desk: inbox, tickets, help centre
 
 - Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, forum-home-pages, community-groups
-- Parts: kanban, returns-refunds, automation-builders, content-moderation, payment-disputes, call-centre, complaints-and-warranty, on-call-schedules
+- Parts: kanban, ai-answers, returns-refunds, automation-builders, content-moderation, call-centre, complaints-and-warranty, on-call-schedules
 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: kanban, gantt, project-settings, hours-reports, sales-targets, prioritise-ideas, job-costing, transcription
+- Parts: invoice-editors, gantt, project-settings, hours-reports, sales-targets, prioritise-ideas, job-costing, transcription
 
 ## Booking: appointments, reservations, calendars
 
 - Screens: baskets, local-business-pages, my-bookings-pages, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports
-- Parts: payouts, travel-search-forms, seat-maps, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos
+- Parts: payouts, travel-search-forms, ticket-pickers, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos
 
 ## Banking: accounts, payments, cards
 
@@ -46,7 +46,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboards, dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages, social-dashboards
-- Parts: data-tables, trend-charts, share-dialogs, funnel-retention-charts, live-charts, session-replays, customer-paths, dashboard-filters
+- Parts: data-tables, share-dialogs, pipelines, funnel-retention-charts, live-charts, session-replays, customer-paths, dashboard-filters
 
 ## Content: articles, pages, media
 
@@ -60,7 +60,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Education: courses, lessons, students
 
-- Screens: slot-pickers, directory-pages, social-feeds, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages
+- Screens: slot-pickers, social-feeds, event-pages, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages
 - Parts: text-editors, campaigns, content-moderation, hiring, media-players, course-builders, door-check-in, student-records
 
 ## Property: listings, tenants, viewings
@@ -71,4 +71,4 @@ For somebody starting a product. These types have options made for that kind of 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, availability-results-pages, hr-screen, stock-dashboards, logistics-screen
-- Parts: address-fields, stock-control, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, production-orders
+- Parts: stock-control, purchase-requests, inspections, working-with-suppliers, parcel-tracking, sending-parcels, freight-shipping, production-orders

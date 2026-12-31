@@ -86,3 +86,4 @@ A switch List or Map; the list comes first. Rows become cards with name, address
 - [Office locations page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
 - [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
+- Alternative to [Locations in shipping order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/which-place-sends-first.md) in Stock and receiving: Drag places into the order in which they send, and switch what each may do.

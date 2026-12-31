@@ -3,7 +3,7 @@
 
 Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Rent, retainers, support plans and lessons: the same customer, about the same amount, every week or month.

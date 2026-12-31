@@ -3,7 +3,7 @@
 
 Pass an open chat to a colleague or team, with a note on what is known and what to do.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where one person starts and another finishes: live chat, special skills, end of a shift

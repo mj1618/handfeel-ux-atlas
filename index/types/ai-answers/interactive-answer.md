@@ -3,7 +3,7 @@
 
 The answer is one sentence and a live table you can filter, sort and act on.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: Assistants inside a product: orders, invoices, tickets, stock, bookings
@@ -93,6 +93,7 @@ Each row becomes a card: name and number on top, main reason and percent below. 
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Batch prompt table](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
 - Alternative to [Natural-language report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
+- Alternative to [Answer with the code it ran](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/code-run-in-the-answer.md): Result and chart first, the code that made them folded below. Change a line and run it again.
 - Alternative to [Answer that shows what changed](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/what-changed-since-last-time.md): Ask the same question again and see then, now and the difference.
 
 ## Tested by agents, not by people

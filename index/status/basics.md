@@ -260,7 +260,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Moving picture with pause `animated-image` | element | 32 | built | `videos-in-pages` | 1 of 2 | A short loop people can stop |
 | Colour sample with its code `colour-sample` | element | 32 | built | `brand-kits` | 1 of 3 | Shows one colour with a name or code to copy |
 | Drawing field `drawing-field` | component | 32 | built | `image-labelling` | 2 of 3 | Answer with a sketch or marks on a picture |
-| Eyedropper `eyedropper` | element | 32 | reviewed | `colour-pickers` | 0 of 3 | Take a colour from anything on screen |
+| Eyedropper `eyedropper` | element | 32 | built | `colour-pickers` | 0 of 3 | Take a colour from anything on screen |
 | Picture with a full text version `long-image-description` | component | 32 | built | `images` | 1 of 3 | Gives a complex picture in words nearby |
 | On-screen keyboard `onscreen-keyboard` | component | 32 | built | `on-screen-keyboards` | 5 of 7 | Type by touching drawn keys |
 | Opacity slider `opacity-control` | element | 32 | built | `design-value-fields` | 1 of 1 | Sets how see-through something is |
@@ -271,7 +271,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Cron field `cron-field` | component | 31 | built | `repeat-rules` | 2 of 4 | Write a machine schedule and read it back in words |
 | Amount with frequency `amount-with-frequency` | component | 30 | mapped |  | 0 of 1 | An amount and how often it is paid |
 | Avatar pair `avatar-pair` | component | 30 | mapped |  | 0 of 0 | Two things tied, such as app and owner |
-| Sweep over checkboxes `drag-select-checkboxes` | component | 30 | mapped |  | 0 of 2 | Drag down a column to tick many at once |
+| Sweep over checkboxes `drag-select-checkboxes` | component | 30 | built | `checkboxes-switches` | 1 of 2 | Drag down a column to tick many at once |
 | Cases and units field `pack-quantity-field` | component | 30 | mapped |  | 0 of 2 | Order in packs and single pieces and see the total |
 | Hold to repeat `repeat-press-button` | element | 30 | mapped |  | 0 of 1 | Keeps acting while it is held |
 | Reasons as separate points `structured-reasons` | component | 30 | mapped |  | 0 of 1 | Split a long reason into points with evidence |
@@ -281,9 +281,9 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Slider with fine control `fine-slider` | component | 28 | mapped |  | 0 of 2 | Drag further from the track to move more slowly |
 | Flip card `flip-card` | component | 28 | built | `loyalty-cards` | 1 of 5 | A card turns over to show its other side |
 | Initial each page `initials-field` | component | 28 | reviewed | `quotes` | 1 of 3 | Mark several places in a document as read |
-| IP address and network field `ip-address-field` | component | 28 | mapped |  | 0 of 2 | Type a network address and see the range it covers |
+| IP address and network field `ip-address-field` | component | 28 | built | `field-helpers` | 1 of 2 | Type a network address and see the range it covers |
 | Formula text `math-text` | element | 28 | mapped |  | 0 of 3 | Shows an equation that can be read aloud |
-| Calendar in another system `non-gregorian-calendar` | component | 28 | mapped |  | 0 of 3 | Pick dates in the Hijri, Persian, Hebrew or Buddhist calendar |
+| Calendar in another system `non-gregorian-calendar` | component | 28 | built | `date-time-fields` | 1 of 3 | Pick dates in the Hijri, Persian, Hebrew or Buddhist calendar |
 | Name your price field `pay-what-you-want` | component | 28 | mapped |  | 0 of 1 | The buyer says what to pay |
 | Portion size picker `portion-field` | component | 28 | mapped |  | 0 of 3 | Say how much you ate |
 | Two at a time `this-or-that` | component | 28 | built | `prioritise-ideas` | 1 of 2 | Compare pairs until an order appears |

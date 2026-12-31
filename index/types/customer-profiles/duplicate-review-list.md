@@ -3,7 +3,7 @@
 
 All suspected duplicates in one list: merge the certain ones together, check the rest.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Cleaning up after an import, a takeover or years of online orders
@@ -84,8 +84,8 @@ One card under the other, details stacked, and Two people and Merge side by side
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - Alternative to [Merge duplicate tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/merge-duplicate-tags.md) in Categories, tags and statuses: Tags that look alike are put side by side: choose the name to keep, then merge or say they differ.
+- Alternative to [Fill in missing company facts (data enrichment)](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/fill-in-missing-facts.md) in Customer, company and lead lists: Empty facts are looked up from the web address; you see the source and accept row by row.
 - Alternative to [Manual ID review](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/manual-id-review.md) in Identity verification (ID and selfie): For your team: ID, selfie and typed details side by side, with differences marked.
-- Alternative to [Merge duplicate tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks/merge-duplicates.md) in Linked, parent and duplicate tasks: Two tasks side by side: choose which one stays. Comments and files move into it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Two lines rise: work done and all work. A step in the upper line is work that was added.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects for customers and releases where the list of work grows.

@@ -3,7 +3,7 @@
  "name": "Allow an app to use your account (OAuth consent)",
  "section": "auth",
  "job": "Decide whether another app may use your account, and for what.",
- "summary": "One yes, choose rights or projects, look at the data, browser sign-in, device code, an admin, one right later.",
+ "summary": "One yes, choose rights or records, look at the data, bank data until a date, browser sign-in, device code, an admin.",
  "usefulness": 57,
  "aka": [
   "OAuth consent screen",
@@ -28,14 +28,24 @@
   "continue in your browser",
   "desktop app sign-in",
   "loopback redirect",
-  "deep link sign-in"
+  "deep link sign-in",
+  "open banking consent",
+  "bank data sharing",
+  "link a bank",
+  "bank feed consent",
+  "consent renewal",
+  "consumer data right",
+  "account information consent",
+  "data sharing until a date",
+  "manage consents"
  ],
  "tags": [
   "oauth",
   "permissions",
   "integrations",
   "security",
-  "consent"
+  "consent",
+  "banking"
  ],
  "decide": [
   {
@@ -77,6 +87,11 @@
    "if": "Your own desktop or phone app needs people to sign in to their web account",
    "because": "Everything the browser remembers works. Build the waiting screen with Open again and Copy link, because the way back fails for some.",
    "use": "sign-in-through-the-browser"
+  },
+  {
+   "if": "An app reads bank, energy or health data, and the law or good sense sets an end",
+   "use": "bank-data-until-a-date",
+   "because": "The end date stands in the question, the bank asks for the yes, and people renew or let it end. Nothing runs on forgotten."
   }
  ],
  "compare": {
@@ -143,6 +158,13 @@
     "Password stays in the browser",
     "No answer, another browser",
     "Very good, a sheet"
+   ],
+   "bank-data-until-a-date": [
+    "Which accounts, until when",
+    "4, on two sites",
+    "Accounts not ticked, all payments out",
+    "An end date, and renewals",
+    "Very good, bank app opens"
    ]
   }
  },
@@ -153,7 +175,8 @@
   "An end date for the access: 30 days, or until somebody removes it",
   "Names for the yes: Allow, Authorise, Connect",
   "Number of installs, a check mark for apps you looked at",
-  "A choice of workspace before the rights, when somebody belongs to several"
+  "A choice of workspace before the rights, when somebody belongs to several",
+  "Length of a consent: three fixed lengths, or a date to choose"
  ],
  "pitfalls": [
   "Rights in the words of the programming interface: \"read:org\", \"Full access to resources\".",
@@ -167,7 +190,8 @@
   "Asking again at each sign-in although nothing changed.",
   "A code page that does not ask \"is this in front of you?\". Strangers send codes by phone and message.",
   "A dead end for members: \"Contact your administrator\" without a button.",
-  "A waiting screen with only a spinner. When the wrong browser opened, people have no way on: offer the link."
+  "A waiting screen with only a spinner. When the wrong browser opened, people have no way on: offer the link.",
+  "A consent that ends without a word. The report is simply empty one day. Remind two weeks before, and say what stops."
  ],
  "usedIn": [
   "sign-in",
@@ -181,7 +205,8 @@
   "permissions",
   "ai-permissions",
   "extra-checks",
-  "download-pages"
+  "download-pages",
+  "connected-app-access"
  ],
  "sources": [
   {
@@ -293,6 +318,14 @@
    "url": "https://allo.io/help/desktop-app/sign-in-to-desktop-app",
    "publisher": "ALLO",
    "howUsed": "What people run into: blocked way back, wrong browser, wrong account.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Consent management: withdrawal, CX guidelines",
+   "url": "https://cx.dsb.gov.au/consent-management/consent-management-data-recipient/withdrawal/cx-guidelines",
+   "publisher": "Data Standards Body (Australia)",
+   "howUsed": "Each consent shows when it ends, 12 months at the latest for most, and can be withdrawn at any time in the dashboard with a word on the consequences.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -679,6 +712,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "app-authorisation/bank-data-until-a-date",
+     "as": "alternative"
+    },
     {
      "ref": "connected-app-access/access-per-project",
      "as": "alternative"
@@ -1338,13 +1375,139 @@
     700
    ],
    "previewPhone": "web/auth/app-authorisation/previews/code-from-another-device-phone.jpg"
+  },
+  {
+   "id": "bank-data-until-a-date",
+   "name": "Open banking consent with an end date",
+   "usefulness": 40,
+   "idea": "Names the data and an end date, sends you to your bank to agree, and asks before it ends.",
+   "bestFor": "Accounting, budgeting, lending and tax products that read bank accounts.",
+   "avoidWhen": "The app needs a harmless right for good, such as posting to a calendar.",
+   "tradeoffs": {
+    "gains": [
+     "The end date makes the yes easier",
+     "The bank shows the accounts, so the app never sees the password",
+     "Renewing is one press when nothing changes"
+    ],
+    "costs": [
+     "Two sites and a trip between them, where people get lost",
+     "Somebody has to renew, or the data stops",
+     "Rules on how long and what to say differ by country"
+    ]
+   },
+   "seenIn": [
+    "Accredited data recipients under the Australian Consumer Data Right",
+    "Bank feeds of accounting and budgeting products"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "At the app: the question with the app’s name and the purpose",
+     "For how long: 3, 6 or 12 months, and below it the date in full: “Ends by itself on 28 June 2027”",
+     "What it sees, each with why; then what it never sees",
+     "Cancel and “Go to Harbour Bank”",
+     "At the bank: its own address and look, the app’s name, the end date again, the accounts with balance to tick, Decline and Agree",
+     "Back at the app: “Harbour Bank is shared until …”, the time used as a bar, accounts, data, purpose, Change accounts, Stop sharing",
+     "Before the end: “Bank sharing ends in 12 days”, the same facts, a new length, Let it end, Renew"
+    ],
+    "flow": [
+     "Read the question, choose the length, press “Go to Harbour Bank”",
+     "Sign in there as always, tick the accounts, press Agree",
+     "Come back to the app: it is shared, with the end date in the title",
+     "Two weeks before the end a message comes. Press Renew, or do nothing",
+     "Stop at any time: in the app or at the bank, both show it"
+    ],
+    "behaviour": [
+     "6 months are chosen at the start. The longest length follows the rules of the country",
+     "The bank ticks nothing by itself that the person did not have before. In the demo the two business accounts were chosen last time",
+     "Agree without an account ticked says so and stays",
+     "Accounts that need a second person are shown with that note and join when the person agrees",
+     "Renewing starts a new length from today with the same accounts and data. Any other change goes through the bank",
+     "Reminders 14 days and 2 days before the end, by email and in the app. No answer means it ends",
+     "At the end or after Stop nothing new is read. Say what happens to the old data and by which day",
+     "Stopping asks once, because the bank has to be visited to start again. Keep sharing has the focus",
+     "Declined at the bank: the app learns only that, and offers the way by hand",
+     "Ended and stopped consents stay in the list with their dates"
+    ],
+    "states": [
+     "Question",
+     "At the bank",
+     "Shared, with days left",
+     "Ends soon",
+     "Ended",
+     "Stopped",
+     "Declined at the bank"
+    ],
+    "keyboard": [
+     "Tab: length, other bank, Cancel, Go to the bank",
+     "Space: ticks an account",
+     "Every new page puts the focus on its title"
+    ],
+    "phone": "The same card at full width. When the bank’s app is installed it opens instead of the page, with face or fingerprint, and comes back by itself.",
+    "a11y": [
+     "The date is written in full and read out when the length changes",
+     "The bar of the time used has the days left beside it as text",
+     "The error at the accounts is announced and the focus goes to the first"
+    ],
+    "copy": [
+     "“Ends by itself on 28 June 2027”, not “valid for 180 days”",
+     "“It cannot move money” stands beside what it sees",
+     "“Let it end” and “Renew”, not “Dismiss”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same steps, with the bank’s own app in the middle"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same card, the bank’s page in the browser"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Only the reminder: “Bank sharing ends on 9 January. I have sent a card to your phone.”"
+    }
+   ],
+   "alternatives": [
+    "choose-the-records",
+    "one-yes-with-plain-rights",
+    "connect-and-verify/let-them-do-it",
+    "connected-app-access/connected-apps-list"
+   ],
+   "states": [
+    "ask",
+    "at-the-bank",
+    "sharing",
+    "ends-soon",
+    "ended",
+    "stopped",
+    "declined"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "banking",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/app-authorisation/bank-data-until-a-date.html",
+   "preview": "web/auth/app-authorisation/previews/bank-data-until-a-date.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/auth/app-authorisation/previews/bank-data-until-a-date-phone.jpg"
   }
  ],
  "created": "2026-12-29",
  "linkedFrom": [
   "first-run",
   "sign-in-messages",
-  "connected-app-access",
   "developer-apps"
  ],
  "path": "web/auth/app-authorisation",

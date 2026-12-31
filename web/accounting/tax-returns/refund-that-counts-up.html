@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal tax return with a running refund</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul, dl, dd { margin: 0; } p { text-wrap: pretty; } h2:focus { outline: 0; }
+  .shell { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-6) var(--sp-16); max-width: 1080px; margin-inline: auto; padding: var(--sp-8); align-items: start; } .shell > * { min-width: 0; }
+  .top { grid-column: 1 / -1; display: grid; gap: var(--sp-3); } .top h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .prog { display: flex; align-items: center; gap: var(--sp-3); } .prog progress { flex: 1; }
+  .q { display: grid; gap: var(--sp-5); padding-top: var(--sp-4); max-width: 560px; } .q h2 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } .q .lead { margin-top: calc(var(--sp-3) * -1); color: var(--text-muted); } .yn { display: flex; gap: var(--sp-2); } .yn .ui-btn { min-width: 104px; min-height: 44px; } .foot { display: flex; align-items: center; gap: var(--sp-2); padding-top: var(--sp-2); }
+  .money { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); } .big b { font: var(--fw-strong) 40px/48px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big span { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .up { color: var(--good); } .down { color: var(--bad); }
+  .why { display: grid; gap: 0; } .why div { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 7px 0; border-top: 1px solid var(--line); } .why dd { white-space: nowrap; font-variant-numeric: tabular-nums; } .why .new { font-weight: var(--fw-strong); }
+  .rev { padding: 0; list-style: none; } .rev li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-3); align-items: center; padding: 9px 0; border-top: 1px solid var(--line); } .rev small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .more { display: none; }
+  @media (max-width: 860px) { .shell { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: 0 var(--sp-4) var(--sp-6); } .top { order: 1; } .money { order: 0; top: 0; z-index: 4; margin: 0 calc(var(--sp-4) * -1); padding: 10px var(--sp-4); gap: 0; border-width: 0 0 1px; border-radius: 0; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .big b { font-size: 26px; line-height: 32px; } .money .why, .money .fine { display: none; } .money.is-open .why, .money.is-open .fine { display: grid; grid-column: 1 / -1; padding-top: var(--sp-3); } .more { display: inline-flex; } .q { order: 2; } html { scroll-padding-top: 84px; } }
+  @media (max-width: 640px) { .yn .ui-btn, .foot .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top"><h1>Your 2026 tax return</h1><div class="prog"><progress class="ui-progress" id="bar" max="7" value="0" aria-label="Questions answered"></progress><span class="ui-small ui-muted" id="left"></span></div></header>
+  <section class="q" id="q" aria-live="off"></section>
+  <aside class="money" id="money" aria-label="Refund so far"><div><p class="ui-small ui-muted" id="mw"></p><p class="big" role="status"><b id="mn"></b><span id="md"></span></p></div><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm more" id="more" aria-expanded="false" aria-controls="why">How?</button><dl class="why" id="why"></dl><p class="ui-small ui-muted fine" id="fine"></p></aside>
+  <p class="ui-small ui-muted" style="order:9;grid-column:1/-1">Example data, not tax advice. The rates and amounts in this demo are made up.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), I = ui.icon, W = (n) => ui.money(Math.abs(n)).replace(/\.\d\d$/, ''), num = (v) => { const t = String(v).replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$/.test(t) ? +t : NaN; };
+/* Made-up rules: the first 15,000 is free, then 20% to 50,000, then 30%. */
+const tax = (n) => Math.max(0, Math.min(n, 50000) - 15000) * .2 + Math.max(0, n - 50000) * .3;
+const SLIP = { who: 'Harbour Packaging', pay: 68400, held: 13480 };
+const Q = [
+  { id: 'slip', short: 'Pay from Harbour Packaging', t: 'Add your pay summary', lead: 'A photo or a PDF. We read it, and you check it.' },
+  { id: 'job2', short: 'A second job', t: 'Did you have another job this year?', lead: 'Also a short one.', kind: 'two' },
+  { id: 'home', short: 'Working from home', t: 'Did you work from home?', lead: 'You get something back for each day.', kind: 'num', ask: 'How many days a week?', max: 5, unit: 'days a week', val: (n) => n * 230 },
+  { id: 'buy', short: 'Things for work', t: 'Did you pay for anything you need at work?', lead: 'Tools, safety shoes, a course. Not what your employer paid back.', kind: 'sum', ask: 'About how much in all?', val: (n) => n },
+  { id: 'kids', short: 'Childcare', t: 'Do you have children under 12?', lead: 'If not, we skip the questions about childcare.', kind: 'sum', ask: 'What did childcare cost you?', credit: (n) => n * .1 },
+  { id: 'bank', short: 'Interest from the bank', t: 'Did your savings earn $214 interest?', lead: 'Coastline Bank told the tax office. Interest is income, so the refund gets smaller.', kind: 'yes', yes: 'Yes, that is right', no: 'No', income: 214 },
+  { id: 'give', short: 'Donations', t: 'Did you give money to a charity?', lead: 'Only to charities that give a receipt.', kind: 'sum', ask: 'How much in all?', val: (n) => n },
+];
+let A, at, shown, delta, timer, before;
+const has = (id) => id in A;
+/* one sum: what was held back, less the tax on income after what comes off */
+function total(a) { if (!a.slip) return null; let inc = a.slip.pay, held = a.slip.held, credit = 0; if (a.job2) { inc += a.job2.pay; held += a.job2.held; } for (const q of Q) { const v = a[q.id]; if (!v || typeof v !== 'number' && v !== true) continue; if (q.val) inc -= q.val(v); if (q.credit) credit += q.credit(v); if (q.income) inc += q.income; } return Math.round(held + credit - tax(inc)); }
+/* what each answer did, in the order it was given */
+function parts() { const out = [], a = {}; let last = 0; for (const q of Q) { if (!has(q.id)) continue; a[q.id] = A[q.id]; const n = total(a); if (n - last || q.id === 'slip') out.push([q.id, q.short, n - last]); last = n; } return out; }
+const sign = (n) => `${n < 0 ? '−' : '+'}${W(n)}`;
+function money(anim) { const n = total(A), l = parts(), left = Q.filter((q) => !has(q.id)).length; $('mw').textContent = n === null ? 'Your refund' : `${n < 0 ? 'You would pay' : 'You get back'}${left ? ', so far' : ''}`;
+  $('md').className = delta > 0 ? 'up' : 'down'; $('md').textContent = delta ? sign(delta) : '';
+  $('why').innerHTML = l.map(([id, t, v]) => `<div${id === before ? ' class="new"' : ''}><dt>${t}</dt><dd>${sign(v)}</dd></div>`).join(''); $('more').hidden = !l.length; $('fine').textContent = n === null ? 'It starts to count once your pay summary is in.' : left ? `${left} ${left === 1 ? 'question' : 'questions'} to go. It can still change.` : 'The tax office checks it and has the last word.';
+  cancelAnimationFrame(timer); const to = n ?? 0, from = shown ?? 0, set = (v) => { $('mn').textContent = n === null ? '$0' : W(v); }; shown = to; if (!anim || matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) return set(to); const t0 = performance.now(), step = (t) => { const k = Math.min(1, (t - t0) / 500); set(from + (to - from) * (1 - (1 - k) ** 3)); if (k < 1) timer = requestAnimationFrame(step); }; step(t0); }
+const field = (id, label, v = '', help = '', affix = '$') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-control" style="max-width:220px">${affix ? `<span class="ui-control__affix">${affix}</span>` : ''}<input class="ui-input ui-input--num" id="${id}" inputmode="decimal" autocomplete="off" value="${v}" aria-describedby="${id}-e"></div>${help ? `<p class="ui-help">${help}</p>` : ''}<p class="ui-error" id="${id}-e" hidden>${I('alert', 'sm')}<span></span></p></div>`;
+const foot = (go = 'Next') => `<div class="foot">${at ? `<button type="button" class="ui-btn ui-btn--ghost" data-do="back">${I('arrow-left')}Back</button>` : ''}${go ? `<button class="ui-btn ui-btn--primary ui-btn--lg">${go}</button>` : ''}</div>`;
+let yes, read;
+function ask() { const q = Q[at]; if (!q) return look(); const v = A[q.id], c = (n) => n.toLocaleString('en-AU'); let b = '';
+  if (q.id === 'slip') b = read ? `<div class="ui-alert ui-alert--good">${I('check-circle')}<div class="ui-alert__body"><p>Read from pay-summary-2026.pdf. Compare it with yours.</p></div></div><dl class="ui-dl ui-dl--start"><dt>Employer</dt><dd>${SLIP.who}</dd></dl>${field('f1', 'Pay before tax', c(v?.pay ?? SLIP.pay))}${field('f2', 'Tax held back', c(v?.held ?? SLIP.held))}${foot('Yes, this is right')}` : `<label class="ui-drop">${I('upload')}<b>Add your pay summary</b><span>Take a photo or choose a file</span><input type="file" accept="image/*,.pdf" aria-label="Choose your pay summary"></label><div class="ui-row ui-row--wrap"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="read">Use an example file</button><button type="button" class="ui-btn ui-btn--ghost" data-do="typed">Type it instead</button></div>`;
+  else { const y = yes ?? (has(q.id) ? !!v : null); b = `<div class="yn" role="group" aria-label="${q.t}"><button type="button" class="ui-btn" data-ans="yes" aria-pressed="${y === true}">${q.yes || 'Yes'}</button><button type="button" class="ui-btn" data-ans="no" aria-pressed="${y === false}">${q.no || 'No'}</button></div>${y && q.kind === 'num' ? field('f1', q.ask, v || 2, '', '') : ''}${y && q.kind === 'sum' ? field('f1', q.ask, v ? c(v) : '', 'A good guess is fine for now. Keep the receipts.') : ''}${y && q.kind === 'two' ? field('f1', 'Pay before tax', v ? c(v.pay) : '') + field('f2', 'Tax held back', v ? c(v.held) : '', 'Often zero in a small job.') : ''}${foot(y && q.kind !== 'yes' ? 'Next' : '')}`; }
+  $('q').innerHTML = `<form class="ui-stack ui-stack--lg" id="f" novalidate><h2 tabindex="-1">${q.t}</h2><p class="lead">${q.lead}</p>${b}</form>`; prog(); }
+function prog() { const n = Q.filter((q) => has(q.id)).length; $('bar').value = n; $('left').textContent = n === Q.length ? 'All answered' : `Question ${Math.min(at + 1, Q.length)} of ${Q.length}`; }
+const said = (q) => { const v = A[q.id]; return q.id === 'slip' ? `${W(v.pay)} pay, ${W(v.held)} held back` : !v ? 'No' : v === true ? '$214' : q.kind === 'num' ? `${v} ${q.unit}` : q.kind === 'two' ? `${W(v.pay)} pay, ${W(v.held)} held back` : W(v); };
+function look() { const n = total(A), p = Object.fromEntries(parts().map((x) => [x[0], x[2]])); $('q').innerHTML = `<h2 tabindex="-1">${n < 0 ? `You pay ${W(n)}` : `You get ${W(n)} back`}</h2><p class="lead">Look over your answers. After sending you can still correct them.</p><ul class="rev">${Q.map((q, i) => `<li><span>${q.short}<small>${said(q)}</small></span><span class="ui-num">${p[q.id] ? sign(p[q.id]) : ''}</span><button type="button" class="ui-btn ui-btn--sm" data-to="${i}">Change<span class="ui-sr"> ${q.short}</span></button></li>`).join('')}</ul><label class="ui-choice"><input class="ui-check" type="checkbox" id="ok"><span>This is true and complete</span></label><p class="ui-error" id="ok-e" hidden>${I('alert', 'sm')}<span>Tick this first</span></p><div class="foot"><button type="button" class="ui-btn ui-btn--ghost" data-do="back">${I('arrow-left')}Back</button><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="send">Send to the tax office</button></div>`; prog(); }
+function sent() { const n = total(A); $('q').innerHTML = `<h2 tabindex="-1">Sent. Receipt 7714 20936</h2><p class="lead">${n < 0 ? `Pay ${W(n)} once you have the letter from the tax office.` : `${W(n)} goes to your Everyday account ending 2208 once the tax office has checked it.`}</p><ol class="ui-timeline"><li class="is-done"><span>Sent</span><time>Today, 2:41 pm</time></li><li class="is-now"><span>The tax office checks it</span></li><li class="is-next"><span>${n < 0 ? 'You pay' : 'Money arrives'}</span></li></ol>`; $('left').textContent = 'Sent'; }
+const focus = () => { ui.settle($('q')); scrollTo(0, 0); $('q').querySelector('h2').focus({ preventScroll: true }); };
+function put(v) { const q = Q[at], old = total(A), was = has(q.id); A[q.id] = v; before = q.id; const n = total(A); delta = old === null ? 0 : n - old; const back = was && Q.every((x) => has(x.id)); at = back ? Q.length : at + 1; yes = null; money(true); ask(); focus(); }
+const bad = (id, words) => { const e = $(`${id}-e`), f = $(id); e.hidden = !words; e.lastElementChild.textContent = words; words ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); if (words) f.focus(); return !!words; };
+const reading = (b) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { read = true; ask(); focus(); }, 900); };
+$('q').addEventListener('submit', (e) => { e.preventDefault(); const q = Q[at], a = $('f1') && num($('f1').value), b = $('f2') && num($('f2').value); if (!$('f1')) return; if (bad('f1', !(a > 0) ? (q.kind === 'num' ? 'Write a number from 1 to 5' : 'Write an amount, such as 380') : q.max && (a > q.max || a % 1) ? `Whole days, from 1 to ${q.max}` : '')) return; if ($('f2') && bad('f2', !(b >= 0) ? 'Write an amount. It can be 0' : b > a ? 'More than the pay? Check both' : '')) return; put($('f2') ? { pay: a, held: b } : a); });
+$('q').addEventListener('input', (e) => { if (e.target.hasAttribute('aria-invalid')) { $(`${e.target.id}-e`).hidden = true; e.target.removeAttribute('aria-invalid'); } if (e.target.id === 'ok') $('ok-e').hidden = true; });
+$('q').addEventListener('ui:files', () => { read = true; ask(); focus(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-busy') === 'true') return; const d = b.dataset.do; if (b.id === 'more') { const o = $('money').classList.toggle('is-open'); b.setAttribute('aria-expanded', o); }
+  if (d === 'read') reading(b); if (d === 'typed') { read = true; ask(); $('f1').value = $('f2').value = ''; $('q').querySelector('.ui-alert').remove(); $('q').querySelector('dl').remove(); $('f1').focus(); }
+  if (d === 'back') { at -= 1; yes = null; delta = 0; money(); ask(); focus(); } if (b.dataset.to) { at = +b.dataset.to; yes = null; delta = 0; money(); ask(); focus(); }
+  if (d === 'send') { if (!$('ok').checked) { $('ok-e').hidden = false; return $('ok').focus(); } b.setAttribute('aria-busy', 'true'); setTimeout(() => { sent(); focus(); }, 1000); }
+  if (b.dataset.ans) { const y = b.dataset.ans === 'yes'; if (!y) return put(0); if (Q[at].kind === 'yes') return put(true); yes = true; ask(); $('f1').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state, all = { slip: { pay: SLIP.pay, held: SLIP.held }, job2: 0, home: 2, buy: 380, kids: 0, bank: true, give: 150 }, upTo = (n) => Object.fromEntries(Object.entries(all).slice(0, n)); A = {}; at = 0; yes = null; read = false; delta = 0; before = '';
+  if (s === 'default') { A = upTo(3); at = 3; delta = 138; before = 'home'; yes = true; } if (s === 'pay-slip-read') read = true; if (s === 'goes-down') { A = upTo(6); at = 6; delta = -64; before = 'bank'; } if (s === 'to-pay') { A = { ...upTo(1), job2: { pay: 9200, held: 0 } }; at = 2; delta = -2760; before = 'job2'; } if (s === 'look-over' || s === 'sent') { A = all; at = Q.length; } if (s !== 'as-it-opens' && s !== 'pay-slip-read') read = true; shown = null; money(); if (s === 'sent') { look(); sent(); } else ask(); });
+</script>
+</body>
+</html>

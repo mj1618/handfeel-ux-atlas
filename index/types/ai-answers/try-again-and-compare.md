@@ -3,7 +3,7 @@
 
 Try again keeps every answer. See two side by side, with the differences marked, and go on from one.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Writing, advice and analysis where chance or the model changes the answer, and people have to pick

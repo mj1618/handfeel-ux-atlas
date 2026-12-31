@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest Wi-Fi sign-in page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 8px 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar nav { display: flex; gap: 20px; flex: 1; } .bar nav a { color: var(--text-muted); text-decoration: none; padding: 6px 4px; } .bar nav a:hover { color: var(--text); } .bar__end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; white-space: nowrap; } .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .gate { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 24px; padding: 32px 20px; } .gate[hidden] { display: none; }
+  .card { width: 100%; max-width: 440px; padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); display: grid; gap: 20px; } .card > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } h1 + p { margin: 6px 0 0; } p { text-wrap: pretty; } .card p { margin: 0; } .card h1 + p { margin-top: 6px; color: var(--text-muted); }
+  h1:focus-visible { outline: none; }
+  .stack { display: grid; gap: 10px; } .stack .ui-btn { justify-content: center; }
+  @media (max-width: 860px) { .bar nav { display: none; } } @media (max-width: 640px) { .bar { padding: 8px 16px; } .gate { padding: 20px 16px; align-content: start; } .card { padding: 24px 20px; } }
+  .wave { width: 44px; height: 44px; color: var(--accent); } .place { display: flex; align-items: center; gap: 14px; } .place p { color: var(--text-muted); }
+  .ways { display: grid; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .way { padding: 0 16px; } .way + .way { border-top: 1px solid var(--line); } .way > label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 13px 0; line-height: 20px; cursor: pointer; } .way small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .way > label > span:last-child { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .way:has(input[type=radio]:checked) { background: var(--wash-accent); }
+  .way:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; } .way:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); } .more { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 0 0 16px 30px; } .more[hidden] { display: none; } .more .is-all, .more .ui-error { grid-column: 1 / -1; } .more .ui-error { margin: 0; }
+  .card form { display: grid; gap: 18px; } .card .ui-btn--block { justify-content: center; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .terms summary { cursor: pointer; min-height: 24px; } .terms p { margin-top: 8px; }
+  .left { display: grid; gap: 8px; } .left b { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .site { background: var(--surface); min-height: 100dvh; } .site main { max-width: 640px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 14px; }
+  @media (max-width: 640px) { .way { padding: 0 14px; } .more { padding-left: 0; } .terms summary { min-height: 44px; display: list-item; padding-block: 12px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('#app'), { icon, escape: esc } = ui;
+const BRAND = '<span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21c4-10 12-10 16 0M12 21c2-5 6-5 8 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Pellmere</span>';
+let timers = []; const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+/* One step at a time. The focus goes to its title, and a double press does not choose on the next step. */
+const go = (html, focus = true) => { timers.forEach(clearTimeout); timers = []; app.innerHTML = html; scrollTo(0, 0); if (focus) { $('h1', app)?.focus(); ui.settle(app); } };
+const WAVE = '<svg class="wave" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 17c10-9 24-9 34 0M11 24c7-6 15-6 22 0M17 31c3-3 7-3 10 0"/><circle cx="22" cy="37" r="1.2" fill="currentColor"/></svg>';
+const PLACE = 'Harbour View Hotel', ASKED = 'news.example';
+/* how: name, line, price, minutes, the end in words */
+const WAYS = { free: ['Free', 'Enough for mail and maps', '1 hour', 60, 'until 3:41 pm'], room: ['Hotel guest', 'Fast, with your room number', 'Your whole stay', 2660, 'until Wednesday 30 December, 11 am'], code: ['I have a code', 'From reception or the café', 'As on the slip', 1440, 'until tomorrow, 2:41 pm'], pay: ['Buy a day', 'Fast, for visitors', '$8', 1440, 'until tomorrow, 2:41 pm'] };
+let way = 'free', on = null, used = false, left = 0, tries = 0;
+const field = (id, l, x, cls = '') => `<div class="ui-field ${cls}"><label class="ui-label" for="${id}">${l}</label><input class="ui-input" id="${id}" ${x}></div>`;
+const MORE = { room: field('room', 'Room', 'inputmode="numeric" autocomplete="off" maxlength="5"') + field('last', 'Last name', 'autocomplete="family-name"'), code: field('code', 'Code', 'autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD-1234"', 'is-all') };
+const frame = (html) => `<div class="gate">${BRAND}<main class="card">${html}</main></div>`;
+function ask(focus, over) {
+  if (used && way === 'free') way = 'room';
+  go(frame(`${over ? `<div><h1 tabindex="-1">Your hour is over</h1><p>The free hour comes back tomorrow at 6 am. Until then there are other ways.</p></div>` : `<div class="place">${WAVE}<div><h1 tabindex="-1">Wi-Fi at ${PLACE}</h1><p>Choose how you get online.</p></div></div>`}<form novalidate><div class="ways" role="radiogroup" aria-label="How to get online">${Object.entries(WAYS).map(([k, w]) => `<div class="way"><label><input class="ui-radio" type="radio" name="way" value="${k}"${k === way ? ' checked' : ''}${k === 'free' && used ? ' disabled' : ''}><span>${w[0]}<small>${k === 'free' && used ? 'Used up for today' : w[1]}</small></span><span>${w[2]}</span></label>${MORE[k] ? `<div class="more" data-more="${k}"${k === way ? '' : ' hidden'}>${MORE[k]}<p class="ui-error" hidden></p></div>` : ''}</div>`).join('')}</div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="on"></button></form><details class="terms fine"><summary>By connecting you agree to the terms of use</summary><p>Do nothing illegal here, and do not send bulk mail. We keep the time and your device’s number for 30 days, not the pages you open. This network is open: use pages with a lock for passwords.</p></details>`), focus);
+  label();
+  const f = $('form', app); f.addEventListener('change', (e) => { if (e.target.name !== 'way') return; way = e.target.value; $$('[data-more]', f).forEach((m) => { m.hidden = m.dataset.more !== way; }); label(); });
+  f.addEventListener('input', (e) => { const m = e.target.closest('[data-more]'); if (!m) return; $('.ui-error', m).hidden = true; $$('input', m).forEach((i) => i.removeAttribute('aria-invalid')); if (e.target.id === 'code' && !/^history/.test(e.inputType)) { const raw = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8), nice = raw.length > 4 ? `${raw.slice(0, 4)}-${raw.slice(4)}` : raw; if (nice !== e.target.value && e.target.selectionEnd === e.target.value.length) { ui.write(e.target, nice); e.target.setSelectionRange(nice.length, nice.length); } } });
+  f.onsubmit = (e) => { e.preventDefault(); const b = $('#on'); if (b.getAttribute('aria-busy') === 'true') return; const bad = fault(); if (bad) return fail(...bad); if (way === 'pay') return pay(); b.setAttribute('aria-busy', 'true'); later(() => { b.removeAttribute('aria-busy'); const no = refuse(); if (no) return fail(...no); online(way); }, 900); };
+}
+const label = () => { $('#on').textContent = way === 'pay' ? 'Go to payment, $8' : way === 'free' ? 'Agree and connect' : 'Connect'; };
+const fail = (id, t) => { const m = $(`[data-more=${way}]`, app), x = $('.ui-error', m); x.hidden = false; x.innerHTML = `${icon('alert', 'sm')}<span>${t}</span>`; $(`#${id}`).setAttribute('aria-invalid', 'true'); $(`#${id}`).focus(); ui.say(t); };
+const val = (id) => $(`#${id}`)?.value.trim() ?? '';
+const fault = () => way === 'room' ? (!val('room') ? ['room', 'Enter your room number.'] : !val('last') ? ['last', 'Enter the last name on the booking.'] : null) : way === 'code' ? (val('code').length < 9 ? ['code', 'The code has 8 letters and numbers, such as ABCD-1234.'] : null) : null;
+/* In the demo room 214 Whitlock and every code but USED-0000 work */
+const refuse = () => way === 'room' && !(val('room') === '214' && /^whitlock$/i.test(val('last'))) ? ['room', ++tries > 1 ? 'Still no match. Reception can help: dial 9.' : 'Room and name do not match. Use the name on the booking.'] : way === 'code' && /^USED/.test(val('code')) ? ['code', 'This code is used up. Ask at the counter for a new one.'] : null;
+const say = (m) => m >= 1440 ? `${Math.floor(m / 1440)} ${m >= 2880 ? 'days' : 'day'}${Math.floor((m % 1440) / 60) ? ` ${Math.floor((m % 1440) / 60)} h` : ''}` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
+function online(k, focus = true, m) {
+  on = k; const w = WAYS[k]; left = m ?? w[3];
+  go(frame(`<div style="display:flex;gap:12px"><span style="color:var(--good)">${icon('check-circle')}</span><div><h1 tabindex="-1">You are online</h1><p>${PLACE}, ${w[0] === 'Free' ? 'free hour' : w[0] === 'Hotel guest' ? 'room 214' : w[0] === 'Buy a day' ? 'paid day' : 'code from the counter'}.</p></div></div><div class="left"><span class="ui-muted">Time left</span><b id="left">${say(left)}</b><progress class="ui-progress${left <= 10 ? ' ui-progress--warn' : ''}" max="${w[3]}" value="${left}" aria-label="Time left"></progress><p class="fine">${left <= 10 ? 'You will be asked again when it ends.' : w[4].charAt(0).toUpperCase() + w[4].slice(1)}</p></div><div class="stack"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-on="site">Go on to ${ASKED}</button><button class="ui-btn ui-btn--lg" type="button" data-on="off">Disconnect</button></div><p class="fine">See the time again at <b>wifi.pellmere.example</b>. ${k === 'room' ? '1 of 5 devices of your room.' : 'For this device only.'}</p>`), focus);
+  $('[data-on=site]').onclick = () => { go(`<div class="site"><header class="bar"><b>${ASKED}</b></header><main><h1 tabindex="-1">The page you wanted first</h1><p>You typed ${ASKED}, and the Wi-Fi page stood in between. Now you are there.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" id="back">Back to the Wi-Fi page</button></div></main></div>`); $('#back').onclick = () => online(on, true, left); };
+  $('[data-on=off]').onclick = () => { on = null; ask(true); ui.toast('Disconnected. The time that is left stays yours.', { action: 'Connect again', onAction() { online(k, true, left); } }); };
+}
+function pay() { go(frame(`<div><h1 tabindex="-1">A day of fast Wi-Fi, $8</h1><p>For one device, 24 hours from now. It does not renew.</p></div><div class="stack"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="paid">Pay $8 with your phone’s wallet</button><button class="ui-btn ui-btn--lg" type="button" id="card">Pay by card</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="undo">Back</button></div><p class="fine">The payment page works before you are online.</p>`)); $('#undo').onclick = () => ask(true); $('#card').onclick = $('#paid').onclick = (e) => { e.currentTarget.setAttribute('aria-busy', 'true'); later(() => online('pay'), 900); }; }
+document.addEventListener('ui:state', () => { const s = ui.state; way = { 'room-number': 'room', 'no-match': 'room', code: 'code' }[s] ?? 'free'; used = s === 'time-over'; tries = 0; if (s === 'online') return online('free', false, 52); if (s === 'ends-soon') return online('free', false, 5); ask(false, used); if (s === 'no-match') { $('#room').value = '241'; $('#last').value = 'Whitlock'; fail(...refuse()); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commission plan with tiers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; } .stack > * { min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+.wrap { max-width: 1120px; }
+.plan { display: grid; gap: var(--sp-8); } .plan section { display: grid; gap: var(--sp-3); }
+.tiers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.tiers li { display: grid; grid-template-columns: 44px 148px minmax(0, 1fr) 108px 36px; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
+.tiers .ui-error { grid-column: 2 / -1; margin: 0; } .tiers .fix { padding-left: 13px; font-variant-numeric: tabular-nums; }
+.line { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: var(--sp-2) var(--sp-4); align-items: center; min-height: 44px; } .line .ui-choice { min-width: 0; } .line output { text-align: right; padding-right: 13px; font-variant-numeric: tabular-nums; }
+.try { display: grid; gap: var(--sp-5); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+.try .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); }
+.ticks { display: grid; align-content: end; gap: 6px; } .steps { position: relative; display: flex; gap: 2px; margin-top: 4px; } .steps > span { display: grid; gap: 4px; min-width: 0; font-size: var(--fs-13); line-height: 18px; } .steps i { display: block; height: 12px; background: color-mix(in oklab, var(--text-muted) 26%, var(--surface)); position: relative; overflow: hidden; } .steps i u { position: absolute; top: 0; bottom: 0; background: var(--accent); } .steps > span:first-child i { border-radius: 6px 0 0 6px; } .steps > span:last-child i { border-radius: 0 6px 6px 0; } .steps small { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+.sum { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .sum dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .sum .t { color: var(--text); font-weight: var(--fw-medium); } .who { list-style: none; margin: 0; padding: 0; } .who li { padding: var(--sp-3) 0; border-top: 1px solid var(--line-press); display: grid; gap: 6px; } .who .top { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); } .who .top b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .who .top span { min-width: 0; overflow-wrap: anywhere; font-weight: var(--fw-medium); } .who dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .who dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.all { display: flex; justify-content: space-between; gap: var(--sp-3); border-top: 1px solid var(--line-press); padding-top: var(--sp-3); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+@media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+@media (max-width: 640px) { .tiers li { grid-template-columns: 36px minmax(0, 1fr) 96px 40px; gap: var(--sp-2); } .tiers .to { display: none; } .try { margin-inline: calc(var(--sp-4) * -1); border-radius: 0; padding: var(--sp-5) var(--sp-4); } .line { grid-template-columns: minmax(0, 1fr) 112px; min-height: 52px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Commission plan</h1><p class="quiet">Sales team, 7 people. Counted and paid each month</p></div></header>
+  <div id="none" class="ui-empty" hidden><i data-ui-art="money"></i><h2 class="h2">No commission plan yet</h2><p>Say what share of a sale people get. You can try it on a real sale before anybody sees it.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="start">Start with 5% for everybody</button></div></div>
+  <form class="two" id="f" novalidate>
+    <div class="plan">
+      <section aria-labelledby="h1"><div class="ui-spread"><h2 class="h2" id="h1">Rate by what somebody sold this month</h2><button class="ui-btn ui-btn--sm" type="button" id="add"><i data-ui-icon="plus sm"></i>Add tier</button></div><ol class="tiers" id="tiers"></ol>
+        <div class="ui-choices" role="radiogroup" aria-label="What a higher rate applies to">
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="part" checked><span class="ui-choice__text"><span>Only sales above the line get the higher rate</span></span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="whole"><span class="ui-choice__text"><span>All sales of the month get it once the line is passed</span><span class="ui-small warn" id="cliff" hidden></span></span></label></div></section>
+      <section aria-labelledby="h2"><h2 class="h2" id="h2">When two people worked on a sale</h2><div><div class="line"><label for="sp">Who closed it</label><div class="ui-control"><input class="ui-input ui-input--num" id="sp" inputmode="numeric" value="70"><span class="ui-control__affix">%</span></div></div><div class="line"><span>Who found the customer</span><output id="rest" for="sp">30%</output></div></div></section>
+      <section aria-labelledby="h3"><h2 class="h2" id="h3">Extras</h2><div id="extras"></div></section>
+    </div>
+    <section class="try" aria-labelledby="h4"><h2 class="h2" id="h4">Try a sale</h2>
+      <div class="pair"><div class="ui-field"><label class="ui-label" for="amt">Sale</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="numeric" value="24,000"></div></div>
+        <div class="ui-field"><label class="ui-label" for="by">Closed by</label><span class="ui-select"><select id="by"></select></span></div></div>
+      <div class="pair"><div class="ui-field"><label class="ui-label" for="fo">Found by</label><span class="ui-select"><select id="fo"></select></span></div><div class="ticks"><label class="ui-choice"><input class="ui-check" type="checkbox" id="new" checked><span>New customer</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="long"><span>Two years or more</span></label></div></div>
+      <div id="out" class="ui-stack"></div></section>
+  </form>
+  <p class="quiet">Example rates and amounts.</p>
+  <div class="ui-savebar" id="bar" hidden><p id="diff"></p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="save">Save plan</button></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, cash = (n) => '$' + Math.round(n).toLocaleString('en-AU'), num = (v) => Number(String(v).replace(/[^\d.]/g, '')) || 0;
+/* the same seven people as in the target list; sold in December so far, before the sale that is tried */
+const TEAM = [['mo', 'Malik Osei', 47000, 4], ['pr', 'Priya Raghunathan', 67000, 2], ['te', 'Tomás Echeverría-Villanueva', 42000, 6], ['an', 'Aroha Ngata', 26000, 5], ['dp', 'Daniel Petrov', 25000, 3], ['hl', 'Hannah Lindqvist', 16000, 2], ['gw', 'Grace Whitlam', 14000, 1]].map(([id, name, sold, c]) => ({ id, name, sold, c }));
+const one = (id) => TEAM.find((p) => p.id === id);
+let plan = { tiers: [{ from: 0, rate: 5 }, { from: 30000, rate: 7 }, { from: 50000, rate: 10 }], how: 'part', closer: 70, extras: [{ id: 'new', name: 'New customer', unit: '$', n: 200, on: true }, { id: 'long', name: 'Contract of two years or more', unit: '%', n: 1, on: true }] }, saved;
+const copy = (p) => JSON.parse(JSON.stringify(p));
+/** What a month of sales earns, and the parts it is made of. */
+function month(p, sold) {
+  if (p.how === 'whole') { const t = p.tiers.findLast((x) => sold >= x.from); return sold * t.rate / 100; }
+  return p.tiers.reduce((a, t, i) => a + Math.max(0, Math.min(sold, p.tiers[i + 1]?.from ?? Infinity) - t.from) * t.rate / 100, 0);
+}
+const bad = () => plan.tiers.findIndex((t, i) => i && t.from <= plan.tiers[i - 1].from);
+function drawTiers() {
+  $('tiers').innerHTML = plan.tiers.map((t, i) => `<li><span class="ui-muted">From</span>${i ? `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-from="${i}" aria-label="Tier ${i + 1} starts at" inputmode="numeric" value="${t.from.toLocaleString('en-AU')}"></div>` : '<span class="fix">$0</span>'}<span class="to ui-muted" data-to="${i}"></span><div class="ui-control"><input class="ui-input ui-input--num" data-rate="${i}" aria-label="Rate of tier ${i + 1}" inputmode="decimal" value="${t.rate}"><span class="ui-control__affix">%</span></div>${i ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-del="${i}" aria-label="Remove the tier from ${cash(t.from)}">${ui.icon('x', 'sm')}</button>` : ''}<p class="ui-error" id="e-${i}" hidden>${ui.icon('alert', 'sm')}<span></span></p></li>`).join('');
+}
+function draw() {
+  const wrong = bad();
+  plan.tiers.forEach((t, i) => { const to = plan.tiers[i + 1]; document.querySelector(`[data-to="${i}"]`).textContent = to ? `up to ${cash(to.from)}` : 'and above'; const e = $(`e-${i}`), f = document.querySelector(`[data-from="${i}"]`); e.hidden = i !== wrong; if (f) { f.toggleAttribute('aria-invalid', false); if (i === wrong) { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', `e-${i}`); e.lastChild.textContent = `Must be more than ${cash(plan.tiers[i - 1].from)}`; } } });
+  const top = plan.tiers.at(-1), jump = plan.tiers.length > 1 ? top.from * (top.rate - plan.tiers.at(-2).rate) / 100 : 0;
+  $('cliff').hidden = plan.how !== 'whole' || jump <= 0; $('cliff').textContent = `One more dollar at ${cash(top.from)} pays ${cash(jump)} extra. People may hold sales back for it.`;
+  $('rest').textContent = `${100 - plan.closer}%`;
+  const dirty = JSON.stringify(plan) !== JSON.stringify(saved), sum = (p) => TEAM.reduce((a, x) => a + month(p, x.sold), 0);
+  $('bar').hidden = !dirty; if (dirty) { const d = sum(plan) - sum(saved); $('diff').textContent = wrong > 0 ? 'One tier starts too low' : Math.abs(d) < 1 ? 'December would cost the same' : `December would have cost ${cash(Math.abs(d))} ${d > 0 ? 'more' : 'less'}: ${cash(sum(plan))}`; $('save').disabled = wrong > 0; }
+  if (wrong > 0) { $('out').innerHTML = `<p class="p">The amounts come back when the tiers are in order.</p>`; return; }
+  const p = one($('by').value), q = one($('fo').value), sale = num($('amt').value), end = p.sold + sale, max = Math.max(end, top.from * 1.4, 1000);
+  const lines = plan.how === 'part' ? plan.tiers.map((t, i) => [Math.max(0, Math.min(end, plan.tiers[i + 1]?.from ?? Infinity) - Math.max(p.sold, t.from)), t.rate]).filter(([n]) => n > 0).map(([n, r]) => [`${cash(n)} at ${r}%`, n * r / 100]) : [[`${cash(end)}, the month with this sale`, month(plan, end)], ['Already earned this month', -month(plan, p.sold)]];
+  const base = lines.reduce((a, [, n]) => a + n, 0), long = plan.extras[1].on && $('long').checked ? sale * plan.extras[1].n / 100 : 0, add = plan.extras[0].on && $('new').checked ? plan.extras[0].n : 0;
+  if (long) lines.push([`Two years or more, ${plan.extras[1].n}%`, long]);
+  const pool = base + long, share = q ? plan.closer : 100, got = pool * share / 100 + add;
+  const person = (x, sum, rows) => `<li><div class="top"><span>${esc(x.name)}</span><b>${ui.money(sum)}</b></div><dl>${rows.map(([t, n]) => `<dt>${t}</dt><dd>${n === '' ? '' : ui.money(n)}</dd>`).join('')}</dl></li>`;
+  const seg = plan.tiers.map((t, i) => { const a = t.from, b = plan.tiers[i + 1]?.from ?? max, l = Math.max(a, p.sold), r = Math.min(b, end); return `<span style="flex:${b - a} 1 0"><b>${t.rate}%</b><i>${r > l ? `<u style="left:${(l - a) / (b - a) * 100}%;width:${(r - l) / (b - a) * 100}%"></u>` : ''}</i><small>${i ? cash(a / 1000) + 'k' : '$0'}</small></span>`; }).join('');
+  const first = (x) => esc(x.name.split(' ')[0]);
+  $('out').innerHTML = `<div><p class="quiet">${first(p)} has sold ${cash(p.sold)} in December. This sale makes it ${cash(end)}.</p><div class="steps" aria-hidden="true">${seg}</div></div>
+    <dl class="sum">${lines.map(([t, n]) => `<dt>${t}</dt><dd>${ui.money(n)}</dd>`).join('')}<dt class="t">The sale earns</dt><dd class="t">${ui.money(pool)}</dd></dl>
+    <ul class="who" aria-live="polite">${person(p, got, [...(q ? [[`Closed it, ${plan.closer}%`, pool * plan.closer / 100]] : []), ...(add ? [...(q ? [] : [['The sale', pool]]), ['New customer', add]] : [])])}${q ? person(q, pool - pool * share / 100, [[`Found the customer, ${100 - plan.closer}%`, pool * (100 - plan.closer) / 100]]) : ''}</ul><p class="all" style="margin:0"><span>The company pays</span><span>${ui.money(pool + add)}${sale ? `, ${((pool + add) / sale * 100).toFixed(1)}% of the sale` : ''}</span></p>`;
+}
+function fill() {
+  drawTiers(); document.querySelector(`[name="how"][value="${plan.how}"]`).checked = true; $('sp').value = plan.closer;
+  $('extras').innerHTML = plan.extras.map((x, i) => `<div class="line"><label class="ui-choice"><input class="ui-check" type="checkbox" data-on="${i}" ${x.on ? 'checked' : ''}><span>${x.name}</span></label><div class="ui-control">${x.unit === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" data-ex="${i}" aria-label="${x.name}: extra" inputmode="decimal" value="${x.n}">${x.unit === '%' ? '<span class="ui-control__affix">%</span>' : ''}</div></div>`).join('');
+  draw();
+}
+$('by').innerHTML = TEAM.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join(''); 
+function finders() { const v = $('fo').value; $('fo').innerHTML = '<option value="">Nobody else</option>' + TEAM.filter((p) => p.id !== $('by').value).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join(''); $('fo').value = [...$('fo').options].some((o) => o.value === v) ? v : ''; }
+$('f').addEventListener('input', (e) => { const t = e.target, d = t.dataset;
+  if (d.from) plan.tiers[d.from].from = num(t.value); if (d.rate) plan.tiers[d.rate].rate = Math.min(100, num(t.value)); if (d.ex) plan.extras[d.ex].n = num(t.value); if (t.id === 'sp') plan.closer = Math.min(100, num(t.value)); draw(); });
+$('f').addEventListener('change', (e) => { const t = e.target, d = t.dataset;
+  if (d.from || t.id === 'amt') ui.write(t, num(t.value).toLocaleString('en-AU')); if (d.rate || d.ex || t.id === 'sp') ui.write(t, String(d.rate ? plan.tiers[d.rate].rate : d.ex ? plan.extras[d.ex].n : plan.closer));
+  if (d.on) plan.extras[d.on].on = t.checked; if (t.name === 'how') plan.how = t.value; if (t.id === 'by') finders(); draw(); });
+$('f').addEventListener('submit', (e) => e.preventDefault());
+$('add').addEventListener('click', () => { const l = plan.tiers.at(-1); plan.tiers.push({ from: l.from + (l.from ? 20000 : 30000), rate: l.rate + 2 }); drawTiers(); draw(); const i = document.querySelector(`[data-from="${plan.tiers.length - 1}"]`); i.focus(); i.select(); });
+$('tiers').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (!b) return; const i = +b.dataset.del, was = plan.tiers.splice(i, 1)[0]; drawTiers(); draw(); (document.querySelector(`[data-del="${Math.min(i, plan.tiers.length - 1)}"]`) || $('add')).focus(); ui.toast(`Tier from ${cash(was.from)} removed`, { action: 'Undo', onAction() { plan.tiers.push(was); plan.tiers.sort((a, b) => a.from - b.from); drawTiers(); draw(); } }); });
+$('undo').addEventListener('click', () => { plan = copy(saved); fill(); $('add').focus(); });
+$('save').addEventListener('click', () => { const was = saved; saved = copy(plan); draw(); $('add').focus(); ui.toast('Plan saved. It counts from 1 January 2027', { kind: 'good', action: 'Undo', onAction() { saved = was; plan = copy(was); fill(); } }); });
+const show = (on) => { $('f').hidden = !on; $('none').hidden = on; };
+$('start').addEventListener('click', () => { plan.tiers = [{ from: 0, rate: 5 }]; saved = copy(plan); show(true); fill(); $('add').focus(); });
+const s = ui.state; saved = copy(plan); finders(); $('fo').value = 'an';
+if (s === 'whole-month') { plan.how = 'whole'; saved = copy(plan); } if (s === 'one-person') { $('fo').value = ''; $('new').checked = false; }
+if (s === 'changed') plan.tiers[1].rate = 8; if (s === 'tier-too-low') plan.tiers[2].from = 25000;
+fill(); if (s === 'no-plan') show(false);
+</script>
+</body>
+</html>

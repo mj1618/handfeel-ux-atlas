@@ -3,8 +3,8 @@
 
 See every open deal, what it needs next, and what will come in.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: deal board, sales kanban, opportunity pipeline, sales funnel, crm pipeline, deal tracker, opportunities list, sales forecast, revenue projection, lead board, recruiting pipeline, pipeline review, pipeline waterfall, lost reasons, stage gates.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: pipelines/sure-likely-possible, pipelines/why-won-or-lost.
+8 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: deal board, sales kanban, opportunity pipeline, sales funnel, crm pipeline, deal tracker, opportunities list, sales forecast, revenue projection, lead board, recruiting pipeline, pipeline review, pipeline waterfall, lost reasons, stage gates, win loss analysis, win and loss report, win rate, closed lost reasons, loss reasons report, sales forecast board, forecast report, forecast categories, commit and best case, forecast by rep.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,7 +14,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If sellers call and write all day: **Deal list by next activity** (`list-by-next-step`). It answers what to do now and does not let a deal go without a next step.
 - If reports are wrong because deals move on with half the details: **Required fields per stage** (`asks-at-the-door`). Each stage asks for its own two or three details, on the deal itself.
 - If somebody has to say what will come in, month by month: **Forecast by close date** (`what-will-come-in`). Moving a deal to another month changes both totals at once and says by how much.
+- If a sales lead has to give one number for the team and stand by it: **Forecast by person: sure, likely, possible** (`sure-likely-possible`). Three sums per person show how firm it is, and your own figure stands beside them.
 - If a team meets every week to go through the pipeline: **Pipeline changes this week** (`what-changed`). The two totals and every step between them are on the first screen, with the deals behind each.
+- If you want to know what loses deals, and whose or which size: **Win and loss report by reason** (`why-won-or-lost`). Reasons for won and lost stand side by side, with the deals behind each.
 
 ## Compare
 
@@ -25,6 +27,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Deal list by next activity | What do I do now? | About 10, by day | Log it, plan the next | Yes, a next step is required | Made for it | Medium: grouping and logging |
 | Required fields per stage | What does this deal lack? | One, beside a list | Fill in, then move | Marks them in the list | Good, a form on one page | Medium: rules for each stage |
 | Forecast by close date | What comes in, and when? | About 25, small cards | Drag to another month | Only close dates that passed | Good, months fold open | High: sums, goals, dates |
+| Forecast by person: sure, likely, possible | How firm is the number? | Those of one opened person | Drag, menu or keys | No | Good, a block per person | High: sums, own figures, history |
+| Win and loss report by reason | Why do we win or lose? | None open, only closed ones | Add a missing reason | No, it looks back | Good, reasons above each other | Medium: needs reasons kept |
 | Pipeline changes this week | What moved since last week? | Only those that changed | Open the deal | Lists deals that stood still | Good, bars lie flat | High: needs a history |
 
 ## Options
@@ -54,7 +58,17 @@ Pick the next stage and fill in only what it needs. Losing a deal asks why. Best
 One column per month against its goal. Drag a deal to the month it will close. Best for: Sales leads and owners who plan money, stock or staff on what will be signed. Avoid when: Close dates are guesses nobody keeps up to date, or there are only a handful of deals. In the test: One move answers what a later signature costs the month. Stages and next activities are not on the cards.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/what-will-come-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/what-will-come-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/what-will-come-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/what-will-come-in.html)
 
-### 6. Pipeline changes this week (`what-changed`)
+### 6. Forecast by person: sure, likely, possible (`sure-likely-possible`)
+
+One row per seller with three sums that add up. Drag a deal to likely or sure. Best for: Teams of 3 to 12 sellers whose lead tells somebody else a number every week or month and has to stand by it. Avoid when: One person sells, or nobody asks for a number. Then the forecast by close date is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/sure-likely-possible.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/sure-likely-possible.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/sure-likely-possible-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/sure-likely-possible.html)
+
+### 7. Win and loss report by reason (`why-won-or-lost`)
+
+Closed deals: reasons for won and lost side by side. Press one to see its deals. Best for: Owners and sales leads who look back once a month or quarter and want to change something: price, speed, or who takes which deal. Avoid when: Fewer than about ten deals are closed in the period, or nobody writes down why.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/why-won-or-lost.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/why-won-or-lost.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/why-won-or-lost-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/why-won-or-lost.html)
+
+### 8. Pipeline changes this week (`what-changed`)
 
 A chart from last week's total to today's. Press a step to see its deals. Best for: Weekly sales meetings and managers who look after several sellers. Avoid when: One person sells, or the product keeps no history of changes. In the test: The only one that knows last week. The answer is there before the first press, and one press shows the deals behind it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/what-changed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/what-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/previews/what-changed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/pipelines/what-changed.html)
@@ -72,6 +86,8 @@ A chart from last week's total to today's. Press a step to see its deals. Best f
 - Reading 29 Mar as last March when somebody types a close date in December. Without a year, take the next one.
 - Free text as the only answer to why a deal was lost. Nobody can count it.
 - A forecast that mixes signed deals and hopes in one number.
+- A win rate of 100% from two deals. Write 2 of 2 until there are enough.
+- Letting the sum overwrite the figure the lead wrote. Keep both, and say which is which.
 
 ## Test results
 

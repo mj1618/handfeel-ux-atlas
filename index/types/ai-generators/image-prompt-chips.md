@@ -3,7 +3,7 @@
 
 One box for the words, with chips for style, shape and number. Samples below start you off.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Image tools people use every day, and small places such as a dialog
@@ -77,3 +77,4 @@ The box over the full width, chips wrap, Make under them as a wide button. Menus
 - [Image generator with style pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/image-style-picker.md): Nine pictures of the same scene show the styles. Press one, choose the shape, and make.
 - [Prompt suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
 - [Prompt gallery with results](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-gallery.md) in Prompt libraries and playgrounds: Cards show what comes out; press one to see its prompt and try it with your own words.
+- Alternative to [Picture queue beside the work](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/queue-beside-the-work.md): Ask for the next picture while the last is being made. Waiting and finished ones stay in a strip.

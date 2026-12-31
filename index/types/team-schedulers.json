@@ -2,8 +2,8 @@
  "id": "team-schedulers",
  "name": "Team and resource planners",
  "section": "calendar-booking",
- "job": "Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice",
- "summary": "Plan the work of several people, rooms or vehicles: who is free, who can do it, and what no longer fits.",
+ "job": "Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice",
+ "summary": "Plan work for people, rooms, vehicles or machines: who is free or away, what is too much, and what gets late.",
  "usefulness": 57,
  "aka": [
   "staff scheduler",
@@ -32,7 +32,27 @@
   "time zone overlap",
   "time zone converter",
   "time zone comparison",
-  "world clock"
+  "world clock",
+  "absence overlay",
+  "time off in planner",
+  "leave in schedule",
+  "away days in planning",
+  "holiday overlay",
+  "vacation conflict",
+  "overbooked",
+  "over capacity alert",
+  "double booking warning",
+  "too much work warning",
+  "clash management",
+  "conflict list",
+  "overallocation",
+  "production schedule",
+  "finite schedule",
+  "machine Gantt",
+  "shop floor schedule",
+  "production schedule board",
+  "machine plan",
+  "job shop scheduling"
  ],
  "tags": [
   "calendar",
@@ -43,7 +63,11 @@
   "staff",
   "capacity",
   "conflicts",
-  "time zones"
+  "time zones",
+  "leave",
+  "warnings",
+  "machines",
+  "production"
  ],
  "decide": [
   {
@@ -85,6 +109,21 @@
    "if": "The people are in different time zones and one call has to suit them all",
    "use": "hour-that-suits-all-zones",
    "because": "All their days lie under each other, so working hours that overlap are seen at once."
+  },
+  {
+   "if": "Work takes whole days, and leave often gets in its way",
+   "use": "days-off-in-the-plan",
+   "because": "Leave is in the same grid as the work, and a day off asks before the job is planned."
+  },
+  {
+   "if": "The week is already full and jobs move around all day",
+   "use": "warns-when-too-much",
+   "because": "Red and green answer while you drag, and the list keeps what is still wrong."
+  },
+  {
+   "if": "Orders go through several machines, one step after the other",
+   "use": "jobs-on-machines",
+   "because": "A move pushes everything behind it, and you see at once which order gets late."
   }
  ],
  "compare": {
@@ -160,6 +199,30 @@
     "Names who starts early or late",
     "Days stacked, one handle",
     "Medium: zones, clock changes"
+   ],
+   "days-off-in-the-plan": [
+    "Leave in between the work",
+    "Days that fit are tinted",
+    "8 people, two weeks",
+    "Asks, with four ways out",
+    "One week, names above rows",
+    "Medium, with leave data"
+   ],
+   "warns-when-too-much": [
+    "What is wrong, and the way out",
+    "Best three places turn green",
+    "8 people, 4 to 5 days",
+    "Allowed, then on the list",
+    "List first, then one day",
+    "Medium: rules, ranking"
+   ],
+   "jobs-on-machines": [
+    "Which orders get late",
+    "Drag, or take the suggestion",
+    "5 to 15 machines, one week",
+    "Pushes the rest, names late orders",
+    "Lists by machine or order",
+    "Very high: steps, pushing, advice"
    ]
   }
  },
@@ -187,7 +250,8 @@
   "Red for everything that is not ideal. Keep it for overlaps, overbooked days and broken promises.",
   "Arrival times that look exact. Round to five minutes and say “about”.",
   "Names cut to “Safety ins…” three times over. Put what differs first, usually the customer.",
-  "Fixed differences between time zones. Clocks change on different days, so work it out for the day of the meeting."
+  "Fixed differences between time zones. Clocks change on different days, so work it out for the day of the meeting.",
+  "A production plan that moves jobs without saying which orders get late."
  ],
  "usedIn": [
   "booking-screen",
@@ -203,7 +267,8 @@
   "popovers-tooltips",
   "maps",
   "event-editors/find-a-time-for-all",
-  "calendar-parts"
+  "calendar-parts",
+  "production-orders"
  ],
  "sources": [
   {
@@ -364,6 +429,38 @@
    "howUsed": "The same job as a dial of 24 hours with a ring for each person",
    "accessed": "2026-12-29",
    "verified": true
+  },
+  {
+   "title": "How time off shows in resource management",
+   "url": "https://help.rocketlane.com/support/solutions/articles/67000745224-how-do-time-offs-reflect-in-resource-management-and-do-they-prevent-accidental-assignments-",
+   "publisher": "Rocketlane",
+   "howUsed": "A strip across the days off in the row of the person, holidays the same, and a warning with the dates when work is given; it does not block. Basis for days-off-in-the-plan.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Manage booking clashes with waiting list, overtime and more",
+   "url": "https://help.resourceguruapp.com/en/articles/2942080-booking-clashes-the-waiting-list-overtime-and-capacity-planning",
+   "publisher": "Resource Guru",
+   "howUsed": "A clash gives a choice; bookings that do not fit are striped on red and stay as a reminder on the dashboard until solved; overtime is a red bar. Basis for warns-when-too-much.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Visual scheduling of production",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/visual-scheduling-production",
+   "publisher": "Microsoft",
+   "howUsed": "An order view and a resource view, dragging a job in time or to another machine, delivery dates in the order view and a capacity bar. Basis for jobs-on-machines.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Production scheduling",
+   "url": "https://www.mrpeasy.com/production-scheduling/",
+   "publisher": "MRPeasy",
+   "howUsed": "Which order runs on which machine, in what order; what depends on what. Used for the steps and the list for each machine.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -519,7 +616,7 @@
      "as": "alternative"
     },
     {
-     "ref": "kanban/rows-by-person",
+     "ref": "team-schedulers/days-off-in-the-plan",
      "as": "alternative"
     }
    ],
@@ -822,7 +919,11 @@
      "as": "alternative"
     },
     {
-     "ref": "logistics-screen/load-planning-by-vehicle",
+     "ref": "team-schedulers/days-off-in-the-plan",
+     "as": "alternative"
+    },
+    {
+     "ref": "team-schedulers/warns-when-too-much",
      "as": "alternative"
     }
    ],
@@ -991,6 +1092,140 @@
     680
    ],
    "previewPhone": "web/calendar-booking/team-schedulers/previews/stays-across-weeks-phone.jpg"
+  },
+  {
+   "id": "days-off-in-the-plan",
+   "name": "Days off shown in the plan",
+   "usefulness": 49,
+   "idea": "Leave and holidays are hatched in the planning grid, and giving work to somebody who is away asks first.",
+   "bestFor": "Teams that plan jobs of one or more whole days, where people take leave: workshops, agencies, building, care, projects.",
+   "avoidWhen": "You only want to know who is away: use the leave calendar. Or work is planned by the hour: use the staff day timeline.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody plans work on leave by accident",
+     "Four ways out where the problem shows up",
+     "Leave that is approved later finds the work under it"
+    ],
+    "costs": [
+     "Leave has to come in from the leave system",
+     "Hatching makes a full grid busier",
+     "Whole days only: a half day is a hint, not a check"
+    ]
+   },
+   "seenIn": [
+    "Rocketlane"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: the two weeks, and a key: hatched is leave or closed, dashed is asked for",
+     "If work lies on a day off: one line that names job, person and days, with Solve",
+     "To plan: a card for each job without a person, with its days, customer and what it needs",
+     "The grid: a row for each person, a column for each working day of two weeks",
+     "Jobs as bars over their days",
+     "Leave as a hatched stretch with a word in it: Leave, Day off, Training",
+     "Leave that is asked for has a dashed frame and no hatching. Half a day fills half the cell",
+     "A public holiday is a hatched column through all rows"
+    ],
+    "flow": [
+     "Press a card, or drag it. Every first day on which the whole job fits is tinted",
+     "Press a tinted day, or drop: planned, with Undo",
+     "While dragging, the days under the job light up, and the ones off turn red. The tag says \"Samuel is away Thu 31 Dec\"",
+     "Drop on a day off: nothing is planned yet. A panel says who is away, when, and which days the job would take",
+     "It offers: give it to somebody who is free on the same days, the same person from the first day that works, pause over the days off, plan it there anyway",
+     "Leave approved after the work was planned: the line on top says so, and Solve opens the same panel"
+    ],
+    "behaviour": [
+     "Closed days never count: a two-day job from Thursday goes on after the holiday",
+     "Leave, days off and training ask. Leave that is only asked for asks too, and says \"Not approved yet\"",
+     "Half a day does not ask, but the job is never offered to start there",
+     "The other person must be trained, there on all days and without another job; who has the fewest jobs comes first",
+     "Pause splits the bar in two parts around the leave. The parts move together",
+     "\"Plan it there anyway\" makes a red bar with the days in it, and stays in the line on top until it is solved",
+     "Only the word for the absence shows, never the reason",
+     "Work never moves by itself when leave is approved",
+     "Escape lets go of a job. A drag starts after 5 px"
+    ],
+    "states": [
+     "Default: two weeks, a holiday, four kinds of absence",
+     "Choosing: a three-day job, the first days that fit",
+     "Asks first: Samuel is away on the second day",
+     "Leave added: approved leave over planned work",
+     "Planned anyway: a red bar and the line on top",
+     "Paused: one job in two parts around leave"
+    ],
+    "keyboard": [
+     "Tab: cards, bars, then one cell of the grid",
+     "Arrow keys: from cell to cell",
+     "Enter: chooses a job, or plans the chosen one there",
+     "Escape: closes the panel, then lets go of the job"
+    ],
+    "phone": "One week at a time, with a switch to the next. Each name stands above its row, so five days fill the width. Choose a job, then press a day; the question comes from the bottom.",
+    "a11y": [
+     "Every cell says person, day and \"Leave\", \"Closed\", \"At work\" or \"The job fits from here\"",
+     "A bar on leave says \"Away on Wed 30 Dec\"",
+     "Hatching always has a word with it",
+     "After the panel the focus is on the job that was placed"
+    ],
+    "copy": [
+     "\"Samuel is away on Thu 31 Dec\"",
+     "\"Pause for the days off, go on Thu 7 Jan\"",
+     "\"Plan it there anyway\"",
+     "\"Lena’s leave was approved, and work is planned on it\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One week, names above the rows, press instead of drag"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Both weeks, with cards to drag by finger after a short hold"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A note to the planner: \"Lena is off Wed and Thu. 1 job is on it\""
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Who can do two days from Wednesday?\" names people who are not away"
+    }
+   ],
+   "alternatives": [
+    "week-capacity",
+    "leave/team-absence-calendar",
+    "people-across-the-day",
+    "warns-when-too-much"
+   ],
+   "states": [
+    "default",
+    "choosing",
+    "asks-first",
+    "leave-added",
+    "planned-anyway",
+    "paused"
+   ],
+   "height": 620,
+   "width": "full",
+   "apps": [
+    "projects",
+    "hr",
+    "logistics",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/team-schedulers/days-off-in-the-plan.html",
+   "preview": "web/calendar-booking/team-schedulers/previews/days-off-in-the-plan.jpg",
+   "previewSize": [
+    1020,
+    527
+   ],
+   "previewPhone": "web/calendar-booking/team-schedulers/previews/days-off-in-the-plan-phone.jpg"
   },
   {
    "id": "who-is-here",
@@ -1290,15 +1525,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "team-schedulers/warns-when-too-much",
+     "as": "alternative"
+    },
+    {
      "ref": "team-schedulers/map-and-rounds",
      "as": "alternative"
     },
     {
      "ref": "team-schedulers/hour-that-suits-all-zones",
-     "as": "alternative"
-    },
-    {
-     "ref": "support-inboxes/routing-rules",
      "as": "alternative"
     }
    ],
@@ -1309,6 +1544,137 @@
     800
    ],
    "previewPhone": "web/calendar-booking/team-schedulers/previews/suggested-people-and-times-phone.jpg"
+  },
+  {
+   "id": "warns-when-too-much",
+   "name": "Overbooking warnings with a list to solve",
+   "usefulness": 46,
+   "idea": "Take a job and days turn red where it is too much, green where it fits best. A list keeps the conflicts.",
+   "bestFor": "Planners who move work around in a full week: workshops, agencies, field teams, support, event crews.",
+   "avoidWhen": "You only give out new work and want to see the hours left: use the week capacity grid. Or start times matter.",
+   "tradeoffs": {
+    "gains": [
+     "The warning comes before the drop, not after",
+     "Better places are shown, not only the bad ones",
+     "Nothing is forgotten: the list stays until it is empty"
+    ],
+    "costs": [
+     "Many colours while a job is in the hand",
+     "Needs true hours and skills",
+     "A list that is never emptied gets ignored"
+    ]
+   },
+   "seenIn": [
+    "Resource Guru"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: the days, and a line that says what to do or which job you hold",
+     "The grid: people down, days across. Each cell has its hours left or over on top, then its jobs with their hours",
+     "A day over the limit is tinted red and says \"2 h over\". A job on a day off or without the skill has a red frame",
+     "To solve, at the side: a number, then a row for each conflict with person, day, what is wrong, one move that solves it, Other places, and It is fine"
+    ],
+    "flow": [
+     "Press or drag a job: every cell answers at once",
+     "Red: \"1 h 30 min over\", or away. Grey text: \"Not trained\". Plain: \"Fits, 2 h left\". Green frame: the best place and two more good ones",
+     "A tag at the pointer repeats the answer of the cell under it",
+     "Drop: the job is there, also on red. The message says \"Tom, Tuesday. 2 h over\", with Undo, and the conflict joins the list",
+     "In the list press \"Move engine fault to Priya\": solved, the number goes down",
+     "Other places takes that job in the hand, with the cells answering",
+     "It is fine keeps the conflict as it is and takes it off the list"
+    ],
+    "behaviour": [
+     "Three things are a conflict: more hours than the person has that day, work on a day off, work without the skill",
+     "Nothing is blocked. The planner may know better",
+     "The best places are free of all three. The same day first, then the same person on another day, then who has the most time left. Three are marked",
+     "For too many hours the list offers the shortest job that solves it on its own",
+     "Work that is done counts in the hours but cannot be moved",
+     "\"It is fine\" holds only for that conflict. When the hours over change, it comes back",
+     "Marked conflicts are counted under the list, with Show again",
+     "The list goes by day, then by person",
+     "When nobody has room, it says so instead of a move"
+    ],
+    "states": [
+     "Default: four conflicts of three kinds",
+     "Choosing: four hours in the hand, red, plain and green cells",
+     "All solved: \"Nothing. Everybody is within their hours\"",
+     "Marked as fine: two left, two set aside",
+     "No place left: ten hours that fit nowhere"
+    ],
+    "keyboard": [
+     "Tab: jobs in the grid, then the list",
+     "Enter on a job: takes it in the hand",
+     "Arrow keys: from cell to cell while a job is in the hand",
+     "Enter: puts it there",
+     "Escape: puts it back, focus on the job"
+    ],
+    "phone": "The list to solve comes first. Under it one day at a time, with \"1 to solve\" or, with a job in the hand, \"3 fit\" under each day. The job in the hand stays at the bottom with Cancel.",
+    "a11y": [
+     "Every cell says person, day and its answer",
+     "Too much is a word and a number, not only red",
+     "Best and Good are words in the cell",
+     "After solving, the focus goes to \"To solve\" with its new number"
+    ],
+    "copy": [
+     "\"2 h over: 10 h of 8 h\"",
+     "\"Best, 30 min left\"",
+     "\"Move engine fault to Priya\"",
+     "\"It is fine\", not \"Ignore\"",
+     "\"Nobody has 10 h free in one day\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The list with one move for each conflict, then the plan by day"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "\"Marcus is 2 h over tomorrow. Move engine fault to Priya?\""
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"What do I have to solve this week?\" reads the conflicts with a move for each"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The number to solve for each day, on the wall of the workshop"
+    }
+   ],
+   "alternatives": [
+    "week-capacity",
+    "gantt/who-has-too-much",
+    "days-off-in-the-plan",
+    "suggested-people-and-times"
+   ],
+   "states": [
+    "default",
+    "choosing",
+    "all-solved",
+    "marked-as-fine",
+    "no-place-left"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "projects",
+    "hr",
+    "logistics",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/team-schedulers/warns-when-too-much.html",
+   "preview": "web/calendar-booking/team-schedulers/previews/warns-when-too-much.jpg",
+   "previewSize": [
+    867,
+    621
+   ],
+   "previewPhone": "web/calendar-booking/team-schedulers/previews/warns-when-too-much-phone.jpg"
   },
   {
    "id": "map-and-rounds",
@@ -1601,6 +1967,138 @@
     720
    ],
    "previewPhone": "web/calendar-booking/team-schedulers/previews/hour-that-suits-all-zones-phone.jpg"
+  },
+  {
+   "id": "jobs-on-machines",
+   "name": "Production schedule by machine",
+   "usefulness": 33,
+   "idea": "Machines down the side, jobs as bars. Move one, and see which orders get late and what to move.",
+   "bestFor": "Workshops and small factories: metal, wood, print, food, labs. Every order goes through several machines in a fixed order.",
+   "avoidWhen": "Jobs do not depend on each other: a room or staff timeline is simpler. Or one project is planned: use a Gantt chart.",
+   "tradeoffs": {
+    "gains": [
+     "Shows at once what a change does to every order",
+     "Names the move that helps",
+     "One plan, read by machine or by order"
+    ],
+    "costs": [
+     "True times for every step, or the plan is wrong",
+     "Hard to build: every move pushes others",
+     "Too wide for a phone, which gets lists"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Dynamics 365 Supply Chain",
+    "MRPeasy"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: the days, and a switch: By machine, By order",
+     "On top the orders that get late: how late, ready when, promised when, and one button with the move that helps. If none: \"Every order is on time\"",
+     "Rows: machines with the hours planned. Columns: working hours of five days, with a line for now",
+     "Bars: order number and what it is. The last step of a late order is red with \"2 h late\"",
+     "By order: a row for each order, its steps as bars, and a flag where it is promised",
+     "A broken machine is hatched for as long as it stands still"
+    ],
+    "flow": [
+     "Press a bar: all steps of that order stand out, a line shows its promised time, and a panel lists the steps with their times",
+     "In the panel choose another machine or start. A line says before you press Move: \"Makes 1045 3 h late\" or \"Every order is on time\"",
+     "Or drag the bar, along its row or to another machine of the same kind. The bars after it move while you drag, and the tag says what gets late",
+     "Drop: planned, with Undo",
+     "Press \"Move 1044, paint before 1045\": the suggested move is done, and the line on top changes",
+     "Press the name of a machine: its jobs as a list, in the order they are to be done"
+    ],
+    "behaviour": [
+     "A machine does one job at a time. A step starts when the step before it is ready and the machine is free",
+     "Moving a job pushes what comes after it, on that machine and in that order, as far as needed",
+     "A job that starts earlier takes the later steps of its order along. Nothing else moves earlier by itself",
+     "Time is working hours: 8 am to 4 pm, over the holiday and the weekend without a gap",
+     "Steps snap to half an hour. They never start before now",
+     "Running jobs are grey and stay",
+     "Only machines of the same kind take a job: \"Paint booth cannot weld\"",
+     "The suggestion tries every job in the place of every other one on each machine that can do it, takes the one with the least lateness in all, and of those the one that moves the fewest jobs",
+     "When no single move helps, it says so: work longer, or call the customer",
+     "More than two late orders: the first two in full, the others by number"
+    ],
+    "states": [
+     "Default: one order 2 h late, with the move that helps",
+     "All on time",
+     "By order: steps and promised times",
+     "Machine broken: a welding bay stands still until Wednesday",
+     "Job open: steps, machine and start",
+     "Machine list: the paint booth in order"
+    ],
+    "keyboard": [
+     "Tab: suggestion, machine names, bars from left to right",
+     "Enter on a bar: opens the panel with machine and start",
+     "Enter on a machine: opens its list",
+     "Escape: closes, focus back on the bar"
+    ],
+    "phone": "No chart. The late orders with their suggestion on top, then one machine or one order from a menu, with its jobs as a list. Press a job to change machine or start.",
+    "a11y": [
+     "Each bar says order, machine, start, end, and if the order is late",
+     "What a move does is text in a live region before it is done",
+     "Late is a word and a number of hours, not only red"
+    ],
+    "copy": [
+     "\"1044 Van racks for Bellbird Couriers is 2 h late\"",
+     "\"Ready Thu 12 pm, promised for Thu 10 am\"",
+     "\"Move 1044, paint before 1045\"",
+     "\"No single move helps. Work longer, or call the customer\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Late orders and a list for each machine"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At the machine: the next jobs in order, with Start and Done"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "On the wall: the chart by machine, with now and the late orders"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "A list for each machine and day, in order"
+    }
+   ],
+   "alternatives": [
+    "stays-across-weeks",
+    "gantt/bars-and-links",
+    "production-orders",
+    "people-across-the-day"
+   ],
+   "states": [
+    "default",
+    "all-on-time",
+    "by-order",
+    "machine-broken",
+    "job-open",
+    "machine-list"
+   ],
+   "height": 620,
+   "width": "full",
+   "apps": [
+    "logistics",
+    "commerce",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/team-schedulers/jobs-on-machines.html",
+   "preview": "web/calendar-booking/team-schedulers/previews/jobs-on-machines.jpg",
+   "previewSize": [
+    1200,
+    620
+   ],
+   "previewPhone": "web/calendar-booking/team-schedulers/previews/jobs-on-machines-phone.jpg"
   }
  ],
  "created": "2026-12-28",

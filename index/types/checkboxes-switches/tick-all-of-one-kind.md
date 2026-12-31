@@ -3,7 +3,7 @@
 
 A count per type stands under the list; press “5 New” and all five new ones are ticked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reviewing changes before they are applied: a price list, an import, a sync, a bulk clean-up with two to four types of line.
@@ -84,3 +84,4 @@ The type stands under the name, the old price above the new one. The types share
 
 - [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/ticks-with-select-all.md): A box on top ticks the whole group, and shows a dash when only some are ticked.
 - [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- Alternative to [Drag or Shift-click to tick a range](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/sweep-over-many.md): Drag down the boxes, or tick one and Shift-click another: all between them are ticked.

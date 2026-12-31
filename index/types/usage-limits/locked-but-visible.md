@@ -3,7 +3,7 @@
 
 A paid feature stays in its place and shows part of your own data, with a trial or a request.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 - Best for: Features of a higher plan that work on data the customer already has: reports, workload, history.

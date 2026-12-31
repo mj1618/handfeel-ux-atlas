@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date in another calendar system</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 24px; } .card { display: grid; grid-template-columns: 308px minmax(0, 1fr); gap: 0 44px; padding: 24px 28px 28px; align-items: start; } .card > * { min-width: 0; }
+.cap { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.main { display: grid; gap: 14px; } .same { margin: 6px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .same b { color: var(--text); font-weight: var(--fw-medium); } .same.is-bad { color: var(--bad); }
+.month { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px 12px 12px; } .month[hidden] { display: none; } .mh { display: flex; align-items: center; } .mh p { flex: 1; margin: 0; text-align: center; font-weight: var(--fw-strong); line-height: 20px; } .mh small { display: block; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.month table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 6px; } .month th { padding: 4px 0; font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--text-muted); } .month td { padding: 1px; }
+.d { display: grid; width: 100%; height: 40px; padding: 3px 0 0; place-content: start center; justify-items: center; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 18px; font-variant-numeric: tabular-nums; cursor: pointer; } .d small { font-size: var(--fs-12); line-height: 14px; color: var(--text-muted); } .d:hover { background: var(--wash-2); } .d:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.d[aria-current] { font-weight: var(--fw-strong); box-shadow: inset 0 0 0 1px var(--line-field); } .d.is-on, .d.is-on:hover { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .d.is-on small { color: inherit; font-weight: var(--fw-regular); }
+.more { display: grid; gap: 14px; } .more > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 12px; } .more .k { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.era { border: 0; margin: 0; padding: 0; min-width: 0; } .era legend { padding: 0; margin-bottom: 6px; } .parts { display: grid; grid-template-columns: minmax(96px, 1.7fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; } .parts label { display: grid; gap: 4px; font-size: var(--fs-13); color: var(--text-muted); min-width: 0; } .parts .ui-input { min-width: 0; padding-inline: 10px; }
+@media (max-width: 760px) { .wrap { max-width: 460px; padding: 16px 12px; } .card { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 16px; } .d { height: 46px; padding-top: 5px; } }
+@media (max-width: 640px) { .more > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<!-- handfeel:component:start -->
+  <h1 class="ui-sr">Date field in another calendar system</h1>
+  <div class="ui-card card">
+    <section class="main"><p class="cap" style="margin:0">Open</p>
+      <div class="ui-field"><label class="ui-label" for="sys">Calendar</label><span class="ui-select"><select id="sys"></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="due">Due date</label><div class="ui-control"><input class="ui-input" id="due" autocomplete="off" spellcheck="false" aria-describedby="same"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="cal" aria-label="Calendar" aria-expanded="true" aria-controls="month"><i data-ui-icon="calendar"></i></button></div><p class="same" id="same" role="status"></p></div>
+      <div class="month" id="month"></div>
+    </section>
+    <section><p class="cap">The same day in other calendars</p><div class="more" id="more"></div>
+      <p class="cap" style="margin-top:28px">Era and year, for a date somebody knows</p>
+      <fieldset class="era" id="era" aria-describedby="erasame"><legend class="ui-label">Date of birth</legend><div class="parts"><label>Era<span class="ui-select"><select id="en"></select></span></label><label>Year<input class="ui-input" id="ey" inputmode="numeric" maxlength="2" value="63"></label><label>Month<input class="ui-input" id="em" inputmode="numeric" maxlength="2" value="3"></label><label>Day<input class="ui-input" id="ed" inputmode="numeric" maxlength="2" value="27"></label></div><p class="same" id="erasame" role="status"></p></fieldset>
+    </section>
+  </div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), D = ui.date, DAY = 864e5;
+  /* Every system comes from the browser (Intl). The day itself is always kept as one common date. */
+  const SYS = [['islamic-umalqura', 'Hijri (Umm al-Qura)', 354.367, 7, 0], ['persian', 'Persian (Jalali)', 365.2422, 7, 6], ['hebrew', 'Hebrew', 365.2468, 1, 1], ['buddhist', 'Buddhist', 365.2425, 1, 1], ['japanese', 'Japanese era', 365.2425, 1, 1], ['roc', 'Minguo (Taiwan)', 365.2425, 1, 1], ['gregory', 'Common (Gregorian)', 365.2425, 1, 1]];
+  const WEEK = { 'islamic-umalqura': 0, persian: 6, hebrew: 0, buddhist: 0, japanese: 0, roc: 0, gregory: 1 }, SHORT = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], fmt = {}, memo = {};
+  const clean = (s) => s.replace(/[ʻʼ’‘]/g, '’').replace(/ō/g, 'o');
+  function parts(cal, t) { const k = cal + t; if (memo[k]) return memo[k]; fmt[cal] ??= new Intl.DateTimeFormat('en-u-ca-' + cal, { day: 'numeric', month: 'long', year: 'numeric', era: 'short', timeZone: 'UTC' }); const p = {}; for (const x of fmt[cal].formatToParts(t)) p[x.type] = clean(x.value); return (memo[k] = { d: +p.day, m: p.month, y: +(p.year ?? p.relatedYear), era: cal === 'gregory' ? '' : p.era }); }
+  const utc = (iso) => Date.parse(iso + 'T00:00Z'), today = utc(D.iso(D.today())), wd = (t) => new Date(t).getUTCDay();
+  const common = (t, long = true) => new Intl.DateTimeFormat('en-AU', { weekday: long ? 'long' : undefined, day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(t).replace(',', '');
+  const local = (cal, t) => { const p = parts(cal, t); return cal === 'japanese' ? `${p.d} ${p.m} ${p.era} ${p.y}` : cal === 'roc' ? `${p.d} ${p.m} Minguo ${p.y}` : `${p.d} ${p.m} ${p.y}${p.era ? ' ' + p.era : ''}`; };
+  /* A month is walked from its first day until the name changes: 29, 30 or 31 days, whatever the system says */
+  const first = (cal, t) => t - (parts(cal, t).d - 1) * DAY;
+  const after = (cal, t) => { let x = first(cal, t) + 28 * DAY; while (parts(cal, x).d !== 1) x += DAY; return x; };
+  function year(cal, y) { const now = parts(cal, today), key = `${cal}/${y}`; if (memo[key]) return memo[key]; const len = SYS.find((s) => s[0] === cal)[2]; let t = first(cal, today + Math.round((y - now.y) * len) * DAY), n = 0; while (parts(cal, t).y !== y && n++ < 30) t = parts(cal, t).y > y ? first(cal, t - DAY) : after(cal, t); if (parts(cal, t).y !== y) return null; while (parts(cal, t - DAY).y === y) t = first(cal, t - DAY); const list = []; while (parts(cal, t).y === y) { const e = after(cal, t); list.push({ t, name: parts(cal, t).m, days: (e - t) / DAY }); t = e; } return (memo[key] = list); }
+
+  let cal = 'islamic-umalqura', at = utc('2027-05-14'), view = first(cal, at), focus = at, ok = true;
+  const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '');
+  /* 8 dhul hijjah 1448, 8/12/1448 or 8 12. The year may be left out: then it is this one. */
+  function read(text) {
+    const s = text.trim(); if (!s) return { none: true }; const n = s.match(/^(\d{1,2})\s*[\s/.-]\s*(.+?)(?:[\s/.-]+(\d{1,4}))?(?:\s*(ah|ap|am|be))?$/i); if (!n) return { why: 'Write the day, the month and the year' };
+    const now = parts(cal, today); if (cal === 'japanese' || cal === 'roc') n[2] = n[2].replace(/\s*(reiwa|minguo)$/i, ''); const y = n[3] ? +n[3] : now.y, list = year(cal, y); if (!list) return { why: 'That year is not in this calendar' };
+    const w = plain(n[2]), m = /^\d+$/.test(w) ? list[w - 1] : list.find((x) => plain(x.name) === w) ?? list.find((x) => w.length > 2 && plain(x.name).startsWith(w)); if (!m) return { why: /^\d+$/.test(w) ? `${y} has ${list.length} months` : 'No month has that name in this calendar' };
+    return +n[1] < 1 || +n[1] > m.days ? { why: `${m.name} ${y} has ${m.days} days` } : { t: m.t + (n[1] - 1) * DAY };
+  }
+  const say = (t) => { ok = true; $('due').removeAttribute('aria-invalid'); $('same').className = 'same'; $('same').innerHTML = `${cal === 'gregory' ? '' : 'Same as '}<b>${common(t)}</b>`; };
+  function draw(put = true) { if (put) $('due').value = local(cal, at); say(at); month(); others(); }
+  function month(take) {
+    const p = parts(cal, view), end = after(cal, view), start = WEEK[cal], lead = (wd(view) - start + 7) % 7, cells = [...Array(lead).fill(null)]; for (let t = view; t < end; t += DAY) cells.push(t); if (focus < view || focus >= end) focus = at >= view && at < end ? at : view;
+    const g = (t) => parts('gregory', t), a = g(view), b = g(end - DAY), sub = cal === 'gregory' ? '' : `<small>${a.m === b.m ? a.m : `${a.m} to ${b.m}`} ${b.y}</small>`, rows = []; while (cells.length) rows.push(cells.splice(0, 7));
+    const cell = (t) => { if (t === null) return '<td></td>'; const q = parts(cal, t), c = g(t), turn = c.d === 1 || t === view; return `<td><button type="button" class="d ${t === at && ok ? 'is-on' : ''}" data-t="${t}" tabindex="${t === focus ? 0 : -1}" ${t === today ? 'aria-current="date"' : ''} ${t === at && ok ? 'aria-pressed="true"' : ''} aria-label="${local(cal, t)}, ${common(t)}">${q.d}${cal === 'gregory' ? '' : `<small>${c.d}${turn ? ' ' + c.m.slice(0, 3) : ''}</small>`}</button></td>`; };
+    $('month').innerHTML = `<div class="mh"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-go="-1" aria-label="Month before">${ui.icon('chevron-left')}</button><p aria-live="polite">${p.m} ${cal === 'japanese' ? p.era + ' ' : ''}${p.y}${sub}</p><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-go="1" aria-label="Next month">${ui.icon('chevron-right')}</button></div><table><thead><tr>${SHORT.map((_, i) => `<th scope="col">${SHORT[(i + start) % 7]}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map(cell).join('')}</tr>`).join('')}</tbody></table>`;
+    if (take) $('month').querySelector('[tabindex="0"].d')?.focus({ preventScroll: true });
+  }
+  const ROWS = [['persian', 'Persian'], ['hebrew', 'Hebrew'], ['buddhist', 'Buddhist'], ['roc', 'Minguo'], ['islamic-umalqura', 'Hijri']];
+  function others() { $('more').innerHTML = ROWS.filter(([c]) => c !== cal).slice(0, 4).map(([c, n]) => `<div><p class="k">${n}</p><div>${local(c, at)}</div></div>`).join(''); }
+  const choose = (t, back) => { at = focus = t; view = first(cal, t); draw(); if (back) month(true); };
+  $('sys').innerHTML = SYS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+  $('sys').onchange = () => { cal = $('sys').value; view = first(cal, at); focus = at; draw(); };
+  $('month').onclick = (e) => { const d = e.target.closest('.d'), g = e.target.closest('[data-go]'); if (d) choose(+d.dataset.t, true); if (g) { view = +g.dataset.go > 0 ? after(cal, view) : first(cal, view - DAY); focus = view; month(); $('month').querySelector(`[data-go="${g.dataset.go}"]`).focus({ preventScroll: true }); } };
+  $('month').onkeydown = (e) => { if (!e.target.matches('.d')) return; const s = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; let t = +e.target.dataset.t; if (s) t += s * DAY; else if (e.key === 'PageDown' || e.key === 'PageUp') { const p = parts(cal, t).d, f = e.key === 'PageDown' ? after(cal, t) : first(cal, first(cal, t) - DAY); t = Math.min(f + (p - 1) * DAY, after(cal, f) - DAY); } else return; e.preventDefault(); focus = t; view = first(cal, t); month(true); };
+  const wrong = (why) => { ok = false; $('due').setAttribute('aria-invalid', 'true'); $('same').className = 'same is-bad'; $('same').textContent = why; month(); };
+  $('due').onchange = () => { if (ok && $('due').value === local(cal, at)) return; const r = read($('due').value); if (r.none) return wrong('Enter a date'); if (r.why) return wrong(r.why); at = focus = r.t; view = first(cal, at); ui.write($('due'), local(cal, at)); draw(false); };
+  $('due').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('due').dispatchEvent(new Event('change')); } if (e.key === 'ArrowDown' && !$('month').hidden) { e.preventDefault(); $('due').dispatchEvent(new Event('change')); month(true); } };
+  $('cal').onclick = () => { const h = $('month').hidden = !$('month').hidden; $('cal').setAttribute('aria-expanded', !h); if (!h) month(true); };
+
+  /* ---- Era and year. Which eras there are, and when each began, comes from the same source. ---- */
+  const ERAS = [['Reiwa', '2019-05-01'], ['Heisei', '1989-01-08'], ['Showa', '1926-12-25'], ['Taisho', '1912-07-30'], ['Meiji', '1868-10-23']];
+  $('en').innerHTML = ERAS.map(([n]) => `<option ${n === 'Showa' ? 'selected' : ''}>${n}</option>`).join('');
+  function era() {
+    const i = ERAS.findIndex(([n]) => n === $('en').value), y = +$('ey').value, m = +$('em').value, d = +$('ed').value, p = $('erasame'), from = utc(ERAS[i][1]), to = i ? utc(ERAS[i - 1][1]) - DAY : today; let why = '';
+    const cy = +ERAS[i][1].slice(0, 4) + y - 1, t = Date.UTC(cy, m - 1, d); if (!y || !m || !d) why = 'Enter the year, the month and the day'; else if (m > 12) why = 'Months go from 1 to 12'; else if (new Date(t).getUTCMonth() !== m - 1) why = `That month has ${new Date(Date.UTC(cy, m, 0)).getUTCDate()} days`; else if (t > to) why = i ? `${ERAS[i][0]} ended on ${common(to, false)}. After that it is ${ERAS[i - 1][0]} 1` : 'That day has not come yet'; else if (t < from) why = `${ERAS[i][0]} began on ${common(from, false)}`;
+    $('era').querySelectorAll('input').forEach((x) => why ? x.setAttribute('aria-invalid', 'true') : x.removeAttribute('aria-invalid')); p.className = why ? 'same is-bad' : 'same'; p.innerHTML = why || `${$('en').value} ${y} is ${cy}: <b>${common(t, false)}</b>`;
+  }
+  $('era').addEventListener('change', era);
+
+  const S = ui.state; if (S === 'persian' || S === 'hebrew') { cal = S; view = first(cal, at); } $('sys').value = cal; era(); draw();
+  if (S === 'no-such-day') { const l = year(cal, 1448).find((m) => m.days === 29); view = l.t; $('due').value = `30 ${l.name} 1448`; $('due').dispatchEvent(new Event('change')); }
+  if (S === 'after-the-era') { $('ey').value = 64; $('ed').value = 20; era(); }
+});
+</script>
+</body>
+</html>

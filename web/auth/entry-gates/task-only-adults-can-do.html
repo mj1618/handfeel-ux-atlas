@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parental gate</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 8px 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar nav { display: flex; gap: 20px; flex: 1; } .bar nav a { color: var(--text-muted); text-decoration: none; padding: 6px 4px; } .bar nav a:hover { color: var(--text); } .bar__end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; white-space: nowrap; } .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .gate { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 24px; padding: 32px 20px; } .gate[hidden] { display: none; }
+  .card { width: 100%; max-width: 440px; padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); display: grid; gap: 20px; } .card > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } h1 + p { margin: 6px 0 0; } p { text-wrap: pretty; } .card p { margin: 0; } .card h1 + p { margin-top: 6px; color: var(--text-muted); }
+  h1:focus-visible { outline: none; }
+  .stack { display: grid; gap: 10px; } .stack .ui-btn { justify-content: center; }
+  @media (max-width: 860px) { .bar nav { display: none; } } @media (max-width: 640px) { .bar { padding: 8px 16px; } .gate { padding: 20px 16px; align-content: start; } .card { padding: 24px 20px; } }
+body { background: var(--surface); } .kids { max-width: 920px; margin: 0 auto; padding: 24px 32px 48px; display: grid; gap: 20px; } .kids h1 { font-size: var(--fs-32); line-height: 40px; }
+  .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } .story { display: grid; gap: 8px; padding: 0; border: 0; border-radius: 18px; background: none; color: inherit; font: inherit; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .story svg { display: block; width: 100%; height: auto; border-radius: 18px; } .story:hover svg { outline: 3px solid var(--text); outline-offset: 3px; }
+  .s0 { fill: color-mix(in oklab, var(--k) 30%, var(--surface)); } .s1 { fill: color-mix(in oklab, var(--k) 75%, var(--surface)); } .s2 { fill: color-mix(in oklab, var(--k) 60%, var(--strong)); } .s3 { fill: var(--surface); }
+  .out { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; } .grown { display: grid; gap: 14px; justify-items: center; text-align: center; } .grown p { margin: 0; } .grown .q { font-size: 26px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .grown .ui-input { width: 150px; height: 56px; font-size: 26px; text-align: center; font-variant-numeric: tabular-nums; } .grown form { display: grid; gap: 14px; justify-items: center; width: 100%; } .grown .ui-error { min-height: 20px; justify-content: center; }
+  .pads { display: flex; justify-content: center; gap: 28px; touch-action: none; user-select: none; -webkit-user-select: none; } .pad { position: relative; width: 108px; height: 108px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) calc(var(--p, 0) * 1%), var(--surface-2) 0); color: var(--text); font: inherit; font-size: var(--fs-20); font-weight: var(--fw-strong); touch-action: none; } .pad::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--surface-float); } .pad span { position: relative; } .pad.is-down::before { background: var(--wash-accent); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; padding-top: 10px; border-top: 1px solid var(--line); width: 100%; }
+  .deal { max-width: 560px; margin: 0 auto; padding: 36px 24px; display: grid; gap: 18px; } .deal p { margin: 0; } .opts { display: grid; gap: 10px; }
+  @media (max-width: 640px) { .kids { padding: 16px 16px 32px; } .kids h1 { font-size: var(--fs-24); line-height: 32px; } .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .out .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="gate" aria-labelledby="gt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="gt">Ask a grown-up</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="grown" id="task"></div></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('#app'), { icon } = ui;
+const BRAND = '<span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21c4-10 12-10 16 0M12 21c2-5 6-5 8 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Pellmere</span>';
+let timers = []; const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+/* One step at a time. The focus goes to its title, and a double press does not choose on the next step. */
+const go = (html, focus = true) => { timers.forEach(clearTimeout); timers = []; app.innerHTML = html; scrollTo(0, 0); if (focus) { $('h1', app)?.focus(); ui.settle(app); } };
+const ART = ['<circle class="s3" cx="150" cy="38" r="18"/><path class="s1" d="M0 104 52 48l40 40 34-30 74 62v30H0z"/><path class="s2" d="M0 126c50-18 140-18 200 0v24H0z"/>', '<path class="s1" d="M46 92h108l-18 34H64z"/><path class="s2" d="M98 22v66H52z"/><path class="s3" d="M106 34v54h36z"/><path class="s2" d="M0 128c30-10 50 10 80 0s50 10 80 0 30 4 40 0v22H0z"/>', '<path class="s2" d="M92 78h16v52H92z"/><circle class="s1" cx="100" cy="58" r="38"/><circle class="s3" cx="86" cy="50" r="6"/><circle class="s3" cx="116" cy="64" r="6"/><path class="s2" d="M0 128h200v22H0z"/>'];
+const STORY = [['The bear on the hill', 1], ['A boat for two', 3], ['Who lives in the tree?', 4]].map(([n, c], i) => `<button class="story" type="button" data-story="${n}"><svg viewBox="0 0 200 150" aria-hidden="true" style="--k: var(--c${c})"><path class="s0" d="M0 0h200v150H0z"/>${ART[i]}</svg><span>${n}</span></button>`).join('');
+const home = (focus) => { go(`<header class="bar">${BRAND}<div class="bar__end"><span class="ui-badge">Kids</span></div></header><main class="kids"><h1 tabindex="-1">Hello Mia</h1><div class="shelf">${STORY}</div><div class="out"><button class="ui-btn ui-btn--lg" type="button" data-out="buy">${icon('lock', 'sm')}More stories</button><button class="ui-btn ui-btn--lg" type="button" data-out="web">${icon('lock', 'sm')}Our website</button></div></main>`, focus); };
+/* ---- the task ---- */
+const WORD = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'], HOLD = 3000; let kind = 'sum', a = 7, b = 6, wrong = 0, want = 'buy', restUntil = 0, raf = 0, begun = 0; const down = new Set();
+const roll = () => { let x, y; do { x = 6 + Math.floor(Math.random() * 4); y = 3 + Math.floor(Math.random() * 7); } while (x * y === a * b || x * y < 20); a = x; b = y; };
+const other = { sum: ['hold', 'Hold two buttons instead'], hold: ['sum', 'Do a sum instead'], year: ['sum', 'Do a sum instead'] };
+const foot = () => `<div class="foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="hear">Read aloud</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="swap">${other[kind][1]}</button></div>`;
+function draw(err = '') {
+  const why = `<p class="ui-muted">${want === 'buy' ? 'The shop for stories is for grown-ups.' : 'This opens a website outside Pellmere Kids.'}</p>`, t = $('#task'); let_go();
+  if (Date.now() < restUntil) { t.innerHTML = `${icon('clock')}<p class="q">Let’s wait a little</p><p class="ui-muted">Three answers did not fit. Try again in <span id="sec" class="ui-num"></span>.</p><button class="ui-btn ui-btn--lg" type="button" data-ui-close>Back to the stories</button>`; return wait_(); }
+  if (kind === 'hold') t.innerHTML = `${why}<p class="q" id="q">Hold both buttons for 3 seconds</p><div class="pads"><button class="pad" type="button" data-pad="f" autofocus aria-describedby="q"><span>F</span></button><button class="pad" type="button" data-pad="j" aria-describedby="q"><span>J</span></button></div><p class="ui-help" id="how">${matchMedia('(pointer: coarse)').matches ? 'With two fingers at once' : 'Two fingers on a screen, or the keys F and J together'}</p>${foot()}`;
+  else t.innerHTML = `${why}<form novalidate><label class="q" for="ans" id="q">${kind === 'sum' ? `What is ${WORD[a]} times ${WORD[b]}?` : 'In which year were you born?'}</label><input class="ui-input" id="ans" autofocus inputmode="numeric" autocomplete="off" maxlength="${kind === 'sum' ? 3 : 4}" aria-describedby="err"${err ? ' aria-invalid="true"' : ''}><p class="ui-error" id="err">${err ? `${icon('alert', 'sm')}<span>${err}</span>` : ''}</p><button class="ui-btn ui-btn--primary ui-btn--lg">Go on</button></form>${foot()}`;
+}
+const wait_ = () => { const s = $('#sec'); if (!s || !$('#gate').open) return; const n = Math.ceil((restUntil - Date.now()) / 1000); if (n <= 0) { wrong = 0; roll(); draw(); return $('#ans')?.focus(); } s.textContent = `${n} seconds`; setTimeout(wait_, 250); };
+const gate = (k, focus = true) => { want = k; draw(); ui.open('gate'); if (focus) setTimeout(() => $('#ans, .pad', $('#task'))?.focus({ preventScroll: true }), 40); };
+const miss = (t) => { wrong++; if (wrong >= 3) { restUntil = Date.now() + 30000; draw(); return $('[data-ui-close]', $('#task')).focus(); } if (kind === 'sum') roll(); draw(t); $('#ans').focus(); ui.say(`${t} ${$('#q').textContent}`); };
+$('#task').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#ans').value.trim(); if (!v) return $('#ans').focus(); if (kind === 'sum') return +v === a * b ? pass() : miss('Not right. Here is another one.'); const y = +v, age = ui.date.today().getFullYear() - y; if (!/^\d{4}$/.test(v) || age > 110 || age < 0) { $('#err').innerHTML = `${icon('alert', 'sm')}<span>Write the year with 4 digits.</span>`; return $('#ans').focus(); } age >= 19 ? pass() : miss('Please get a grown-up.'); });
+$('#task').addEventListener('click', (e) => { const i = e.target.closest('button')?.id; if (i === 'swap') { kind = other[kind][0]; draw(); $('#ans, .pad', $('#task')).focus(); } if (i === 'hear') { ui.say($('#q').textContent); try { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(`Ask a grown-up. ${$('#q').textContent}`)); } catch { /* no voice here */ } } });
+/* Both at once for 3 seconds. Letting go of one starts again. */
+function let_go() { cancelAnimationFrame(raf); raf = 0; begun = 0; down.clear(); paint(0); }
+const paint = (p) => $$('.pad').forEach((x) => { x.style.setProperty('--p', p); x.classList.toggle('is-down', down.has(x.dataset.pad)); });
+const run = () => { const p = Math.min(100, (performance.now() - begun) / HOLD * 100); paint(p); if (p >= 100) { let_go(); return pass(); } raf = requestAnimationFrame(run); };
+const press = (k) => { if (down.has(k)) return; down.add(k); if (down.size === 2) { begun = performance.now(); run(); } else paint(0); }, lift = (k) => { if (!down.delete(k)) return; cancelAnimationFrame(raf); paint(0); };
+$('#task').addEventListener('pointerdown', (e) => { const p = e.target.closest('.pad'); if (p) { p.setPointerCapture(e.pointerId); press(p.dataset.pad); } }); for (const n of ['pointerup', 'pointercancel']) $('#task').addEventListener(n, (e) => { const p = e.target.closest('.pad'); if (p) lift(p.dataset.pad); }); $('#task').addEventListener('contextmenu', (e) => { if (e.target.closest('.pad')) e.preventDefault(); });
+document.addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if ($('.pad') && $('#gate').open && (k === 'f' || k === 'j')) { e.preventDefault(); press(k); } }); document.addEventListener('keyup', (e) => { const k = e.key.toLowerCase(); if (k === 'f' || k === 'j') lift(k); }); addEventListener('blur', () => { if (down.size) let_go(); });
+$('#gate').addEventListener('close', let_go);
+/* ---- behind it: for adults ---- */
+function pass(focus = true) { wrong = 0; roll(); if ($('#gate').open) ui.close('gate'); setTimeout(() => shop(focus), focus ? 30 : 0); }
+const shop = (focus) => { go(`<header class="bar">${BRAND}<div class="bar__end"><button class="ui-btn" type="button" id="back">Back to Mia’s stories</button></div></header><main class="deal"><div><h1 tabindex="-1">${want === 'buy' ? 'More stories' : 'pellmere.example/kids'}</h1><p style="color:var(--text-muted)">${want === 'buy' ? 'For parents. A purchase still asks for your password.' : 'For parents. What the stories teach, and what we store: nothing about your child.'}</p></div>${want === 'buy' ? '<ul class="ui-list ui-list--flush opts"><li class="ui-list__row"><span class="ui-list__main">Animal stories, 12 books</span><span class="ui-list__end"><span class="ui-num">$9.00</span><button class="ui-btn" type="button" data-buy>Buy</button></span></li><li class="ui-list__row"><span class="ui-list__main">Bedtime stories, 20 books</span><span class="ui-list__end"><span class="ui-num">$14.00</span><button class="ui-btn" type="button" data-buy>Buy</button></span></li></ul>' : ''}<p class="ui-small ui-muted">Next time the task comes again. Nothing about it is stored.</p></main>`, focus); $('#back').onclick = () => home(true); };
+app.addEventListener('click', (e) => { const o = e.target.closest('[data-out]')?.dataset.out, s = e.target.closest('[data-story]')?.dataset.story; if (o) gate(o); if (s) ui.toast(`“${s}” opens at once, without a question`); if (e.target.closest('[data-buy]')) ui.toast('Here comes the password or fingerprint of the account'); });
+document.addEventListener('ui:state', () => { const s = ui.state; a = 7; b = 6; wrong = 0; restUntil = 0; want = 'buy'; kind = s === 'hold-two' ? 'hold' : s === 'birth-year' ? 'year' : 'sum'; if ($('#gate').open) ui.close('gate'); if (s === 'passed') return shop(false); home(false); if (s === 'childs-page') return; if (s === 'wait') restUntil = Date.now() + 30000; queueMicrotask(() => { gate('buy', false); if (s === 'wrong') { wrong = 1; draw('Not right. Here is another one.'); } if (s === 'wait') wait_(); }); });
+</script>
+</body>
+</html>

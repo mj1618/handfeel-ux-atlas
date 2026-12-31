@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satisfaction by agent and week</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { margin: 0; color: var(--text-muted); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+
+  /* this option */
+  .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--sp-5); } .sum b.n { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .sum p { margin: 0; flex: 1 1 320px; min-width: 0; text-wrap: pretty; } .sum p b { font-weight: var(--fw-strong); }
+  .grid { width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-variant-numeric: tabular-nums; } .grid th { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; padding: 4px 0; text-align: center; } .grid th:first-child { width: 210px; text-align: left; } .grid tbody th { color: var(--text); font-size: var(--fs-14); padding-right: 12px; } .grid th.tot, .grid td.tot { width: 76px; } .grid td { padding: 0; }
+  .cell { width: 100%; height: 44px; border: 0; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; padding: 0; } .cell:hover { box-shadow: inset 0 0 0 1px var(--line-field); } .cell.low { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); color: color-mix(in oklab, var(--bad) 80%, var(--text)); font-weight: var(--fw-strong); } .cell.few { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--text-muted); font-size: var(--fs-13); } .cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); position: relative; } .cell.zero { cursor: default; box-shadow: none; }
+  .tot .cell { background: none; font-weight: var(--fw-strong); }
+  .all .cell { height: 92px; display: grid; grid-template-rows: 1fr auto; justify-items: center; background: none; padding-bottom: 0; } .all .cell span { align-self: end; padding-bottom: 3px; font-weight: var(--fw-medium); } .all .cell i { width: 100%; border-radius: 3px 3px 0 0; background: var(--c1); } .all th { vertical-align: bottom; } .all .tot .cell i { display: none; } .all .tot .cell span { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .key { display: flex; flex-wrap: wrap; gap: 6px var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 7px; } .key i { min-width: 28px; height: 18px; border-radius: 4px; display: inline-grid; place-items: center; font-style: normal; font-size: var(--fs-12); } .key .a { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); color: color-mix(in oklab, var(--bad) 80%, var(--text)); font-weight: 600; } .key .b { box-shadow: inset 0 0 0 1px var(--line-press); padding: 0 5px; }
+  .det { border-top: 1px solid var(--line-press); padding-top: var(--sp-5); display: grid; gap: var(--sp-3); scroll-margin: 16px; } .det h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .det h2:focus { outline: 0; } .det h2 + p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .says { list-style: none; margin: 0; padding: 0; } .says li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .says .r { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .says .r.bad { color: var(--bad); } .says p { margin: 0; overflow-wrap: anywhere; } .says small { color: var(--text-muted); font-size: var(--fs-13); display: block; line-height: 18px; }
+  @media (max-width: 760px) {
+    .grid, .grid thead, .grid tbody, .grid tr { display: block; } .grid tr { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)) minmax(0, 1.2fr); gap: 2px; margin-bottom: 10px; } .grid th:first-child { grid-column: 1 / -1; width: auto; padding: 0 0 2px; } .grid thead th:first-child { display: none; } .grid th.tot, .grid td.tot { width: auto; } .grid thead th { font-size: var(--fs-12); line-height: 15px; } .grid td { display: block; } .cell { font-size: var(--fs-13); } .cell.few { font-size: var(--fs-12); } .all .cell { height: 76px; }
+    .says li { grid-template-columns: minmax(0, 1fr) auto; } .says .r { grid-column: 1; } .says div { grid-column: 1 / -1; } .says .ui-btn { grid-column: 2; grid-row: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Satisfaction with support</h1><p>“How was our help?”, asked after every conversation</p></div><span class="ui-segment" role="group" aria-label="Rows" id="by"><button data-value="agent" aria-pressed="true">By person</button><button data-value="topic" aria-pressed="false">By topic</button></span></header>
+  <div id="out" class="demo" style="padding:0;max-width:none;margin:0;width:100%"></div>
+</main>
+<script>
+  /* The support team of the same invented work-planning app. Ratings 1 to 5; 4 and 5 count as happy. Made by rule: every figure below adds up. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, st = () => ui.state;
+  const AGENTS = ['Priya Nair', 'Elena Rossi', 'Malik Osei', 'Tom Becker', 'Jasper Holloway-Brandt'], TOPICS = ['Time sheets', 'Invoices', 'Reports', 'Phone app', 'Account and price'];
+  const MON = Array.from({ length: 8 }, (_, i) => D.addDays(D.fromIso('2026-12-21'), (i - 7) * 7)), day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const SAD = { Invoices: ['After the update my invoices start at 1 again. I asked twice and nobody could change it.', 'I was told to wait for the next version. My customer will not.', 'Friendly, but the invoice number is still wrong.', 'Second time I explain the same numbering problem.'], 'Time sheets': ['The answer was right but it took two days.', 'I had to send three screenshots.'], Reports: ['There is no export, so no help was possible.', 'Sent me an article I had already read.'], 'Phone app': ['Still logged out every morning.', 'Asked to install the app again, which did not help.'], 'Account and price': ['The price went up and nobody could say why.', 'It took four days to get the double charge back.'] };
+  const GLAD = ['Quick and clear, thank you.', 'Solved in five minutes.', 'Very patient with me.', 'Exactly what I needed.'];
+  const WHO = ['Ailsa McKinnon, Harbour Bakery', 'Kenji Tanaka, Eastgate Dental', 'Rosa Delgado, Quayside Events', 'Declan Byrne, Redgum Electrical', 'Farida Haidari, Alder Accounting', 'Hugo Fontaine, Summit Signs', 'Mei Wong, Mason Street Joinery', 'Oscar Hartley, Blue Door Property Management and Maintenance', 'Zara Siddiqui, Corner Print Studio'];
+  const ALL = (() => { let seed = 41; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; const pick = (a, w) => { let r = rnd() * w.reduce((x, y) => x + y, 0); return Math.max(0, w.findIndex((x) => (r -= x) < 0)); };
+    const out = []; for (let w = 0; w < 8; w++) for (let a = 0; a < 5; a++) { const n = Math.round([24, 20, 26, 21, 9][a] * (w === 7 ? .55 : 1) * (.85 + rnd() * .3)); for (let i = 0; i < n; i++) { const t = pick(TOPICS, a === 3 ? [2, w > 4 ? 13 : 4, 2, 2, 2] : [4, 2, 3, 4, 2]); const hard = t === 1 && w > 4, bad = rnd() < (hard ? .62 : .07 + (t === 3 ? .04 : 0)), r = bad ? 1 + Math.round(rnd() * 2) : 4 + Math.round(rnd() * .8), asked = 3; const words = bad ? (rnd() < .75 ? SAD[TOPICS[t]][i % SAD[TOPICS[t]].length] : '') : (rnd() < .2 ? GLAD[i % 4] : ''); out.push({ w, a, t, r, words, who: WHO[(i * 5 + a + w * 3) % 9], no: 4100 + out.length }); } } return out; })();
+  const LOW = 75, FEW = 5; let by = 'agent', sel = null, more = false;
+  const rows = () => by === 'agent' ? AGENTS : TOPICS, k = () => by === 'agent' ? 'a' : 't', base = () => st() === 'few-answers' ? ALL.filter((_, i) => i % 7 === 0) : ALL;
+  const get = (row, w) => base().filter((x) => (row < 0 || x[k()] === row) && (w < 0 || x.w === w)), share = (l) => Math.round(l.filter((x) => x.r > 3).length / (l.length || 1) * 100), asked = () => st() === 'few-answers' ? 9 : 34;
+  function cell(row, w, big) { const l = get(row, w), n = l.length, v = share(l), on = sel && sel[0] === row && sel[1] === w, few = n < FEW, label = `${row < 0 ? 'Everybody' : rows()[row]}, ${w < 0 ? 'all 8 weeks' : `week of ${day(MON[w])}`}: ${n ? few ? `${l.filter((x) => x.r > 3).length} of ${n} happy, too few for a share` : `${v}% happy, ${n} answers` : 'no answers'}`;
+    if (!n) return '<span class="cell few zero" style="display:grid;place-items:center">–</span>';
+    return `<button class="cell ${few ? 'few' : v < LOW ? 'low' : ''}" type="button" data-c="${row},${w}" aria-pressed="${!!on}" aria-label="${label}"><span>${few ? `${l.filter((x) => x.r > 3).length}/${n}` : v}${big && w < 0 && !few ? '%' : ''}</span>${big ? `<i style="height:${v * .5}px"></i>` : ''}</button>`; }
+  function lead() { const old = base().filter((x) => x.w < 4), now = base().filter((x) => x.w > 3), a = share(old), b = share(now), falls = TOPICS.map((t, i) => { const p = old.filter((x) => x.t === i), q = now.filter((x) => x.t === i); return { t, a: share(p), b: share(q), n: q.length }; }).sort((x, y) => (x.b - x.a) - (y.b - y.a))[0];
+    return `<div class="sum"><b class="n">${b}% happy</b><p>In the last 4 weeks. It was ${a}% in the 4 weeks before.${asked() > 20 ? ` <b>Most of the change is about ${falls.t}: ${falls.a}% to ${falls.b}%.</b>` : ''} <span class="ui-muted">${asked()}% of the people we asked answered.</span></p></div>`; }
+  function draw() {
+    if (st() === 'nobody-answered') { $('by').hidden = true; $('out').innerHTML = `<div class="ui-empty">${ui.art('chat')}<h3>Nobody has answered yet</h3><p>The question goes out 1 hour after a conversation is closed. Scores show here from the first answer.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="see">See the question</button></div></div>`; return; }
+    const head = `<thead><tr><th scope="col">${by === 'agent' ? 'Person' : 'Topic'}</th>${MON.map((d) => `<th scope="col">${day(d).replace(' ', '<br class="b">')}</th>`).join('')}<th scope="col" class="tot">8 weeks</th></tr></thead>`;
+    const line = (r, name) => `<tr class="${r < 0 ? 'all' : ''}"><th scope="row">${esc(name)}</th>${MON.map((_, w) => `<td>${cell(r, w, r < 0)}</td>`).join('')}<td class="tot">${cell(r, -1, r < 0)}</td></tr>`;
+    $('out').innerHTML = `${asked() < 20 ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Only 9 in 100 people answered</p><p>Do not judge anybody by this. Ask inside the chat instead of by email, and more will answer.</p></div></div>` : ''}${lead()}
+      <table class="grid"><caption class="ui-sr">Share of happy answers in percent, by week</caption>${head}<tbody>${line(-1, 'Everybody')}${rows().map((n, i) => line(i, n)).join('')}</tbody></table>
+      <div class="key"><span>Happy answers in percent, by the week they start in</span><span><i class="a">61</i>below ${LOW}%</span><span><i class="b">3/4</i>fewer than ${FEW} answers, so no share</span></div><section class="det" id="det" aria-labelledby="dh"></section>`; detail();
+  }
+  function detail() {
+    if (!sel) { $('det').innerHTML = '<p class="ui-muted" style="margin:0">Press a figure to read the conversations behind it, the unhappy ones first.</p>'; return; }
+    const [r, w] = sel, l = get(r, w).sort((a, b) => (a.r > 3) - (b.r > 3) || !a.words - !b.words || a.r - b.r), sad = l.filter((x) => x.r < 4), other = by === 'agent' ? 't' : 'a', names = by === 'agent' ? TOPICS : AGENTS, top = names.map((n, i) => [n, sad.filter((x) => x[other] === i).length]).sort((a, b) => b[1] - a[1])[0], show = more ? l : l.slice(0, 5);
+    $('det').innerHTML = `<div><h2 id="dh" tabindex="-1">${esc(r < 0 ? 'Everybody' : rows()[r])}, ${w < 0 ? 'all 8 weeks' : `week of ${day(MON[w])}`}</h2><p>${l.length} ${l.length === 1 ? 'answer' : 'answers'}, ${sad.length} unhappy${sad.length > 2 && top[1] > sad.length / 2 ? `. ${top[1]} of the ${sad.length} are ${by === 'agent' ? 'about' : 'with'} ${esc(top[0])}` : ''}</p></div><ul class="says">${show.map((x) => `<li><span class="r ${x.r < 4 ? 'bad' : ''}">${x.r} of 5</span><div><p>${x.words ? `“${esc(x.words)}”` : '<span class="ui-muted">No comment</span>'}</p><small>${esc(x.who)}. ${TOPICS[x.t]}, with ${AGENTS[x.a].split(' ')[0]}</small></div><button class="ui-btn ui-btn--sm" type="button" data-open="${x.no}" aria-label="Open conversation ${x.no}">Open</button></li>`).join('')}</ul>${l.length > show.length ? `<div><button class="ui-btn ui-btn--sm" type="button" id="more">Show all ${l.length}</button></div>` : ''}`;
+  }
+  document.addEventListener('click', (e) => { const c = e.target.closest('[data-c]'), o = e.target.closest('[data-open]');
+    if (c) { const [r, w] = c.dataset.c.split(',').map(Number), same = sel && sel[0] === r && sel[1] === w; sel = same ? null : [r, w]; more = false; document.querySelectorAll('[data-c]').forEach((b) => b.setAttribute('aria-pressed', !same && b === c)); detail(); if (!same) { $('det').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); ui.say($('dh').textContent + '. ' + $('dh').nextSibling.textContent); } }
+    if (o) ui.toast(`Conversation #${o.dataset.open} opens here`); if (e.target.closest('#more')) { more = true; detail(); $('det').querySelectorAll('[data-open]')[5].focus({ preventScroll: true }); } if (e.target.closest('#see')) ui.toast('The question opens here'); });
+  $('out').addEventListener('keydown', (e) => { const c = e.target.closest('[data-c]'), m = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!c || !m) return; e.preventDefault(); const td = c.closest('td'), tr = td.parentElement, to = [...tr.parentElement.children][[...tr.parentElement.children].indexOf(tr) + m[0]]; to?.children[[...tr.children].indexOf(td) + m[1]]?.querySelector('button')?.focus(); });
+  $('by').addEventListener('ui:change', (e) => { by = e.detail.value; sel = null; draw(); });
+  document.addEventListener('ui:state', () => { const s = st(); by = s === 'by-topic' ? 'topic' : 'agent'; $('by').hidden = false; $('by').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); sel = s === 'week-open' ? [3, 6] : null; more = false; draw(); if (sel) $('det').scrollIntoView({ block: 'nearest' }); });
+</script>
+</body>
+</html>

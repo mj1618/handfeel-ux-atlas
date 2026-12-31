@@ -3,7 +3,7 @@
 
 The likeliest buyer on top with the reason, and Call, Later or Not a fit beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small sales teams with more enquiries than hours

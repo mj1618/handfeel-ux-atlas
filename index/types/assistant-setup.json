@@ -3,7 +3,7 @@
  "name": "AI assistant setup",
  "section": "ai",
  "job": "Set up an AI assistant: what it is for, what it may read and do, and whether it answers well.",
- "summary": "Settings with a test chat, builder in words, sources, batch test, fix an answer, staged release.",
+ "summary": "Settings with a test chat, builder in words, sources, test questions, batch test, fix an answer, staged release.",
  "usefulness": 52,
  "aka": [
   "AI agent builder",
@@ -17,7 +17,15 @@
   "AI agent testing",
   "bot training",
   "copilot studio",
-  "AI playground"
+  "AI playground",
+  "test question set",
+  "golden dataset",
+  "eval dataset",
+  "evaluation set",
+  "test set manager",
+  "expected answers",
+  "eval dataset editor",
+  "expected answers table"
  ],
  "tags": [
   "ai",
@@ -26,7 +34,8 @@
   "settings",
   "testing",
   "knowledge",
-  "release"
+  "release",
+  "test-set"
  ],
  "decide": [
   {
@@ -63,6 +72,11 @@
    "if": "You build the whole product area",
    "use": "settings-with-test-chat",
    "because": "Start here. Add sources as its own page at about ten, then tests, fixes and stages."
+  },
+  {
+   "if": "You want to test, but nobody has agreed what a right answer is",
+   "use": "question-set-to-keep",
+   "because": "It collects real questions and one agreed answer each. The batch test then has something to measure against."
   }
  ],
  "compare": {
@@ -122,6 +136,14 @@
     "Yes, against the old version",
     "Good",
     "High: two versions live"
+   ],
+   "question-set-to-keep": [
+    "Before the first test, then always",
+    "Collect questions, agree on answers",
+    "Low, must know the business",
+    "No, it says what good is",
+    "Good, as cards",
+    "Medium"
    ]
   }
  },
@@ -134,7 +156,8 @@
   "Testing as a certain customer: trade, new, not signed in",
   "Rating as good and poor, or with a middle step",
   "How many past questions: 20 to 50",
-  "Sources from other apps as rows of their own"
+  "Sources from other apps as rows of their own",
+  "The wanted answer as a full text, as facts that must be there, or as words that must not"
  ],
  "pitfalls": [
   "A test chat that uses the published version while people change the draft. Say which one it uses.",
@@ -147,7 +170,8 @@
   "A new version without a way back. One press must bring back the last one, also in open chats.",
   "Ratings that vanish after each run. Keep the rating of every answer that did not change.",
   "Judging by the share solved without a person alone. Put it next to answers rated poor.",
-  "Drafting refunds or other powers without saying so. Actions need their own yes."
+  "Drafting refunds or other powers without saying so. Actions need their own yes.",
+  "Test questions written by the team only. They are cleaner than real ones, and the assistant looks better than it is."
  ],
  "usedIn": [
   "settings-pages",
@@ -208,6 +232,14 @@
    "publisher": "OpenAI",
    "howUsed": "A builder in conversation beside a form with the same settings, a preview, knowledge files and version history.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Create a single response test set",
+   "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-create",
+   "publisher": "Microsoft Learn",
+   "howUsed": "Questions generated, written, imported or taken from the test chat and real users, up to 100 in a set, with an expected response for each.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -688,11 +720,11 @@
      "as": "alternative"
     },
     {
-     "ref": "ai-settings/ai-rules-list",
+     "ref": "assistant-setup/question-set-to-keep",
      "as": "alternative"
     },
     {
-     "ref": "chatbot-builders/guardrail-rules-with-test",
+     "ref": "ai-settings/ai-rules-list",
      "as": "alternative"
     }
    ],
@@ -703,6 +735,128 @@
     720
    ],
    "previewPhone": "web/ai/assistant-setup/previews/fix-from-wrong-answer-phone.jpg"
+  },
+  {
+   "id": "question-set-to-keep",
+   "name": "Set of test questions with wanted answers",
+   "usefulness": 43,
+   "idea": "A table of real questions, each with the answer you want, and who still has to agree.",
+   "bestFor": "Teams that test an assistant more than once and want to compare like with like.",
+   "avoidWhen": "You only want to look at twenty answers once. Then the batch test alone is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Everybody agrees what a good answer is before anybody blames the assistant",
+     "Real chats give the odd questions nobody would think of",
+     "A changed source marks the answers that may be wrong now"
+    ],
+    "costs": [
+     "Somebody who knows the business has to read every answer",
+     "A set grows old: it needs an hour every few months",
+     "Good marks here do not promise good answers to new questions"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Copilot Studio"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title “Test questions”, how many there are and how many are agreed, “Add questions” (menu) and “Run the test”",
+     "All and To do as two filters with counts, and a search over question and answer",
+     "Table: Question, Wanted answer, Where from (Real chat, Written, Suggested), State (Agreed, To agree, Needs an answer, Check again)",
+     "Panel at the right for one question: Question, Wanted answer, what the assistant says today, Remove, “Save, agree later”, “Agree, next one”",
+     "Dialog “Take from real chats”: what was asked most, how often, what the team wrote then, with ticks"
+    ],
+    "flow": [
+     "Press Add questions, Take from real chats. The three most asked are ticked; press Add 3 questions",
+     "They stand on top as To agree, with what the team wrote as a first wanted answer",
+     "Open the first, shorten it to the facts that must be there, press “Agree, next one”",
+     "Go on until To do is empty",
+     "Press Run the test: “7 of 8 answers say what you want”, and which one does not"
+    ],
+    "behaviour": [
+     "Only agreed questions count in a test. The result says how many were left out",
+     "Real questions come with names, addresses and numbers taken out, and with their spelling mistakes",
+     "The same question in other words is offered once, with the number of times. What is in the set already is shown and cannot be ticked",
+     "Suggested questions are written from the sources. They test facts, not how people ask, and the dialog says so",
+     "A source changes: every question whose wanted answer came from it goes to Check again and out of the test, with the reason",
+     "Changing an agreed answer keeps it agreed under the name of the person who changed it",
+     "“Use this as the wanted answer” copies today’s answer in; it can be undone with one Undo",
+     "Import: a spreadsheet with the columns question and wanted answer. Rows that are there already are skipped and counted",
+     "Order: newest first; To do before Agreed is one press on the filter",
+     "20 questions are enough to start, 100 are plenty. Above that offer groups by topic"
+    ],
+    "states": [
+     "Table with four to do",
+     "To do only",
+     "Real chats to tick",
+     "Suggested questions to tick",
+     "One question open",
+     "Source has changed",
+     "Empty: “Start with what customers really asked”",
+     "Nothing found"
+    ],
+    "keyboard": [
+     "Tab: buttons, filters, search, then each question",
+     "Enter on a question: opens the panel with the cursor in the wanted answer",
+     "Escape: closes the panel, focus goes back to the question"
+    ],
+    "phone": "Each row is a card: question, wanted answer, state. The panel fills the screen, its buttons stay at the bottom.",
+    "a11y": [
+     "The question in each row is a button; the whole row is only an extra target",
+     "After “Agree, next one” the next question is read out",
+     "State is a word, not only a mark"
+    ],
+    "copy": [
+     "“Wanted answer”, not “ground truth” or “golden response”",
+     "“Only the facts that must be there. The wording may differ.”",
+     "“Nobody has written one” in an empty cell"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Cards to agree to one after the other, a good job for a spare minute"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "List at the left, the question at the right"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A file with question and answer per line, kept with the code"
+    }
+   ],
+   "alternatives": [
+    "batch-test",
+    "fix-from-wrong-answer",
+    "quiz-builders/question-bank"
+   ],
+   "states": [
+    "default",
+    "to-do",
+    "from-chats",
+    "suggested",
+    "question-open",
+    "source-changed",
+    "empty"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/assistant-setup/question-set-to-keep.html",
+   "preview": "web/ai/assistant-setup/previews/question-set-to-keep.jpg",
+   "previewSize": [
+    1020,
+    680
+   ],
+   "previewPhone": "web/ai/assistant-setup/previews/question-set-to-keep-phone.jpg"
   },
   {
    "id": "batch-test",
@@ -807,15 +961,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "assistant-setup/question-set-to-keep",
+     "as": "alternative"
+    },
+    {
      "ref": "assistant-setup/staged-rollout",
      "as": "alternative"
     },
     {
      "ref": "assistant-reports/review-conversations-one-by-one",
-     "as": "alternative"
-    },
-    {
-     "ref": "prompt-libraries/prompt-test-table",
      "as": "alternative"
     }
    ],

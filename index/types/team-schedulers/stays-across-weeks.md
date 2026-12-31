@@ -3,7 +3,7 @@
 
 Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things given out for days: hotel rooms, holiday homes, loan and hire cars, equipment, studios.

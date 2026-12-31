@@ -4,7 +4,7 @@
 Prove the balances, lock the month or year, and start the next one with the right figures.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: period close, month-end close, year-end close, financial close, close the books, fiscal year close, balance sheet reconciliation, account analysis, accounting period lock, period lock control, freeze entries, conversion balances, trial balance import, roll forward.
+7 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: period close, month-end close, year-end close, financial close, close the books, fiscal year close, balance sheet reconciliation, account analysis, accounting period lock, period lock control, freeze entries, conversion balances, trial balance import, roll forward, accountant access, accountant handover, accountant pack, year-end pack, invite your accountant.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,11 +15,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If closing the year takes weeks and several people: **Year-end closing checklist** (`year-end-checklist`). Steps are done in any order, and the page says how many are left and who has them.
 - If one person closes the year in one sitting, perhaps once in their life: **Year-end closing wizard** (`year-end-wizard`). It asks one thing at a time and shows the new year before anything is booked.
 - If a company moves over from another system: **Opening balances** (`opening-balances`). Old closing figures go in once, and the difference between the two sides is always in view.
+- If an outside accountant does the year, and keeps asking for papers: **Pack for the accountant** (`pack-for-the-accountant`). Questions, papers and reports are one list, sent once, or opened to them until a day.
 
 ## Compare
 
 | Option | Question it answers | Who works in it | How often | What it stops | Way back | On a phone |
 |---|---|---|---|---|---|---|
+| Pack for the accountant | What does the accountant need? | You, and an outside accountant | Yearly, or each quarter | Sending with papers missing | Send again, or end access | Very good: photo of a paper |
 | Account reconciliation sheet | What is this balance made of? | One prepares, one checks | Monthly, per account | Signing with a gap | Take back, or send back | Good for checking |
 | Year-end closing checklist | What is left to do? | A team and the accountant | Yearly, over weeks | Closing with open steps | Open again | Good |
 | Lock date | Until when is it final? | One person | Monthly | Changes before a date | Move the date, with reason | Very good |
@@ -29,32 +31,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Account reconciliation sheet (`account-reconciliation-sheet`)
+### 1. Pack for the accountant (`pack-for-the-accountant`)
+
+What the accountant asked, the papers and the reports in one list. Send it, or let them look in. Best for: Small businesses with an accountant outside the company who does the year or the tax return. Avoid when: The accountant works in the same program all year and needs a role of their own.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/pack-for-the-accountant.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/pack-for-the-accountant.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/pack-for-the-accountant-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/pack-for-the-accountant.html)
+
+### 2. Account reconciliation sheet (`account-reconciliation-sheet`)
 
 List what a balance is made of until nothing is unexplained, then two people sign. Best for: Balance sheet accounts at month or year end: prepaid costs, loans, wages owing, tax, stock. Avoid when: The account is a bank account with a statement: match lines there instead, in bank reconciliation.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/account-reconciliation-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/account-reconciliation-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/account-reconciliation-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/account-reconciliation-sheet.html)
 
-### 2. Year-end closing checklist (`year-end-checklist`)
+### 3. Year-end closing checklist (`year-end-checklist`)
 
 The steps before the year can close, in any order, with proof, a person and what is left. Best for: Companies whose year end takes weeks and passes between the office and an outside accountant. Avoid when: One person does it in an hour: a guided flow asks less of them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/year-end-checklist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/year-end-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/year-end-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/year-end-checklist.html)
 
-### 3. Lock date (`lock-date`)
+### 4. Lock date (`lock-date`)
 
 One date: everything up to it is locked. Press a month or type a day. Best for: Small and middle-sized companies where one person decides when a month is finished. Avoid when: Different areas finish on different days: then use a lock per month and area.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/lock-date.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/lock-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/lock-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/lock-date.html)
 
-### 4. Year-end closing wizard (`year-end-wizard`)
+### 5. Year-end closing wizard (`year-end-wizard`)
 
 Four steps: fix, decide where the profit goes, see the new year, lock. Best for: Owners and small bookkeepers who close once a year and do not remember how. Avoid when: Several people work on the closing for weeks: a wizard has one seat.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/year-end-wizard.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/year-end-wizard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/year-end-wizard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/year-end-wizard.html)
 
-### 5. Opening balances (`opening-balances`)
+### 6. Opening balances (`opening-balances`)
 
 Type or paste the old closing balances until debits and credits are equal. Best for: The first day in a new accounting system, and companies taken over from another one. Avoid when: The old system can hand over its whole history: then import that and check the totals.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/opening-balances.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/opening-balances.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/opening-balances-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/opening-balances.html)
 
-### 6. Period lock grid by month and area (`period-lock-grid`)
+### 7. Period lock grid by month and area (`period-lock-grid`)
 
 Months down, areas across: press a cell to lock it, or open it again until a day. Best for: Teams where payroll, sales and purchases are closed by different people on different days. Avoid when: One person closes everything at once: a single date says the same with less.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/period-lock-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/period-lock-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/period-lock-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/period-lock-grid.html)
@@ -74,6 +81,6 @@ Months down, areas across: press a cell to lock it, or open it again until a day
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Correcting booked transactions](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Client accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md), [Correcting booked transactions](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=closing-the-books. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.json

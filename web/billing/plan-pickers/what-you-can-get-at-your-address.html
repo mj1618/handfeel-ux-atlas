@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans at your address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-6); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .top nav { display: flex; gap: var(--sp-5); color: var(--text-muted); } .top nav a { color: inherit; text-decoration: none; padding: 6px 0; } .top nav a[aria-current] { color: var(--text); }
+  .ui-page { max-width: 1080px; margin-inline: auto; width: 100%; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h1 + p { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  .ask { max-width: 640px; } .ask .ui-control { font-size: var(--fs-16); }
+  .place { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-4) 0; border-block: 1px solid var(--line-press); } .place > .ui-icon { color: var(--text-muted); } .place > div { flex: 1 1 240px; min-width: 0; } .place b { font-size: var(--fs-16); line-height: 24px; } .place p { color: var(--text-muted); text-wrap: pretty; }
+  .plans { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; max-width: calc(var(--n) * 360px); }
+  .plan { display: grid; align-content: start; gap: var(--sp-4); padding: var(--sp-6); min-width: 0; } .plan + .plan { border-left: 1px solid var(--line); }
+  .plan h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .plan .fast b { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .plan .fast small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .plan .for { color: var(--text-muted); min-height: 40px; text-wrap: pretty; }
+  .plan .cost { padding-top: var(--sp-4); border-top: 1px solid var(--line); } .plan .cost b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .plan .cost small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .on { display: flex; gap: 8px; } .on .ui-icon { color: var(--text-muted); margin-top: 2px; flex: none; }
+  .not { color: var(--text-muted); text-wrap: pretty; } .not b { color: var(--text); font-weight: var(--fw-medium); }
+  .none { max-width: 640px; display: grid; gap: var(--sp-5); } .none h2, .order h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .none h2 + p { margin-top: 4px; }
+  .mail { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-2); } .mail .ui-field { flex: 1 1 240px; min-width: 0; }
+  .order { max-width: 560px; display: grid; gap: var(--sp-5); } .order .ui-totals dd { font-variant-numeric: tabular-nums; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .units { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: end; } .units .ui-field { flex: 0 1 220px; }
+  @media (max-width: 860px) {
+    .top { padding: 0 var(--sp-4); } .top nav { display: none; }
+    .plans { grid-template-columns: minmax(0, 1fr); max-width: none; } .plan { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); padding: var(--sp-4); } .plan + .plan { border-left: 0; border-top: 1px solid var(--line); }
+    .plan > * { grid-column: 1 / -1; } .plan .fast { grid-column: 1; } .plan .fast b { font-size: var(--fs-24); line-height: 32px; } .plan .cost { grid-column: 2; grid-row: 2; padding: 2px 0 0; border: 0; text-align: right; } .plan .for { min-height: 0; } .plan .ui-btn { margin-top: var(--sp-2); }
+  }
+</style>
+</head>
+<body>
+<header class="top"><span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 11.500a14.500 14.500 0 0 1 20 0M8 16a8.500 8.500 0 0 1 12 0"/><circle cx="14" cy="20.500" r="1.800" fill="currentColor"/></svg>Fernline Internet</span><nav aria-label="Main"><a href="#x" aria-current="page">Internet</a><a href="#x">Mobile</a><a href="#x">Help</a></nav></header>
+<main class="ui-page">
+  <header><h1 id="h" tabindex="-1">Internet at your address</h1><p id="lead">What you can get, and how fast it is, depends on the cable in your street.</p></header>
+  <div class="ask" id="ask"><div class="ui-field"><label class="ui-label" for="addr">Your address</label>
+    <div class="ui-combo" data-ui-combo data-ui-create="My address is not in the list" id="combo"><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="addr" autocomplete="street-address" placeholder="Start with the number and street"></div>
+      <div class="ui-listbox" role="listbox" aria-label="Addresses" id="opts"></div></div>
+    <p class="ui-help">In this demo there are six addresses. Try 14, 51, 3, 8, 220 or 77.</p></div></div>
+  <div id="out"></div>
+  <p class="fine">Example data: invented provider, addresses, speeds and prices.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), m = (n) => ui.money(n).replace('.00', ''), I = ui.icon;
+const { today, addDays, DAYS, MONTHS, iso } = ui.date, dayText = (n) => { const d = addDays(today(), n); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+/* Every plan we sell. What an address gets is worked out from its line, never the other way round. */
+const PLANS = [
+  { id: 'p50', name: 'Home 50', down: 50, up: 20, price: 69, who: 'Video calls and films for one to three people.' },
+  { id: 'p100', name: 'Home 100', down: 100, up: 40, price: 85, who: 'A family that streams, games and works at home.' },
+  { id: 'p500', name: 'Home 500', down: 500, up: 50, price: 99, who: 'Large files, many people, everything at once.' }];
+/* line: what is in the street. max: what it can carry. real: speed measured at 7 to 11 pm by plan. */
+const PLACES = {
+  a14: { line: '14 Harrow Street, Fitzroy VIC 3065', kind: 'Fibre to the building', max: 1000, real: { p50: 50, p100: 98, p500: 455 }, from: 2, visit: false, why: 'A line is already in, so nobody has to come.' },
+  a51: { line: '51 Station Street, Northcote VIC 3070', kind: 'Copper from the street box', max: 62, real: { p50: 43 }, from: 3, visit: false, why: 'A line is already in, so nobody has to come.' },
+  a3: { line: '3 Miller Road, Kinglake VIC 3763', kind: 'Fixed wireless', max: 110, real: { p50: 41, p100: 72 }, from: 15, visit: true, why: 'A technician puts an aerial on the roof. Somebody has to be at home, about 2 hours.' },
+  a8: { line: '8 Orchard Lane, Healesville VIC 3777', kind: '', planned: 'March 2027' },
+  a220: { line: '220 Quay Street, Richmond VIC 3121', units: 24 },
+  a77: { line: '77 Tanner Crescent, Preston VIC 3072', kind: 'Fibre to the building', max: 1000, real: { p50: 50, p100: 97, p500: 440 }, from: 9, visit: true, why: 'The cable ends at your fence. A technician brings it inside, about 3 hours.' } };
+let at = '', unit = '', plan = '', day = 0;
+$('#opts').innerHTML = Object.entries(PLACES).map(([k, p]) => `<div class="ui-option" role="option" data-value="${k}" data-label="${p.line}"><span class="ui-option__text">${p.line}</span></div>`).join('');
+const where = () => (unit ? `Unit ${unit}, ` : '') + PLACES[at].line;
+const place = () => (unit ? { ...PLACES.a14, line: PLACES[at].line, why: 'The building has fibre in the basement and your unit is wired.' } : PLACES[at] ?? {});
+
+function draw() {
+  $('#ask').hidden = !!at; const o = $('#out'); if (!at) { o.innerHTML = ''; return; }
+  const p = place(), fits = PLANS.filter((x) => p.real?.[x.id]), miss = PLANS.filter((x) => p.real && !p.real[x.id]);
+  const head = (sub) => `<div class="place">${I('map-pin')}<div><b id="where" tabindex="-1">${where()}</b><p>${sub}</p></div><button class="ui-btn" id="change">Change address</button></div>`;
+  if (PLACES[at]?.units && !unit) {
+    o.innerHTML = `<div class="ui-stack ui-stack--lg">${head('There are 24 units at this address. Lines can differ from one to the next.')}<form class="units" id="unit-f" novalidate><div class="ui-field"><label class="ui-label" for="unit">Your unit</label><input class="ui-input" id="unit" inputmode="numeric" autocomplete="address-line2" aria-describedby="unit-e"><p class="ui-error" id="unit-e" hidden>${I('alert', 'sm')}<span>Type a number from 1 to 24</span></p></div><button class="ui-btn ui-btn--primary ui-btn--lg">Show plans</button></form></div>`;
+    $('#unit-f').onsubmit = (e) => { e.preventDefault(); const v = $('#unit').value.trim(), ok = /^\d+$/.test(v) && +v >= 1 && +v <= 24; $('#unit-e').hidden = ok; $('#unit').toggleAttribute('aria-invalid', !ok); if (!ok) { $('#unit').setAttribute('aria-invalid', 'true'); $('#unit').focus(); return; } unit = v; draw(); land(); };
+  } else if (at === 'other' || !p.real) {
+    const gone = at === 'other';
+    o.innerHTML = `<div class="ui-stack ui-stack--lg">${gone ? '' : head(`No line yet. Work in your street is planned for ${p.planned}.`)}<section class="none"><div><h2>${gone ? 'We could not find that address' : 'Nothing to order here yet'}</h2><p class="ui-muted">${gone ? 'New houses and farms are often missing. Leave an email and a person looks it up within one working day.' : 'We write once, on the day you can order. The mobile plans work here today.'}</p></div>
+      <form class="mail" id="mail-f" novalidate><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="email" aria-describedby="mail-e"></div><button class="ui-btn ui-btn--primary ui-btn--lg">${gone ? 'Look it up for me' : 'Tell me when'}</button></form><p class="ui-error" id="mail-e" hidden>${I('alert', 'sm')}<span>Type your whole email, like name@example.com</span></p>
+      <div>${gone ? '<button class="ui-btn" id="change">Try another address</button>' : '<a class="ui-link" href="#x">See mobile internet, from $45 a month</a>'}</div></section></div>`;
+    $('#mail-f').onsubmit = (e) => { e.preventDefault(); const i = $('#mail'), ok = /^\S+@\S+\.\S+$/.test(i.value.trim()); $('#mail-e').hidden = ok; if (!ok) { i.setAttribute('aria-invalid', 'true'); i.focus(); return; } $('.none').innerHTML = `<div class="ui-alert ui-alert--good" role="status">${I('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${gone ? 'We look it up' : 'We will tell you'}</p><p>An email goes to ${ui.escape(i.value.trim())}${gone ? ' by tomorrow evening' : ', once'}.</p></div></div>${gone ? '<div><button class="ui-btn" id="change">Try another address</button></div>' : ''}`; again(); };
+  } else if (plan) order(o, p, head); else {
+    const n = fits.length;
+    o.innerHTML = `<div class="ui-stack ui-stack--lg">${head(`${p.kind}. The line carries up to ${p.max.toLocaleString('en-AU')} Mbps.`)}
+      <p class="on">${I(p.visit ? 'calendar' : 'check-circle')}<span><b class="ui-strong">Connected from ${dayText(p.from)}.</b> ${p.why}</span></p>
+      <div class="plans" style="--n:${n}">${fits.map((x) => `<section class="plan" aria-labelledby="n-${x.id}"><h2 id="n-${x.id}">${x.name}</h2><p class="fast"><b>${p.real[x.id]}</b> Mbps<small>Measured on lines like yours, 7 to 11 pm</small></p><p class="for">${x.who}</p><p class="cost"><b>${m(x.price)}</b> a month<small>No contract, GST included</small></p><button class="ui-btn ui-btn--lg ui-btn--block" data-plan="${x.id}" aria-label="Choose ${x.name}">Choose</button></section>`).join('')}</div>
+      ${miss.length ? `<p class="not"><b>Not sold here: ${miss.map((x) => x.name).join(' and ')}.</b> Your line reaches ${p.max} Mbps at most, so you would pay for speed you never get.</p>` : ''}</div>`;
+  }
+  again();
+}
+function order(o, p, head) {
+  const x = PLANS.find((q) => q.id === plan), days = []; for (let n = p.from; days.length < 4; n++) if (![0, 6].includes(addDays(today(), n).getDay()) && iso(addDays(today(), n)) !== '2027-01-01') days.push(n); if (!days.includes(day)) day = days[0];
+  o.innerHTML = `<div class="ui-stack ui-stack--lg">${head(`${p.kind}. ${p.real[x.id]} Mbps in the evening.`)}<section class="order"><h2>${x.name} at this address</h2>
+    <div><p class="ui-label" id="start-l">${p.visit ? 'When can the technician come?' : 'Start on'}</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="start-l">${days.map((n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="day" value="${n}"${n === day ? ' checked' : ''}><span>${dayText(n)}${p.visit ? ', 8 am to noon' : ''}</span></label>`).join('')}</div></div>
+    <dl class="ui-totals"><dt>${x.name}, each month</dt><dd>${ui.money(x.price)}</dd><dt>${p.visit ? 'Technician' : 'Connection'}</dt><dd>${ui.money(0)}</dd><div class="ui-totals__sum"><dt>To pay on the first day</dt><dd>${ui.money(x.price)}</dd></div></dl>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Continue to your details</button><button class="ui-btn ui-btn--lg" id="back">Other plans</button></div></section></div>`;
+  o.querySelectorAll('[name=day]').forEach((r) => { r.onchange = () => { day = +r.value; }; });
+  $('#go').onclick = () => ui.toast('Name and payment come next: see Checkouts in this index.', { kind: 'info' });
+  $('#back').onclick = () => { const was = plan; plan = ''; draw(); $(`[data-plan="${was}"]`).focus(); };
+}
+const land = () => { ($('#unit') ?? $('#where') ?? $('#mail'))?.focus(); };
+function again() { const c = $('#change'); if (c) c.onclick = () => { const was = at === 'other' ? '' : at; at = unit = plan = ''; draw(); $('#combo').uiSet?.(''); $('#addr').value = ''; $('#addr').focus(); if (was) $('#addr').placeholder = PLACES[was].line; }; }
+$('#out').addEventListener('click', (e) => { const b = e.target.closest('[data-plan]'); if (b) { plan = b.dataset.plan; day = 0; draw(); $('.order h2').tabIndex = -1; $('.order h2').focus(); ui.settle($('.order')); } if (e.target.closest('a')) e.preventDefault(); });
+$('.top').addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); });
+$('#combo').addEventListener('ui:change', (e) => { const v = e.detail.value; if (!v) return; at = PLACES[v] ? v : 'other'; unit = plan = ''; draw(); land(); const p = PLACES[at]; ui.say(p?.real ? `${Object.keys(p.real).length} plans at ${p.line}` : p?.units ? 'Which unit?' : 'No plans at this address yet'); });
+document.addEventListener('ui:state', () => { const s = ui.state; unit = plan = ''; at = { address: '', slow: 'a51', technician: 'a3', unit: 'a220', 'not-yet': 'a8', 'not-found': 'other', chosen: 'a77' }[s] ?? 'a14'; if (s === 'chosen') plan = 'p100'; draw(); });
+</script>
+</body>
+</html>

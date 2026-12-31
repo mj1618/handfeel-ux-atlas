@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the text that was read</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+.stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; align-items: start; } .stage > * { min-width: 0; }
+/* The scan is a picture: paper and ink keep their colours in every theme */
+.scan { --paper: #fbf9f2; --ink: #2a2b2c; --hit: #f7c948; display: block; width: 100%; height: auto; }
+.page { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; } .page .scan { cursor: pointer; }
+.side { display: grid; gap: 20px; }
+.chk { display: grid; gap: 14px; padding: 16px; } .chk__h { display: flex; align-items: center; gap: 4px; min-height: 32px; } .chk__h p { flex: 1; min-width: 0; margin: 0; font-weight: var(--fw-strong); }
+.crop { border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--line); }
+.fix { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: end; } .fix .ui-input { font-size: var(--fs-16); } .or { grid-column: 1 / -1; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 32px; }
+.txt { list-style: none; margin: 0; padding: 0; } .txt button { display: block; width: 100%; min-height: 30px; padding: 3px 10px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; line-height: 24px; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.txt button:hover { background: var(--wash-1); } .txt [aria-current] { background: var(--wash-accent); } .txt button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .txt .h { font-weight: var(--fw-strong); } .txt .gap { margin-top: 14px; } .txt .two { display: flex; justify-content: space-between; gap: 12px; }
+.w { border-bottom: 2px dotted var(--warn); padding: 1px 0; } .w.is-ok { border-bottom-color: transparent; } .w.is-on { background: var(--primary); color: var(--on-primary); border-radius: 3px; box-shadow: 0 0 0 2px var(--primary); border-bottom-color: transparent; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .foot p { margin: 0; }
+.done { display: flex; gap: 10px; align-items: center; margin: 0; font-weight: var(--fw-medium); } .done .ui-icon { color: var(--good); flex: none; }
+@media (max-width: 859px) {
+  .stage { grid-template-columns: minmax(0, 1fr); max-width: 560px; padding: 0 16px 24px; gap: 20px; } .side { order: -1; } .chk { position: sticky; top: 0; z-index: 3; margin: 0 -16px; padding: 10px 16px 12px; gap: 10px; border-width: 0 0 1px; border-radius: 0; }
+  .txt button { min-height: 44px; padding-block: 10px; } html { scroll-padding-top: 260px; } .foot { position: sticky; bottom: 0; background: var(--surface); padding: 10px 0; }
+}
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+  <h1 class="ui-sr">Check the text that was read</h1>
+  <div><div class="page" id="page"></div></div>
+  <div class="side">
+    <div class="ui-alert ui-alert--warn" id="poor" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Half of the page is hard to read</p><p>A sharper photo is quicker than checking 11 words.</p></div><button class="ui-btn ui-btn--sm" id="again">New photo</button></div>
+    <form class="ui-card chk" id="chk" autocomplete="off">
+      <div class="chk__h"><p id="which" role="status"></p><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="prev" aria-label="Doubtful word before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="next" aria-label="Next doubtful word"><i data-ui-icon="chevron-right"></i></button></div>
+      <div class="crop" id="crop"></div>
+      <div class="fix" id="fix"><div class="ui-field"><label class="ui-label" for="read">Read as</label><input class="ui-input" id="read" spellcheck="false" autocapitalize="off"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="ok"></button><p class="or" id="or"></p></div>
+    </form>
+    <div><ol class="txt" id="txt" aria-label="Text that was read"></ol></div>
+    <div class="foot"><button class="ui-btn" type="button" id="save">Save text</button><button class="ui-btn ui-btn--ghost" type="button" id="copy">Copy all</button><p class="ui-small ui-muted" id="left"></p></div>
+  </div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), poor = ui.state === 'poor-picture';
+  /* What stands on the paper. {on paper~as read~second guess} is a word the reader was not sure of, <on paper~as read> one it got wrong without noticing. */
+  const RAW = ['#Harbour Bakery', '14 Jetty Road, Harrow Bay 6160', '+18 December 2026', '+Dear Daniel,', '+From 1 February {2027~2021~2027} our prices change.', 'Orders placed before then keep the old price.', '+Sourdough loaf, 800 g|$6.40', 'Rye loaf, 1 kg|{$7.85~$1.85~$7.85}', '{Cornmeal~Commeal~Cornmeal} rolls, tray of 12|$9.10', '+We deliver from {5~5~6} am to 7 am, Monday to', 'Saturday. Please order by 2 <pm~prn> the day before.', '+Call Rosa on {0491 570 158~0491 510 158~0491 570 158}.', '+Kind regards,', '{Rosa Marchetti~Rosa Marchetti~Rosa Marchelli}'];
+  const SIZE = 20, FACE = 'Georgia, "Times New Roman", serif', pen = document.createElement('canvas').getContext('2d');
+  let y = 34;
+  const lines = RAW.map((raw, n) => {
+    const h = raw[0] === '#', gap = raw[0] === '+'; y += h ? 26 : gap ? 48 : 32;
+    const [left, price] = raw.replace(/^[#+]/, '').split('|');
+    const cut = (s) => (s.match(/\{[^}]+\}\S*|<[^>]+>\S*|\S+/g) || []).map((t) => { const m = t.match(/^([{<])([^~]+)~([^~}>]+)(?:~([^}]+))?[}>](.*)$/); return m ? { ink: m[2] + m[5], now: m[3], end: m[5], was: m[3], alt: m[4], doubt: m[1] === '{' } : { ink: t, now: t, end: '', was: t, doubt: poor && t.length > 5 && n % 2 === 1 }; });
+    return { n, h, gap, y, words: [...cut(left), ...(price ? cut(price).map((w) => ({ ...w, price: true })) : [])], own: null };
+  });
+  const H = y + 40, sum = () => lines.flatMap((l) => l.words.filter((w) => w.doubt).map((w) => ({ l, w }))), DOUBT = sum();
+  /* Every word is placed by measure, so the picture and the text always know each other's place */
+  pen.font = `${SIZE}px ${FACE}`; const widest = Math.max(...lines.map((l) => pen.measureText(l.words.map((w) => w.ink).join(' ')).width)), size = Math.min(SIZE, SIZE * 470 / widest);
+  for (const l of lines) { const f = l.h ? size * 1.5 : size; pen.font = `${l.h ? 700 : 400} ${f}px ${FACE}`; let x = 56; const sp = pen.measureText(' ').width; for (const w of l.words) { w.f = f; w.wd = pen.measureText(w.ink).width; w.x = w.price ? 540 - w.wd : x; x += w.wd + sp; } l.x2 = Math.max(...l.words.map((w) => w.x + w.wd)); }
+  const art = `<rect width="600" height="${H}" fill="var(--paper)"/><path d="M0 ${H * .52}h600" stroke="#0001" stroke-width="5"/><ellipse cx="452" cy="${lines[4].y}" rx="96" ry="58" fill="#b98a4a" fill-opacity=".14"/><ellipse cx="452" cy="${lines[4].y}" rx="96" ry="58" fill="none" stroke="#b98a4a" stroke-opacity=".34" stroke-width="5"/>`;
+  const words = (id) => lines.map((l) => l.words.map((w) => `<text x="${w.x.toFixed(1)}" y="${l.y}" font-size="${w.f.toFixed(1)}" ${l.h ? 'font-weight="700"' : ''} ${w.doubt ? `filter="url(#${id})" opacity=".78"` : ''}>${ui.escape(w.ink)}</text>`).join('')).join('');
+  const box = () => { if (!at) return ''; const [x, wd] = at.w ? [at.w.x + 2, at.w.wd - 4] : [50, Math.max(at.l.x2 - 50, 200) + 6], up = at.l.h ? 30 : 21; return `<rect x="${x - 6}" y="${at.l.y - up}" width="${wd + 12}" height="${up + 10}" rx="4" fill="var(--hit)" fill-opacity=".42" stroke="#9a6a00" stroke-width="2"/>`; };
+  const svg = (vb, id, label) => `<svg class="scan" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><defs><filter id="${id}" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="${poor ? 1.7 : 1.1} .5"/></filter></defs>${art}${box()}<g fill="var(--ink)" style='font-family:${FACE}'>${words(id)}</g></svg>`;
+  let at = null, seen = new Set(), back = null;
+  const text = (l) => l.own ?? [l.words.filter((w) => !w.price).map((w) => w.now + w.end).join(' '), l.words.filter((w) => w.price).map((w) => w.now).join(' ')].filter(Boolean).join('  ');
+  const open = () => DOUBT.filter((d) => !seen.has(d.w));
+
+  function drawText() {
+    const span = (w) => w.doubt ? `<span class="w ${seen.has(w) ? 'is-ok' : ''} ${at?.w === w ? 'is-on' : ''}" data-w="${DOUBT.findIndex((d) => d.w === w)}">${ui.escape(w.now)}</span>${w.end}` : ui.escape(w.now + w.end), row = (l, p) => l.words.filter((w) => !!w.price === p).map(span).join(' ');
+    $('txt').innerHTML = lines.map((l) => `<li class="${l.gap ? 'gap' : ''}"><button type="button" class="${l.h ? 'h' : ''}" data-l="${l.n}" ${at && !at.w && at.l === l ? 'aria-current="true"' : ''}>${l.own !== null ? ui.escape(l.own) || '<span class="ui-muted">Empty line</span>' : l.words.some((w) => w.price) ? `<span class="two"><span>${row(l, false)}</span><span class="ui-num">${row(l, true)}</span></span>` : row(l, false)}</button></li>`).join('');
+  }
+  function draw(focus) {
+    const n = open().length, i = at?.w ? DOUBT.findIndex((d) => d.w === at.w) : -1, w = at?.w, all = !at && !n;
+    $('page').innerHTML = svg(`0 0 600 ${H}`, 'b1', 'Scanned letter from Harbour Bakery');
+    $('fix').hidden = $('crop').hidden = !at; $('prev').hidden = $('next').hidden = DOUBT.length < 2;
+    $('which').innerHTML = all ? `<span class="done">${ui.icon('check-circle')}<span>All ${DOUBT.length} doubtful words are checked</span></span>` : w ? `Doubtful word ${i + 1} of ${DOUBT.length}` : at ? `Line ${at.l.n + 1}` : '';
+    if (at) {
+      const vb = w ? [Math.max(0, Math.min(300, w.x + w.wd / 2 - 150)), at.l.y - 37, 300, 60] : [20, at.l.y - 62, 560, 112];
+      $('crop').innerHTML = svg(vb.map((v) => v.toFixed(1)).join(' '), 'b2'); $('crop').firstChild.style.aspectRatio = '5 / 1';
+      $('read').value = w ? w.now : text(at.l); $('or').innerHTML = w && w.alt && w.alt !== w.now ? `<span class="ui-small ui-muted">Or is it</span><button class="ui-btn ui-btn--sm" type="button" data-alt>${ui.escape(w.alt)}</button>` : ''; $('or').hidden = !$('or').innerHTML;
+      label();
+    }
+    $('save').classList.toggle('ui-btn--primary', all); $('left').textContent = n ? `${n} doubtful ${n === 1 ? 'word' : 'words'} left` : '';
+    drawText(); if (focus && at) { $('read').focus({ preventScroll: true }); $('read').select(); }
+  }
+  const label = () => { const w = at?.w, more = open().some((d) => d.w !== w); $('ok').textContent = w ? ($('read').value === w.now && w.now === w.was ? (more ? 'Right, next' : 'Right') : more ? 'Save, next' : 'Save') : more ? 'Back to doubtful words' : 'Done'; };
+  const go = (d, focus = true) => { at = d; draw(focus); const t = $('txt').querySelector('.is-on, [aria-current]'); t?.scrollIntoView({ block: 'nearest' }); };
+  const store = (v) => { if (at.w) at.w.now = v; else { at.l.own = v; } };
+  const forward = () => { const n = open(); if (!n.length) { at = null; draw(); $('save').focus({ preventScroll: true }); return; } const i = back ?? DOUBT.findIndex((d) => d.w === at?.w); go(n.find((d) => DOUBT.indexOf(d) > i) ?? n[0]); back = null; };
+  $('chk').onsubmit = (e) => { e.preventDefault(); if (!at) return; if (at.w) seen.add(at.w); else if (at.l.own !== null) at.l.words.forEach((w) => w.doubt && seen.add(w)); forward(); };
+  $('read').oninput = () => { store($('read').value); drawText(); const w = at.w; $('ok').textContent = w ? (open().some((d) => d.w !== w) ? 'Save, next' : 'Save') : $('ok').textContent; };
+  $('read').onkeydown = (e) => { if (e.key === 'Escape') { if (at.w) at.w.now = at.w.was; else at.l.own = null; draw(true); } };
+  $('or').onclick = (e) => { if (!e.target.closest('[data-alt]')) return; at.w.now = at.w.alt; seen.add(at.w); forward(); };
+  const step = (d) => { const i = at?.w ? DOUBT.findIndex((x) => x.w === at.w) : d > 0 ? -1 : 0; go(DOUBT[(i + d + DOUBT.length) % DOUBT.length], false); };
+  $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+  const line = (l) => { if (at?.w) back = DOUBT.findIndex((d) => d.w === at.w) - 1; go({ l }); };
+  $('txt').onclick = (e) => { const w = e.target.closest('.w'), b = e.target.closest('[data-l]'); if (w) go(DOUBT[+w.dataset.w]); else if (b) line(lines[+b.dataset.l]); };
+  $('txt').onkeydown = (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], b = e.target.closest('[data-l]'); if (d && b) { e.preventDefault(); $('txt').querySelector(`[data-l="${+b.dataset.l + d}"]`)?.focus(); } };
+  /* A press in the picture finds the word, or the line, under the pointer */
+  $('page').onclick = (e) => { const r = $('page').firstChild.getBoundingClientRect(), k = 600 / r.width, x = (e.clientX - r.left) * k, py = (e.clientY - r.top) * k, l = lines.reduce((a, b) => Math.abs(b.y - 7 - py) < Math.abs(a.y - 7 - py) ? b : a), w = l.words.find((v) => v.doubt && x > v.x - 8 && x < v.x + v.wd + 8); w ? go({ l, w }) : line(l); };
+  $('save').onclick = () => { const n = open().length; ui.toast(n ? `Text saved. ${n} doubtful ${n === 1 ? 'word stays' : 'words stay'} marked` : 'Text saved with the letter'); };
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText(lines.map(text).join('\n')); } catch { /* the clipboard is closed to this frame */ } ui.toast('Text copied'); };
+  $('again').onclick = () => ui.toast('The camera opens for a new photo');
+  $('poor').hidden = !poor; if (poor) $('poor').querySelector('p + p').textContent = `A sharper photo is quicker than checking ${DOUBT.length} words.`;
+  at = DOUBT[0];
+  if (ui.state === 'line-chosen') at = { l: lines[10] };
+  if (ui.state === 'all-checked') { DOUBT.forEach((d) => { d.w.now = d.w.ink.slice(0, d.w.ink.length - d.w.end.length); seen.add(d.w); }); at = null; }
+  if (ui.state === 'default' && hf.preview) { at = DOUBT[1]; seen.add(DOUBT[0].w); DOUBT[0].w.now = '2027'; }
+  draw();
+});
+</script>
+</body>
+</html>

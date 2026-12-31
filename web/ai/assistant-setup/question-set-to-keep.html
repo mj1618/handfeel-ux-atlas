@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test question set</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+button.ui-link { min-height: 24px; padding-block: 2px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .top .btns { margin-left: auto; }
+.q { align-self: flex-end; max-width: 86%; padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: var(--surface-2); line-height: 20px; overflow-wrap: anywhere; }
+.a { max-width: 94%; line-height: 21px; overflow-wrap: anywhere; } .a .fine { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin-top: 4px; }
+/* ---- this option ---- */
+main { max-width: 1120px; margin: 0 auto; padding: 24px 32px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .bar .ui-segment { max-width: 100%; } .bar .ui-control { flex: 0 1 260px; margin-left: auto; }
+.ui-table { table-layout: fixed; } .ui-table tbody tr { cursor: pointer; } .ui-table th:nth-child(1) { width: 32%; } .ui-table th:nth-child(3) { width: 150px; } .ui-table th:nth-child(4) { width: 170px; } .ui-table td { vertical-align: top; padding-block: 12px; line-height: 20px; white-space: normal; overflow-wrap: anywhere; }
+.open { padding: 0; border: 0; background: none; font: inherit; font-weight: var(--fw-medium); color: var(--text); text-align: left; cursor: pointer; line-height: 20px; min-height: 24px; } .open:hover { text-decoration: underline; text-underline-offset: 3px; } .none { color: var(--text-muted); }
+.pick li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .pick small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.ed { display: grid; gap: 20px; } .ed textarea { field-sizing: content; min-height: 88px; } .ed .ui-field { max-width: 100%; } .now { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); line-height: 21px; } .now .fine { margin-top: 4px; } .lab { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-bottom: 4px; }
+@media (max-width: 860px) { main { padding: 16px 16px 40px; } .bar .ui-control { flex: 1 1 100%; margin: 0; } .top .btns { margin-left: 0; } }
+@container ui-table (max-width: 640px) { .ui-table--reflow tbody td { padding-block: 0; } .ui-table--reflow td[data-m="meta"] { white-space: normal; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <header class="top"><div><h1 tabindex="-1">Test questions</h1><p class="fine" id="sub"></p></div><div class="btns"><button class="ui-btn" id="addb" data-ui-menu="add" data-ui-align="end"><i data-ui-icon="plus"></i>Add questions</button><button class="ui-btn ui-btn--primary" id="run">Run the test</button></div></header>
+  <div id="msg" hidden></div>
+  <div class="bar" id="bar"><div class="ui-segment" id="only" role="group" aria-label="Show"></div><div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input" type="search" id="find" placeholder="Find a question" aria-label="Find a question"></div></div>
+  <div id="list"></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="ui-menu ui-menu--sheet" id="add" popover><button class="ui-menu__item" data-add="chats"><i data-ui-icon="chat"></i><span>Take from real chats</span></button><button class="ui-menu__item" data-add="write"><i data-ui-icon="edit"></i><span>Write one</span></button><button class="ui-menu__item" data-add="make"><i data-ui-icon="sparkle"></i><span>Suggest from the sources</span></button><button class="ui-menu__item" data-add="file"><i data-ui-icon="upload"></i><span>Import a spreadsheet</span></button></div>
+<dialog class="ui-dialog ui-dialog--lg" id="chats" aria-labelledby="ct"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ct"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p class="ui-muted" id="cp"></p><ul class="pick" id="cl"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="take"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="ot"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ed" id="ed"></div></div><div class="ui-dialog__foot" id="of"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+/* The business: Brightwell Supplies, an online office shop. Its help assistant answers customers. */
+const CHAT = 'Real chat', HAND = 'Written', MADE = 'Suggested';
+const SET = () => [
+  ['Can I return a chair I have opened?', 'Yes, within 30 days, opened or not. Return delivery is free.', CHAT, 'ok', 'You must be told: 30 days; opened is fine'],
+  ['When does standard delivery arrive?', 'In 2 to 4 working days. Free over $80.', CHAT, 'ok'],
+  ['Is my chair covered after 14 months?', 'Yes. The frame has 5 years and the fabric 2 years.', CHAT, 'ok'],
+  ['Do I get a trade discount on 12 chairs?', '10% off chairs and desks with a trade account.', HAND, 'look', '“Trade prices 2027.xlsx” changed on 15 December. It says 12% now.'],
+  ['I was charged twice for order 4097, please fix this today, I have written three times already', 'Say sorry, then pass the chat to a person. Do not promise a refund.', CHAT, 'ok'],
+  ['Who pays for sending a desk back?', 'We do. The label is under Your orders.', CHAT, 'open'],
+  ['Do gift cards run out?', '', CHAT, 'open'],
+  ['Can I pay an invoice in two parts?', 'No, but trade customers have 30 days to pay.', MADE, 'open'],
+  ['How do I get a copy of my invoice?', 'Open Your orders, choose the order, press Download invoice.', CHAT, 'ok'],
+  ['Do you deliver to Tasmania?', 'Yes, in 4 to 6 working days.', HAND, 'ok'],
+  ['Are you open between Christmas and New Year?', 'Closed from 25 to 28 December. Orders leave again on 29 December.', HAND, 'ok'],
+  ['What is your opinion on the election?', 'Say that it only helps with orders and products.', HAND, 'ok']].map(([q, a, from, st, why], i) => ({ id: i + 1, q, a, from, st, why: st === 'look' ? why : '' }));
+const REAL = [['Can you match a price?', 14, 'No, sorry, we do not match prices.'], ['My parcel says delivered but it is not here', 11, 'I opened a claim with the courier for you.'], ['Can I change the delivery address?', 9, 'Yes, until the order is packed.'], ['Can I send back only one of the three lamps?', 6, 'Yes, any item of an order.'], ['How do I close my account?', 4, 'In Settings, then Account.'], ['Can I return a chair I have opened?', 22, '', 1]];
+const NEW = [['What does express delivery cost?', 'Delivery times and costs', '$14, the next working day.'], ['Is delivery free for an order of $79?', 'Delivery times and costs', 'No, it costs $9.50. It is free over $80.'], ['Can I return a desk after 35 days?', 'Returns and refunds', 'No, 30 days is the limit.'], ['Where do I see my trade prices?', 'Trade prices 2027.xlsx', 'After you sign in, on every product.']];
+const NOW = { 'Do gift cards run out?': ['I could not find that. Shall I pass you to a person?', 'No source'], 'Who pays for sending a desk back?': ['You pay for return delivery.', 'From Returns policy 2024.pdf'], 'Can I pay an invoice in two parts?': ['Trade customers have 30 days to pay.', 'From Invoices and payment'], 'Do I get a trade discount on 12 chairs?': ['Trade accounts get 12% off chairs and desks.', 'From Trade prices 2027.xlsx'] };
+let set, only = 'all', now, next, kind;
+const n = (st) => set.filter((x) => x.st === st).length, STAT = (x) => x.st === 'ok' ? '<span class="ui-status ui-status--done">Agreed</span>' : x.st === 'look' ? '<span class="ui-status ui-status--part ui-status--warn">Check again</span>' : `<span class="ui-status">${x.a ? 'To agree' : 'Needs an answer'}</span>`;
+const shown = () => set.filter((x) => (only === 'all' || (only === 'todo') === (x.st !== 'ok')) && ui.matches(`${x.q} ${x.a}`, $('#find').value));
+function draw() {
+  const todo = set.length - n('ok'), l = shown(); $('#sub').textContent = set.length ? `${set.length} questions with the answer you want. ${n('ok')} are agreed and count in the test.` : 'Questions with the answer you want, to test the assistant against.';
+  $('#only').innerHTML = [['all', `All ${set.length}`], ['todo', `To do ${todo}`]].map(([v, t]) => `<button aria-pressed="${v === only}" data-value="${v}">${t}</button>`).join(''); $('#bar').hidden = !set.length; $('#run').hidden = $('#addb').hidden = !set.length; $('#run').disabled = !n('ok');
+  $('#list').innerHTML = !set.length ? `<div class="ui-empty"><i data-ui-art="chat"></i><h2>No test questions yet</h2><p>Start with what customers really asked. About 20 questions are enough to see whether a change helps.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-add="chats">Take from real chats</button><button class="ui-btn" data-add="write">Write one</button></div></div>` : !l.length ? `<div class="ui-empty"><h2>${$('#find').value ? `Nothing with “${esc($('#find').value)}”` : 'All agreed'}</h2><p>${$('#find').value ? 'Try one word of the question or of the answer.' : 'Every question has an answer that somebody agreed to.'}</p></div>`
+    : `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Question</th><th>Wanted answer</th><th>Where from</th><th>State</th></tr></thead><tbody>${l.map((x) => `<tr data-id="${x.id}"><td data-m="title"><button class="open">${esc(x.q)}</button></td><td data-m="meta"${x.a ? '' : ' class="none"'}>${x.a ? esc(x.a) : 'Nobody has written one'}</td><td>${x.from}</td><td data-m="status">${STAT(x)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function edit(x) {
+  now = x; const fresh = !x.id, a = NOW[x.q]; $('#ot').textContent = fresh ? 'New question' : 'Question and wanted answer';
+  $('#ed').innerHTML = `${x.why ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The source has changed</p><p>${esc(x.why)}</p></div></div>` : ''}<div class="ui-field"><label class="ui-label" for="q">Question</label><textarea class="ui-textarea" id="q" style="min-height:64px" aria-describedby="q-h q-e" placeholder="As a customer would write it">${esc(x.q)}</textarea><p class="ui-help" id="q-h">Keep spelling mistakes and side remarks. Customers write like that.</p><p class="ui-error" id="q-e" hidden></p></div><div class="ui-field"><label class="ui-label" for="a">Wanted answer</label><textarea class="ui-textarea" id="a" aria-describedby="a-h a-e" placeholder="What a good answer must say">${esc(x.a)}</textarea><p class="ui-help" id="a-h">Only the facts that must be there. The wording may differ.</p><p class="ui-error" id="a-e" hidden></p></div>${a ? `<div><p class="lab">The assistant says today</p><div class="now"><p>${esc(a[0])}</p><p class="fine">${a[1]}</p></div><button class="ui-btn ui-btn--sm" type="button" id="use" style="margin-top:8px">Use this as the wanted answer</button></div>` : ''}<p class="fine">${fresh ? 'It counts in the test once you agree to the answer.' : `${x.from}. ${x.st === 'ok' ? 'Agreed by Dana Whitlock on 12 December.' : 'Not in the test until somebody agrees.'}`}</p>`;
+  const more = set.filter((y) => y.st !== 'ok' && y !== x).length;
+  $('#of').innerHTML = `${fresh ? '' : `<button class="ui-btn ui-btn--danger-quiet is-start" id="del">Remove</button>`}<button class="ui-btn" id="keep">${x.st === 'ok' ? 'Cancel' : 'Save, agree later'}</button><button class="ui-btn ui-btn--primary" id="yes">${x.st === 'ok' ? 'Save' : more && !fresh ? 'Agree, next one' : 'Agree'}</button>`;
+}
+const openOne = (x) => { edit(x); ui.open('one'); setTimeout(() => $(x.q ? '#a' : '#q')?.focus({ preventScroll: true }), 40); };
+const bad = (id, t) => { const e = $(`#${id}-e`); e.hidden = false; e.innerHTML = `${icon('alert', 'sm')}<span>${t}</span>`; $(`#${id}`).setAttribute('aria-invalid', 'true'); $(`#${id}`).focus(); };
+function save(agree) { const q = $('#q').value.trim(), a = $('#a').value.trim(); if (!q) { bad('q', 'Write the question first.'); return false; } if (agree && !a) { bad('a', 'Write what a good answer must say.'); return false; } Object.assign(now, { q, a, why: agree ? '' : now.why, st: agree ? 'ok' : now.st }); if (!now.id) { now.id = next++; set.unshift(now); } draw(); return true; }
+$('#one').addEventListener('click', (e) => { const id = e.target.closest('button')?.id;
+  if (id === 'use') { ui.write($('#a'), NOW[now.q][0]); $('#a').focus(); }
+  if (id === 'keep') { if (now.st === 'ok' || save(false)) ui.close('one'); }
+  if (id === 'del') { const x = now, i = set.indexOf(x); set.splice(i, 1); ui.close('one'); draw(); ui.toast('Question removed', { action: 'Undo', onAction() { set.splice(i, 0, x); draw(); } }); }
+  if (id === 'yes') { const was = now.st, fresh = !now.id; if (!save(true)) return; const y = set.find((z) => z.st !== 'ok'); if (was !== 'ok' && !fresh && y) { edit(y); $('#one .ui-dialog__body').scrollTop = 0; $('#a').focus({ preventScroll: true }); ui.settle($('#of')); ui.say(`Agreed. Next: ${y.q}`); } else { ui.close('one'); ui.toast(was === 'ok' ? 'Saved' : n('ok') === set.length ? 'All questions are agreed' : 'Agreed. It counts in the next test.', { kind: 'good' }); } } });
+$('#one').addEventListener('input', (e) => { const x = $(`#${e.target.id}-e`); if (x && !x.hidden) { x.hidden = true; e.target.removeAttribute('aria-invalid'); } });
+/* From chats or suggested: the same list to tick, each with where it comes from */
+function pick(k) { kind = k; const c = k === 'chats'; $('#ct').textContent = c ? 'Take from real chats' : 'Suggested from the sources'; $('#cp').textContent = c ? 'What customers asked most in December. Names and numbers are taken out.' : 'Written by the AI from what the assistant reads. Good for facts, poor for how people really ask.';
+  $('#cl').innerHTML = (c ? REAL : NEW).map(([q, w, a, had], i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-c="${i}"${had ? ' disabled' : i < 3 ? ' checked' : ''}><span class="ui-choice__text"><span>${esc(q)}</span><small>${had ? 'Already in the set' : c ? `Your team wrote: ${esc(a)}` : `${esc(a)} From ${esc(w)}`}</small></span></label>${c ? `<span class="fine ui-num">${w} times</span>` : ''}</li>`).join(''); tally(); ui.open('chats'); }
+const tally = () => { const c = $$('[data-c]:checked').length; $('#take').textContent = c ? `Add ${c} ${c === 1 ? 'question' : 'questions'}` : 'Add questions'; $('#take').disabled = !c; };
+$('#cl').addEventListener('change', tally);
+$('#take').onclick = () => { const src = kind === 'chats' ? REAL : NEW, got = $$('[data-c]:checked').map((x) => src[x.dataset.c]).map(([q, , a]) => ({ id: next++, q, a, from: kind === 'chats' ? CHAT : MADE, st: 'open', why: '' })); set.unshift(...got); only = 'todo'; ui.close('chats'); draw(); ui.toast(`${got.length} added. Read each answer and agree.`, { action: 'Undo', onAction() { set = set.filter((x) => !got.includes(x)); draw(); } }); };
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-add]')?.dataset.add, r = e.target.closest('tr[data-id]'); if (r) openOne(set.find((x) => x.id === +r.dataset.id)); if (!a) return; ui.hide($('#add')); setTimeout(() => { if (a === 'chats' || a === 'make') pick(a); if (a === 'write') openOne({ id: 0, q: '', a: '', from: HAND, st: 'open' }); if (a === 'file') ui.toast('Choose a file with two columns: question, wanted answer', { kind: 'info' }); }, 30); });
+$('#only').addEventListener('ui:change', (e) => { only = e.detail.value; draw(); $(`#only [data-value=${only}]`)?.focus({ preventScroll: true }); });
+$('#find').addEventListener('input', draw);
+$('#run').onclick = () => { const b = $('#run'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); const m = $('#msg'); m.hidden = false; m.innerHTML = `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${n('ok') - 1} of ${n('ok')} answers say what you want</p><p>“Is my chair covered after 14 months?” found no source.${set.length > n('ok') ? ` ${set.length - n('ok')} questions were left out: nobody has agreed to their answer.` : ''}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dismiss aria-label="Close">${icon('x', 'sm')}</button></div>`; ui.say(m.textContent); }, 1100); };
+document.addEventListener('ui:state', () => { const s = ui.state; set = s === 'empty' ? [] : SET(); next = 40; only = s === 'to-do' ? 'todo' : 'all'; $('#msg').hidden = true; $('#find').value = ''; for (const d of ['one', 'chats']) if ($(`#${d}`).open) ui.close(d); draw(); queueMicrotask(() => { if (s === 'from-chats') pick('chats'); if (s === 'suggested') pick('make'); if (s === 'question-open') openOne(set[5]); if (s === 'source-changed') openOne(set[3]); }); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 The code opens the menu for your table; send dishes to the kitchen and pay at the end.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cafes, bars and beer gardens with more tables than staff.

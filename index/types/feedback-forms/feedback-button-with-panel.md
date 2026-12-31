@@ -3,7 +3,7 @@
 
 A button on every page opens a small panel with one text field. The page address goes along.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any web app, as the first and always present way to hear from users
@@ -87,3 +87,4 @@ The panel is a sheet at the bottom edge, full width, with a full-width send butt
 - [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
 - [Was this helpful](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
 - Alternative to [Short survey card in the product](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/card-in-the-product.md) in Surveys: A small card in the corner asks three questions, one after another, while people work.
+- Alternative to [Invitation to a user interview](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/invitation-to-an-interview.md): A card asks for half an hour, says what you get, asks two questions and lets you book a time.

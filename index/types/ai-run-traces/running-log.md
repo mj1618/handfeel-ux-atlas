@@ -3,7 +3,7 @@
 
 Stages with a clock and the last log lines while it works. When it is done it folds into a result.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A job of one to ten minutes that somebody watches or comes back to.
@@ -81,3 +81,4 @@ The same card in full width. Stop and the other main buttons fill the line.
 - [Staged progress steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
 - [Live log stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/live-log-stream.md) in Logs, errors and traces: New lines arrive at the bottom while you watch. Scroll up and it pauses.
 - [Job log with folding steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/step-log.md) in Logs, errors and traces: The output of one run, folded into its steps. The step that failed is already open.
+- Alternative to [Receipt of a finished run](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/receipt-at-the-end.md): One line after the work: time, cost and what changed. Open it for what was read and left undone.

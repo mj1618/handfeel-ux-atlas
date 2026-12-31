@@ -3,7 +3,7 @@
 
 Start times in a list, each with four dots for its places; only times with room for you are shown.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Golf, climbing sessions, boat trips, tours: many starts, small groups, strangers may share one.

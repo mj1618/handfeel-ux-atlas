@@ -3,7 +3,7 @@
 
 Nine pictures of the same scene show the styles. Press one, choose the shape, and make.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who are not designers: shops, posts, invitations
@@ -78,3 +78,4 @@ Words, styles three in a row, shapes, number, button, then the pictures in two c
 - [Image prompt box with chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/image-prompt-chips.md): One box for the words, with chips for style, shape and number. Samples below start you off.
 - [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo fit for its place without leaving the app.
 - [Prompt gallery with results](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-gallery.md) in Prompt libraries and playgrounds: Cards show what comes out; press one to see its prompt and try it with your own words.
+- Alternative to [AI product photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/product-in-a-scene.md): Start with a photo of your item and choose or describe a scene. Only what is around it changes.

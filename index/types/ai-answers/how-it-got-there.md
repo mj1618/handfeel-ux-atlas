@@ -3,7 +3,7 @@
 
 “Thought for 14 seconds” above the answer. Press it to read the steps in between.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Questions with several steps, such as analysis, planning and code, where a wrong turn can be seen
@@ -90,4 +90,5 @@ The same line, 44 px high, over the full width. Opened, the steps push the answe
 - [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md): Source names stand in the text. Press one to see the exact words it came from.
 - [Tool call card](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/tool-call-card.md) in Agents at work: One line in the chat for each tool the AI used. Open it to see what it sent and what came back.
 - [Agent step log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
+- Alternative to [Answer with the code it ran](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/code-run-in-the-answer.md): Result and chart first, the code that made them folded below. Change a line and run it again.
 - Alternative to [Think longer switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-mode-controls/thinking-switch.md) in AI mode and model controls: One button in the box: Think longer. It holds for one question and can be cut short.

@@ -3,7 +3,7 @@
 
 Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: People who live on the keyboard, a quick-add shortcut, and phones with dictation.

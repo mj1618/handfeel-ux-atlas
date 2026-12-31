@@ -3,7 +3,7 @@
 
 Reach, followers and best posts of all networks on one page.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, agencies and teams that look after two or more networks.
@@ -77,3 +77,4 @@ The figures slide sideways with the next one cut off. The column New goes away. 
 - [Top posts against your usual](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/top-posts.md): Bars show how many times better than your usual post each one did.
 - [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md): See how things are going and where to look next.
+- Alternative to [Mentions of your name (social listening)](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/what-people-say-about-you.md): Set the words to watch, read what others wrote, compare with rivals, hear when it rises.

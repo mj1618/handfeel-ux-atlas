@@ -3,7 +3,7 @@
 
 All open tickets in a table, with each person’s load beside it, to share out the work.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Team leads who check a few times a day what is late and who has too much.
@@ -91,9 +91,9 @@ The people become a menu at the top right. Rows turn into cards: tick, name, sub
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Swimlane board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
+- Alternative to [Macros: one press for several steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/one-press-several-steps.md): Pick a macro, see its steps filled in for this ticket, and do them all with one press.
 - Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
 - Alternative to [Linked incident tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/linked-incident-tickets.md): Tickets about the same fault are linked, and one answer goes to all of them.
-- Alternative to [Reply time targets (SLA policies)](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/reply-time-targets.md): Set reply and solve times by priority, and see how many of last month’s tickets would be late.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production schedule: jobs on machines</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all options of this type ---- */
+  body { background: var(--surface); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .bar h1 { margin: 0 0 0 var(--sp-1); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .bar__nav { display: flex; gap: var(--sp-2); }
+  .bar__end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-left: auto; min-width: 0; }
+  .num { font-variant-numeric: tabular-nums; }
+  .ask { display: grid; gap: var(--sp-3); width: 304px; }
+  .ask h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .ask p { margin: 0; } .ask .is-no { color: var(--bad); }
+  .ask__do { display: grid; gap: var(--sp-2); } .ask__do .ui-btn { justify-content: center; height: auto; min-height: var(--h-md); padding-block: 5px; white-space: normal; }
+  .ask__foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .facts { display: grid; gap: 4px; margin: 0; } .facts > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); } .two > * { min-width: 0; }
+  .note { min-height: 20px; margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .note.is-no { color: var(--bad); }
+  body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select: none; }
+  .ui-popover--sheet .ask { width: 304px; }
+  @media (max-width: 640px) { .ui-popover--sheet .ask { width: auto; } .ask__foot .ui-btn { flex: 1 1 auto; } }
+  /* ---- this option ---- */
+  .app { display: grid; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5) var(--sp-6); } .bar h1 { margin-left: 0; }
+  .late { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .late li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 10px 12px 10px 16px; border: 1px solid color-mix(in oklab, var(--bad) 40%, var(--surface)); border-radius: var(--r-md); background: color-mix(in oklab, var(--bad) 7%, var(--surface)); } .late p { margin: 0; } .late .is-red { color: var(--bad); font-weight: var(--fw-medium); } .late__do { display: flex; flex-wrap: wrap; gap: 8px; } .late .ui-btn { height: auto; min-height: var(--h-md); padding-block: 5px; white-space: normal; } .fine { display: flex; align-items: center; gap: 8px; margin: 0; min-height: 44px; } .fine .ui-icon { color: var(--good); flex: none; }
+  .wrap { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: auto; } .chart { position: relative; min-width: 940px; --who: 168px; }
+  .hours { position: relative; height: 42px; margin-left: var(--who); } .hours span { position: absolute; top: 0; bottom: 0; padding: 4px 0 0 8px; border-left: 1px solid var(--line-field); font-size: var(--fs-13); line-height: 17px; color: var(--text-muted); white-space: nowrap; } .hours b { display: block; color: var(--text); font-weight: var(--fw-strong); }
+  .lane { position: relative; display: flex; height: 52px; border-top: 1px solid var(--line); } .lane__n { flex: none; width: var(--who); display: grid; align-content: center; padding: 0 10px 0 14px; border: 0; background: var(--surface); text-align: left; font-size: 14px; line-height: 19px; } button.lane__n { cursor: pointer; } button.lane__n:hover { background: var(--wash-1); } .lane__n b { font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lane__n small { color: var(--text-muted); font-size: var(--fs-13); line-height: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lane__t { position: relative; flex: 1; min-width: 0; } .lane.is-aim .lane__t { background: var(--wash-accent); }
+  .lane__t i { position: absolute; inset-block: 0; border-left: 1px solid var(--line-press); } .gone { position: absolute; inset-block: 0; left: 0; background: color-mix(in oklab, var(--text) 5%, transparent); } .down { position: absolute; inset-block: 0; display: grid; place-items: center start; padding: 0 8px; background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--text) 16%, var(--surface)) 0 1.5px, var(--surface) 1.5px 7px); font-size: var(--fs-13); } .down span { padding: 1px 6px; border-radius: 4px; background: var(--surface); }
+  #bars { position: absolute; inset: 42px 0 0 var(--who); pointer-events: none; }
+  .op { position: absolute; display: grid; align-content: center; height: 42px; min-width: 0; padding: 0 6px; border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--surface)); border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 16%, var(--surface)); color: var(--text); text-align: left; font-size: var(--fs-13); line-height: 17px; pointer-events: auto; cursor: grab; user-select: none; overflow: hidden; white-space: nowrap; transition: left var(--dur-2), top var(--dur-2); } .op b, .op small { display: block; font-size: inherit; overflow: hidden; text-overflow: ellipsis; } .op b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .op.is-locked { cursor: default; background: var(--surface-2); border-color: var(--line-press); } .op.is-late { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 13%, var(--surface)); } .op.is-late b { color: var(--bad); } .has-pick .op:not(.is-pick) { background: var(--surface); border-color: var(--line-press); } .op.is-pick { box-shadow: 0 0 0 1.5px var(--accent); } .op.is-pick.is-late { box-shadow: 0 0 0 1.5px var(--bad); } .op.is-drag { z-index: 5; cursor: grabbing; box-shadow: 0 0 0 2px var(--text), var(--shadow); } .op:focus-visible { z-index: 4; outline-offset: 1px; } .is-dragging .op { transition: none; }
+  .mark { position: absolute; z-index: 3; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--text); pointer-events: none; } .mark span { position: absolute; top: 3px; right: 6px; padding: 1px 7px; border-radius: 4px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; } .now { position: absolute; inset-block: 42px 0; border-left: 2px solid var(--bad); pointer-events: none; }
+  .due { position: absolute; z-index: 3; height: 47px; border-left: 2px solid var(--text); } .due::after { content: ""; position: absolute; right: 0; top: 0; border: 5px solid; border-color: var(--text) var(--text) transparent transparent; }
+  .tag { position: fixed; z-index: 60; left: 0; top: 0; padding: 6px 10px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; pointer-events: none; box-shadow: var(--shadow); max-width: 300px; } .run { margin: 0; padding: 0; list-style: none; max-height: 380px; overflow: auto; } .run li { border-top: 1px solid var(--line); } .run li:first-child { border-top: 0; } .run button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 9px 6px; border: 0; border-radius: var(--r-sm); background: none; text-align: left; cursor: pointer; } .run button:hover { background: var(--wash-1); } .run b { font-weight: var(--fw-medium); } .run small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .run .is-red { color: var(--bad); } .run span { overflow-wrap: anywhere; } .run small:nth-child(even) { text-align: end; } .steps { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); } .steps li { display: flex; justify-content: space-between; gap: 12px; } .steps .is-on { font-weight: var(--fw-strong); }
+  .phone { display: none; }
+  @media (max-width: 700px) { .late li { grid-template-columns: minmax(0, 1fr); padding: 12px; } .late__do .ui-btn { flex: 1 1 auto; } }
+  @media (max-width: 640px) { .app { padding: var(--sp-3) var(--sp-4) var(--sp-8); } .bar__end { margin: 0; flex: 1 0 100%; } .bar__end .ui-segment { flex: 1; } .bar__end .ui-segment button { flex: 1; } .wrap { display: none; } .phone { display: grid; gap: 12px; } .run { max-height: none; } .run button { padding: 11px 0; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="bar"><h1>28 December to 4 January</h1><div class="bar__end"><span class="ui-segment" role="group" aria-label="Rows" id="by"><button type="button" data-value="machine" aria-pressed="true">By machine</button><button type="button" data-value="order" aria-pressed="false">By order</button></span></div></header>
+  <div id="late" role="status"></div>
+  <div class="wrap" id="wrap" tabindex="0" role="region" aria-label="Schedule"><div class="chart" id="chart"><div class="hours" id="hours"></div><div id="lanes"></div><div id="bars"></div><div id="marks" style="position:absolute;inset:0 0 0 var(--who);pointer-events:none"></div></div></div>
+  <section class="phone"><div class="ui-field"><label class="ui-label" for="which" id="which-l">Machine</label><span class="ui-select"><select id="which"></select></span></div><ol class="run" id="list"></ol></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover role="dialog" aria-label="Job"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { addDays, DAYS } = ui.date, esc = ui.escape, TODAY = ui.date.today(), small = () => innerWidth <= 640, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+/* Time is counted in working hours from Monday 8 am. A day has 8 hours, 8 am to 4 pm. Friday 1 January is closed. */
+const ALL = 40, NOW = 1 + 40 / 60, DATES = [0, 1, 2, 3, 7].map((n) => addDays(TODAY, n)), hour = (h) => `${(h + 7) % 12 + 1} ${h + 8 < 12 ? 'am' : 'pm'}`;
+const at = (h, end) => { let d = Math.floor(h / 8), r = h % 8; if (end && !r && d) { d--; r = 8; } return `${d < 5 ? DAYS[DATES[d].getDay()].slice(0, 3) : 'after Mon 4 Jan'} ${hour(r)}`; };
+const MACHINES = [{ id: 'l1', name: 'Laser cutter 1', kind: 'Cut' }, { id: 'l2', name: 'Laser cutter 2', kind: 'Cut' }, { id: 'b', name: 'Press brake', kind: 'Bend' }, { id: 'w1', name: 'Welding bay 1', kind: 'Weld' }, { id: 'w2', name: 'Welding bay 2', kind: 'Weld' }, { id: 'p', name: 'Paint booth', kind: 'Paint' }];
+const ORDERS = [['1041', 'Display stands', 'Hartwell Florists', 16], ['1042', 'Roof brackets', 'Ash and Rowe Builders', 24], ['1043', 'Shelf ends', 'City Library', 24], ['1044', 'Van racks', 'Bellbird Couriers', 26], ['1045', 'Roof signs', 'Harbour Taxis', 32], ['1046', 'Bike stands', 'Northgate School', 40], ['1047', 'Gate panels', 'Bright Street Childcare Centre', 40]].map(([id, what, who, due]) => ({ id, what, who, due }));
+const plan = (o, ...l) => l.map(([m, s, len], step) => ({ id: `${o}-${step}`, o, step, m, s, len }));
+let S = { by: 'machine', down: null, ops: [...plan('1041', ['l1', 0, 3], ['b', 3, 2], ['w1', 5, 5], ['p', 10, 3]), ...plan('1042', ['l2', 0, 4], ['b', 5, 4], ['w2', 9, 6], ['p', 15, 3]), ...plan('1043', ['l1', 3, 3], ['b', 9, 3], ['p', 18, 3]), ...plan('1044', ['l2', 4, 5], ['b', 12, 3], ['w1', 15, 7], ['p', 24, 4]), ...plan('1045', ['l1', 6, 3], ['b', 15, 2], ['w2', 17, 3], ['p', 21, 3]), ...plan('1046', ['l1', 9, 5], ['b', 17, 3], ['w1', 22, 6], ['p', 28, 4]), ...plan('1047', ['l2', 9, 5], ['b', 20, 2], ['w2', 22, 5], ['p', 32, 3])] };
+let pick = null;
+const op = (id) => S.ops.find((x) => x.id === id), order = (id) => ORDERS.find((o) => o.id === id), mach = (id) => MACHINES.find((m) => m.id === id), like = (m) => MACHINES.filter((x) => x.kind === mach(m).kind), locked = (x) => x.s < NOW, title = (x) => `${x.o}, ${mach(x.m).kind.toLowerCase()}`;
+/* Put one job somewhere, then push what follows: a machine does one job at a time, and a step waits for the step before it. A job that starts earlier takes the later steps of its order along; nothing else moves earlier by itself. */
+function run(ops, mv) {
+  const old = mv && ops.find((x) => x.id === mv.id), todo = ops.map((x) => (mv && x.id === mv.id ? { ...x, m: mv.m, s: mv.s } : mv && mv.s < old.s && x.o === old.o && x.step > old.step ? { ...x, s: 0 } : { ...x })), done = {}, freeAt = {}, out = [];
+  while (todo.length) {
+    const held = mv && !done[mv.id], ready = todo.filter((x) => !x.step || done[`${x.o}-${x.step - 1}`] !== undefined), can = ready.filter((x) => !(held && x.id !== mv.id && x.m === mv.m && x.s >= mv.s));
+    const soon = (x) => { const s = Math.max(x.s, done[`${x.o}-${x.step - 1}`] ?? 0, freeAt[x.m] ?? 0); return S.down && x.m === S.down.m && s < S.down.to && s + x.len > S.down.from ? S.down.to : s; };
+    const x = (can.length ? can : ready).sort((a, b) => soon(a) - soon(b) || a.s - b.s)[0], s = soon(x); todo.splice(todo.indexOf(x), 1);
+    x.s = s; done[x.id] = freeAt[x.m] = s + x.len; out.push(x);
+  }
+  return out;
+}
+const ends = (ops, o) => Math.max(...ops.filter((x) => x.o === o).map((x) => x.s + x.len)), lates = (ops) => ORDERS.map((o) => ({ o, by: ends(ops, o.id) - o.due })).filter((x) => x.by > 0), sum = (ops) => lates(ops).reduce((n, x) => n + x.by, 0), hrs = (n) => `${Math.round(n * 10) / 10} h`;
+/* the one move that takes away most lateness: every job, on every machine that can do it, in the place of every other job there or when it is ready */
+function advice(ops, forOrder) {
+  const now = sum(ops); let best = null;
+  for (const x of ops) { if (locked(x)) continue; for (const m of like(x.m)) for (const y of ops.filter((o) => o.m === m.id && !locked(o) && o.id !== x.id).map((o) => [o.s, o]).concat([[x.s, null]])) { if (m.id === x.m && !y[1]) continue; const r = run(ops, { id: x.id, m: m.id, s: y[0] }), l = sum(r), own = Math.max(0, ends(r, forOrder) - order(forOrder).due), was = Math.max(0, ends(ops, forOrder) - order(forOrder).due), shift = r.filter((o) => { const p = ops.find((q) => q.id === o.id); return p.s !== o.s || p.m !== o.m; }).length; if (l < now && own < was && (!best || l < best.l || (l === best.l && shift < best.shift))) best = { x, m, s: y[0], y: y[1], l, shift, r }; } }
+  return best;
+}
+const says = (b) => `Move ${title(b.x)} ${b.m.id === b.x.m ? '' : `to ${b.m.name.replace(/^./, (c) => c.toLowerCase())}`}${b.y && b.m.id === b.x.m ? `before ${b.y.o}` : ''}`.replace('  ', ' ');
+const what = (now, next) => { const a = lates(now), b = lates(next), worse = b.filter((x) => x.by > (a.find((y) => y.o === x.o)?.by ?? 0)), better = a.filter((x) => !b.some((y) => y.o === x.o)); return worse.length ? { bad: true, text: `Makes ${worse.map((x) => `${x.o.id} ${hrs(x.by)} late`).join(' and ')}` } : { bad: false, text: b.length ? `${better.length ? `${better.map((x) => x.o.id).join(', ')} on time again. ` : ''}${many(b.length, 'order')} still late` : 'Every order is on time' }; };
+const pc = (h) => `${(h / ALL) * 100}%`, rows = () => (S.by === 'machine' ? MACHINES : ORDERS);
+function lateBox(ops) {
+  const l = lates(ops), show = l.slice(0, 2);
+  $('#late').innerHTML = l.length ? `<ul class="late">${show.map(({ o, by }) => { const b = advice(ops, o.id); return `<li><div><p><b>${o.id} ${o.what}</b> for ${esc(o.who)} is <span class="is-red">${hrs(by)} late</span></p><p class="ui-small ui-muted">Ready ${at(ends(ops, o.id), true)}, promised for ${at(o.due, true)}. ${b ? `${b.l ? `After this move ${hrs(b.l)} late in all.` : 'After this move every order is on time.'}` : 'No single move helps. Work longer, or call the customer.'}</p></div><div class="late__do">${b ? `<button class="ui-btn" type="button" data-advice="${b.x.id}|${b.m.id}|${b.s}" data-k="adv-${o.id}">${says(b)}</button>` : ''}</div></li>`; }).join('')}</ul>${l.length > 2 ? `<p class="ui-small ui-muted" style="margin:8px 0 0">${many(l.length - 2, 'more order')} late: ${l.slice(2).map((x) => x.o.id).join(', ')}</p>` : ''}` : `<p class="fine">${ui.icon('check-circle')}Every order is on time.</p>`;
+}
+/* the bars keep their elements, so they glide to the new place */
+function bars(ops, drag) {
+  const l = lates(ops).map((x) => x.o.id), box = $('#bars');
+  for (const x of ops) {
+    let b = document.getElementById(`op-${x.id}`); if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = `op-${x.id}`; b.dataset.op = x.id; b.dataset.k = `op-${x.id}`; box.append(b); }
+    const o = order(x.o), last = x.step === ops.filter((y) => y.o === x.o).length - 1, late = l.includes(x.o) && last; b.className = `op ${locked(x) ? 'is-locked' : ''} ${late ? 'is-late' : ''} ${pick === x.o ? 'is-pick' : ''} ${drag === x.id ? 'is-drag' : ''}`;
+    const line = S.by === 'machine' ? x.o : mach(x.m).kind, sub = late ? `${hrs(ends(ops, x.o) - o.due)} late` : S.by === 'machine' ? o.what : mach(x.m).name; if (b.dataset.t !== line + sub) { b.dataset.t = line + sub; b.innerHTML = `<b>${line}</b><small>${esc(sub)}</small>`; }
+    b.setAttribute('aria-label', `${x.o} ${o.what}, ${mach(x.m).name}, ${at(x.s)} to ${at(x.s + x.len, true)}${locked(x) ? ', running' : ''}${late ? `, order ${hrs(ends(ops, x.o) - o.due)} late` : ''}`);
+    Object.assign(b.style, { left: `calc(${pc(x.s)} + 1px)`, width: `calc(${pc(x.len)} - 2px)`, top: `${rows().findIndex((r) => r.id === (S.by === 'machine' ? x.m : x.o)) * 52 + 6}px` });
+  }
+  [...ops].sort((a, b) => rows().findIndex((r) => r.id === (S.by === 'machine' ? a.m : a.o)) - rows().findIndex((r) => r.id === (S.by === 'machine' ? b.m : b.o)) || a.s - b.s).forEach((x, i) => { const n = document.getElementById(`op-${x.id}`); if (!drag && box.children[i] !== n) box.insertBefore(n, box.children[i]); });
+}
+const runList = (l) => l.map((x) => { const o = order(x.o), late = ends(S.ops, x.o) - o.due; return `<li><button type="button" data-op="${x.id}"><span><b>${S.by === 'machine' ? `${x.o} ${o.what}` : `${mach(x.m).kind}, ${mach(x.m).name}`}</b></span><small>${hrs(x.len)}</small><small>${at(x.s)} to ${at(x.s + x.len, true)}${locked(x) ? ', running' : ''}</small><small class="${late > 0 ? 'is-red' : ''}">${late > 0 ? `${hrs(late)} late` : `for ${at(o.due, true)}`}</small></button></li>`; }).join('');
+const onRow = (id) => S.ops.filter((x) => (S.by === 'machine' ? x.m : x.o) === id).sort((a, b) => a.s - b.s);
+function render() {
+  lateBox(S.ops); $('#chart').classList.toggle('has-pick', !!pick);
+  $('#hours').innerHTML = DATES.map((d, i) => `<span style="left:${pc(i * 8)};width:${pc(8)}"><b>${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()}</b>8 am to 4 pm</span>`).join('');
+  $('#lanes').innerHTML = `<div class="now" style="left:calc(var(--who) + (100% - var(--who)) * ${NOW / ALL})"></div>` + rows().map((r) => { const l = onRow(r.id), h = l.reduce((n, x) => n + x.len, 0); return `<div class="lane" data-row="${r.id}">${S.by === 'machine' ? `<button class="lane__n" type="button" data-list="${r.id}" data-k="row-${r.id}" aria-label="${r.name}, list of jobs"><b>${r.name}</b><small>${h} of ${ALL} h planned</small></button>` : `<div class="lane__n"><b>${r.id} ${r.what}</b><small>promised ${at(r.due, true)}</small></div>`}<div class="lane__t"><div class="gone" style="width:${pc(NOW)}"></div>${[1, 2, 3, 4].map((n) => `<i style="left:${pc(n * 8)}"></i>`).join('')}${S.by === 'machine' ? (S.down?.m === r.id ? `<div class="down" style="left:${pc(S.down.from)};width:${pc(S.down.to - S.down.from)}"><span>Broken</span></div>` : '') : ''}</div></div>`; }).join('');
+  bars(S.ops); marks();
+  $('#which-l').textContent = S.by === 'machine' ? 'Machine' : 'Order'; const v = $('#which').value, ids = rows().map((r) => r.id); $('#which').innerHTML = rows().map((r) => `<option value="${r.id}">${S.by === 'machine' ? r.name : `${r.id} ${r.what}`}</option>`).join(''); $('#which').value = ids.includes(v) ? v : S.by === 'machine' ? 'p' : '1044'; $('#list').innerHTML = runList(onRow($('#which').value));
+}
+const marks = () => { const o = pick && S.by === 'machine' && order(pick); $('#marks').innerHTML = S.by === 'order' ? ORDERS.map((x, i) => `<span class="due" style="left:calc(${pc(x.due)} - 1px);top:${42 + i * 52 + 3}px"></span>`).join('') : `${o ? `<div class="mark" style="left:${pc(o.due)}"><span>${o.id} promised ${at(o.due, true)}</span></div>` : ''}`; };
+const move = (id, m, s) => { const x = op(id), next = run(S.ops, { id, m, s }), w = what(S.ops, next), y = next.find((o) => o.id === id); act(`${title(x)}: ${m === x.m ? '' : `${mach(m).name}, `}${at(y.s)}. ${w.text}`, () => { S.ops = next; }, `#op-${id}`); };
+/* what happens to a job, and another place for it: the same move without dragging */
+function openJob(id, by) {
+  const x = op(id), o = order(x.o), steps = S.ops.filter((y) => y.o === x.o).sort((a, b) => a.step - b.step), lock = locked(x); pick = x.o; render(); by = small() ? $('#which') : document.getElementById(`op-${id}`);
+  const from = Math.ceil(NOW), opts = Array.from({ length: ALL - from }, (_, i) => from + i); if (!opts.includes(x.s)) opts.unshift(x.s);
+  $('#pop').innerHTML = `<div class="ask"><h2>${o.id} ${o.what}</h2><p class="ui-muted">${esc(o.who)}, promised for ${at(o.due, true)}</p><ol class="steps">${steps.map((y) => `<li class="${y.id === id ? 'is-on' : ''}"><span>${y.step + 1}. ${mach(y.m).name}</span><span>${at(y.s)} to ${at(y.s + y.len, true)}</span></li>`).join('')}</ol>${lock ? '<p>This job is running and stays where it is.</p>' : `<div class="two"><div class="ui-field"><label class="ui-label" for="f-m">Machine</label><span class="ui-select"><select id="f-m">${like(x.m).map((m) => `<option value="${m.id}" ${m.id === x.m ? 'selected' : ''}>${m.name}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="f-s">Start</label><span class="ui-select"><select id="f-s">${opts.map((h) => `<option value="${h}" ${h === x.s ? 'selected' : ''}>${at(h)}</option>`).join('')}</select></span></div></div><p class="note" id="f-n" role="status"></p>`}<div class="ask__foot">${lock ? '' : '<button class="ui-btn ui-btn--primary" type="button" id="f-go">Move</button>'}<button class="ui-btn" type="button" data-ui-close>Close</button></div></div>`;
+  const val = () => [$('#f-m').value, +$('#f-s').value], same = () => val()[0] === x.m && val()[1] === x.s;
+  const look = () => { const next = run(S.ops, { id, m: val()[0], s: val()[1] }), w = what(S.ops, next), y = next.find((z) => z.id === id), n = $('#f-n'); n.classList.toggle('is-no', !same() && w.bad); n.textContent = same() ? 'Choose another machine or start.' : `${y.s !== val()[1] ? `Starts ${at(y.s)}, when ${y.step && ends(next.filter((z) => z.o === y.o && z.step < y.step), y.o) === y.s ? 'the step before is ready' : 'the machine is free'}. ` : ''}${w.text}.`; $('#f-go').setAttribute('aria-disabled', same()); };
+  if (!lock) { look(); $('#f-m').onchange = $('#f-s').onchange = look; $('#f-go').onclick = () => { if (same()) return $('#f-s').focus(); const v = val(); ui.hide($('#pop')); move(id, ...v); }; }
+  ui.show($('#pop'), by, { align: 'start' }); (lock ? $('#pop [data-ui-close]') : $('#f-m')).focus({ focusVisible: false });
+}
+function openList(m, by) { $('#pop').innerHTML = `<div class="ask"><h2>${mach(m).name}, in this order</h2><ol class="run">${runList(onRow(m))}</ol></div>`; ui.show($('#pop'), by, { align: 'start' }); }
+/* one change: do it, draw it, say it, offer the way back. S is the state of the option, render() draws it */
+function act(text, fn, to) {
+  const before = JSON.stringify(S); fn(); redraw(); if (to && (document.activeElement === document.body || !document.activeElement?.offsetParent)) $$(to).find((n) => n.offsetParent)?.focus({ preventScroll: true, focusVisible: false }); ui.toast.clear();
+  ui.toast(text, { ms: 10000, action: 'Undo', onAction() { S = JSON.parse(before); if (S.sel && S.sel !== 'cover') S.sel = null; redraw(); ui.say('Undone'); } });
+}
+function redraw() {
+  const k = document.activeElement?.closest?.('[data-k]')?.dataset.k; render();
+  if (k) $$(`[data-k="${k}"]`).find((n) => n.offsetParent)?.focus({ preventScroll: true });
+}
+/* dragging with a mouse or a pen; a finger chooses and taps instead */
+function drags(root, pick, o) {
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button || e.pointerType === 'touch') return; const it = pick(e); if (!it) return;
+    const x = e.clientX, y = e.clientY; let on = false;
+    const move = (ev) => { if (!on) { if (Math.hypot(ev.clientX - x, ev.clientY - y) < 5) return; on = true; document.body.classList.add('is-dragging'); o.begin?.(it); } ev.preventDefault(); o.move(it, ev); };
+    const stop = (ok, ev) => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', no); removeEventListener('keydown', esc_, true);
+      if (!on) return; document.body.classList.remove('is-dragging');
+      const eat = (c) => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', eat, { capture: true, once: true }); setTimeout(() => removeEventListener('click', eat, true), 50);
+      /* a panel opened during pointerup is closed by that same pointerup, so drop a moment later */
+      ok ? setTimeout(() => o.drop(it, ev)) : o.cancel?.(it);
+    };
+    const up = (ev) => stop(true, ev), no = (ev) => stop(false, ev), esc_ = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); stop(false, ev); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', no); addEventListener('keydown', esc_, true);
+  });
+}
+
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-advice]'), o = e.target.closest('[data-op]'), l = e.target.closest('[data-list]'); if (a) { const [id, m, s] = a.dataset.advice.split('|'); pick = null; move(id, m, +s); } else if (o) { const id = o.dataset.op; if (o.closest('#pop')) ui.hide($('#pop')); setTimeout(() => openJob(id)); } else if (l) openList(l.dataset.list, l); });
+$('#pop').addEventListener('toggle', (e) => { if (e.newState === 'closed') setTimeout(() => { if ($('#pop').matches(':popover-open')) return; pick = null; $('#chart').classList.remove('has-pick'); bars(S.ops); marks(); }); });
+$('#by').addEventListener('ui:change', (e) => { S.by = e.detail.value; pick = null; render(); }); $('#which').onchange = render;
+let tag = null;
+drags(document.body, (e) => { const n = e.target.closest('#bars [data-op]'); return n && !locked(op(n.dataset.op)) ? { id: n.dataset.op, x: e.clientX, w: $('#bars').offsetWidth } : null; }, {
+  begin(it) { pick = op(it.id).o; $('#chart').classList.add('has-pick'); tag = document.createElement('div'); tag.className = 'tag'; document.body.append(tag); marks(); },
+  move(it, e) {
+    const x = op(it.id), row = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.classList.contains('lane'))?.dataset.row, m = S.by === 'machine' && row ? row : x.m, ok = like(x.m).some((y) => y.id === m), s = Math.max(Math.ceil(NOW), Math.min(ALL - 1, Math.round((x.s + ((e.clientX - it.x) / it.w) * ALL) * 2) / 2));
+    const next = ok ? run(S.ops, { id: it.id, m, s }) : S.ops; it.to = ok ? [m, s] : null; bars(next, it.id); $$('.lane').forEach((n) => n.classList.toggle('is-aim', S.by === 'machine' && like(x.m).some((y) => y.id === n.dataset.row))); tag.textContent = ok ? `${at(next.find((y) => y.id === it.id).s)}. ${what(S.ops, next).text}` : `${mach(m).name} cannot ${mach(x.m).kind.toLowerCase()}`; tag.style.translate = `${Math.min(innerWidth - tag.offsetWidth - 8, e.clientX + 14)}px ${e.clientY + 18}px`;
+  },
+  drop(it) { this.cancel(); if (it.to && (it.to[0] !== op(it.id).m || it.to[1] !== op(it.id).s)) move(it.id, ...it.to); }, cancel() { tag.remove(); pick = null; $$('.is-aim').forEach((n) => n.classList.remove('is-aim')); render(); },
+});
+document.addEventListener('ui:state', () => { const s = ui.state;
+  if (s === 'all-on-time') { const b = advice(S.ops, '1044'); if (b) S.ops = b.r; } if (s === 'by-order') { S.by = 'order'; $$('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'order')); }
+  if (s === 'machine-broken') { S.down = { m: 'w1', from: 2, to: 16 }; S.ops = run(S.ops); }
+  render(); queueMicrotask(() => { if (s === 'job-open') openJob('1044-3'); if (s === 'machine-list') openList('p', small() ? $('#which') : $('[data-list="p"]')); });
+});
+</script>
+</body>
+</html>

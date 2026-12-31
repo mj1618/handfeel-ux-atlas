@@ -3,7 +3,7 @@
 
 One row per video or post: who can see it, views, and comments to answer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Creators, shops and editors with ten to thousands of posts on one channel.
@@ -81,3 +81,4 @@ Rows become cards: picture and title, views at the right, date and comments unde
 - [Article list with quick edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/article-list-with-quick-edit.md) in Content management pages: All articles in one table by state; change title, day or writer right in the row.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md): Find the right picture, see if it may be used, and put it to work.
+- Alternative to [One post in full: where people stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/one-post-in-full.md): One article or episode: a curve of who is still there, and the part where most leave.

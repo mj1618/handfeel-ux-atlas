@@ -72,4 +72,4 @@ One block per channel with four lines: both rules, the difference and back per $
 ## Also consider
 
 - [Paths before the sale](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-paths/paths-before-the-sale.md): Each row shows the channels people met before they bought, with the credit written on each.
-- [Diverging bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/diverging-bar-chart.md) in Radar, Sankey, diverging and state charts: Bars go right when over plan and left when under, from one line in the middle.
+- [Diverging bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/diverging-bar-chart.md) in Radar, Sankey, Venn, diverging and state charts: Bars go right when over plan and left when under, from one line in the middle.

@@ -3,7 +3,7 @@
 
 What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Open days, trainings, customer evenings, online talks and anything with a day and a number of places.
@@ -97,3 +97,4 @@ Yes goes across, Maybe and No share the line below. All three are in reach of th
 - [Meeting invitation in the inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/invitation-with-answers.md) in Inbox pages: The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash.
 - [Webinar registration page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
 - [Promotion with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/promotion-with-an-end.md): A large headline with the offer, the last day right below it, one button and the terms.
+- Alternative to [Referral invitation email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/invitation-from-a-friend.md): A friend’s name and own words come first, then what you both get and one button.

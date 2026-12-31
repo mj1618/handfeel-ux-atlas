@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full set of colours from one</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 24px; } .stage > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; } .head .ui-field { flex: 0 1 220px; min-width: 0; } .head .ui-control { padding-left: 6px; } .head > .ui-btn { margin-left: auto; }
+.sw { position: relative; flex: none; width: 26px; height: 26px; border-radius: 5px; background: var(--base); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 22%, transparent); } .sw input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .sw:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cap { margin: 0 0 8px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.ramps { display: grid; gap: 12px; } .ramp { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 12px; } .ramp > b { font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.steps { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 2px; } .steps button { position: relative; height: 44px; padding: 0; border: 0; background: var(--c); color: var(--on); font: inherit; font-size: var(--fs-12); font-variant-numeric: tabular-nums; cursor: pointer; } .steps button:first-child { border-radius: var(--r-md) 0 0 var(--r-md); } .steps button:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+.steps button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; z-index: 1; } .steps .is-base::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--on); }
+.modes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; } .modes > * { min-width: 0; }
+/* The parts wear the new colours, not those of this page */
+.ex { display: grid; gap: 14px; padding: 22px; border-radius: var(--r-lg); background: var(--e-page); color: var(--e-text); box-shadow: inset 0 0 0 1px var(--e-line); } .ex p { margin: 0; } .ex .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .ex .top b { font-size: var(--fs-16); }
+.ex .tag { padding: 2px 8px; border-radius: 5px; background: var(--e-soft); color: var(--e-onsoft); font-size: var(--fs-13); font-weight: var(--fw-medium); } .ex .mut { color: var(--e-muted); } .ex .fld { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; border: 1px solid var(--e-edge); border-radius: var(--r-md); background: var(--e-card); } .ex .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; } .ex .btn { padding: 8px 16px; border-radius: var(--r-md); background: var(--e-btn); color: var(--e-onbtn); font-weight: var(--fw-medium); } .ex .lnk { color: var(--e-link); text-decoration: underline; text-underline-offset: 3px; }
+.pairs { list-style: none; margin: 10px 0 0; padding: 0; } .pairs li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 44px; border-bottom: 1px solid var(--line); } .pairs i { display: grid; place-items: center; height: 26px; border-radius: 5px; background: var(--b); color: var(--f); font-style: normal; font-weight: var(--fw-strong); font-size: var(--fs-13); box-shadow: inset 0 0 0 1px var(--line); }
+.pairs .r { display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); } .pairs .r span { display: inline-flex; align-items: center; gap: 4px; } .pairs .is-bad .r span { color: var(--warn); font-weight: var(--fw-medium); } .pairs li > span { overflow-wrap: anywhere; }
+#code .ui-segment { margin-bottom: 12px; } #code pre { max-height: 46vh; overflow: auto; margin: 0; }
+@media (max-width: 760px) { .stage { padding: 20px 16px; } .modes { grid-template-columns: minmax(0, 1fr); gap: 28px; } .head .ui-field { flex: 1 1 160px; } .head > .ui-btn { margin-left: 0; } .ramp { grid-template-columns: minmax(0, 1fr); gap: 4px; } .steps button { height: 48px; font-size: 0; } .pairs li { padding: 6px 0; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+  <h1 class="ui-sr">Full set of colours from one</h1>
+  <div class="head">
+    <div class="ui-field"><label class="ui-label" for="hex">Your colour</label><div class="ui-control"><span class="sw"><input type="color" id="pick" aria-label="Choose a colour"></span><input class="ui-input" id="hex" autocomplete="off" spellcheck="false" aria-describedby="err"></div></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="code" id="get">Copy the set</button>
+    <p class="ui-error" id="err" style="flex-basis:100%;margin:0" hidden><i data-ui-icon="alert sm"></i><span>Use 6 letters or numbers, such as #E8702A</span></p>
+  </div>
+  <section class="ramps" aria-label="All steps"><div class="ramp"><b>Brand</b><div class="steps" id="brand"></div></div><div class="ramp"><b>Grey</b><div class="steps" id="grey"></div></div><p class="ui-small ui-muted" style="margin:0" id="note"></p></section>
+  <div class="modes" id="modes"></div>
+<!-- handfeel:component:end -->
+</main>
+<dialog class="ui-dialog" id="code"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Copy the set</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="warn" class="ui-small" style="margin:0 0 12px"></p><span class="ui-segment" role="group" aria-label="Written as" id="as"><button aria-pressed="true" data-value="css">CSS</button><button aria-pressed="false" data-value="json">JSON</button></span><div class="ui-code"><pre id="out" tabindex="0"></pre></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-copy="#out">Copy code</button></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950], LIGHT = [.975, .945, .895, .825, .74, .655, .565, .48, .4, .32, .235], hash = '#';
+  /* ---- Colour sums: hex to lightness, strength and hue (OKLCH) and back ---- */
+  const lin = (v) => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, gam = (v) => v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055;
+  const rgb = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  function toLch(h) { const [r, g, b] = rgb(h).map(lin), l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b), A = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, B = .0259040371 * l + .7827717662 * m - .808675766 * s; return [.2104542553 * l + .793617785 * m - .0040720468 * s, Math.hypot(A, B), Math.atan2(B, A)]; }
+  function raw(L, C, H) { const a = C * Math.cos(H), b = C * Math.sin(H), l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3; return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s]; }
+  /* A colour the screen cannot show gets weaker until it can: its lightness and hue stay */
+  function toHex(L, C, H) { let c = C, v = raw(L, c, H); while (c > .001 && v.some((x) => x < -.0005 || x > 1.0005)) { c -= .002; v = raw(L, Math.max(0, c), H); } return v.map((x) => Math.round(gam(Math.min(1, Math.max(0, x))) * 255).toString(16).padStart(2, '0')).join('').toUpperCase(); }
+  const lum = (h) => { const [r, g, b] = rgb(h).map(lin); return .2126 * r + .7152 * g + .0722 * b; }, ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const WHITE = 'FFFFFF', NEED = 4.5, css = (h) => hash + h, best = (h) => ratio(h, WHITE) >= ratio(h, '16181A') ? WHITE : '16181A';
+  const read = (t) => { let v = t.trim().replace(/^#/, ''); const f = v.match(/^rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/i); if (f) return f.slice(1).map((n) => Math.min(255, +n).toString(16).padStart(2, '0')).join('').toUpperCase(); if (/^[0-9a-f]{3}$/i.test(v)) v = [...v].map((c) => c + c).join(''); return /^[0-9a-f]{6}$/i.test(v) ? v.toUpperCase() : null; };
+
+  let base = 'E8702A', brand, grey, home, fixed = {};
+  function build() {
+    const [L, C, H] = toLch(base); home = LIGHT.reduce((b, l, i) => Math.abs(l - L) < Math.abs(LIGHT[b] - L) ? i : b, 0);
+    /* Full strength in the middle, weaker towards white and black. The colour that was given stands untouched on the step nearest to it. */
+    const curve = (l) => l > .9 ? (1 - l) / .1 * .55 + .02 : l > .6 ? 1 : .45 + .55 * Math.max(0, l - .2) / .4;
+    brand = LIGHT.map((l, i) => i === home ? base : toHex(l, C * Math.min(1, curve(l)), H)); grey = LIGHT.map((l) => toHex(l, Math.min(.008, C * .08) * (l > .9 ? .5 : 1), H));
+  }
+  const S = (n) => STEPS.indexOf(n);
+  /* Which step does which job. A press on Fix moves one job to the nearest step that can be read. */
+  function roles(mode) {
+    const d = mode === 'dark', b = (n) => brand[S(n)], g = (n) => grey[S(n)], btn = d ? Math.min(home, S(500)) : Math.max(home, S(200));
+    const r = d ? { page: g(950), card: g(900), text: g(100), muted: g(400), line: g(800), edge: g(500), btn: brand[btn], onbtn: WHITE, link: b(400), soft: b(900), onsoft: b(200) } : { page: WHITE, card: WHITE, text: g(900), muted: g(600), line: g(200), edge: g(500), btn: brand[btn], onbtn: WHITE, link: brand[btn], soft: b(100), onsoft: b(700) };
+    if (d) r.onbtn = g(950);
+    for (const k in fixed) { const [m, key] = k.split('.'); if (m === mode) r[key] = fixed[k]; } return r;
+  }
+  const PAIRS = [['onbtn', 'btn', 'Button text'], ['link', 'page', 'Link'], ['onsoft', 'soft', 'Label'], ['text', 'page', 'Text'], ['muted', 'page', 'Second line']];
+  function repair(mode, key, on) { const r = roles(mode); if (key === 'onbtn') return best(r.btn) === WHITE ? WHITE : grey[S(950)]; const set = key === 'muted' || key === 'text' ? grey : brand, from = set.indexOf(r[key]); return set.map((h, i) => [h, Math.abs(i - from)]).filter(([h]) => ratio(h, r[on]) >= NEED).sort((a, b) => a[1] - b[1])[0]?.[0] ?? (mode === 'dark' ? WHITE : grey[S(950)]); }
+  const bad = () => ['light', 'dark'].flatMap((m) => { const r = roles(m); return PAIRS.filter(([f, b]) => ratio(r[f], r[b]) < NEED).map((p) => [m, ...p]); });
+  const nameOf = (h) => h === WHITE ? 'white' : brand.includes(h) ? 'brand ' + STEPS[brand.indexOf(h)] : 'grey ' + STEPS[grey.indexOf(h)];
+
+  function draw() {
+    build(); document.documentElement.style.setProperty('--base', css(base)); $('pick').value = css(base);
+    const row = (set, n) => set.map((h, i) => `<button type="button" class="${n === 'brand' && i === home ? 'is-base' : ''}" style="--c:${css(h)};--on:${css(best(h))}" data-h="${h}" aria-label="Copy ${n} ${STEPS[i]}, ${css(h)}${n === 'brand' && i === home ? ', your colour' : ''}">${STEPS[i]}</button>`).join('');
+    $('brand').innerHTML = row(brand, 'brand'); $('grey').innerHTML = row(grey, 'grey'); $('note').textContent = `Your colour is brand ${STEPS[home]}, unchanged. Press a step to copy its code.`;
+    drawModes();
+  }
+  function drawModes() {
+    $('modes').innerHTML = ['light', 'dark'].map((m) => { const r = roles(m), v = Object.entries(r).map(([k, h]) => `--e-${k}:${css(h)}`).join(';');
+      return `<section aria-label="${m === 'dark' ? 'Dark' : 'Light'}"><h2 class="cap">${m === 'dark' ? 'Dark' : 'Light'}</h2><div class="ex" style="${v}"><div class="top"><b>Invoice INV-2046</b><span class="tag">Due soon</span></div><p class="mut">Okafor and Daughters, due 11 January</p><div class="fld"><span>Amount</span><span class="ui-num">$2,310.00</span></div><div class="row"><span class="btn">Send invoice</span><span class="lnk">View online</span></div></div>
+      <ul class="pairs" aria-label="Can it be read? ${m}">${PAIRS.map(([f, b, n]) => { const q = ratio(r[f], r[b]), no = q < NEED, was = fixed[`${m}.${f}`]; return `<li class="${no ? 'is-bad' : ''}"><i style="--f:${css(r[f])};--b:${css(r[b])}" aria-hidden="true">Aa</i><span>${n} <span class="ui-small ui-muted">${nameOf(r[f])} on ${nameOf(r[b])}</span></span><span class="r"><span class="ui-num">${no ? ui.icon('alert', 'sm') + 'Hard to read ' : ''}${(Math.floor(q * 10) / 10).toFixed(1)}</span>${no ? `<button class="ui-btn ui-btn--sm" type="button" data-fix="${m}.${f}.${b}" aria-label="Fix ${n.toLowerCase()} in ${m}">Fix</button>` : was ? `<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-back="${m}.${f}" aria-label="Undo fix of ${n.toLowerCase()} in ${m}">Undo</button>` : ''}</span></li>`; }).join('')}</ul></section>`; }).join('');
+  }
+  $('modes').onclick = (e) => { const b = e.target.closest('[data-fix], [data-back]'); if (!b) return; let k; if (b.dataset.fix) { const [m, f, on] = b.dataset.fix.split('.'); k = `${m}.${f}`; fixed[k] = repair(m, f, on); const r = roles(m); ui.say(`Now ${nameOf(fixed[k])}, contrast ${ratio(r[f], r[on]).toFixed(1)}`); } else { k = b.dataset.back; delete fixed[k]; } drawModes(); $('modes').querySelector(`[data-back="${k}"], [data-fix^="${k}."]`)?.focus({ preventScroll: true }); };
+  document.querySelector('.ramps').onclick = async (e) => { const b = e.target.closest('[data-h]'); if (!b) return; try { await navigator.clipboard.writeText(css(b.dataset.h)); } catch { /* the clipboard is closed to this frame */ } ui.toast(`Copied ${css(b.dataset.h)}`, { replace: true }); };
+  const take = (h) => { if (h !== base) { base = h; fixed = {}; } draw(); }, wrong = (no) => { $('err').hidden = !no; no ? $('hex').setAttribute('aria-invalid', 'true') : $('hex').removeAttribute('aria-invalid'); };
+  $('hex').oninput = () => { const h = read($('hex').value); if (h) { wrong(false); take(h); } }; $('hex').onchange = () => { const h = read($('hex').value); wrong(!h); if (h) ui.write($('hex'), css(h)); }; $('hex').onfocus = () => $('hex').select();
+  $('pick').oninput = () => { wrong(false); $('hex').value = $('pick').value.toUpperCase(); take($('hex').value.slice(1)); };
+
+  let as = 'css';
+  function write() {
+    const names = { page: 'page', card: 'card', text: 'text', muted: 'text-muted', line: 'line', edge: 'field-line', btn: 'button', onbtn: 'on-button', link: 'link', soft: 'label', onsoft: 'on-label' }, ref = (h) => h === WHITE ? null : (brand.includes(h) ? 'brand-' + STEPS[brand.indexOf(h)] : 'grey-' + STEPS[grey.indexOf(h)]);
+    const steps = [['brand', brand], ['grey', grey]], jobs = (m) => Object.entries(roles(m)).map(([k, h]) => [names[k], ref(h), h]);
+    $('out').textContent = as === 'css' ? `:root {\n${steps.map(([n, s]) => s.map((h, i) => `  --${n}-${STEPS[i]}: ${css(h)};`).join('\n')).join('\n')}\n\n${jobs('light').map(([k, r, h]) => `  --${k}: ${r ? `var(--${r})` : css(h)};`).join('\n')}\n}\n\n[data-theme="dark"] {\n${jobs('dark').map(([k, r, h]) => `  --${k}: ${r ? `var(--${r})` : css(h)};`).join('\n')}\n}`
+      : JSON.stringify({ ...Object.fromEntries(steps.map(([n, s]) => [n, Object.fromEntries(s.map((h, i) => [STEPS[i], css(h)]))])), ...Object.fromEntries(['light', 'dark'].map((m) => [m, Object.fromEntries(jobs(m).map(([k, r, h]) => [k, r ? `{${r.replace('-', '.')}}` : css(h)]))])) }, null, 2);
+    const n = bad().length; $('warn').innerHTML = n ? `${n} ${n === 1 ? 'pair is' : 'pairs are'} still hard to read. <button class="ui-link" type="button" id="fixall">Fix ${n === 1 ? 'it' : 'them'} first</button>` : 'All text in the set can be read.';
+  }
+  $('code').addEventListener('ui:open', write); $('as').addEventListener('ui:change', (e) => { as = e.detail.value; write(); });
+  $('warn').onclick = (e) => { if (e.target.id !== 'fixall') return; bad().forEach(([m, f, on]) => { fixed[`${m}.${f}`] = repair(m, f, on); }); drawModes(); write(); $('out').focus(); };
+
+  const s = ui.state; if (s === 'easy-to-read') base = '0B7A82'; if (s === 'very-light') base = 'F0D44A'; if (s === 'grey') base = '6B7075';
+  if (s === 'fixed') { build(); bad().forEach(([m, f, on]) => { fixed[`${m}.${f}`] = repair(m, f, on); }); }
+  $('hex').value = css(base); draw(); if (s === 'wrong-code') { $('hex').value = '#E8702'; wrong(true); } if (s === 'code') queueMicrotask(() => ui.open('code'));
+});
+</script>
+</body>
+</html>

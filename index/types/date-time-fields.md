@@ -3,8 +3,8 @@
 
 Let someone enter a date, a time or a length, and see what was understood.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: date-time-fields/month-or-quarter, date-time-fields/type-it-in-words, date-time-fields/several-separate-days, date-time-fields/backdate-an-entry, date-time-fields/as-exact-as-you-know.
-14 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: date picker, datepicker, calendar input, time picker, timepicker, datetime input, date of birth field, due date, deadline, duration field, time zone picker, segmented date field, inline calendar, relative date, offset date, days before, dependent date, linked dates, month picker, quarter picker, year picker, month input, fiscal quarter, financial year, accounting period, reporting period, natural language date, type a date in words, smart date input, date phrase input, multi date picker, multiple dates, several dates, partial date, approximate date, fuzzy date, unknown day, year only, backdate, backdated entry, late entry, record in the past, effective date, entered late, log past activity.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: date-time-fields/month-or-quarter, date-time-fields/type-it-in-words, date-time-fields/several-separate-days, date-time-fields/backdate-an-entry, date-time-fields/as-exact-as-you-know, date-time-fields/another-calendar-system.
+15 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: date picker, datepicker, calendar input, time picker, timepicker, datetime input, date of birth field, due date, deadline, duration field, time zone picker, segmented date field, inline calendar, relative date, offset date, days before, dependent date, linked dates, month picker, quarter picker, year picker, month input, fiscal quarter, financial year, accounting period, reporting period, natural language date, type a date in words, smart date input, date phrase input, multi date picker, multiple dates, several dates, partial date, approximate date, fuzzy date, unknown day, year only, backdate, backdated entry, late entry, record in the past, effective date, entered late, log past activity, Hijri date picker, Hijri calendar, Jalali date picker, Persian calendar, Hebrew calendar, Buddhist calendar, non-Gregorian calendar, calendar systems, Japanese era date, wareki, imperial year, era year field, Minguo year, Bikram Sambat.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -23,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people may only remember the year or the month: **Approximate date field** (`as-exact-as-you-know`). Nobody has to invent a day, and a guess stays marked as a guess.
 - If people think in words: fri, next friday, in 3 weeks: **Date typed in words** (`type-it-in-words`). Suggestions show the date each reading gives before it is taken. Where a calendar must be there too, the date input reads the same words.
 - If people write something down after it happened: a call, a payment, a stock count: **Backdated entry** (`backdate-an-entry`). Now is ready to go, Earlier takes two boxes, and the list shows both times, so nobody has to pretend.
+- If people count their days in another calendar: Hijri, Persian, Hebrew, Buddhist or by era: **Date in another calendar (Hijri, Persian, era)** (`another-calendar-system`). They choose in their own calendar and see the common date beside it. You store one date.
 
 ## Compare
 
@@ -42,6 +43,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Time with time zone | One time, two places | Type on either clock | One moment or weekly | 1 to 4 keys | Good: two rows |
 | Backdated entry | Something that already happened | Now, or a day and time | The last 30 days | None for now, 6 keys else | Good: one column |
 | Approximate date field | A year, month or day | Type what you know | Any year in the past | 4 keys for a year | Good: number keys, two rows |
+| Date in another calendar (Hijri, Persian, era) | One date, in your calendar | Type, or pick from its month | Within a few years | 4 keys or 2 presses | Good: field first |
 
 ## Options
 
@@ -115,6 +117,11 @@ Log something as Now or Earlier. A late entry shows when it happened and when it
 Give a year, or month and year, when the day is unknown; add About, Before or After. Best for: Things people half remember: when it was bought, installed or began, earlier jobs, medical and family history, archives. Avoid when: The exact day decides something, such as a contract, a booking or an age check. Then ask for the document, not for a guess.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/as-exact-as-you-know.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/as-exact-as-you-know.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/as-exact-as-you-know-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/as-exact-as-you-know.html)
 
+### 15. Date in another calendar (Hijri, Persian, era) (`another-calendar-system`)
+
+Pick the day in the Hijri, Persian, Hebrew or era calendar, with the common date shown beside it. Best for: Products used in the Gulf, Iran, Israel, Thailand, Japan or Taiwan, and forms for authorities there. Avoid when: All your readers use the common calendar: then a second one only confuses.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/another-calendar-system.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/another-calendar-system.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/previews/another-calendar-system-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/date-time-fields/another-calendar-system.html)
+
 ## Pitfalls
 
 - Opening the calendar as soon as the field gets focus: it covers the form and fights everybody who came to type.
@@ -138,6 +145,8 @@ Give a year, or month and year, when the day is unknown; add About, Before or Af
 - Reading every word that could be a date: "the march report" then gets a due date. Take only what is certain, and let people say it is not one.
 - Saving "2019" as 1 January 2019. Later nobody can tell a known day from an invented one.
 - Overwriting the time of entry with the time it happened. Keep both, and show both when they are far apart.
+- Storing 8/12/1448 as text. Keep one common date and write it in the calendar of the reader.
+- Working out months of another calendar by a rule of your own. Take them from the platform: they have 29 or 30 days, in no simple order.
 
 ## Test results
 

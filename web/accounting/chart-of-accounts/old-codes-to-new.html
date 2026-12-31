@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match old account codes to new ones</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1:focus, h2:focus { outline: 0; } .ui-page > * { min-width: 0; }
+  .ui-page { gap: var(--sp-5); max-width: 1180px; margin-inline: auto; } h2, p { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .code { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8); align-items: start; } .cols > * { min-width: 0; } .proof { position: sticky; top: 16px; display: grid; gap: var(--sp-3); }
+  .cols section > *, .bar > * { min-width: 0; } .ui-figs { max-width: 100%; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) 104px 20px minmax(0, 1.05fr); gap: 0 var(--sp-3); align-items: center; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line); } .rows small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .rows .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .rows .ar { color: var(--text-muted); } .rows .hd { min-height: 32px; font-size: var(--fs-13); color: var(--text-muted); }
+  .tw { min-width: 0; } .to { width: 100%; min-width: 0; justify-content: space-between; text-align: left; } .to span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .to.is-none { border-color: var(--bad); border-style: dashed; } .to.is-ok { border-color: transparent; background: none; } .to.is-ok:hover { border-color: var(--line-press); }
+  .why { grid-column: 4; display: flex; align-items: center; gap: 4px var(--sp-3); padding-top: 4px; font-size: var(--fs-13); } .why.is-bad { color: var(--warn); } .why .ui-btn { color: var(--text); flex: none; } .why > span { flex: 1 1 0; min-width: 0; }
+  .new li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 110px; } .new .none { color: var(--text-muted); } .hd2 { padding-top: var(--sp-5); font-weight: var(--fw-strong); }
+  .pf { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .pf :is(th, td) { height: 34px; padding: 0 0 0 10px; text-align: right; font-weight: inherit; border-bottom: 1px solid var(--line); white-space: nowrap; } .pf :is(th, td):first-child { text-align: left; padding-left: 0; } .pf thead th { color: var(--text-muted); font-size: var(--fs-13); } .pf .is-off td:last-child { color: var(--bad); font-weight: var(--fw-strong); } .say { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); display: flex; gap: 8px; align-items: center; } .say.is-ok { color: var(--good); }
+  .in { display: grid; gap: var(--sp-5); max-width: 720px; } .in textarea { min-height: 200px; font-family: var(--font-mono); font-size: var(--fs-13); white-space: pre; }
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } .proof { position: static; order: -1; } }
+  @media (max-width: 640px) { .ui-pagehead__title { flex: 1 0 100%; } .ui-pagehead__actions { flex-wrap: wrap; } .bar > * { max-width: 100%; } .rows:not(.new) li { grid-template-columns: 20px minmax(0, 1fr) 96px; row-gap: 4px; padding: 10px 0; } .rows:not(.new) li > :first-child { grid-column: 1 / 3; grid-row: 1; } .rows:not(.new) .n { grid-column: 3; grid-row: 1; } .rows:not(.new) .ar { grid-column: 1; grid-row: 2; } .rows:not(.new) .tw { grid-column: 2 / 4; grid-row: 2; } .why { grid-column: 2 / 4; } .rows .hd { display: none; } .new li { grid-template-columns: minmax(0, 1fr) auto; } .new li > :nth-child(2) { grid-column: 1; } .new li > .n { grid-column: 2; grid-row: 1; } .new .hd2 > * { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Match old accounts to new ones</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="file"><i data-ui-icon="table"></i>From a spreadsheet</button><button class="ui-btn ui-btn--primary" id="move">Move the books</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <section class="in" id="in" hidden><label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop the list of old accounts here</b><span>Excel or CSV, up to 5 MB</span><input type="file" aria-label="Choose the list" id="drop"></label><div class="ui-field"><label class="ui-label" for="x">Or paste it</label><textarea class="ui-textarea" id="x" spellcheck="false" aria-describedby="x-h x-e"></textarea><p class="ui-help" id="x-h">One account per line: old code, name, balance, and the new code if you know it. Money you owe and income have a minus.</p><p class="ui-error" id="x-e" hidden></p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="x-go">Read the list</button><button class="ui-btn" id="x-ex">Fill in an example</button><button class="ui-btn ui-btn--ghost" id="x-no">Cancel</button></div></section>
+  <div class="cols" id="work"><section class="ui-stack">
+      <div class="bar"><div class="ui-figs" role="tablist" aria-label="Which accounts" id="figs"></div><span class="ui-segment" role="group" aria-label="Seen from" id="side"><button type="button" data-value="old" aria-pressed="true">Old accounts</button><button type="button" data-value="new" aria-pressed="false">New accounts</button></span></div>
+      <div id="list"></div></section>
+    <aside class="proof" aria-label="Proof"><p class="say" id="say" role="status"></p><table class="pf" id="pf"></table><p class="ui-small ui-muted">Balances since 1 July 2026, moving over on 1 January 2027.</p></aside></div>
+  <div class="ui-empty" id="done" hidden><i data-ui-art="done"></i><h2>The books have moved</h2><p id="done-p"></p><div class="ui-empty__actions"><button class="ui-btn" id="undo">Undo the move</button></div></div>
+</main>
+<div class="ui-menu" id="pick" popover aria-label="New account"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Code or name" aria-label="Find a new account"></label><div role="menu" aria-label="New accounts" id="pick-l"></div><p class="ui-menu__none" hidden>No account like that</p></div>
+<script>
+/* The bakery of the other options moves from its old program to the new list of accounts. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, N = (n) => ui.money(n, ''), round = (n) => Math.round(n * 100) / 100, many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const KIND = { A: 'Assets', L: 'Liabilities', Q: 'Equity', I: 'Income', C: 'Costs' }, ONE = { A: 'an asset', L: 'a liability', Q: 'equity', I: 'income', C: 'a cost' };
+const NEW = `1110|Everyday account 4471|A
+1120|Tax savings 2216|A
+1130|Cash in the till|A
+1210|Owed by customers|A
+1220|Stock of ingredients|A
+1230|Rental bond|A
+1510|Ovens and mixers|A
+1520|Delivery van|A
+1590|Depreciation so far|A
+2110|Business card 8830|L
+2120|Owed to suppliers|L
+2130|GST to pay|L
+2140|Tax held back from wages|L
+2150|Super to pay|L
+2210|Van loan|L
+3100|Money put in by the owner|Q
+3200|Money taken out by the owner|Q
+3900|Profit from earlier years|Q
+4110|Bread|I
+4120|Cakes and pastries|I
+4130|Coffee and drinks|I
+4200|Wholesale sales|I
+4300|Event catering|I
+4900|Interest|I
+5100|Ingredients|C
+5200|Packaging|C
+6110|Wages|C
+6120|Super|C
+6210|Rent|C
+6220|Power and gas|C
+6230|Repairs and maintenance|C
+6310|Van fuel|C
+6320|Parking and tolls|C
+6410|Phone and internet|C
+6610|Interest on the van loan|C`.split('\n').map((l) => { const [c, n, k] = l.split('|'); return { c, n, k }; });
+/* old code, name, balance (minus: owed or income), new code, how it was found */
+const OLD = `1-1100|Cheque account 4471|48210.66|1110|Same bank account number
+1-1150|Savings 2216|21400|1120|Same bank account number
+1-1190|Till float|350|1130|Similar name
+1-1300|Accounts receivable|9846|1210|Usual pair
+1-1400|Inventory|6120|1220|Usual pair
+1-1700|Bond, Smith Street|8700|1230|Similar name
+1-1810|Bakery equipment|64500|1510|Similar name
+1-1820|Motor vehicles|38900|1520|Usual pair
+1-1890|Accumulated depreciation|-27450|1590|Similar name
+2-2100|Credit card 8830|-1284.35|2110|Same card number
+2-2200|Accounts payable|-7412.9|2120|Usual pair
+2-2310|GST collected|-9305.2|2130|Similar name
+2-2330|GST paid|3200|2130|Similar name
+2-2410|PAYG withheld|-8214|2140|Usual pair
+2-2420|Superannuation payable|-1902.4|2150|Similar name
+2-2700|Van finance|-22640|2210|Similar name
+3-1000|Owner capital|-60000|3100|Usual pair
+3-2000|Drawings|24000|3200|Usual pair
+3-8000|Retained earnings||3900|Usual pair
+4-1000|Bread sales|-98420.5|4110|Similar name
+4-1100|Cake sales|-74316.2|4120|Similar name
+4-1200|Cafe sales|-31208.75|4130|?Only guessed: “cafe” could also mean cakes
+4-2000|Wholesale|-62480|4200|Similar name
+4-5000|Sundry income|-8940||
+5-1000|Purchases, flour and grain|41220.15|5100|Usual pair
+5-1100|Purchases, dairy and eggs|30622|5100|Usual pair
+5-2000|Packaging|8316.4|5200|Same name
+6-1000|Wages and salaries|96480|6110|Similar name
+6-1100|Superannuation expense|11095.2|6120|Similar name
+6-2000|Rent|17400|6210|Same name
+6-2200|Electricity|1610.15|6220|Usual pair
+6-2210|Gas|876|6220|Similar name
+6-2400|R and M|2607.3|6230|?Only guessed: is this repairs and maintenance?
+6-3000|Motor vehicle expenses|2017.9||
+6-4000|Telephone|654|6410|Similar name
+6-6000|Interest|986.12|4900|Same name
+6-9000|Old Brunswick stall|0||
+9-9999|Suspense|412.5||`;
+const kindOf = (code) => ({ 1: 'A', 2: 'L', 3: 'Q', 4: 'I', 5: 'C', 6: 'C', 7: 'C', 8: 'I', 9: 'C' })[String(code)[0]] || 'C', acc = (c) => NEW.find((a) => a.c === c), num = (t) => { const s = String(t ?? '').replace(/[$,\s]/g, '').replace('−', '-'); return /^-?\d*\.?\d+$/.test(s) ? +s : NaN; };
+const words = (t) => t.toLowerCase().match(/[a-z]{4,}|\d{4}/g) || [];
+const guess = (o) => { const w = words(o.n), hit = NEW.filter((a) => a.k === o.k && words(a.n).some((x) => w.some((y) => x === y || x.startsWith(y) || y.startsWith(x)))); return hit[0]; };
+function load(text) { const l = text.trim().split(/\r?\n/).map((r) => { const [c, n, b, to, how = ''] = r.split(/\||\t/).map((x) => (x || '').trim()); return { c, n, b: num(b) || 0, to: to || '', how: how.replace(/^\?/, ''), ask: how.startsWith('?'), k: kindOf(c), auto: !!to }; }); const re = l.find((o) => o.n === 'Retained earnings'); if (re && !re.b) re.b = -round(l.reduce((s, o) => s + o.b, 0)); return l; }
+let L, tab, side, moved, keep, extra = 0;
+const wrong = (o) => o.to && o.to !== 'out' && acc(o.to).k !== o.k, stat = (o) => !o.to ? 'none' : (o.ask || wrong(o)) && !o.fine ? 'ask' : 'ok';
+const count = (s) => L.filter((o) => stat(o) === s).length;
+function rowHtml(o) { const s = stat(o), a = acc(o.to), i = L.indexOf(o); return `<li data-i="${i}"><span><span class="code">${o.c}</span> ${E(o.n)}${s === 'ok' && o.how ? `<small>${E(o.how)}</small>` : ''}</span><span class="n">${N(o.b)}</span><span class="ar">${ui.icon('arrow-right', 'sm')}</span><span class="tw"><button class="ui-btn to ${s === 'none' ? 'is-none' : s === 'ok' ? 'is-ok' : ''}" type="button" data-ui-menu="pick" data-pick aria-label="${o.to ? `${o.to === 'out' ? 'Left out' : `${a.c} ${E(a.n)}`}, change` : `Choose a new account for ${E(o.n)}`}"><span>${o.to === 'out' ? 'Left out' : a ? `<span class="code">${a.c}</span> ${E(a.n)}` : 'Choose an account'}</span>${ui.icon('up-down', 'sm')}</button></span>${s === 'ask' ? `<span class="why is-bad"><span>${wrong(o) ? `This is ${ONE[o.k]}, but ${E(a.n)} is ${ONE[a.k]}` : E(o.how)}</span><button class="ui-btn ui-btn--sm" type="button" data-fine>It is right</button></span>` : s === 'none' && !o.b ? '<span class="why"><span class="ui-muted">Nothing in it since July</span><button class="ui-btn ui-btn--sm" type="button" data-out>Leave out</button></span>' : ''}</li>`; }
+/* open ones first. The order is set when the list opens, so a row stays where it is while somebody works */
+const sortOnce = () => { const rank = { none: 0, ask: 1, ok: 2 }; L.forEach((o) => { o.at = rank[stat(o)]; }); };
+function list() {
+  if (side === 'new') { $('#list').innerHTML = `<ul class="rows new">${Object.keys(KIND).map((k) => `<li class="hd2"><span>${KIND[k]}</span></li>` + NEW.filter((a) => a.k === k).map((a) => { const f = L.filter((o) => o.to === a.c); return `<li><span><span class="code">${a.c}</span> ${E(a.n)}</span><span class="${f.length ? '' : 'none'}">${f.length ? f.map((o) => `${E(o.n)}${f.length > 1 ? ` <span class="ui-muted ui-num">${N(o.b)}</span>` : ''}`).join('<br>') : 'Nothing comes here'}</span><span class="n">${f.length ? N(round(f.reduce((s, o) => s + o.b, 0))) : ''}</span></li>`; }).join('')).join('')}</ul>`; return; }
+  if (L.some((o) => o.at === undefined)) sortOnce(); const l = L.filter((o) => tab === 'all' || stat(o) === tab || o.stay === tab).sort((a, b) => tab === 'all' ? (a.at ?? 0) - (b.at ?? 0) : 0);
+  $('#list').innerHTML = l.length ? `<ul class="rows"><li class="hd" aria-hidden="true"><span>Old account</span><span class="n">Balance</span><span></span><span>New account</span></li>${l.map(rowHtml).join('')}</ul>` : `<div class="ui-empty"><h2>${tab === 'none' ? 'Every old account has a partner' : 'Nothing left to check'}</h2></div>`;
+}
+function figs() { const F = [['all', L.length, 'All'], ['none', count('none'), 'Without a partner', 'bad'], ['ask', count('ask'), 'To check'], ['ok', count('ok'), 'Matched']]; $('#figs').innerHTML = F.map(([v, n, t, k]) => `<button class="ui-fig${k && n ? ` ui-fig--${k}` : ''}" role="tab" data-value="${v}" aria-selected="${v === tab}" tabindex="${v === tab ? 0 : -1}"><b>${n}</b><span>${t}</span></button>`).join(''); $('#figs').hidden = side === 'new'; }
+/* both sides added up by kind: a cost that lands in income shows here, though debits and credits would still agree */
+function proof() {
+  const rows = Object.keys(KIND).map((k) => { const a = round(L.filter((o) => o.k === k).reduce((s, o) => s + o.b, 0)), b = round(L.filter((o) => o.to && o.to !== 'out' && acc(o.to).k === k).reduce((s, o) => s + o.b, 0)); return [KIND[k], a, b, round(b - a)]; }), off = rows.filter((r) => r[3]).length, n = count('none'), a = count('ask');
+  $('#pf').innerHTML = `<thead><tr><th></th><th>Old</th><th>New</th><th>Difference</th></tr></thead><tbody>${rows.map((r) => `<tr class="${r[3] ? 'is-off' : ''}"><td>${r[0]}</td><td>${N(Math.abs(r[1]))}</td><td>${N(Math.abs(r[2]))}</td><td>${r[3] ? N(Math.abs(r[3])) : '0.00'}</td></tr>`).join('')}</tbody>`;
+  const ok = !off && !n && !a; $('#say').className = `say${ok ? ' is-ok' : ''}`; $('#say').innerHTML = ok ? `${ui.icon('check-circle')}Both sides are equal` : off ? `${off} of 5 totals differ` : `Totals are equal, ${n ? many(n, 'account') + ' open' : a + ' to check'}`; return ok;
+}
+const draw = () => { figs(); list(); proof(); };
+function show(w) { $('#in').hidden = w !== 'in'; $('#work').hidden = w !== 'work'; $('#done').hidden = w !== 'done'; $('#move').hidden = $('#file').hidden = w !== 'work'; $('#lead').textContent = w === 'in' ? 'Start with the list of accounts from the old program.' : w === 'done' ? '' : `Old program: ${many(L.length, 'account')}. New list: ${NEW.length}. The balances must be the same on both sides.`; }
+let cur; const near = (i) => { const b = $(`#list li[data-i="${i}"] .to`) || $('#list .to'); b?.focus(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) cur = +b.closest('li').dataset.i; }, true);
+function menu(o) { const s = guess(o), item = (a) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${o.to === a.c}" data-to="${a.c}">${ui.icon('check')}<span><span class="code">${a.c}</span> ${E(a.n)}</span></button>`; const same = NEW.filter((a) => a.k === o.k && a !== s), rest = NEW.filter((a) => a.k !== o.k);
+  $('#pick-l').innerHTML = `${s ? `<div class="ui-menu__label">Most likely</div>${item(s)}` : ''}<div class="ui-menu__label">${KIND[o.k]}</div>${same.map(item).join('')}<button class="ui-menu__item" data-add data-words="new add">${ui.icon('plus')}<span>Add “${E(o.n)}” as a new account</span></button>${o.b ? '' : `<button class="ui-menu__item" data-to="out" data-words="leave out">${ui.icon('x')}<span>Leave out</span></button>`}<div class="ui-menu__label">Other kinds</div>${rest.map(item).join('')}`; }
+document.addEventListener('pointerdown', (e) => { const b = e.target.closest?.('[data-pick]'); if (b) menu(L[cur = +b.closest('li').dataset.i]); }, true); document.addEventListener('focusin', (e) => { const b = e.target.closest?.('[data-pick]'); if (b) menu(L[cur = +b.closest('li').dataset.i]); });
+function set(o, to, text) { const was = { ...o }, i = L.indexOf(o); if (tab !== 'all') o.stay = tab; o.to = to; o.ask = false; o.fine = false; o.how = 'Chosen by you'; draw(); near(i); ui.toast(text || `${o.n} goes to ${acc(to).c} ${acc(to).n}`, { action: 'Undo', onAction() { Object.assign(o, was); draw(); near(i); } }); }
+$('#pick').addEventListener('click', (e) => { const t = e.target.closest('[data-to]'), a = e.target.closest('[data-add]'), o = L[cur]; if (!t && !a) return; ui.hide($('#pick')); if (t) return set(o, t.dataset.to, t.dataset.to === 'out' ? `${o.n} is left out` : ''); let c = Math.max(...NEW.filter((x) => x.k === o.k).map((x) => +x.c)) + 10; NEW.push({ c: String(c), n: o.n, k: o.k }); NEW.sort((x, y) => x.c.localeCompare(y.c)); show('work'); set(o, String(c), `${c} ${o.n} added to the new list`); });
+$('#list').addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; const o = L[li.dataset.i]; if (e.target.closest('[data-fine]')) { if (tab !== 'all') o.stay = tab; o.fine = true; draw(); near(+li.dataset.i); } if (e.target.closest('[data-out]')) set(o, 'out', `${o.n} is left out`); });
+$('#figs').addEventListener('ui:change', (e) => { L.forEach((o) => { delete o.stay; }); sortOnce(); tab = e.detail.value; list(); }); $('#side').addEventListener('ui:change', (e) => { side = e.detail.value; draw(); });
+$('#move').onclick = () => { if (!proof()) { const s = count('none') ? 'none' : count('ask') ? 'ask' : 'all'; side = 'old'; tab = s; $$('#side button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'old')); draw(); $('#list .to')?.focus(); return ui.toast(s === 'none' ? `${many(count('none'), 'account')} still without a partner` : s === 'ask' ? `Look at ${many(count('ask'), 'account')} first` : 'The totals differ. An account goes to another kind.'); } moved = true; $('#done-p').textContent = `${L.filter((o) => o.to !== 'out').length} balances stand in the new accounts from 1 January 2027. The five totals are the same as in the old program.`; show('done'); $('#h').focus(); };
+$('#undo').onclick = () => { show('work'); draw(); $('#h').focus(); };
+$('#file').onclick = () => { keep = L; show('in'); $('#x').focus(); }; $('#x-no').onclick = () => { L = keep; show('work'); draw(); $('#file').focus(); };
+const EX = () => load(OLD).map((o) => [o.c, o.n, o.b.toFixed(2), ['1-1100', '1-1150', '2-2100'].includes(o.c) ? o.to : ''].join('\t')).join('\n'); $('#x-ex').onclick = () => { ui.write($('#x'), EX()); $('#x-e').hidden = true; $('#x-go').focus(); };
+function read(t) { const l = t.trim().split(/\r?\n/).filter((r) => r.trim()).map((r) => r.split(/\t|;/).map((x) => x.trim())), bad = l.findIndex((r) => r.length < 3 || !r[1] || isNaN(num(r[2]))); const er = !l.length ? 'Paste at least one line' : bad >= 0 ? `Line ${bad + 1} needs a code, a name and a balance: “${l[bad].join(' ').slice(0, 40)}”` : ''; $('#x-e').hidden = !er; $('#x-e').textContent = er; $('#x').toggleAttribute('aria-invalid', !!er); if (er) { $('#x').setAttribute('aria-invalid', 'true'); return $('#x').focus(); }
+  L = l.map(([c, n, b, to]) => { const o = { c, n, b: num(b), k: kindOf(c) }; const g = acc(to); if (g) return { ...o, to: g.c, how: 'From your list' }; const s = guess(o); return { ...o, to: s ? s.c : '', how: s ? 'Similar name' : '', ask: false }; }); tab = count('none') ? 'none' : 'all'; side = 'old'; show('work'); draw(); $('#h').focus(); ui.toast(`${many(L.length, 'account')} read, ${count('ok')} matched by code or name`); }
+$('#x-go').onclick = () => read($('#x').value); $('#drop').closest('label').addEventListener('ui:files', async (e) => { const f = e.detail.files[0]; if (!f) return; const t = await f.text(); ui.write($('#x'), t.replace(/,(?=\S)/g, '\t')); read($('#x').value); });
+document.addEventListener('ui:state', () => { const s = ui.state; L = load(OLD); tab = 'all'; side = s === 'new-side' ? 'new' : 'old'; $$('#side button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === side)); if (s === 'all-equal' || s === 'moved') { const T = { '4-5000': '4300', '6-3000': '6310', '6-6000': '6610', '6-9000': 'out', '9-9999': '6230' }; L.forEach((o) => { if (T[o.c]) { o.to = T[o.c]; o.how = 'Chosen by you'; } o.ask = false; }); } show('work'); draw(); if (s === 'from-a-spreadsheet') { keep = L; show('in'); $('#x').value = ''; } if (s === 'moved') $('#move').click(); });
+</script>
+</body>
+</html>

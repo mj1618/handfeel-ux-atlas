@@ -142,7 +142,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Not available in your language `language-missing` | component | 29 | mapped |  | 0 of 3 | Says a page exists only in another language |
 | Data saver and network use `data-saver` | component | 28 | built | `data-saver` | 5 of 5 | Use less mobile data |
 | Points and levels `points-levels` | component | 28 | built | `badges-and-streaks` | 1 of 4 | Rank and points earned by use, and what they bring |
-| Research invitation `research-invite` | component | 28 | mapped |  | 0 of 3 | Asks people to join a study or an interview |
+| Research invitation `research-invite` | component | 28 | built | `feedback-forms` | 1 of 3 | Asks people to join a study or an interview |
 | Tip of the day `tips` | component | 28 | mapped |  | 0 of 4 | A small lesson shown now and then |
 | Your idea was built `feedback-follow-up` | component | 27 | mapped |  | 0 of 3 | Tells people what became of their feedback |
 | Leaving this site notice `leaving-site` | component | 27 | mapped |  | 0 of 5 | Says that a link goes to another site |

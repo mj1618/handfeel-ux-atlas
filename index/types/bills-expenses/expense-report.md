@@ -85,7 +85,7 @@ Lines become cards with name and amount on top, date and way of payment below. T
 - [Receipt matching for card purchases](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/card-receipt-matching.md): The card lists every purchase; add receipts and each finds its own.
 - [Expandable line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
 - Alternative to [Expense list](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/expense-list.md) in Company cards: Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
-- Alternative to [Mileage from a map route](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs/mileage-from-a-map-route.md) in Mileage and transaction rules: Pick where you started and went; the map gives the distance and the amount to claim.
+- Alternative to [Mileage from a map route](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs/mileage-from-a-map-route.md) in Mileage, petty cash and transaction rules: Pick where you started and went; the map gives the distance and the amount to claim.
 
 ## Tested by agents, not by people
 

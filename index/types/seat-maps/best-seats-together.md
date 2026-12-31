@@ -3,7 +3,7 @@
 
 Say how many people and what you pay; get three groups of seats to choose from.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups, phones, and everybody who does not care for a plan.

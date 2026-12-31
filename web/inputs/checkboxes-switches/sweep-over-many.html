@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag or Shift-click to tick a range</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.stage { max-width: 720px; margin-inline: auto; padding: 32px 24px; } h1 { margin: 0 0 4px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .hint { margin: 0 0 14px; }
+.scroller { position: relative; max-height: 452px; overflow-y: auto; overscroll-behavior: contain; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.list { margin: 0; padding: 0; list-style: none; user-select: none; -webkit-user-select: none; } .list li + li { border-top: 1px solid var(--line); }
+.list label { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; min-height: 44px; padding-right: 20px; cursor: pointer; }
+.list .box { display: grid; place-items: center; align-self: stretch; touch-action: none; } .list .ui-check { width: 20px; height: 20px; margin: 0; }
+.list small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .list .who { padding: 6px 12px 6px 0; overflow-wrap: anywhere; }
+@media (hover: hover) { .list li:hover { background: var(--wash-1); } }
+.list li.is-next, .list li.is-in { background: var(--wash-accent); } .list li.is-in { box-shadow: inset 0 0 0 100vmax var(--wash-accent); } .list li.is-in.is-first { border-top-color: var(--primary); } .is-in .box { background: color-mix(in oklab, var(--primary) 18%, transparent); }
+.list li:has(:disabled) label { cursor: not-allowed; color: var(--text-muted); }
+.sweeping, .sweeping * { cursor: ns-resize !important; }
+.bubble { position: fixed; z-index: 9; left: 0; top: 0; padding: 4px 10px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; pointer-events: none; } .bubble[hidden] { display: none; }
+.foot { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); } .foot p { flex: 1; margin: 0; min-width: 0; }
+@media (max-width: 640px) { .stage { padding: 20px 16px; } .scroller { max-height: 440px; } .list label { grid-template-columns: 56px minmax(0, 1fr) auto; min-height: 56px; padding-right: 16px; } .foot { flex-wrap: wrap; padding: 12px 16px; } .foot p { flex: 1 0 40%; } .foot #send { flex: 1 0 100%; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+  <h1 id="t">Who gets a payment reminder?</h1>
+  <p class="ui-small ui-muted hint" id="hint">Drag down the boxes to tick a stretch, or tick one and Shift-click another.</p>
+  <form class="ui-card" aria-labelledby="t" aria-describedby="hint">
+    <div class="scroller" id="scroller"><ul class="list" id="list"></ul></div>
+    <div class="foot"><p id="count" role="status"></p><button class="ui-btn" type="button" id="undo" hidden>Undo</button><button class="ui-btn ui-btn--ghost" type="button" id="clear">Clear</button><button class="ui-btn ui-btn--primary" id="send"></button></div>
+  </form>
+  <div class="bubble" id="bubble" hidden></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), list = $('list'), scroller = $('scroller');
+  const ROWS = [['Abbott Street Dental', '2,140.00', 34], ['Bellbird Primary School', '4,290.00', 31], ['Calloway and Finch Architects', '980.50', 30], ['Dunmore Physiotherapy', '312.00', 28], ['Eastgate Hardware', '1,845.20', 27], ['Fernleigh Village Community Centre and Library', '640.00', 24], ['Greenline Couriers', '2,275.00', 21], ['Harbour Bakery', '418.60', 20], ['Ito Design Studio', '3,900.00', 18, 'No email address'], ['Jetty Road Cafe', '156.40', 17], ['Kowalski Plumbing', '1,120.00', 15], ['Lindqvist Optical', '765.00', 14], ['Marchetti Foods', '5,310.90', 12], ['Northgate Dental', '2,480.00', 10], ['Okafor and Daughters', '2,310.00', 9], ['Pellrowe Accounting', '890.00', 7], ['Quillan Interiors', '1,475.00', 5], ['Rosewood Garden Supplies', '233.75', 3]];
+  let on = new Set(), anchor = null, past = [], shift = false, drag = null, swallow = false, raf = 0;
+  list.innerHTML = ROWS.map(([n, sum, days, why], i) => `<li data-i="${i}"><label><span class="box"><input class="ui-check" type="checkbox" ${why ? 'disabled' : ''} aria-describedby="d${i}"></span><span class="who">${n}<small id="d${i}">${why ? `${why}, so no reminder` : `${days} days late`}</small></span><span class="ui-num">$${sum}</span></label></li>`).join('');
+  const li = [...list.children], box = li.map((x) => x.querySelector('input')), can = (i) => !ROWS[i][3], all = ROWS.map((_, i) => i).filter(can);
+  const between = (a, b) => ROWS.map((_, i) => i).slice(Math.min(a, b), Math.max(a, b) + 1);
+  function draw() {
+    box.forEach((b, i) => { b.checked = on.has(i); });
+    $('count').textContent = `${on.size} of ${all.length} chosen`; $('clear').disabled = !on.size; $('undo').hidden = !past.length;
+    $('send').textContent = on.size ? `Send ${on.size} ${on.size === 1 ? 'reminder' : 'reminders'}` : 'Send reminders'; on.size ? $('send').removeAttribute('aria-disabled') : $('send').setAttribute('aria-disabled', 'true');
+  }
+  const paint = (rows, cls) => li.forEach((x, i) => { x.classList.toggle(cls, rows.includes(i)); });
+  /* Every row between two rows gets the state of the one it started from. Rows that cannot be ticked are passed over. */
+  const stretch = (base, a, b, state) => { const s = new Set(base); between(a, b).filter(can).forEach((i) => state ? s.add(i) : s.delete(i)); return s; };
+  const words = (a, b, state) => { const n = between(a, b).filter(can).length; return `${n} ${state ? 'ticked' : 'unticked'}`; };
+  const keep = (s) => { past.push(new Set(on)); if (past.length > 20) past.shift(); on = s; draw(); };
+
+  /* ---- Dragging. The mouse may start anywhere in the row; a finger only on the boxes, so the list still scrolls beside them ---- */
+  /* The count stands left of the pointer, off the names. Where there is no room, as under a finger, it stands above it. */
+  const place = (b, x, y) => { const left = x - b.offsetWidth - 28; b.style.translate = left > 8 ? `${left}px ${y - 14}px` : `${Math.max(8, x - 24)}px ${Math.max(8, y - 64)}px`; };
+  const rowAt = (y) => { const i = li.findIndex((x) => y < x.getBoundingClientRect().bottom); return i < 0 ? li.length - 1 : i; };
+  function move() {
+    const r = scroller.getBoundingClientRect(), to = rowAt(Math.max(r.top + 2, Math.min(r.bottom - 2, drag.y)));
+    if (!drag.live) { if (to === drag.from) return; drag.live = true; document.documentElement.classList.add('sweeping'); }
+    if (to !== drag.to) { drag.to = to; on = stretch(drag.before, drag.from, to, drag.state); draw(); paint(between(drag.from, to), 'is-in'); }
+    const b = $('bubble'); b.textContent = words(drag.from, to, drag.state); b.hidden = false; place(b, drag.x, drag.y);
+  }
+  function edge() { if (!drag) return; const r = scroller.getBoundingClientRect(), d = drag.y < r.top + 36 ? drag.y - r.top - 36 : drag.y > r.bottom - 36 ? drag.y - r.bottom + 36 : 0; if (drag.live && d) { scroller.scrollTop += Math.max(-14, Math.min(14, d / 3)); move(); } raf = requestAnimationFrame(edge); }
+  list.addEventListener('pointerdown', (e) => {
+    swallow = false;
+    if (e.button || e.shiftKey || !e.isPrimary || (e.pointerType !== 'mouse' && !e.target.closest('.box'))) return;
+    const from = +e.target.closest('li').dataset.i; drag = { id: e.pointerId, from, to: null, x: e.clientX, y: e.clientY, before: new Set(on), state: can(from) ? !on.has(from) : true, live: false }; raf = requestAnimationFrame(edge);
+  });
+  addEventListener('pointermove', (e) => { if (drag?.id !== e.pointerId) return; drag.x = e.clientX; drag.y = e.clientY; move(); });
+  const end = (undo) => { if (!drag) return; cancelAnimationFrame(raf); const d = drag; drag = null; if (!d.live) return; document.documentElement.classList.remove('sweeping'); $('bubble').hidden = true; paint([], 'is-in');
+    if (undo) { on = d.before; draw(); ui.say('Stopped. Nothing changed'); } else { past.push(d.before); anchor = d.to; draw(); ui.say(`${words(d.from, d.to, d.state)}. ${on.size} chosen`); } swallow = true; setTimeout(() => { swallow = false; }); };
+  addEventListener('pointerup', () => end()); addEventListener('pointercancel', () => end(true)); addEventListener('blur', () => end(true));
+
+  /* ---- One press, or Shift and a press ---- */
+  list.addEventListener('click', (e) => {
+    if (swallow) { e.preventDefault(); e.stopPropagation(); return; }
+    const i = e.target.matches('input') ? box.indexOf(e.target) : -1; if (i < 0) return; const state = box[i].checked, far = (shift || e.shiftKey) && anchor !== null;
+    keep(stretch(on, far ? anchor : i, i, state)); if (far) ui.say(`${words(anchor, i, state)}. ${on.size} chosen`); anchor = i; paint([], 'is-next');
+  }, true);
+  /* Holding Shift shows which rows the press would take */
+  let over = null; const ahead = () => paint(shift && anchor !== null && over !== null ? between(anchor, over) : [], 'is-next');
+  list.addEventListener('pointerover', (e) => { over = +(e.target.closest('li')?.dataset.i ?? NaN); if (Number.isNaN(over)) over = null; ahead(); }); list.addEventListener('pointerleave', () => { over = null; ahead(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Shift') { shift = true; ahead(); } if (e.key === 'Escape' && drag) end(true); if (ui.isKey(e, 'mod+z') && past.length) { e.preventDefault(); undo(); } });
+  addEventListener('keyup', (e) => { if (e.key === 'Shift') { shift = false; ahead(); } });
+  list.addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], i = box.indexOf(e.target); if (!d || i < 0) return; e.preventDefault(); let to = i + d; while (ROWS[to] && !can(to)) to += d; if (!ROWS[to]) return;
+    if (e.shiftKey) { keep(stretch(on, i, to, on.has(i))); anchor = to; ui.say(`${ROWS[to][0]}, ${on.has(to) ? 'ticked' : 'not ticked'}`); } box[to].focus(); });
+  const undo = () => { if (!past.length) return; on = past.pop(); draw(); if ($('undo').hidden && document.activeElement === document.body) box[anchor ?? 0].focus({ preventScroll: true }); ui.say(`Undone. ${on.size} chosen`); };
+  $('undo').onclick = undo; $('clear').onclick = () => { keep(new Set()); anchor = null; $('undo').focus(); };
+  document.querySelector('form').onsubmit = (e) => { e.preventDefault(); if (!on.size) return; const was = on, n = on.size; on = new Set(); past = []; anchor = null; draw(); box[0].focus({ preventScroll: true }); ui.toast(`${n} ${n === 1 ? 'reminder' : 'reminders'} on the way`, { action: 'Undo', onAction() { on = was; draw(); } }); };
+  if (matchMedia('(pointer: coarse)').matches) $('hint').textContent = 'Drag down the boxes to tick a stretch.';
+
+  /* ---- States ---- */
+  const S = hf.preview && ui.state === 'default' ? 'dragging' : ui.state;
+  const show = (a, b, state, text) => { paint(between(a, b), 'is-in'); requestAnimationFrame(() => { const r = box[b].getBoundingClientRect(), u = $('bubble'); u.textContent = text; u.hidden = false; place(u, r.left + 10, r.top + 10); }); addEventListener('pointerdown', () => { paint([], 'is-in'); $('bubble').hidden = true; }, { once: true }); };
+  if (S === 'dragging') { on = stretch(on, 1, 5, true); anchor = 5; show(1, 5, true, words(1, 5, true)); }
+  if (S === 'taking-ticks-off') { on = stretch(stretch(on, 0, 9, true), 3, 6, false); anchor = 6; show(3, 6, false, words(3, 6, false)); }
+  if (S === 'shift-held') { on = new Set([2]); anchor = 2; paint(between(2, 7), 'is-next'); }
+  if (S === 'chosen') { on = stretch(new Set(), 0, 11, true); anchor = 11; past = [new Set()]; }
+  draw();
+});
+</script>
+</body>
+</html>

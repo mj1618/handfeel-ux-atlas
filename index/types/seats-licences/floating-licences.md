@@ -3,7 +3,7 @@
 
 A few licences shared by many: see who has one, take a free one or wait in line.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Costly tools that each person uses for an hour now and then: design, simulation, report builders.

@@ -3,7 +3,7 @@
 
 Every day of the year is a small square, in columns of weeks, darker for more.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Activity, habits, attendance, incidents and sales where single days, gaps and streaks matter
@@ -76,4 +76,4 @@ Four quarters below each other, each 13 or 14 weeks wide, with squares of about 
 
 - [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/hour-weekday-heatmap.md): Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
 - [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
-- Alternative to [Status history grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/status-history-grid.md) in Radar, Sankey, diverging and state charts: One square for each run or check, in rows; press a square to see what happened.
+- Alternative to [Status history grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/status-history-grid.md) in Radar, Sankey, Venn, diverging and state charts: One square for each run or check, in rows; press a square to see what happened.

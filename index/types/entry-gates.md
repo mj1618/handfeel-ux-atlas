@@ -4,7 +4,7 @@
 Ask the one thing that must be known before a person can go in.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: age gate, age verification, over 18 check, are you over 18, enter gate, splash gate, who is watching, who is using it, profile picker, choose profile, profile gate, household profiles, kids profile, child profile switch, login portal list, all sign-in options, online services list, sign-in chooser, language gate, select a language, first screen language, kiosk language screen.
+9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: age gate, age verification, over 18 check, are you over 18, enter gate, splash gate, who is watching, who is using it, profile picker, choose profile, profile gate, household profiles, kids profile, child profile switch, login portal list, all sign-in options, online services list, sign-in chooser, language gate, select a language, first screen language, kiosk language screen, captive portal, guest wifi login, wifi splash page, hotspot login, parental gate, grown-up check, kids gate, ask a grown-up, Wi-Fi splash page, guest Wi-Fi login, adult check.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an age limit applies, but no proof is asked: **Age check by date of birth** (`age-by-birth-date`). A neutral question gives fewer false answers than “Are you 18?”.
 - If nobody speaks the language of the device yet: first start, or a kiosk: **Language choice as the first screen** (`language-first-screen`). Every language is written in its own words, so everybody finds theirs.
 - If the law asks for real proof of age: **Age check by face, ID or wallet** (`age-by-face-or-id`). A look at the face is enough for most people. An ID settles the close cases.
+- If visitors use your network: hotel, café, office, train: **Guest Wi-Fi sign-in page** (`guest-wifi-page`). It opens by itself before the internet does, and says how long it lasts. Free comes first, room or code below.
+- If a children’s product has a shop, a link out or settings for parents: **Parental gate: a small task for adults** (`task-only-adults-can-do`). A sum in words stops a small child, takes an adult five seconds and stores nothing.
 
 ## Compare
 
@@ -28,6 +30,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Age check by date of birth | Your birth date | Eight digits and one press | Little | Once per sign-in | Number keyboard |
 | Language choice as the first screen | Your language | One or two | Nothing | Once. A kiosk: each visitor | Two languages per row |
 | Age check by face, ID or wallet | Face, ID or ID app | Two, about 10 seconds | Real evidence | Once per account | Uses its camera |
+| Guest Wi-Fi sign-in page | How you get online | One, or a room number | That you are a guest, perhaps | When the time is over | Opens by itself, full width |
+| Parental gate: a small task for adults | A small sum, or two fingers | A number and one press | Older than about nine | Every time | Two thumbs at once |
 
 ## Options
 
@@ -66,6 +70,16 @@ Before anything else, pick your language from a list written in its own words. B
 Prove your age with a look at the camera, a photo of your ID or an ID app. Best for: Content, chats and goods for adults where the law asks for real checks. Avoid when: A declared age is enough. This costs time, money and trust.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/age-by-face-or-id.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/age-by-face-or-id.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/age-by-face-or-id-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/age-by-face-or-id.html)
 
+### 8. Guest Wi-Fi sign-in page (`guest-wifi-page`)
+
+Opens before the internet does: agree, give a room number or a code, and see the time left. Best for: Hotels, cafés, offices, trains, clinics and libraries with a network for visitors. Avoid when: A password on a card at the counter is enough. It is quicker, and safer because the network is then encrypted.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/guest-wifi-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/guest-wifi-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/guest-wifi-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/guest-wifi-page.html)
+
+### 9. Parental gate: a small task for adults (`task-only-adults-can-do`)
+
+Before a shop or a link in a children’s app: a sum in words, or two buttons held at once. Best for: Apps for children up to about eight, before a purchase, a link out or the settings. Avoid when: Children who can do sums, or anything that costs money with one press. Then ask for the PIN or password.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/task-only-adults-can-do.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/task-only-adults-can-do.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/previews/task-only-adults-can-do-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/entry-gates/task-only-adults-can-do.html)
+
 ## Pitfalls
 
 - A gate in front of a page that needs none
@@ -81,6 +95,8 @@ Prove your age with a look at the camera, a photo of your ID or an ID app. Best 
 - A sign-in list with internal product names and no explanation
 - Asking again at each visit what was answered before
 - A gate that hides the page from people who arrive with a direct link and never brings them there
+- A Wi-Fi page that asks for an email address and a birthday to read the news. People invent both.
+- A parental gate that offers three answers to press. A child has it right at the third try.
 
 ## Often used with it
 

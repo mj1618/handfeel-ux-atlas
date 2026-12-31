@@ -3,7 +3,7 @@
 
 One bar per thing, longest first, with its name and figure on the same row.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Comparing up to about 15 things by one number: products, categories, sales people, pages, reasons.

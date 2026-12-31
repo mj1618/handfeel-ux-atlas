@@ -3,7 +3,7 @@
 
 Photos and files stand above the text while they upload, and show in the conversation once sent.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chats with customers and colleagues where people show things: damage, rooms, plans, invoices, receipts
@@ -97,3 +97,4 @@ The paperclip opens a sheet from the bottom with camera, photos and files. The t
 - [Email compose window](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
 - Alternative to [Attachment strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists/attachment-strip.md) in File and document lists: Small chips under a message or record; the rest waits behind +5.
 - Alternative to [Video message in the chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/video-message.md) in Special messages in a chat: Record yourself or the screen in the chat, look at it, send it; it plays in place.
+- Alternative to [Disappearing and view-once messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/message-that-disappears.md): Choose beside the text how long it stays, or that it opens once. Both sides see the time left.

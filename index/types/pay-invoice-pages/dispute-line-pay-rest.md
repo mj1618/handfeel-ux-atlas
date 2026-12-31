@@ -3,7 +3,7 @@
 
 Mark the line that is wrong, say why, and pay the rest now.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Wholesale, trades and services with several lines on an invoice, where a missing item or a wrong price holds up the whole payment.

@@ -3,7 +3,7 @@
 
 Some days before, confirm your details, answer a few questions and sign. You get a code for the door.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, vaccinations, car hire, schools and travel, where papers are needed before the visit.

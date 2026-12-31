@@ -3,7 +3,7 @@
   "name": "Sign in to continue and guest access",
   "section": "auth",
   "job": "Ask people to sign in when they are in the middle of something, without losing it.",
-  "summary": "Sign-in dialog, login wall, sign-in asked at the action, fading content, and guest checkout.",
+  "summary": "Sign-in dialog, guest checkout, login wall, sign-in at the action, fading content, and a count of free articles.",
   "usefulness": 72,
   "aka": [
     "login wall",
@@ -20,7 +20,15 @@
     "guest access",
     "continue without an account",
     "lazy registration",
-    "deferred sign-up"
+    "deferred sign-up",
+    "metered wall",
+    "metered paywall",
+    "article limit meter",
+    "article limit",
+    "free articles left",
+    "soft paywall",
+    "hard paywall",
+    "paywall meter"
   ],
   "tags": [
     "account",
@@ -54,6 +62,11 @@
       "if": "You give readers a sample and want an email for the rest",
       "use": "content-fades-out",
       "because": "People judge the text before they decide. It also works when they arrive from a search."
+    },
+    {
+      "if": "You publish often, and want strangers to read freely and regulars to pay",
+      "use": "free-reads-left",
+      "because": "People who read one article never meet a wall. The line tells regulars in time how many are left."
     }
   ],
   "compare": {
@@ -105,13 +118,21 @@
         "A sample, then a price",
         "Annoys people sent by a search",
         "Good, but far down"
+      ],
+      "free-reads-left": [
+        "A few whole articles a month",
+        "No, the text stops there",
+        "The article opens in place",
+        "A fair countdown",
+        "Private windows start it again",
+        "Good, one line at the bottom"
       ]
     }
   },
   "smallVariations": [
     "Which ways to sign in the form offers: password, emailed code, passkey, another account (see sign-in)",
     "Sign in and create account as two tabs, or one email field that finds out by itself",
-    "A counter instead of a fixed cut: three free articles a month, then the fade or the wall",
+    "How many free articles, and whether they are counted by day, week or month; see sign-in-walls/free-reads-left",
     "The fade at a fixed length, at a share of the text, or at the end of a chapter",
     "The guest side with or without an email field; the account offer on the thank-you page or in the first email",
     "A reason in one line, or three short benefits",
@@ -128,7 +149,8 @@
     "Hiding the text with CSS only. It is still in the page. Send only the free part, and mark the page for search engines as not free.",
     "Showing the same wall to somebody who is signed in with the wrong account. Say which account it is, who can give access, and offer another account.",
     "A dialog that opens again after somebody closed it. Closed means no.",
-    "Telling a guest \"this email has an account\" on the page. Strangers can test addresses that way. Say it in the email."
+    "Telling a guest \"this email has an account\" on the page. Strangers can test addresses that way. Say it in the email.",
+    "A count nobody mentioned until the wall is there. Show what is left from the first article on."
   ],
   "usedIn": [
     "checkouts",
@@ -144,7 +166,8 @@
     "baskets",
     "article-pages",
     "dialogs",
-    "permissions"
+    "permissions",
+    "magazine-and-member-websites"
   ],
   "sources": [
     {
@@ -768,6 +791,122 @@
         "code",
         "wrong-code",
         "open"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "content",
+        "education"
+      ]
+    },
+    {
+      "id": "free-reads-left",
+      "name": "Free articles left (metered wall)",
+      "usefulness": 43,
+      "idea": "Read whole articles. A line at the bottom counts down how many free ones are left this month.",
+      "bestFor": "News, magazines and guide libraries with many articles, where regular readers may pay.",
+      "avoidWhen": "You publish little, or each article must earn an email. Then let the content fade out.",
+      "tradeoffs": {
+        "gains": [
+          "Occasional readers from a search or a friend never meet the wall",
+          "Regular readers know it is coming, and when it ends",
+          "Two steps in one: first an email, later a membership"
+        ],
+        "costs": [
+          "Takes a month before a new reader is asked for anything",
+          "A private window starts the count again",
+          "The count has to be kept on the server for signed-in readers and in the browser for the others"
+        ]
+      },
+      "seenIn": [
+        "Google's guidance for publishers calls it metering: some articles free each month, then the wall",
+        "Most daily news sites that Google looked at give 6 to 10 a month"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Header with Sign in",
+          "The whole article",
+          "\"Read next\": other articles, each with its length, or \"Opened, stays free\"",
+          "A line fixed to the bottom: one short block for each free article, \"2 free guides left\", \"after this one, until 1 January\", Sign in",
+          "When none is left: title, first paragraph, two fading lines and a box in the text",
+          "First box: \"You have read your 3 free guides\", email field, \"Read 3 more\", \"Or come back on 1 January\"",
+          "Second box: \"You have read all 6 free guides\", the price a month, Become a member, I am a member"
+        ],
+        "flow": [
+          "Open an article. It is whole, and the line says how many are left after it.",
+          "Open another: one block empties.",
+          "The last one says so: \"This is your last free guide\".",
+          "The next one stops after the first paragraph. Leave an email, type the code, and the article opens in place with 3 more free ones.",
+          "When those are gone the box offers a membership with its price, or the day new ones come.",
+          "A member signs in anywhere, and line and box are gone."
+        ],
+        "behaviour": [
+          "Opening an article counts it, once a month. Reading it again, also after the limit, costs nothing.",
+          "Lists, search, the home page, help and prices are never counted.",
+          "Count by calendar month and name the day it starts again.",
+          "The line shows from the first article on. A wall nobody announced feels like a trick.",
+          "An article that was opened stays open for the whole month, also with none left.",
+          "The server counts and sends only the first paragraph when none is left. Signed in, the count follows the account to other devices.",
+          "Leaving an email adds to the count and does not reset it.",
+          "The line never covers text for good: the page has room under its end.",
+          "Members never see the line, a number or a box."
+        ],
+        "states": [
+          "default: the first article, 2 left",
+          "last-one: \"This is your last free guide\"",
+          "email-wall: 3 more for an email",
+          "member-wall: a price, or 1 January",
+          "opened-before: none left, but this one is still open",
+          "member: no line"
+        ],
+        "keyboard": [
+          "Tab: the text's links, Read next, then the line",
+          "Enter in the email or code field goes on",
+          "After opening an article the focus is on its title"
+        ],
+        "phone": "The line is one row with two short lines of text beside the blocks. The box is full width with its button under the field.",
+        "a11y": [
+          "The line is a region named \"Free guides left\". Its number is announced once when an article opens",
+          "The blocks are decoration; the sentence carries the number",
+          "The faded lines are inert and hidden from screen readers"
+        ],
+        "copy": [
+          "Say left, not used: \"2 free guides left\".",
+          "Always name the day: \"New ones on 1 January\".",
+          "Not \"Unlock\" and no exclamation marks. The price stands in the sentence, before the button."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same line above the tab bar of a news app"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A newsletter link opens the article without counting it, and says so"
+        },
+        {
+          "formFactor": "eink",
+          "ref": "sign-in-on-eink",
+          "how": "The number of free articles stands on the last page of each one"
+        }
+      ],
+      "alternatives": [
+        "sign-in-walls/content-fades-out",
+        "magazine-and-member-websites/article-preview-then-join",
+        "sign-in-walls/message-in-place-of-content",
+        "usage-limits/meters-with-a-date"
+      ],
+      "states": [
+        "default",
+        "last-one",
+        "email-wall",
+        "member-wall",
+        "opened-before",
+        "member"
       ],
       "height": 860,
       "width": "full",

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synonym picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the writing field: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { box-sizing: border-box; max-width: 768px; margin: 0 auto; padding: 40px 24px; }
+  .wf { border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); }
+  .wf:has(> .wf__text > textarea:focus) { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .wf__text { position: relative; min-width: 0; }
+  .wf__text > textarea, .wf__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 16px 20px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wf__text > textarea { position: absolute; inset: 0; height: 100%; resize: none; overflow: hidden; outline: 0; border-radius: 12px; background: none; color: var(--text); }
+  .wf__text > textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wf__back { min-height: var(--min, 140px); color: transparent; }
+  .wf__back mark { padding: 3px 0; margin: 0; border-radius: 3px; font: inherit; color: transparent; background: none; box-shadow: none; text-decoration: none; }
+  .wf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 48px; box-sizing: border-box; padding: 7px 8px; border-top: 1px solid var(--line); }
+  .wf__foot p { margin: 0; min-width: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .wf__foot > p:first-child, .wf__foot > [hidden] + p { padding-left: 12px; } .wf__foot .is-end { margin-left: auto; }
+  .steps { display: inline-flex; align-items: center; gap: 0; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .steps[hidden] { display: none; }
+  /* a panel that stands under the words it is about; on a phone it stands at the bottom edge */
+  .float { position: absolute; z-index: 4; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .float[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .float { position: fixed; inset: auto 8px 8px !important; width: auto !important; max-height: 60vh; overflow: auto; }
+    .stage:has(.float:not([hidden])) { padding-bottom: 60vh; }
+  }
+  #undo { margin-right: 6px; }
+  @media (pointer: coarse), (max-width: 640px) { .wf__foot .ui-kbd { display: none; } }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } .wf__text > textarea, .wf__back { padding: 14px 16px; line-height: 26px; } }
+  /* ---- this option ---- */
+  .wf__back mark { background: var(--wash-accent); box-shadow: inset 0 -2px 0 var(--accent); }
+  .syn { width: 420px; max-width: calc(100% - 16px); padding: 12px 16px 14px; } .syn__head { display: flex; align-items: center; gap: 8px; min-height: 32px; margin: -2px -8px 6px 0; } .syn__head h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); min-width: 0; overflow-wrap: anywhere; } .syn__head h3 span { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); } .syn__end { margin-left: auto; display: flex; flex: none; }
+  .sense + .sense { margin-top: 10px; } .sense p { margin: 0 0 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .sense > div { display: flex; flex-wrap: wrap; gap: 6px; }
+  .try { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); min-height: 40px; line-height: 20px; color: var(--text-muted); } .try b { color: var(--text); font-weight: var(--fw-strong); }
+  .none { margin: 0 0 10px; line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .syn { max-width: none; } .sense > div { gap: 8px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="stage">
+  <div class="ui-field">
+    <label class="ui-label" for="text">Description <span class="ui-label__hint">Flat 5, 14 Alder Street</span></label>
+    <div class="wf">
+      <div class="wf__text"><div class="wf__back" id="back" aria-hidden="true"></div><textarea id="text" aria-describedby="tip"></textarea>
+        <div class="float syn" id="syn" role="dialog" aria-labelledby="syn-t" hidden></div></div>
+      <div class="wf__foot"><button class="ui-btn ui-btn--ghost" type="button" id="open"><span id="open-t">Other words</span><kbd class="ui-kbd" data-ui-kbd="shift+F7"></kbd></button><p id="tip" role="status"></p></div>
+    </div>
+  </div>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* ---- the writing field: a real text area, with a copy of its words behind it that carries the marks. Your typing and its undo are never touched. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const text = $('#text'), back = $('#back');
+let marks = []; // [{ from, to, cls, id }]
+function paint() {
+  const t = text.value; let at = 0, h = '';
+  for (const m of [...marks].sort((a, b) => a.from - b.from)) { if (m.from < at || m.to > t.length || m.from >= m.to) continue; h += `${esc(t.slice(at, m.from))}<mark class="${m.cls}" data-m="${m.id ?? ''}">${esc(t.slice(m.from, m.to))}</mark>`; at = m.to; }
+  back.innerHTML = `${h}${esc(t.slice(at))}\u200b`;
+}
+/* Puts words in as if they were typed, so one undo takes them out again. */
+let byMe = false;
+function put(from, to, words) {
+  byMe = true; text.focus({ preventScroll: true }); text.setSelectionRange(from, to);
+  if (!document.execCommand(words ? 'insertText' : 'delete', false, words)) { text.setRangeText(words, from, to, 'end'); text.dispatchEvent(new Event('input', { bubbles: true })); }
+  byMe = false;
+}
+const words = (s) => (s.match(/\S+/g) ?? []).length;
+/* Stands the panel under the marked words, and on a phone brings the words above it. */
+function seat(el, id, wide) {
+  const parts = $$(`mark[data-m="${id}"]`, back).flatMap((m) => [...m.getClientRects()]); if (!parts.length) return;
+  const box = back.getBoundingClientRect(), last = parts.at(-1), left = Math.min(...parts.map((p) => p.left)) - box.left;
+  el.style.top = `${last.bottom - box.top + 6}px`; el.style.width = wide ? `${box.width - 24}px` : ''; el.style.left = wide ? '12px' : `${Math.max(8, Math.min(left - 8, box.width - el.offsetWidth - 8))}px`;
+  if (innerWidth <= 640) { const top = parts[0].top, room = innerHeight - el.offsetHeight - 24; if (last.bottom > room || top < 0) scrollBy({ top: top - 72 }); }
+}
+/* ---- this option: one word, its meanings, and words that fit the sentence ---- */
+const DRAFT = `This flat is on the second floor of a quiet brick building. The living room gets sun for most of the day, and the balcony faces a large garden.
+
+The kitchen was renovated in 2021 and has space for a small table. Trams stop at the corner, and the shops are close.
+
+Viewings are on Thursdays from 4 pm.`;
+/* word: [kind, [meaning, words...], ..., opposite]. The words stand in the form that the sentence needs. */
+const BOOK = {
+  quiet: ['adjective', [['with little noise', 'peaceful', 'silent', 'calm', 'hushed'], ['with few people', 'secluded', 'out-of-the-way', 'sleepy']], 'noisy'], peaceful: ['adjective', [['with little noise', 'quiet', 'calm', 'tranquil', 'restful']], 'noisy'], calm: ['adjective', [['with little noise', 'quiet', 'peaceful', 'still'], ['not upset', 'relaxed', 'composed', 'unworried']], 'busy'],
+  gets: ['verb', [['is reached by', 'receives', 'catches', 'has', 'enjoys'], ['becomes', 'grows', 'turns']], 'loses'], faces: ['verb', [['is turned to', 'overlooks', 'looks onto', 'opens onto'], ['has to deal with', 'meets', 'confronts']], ''],
+  large: ['adjective', [['in size', 'big', 'spacious', 'wide', 'generous', 'enormous'], ['in number', 'considerable', 'extensive', 'ample']], 'small'], big: ['adjective', [['in size', 'large', 'spacious', 'wide'], ['in weight', 'important', 'major', 'serious']], 'small'], small: ['adjective', [['in size', 'little', 'compact', 'narrow', 'tiny'], ['in weight', 'minor', 'slight', 'unimportant']], 'large'],
+  renovated: ['verb, past', [['made new', 'modernised', 'refurbished', 'restored', 'updated', 'redone']], 'neglected'], space: ['noun', [['room to use', 'room', 'enough room', 'a place'], ['a gap', 'gap', 'opening', 'distance']], ''], close: ['adjective', [['not far', 'nearby', 'near', 'a short walk away'], ['of friends', 'dear', 'devoted']], 'far away'],
+  building: ['noun', [['a house', 'house', 'block', 'property', 'apartment house']], ''], stop: ['verb', [['come to rest', 'halt', 'pull up', 'call'], ['no longer do', 'end', 'finish', 'cease']], 'start'], viewings: ['noun, plural', [['visits', 'inspections', 'open homes', 'showings']], ''], garden: ['noun', [['green ground', 'yard', 'lawn', 'courtyard', 'grounds']], ''], shops: ['noun, plural', [['places that sell', 'stores', 'markets', 'boutiques']], ''], corner: ['noun', [['where streets meet', 'junction', 'crossing', 'intersection']], ''], sun: ['noun', [['light', 'sunlight', 'sunshine', 'daylight']], 'shade'] };
+const syn = $('#syn'), tip = $('#tip'), btn = $('#open'); let at = null, path = [], done = null;
+const letter = /[A-Za-z’'-]/, wordAt = (p) => { const t = text.value; let a = p, b = p; while (a > 0 && letter.test(t[a - 1])) a--; while (b < t.length && letter.test(t[b])) b++; return a < b ? { from: a, to: b, was: t.slice(a, b) } : null; };
+const like = (a, b) => (/^[A-Z]/.test(a) ? b[0].toUpperCase() + b.slice(1) : b);
+/* "a quiet" becomes "an out-of-the-way": the small word in front is corrected in the same step */
+const swap = (w) => { const t = text.value, before = t.slice(0, at.from).match(/\b(an?)(\s+)$/i); let from = at.from, put_ = like(at.was, w); if (before && !/^(a|an|the|enough)\b/i.test(w)) { const art = like(before[1], /^[aeiou]/i.test(w) ? 'an' : 'a'); if (art !== before[1]) { from = at.from - before[0].length; put_ = art + before[2] + put_; } } return { from, put: put_ }; };
+/* The sentence as it would read */
+function line(w) { const t = text.value, s = swap(w ?? at.was), a = w ? s.from : at.from; const dot = t.lastIndexOf('. ', a); let from = Math.max(dot < 0 ? 0 : dot + 2, t.lastIndexOf('\n', a) + 1); const end = /[.\n]/.exec(t.slice(at.to)), to = end ? at.to + end.index + 1 : t.length; if (a - from > 48) from = t.indexOf(' ', a - 44) + 1; const stop = to - at.to > 34 ? t.lastIndexOf(' ', at.to + 32) : to; return `${esc(t.slice(from, a))}<b>${esc(w ? s.put : at.was)}</b>${esc(t.slice(at.to, stop))}${stop < to ? '…' : ''}`; }
+function tell() { const s = text.selectionStart, e = text.selectionEnd, w = s === e || !/\s/.test(text.value.slice(s, e).trim()) ? wordAt(s) : null; $('#open-t').textContent = w ? `Other words for “${w.was.length > 18 ? `${w.was.slice(0, 17)}…` : w.was}”` : 'Other words'; btn.disabled = !w; if (!done) tip.textContent = w ? '' : s !== e ? 'Mark one word only' : 'Double-click a word'; }
+function show(key, focus = true, ask = false) {
+  const e = ask ? null : BOOK[key.toLowerCase()];
+  syn.innerHTML = `<div class="syn__head">${path.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-back aria-label="Back to ${esc(path.at(-2))}">${icon('arrow-left', 'sm')}</button>` : ''}<h3 id="syn-t">${esc(key)} <span>${e ? e[0] : ''}</span></h3><span class="syn__end">${e ? `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-find aria-label="Look up another word" data-ui-tip="Look up another word">${icon('search', 'sm')}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-close aria-label="Close">${icon('x', 'sm')}</button></span></div>${e ? e[1].map(([m, ...l], i) => `<div class="sense" role="group" aria-label="${esc(m)}"><p>${esc(m)}</p><div>${l.map((w) => `<button class="ui-btn ui-btn--sm" type="button" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`).join('') + (e[2] ? `<div class="sense" role="group" aria-label="The opposite"><p>the opposite</p><div><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-w="${esc(e[2])}">${esc(e[2])}</button></div></div>` : '') : `<p class="none">${ask ? 'Look up a word that means nearly the same.' : `No other words for “${esc(key)}”. Look up a word that means nearly the same.`}</p><form class="ui-control"><input class="ui-input" id="ask" aria-label="Look up another word" autocomplete="off"><button class="ui-btn ui-btn--ghost">Look up</button></form>`}<p class="try" aria-live="off">${e ? line() : ''}</p>`;
+  if (!e) $('.try', syn).remove(); syn.hidden = false; seat(syn, at.from); if (focus) ($('[data-w]', syn) || $('#ask')).focus({ preventScroll: true });
+}
+function start(p, focus) { const w = wordAt(p); if (!w) return false; done = null; tip.textContent = ''; at = w; path = [w.was]; marks = [{ from: w.from, to: w.to, cls: '', id: w.from }]; paint(); show(w.was, focus); return true; }
+function shut(back_) { if (syn.hidden) return; syn.hidden = true; marks = []; paint(); if (back_) { text.focus({ preventScroll: true }); text.setSelectionRange(at.to, at.to); } tell(); }
+syn.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if ('close' in b.dataset) return shut(true); if ('back' in b.dataset) { path.pop(); return show(path.at(-1)); } if ('find' in b.dataset) { path.push(path.at(-1)); return show(path.at(-1), true, true); }
+  if (b.dataset.w) { const s = swap(b.dataset.w), to = at.to; syn.hidden = true; marks = []; done = b.dataset.w; put(s.from, to, s.put); paint(); const end = s.from + s.put.length; text.setSelectionRange(end, end); tell(); tip.innerHTML = `“${esc(at.was)}” is now “${esc(done)}”. <button class="ui-btn ui-btn--link" type="button" id="undo">Undo</button>`; } });
+syn.addEventListener('submit', (e) => { e.preventDefault(); const v = $('#ask').value.trim(); if (v) { path.push(v); show(v.toLowerCase()); } });
+const peek = (e) => { const w = e.target.closest?.('[data-w]')?.dataset.w, t = $('.try', syn); if (t) t.innerHTML = line(w ?? document.activeElement?.dataset?.w); };
+syn.addEventListener('mouseover', peek); syn.addEventListener('focusin', peek); syn.addEventListener('mouseleave', peek);
+/* Arrow keys walk through the words, Enter takes one, Alt and right looks up the word itself */
+syn.addEventListener('keydown', (e) => { const all = $$('[data-w]', syn), i = all.indexOf(document.activeElement); if (i < 0) return;
+  if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); path.push(all[i].dataset.w); return show(path.at(-1)); } if (e.altKey && e.key === 'ArrowLeft' && path.length > 1) { e.preventDefault(); path.pop(); return show(path.at(-1)); }
+  let j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const g = $$('.sense', syn), k = g.indexOf(all[i].closest('.sense')) + (e.key === 'ArrowDown' ? 1 : -1); j = g[k] ? all.indexOf($('[data-w]', g[k])) : i; } if (j == null) return; e.preventDefault(); all[(j + all.length) % all.length].focus(); });
+text.addEventListener('dblclick', () => start(text.selectionStart, false));
+text.addEventListener('contextmenu', (e) => { if (e.shiftKey) return; const w = wordAt(text.selectionStart); if (w && BOOK[w.was.toLowerCase()]) { e.preventDefault(); start(text.selectionStart, false); } });
+text.addEventListener('click', (e) => { if (e.detail < 2) { shut(); done = null; tell(); } });
+text.addEventListener('input', () => { if (byMe) return; done = null; shut(); paint(); tell(); });
+text.addEventListener('keyup', (e) => { if (/Arrow|Home|End/.test(e.key)) { done = null; tell(); } });
+btn.addEventListener('mousedown', (e) => e.preventDefault()); btn.onclick = () => (syn.hidden ? start(text.selectionStart, true) : shut(true));
+tip.addEventListener('mousedown', (e) => { if (e.target.id === 'undo') e.preventDefault(); }); tip.addEventListener('click', (e) => { if (e.target.id !== 'undo') return; text.focus({ preventScroll: true }); document.execCommand('undo'); done = null; paint(); tell(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'F7' && e.shiftKey) { e.preventDefault(); start(text.selectionStart, true); } if (e.key === 'Escape' && !syn.hidden) { e.preventDefault(); shut(true); } if (syn.hidden === false && e.key.length === 1 && !e.metaKey && !e.ctrlKey && document.activeElement === text) shut(); });
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.wf')) shut(); });
+addEventListener('resize', () => { if (!syn.hidden) seat(syn, at.from); });
+document.addEventListener('ui:state', () => { const s = ui.state; syn.hidden = true; marks = []; done = null; text.value = DRAFT; paint(); const i = (w) => DRAFT.indexOf(w) + 1;
+  text.setSelectionRange(i('quiet'), i('quiet')); if (s === 'default' || s === 'open') start(i('quiet'), false); if (s === 'verb') start(i('gets'), false); if (s === 'no-words') start(i('Thursdays'), false); if (s === 'swapped') { start(i('quiet'), false); $('[data-w=out-of-the-way]', syn).click(); text.blur(); } tell(); });
+</script>
+</body>
+</html>

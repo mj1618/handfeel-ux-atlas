@@ -3,7 +3,7 @@
 
 Type or paste a colour code, or press the square and drag to a colour.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Brand settings, page and email editors, design tools: people who have a code, or want any colour

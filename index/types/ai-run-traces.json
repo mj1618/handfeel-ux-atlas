@@ -3,7 +3,7 @@
  "name": "AI run traces",
  "section": "ai",
  "job": "See what an AI did step by step, and where it went wrong.",
- "summary": "Trace tree, waterfall, folded conversation, re-run from a step, running log and message queue.",
+ "summary": "Trace tree, waterfall, folded conversation, re-run from a step, running log, message queue and receipt.",
  "usefulness": 38,
  "aka": [
   "agent trace",
@@ -24,7 +24,12 @@
   "message queue",
   "queued messages",
   "prompt queue",
-  "send while busy"
+  "send while busy",
+  "run receipt",
+  "token receipt",
+  "cost per run",
+  "run summary",
+  "AI usage summary"
  ],
  "tags": [
   "ai",
@@ -67,6 +72,11 @@
    "if": "People have the next request ready before the AI has finished",
    "use": "message-queue",
    "because": "They write on, and nothing interrupts the present job."
+  },
+  {
+   "if": "The work is done, and people only want to see that all is in order",
+   "use": "receipt-at-the-end",
+   "because": "Time, cost and changes stand in one line, with Undo behind it."
   }
  ],
  "compare": {
@@ -126,6 +136,14 @@
     "Not meant for it",
     "A clock",
     "Very good"
+   ],
+   "receipt-at-the-end": [
+    "What did it change and cost",
+    "The person who asked",
+    "Right after the run",
+    "Only that something is odd",
+    "Total, against the usual",
+    "Very good"
    ]
   }
  },
@@ -151,7 +169,8 @@
   "A log that jumps to the end while somebody reads further up.",
   "Sending queued messages after the AI has failed or was stopped. Pause the queue.",
   "Sending a queued message while it is being edited.",
-  "Private data in traces. Mask names and numbers for people who do not need them."
+  "Private data in traces. Mask names and numbers for people who do not need them.",
+  "A receipt in tokens. Show money, time and what changed."
  ],
  "usedIn": [
   "ai-assistant-pages",
@@ -254,9 +273,142 @@
    "howUsed": "A list above the prompt box with buttons on each entry. Informed message-queue.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Manage costs effectively",
+   "url": "https://code.claude.com/docs/en/costs",
+   "publisher": "Anthropic",
+   "howUsed": "A session block with estimated cost, total time and lines added and removed. Basis for receipt-at-the-end.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
+  {
+   "id": "receipt-at-the-end",
+   "name": "Receipt of a finished run",
+   "usefulness": 40,
+   "idea": "One line after the work: time, cost and what changed. Open it for what was read and left undone.",
+   "bestFor": "Assistants that change things in your product while nobody watches",
+   "avoidWhen": "The run only answered a question, or somebody has to find a fault: use the trace",
+   "tradeoffs": {
+    "gains": [
+     "A look is enough to see that all is in order",
+     "Says what was changed and what was not touched",
+     "Undo stands where the change is named"
+    ],
+    "costs": [
+     "Shows that something was odd, not why",
+     "A usual cost has to be known before “more than usual” means anything"
+    ]
+   },
+   "seenIn": [
+    "Claude Code (cost, time and changed lines of a session)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The request, then the answer in two lines",
+     "The receipt, folded: a mark, “Done”, time, cost, “21 drafts saved”, arrow",
+     "Opened: time and cost as two large figures, each with what is usual",
+     "Changed: what and how many, and what was not done: “No email sent, no money paid back.”",
+     "Left for you: what it did not finish",
+     "Read: questions, orders, documents with their number",
+     "Foot: “See every step”, Copy, “Undo the 21 drafts”"
+    ],
+    "flow": [
+     "The run ends and the line appears under the answer (the demo shows it open)",
+     "Press the line to open or fold it",
+     "Press “Drafts saved” to see the 21 drafts as a list, “Questions it did not answer” for the reasons",
+     "Undo takes everything back that the run changed. The line then says “Undone”, and “Put them back” stays for 10 seconds",
+     "“See every step” opens the full trace"
+    ],
+    "behaviour": [
+     "Folded after a normal run. It opens by itself after a stop, or when it cost more than twice the usual",
+     "Changed stands before Read, because that is what people have to know",
+     "Usual is the middle of the last 20 runs of the same kind. Before there are five, nothing is said about it",
+     "Only what is out of the ordinary has a colour",
+     "Numbers that can be opened are links, all others are plain",
+     "Undo covers only what can be undone, and its button says what: “Undo the 21 drafts”",
+     "The receipt stays with the answer for good and is the same for everybody who may see the run"
+    ],
+    "states": [
+     "open",
+     "folded: one line",
+     "cost-more: “Done, but it cost more than usual”, with the likely reason",
+     "nothing-changed: “Nothing changed”, no Undo",
+     "stopped-halfway: what was saved until then, and “Do the other 15”",
+     "undone: “Undone”, and the answer says that the questions are open again"
+    ],
+    "keyboard": [
+     "Enter or Space on the line: open or fold",
+     "Tab: line, links in order, buttons",
+     "Escape closes a list and goes back to its link"
+    ],
+    "phone": "The line wraps to two. Each part has its name above, rows are 44 px high, the buttons share the width.",
+    "a11y": [
+     "The line is a button with aria-expanded; its text has everything in words",
+     "Good, warning and stopped differ by mark and by word",
+     "After Undo the focus is on the line, which now says “Undone”"
+    ],
+    "copy": [
+     "“Nothing changed”, not “0 changes”",
+     "Say what did not happen when people would fear it: “No email sent”",
+     "Money, not tokens. Tokens belong in the trace"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A notice with the folded line; a press opens the card"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The same card as the message “Your run is finished”"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Mark, “21 drafts saved”, and Undo"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "Four lines at the end: time, cost, changed, read"
+    }
+   ],
+   "alternatives": [
+    "conversation-trace",
+    "running-log",
+    "agent-work",
+    "long-jobs/partly-done"
+   ],
+   "states": [
+    "open",
+    "folded",
+    "cost-more",
+    "nothing-changed",
+    "stopped-halfway",
+    "undone"
+   ],
+   "height": 680,
+   "width": "container",
+   "apps": [
+    "any",
+    "support",
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/ai-run-traces/receipt-at-the-end.html",
+   "preview": "web/ai/ai-run-traces/previews/receipt-at-the-end.jpg",
+   "previewSize": [
+    728,
+    631
+   ],
+   "previewPhone": "web/ai/ai-run-traces/previews/receipt-at-the-end-phone.jpg"
+  },
   {
    "id": "trace-tree",
    "name": "Trace tree with step details",
@@ -481,7 +633,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "ai-run-traces/receipt-at-the-end",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/ai-run-traces/running-log.html",
    "preview": "web/ai/ai-run-traces/previews/running-log.jpg",
    "previewSize": [
@@ -601,6 +758,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "ai-generators/queue-beside-the-work",
+     "as": "alternative"
+    },
+    {
      "ref": "agent-controls/pause-stop-steer-bar",
      "as": "alternative"
     }
@@ -709,6 +870,10 @@
    "linkedFrom": [
     {
      "ref": "assistant-reports/assistant-conversation-log",
+     "as": "alternative"
+    },
+    {
+     "ref": "ai-run-traces/receipt-at-the-end",
      "as": "alternative"
     }
    ],

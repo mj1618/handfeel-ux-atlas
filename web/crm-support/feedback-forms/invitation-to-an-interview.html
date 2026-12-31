@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview invitation with booking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 688px; margin-inline: auto; width: 100%; padding: 28px 24px 40px; box-sizing: border-box; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  h1, h2, h3, p, ul { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .sent { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; } .sent .ui-icon { color: var(--good); } .sent span { color: var(--text-muted); }
+  .inv { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  .inv h2 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+  .head { display: grid; gap: 6px; } .head > p { color: var(--text-muted); }
+  .get { padding: 0; list-style: none; display: grid; gap: 12px; } .get li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; } .get .ui-icon { color: var(--text-muted); margin-top: 1px; } .get b { font-weight: var(--fw-strong); } .get small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .go { display: flex; flex-wrap: wrap; gap: 8px; } .go .is-end { margin-left: auto; }
+  .times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .times fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 8px; align-content: start; } .times legend { padding: 0 0 8px; font-weight: var(--fw-strong); }
+  .t { position: relative; display: block; } .t input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .t span { display: block; padding: 9px 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); text-align: center; font-variant-numeric: tabular-nums; }
+  .t:hover span { background: var(--wash-1); } .t input:checked + span { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: var(--fw-strong); } .t input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 24px; background: var(--wash-accent); border-bottom: 1px solid var(--line); } .strip p { flex: 1 1 260px; }
+  .rows { display: grid; } .rows div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { main { padding: 20px 16px 32px; } .inv { padding: 20px 16px; } .inv h2 { font-size: var(--fs-20); line-height: 28px; } .strip { padding: 10px 16px; } .times { grid-template-columns: minmax(0, 1fr); } .times fieldset { grid-template-columns: repeat(3, minmax(0, 1fr)); } .times legend { padding-bottom: 6px; } .t span { min-height: 44px; box-sizing: border-box; display: grid; place-items: center; } .go > .ui-btn--primary { flex: 1 1 100%; } .go .is-end { margin-left: 0; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#">Harrow Books</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Home</a><a class="ui-tab" href="#" aria-current="page">Invoices</a><a class="ui-tab" href="#">Customers</a></nav></header>
+<div class="ui-topbar"><span class="ui-truncate">Invoices</span></div>
+<div id="strip"></div>
+<main id="app"></main>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const DAYS = [['2027-01-05', ['9:00 am', '11:30 am', '4:00 pm']], ['2027-01-06', ['10:00 am', '1:30 pm', '5:30 pm']], ['2027-01-08', ['8:30 am', '12:00 pm']]];
+  const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const day = (s) => { const d = D.fromIso(s); return `${WD[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+  let step, a, slot, full, gone, moving;
+  const sent = '<p class="sent">' + icon('check-circle') + '<b class="ui-strong">INV-2046 is on its way</b><span>to Bellbird Primary School, $1,284.50</span></p>';
+  const list = '<div><h1 class="ui-title">Invoices</h1><div class="rows" style="margin-top:8px"><div><span>Bellbird Primary School<small>INV-2046, sent today</small></span><span class="ui-num">$1,284.50</span></div><div><span>Okafor and Daughters<small>INV-2045, paid</small></span><span class="ui-num">$640.00</span></div><div><span>Fenwick and Tran Accountants<small>INV-2044, paid</small></span><span class="ui-num">$2,310.00</span></div></div></div>';
+  const radio = (name, v) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${v}" ${a[name] === v ? 'checked' : ''}><span>${v}</span></label>`;
+  const err = (id) => `<p class="ui-error" id="${id}" hidden></p>`;
+  const VIEW = {
+    ask: () => `<div class="head"><h2 id="h" tabindex="-1">Show us how you send repeating invoices</h2><p>We are changing them and would like to watch how you do it today.</p></div>
+      <ul class="get"><li>${icon('video')}<span><b>30 minutes by video</b><small>With Tess Holloway, who designs invoices. You can share your screen, or not.</small></span></li><li>${icon('gift')}<span><b>$60 gift card</b><small>By email the same day, also if you stop early</small></span></li><li>${icon('list-check')}<span><b>Two questions first</b><small>They tell us if this one suits you. Then you pick a time.</small></span></li></ul>
+      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-to="fit">Answer two questions</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-no>Not now</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-never>Do not ask me again</button></div>`,
+    fit: () => `<div class="head"><p>Step 1 of 2</p><h2 id="h" tabindex="-1">Two questions</h2></div>
+      <form id="f" class="ui-stack ui-stack--lg" novalidate><div><fieldset class="ui-choices" aria-describedby="e1"><legend>How often do you send the same invoice again?</legend>${['Every week', 'Every month', 'A few times a year', 'Never'].map((v) => radio('often', v)).join('')}</fieldset>${err('e1')}</div>
+      <div><fieldset class="ui-choices" aria-describedby="e2"><legend>Who else sends invoices in your business?</legend>${['Only me', '2 to 5 people', 'More than 5'].map((v) => radio('who', v)).join('')}</fieldset>${err('e2')}</div>
+      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">See times</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-to="ask">Back</button></div></form>`,
+    times: () => full ? `<div class="head"><p>Step 2 of 2</p><h2 id="h" tabindex="-1">All times are taken</h2><p>The next ones open on Monday 11 January. We can write to you when they do.</p></div><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-tell>Email me new times</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-to="fit">Back</button></div>`
+      : `<div class="head"><p>${moving ? 'Your place is kept until you choose another' : 'Step 2 of 2'}</p><h2 id="h" tabindex="-1">When suits you?</h2><p>30 minutes with Tess, Melbourne time</p></div>
+      <form id="b" class="ui-stack ui-stack--lg" novalidate><div><div class="times">${DAYS.map(([d, l]) => `<fieldset><legend>${day(d)}</legend>${l.filter((t) => `${d} ${t}` !== gone).map((t) => `<label class="t"><input type="radio" name="slot" value="${d} ${t}" ${slot === `${d} ${t}` ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>`).join('')}</div>${err('e3')}</div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" name="rec" ${a.rec ? 'checked' : ''}><span class="ui-choice__text"><span>You may record the call</span><span class="ui-small ui-muted">Optional. Only our team of five sees it, and we delete it after 90 days.</span></span></label>
+      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">${moving ? 'Move the call' : 'Book this time'}</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-to="${moving ? 'done' : 'fit'}">Back</button><button class="ui-btn ui-btn--ghost ui-btn--lg is-end" type="button" data-tell>None of these suit</button></div></form>`,
+    done: () => `<div class="head"><p>You are booked</p><h2 id="h" tabindex="-1">${day(slot.slice(0, 10))}, ${slot.slice(11)}</h2><p>30 minutes with Tess Holloway, Melbourne time</p></div>
+      <ul class="get"><li>${icon('mail')}<span>The video link is on its way to imogen@pellrowe.example<small>We remind you one hour before</small></span></li><li>${icon('check')}<span>Nothing to prepare<small>${a.rec ? 'Tess asks again before she starts recording.' : 'The call is not recorded.'}</small></span></li><li>${icon('gift')}<span>$60 gift card the same day</span></li></ul>
+      <div class="go"><button class="ui-btn ui-btn--lg" data-cal>${icon('calendar')}Add to calendar</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-move>Change time</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-cancel>Cancel the call</button></div>`,
+    nofit: () => `<div class="head"><h2 id="h" tabindex="-1">Thank you. This one does not suit you</h2><p>This time we need people who send the same invoice again. Your answers are not kept.</p></div><div class="go"><button class="ui-btn ui-btn--lg" data-tell="next">Ask me for another study</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-no>Close</button></div>`
+  };
+  function draw(focus) {
+    $('#strip').innerHTML = step === 'banner' ? `<div class="strip" role="region" aria-label="Invitation"><p><b class="ui-strong">$60 for 30 minutes.</b> Show us how you send repeating invoices.</p><button class="ui-btn ui-btn--sm" data-to="ask">See what it is about</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-no aria-label="Close the invitation">${icon('x')}</button></div>` : '';
+    $('#app').innerHTML = VIEW[step] ? `${sent}<section class="inv" id="card" aria-labelledby="h">${VIEW[step]()}</section>` : `${step === 'banner' ? '' : sent}${list}`;
+    if (focus) { const t = $('#h') ?? $('#app h1'); t.tabIndex = -1; t.focus(); if ($('#card')) ui.settle($('#card')); }
+  }
+  const go = (s) => { step = s; draw(true); };
+  const need = (form, name, id, text) => { const ok = form.elements[name].value, e = $(`#${id}`); e.hidden = !!ok; e.innerHTML = `${icon('alert', 'sm')}<span>${text}</span>`; return !!ok; };
+  document.addEventListener('change', (e) => { const t = e.target; if (t.name === 'slot') { slot = moving ? slot : t.value; $('#e3').hidden = true; } else if (t.name === 'rec') a.rec = t.checked; else if (t.name) { a[t.name] = t.value; $(t.name === 'often' ? '#e1' : '#e2').hidden = true; } });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const f = e.target;
+    if (f.id === 'f') { const x = need(f, 'often', 'e1', 'Choose one, also “Never”'), y = need(f, 'who', 'e2', 'Choose one'); if (!x || !y) { f.querySelector(`[name="${x ? 'who' : 'often'}"]`).focus(); return; } go(a.often === 'Never' ? 'nofit' : 'times'); }
+    else { if (!need(f, 'slot', 'e3', 'Choose a time first')) { f.querySelector('[name="slot"]').focus(); return; } const v = f.elements.slot.value; if (ui.state === 'just-taken' && !gone) { gone = v; slot = ''; draw(); $('#e3').innerHTML = `${icon('alert', 'sm')}<span>${v.slice(11)} was taken a moment ago. Please choose another time.</span>`; $('#e3').hidden = false; $('[name="slot"]').focus(); ui.say('That time was taken a moment ago'); return; } slot = v; if (moving) toast('The call is moved'); moving = false; go('done'); } });
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if (on('a[href="#"]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); }
+    if ((x = on('[data-to]'))) { if (x.dataset.to === 'done') moving = false; go(x.dataset.to); }
+    if (on('[data-no]')) { const was = step; go('closed'); if (was !== 'nofit') toast('We ask again in 3 months at the earliest', { action: 'Undo', onAction: () => go(was) }); }
+    if (on('[data-never]')) { go('closed'); toast('No more invitations to interviews. You can turn them on in Settings.', { action: 'Undo', onAction: () => go('ask') }); }
+    if ((x = on('[data-tell]'))) { const was = step; go('closed'); toast(x.dataset.tell ? 'We write to you when another study suits you' : 'Tess writes to you today with other times', { action: 'Undo', onAction: () => go(was) }); }
+    if (on('[data-cal]')) toast('Added to your calendar', { kind: 'good' });
+    if (on('[data-move]')) { moving = true; go('times'); }
+    if (on('[data-cancel]')) { go('closed'); toast('The call is cancelled. Tess knows.', { ms: 10000, action: 'Undo', onAction: () => go('done') }); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; a = { rec: false }; slot = ''; full = s === 'all-taken'; gone = ''; moving = false; if (s !== 'default' && s !== 'banner') Object.assign(a, { often: 'Every month', who: 'Only me' }); if (s === 'booked') slot = '2027-01-06 10:00 am'; if (s === 'just-taken') slot = '2027-01-05 11:30 am'; if (s === 'questions') a = { rec: false }; step = { banner: 'banner', questions: 'fit', times: 'times', 'all-taken': 'times', 'just-taken': 'times', booked: 'done', 'not-a-fit': 'nofit' }[s] || 'ask'; draw(); });
+}
+</script>
+</body>
+</html>

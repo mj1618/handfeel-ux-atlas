@@ -3,7 +3,7 @@
 
 Say what it should do. It drafts every part, and you accept or correct each one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First-time makers, and products where each team member may make an assistant.

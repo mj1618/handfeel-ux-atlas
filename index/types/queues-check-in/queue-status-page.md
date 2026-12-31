@@ -3,7 +3,7 @@
 
 A page with your place, the minutes left and when to be back. A text comes when you are next.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Walk-in clinics, restaurants, repair desks, public offices and salons with one queue.
@@ -87,5 +87,5 @@ This is the phone form. Buttons are full width under the switch, and dialogs com
 - [I am here button](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/i-am-here-button.md): One press from the car park says you have arrived. The answer tells you where to wait.
 - [Deadline as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/deadline-as-text.md) in Countdowns and time left: A sentence with the day and the time left: Due Friday 8 January, in 11 days.
 - Alternative to [Waiting list: leave your email](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/waiting-list-email.md) in Closed, full or not eligible: One email field instead of the form. You get a number, or a message when it opens.
+- Alternative to [First free office nearby](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free-office.md) in Booking pages and time slots: Choose the service, compare offices by distance and first free day, and see what to bring.
 - Alternative to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.
-- Alternative to [Walk-in waitlist with quoted times](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/walk-in-waitlist.md) in Checking guests in: Press how many people: it says what time to quote. When a table is ready, one press texts them.

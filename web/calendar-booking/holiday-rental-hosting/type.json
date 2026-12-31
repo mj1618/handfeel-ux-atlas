@@ -3,7 +3,7 @@
   "name": "Hosting a holiday rental",
   "section": "calendar-booking",
   "job": "Keep the free nights, the prices and the listing of a place you rent out right.",
-  "summary": "Price and availability calendars for one place or many, seasons, suggested prices, and editing the listing.",
+  "summary": "Price calendars for one place, many or by channel, seasons, suggested prices, guest messages, listing editor.",
   "usefulness": 36,
   "aka": [
     "host calendar",
@@ -23,7 +23,22 @@
     "edit your listing",
     "manage property listing",
     "tour listing editor",
-    "extranet"
+    "extranet",
+    "message timeline",
+    "automated stay messages",
+    "scheduled messages to guests",
+    "guest messaging",
+    "door code message",
+    "channel manager",
+    "yield calendar",
+    "inventory grid",
+    "rate and availability grid",
+    "rates calendar",
+    "ARI grid",
+    "stay restrictions",
+    "minimum stay",
+    "closed to arrival",
+    "bulk update rates"
   ],
   "tags": [
     "rental",
@@ -31,7 +46,10 @@
     "price",
     "availability",
     "calendar",
-    "listing"
+    "listing",
+    "messages",
+    "hotel",
+    "channels"
   ],
   "decide": [
     {
@@ -45,9 +63,19 @@
       "because": "All places in one grid, and one selection changes several of them."
     },
     {
+      "if": "A small hotel sells the same rooms on several websites",
+      "use": "messages-around-a-stay",
+      "because": "Rooms left and all prices stand under each other, and change together."
+    },
+    {
       "if": "Prices follow summer, weekends and holidays",
       "use": "seasons-and-weekend-prices",
       "because": "A few lines set the whole year. Nobody types 365 prices."
+    },
+    {
+      "if": "Every guest gets the same messages",
+      "use": "rates-and-rooms-by-channel",
+      "because": "They go out around arrival and departure, and what is stuck is on top."
     },
     {
       "if": "Hosts do not know what to ask",
@@ -115,6 +143,20 @@
         "Small changes",
         "On Publish, together",
         "Very good"
+      ],
+      "messages-around-a-stay": [
+        "What guests are told",
+        "The next message",
+        "Many stays, same words",
+        "By itself, at its hour",
+        "Very good, list then guest"
+      ],
+      "rates-and-rooms-by-channel": [
+        "Rooms and price per website",
+        "Rooms left",
+        "Hotels on several websites",
+        "At once, with Undo",
+        "Usable, scrolls sideways"
       ]
     }
   },
@@ -153,7 +195,9 @@
     "guest-check-in",
     "working-hours",
     "payouts",
-    "calendars"
+    "calendars",
+    "editable-grids",
+    "message-templates"
   ],
   "sources": [
     {
@@ -209,6 +253,22 @@
       "url": "https://help.sirvoy.com/en_US/set-seasonal-and-weekend-rates-with-temporary-prices",
       "publisher": "Sirvoy",
       "howUsed": "Price changes for a stretch of dates and chosen days of the week.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Scheduling quick replies and automated messages",
+      "url": "https://www.airbnb.com/help/article/2897",
+      "publisher": "Airbnb",
+      "howUsed": "Messages tied to booking, arrival and departure; a line of sent, skipped and coming ones; edit, skip or send now for one guest.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to use bulk updates calendar",
+      "url": "http://support.hotelrunner.com/en/use-bulk-updates-calendar/?p=1644",
+      "publisher": "HotelRunner",
+      "howUsed": "Dates and weekdays, rooms, channels, price by amount or per cent, preview, then update.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -847,6 +907,214 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "messages-around-a-stay",
+      "name": "Messages around a stay",
+      "usefulness": 41,
+      "idea": "All messages to one guest on a line around arrival and departure: sent, next, or stopped, and why.",
+      "bestFor": "Hosts who send every guest the same things: the way, the door code, how to leave.",
+      "avoidWhen": "There are two or three stays a year. Writing by hand is quicker and warmer.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody forgets the door code",
+          "One guest’s message can be changed, skipped or sent now",
+          "What cannot go out is on top, before the guest stands at the door"
+        ],
+        "costs": [
+          "Texts must be kept true when something changes",
+          "Sounds like a machine if every line is the same"
+        ]
+      },
+      "seenIn": [
+        "Airbnb"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Switch: by guest, or for every stay",
+          "Guests in groups: needs you, arriving, here now, has left; each with the next message",
+          "Line for one guest with two large marks: arrives, leaves",
+          "A message: name, state and hour, first words",
+          "Open message: the text as the guest reads it, and Change, Send now, Skip",
+          "For every stay: when it goes out, text, buttons for name and code, preview"
+        ],
+        "flow": [
+          "Set up the messages once: when and what",
+          "They go out by themselves around each stay",
+          "Look at “Needs you”",
+          "Press a guest, then a message, to change it for this guest",
+          "Changing the text for every stay changes all that have not gone out"
+        ],
+        "behaviour": [
+          "Days count from arrival or departure, or at once on booking",
+          "Somebody who books late gets what they missed at once",
+          "A message with an empty field never goes out: “no door code”. The field is right there",
+          "A change for one guest wins over the text for every stay",
+          "Save says how many messages it changes",
+          "Skipped messages stay in the line and can be sent after all"
+        ],
+        "states": [
+          "Default: the door code goes out today at 3 pm",
+          "Code missing: message stopped, with the field to fill",
+          "Not delivered: send by email instead",
+          "Guest asked: the question stands in the line",
+          "Booked late: missed messages went out at once",
+          "For every stay: day, hour, text, preview"
+        ],
+        "keyboard": [
+          "Tab: guests, then messages",
+          "Enter: open or close a message",
+          "Enter in the code field: save"
+        ],
+        "phone": "First the list of guests, then one guest with a way back. Buttons are large enough for the thumb.",
+        "a11y": [
+          "The line is an ordered list",
+          "State is in words, not only a coloured dot",
+          "Message buttons say whether they are open"
+        ],
+        "copy": [
+          "“Next: today, 3 pm”",
+          "“Cannot go out: no door code”",
+          "“Save, changes 4 messages not sent yet”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "List, then one guest"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only “Needs you”, with Send now"
+        }
+      ],
+      "alternatives": [
+        "guest-check-in",
+        "host-calendar-with-side-panel",
+        "message-templates"
+      ],
+      "states": [
+        "default",
+        "code-missing",
+        "not-delivered",
+        "guest-asked",
+        "booked-late",
+        "for-every-stay"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "booking",
+        "property",
+        "crm"
+      ]
+    },
+    {
+      "id": "rates-and-rooms-by-channel",
+      "name": "Rates and rooms by channel",
+      "usefulness": 37,
+      "idea": "Kinds of room down, days across: rooms left on top, below it the price on each website.",
+      "bestFor": "Small hotels, hostels and guest houses that sell the same rooms on several websites.",
+      "avoidWhen": "Every place is different, or it is sold on one website only.",
+      "tradeoffs": {
+        "gains": [
+          "Rooms left and every price in one picture",
+          "Many days, rooms and websites changed at once",
+          "Stops double bookings: all websites share one count"
+        ],
+        "costs": [
+          "Dense, and slow to learn",
+          "Each website takes changes in its own way and sometimes not at all"
+        ]
+      },
+      "seenIn": [
+        "HotelRunner"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: days in view, arrows, Change many days",
+          "A row per kind of room with the rooms left; opens to one row per website",
+          "Cells with the price; below it the shortest stay or “No arrival”",
+          "Closed cells striped, full days grey",
+          "Bar at the bottom for chosen cells: price or rooms, Stop selling",
+          "Dialog for many days: what, how much, from, to, weekdays, rooms, channels, and what will change"
+        ],
+        "flow": [
+          "Open a kind of room",
+          "Drag over days and websites",
+          "Type the price in the bar, or stop selling",
+          "For weeks and months press Change many days",
+          "Choose weekdays, rooms and channels and read what will change",
+          "Change. A message offers Undo"
+        ],
+        "behaviour": [
+          "Rooms left are shared by all websites. Setting them changes all",
+          "Prices are per website; a price set by hand is bold and underlined",
+          "No more rooms can be sold than are free",
+          "The dialog shows one real example: old and new price",
+          "Bookings that exist are never touched",
+          "If a website does not take a change, it is named, with what it still sells and Send again"
+        ],
+        "states": [
+          "Default: nine prices chosen",
+          "Rooms: the count of two kinds chosen",
+          "Change many: the dialog",
+          "Not sent: one website is behind",
+          "All open: every kind with its websites"
+        ],
+        "keyboard": [
+          "Arrows: move between cells",
+          "Shift and arrows: choose several",
+          "Enter: go to the amount",
+          "Escape: clear"
+        ],
+        "phone": "Names stay at the left, the days scroll sideways. Press one corner, then the opposite one. The dialog fills the screen.",
+        "a11y": [
+          "A grid with named cells: “Double room, Stayfinder, Mon 4 Jan, $200”",
+          "The bar and the count in the dialog are live regions",
+          "Closed and full are words, not only stripes"
+        ],
+        "copy": [
+          "“10 nights, 80 prices.”",
+          "“Double room on Own website, Fri 1 Jan: $205 becomes $226.”",
+          "“Roomlink has not taken 4 changes”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Names fixed, days scroll; most changes through the dialog"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same grid with fewer days"
+        }
+      ],
+      "alternatives": [
+        "multi-property-calendar",
+        "seasons-and-weekend-prices",
+        "editable-grids",
+        "team-schedulers/stays-across-weeks"
+      ],
+      "states": [
+        "default",
+        "rooms",
+        "change-many",
+        "not-sent",
+        "all-open"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "booking",
+        "commerce"
       ]
     }
   ],

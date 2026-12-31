@@ -3,7 +3,7 @@
 
 Start and end times, where each end time in the list shows how long it makes it.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Meetings, appointments, shifts and bookings.

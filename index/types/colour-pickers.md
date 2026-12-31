@@ -3,8 +3,8 @@
 
 Let someone choose a colour that fits, or enter an exact one.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: color picker, colour picker, color field, colour field, swatches, swatch picker, hex input, colour palette, brand colour, brand color, contrast checker, text colour, font color, highlight colour, label colour, eyedropper, colour scheme, color theme, theme picker, colours from logo, palette extraction, branding settings.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: colour-pickers/full-set-from-one-colour.
+7 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: color picker, colour picker, color field, colour field, swatches, swatch picker, hex input, colour palette, brand colour, brand color, contrast checker, text colour, font color, highlight colour, label colour, eyedropper, colour scheme, color theme, theme picker, colours from logo, palette extraction, branding settings, theme generator, palette generator, palette maker, theme editor, colour scale, tints and shades, dark mode palette, design token editor, skin editor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people colour words or cells again and again while they write: **Text colour menu** (`text-colour-menu`). The last colour is one press away, and the selection stays where it was.
 - If several colours must go together and people have no brand yet: **Ready-made colour themes** (`ready-made-themes`). Choosing one finished set is easier than matching four colours.
 - If people set up their branding for the first time and have a logo: **Colours from your logo** (`from-logo`). Everybody has the logo file, few know its codes. One upload fills in both colours.
+- If one brand colour has to become a whole interface, light and dark: **Theme generator: full set from one colour** (`full-set-from-one-colour`). It makes all steps, shows them on real parts and names the pairs nobody could read.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Text colour menu | Brand, standard or own | Yes, under Other colour | Offered ones tested, own warned | 1 to repeat, 2 new | High: selection and undo |
 | Ready-made colour themes | A set of four | Yes, one at a time | Tested, warned after changes | 1 | Medium |
 | Colours from your logo | Colours found in a picture | Yes, from file or code | White or dark text, automatic | Upload, then 0 to 2 | High: counting colours |
+| Theme generator: full set from one colour | One colour, get 22 steps | Yes, it stays untouched | Every pair checked, one press fixes | Paste, then Copy | High: colour sums for both themes |
 
 ## Options
 
@@ -59,6 +61,11 @@ Choose a finished set of four matching colours, then change one if you like. Bes
 Upload your logo and choose from the colours found in it. Best for: First set-up of branding, by somebody who has a logo file and no codes. Avoid when: People have a brand guide and no wish to upload anything: a plain code field is shorter. In the test: Drop the file and the invoice looks like yours. Best on the first day, seldom needed after.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/from-logo.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/from-logo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/from-logo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/from-logo.html)
 
+### 7. Theme generator: full set from one colour (`full-set-from-one-colour`)
+
+One colour gives every step for light and dark, with a mark on each pair that is hard to read. Best for: Design systems, white-label products and site builders that need more than one or two colours. Avoid when: Only a button or a header takes the brand colour.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-set-from-one-colour.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/full-set-from-one-colour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/full-set-from-one-colour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/full-set-from-one-colour.html)
+
 ## Pitfalls
 
 - Opening a full picker where eight swatches would do
@@ -74,6 +81,8 @@ Upload your logo and choose from the colours found in it. Best for: First set-up
 - No way back to the colour from before. Tidying a typed code also empties the undo of the browser
 - Colour as the only sign of a meaning
 - Enter in the code field saves the form before anybody has seen the colour
+- Making steps by mixing in white and black: the middle ones turn grey and yellow turns green
+- A dark theme that is only the light one turned round
 
 ## Test results
 
@@ -104,6 +113,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Emoji, icon and special character pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Design tokens, shared styles and components](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Emoji, icon and special character pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=colour-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.json

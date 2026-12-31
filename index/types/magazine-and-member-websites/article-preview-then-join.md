@@ -81,4 +81,5 @@ No picture. The box follows the second paragraph, and the button is as wide as t
 
 - [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
 - [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- Alternative to [Free articles left (metered wall)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/free-reads-left.md) in Sign in to continue and guest access: Read whole articles. A line at the bottom counts down how many free ones are left this month.
 - Alternative to [Members’ library with free samples](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites/members-library.md): Everything members get is on show; some of it is free, the rest shows a first page and a lock.

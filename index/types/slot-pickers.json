@@ -3,7 +3,7 @@
  "name": "Booking pages and time slots",
  "section": "calendar-booking",
  "job": "Let someone book an appointment, a visit or a place that suits them.",
- "summary": "Calendar with times, choice of length, next free times, your days first, waitlist, windows, week grid, seat map.",
+ "summary": "Calendar with times, choice of length, next free times, nearby offices, waitlist, windows, week grid, seat map.",
  "usefulness": 69,
  "aka": [
   "appointment booking",
@@ -28,7 +28,15 @@
   "room booking",
   "room hire",
   "book by the hour",
-  "flexible length"
+  "flexible length",
+  "appointment at a public office",
+  "government appointment",
+  "branch appointment",
+  "driving test booking",
+  "visit booking",
+  "book a visit to an office",
+  "nearest location with availability",
+  "first available location"
  ],
  "tags": [
   "booking",
@@ -37,7 +45,9 @@
   "scheduling",
   "reservations",
   "delivery slots",
-  "seats"
+  "seats",
+  "locations",
+  "public services"
  ],
  "decide": [
   {
@@ -89,6 +99,11 @@
    "if": "The guest decides how long, such as a room, a court or a call",
    "use": "guest-chooses-how-long",
    "because": "With the length first, every time shown really fits and has its price."
+  },
+  {
+   "if": "Several offices do the same, and any of them will do",
+   "use": "first-free-office",
+   "because": "Distance and first free day stand side by side, so people see what a longer way saves."
   }
  ],
  "compare": {
@@ -180,6 +195,14 @@
     "Five weeks, days that fit",
     "Good: lengths, days, then times",
     "Medium: free stretches, prices"
+   ],
+   "first-free-office": [
+    "A service, then an office",
+    "2, 3 with a service",
+    "Fair: three days per office",
+    "First free day per office",
+    "Very good: a list",
+    "High: many diaries, papers"
    ]
   }
  },
@@ -191,7 +214,8 @@
   "Paying first: the card field comes after the details, and the time stays held while the bank answers",
   "Repeating visits: after the first time, offer \"same time every week\" and list the dates that do not work",
   "A video call instead of a place: show the zone of the visitor and let them change it",
-  "Colour, 12 or 24 hours, week starting on Sunday"
+  "Colour, 12 or 24 hours, week starting on Sunday",
+  "A small map beside the list of offices"
  ],
  "pitfalls": [
   "A calendar month near its end: on the 28th there is nothing left to see. Start with this week and show five.",
@@ -206,7 +230,9 @@
   "Greyed taken times in a long list. They make a day look full and bury the free ones.",
   "A seat map without a list. It shuts out people who use a screen reader or large text.",
   "A waiting list that sends one free time to everybody. Most answers come too late, and people stop reading. Ask a few at a time and say how many.",
-  "A search that ends with \"no results\". Name the closest time and what is different about it, then offer a message."
+  "A search that ends with \"no results\". Name the closest time and what is different about it, then offer a message.",
+  "Making people open one office after another to find a free day. Show the first free day of each in the list.",
+  "The papers to bring only in the confirmation. Show them before booking, with what to do if one is missing."
  ],
  "usedIn": [
   "booking-screen",
@@ -400,6 +426,22 @@
    "product": "Paperform",
    "publisher": "Paperform",
    "howUsed": "Length fixed or chosen by the guest, with a shortest and a longest, a gap between bookings and a step for start times.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Driver license appointments",
+   "url": "https://www.ncdot.gov/dmv/license-id/driver-license-appointments/Pages/default.aspx",
+   "publisher": "North Carolina DMV",
+   "howUsed": "Appointment type and ZIP code first, then nearby offices that have appointments, with the times of each. Basis for first-free-office.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Status tracking: inspection and test slot scheduling",
+   "url": "https://www.ux4g.gov.in/patterns/status-tracking",
+   "publisher": "UX4G, Government of India",
+   "howUsed": "Choose and confirm a slot, change it, clearly labelled and reversible. Used for the confirmation of a visit to an office.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1398,8 +1440,8 @@
      "as": "alternative"
     },
     {
-     "ref": "filling-appointment-gaps/short-notice-list",
-     "as": "equivalent"
+     "ref": "slot-pickers/first-free-office",
+     "as": "alternative"
     }
    ],
    "path": "web/calendar-booking/slot-pickers/earlier-time-waitlist.html",
@@ -1703,6 +1745,134 @@
    "previewPhone": "web/calendar-booking/slot-pickers/previews/place-on-a-plan-phone.jpg"
   },
   {
+   "id": "first-free-office",
+   "name": "First free office nearby",
+   "usefulness": 40,
+   "idea": "Choose the service, compare offices by distance and first free day, and see what to bring.",
+   "bestFor": "Public offices, licence and passport desks, banks, labs, test centres and chains with several branches that do the same.",
+   "avoidWhen": "There is one place, or people always go to the same one. Then ask for the day at once.",
+   "tradeoffs": {
+    "gains": [
+     "Shows that 5 km further can save two weeks",
+     "No opening of one calendar after another",
+     "People come with the right papers"
+    ],
+    "costs": [
+     "The first free time of every office must be fresh",
+     "Papers for each service have to be kept up to date",
+     "Offices further away get more visitors from elsewhere"
+    ]
+   },
+   "seenIn": [
+    "North Carolina DMV",
+    "India UX4G"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Two fields: What do you need, and Near",
+     "How many offices do this within 10 km, and a switch: Soonest first, Nearest first",
+     "A row for each office: name, distance, street; first free day and time, how far away that is, and how many days sooner than at the nearest office; See times",
+     "Under an office that takes people without a time: how many wait, about how long, Take a number",
+     "Below the list: which offices do not do this service",
+     "Next page: day, time and place at one side; what to bring as a list to tick, name and mobile at the other"
+    ],
+    "flow": [
+     "Choose the service. The list and the first free days change with it",
+     "Press See times: the next three open days of that office open in the row",
+     "Press a time: it is held for ten minutes",
+     "Tick what you have already. Each paper says what to do without it",
+     "Name, mobile, Book this visit. The list of papers comes by text now and again the day before",
+     "Or press Take a number for today: the number, how many are before you, and the same list"
+    ],
+    "behaviour": [
+     "Soonest first by default. The same day: the nearer one first",
+     "\"13 days sooner\" is always against your nearest office that does this service. That office says \"your nearest\"",
+     "Only offices that do the service are in the list; the others are named below, so nobody drives there",
+     "One office is open at a time. The switch and going back keep it open",
+     "Nothing free within 4 weeks: said on top, with \"Text me if one gets free\"",
+     "Unticked papers never stop the booking. The line under the button counts them",
+     "A place where you can go today shows the queue with the row when it is the soonest, else inside it",
+     "The number for today can be given back"
+    ],
+    "states": [
+     "Default: five offices, soonest first",
+     "Nearest first: the same offices by distance",
+     "Times open: three days of one office",
+     "Papers: held time, list to tick, name and mobile",
+     "Booked: when, where and the list",
+     "Queue number: for today, with people before you",
+     "No time soon: a service that is full for weeks"
+    ],
+    "keyboard": [
+     "Tab: service, place, order, then a button for each office",
+     "Enter on See times: opens the row, the focus stays on the button",
+     "Enter on a time: goes on, focus on What to bring",
+     "Space: ticks a paper"
+    ],
+    "phone": "Fields under each other. Each office is a block: name and distance, then the first free time with See times beside it. What to bring comes before name and mobile.",
+    "a11y": [
+     "See times has the name of the office and says if it is open",
+     "Each time is read with its day",
+     "After another service the number of offices is read out",
+     "The number for today is read as \"A 23\""
+    ],
+    "copy": [
+     "\"in 2 days, 13 days sooner\"",
+     "\"Lost it? Bring the loss report, or make one at the desk\"",
+     "\"Or go today without a time: 4 people wait, about 15 minutes\"",
+     "\"What to bring\", not \"Required documentation\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list from where the phone is, with the papers as a list for the day"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "At the door of a full office: other offices with the first free time, printed on a slip"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"The soonest is tomorrow in Footscray, 8 km. In Fitzroy it is in two weeks. Which one?\""
+    }
+   ],
+   "alternatives": [
+    "first-free",
+    "what-who-when",
+    "earlier-time-waitlist",
+    "queues-check-in/queue-status-page"
+   ],
+   "states": [
+    "default",
+    "nearest-first",
+    "times-open",
+    "papers",
+    "booked",
+    "queue-number",
+    "no-time-soon"
+   ],
+   "height": 700,
+   "width": "container",
+   "apps": [
+    "booking",
+    "health",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/slot-pickers/first-free-office.html",
+   "preview": "web/calendar-booking/slot-pickers/previews/first-free-office.jpg",
+   "previewSize": [
+    928,
+    713
+   ],
+   "previewPhone": "web/calendar-booking/slot-pickers/previews/first-free-office-phone.jpg"
+  },
+  {
    "id": "nearest-time-calendar",
    "name": "Preferred time calendar",
    "usefulness": 37,
@@ -1851,11 +2021,11 @@
  "created": "2026-12-28",
  "linkedFrom": [
   "calls-to-action",
+  "feedback-forms",
   "language-region-pickers",
   "event-editors",
   "polls",
-  "team-schedulers",
-  "restaurant-page-designs"
+  "team-schedulers"
  ],
  "path": "web/calendar-booking/slot-pickers",
  "doc": "index/types/slot-pickers.md",

@@ -3,7 +3,7 @@
 
 The order is the checklist: press All here, and type only what is missing or damaged.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Deliveries from suppliers with an order, from 3 to about 60 lines.
@@ -86,7 +86,7 @@ Each line is a card: product and ordered amount, then button and field, then dam
 - [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - Alternative to [Reorder suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/order-before-it-runs-out.md): See when each product runs out and send a ready-made order to each supplier.
 - Alternative to [Return inspection](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-inspection.md) in Returns and refunds: Check each item as it arrives. Its condition sets the refund and the shelf.
-- Alternative to [Stock transfer between locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/stock-transfer.md) in Shipments and transfers: From here to there, how many of each. The other side counts and checks it in.
+- Alternative to [Backorder allocation](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/share-out-what-arrived.md): Pick a missing product, see who waits since when, and share out what came in.
 
 ## Tested by agents, not by people
 

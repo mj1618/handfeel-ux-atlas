@@ -4,7 +4,7 @@
 Set up an AI assistant: what it is for, what it may read and do, and whether it answers well.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: AI agent builder, chatbot builder, custom GPT, create an assistant, agent configuration, bot settings, train the AI, knowledge base for AI, AI agent testing, bot training, copilot studio, AI playground.
+7 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: AI agent builder, chatbot builder, custom GPT, create an assistant, agent configuration, bot settings, train the AI, knowledge base for AI, AI agent testing, bot training, copilot studio, AI playground, test question set, golden dataset, eval dataset, evaluation set, test set manager, expected answers, eval dataset editor, expected answers table.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it is live and people report wrong answers: **Fix from a wrong answer** (`fix-from-wrong-answer`). It goes straight from the bad answer to the text or rule that caused it.
 - If a wrong answer to all customers would be costly: **Staged rollout** (`staged-rollout`). A small share gets it first, and it stops by itself.
 - If you build the whole product area: **Settings with a test chat** (`settings-with-test-chat`). Start here. Add sources as its own page at about ten, then tests, fixes and stages.
+- If you want to test, but nobody has agreed what a right answer is: **Set of test questions with wanted answers** (`question-set-to-keep`). It collects real questions and one agreed answer each. The batch test then has something to measure against.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Knowledge source library | Keeping it right | Add, refresh and fill gaps | Low | Only what it cannot answer | Good, as cards | Medium |
 | Conversational builder | The first ten minutes | Describe, then accept parts | None | No, test afterwards | Good, bar at the bottom | High: drafting and placing |
 | Fix from a wrong answer | After it is live | Trace one answer, repair cause | Low | One case, and its neighbours | Good, one column | High: needs a trace |
+| Set of test questions with wanted answers | Before the first test, then always | Collect questions, agree on answers | Low, must know the business | No, it says what good is | Good, as cards | Medium |
 | Batch test with past questions | Before release, after changes | Rate answers, run again | Low, but takes time | Yes, with a count | Works, rating is quick | Medium |
 | Staged rollout | Going live | Raise the share step by step | Low | Yes, against the old version | Good | High: two versions live |
 
@@ -50,12 +52,17 @@ Say what it should do. It drafts every part, and you accept or correct each one.
 Open a bad answer, see which text or rule caused it, and repair that. Best for: Teams whose assistant is live and who get complaints about single answers. Avoid when: You cannot record which sources and rules led to an answer. Then offer the source library.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/fix-from-wrong-answer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/previews/fix-from-wrong-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/previews/fix-from-wrong-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/fix-from-wrong-answer.html)
 
-### 5. Batch test with past questions (`batch-test`)
+### 5. Set of test questions with wanted answers (`question-set-to-keep`)
+
+A table of real questions, each with the answer you want, and who still has to agree. Best for: Teams that test an assistant more than once and want to compare like with like. Avoid when: You only want to look at twenty answers once. Then the batch test alone is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/question-set-to-keep.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/previews/question-set-to-keep.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/previews/question-set-to-keep-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/question-set-to-keep.html)
+
+### 6. Batch test with past questions (`batch-test`)
 
 Run old customer questions, mark each answer good or poor, change, run again. Best for: Before going live, and after every larger change of sources or rules. Avoid when: There are no past questions yet. Write ten by hand in the test chat first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/batch-test.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/previews/batch-test.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/previews/batch-test-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/batch-test.html)
 
-### 6. Staged rollout (`staged-rollout`)
+### 7. Staged rollout (`staged-rollout`)
 
 Release to the team, then 10% of chats, then all, with a limit that stops it. Best for: Assistants that answer many customers, where a mistake is repeated hundreds of times. Avoid when: Fewer than about 50 chats a week: the numbers say nothing. Release to the team, then to all.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/staged-rollout.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/previews/staged-rollout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/previews/staged-rollout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/assistant-setup/staged-rollout.html)
@@ -73,6 +80,7 @@ Release to the team, then 10% of chats, then all, with a limit that stops it. Be
 - Ratings that vanish after each run. Keep the rating of every answer that did not change.
 - Judging by the share solved without a person alone. Put it next to answers rated poor.
 - Drafting refunds or other powers without saying so. Actions need their own yes.
+- Test questions written by the team only. They are cleaner than real ones, and the assistant looks better than it is.
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
  "name": "Travel and availability results pages",
  "section": "calendar-booking",
  "job": "Choose a flight, train or room by time, price and what is included.",
- "summary": "List with Best, Cheapest and Fastest, price calendar, rate table, time bars, or departures with a ticket panel.",
+ "summary": "List with Best and Cheapest, price calendar, rate table, time bars, ticket panel, or fares checked by policy.",
  "usefulness": 48,
  "aka": [
   "flight results",
@@ -16,7 +16,13 @@
   "booking engine results",
   "journey planner results",
   "rate selection page",
-  "car hire results"
+  "car hire results",
+  "corporate travel booking",
+  "business travel booking",
+  "trip booking with policy",
+  "out of policy",
+  "travel policy",
+  "policy compliant fares"
  ],
  "tags": [
   "travel",
@@ -29,7 +35,8 @@
   "availability",
   "booking",
   "price calendar",
-  "timetable"
+  "timetable",
+  "business travel"
  ],
  "decide": [
   {
@@ -56,6 +63,11 @@
    "if": "People must be somewhere at a fixed hour",
    "use": "timeline-of-departures",
    "because": "The line at that hour shows what is in time and how many minutes are left over."
+  },
+  {
+   "if": "Staff book for work, and the company has rules on price and class",
+   "use": "in-or-out-of-policy",
+   "because": "The verdict stands beside each fare, and an exception goes to one named person with a reason."
   },
   {
    "if": "Where it is matters more than when, as with hotels in a city",
@@ -112,6 +124,14 @@
     "About 8",
     "2",
     "Fair: bars small, no lengths"
+   ],
+   "in-or-out-of-policy": [
+    "By time, verdict in each row",
+    "Allowed against over the limit",
+    "One press away, with their verdict",
+    "About 6",
+    "2, or 3 with a reason",
+    "Good: verdict under each flight"
    ]
   }
  },
@@ -124,7 +144,8 @@
   "A “watch this price” switch under the search",
   "24-hour clock, or am and pm",
   "Return trip: choose the way out first; it stays on top as one line while the way back is chosen, with prices for both",
-  "Car hire and rooms use the same layouts: the class of car or the room takes the place of the flight"
+  "Car hire and rooms use the same layouts: the class of car or the room takes the place of the flight",
+  "Rules by price, cabin, days before the trip, or a percentage over the cheapest"
  ],
  "pitfalls": [
   "A price that grows at the checkout. Show the total with taxes and fees that cannot be avoided from the first row on.",
@@ -138,7 +159,8 @@
   "“No results” as a dead end. Offer the nearest days with their prices, and name the filter that is in the way.",
   "“Only 2 left” when it is not true, or on every row.",
   "Going back from a flight resets filters, order and place in the list, or the browser’s Back leaves the results altogether.",
-  "Local times without saying so when the two towns have different clocks."
+  "Local times without saying so when the two towns have different clocks.",
+  "\"Out of policy\" without the rule and the amount. People cannot tell whether $8 or $800 is in the way."
  ],
  "usedIn": [
   "booking-screen"
@@ -152,7 +174,8 @@
   "my-bookings-pages",
   "date-time-fields",
   "loading",
-  "empty-states"
+  "empty-states",
+  "approvals"
  ],
  "sources": [
   {
@@ -249,6 +272,14 @@
    "publisher": "TechCrunch",
    "howUsed": "Bars for the lowest fare per day, and searching for a trip of some nights within three months.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Configuring Flight Settings",
+   "url": "https://help.expensify.com/articles/travel/travel-policy/Configuring-Flight-Settings",
+   "publisher": "Expensify",
+   "howUsed": "Price caps, cabin, fare and refund rules; out of policy leads to no action, approval or a block; reasons can be required.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -755,6 +786,122 @@
    "apps": [
     "booking",
     "logistics"
+   ]
+  },
+  {
+   "id": "in-or-out-of-policy",
+   "name": "Fares in or out of policy",
+   "usefulness": 44,
+   "idea": "Every fare says if your company allows it. One that breaks a rule needs a reason and a yes.",
+   "bestFor": "Booking tools for staff: flights, hotels, trains, cars and also equipment or courses.",
+   "avoidWhen": "People pay themselves, or the company has no rules. Then use the list with Best and Cheapest.",
+   "tradeoffs": {
+    "gains": [
+     "People learn the rule where it matters, not when the claim comes back",
+     "Exceptions stay possible, with a reason and one named person",
+     "The nearest allowed flight is offered before anybody asks"
+    ],
+    "costs": [
+     "Rules must be kept up to date for each route, or everything is over",
+     "The price can go up while the approver sleeps",
+     "Can push people to the cheapest flight at a bad hour"
+    ]
+   },
+   "seenIn": [
+    "Expensify Travel: price caps, cabin and fare rules; no action, approval or block; a reason when out of policy",
+    "SAP Concur reason codes"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Search: from, to, day, travellers",
+     "Filters and order",
+     "The rule in one sentence, who approves and how fast, and All or Allowed with their numbers",
+     "Rows: airline, times, length and stops, the verdict, total and price each",
+     "Verdict: a tick and \"Allowed\", or \"$8 each over the limit\" and \"Needs approval\"",
+     "The flight: legs, then each fare with what it breaks",
+     "Out of policy: the rule, the nearest allowed flight, \"Why this one?\" with four reasons, a note, and \"Ask Malik\"",
+     "After asking: what was sent, how long the price holds, and three steps"
+    ],
+    "flow": [
+     "Look for a time. The verdict stands in each row.",
+     "Press an allowed flight and Continue: no approval, the price is held.",
+     "Press one outside the rules. The panel says which rule and by how much.",
+     "Look at the allowed flight nearest in time, or choose a reason and ask.",
+     "The approver gets flight, sum, rule and reason, and answers yes or no from the message.",
+     "Yes: it is booked at once. No: you see why, with the allowed flights."
+    ],
+    "behaviour": [
+     "A row stands for the cheapest fare that is allowed. If none is, for the cheapest of all.",
+     "The verdict names the first rule broken and the amount, never just \"out of policy\".",
+     "Rules here: up to $150 each, no night on the way, Basic or Standard.",
+     "Out of policy is not hidden or greyed. It can be read and chosen like the rest.",
+     "Order is by departure, so allowed and not allowed stand where people look for a time.",
+     "The allowed flight offered is the nearest by departure, and not one with a much longer way.",
+     "A reason is asked only outside the rules, and has to be chosen. The note is free.",
+     "The price is held until the approver answers, at most a day. When it goes up, both are told.",
+     "The approver is reminded after 4 hours. Away: the request goes to a deputy.",
+     "A whole day without an allowed flight says so, with the nearest days that have one.",
+     "A booking inside the rules never waits for anybody."
+    ],
+    "states": [
+     "default: 14 flights, 8 allowed",
+     "allowed-only",
+     "needs-approval: a flight $8 over, with reasons",
+     "asked: waiting for Malik",
+     "nothing-allowed: all are over, with other days"
+    ],
+    "keyboard": [
+     "Tab: search, filters, All or Allowed, then one stop for each flight",
+     "Enter opens the flight, Escape closes it and returns to its row",
+     "Arrow keys choose a fare, and the verdict follows"
+    ],
+    "phone": "The verdict is the last line of each row, under time and stops. The flight opens as a sheet with the button at the bottom.",
+    "a11y": [
+     "The verdict is text with a mark, not only a colour",
+     "Pressing Ask without a reason moves the focus to the reasons",
+     "The waiting page starts at its title"
+    ],
+    "copy": [
+     "\"$8 each over the limit\", not \"policy violation\".",
+     "\"Ask Malik\", with the name of the person.",
+     "\"Nothing is booked yet\" is the first sentence after asking."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The approver answers from a notification: flight, amount, rule, reason, Yes and No"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "For the approver: one sentence and two buttons"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"The 12:30 is $8 over your limit. The 11:20 is allowed. Which one?\""
+    }
+   ],
+   "alternatives": [
+    "availability-results-pages/results-list-with-best-cheapest-fastest",
+    "approvals",
+    "availability-results-pages/departure-list-with-ticket-panel"
+   ],
+   "states": [
+    "default",
+    "allowed-only",
+    "needs-approval",
+    "asked",
+    "nothing-allowed"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "booking",
+    "hr"
    ]
   },
   {

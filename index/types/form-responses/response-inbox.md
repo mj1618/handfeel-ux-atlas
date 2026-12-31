@@ -3,7 +3,7 @@
 
 New answers wait in a list until somebody takes them, replies and marks them as done.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contact, feedback, quote and sign-up forms where people expect an answer
@@ -79,3 +79,4 @@ The list first. An answer fills the screen with a back arrow, and the reply stay
 - [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Single response with next and previous](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/single-response.md): One person’s whole form, as they filled it in, with arrows to the next person.
+- Alternative to [Who has not answered yet](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/who-is-still-missing.md): Two lists, not opened and half done. Remind all ticked people at once, or fill it in for them.

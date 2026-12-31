@@ -3,7 +3,7 @@
 
 One bar per person, with a mark where they should be today. Furthest behind is first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales managers with 3 to 30 people, and any goal per person and period: calls, hours, donations.
@@ -82,3 +82,4 @@ Name and distance share a line, the bar is full width below. Targets open as a s
 - [Bar chart with targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
 - [Bullet chart (bar against a target)](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/bar-against-target.md) in Meters and gauges: One line holds the value as a bar, the target as a mark and last year in grey behind it.
 - [Goals and key results list (OKR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goals-and-key-results.md) in Goals and project progress: Each goal lists its measured results: from, to, now, and whether it is on track.
+- Alternative to [Commission plan with tiers](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/commission-tiers.md): Set the rates in rows, and try one sale beside them to see who gets how much.

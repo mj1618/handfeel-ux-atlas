@@ -4,7 +4,7 @@
 Choose which tickets and how many for an event, museum or attraction.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: ticket selector, ticket type picker, ticket quantity, timed entry, time slot tickets, general admission, VIP tickets, ticket tiers, early bird, family ticket, attendee names, admission tickets, museum tickets, event registration types.
+6 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: ticket selector, ticket type picker, ticket quantity, timed entry, time slot tickets, general admission, VIP tickets, ticket tiers, early bird, family ticket, attendee names, admission tickets, museum tickets, event registration types, presale code, access code, unlock code, member code, hidden tickets, voucher code tickets, discount and access codes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you sell more or less of the same event, such as VIP: **Standard, Plus and VIP ticket cards** (`ticket-levels-as-cards`). People compare what they get, and cards show what each step adds.
 - If tickets are checked by name, or people arrive separately: **Attendee names on each ticket** (`name-on-each-ticket`). Each ticket gets its person now, later or by link.
 - If prices depend on age, group size or number of days: **Cheapest tickets for your group** (`cheapest-for-your-group`). People know who is coming, not which mix of tickets is cheapest.
+- If members, staff or presale buyers may have tickets that others should not see: **Presale code that opens hidden tickets** (`code-opens-hidden-tickets`). The code opens them on the same page, with its limit and its end in view.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Timed entry tickets | Day, then time | 6 | Easy | No | Full times, long page |
 | Standard, Plus and VIP ticket cards | Which level | 3 | One level for all | Yes | More text to read |
 | Attendee names on each ticket | How many, then names | 2 and typing | Easy | No | Too much to fill in |
+| Presale code that opens hidden tickets | A code, then how many | 4 | Easy, up to the limit | Little | Shared codes, unclear refusals |
 | Cheapest tickets for your group | Who is coming | 3 and an age | Works it out | Passes for more days | People doubt the result |
 
 ## Options
@@ -47,7 +49,12 @@ Levels side by side. Each card says what it adds to the one before. Best for: Fe
 Each ticket is a line for a name. Fill it in now, later, or send a link. Best for: Conferences, courses, sports and events where names are checked or people arrive apart. Avoid when: Nobody checks names. Then it is only extra work before paying.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/name-on-each-ticket.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/previews/name-on-each-ticket.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/previews/name-on-each-ticket-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/name-on-each-ticket.html)
 
-### 5. Cheapest tickets for your group (`cheapest-for-your-group`)
+### 5. Presale code that opens hidden tickets (`code-opens-hidden-tickets`)
+
+A presale or member code shows extra kinds of ticket, how many it still allows, and until when. Best for: Presales, members, staff, sponsors, guests and press: some people may buy what others should not even see. Avoid when: The code only takes money off. Then a code line in the total is enough, as in Ticket types with quantity buttons.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/code-opens-hidden-tickets.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/previews/code-opens-hidden-tickets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/previews/code-opens-hidden-tickets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/code-opens-hidden-tickets.html)
+
+### 6. Cheapest tickets for your group (`cheapest-for-your-group`)
 
 Say who is coming, their ages and how many days. It finds the cheapest set of tickets. Best for: Zoos, pools, fairs, trains and ski lifts with family, group, age and season prices. Avoid when: One price for everybody, or two kinds that people can add up themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/cheapest-for-your-group.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/previews/cheapest-for-your-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/previews/cheapest-for-your-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/cheapest-for-your-group.html)
@@ -64,6 +71,8 @@ Say who is coming, their ages and how many days. It finds the cheapest set of ti
 - A limit for each order that shows only as an error at the end.
 - Names that must be filled in before paying. People do not know yet who is coming.
 - Concession tickets without a word about who gets them and what to bring.
+- "Invalid code" for everything. Say if it has ended, has not started or is used up.
+- A code whose limit shows only after paying is tried.
 
 ## Often used with it
 

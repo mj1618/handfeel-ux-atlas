@@ -3,7 +3,7 @@
 
 Type your email first, then get the right next step: password, SSO or sign-up.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with several kinds of account, and any product that will grow more ways to sign in.

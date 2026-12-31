@@ -3,7 +3,7 @@
 
 The supplier signs in and sees what to do, the next payment, and their orders and bills.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses with regular suppliers who call or email to ask about orders and payments.
@@ -79,3 +79,4 @@ Tasks with full-width buttons, then the next payment, then the lists as cards. A
 
 - [Supplier confirmation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/supplier-confirmation-page.md) in Purchase requests and suppliers: The supplier opens a link and confirms the day, gives another one, or says no.
 - [Quote reply page for suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-quote-reply.md): A link in the email opens the list. The supplier types prices and sends, with no account.
+- Alternative to [Supplier scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-scorecard.md): On time, faulty and price by month. Press a figure to see the deliveries behind it.

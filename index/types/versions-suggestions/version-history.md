@@ -98,9 +98,9 @@ The document fills the screen. "Versions" and "Restore this version" stand in a 
 - [Compare versions side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
 - [Side-by-side diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/side-by-side-diff.md): Old version left, new version right, line by line, with unchanged lines folded away.
 - [Draft and publish](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
+- Alternative to [Quote revisions (R1, R2, R3)](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/numbered-revisions.md) in Quotes and approvals by customers: Each new offer gets the next number. Old ones are closed but readable, and only one can be accepted.
 - Alternative to [Older version notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/older-version-notice.md) in Last updated and content freshness: A bar that stays in view says this is an old version and takes you to the current one.
 - Alternative to [HTML template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/html-template-editor.md) in Message and email templates: Write HTML with variables and conditions, with the finished email beside it and errors by line.
-- Alternative to [Upload as a new version, no question](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files/new-version-with-undo.md) in Duplicate and replaced files: A file with a taken name becomes the new version. “Keep both instead” stands beside it.
 
 ## Tested by agents, not by people
 

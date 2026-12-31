@@ -3,7 +3,7 @@
 
 Somebody invites you by name; answer Yes, Maybe or No with one press.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Free events for people you know: members, customers, staff, partners, friends

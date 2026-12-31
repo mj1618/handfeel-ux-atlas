@@ -3,7 +3,7 @@
 
 You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 - Best for: AI, text messages, calls, postage and other things with a real cost for each use.

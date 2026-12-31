@@ -3,7 +3,7 @@
 
 Share out the money you have into named envelopes; cover one that is over from another.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Households, clubs, small teams and sole traders who want to decide what each dollar is for

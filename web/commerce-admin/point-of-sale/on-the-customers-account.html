@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charge a sale to a customer’s account</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .till { height: 100dvh; min-height: 560px; display: flex; flex-direction: column; }
+  .bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 4px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { margin: 0; min-width: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .bar h1 span { font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; } .bar .end { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+  .pic { flex: none; width: 40px; height: 40px; color: color-mix(in oklab, var(--text) 64%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; } .pic .n { fill: none; } .pic .w { fill: var(--surface); }
+  .t-coffee { --tone: color-mix(in oklab, color-mix(in oklab, var(--warn) 62%, var(--text)) 46%, var(--surface)); } .t-milk { --tone: color-mix(in oklab, var(--c4) 22%, var(--surface)); } .t-bake { --tone: color-mix(in oklab, var(--warn) 34%, var(--surface)); } .t-cool { --tone: color-mix(in oklab, var(--c1) 24%, var(--surface)); } .t-green { --tone: color-mix(in oklab, var(--good) 30%, var(--surface)); } .t-berry { --tone: color-mix(in oklab, var(--c5) 34%, var(--surface)); } .t-slate { --tone: color-mix(in oklab, var(--text) 30%, var(--surface)); }
+  .sale { display: flex; flex-direction: column; min-height: 0; background: var(--surface); }
+  .sale__head { flex: none; display: flex; align-items: center; gap: 4px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); } .sale__head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .sale__lines { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 4px 0; list-style: none; }
+  .line { border-bottom: 1px solid var(--line); } .line:last-child { border-bottom: 0; }
+  .line__row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 8px; align-items: baseline; width: 100%; min-height: 52px; padding: 8px 20px; border: 0; background: none; color: inherit; text-align: left; font-size: var(--fs-16); line-height: 22px; cursor: pointer; } .line__row:hover { background: var(--wash-1); } .line__row:focus-visible { outline-offset: -2px; } .line__row small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .line__row .q { font-variant-numeric: tabular-nums; color: var(--text-muted); } .line__row .q.many { color: var(--text); font-weight: var(--fw-strong); }
+  .sale__foot { flex: none; padding: 12px 20px 20px; border-top: 1px solid var(--line); } .sale__foot dl { margin: 0 0 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; } .sale__foot dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .sale__foot dt { color: var(--text-muted); } .sale__foot .sum { font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.01em; color: var(--text); } .sale__foot dt.sum { font-size: var(--fs-16); letter-spacing: 0; align-self: end; }
+  .pay { width: 100%; min-height: 60px; --_h: 60px; font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  .sell { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; }
+  .goods { min-width: 0; min-height: 0; overflow: auto; padding: 16px 20px 24px; } .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+  .tile { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 136px; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; text-align: left; cursor: pointer; touch-action: manipulation; } .tile:hover { border-color: var(--text-muted); } .tile:active { background: var(--wash-2); } .tile .pic { width: 48px; height: 48px; margin: 0 0 8px -4px; } .tile b { font-size: var(--fs-16); line-height: 20px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .tile .ui-num { margin-top: auto; padding-top: 4px; color: var(--text-muted); }
+  .tile .in { position: absolute; top: 10px; right: 10px; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px; background: var(--strong); color: var(--on-strong); font-weight: var(--fw-strong); line-height: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+  .sale { border-left: 1px solid var(--line); min-width: 0; } .line__row { overflow-wrap: anywhere; } .line__row s { color: var(--text-muted); font-size: var(--fs-13); margin-right: 6px; }
+  .nothing { padding: 40px 20px; text-align: center; color: var(--text-muted); } .nothing b { display: block; color: var(--text); font-size: var(--fs-16); }
+  @media (max-width: 860px) { .till { min-height: 0; } .sell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; } .goods { padding: 12px 16px; } .tiles { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } .tile { min-height: 104px; padding: 10px; } .tile .pic { width: 36px; height: 36px; margin-bottom: 4px; } .tile b { font-size: var(--fs-14); line-height: 18px; }
+    .sale { border-left: 0; border-top: 1px solid var(--line-press); max-height: 52dvh; } .sale__lines { min-height: 60px; } .sale__foot { padding: 8px 16px 12px; } .sale__foot dl { margin-bottom: 8px; } .sale__head { padding: 6px 8px 6px 16px; } .line__row { padding-inline: 16px; min-height: 44px; } .nothing { padding: 16px; } }
+  .due { margin: 0; text-align: center; } .due span { display: block; color: var(--text-muted); } .due b { display: block; font-size: 44px; line-height: 52px; letter-spacing: -.02em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .notes button { min-height: 60px; padding: 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; cursor: pointer; } .notes button small { display: block; font-size: var(--fs-13); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); } .notes button:hover { background: var(--wash-1); }
+  @media (max-width: 420px) { .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hand { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; } .hand li { display: grid; place-items: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; border: 1px solid var(--line-field); background: var(--surface); } .hand .note { min-width: 84px; height: 44px; padding: 0 12px; border-radius: 4px; } .hand .coin { min-width: 44px; height: 44px; padding: 0 6px; border-radius: 22px; font-size: var(--fs-13); }
+  .sale__foot { padding-bottom: 20px; } .line__row { cursor: default; } .line__row:hover { background: none; }
+  /* the account: what they owe, this sale, and what is left up to the limit */
+  .acc { max-width: 680px; margin: 0 auto; display: grid; gap: 20px; } .acc p { margin: 0; } .acc h3 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .acc__who { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .acc__who .ui-person { min-width: 0; flex: 1; } .acc__who .ui-two > span { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: space-between; gap: 4px 16px; margin: 0; } .figs dt { color: var(--text-muted); } .figs dd { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .figs div:last-child { text-align: right; } .figs .over { color: var(--bad); }
+  .meter { display: flex; height: 16px; margin-top: 12px; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); } .meter span { background: color-mix(in oklab, var(--text) 55%, var(--surface)); } .meter .new { background: var(--accent); } .meter .new.over { background: var(--bad); }
+  .keys { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; color: var(--text-muted); font-size: var(--fs-13); } .keys i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: color-mix(in oklab, var(--text) 55%, var(--surface)); } .keys .new { background: var(--accent); }
+  .go { display: flex; flex-wrap: wrap; gap: 8px; } .go .pay { flex: 1 1 300px; width: auto; } .go .ui-btn--xl { min-height: 60px; }
+  .buy { display: flex; flex-wrap: wrap; gap: 8px; } .buy button { min-height: 44px; padding: 6px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; cursor: pointer; } .buy [aria-pressed=true] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .open { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .open li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .open .paid { color: var(--good); }
+  .res { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; margin-top: 12px; } .res .ui-listbox { padding: 4px; max-height: none; } .res .ui-option { min-height: 64px; padding: 8px 12px; } .res .ui-option .ui-two { flex: 1; min-width: 0; } .res .ui-two > span { font-size: var(--fs-16); } .res .owes { text-align: right; font-variant-numeric: tabular-nums; } .res .owes small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .res .owes .no { color: var(--bad); } .res .none { padding: 20px; }
+  .amts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; } .amts button { min-height: 60px; padding: 8px 12px; text-align: left; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; cursor: pointer; } .amts b { display: block; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .amts small { color: var(--text-muted); font-size: var(--fs-13); } .amts [aria-pressed=true] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .done { text-align: center; padding-top: 24px; } .done .due b { font-size: 56px; line-height: 64px; } .done .ui-row { justify-content: center; }
+  @media (max-width: 860px) { .sale__lines { display: none; } .sale { max-height: none; } .sale__head { border: 0; } .sale__foot { padding-top: 0; } .is-done .sale, .is-who .sale, .is-payin .sale { display: none; } .figs dd { font-size: 22px; line-height: 30px; } .go .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<div class="till">
+  <header class="bar"><h1>Linden Street<span>Till 1</span></h1><div class="end"><button class="ui-btn ui-btn--ghost ui-btn--lg"><i data-ui-icon="user"></i>Priya</button></div></header>
+  <main class="sell" id="sell"><section class="goods" id="left" aria-label="Customer’s account" tabindex="-1"></section>
+    <aside class="sale" aria-label="This sale"><div class="sale__head"><h2>Sale 1048</h2></div><ul class="sale__lines" id="lines"></ul><div class="sale__foot" id="foot"></div></aside></main>
+</div>
+<script>
+  // Linden Street, a cafe that also sells coffee, food and gifts. Monday 28 December 2026, 10:42 am, till 1. All money in cents.
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+  const usd = (c) => ui.money(c / 100), sum = (a, f) => a.reduce((n, x) => n + f(x), 0), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const to5 = (c) => Math.round(c / 5) * 5; // cash has no 1 and 2 cent coins
+  const DRINK = [['Size', [['Regular', 0], ['Large', 70]]], ['Milk', [['Full cream', 0], ['Skim', 0], ['Oat', 80], ['Soy', 80]]], ['Coffee', [['As usual', 0], ['Extra shot', 80], ['Decaf', 0]]]];
+  const TOAST = [['How', [['As it is', 0], ['Toasted', 0], ['Toasted, butter', 50]]]];
+  const GOODS = [
+    ['fw', 'Flat white', 550, 'Coffee', 'cup', 'coffee', '', DRINK], ['la', 'Latte', 550, 'Coffee', 'tall', 'milk', '', DRINK], ['ca', 'Cappuccino', 550, 'Coffee', 'cup', 'milk', '', DRINK], ['lb', 'Long black', 500, 'Coffee', 'cup', 'coffee', '', [DRINK[0], DRINK[2]]],
+    ['es', 'Espresso', 420, 'Coffee', 'cup', 'slate', '', [DRINK[2]]], ['mo', 'Mocha', 620, 'Coffee', 'tall', 'coffee', '', DRINK], ['ch', 'Chai latte', 620, 'Coffee', 'tall', 'bake', '', DRINK.slice(0, 2)], ['bb', 'Batch brew', 480, 'Coffee', 'tall', 'slate', '', [DRINK[0]]],
+    ['il', 'Iced latte', 700, 'Cold drinks', 'glass', 'coffee', '', [DRINK[1]]], ['it', 'Peach iced tea', 650, 'Cold drinks', 'glass', 'bake', ''], ['oj', 'Orange juice', 750, 'Cold drinks', 'glass', 'milk', ''], ['sw', 'Sparkling water 500 ml', 450, 'Cold drinks', 'bottle', 'cool', '9300675024235'],
+    ['ba', 'Banana bread', 650, 'Food', 'slice', 'bake', '', TOAST], ['cr', 'Butter croissant', 580, 'Food', 'croissant', 'bake', '', TOAST], ['ac', 'Almond croissant', 720, 'Food', 'croissant', 'milk', '', TOAST], ['bm', 'Blueberry muffin', 620, 'Food', 'muffin', 'berry', ''],
+    ['cc', 'Choc chip cookie', 450, 'Food', 'cookie', 'bake', ''], ['ht', 'Ham and cheese toastie', 1250, 'Food', 'toastie', 'bake', ''], ['av', 'Avocado on sourdough', 1600, 'Food', 'slice', 'green', ''], ['gb', 'Granola bowl', 1450, 'Food', 'bowl', 'berry', ''],
+    ['hb', 'House blend beans 250 g', 1798, 'Shop', 'bag', 'coffee', '9312345000015', null, 'coffee'], ['db', 'Decaf beans 250 g', 1898, 'Shop', 'bag', 'green', '9312345000022', null, 'coffee'], ['bt', 'Breakfast tea, 50 bags', 1195, 'Shop', 'box', 'cool', '9312345000114'], ['dc', 'Dark chocolate 100 g', 695, 'Shop', 'box', 'slate', '9312345000206'],
+    ['sj', 'Strawberry jam 280 g', 895, 'Shop', 'jar', 'berry', '9312345000305'], ['sm', 'Stoneware mug', 2400, 'Shop', 'mug', 'cool', '9312345000404', null, 'cup'], ['kc', 'Travel cup 340 ml', 3200, 'Shop', 'tall', 'green', '9312345000411', null, 'keep reusable'], ['tb', 'Canvas tote bag', 1500, 'Shop', 'tote', 'milk', '9312345000503'],
+  ].map(([id, name, price, group, pic, tone, code, opts, also = '']) => ({ id, name, price, group, pic, tone, code, opts: opts || [], also }));
+  const good = (id) => GOODS.find((g) => g.id === id);
+  let key = 0;
+  const line = (id, n = 1, pick) => ({ k: ++key, id, n, pick: pick || good(id).opts.map(() => 0) });
+  const lineName = (l) => l.name || good(l.id).name;
+  const each = (l) => (l.id ? good(l.id).price + sum(good(l.id).opts, (o) => o[1][l.pick[good(l.id).opts.indexOf(o)]][1]) : l.price);
+  const lineSum = (l) => l.n * (each(l) || 0);
+  const chosen = (l) => (l.id ? good(l.id).opts.map((o, i) => (l.pick[i] ? o[1][l.pick[i]][0] : '')).filter(Boolean).join(', ') : l.note || '');
+  const SAMPLE = () => [line('fw', 2, [1, 2, 0]), line('ba', 1, [1]), line('hb')]; // $38.48
+  const redraw = (el, html) => { const f = el.contains(document.activeElement) ? document.activeElement.dataset.f : ''; el.innerHTML = html; if (f) (el.querySelector(`[data-f="${f}"]`) || el.querySelector('[data-f]'))?.focus({ preventScroll: true }); };
+  const DRAW = {
+    cup: '<path d="M8 15h20v7a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path class="n" d="M28 17h2.5a3.5 3.5 0 0 1 0 8H27.5M7 34h22M14 11c-1.5-2 1.5-3 0-5M21 11c-1.5-2 1.5-3 0-5"/>',
+    tall: '<path d="M11 13h18l-2 21H13z"/><path class="w" d="M10 9h20v4H10zM13 6h14l1 3H12z"/><path class="n" d="M12.5 20h15M13 27h14"/>',
+    glass: '<path d="M11 14h18l-2 20H13z"/><path class="w" d="M15 18l5-2 2 5-5 2zM20 25l5-1 1 5-5 1z"/><path class="n" d="M22 14l3-9h4"/>',
+    bottle: '<path d="M17 11h6v4c0 2 3 3 3 6v13a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 14 34V21c0-3 3-4 3-6z"/><path class="w" d="M16.5 6h7v5h-7zM14 22h12v7H14z"/>',
+    slice: '<path d="M9 16c-3-1-3-8 4-8h14c7 0 7 7 4 8v15a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z"/><path class="n" d="M15 17v.01M22 15v.01M25 21v.01M18 23v.01M14 27v.01M23 28v.01" stroke-width="2.6"/>',
+    croissant: '<path d="M5 28c0-11 7-18 15-18s15 7 15 18c-3 2-6 1-7-2-1-4-4-7-8-7s-7 3-8 7c-1 3-4 4-7 2z"/><path class="n" d="M10 15l4 7M17 10.5l1 8.5M23 10.5l-1 8.5M30 15l-4 7"/>',
+    muffin: '<path class="w" d="M11 21h18l-3 13H14z"/><path d="M9 21c-3-4 1-8 4-8 1-4 4-6 7-6s6 2 7 6c3 0 7 4 4 8z"/><path class="n" d="M17 24l1 8M23 24l-1 8M16 14v.01M22 12v.01M25 17v.01" /> ',
+    cookie: '<circle cx="20" cy="20" r="13"/><path class="n" d="M15 15v.01M23 13v.01M26 20v.01M19 21v.01M14 23v.01M22 27v.01" stroke-width="3.2"/>',
+    toastie: '<path d="M6 27L20 9l14 18z"/><path class="w" d="M5 27h30v4a1.5 1.5 0 0 1-1.5 1.5h-27A1.5 1.5 0 0 1 5 31z"/><path class="n" d="M15 21l3 3M20 17l4 5"/>',
+    bowl: '<path class="w" d="M6 19h28c0 8-5 14-14 14S6 27 6 19z"/><path d="M9 19c0-4 3-5 5-4 1-4 7-5 9-1 3-2 8 0 8 5z"/>',
+    bag: '<path d="M11 9h18l2 24a1.5 1.5 0 0 1-1.5 1.5h-19A1.5 1.5 0 0 1 9 33z"/><path class="w" d="M11 5.5h18V11H11zM14 18h12v9H14z"/><path class="n" d="M17 22.5h6"/>',
+    box: '<path d="M9 8h22v25H9z"/><path class="w" d="M9 14h22v11H9z"/><path class="n" d="M14 18h12M14 21.5h7"/>',
+    jar: '<path d="M11 13h18a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V15a2 2 0 0 1 2-2z"/><path class="w" d="M11 7h18v6H11zM9 19h22v9H9z"/><path class="n" d="M15 23.5h10"/>',
+    mug: '<path d="M8 10h19v19a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path class="n" d="M27 15h2.5a4.5 4.5 0 0 1 0 11H27M8 15h19"/>',
+    tote: '<path d="M8 15h24l1.5 19h-27z"/><path class="n" d="M14 19v-7c0-7 12-7 12 0v7"/>',
+  };
+  const pic = (g) => `<svg class="pic t-${g.tone}" viewBox="0 0 40 40" aria-hidden="true">${DRAW[g.pic]}</svg>`;
+  /** "50", "50.5", "$1,250.00" to cents; null when it is not an amount */
+  const cents = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$|^\.\d{1,2}$/.test(s) ? Math.round(+s * 100) : null; };
+  // ---- Customers who pay by the month: limit, who may buy, what is open. "late" is a statement that was not paid in time.
+  const ACC = [
+    { name: 'Northcote Community Health Centre', limit: 30000, buyers: ['Ines Carvalho', 'Daniel Okoro'], open: [['17 Dec', 'Ines Carvalho', 6190], ['19 Dec', 'Daniel Okoro', 4820], ['22 Dec', 'Ines Carvalho', 7250], ['24 Dec', 'Ines Carvalho', 3580]] },
+    { name: 'Bellbird Primary School', limit: 50000, buyers: ['Helen Vasquez', 'Tom Hargreaves'], open: [['11 Dec', 'Helen Vasquez', 5400], ['18 Dec', 'Tom Hargreaves', 4200]] },
+    { name: 'Okafor and Daughters Accountants', limit: 30000, buyers: ['Adaeze Okafor'], open: [['2 Dec', 'Adaeze Okafor', 11850], ['9 Dec', 'Adaeze Okafor', 8460], ['16 Dec', 'Adaeze Okafor', 8790]] },
+    { name: 'Marlow and Finch Architects', limit: 40000, buyers: ['Jonas Marlow', 'Petra Finch'], late: 9380, open: [['14 Nov', 'Petra Finch', 9380], ['3 Dec', 'Jonas Marlow', 7040]] }
+  ].map((c, id) => ({ ...c, id, by: c.buyers[0], paid: [] }));
+  const S = { lines: SAMPLE(), step: 'acc', c: ACC[0], part: 0, amt: null, q: '' };
+  const owes = (c) => sum(c.open, (o) => o[2]), free = (c) => c.limit - owes(c), total = () => sum(S.lines, lineSum), toPay = () => total() - S.part, init = (n) => n.split(' ').filter((w) => w !== 'and').map((w) => w[0]).slice(0, 2).join('');
+  const face = (c) => `<span class="ui-avatar ui-avatar--square ui-avatar--${c.id + 1}">${init(c.name)}</span>`;
+  const list = (c) => `<div><h3>Not paid yet</h3><ul class="open">${c.open.map(([d, who, n]) => `<li><span class="ui-muted">${d}</span><span>${who}</span><span class="ui-num">${usd(n)}</span></li>`).join('')}${c.paid.map(([n, how]) => `<li><span class="ui-muted">Today</span><span class="paid">Paid in, ${how}</span><span class="ui-num paid">${usd(-n)}</span></li>`).join('') || ''}${c.open.length ? '' : '<li><span></span><span class="ui-muted">Nothing. They owe nothing now.</span></li>'}</ul></div>`;
+  function account(c) {
+    const t = toPay(), f = free(c), over = t - f, late = c.late > 0, bad = over > 0, scale = Math.max(c.limit, owes(c) + t);
+    return `<div class="acc"><div class="acc__who"><span class="ui-person">${face(c)}<span class="ui-two ui-two--wrap"><span>${c.name}</span><small>Pays by the month, next statement 31 December</small></span></span><button class="ui-btn ui-btn--ghost ui-btn--lg" data-a="who" data-f="who">Change</button></div>
+      <div><dl class="figs"><div><dt>Owes now</dt><dd>${usd(owes(c))}</dd></div><div><dt>This sale</dt><dd>${usd(t)}</dd></div><div><dt>${bad ? 'Over the limit by' : `Left of ${usd(c.limit)}`}</dt><dd class="${bad ? 'over' : ''}">${usd(bad ? over : f - t)}</dd></div></dl>
+      <div class="meter" role="img" aria-label="${usd(owes(c))} owed and ${usd(t)} for this sale, of a limit of ${usd(c.limit)}"><span style="width:${owes(c) / scale * 100}%"></span><span class="new ${bad ? 'over' : ''}" style="width:${t / scale * 100}%"></span></div></div>
+      ${late ? `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${usd(c.late)} from November is late</p><p>Nothing more goes on this account until it is paid.</p></div></div><div class="go"><button class="ui-btn ui-btn--primary pay" data-a="payin" data-n="${c.late}" data-f="main">Take the late ${usd(c.late)}</button><button class="ui-btn ui-btn--xl" data-a="now" data-f="now">Pay this sale now</button></div>`
+        : bad ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${f > 0 ? `Only ${usd(f)} of this sale fits` : 'The limit is used up'}</p><p>Take a payment first and all of it fits${f > 0 ? ', or let them pay the rest now' : ''}.</p></div></div><div class="go"><button class="ui-btn ui-btn--primary pay" data-a="payin" data-f="main">Take a payment</button>${f > 0 ? `<button class="ui-btn ui-btn--xl" data-a="part" data-f="part">${usd(f)} on account, ${usd(over)} now</button>` : '<button class="ui-btn ui-btn--xl" data-a="now" data-f="now">Pay this sale now</button>'}</div>`
+          : `<div><h3 id="byh">Who is taking it?</h3><div class="buy" role="group" aria-labelledby="byh">${c.buyers.map((b) => `<button type="button" aria-pressed="${b === c.by}" data-by="${b}" data-f="b${b}">${b}</button>`).join('')}</div></div>
+      <div class="go"><button class="ui-btn ui-btn--primary pay" data-a="put" data-f="main">Put ${usd(t)} on the account</button><button class="ui-btn ui-btn--xl" data-a="payin" data-f="payin">Take a payment</button></div>`}${list(c)}</div>`;
+  }
+  const hits = () => ACC.filter((c) => ui.matches(`${c.name} ${c.buyers.join(' ')}`, S.q));
+  const rows = () => hits().map((c) => `<div class="ui-option" role="option" data-id="${c.id}">${face(c)}<span class="ui-two ui-two--wrap"><span>${ui.mark(c.name, S.q)}</span><small>${ui.mark(c.buyers.join(', '), S.q)}</small></span><span class="owes">${usd(owes(c))}<small class="${c.late || free(c) < total() ? 'no' : ''}">${c.late ? 'Late, stopped' : `${usd(Math.max(0, free(c)))} left`}</small></span></div>`).join('') || `<div class="none">Nobody by that name has an account. An account is opened in the office, not at the till.</div>`;
+  function payin(c) {
+    const o = owes(c), first = c.late ? [[c.late, 'What is late']] : [], over = Math.max(0, toPay() - free(c)), opts = [...first, ...(over && over < o ? [[over, 'So that this sale fits']] : []), [o, 'All they owe'], ...(o > 10000 && !c.late ? [[10000, 'A round part']] : [])];
+    const n = S.amt ?? opts[0][0], typed = S.typed ?? '';
+    return `<div class="acc"><div class="acc__who"><span class="ui-person">${face(c)}<span class="ui-two ui-two--wrap"><span>Payment from ${c.name}</span><small>Owes ${usd(o)}. This is not part of the sale.</small></span></span><button class="ui-btn ui-btn--ghost ui-btn--lg" data-a="acc" data-f="back">Back</button></div>
+      <div><h3 id="amh">How much?</h3><div class="amts" role="group" aria-labelledby="amh">${opts.map(([v, t]) => `<button type="button" data-amt="${v}" aria-pressed="${!typed && v === n}" data-f="m${v}"><b>${usd(v)}</b><small>${t}</small></button>`).join('')}</div></div>
+      <div class="ui-field"><label class="ui-label" for="other">Another amount</label><div class="ui-control ui-control--xl" style="max-width:260px"><span class="ui-control__affix">$</span><input class="ui-input" id="other" inputmode="decimal" autocomplete="off" aria-describedby="other-e" value="${esc(typed)}"></div><p class="ui-error" id="other-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="go"><button class="ui-btn ui-btn--primary pay" data-a="in" data-how="card" data-f="main">${ui.icon('card')}<span id="cardt"></span></button><button class="ui-btn ui-btn--xl" data-a="in" data-how="cash" data-f="cash">${ui.icon('cash')}Cash</button></div><p class="ui-muted" id="after"></p></div>`;
+  }
+  const amount = () => { const t = $('#other')?.value.trim(); return t ? cents(t) : S.amt; };
+  function after() { const n = amount(), o = owes(S.c); $('#cardt').textContent = n ? `Card ${usd(n)}` : 'Card'; $('#after').textContent = n && n <= o ? `Then they owe ${usd(o - n)}. The oldest purchases are paid first.` : ''; }
+  function draw() {
+    const el = $('#left'); $('#sell').className = `sell is-${S.step}`;
+    if (S.step === 'acc') redraw(el, account(S.c));
+    if (S.step === 'who') { redraw(el, `<div class="acc"><div class="acc__who"><h2 class="ui-title" style="margin:0">Whose account?</h2>${S.c ? '<button class="ui-btn ui-btn--ghost ui-btn--lg" data-a="acc">Back</button>' : ''}</div><div><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" role="combobox" aria-expanded="true" aria-controls="hits" aria-label="Customer or buyer" placeholder="Customer or buyer" autocomplete="off"></div><div class="res"><div class="ui-listbox" id="hits" role="listbox" aria-label="Customers with an account">${rows()}</div></div></div></div>`);
+      const nav = ui.listbox($('#q'), $('#hits'), { first: true, pick(o) { S.c = ACC[+o.dataset.id]; S.part = 0; go('acc'); } }); $('#q').oninput = (e) => { S.q = e.target.value; $('#hits').innerHTML = rows(); nav.refresh(); }; }
+    if (S.step === 'payin') { S.amt ??= 0; redraw(el, payin(S.c)); after(); $('#other').oninput = (e) => { S.typed = e.target.value; $$('[data-amt]', el).forEach((b) => b.setAttribute('aria-pressed', !S.typed && +b.dataset.amt === S.amt)); bad(''); after(); }; }
+    if (S.step === 'rest') redraw(el, `<div class="acc done"><p class="due"><span>${usd(S.part)} is on the account. Still to pay now</span><b>${usd(toPay())}</b></p><button class="ui-btn ui-btn--primary pay" data-a="rest" data-how="card" data-f="main">${ui.icon('card')}Card ${usd(toPay())}</button><button class="ui-btn ui-btn--xl" data-a="rest" data-how="cash" data-f="cash">${ui.icon('cash')}Cash ${usd(to5(toPay()))}</button></div>`);
+    if (S.step === 'done') redraw(el, `<div class="acc done"><p class="due"><span>${S.did.title}</span><b>${usd(S.did.n)}</b></p><p>${S.did.text}</p><button class="ui-btn ui-btn--primary pay" data-a="new" data-f="main">New sale</button><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" data-a="slip" data-f="slip"><i data-ui-icon="receipt"></i>Print a slip to sign</button>${S.did.undo ? '<button class="ui-btn ui-btn--lg" data-a="undo" data-f="undo">Take it off again</button>' : ''}</div></div>`);
+    redraw($('#lines'), S.lines.map((l) => `<li class="line"><div class="line__row"><span class="q${l.n > 1 ? ' many' : ''}">${l.n}</span><span>${lineName(l)}${chosen(l) ? `<small>${chosen(l)}</small>` : ''}</span><span class="ui-num">${usd(lineSum(l))}</span></div></li>`).join(''));
+    $('#foot').innerHTML = `<dl>${S.part ? `<dt>On account</dt><dd>${usd(-S.part)}</dd>` : ''}<dt class="sum">${S.part ? 'Still to pay' : 'Total'}</dt><dd class="sum">${usd(toPay())}</dd></dl>`;
+  }
+  const go = (step) => { S.step = step; if (step === 'who') S.q = ''; draw(); $('#left').scrollTop = 0; ui.settle($('#left')); ($('#q') || $('[data-f=main]') || $('#left')).focus({ preventScroll: true }); };
+  const bad = (t) => { const e = $('#other-e'); e.hidden = !t; e.querySelector('span').textContent = t; $('#other').setAttribute('aria-invalid', !!t); };
+  /** A payment covers the oldest purchase first; a part of one stays open. */
+  function settle(c, n) { let left = n; c.open = c.open.flatMap(([d, w, v]) => { const p = Math.min(left, v); left -= p; return v > p ? [[d, w, v - p]] : []; }); if (c.late) c.late = Math.max(0, c.late - n); }
+  function put(n) { const c = S.c, row = ['28 Dec', c.by, n]; c.open.push(row); return () => { c.open = c.open.filter((r) => r !== row); }; }
+  $('#left').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const { a, by, amt } = b.dataset, c = S.c;
+    if (by) { c.by = by; return draw(); }
+    if (amt) { S.amt = +amt; S.typed = ''; return draw(); }
+    if (a === 'who' || a === 'acc') return go(a);
+    if (a === 'payin') { S.typed = ''; const over = Math.max(0, toPay() - free(c)); S.amt = +b.dataset.n || (over && over < owes(c) ? over : owes(c)); if (!S.amt) return ui.toast('They owe nothing now'); return go('payin'); }
+    if (a === 'in') { const n = amount(); if (!n) { bad('Type an amount, such as 50'); return $('#other').focus(); } if (n > owes(c)) { bad(`They owe ${usd(owes(c))}. Take that much or less`); return $('#other').focus(); }
+      const old = structuredClone([c.open, c.late, c.paid]); b.setAttribute('aria-busy', 'true'); return setTimeout(() => { settle(c, n); c.paid.push([n, b.dataset.how]); go('acc'); ui.toast(`${usd(n)} paid in. They owe ${usd(owes(c))} now`, { kind: 'good' }); }, b.dataset.how === 'card' ? 900 : 100); }
+    if (a === 'put') { const n = toPay(), undo = put(n); S.did = { title: 'On the account', n, text: `${c.name} owes ${usd(owes(c))} now. ${c.by} took it.`, undo }; return go('done'); }
+    if (a === 'part') { S.part = free(c); S.did = { undo: put(S.part) }; return go('rest'); }
+    if (a === 'rest') { S.did = { title: 'Paid now', n: toPay(), text: `${usd(S.part)} is on the account. ${c.name} owes ${usd(owes(c))} now.` }; return go('done'); }
+    if (a === 'now') return ui.toast('Goes to the payment screen: card or cash');
+    if (a === 'undo') { S.did.undo(); go('acc'); return ui.toast('Taken off the account again'); }
+    if (a === 'slip') return ui.toast('Slip printed. They sign it, you keep it'); if (a === 'new') { S.lines = [line('la'), line('cr', 1, [1])]; S.part = 0; S.c = null; go('who'); }
+  });
+  $('#left').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'other') $('[data-how=card]').click(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'choose-account') S.step = 'who'; if (s === 'over-the-limit') S.c = ACC[2]; if (s === 'late-and-stopped') S.c = ACC[3];
+    if (s === 'take-a-payment') { S.amt = owes(S.c); S.step = 'payin'; } if (s === 'on-the-account') { const undo = put(total()); S.did = { title: 'On the account', n: total(), text: `${S.c.name} owes ${usd(owes(S.c))} now. ${S.c.by} took it.`, undo }; S.step = 'done'; } draw(); });
+</script>
+</body>
+</html>

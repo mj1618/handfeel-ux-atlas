@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in with a national ID or bank</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The form is the page: one card in the middle */
+  .door { --h-lg: 44px; min-height: 100dvh; display: grid; justify-items: center; align-content: start; padding: 56px 20px 24px; }
+  .door__side { width: 100%; max-width: 432px; display: flex; flex-direction: column; }
+  body { background: var(--bg); }
+  .box { padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); }
+  .brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .step { display: grid; gap: 20px; margin-top: 24px; }
+  .step :is(.ui-input, .ui-control):not(.ui-input--code) { font-size: var(--fs-16); } .step .ui-btn--lg { font-size: 15px; }
+  .step h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; }
+  .step h1 + p { margin: 6px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .step form { display: grid; gap: 16px; }
+  .step p { margin: 0; text-wrap: pretty; }
+  .step .ui-error, .slot { min-height: 18px; }
+  .slot { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .slot--warn { color: var(--warn); }
+  .step .ui-field:has(> .slot:empty) { margin-bottom: -4px; } /* the empty message line is not extra air */
+  .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  form > .between { margin-top: -4px; }
+  .foot { color: var(--text-muted); }
+  .textbtn { position: relative; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+  .textbtn::before { content: ""; position: absolute; inset: -4px -2px; }
+  @media (max-width: 640px) { .textbtn::before { inset: -12px -4px; } }
+  .long { overflow-wrap: anywhere; }
+  .ui-btn[aria-busy="true"] { color: transparent; }
+  .you { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: var(--r-md); background: var(--bg); }
+  .you > .ui-icon { color: var(--text-muted); }
+  .you > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .try { padding-top: 12px; display: flex; justify-content: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .try .ui-btn { color: var(--text-muted); }
+  #tries { max-width: min(340px, calc(100vw - 32px)); }
+  @media (max-width: 480px) { .door { padding: 0; background: var(--surface); } .door__side { min-height: 100dvh; } .box { padding: 24px 20px; border: 0; border-radius: 0; } .try { margin-top: auto; padding-bottom: 12px; } }
+
+  /* Inside: the page that was asked for */
+  .in { min-height: 100dvh; background: var(--surface); }
+  .in .ui-navbar { display: flex; }
+  .in main { max-width: 760px; margin: 0 auto; padding: 40px 24px 56px; display: grid; gap: 28px; }
+  .in h1 { margin: 0; font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; font-weight: var(--fw-strong); outline: 0; }
+  .in h1 + p { margin: 4px 0 0; color: var(--text-muted); }
+  .in__ok { display: flex; gap: 8px; margin: 0; } .in__ok .ui-icon { color: var(--good); }
+  .in__table { overflow-x: auto; }
+  @media (max-width: 640px) { .in .ui-navbar { padding: 0 16px; } .in .ui-navbar__links { display: none; } .in main { padding: 24px 16px 40px; gap: 24px; } .in h1 { font-size: var(--fs-24); line-height: 32px; } }
+
+  .bill { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .bill > div { flex: 1 1 260px; min-width: 0; }
+  .in .ui-table :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; } .in tfoot :is(th, td) { font-weight: var(--fw-strong); border-bottom: 0; } .in tfoot th { text-align: left; }
+  @media (max-width: 480px) { .in .ui-table :is(th, td):nth-child(2) { display: none; } }
+
+  /* Stand-in for somebody else's site: another address, another look */
+  .away { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--bg); }
+  .away__bar { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-13); }
+  .away__card { width: min(400px, calc(100% - 32px)); margin: 48px auto; align-self: start; padding: 28px; display: grid; gap: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .away__card h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; outline: 0; } .away__card p { margin: 0; } .away__card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+  .away__card .ui-btn { --_h: 40px; } .away__acts { display: grid; gap: 8px; }
+  @media (max-width: 640px) { .away__card { margin-top: 24px; padding: 20px; } .away__card .ui-btn { --_h: 44px; } }
+  /* The official button: large, with the mark of the service, and unlike every other button */
+  .ids { display: grid; } .official, .other { display: flex; align-items: center; gap: 14px; width: 100%; font: inherit; text-align: left; cursor: pointer; }
+  .official { min-height: 68px; padding: 12px 18px; border: 0; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); } .official b { font-size: 17px; line-height: 24px; font-weight: var(--fw-strong); } .official small { color: inherit; } .official .mk { width: 36px; height: 36px; color: var(--on-primary); --cut: var(--primary); }
+  .official:hover { background: color-mix(in oklab, var(--primary) 90%, var(--text)); }
+  .ids__or { margin: 20px 0 4px !important; font-size: var(--fs-13); color: var(--text-muted); }
+  .other { min-height: 56px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); } .other > :nth-last-child(2) { flex: 1; min-width: 0; } .other .ui-icon { color: var(--text-muted); } .other:hover { background: var(--wash-1); }
+  :is(.official, .other):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mk { width: 28px; height: 28px; flex: none; --cut: var(--surface); } .mk .cut { fill: var(--cut); } .mk .cutline { stroke: var(--cut); } .mk--1 { color: var(--c1); } .mk--2 { color: var(--c3); } .mk--3 { color: var(--c4); }
+  .banks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .banks .other { min-height: 48px; }
+  .match { text-align: center; font-size: 56px; line-height: 64px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .sure { margin: 0; } .step .sure__by { display: flex; gap: 8px; margin-top: -8px; font-size: var(--fs-13); color: var(--text-muted); } .sure__by .ui-icon { margin-top: 1px; flex: none; }
+  .phone { position: fixed; inset: auto 32px 32px auto; width: min(320px, calc(100vw - 32px)); margin: 0; padding: 20px; border: 6px solid var(--strong); border-radius: 28px; background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); } .phone:popover-open { display: grid; gap: 10px; }
+  .phone p, .phone h2 { margin: 0; } .phone h2 { font-size: var(--fs-16); line-height: 24px; } .phone__who { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); } .phone__n { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .phone__acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; } .phone__acts .ui-btn { flex: 1 1 120px; --_h: 40px; }
+  @media (max-width: 640px) { .phone { inset: auto 16px 16px; width: auto; } .phone__acts .ui-btn { --_h: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="door" id="door">
+  <div class="door__side">
+    <div class="box"><div class="brand"><span id="mark" style="display: contents"></span>Plainbook</div><main class="step" id="step"></main></div>
+    <div class="try"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="tries">Things to try in this demo</button><div class="ui-menu" id="tries" popover></div></div>
+  </div>
+</div>
+<div class="in" id="inside" hidden></div>
+<div class="away" id="away" hidden></div>
+<div id="extra"></div>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s, at = document) => at.querySelector(s), esc = ui.escape, I = ui.icon;
+  const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+  const known = { 'anna@keller.example': { name: 'Anna Keller', password: 'quarterly-report' }, 'ben@postbox.example': { name: 'Ben Okafor' }, 'anna@northfield.example': { name: 'Anna Keller' } };
+  const nameOf = (email) => known[email]?.name ?? email.split('@')[0].split(/[._-]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+  const letters = (name) => name.split(' ').map((w) => w[0].toUpperCase()).slice(0, 2).join('');
+  const now = { email: '', wrong: 0 }; // what this visit remembers
+  const views = {}, acts = {};
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const every = (fn, ms) => { const t = setInterval(() => fn(() => clearInterval(t)), ms); timers.push(t); };
+  const calm = () => { timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = []; $('#extra').replaceChildren(); };
+
+  /** Puts a step on the page. Focus goes to the field to fill in, otherwise to the title. */
+  function show(name, data = {}) {
+    calm(); deeper(name); Object.assign(now, data); now.view = name;
+    $('#inside').hidden = true; $('#away').hidden = true; $('#door').hidden = false;
+    $('#step').innerHTML = views[name](); land($('#step'));
+  }
+  let first = true, deep = false;
+  /** Back in the browser goes to the first step, instead of off the page halfway. */
+  function deeper(name) { if (first || deep || name === START || name === 'one') return; deep = true; history.pushState({ step: 1 }, ''); }
+  window.addEventListener('popstate', () => { deep = false; if (!$('#inside').hidden) return; if (typeof stepBack === 'function') stepBack(); else if (typeof leaving === 'function') leaving(); else show(START); });
+  function land(at) {
+    window.scrollTo(0, 0);
+    if (first && window.parent !== window) { first = false; return; } // never take focus from the page around the demo
+    first = false; const to = $('[data-focus]', at) ?? $('h1', at); if (!to) return;
+    if (to.matches('h1')) to.tabIndex = -1; to.focus({ preventScroll: true });
+    if (to.matches('input') && to.value) to.select(); // a remembered address is replaced by typing
+  }
+  const title = (h, p) => `<header><h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</header>`;
+  const PLACE = 'To see invoice INV-1042';
+
+  const emailField = ({ label = 'Email', focus = false, auto = 'username' } = {}) => `<div class="ui-field"><label class="ui-label" for="email">${label}</label><input class="ui-input" id="email" name="email" type="email" autocomplete="${auto}" autocapitalize="none" spellcheck="false" value="${esc(now.email)}"${focus ? ' data-focus' : ''}></div>`;
+  const passwordField = ({ label = 'Password', focus = false, auto = 'current-password', hint = '' } = {}) => `<div class="ui-field"><label class="ui-label" for="password">${label}</label><div class="ui-control"><input class="ui-input" id="password" name="password" type="password" autocomplete="${auto}" aria-describedby="slot"${focus ? ' data-focus' : ''}><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-reveal="password" aria-label="Show password">${I('eye')}</button></div><p class="slot" id="slot" data-hint="${esc(hint)}">${hint}</p></div>`;
+  const you = (icon = 'mail') => `<div class="you">${I(icon)}<span>${esc(now.email)}</span><button type="button" class="textbtn ui-link" data-do="change">Change<span class="ui-sr"> the address</span></button></div>`;
+
+  /** One message per field, under it, in a line that is always there so the button below does not jump. */
+  function complain(input, text) {
+    const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); const slot = $('.slot', f); if (slot) slot.hidden = true;
+    f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-error">${I('alert', 'sm')}<span>${text}</span></p>`);
+    input.setAttribute('aria-invalid', true); input.setAttribute('aria-describedby', `${input.id}-error`); input.focus(); window.hf?.announce(text);
+  }
+  function clear(input) {
+    if (!input.hasAttribute('aria-invalid')) return; const f = input.closest('.ui-field'); $('.ui-error', f)?.remove();
+    const slot = $('.slot', f); if (slot) slot.hidden = false; input.removeAttribute('aria-invalid'); if (slot) input.setAttribute('aria-describedby', 'slot'); else input.removeAttribute('aria-describedby');
+  }
+  function readEmail(input) {
+    const v = input.value.trim(); input.value = v;
+    if (!v) { complain(input, 'Enter your email address.'); return null; }
+    if (v.split('@').length > 2) { complain(input, 'There are two addresses here. Keep one.'); return null; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { complain(input, 'This needs an @ and an ending, like name@postbox.example.'); return null; }
+    return (now.email = v.toLowerCase());
+  }
+  /** The button turns while we wait, and nothing can be sent twice. */
+  function work(button, then, ms = 900) {
+    button.setAttribute('aria-busy', true); button.closest('form')?.querySelectorAll('input').forEach((i) => { i.readOnly = true; });
+    window.hf?.announce('One moment'); if (then) later(then, ms);
+  }
+  document.addEventListener('submit', (e) => { e.preventDefault(); const b = $('[type=submit]', e.target); if (b.getAttribute('aria-busy') === 'true' || b.getAttribute('aria-disabled') === 'true') return; acts[e.target.dataset.do](e.target, b); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button[data-do], a[data-do]'); if (!b || b.getAttribute('aria-busy') === 'true') return; e.preventDefault(); acts[b.dataset.do](b, b); });
+  document.addEventListener('input', (e) => e.target.matches('.step input, #mobile') && clear(e.target));
+  document.addEventListener('keyup', (e) => {
+    const s = $('#slot'); if (e.target.id !== 'password' || !s || !e.getModifierState) return; const on = e.getModifierState('CapsLock');
+    s.textContent = on ? 'Caps Lock is on.' : s.dataset.hint; s.classList.toggle('slot--warn', on);
+  });
+  acts.joinpage = () => ui.toast('Creating an account is its own page: see Sign-up in this index.', { kind: 'info' });
+
+  /** Signed in: straight to the page that was asked for. */
+  function arrive(o = {}) {
+    calm(); $('#door').hidden = true; $('#away').hidden = true; const at = $('#inside'); at.hidden = false;
+    const p = { email: now.email || 'anna@keller.example', note: '', ...o }; p.name ??= nameOf(p.email); 
+    at.innerHTML = `<header class="ui-navbar"><span class="brand">${LOGO}Plainbook</span><div class="ui-navbar__end"><button type="button" class="ui-btn ui-btn--ghost" data-ui-menu="me"><span class="ui-avatar ui-avatar--sm ui-avatar--${p.colour ?? 1}">${letters(p.name)}</span><span class="ui-truncate" style="max-width: min(150px, 32vw)">${esc(p.name)}</span>${I('chevron-down', 'sm')}</button></div></header>
+      <div class="ui-menu" id="me" popover><div class="ui-menu__label long">${esc(p.email)}</div><button class="ui-menu__item" data-do="leave">${I('logout')}<span>Sign out</span></button></div>
+      <main><p class="in__ok">${I('check-circle')}<span>Signed in as ${esc(p.name)}.${p.note ? ` ${p.note}` : ''}</span></p>${invoice()}</main>`;
+    window.hf?.announce(`Signed in as ${p.name}`); land(at);
+  }
+  acts.leave = () => { $('#inside').replaceChildren(); window.hf?.announce('Signed out'); if (typeof leaving === 'function') leaving(); else { now.wrong = 0; show(START); } };
+
+  /** "Things to try" under the form: fills in what a person would have typed. */
+  function tries(list) {
+    $('#tries').innerHTML = list.map(([label, hint], i) => `<button class="ui-menu__item" data-try="${i}"><span class="ui-two ui-two--wrap"><span>${label}</span><small>${hint}</small></span></button>`).join('');
+    $('#tries').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) setTimeout(list[b.dataset.try][2], 60); });
+  }
+  const fill = (id, v) => { const i = $(`#${id}`); if (i) { i.value = v; clear(i); } };
+
+  let paid = false;
+  const mark = () => (paid ? '<span class="ui-badge ui-badge--good">Paid today</span>' : '<span class="ui-badge ui-badge--warn">Due in 4 days</span>');
+  const invoice = () => `<div class="bill"><div><h1>Invoice INV-1042</h1><p>Bright Dental Studio, due 1 January 2027 <span id="state">${mark()}</span></p></div><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="paid">${paid ? 'Undo' : 'Mark as paid'}</button></div>
+      <div class="in__table"><table class="ui-table"><thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>Website design</td><td>1</td><td>$2,400.00</td></tr><tr><td>Hosting, 12 months</td><td>12</td><td>$360.00</td></tr><tr><td>Support, hours</td><td>5</td><td>$475.00</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td></td><td>$3,235.00</td></tr></tfoot></table></div>`;
+  acts.paid = (b) => { paid = !paid; b.textContent = paid ? 'Undo' : 'Mark as paid'; $('#state').innerHTML = mark(); window.hf?.announce(paid ? 'Marked as paid' : 'Not paid'); };
+
+  /** Somebody else's page, with its own address. `then` gets the answer that was pressed there. */
+  function away({ site, card, then }) {
+    calm(); deeper('away'); $('#door').hidden = true; $('#inside').hidden = true; const at = $('#away'); at.hidden = false;
+    at.innerHTML = `<div class="away__bar">${I('lock', 'sm')}<span class="ui-truncate">${site}</span></div><main class="away__card">${card}</main>`;
+    at.onclick = (e) => { const b = e.target.closest('[data-answer]'); if (!b || b.getAttribute('aria-busy')) return; work(b, () => then(b.dataset.answer), 500); }; land(at);
+  }
+  const START = 'ways';
+  known['anna@keller.example'] = { name: 'Anna Keller', password: 'quarterly-report' };
+  const mk = (n, d) => `<svg class="mk mk--${n}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Invented ID services. A real product shows the official mark, words and colours that each service prescribes. */
+  const IDS = {
+    landpass: { name: 'Landpass', what: 'The government’s ID app', site: 'id.landpass.example', mark: mk(1, '<rect x="2" y="4" width="20" height="16" rx="3" fill="currentColor"/><g class="cut"><circle cx="8.500" cy="10.500" r="2.250"/><path d="M4.800 16.500c.5-2 2-3 3.700-3s3.200 1 3.700 3zM14.500 9h4.500v1.600h-4.500zM14.500 12.500h4.500v1.600h-4.500z"/></g>') },
+    bankkey: { name: 'BankKey', what: 'The app of your own bank', site: 'login.bankkey.example', mark: mk(2, '<path d="M12 2.500 22 8v2H2V8zM4 11.500h3V18H4zM10.500 11.500h3V18h-3zM17 11.500h3V18h-3zM2 19.500h20v2H2z" fill="currentColor"/>') },
+    cardid: { name: 'CardID', what: 'Your ID card, held to a phone', site: 'www.cardid.example', mark: mk(3, '<circle cx="12" cy="12" r="10" fill="currentColor"/><path class="cutline" d="M8 9.500a4.500 4.500 0 0 1 0 5M11 7.500a8 8 0 0 1 0 9M14 5.700a11.500 11.500 0 0 1 0 12.600" fill="none" stroke-width="1.800" stroke-linecap="round"/>') },
+  };
+  const BANKS = ['Banksia Bank', 'Coastline Mutual', 'Harbour Bank', 'Southern Cross Credit Union', 'Teachers and Nurses Bank', 'Westgate Bank'];
+  const PERSON = { name: 'Anna Keller', born: '14 March 1988' };
+  now.linked = false; now.last = null; now.note = ''; now.bank = '';
+  const by = () => (now.id === 'bankkey' && now.bank ? now.bank : IDS[now.id].name);
+
+  views.ways = () => { const last = now.last, rest = Object.keys(IDS).filter((k) => k !== (last ?? 'landpass')), w = IDS[last ?? 'landpass'];
+    return `${title(last ? 'Welcome back' : 'Sign in with your national ID', last ? `${PLACE}.` : 'Invoices are private, so we check who you are. New here? It is the same button.')}${now.note}
+    <div class="ids"><button type="button" class="official" data-do="id" data-id="${last ?? 'landpass'}" data-focus>${w.mark}<span class="ui-two ui-two--wrap"><b>Sign in with ${w.name}</b><small>${last ? 'You used this last time' : w.what}</small></span></button>
+    <p class="ids__or">Or with another approved ID</p>
+    ${rest.map((k) => `<button type="button" class="other" data-do="id" data-id="${k}">${IDS[k].mark}<span class="ui-two ui-two--wrap"><span>${IDS[k].name}</span><small>${IDS[k].what}</small></span>${I('chevron-right', 'sm')}</button>`).join('')}</div>
+    <p class="ui-small foot">We get your name and date of birth. ${last ? '' : 'We never see your ID number or your bank. '}<button type="button" class="textbtn ui-link" data-do="none">I have none of these</button></p>`; };
+  const note = (kind, icon, h, p) => { later(() => window.hf?.announce(`${h}. ${p}`), 0); return `<div class="ui-alert${kind ? ` ui-alert--${kind}` : ''}" role="status">${I(icon)}<div class="ui-alert__body"><p class="ui-alert__title">${h}</p><p>${p}</p></div></div>`; };
+  const ways = (n = '') => { now.note = n; show('ways'); now.note = ''; };
+  const leaving = () => ways(); acts.ways = () => ways();
+  acts.id = (b) => { now.id = b.dataset.id; now.bank = ''; if (now.id === 'bankkey') { show('banks'); return; }
+    work(b, () => { if (now.down === now.id) { now.down = null; ways(note('warn', 'alert', `${by()} is not answering`, 'The trouble is on their side. Try again in a few minutes, or use another ID below.')); return; } provider(); }, 500); };
+
+  /** BankKey stands for many banks, so it asks which one first. */
+  views.banks = () => `${title('Which bank are you with?', 'You sign in there, the way you always do.')}<ul class="banks">${BANKS.map((n) => `<li><button type="button" class="other" data-do="bank" data-bank="${n}"><span>${n}</span>${I('chevron-right', 'sm')}</button></li>`).join('')}</ul><button type="button" class="ui-btn ui-btn--ghost ui-btn--lg ui-btn--block" data-do="ways">${I('arrow-left')}Use another ID</button>`;
+  acts.bank = (b) => { now.bank = b.dataset.bank; provider(); };
+
+  views.none = () => `${title('No national ID yet?', 'Pick what suits you. The invoice stays open for you.')}<div class="ui-stack" style="gap: 12px"><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="paper" data-focus>${I('mail')}Get a code by post, 3 days</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--lg ui-btn--block" data-do="ways">${I('arrow-left')}Back</button></div><p class="foot">A Landpass is free. You need a passport or driving licence and about 10 minutes.</p>`;
+  acts.none = () => show('none'); acts.paper = () => ui.toast('The code goes to the address on your invoice', { kind: 'good' });
+
+  /* Their page: open the app, compare the number, say yes there. */
+  const CODES = ['47', '82', '15']; let turnNo = 0;
+  /** A computer does not know whose phone to ask. The ID service keeps the number for next time. */
+  function provider() {
+    if (now.linked || now.phone) { compare(); return; }
+    away({ site: IDS[now.id].site, card: `<div class="ui-person">${IDS[now.id].mark}<b>${by()}</b></div><h1>Which phone has your ${by()} app?</h1><form novalidate data-do="ring" class="ui-stack"><div class="ui-field"><label class="ui-label" for="mobile">Mobile number</label><input class="ui-input ui-input--xl" id="mobile" type="tel" autocomplete="tel" value="0491 570 006" data-focus></div><button type="submit" class="ui-btn ui-btn--primary ui-btn--block">Send to my phone</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--block" data-answer="no">Cancel and go back</button></form>`, then: () => back('no') });
+  }
+  acts.ring = (form, b) => { const m = $('#mobile'); if (m.value.replace(/\D/g, '').length < 10) { complain(m, 'Enter all 10 digits.'); return; } work(b, () => { now.phone = m.value; compare(); }, 500); };
+  function compare() {
+    const code = CODES[turnNo++ % 3], name = by();
+    away({ site: IDS[now.id].site, card: `<div class="ui-person">${IDS[now.id].mark}<b>${name}</b></div><div><h1>Open the ${name} app on your phone</h1><p class="ui-muted" style="margin-top: 4px">Say yes there only if it shows this number.</p></div>
+      <p class="match"><span class="ui-sr">Number to compare: </span>${code}</p>
+      <div class="you"><span class="ui-spinner ui-spinner--sm" style="flex: none"></span><span>Waiting for your phone. <span class="ui-num" id="left">2:00</span> left</span></div>
+      <button type="button" class="ui-btn ui-btn--ghost" data-answer="no">Cancel and go back</button>`, then: () => back('no') });
+    let s = 120; every((stop) => { s -= 1; const t = $('#left'); if (!t) { stop(); return; } t.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (s <= 0) { stop(); back('late'); } }, 1000);
+    later(() => phone(code, name), 900);
+  }
+  /* Stand-in for the ID app on the person's own phone */
+  function phone(code, name) {
+    const p = document.createElement('div'); p.className = 'phone'; p.popover = 'manual'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-labelledby', 'ph-t');
+    p.innerHTML = `<p class="phone__who">${I('phone', 'sm')}Your phone, now</p><h2 id="ph-t">Sign in to Plainbook?</h2><p class="phone__n">${code}</p><p>${now.id === 'cardid' ? 'Hold your card to the back of the phone. ' : ''}Is this the number on your screen? Plainbook will get your <b>name</b> and <b>date of birth</b>.</p><div class="phone__acts"><button type="button" class="ui-btn" data-p="no">No, stop</button><button type="button" class="ui-btn ui-btn--primary" data-p="yes">Yes, it is me</button></div>`;
+    $('#extra').append(p); p.showPopover(); window.hf?.announce('A message from the ID app on your phone');
+    p.onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) work(b, () => back(b.dataset.p), 600); };
+  }
+  function back(a) {
+    if (a === 'no') { ways(note('', 'info', 'You are not signed in', `You stopped it, so ${by()} told us nothing. Try again or pick another ID.`)); return; }
+    if (a === 'late') { ways(note('', 'clock', 'That took longer than 2 minutes', 'Nothing was sent to us. Have your phone at hand and press the button again.')); return; }
+    if (now.linked) { now.last = now.id; arrive({ name: PERSON.name, email: now.email || 'anna@keller.example', note: `${by()} confirmed it is you.` }); return; }
+    now.email = ''; show('first');
+  }
+  /** First visit: the ID gives a name nobody has to type. Only the address is missing. */
+  views.first = () => `${title('Nice to meet you, Anna', 'This is your first visit. One thing is missing, then your account is ready.')}
+    <dl class="ui-dl ui-dl--rows sure"><div><dt>Name</dt><dd>${PERSON.name}</dd></div><div><dt>Born</dt><dd>${PERSON.born}</dd></div></dl><p class="sure__by">${I('shield', 'sm')}Confirmed by ${by()}. You cannot change these here.</p>
+    <form novalidate data-do="create">${emailField({ label: 'Email for your invoices', focus: true, auto: 'email' })}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">Create account</button></form>
+    <p class="ui-small foot">Not you? <button type="button" class="textbtn ui-link" data-do="ways">Start again</button></p>`;
+  acts.create = (form, b) => { const v = readEmail($('#email')); if (!v) return; work(b, () => { if (known[v]?.password) { show('join'); return; } now.linked = true; now.last = now.id; arrive({ name: PERSON.name, email: v, note: `Your account is ready. Next time ${IDS[now.id].name} is all you need.` }); }, 700); };
+  views.join = () => `${title('You already have an account', `It uses <b class="long">${esc(now.email)}</b> and a password. Enter it once to connect the two.`)}
+    <form novalidate data-do="connect"><input type="hidden" autocomplete="username" value="${esc(now.email)}">${passwordField({ focus: true, hint: 'In this demo: quarterly-report' })}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">Connect and sign in</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--lg ui-btn--block" data-do="again">${I('arrow-left')}Use another email</button></form>`;
+  acts.again = () => show('first');
+  acts.connect = (form, b) => { const p = $('#password'); if (!p.value) { complain(p, 'Enter your password.'); return; } work(b, () => { if (p.value !== known[now.email].password) { b.removeAttribute('aria-busy'); p.readOnly = false; p.value = ''; complain(p, 'That password does not match.'); return; } now.linked = true; now.last = now.id; arrive({ name: PERSON.name, email: now.email, note: `${IDS[now.id].name} and your password both work now.` }); }); };
+
+  const fresh = (o) => () => { Object.assign(now, { linked: false, last: null, down: null, id: 'landpass', bank: '', email: '', phone: '' }, o); ways(); };
+  tries([
+    ['First visit', 'The ID makes the account', fresh()],
+    ['Been here before', 'Signed in as soon as the phone says yes', fresh({ linked: true, last: 'landpass', email: 'anna@keller.example' })],
+    ['Already has a password here', 'At the first visit, type anna@keller.example', fresh()],
+    ['The ID service is down', 'Landpass does not answer', fresh({ down: 'landpass' })]]);
+  now.id = 'landpass';
+  const starts = { ways: () => ways(), banks: () => { now.id = 'bankkey'; show('banks'); }, 'compare-number': compare, 'first-visit': () => show('first'), returning: () => { now.linked = true; now.last = 'landpass'; now.email = 'anna@keller.example'; ways(); }, stopped: () => back('no'), down: () => ways(note('warn', 'alert', 'Landpass is not answering', 'The trouble is on their side. Try again in a few minutes, or use another ID below.')) };
+
+  $('#mark').innerHTML = LOGO;
+  const begin = ui.state === 'default' ? 'ways' : ui.state;
+  (starts[begin] ?? starts.ways)();
+</script>
+</body>
+</html>

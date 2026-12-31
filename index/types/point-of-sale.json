@@ -3,7 +3,7 @@
  "name": "Point of sale and till screens",
  "section": "commerce-admin",
  "job": "Ring up a sale for the person at the counter, take the money, and close the cash drawer.",
- "summary": "Till screens: tiles, barcodes, amount keypad, open sales, customers, line changes, table bills, payment, cash closing.",
+ "summary": "Till screens: tiles, barcodes, keypad, open sales, customers, accounts, discounts, bills, payment, offline, closing.",
  "usefulness": 50,
  "aka": [
   "POS",
@@ -41,7 +41,17 @@
   "quantity keypad",
   "price override",
   "line discount",
-  "change quantity at the till"
+  "change quantity at the till",
+  "offline POS",
+  "offline payments",
+  "store and forward",
+  "credit customers",
+  "charge to account",
+  "tab account",
+  "manager approval",
+  "manager PIN",
+  "manual discount",
+  "till discount"
  ],
  "tags": [
   "touch",
@@ -53,7 +63,9 @@
   "split payment",
   "tables",
   "offline",
-  "shift"
+  "shift",
+  "discount",
+  "credit"
  ],
  "decide": [
   {
@@ -100,6 +112,21 @@
    "if": "Quantities, prices or discounts change on many lines",
    "use": "one-pad-for-the-line",
    "because": "One large pad does all three, and the limit for discounts is built in."
+  },
+  {
+   "if": "The internet drops now and then and the queue cannot wait",
+   "use": "sell-without-internet",
+   "because": "It says which payments still work and up to what amount, and names any card that fails afterwards."
+  },
+  {
+   "if": "Businesses nearby buy often and pay once a month",
+   "use": "on-the-customers-account",
+   "because": "Staff see debt, limit and late bills before the goods leave, and can take a payment on the spot."
+  },
+  {
+   "if": "Staff give discounts and somebody has to answer for them",
+   "use": "discount-with-reason-and-yes",
+   "because": "Every discount has a reason, and large ones a manager’s name."
   }
  ],
  "compare": {
@@ -193,6 +220,33 @@
     "Discounts and who gave them",
     "Good, pad below the lines",
     "No, needs the payment screen"
+   ],
+   "sell-without-internet": [
+    "Selling with no connection",
+    "One, as with tiles",
+    "Limits for cards, a local store",
+    "Easy: it says what works",
+    "Sales as usual, a little later",
+    "Good, bar on top",
+    "Card to the limit, rest cash"
+   ],
+   "on-the-customers-account": [
+    "Paying later",
+    "None, starts from the sale",
+    "Accounts, limits, buyers",
+    "Easy: one bar shows it",
+    "Who owes what, since when",
+    "Good, one column",
+    "Part on account, rest now"
+   ],
+   "discount-with-reason-and-yes": [
+    "Taking money off",
+    "Two: percent, then reason",
+    "Limits, reasons, manager codes",
+    "Easy: ready percentages",
+    "Discounts by reason and person",
+    "Good, button stays in reach",
+    "No, needs the payment screen"
    ]
   }
  },
@@ -206,7 +260,9 @@
   "Digits that fill from the right (700 is $7.00) or a typed decimal point",
   "Coins counted by weight on a scale, or by the roll",
   "Discount for the whole sale or from a code, beside the one per line",
-  "Open sales as a list with name and time behind a Hold button, as in the product tiles, or as tabs on top"
+  "Open sales as a list with name and time behind a Hold button, as in the product tiles, or as tabs on top",
+  "A badge, a card or a yes on the manager’s own phone instead of the code",
+  "Reasons with their own limits, such as 100 percent for a spoiled coffee"
  ],
  "pitfalls": [
   "A total that is small or out of sight. Cashier and customer both look for it all the time.",
@@ -219,7 +275,10 @@
   "Hiding that the till is offline, or blocking everything. Say what still works and what is at risk.",
   "Showing the expected cash before the count. People then count until it fits.",
   "Small targets. Staff press with one hand while looking at the customer: 44 px at least, 60 for the main ones.",
-  "A set-aside sale without a name. Three times \"11:42 am\" helps nobody when the customer comes back."
+  "A set-aside sale without a name. Three times \"11:42 am\" helps nobody when the customer comes back.",
+  "A card taken offline and shown as paid. It is only read: say that it is charged later, on the screen and on the receipt.",
+  "A discount without a reason or a name. At the end of the month nobody knows what it was for.",
+  "Showing the credit limit only after the refusal. Show it with the sale already in it."
  ],
  "usedIn": [
   "shop-orders-screen",
@@ -233,7 +292,9 @@
   "payment-fields",
   "number-fields",
   "customer-profiles",
-  "toasts"
+  "toasts",
+  "getting-paid",
+  "customer-credit"
  ],
  "sources": [
   {
@@ -410,6 +471,54 @@
    "howUsed": "The percent key of the pad sets the discount of the chosen line.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Accept offline payments",
+   "url": "https://docs.stripe.com/terminal/features/operate-offline/overview.md?reader-type=internet",
+   "publisher": "Stripe",
+   "howUsed": "Payments are stored on the till or the reader and sent on when the connection is back; which cards work offline",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Process offline payments",
+   "url": "https://squareup.com/help/us/en/article/7777-process-card-payments-with-offline-mode",
+   "publisher": "Square",
+   "howUsed": "Cash and cards go on, gift cards do not; send within 24 hours; no notice of a refused card until later",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Create and charge Square House Accounts",
+   "url": "https://squareup.com/help/us/en/article/8034-create-and-charge-square-house-accounts",
+   "publisher": "Square",
+   "howUsed": "Account as a way to pay at the till, with a spending limit and a running balance",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "House account payments",
+   "url": "https://docs.oracle.com/cd/E62106_01/xpos/pdf/190/html/pos_user_guide/houseaccountpayments.htm",
+   "publisher": "Oracle Xstore",
+   "howUsed": "Taking a payment towards the balance at the register, and choosing the authorised buyer",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Shopify POS permissions",
+   "url": "https://help.shopify.com/en/manual/your-account/users/roles/permissions/pos-permissions",
+   "publisher": "Shopify",
+   "howUsed": "Discounts can be allowed, denied or need a manager’s PIN",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Discount limits and reason codes",
+   "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_3904044606.html",
+   "publisher": "Oracle NetSuite",
+   "howUsed": "A limit in percent and in money, a manager above it, and a reason for each discount",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -540,7 +649,11 @@
      "as": "alternative"
     },
     {
-     "ref": "point-of-sale/put-a-sale-aside",
+     "ref": "till-and-table/accept-online-orders",
+     "as": "alternative"
+    },
+    {
+     "ref": "point-of-sale/sell-without-internet",
      "as": "alternative"
     }
    ],
@@ -686,7 +799,7 @@
      "as": "alternative"
     },
     {
-     "ref": "till-and-table/pay-at-the-table",
+     "ref": "point-of-sale/sell-without-internet",
      "as": "alternative"
     }
    ],
@@ -953,6 +1066,120 @@
    "previewPhone": "web/commerce-admin/point-of-sale/previews/amount-keypad-phone.jpg"
   },
   {
+   "id": "discount-with-reason-and-yes",
+   "name": "Discount with reason and manager code",
+   "usefulness": 40,
+   "idea": "Press a percentage and a reason. Above your limit a manager types a code.",
+   "bestFor": "Shops where several people give discounts and the owner wants to know why.",
+   "avoidWhen": "Discounts only come from offers and codes that apply by themselves.",
+   "tradeoffs": {
+    "gains": [
+     "Two presses for the usual case",
+     "Each discount carries a reason and a name",
+     "Limits hold without a talk at the counter"
+    ],
+    "costs": [
+     "A manager has to be near for large ones",
+     "Codes get shared unless they are changed",
+     "Reasons are chosen carelessly when the list is long"
+    ]
+   },
+   "seenIn": [
+    "Shopify POS",
+    "NetSuite SuiteCommerce InStore"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Switch: One product or Whole sale, and what that is worth",
+     "Six percentages, each with the money it takes off; a lock on those above the cashier’s limit",
+     "Another amount, in percent or dollars",
+     "Why: six reasons as buttons",
+     "One button: “Take $2.40 off” or “Ask for a code, $6.00 off”",
+     "Code page: what is asked for, four dots, a number pad, Cancel",
+     "At the right: the sale; the chosen line is marked, a discounted one shows old and new price, reason and who allowed it"
+    ],
+    "flow": [
+     "Press a product in the sale, or choose Whole sale",
+     "Press a percentage and a reason, then the button. The line and the total change at once",
+     "Above the limit the same button opens the number pad. The manager reads what it is for and types the code; the fourth digit sends it",
+     "The discount shows on its line with the manager’s name, and can be taken back"
+    ],
+    "behaviour": [
+     "The cashier’s limit is 10 percent here, the manager’s 50. Dollars are turned into percent before they are compared",
+     "A discount on the whole sale counts only for products without their own, and changes when products do",
+     "A reason is always needed. Other asks for a few words",
+     "The code allows this one discount only and does not sign the manager in",
+     "Three wrong codes lock the pad for 30 seconds",
+     "Typing in Another amount lets go of the chosen percentage, and the other way round",
+     "Percentages, reasons and limits are set by the shop. Reasons are counted in the day’s report",
+     "Undo for 6 seconds, Take it back at any time before payment"
+    ],
+    "states": [
+     "One product, within the limit",
+     "Whole sale",
+     "Manager code",
+     "Wrong code: how many tries are left, then a wait",
+     "Allowed: reason and name on the line",
+     "Too much: the highest amount is named"
+    ],
+    "keyboard": [
+     "Enter in the amount presses the main button",
+     "On the code page: digits, Backspace, Escape to cancel",
+     "Tab goes through percentages, reasons, button"
+    ],
+    "phone": "The sale stands on top, the discount below it, and the main button stays at the bottom edge. The code page fills the screen.",
+    "a11y": [
+     "Percentages and reasons are buttons with a pressed state",
+     "The dots are read as “2 of 4 digits typed”, never the digits",
+     "A wrong code is announced"
+    ],
+    "copy": [
+     "“Ask for a code, $6.00 off”",
+     "“25%, damaged. Priya may give 10%.”",
+     "“That code is not known. 2 tries left.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page; a manager elsewhere gets the request as a message and answers yes or no"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The manager’s watch shows “$6.00 off, damaged, Priya” with Yes and No"
+    }
+   ],
+   "alternatives": [
+    "one-pad-for-the-line",
+    "discounts",
+    "approvals"
+   ],
+   "states": [
+    "default",
+    "whole-sale",
+    "manager-code",
+    "wrong-code",
+    "allowed",
+    "too-much"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/point-of-sale/discount-with-reason-and-yes.html",
+   "preview": "web/commerce-admin/point-of-sale/previews/discount-with-reason-and-yes.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/point-of-sale/previews/discount-with-reason-and-yes-phone.jpg"
+  },
+  {
    "id": "table-plan-with-open-bills",
    "name": "Table plan with open bills",
    "usefulness": 38,
@@ -1097,6 +1324,128 @@
     800
    ],
    "previewPhone": "web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills-phone.jpg"
+  },
+  {
+   "id": "sell-without-internet",
+   "name": "Offline mode at the till",
+   "usefulness": 37,
+   "idea": "With no internet the till says what still works, keeps each sale and sends it later.",
+   "bestFor": "Markets, events, food trucks and shops with a weak connection.",
+   "avoidWhen": "Most sales are far above what you would risk on a card nobody has checked.",
+   "tradeoffs": {
+    "gains": [
+     "The queue keeps moving",
+     "Staff know what they may take, and up to how much",
+     "A refused card is named, with a way to get the money"
+    ],
+    "costs": [
+     "A card that is refused later is the shop’s loss",
+     "Needs a store on the till and safe sending without doubles",
+     "Points and gift cards have to wait"
+    ]
+   },
+   "seenIn": [
+    "Square Point of Sale",
+    "Stripe Terminal"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Top bar: shop, till, “6 waiting” (opens the list), who serves",
+     "Bar in amber across the page: “No internet since 10:24 am. Keep selling.”, how many sales wait",
+     "To pay, 48 px",
+     "Card with the amount it may take, and one line about the limit below",
+     "Cash: exact and three likely notes with the change",
+     "One quiet line: gift cards, points and refunds to a card need the internet",
+     "At the right: the sale and its total"
+    ],
+    "flow": [
+     "The connection drops: the bar appears by itself and the sale stays as it is",
+     "Press Card. The reader reads it, and the last screen says it is charged when the internet is back",
+     "Above the limit Card offers only the limit. The rest is cash",
+     "New sale. The number of waiting sales goes up by one",
+     "The internet is back: the bar turns green and counts “Sending 3 of 7” while you go on selling",
+     "A card is refused: the bar turns red, “1 card could not be charged”, with Look at it. Text a payment link, try again or write it off"
+    ],
+    "behaviour": [
+     "Two limits, set by the shop: one card ($100 here) and all waiting cards together ($500 here). Cash has none",
+     "Card is offered for the smallest of: what is left to pay, the limit for one card, the room under the limit for all",
+     "A card pays one part of a sale at most while offline",
+     "Sales are sent in the order they were made. Each has a number from the till, so a second try never charges twice",
+     "Cash sales wait too, but only for the books: they are paid",
+     "Switching between offline and online never clears the sale or changes the screen",
+     "The list shows refused cards first, then waiting, then sent, and warns when the oldest is close to 24 hours",
+     "Writing off and sending a link offer Undo"
+    ],
+    "states": [
+     "No internet: amber bar, ways to pay with limits",
+     "Over the limit: the card takes a part",
+     "Ringing up: tiles work as always",
+     "Waiting list: cards waiting against the limit, sale by sale",
+     "Sending: green bar with a count",
+     "Card refused: red bar and what to do",
+     "All sent: a short green line that can be closed"
+    ],
+    "keyboard": [
+     "Tab through Card, notes, tools; Enter presses",
+     "Escape closes the list and goes back to its button",
+     "After each step the focus is on the main button"
+    ],
+    "phone": "The bar on top, then amount, Card and the notes in two columns. The sale shrinks to one line at the bottom; the waiting list fills the screen.",
+    "a11y": [
+     "The bar is a status region and is read when the connection changes",
+     "Offline is said with an icon and words, not with colour alone",
+     "Buttons rest for half a second after a change of screen"
+    ],
+    "copy": [
+     "“No internet since 10:24 am. Keep selling.”",
+     "“Works up to $100.00. It is charged when the internet is back, so a bad card shows up later.”",
+     "“The bank said no. The goods are gone, so ask for the money another way.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page; the phone’s own data connection often takes over first"
+    },
+    {
+     "formFactor": "card terminal",
+     "ref": "",
+     "how": "The reader stores the payment itself and shows “Stored, not yet charged”"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Self-checkout takes cards up to a small limit and sends everybody else to staff"
+    }
+   ],
+   "alternatives": [
+    "payment-with-change",
+    "product-tiles-with-cart"
+   ],
+   "states": [
+    "default",
+    "over-the-limit",
+    "ringing-up",
+    "waiting-list",
+    "sending",
+    "card-refused",
+    "all-sent"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/point-of-sale/sell-without-internet.html",
+   "preview": "web/commerce-admin/point-of-sale/previews/sell-without-internet.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/point-of-sale/previews/sell-without-internet-phone.jpg"
   },
   {
    "origin": "sourced",
@@ -1312,7 +1661,12 @@
     "commerce",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "point-of-sale/on-the-customers-account",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/point-of-sale/customer-on-the-sale.html",
    "preview": "web/commerce-admin/point-of-sale/previews/customer-on-the-sale.jpg",
    "previewSize": [
@@ -1462,6 +1816,126 @@
    "previewPhone": "web/commerce-admin/point-of-sale/previews/cash-drawer-closing-phone.jpg"
   },
   {
+   "id": "on-the-customers-account",
+   "name": "Charge to customer account",
+   "usefulness": 33,
+   "idea": "See what the customer owes and their limit, then add this sale or take a payment.",
+   "bestFor": "Cafes, hardware and trade counters where firms buy often and pay by the month.",
+   "avoidWhen": "Customers are strangers, or nobody follows up on unpaid bills.",
+   "tradeoffs": {
+    "gains": [
+     "Regulars leave in seconds",
+     "Staff see trouble before the goods are gone",
+     "Old debts can be paid at the counter"
+    ],
+    "costs": [
+     "The shop waits for its money",
+     "Limits and buyers must be kept up to date",
+     "Lending to people can have legal rules"
+    ]
+   },
+   "seenIn": [
+    "Square House Accounts",
+    "Oracle Xstore"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Customer with next statement date, and Change",
+     "Three figures: owes now, this sale, left of the limit",
+     "One bar: owed in grey, this sale in colour, the rest empty",
+     "Who is taking it: the people who may buy, the last one chosen",
+     "“Put $38.48 on the account”, and Take a payment beside it",
+     "Not paid yet: date, buyer, amount",
+     "At the right: the sale and its total"
+    ],
+    "flow": [
+     "Find the customer by firm or by buyer. Each hit shows what they owe and what is left",
+     "Look at the bar, choose who takes the goods, press Put on the account",
+     "The last screen shows the new balance, a slip to sign and Take it off again",
+     "Over the limit: take a payment first, or put on what fits and let them pay the rest now",
+     "To take a payment: choose what is late, what makes the sale fit or all they owe, or type an amount, then card or cash"
+    ],
+    "behaviour": [
+     "Left over is the limit minus what is owed minus this sale",
+     "Late statements stop the account: nothing more goes on, only a payment or paying now",
+     "A payment covers the oldest purchase first. A part-paid one stays with its rest",
+     "A payment is kept apart from the sale and is not counted as turnover",
+     "No payment above what they owe",
+     "The suggested payment is the smallest that solves the problem in front of you",
+     "Accounts and limits are opened in the office, not at the till",
+     "Offline: use the last known balance and say from when it is"
+    ],
+    "states": [
+     "It fits: figures, bar, buyers",
+     "Choose an account: search with balances",
+     "Over the limit: red figure, two ways on",
+     "Late and stopped: the late amount first",
+     "Take a payment",
+     "On the account: new balance and undo"
+    ],
+    "keyboard": [
+     "Type in the search, arrows and Enter choose",
+     "Tab: buyers, Put on the account, Take a payment",
+     "Enter in the amount takes it by card"
+    ],
+    "phone": "One column: customer, figures, bar, buyers, buttons, then the open purchases. The sale is only its total at the bottom.",
+    "a11y": [
+     "The bar has a text with both amounts and the limit",
+     "Over the limit is said in words beside the colour",
+     "Errors stand under the amount and are linked to it"
+    ],
+    "copy": [
+     "“Left of $300.00” and “Over the limit by”",
+     "“$9.00 on account, $29.48 now”",
+     "“$93.80 from November is late. Nothing more goes on this account until it is paid.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page in one column"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The customer signs on the screen instead of a slip"
+    },
+    {
+     "formFactor": "customer’s own page",
+     "ref": "client-portal-pages",
+     "how": "Purchases, statements and Pay now"
+    }
+   ],
+   "alternatives": [
+    "customer-on-the-sale",
+    "getting-paid/who-owes-by-age",
+    "customer-credit"
+   ],
+   "states": [
+    "default",
+    "choose-account",
+    "over-the-limit",
+    "late-and-stopped",
+    "take-a-payment",
+    "on-the-account"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/point-of-sale/on-the-customers-account.html",
+   "preview": "web/commerce-admin/point-of-sale/previews/on-the-customers-account.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/point-of-sale/previews/on-the-customers-account-phone.jpg"
+  },
+  {
    "origin": "sourced",
    "id": "one-pad-for-the-line",
    "name": "Quantity, price and discount keypad",
@@ -1562,7 +2036,12 @@
     "commerce",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "point-of-sale/discount-with-reason-and-yes",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/point-of-sale/one-pad-for-the-line.html",
    "preview": "web/commerce-admin/point-of-sale/previews/one-pad-for-the-line.jpg",
    "previewSize": [

@@ -3,7 +3,7 @@
 
 A page lists every service, grouped by kind of customer, with a line about each.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, governments, universities and large firms with more than six sign-ins.
@@ -79,3 +79,4 @@ One column: group title, then its services. The word “Sign in” goes and the 
 - [Sign-in menu with several services](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/sign-in-menu.md): The Sign in button opens a short list of services, each with a line about it.
 - [Email-first sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
 - [Country and region page](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/country-region-page.md) in Language and region pickers: One page lists every country site by continent, with its languages as links.
+- Alternative to [Guest Wi-Fi sign-in page](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/guest-wifi-page.md): Opens before the internet does: agree, give a room number or a code, and see the time left.

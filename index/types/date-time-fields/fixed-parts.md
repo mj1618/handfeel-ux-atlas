@@ -3,7 +3,7 @@
 
 One box split into day, month, year, hour and minute; type or step each part.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Correcting an exact moment: timesheets, log entries, publishing times.

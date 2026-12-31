@@ -3,7 +3,7 @@
   "name": "Sales targets",
   "section": "crm-support",
   "job": "See how far each person is from the target and what is missing",
-  "summary": "Target list with pace mark, quota gauge, customer health score and list, burndown, burn-up, finish date.",
+  "summary": "Targets with pace, quota gauge, commission tiers, customer health, burndown, burn-up, velocity, finish date.",
   "usefulness": 37,
   "aka": [
     "sales goals",
@@ -20,7 +20,18 @@
     "burnup chart",
     "sprint chart",
     "sprint progress",
-    "projected finish"
+    "projected finish",
+    "commission plan",
+    "commission rules",
+    "commission tiers",
+    "incentive rules",
+    "staff pay split",
+    "accelerators",
+    "sales commission calculator",
+    "velocity chart",
+    "team speed",
+    "throughput chart",
+    "sprint velocity"
   ],
   "tags": [
     "crm",
@@ -29,7 +40,9 @@
     "targets",
     "customer success",
     "sprint",
-    "forecast"
+    "forecast",
+    "commission",
+    "velocity"
   ],
   "decide": [
     {
@@ -66,6 +79,16 @@
       "if": "Somebody asks for a date",
       "use": "finish-date-forecast",
       "because": "A date with its chance is honest. One date without it is a guess."
+    },
+    {
+      "if": "You decide what a sale pays, and people ask how their amount came about",
+      "use": "commission-tiers",
+      "because": "Tiers, shares and extras are rows, and one sale beside them shows who gets what and why."
+    },
+    {
+      "if": "The question is how much to take on next",
+      "use": "planned-and-finished-per-period",
+      "because": "Planned beside finished for the last eight periods, and a number you can try against the usual range."
     }
   ],
   "compare": {
@@ -125,6 +148,20 @@
         "A date and its chance",
         "Change work and certainty",
         "At least 5 days of history"
+      ],
+      "commission-tiers": [
+        "What does a sale pay?",
+        "The whole sales team",
+        "Rates, and one sale worked out",
+        "Change rates, try a sale",
+        "Sales per person and month"
+      ],
+      "planned-and-finished-per-period": [
+        "How much can we take on?",
+        "One team, last eight periods",
+        "The usual range",
+        "Try a plan against it",
+        "At least three finished periods"
       ]
     }
   },
@@ -135,7 +172,8 @@
     "A bar per month instead of one for the year",
     "Letters A to F instead of a score of 100",
     "Hours or points instead of tasks",
-    "Light marks as faces or weather, always with the word"
+    "Light marks as faces or weather, always with the word",
+    "Commission by product or by margin instead of by amount"
   ],
   "pitfalls": [
     "A percentage without the date. 36% is good in September and bad in April.",
@@ -146,7 +184,9 @@
     "A traffic light by colour alone. Use a different shape and the word.",
     "A guide line that runs through weekends, so that every Monday looks late.",
     "A burndown for a project that keeps growing: the team looks slow when it is not.",
-    "A single forecast date without a chance beside it."
+    "A single forecast date without a chance beside it.",
+    "A commission rate that jumps for the whole month at a line. People hold a sale back, or push one too early.",
+    "Using velocity to compare teams. A task is not the same size in two teams."
   ],
   "usedIn": [
     "crm-screen",
@@ -162,7 +202,9 @@
     "stat-tiles",
     "meters-gauges",
     "task-lists",
-    "project-portfolios"
+    "project-portfolios",
+    "pay-runs",
+    "bar-share-charts"
   ],
   "sources": [
     {
@@ -242,6 +284,38 @@
       "url": "https://getnave.com/monte-carlo-delivery-date",
       "publisher": "Nave",
       "howUsed": "A histogram of finish dates with percentile lines, and the number of tasks as something to change.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Commissions",
+      "url": "https://www.odoo.com/documentation/18.0/applications/sales/sales/commissions.html",
+      "publisher": "Odoo",
+      "howUsed": "Plans based on targets or achievements, per person or team, with levels that pay more above 100%. Informed commission-tiers.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Features for business",
+      "url": "https://www.fresha.com/for-business/features",
+      "publisher": "Fresha",
+      "howUsed": "Commission on every sale at flat rates or in tiers, next to time sheets and pay runs.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "View and understand the velocity chart",
+      "url": "https://support.atlassian.com/jira-software-cloud/docs/view-and-understand-the-velocity-chart/",
+      "publisher": "Atlassian",
+      "howUsed": "Two bars per sprint, planned at the start and completed at the end, with a line for the average. Informed planned-and-finished-per-period.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Team velocity",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/report/dashboards/team-velocity?view=azure-devops",
+      "publisher": "Microsoft",
+      "howUsed": "Velocity as a help for planning capacity, not as a measure of performance.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -948,6 +1022,232 @@
         "too-few-days"
       ],
       "height": 660,
+      "width": "full",
+      "apps": [
+        "projects"
+      ]
+    },
+    {
+      "id": "commission-tiers",
+      "name": "Commission plan with tiers",
+      "usefulness": 29,
+      "idea": "Set the rates in rows, and try one sale beside them to see who gets how much.",
+      "bestFor": "Sales teams, salons, agencies and brokers that pay a share of each sale",
+      "avoidWhen": "Everybody gets the same flat share: one percentage field in the settings is enough",
+      "tradeoffs": {
+        "gains": [
+          "A rule is understood by its result, not by its words",
+          "Says what last month would have cost before anything is saved",
+          "Warns when a rate jumps at a line"
+        ],
+        "costs": [
+          "Special deals for single people need a second plan",
+          "Returned sales and late payments need rules of their own"
+        ]
+      },
+      "seenIn": [
+        "Odoo (commission plans with levels)",
+        "Fresha (flat or tiered commission)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, how many people the plan is for, and how often it is counted",
+          "Rate by what somebody sold this month: one row per tier with From, “up to” (worked out), rate, remove; Add tier above",
+          "Two radio buttons: only sales above the line get the higher rate, or all sales of the month",
+          "When two people worked on a sale: percent for who closed it; the rest goes to who found the customer",
+          "Extras, each with a tick and an amount: new customer in dollars, long contract in percent",
+          "At the right, Try a sale: amount, closed by, found by, new customer, two years or more",
+          "Below it a bar of the tiers with this sale marked, how the sale earns its amount, then one block per person, then what the company pays",
+          "Save bar with what last month would have cost, once something was changed"
+        ],
+        "flow": [
+          "The page opens with a sale already worked out",
+          "Change a rate: the sale and the save bar change at every key",
+          "Choose another person or amount: the bar shows which tiers the sale falls into",
+          "Save plan, then Undo in the message; or Discard"
+        ],
+        "behaviour": [
+          "A tier has only a start. Its end is the start of the next one, so there is never a gap",
+          "Only above the line: each part of the sale is paid at the rate of the tier it falls into",
+          "All sales of the month: pay = month with the sale × its rate, minus what was already earned",
+          "The month of the person who closed the sale decides the tier",
+          "The share is typed once; the other one is 100 minus it",
+          "The extra for a new customer goes to who closed it and is not shared. The extra for a long contract is added first and shared",
+          "A rate never goes above 100%",
+          "Removing a tier takes one press and offers Undo",
+          "The jump at the top line = line × difference of the two rates, shown as a warning with the second radio button",
+          "A plan counts from the first of the next month, never backwards"
+        ],
+        "states": [
+          "Default: a sale that crosses a line, shared by two people",
+          "Whole month: the second radio button, with the warning about the jump",
+          "One person: nobody else, no extras",
+          "Changed: save bar with the difference for December",
+          "Tier too low: the field is red, says what it must be above, and saving is off",
+          "No plan: one sentence and “Start with 5% for everybody”"
+        ],
+        "keyboard": [
+          "Tab: through the rows from left to right, then the sale",
+          "Enter in a field does not save",
+          "After Add tier the new From field is chosen; after removing, the next remove button"
+        ],
+        "phone": "One column: rules first, then Try a sale over the full width. “Up to” is left out, because the next row says it.",
+        "a11y": [
+          "Each field in a tier has its own name: “Tier 2 starts at”, “Rate of tier 2”",
+          "The result is a live region; the bar is hidden from screen readers because the lines below say the same"
+        ],
+        "copy": [
+          "“Only sales above the line get the higher rate”, not “marginal”",
+          "“December would have cost $490 more: $14,170”",
+          "“One more dollar at $50,000 pays $1,500 extra. People may hold sales back for it.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "For the seller: “This sale pays you $1,817”, with the same lines"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Monthly statement: each sale with its rate and share"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Rules and sale side by side when lying down"
+        }
+      ],
+      "alternatives": [
+        "target-list",
+        "quota-gauge",
+        "pay-runs"
+      ],
+      "states": [
+        "default",
+        "whole-month",
+        "one-person",
+        "changed",
+        "tier-too-low",
+        "no-plan"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "crm",
+        "hr",
+        "accounting",
+        "booking"
+      ]
+    },
+    {
+      "id": "planned-and-finished-per-period",
+      "name": "Velocity chart: planned and finished",
+      "usefulness": 31,
+      "idea": "Two bars for each past sprint, planned and finished, with the usual range drawn across.",
+      "bestFor": "Planning the next sprint or month in a team that works in equal periods",
+      "avoidWhen": "You want to know when one project ends: take the finish date forecast. Never to compare two teams",
+      "tradeoffs": {
+        "gains": [
+          "Shows at once whether plans were too large",
+          "A range is honest where one average is not",
+          "The next plan stands in the same picture"
+        ],
+        "costs": [
+          "Says nothing about how large a task is",
+          "Needs three periods, better eight"
+        ]
+      },
+      "seenIn": [
+        "Jira (velocity chart)",
+        "Azure DevOps (velocity)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Small line with the team; large line “Usually 21 to 26 tasks a sprint”; one line on what it is based on",
+          "Switch Sprints or Weeks",
+          "Key: planned at the start, finished, usual range",
+          "Per period two bars with the number on top, grey for planned and coloured for finished, and the end date below",
+          "A pale band with two lines across all periods: the usual range",
+          "Last column with a dashed bar: the next plan",
+          "A row with the dates of the next period, a number field with minus and plus, and the verdict",
+          "Below, the chosen period: its dates, what was added, what went wrong, and Leave out of the range"
+        ],
+        "flow": [
+          "Read the large line, then compare grey and coloured bars",
+          "Change the number for the next period: the dashed bar and the verdict follow",
+          "Press an odd period to see why, and leave it out: range and verdict change",
+          "Switch to weeks when the team does not plan in sprints"
+        ],
+        "behaviour": [
+          "Range: sort what was finished, drop the best and the weakest when there are five or more, take the lowest and highest left",
+          "Planned is what stood in the period when it began. Finished counts everything done by its end, also what was added",
+          "The running period is not shown until it ends",
+          "Verdict: inside the range is good, above the range is a warning, above anything ever finished is bad, below says there is room",
+          "It also says how often the team finished that much",
+          "A period that was left out stays in sight, striped",
+          "Weeks show finished only, because nobody planned them",
+          "Eight periods at most"
+        ],
+        "states": [
+          "Default: the plan is too large",
+          "Plan fits: 24, inside the range",
+          "Sprint open: dates, plan, result and reason",
+          "One left out: striped, and the range is worked out from seven",
+          "By week: one bar per week",
+          "Too few: two sprints, no range, says how many are missing"
+        ],
+        "keyboard": [
+          "Tab: switch, bars, number, button",
+          "Left and right arrow: from period to period",
+          "Enter: open the period; again closes it",
+          "Up and down arrow in the number field: one task"
+        ],
+        "phone": "Same picture over the full width, narrower bars, dates in two lines. The number field keeps large minus and plus.",
+        "a11y": [
+          "Each period is a button named “Sprint 23 to 4 Dec: planned 30, finished 16”",
+          "The verdict is read out when the number changes",
+          "Planned and finished differ by place and number, not only by colour"
+        ],
+        "copy": [
+          "“Usually 21 to 26 tasks a sprint”, not “Average velocity 23.5”",
+          "“5 tasks more than usual. The team finished 31 or more in none of the last 8 sprints.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The large line and the number field; the bars below"
+        },
+        {
+          "formFactor": "TV",
+          "ref": "",
+          "how": "Wall screen: range and running sprint, without names"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "At the end of a period: “24 finished, usual is 21 to 26”"
+        }
+      ],
+      "alternatives": [
+        "burndown-chart",
+        "finish-date-forecast",
+        "bar-share-charts/against-the-plan"
+      ],
+      "states": [
+        "default",
+        "plan-fits",
+        "sprint-open",
+        "one-left-out",
+        "by-week",
+        "too-few"
+      ],
+      "height": 760,
       "width": "full",
       "apps": [
         "projects"

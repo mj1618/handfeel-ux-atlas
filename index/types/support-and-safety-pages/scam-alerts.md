@@ -77,4 +77,5 @@ The list first. A press opens the alert on the whole screen, with â€œAll scamsâ€
 
 - [Security hub: report, check, learn](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/security-hub.md): A number to call if you have paid, then report it, check a message, or learn the signs.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
+- Alternative to [Scam check before paying](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/scam-check-before-paying.md) in Sending and asking for money: Two questions before a risky payment, then advice that fits, and a button to hold it for a day.
 - Alternative to [Scam practice run](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/scam-practice.md): Fill in what strangers can find about you, and get the scam they could send.

@@ -3,7 +3,7 @@
 
 Choose a job and get a short ranked list: this person, at this time, for these reasons.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support desks, clinics and field teams where skills and deadlines decide, and for finding cover on the day.
@@ -99,6 +99,6 @@ Two screens: the list, then one job with “All jobs” to go back. Each suggest
 - [Meeting time finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
 - [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- Alternative to [Overbooking warnings with a list to solve](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/warns-when-too-much.md): Take a job and days turn red where it is too much, green where it fits best. A list keeps the conflicts.
 - Alternative to [Dispatch map with routes](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/map-and-rounds.md): Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
 - Alternative to [Time zone planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/hour-that-suits-all-zones.md): Everyone’s day as a bar of 24 hours, stacked. One handle moves all clocks to find an hour that suits.
-- Alternative to [Routing rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/routing-rules.md) in Support inboxes and tickets: A list of rules decides who gets each new ticket: the first one that fits wins.

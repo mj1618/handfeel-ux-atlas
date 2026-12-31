@@ -3,7 +3,7 @@
 
 Students, not-for-profits and new companies prove who they are and see their lower price.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Discounts for a group that can prove it: schools, charities, new companies, public service.

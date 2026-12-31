@@ -89,7 +89,7 @@ A list by week in place of the month, with the count or the warning at the top o
 
 - [Month view](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
 - [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
 - Alternative to [Marketing dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/marketing-dashboard.md) in Dashboards: Goals on top, cost beside sales for every channel, then what became of each email.
 - Alternative to [Social media calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/social-media-calendar.md) in Post and broadcast composers: Weeks or months of posts, one row per network; drag a post to another day.

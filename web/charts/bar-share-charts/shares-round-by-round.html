@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap table: shares round by round</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 360px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .cross { stroke: var(--text); shape-rendering: crispEdges; }
+  .ui-chart__tip { z-index: 4; min-width: 150px; pointer-events: none; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 84ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 290px; } }
+
+  /* this option */
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; } .key li, .own { display: flex; align-items: center; gap: 8px; } .sw { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--_s); }
+  .is-new { --_s: repeating-linear-gradient(135deg, var(--line-field) 0 3px, var(--surface-2) 3px 6px); } .sw.is-new, .part.is-new { box-shadow: inset 0 0 0 1px var(--text); }
+  .rounds { display: grid; gap: 2px; } .round { display: grid; grid-template-columns: 172px minmax(0, 1fr) 88px; gap: var(--sp-4); align-items: center; width: calc(100% + 16px); margin: 0 -8px; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .round:hover { background: var(--wash-1); } .round[aria-pressed="true"] { background: var(--wash-2); } .round:focus-visible { outline: 2px solid var(--accent); }
+  .round b { display: block; font-weight: var(--fw-medium); line-height: 20px; } .round small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .round > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .stack { display: flex; gap: 2px; height: 34px; } .part { display: grid; place-items: center; flex: var(--v) 1 0; min-width: 2px; background: var(--_s); overflow: hidden; border-radius: 2px; } .part span { padding: 0 5px; border-radius: 3px; background: var(--surface); color: var(--text); font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .plan { display: grid; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .plan__f { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--sp-3) var(--sp-4); align-items: start; } .plan__f > * { min-width: 0; } .plan__b { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .plan__b p { margin: 0; flex: 1 1 280px; color: var(--text-muted); } .plan__b p b { color: var(--text); font-weight: var(--fw-strong); }
+  h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .sub { margin: 0; color: var(--text-muted); } .owners { width: 100%; } .owners .sw { margin-top: 0; } .owners small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .owners td.is-num b { font-weight: var(--fw-strong); } .owners tfoot td, .owners tfoot th { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); }
+  @media (max-width: 860px) { .plan__f { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (max-width: 640px) { .round { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; } .round .stack { grid-row: 2; grid-column: 1 / -1; height: 30px; } .round small:not(.hide-s) { display: inline; } .round b { display: inline; margin-right: 6px; } .hide-s, .round .hide-s { display: none; } .owners :is(td, th) { padding-left: 4px; padding-right: 4px; } .plan__b .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p>Alder &amp; Pine Homewares, who owns how much</p></div><div class="tools"><button class="ui-btn ui-btn--primary" type="button" id="add">Try a new round</button></div></header>
+  <ul class="key" id="key" aria-label="Owners"></ul>
+  <div class="rounds" id="rounds" role="group" aria-label="Rounds: press one to see its owners"></div>
+  <section class="plan" id="plan" aria-label="New round" hidden>
+    <div class="plan__f">
+      <div class="ui-field"><label class="ui-label" for="who">New investor</label><input class="ui-input" id="who" value="Quayside Partners" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="raise">Money raised</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="raise" inputmode="decimal" value="8" autocomplete="off"><span class="ui-control__affix">million</span></div></div>
+      <div class="ui-field"><label class="ui-label" for="pre">Value before</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="pre" inputmode="decimal" value="40" autocomplete="off"><span class="ui-control__affix">million</span></div></div>
+      <div class="ui-field"><label class="ui-label" for="pool">Staff options after it</label><div class="ui-control"><input class="ui-input ui-input--num" id="pool" inputmode="decimal" value="10" autocomplete="off"><span class="ui-control__affix">%</span></div></div></div>
+    <div class="plan__b"><p id="says" aria-live="polite"></p><button class="ui-btn" type="button" id="drop">Remove this round</button></div>
+  </section>
+  <section style="display: grid; gap: var(--sp-3)"><div><h2 id="h"></h2><p class="sub" id="price"></p></div><table class="ui-table ui-table--compact owners" id="owners"></table></section>
+  <p class="foot">Example company and figures, not legal or financial advice. Percentages are rounded.</p>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0), num = (n) => Math.round(n).toLocaleString('en-AU');
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === String(value))));
+
+  /* this option */
+  /* Owners keep their shares; a round only adds new ones. So everybody who gets none ends up with a smaller part. */
+  const OWN = [{ id: 'mb', name: 'Margaux Brandt', cls: 'Founder, ordinary', c: 1 }, { id: 'tn', name: 'Teodor Ngata', cls: 'Founder, ordinary', c: 2 }, { id: 'pool', name: 'Staff options', cls: 'Options', c: 3 }, { id: 'hl', name: 'Harrow Lane Ventures', cls: 'Seed and A preferred', c: 4 }, { id: 'an', name: 'Six private investors', cls: 'Seed preferred', c: 5 }, { id: 'ng', name: 'Northgate Capital', cls: 'A preferred', c: 6 }, { id: 'new', name: '', cls: 'B preferred', c: 0 }];
+  const PAST = [{ name: 'Founding', when: 'March 2021', add: { mb: 5000000, tn: 3000000 } }, { name: 'Staff options', when: 'July 2022', add: { pool: 1000000 } }, { name: 'Seed round', when: 'May 2023', raise: 1.2, pre: 6, add: { hl: 1350000, an: 450000 } }, { name: 'Series A', when: 'September 2025', raise: 5, pre: 20, add: { ng: 2430000, hl: 270000 } }];
+  let plan = null, at = 3, list = [];
+  const read = (id) => { const t = $(`#${id}`).value.trim().replace(/[$,%\s]/g, ''), v = t === '' ? NaN : +t; return v; };
+  const million = (m) => `$${m >= 1 ? +m.toFixed(1) : +m.toFixed(2)}m`, pct = (p) => (p > 0 && p < .1 ? 'under 0.1%' : `${p.toFixed(1)}%`);
+  /* All rounds one after another, with shares so far, total and price. */
+  function run() {
+    let have = {}, last = 0; list = [];
+    for (const r of plan ? [...PAST, plan] : PAST) {
+      const before = { ...have }, S0 = sum(Object.values(have)); let add = r.add;
+      if (r === plan) { /* The option pool is topped up before the money comes in, so the owners so far pay for it. */
+        const part = r.raise / (r.pre + r.raise), others = S0 - have.pool, all = Math.max(S0 / (1 - part), others / (1 - part - r.pool)), pool = Math.max(0, all * r.pool - have.pool); add = { new: Math.round(all * part), ...(pool > 1 ? { pool: Math.round(pool) } : {}) }; }
+      have = { ...have }; for (const [k, v] of Object.entries(add)) have[k] = (have[k] ?? 0) + v; const T = sum(Object.values(have)); if (r.raise) last = (r.pre + r.raise) * 1e6 / T;
+      list.push({ ...r, before, have, S0, T, price: r.raise ? last : 0, value: r.raise ? r.pre + r.raise : 0 });
+    }
+  }
+  const founders = (r) => ((r.have.mb ?? 0) + (r.have.tn ?? 0)) / r.T * 100;
+  function draw() {
+    run(); at = Math.min(at, list.length - 1); const r = list[at], shown = OWN.filter((o) => list.some((q) => q.have[o.id])); OWN[6].name = plan?.who || 'New investor';
+    $('#t').textContent = plan ? `The founders would go from ${pct(founders(list[3]))} to ${pct(founders(list[4]))}` : `The founders own ${pct(founders(list[3]))} after three rounds of new shares`;
+    $('#key').innerHTML = shown.map((o) => `<li><i class="sw ${o.c ? `ui-s${o.c}` : 'is-new'}"></i>${esc(o.name)}</li>`).join('');
+    const box = $('#rounds'); if (box.children.length !== list.length) box.innerHTML = list.map((_, i) => `<button class="round" type="button" data-i="${i}"></button>`).join('');
+    [...box.children].forEach((b, i) => { const q = list[i], parts = OWN.filter((o) => q.have[o.id]).map((o) => ({ o, p: q.have[o.id] / q.T * 100 })); b.setAttribute('aria-pressed', i === at); b.setAttribute('aria-label', `${q.name}, ${q.when}: ${parts.map(({ o, p }) => `${o.name} ${pct(p)}`).join(', ')}`);
+      b.innerHTML = `<span><b>${esc(q.name)}</b><small>${q.when}</small></span><span class="stack">${parts.map(({ o, p }) => `<span class="part ${o.c ? `ui-s${o.c}` : 'is-new'}" style="--v:${p}">${p >= (innerWidth < 640 ? 13 : 7) ? `<span>${Math.round(p)}%</span>` : ''}</span>`).join('')}</span><span>${q.value ? `${million(q.value)}<small class="hide-s">worth after</small>` : '<small>–</small>'}</span>`; });
+    $('#h').textContent = `After: ${r.name}`; $('#price').textContent = r.price ? `${million(r.raise)} raised at $${r.price.toFixed(2)} a share. ${num(r.T - r.S0)} new shares.` : `${num(r.T - r.S0)} new shares, no money raised.`;
+    const rows = OWN.filter((o) => r.have[o.id]); const worth = (n) => (r.price ? `$${(n * r.price / 1e6).toFixed(1)}m` : '–');
+    $('#owners').innerHTML = `<thead><tr><th scope="col">Owner</th><th scope="col" class="is-num hide-s">Shares</th><th scope="col" class="is-num">Before</th><th scope="col" class="is-num">Now</th><th scope="col" class="is-num">Worth</th></tr></thead><tbody>${rows.map((o) => { const n = r.have[o.id], was = r.S0 ? (r.before[o.id] ?? 0) / r.S0 * 100 : 0; return `<tr><td><span class="own"><i class="sw ${o.c ? `ui-s${o.c}` : 'is-new'}"></i><span>${esc(o.name)}<small>${o.id === 'hl' && at < 3 ? 'Seed preferred' : o.cls}</small></span></span></td><td class="is-num hide-s">${num(n)}</td><td class="is-num ui-muted">${was ? pct(was) : '–'}</td><td class="is-num"><b>${pct(n / r.T * 100)}</b></td><td class="is-num">${worth(n)}</td></tr>`; }).join('')}</tbody><tfoot><tr><th scope="row">All owners</th><td class="is-num hide-s">${num(r.T)}</td><td></td><td class="is-num">100%</td><td class="is-num">${worth(r.T)}</td></tr></tfoot>`;
+  }
+  /* The fields work at every key. While one of them makes no sense, the last good round stays and the line below says what is missing. */
+  function change() {
+    const raise = read('raise'), pre = read('pre'), pool = read('pool') / 100, who = $('#who').value.trim(), part = raise / (raise + pre);
+    const bad = !(raise > 0) ? ['raise', 'Type how much money comes in.'] : !(pre > 0) ? ['pre', 'Type what the company is worth before the money.'] : !(pool >= 0) ? ['pool', 'Type a percentage for staff options, or 0.'] : part + pool > .9 ? ['pool', 'That leaves under 10% for everybody else. Lower one of the figures.'] : null;
+    ['raise', 'pre', 'pool'].forEach((id) => { if (bad?.[0] === id) $(`#${id}`).setAttribute('aria-invalid', 'true'); else $(`#${id}`).removeAttribute('aria-invalid'); });
+    if (bad) { $('#says').textContent = bad[1]; return; }
+    plan = { name: 'Series B', when: 'Planned', who, raise, pre, pool }; draw(); const r = list[4];
+    $('#says').innerHTML = `<b>${esc(OWN[6].name)} gets ${pct(r.have.new / r.T * 100)}</b> for ${million(raise)}. ${r.have.pool > r.before.pool ? `${num(r.have.pool - r.before.pool)} new options come first, which lowers everybody’s part.` : 'There are enough staff options already.'}`;
+  }
+  function open(on) { $('#plan').hidden = !on; $('#add').hidden = on; if (on) { at = 4; change(); } else { plan = null; at = 3; draw(); } }
+  $('#add').addEventListener('click', () => { open(true); $('#raise').focus(); $('#raise').select(); });
+  $('#drop').addEventListener('click', () => { open(false); $('#add').focus(); ui.toast('Planned round removed', { action: 'Undo', onAction: () => open(true) }); });
+  $('#plan').addEventListener('input', change);
+  $('#rounds').addEventListener('click', (e) => { const b = e.target.closest('.round'); if (b) { at = +b.dataset.i; draw(); } }); matchMedia('(max-width: 640px)').addEventListener('change', draw);
+  document.addEventListener('ui:state', () => { const s = ui.state; $('#raise').value = '8'; $('#pre').value = '40'; $('#pool').value = s === 'not-possible' ? '85' : '10'; if (s === 'new-round') open(true); else if (s === 'not-possible') { $('#pool').value = '10'; open(true); $('#pool').value = '85'; change(); } else { open(false); if (s === 'earlier-round') { at = 2; draw(); } } });
+
+</script>
+</body>
+</html>

@@ -80,3 +80,4 @@ The card fills most of the first screen. Also belongs on the lock screen, with t
 
 - [Step-by-step directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/step-by-step-directions.md): One journey as a vertical line: each stop, platform, walk and change in order.
 - [Live delivery map](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- Alternative to [All stops with the train’s position](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/every-stop-with-live-position.md) in Flight and ride status: Every stop on one line with planned and real time and platform. The train moves down the line.

@@ -3,7 +3,7 @@
 
 A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Editors for text, emails, tables and slides, where people apply colour many times in a row

@@ -3,7 +3,7 @@
  "name": "Invoice editors",
  "section": "accounting",
  "job": "Let someone make a correct invoice and send it to the customer.",
- "summary": "Write, repeat or batch invoices, set terms in parts, bill several jobs, send them, and correct a sent one.",
+ "summary": "Write, repeat or batch invoices, proforma first, terms in parts, bill several jobs, send, and correct a sent one.",
  "usefulness": 74,
  "aka": [
   "create invoice",
@@ -50,7 +50,12 @@
   "early payment discount",
   "deposit and balance",
   "net 30",
-  "payment schedule"
+  "payment schedule",
+  "proforma invoice",
+  "pro forma invoice",
+  "proforma",
+  "bill before delivery",
+  "prepayment request"
  ],
  "tags": [
   "invoice",
@@ -119,6 +124,11 @@
    "if": "The money comes in parts, or early payers get a discount",
    "use": "terms-in-parts",
    "because": "Real dates and sums show at once, and the last part always takes the rest."
+  },
+  {
+   "if": "The customer needs a paper to pay or approve before you deliver",
+   "use": "bill-before-the-real-one",
+   "because": "It looks like the invoice but counts nowhere, and turns into the real one when the money is in."
   }
  ],
  "compare": {
@@ -210,6 +220,14 @@
     "Kept for the customer",
     "Not here",
     "Medium: dates and rounding"
+   ],
+   "bill-before-the-real-one": [
+    "An agreed order",
+    "Always, beside the steps",
+    "Quantity and price",
+    "One at a time",
+    "Change and send it again",
+    "Medium: own numbers, part payments"
    ]
   }
  },
@@ -434,6 +452,38 @@
    "url": "https://docs.stripe.com/invoicing/payment-plans.md?testing-method=without-code",
    "publisher": "Stripe",
    "howUsed": "Splits one invoice into payments with their own due dates, starting from two even parts.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Pro-forma invoices",
+   "url": "https://www.odoo.com/documentation/18.0/applications/sales/sales/invoicing/proforma.html",
+   "publisher": "Odoo",
+   "howUsed": "Sent from an order before the invoice exists, and marked as pro-forma. Basis for bill-before-the-real-one.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Proforma invoice",
+   "url": "https://docs.frappe.io/erpnext/proforma-invoice",
+   "publisher": "Frappe",
+   "howUsed": "Has numbers of its own and books nothing. Basis for PF-0031 and for \"In your books: nothing yet\".",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Invoice prepayments",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-invoice-prepayments",
+   "publisher": "Microsoft",
+   "howUsed": "A part can be asked for before delivery and is taken off the final invoice. Basis for asking for half.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Invoices: what they must include",
+   "url": "https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include",
+   "publisher": "GOV.UK",
+   "howUsed": "A real invoice has a number of its own, dates, both parties and tax. Basis for what changes when the proforma becomes one.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1745,7 +1795,12 @@
    "apps": [
     "accounting"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "invoice-editors/bill-before-the-real-one",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/invoice-editors/terms-in-parts.html",
    "preview": "web/accounting/invoice-editors/previews/terms-in-parts.jpg",
    "previewSize": [
@@ -1753,6 +1808,128 @@
     800
    ],
    "previewPhone": "web/accounting/invoice-editors/previews/terms-in-parts-phone.jpg"
+  },
+  {
+   "id": "bill-before-the-real-one",
+   "name": "Proforma invoice",
+   "usefulness": 41,
+   "origin": "sourced",
+   "idea": "A bill to pay or approve before delivery. It counts nowhere until one press makes the tax invoice.",
+   "bestFor": "Goods ordered specially, new customers, exports, and buyers who need a paper before they can pay.",
+   "avoidWhen": "You deliver first or at the same time: send the invoice at once.",
+   "tradeoffs": {
+    "gains": [
+     "The customer can pay or get approval, and no tax is owed yet",
+     "One press makes the invoice, with nothing typed again",
+     "Has a day on which the prices end"
+    ],
+    "costs": [
+     "Customers may take it for the real invoice",
+     "A second row of numbers to look after",
+     "Money that comes in before the invoice needs its own place in the books"
+    ]
+   },
+   "seenIn": [
+    "Odoo",
+    "ERPNext"
+   ],
+   "spec": {
+    "anatomy": [
+     "Header: Proforma PF-0031 and where it stands",
+     "Left while it is a draft: customer, lines with quantity and price, how much to pay before delivery, good until",
+     "Left after sending: what is waited for, and the next step as one filled button",
+     "A small box: what counts in your books",
+     "Right: the paper, titled \"Proforma invoice\" with \"This is not a tax invoice\""
+    ],
+    "flow": [
+     "Check the lines, choose all or half before delivery, and send",
+     "The page waits for the money and says how much and until when",
+     "Money has come in: amount and day",
+     "Press \"Make the tax invoice\". Title, number and date on the paper change, and what was paid is taken off",
+     "Send the invoice"
+    ],
+    "behaviour": [
+     "It has numbers of its own, so the invoice numbers have no gaps",
+     "Nothing is booked as income or tax before the invoice",
+     "Money that comes in first stands as paid in advance",
+     "Less than asked is accepted; the invoice then says what is left to pay",
+     "After its last day it is marked, and can be sent again with a new one",
+     "The old paper stays on file, closed",
+     "Sending, money and invoice can each be undone"
+    ],
+    "states": [
+     "Default: a draft",
+     "Half: only a part is asked before delivery",
+     "Waiting: sent, no money yet",
+     "Out of date: the last day has passed",
+     "Part paid: less than asked has come in",
+     "Money in: ready for the invoice",
+     "Tax invoice: made, with what was paid"
+    ],
+    "keyboard": [
+     "Tab goes through quantities and prices",
+     "Enter in the money window records it",
+     "After each step the focus is on the next button"
+    ],
+    "phone": "The steps come first and the paper below. The money window is a sheet from the bottom.",
+    "a11y": [
+     "The paper says in words that it is not a tax invoice",
+     "The state in the header is text",
+     "Each quantity and price is named after its line",
+     "Focus moves to the next step after a change"
+    ],
+    "copy": [
+     "\"This is not a tax invoice\" right under the title",
+     "\"Good until\", not \"Validity\"",
+     "\"We order and deliver when $9,721.89 has arrived\"",
+     "\"In your books: nothing yet\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "What is waited for and one button; the paper opens by itself"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "The same paper, for customs or for a buyer who has to sign"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A mark on the order: proforma sent, paid, invoiced"
+    }
+   ],
+   "alternatives": [
+    "quotes",
+    "invoice-editors/terms-in-parts"
+   ],
+   "states": [
+    "default",
+    "half",
+    "waiting",
+    "out-of-date",
+    "part-paid",
+    "money-in",
+    "tax-invoice"
+   ],
+   "height": 980,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "commerce",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/invoice-editors/bill-before-the-real-one.html",
+   "preview": "web/accounting/invoice-editors/previews/bill-before-the-real-one.jpg",
+   "previewSize": [
+    1020,
+    833
+   ],
+   "previewPhone": "web/accounting/invoice-editors/previews/bill-before-the-real-one-phone.jpg"
   }
  ],
  "created": "2026-12-28",

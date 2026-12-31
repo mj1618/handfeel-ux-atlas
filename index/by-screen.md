@@ -7,15 +7,15 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 ## Sign-in and accounts
 
-- sign-in (login; log in): extra-checks, switchers, checkboxes-switches
+- sign-in (login; log in): extra-checks, switchers, checkboxes-switches, identity-checks
 - sign-up (registration; register): extra-checks, first-run, team-members, multi-step-forms, form-validation, cards, switchers, identity-checks
 - account-recovery (Password reset and session timeout; auto sign-out): extra-checks, saving-changes, dialogs
 - sign-in-page-designs (login page design; centered login form): extra-checks, landing-page-designs
-- sign-in-walls (Sign in to continue and guest access; login wall): permissions, dialogs
+- sign-in-walls (Sign in to continue and guest access; login wall): permissions, magazine-and-member-websites, dialogs
 - bot-checks (CAPTCHA; reCAPTCHA): extra-checks, calls-to-action
 - sign-in-messages (Sign-in messages: link sent, expired, locked, failed; check your email): extra-checks, transactional-emails, seats-licences
-- app-authorisation (Allow an app to use your account (OAuth consent); authorise application): integrations, connect-and-verify, permissions, ai-permissions, extra-checks
-- entry-gates (Choices before you enter; age gate): switchers, language-region-pickers, identity-checks, id-number-fields, first-run
+- app-authorisation (Allow an app to use your account (OAuth consent); authorise application): integrations, connect-and-verify, permissions, ai-permissions, extra-checks, connected-app-access
+- entry-gates (Choices before you enter; age gate): switchers, language-region-pickers, identity-checks, id-number-fields, first-run, parental-controls
 
 ## Pages of any product
 
@@ -55,15 +55,15 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## Dashboards
 
 - dashboards (overview page; home page): stat-tiles, trend-charts, bar-share-charts, date-ranges, attention-insights, setup-checklists, usage-limits, campaigns
-- app-home-pages (home after sign-in; start page): sidebars, launchers, setup-checklists, stacked-lists, stat-tiles, workspace-defaults
+- app-home-pages (home after sign-in; start page): sidebars, launchers, setup-checklists, stacked-lists, stat-tiles, workspace-defaults, api-explorers, log-explorers
 - dashboard-designs (admin dashboard design; dark mode dashboard): stat-tiles, trend-charts, bar-share-charts, attention-insights, landing-page-designs
 - section-landing-pages (hub page; navigation page): sidebars, navbars, wayfinding, page-headers, launchers
 - analytics-report-pages (metrics page; reports page): date-ranges, stat-tiles, trend-charts, bar-share-charts, table-filters, data-tables, attention-insights, report-builders
 - report-library-pages (reports page; reporting page): report-builders, financial-reports, search-boxes, data-tables, permissions, share-dialogs
-- form-responses (survey results; response summary): form-builders, ratings, table-filters, bar-share-charts, saved-views
+- form-responses (survey results; response summary): form-builders, ratings, table-filters, bar-share-charts, saved-views, time-tracking
 - analytics-screen (report explorer; conversion funnel): analytics-report-pages, dashboards, trend-charts, bar-share-charts, stat-tiles, date-ranges, table-filters, report-builders
 - stock-dashboards (inventory dashboard; low stock report): stock-control, trend-charts, stat-tiles, collection-editors
-- social-dashboards (creator analytics; influencer dashboard): post-composers, social-posts, campaigns, stat-tiles, trend-charts
+- social-dashboards (creator analytics; influencer dashboard): post-composers, social-posts, campaigns, stat-tiles, trend-charts, funnel-retention-charts
 - subscription-metrics (Subscription and sales figures; MRR): stat-tiles, chart-cards, funnel-retention-charts, subscription-changes
 - booking-reports (utilisation report; fill rate): team-schedulers, event-editors, queues-check-in, date-ranges
 
@@ -92,7 +92,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## Messaging
 
 - mail-inbox (message centre; messages page): sidebars, bulk-actions, stacked-lists, status-labels, trees-reordering, calendars, message-composers, ai-answers
-- marketing-emails (Newsletters and promotion emails; newsletter): campaigns, transactional-emails, calls-to-action, discounts, subscription-changes
+- marketing-emails (Newsletters and promotion emails; newsletter): campaigns, transactional-emails, calls-to-action, discounts, subscription-changes, accordions, carousels
 - social-feeds (Feed pages; timeline): phone-navigation, stacked-lists
 - chat-home-pages (messaging app layout; channel list): message-threads, message-composers, message-actions, avatars, search-boxes
 - call-screens (Voice and video calls; call control bar): message-threads, device-permission-prompts, meeting-notes, sync-presence
@@ -101,7 +101,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - education-screen (LMS page; learning management system): course-home-pages, lesson-pages, quizzes, editable-grids, triage-queues, comments, file-viewers, status-trackers
 - forum-home-pages (discussion board; community page): message-threads, search-boxes
 - community-groups (group page; connections list): post-composers, avatars, content-moderation
-- meeting-controls (Waiting room, screen sharing and webinar controls; lobby): polls, meeting-notes
+- meeting-controls (Waiting room, people, screen sharing and webinar controls; lobby): polls, meeting-notes
 - add-friends (Finding and adding friends; friend requests): device-permission-prompts, message-threads
 
 ## Projects
@@ -156,7 +156,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## Plans and billing
 
 - billing-pages (Billing, payment methods and cancelling; subscription management): plan-pickers, usage-limits, data-tables, address-fields, confirmations, inline-messages
-- rates-and-fees-pages (tariffs; fee schedule): plan-pickers, price-setup, checkers-calculators
+- rates-and-fees-pages (tariffs; fee schedule): plan-pickers, price-setup, checkers-calculators, numbers-as-text
 
 ## Storefront
 
@@ -220,16 +220,16 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 - order-handling (Orders and dispatch; OMS): data-tables, bulk-actions, status-labels, status-trackers, timelines, returns-refunds, stock-control, drawers
 - shop-orders-screen (Shop admin order; fulfilment screen): list-and-detail, order-handling, returns-refunds, stock-control, data-tables, bulk-actions, status-labels, index-pages
-- point-of-sale (POS; till): returns-refunds, stock-control, discounts, payment-fields, number-fields
+- point-of-sale (POS; till): returns-refunds, stock-control, discounts, payment-fields, number-fields, getting-paid, customer-credit
 - logistics-screen (dispatch screen; delivery management): maps, team-schedulers, status-trackers, order-handling, stock-control, triage-queues, alert-watch, sync-presence
 
 ## Accounting
 
-- pay-invoice-pages (payment link; pay a bill online): invoice-editors, getting-paid, bills-expenses, choice-lists, form-validation
+- pay-invoice-pages (payment link; pay a bill online): invoice-editors, getting-paid, bills-expenses, choice-lists, form-validation, printed-documents
 - accounting-screen (bookkeeping screen; bank reconciliation): dashboards, stat-tiles, bank-reconciliation, invoice-editors, getting-paid, trend-charts, bills-expenses, financial-reports
-- transaction-history-pages (transactions page; account activity): bank-reconciliation, bills-expenses, search-boxes, table-filters, pagination, date-ranges
+- transaction-history-pages (transactions page; account activity): bank-reconciliation, bills-expenses, search-boxes, table-filters, pagination, date-ranges, send-money
 - banking-screen (Banking: accounts, payments and cards; account overview): list-and-detail, bank-overview-pages, transaction-history-pages, multi-step-forms, extra-checks, status-trackers, date-ranges, confirmations
-- bank-overview-pages (online banking home; accounts page): stat-tiles, trend-charts, bank-reconciliation, stacked-lists
+- bank-overview-pages (online banking home; accounts page): stat-tiles, trend-charts, bank-reconciliation, stacked-lists, alert-watch
 
 ## AI
 

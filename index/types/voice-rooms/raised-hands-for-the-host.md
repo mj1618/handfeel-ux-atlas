@@ -81,5 +81,5 @@ The queue comes first, the stage below it, and your own microphone in a bar at t
 ## Also consider
 
 - [Live audio room with stage and audience](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms/stage-and-audience.md): Speakers are large on top, listeners small below. You listen, and raise a hand to speak.
-- [Waiting room list with Admit](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/admit-from-the-waiting-room.md) in Waiting room, screen sharing and webinar controls: Whoever waits stands on top of the list of people. Press Admit to let them in.
-- [Webinar with backstage and stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/webinar-backstage-and-stage.md) in Waiting room, screen sharing and webinar controls: Speakers wait backstage. Bring them on, show a question, start a poll, go live.
+- [Waiting room list with Admit](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/admit-from-the-waiting-room.md) in Waiting room, people, screen sharing and webinar controls: Whoever waits stands on top of the list of people. Press Admit to let them in.
+- [Webinar with backstage and stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/webinar-backstage-and-stage.md) in Waiting room, people, screen sharing and webinar controls: Speakers wait backstage. Bring them on, show a question, start a poll, go live.

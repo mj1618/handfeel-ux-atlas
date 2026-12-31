@@ -3,7 +3,7 @@
 
 Scan the code on the bill and pay all of it, an equal part or only what you had.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Restaurants with waiters who want to save the last ten minutes.
@@ -85,4 +85,6 @@ The amount comes first, then the ways to pay, then the bill. Pay stays at the bo
 - [Order at the table by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/order-at-the-table.md): The code opens the menu for your table; send dishes to the kitchen and pay at the end.
 - [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md): Let a customer see what they owe, trust it, and pay it from a link.
 - [Payment screen with change](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/payment-with-change.md) in Point of sale and till screens: Card is one button; cash has one button per likely note, each showing the change to give.
+- Alternative to [QR code on a paper bill](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/code-on-the-paper-bill.md) in Pay an invoice online: Scan the code on the printed bill, and your own bank app opens with everything filled in.
+- Alternative to [Settle up in a group](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/settle-up-in-a-group.md) in Sending and asking for money: Everybody adds what they paid. You see what you owe, and the fewest payments that make it even.
 - Alternative to [QR code on a screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/qr-code-on-screen.md) in Paying in person with a phone: The till shows a code with the amount inside. Scan it, pay in your bank app, and the till says Paid.

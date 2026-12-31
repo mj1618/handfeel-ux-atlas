@@ -3,7 +3,7 @@
 
 Name, contact, orders, spent and last order in one table; a row opens the customer.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, bookings and services with 50 to 50,000 customers

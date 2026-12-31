@@ -3,7 +3,7 @@
 
 Set Full, Light or View for each person, and see what they lose and what the bill becomes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where some people create and others only read, comment or add hours.
@@ -76,3 +76,4 @@ The types stand under each other. In each row the three buttons take the full wi
 - [Members table with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
 - [Seat pool](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/seat-pool.md): Seats bought, in use and free on top; give or take back a seat in each row below.
 - Alternative to [Inactive seats clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/inactive-seats.md): People who have not signed in for 60 days, with ask, keep and take back for each.
+- Alternative to [Who uses which part (adoption report)](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/use-by-feature.md): Paid parts across, teams down. Each field shows the share of people who used it.

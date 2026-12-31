@@ -79,6 +79,6 @@ No sideways scrolling: name on its own line, below it six days and the week as s
 
 - [Booking report](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/booking-report.md): How full the week was in one figure, a bar for each day, what brings most and who did not come.
 - [Day list with free gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists/day-list-with-gaps.md) in Bookings list for staff: One day in order, with each free gap as its own row to book, and who has arrived.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
 - [Availability rows that show what blocks](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/rows-show-what-blocks.md) in Venue hire, linked bookings and event tickets: A row for each person, room and device. Move a frame and see what is in the way.
 - Alternative to [No-show report](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/no-show-report.md): The share of visits that were missed, where it happens most, and a new time for each person.

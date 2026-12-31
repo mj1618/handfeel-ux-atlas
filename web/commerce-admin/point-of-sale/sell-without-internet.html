@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline mode at the till</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .till { height: 100dvh; min-height: 560px; display: flex; flex-direction: column; }
+  .bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 4px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { margin: 0; min-width: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .bar h1 span { font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; } .bar .end { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+  .pic { flex: none; width: 40px; height: 40px; color: color-mix(in oklab, var(--text) 64%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; } .pic .n { fill: none; } .pic .w { fill: var(--surface); }
+  .t-coffee { --tone: color-mix(in oklab, color-mix(in oklab, var(--warn) 62%, var(--text)) 46%, var(--surface)); } .t-milk { --tone: color-mix(in oklab, var(--c4) 22%, var(--surface)); } .t-bake { --tone: color-mix(in oklab, var(--warn) 34%, var(--surface)); } .t-cool { --tone: color-mix(in oklab, var(--c1) 24%, var(--surface)); } .t-green { --tone: color-mix(in oklab, var(--good) 30%, var(--surface)); } .t-berry { --tone: color-mix(in oklab, var(--c5) 34%, var(--surface)); } .t-slate { --tone: color-mix(in oklab, var(--text) 30%, var(--surface)); }
+  .sale { display: flex; flex-direction: column; min-height: 0; background: var(--surface); }
+  .sale__head { flex: none; display: flex; align-items: center; gap: 4px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); } .sale__head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .sale__lines { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 4px 0; list-style: none; }
+  .line { border-bottom: 1px solid var(--line); } .line:last-child { border-bottom: 0; }
+  .line__row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 8px; align-items: baseline; width: 100%; min-height: 52px; padding: 8px 20px; border: 0; background: none; color: inherit; text-align: left; font-size: var(--fs-16); line-height: 22px; cursor: pointer; } .line__row:hover { background: var(--wash-1); } .line__row:focus-visible { outline-offset: -2px; } .line__row small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .line__row .q { font-variant-numeric: tabular-nums; color: var(--text-muted); } .line__row .q.many { color: var(--text); font-weight: var(--fw-strong); }
+  .sale__foot { flex: none; padding: 12px 20px 20px; border-top: 1px solid var(--line); } .sale__foot dl { margin: 0 0 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; } .sale__foot dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .sale__foot dt { color: var(--text-muted); } .sale__foot .sum { font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.01em; color: var(--text); } .sale__foot dt.sum { font-size: var(--fs-16); letter-spacing: 0; align-self: end; }
+  .pay { width: 100%; min-height: 60px; --_h: 60px; font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  .sell { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; }
+  .goods { min-width: 0; min-height: 0; overflow: auto; padding: 16px 20px 24px; } .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+  .tile { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 136px; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; text-align: left; cursor: pointer; touch-action: manipulation; } .tile:hover { border-color: var(--text-muted); } .tile:active { background: var(--wash-2); } .tile .pic { width: 48px; height: 48px; margin: 0 0 8px -4px; } .tile b { font-size: var(--fs-16); line-height: 20px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .tile .ui-num { margin-top: auto; padding-top: 4px; color: var(--text-muted); }
+  .tile .in { position: absolute; top: 10px; right: 10px; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px; background: var(--strong); color: var(--on-strong); font-weight: var(--fw-strong); line-height: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+  .sale { border-left: 1px solid var(--line); min-width: 0; } .line__row { overflow-wrap: anywhere; } .line__row s { color: var(--text-muted); font-size: var(--fs-13); margin-right: 6px; }
+  .nothing { padding: 40px 20px; text-align: center; color: var(--text-muted); } .nothing b { display: block; color: var(--text); font-size: var(--fs-16); }
+  @media (max-width: 860px) { .till { min-height: 0; } .sell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; } .goods { padding: 12px 16px; } .tiles { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } .tile { min-height: 104px; padding: 10px; } .tile .pic { width: 36px; height: 36px; margin-bottom: 4px; } .tile b { font-size: var(--fs-14); line-height: 18px; }
+    .sale { border-left: 0; border-top: 1px solid var(--line-press); max-height: 52dvh; } .sale__lines { min-height: 60px; } .sale__foot { padding: 8px 16px 12px; } .sale__foot dl { margin-bottom: 8px; } .sale__head { padding: 6px 8px 6px 16px; } .line__row { padding-inline: 16px; min-height: 44px; } .nothing { padding: 16px; } }
+  .due { margin: 0; text-align: center; } .due span { display: block; color: var(--text-muted); } .due b { display: block; font-size: 44px; line-height: 52px; letter-spacing: -.02em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .notes button { min-height: 60px; padding: 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; cursor: pointer; } .notes button small { display: block; font-size: var(--fs-13); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); } .notes button:hover { background: var(--wash-1); }
+  @media (max-width: 420px) { .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hand { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; } .hand li { display: grid; place-items: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; border: 1px solid var(--line-field); background: var(--surface); } .hand .note { min-width: 84px; height: 44px; padding: 0 12px; border-radius: 4px; } .hand .coin { min-width: 44px; height: 44px; padding: 0 6px; border-radius: 22px; font-size: var(--fs-13); }
+  /* no internet: one bar that says so, ways to pay that still work, and the sales that wait */
+  .off { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; padding: 10px 20px; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--warn) 14%, var(--surface)); } .off > .ui-icon { color: var(--warn); } .off p { flex: 1 1 240px; min-width: 0; margin: 0; } .off.is-good { background: color-mix(in oklab, var(--good) 12%, var(--surface)); } .off.is-good > .ui-icon { color: var(--good); } .off.is-bad { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); } .off.is-bad > .ui-icon { color: var(--bad); }
+  .ways { max-width: 640px; margin: 0 auto; display: grid; gap: 20px; } .ways h2 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .ways p { margin: 0; } .ways .due { text-align: left; } .ways .due b { font-size: 48px; line-height: 56px; }
+  .ways .rule { margin-top: 8px; color: var(--text-muted); } .cannot { padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); }
+  .wait { display: grid; justify-items: center; gap: 12px; padding: 48px 0; text-align: center; font-size: var(--fs-16); } .done { text-align: center; } .done .due { text-align: center; } .done .due b { font-size: 56px; line-height: 64px; }
+  .demo { margin-top: 24px; padding-top: 12px; border-top: 1px dashed var(--line-press); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--text-muted); font-size: var(--fs-13); } .is-ring .demo { max-width: none; }
+  .q { list-style: none; margin: 0; padding: 0; } .q li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .q small { color: var(--text-muted); font-size: var(--fs-13); } .q .r { text-align: right; } .q .fix { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; } .q .no { color: var(--bad); font-weight: var(--fw-strong); }
+  .room { margin: 0 0 12px; display: grid; gap: 8px; } .room p { margin: 0; }
+  @media (max-width: 860px) { .is-pay .sale__lines { display: none; } .is-pay .sale { max-height: none; } .is-pay .sale__head { border: 0; } .is-pay .sale__foot { display: none; } .is-done .sale { display: none; } .off { padding: 8px 16px; } .ways .due b { font-size: 40px; line-height: 48px; } }
+</style>
+</head>
+<body>
+<div class="till">
+  <header class="bar"><h1>Linden Street<span>Till 1</span></h1><div class="end"><button class="ui-btn ui-btn--ghost ui-btn--lg" data-ui-dialog="wait" id="waitbtn"></button><button class="ui-btn ui-btn--ghost ui-btn--lg"><i data-ui-icon="user"></i>Priya</button></div></header>
+  <div class="off" id="off" role="status"></div>
+  <main class="sell" id="sell"><section class="goods" id="left" aria-label="Sell" tabindex="-1"></section>
+    <aside class="sale" aria-label="This sale"><div class="sale__head"><h2 id="no"></h2><span id="edit"></span></div><ul class="sale__lines" id="lines"></ul><div class="sale__foot" id="foot" data-ui-foot></div></aside></main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer" id="wait" aria-labelledby="waitt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="waitt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="waitb"></div></dialog>
+<script>
+  // Linden Street, a cafe that also sells coffee, food and gifts. Monday 28 December 2026, 10:42 am, till 1. All money in cents.
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+  const usd = (c) => ui.money(c / 100), sum = (a, f) => a.reduce((n, x) => n + f(x), 0), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const to5 = (c) => Math.round(c / 5) * 5; // cash has no 1 and 2 cent coins
+  const DRINK = [['Size', [['Regular', 0], ['Large', 70]]], ['Milk', [['Full cream', 0], ['Skim', 0], ['Oat', 80], ['Soy', 80]]], ['Coffee', [['As usual', 0], ['Extra shot', 80], ['Decaf', 0]]]];
+  const TOAST = [['How', [['As it is', 0], ['Toasted', 0], ['Toasted, butter', 50]]]];
+  const GOODS = [
+    ['fw', 'Flat white', 550, 'Coffee', 'cup', 'coffee', '', DRINK], ['la', 'Latte', 550, 'Coffee', 'tall', 'milk', '', DRINK], ['ca', 'Cappuccino', 550, 'Coffee', 'cup', 'milk', '', DRINK], ['lb', 'Long black', 500, 'Coffee', 'cup', 'coffee', '', [DRINK[0], DRINK[2]]],
+    ['es', 'Espresso', 420, 'Coffee', 'cup', 'slate', '', [DRINK[2]]], ['mo', 'Mocha', 620, 'Coffee', 'tall', 'coffee', '', DRINK], ['ch', 'Chai latte', 620, 'Coffee', 'tall', 'bake', '', DRINK.slice(0, 2)], ['bb', 'Batch brew', 480, 'Coffee', 'tall', 'slate', '', [DRINK[0]]],
+    ['il', 'Iced latte', 700, 'Cold drinks', 'glass', 'coffee', '', [DRINK[1]]], ['it', 'Peach iced tea', 650, 'Cold drinks', 'glass', 'bake', ''], ['oj', 'Orange juice', 750, 'Cold drinks', 'glass', 'milk', ''], ['sw', 'Sparkling water 500 ml', 450, 'Cold drinks', 'bottle', 'cool', '9300675024235'],
+    ['ba', 'Banana bread', 650, 'Food', 'slice', 'bake', '', TOAST], ['cr', 'Butter croissant', 580, 'Food', 'croissant', 'bake', '', TOAST], ['ac', 'Almond croissant', 720, 'Food', 'croissant', 'milk', '', TOAST], ['bm', 'Blueberry muffin', 620, 'Food', 'muffin', 'berry', ''],
+    ['cc', 'Choc chip cookie', 450, 'Food', 'cookie', 'bake', ''], ['ht', 'Ham and cheese toastie', 1250, 'Food', 'toastie', 'bake', ''], ['av', 'Avocado on sourdough', 1600, 'Food', 'slice', 'green', ''], ['gb', 'Granola bowl', 1450, 'Food', 'bowl', 'berry', ''],
+    ['hb', 'House blend beans 250 g', 1798, 'Shop', 'bag', 'coffee', '9312345000015', null, 'coffee'], ['db', 'Decaf beans 250 g', 1898, 'Shop', 'bag', 'green', '9312345000022', null, 'coffee'], ['bt', 'Breakfast tea, 50 bags', 1195, 'Shop', 'box', 'cool', '9312345000114'], ['dc', 'Dark chocolate 100 g', 695, 'Shop', 'box', 'slate', '9312345000206'],
+    ['sj', 'Strawberry jam 280 g', 895, 'Shop', 'jar', 'berry', '9312345000305'], ['sm', 'Stoneware mug', 2400, 'Shop', 'mug', 'cool', '9312345000404', null, 'cup'], ['kc', 'Travel cup 340 ml', 3200, 'Shop', 'tall', 'green', '9312345000411', null, 'keep reusable'], ['tb', 'Canvas tote bag', 1500, 'Shop', 'tote', 'milk', '9312345000503'],
+  ].map(([id, name, price, group, pic, tone, code, opts, also = '']) => ({ id, name, price, group, pic, tone, code, opts: opts || [], also }));
+  const good = (id) => GOODS.find((g) => g.id === id);
+  let key = 0;
+  const line = (id, n = 1, pick) => ({ k: ++key, id, n, pick: pick || good(id).opts.map(() => 0) });
+  const lineName = (l) => l.name || good(l.id).name;
+  const each = (l) => (l.id ? good(l.id).price + sum(good(l.id).opts, (o) => o[1][l.pick[good(l.id).opts.indexOf(o)]][1]) : l.price);
+  const lineSum = (l) => l.n * (each(l) || 0);
+  const chosen = (l) => (l.id ? good(l.id).opts.map((o, i) => (l.pick[i] ? o[1][l.pick[i]][0] : '')).filter(Boolean).join(', ') : l.note || '');
+  const SAMPLE = () => [line('fw', 2, [1, 2, 0]), line('ba', 1, [1]), line('hb')]; // $38.48
+  const redraw = (el, html) => { const f = el.contains(document.activeElement) ? document.activeElement.dataset.f : ''; el.innerHTML = html; if (f) (el.querySelector(`[data-f="${f}"]`) || el.querySelector('[data-f]'))?.focus({ preventScroll: true }); };
+  const DRAW = {
+    cup: '<path d="M8 15h20v7a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path class="n" d="M28 17h2.5a3.5 3.5 0 0 1 0 8H27.5M7 34h22M14 11c-1.5-2 1.5-3 0-5M21 11c-1.5-2 1.5-3 0-5"/>',
+    tall: '<path d="M11 13h18l-2 21H13z"/><path class="w" d="M10 9h20v4H10zM13 6h14l1 3H12z"/><path class="n" d="M12.5 20h15M13 27h14"/>',
+    glass: '<path d="M11 14h18l-2 20H13z"/><path class="w" d="M15 18l5-2 2 5-5 2zM20 25l5-1 1 5-5 1z"/><path class="n" d="M22 14l3-9h4"/>',
+    bottle: '<path d="M17 11h6v4c0 2 3 3 3 6v13a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 14 34V21c0-3 3-4 3-6z"/><path class="w" d="M16.5 6h7v5h-7zM14 22h12v7H14z"/>',
+    slice: '<path d="M9 16c-3-1-3-8 4-8h14c7 0 7 7 4 8v15a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z"/><path class="n" d="M15 17v.01M22 15v.01M25 21v.01M18 23v.01M14 27v.01M23 28v.01" stroke-width="2.6"/>',
+    croissant: '<path d="M5 28c0-11 7-18 15-18s15 7 15 18c-3 2-6 1-7-2-1-4-4-7-8-7s-7 3-8 7c-1 3-4 4-7 2z"/><path class="n" d="M10 15l4 7M17 10.5l1 8.5M23 10.5l-1 8.5M30 15l-4 7"/>',
+    muffin: '<path class="w" d="M11 21h18l-3 13H14z"/><path d="M9 21c-3-4 1-8 4-8 1-4 4-6 7-6s6 2 7 6c3 0 7 4 4 8z"/><path class="n" d="M17 24l1 8M23 24l-1 8M16 14v.01M22 12v.01M25 17v.01" /> ',
+    cookie: '<circle cx="20" cy="20" r="13"/><path class="n" d="M15 15v.01M23 13v.01M26 20v.01M19 21v.01M14 23v.01M22 27v.01" stroke-width="3.2"/>',
+    toastie: '<path d="M6 27L20 9l14 18z"/><path class="w" d="M5 27h30v4a1.5 1.5 0 0 1-1.5 1.5h-27A1.5 1.5 0 0 1 5 31z"/><path class="n" d="M15 21l3 3M20 17l4 5"/>',
+    bowl: '<path class="w" d="M6 19h28c0 8-5 14-14 14S6 27 6 19z"/><path d="M9 19c0-4 3-5 5-4 1-4 7-5 9-1 3-2 8 0 8 5z"/>',
+    bag: '<path d="M11 9h18l2 24a1.5 1.5 0 0 1-1.5 1.5h-19A1.5 1.5 0 0 1 9 33z"/><path class="w" d="M11 5.5h18V11H11zM14 18h12v9H14z"/><path class="n" d="M17 22.5h6"/>',
+    box: '<path d="M9 8h22v25H9z"/><path class="w" d="M9 14h22v11H9z"/><path class="n" d="M14 18h12M14 21.5h7"/>',
+    jar: '<path d="M11 13h18a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V15a2 2 0 0 1 2-2z"/><path class="w" d="M11 7h18v6H11zM9 19h22v9H9z"/><path class="n" d="M15 23.5h10"/>',
+    mug: '<path d="M8 10h19v19a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path class="n" d="M27 15h2.5a4.5 4.5 0 0 1 0 11H27M8 15h19"/>',
+    tote: '<path d="M8 15h24l1.5 19h-27z"/><path class="n" d="M14 19v-7c0-7 12-7 12 0v7"/>',
+  };
+  const pic = (g) => `<svg class="pic t-${g.tone}" viewBox="0 0 40 40" aria-hidden="true">${DRAW[g.pic]}</svg>`;
+  const NOTES = [10000, 5000, 2000, 1000, 500], COINS = [200, 100, 50, 20, 10, 5], coinName = (d) => (d < 100 ? `${d}c` : `$${d / 100}`);
+  /** What people are likely to hand over: the next round amount, the sum in $20 notes, the sum in $50 notes. Never more than four with the exact one. */
+  const likely = (c) => { const e = to5(c), up = (d) => Math.ceil(e / d) * d, all = [500, 1000, 2000, 5000, 10000].map(up).filter((x) => x > e).sort((a, b) => a - b); return [e, ...[...new Set([all[0], up(2000), up(5000), ...all])].filter((x) => x > e).slice(0, 3).sort((a, b) => a - b)]; };
+  const breakUp = (c) => { const out = []; for (const d of [...NOTES, ...COINS]) while (c >= d) { out.push(d); c -= d; } return out; };
+  const handOver = (c) => `<ul class="hand" aria-label="Hand over">${breakUp(c).map((d) => `<li class="${d >= 500 ? 'note' : 'coin'}">${coinName(d)}</li>`).join('')}</ul>`;
+  // ---- What the shop has set: a card may owe $100 without a check, all waiting cards together $500
+  const ONE = 10000, ALL = 50000;
+  const Q = [[1042, '10:26 am', 'Cash', 1450], [1043, '10:29 am', 'Card 4471', 3820], [1044, '10:31 am', 'Card 9013', 6428, 'Graham Lindqvist'], [1045, '10:33 am', 'Cash', 980], [1046, '10:36 am', 'Card 2208', 2790], [1047, '10:39 am', 'Card 7750', 8202]].map(([no, at, way, sum, who]) => ({ no, at, way, sum, card: way === 'Cash' ? 0 : sum, who, is: 'waits' }));
+  const S = { no: 1048, lines: SAMPLE(), step: 'pay', on: false, paid: [], got: null, min: 42 };
+  const isCard = (x) => x.card > 0, waits = () => Q.filter((x) => x.is === 'waits'), failed = () => Q.filter((x) => x.is === 'failed');
+  const total = () => sum(S.lines, lineSum), left = () => total() - sum(S.paid, (p) => p.sum), risk = () => sum(waits(), (x) => x.card) + (S.step === 'done' ? 0 : sum(S.paid, (x) => x.card));
+  const cardMax = () => S.on ? left() : S.paid.some(isCard) ? 0 : Math.max(0, Math.min(ONE, ALL - risk(), left()));
+  const TILES = ['fw', 'la', 'ca', 'lb', 'ba', 'cr', 'bm', 'cc', 'hb', 'sm', 'kc', 'tb'].map(good);
+  const demo = () => `<div class="demo"><span>No real network in this demo.</span><button class="ui-btn" data-a="net" data-f="net">${S.on ? 'Cut the internet' : 'Let the internet come back'}</button></div>`;
+  function drawLeft() {
+    const el = $('#left'); $('#sell').className = `sell is-${S.step}`;
+    if (S.step === 'ring') return redraw(el, `<ul class="tiles">${TILES.map((g) => { const n = sum(S.lines, (l) => l.id === g.id ? l.n : 0); return `<li><button class="tile" type="button" data-id="${g.id}" data-f="t${g.id}">${pic(g)}<b>${g.name}</b><span class="ui-num">${usd(g.price)}</span>${n ? `<span class="in" aria-label="${n} in this sale">${n}</span>` : ''}</button></li>`; }).join('')}</ul>${demo()}`);
+    if (S.step === 'tap') return redraw(el, `<div class="wait"><span class="ui-spinner" role="img" aria-label="Waiting"></span><p><b>Ask the customer to tap their card</b></p><p class="ui-muted">${usd(S.asked)}</p><button class="ui-btn ui-btn--lg" data-a="stop" data-f="stop">Stop, use another way</button></div>`);
+    if (S.step === 'done') { const g = S.got; return redraw(el, `<div class="ways done"><p class="due"><span>${g.change ? 'Give change' : 'Paid'}</span><b>${usd(g.change || g.sum)}</b></p>${g.change ? handOver(g.change) : ''}<p class="ui-muted">${g.kept ? `The card was read, not charged yet. ${usd(g.kept)} is charged when the internet is back. The receipt says so too.` : S.on ? 'Sent.' : 'Sale kept on this till. It is sent when the internet is back.'}</p><button class="ui-btn ui-btn--primary pay" data-a="new" data-f="main">New sale</button></div>`); }
+    const c = cardMax(), l = left(), used = S.paid.some(isCard) && !S.on, why = S.on ? '' : used ? `The card has already taken its ${usd(ONE)}. The rest is cash.` : c === 0 ? `Cards for ${usd(ALL)} are waiting already. Only cash until they are sent.` : c < l ? `A card takes up to ${usd(ONE)} without internet. Take the other ${usd(l - c)} in cash.` : `Works up to ${usd(ONE)}. It is charged when the internet is back, so a bad card shows up later.`;
+    redraw(el, `<div class="ways"><p class="due"><span>${S.paid.length ? `${usd(total() - l)} taken, still to pay` : 'To pay'}</span><b>${usd(l)}</b></p>
+      <div>${c ? `<button class="ui-btn ui-btn--primary pay" data-a="card" data-f="main">${ui.icon('card')}Card ${usd(c)}</button>` : `<h2>Card</h2>`}${why ? `<p class="rule">${why}</p>` : ''}</div>
+      <div><h2 id="cashh">Cash <span class="ui-muted" style="font-weight:400">${S.on ? '' : 'works as always'}</span></h2><div class="notes" role="group" aria-labelledby="cashh">${likely(l).map((n, i) => `<button type="button" data-cash="${n}" data-f="c${i}">${usd(n).replace('.00', '')}<small>${i ? `${usd(n - to5(l))} change` : 'exact'}</small></button>`).join('')}</div></div>
+      ${S.on ? '' : '<p class="cannot">Gift cards, points and refunds to a card need the internet.</p>'}${demo()}</div>`);
+  }
+  function drawBar() {
+    const w = waits().length, f = failed().length, sent = Q.filter((x) => x.is === 'sent').length, el = $('#off');
+    $('#waitbtn').innerHTML = S.on && !w && !f ? `${ui.icon('check-circle')}Online` : `${ui.icon(S.on ? 'cloud' : 'offline')}${f ? `${f} not paid` : `${w} waiting`}`;
+    el.className = `off ${S.on ? f && !w ? 'is-bad' : 'is-good' : ''}`; el.hidden = S.on && !w && !f && S.quiet;
+    el.innerHTML = !S.on ? `${ui.icon('offline')}<p><b>No internet since ${S.since || '10:24 am'}. Keep selling.</b> ${w ? `${plural(w, 'sale')} ${w === 1 ? 'waits' : 'wait'} on this till and ${w === 1 ? 'goes' : 'go'} out by ${w === 1 ? 'itself' : 'themselves'}.` : 'Sales wait on this till.'}</p>`
+      : w ? `${ui.icon('refresh')}<p><b>Internet is back.</b> Sending ${sent + f + 1} of ${sent + f + w}. You can go on selling.</p>` : f ? `${ui.icon('alert')}<p><b>${plural(f, 'card')} could not be charged.</b> The other ${sent} sales are sent.</p><button class="ui-btn" data-a="see">Look at it</button>` : `${ui.icon('check-circle')}<p><b>All ${sent} sales are sent.</b></p><button class="ui-btn ui-btn--ghost" data-a="quiet">Close</button>`;
+  }
+  function drawWait() {
+    const w = waits(), f = failed(), all = [...f, ...w, ...Q.filter((x) => !['waits', 'failed'].includes(x.is))], r = risk();
+    $('#waitt').textContent = f.length ? `${plural(f.length, 'card')} not charged` : w.length ? `${plural(w.length, 'sale')} waiting` : 'Nothing is waiting';
+    const SAY = { waits: isC => isC ? 'Not charged yet' : 'Paid, not sent', failed: () => '<span class="no">Not charged</span>', sent: () => 'Sent', link: () => 'Link sent', off: () => 'Written off' };
+    redraw($('#waitb'), `${w.length ? `<div class="room"><p>Cards waiting: <b class="ui-num">${usd(r)}</b> of ${usd(ALL)}</p><progress class="ui-progress ${r > ALL * .8 ? 'ui-progress--warn' : ''}" max="${ALL}" value="${r}" aria-label="Cards waiting"></progress><p class="ui-small ui-muted">Oldest from ${w[0].at}. Get this till online within 24 hours, or the banks may refuse.</p></div>` : ''}
+      <ul class="q">${all.map((x) => `<li><span class="ui-strong">Sale ${x.no}</span><b class="ui-num r">${usd(x.sum)}</b><small>${x.at}, ${x.way}${x.who ? `, ${x.who}` : ''}</small><small class="r">${SAY[x.is](isCard(x))}</small>${x.is === 'failed' ? `<div class="fix"><span class="ui-small" style="flex:1 1 100%">The bank said no${x.tries ? ' again' : ''}. The goods are gone, so ask for the money another way.</span>${x.who ? `<button class="ui-btn ui-btn--primary" data-fix="link" data-no="${x.no}" data-f="k${x.no}">Text a payment link</button>` : ''}<button class="ui-btn" data-fix="again" data-no="${x.no}" data-f="a${x.no}">Try the card again</button><button class="ui-btn" data-fix="off" data-no="${x.no}" data-f="o${x.no}">Write it off</button></div>` : ''}</li>`).join('')}</ul>`);
+  }
+  function draw() {
+    drawBar(); drawWait(); drawLeft(); $('#no').textContent = `Sale ${S.no}`;
+    $('#edit').innerHTML = S.step === 'pay' && !S.paid.length ? '<button class="ui-btn ui-btn--ghost" data-a="ring">Add products</button>' : '';
+    redraw($('#lines'), S.lines.map((l) => `<li class="line"><button class="line__row" type="button" data-k="${l.k}" data-f="l${l.k}" ${S.step === 'ring' ? `aria-label="Take one off: ${esc(lineName(l))}, ${l.n}"` : 'disabled style="cursor:default;color:inherit"'}><span class="q${l.n > 1 ? ' many' : ''}">${l.n}</span><span>${lineName(l)}${chosen(l) ? `<small>${chosen(l)}</small>` : ''}</span><span class="ui-num">${usd(lineSum(l))}</span></button></li>`).join('') || '<li class="nothing"><b>Press a product to start</b>Everything here works without internet.</li>');
+    redraw($('#foot'), `<dl><dt class="sum">Total</dt><dd class="sum">${usd(total())}</dd></dl>${S.step === 'ring' ? `<button class="ui-btn ui-btn--primary pay" data-a="pay" data-f="pay" ${S.lines.length ? '' : 'disabled'}>Pay ${usd(total())}</button>` : ''}`);
+  }
+  const go = (step) => { S.step = step; draw(); $('#left').scrollTop = 0; ui.settle($('#left')); ($('[data-f=main]') || $('#left')).focus({ preventScroll: true }); };
+  function pay(way, amount, given) {
+    S.paid.push({ way, sum: amount, card: given ? 0 : amount });
+    if (left() > 2) { go('pay'); return ui.say(`${usd(left())} still to pay`); }
+    const kept = S.on ? 0 : sum(S.paid, (p) => p.card); S.min++;
+    Q.push({ no: S.no, at: `10:${S.min} am`, way: S.paid.length > 1 ? S.paid.map((p) => p.way).join(' and ') : way, sum: total(), card: sum(S.paid, (p) => p.card), is: S.on ? 'sent' : 'waits' });
+    S.got = { sum: total(), change: given ? given - to5(amount) : 0, kept }; go('done');
+  }
+  let tap, send;
+  function net(on) {
+    S.on = on; S.quiet = false; clearInterval(send); if (!on) S.since = `10:${S.min + 1} am`; draw(); ui.say(on ? 'Internet is back' : 'No internet. Keep selling.');
+    if (on) send = setInterval(() => { const x = waits()[0]; if (x) x.is = x.no === 1044 ? 'failed' : 'sent'; if (!waits().length) { clearInterval(send); } drawBar(); drawWait(); }, S.slow || 500);
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const { a, id, cash, k, fix } = b.dataset;
+    if (id) { const l = line(id), twin = S.lines.find((x) => same2(x, l)); twin ? twin.n++ : S.lines.push(l); draw(); ui.say(`${good(id).name} added`); }
+    else if (k) { const l = S.lines.find((x) => x.k === +k); l.n--; const old = [...S.lines]; if (!l.n) { S.lines = S.lines.filter((x) => x !== l); ui.toast(`${lineName(l)} removed`, { action: 'Undo', onAction() { l.n = 1; S.lines = old; draw(); } }); } draw(); }
+    else if (cash) pay('Cash', left(), +cash);
+    else if (a === 'card') { const n = cardMax(); S.asked = n; go('tap'); tap = setTimeout(() => pay('Card 5126', n), 1400); }
+    else if (a === 'stop') { clearTimeout(tap); go('pay'); } else if (a === 'net') net(!S.on); else if (a === 'see') ui.open('wait', b); else if (a === 'quiet') { S.quiet = true; drawBar(); $('#left').focus({ preventScroll: true }); }
+    else if (a === 'ring') go('ring'); else if (a === 'pay') go('pay'); else if (a === 'new') { S.no++; S.lines = []; S.paid = []; go('ring'); }
+    else if (fix) { const x = Q.find((y) => y.no === +b.dataset.no); if (fix === 'again') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { x.tries = 1; drawWait(); ui.toast('The bank said no again', { kind: 'bad' }); }, 900); return; } x.is = fix; drawBar(); drawWait(); ui.toast(fix === 'link' ? `Payment link for ${usd(x.sum)} sent to ${x.who}` : `${usd(x.sum)} written off`, { action: 'Undo', onAction() { x.is = 'failed'; drawBar(); drawWait(); } }); $('#wait [data-ui-close]').focus(); }
+  });
+  const same2 = (a, b) => a.id === b.id && String(a.pick) === String(b.pick);
+  document.addEventListener('ui:state', () => { const s = ui.state;
+    if (s === 'over-the-limit') S.lines = [line('kc', 2), line('sm', 2), line('hb')], S.lines[0].n = 2; if (s === 'ringing-up') { S.step = 'ring'; S.lines = [line('la'), line('cr', 1, [1])]; }
+    if (s === 'sending') { Q.slice(0, 2).forEach((x) => { x.is = 'sent'; }); S.slow = 1500; net(true); } if (s === 'card-refused' || s === 'all-sent') { S.on = true; Q.forEach((x) => { x.is = x.no === 1044 && s === 'card-refused' ? 'failed' : 'sent'; }); }
+    draw(); if (s === 'waiting-list' || s === 'card-refused') queueMicrotask(() => ui.open('wait')); });
+</script>
+</body>
+</html>

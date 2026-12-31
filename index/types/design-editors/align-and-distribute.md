@@ -3,7 +3,7 @@
 
 Choose several things and press Left, Middle or Bottom to line them up, or space them out.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things of different sizes that have to stand in line, exactly.
@@ -82,3 +82,4 @@ The page on top, the buttons below: six in a row with words, two under them. No 
 - [Smart guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/smart-guides.md) in Canvas, whiteboard and drawing editors: Lines appear while you drag, when edges, centres or gaps agree, and it snaps there.
 - [Spacing handles (smart selection)](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/spacing-handles.md): Drag the bar between two pictures and all gaps change. Drag a dot to swap places.
 - [Artboard with pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.
+- Alternative to [Auto layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/auto-layout.md): A group with rules: direction, gap and padding. When a text gets longer, everything moves along.

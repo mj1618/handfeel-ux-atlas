@@ -3,7 +3,7 @@
  "name": "Quotes and approvals by customers",
  "section": "crm-support",
  "job": "Price a job for a customer, and let them ask, choose, accept and sign.",
- "summary": "Building and configuring a quote, discounts that need a yes, and the page where a customer decides and signs.",
+ "summary": "Building a quote, its revisions, prices from a form or a drawing, discounts, and the page where a customer signs.",
  "usefulness": 59,
  "aka": [
   "proposal",
@@ -27,7 +27,18 @@
   "discount approval",
   "margin approval",
   "quote approval",
-  "discount approval log"
+  "discount approval log",
+  "quote revision",
+  "revise quote",
+  "quote version",
+  "estimate revision",
+  "quote version history",
+  "instant quote from a file",
+  "upload for quote",
+  "3D print quote",
+  "CAD quote",
+  "laser cutting quote",
+  "quote from a drawing"
  ],
  "tags": [
   "quote",
@@ -67,6 +78,11 @@
    "because": "Each wish is tied to a line, and the new version shows only what changed."
   },
   {
+   "if": "Several offers go out for one job, and it must be clear which one counts",
+   "use": "numbered-revisions",
+   "because": "Every offer has a number, sending the next closes the last, and any two can be compared."
+  },
+  {
    "if": "A contract needs initials, answers and a signature in several places",
    "use": "guided-contract-signing",
    "because": "Next goes from place to place, so nothing is missed."
@@ -90,6 +106,11 @@
    "if": "Sellers may give discounts, but only up to a limit",
    "use": "discount-needs-a-yes",
    "because": "The manager sees the margin before and after, and can allow a smaller discount in one step."
+  },
+  {
+   "if": "Customers send drawings of parts they want made",
+   "use": "price-from-an-uploaded-file",
+   "because": "The file gives size and shape, so the price is there at once and faults are marked on the drawing."
   }
  ],
  "compare": {
@@ -173,6 +194,22 @@
     "Before the first round",
     "One look, one press",
     "Good: answers stay below"
+   ],
+   "numbered-revisions": [
+    "Seller, then customer",
+    "Yes or no to the newest",
+    "Yes, in a new revision",
+    "As many as it takes",
+    "A copy, then the changes",
+    "Good: revisions above, then total"
+   ],
+   "price-from-an-uploaded-file": [
+    "Visitor or customer",
+    "Material and number",
+    "Yes, with each choice",
+    "None, unless a fault is marked",
+    "None, once rules are written",
+    "Good: Order stays below"
    ]
   }
  },
@@ -185,7 +222,9 @@
   "Signature typed, drawn, uploaded, or only a tick, as the law and the amount ask",
   "Prices with or without tax, by who the customer is",
   "Monthly and one-off sums kept apart",
-  "A note to the seller when the quote is opened"
+  "A note to the seller when the quote is opened",
+  "Revisions as R1, as version 1 or as Q-1048-2",
+  "A 3D model that turns instead of a flat drawing"
  ],
  "pitfalls": [
   "The date until which the price holds is missing, or hidden in the terms. Put it beside the total.",
@@ -197,7 +236,9 @@
   "A forwarded link lets anybody accept. Name the person who can sign, and let others read.",
   "Drawing is the only way to sign. Typing must always work, for keyboards and for shaky hands.",
   "Silence after sending. Tell the seller when it was opened, and never write \"delivered\" or \"read\" when you only know \"sent\".",
-  "A choice that does not fit is only grey, or gone. Say why, and what would have to change."
+  "A choice that does not fit is only grey, or gone. Say why, and what would have to change.",
+  "Changing a sent quote under the same number. Then two people hold two papers called Q-1048.",
+  "A part that cannot be made, and only “Error” says so. Show the place, the measure and what would help."
  ],
  "usedIn": [
   "crm-screen",
@@ -216,7 +257,9 @@
   "comparisons",
   "status-trackers",
   "approvals",
-  "price-lists"
+  "price-lists",
+  "versions-suggestions",
+  "uploads"
  ],
  "sources": [
   {
@@ -392,6 +435,30 @@
    "url": "https://www.odoo.com/documentation/18.0/applications/sales/sales/sales_quotations/margin.html",
    "publisher": "Odoo",
    "howUsed": "Margin as an amount and a percentage at the foot of each quotation, from price and cost. Informed discount-needs-a-yes.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to get a quote",
+   "url": "https://www.hubs.com/help-center/how-to-get-a-quote/",
+   "publisher": "Protolabs Network",
+   "howUsed": "A file gives the parts, then material and number per part. A locked price cannot be changed; New version starts as a copy, and a quote can have many versions. Informed numbered-revisions and price-from-an-uploaded-file.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Troubleshooting common quoting issues",
+   "url": "https://community.xometry.com/kb/articles/678-troubleshooting-common-quoting-issues",
+   "publisher": "Xometry",
+   "howUsed": "Why a file gets no price by itself: several parts in one, too small or large, thickness that does not exist, and what to do about each.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Why can’t I get a quote",
+   "url": "https://sendcutsend.com/faq/why-cant-i-get-a-quote/",
+   "publisher": "SendCutSend",
+   "howUsed": "Kinds of file, 1 to 1 scale, wrong units, and pieces too small to cut, which also rule out some materials.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -858,6 +925,130 @@
    "previewPhone": "web/crm-support/quotes/previews/guided-contract-signing-phone.jpg"
   },
   {
+   "id": "numbered-revisions",
+   "name": "Quote revisions (R1, R2, R3)",
+   "usefulness": 52,
+   "idea": "Each new offer gets the next number. Old ones are closed but readable, and only one can be accepted.",
+   "bestFor": "Jobs that are talked over for weeks, where both sides later ask what was offered when, and which price counts.",
+   "avoidWhen": "Quotes are accepted as they are, or the change is one wish: then the page with change requests is enough.",
+   "tradeoffs": {
+    "gains": [
+     "No doubt which offer counts",
+     "What changed is worked out, not retyped",
+     "An older offer can be brought back in one press"
+    ],
+    "costs": [
+     "Many small revisions make the row long",
+     "A copy per revision has to be stored",
+     "The seller must send a new number for every small change"
+    ]
+   },
+   "seenIn": [
+    "Stripe",
+    "Quotient",
+    "Protolabs Network"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: the job, the quote’s number and the customer",
+     "A row of revisions: R1, R2, R3 with total and state (Closed Wed 23 Dec, Open until Wed 27 Jan, Draft, Accepted). The one you read is marked",
+     "The lines of that revision. Heading: 2 changes since R2, and a box Only the changes. Changed lines are marked, with the old words and price crossed out; new and taken-out lines say so",
+     "The seller’s sentence about what is different",
+     "Beside it: total, state, what that means, one main button, Compare two revisions",
+     "Comparison: line, two columns with a choice of revision on top, difference, both totals"
+    ],
+    "flow": [
+     "Seller: press New revision, R4. It starts as a copy of the newest and is a draft that only you see",
+     "Change prices, take lines out, add some, write one sentence about it",
+     "Press Send R4, close R3. The customer gets the link; R3 can no longer be accepted",
+     "Customer: opens any of the links. The newest has Accept; an older one says it was replaced and leads to the newest",
+     "Compare any two side by side"
+    ],
+    "behaviour": [
+     "Numbers only go up, and a number that was sent is never used again. A draft thrown away frees its number, because nobody saw it",
+     "Exactly one revision is open. Sending the next closes it in the same moment, also for a customer who has it on screen",
+     "Sent revisions are never edited",
+     "Offer this again as R4 copies an old one into a new draft",
+     "A draft equal to the one before cannot be sent",
+     "Each revision has its own last day",
+     "Lines are matched by themselves, not by their place, so a line that moved is not a change",
+     "After acceptance there is no new revision; changes to the job are a new quote",
+     "Sending and accepting can be undone for 10 seconds"
+    ],
+    "states": [
+     "Newest open, seller",
+     "Old revision",
+     "Draft of the next",
+     "Two side by side",
+     "Customer, newest",
+     "Customer with an old link",
+     "Accepted",
+     "Only one offer so far"
+    ],
+    "keyboard": [
+     "Tab: the row of revisions, the lines, then the buttons",
+     "Enter on a revision: read it",
+     "In a draft, Tab goes from price to price"
+    ],
+    "phone": "The revisions stand below each other, then total and button, then the lines. The comparison keeps both price columns and drops the difference; changed lines stay marked.",
+    "a11y": [
+     "The revision being read has aria-current",
+     "Changes are said in words: New, Taken out, was $1,364.00",
+     "After sending, the focus goes to the new revision in the row"
+    ],
+    "copy": [
+     "Send R4, close R3",
+     "R3 replaced it. You can still read this one.",
+     "This is the one Sarah can accept."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same; the newest revision opens first"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "“R3 is ready: 2 changes, $121.00 more”, with a link that always leads to the newest"
+    }
+   ],
+   "alternatives": [
+    "ask-for-a-change",
+    "versions-suggestions/version-history",
+    "read-and-sign"
+   ],
+   "states": [
+    "default",
+    "draft",
+    "old-revision",
+    "compare",
+    "customer",
+    "customer-old-link",
+    "accepted",
+    "first-offer"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "crm",
+    "accounting",
+    "projects",
+    "property",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/crm-support/quotes/numbered-revisions.html",
+   "preview": "web/crm-support/quotes/previews/numbered-revisions.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/crm-support/quotes/previews/numbered-revisions-phone.jpg"
+  },
+  {
    "id": "good-better-best",
    "name": "Good, better, best packages",
    "usefulness": 51,
@@ -1133,6 +1324,10 @@
     {
      "ref": "enquiry-forms/estimate-while-you-answer",
      "as": "alternative"
+    },
+    {
+     "ref": "quotes/price-from-an-uploaded-file",
+     "as": "alternative"
     }
    ],
    "path": "web/crm-support/quotes/instant-quote-form.html",
@@ -1278,11 +1473,11 @@
      "as": "alternative"
     },
     {
-     "ref": "versions-suggestions/track-changes",
+     "ref": "quotes/numbered-revisions",
      "as": "alternative"
     },
     {
-     "ref": "versions-suggestions/summary-of-changes",
+     "ref": "versions-suggestions/track-changes",
      "as": "alternative"
     }
    ],
@@ -1543,7 +1738,12 @@
     "property",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "quotes/price-from-an-uploaded-file",
+     "as": "alternative"
+    }
+   ],
    "path": "web/crm-support/quotes/parts-that-fit.html",
    "preview": "web/crm-support/quotes/previews/parts-that-fit.jpg",
    "previewSize": [
@@ -1685,6 +1885,122 @@
     765
    ],
    "previewPhone": "web/crm-support/quotes/previews/fit-to-budget-phone.jpg"
+  },
+  {
+   "id": "price-from-an-uploaded-file",
+   "name": "Price from an uploaded drawing",
+   "usefulness": 34,
+   "idea": "Upload a drawing, choose material and number, and see the price. What cannot be made is marked on it.",
+   "bestFor": "Workshops that cut, print or mill to size: tops, glass, sheet metal, signs, 3D prints.",
+   "avoidWhen": "Customers have no drawing: ask questions instead. Or the price depends on a visit.",
+   "tradeoffs": {
+    "gains": [
+     "A price in seconds, day and night",
+     "Faults are found before the order, with a way to repair them",
+     "Material and number can be tried out freely"
+    ],
+    "costs": [
+     "Reading files and rules for each material are real work",
+     "Strange files need a person after all",
+     "People must trust you with their drawing"
+    ]
+   },
+   "seenIn": [
+    "Xometry",
+    "SendCutSend",
+    "Protolabs Network"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Start: one area to drop a file, the kinds of file, Try it with an example drawing, and who sees the file",
+     "Then the drawing large, all parts with name and size as read. Beside it: file name and Use another file",
+     "A place that cannot be made is red on the drawing with a number and the measure; below, the same number with the reason and buttons that repair it",
+     "Side column: materials with the price of the whole order at each; parts with how many and their price; set-up; total; ready by; Order"
+    ],
+    "flow": [
+     "Drop the file. It is read in two short steps that say what is happening",
+     "Check that sizes are right",
+     "See the mark: the tap hole is 17.5 mm from the edge, stone needs 40",
+     "Press Make it 485 mm deep, or Use solid surface. The mark goes and the price is there",
+     "Set how many of each, compare materials, order"
+    ],
+    "behaviour": [
+     "Price = area by material + length of cut + set-up once, less for 5 and for 10 of the same part",
+     "The line under a part says the price of one and from how many it gets cheaper",
+     "Every material shows what the whole order would cost in it, or how many parts are not possible",
+     "A part that cannot be made is not in the price, and the button says so: Order the 2 parts that can be made",
+     "A repair changes the drawing, can be undone, and is shown again before paying",
+     "None of a part leaves it out",
+     "The file’s unit is not clear: nothing is priced until the person says millimetres or centimetres",
+     "Days until ready depend on the material and count working days"
+    ],
+    "states": [
+     "No file yet",
+     "Reading, with Stop",
+     "Priced, with one problem",
+     "All parts can be made",
+     "Twelve pieces, cheaper each",
+     "Unit not clear",
+     "File cannot be read: says which kinds can"
+    ],
+    "keyboard": [
+     "Tab: file, repairs, materials, numbers, Order",
+     "Arrow keys: between materials, and to change a number"
+    ],
+    "phone": "The parts stand below each other in the drawing, so they stay readable. Then problems, material, numbers and total. Order stays at the bottom of the screen.",
+    "a11y": [
+     "The drawing is an image whose name lists parts, sizes and which cannot be made",
+     "Every mark is repeated in words below it",
+     "Total and day are a status and are read after each change"
+    ],
+    "copy": [
+     "Tap hole is too close to the edge of the vanity top",
+     "17.5 mm are left. Engineered stone breaks under 40 mm.",
+     "We cannot read vanity-photo.jpg. Save it as DXF, DWG, SVG or PDF and try again."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same; the file comes from the phone’s files or a link sent by email"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At the counter: the seller opens the customer’s file and turns the screen"
+    }
+   ],
+   "alternatives": [
+    "instant-quote-form",
+    "parts-that-fit",
+    "uploads/dropzone-with-file-list"
+   ],
+   "states": [
+    "default",
+    "no-file",
+    "reading",
+    "all-fine",
+    "twelve-pieces",
+    "unit-unclear",
+    "cannot-read"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/crm-support/quotes/price-from-an-uploaded-file.html",
+   "preview": "web/crm-support/quotes/previews/price-from-an-uploaded-file.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/crm-support/quotes/previews/price-from-an-uploaded-file-phone.jpg"
   }
  ],
  "created": "2026-12-28",
@@ -1692,9 +2008,9 @@
   "printed-documents",
   "enquiry-forms",
   "checkers-calculators",
-  "versions-suggestions",
   "signature-requests",
-  "order-entry"
+  "order-entry",
+  "signature-fields"
  ],
  "path": "web/crm-support/quotes",
  "doc": "index/types/quotes.md",

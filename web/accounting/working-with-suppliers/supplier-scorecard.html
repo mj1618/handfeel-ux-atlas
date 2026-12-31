@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier scorecard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .page { max-width: 1080px; margin-inline: auto; } .page h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-8) var(--sp-12); align-items: start; } .panel > * { min-width: 0; } .wide { grid-column: 1 / -1; display: grid; gap: var(--sp-3); } .part { display: grid; gap: var(--sp-3); }
+  .months { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-2); } .mon { display: grid; grid-template-rows: 20px 132px auto; gap: 4px; padding: 6px 2px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; cursor: pointer; } .mon:hover { background: var(--wash-1); } .mon[aria-pressed="true"] { background: var(--wash-accent); } .mon:disabled { cursor: default; background: none; } .mon b { font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .mon .bar { position: relative; align-self: stretch; } .mon .bar i { position: absolute; inset: auto 18% 0; height: var(--v); min-height: 2px; border-radius: 3px 3px 0 0; background: var(--c1); } .mon.is-off .bar i { background: var(--bad); } .mon .bar::after { content: ""; position: absolute; inset: auto -6px var(--goal); border-top: 1px dashed var(--text-muted); } .mon small { display: block; font-size: var(--fs-13); line-height: 18px; } .mon small + small { color: var(--text-muted); font-size: var(--fs-12); }
+  .key { display: flex; align-items: center; gap: 8px; } .key::before { content: ""; width: 20px; border-top: 1px dashed var(--text-muted); }
+  .others { padding: 0; list-style: none; } .others li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 9px 0; border-top: 1px solid var(--line); } .others .is-me { font-weight: var(--fw-strong); }
+  .del { padding: 0; list-style: none; } .del li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 150px; gap: 2px var(--sp-4); align-items: center; min-height: 56px; padding: 8px 0; border-top: 1px solid var(--line); } .del li > .ui-btn { justify-self: end; } .del .n { font-variant-numeric: tabular-nums; } .late { color: var(--bad); font-weight: var(--fw-medium); } .off { color: var(--text-muted); } .off .late { color: inherit; font-weight: var(--fw-regular); }
+  @media (max-width: 860px) { .panel { grid-template-columns: minmax(0, 1fr); } .part { order: 3; } .ui-pagehead__actions .ui-btn { flex: 1; } }
+  @media (max-width: 640px) { .del li { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 0; } .del li > :nth-child(1) { grid-column: 1; } .del li > :nth-child(2) { grid-row: 2; grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); } .del li > :nth-child(3) { grid-row: 1; grid-column: 2; text-align: right; } .del li > .ui-btn { grid-row: 2; grid-column: 2; } .ui-fig { padding-inline: 12px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Larkfield Packaging</h1></div><div class="ui-pagehead__actions"><button type="button" class="ui-btn ui-btn--primary" id="ask">Ask them about it</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="none" hidden><div class="ui-empty"><i data-ui-art="box"></i><h3>Too early to say</h3><p>One delivery so far, and it was on time. Figures show up after the third.</p></div></div>
+  <div class="ui-stack ui-stack--lg" id="card"><div class="ui-figs" role="tablist" aria-label="Measure" id="figs"></div>
+    <div class="panel" id="panel"><section class="part" style="order:0" aria-labelledby="m-h"><h2 id="m-h"></h2><div class="months" id="months" role="group" aria-label="By month"></div><p class="ui-small ui-muted key" id="key"></p></section>
+      <aside class="part" aria-labelledby="o-h"><h2 id="o-h">Who else sells this</h2><ul class="others" id="others"></ul></aside>
+      <section class="wide" aria-labelledby="d-h"><div class="ui-spread"><h2 id="d-h" tabindex="-1"></h2><button type="button" class="ui-btn ui-btn--sm" id="all"></button></div><ul class="del" id="del"></ul></section></div></div>
+  <p class="ui-small ui-muted">Example data, 1 July to 28 December 2026.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="why" popover><div class="ui-menu__label">Why does it not count?</div><button class="ui-menu__item" type="button"><span>We changed the date</span></button><button class="ui-menu__item" type="button"><span>We were closed</span></button><button class="ui-menu__item" type="button"><span>Our booking was wrong</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="msg" aria-labelledby="msg-t"><button class="ui-sheet__grip" type="button"></button><form id="msg-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="msg-t">Ask Larkfield Packaging</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="txt">Message to orders@larkfield.example</label><textarea class="ui-textarea" id="txt" rows="10"></textarea></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send message</button></div></form></dialog>
+<script>
+/* Fernhill Homewares buys from Larkfield Packaging, as in the other options. Every figure is worked out from these deliveries. */
+const $ = (id) => document.getElementById(id), I = ui.icon, D = ui.date, day = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const DATA = `2104|Shipping boxes|07-08|07-08|3000|18|crushed corners
+2117|Paper tape|07-15|07-14|360|0
+2131|Shipping boxes|08-05|08-05|2800|22|crushed corners
+2142|Tissue paper|08-19|08-19|120|0
+2155|Shipping boxes|09-04|09-04|3000|15|wrong print
+2163|Large boxes|09-16|09-18|800|0
+2170|Shipping boxes|10-06|10-06|3000|24|crushed corners
+2184|Paper tape|10-20|10-20|360|0
+2198|Boxes, tissue paper and tape|11-05|11-09|2600|78|damp from the lorry
+2236|Tissue paper and tape|11-17|11-17|480|0
+2240|Medium boxes|11-24|11-26|3000|60|crushed corners
+2259|Large boxes|12-08|12-11|800|14|wrong print
+2274|Boxes and 200 rolls of tape|12-21|12-21|1700|9|crushed corners`;
+const MON = [7, 8, 9, 10, 11, 12], NAME = (n) => D.MONTHS[n - 1], pct = (n, d = 0) => `${n.toFixed(d)}%`;
+const PRICE = [['Small shipping box', 2000, [.59, .59, .59, .62, .62, .62]], ['Medium shipping box', 3000, [.8, .8, .8, .8, .84, .84]], ['Large shipping box', 800, [1.4, 1.4, 1.4, 1.4, 1.46, 1.46]], ['White tissue paper, ream', 120, [14.2, 14.2, 14.2, 14.2, 14.2, 14.2]], ['Paper tape, roll', 360, [3.1, 3.1, 3.1, 3.1, 3.1, 3.1]]];
+let X, kind, month, every, picked;
+const load = () => DATA.split('\n').map((l) => { const [po, what, due, came, n, bad, how] = l.split('|'); return { po: `PO-${po}`, what, due: `2026-${due}`, came: `2026-${came}`, n: +n, bad: +bad, how, m: +due.slice(0, 2), late: Math.max(0, Math.round((D.fromIso(`2026-${came}`) - D.fromIso(`2026-${due}`)) / 864e5)), off: '' }; });
+const of = (l) => l.filter((x) => !x.off), sum = (l, f) => l.reduce((t, x) => t + f(x), 0), basket = (i) => sum(PRICE, (p) => p[1] * p[2][i]), rise = (i) => (basket(i) / basket(0) - 1) * 100;
+const K = {
+  time: { t: 'On time', goal: 90, max: 100, over: (v) => v < 90, val: (l) => (l.length ? 100 * l.filter((x) => !x.late).length / l.length : null), d: 0, head: 'Deliveries on time, by month', key: 'Agreed: at least 90% on time', others: [['Cartwright Box Company', '96%'], ['Northgate Paper and Board', '71%']], hit: (x) => x.late },
+  faulty: { t: 'Faulty', goal: 1.5, max: 3.4, over: (v) => v > 1.5, val: (l) => (l.length ? 100 * sum(l, (x) => x.bad) / sum(l, (x) => x.n) : null), d: 1, head: 'Faulty pieces, by month', key: 'Agreed: at most 1.5% faulty', others: [['Cartwright Box Company', '0.4%'], ['Northgate Paper and Board', '0.9%']], hit: (x) => x.bad },
+  price: { t: 'Price since July', goal: 4, max: 5, over: (v) => v > 4, d: 1, head: 'The same basket, against July', key: 'Agreed: at most 4% more in a year', others: [['Cartwright Box Company', '+1.2%'], ['Northgate Paper and Board', '+4.6%']] },
+};
+const value = (k) => (k === 'price' ? rise(5) : K[k].val(of(X))), show = (k, v) => (v === null ? 'None' : (k === 'price' && v > 0 ? '+' : '') + pct(v, K[k].d));
+function figs() { if (!$('figs').children.length) $('figs').innerHTML = Object.keys(K).map((k) => `<button type="button" class="ui-fig" role="tab" data-value="${k}" aria-controls="panel" aria-selected="${k === kind}"><b></b><span>${K[k].t}</span></button>`).join(''); $('figs').querySelectorAll('[role=tab]').forEach((b) => { const k = b.dataset.value, v = value(k); b.firstElementChild.textContent = show(k, v); b.classList.toggle('ui-fig--bad', K[k].over(v)); });
+  const last = of(X).slice(-5), l = last.filter((x) => x.late).length; $('lead').textContent = l > 1 ? `${l} of the last ${last.length} deliveries came late.` : l ? `One of the last ${last.length} deliveries came late.` : `The last ${last.length} deliveries came on time.`; }
+function draw() { figs(); const k = K[kind]; $('m-h').textContent = k.head; $('key').textContent = k.key;
+  $('months').innerHTML = MON.map((n, i) => { const l = of(X.filter((x) => x.m === n)), v = kind === 'price' ? rise(i) : k.val(l), under = kind === 'time' ? (l.length ? `${l.filter((x) => !x.late).length} of ${l.length}` : 'none') : kind === 'faulty' ? `${sum(l, (x) => x.bad)} pcs` : ui.money(basket(i)).replace(/\.\d\d$/, ''); return `<button type="button" class="mon${v !== null && k.over(v) ? ' is-off' : ''}" data-m="${n}" aria-pressed="${month === n}" aria-label="${NAME(n)}: ${show(kind, v)}, ${under}"><b>${show(kind, v)}</b><span class="bar" style="--v:${Math.max(0, Math.min(100, 100 * (v || 0) / k.max))}%;--goal:${100 * k.goal / k.max}%"><i></i></span><span><small>${NAME(n).slice(0, 3)}</small><small>${under}</small></span></button>`; }).join('');
+  $('others').innerHTML = [['Larkfield Packaging', show(kind, value(kind)), 1], ...k.others].sort((a, b) => (kind === 'time' ? -1 : 1) * (parseFloat(a[1]) - parseFloat(b[1]))).map(([n, v, me]) => `<li${me ? ' class="is-me"' : ''}><span>${n}</span><span class="ui-num">${v}</span></li>`).join('');
+  const inM = month ? ` in ${NAME(month)}` : '';
+  if (kind === 'price') { const i = month ? month - 7 : 5, l = PRICE.map(([n, q, p]) => [n, p[0], p[i]]).filter((r) => every || r[2] !== r[1]); $('d-h').textContent = month === 7 ? 'July is what we compare with' : `${l.length} of ${PRICE.length} prices ${every ? '' : 'went up '}since July${month ? `, as of ${NAME(month)}` : ''}`; $('all').textContent = every ? 'Show only what changed' : 'Show all prices'; $('del').innerHTML = l.map(([n, a, b]) => `<li><span>${n}</span><span class="n">${ui.money(a)} in July</span><span class="n">${ui.money(b)}${b > a ? `, ${show('price', (b / a - 1) * 100)}` : ''}</span><span></span></li>`).join('') || '<li><span>Nothing changed.</span></li>'; return; }
+  const base = X.filter((x) => !month || x.m === month), hits = base.filter((x) => k.hit(x)), l = (every ? base : hits).slice().reverse(), cnt = hits.filter((x) => !x.off).length;
+  $('d-h').textContent = every ? `${base.length} ${base.length === 1 ? 'delivery' : 'deliveries'}${inM}` : kind === 'time' ? `${cnt} late ${cnt === 1 ? 'delivery' : 'deliveries'}${inM}` : `${cnt} ${cnt === 1 ? 'delivery' : 'deliveries'} with faulty pieces${inM}`; $('all').textContent = every ? (kind === 'time' ? 'Show only late ones' : 'Show only faulty ones') : 'Show all deliveries';
+  $('del').innerHTML = l.map((x) => { const hit = k.hit(x); return `<li${x.off ? ' class="off"' : ''}><span class="ui-two ui-two--wrap"><span>${x.po}</span><small>${x.what}</small></span><span class="n">${kind === 'time' ? `Promised ${day(x.due)}, came ${day(x.came)}` : `${x.n.toLocaleString('en-AU')} pieces, ${day(x.came)}`}</span><span>${kind === 'time' ? (x.late ? `<span class="late">${x.late} ${x.late === 1 ? 'day' : 'days'} late</span>` : 'On time') : x.bad ? `<span class="late">${x.bad} faulty</span><br><small class="ui-small ui-muted">${x.how}</small>` : 'None faulty'}</span>${x.off ? `<button type="button" class="ui-btn ui-btn--sm ui-btn--ghost" data-on="${x.po}">Count it again<span class="ui-sr"> ${x.po}</span></button>` : hit ? `<button type="button" class="ui-btn ui-btn--sm" data-off="${x.po}" data-ui-menu="why" data-ui-align="end" aria-label="Do not count ${x.po}">Do not count</button>` : '<span></span>'}${x.off ? `<small class="ui-small" style="grid-column:1/-1">Not counted: ${x.off.toLowerCase()}</small>` : ''}</li>`; }).join('') || `<li><span>${kind === 'time' ? 'Nothing came late' : 'Nothing was faulty'}${inM}.</span></li>`; }
+const letter = () => { const late = of(X).filter((x) => x.late), bad = of(X).filter((x) => x.bad > 30); return `Hello Larkfield team,\n\nThese deliveries came later than you confirmed:\n${late.map((x) => `- ${x.po}: promised ${day(x.due)}, came ${day(x.came)}`).join('\n')}\n${bad.length ? `\nAnd these had many faulty pieces:\n${bad.map((x) => `- ${x.po}: ${x.bad} of ${x.n.toLocaleString('en-AU')}, ${x.how}`).join('\n')}\n` : ''}\nWhat went wrong, and what will you change?\n\nPriya Nair, Fernhill Homewares`; };
+const openMsg = () => { const t = $('txt'); t.value = letter(); ui.open('msg'); t.setSelectionRange(0, 0); t.scrollTop = 0; };
+$('ask').onclick = openMsg; $('msg-f').onsubmit = (e) => { e.preventDefault(); if (!$('txt').value.trim()) return $('txt').focus(); ui.close('msg'); asked(); ui.toast('Message sent to Larkfield Packaging', { kind: 'good' }); };
+function asked() { $('ask').className = 'ui-btn'; $('ask').textContent = 'Asked today. Ask again'; }
+$('figs').addEventListener('ui:change', (e) => { kind = e.detail.value; every = false; draw(); }); $('all').onclick = () => { every = !every; draw(); };
+$('months').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; const n = +b.dataset.m; month = month === n ? 0 : n; draw(); $('months').querySelector(`[data-m="${n}"]`).focus(); });
+$('del').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.off) picked = b.dataset.off; if (b.dataset.on) { X.find((x) => x.po === b.dataset.on).off = ''; draw(); $('d-h').focus({ preventScroll: true }); } });
+$('why').addEventListener('click', (e) => { const b = e.target.closest('.ui-menu__item'); if (!b) return; const x = X.find((y) => y.po === picked); ui.hide($('why')); x.off = b.textContent.trim(); draw(); $('d-h').focus({ preventScroll: true }); ui.toast(`${x.po} is not counted. On time is now ${show('time', value('time'))}.`, { action: 'Undo', onAction() { x.off = ''; draw(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; X = load(); kind = s === 'faulty' ? 'faulty' : s === 'price' ? 'price' : 'time'; month = s === 'one-month' ? 11 : 0; every = false; if (s === 'not-counted') X.find((x) => x.po === 'PO-2163').off = 'We changed the date'; $('figs').innerHTML = ''; const few = s === 'too-early'; $('none').hidden = !few; $('card').hidden = few; $('ask').hidden = few; draw(); if (few) $('lead').textContent = 'New since 14 December.'; if (s === 'asked') asked(); if (s === 'message') queueMicrotask(openMsg); });
+</script>
+</body>
+</html>

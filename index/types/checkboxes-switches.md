@@ -3,8 +3,8 @@
 
 Let someone turn things on or off, or tick any number of choices.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: checkboxes-switches/yes-no-or-inherited, checkboxes-switches/tick-all-of-one-kind.
-8 options, most useful first. Usefulness 92 of 100, which is how likely a normal product needs this. Also called: checkbox, toggle, toggle switch, tick box, check list, checkbox group, checkbox list, checkbox card, on off switch, select all, tri-state checkbox, indeterminate checkbox, parent checkbox, autosave toggle, conditional fields, progressive disclosure, temporary toggle, snooze, do not disturb, none of the above, exclusive checkbox, three-state switch, three-state toggle, tri-state toggle, triple switch, inherited setting, use default, yes no not set, allow ask block, override, select all by type, select by status, tick all of one kind, select by category, count button that selects, select only new.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: checkboxes-switches/yes-no-or-inherited, checkboxes-switches/tick-all-of-one-kind, checkboxes-switches/sweep-over-many.
+9 options, most useful first. Usefulness 92 of 100, which is how likely a normal product needs this. Also called: checkbox, toggle, toggle switch, tick box, check list, checkbox group, checkbox list, checkbox card, on off switch, select all, tri-state checkbox, indeterminate checkbox, parent checkbox, autosave toggle, conditional fields, progressive disclosure, temporary toggle, snooze, do not disturb, none of the above, exclusive checkbox, three-state switch, three-state toggle, tri-state toggle, triple switch, inherited setting, use default, yes no not set, allow ask block, override, select all by type, select by status, tick all of one kind, select by category, count button that selects, select only new, shift-click range, shift-click ticks, drag to select, drag-select checkboxes, sweep select, drag to check rows, range selection.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it is meant to be temporary, and leaving it on would do harm: **Timed switch** (`on-for-a-while`). The end is chosen at the start, so nobody has to remember it
 - If you need to know that somebody really said no: **Checkbox group with None of these** (`none-of-these`). An empty list could also mean that they skipped the question
 - If the list mixes a few types, and people often want all of one type: new, changed or removed: **Checkbox list with select all by type** (`tick-all-of-one-kind`). One press on the count ticks them all, wherever they stand in the list
+- If people tick long stretches that stand together, such as rows 5 to 30: **Drag or Shift-click to tick a range** (`sweep-over-many`). One drag, or two clicks with Shift, does what would be 26 clicks
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Three-state switch | At once | No | Any, one row each | All to default, with undo | Default on, default off, not answered |
 | Timed switch | When an end is chosen | No | One or two | Not needed | On until, ended by itself |
 | Checkbox list with select all by type | On Apply | Yes, named Apply | 10 to a few hundred | One press per type | Some of a type, blocked line |
+| Drag or Shift-click to tick a range | On Send | Yes | About 12 to several hundred | One drag, or Clear | Stretch, scrolling at the edge, undo |
 | Checkbox group with None of these | On Continue | Yes | 3 to 7, plus None | One each, none in one | Not answered, None |
 
 ## Options
@@ -68,7 +70,12 @@ Choose for how long when you turn it on; it turns itself off again. Best for: Ou
 A count per type stands under the list; press “5 New” and all five new ones are ticked. Best for: Reviewing changes before they are applied: a price list, an import, a sync, a bulk clean-up with two to four types of line. Avoid when: All lines are of one type (use select all), or there are more than about five types (use a filter and then select all).
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/tick-all-of-one-kind.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/tick-all-of-one-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/tick-all-of-one-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/tick-all-of-one-kind.html)
 
-### 8. Checkbox group with None of these (`none-of-these`)
+### 8. Drag or Shift-click to tick a range (`sweep-over-many`)
+
+Drag down the boxes, or tick one and Shift-click another: all between them are ticked. Best for: Long sorted lists where the wanted rows stand together: the oldest, the largest, one week. Avoid when: There are fewer than about ten rows, or the wanted ones are scattered.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/sweep-over-many.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/sweep-over-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/sweep-over-many-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/sweep-over-many.html)
+
+### 9. Checkbox group with None of these (`none-of-these`)
 
 A separate last box says no to all of them, and unticks the rest. Best for: Safety, health, legal and insurance questions where a no has to be on record. Avoid when: Leaving it blank does no harm. In the test: A clear no in two presses, and it reads as an answer afterwards instead of a gap.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/none-of-these.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/none-of-these.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/none-of-these-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/none-of-these.html)
@@ -85,6 +92,7 @@ A separate last box says no to all of them, and unticks the rest. Best for: Safe
 - A disabled control without the reason next to it
 - A consent box that is ticked beforehand
 - A plain switch for a setting that can also be taken over from above: nobody sees whether off was chosen or inherited
+- A drag over the boxes that also scrolls the page under the finger, or marks the text
 
 ## Test results
 
@@ -114,6 +122,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Numbering, currency and unit settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Numbering, currency and unit settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=checkboxes-switches. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.json

@@ -4,7 +4,7 @@
 Say you are here or coming, and know how long it takes and what has changed.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: virtual queue, queue status, waiting time, you are next, queue number, online check-in, web check-in, pre-arrival check-in, mobile check-in, digital check-in, self check-in, I have arrived, virtual waiting room, take a number, postponed event, rescheduled notice, update to invitation.
+9 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: virtual queue, queue status, waiting time, you are next, queue number, online check-in, web check-in, pre-arrival check-in, mobile check-in, digital check-in, self check-in, I have arrived, virtual waiting room, take a number, postponed event, rescheduled notice, update to invitation, waiting list, waiting list position, waiting list status, referral status, elective care waiting time.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several desks serve several kinds of visit, and people sit in one room: **Queue number and now serving screen** (`queue-number-and-screen`). A number and a desk on a large screen are fair, private and need no app.
 - If thousands come at the same minute for few tickets or places: **Online waiting room before a sale** (`waiting-room-before-a-sale`). Everybody waits on one page and gets a place by chance, so nobody has to reload.
 - If a date, time or place changed after people booked: **Moved or cancelled event notice** (`moved-or-cancelled-notice`). Old and new stand together, with the two answers right below.
+- If the wait lasts weeks and the order depends on need, as in a hospital: **Waiting list status for care** (`wait-of-weeks`). It gives weeks instead of a place, and a way to say that it got worse or is no longer needed.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Queue number and now serving screen | On site | Takes a number | Which desk | No, helps | Numbers without a time |
 | Check-in at a stand on site | At the entrance | Birth date and a letter | Area and wait | No | Broken or in use |
 | Online waiting room before a sale | Before a big sale | Waits | Place and what is left | Yes, or a computer | Feels unfair |
+| Waiting list status for care | For weeks | Reports changes, or leaves | Weeks left, usual time | Yes, or a computer | Out-of-date weeks |
 
 ## Options
 
@@ -73,6 +75,11 @@ Large buttons at the entrance. Type your birth date and one letter, and it says 
 Wait on one page until the sale opens. Then you get a place and it counts down to your turn. Best for: Concert tickets, new products, course sign-up and vaccination dates that all want at once. Avoid when: The site can serve everybody. A queue without need drives people away.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/waiting-room-before-a-sale.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/waiting-room-before-a-sale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/waiting-room-before-a-sale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/waiting-room-before-a-sale.html)
 
+### 9. Waiting list status for care (`wait-of-weeks`)
+
+A page that says how many weeks are left, what to do if it gets worse, and how to leave the list. Best for: Hospitals, specialists, therapy, assessments, social care: anything where people wait weeks and the order depends on need. Avoid when: People wait minutes or hours on the day: use My place in the queue. Or a date is already fixed: use the booking page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/wait-of-weeks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/wait-of-weeks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/previews/wait-of-weeks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/queues-check-in/wait-of-weeks.html)
+
 ## Pitfalls
 
 - A wait time that looks exact and is wrong. Far back in the queue give a range, near the front give minutes.
@@ -85,6 +92,7 @@ Wait on one page until the sale opens. Then you get a place and it counts down t
 - A notice to everybody when only one date is affected. Send it only to people with a ticket for that date, and say so in the first line.
 - A refund that must be asked for by email. If the event is cancelled, the money goes back by itself.
 - Check-in that is only possible online. There is always a desk or a phone number.
+- A waiting list page without a way to say that it got worse. People then call, or do not dare to.
 
 ## Often used with it
 

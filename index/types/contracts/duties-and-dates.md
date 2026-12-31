@@ -3,7 +3,7 @@
 
 What each side has promised and by when, each with the sentence it comes from.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts with reports, certificates, price notices and services due through the year.
@@ -80,3 +80,4 @@ The list fills the screen, the sentence opens in a panel over it.
 
 - [Contract renewal queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-renewal-queue.md): Contracts that need an answer, one at a time: let it renew, ask for new terms or end it.
 - [Contract timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-timeline.md): Contracts as bars on a calendar, with a mark on the last day to give notice.
+- Alternative to [Service contract visits by month](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/visits-over-the-year.md): A row of twelve months per contract: visits done, planned, late or without a job.

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price chart with periods: a share price</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 360px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .cross { stroke: var(--text); shape-rendering: crispEdges; }
+  .ui-chart__tip { z-index: 4; min-width: 150px; pointer-events: none; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 84ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 290px; } }
+
+  /* this option */
+  .head :is(.big, .chg) { color: var(--text); } .quote h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .quote h1 span { color: var(--text-muted); font-weight: var(--fw-regular); } .big { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .chg { margin: 0; font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; } .chg b { font-weight: var(--fw-strong); } .chg span { color: var(--text-muted); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .stat { margin: 0; min-height: 20px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .stat b { color: var(--text); font-weight: var(--fw-medium); } .stat span { white-space: nowrap; margin-right: 10px; }
+  .plot { cursor: crosshair; } .base { stroke: var(--text-muted); stroke-dasharray: 2 4; } .soft { fill: color-mix(in oklab, var(--c1) 9%, transparent); } .span { fill: var(--wash-accent); } .wick { stroke: var(--c1); stroke-width: 1.25; } .body { fill: var(--c1); stroke: var(--c1); stroke-width: 1.25; } .body.is-up { fill: var(--surface); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); } .key i { display: inline-block; width: 9px; height: 13px; margin-right: 6px; vertical-align: -2px; border: 1.25px solid var(--c1); } .key i + i, .key .dn { background: var(--c1); }
+  .dot1 { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--_s); }
+  .end { position: absolute; left: 0; bottom: 20px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); touch-action: none; cursor: ew-resize; z-index: 3; } .end::after { content: ""; position: absolute; inset: -8px; } .end:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) { #period { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; } #period button { padding: 0; } .row .tools { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div class="quote"><h1>Alder &amp; Pine Homewares <span>ALP</span></h1><p class="big" id="big"></p><p class="chg" id="chg"></p></div>
+    <div class="tools"><span class="ui-segment" id="form" role="group" aria-label="Draw as"><button type="button" data-value="line" aria-pressed="true">Line</button><button type="button" data-value="candles" aria-pressed="false">Candles</button></span>
+      <span class="ui-select ui-select--sm"><select id="with" aria-label="Compare with"><option value="">Compare with…</option><option value="market">All shares</option><option value="rival">Corner &amp; Co</option></select></span></div></header>
+  <p class="stat" id="stat"></p>
+  <div class="plot" id="plot"><svg aria-hidden="true"></svg><button class="end" type="button" role="slider" data-e="0" aria-label="Measure from" hidden></button><button class="end" type="button" role="slider" data-e="1" aria-label="Measure to" hidden></button></div>
+  <div class="row"><span class="ui-segment" id="period" role="group" aria-label="Period"><button type="button" data-value="1D" aria-pressed="false" aria-label="1 day">1D</button><button type="button" data-value="1W" aria-pressed="false" aria-label="1 week">1W</button><button type="button" data-value="1M" aria-pressed="true" aria-label="1 month">1M</button><button type="button" data-value="6M" aria-pressed="false" aria-label="6 months">6M</button><button type="button" data-value="1Y" aria-pressed="false" aria-label="1 year">1Y</button><button type="button" data-value="5Y" aria-pressed="false" aria-label="5 years">5Y</button></span>
+    <div class="tools"><button class="ui-btn ui-btn--toggle" type="button" id="measure" aria-pressed="false">Measure</button></div></div>
+  <p class="foot" id="foot"></p>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0), num = (n) => Math.round(n).toLocaleString('en-AU');
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === String(value))));
+  /* Reading a point: mouse, finger and arrow keys all go through here. `at` turns a place inside the element into a number. */
+  function reader(el, { count, at, read, page = 3, start }) {
+    let i = null; const go = (v) => { if (v !== i) { i = v; read(i); } }, own = (e) => !e.target.closest('button'), first = () => start?.() ?? count() - 1;
+    const from = (e) => { const r = el.getBoundingClientRect(); return clamp(at(e.clientX - r.left, e.clientY - r.top), 0, count() - 1); };
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && own(e)) go(from(e)); });
+    el.addEventListener('pointermove', (e) => { if (own(e)) go(from(e)); else if (e.pointerType === 'mouse') go(null); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? first()); }); el.addEventListener('blur', () => go(null));
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return; const k = i ?? first(), to = { ArrowLeft: k - 1, ArrowDown: k - 1, ArrowRight: k + 1, ArrowUp: k + 1, PageDown: k - page, PageUp: k + page, Home: 0, End: count() - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(clamp(to, 0, count() - 1)); } else if (e.key === 'Escape' && i !== null) { e.preventDefault(); go(null); }
+    });
+    return { get i() { return i; }, go };
+  }
+  const says = (el, name, i, n, text) => Object.entries({ role: 'slider', tabindex: 0, 'aria-label': name, 'aria-valuemin': 1, 'aria-valuemax': n, 'aria-valuenow': i + 1, 'aria-valuetext': text }).forEach(([k, v]) => el.setAttribute(k, v));
+  function placeTip(tip, x, W, html) { tip.hidden = false; tip.innerHTML = html; tip.style.top = '4px'; const w = tip.offsetWidth; tip.style.left = `${clamp(x > W / 2 ? x - w - 14 : x + 14, 0, Math.max(0, W - w))}px`; }
+
+  /* this option */
+  /* An invented share. A price every five minutes from 10 am to 4 pm on weekdays for five years, up to 2:40 pm today; days, weeks and months are added up from these. */
+  const MON = ui.date.MONTHS, STEPS = 72, NOW = 56, DAYS = (() => { const out = []; for (let d = ui.date.fromIso('2021-12-20'), end = ui.date.today(); d <= end; d = ui.date.addDays(d, 1)) if (d.getDay() % 6 && !(d.getMonth() === 11 && d.getDate() === 25) && !(d.getMonth() === 0 && d.getDate() === 1)) out.push(d); return out; })();
+  const make = (seed, end, up, wild, tie) => { let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, g = () => Math.sqrt(-2 * Math.log(r())) * Math.cos(6.2832 * r()); let v = 0; const P = []; DAYS.forEach((_, d) => { v += g() * wild * .35 + up / 252; for (let i = 0; i < STEPS; i++) { v += g() * wild / 8.5; P.push(v + (tie ? tie[d * STEPS + i] * .55 : 0)); } }); const last = P[(DAYS.length - 1) * STEPS + NOW - 1]; return { log: P, p: P.map((q) => Math.round(end * Math.exp(q - last) * 100) / 100) }; };
+  const MARKET = make(8123, 7418, .07, .0075), SELF = make(4242, 42.18, .1, .0135, MARKET.log), RIVAL = make(977, 18.64, -.02, .015, MARKET.log), DATA = { self: SELF.p, market: MARKET.p, rival: RIVAL.p }, NAMES = { market: 'All shares', rival: 'Corner & Co' }, TODAY = DAYS.length - 1, LAST = TODAY * STEPS + NOW;
+  const PERIOD = { '1D': 'today', '1W': 'in the past week', '1M': 'in the past month', '6M': 'in the past 6 months', '1Y': 'in the past year', '5Y': 'in the past 5 years' };
+  const date = (d, y) => `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}${y ? ` ${d.getFullYear()}` : ''}`, clock = (i) => { const m = 600 + i * 5, h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, money = (v) => `$${v.toFixed(2)}`, signed = (v, f) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${f(Math.abs(v))}`, pct = (v) => `${v.toFixed(Math.abs(v) >= 100 ? 0 : 1)}%`;
+  const plot = $('#plot'), svg = $('svg', plot); let period = '1M', form = 'line', other = '', seen = null, m = null, B, slots, geo;
+  /* One bucket is one point or one candle: from which five minutes to which. Lines are finer than candles. */
+  function buckets() {
+    const back = { '1M': [0, -1], '6M': [0, -6], '1Y': [0, -12], '5Y': [0, -60] }[period], from = period === '1D' ? TODAY : period === '1W' ? TODAY - 4 : DAYS.findIndex((d) => d > ui.date.addMonths(DAYS[TODAY], back[1])), candle = form === 'candles', small = plot.clientWidth < 560, out = [];
+    if (period === '1D' || period === '1W') { const n = period === '1D' ? (candle ? 3 : 1) : candle ? 12 : 4; for (let i = from * STEPS; i < LAST; i += n) out.push([i, Math.min(i + n, LAST)]); slots = period === '1D' ? STEPS / n : out.length; }
+    else { const key = (d) => (period === '1M' || (period === '6M' && !(candle && small)) || (period === '1Y' && !candle) ? +d : period === '5Y' && candle ? d.getFullYear() * 12 + d.getMonth() : Math.floor((+d / 864e5 + 3.6) / 7)); for (let d = from; d <= TODAY; d++) { const k = key(DAYS[d]), end = Math.min((d + 1) * STEPS, LAST), l = out.at(-1); if (l && l.k === k) l[1] = end; else { const b = [d * STEPS, end]; b.k = k; out.push(b); } } slots = out.length; }
+    const start = (p) => p[from * STEPS - 1]; B = out.map(([a, z]) => { const q = DATA.self.slice(a, z), d = DAYS[Math.floor((z - 1) / STEPS)], a0 = DAYS[Math.floor(a / STEPS)]; return { o: q[0], c: q.at(-1), h: Math.max(...q), l: Math.min(...q), x: other ? DATA[other][z - 1] : 0, d, t: period === '1D' || period === '1W' ? `${period === '1W' ? `${date(d)}, ` : ''}${clock((z - 1) % STEPS + 1)}` : candle && +a0 !== +d ? `${date(a0)} to ${date(d, true)}` : date(d, period !== '1M') }; }); B.start = start(DATA.self); let hi = from * STEPS, lo = hi; for (let i = hi; i < LAST; i++) { if (DATA.self[i] > DATA.self[hi]) hi = i; if (DATA.self[i] < DATA.self[lo]) lo = i; } const say = (i) => { const d = DAYS[Math.floor(i / STEPS)]; return { v: DATA.self[i], t: period === '1D' ? clock(i % STEPS + 1) : date(d, !['1W', '1M'].includes(period)) }; }; B.top = say(hi); B.low = say(lo); B.other = other ? start(DATA[other]) : 0;
+  }
+  function draw() {
+    const W = plot.clientWidth, H = plot.clientHeight; if (!W || !B) return; const L = 0, R = other ? 52 : 50, T = 12, Bt = 28, cmp = !!other, f = (v) => (cmp ? (v / B.start - 1) * 100 : v), fo = (v) => (v / B.other - 1) * 100, candle = form === 'candles', vals = B.flatMap((b) => (candle ? [b.h, b.l] : cmp ? [f(b.c), fo(b.x)] : [b.c])).concat(cmp ? 0 : B.start), lo0 = Math.min(...vals), hi0 = Math.max(...vals), raw = (hi0 - lo0) / (H < 320 ? 3 : 4), mg = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * mg >= raw * .9) * mg, pad = (hi0 - lo0) * .06, lo = lo0 - pad, hi = hi0 + pad;
+    const cw = (W - L - R) / slots, x = (i) => (candle ? L + cw * (i + .5) : L + 4 + (W - L - R - 8) * i / (slots - 1)), y = (v) => T + (H - T - Bt) * (1 - (v - lo) / (hi - lo)); geo = { x, i: (px) => clamp(Math.round(candle ? (px - L) / cw - .5 : (px - L - 4) / (W - L - R - 8) * (slots - 1)), 0, B.length - 1) }; let s = '';
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) s += `<line class="ui-chart__grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${W}" y="${y(v) + 4}" text-anchor="end">${cmp ? signed(v, (q) => `${+q.toFixed(1)}%`) : `$${v.toFixed(step < 1 ? 2 : 0)}`}</text>`;
+    let end = -99; const lab = (i) => { const d = B[i].d; return period === '1D' ? (i % (candle ? 4 : 12) === (candle ? 0 : 11) || (!i && !candle) ? clock(candle ? i * 3 : i ? i + 1 : 0).replace(':00', '') : '') : period === '1W' ? (!i || B[i - 1].d !== d ? date(d) : '') : period === '1M' ? date(d) : !i || B[i - 1].d.getMonth() !== d.getMonth() ? period === '5Y' ? (i && B[i - 1].d.getFullYear() !== d.getFullYear() ? `${d.getFullYear()}` : '') : (i ? MON[d.getMonth()].slice(0, 3) : '') : ''; };
+    B.forEach((_, i) => { const t = lab(i), w = t.length * 6.6; if (!t || x(i) < end || x(i) + w > W - R + 6) return; end = x(i) + w + (period === '1M' ? 30 : 18); s += `<text class="ui-chart__tick" x="${x(i)}" y="${H - 6}">${t}</text>`; });
+    if (m) { const [a, b] = [...m].sort((p, q) => p - q); s += `<rect class="span" x="${x(a)}" y="${T}" width="${Math.max(1, x(b) - x(a))}" height="${H - T - Bt}"/>`; }
+    const by = y(cmp ? 0 : B.start); s += `<line class="base" x1="${L}" x2="${W - R}" y1="${by}" y2="${by}"/>`;
+    const path = (g) => `M${B.map((b, i) => `${x(i).toFixed(1)} ${y(g(b)).toFixed(1)}`).join('L')}`;
+    if (candle) s += B.map((b, i) => { const up = b.c >= b.o, w = Math.max(3, cw * .62), t = y(Math.max(b.o, b.c)), h = Math.max(1.2, y(Math.min(b.o, b.c)) - t); return `<line class="wick" x1="${x(i)}" x2="${x(i)}" y1="${y(b.h)}" y2="${y(b.l)}"/><rect class="body${up ? ' is-up' : ''}" x="${x(i) - w / 2}" y="${t}" width="${w}" height="${h}"/>`; }).join('');
+    else { if (!cmp) s += `<path class="soft" d="${path((b) => b.c)}L${x(B.length - 1)} ${y(lo)}L${x(0)} ${y(lo)}Z"/>`; if (cmp) s += `<path class="ui-chart__line ui-s2" d="${path((b) => fo(b.x))}"/>`; s += `<path class="ui-chart__line ui-s1" d="${path((b) => f(b.c))}"/>`; if (seen === null && !m) s += `<circle class="ui-chart__dot ui-s1" cx="${x(B.length - 1)}" cy="${y(f(B.at(-1).c))}" r="5"/>`; }
+    (m ?? (seen === null ? [] : [seen])).forEach((i) => { s += `<line class="cross" x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - Bt}"/>${candle ? '' : `<circle class="ui-chart__dot ui-s1" cx="${x(i)}" cy="${y(f(B[i].c))}" r="5"/>${cmp ? `<circle class="ui-chart__dot ui-s2" cx="${x(i)}" cy="${y(fo(B[i].x))}" r="5"/>` : ''}`}`; });
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+    $$('.end').forEach((e, k) => { e.hidden = !m; if (!m) return; if (!e.firstChild) e.innerHTML = ui.icon('grip', 'sm'); e.style.transform = `translateX(${x(m[k]) - 14}px)`; const b = B[m[k]]; Object.entries({ 'aria-valuemin': 1, 'aria-valuemax': B.length, 'aria-valuenow': m[k] + 1, 'aria-valuetext': `${b.t}, ${money(b.c)}` }).forEach(([a, v]) => e.setAttribute(a, v)); }); words();
+  }
+  function words() {
+    const n = B.length - 1, [a, z] = m ? [...m].sort((p, q) => p - q) : [-1, seen ?? n], from = a < 0 ? B.start : B[a].c, b = B[z], d = b.c - from, when = m ? `from ${B[a].t} to ${b.t}` : seen === null ? PERIOD[period] : `up to ${b.t}`, change = (p, q) => signed((q / p - 1) * 100, pct);
+    $('#big').textContent = money(b.c); $('#chg').innerHTML = `<b>${signed(d, money)} (${change(from, b.c)})</b> <span>${when}</span>`; $('#measure').setAttribute('aria-pressed', !!m);
+    const { top, low } = B, of = a < 0 ? B.other : B[a].x;
+    $('#stat').innerHTML = other ? `<span class="ui-s1"><i class="dot1"></i>ALP <b>${change(from, b.c)}</b></span><span class="ui-s2"><i class="dot1"></i>${esc(NAMES[other])} <b>${change(of, b.x)}</b></span>` : seen !== null && form === 'candles' && !m ? `<span>Open <b>${money(b.o)}</b></span><span>High <b>${money(b.h)}</b></span><span>Low <b>${money(b.l)}</b></span><span>Close <b>${money(b.c)}</b></span>` : `<span>Highest <b>${money(top.v)}</b> ${top.t}</span><span>Lowest <b>${money(low.v)}</b> ${low.t}</span>`;
+    says(plot, `Price of ALP ${PERIOD[period]}`, z, B.length, `${b.t}: ${money(b.c)}, ${signed(d, money)}, ${change(from, b.c)}${form === 'candles' ? `. Open ${money(b.o)}, high ${money(b.h)}, low ${money(b.l)}` : ''}`);
+    $('#foot').innerHTML = `${form === 'candles' ? '<span class="key"><span><i></i>Closed higher</span><span><i class="dn"></i>Closed lower</span><span>Thin line: highest to lowest</span></span>' : `${other ? 'Both start at 0%.' : `Dotted: ${money(B.start)}, the price before this period. The scale does not start at zero.`}`} Last price today, 2:40 pm. Invented company and prices, not investment advice.`;
+  }
+  const redo = () => { buckets(); m = null; seen = null; pick('period', period); pick('form', form); $('#with').value = other; $('#form [data-value="candles"]').disabled = !!other; draw(); };
+  /* A mouse reads by moving and measures by dragging. A finger reads; it measures with the two round ends that the button brings. */
+  let from = null; const point = reader(plot, { count: () => B.length, page: 5, at: (px) => geo.i(px), read: (i) => { seen = i; if (from !== null && i !== null && (m || Math.abs(i - from) > 0)) m = [from, i]; draw(); } });
+  plot.addEventListener('pointerdown', (e) => { if (e.target.closest('button') || e.pointerType !== 'mouse' || e.button) return; m = null; from = geo.i(e.clientX - plot.getBoundingClientRect().left); draw(); }); addEventListener('pointerup', () => { from = null; });
+  plot.addEventListener('keydown', (e) => { if (e.target !== plot) return; const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (e.shiftKey && by) { e.preventDefault(); m ??= [seen ?? B.length - 1, seen ?? B.length - 1]; m = [m[0], clamp(m[1] + by, 0, B.length - 1)]; draw(); } else if (m && (by || e.key === 'Escape')) { m = null; draw(); } });
+  $$('.end').forEach((b, k) => { const put = (i) => { m = m.with(k, clamp(i, 0, B.length - 1)); draw(); }; b.addEventListener('pointerdown', (e) => b.setPointerCapture(e.pointerId)); b.addEventListener('pointermove', (e) => { if (b.hasPointerCapture(e.pointerId)) put(geo.i(e.clientX - plot.getBoundingClientRect().left)); }); b.addEventListener('keydown', (e) => { const to = { ArrowLeft: m[k] - 1, ArrowDown: m[k] - 1, ArrowRight: m[k] + 1, ArrowUp: m[k] + 1, PageDown: m[k] - 5, PageUp: m[k] + 5, Home: 0, End: B.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); put(to); } else if (e.key === 'Escape') { m = null; draw(); $('#measure').focus(); } }); });
+  const ends = () => { m = [.25, .7].map((q) => Math.round((B.length - 1) * q)); seen = null; }; $('#measure').addEventListener('click', () => { if (m) m = null; else ends(); draw(); });
+  $('#period').addEventListener('ui:change', (e) => { period = e.detail.value; redo(); }); $('#form').addEventListener('ui:change', (e) => { form = e.detail.value; redo(); }); $('#with').addEventListener('change', (e) => { other = e.target.value; if (other) form = 'line'; redo(); }); let wide = 0; new ResizeObserver(() => { if (wide !== plot.clientWidth) { wide = plot.clientWidth; redo(); } }).observe(plot);
+  document.addEventListener('ui:state', () => { const s = ui.state; period = { 'one-day': '1D', compared: '1Y', 'five-years': '5Y', candles: '1M' }[s] ?? '1M'; form = s === 'candles' ? 'candles' : 'line'; other = s === 'compared' ? 'market' : ''; redo(); if (s === 'measured') { ends(); draw(); } });
+
+</script>
+</body>
+</html>

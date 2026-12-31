@@ -78,7 +78,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Start from a template `template-choice` | section | 54 | reviewed | `first-run` `template-gallery-pages` | 2 of 3 | Begin with a ready set-up instead of an empty page |
 | Address block `address-block` | component | 52 | built | `text-links` | 0 of 0 | Address shown by country rules, with a map link |
 | Card number field `card-number-field` | component | 52 | built | `payment-fields` | 0 of 3 | Type card, date and code without mistakes |
-| Browser autofill and saved logins `field-autofill` | component | 52 | mapped |  | 0 of 5 | Offer saved names, addresses, cards and passwords at the field |
+| Browser autofill and saved logins `field-autofill` | component | 52 | built | `field-helpers` | 1 of 5 | Offer saved names, addresses, cards and passwords at the field |
 | Import error review `import-errors` | section | 52 | reviewed | `imports-exports` | 2 of 3 | Show the rows that did not fit, to fix or skip |
 | Account recovery without the usual proof `lost-access-recovery` | flow | 52 | built | `account-recovery` | 1 of 6 | Get back in when phone, email or passkey is gone |
 | Keep me signed in and trust this device `remember-device` | component | 52 | reviewed | `sign-in` | 3 of 3 | Choose how long to stay signed in on this device |
@@ -181,16 +181,16 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Move to a new version `upgrade-wizard` | flow | 32 | mapped |  | 0 of 3 | Prepare, check and move to a new version or plan with little risk |
 | Tick each statement `acknowledgement-checklist` | component | 30 | mapped |  | 0 of 2 | Make sure that every point was seen before going on |
 | Claim a business page `claim-listing` | flow | 30 | mapped |  | 0 of 6 | Prove that a listed business or profile is yours, and take it over |
-| Sign in with a national identity `national-id-sign-in` | element | 30 | mapped |  | 0 of 3 | Use the state's or bank's login for official services |
+| Sign in with a national identity `national-id-sign-in` | element | 30 | built | `sign-in` | 1 of 3 | Use the state's or bank's login for official services |
 | Override a calculated value `override-calculated-value` | element | 30 | built | `dependent-fields` | 0 of 2 | Unlock a worked-out amount and type your own; lock it again and the rule fills it in |
 | Preparing your plan screen `preparing-your-plan` | screen | 30 | mapped |  | 0 of 4 | Fill the wait after the questions by showing how the answers are used |
 | Install an app or program `software-install` | section | 30 | built | `app-listings` | 1 of 6 | Choose place and options, then put a program on the device |
 | Work email needed `work-email-required` | component | 30 | built | `personal-details-fields` | 1 of 2 | Ask for a company address and offer a way on without one |
 | Screen reader announcement `screen-reader-announcement` | element | 29 | built | `screen-reader-text` | 5 of 6 | Says a change aloud to people who cannot see it |
-| Wi-Fi sign-in page `captive-portal` | page | 28 | mapped |  | 0 of 4 | Get online in a hotel, café or office after agreeing or signing in |
+| Wi-Fi sign-in page `captive-portal` | page | 28 | built | `entry-gates` | 1 of 4 | Get online in a hotel, café or office after agreeing or signing in |
 | Add a fingerprint or face `fingerprint-enrolment` | flow | 28 | mapped |  | 0 of 3 | Scan a finger or face until the device knows it |
-| Support needs and language `other-support-needs` | flow | 28 | mapped |  | 0 of 3 | Ask what help, format or interpreter someone needs to take part |
-| Grown-up check `parental-gate` | component | 28 | mapped |  | 0 of 3 | A small task only adults manage before leaving a children's app |
+| Support needs and language `other-support-needs` | flow | 28 | built | `field-helpers` | 1 of 3 | Ask what help, format or interpreter someone needs to take part |
+| Grown-up check `parental-gate` | component | 28 | built | `entry-gates` | 1 of 3 | A small task only adults manage before leaving a children's app |
 | Placement test `placement-test` | flow | 28 | mapped |  | 0 of 5 | Find the right level to start from, in a few minutes |
 | Private details warning `private-data-warning` | component | 28 | built | `prompt-checks` | 2 of 4 | Notice card or identity numbers typed into open text |
 | Reduced distraction mode `reduced-distraction` | component | 28 | reviewed | `app-shells` | 1 of 1 | Hides extras so people can focus |

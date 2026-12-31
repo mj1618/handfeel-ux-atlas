@@ -87,10 +87,10 @@ Opens as the list, by day. The calendar is one press away and shows two weeks wi
 
 - [Year planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 - [Leave approval with team calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-approval-with-team-calendar.md): The request drawn on the team's calendar, with how many people are in each day.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
 - Alternative to [Week capacity grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
 - Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
-- Alternative to [Mark many days and people at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/mark-many-days-and-people.md): Pick days along the top and people down the side. Where they cross, leave is recorded in one go.
+- Alternative to [Days off shown in the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/days-off-in-the-plan.md) in Team and resource planners: Leave and holidays are hatched in the planning grid, and giving work to somebody who is away asks first.
 
 ## Tested by agents, not by people
 

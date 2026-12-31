@@ -3,7 +3,7 @@
 
 Mistakes are underlined as you write; press one to see the fix and change or ignore it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
 Rebuild it with the product's own components. 
 
 - Best for: Text that customers will read, written by people who know what they want to say.
@@ -87,7 +87,7 @@ The card stands at the bottom edge and the page scrolls so that the word stays i
 - [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
 - [Suggested corrections list](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/suggested-corrections-list.md) in Versions and suggested changes: A list beside the text gives each mistake, the reason and better wordings to choose from.
 - Alternative to [Notes from an AI reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/notes-from-an-ai-reader.md): Choose who reads your text. That reader leaves notes beside it and never changes a word.
-- Alternative to [Uncertain words marked in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/uncertain-words-marked.md) in AI warnings and limits: Doubtful words are shaded in the text. Press one to choose another reading or type it.
+- Alternative to [Synonym picker (other words for this one)](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/other-words-for-this.md): Double-click a word: other words grouped by meaning. Press one and it takes its place.
 
 ## Tested by agents, not by people
 

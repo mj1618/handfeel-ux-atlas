@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time to get there: the way is worked out, blocked in the calendar, and you are told when to leave</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ed { max-width: 1080px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-5) var(--sp-10); align-items: start; } .ed p { margin: 0; }
+  .head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: end; } .head h1 { flex: 1 1 100%; margin: 0; color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .name { flex: 1 1 260px; min-width: 0; height: 48px; padding: 0; border: 0; border-bottom: 2px solid var(--line-field); border-radius: 0; background: none; color: var(--text); font: var(--fw-strong) var(--fs-24)/32px var(--font-ui); letter-spacing: -.015em; outline: 0; } .name:focus { border-color: var(--accent); }
+  .main { display: grid; gap: var(--sp-5); min-width: 0; } .when { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); } .when > * { min-width: 0; }
+  .way { border-top: 1px solid var(--line-press); padding-top: var(--sp-5); display: grid; gap: var(--sp-5); } .way h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .go b { display: block; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .go b.is-warn, .is-warn { color: var(--warn); }
+  .by { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); margin: 0; padding: 0; min-width: 0; overflow: hidden; } .by label { position: relative; min-height: 56px; padding: 6px 4px; display: grid; justify-items: center; align-content: center; text-align: center; cursor: pointer; } .by label + label { border-left: 1px solid var(--line); } .by input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .by b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .by span { font-size: var(--fs-13); color: var(--text-muted); } .by label:hover { background: var(--wash-1); } .by label:has(:checked) { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .by label:first-of-type:has(:checked) { border-radius: var(--r-md) 0 0 var(--r-md); } .by label:last-of-type:has(:checked) { border-radius: 0 var(--r-md) var(--r-md) 0; } .by label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: -5px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); } .row > * { min-width: 0; }
+  .fix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .day { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .day h2 { margin: 0; padding: 12px 16px; font-size: var(--fs-14); line-height: 20px; border-bottom: 1px solid var(--line); }
+  .hrs { position: relative; height: 560px; --h: 80px; background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--h)); } .hrs time { position: absolute; left: 0; width: 56px; padding: 4px 8px 0 0; text-align: right; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .e { position: absolute; left: 64px; right: 8px; border-radius: var(--r-sm); padding: 4px 10px; overflow: hidden; background: var(--surface-2); font-size: var(--fs-13); line-height: 18px; transition: top var(--dur-2) var(--ease-out), height var(--dur-2) var(--ease-out); } .e b { display: block; font-weight: var(--fw-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .e.new { background: var(--primary); color: var(--on-primary); border-radius: 0 0 var(--r-sm) var(--r-sm); } .e.new.solo { border-radius: var(--r-sm); }
+  .e.tr { border: 1.5px dashed var(--accent); color: var(--text); background: repeating-linear-gradient(135deg, var(--wash-accent) 0 6px, var(--surface) 6px 12px); border-radius: var(--r-sm) var(--r-sm) 0 0; padding: 0 10px; display: flex; align-items: center; } .e.tr.home { border-radius: 0 0 var(--r-sm) var(--r-sm); } .e.tr span { background: var(--surface); border-radius: 3px; padding: 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .e.tr.hit { border-color: var(--warn); }
+  .tell { display: flex; gap: var(--sp-4); align-items: flex-start; padding: var(--sp-4); border-radius: var(--r-lg); box-shadow: var(--shadow); background: var(--surface-float); } .tell > div { flex: 1; min-width: 0; } .tell b { display: block; font-size: var(--fs-16); line-height: 24px; } .tell .fix { margin-top: 12px; }
+  @media (max-width: 900px) { .ed { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { html { scroll-padding-bottom: 88px; } .ed { padding: var(--sp-4) var(--sp-4) 96px; } .when { grid-template-columns: 1fr 1fr; } .when > :first-child { grid-column: 1 / -1; } .acts { position: fixed; z-index: 5; inset: auto 0 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .acts .ui-btn { width: 100%; min-height: 48px; } .row { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <div class="tell" id="tell" role="status" style="grid-column:1/-1" hidden></div>
+  <header class="head"><h1 id="mode">New event</h1><input class="name" id="title" aria-label="Title" placeholder="Add a title" maxlength="90"><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save</button></div></header>
+  <div class="main">
+    <div class="when"><div class="ui-field"><label class="ui-label" for="day">Day</label><div class="ui-control" data-ui-date id="dayb"><input class="ui-input" id="day" data-value="2026-12-30" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="a">Starts</label><span class="ui-select"><select id="a"></select></span></div><div class="ui-field"><label class="ui-label" for="b">Ends</label><span class="ui-select"><select id="b"></select></span></div></div>
+    <div class="ui-field"><label class="ui-label" for="where">Place</label><div class="ui-combo" data-ui-combo data-ui-create="Use “{}”" id="whereb"><div class="ui-control"><i data-ui-icon="map-pin"></i><input class="ui-input" id="where" placeholder="A room or an address"></div><div class="ui-listbox" role="listbox" aria-label="Places"><div class="ui-option" role="option" data-value="school" data-label="Bellbird Primary School, 12 Orchard Road"><span class="ui-two"><span>Bellbird Primary School</span><small>12 Orchard Road</small></span></div><div class="ui-option" role="option" data-value="gym" data-label="Peak Fitness Equipment, 240 Canal Street"><span class="ui-two"><span>Peak Fitness Equipment</span><small>240 Canal Street</small></span></div><div class="ui-option" role="option" data-value="room" data-label="Meeting room"><span class="ui-two"><span>Meeting room</span><small>Here at the clinic</small></span></div></div></div></div>
+    <section class="way" id="way" aria-labelledby="wh"></section>
+  </div>
+  <section class="day" aria-labelledby="dh"><h2 id="dh"></h2><div class="hrs" id="hrs"></div></section>
+</main>
+<script>
+/* ---- shared by all event forms: one clinic, its week, and how times are written ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { iso, fromIso, addDays, addMonths, MONTHS, DAYS } = ui.date, esc = ui.escape;
+const TODAY = ui.date.today(), T = iso(TODAY), NOW = 10 * 60 + 40; // the clock in this demo stands at 10:40 am
+const mins = (t) => { const [h, m] = t.split(':'); return h * 60 + +m; };
+const PEOPLE = { dana: ['Dana Whitlock', 'Practice manager', 1], marcus: ['Marcus Adeyemi', 'Physiotherapist', 2], priya: ['Priya Raghunathan', 'Physiotherapist', 3], jo: ['Jo Castellano', 'Front desk', 4], tim: ['Tim Okonkwo-Reyes', 'Accounts', 5] };
+const nameOf = (id) => PEOPLE[id]?.[0] ?? id, first = (id) => nameOf(id).split(' ')[0];
+const initials = (id) => nameOf(id).split(/[ -]/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const HOLIDAYS = { '2027-01-01': "New Year's Day", '2027-01-26': 'Australia Day', '2027-03-26': 'Good Friday', '2027-03-29': 'Easter Monday', '2027-04-26': 'Anzac Day holiday', '2027-06-14': "King's Birthday", '2027-12-27': 'Christmas Day holiday', '2027-12-28': 'Boxing Day holiday', '2028-01-03': "New Year's Day holiday", '2028-01-26': 'Australia Day' };
+let nextId = 1;
+const ev = (title, day, start, end, who, where = '') => ({ id: nextId++, title, day, start: mins(start), end: mins(end), who, where });
+/* words */
+const hm = (m, half = true) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}${half ? (m % 1440 < 720 ? '\u00a0am' : '\u00a0pm') : ''}`;
+const boxTime = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`; // as the time box writes it
+const readTime = (s) => { const m = /^(\d+):(\d\d) (am|pm)$/.exec(s ?? ''); return m ? (m[1] % 12) * 60 + +m[2] + (m[3] === 'pm' ? 720 : 0) : null; };
+const span = (a, b) => `${hm(a, (a < 720) !== (b < 720))} – ${hm(b)}`;
+const dur = (m) => [Math.floor(m / 60) ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ') || '0 min';
+const shortDay = (d) => `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+const longDay = (d, year) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${year ? ` ${d.getFullYear()}` : ''}`;
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+const small = () => innerWidth <= 640;
+
+/* ---- this option ---- */
+/* minutes from each start to each place: car, train or bus, bike, on foot. A made-up town. */
+const WAYS = { car: 'Car', transit: 'Train, bus', bike: 'Bike', foot: 'On foot' }, MIN = { school: { cafe: [18, 34, 26, 64], work: [12, 21, 15, 38], home: [27, 46, 41, 118] }, gym: { cafe: [9, 17, 11, 29], work: [14, 25, 19, 47], home: [22, 39, 33, 96] } };
+const PLACE = { school: 'Bellbird Primary School, 12 Orchard Road', gym: 'Peak Fitness Equipment, 240 Canal Street', room: 'Meeting room' }, FROM = { cafe: 'the lunch before, Weir Street Café', work: 'work', home: 'home' };
+const WEEK = [ev('Treadmill service, Peak Fitness Equipment', '2026-12-30', '9:00', '10:30', ['dana']), { ...ev('Lunch with Kestrel Dental', '2026-12-30', '12:30', '13:30', ['dana'], 'Weir Street Café'), at: 'cafe' }, ev('Team meeting', '2026-12-28', '9:00', '9:30', ['dana']), ev('Supervision with Marcus', '2026-12-29', '11:30', '12:30', ['dana']), ev('Stocktake', '2026-12-31', '9:00', '12:00', ['dana'])];
+const v = { title: 'First aid talk for teachers', day: '2026-12-30', a: 855, b: 915, place: 'school', from: 'cafe', by: 'car', park: 5, hand: null, back: false, warn: 10, slow: 0, saved: false };
+if (ui.state === 'too-tight') { v.a = 825; v.b = 885; v.by = 'transit'; } if (ui.state === 'by-hand') v.hand = 40; if (ui.state === 'nothing-to-travel') v.place = 'room'; if (ui.state === 'way-back') v.back = true; if (ui.state === 'traffic') { v.slow = 9; v.saved = true; } if (ui.state === 'address-not-found') v.place = 'Old boathouse';
+const known = () => MIN[v.place], sameDay = () => WEEK.filter((e) => e.day === v.day), before = () => sameDay().filter((e) => e.end <= v.a).sort((x, y) => y.end - x.end)[0];
+const mode = (m, from = v.from) => known()[from][Object.keys(WAYS).indexOf(m)], extra = (m) => (m === 'car' ? v.park + v.slow : 0);
+const need = () => (v.place === 'room' || !v.place ? 0 : v.hand ?? (known() ? mode(v.by) + extra(v.by) : 0)), leave = () => v.a - need();
+const hit = () => sameDay().filter((e) => e.end > leave() && e.start < v.a).sort((x, y) => y.end - x.end)[0];
+function starts() { const prev = before(); const o = []; if (prev?.at && v.a - prev.end < 180) o.push(prev.at); o.push('work', 'home'); if (!o.includes(v.from) || v.auto) v.from = o[0]; return o; }
+const opts = (sel, list, on) => { $(sel).innerHTML = list.map((m) => `<option value="${m}" ${m === on ? 'selected' : ''}>${hm(m)}${sel === '#b' ? `, ${dur(m - v.a)}` : ''}</option>`).join(''); };
+function times() { const r = (a, z) => { const o = []; for (let m = a; m <= z; m += 15) o.push(m); return o; }; opts('#a', r(420, 1140), v.a); opts('#b', r(v.a + 15, v.a + 240), v.b); }
+function way() {
+  const box = $('#way'), n = need(), l = leave(), h = n && hit(), o = known() ? starts() : [];
+  if (!v.place || v.place === 'room') { box.innerHTML = `<h2 id="wh">Time to get there</h2><p class="ui-muted">${v.place ? 'None. The meeting room is where you work.' : 'Add a place, and the way there is worked out.'}</p>`; return; }
+  const say = !n ? '<p class="ui-muted">Type how long it takes.</p>' : `<div class="go"><b class="${h ? 'is-warn' : ''}">Leave at ${hm(l)}</b><p>${v.hand != null ? `${dur(n)}, typed by you` : `${dur(mode(v.by))} ${{ car: 'by car', transit: 'by train or bus', bike: 'by bike', foot: 'on foot' }[v.by]}${v.by === 'car' && v.slow ? `, <span class="is-warn">${v.slow} min more in traffic</span>` : ''}${v.by === 'car' ? `${v.slow ? ',' : ' and'} ${v.park} min to park` : ''}`}</p>${h ? `<p class="is-warn" style="margin-top:4px">${esc(h.title)} ends ${h.end > l ? `at ${hm(h.end)}, ${dur(h.end - l)} too late` : ''}.</p><div class="fix">${fixes(h).map((f, i) => `<button class="ui-btn ui-btn--sm" type="button" data-fix="${i}">${f.t}</button>`).join('')}</div>` : ''}</div>`;
+  box.innerHTML = `<h2 id="wh">Time to get there</h2><div id="ans" role="status">${known() ? say : `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">No address for “${esc(v.place)}”</p><p>Choose one from the list, or type the minutes yourself.</p></div></div>${n ? say : ''}`}</div>
+    ${v.hand == null && known() ? `<div class="ui-field"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from">${o.map((k) => `<option value="${k}" ${k === v.from ? 'selected' : ''}>${FROM[k][0].toUpperCase() + FROM[k].slice(1)}</option>`).join('')}</select></span></div>
+    <fieldset class="by"><legend class="ui-sr">How you go</legend>${Object.entries(WAYS).map(([k, t]) => `<label><input type="radio" name="by" value="${k}" ${k === v.by ? 'checked' : ''}><b>${dur(mode(k) + extra(k))}</b><span>${t}</span></label>`).join('')}</fieldset>` : `<div class="ui-field" style="max-width:220px"><label class="ui-label" for="hand">Minutes on the way</label><div class="ui-control"><input class="ui-input ui-input--num" id="hand" inputmode="numeric" value="${v.hand ?? ''}"><span class="ui-control__affix">min</span></div></div>`}
+    <div class="row"><div class="ui-field"><label class="ui-label" for="warn">Tell me</label><span class="ui-select"><select id="warn">${[[0, 'When I have to leave'], [10, '10 min before I have to leave'], [30, '30 min before I have to leave'], [-1, 'Not at all']].map(([k, t]) => `<option value="${k}" ${k === v.warn ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>${v.hand == null && v.by === 'car' && known() ? `<div class="ui-field"><label class="ui-label" for="park">Time to park</label><span class="ui-select"><select id="park">${[0, 5, 10, 15].map((k) => `<option value="${k}" ${k === v.park ? 'selected' : ''}>${k ? `${k} min` : 'None'}</option>`).join('')}</select></span></div>` : ''}</div>
+    <div class="ui-stack ui-stack--sm"><label class="ui-choice"><input class="ui-check" type="checkbox" id="back" ${v.back ? 'checked' : ''}><span>Block the way back to work too</span></label>${known() ? `<button class="ui-btn ui-btn--link" type="button" id="own" style="justify-self:start;align-self:start">${v.hand == null ? 'Type the minutes myself' : 'Work it out for me'}</button>` : ''}</div>`;
+}
+/* what would make it fit: another way of going, a later start */
+function fixes(h) { const o = [], late = Math.ceil((h.end + need() - v.a) / 15) * 15; if (v.hand == null && known()) { const k = Object.keys(WAYS).filter((m) => m !== v.by && mode(m) + extra(m) <= v.a - h.end).sort((x, y) => mode(x) - mode(y))[0]; if (k) o.push({ t: `${{ car: 'Go by car', transit: 'Take the train or bus', bike: 'Take the bike', foot: 'Walk' }[k]}, ${dur(mode(k) + extra(k))}`, f: () => { v.by = k; } }); } o.push({ t: `Start at ${hm(v.a + late)}`, f: () => { v.a += late; v.b += late; } }); return o; }
+const backMin = () => (v.back && need() ? (v.hand ?? mode(v.by, 'work') + 0) : 0);
+function day() {
+  const lo = Math.max(0, Math.min(Math.floor(Math.min(leave(), ...(before() && v.a - before().end < 200 ? [before().start] : []), ...(hit() ? [hit().start] : [])) / 60) * 60, v.a - 120)), top = (m) => ((m - lo) / 60) * 80, h = (a, b) => `top:${top(a) + 1}px;height:${Math.max(16, ((b - a) / 60) * 80 - 2)}px`;
+  $('#dh').textContent = longDay(fromIso(v.day)); const n = need(), k = backMin();
+  $('#hrs').innerHTML = Array.from({ length: 7 }, (_, i) => `<time style="top:${i * 80}px">${hm(lo + i * 60)}</time>`).join('') + sameDay().filter((e) => e.end > lo && e.start < lo + 420).map((e) => `<div class="e" style="${h(Math.max(lo, e.start), e.end)}"><b>${esc(e.title)}</b>${span(e.start, e.end)}</div>`).join('')
+    + (n ? `<div class="e tr ${hit() ? 'hit' : ''}" style="${h(leave(), v.a)}"><span>${dur(n)} to get there</span></div>` : '') + `<div class="e new ${n ? '' : 'solo'}" style="${h(v.a, v.b)}"><b>${esc(v.title) || 'New event'}</b>${span(v.a, v.b)}</div>` + (k ? `<div class="e tr home" style="${h(v.b, v.b + k)}"><span>${dur(k)} back to work</span></div>` : '');
+}
+function draw() { const f = document.activeElement, id = f?.id, r = f?.name === 'by' ? f.value : null; times(); way(); day(); $('#save').textContent = v.saved ? 'Save change' : 'Save'; $('#mode').textContent = v.saved ? 'Change event' : 'New event'; if (r) $(`[name=by][value=${r}]`)?.focus(); else if (id && id !== 'title' && f !== $('#' + id)) $('#' + id)?.focus(); }
+$('#title').oninput = (e) => { v.title = e.target.value; day(); };
+$('#a').onchange = (e) => { const len = v.b - v.a; v.a = +e.target.value; v.b = v.a + len; draw(); }; $('#b').onchange = (e) => { v.b = +e.target.value; draw(); };
+$('#dayb').addEventListener('ui:change', (e) => { if (e.detail.value) { v.day = e.detail.value; draw(); } });
+$('#whereb').addEventListener('ui:change', (e) => { v.place = e.detail.value ?? ''; if (known()) v.hand = null; draw(); });
+$('#way').addEventListener('change', (e) => { const t = e.target; if (t.name === 'by') v.by = t.value; else if (t.id === 'from') v.from = t.value; else if (t.id === 'park') v.park = +t.value; else if (t.id === 'warn') { v.warn = +t.value; return; } else if (t.id === 'back') v.back = t.checked; else return; draw(); });
+$('#way').addEventListener('input', (e) => { if (e.target.id !== 'hand') return; const n = Math.min(480, +e.target.value.replace(/\D/g, '')); v.hand = n || (known() ? 0 : null); const l = need() ? leave() : 0; const s = $('#ans'); const h = l && hit(); s.innerHTML = need() ? `<div class="go"><b class="${h ? 'is-warn' : ''}">Leave at ${hm(l)}</b><p>${dur(need())}, typed by you</p>${h ? `<p class="is-warn">${esc(h.title)} ends at ${hm(h.end)}, ${dur(h.end - l)} too late.</p>` : ''}</div>` : '<p class="ui-muted">Type how long it takes.</p>'; day(); });
+$('#way').addEventListener('click', (e) => { const f = e.target.closest('[data-fix]'); if (f) { fixes(hit())[+f.dataset.fix].f(); draw(); ($('[name=by]:checked') || $('#a')).focus(); } if (e.target.closest('#own')) { v.hand = v.hand == null ? need() : null; draw(); ($('#hand') || $('[name=by]:checked')).focus(); $('#hand')?.select(); } });
+$('#save').onclick = () => { if (!v.title.trim()) { $('#title').focus(); return ui.toast('Give it a title', { kind: 'bad' }); } v.saved = true; $('#tell').hidden = true; draw(); const n = need(); ui.toast(n ? `Saved. ${v.warn < 0 ? `Leave at ${hm(leave())}` : `We tell you at ${hm(leave() - v.warn)} to leave at ${hm(leave())}`}` : 'Saved', { kind: 'good' }); };
+document.addEventListener('ui:state', () => { $('#title').value = v.title; queueMicrotask(() => $('#whereb').uiSet(v.place)); draw(); if (ui.state === 'traffic') { $('#tell').hidden = false; $('#tell').innerHTML = `${ui.icon('clock')}<div><b>Leave in 10 minutes, at ${hm(leave())}</b><p>There is more traffic than usual on the way to Bellbird Primary School. That is ${v.slow} min earlier than planned.</p><div class="fix"><button class="ui-btn ui-btn--sm" data-t="late">Tell them I may be late</button><button class="ui-btn ui-btn--sm" data-t="off">I am on my way</button></div></div>`; } });
+$('#tell').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; $('#tell').hidden = true; $('#title').focus({ preventScroll: true }); ui.toast(b.dataset.t === 'late' ? 'Bellbird Primary School knows you may be a few minutes late' : 'No more reminders for this one'); });
+</script>
+</body>
+</html>

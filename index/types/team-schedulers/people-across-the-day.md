@@ -3,7 +3,7 @@
 
 A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dispatchers who give out jobs all day to five to sixty people: repairs, home services, support desks, warehouses.
@@ -106,4 +106,4 @@ Each person is a row of name, free time and a thin line of the day: busy in blue
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
 - Alternative to [Week capacity grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/week-capacity.md): People by days, and each cell says how many hours are left. No start times, only what still fits.
 - Alternative to [Room and resource timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/stays-across-weeks.md): Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
-- Alternative to [Swimlane board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
+- Alternative to [Days off shown in the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/days-off-in-the-plan.md): Leave and holidays are hatched in the planning grid, and giving work to somebody who is away asks first.

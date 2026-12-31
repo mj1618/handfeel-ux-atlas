@@ -3,7 +3,7 @@
 
 A week by hours, darker when more followers are online, with the best three marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who plans posts ahead.

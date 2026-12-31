@@ -3,7 +3,7 @@
 
 Only the entries that look wrong, each with proof, a fix and what it does to the tax.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Books that are mostly right, and people who check many returns
@@ -77,3 +77,4 @@ Problem, proof, effect, then two buttons side by side. Tax names in the proof ar
 - [Exceptions-only review](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
 - [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
 - Alternative to [Step-by-step tax return](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/step-by-step-return.md): One plain question per page, with your figures under it, and the amount to pay always shown.
+- Alternative to [E-invoice status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/invoices-sent-to-the-tax-office.md): Every invoice with the answer of the tax office. Refused ones are on top, with the reason and a fix.

@@ -3,7 +3,7 @@
 
 People by days, and each cell says how many hours are left. No start times, only what still fits.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies, workshops and project teams who plan a week or two ahead and think in hours and days.
@@ -97,4 +97,5 @@ Days are five buttons across the top with the hours free that day, or â€œ2 fitâ€
 - [Staff day timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/people-across-the-day.md): A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
 - [Team absence calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/team-absence-calendar.md) in Leave and absence: A row per person across four weeks, with a bar when they are away. Or a list by day.
 - Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
-- Alternative to [Load planning by vehicle](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/load-planning-by-vehicle.md) in Logistics and delivery pages: Orders without a van at the left, every van drawn with its pallets at the right. Choose an order and see where it fits.
+- Alternative to [Days off shown in the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/days-off-in-the-plan.md): Leave and holidays are hatched in the planning grid, and giving work to somebody who is away asks first.
+- Alternative to [Overbooking warnings with a list to solve](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/warns-when-too-much.md): Take a job and days turn red where it is too much, green where it fits best. A list keeps the conflicts.

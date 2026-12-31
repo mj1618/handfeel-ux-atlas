@@ -3,7 +3,7 @@
 
 Deals as rows under each stage. Change stage, value or date in the row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Long pipelines, sales managers, and anybody who corrects many deals in one go.
@@ -92,6 +92,7 @@ Each deal is a short row: tick box, company and what they want, value at the rig
 - [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - Alternative to [Companies list by owner](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/companies-list.md) in Customer, company and lead lists: Firms grouped by who looks after them, with people, open deals and last contact.
 - Alternative to [Candidate pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/candidate-pipeline-board.md) in Hiring and performance reviews: A column for each stage; moving a card also decides what the candidate is told.
+- Alternative to [Forecast by person: sure, likely, possible](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/sure-likely-possible.md): One row per seller with three sums that add up. Drag a deal to likely or sure.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Two text fields, about you and how to answer, with an example that shows the difference.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants used by one person for many things.
@@ -82,5 +82,6 @@ Fields first, then the example below them. The save bar stays at the bottom of t
 - [AI memory manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-memory-manager.md): A list of all it remembers: find, correct or forget one, and a notice in the chat when it learns.
 - [Settings with a test chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
 - [AI project workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
+- Alternative to [Skills the AI can load](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/skills-it-can-load.md): A list of know-how documents, each with a switch. The AI opens the right one and says so.
 - Alternative to [Tone presets with sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/tone-presets-and-sliders.md) in Building a chatbot: Pick a named voice, move three sliders, and read a real answer change.
 - Alternative to [Voice learned from your texts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/voice-from-your-texts.md) in Building a chatbot: Paste replies that sound right; it lists what it learned, with your own words as proof.

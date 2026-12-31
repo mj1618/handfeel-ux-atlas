@@ -3,7 +3,7 @@
 
 Short boxes in a row that are read as one answer, such as a number and its unit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weight and unit, sort codes, area code and number, hours and minutes, expiry dates.
@@ -78,3 +78,4 @@ Stays in one row, with the number keyboard. The boxes are at least 44 px high.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
 - [Expiry date field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/expiry-date-field.md) in ID, tax, PIN, expiry date and number plate fields: Month and year in one box, as printed, read back in words.
+- Alternative to [IP address and network field (CIDR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/network-address-with-range.md): Type an address with its size and read the first, the last and how many it covers.

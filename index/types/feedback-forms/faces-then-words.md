@@ -3,7 +3,7 @@
 
 Press one of five faces. That counts as an answer, and a comment field opens under it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One new feature or one finished task, when you want many quick answers

@@ -4,7 +4,7 @@
 Know whether the money will last, and change course while there is time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: budget vs actual, budget tracker, cash flow forecast, cash flow projection, spending limits, variance report, what-if planning, envelope budgeting, zero-based budget, budget planner, 13-week cash flow, runway, safe to spend, affordability check.
+8 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: budget vs actual, budget tracker, cash flow forecast, cash flow projection, spending limits, variance report, what-if planning, envelope budgeting, zero-based budget, budget planner, 13-week cash flow, runway, safe to spend, affordability check, scenario manager, scenario planning, what-if cases, best case worst case.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a household, club or small team shares out money it already has: **Envelope budgeting** (`envelope-budgeting`). Nobody plans with money that has not come in, and going over means choosing where it comes from.
 - If a bookkeeper or a lender needs the weeks in figures: **13-week cash flow table** (`thirteen-week-table`). Each figure opens to the payments in it, and it adds up from the first balance to the last.
 - If people ask about one purchase, not about the whole plan: **Affordability check** (`affordability-check`). They type an amount and get a day. Put it beside a forecast, which it needs underneath.
+- If a big decision depends on things nobody knows yet, such as an order or a late customer: **Named scenarios** (`named-scenarios`). The guesses are kept apart under names, and the same few figures show what each one does to the bank.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Envelope budgeting | What is this money for? | Money you have today | High: every week | Good after the first month | Very good | Medium |
 | 13-week cash flow table | What moves in which week? | 13 weeks, by kind | Medium: checked each week | Fair: many figures | Fair: week by week | High |
 | Affordability check | Can we buy this, and when? | One purchase | None, uses the forecast | Best: yes, no, or a date | Very good | Medium on top of a forecast |
+| Named scenarios | What if it goes worse? | The same 13 weeks, several ways | Low: change a few guesses | Good: three names, one figure | Good: one scenario at a time | Medium on top of a forecast |
 
 ## Options
 
@@ -65,6 +67,11 @@ Weeks across, money in and out down the side; press a figure to see or move its 
 
 Type what something costs; it says yes, no, or the first day you can pay for it. Best for: Owners and managers with one question: can we buy this, and when?. Avoid when: The forecast underneath is poor, or purchases are small and frequent: use limits.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/affordability-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/affordability-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/affordability-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/affordability-check.html)
+
+### 8. Named scenarios (`named-scenarios`)
+
+Careful, Likely and Good: the same forecast with other guesses. Switch, change one, or set them side by side. Best for: Owners who decide on a hire, a loan or a large order and want to see the bad case first. Avoid when: There is no forecast yet, or the question is about one single purchase.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/named-scenarios.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/named-scenarios.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/named-scenarios-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/named-scenarios.html)
 
 ## Pitfalls
 

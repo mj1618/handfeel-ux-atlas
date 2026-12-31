@@ -88,3 +88,4 @@ One column. The box with the button comes last, after the four places. The answe
 - [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md): Add what a booking needs beside the time: how, with what, what it costs and what a late change costs.
 - [Saved travellers](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/saved-travellers.md): Tick who comes along. Names, birth dates and passports are already there.
 - [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight or car is now, whether it is late, and what to do next.
+- Alternative to [Support needs question (help or format)](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/help-you-need.md) in Fields for hard-to-type things: Tick an interpreter, large print or step-free access, or write it. Next time you only confirm.

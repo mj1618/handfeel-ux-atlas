@@ -76,4 +76,4 @@ First the open tasks with ticks, then one block per person with their days in or
 
 - [Automatic plan as a draft with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan/draft-with-reasons.md): The computer gives every task a person and a date, and says why. You change what you know better.
 - [Lock tasks and replan the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan/lock-and-replan.md): Put a lock on what must stay, press Replan, and see which other tasks would move where.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice

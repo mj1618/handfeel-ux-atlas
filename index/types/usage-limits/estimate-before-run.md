@@ -3,7 +3,7 @@
 
 Beside the button stands what this run will cost, and it changes with every setting.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 - Best for: AI jobs, enrichment, exports and bulk sends that are paid by use, where settings change the price a lot.

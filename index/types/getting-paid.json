@@ -3,7 +3,7 @@
  "name": "Payments in and reminders",
  "section": "accounting",
  "job": "Let a business see who owes it money, record what came in, and ask for the rest.",
- "summary": "See all payments, record one, see who owes by age, spread a payment over invoices, and send reminders.",
+ "summary": "See payments, record one, see who owes, spread one over invoices, send reminders, and charge for late ones.",
  "usefulness": 66,
  "aka": [
   "accounts receivable",
@@ -32,7 +32,15 @@
   "failed payments",
   "declined card",
   "payment details",
-  "transactions"
+  "transactions",
+  "late fee",
+  "late fees",
+  "late payment interest",
+  "penalty settings",
+  "late fee rules",
+  "statutory interest calculator",
+  "interest calculator",
+  "finance charge"
  ],
  "tags": [
   "invoices",
@@ -79,6 +87,11 @@
    "if": "Emails no longer help and somebody has to call",
    "use": "collections-call-list",
    "because": "It says who is next, why, and brings people back on the day they promised."
+  },
+  {
+   "if": "Your terms allow a charge for late payment, and somebody has to work it out",
+   "use": "late-fee-and-interest",
+   "because": "It counts days and interest for each invoice, shows the sum, and a person adds or waives it."
   }
  ],
  "compare": {
@@ -146,6 +159,14 @@
     "Low: a person decides",
     "Good, call with one tap",
     "Medium"
+   ],
+   "late-fee-and-interest": [
+    "A late invoice",
+    "What they owe on top",
+    "A press per late invoice",
+    "Low: checks terms, free days",
+    "Good, list then the working",
+    "Medium: days and part payments"
    ]
   }
  },
@@ -332,6 +353,30 @@
    "publisher": "Stripe",
    "howUsed": "A disputed payment has a day to answer by; without an answer it is lost. Proof is sent once.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Late commercial payments: charging interest on a commercial debt",
+   "url": "https://www.gov.uk/late-commercial-payments-interest-debt-recovery/charging-interest-commercial-debt",
+   "publisher": "GOV.UK",
+   "howUsed": "The yearly interest is divided by 365 and multiplied by the days. Basis for the working shown in late-fee-and-interest. The rates in the demo are invented.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Set up finance charge terms",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-finance-charges",
+   "publisher": "Microsoft",
+   "howUsed": "Rate, days of grace, least amount and an extra fee are one rule; days of grace decide if something is charged, not from when interest counts. Basis for the rule.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to delete a late fee rule",
+   "url": "https://help.rentredi.com/en/articles/12532878-how-to-delete-a-late-fee-rule",
+   "publisher": "RentRedi",
+   "howUsed": "Late fees are a rule that is set once and can be taken away again. Basis for the rule view.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1305,6 +1350,131 @@
     731
    ],
    "previewPhone": "web/accounting/getting-paid/previews/collections-call-list-phone.jpg"
+  },
+  {
+   "id": "late-fee-and-interest",
+   "name": "Late fee and interest",
+   "usefulness": 42,
+   "origin": "sourced",
+   "idea": "Late invoices with fee and interest worked out by day. Add it or waive it; the rule stands beside.",
+   "bestFor": "Businesses, landlords and clubs whose terms say that late payers are charged.",
+   "avoidWhen": "The terms say nothing about it, or the law does not allow it for these customers.",
+   "tradeoffs": {
+    "gains": [
+     "The working is in sight, so the customer can check it",
+     "A person decides for each invoice, and a good customer can be let off",
+     "The rule and the words on the invoice always agree"
+    ],
+    "costs": [
+     "Can cost more goodwill than it brings",
+     "What is allowed differs by country and by contract",
+     "Part payments and changed rates make the sums hard"
+    ]
+   },
+   "seenIn": [
+    "Dynamics 365 Business Central",
+    "RentRedi"
+   ],
+   "spec": {
+    "anatomy": [
+     "Switch: late invoices, or your rule",
+     "A sentence: how many to decide, and the sum",
+     "List: customer, number, days late, open sum, the charge, and what was decided",
+     "Beside it: \"If they pay on\" with a date, the open sum, interest with its days, the late fee, what they pay",
+     "One filled button that names the sum, and \"Waive it\"",
+     "The rule as three sentences with fields, an example on $1,000.00, and the words for new invoices",
+     "At the end: rates are invented, not legal advice"
+    ],
+    "flow": [
+     "Open a late invoice. The working stands there",
+     "Take off the fee or the interest with a tick",
+     "Press \"Add $79.85 today\", or waive it. The next one to decide gets the focus",
+     "Move the date to tell a customer on the phone what it would be on Friday",
+     "Change the rule: the example and the printed words follow while typing"
+    ],
+    "behaviour": [
+     "Nothing is added by itself",
+     "Within the free days nothing is charged; after them interest counts from the due date, unless the rule says otherwise",
+     "After a part payment the days are cut: each stretch has its own sum",
+     "An invoice whose terms do not say it cannot be charged; the page offers a reminder instead",
+     "Interest is on the invoice only, never on earlier interest or fees",
+     "Added sums stay as they are when the rule changes",
+     "Add and waive can be undone"
+    ],
+    "states": [
+     "Default: four to decide",
+     "Rule: three sentences, an example, the printed words",
+     "Part paid: two stretches of days",
+     "Free days: not charged yet, and until when",
+     "Not agreed: no charge, a reminder instead",
+     "Added: goes out with the next reminder",
+     "Waived: they owe only the invoice"
+    ],
+    "keyboard": [
+     "Arrow keys move through the list and show each working",
+     "Enter presses the button in focus; after a decision the next open invoice has the focus",
+     "The date takes typing, such as fri or 31 jan"
+    ],
+    "phone": "The list comes first; pressing an invoice goes to its working below. The rule is one column.",
+    "a11y": [
+     "The list marks the open invoice as current",
+     "A new date is read aloud with the new sum",
+     "Each sum of the rule has a name of its own",
+     "The state is written, not only coloured"
+    ],
+    "copy": [
+     "\"Waive it\", and \"They owe only the invoice\"",
+     "Write the days out: \"52 days on $3,850.00\"",
+     "\"Charge nothing for the first 14 days\", not \"Grace period\"",
+     "No threats: say what it is and how it was worked out"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Press a late invoice, see the sum, add it or let it go"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"What does Bellbird owe if they pay on Friday?\" says invoice, interest and fee"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "The working as a small table on the reminder letter"
+    }
+   ],
+   "alternatives": [
+    "getting-paid/payment-reminder-schedule",
+    "getting-paid/who-owes-by-age"
+   ],
+   "states": [
+    "default",
+    "rule",
+    "part-paid",
+    "free-days",
+    "not-agreed",
+    "added",
+    "waived"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "property",
+    "booking",
+    "education"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/getting-paid/late-fee-and-interest.html",
+   "preview": "web/accounting/getting-paid/previews/late-fee-and-interest.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/accounting/getting-paid/previews/late-fee-and-interest-phone.jpg"
   }
  ],
  "created": "2026-12-28",

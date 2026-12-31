@@ -4,7 +4,7 @@
 Move money to the right person and know what is really available.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: person to person payment, P2P payment, pay a friend, request money, money request, account balance, available balance, balance card, wallet balance, currency exchange, exchange rate calculator, currency transfer calculator, limit order, auto exchange, account opening, open a bank account.
+9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: person to person payment, P2P payment, pay a friend, request money, money request, account balance, available balance, balance card, wallet balance, currency exchange, exchange rate calculator, currency transfer calculator, limit order, auto exchange, account opening, open a bank account, scam warning, payment scam warning, scam warning before paying, fraud pause, payment purpose check, cooling-off period, payment hold, settle up, split costs, shared expenses, group expenses, group balances, shared trip costs, who owes whom, split the bill.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If larger sums can wait for a better rate, or income comes in another currency: **Exchange at a target rate** (`target-rate-order`). It exchanges by itself at the rate you set, or each time money comes in.
 - If new customers sign up on a phone and need the full check first: **Open an account: one question per screen** (`open-account-one-question`). Seven easy screens that end with an account number.
 - If you may give a limited account before the ID check: **Open an account: checklist** (`open-account-checklist`). It works after a minute, and every step says what it opens.
+- If a payment looks risky: new account, large sum, unusual for this person: **Scam check before paying** (`scam-check-before-paying`). Two questions make people think, and the advice fits their answer. Show it only then.
+- If several people pay for each other on a trip or in a home: **Settle up in a group** (`settle-up-in-a-group`). Nobody has to do the sums, and nine debts become four payments.
 
 ## Compare
 
@@ -24,7 +26,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Send or request money | Pay or ask a person | The amount | About 4 | Wrong person | Best: one column | Medium: people, requests |
 | Account balance card | Know what can be spent | One large figure | None | Two figures get mixed up | Best: top of the screen | Low, if data is fresh |
 | Open an account: one question per screen | Become a customer | One question | About 20, seven screens | Blurred photo, wrong code | Best: made for it | High: ID checks |
+| Scam check before paying | Stop a risky payment | Two questions | About 3, slow on purpose | People learn to click past | Good: advice under the answers | Medium, plus rules for risk |
 | Currency converter: send, fee, rate, they get | Send abroad | Send and they get | About 3 | Rate changes meanwhile | Good: two fields | Medium: live rates |
+| Settle up in a group | Make a group even | What you owe | 2 to pay your share | An expense nobody added | Good: your share comes first | Medium: sums in cents |
 | Open an account: checklist | Become a customer | What works already | About 8, any day | Steps never finished | Good: steps fold open | High: levels, limits |
 | Several currencies at once | Know a price | Many amounts | None, just type | Old rates | Good: five rows | Low |
 | Exchange at a target rate | Wait for a better rate | Rate over 90 days | About 3 | It never happens | Fair: chart, then form | High: orders, rules |
@@ -46,22 +50,32 @@ One large figure: what you can really spend. Balance, pending and overdraft stan
 Seven short screens, one question each, from phone number to a working account number. Best for: New customers on a phone, who do it in one go. Avoid when: People who want to look around first, or lack their ID right now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/open-account-one-question.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/open-account-one-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/open-account-one-question-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/open-account-one-question.html)
 
-### 4. Currency converter: send, fee, rate, they get (`currency-converter`)
+### 4. Scam check before paying (`scam-check-before-paying`)
+
+Two questions before a risky payment, then advice that fits, and a button to hold it for a day. Best for: Banks, wallets and marketplaces, for the few payments that look unusual: a new account, a large sum, a changed bank account. Avoid when: Every payment gets it, or the payee is known and the sum is normal. A warning seen daily is not read.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/scam-check-before-paying.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/scam-check-before-paying.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/scam-check-before-paying-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/scam-check-before-paying.html)
+
+### 5. Currency converter: send, fee, rate, they get (`currency-converter`)
 
 Two linked amounts. Type in either; fee and rate stand between them. Best for: Sending or changing money: what leaves, what it costs, what arrives. Avoid when: Somebody only wants to know what a price is in their money: show several currencies.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/currency-converter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/currency-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/currency-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/currency-converter.html)
 
-### 5. Open an account: checklist (`open-account-checklist`)
+### 6. Settle up in a group (`settle-up-in-a-group`)
+
+Everybody adds what they paid. You see what you owe, and the fewest payments that make it even. Best for: Trips, shared homes, clubs and teams, where several people pay for each other over days or months. Avoid when: One bill is split once at the table. Then ask each person for their part.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/settle-up-in-a-group.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/settle-up-in-a-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/settle-up-in-a-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/settle-up-in-a-group.html)
+
+### 7. Open an account: checklist (`open-account-checklist`)
 
 The account works at once, with limits. A list of steps opens the rest, in any order. Best for: Products that may open a limited account first, and people without their ID at hand. Avoid when: The law wants the full check before an account exists.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/open-account-checklist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/open-account-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/open-account-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/open-account-checklist.html)
 
-### 6. Several currencies at once (`several-currencies`)
+### 8. Several currencies at once (`several-currencies`)
 
 A list of currencies. Type an amount in any row and all others follow. Best for: Travel, prices in shops, comparing offers from several countries. Avoid when: Sending money: the fee and a promised rate are missing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/several-currencies.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/several-currencies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/several-currencies-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/several-currencies.html)
 
-### 7. Exchange at a target rate (`target-rate-order`)
+### 9. Exchange at a target rate (`target-rate-order`)
 
 Set the rate you want on the chart. The money is exchanged by itself when it comes. Best for: People and small firms that change larger sums and can wait. Avoid when: The money is needed this week: change it now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/target-rate-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/target-rate-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/target-rate-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/target-rate-order.html)
@@ -76,9 +90,12 @@ Set the rate you want on the chart. The money is exchanged by itself when it com
 - The amount moves the cursor or loses digits when it is formatted at every key
 - A blurred ID is refused two days later instead of at once
 - Overdraft counted as money that is there
+- A scam warning on every payment. After a week nobody reads it. Ask only when something is unusual
+- A general warning with ten signs of fraud, instead of one sentence that fits what the person just said
+- Dividing an amount and losing a cent, so a group is never quite even
 
 ## Often used with it
 
-[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md), [Paying in person with a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person.md)
+[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md), [Costs, fees and price changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md), [Paying in person with a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=send-money. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.json

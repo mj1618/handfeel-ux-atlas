@@ -3,7 +3,7 @@
 
 Every fee in one list under its kind, with the price at the right and a search.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, payment services, marketplaces, schools and councils with ten or more fees that must all be public.
@@ -73,4 +73,5 @@ Kinds become a row that stays at the top and scrolls sideways. Name and price st
 - [Headline rates, then all fees](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/headline-rates-then-details.md): Three large rates up front, what is free below, and all other fees folded.
 - [Rates by account type](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/rates-by-account-type.md): One row per fee, one column per account or kind of customer, yours marked.
 - [Policy with table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-with-table-of-contents.md) in Legal and policy pages: The full text in numbered clauses, with a contents list that stays beside it.
+- Alternative to [Exchange rate table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/exchange-rate-table.md): Today's price of each currency to buy and to sell, and your amount worked out on every row.
 - Alternative to [Statement of the fees you paid](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/statement-of-fees-you-paid.md): Your total for the month, then each fee: how often, at what rate, how much.

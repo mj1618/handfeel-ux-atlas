@@ -3,7 +3,7 @@
 
 Type your work email and sign in on your company’s own page.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Business products sold to companies that manage access themselves.
@@ -81,7 +81,6 @@ The same steps. If the company has an app for signing in, its page opens that ap
 - phone: The company's app does the check and hands back.
 - kiosk: A staff card on the reader instead of an address.
 - desktop: On a work computer the system account answers, so the page can be skipped.
-- Equivalent to [Single sign-on setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/single-sign-on-setup.md) in Connecting and verifying domains, banks and email: Swap values with your sign-in provider, test with your own account, then switch it on.
 
 ## Also consider
 
@@ -91,6 +90,7 @@ The same steps. If the company has an app for signing in, its page opens that ap
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
 - Alternative to [Sign-in failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/could-not-sign-you-in.md) in Sign-in messages: link sent, expired, locked, failed: Says why the sign-in did not work and whose turn it is, with one button that helps.
 - Alternative to [Sign in through the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/sign-in-through-the-browser.md) in Allow an app to use your account (OAuth consent): The app opens your browser to sign in and waits; one press there, and the app goes on.
+- Alternative to [Sign in with a national ID or bank](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/national-digital-id.md): One official ID proves who you are. Press it, say yes in its app, and you are in, also at a first visit.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecast by person: sure, likely, possible</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); }
+  h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  main { padding: 20px 24px 40px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); max-width: 1320px; margin-inline: auto; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .top > div:first-child { flex: 1 1 260px; min-width: 0; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .top p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .fc { width: 100%; border-collapse: collapse; table-layout: fixed; } .fc th, .fc td { text-align: left; vertical-align: top; padding: 12px; font-weight: var(--fw-regular); } .fc :is(th, td):first-child { width: 21%; padding-left: 0; } .fc :is(th, td):last-child { width: 184px; padding-right: 0; }
+  .fc thead th { padding-block: 0 8px; border-bottom: 1px solid var(--text); font-weight: var(--fw-strong); } .fc thead small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .sum b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.012em; } .sum small, .fc td small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .fc tbody { border-bottom: 1px solid var(--line); } .fc tfoot td, .fc tfoot th { border-top: 1px solid var(--text); } .fc tfoot .sum b { font-size: var(--fs-24); line-height: 32px; }
+  .fold { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .fold .ui-icon { flex: none; margin-top: 6px; transition: transform var(--dur-1); } .fold[aria-expanded="true"] .ui-icon { transform: rotate(90deg); } .fold b { font-weight: var(--fw-strong); display: block; line-height: 20px; } .fold .ui-avatar { flex: none; } .fold small { display: block; }
+  .lanes > td { padding-top: 0; } .lane { display: grid; gap: 6px; align-content: start; min-height: 72px; padding: 6px; margin-inline: -6px; border-radius: var(--r-md); position: relative; } .lanes > td:not(:first-child, :last-child) { position: relative; } .lanes > td:not(:first-child, :last-child)::before { content: ""; position: absolute; inset: 0 6px 12px; border-radius: var(--r-md); background: var(--surface-2); } .lanes > td:has(.is-over)::before { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); }
+  .d { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 4px; padding: 7px 4px 7px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); cursor: grab; user-select: none; } .d p { grid-column: 1; line-height: 18px; overflow-wrap: anywhere; } .d small { grid-column: 1; } .d .ui-btn { grid-column: 2; grid-row: 1 / span 2; } .d:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .d.is-drag { position: relative; z-index: 9; cursor: grabbing; box-shadow: var(--shadow); pointer-events: none; } .nil { padding: 10px 4px; font-size: var(--fs-13); color: var(--text-muted); }
+  .mine { display: grid; gap: 4px; } .mine .ui-control { width: 100%; } .mine .ui-link { min-height: 24px; }
+  .lb { display: none; }
+  @media (max-width: 860px) {
+    main { padding: 16px 16px 32px; } .top .ui-segment { width: 100%; } .fc, .fc :is(tbody, tfoot, tr, td, th) { display: block; width: auto !important; } .fc thead { display: none; } .fc :is(th, td) { padding: 0 !important; } .fc tbody, .fc tfoot { padding: 14px 0; } .fc tfoot :is(th, td) { border: 0; } .fc tfoot { border-top: 1px solid var(--text); }
+    .fc tr.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; } .fc tr.row > :is(:first-child, :last-child) { grid-column: 1 / -1; } .lb { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .sum b, .fc tfoot .sum b { font-size: var(--fs-16); line-height: 24px; }
+    .mine { grid-template-columns: minmax(0, 1fr) 150px; align-items: center; } .mine small { grid-column: 1 / -1; } .fold { min-height: 44px; } .fc .lanes { height: auto; } .lanes > td { margin-top: 12px; } .lanes > td:is(:first-child, :last-child) { display: none; } .lane { margin: 0; min-height: 0; } .lanes > td:not(:first-child, :last-child)::before { inset: 22px 0 0; } .lanes .lb { margin-bottom: 4px; } .d { cursor: default; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <header class="top"><div><h1 id="h" tabindex="-1">Sales forecast</h1><p id="sub" role="status"></p></div><span class="ui-segment" role="group" aria-label="Deals that close in" id="span"><button data-value="1" aria-pressed="false">January</button><button data-value="3" aria-pressed="true">January to March</button></span></header>
+  <table class="fc" aria-describedby="sub"><thead><tr><th>Person</th><th>Sure<small>Will sign, only the date is open</small></th><th>Likely<small>Said yes to the price</small></th><th>Possible<small>Still deciding</small></th><th id="mh">Your figure<small>What you tell the board</small></th></tr></thead><tbody></tbody></table>
+</main>
+<div class="ui-menu ui-menu--sheet" id="move" popover aria-label="How sure is it?"></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const HOW = ['Sure', 'Likely', 'Possible'], RATE = 1.52, WHO = [['Ana Ferreira', 1, [30000, 95000]], ['Malik Osei', 3, [30000, 85000]], ['Priya Raghunathan', 4, [30000, 100000]]];
+  /* company, what, dollars, owner, closes, how sure, US dollars */
+  const DATA = [['Lantern Health', 'Support plan, 3 years', 48600, 0, '2027-01-15', 1], ['Bellbird Primary School', 'Tablet hire, 90 tablets', 18200, 0, '2027-01-29', 2], ['Marlow and Finch Lawyers', 'Security review', 9500, 0, '2027-01-22', 2], ['Aster Legal', 'Document archive', 7300, 0, '2027-01-08', 0], ['Willowbank Aged Care', 'Nurse call network', 33500, 0, '2027-02-17', 1], ['Okafor Accounting', 'Move to the cloud', 16000, 0, '2027-03-05', 2], ['Mapleton Council', 'Network audit', 22000, 0, '2027-03-26', 2],
+    ['Hollis Rowe Architects', 'Support plan, 2 years', 19200, 1, '2027-01-12', 0], ['Summit Outdoor Gear', 'Support plan, 1 year', 18000, 1, '2027-01-27', 1, 1], ['Norwood Theatre', 'Ticket office network', 11900, 1, '2027-02-05', 2], ['Coastal Veterinary Clinics', 'Phone system, 6 sites', 27600, 1, '2027-02-12', 2], ['Kestrel Freight', 'Laptop rollout, 40 seats', 52000, 1, '2027-03-30', 2],
+    ['City Library Network', 'Public computers, 9 branches', 61400, 2, '2027-01-29', 0], ['Greyfriars College', 'Laptop rollout, 120 seats', 74000, 2, '2027-02-26', 1], ['Redgum Builders', 'Support plan, 1 year', 8400, 2, '2027-02-26', 2], ['Tidewater Hotels', 'Guest Wi-Fi, 3 hotels', 38000, 2, '2027-03-19', 2]];
+  let L, open, own, cur, first;
+  const money = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, aud = (d) => d.v * (d.us ? RATE : 1), sum = (l) => l.reduce((s, d) => s + aud(d), 0), n = (k) => `${k} ${k === 1 ? 'deal' : 'deals'}`;
+  const day = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, span = () => +$('#span [aria-pressed="true"]').dataset.value, inSpan = (d) => D.fromIso(d.on).getMonth() < span();
+  const deals = (p, k, set = L) => set.filter((d) => inSpan(d) && (p === null || d.p === p) && (k === null || d.k === k)), goal = (p) => WHO[p][2][span() === 1 ? 0 : 1], team = () => WHO.reduce((s, _, p) => s + goal(p), 0);
+  const may = () => ui.state !== 'seller', key = (p) => `${p}-${span()}`, fig = (p) => own[key(p)] ?? sum(deals(p, 0)), teamFig = () => own[key('t')] ?? WHO.reduce((s, _, p) => s + fig(p), 0);
+  const cell = (p, k) => { const now = sum(deals(p, k)), was = sum(deals(p, k, first)); return `<td class="sum"><span class="lb">${HOW[k]}</span><b>${money(now)}</b><small>${Math.round(now - was) ? `was ${money(was)}` : n(deals(p, k).length)}</small></td>`; };
+  const box = (p, v, name) => { const k = own[key(p)] != null, auto = p === 't' ? 'Adds up the figures above' : 'Same as sure'; return `<td><div class="mine"><span class="lb">${may() ? 'Your figure' : 'Lead’s figure'}</span>${may() ? `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-own="${p}" inputmode="numeric" value="${Math.round(v).toLocaleString('en-AU')}" aria-label="Your figure for ${name}"></div>` : `<b class="ui-num">${money(v)}</b>`}<small data-gap="${p}">${k ? `You wrote this. <button class="ui-link" type="button" data-reset="${p}">${p === 't' ? 'Add up again' : 'Back to sure'}</button>` : auto}</small></div></td>`; };
+  const deal = (d) => `<li class="d" tabindex="0" data-d="${d.id}" aria-label="${h(d.co)}, ${money(aud(d))}, ${HOW[d.k]}"><p>${h(d.co)}</p><small>${d.us ? `US$${d.v.toLocaleString('en-AU')}` : money(d.v)}, ${day(d.on)}</small><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="move" data-ui-align="end" data-mv="${d.id}" aria-label="How sure is ${h(d.co)}?">${icon('more')}</button></li>`;
+  function draw(focus) {
+    const t = $('.fc'); t.querySelectorAll('tbody, tfoot').forEach((x) => x.remove()); $('#mh').firstChild.data = may() ? 'Your figure' : 'Lead’s figure';
+    const v = teamFig(), g = team(); $('#sub').textContent = L.length ? `Your figure ${money(v)} of a ${money(g)} goal, ${v >= g ? 'goal reached' : `${money(g - v)} to go`}`.replace('Your', may() ? 'Your' : 'Lead’s') : 'No deals with a closing date in this time';
+    t.insertAdjacentHTML('beforeend', WHO.map(([name, c], p) => ui.state === 'seller' && p !== 0 ? '' : `<tbody><tr class="row"><th scope="row"><button class="fold" data-fold="${p}" aria-expanded="${open.has(p)}">${icon('chevron-right', 'sm')}<span class="ui-avatar ui-avatar--sm ui-avatar--${c}" aria-hidden="true">${name.split(' ').map((w) => w[0]).join('')}</span><span><b>${name}</b><small>Goal ${money(goal(p))}</small></span></button></th>${[0, 1, 2].map((k) => cell(p, k)).join('')}${box(p, fig(p), name)}</tr>${open.has(p) ? `<tr class="lanes"><td></td>${[0, 1, 2].map((k) => { const l = deals(p, k).sort((a, b) => a.on < b.on ? -1 : 1); return `<td><span class="lb">${HOW[k]}, ${n(l.length)}</span><ul class="lane" data-lane="${p}-${k}" aria-label="${name}, ${HOW[k]}">${l.map(deal).join('') || '<li class="nil">No deals</li>'}</ul></td>`; }).join('')}<td></td></tr>` : ''}</tbody>`).join('') + (ui.state === 'seller' ? '' : `<tfoot><tr class="row"><th scope="row"><b class="ui-strong">Team</b><br><small class="ui-muted ui-small">Goal ${money(g)}</small></th>${[0, 1, 2].map((k) => cell(null, k)).join('')}${box('t', v, 'the team')}</tr></tfoot>`));
+    if (focus) $(focus)?.focus({ preventScroll: true });
+  }
+  function put(d, k) { if (k < 0 || k > 2 || d.k === k) return; const was = d.k; d.k = k; draw(`[data-d="${d.id}"]`); toast(`${d.co} is now ${HOW[k].toLowerCase()}`, { action: 'Undo', onAction() { d.k = was; draw(`[data-d="${d.id}"]`); } }); }
+  /* dragging with a mouse or pen; a finger uses the menu, so the page still scrolls */
+  let g = null;
+  document.addEventListener('pointerdown', (e) => { const c = e.target.closest('.d'); if (!c || e.pointerType === 'touch' || e.button || e.target.closest('button')) return; g = { c, x: e.clientX, y: e.clientY, on: false }; });
+  document.addEventListener('pointermove', (e) => { if (!g) return; const x = e.clientX - g.x, y = e.clientY - g.y; if (!g.on && Math.hypot(x, y) < 5) return; g.on = true; g.c.classList.add('is-drag'); g.c.style.transform = `translate(${x}px, ${y}px)`; const o = document.elementFromPoint(e.clientX, e.clientY)?.closest('.lanes > td')?.querySelector('.lane'), home = g.c.closest('.lane').dataset.lane; $$('.lane.is-over').forEach((l) => l !== o && l.classList.remove('is-over')); g.to = o && o.dataset.lane.split('-')[0] === home.split('-')[0] ? o : null; g.to?.classList.add('is-over'); });
+  const drop = (ok) => { if (!g) return; const q = g; g = null; $$('.lane.is-over').forEach((l) => l.classList.remove('is-over')); q.c.classList.remove('is-drag'); q.c.style.transform = ''; if (ok && q.on && q.to) put(L.find((d) => d.id === +q.c.dataset.d), +q.to.dataset.lane.split('-')[1]); };
+  document.addEventListener('pointerup', () => drop(true)); document.addEventListener('pointercancel', () => drop(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && g) return drop(false); const c = e.target.closest?.('.d'); if (!c || e.target !== c) return; const d = L.find((q) => q.id === +c.dataset.d);
+    if (e.shiftKey && /Arrow(Left|Right)/.test(e.key)) { e.preventDefault(); put(d, d.k + (e.key === 'ArrowRight' ? 1 : -1)); } else if (/^Arrow/.test(e.key)) { e.preventDefault(); const lane = c.parentElement, all = $$('.d', lane), i = all.indexOf(c); if (/Up|Down/.test(e.key)) all[i + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); else { const [p, k] = lane.dataset.lane.split('-').map(Number), s = e.key === 'ArrowRight' ? 1 : -1; for (let j = k + s; j >= 0 && j < 3; j += s) { const l = $$(`[data-lane="${p}-${j}"] .d`); if (l.length) { l[Math.min(i, l.length - 1)].focus(); break; } } } } else if (e.key === 'Enter') { e.preventDefault(); $('[data-mv]', c).click(); } });
+  document.addEventListener('click', (e) => { const x = e.target.closest('[data-mv]'); if (x) { cur = L.find((d) => d.id === +x.dataset.mv); $('#move').innerHTML = `<div class="ui-menu__label">${h(cur.co)}</div>${HOW.map((t, k) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${cur.k === k}" data-k="${k}">${icon('check')}<span>${t}</span></button>`).join('')}`; } }, true);
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if ((x = on('[data-fold]'))) { const p = +x.dataset.fold; open.has(p) ? open.delete(p) : open.add(p); draw(`[data-fold="${p}"]`); }
+    if ((x = on('[data-k]'))) { ui.hide($('#move')); put(cur, +x.dataset.k); }
+    if ((x = on('[data-reset]'))) { const p = x.dataset.reset; delete own[key(p)]; draw(`[data-own="${p}"]`); } });
+  document.addEventListener('change', (e) => { const p = e.target.dataset?.own; if (p == null) return; const s = e.target.value.trim().replace(/[$,\s]/g, ''), v = /^\d+(\.\d+)?k?$/i.test(s) ? Math.round(parseFloat(s) * (/k$/i.test(s) ? 1000 : 1)) : NaN, k = key(p), was = own[k]; if (s && isNaN(v)) { e.target.setAttribute('aria-invalid', 'true'); $(`[data-gap="${p}"]`).innerHTML = '<span class="ui-error">Write a number, such as 85,000 or 85k</span>'; return; }
+    if (!s) delete own[k]; else own[k] = v; setTimeout(() => { const a = document.activeElement, k = ['own', 'fold', 'd', 'mv', 'reset'].find((q) => a?.dataset?.[q] != null); draw(k ? `[data-${k}="${a.dataset[k]}"]` : a?.dataset?.value ? `#span [data-value="${a.dataset.value}"]` : ''); }); });
+  $('#span').addEventListener('ui:change', () => draw());
+  document.addEventListener('ui:state', () => { const s = ui.state; L = s === 'no-deals' ? [] : DATA.map(([co, what, v, p, on, k, us], id) => ({ id, co, what, v, p, on, k, us })); first = structuredClone(L); open = new Set(s === 'all-closed' ? [] : [0]); own = { '0-3': 45000 }; if (s === 'all-closed' || s === 'no-deals' || s === 'seller') own = {}; if (s === 'deal-moved') L[0].k = 0; draw(); });
+}
+</script>
+</body>
+</html>

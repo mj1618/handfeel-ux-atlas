@@ -3,7 +3,7 @@
 
 Press a plus to add the next step; the chart arranges itself, down or across.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Flow charts made by people who do not draw: help desks, operations, training.
@@ -84,3 +84,4 @@ Down, with narrower boxes, so three branches fit. The panel comes up under the c
 - [Flow chart from a description](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/describe-in-words.md): Write how it works in a few sentences; the app draws it and asks what is missing.
 - Alternative to [Swimlane flow chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/swimlanes.md): One lane per person or team; drag a step to another lane to give it to them.
 - Alternative to [Process arrows (chevrons)](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/process-steps.md): Three to seven arrows in a row, one word each; press one to read what happens.
+- Alternative to [Process in the standard signs (BPMN)](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/standard-process-drawing.md): Only the signs of BPMN can be placed, mistakes are named, and live counts show where cases wait.

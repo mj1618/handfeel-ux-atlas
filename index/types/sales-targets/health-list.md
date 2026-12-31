@@ -3,7 +3,7 @@
 
 All customers under red, amber and green, each red one with its reason and renewal date.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weekly look over 20 to 500 customers: whom to call, and how much money is at risk.

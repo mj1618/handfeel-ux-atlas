@@ -80,3 +80,4 @@ The stepper stands under the name of the topic. The share answered right is left
 
 - [Quiz builder with question cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/question-cards.md): One card per question. Open a card, write the answers and mark the right one.
 - [Quiz from a document](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/quiz-from-a-document.md): Paste a text. Keep, edit or skip each suggested question, with its source marked beside it.
+- Alternative to [Set of test questions with wanted answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/question-set-to-keep.md) in AI assistant setup: A table of real questions, each with the answer you want, and who still has to agree.

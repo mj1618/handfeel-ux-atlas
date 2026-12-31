@@ -3,7 +3,7 @@
 
 The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The step after any invoice editor, for quotes, statements and reminders too, when people want to see what goes out.

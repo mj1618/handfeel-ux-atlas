@@ -3,7 +3,7 @@
  "name": "Event forms and repeats",
  "section": "calendar-booking",
  "job": "Put an event in the calendar, once or repeatedly, and change it later.",
- "summary": "Full form, quick popover, typed sentence, copy of an earlier event, repeats with real dates, moving, time finder.",
+ "summary": "Full form, quick popover, typed sentence, copy, repeats with dates, moving, time finder, time to get there.",
  "usefulness": 60,
  "aka": [
   "create event",
@@ -28,7 +28,14 @@
   "event template",
   "event suggestions",
   "autofill event",
-  "reuse past event"
+  "reuse past event",
+  "travel time",
+  "time to leave alert",
+  "journey time",
+  "travel buffer",
+  "leave by reminder",
+  "drive time before an appointment",
+  "buffer before an event"
  ],
  "tags": [
   "dates",
@@ -37,7 +44,8 @@
   "forms",
   "repeats",
   "invitations",
-  "availability"
+  "availability",
+  "travel time"
  ],
  "decide": [
   {
@@ -74,6 +82,11 @@
    "if": "People add many small events from the keyboard",
    "use": "type-a-sentence",
    "because": "One line holds title, time, place and people, and shows how it was read."
+  },
+  {
+   "if": "People drive to their appointments",
+   "use": "time-to-get-there",
+   "because": "The way is blocked too, and they are told when to leave."
   },
   {
    "if": "Similar events come back, but not on fixed days",
@@ -146,6 +159,14 @@
     "Holidays only",
     "Good, list under the title",
     "Low to medium"
+   ],
+   "time-to-get-there": [
+    "An event with a place",
+    "A place",
+    "Same place, every time",
+    "The way, not only the event",
+    "Good, and tells you to leave",
+    "Medium: maps and traffic"
    ]
   }
  },
@@ -188,7 +209,8 @@
   "team-schedulers",
   "working-hours",
   "saving-changes",
-  "text-editors"
+  "text-editors",
+  "journey-planners"
  ],
  "sources": [
   {
@@ -304,6 +326,22 @@
    "product": "BusyCal",
    "publisher": "Busy Apps",
    "howUsed": "Typing a title offers earlier events as templates; time, alarms and attendees are copied, notes only when there are none yet. Basis for from-an-earlier-event.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Travel time and time to leave notifications",
+   "url": "https://flexibits.com/fantastical/help/travel-time",
+   "publisher": "Flexibits",
+   "howUsed": "Starts from the event before, work or home; blocked in day and week view; alerts when to leave.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Add locations and travel info in Calendar",
+   "url": "https://help.apple.com/calendar/mac/10.11/en.lproj/icl43600.html",
+   "publisher": "Apple",
+   "howUsed": "Order of the starting places, and alerts before, at and after the time to leave.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1200,6 +1238,129 @@
     780
    ],
    "previewPhone": "web/calendar-booking/event-editors/previews/find-a-time-for-all-phone.jpg"
+  },
+  {
+   "id": "time-to-get-there",
+   "name": "Travel time before an event",
+   "usefulness": 45,
+   "idea": "The place gives the minutes to get there. They are blocked in the calendar, and you are told when to leave.",
+   "bestFor": "People who go to customers, patients or viewings, with several places in one day.",
+   "avoidWhen": "Everything happens in one building or by video. Then it is one more field to ignore.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody books a call into the drive",
+     "Says when to leave, not only when it starts",
+     "Shows at once that two events are too far apart"
+    ],
+    "costs": [
+     "Needs addresses and a map service",
+     "The time changes with traffic, so it must be checked again on the day"
+    ]
+   },
+   "seenIn": [
+    "Fantastical",
+    "Apple Calendar"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Event fields: day, start, end, place",
+     "Headline of the part: “Leave at 1:52 pm”, below it the minutes and the time to park",
+     "From: the event before, work or home",
+     "Ways to go, each with its minutes",
+     "Tell me: when, and time to park",
+     "Check box for the way back",
+     "The day beside it, with the travel time striped before the event"
+    ],
+    "flow": [
+     "Choose a place",
+     "Read when you have to leave",
+     "Change where you start or how you go, if it is not right",
+     "If it clashes: go another way or start later, one press each",
+     "Save. A message says when you will be told"
+    ],
+    "behaviour": [
+     "It starts from the event before when that ends less than 3 hours earlier, else from work in working hours, else from home",
+     "Travel time is its own block. It moves with the event and others see only “Busy”",
+     "Traffic is looked at again on the day. If it is slower, the hour to leave moves and you are told",
+     "Minutes typed by hand stay as typed",
+     "A meeting room at your own place has no travel time",
+     "The suggestion to start later goes to the next quarter of an hour"
+    ],
+    "states": [
+     "Default: 23 minutes from the lunch before",
+     "Too tight: the event before ends too late, with two ways out",
+     "Traffic: slower than usual, leave earlier",
+     "By hand: your own minutes",
+     "Way back: a second block after the event",
+     "Nothing to travel: a room at work",
+     "Address not found: choose one or type the minutes"
+    ],
+    "keyboard": [
+     "Tab through the fields in reading order",
+     "Arrows: change the way to go",
+     "Enter in Place: take the address"
+    ],
+    "phone": "One column: event, travel time, then the day. Save stands at the bottom, in reach of the thumb.",
+    "a11y": [
+     "The hour to leave is in a live region and read when it changes",
+     "Ways to go are radio buttons with their minutes in the name",
+     "The striped block has its text inside"
+    ],
+    "copy": [
+     "“Leave at 1:52 pm”",
+     "“18 min by car and 5 min to park”",
+     "“Lunch ends at 1:30 pm, 1 min too late”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One column, and a message when it is time to leave"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "“Leave in 10 min” with the way to go"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "The address is already the goal when the car starts"
+    }
+   ],
+   "alternatives": [
+    "full-event-form",
+    "journey-planners",
+    "find-a-time-for-all",
+    "date-time-fields/times-that-make-sense"
+   ],
+   "states": [
+    "default",
+    "too-tight",
+    "traffic",
+    "by-hand",
+    "way-back",
+    "nothing-to-travel",
+    "address-not-found"
+   ],
+   "height": 780,
+   "width": "container",
+   "apps": [
+    "booking",
+    "crm",
+    "health",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/event-editors/time-to-get-there.html",
+   "preview": "web/calendar-booking/event-editors/previews/time-to-get-there.jpg",
+   "previewSize": [
+    1064,
+    754
+   ],
+   "previewPhone": "web/calendar-booking/event-editors/previews/time-to-get-there-phone.jpg"
   },
   {
    "id": "type-a-sentence",

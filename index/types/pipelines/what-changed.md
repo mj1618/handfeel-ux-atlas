@@ -3,7 +3,7 @@
 
 A chart from last week's total to today's. Press a step to see its deals.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Weekly sales meetings and managers who look after several sellers.
@@ -82,6 +82,7 @@ The chart turns on its side: one line per step, name at the left, bar in the mid
 - [Forecast by close date](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/what-will-come-in.md): One column per month against its goal. Drag a deal to the month it will close.
 - Alternative to [Funnel analysis page](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/funnel-analysis-page.md) in Analytics screens: Steps from top to bottom; press a loss to see who stopped there and what they saw last.
 - Alternative to [Team deal review](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/team-deal-review.md) in CRM screens: For each seller, only the deals worth talking about, why, and what you agree on.
+- Alternative to [Forecast by person: sure, likely, possible](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/sure-likely-possible.md): One row per seller with three sums that add up. Drag a deal to likely or sure.
 
 ## Tested by agents, not by people
 

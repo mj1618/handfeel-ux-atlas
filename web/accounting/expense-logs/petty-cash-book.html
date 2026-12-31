@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petty cash book</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p { margin: 0; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); } .wrap { max-width: 1000px; margin-inline: auto; } .wrap > * { min-width: 0; }
+.tin { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3) var(--sp-6); } .tin > div:first-child { flex: 1 1 260px; } .tin strong { display: block; font-size: 40px; line-height: 48px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.line { display: grid; grid-template-columns: auto 132px minmax(0, 1fr) 172px auto auto; gap: var(--sp-3); align-items: end; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .line .ui-error { grid-column: 1 / -1; margin: 0; } .line .ui-segment button { min-height: 32px; }
+.head { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); justify-content: space-between; align-items: baseline; } .slip { display: inline-flex; padding: 3px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); cursor: pointer; } .slip svg, .slip img { display: block; width: 22px; height: 28px; object-fit: cover; } .slip:hover { border-color: var(--text); }
+.cnt td { background: var(--surface-2); } .miss { color: var(--warn); }
+.den { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px var(--sp-6); } .den label { display: grid; grid-template-columns: 56px 72px minmax(0, 1fr); gap: 8px; align-items: center; font-variant-numeric: tabular-nums; } .den label span:last-child { text-align: right; color: var(--text-muted); } .den > div { align-content: start; } .den h3 { margin: 0; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); }
+.sum { display: grid; gap: 4px; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .sum div { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; } .sum .is-diff { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.pic { display: grid; place-items: center; padding: var(--sp-6); background: var(--surface-2); border-radius: var(--r-md); } .pic > div { width: 210px; padding: 18px 16px; background: var(--surface); box-shadow: var(--shadow); font-family: var(--font-mono); font-size: var(--fs-13); display: grid; gap: 8px; } .pic > div p { display: flex; justify-content: space-between; } .pic img { max-width: 100%; max-height: 420px; }
+@media (max-width: 860px) { .line { grid-template-columns: repeat(2, minmax(0, 1fr)); } .line > .w, .line > .go, .line > .s { grid-column: 1 / -1; } .line .go .ui-btn, .line .s .ui-btn { width: 100%; } }
+@media (max-width: 480px) { .den { grid-template-columns: minmax(0, 1fr); } .tin .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <div class="tin"><div><h1>Petty cash</h1><p class="ui-muted" id="t-l"></p><strong id="left" aria-live="polite"></strong></div><button class="ui-btn ui-btn--lg" id="b-count"><i data-ui-icon="list-check"></i>Count the tin</button><button class="ui-btn ui-btn--lg" id="b-fill"><i data-ui-icon="cash"></i>Fill up</button></div>
+  <form class="line" id="f" novalidate autocomplete="off">
+    <div class="ui-field"><span class="ui-label" id="dir-l">Money</span><span class="ui-segment" role="group" aria-labelledby="dir-l" id="dir"><button type="button" data-value="out" aria-pressed="true">Out</button><button type="button" data-value="in" aria-pressed="false">In</button></span></div>
+    <div class="ui-field"><label class="ui-label" for="amt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" aria-describedby="err"></div></div>
+    <div class="ui-field w"><label class="ui-label" for="why">What for</label><input class="ui-input" id="why" placeholder="Milk and tea" aria-describedby="err"></div>
+    <div class="ui-field w"><label class="ui-label" for="cat">Category</label><span class="ui-select"><select id="cat"><option>Kitchen</option><option>Office supplies</option><option>Postage</option><option>Travel and parking</option><option>Repairs</option></select></span></div>
+    <div class="s"><button class="ui-btn ui-btn--lg" type="button" id="b-slip"><i data-ui-icon="image"></i><span id="slip-t">Add slip</span></button></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Add</button></div>
+    <p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+  </form>
+  <section class="ui-stack ui-stack--sm" id="book"><div class="head"><h2 class="ui-heading">December</h2><p class="ui-muted" id="tot"></p></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Day</th><th>What for</th><th>Slip</th><th class="is-num">In</th><th class="is-num">Out</th><th class="is-num">In the tin</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="money"></i><h2>The tin is empty</h2><p>Put the first money in, for example $200.00 from the bank. After that, write down what goes out.</p></div>
+</main>
+<input type="file" id="file" accept="image/*" capture="environment" hidden aria-label="Photo of the slip">
+<dialog class="ui-dialog ui-dialog--sheet" id="count" data-ui-strict aria-labelledby="c-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><form id="c-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="c-t">Count the tin</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="den" id="den"></div><div class="sum" id="c-s" aria-live="polite"></div><div class="ui-field" id="c-wf" hidden><label class="ui-label" for="c-w">What could it be? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="c-w" placeholder="A slip that is not written down yet"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="c-ok">Save the count</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="fill" aria-labelledby="f-t"><form id="f-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="f-t">Fill up the tin</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="f-to">Bring it back to</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-to" inputmode="decimal" autofocus></div></div><p id="f-s" aria-live="polite"></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="f-ok">I have put it in</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="see" aria-labelledby="s-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="s-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="pic" id="s-p"></div></div></dialog>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape, M = c => ui.money(c / 100), N = c => ui.money(c / 100, '');
+const cents = t => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d*\.?\d{1,2}$|^\d+\.?$/.test(s) ? Math.round(parseFloat(s) * 100) : NaN; };
+const day = iso => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const TODAY = '2026-12-28', DEN = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5];
+let log, float, dir, slip, adding, seq;
+/* oldest first; c is the change in cents, slip a picture or true for a drawn one */
+const BASE = [['2026-12-01', 'From the bank', 20000, '', 'fill'], ['2026-12-02', 'Milk and tea', -1240, 'Kitchen', 1], ['2026-12-04', 'Parking at Northgate Dental', -900, 'Travel and parking', 0], ['2026-12-08', 'Stamps for the December invoices', -1500, 'Postage', 1], ['2026-12-11', 'Old shelving sold to the shop next door', 4000, '', 1], ['2026-12-15', 'Bin bags and cleaning cloths', -1875, 'Kitchen', 1], ['2026-12-18', 'Taxi with samples to Bellbird Primary School', -2730, 'Travel and parking', 1], ['2026-12-22', 'Cake for the end of the year', -2400, 'Kitchen', 1]];
+const left = () => log.reduce((s, x) => s + x.c, 0);
+const mini = '<svg viewBox="0 0 22 28" aria-hidden="true"><path d="M3 2h16v24l-2.7-2-2.6 2-2.7-2-2.7 2-2.6-2L3 26z" fill="var(--surface)" stroke="var(--text-muted)"/><path d="M6 8h10M6 12h10M6 16h6" stroke="var(--text-muted)"/></svg>';
+function draw() {
+  const now = left(), miss = log.filter(x => x.c < 0 && !x.slip && !x.count).length; $('left').textContent = M(now); $('t-l').textContent = 'Should be in the tin now'; $('none').hidden = !!log.length; $('book').hidden = !log.length; $('b-count').hidden = !log.length; $('b-fill').hidden = now >= float;
+  $('tot').innerHTML = `${M(-log.filter(x => x.c < 0).reduce((s, x) => s + x.c, 0))} went out${miss ? `, <span class="miss">${miss} ${miss === 1 ? 'slip is' : 'slips are'} missing</span>` : ', every slip is here'}`;
+  let run = 0; $('tb').innerHTML = log.map(x => { run += x.c; const s = x.count ? '' : x.slip === 'fill' ? '' : x.slip ? `<button class="slip" type="button" data-see="${x.id}" aria-label="Slip for ${E(x.why)}">${typeof x.slip === 'string' ? `<img src="${x.slip}" alt="">` : mini}</button>` : x.c < 0 ? `<button class="ui-btn ui-btn--sm" type="button" data-slip="${x.id}">Add slip</button>` : '';
+    return `<tr class="${x.count ? 'cnt' : ''}"><td data-m="meta" class="ui-num">${day(x.iso)}</td><td data-m="title"><span class="ui-two ui-two--wrap"><span>${E(x.why)}</span>${x.cat ? `<small>${E(x.cat)}</small>` : ''}</span></td><td data-m="status">${s}</td><td class="is-num">${x.c > 0 ? N(x.c) : ''}</td><td class="is-num">${x.c < 0 ? N(-x.c) : ''}</td><td class="is-num" data-m="meta-end">${N(run)}<span class="ui-sr"> in the tin</span></td><td class="is-num only-m" data-m="end" hidden>${x.c ? `${x.c > 0 ? '+' : '−'}${N(Math.abs(x.c))}` : ''}</td></tr>`; }).reverse().join('');
+  phone();
+}
+/* on a phone one signed figure stands for the two columns In and Out */
+const phone = () => { const small = $('tb').closest('.ui-tablewrap').clientWidth < 640; document.querySelectorAll('.only-m').forEach(t => { t.hidden = !small; }); };
+new ResizeObserver(phone).observe(document.querySelector('.ui-tablewrap'));
+const err = (t, id) => { $('err').hidden = !t; $('err').querySelector('span').textContent = t || ''; ['amt', 'why'].forEach(i => $(i).removeAttribute('aria-invalid')); if (id) { $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); } };
+const setDir = v => { dir = v; document.querySelectorAll('#dir button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); $('cat').closest('.ui-field').hidden = v === 'in'; $('why').placeholder = v === 'in' ? 'From the bank' : 'Milk and tea'; };
+const setSlip = s => { slip = s; $('slip-t').textContent = s ? 'Slip added' : 'Add slip'; };
+const put = x => { x.id = ++seq; log.push(x); draw(); return x; }, undo = (x, t) => ui.toast(t, { action: 'Undo', onAction() { log = log.filter(y => y !== x); draw(); } });
+$('dir').addEventListener('ui:change', e => { setDir(e.detail.value); err(); });
+$('amt').addEventListener('change', () => { const c = cents($('amt').value); if (c > 0) ui.write($('amt'), N(c)); }); $('f').addEventListener('input', () => err());
+$('f').addEventListener('submit', e => { e.preventDefault(); const c = cents($('amt').value), w = $('why').value.trim(); if (!(c > 0)) return err('Write an amount, such as 12.40', 'amt'); if (dir === 'out' && c > left()) return err(`Only ${M(left())} should be in the tin. Was money put in that is not written down?`, 'amt'); if (!w) return err('Say what it was for', 'why');
+  const x = put({ iso: TODAY, why: w, c: dir === 'out' ? -c : c, cat: dir === 'out' ? $('cat').value : '', slip }); $('amt').value = $('why').value = ''; setSlip(0); setDir('out'); $('amt').focus(); undo(x, `${M(c)} ${x.c < 0 ? 'out' : 'in'}. ${M(left())} should be left${x.c < 0 && !x.slip ? '. The slip can come later' : ''}`); });
+$('b-slip').onclick = () => { adding = null; $('file').click(); };
+$('file').addEventListener('change', () => { const f = $('file').files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { if (adding) { const x = log.find(y => y.id === adding); x.slip = r.result; draw(); document.querySelector(`[data-see="${x.id}"]`).focus(); ui.toast(`Slip added to ${x.why}`); } else { setSlip(r.result); $('add').focus(); } }; r.readAsDataURL(f); $('file').value = ''; });
+$('tb').addEventListener('click', e => { const a = e.target.closest('[data-slip]'), s = e.target.closest('[data-see]'); if (a) { adding = +a.dataset.slip; $('file').click(); } if (s) { const x = log.find(y => y.id === +s.dataset.see); $('s-t').textContent = x.why; $('s-p').innerHTML = typeof x.slip === 'string' ? `<img src="${x.slip}" alt="Slip">` : `<div><b>Corner Express</b><span>${day(x.iso)} 2026</span><p><span>${E(x.cat || 'Sale')}</span><span>${N(Math.abs(x.c))}</span></p><p><b>Cash</b><b>${N(Math.abs(x.c))}</b></p></div>`; ui.open('see', s); } });
+/* counting: only the figures beside the fields are written, so typing is never disturbed */
+const label = d => d >= 100 ? `$${d / 100}` : `${d}c`; $('den').innerHTML = [DEN.slice(0, 4), DEN.slice(4)].map((l, i) => `<div class="ui-stack ui-stack--sm"><h3>${i ? 'Coins' : 'Notes'}</h3>${l.map(d => `<label><span>${label(d)}</span><input class="ui-input ui-input--num" inputmode="numeric" data-d="${d}" aria-label="How many ${label(d)}"><span data-v="${d}"></span></label>`).join('')}</div>`).join('');
+const counted = () => { let s = 0, any = false; $('den').querySelectorAll('input').forEach(i => { const n = parseInt(i.value.replace(/\D/g, ''), 10) || 0, d = +i.dataset.d; if (i.value.trim()) any = true; s += n * d; $('den').querySelector(`[data-v="${d}"]`).textContent = n ? N(n * d) : ''; }); return [s, any]; };
+function sums() { const [s, any] = counted(), d = s - left(); $('c-s').innerHTML = `<div><span>Counted</span><span>${M(s)}</span></div><div><span>Should be there</span><span>${M(left())}</span></div><div class="is-diff"><span>${!any ? 'Write how many of each' : !d ? 'It is right' : d < 0 ? 'Too little' : 'Too much'}</span><span>${any && d ? M(Math.abs(d)) : ''}</span></div>`; $('c-wf').hidden = !any || !d; $('c-ok').textContent = any && d ? `Save, and book ${M(Math.abs(d))}` : 'Save the count'; $('c-ok').disabled = !any; }
+$('den').addEventListener('input', sums); $('den').addEventListener('keydown', e => { const k = { ArrowDown: 1, ArrowUp: -1, Enter: 1 }[e.key]; if (!k || !e.target.matches('input')) return; const l = [...$('den').querySelectorAll('input')], n = l[l.indexOf(e.target) + k]; e.preventDefault(); if (n) { n.focus(); n.select(); } else if (e.key === 'Enter') $('c-ok').focus(); });
+const openCount = v => { $('den').querySelectorAll('input').forEach(i => { i.value = v?.[i.dataset.d] ?? ''; }); $('c-w').value = ''; sums(); ui.open('count', $('b-count')); }; $('b-count').onclick = () => { openCount(); $('den').querySelector('input').focus(); };
+$('c-f').addEventListener('submit', e => { e.preventDefault(); const [s] = counted(), d = s - left(), x = put({ iso: TODAY, why: `Counted ${M(s)}, ${d ? `${M(Math.abs(d))} too ${d < 0 ? 'little' : 'much'}` : 'right'}`, c: d, cat: d ? $('c-w').value.trim() || 'No reason found' : '', count: 1, slip: 1 }); ui.close('count'); undo(x, d ? `${M(Math.abs(d))} booked as a cash difference` : 'Counted, and it is right'); });
+const need = () => { const t = cents($('f-to').value), n = t - left(); $('f-s').innerHTML = isNaN(t) ? 'Write an amount, such as 200' : n > 0 ? `Take <b>${M(n)}</b> out of the bank and put it in the tin.` : 'There is more than that in the tin now.'; $('f-ok').disabled = !(n > 0); return [t, n]; };
+$('b-fill').onclick = () => { $('f-to').value = N(float); need(); ui.open('fill', $('b-fill')); $('f-to').select(); }; $('f-to').addEventListener('input', need);
+$('f-f').addEventListener('submit', e => { e.preventDefault(); const [t, n] = need(); if (!(n > 0)) return; float = t; const x = put({ iso: TODAY, why: 'From the bank', c: n, slip: 'fill' }); ui.close('fill'); $('amt').focus(); undo(x, `${M(n)} put in. The tin is back to ${M(t)}`); });
+document.addEventListener('ui:state', () => { const s = ui.state; seq = 0; float = 20000; log = s === 'first-money' ? [] : BASE.map(([iso, why, c, cat, sl]) => ({ id: ++seq, iso, why, c, cat, slip: sl })); $('amt').value = $('why').value = ''; setSlip(0); err(); setDir(s === 'first-money' ? 'in' : 'out'); draw(); if (s === 'more-than-is-there') { $('amt').value = '150.00'; $('why').value = 'New office chair'; $('f').requestSubmit(); } if (s === 'counting') setTimeout(() => openCount({ 5000: 1, 2000: 3, 1000: 1, 500: 1, 200: 2, 100: 2, 50: 1, 5: 1 }), 60); if (s === 'filling-up') setTimeout(() => $('b-fill').click(), 60); });
+</script>
+</body>
+</html>

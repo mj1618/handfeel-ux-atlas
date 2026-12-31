@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-ui-toasts="left" style="--toast-bottom: 84px" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Participants panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .call { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100vh; min-height: 560px; }
+  .stage { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; padding: 16px; min-width: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; min-height: 0; }
+  .tile { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; min-width: 0; min-height: 110px; padding: 12px; border: 3px solid transparent; border-radius: var(--r-lg); background: var(--surface-2); text-align: center; } .tile b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .tile.is-on { border-color: var(--accent); }
+  .ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .side { display: flex; flex-direction: column; border-left: 1px solid var(--line); min-width: 0; min-height: 0; }
+  .side__head { display: flex; align-items: center; gap: 8px; padding: 12px 12px 4px 20px; } .side__head h2 { flex: 1; font-size: var(--fs-16); line-height: 24px; } .side__head h2:focus { outline: 0; }
+  .side__body { flex: 1; overflow: auto; min-height: 0; padding: 4px 20px 20px; }
+  .p { display: flex; align-items: center; gap: 10px; min-height: 60px; border-top: 1px solid var(--line); } .p .ui-two { flex: 1 1 0; min-width: 0; } .p > :is(.ui-btn, .ui-count, .ui-icon) { flex: none; }
+  .call.is-shut { grid-template-columns: minmax(0, 1fr); } .is-shut .side { display: none; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0 14px; } .acts .ui-btn { flex: 1 1 auto; } .find { margin-bottom: 14px; }
+  .p.is-on .ui-avatar { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .p.is-on small { color: var(--accent); }
+  .off { color: var(--text-muted); } .p .still { display: grid; place-items: center; width: 36px; height: 36px; }
+  .side__foot { padding: 14px 20px; border-top: 1px solid var(--line); }
+  .none { padding: 16px 0; color: var(--text-muted); }
+  #add { width: min(340px, calc(100vw - 24px)); } #add .ui-listbox { max-height: 232px; overflow: auto; margin: 8px -8px; } #add .ui-btn { width: 100%; }
+  .ui-dialog .ui-choices { margin-top: 12px; }
+  @media (max-width: 860px) { .call { height: auto; min-height: 100vh; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .call.is-shut { height: 100vh; grid-template-rows: 1fr; } .side { border-left: 0; border-top: 1px solid var(--line); } .call:not(.is-shut) .stage { padding: 12px; gap: 10px; } .call:not(.is-shut) .tiles { gap: 8px; } .call:not(.is-shut) .tile { min-height: 76px; padding: 6px 4px; gap: 4px; font-size: var(--fs-13); } .call:not(.is-shut) .tile:nth-child(n+4) { display: none; } .side__body, .side__foot { padding-inline: 16px; } .side__head { padding-left: 16px; } }
+</style>
+</head>
+<body>
+<main class="call" id="call">
+  <h1 class="ui-sr">Quarterly review with Okafor and Daughters</h1>
+  <section class="stage" aria-label="Call">
+    <div class="tiles" id="tiles"></div>
+    <div class="ctl"><button class="ui-btn ui-btn--lg ui-btn--icon" id="mic" aria-pressed="false"></button><button class="ui-btn ui-btn--lg ui-btn--icon" data-ui-press aria-pressed="false" aria-label="Turn camera off"><i data-ui-icon="video"></i></button><button class="ui-btn ui-btn--lg" id="people" aria-expanded="true" aria-controls="side"><i data-ui-icon="users"></i>People <span class="ui-count" id="n"></span></button><button class="ui-btn ui-btn--lg ui-btn--danger" id="leave">Leave</button></div>
+  </section>
+  <aside class="side" id="side" aria-label="People">
+    <div class="side__head"><h2 id="t" tabindex="-1"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close people"><i data-ui-icon="x"></i></button></div>
+    <div class="side__body">
+      <div class="acts"><button class="ui-btn ui-btn--lg" id="all"></button><button class="ui-btn ui-btn--lg" data-ui-popover="add" data-ui-align="end"><i data-ui-icon="user-plus"></i>Add people</button></div>
+      <div class="ui-control find" id="findbox" hidden><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a person" aria-label="Find a person in the call"></div>
+      <ul class="plain" id="calling" aria-label="Being called"></ul>
+      <ul class="plain" id="in" aria-label="In the call"></ul><p class="none" id="none" hidden></p>
+    </div>
+    <div class="side__foot" id="rule"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="self" checked><span class="ui-choice__text"><span>People can unmute themselves</span><span class="ui-small ui-muted" id="self-s">Turn it off for a talk to many people</span></span></label></div>
+  </aside>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="About this person"></div>
+<div class="ui-popover ui-popover--sheet" id="add" popover aria-label="Add people">
+  <div class="ui-field"><label class="ui-label" for="who">Name, email or phone number</label><input class="ui-input" id="who" type="text" role="combobox" aria-expanded="true" aria-controls="who-l" autocomplete="off" autofocus></div>
+  <div class="ui-listbox" id="who-l" role="listbox" aria-label="People to call"></div>
+  <button class="ui-btn" id="copy" data-ui-copy="https://meet.northside.example/quarterly"><i data-ui-icon="link"></i>Copy the link to this call</button>
+</div>
+<dialog class="ui-dialog ui-dialog--sm" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2></div><div class="ui-dialog__body" id="ask-b"></div><div class="ui-dialog__foot" id="ask-f"></div></dialog>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, quick = hf.preview;
+  const ini = (s) => (/^\+?\d/.test(s) ? '#' : s.split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase());
+  const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.n}" aria-hidden="true">${ini(p.name)}</span>`;
+  const NOMIC = '<svg class="ui-icon off" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-mic"/><path d="M3.500 3.500l13 13" stroke="var(--surface)" stroke-width="4.500"/><path d="M3.500 3.500l13 13" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>';
+  const P = (name, n, mic, o) => ({ id: name.replace(/\W/g, ''), name, n, mic, ...o });
+  let inn = [P('Nora Whitfield', 3, 1, { host: 1, me: 1 }), P('Imogen Karras', 1, 0, { co: 1 }), P('Adaeze Okafor', 2, 0, { guest: 1 }), P('Chidi Okafor', 5, 1, { guest: 1 }), P('Samuel Brightwater-Nakagawa', 6, 1, { guest: 1 }), P('Tomasz Wieczorek', 4, 1)];
+  let calling = [], cur = null, q = '', talking = 'ChidiOkafor', self = true;
+  const KNOWN = [P('Malik Osei', 2, 0), P('Priya Raghunathan', 5, 0), P('Henrik Aaltonen', 1, 0), P('Rosa Delgado', 4, 0)];
+  const me = () => inn.find((p) => p.me), boss = () => me().host || me().co, first = (p) => p.name.split(' ')[0], find = (id) => inn.find((p) => p.id === id);
+  /* You, then host and co-hosts, then by name. Talking or muting moves nobody. */
+  const order = () => [...inn].sort((a, b) => (b.me || 0) - (a.me || 0) || (b.host || 0) - (a.host || 0) || (b.co || 0) - (a.co || 0) || a.name.localeCompare(b.name));
+  const sub = (p) => { const r = [p.host ? 'Host' : p.co ? 'Co-host' : p.guest ? 'Guest' : '', p.me ? 'you' : ''].filter(Boolean).join(', '); const now = p.asked ? 'Asked to unmute' : p.mic && p.id === talking ? 'Talking' : ''; const s = [r, now && r ? now.toLowerCase() : now].filter(Boolean).join(', '); return s ? s[0].toUpperCase() + s.slice(1) : 'In the call'; };
+  const row = (p) => { const can = boss() || p.me, words = p.me ? (p.mic ? 'Mute yourself' : 'Unmute yourself') : p.mic ? `Mute ${p.name}` : `Ask ${p.name} to unmute`;
+    return `<li class="p" data-p="${p.id}">${face(p)}<span class="ui-two"><span>${esc(p.name)}</span><small></small></span>${can ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-k="mic-${p.id}" data-mic="${p.id}" data-ui-tip="${esc(words)}" aria-label="${esc(words)}">${p.mic ? ui.icon('mic') : NOMIC}</button>` : `<span class="still" role="img" aria-label="${p.mic ? 'Microphone on' : 'Muted'}">${p.mic ? ui.icon('mic') : NOMIC}</span>`}${boss() && !p.me ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-k="more-${p.id}" data-more="${p.id}" data-ui-menu="more" data-ui-align="end" aria-label="More about ${esc(p.name)}">${ui.icon('more')}</button>` : ''}</li>`; };
+  function live() { document.querySelectorAll('[data-p]').forEach((li) => { const p = find(li.dataset.p); if (!p) return; li.classList.toggle('is-on', !!p.mic && p.id === talking); const s = li.querySelector('small'); if (s && s.textContent !== sub(p)) s.textContent = sub(p); }); }
+  function draw() {
+    const k = document.activeElement?.dataset?.k, list = order().filter((p) => ui.matches(p.name, q)), on = inn.filter((p) => p.mic && !p.me).length;
+    $('t').textContent = `People (${inn.length})`; $('n').textContent = inn.length;
+    $('all').hidden = !boss(); $('all').innerHTML = on ? `${ui.icon('mic')}Mute all` : 'Everybody is muted'; $('all').setAttribute('aria-disabled', !on || inn.length < 2); if (inn.length < 2) $('all').hidden = true;
+    $('rule').hidden = !boss(); $('findbox').hidden = inn.length <= 10;
+    $('calling').innerHTML = calling.map((p) => `<li class="p">${face(p)}<span class="ui-two"><span>${esc(p.name)}</span><small>${p.no ? 'No answer' : 'Calling'}</small></span>${p.no ? `<button class="ui-btn ui-btn--sm" data-again="${p.id}" data-k="again-${p.id}">Call again</button>` : '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Calling"></span>'}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-stop="${p.id}" data-k="stop-${p.id}" aria-label="${p.no ? 'Take' : 'Stop calling'} ${esc(p.name)}${p.no ? ' off the list' : ''}">${ui.icon('x')}</button></li>`).join('');
+    $('in').innerHTML = list.map(row).join(''); $('none').hidden = !!list.length; $('none').textContent = `Nobody called “${q}” is in the call`;
+    $('tiles').innerHTML = order().slice(0, inn.length > 9 ? 8 : 9).map((p) => `<div class="tile" data-p="${p.id}">${face(p, 'ui-avatar--lg')}<b>${esc(p.name)}</b></div>`).join('') + (inn.length > 9 ? `<div class="tile"><b>${inn.length - 8} more</b></div>` : '');
+    const m = me(); $('mic').innerHTML = m.mic ? ui.icon('mic') : NOMIC; $('mic').setAttribute('aria-label', m.mic ? 'Mute yourself' : 'Unmute yourself');
+    document.querySelectorAll('.tile[data-p]').forEach((x) => { x.dataset.tile = 1; }); ui.enhance($('in')); live();
+    if (k) document.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
+  }
+  const later = (fn, ms) => setTimeout(function go() { if (document.querySelector('.ui-menu:popover-open, .ui-popover:popover-open, dialog[open]')) return setTimeout(go, 600); fn(); }, ms);
+  function mic(p) {
+    if (p.me) { if (!p.mic && !self && !boss()) return ui.toast('The host has turned off unmuting. Raise your hand to speak.', { kind: 'info' }); p.mic = p.mic ? 0 : 1; ui.say(p.mic ? 'Your microphone is on' : 'You are muted'); return draw(); }
+    if (p.mic) { p.mic = 0; ui.say(`${p.name} is muted`); return draw(); }
+    if (p.asked) return; p.asked = 1; ui.say(`${p.name} was asked to unmute`); draw(); later(() => { if (!inn.includes(p) || !p.asked) return; p.asked = 0; p.mic = 1; talking = p.id; draw(); ui.say(`${p.name} is unmuted`); }, 4000);
+  }
+  function call(p) { calling = calling.filter((x) => x.id !== p.id); p.no = 0; calling.unshift(p); draw(); ui.say(`Calling ${p.name}`); later(() => { if (!calling.includes(p)) return; calling = calling.filter((x) => x !== p); inn.push(p); draw(); ui.say(`${p.name} has joined`); }, 5000); }
+  /* One question at a time: title, body, words on the button, what happens. */
+  let yes = null;
+  function ask(title, body, word, fn, danger, other) { $('ask-t').textContent = title; $('ask-b').innerHTML = body; $('ask-f').innerHTML = `<button class="ui-btn" data-ui-close autofocus>Cancel</button>${other ? `<button class="ui-btn ui-btn--danger-quiet" data-ui-close="other">${other[0]}</button>` : ''}<button class="ui-btn ${danger ? 'ui-btn--danger' : 'ui-btn--primary'}" data-ui-close="yes">${word}</button>`; yes = { fn, other: other?.[1] }; ui.open('ask'); }
+  $('ask').addEventListener('close', () => { const v = $('ask').returnValue, y = yes; yes = null; if (v === 'yes') y?.fn(); else if (v === 'other') y?.other(); });
+  const lead = (p) => { const m = me(); m.host = 0; m.co = 1; p.host = 1; p.co = 0; draw(); };
+  const DO = {
+    host: (p) => ask(`Make ${p.name} the host?`, `<p>${esc(first(p))} can then mute and remove people and end the call. You stay as co-host.</p>`, 'Make host', () => { lead(p); $('t').focus(); ui.toast(`${p.name} is the host now`); }),
+    co: (p) => { p.co = p.co ? 0 : 1; draw(); ui.toast(p.co ? `${p.name} can now mute, admit and remove people` : `${p.name} is no longer co-host`, { action: 'Undo', onAction() { p.co = p.co ? 0 : 1; draw(); } }); },
+    out: (p) => ask(`Remove ${p.name}?`, `<p>The call ends for ${esc(first(p))} at once.</p><div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" id="block"><span>Do not let ${esc(first(p))} come back with the link</span></label></div>`, 'Remove', () => { const b = $('block').checked; inn = inn.filter((x) => x !== p); draw(); $('t').focus(); ui.toast(`${p.name} was removed${b ? ' and cannot come back' : ''}`, b ? { action: 'Let them back', onAction() { ui.toast(`${p.name} can use the link again`); } } : {}); }, true),
+    mic: (p) => mic(p),
+  };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-more]'); if (!b) return; cur = find(b.dataset.more); const it = (d, icon, w, bad) => `<button class="ui-menu__item${bad ? ' ui-menu__item--danger' : ''}" data-do="${d}">${icon}<span>${w}</span></button>`;
+    $('more').innerHTML = `<div class="ui-menu__label">${esc(cur.name)}</div>${it('mic', cur.mic ? NOMIC : ui.icon('mic'), cur.mic ? 'Mute' : 'Ask to unmute')}${cur.host ? '' : it('co', ui.icon('users'), cur.co ? 'Take co-host away' : 'Make co-host') + (me().host ? it('host', ui.icon('key'), 'Make host') : '') + '<div class="ui-menu__sep"></div>' + it('out', ui.icon('x'), 'Remove from the call', 1)}`; }, true);
+  $('more').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide($('more')); DO[d](cur); });
+  document.addEventListener('click', (e) => { const t = e.target.closest('[data-mic], [data-again], [data-stop]'); if (!t) return; if (t.dataset.mic) mic(find(t.dataset.mic)); else { const p = calling.find((x) => x.id === (t.dataset.again || t.dataset.stop)); if (t.dataset.again) call(p); else { calling = calling.filter((x) => x !== p); draw(); $('t').focus(); } } });
+  $('mic').onclick = () => mic(me());
+  $('all').onclick = () => { const on = inn.filter((p) => p.mic && !p.me); if (!on.length) return; on.forEach((p) => { p.mic = 0; }); draw(); ui.toast(`${on.length} ${on.length === 1 ? 'person' : 'people'} muted. ${self ? 'They can unmute themselves.' : 'Only you can ask them to unmute.'}`); };
+  $('self').onchange = () => { self = $('self').checked; $('self-s').textContent = self ? 'Turn it off for a talk to many people' : 'You decide who speaks, with Ask to unmute'; };
+  $('find').oninput = () => { q = $('find').value.trim(); draw(); };
+  const shut = (on) => { $('call').classList.toggle('is-shut', on); $('people').setAttribute('aria-expanded', !on); }; $('people').onclick = () => shut(!$('call').classList.contains('is-shut')); $('shut').onclick = () => { shut(true); $('people').focus(); };
+  /* Add people: known names first; an email address or a number can be called as it is. */
+  const options = () => { const t = $('who').value.trim(), l = KNOWN.filter((p) => ui.matches(p.name, t) && ![...inn, ...calling].some((x) => x.id === p.id)), free = /^\S+@\S+\.\S+$/.test(t) || /^\+?[\d ]{6,}$/.test(t);
+    $('who-l').innerHTML = (l.length && !t ? '<div class="ui-listbox__label">You call them often</div>' : '') + l.map((p) => `<div class="ui-option" role="option" data-id="${p.id}">${face(p)}<span class="ui-option__text">${ui.mark(p.name, t)}</span></div>`).join('') + (free ? `<div class="ui-option" role="option" data-new="${esc(t)}">${ui.icon(t.includes('@') ? 'mail' : 'phone')}<span class="ui-option__text">${t.includes('@') ? 'Send the link to' : 'Call'} ${esc(t)}</span></div>` : '') || `<p class="none">${t ? 'Nobody by that name. Type a whole email address or phone number.' : 'Everybody you know here is in the call.'}</p>`; nav.refresh(); };
+  const nav = ui.listbox($('who'), $('who-l'), { first: true, pick(o) { if (!o) return; const n = o.dataset.new, p = n ? P(n, 1, 0, { guest: 1 }) : KNOWN.find((x) => x.id === o.dataset.id); ui.hide($('add')); if (n?.includes('@')) ui.toast(`The link is on its way to ${n}`); else call(p); } });
+  $('who').oninput = options; $('add').addEventListener('toggle', (e) => { if (e.newState === 'open') { $('who').value = ''; options(); } });
+  $('leave').onclick = () => { const m = me(), l = order().filter((p) => !p.me); if (!m.host || !l.length) return ask('Leave the call?', '<p>You can come back with the same link.</p>', 'Leave', gone, true);
+    ask('Who takes over as host?', `<div class="ui-choices" role="radiogroup" aria-label="New host">${l.slice(0, 5).map((p, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="h" value="${p.id}"${i ? '' : ' checked'}><span class="ui-choice__text"><span>${esc(p.name)}</span>${p.co ? '<span class="ui-small ui-muted">Co-host</span>' : p.guest ? '<span class="ui-small ui-muted">Guest</span>' : ''}</span></label>`).join('')}</div>`, 'Hand over and leave', () => { lead(find(document.querySelector('[name=h]:checked').value)); gone(); }, false, ['End for all', () => { ui.toast('The call ended for everybody'); }]); };
+  const gone = () => ui.toast('You left the call', { action: 'Come back', onAction() {} });
+  draw();
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state;
+    if (s === 'adding') { calling = [KNOWN[0], { ...KNOWN[2], no: 1 }]; draw(); }
+    if (s === 'everybody-muted') { inn.forEach((p) => { if (!p.me) p.mic = 0; }); $('self').checked = false; $('self').onchange(); draw(); }
+    if (s === 'not-the-host') { const m = me(); m.host = 0; find('ImogenKarras').host = 1; find('ImogenKarras').co = 0; draw(); }
+    if (s === 'many-people') { 'Ailsa McKinnon,Malik Osei,Rosa Delgado,Henrik Aaltonen,Margaux Oyelaran,Priya Raghunathan,Ngaire Tamihana,Callum Wrigglesworth,Yusuf Demir,Beatrix Lindqvist,Owen Farrugia,Mei Tanaka,Jonas Petersen,Leila Haddad,Tom Arden,Dana Whitlock,Ravi Menon,Ines Carrow'.split(',').forEach((n, i) => inn.push(P(n, i % 6 + 1, 0, { guest: i % 3 === 0 }))); draw(); }
+    if (s === 'only-you') { inn = [me()]; draw(); }
+    if (s === 'handing-over') $('leave').click();
+  }));
+  if (!quick) setInterval(() => { if (hf.paused) return; const on = inn.filter((p) => p.mic && !p.me); talking = on.length ? on[(on.findIndex((p) => p.id === talking) + 1) % on.length].id : ''; live(); }, 5000);
+})();
+</script>
+</body>
+</html>

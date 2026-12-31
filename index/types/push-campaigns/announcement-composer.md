@@ -3,7 +3,7 @@
 
 Type right in the banner, on a picture of your app, then set who sees it and until when.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and admins who tell users about a pause, a problem or something new.
@@ -84,3 +84,4 @@ The notice comes first, at the width of the phone. Settings below in one column,
 - [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md): Find out whose side a problem is on and when it will work again, or tell people about it.
 - Alternative to [Push composer with phone preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/push-composer.md): Fill in title, message and picture, and see it on a lock screen as you type.
 - Alternative to [Audience by plan and role](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/audience-by-plan-and-role.md): A table of plans and roles with the number of people in each; press the groups that get it.
+- Alternative to [Outage or delay notice to those affected](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/notice-to-those-affected.md): Start from the fault: it finds who is hit, tells each what happened, and promises the next update.

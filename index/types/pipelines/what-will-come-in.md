@@ -3,7 +3,7 @@
 
 One column per month against its goal. Drag a deal to the month it will close.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Sales leads and owners who plan money, stock or staff on what will be signed.
@@ -88,8 +88,8 @@ Months stand below each other, each with its figure, bar and gap. A press opens 
 - [Forecast chart with range](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
 - [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.
 - Alternative to [Team deal review](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/team-deal-review.md) in CRM screens: For each seller, only the deals worth talking about, why, and what you agree on.
+- Alternative to [Forecast by person: sure, likely, possible](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/sure-likely-possible.md): One row per seller with three sums that add up. Drag a deal to likely or sure.
 - Alternative to [Pipeline changes this week](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/what-changed.md): A chart from last week's total to today's. Press a step to see its deals.
-- Alternative to [Funnel what-if sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-what-if.md) in Funnels and retention: Drag one step up to its best month and see how many more customers that would bring.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Book a time now; when an earlier one opens, see both and choose to move or keep.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Booked-out diaries where people cancel: clinics, specialists, inspections, driving tests, popular salons.
@@ -91,7 +91,6 @@ The offer is made for the phone, because it opens from a text. Both times stay s
 - watch: Both times on one screen, Move and Keep below.
 - voice: A call: "Tuesday the fifth at ten is free. You have Monday the eighteenth. Shall I move you?" Silence keeps the booking.
 - desktop: For the front desk: a cancelled time shows who was asked and who answered.
-- Equivalent to [Short-notice list for an open slot](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps/short-notice-list.md) in Filling empty appointments: One open time, and who can take it: best match first, with the number to call.
 
 ## Also consider
 
@@ -100,6 +99,7 @@ The offer is made for the phone, because it opens from a text. Both times stay s
 - [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
 - Alternative to [Waiting list that moves up](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/waiting-list-place.md) in Classes, guest lists and helpers: Shows your place in line, and lets you choose: book me in, or ask me first.
 - Alternative to [Waiting list: leave your email](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/waiting-list-email.md) in Closed, full or not eligible: One email field instead of the form. You get a number, or a message when it opens.
+- Alternative to [First free office nearby](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free-office.md): Choose the service, compare offices by distance and first free day, and see what to bring.
 
 ## Tested by agents, not by people
 

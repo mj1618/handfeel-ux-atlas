@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limit you cannot lift at once</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .ui-page { max-width: 880px; margin-inline: auto; width: 100%; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  .lims { list-style: none; padding: 0; border-top: 1px solid var(--line-press); } .lim { padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-6); align-items: center; }
+  .lim h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .lim .big { font-size: var(--fs-16); color: var(--text-muted); font-variant-numeric: tabular-nums; } .lim .big b { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; color: var(--text); font-weight: var(--fw-strong); }
+  .lim .bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .bar i { display: block; height: 100%; background: color-mix(in oklab, var(--text) 62%, var(--surface)); } .bar.is-near i { background: var(--warn); } .lim .wait { grid-column: 1 / -1; }
+  .wait .ui-alert__body { flex: 1 1 260px; } .wait .ui-alert { flex-wrap: wrap; }
+  .pause { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-6); align-items: center; } .pause h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .pause p { color: var(--text-muted); text-wrap: pretty; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .demo { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; padding-top: var(--sp-4); }
+  .out { max-width: 560px; margin: 0 auto; padding: var(--sp-16) var(--sp-6); display: grid; gap: var(--sp-6); } .out h1 { font-size: 28px; line-height: 36px; text-wrap: balance; } .out dl { border-top: 1px solid var(--line-press); }
+  .tell { min-height: 40px; text-wrap: pretty; } .tell b { font-weight: var(--fw-strong); }
+  #set .ui-dialog__body, #rest .ui-dialog__body, #buy .ui-dialog__body { display: grid; gap: var(--sp-5); }
+  #set .ui-control { max-width: 220px; } .packs { list-style: none; padding: 0; border-top: 1px solid var(--line); } .packs li { display: flex; align-items: center; gap: var(--sp-4); justify-content: space-between; min-height: 56px; border-bottom: 1px solid var(--line); }
+  .ways { display: grid; gap: var(--sp-2); }
+  @media (max-width: 640px) { .top { padding: 0 var(--sp-4); } .lim { padding: var(--sp-4) 0; } .pause { grid-template-columns: minmax(0, 1fr); } .pause .ui-btn { justify-self: start; } .out { padding: var(--sp-8) var(--sp-4); } .out h1 { font-size: var(--fs-24); line-height: 32px; } #set .ui-control { max-width: none; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="22" height="13" rx="6"/><path d="M9 12v5M6.500 14.500h5M18 13.200v.1M20.500 16v.1"/></svg>Puzzlebox</span><button class="ui-btn" id="shop" data-ui-dialog="buy">Get coins</button></header>
+<main class="ui-page" id="page"><header><h1 id="h" tabindex="-1">My limits</h1><p class="lead">A lower limit works at once. A higher one waits a day, so it is never decided in the middle of a game.</p></header>
+  <ul class="lims" id="lims"></ul>
+  <section class="pause" aria-labelledby="r-t"><div><h2 id="r-t">Take a break</h2><p>Shut yourself out for a day, a week, a month or half a year. Nobody can end it early, not even our support team.</p></div><button class="ui-btn" data-ui-dialog="rest">Choose a break</button></section>
+  <div><div class="demo" id="demo" hidden><span class="fine">Demo:</span><button class="ui-btn ui-btn--sm" id="skip">Go to tomorrow, 10:41 am</button></div><p class="fine">Example data, invented prices.</p></div>
+</main>
+<main class="out" id="out" hidden></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="set" aria-labelledby="set-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="set-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form class="ui-dialog__body" id="set-f" novalidate><div class="ui-field"><label class="ui-label" for="v" id="v-l"></label><div class="ui-control ui-control--xl"><span class="ui-control__affix" id="v-pre">$</span><input class="ui-input ui-input--num" id="v" inputmode="decimal" autocomplete="off" aria-describedby="v-e tell"><span class="ui-control__affix" id="v-post"></span></div><p class="ui-error" id="v-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><p class="tell" id="tell" role="status"></p></form>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="off">Remove the limit</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" form="set-f" id="save">Save</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="rest" aria-labelledby="rest-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rest-t">Take a break</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How long" id="long"></div><p class="tell" id="rest-w"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not now</button><button class="ui-btn ui-btn--primary" id="rest-go"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="buy" aria-labelledby="buy-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="buy-t" tabindex="-1">Get coins</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="buy-b"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), I = ui.icon, D = ui.date, m = (n) => ui.money(n).replace(/\.00$/, ''), AT = '10:40 am';
+let shift = 0, L, rest = null, lim = null, long = 7, held = null;
+const day = (n) => { const d = D.addDays(D.today(), n + shift); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const dayYear = (n) => { const d = D.addDays(D.today(), n + shift); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+/* v: the limit, null for none. next: a higher one that waits. ready: it has waited and asks once more. */
+const make = () => [{ id: 'week', name: 'Spending a week', noun: 'a week', v: 40, used: 21, renew: 'Starts again on Friday', money: true, max: 1000, ex: '30' }, { id: 'month', name: 'Spending a month', noun: 'a month', v: 120, used: 76, renew: 'Starts again on 1 January', money: true, max: 4000, ex: '100' }, { id: 'time', name: 'Playing a day', noun: 'a day', v: 60, used: 35, renew: 'Starts again at midnight', max: 1440, ex: '45' }];
+const show = (l, v) => (v === null ? 'no limit' : l.money ? m(v) : v % 60 === 0 && v >= 60 ? `${v / 60} ${v === 60 ? 'hour' : 'hours'}` : v > 60 ? `${Math.floor(v / 60)} h ${v % 60} min` : `${v} minutes`);
+function draw() {
+  $('#page').hidden = !!rest; $('#out').hidden = !rest; $('#shop').hidden = !!rest; if (rest) return away();
+  $('#lims').innerHTML = L.map((l) => { const full = l.v !== null && l.used >= l.v, near = l.v !== null && l.used / l.v >= .8;
+    return `<li class="lim" data-l="${l.id}"><div><h2>${l.name}</h2><p class="big">${l.v === null ? '<b>No limit</b>' : `<b>${show(l, l.v)}</b> ${full ? 'reached' : `${show(l, l.v - l.used)} left`}`}</p></div><button class="ui-btn" data-set="${l.id}" aria-label="Change ${l.name.toLowerCase()}">Change</button>
+      ${l.v === null ? '' : `<div class="bar${near ? ' is-near' : ''}" role="meter" aria-label="${l.name}, used" aria-valuemin="0" aria-valuemax="${l.v}" aria-valuenow="${Math.min(l.used, l.v)}" aria-valuetext="${show(l, l.used)} of ${show(l, l.v)}"><i style="width:${Math.min(100, l.used / l.v * 100)}%"></i></div>`}<p class="fine" style="grid-column:1/-1">${show(l, l.used)} used. ${l.renew}.</p>
+      ${l.next === undefined ? '' : `<div class="wait"><div class="ui-alert${l.ready ? ' ui-alert--info' : ''}">${I('clock')}<div class="ui-alert__body"><p class="ui-alert__title">${l.ready ? `A day has passed. Raise it to ${show(l, l.next)}?` : `${l.next === null ? 'No limit' : show(l, l.next)} from ${day(1)}, ${AT}`}</p><p>${l.ready ? `If you do nothing, it stays at ${show(l, l.v)}.` : `Until then ${show(l, l.v)} counts. Tomorrow we ask you once more.`}</p></div>${l.ready ? `<button class="ui-btn ui-btn--sm" data-keep="${l.id}">Keep ${show(l, l.v)}</button><button class="ui-btn ui-btn--sm" data-up="${l.id}">${l.next === null ? 'Remove it' : `Raise to ${show(l, l.next)}`}</button>` : `<button class="ui-btn ui-btn--sm" data-keep="${l.id}">Keep ${show(l, l.v)} instead</button>`}</div></div>`}</li>`; }).join('');
+  $('#demo').hidden = !L.some((l) => l.next !== undefined && !l.ready);
+}
+/* one field, one sentence that says what this number does and when */
+const read = () => { const s = $('#v').value.replace(/[$,\s]/g, ''); return /^\d*\.?\d{0,2}$/.test(s) && +s > 0 ? +s : NaN; };
+function setUp(id) { lim = L.find((l) => l.id === id); $('#set-t').textContent = lim.name; $('#v-l').textContent = lim.money ? `Most to spend ${lim.noun}` : 'Most time to play a day'; $('#v-pre').hidden = !lim.money; $('#v-post').textContent = lim.money ? 'AUD' : 'minutes'; $('#v').value = lim.v ?? ''; $('#off').hidden = lim.v === null || lim.next === null; bad(''); tell(); ui.open('set', document.activeElement); $('#v').focus(); $('#v').select(); }
+const bad = (t) => { $('#v-e').hidden = !t; $('#v-e span').textContent = t; if (t) $('#v').setAttribute('aria-invalid', 'true'); else $('#v').removeAttribute('aria-invalid'); };
+function tell() {
+  const v = read(), l = lim, up = l.v !== null && v > l.v; $('#save').textContent = up ? 'Ask for the higher limit' : 'Save';
+  $('#tell').innerHTML = !v ? '' : v === l.v ? 'This is your limit now.' : up ? `<b>Works from ${day(1)}, ${AT}.</b> Until then ${show(l, l.v)} counts, and tomorrow you say yes once more.` : `<b>Works at once.</b> ${v <= l.used ? `You have already ${l.money ? 'spent' : 'played'} ${show(l, l.used)}, so ${l.money ? 'buying' : 'playing'} stops until it starts again.` : `${show(l, v - l.used)} left ${l.id === 'time' ? 'today' : `this ${l.id}`}.`}`;
+}
+$('#v').oninput = () => { bad(''); tell(); };
+$('#set-f').onsubmit = (e) => { e.preventDefault(); const v = read(), l = lim; if (!v || v > l.max) { bad(!v ? `Type ${l.money ? 'an amount' : 'minutes'}, such as ${l.ex}` : `The most is ${show(l, l.max)}`); $('#v').focus(); return; } if (!l.money && v % 1) { bad('Type whole minutes'); $('#v').focus(); return; }
+  if (v === l.v) return ui.close('set'); if (l.v !== null && v > l.v) { l.next = v; l.ready = false; ui.close('set'); draw(); at(l); ui.say(`${show(l, v)} from tomorrow`); return; }
+  l.v = v; delete l.next; ui.close('set'); draw(); at(l); ui.toast(`${show(l, v)} ${l.noun}, from now on`, { kind: 'good', replace: true }); };
+$('#off').onclick = () => { lim.next = null; lim.ready = false; ui.close('set'); draw(); at(lim); };
+const at = (l) => setTimeout(() => $(`[data-set="${l.id}"]`)?.focus(), 40);
+$('#lims').onclick = (e) => { const s = e.target.closest('[data-set]'), k = e.target.closest('[data-keep]'), u = e.target.closest('[data-up]'); if (s) setUp(s.dataset.set); if (!k && !u) return; const l = L.find((x) => x.id === (k?.dataset.keep ?? u.dataset.up)); if (u) l.v = l.next; delete l.next; l.ready = false; draw(); at(l); ui.toast(k ? `It stays at ${show(l, l.v)}` : l.v === null ? 'The limit is off' : `${show(l, l.v)} ${l.noun}, from now on`, { kind: 'good', replace: true }); };
+$('#skip').onclick = () => { shift += 1; L.forEach((l) => { if (l.next !== undefined) l.ready = true; }); L[2].used = 0; draw(); $('[data-keep]').focus(); };
+
+/* a break */
+const LONG = [[1, '1 day'], [7, '1 week'], [30, '1 month'], [182, 'Half a year']];
+const drawLong = () => { $('#long').innerHTML = LONG.map(([n, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="long" value="${n}"${n === long ? ' checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">Back on ${dayYear(n)}, ${AT}</span></span></label>`).join(''); restText(); };
+const restText = () => { $('#rest-w').innerHTML = `<b>You cannot end it early.</b> You are signed out now on every device. Your coins and scores stay, and we send no offers.${long > 100 ? ' After it, the account opens again only when you ask.' : ''}`; $('#rest-go').textContent = `Start ${LONG.find((x) => x[0] === long)[1].replace('Half', 'half')} now`; };
+$('#rest').addEventListener('ui:open', drawLong); $('#long').onchange = (e) => { long = +e.target.value; restText(); };
+$('#rest-go').onclick = () => { ui.close('rest'); rest = long; draw(); setTimeout(() => $('#o-t').focus(), 40); };
+function away() {
+  $('#out').innerHTML = `<div><h1 id="o-t" tabindex="-1">You are on a break until ${dayYear(rest)}</h1><p class="lead">You chose this today at ${AT}. It ends ${rest > 100 ? 'when you ask us after that day' : `by itself at ${AT}`}, and nobody can end it sooner.</p></div>
+    <dl class="ui-dl ui-dl--rows"><div><dt>Playing and buying</dt><dd>Closed on every device</dd></div><div><dt>Coins and scores</dt><dd>Kept for you</dd></div><div><dt>Emails with offers</dt><dd>Paused</dd></div></dl>
+    <div class="ways"><button class="ui-btn ui-btn--lg" id="more">Make the break longer</button><a class="ui-btn ui-btn--ghost ui-btn--lg" href="#x">Receipts and refunds</a><a class="ui-btn ui-btn--ghost ui-btn--lg" href="#x">Talk to somebody about playing less</a></div>`;
+  $('#more').hidden = rest > 100; $('#more').onclick = () => { const n = LONG.find((x) => x[0] > rest)[0]; rest = n; draw(); $('#o-t').focus(); ui.toast(`Your break now lasts until ${dayYear(n)}`, { kind: 'good', replace: true }); };
+}
+document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+
+/* buying: the limit answers before the card does */
+const PACKS = [['200 coins', 8], ['500 coins', 18], ['900 coins', 30]];
+const room = () => { const x = L.filter((l) => l.money && l.v !== null).map((l) => ({ l, n: l.v - l.used })).sort((a, b) => a.n - b.n)[0]; return x ?? { l: null, n: Infinity }; };
+function shop() {
+  const r = room(), b = $('#buy-b');
+  if (held !== null) { const [n, p] = PACKS[held], l = r.l, fit = PACKS.filter((x) => x[1] <= r.n).pop(); $('#buy-t').textContent = 'This would go past your limit';
+    b.innerHTML = `<p>${n} cost ${m(p)}. You have ${m(Math.max(0, r.n))} left of the ${m(l.v)} you allow yourself ${l.noun}. Nothing was charged.</p><div class="ways">${fit ? `<button class="ui-btn ui-btn--lg" data-buy="${PACKS.indexOf(fit)}">Get ${fit[0]} for ${m(fit[1])}</button>` : ''}<button class="ui-btn ui-btn--lg" data-ui-close>Leave it</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-raise="${l.id}">Ask for a higher limit, from tomorrow</button></div><p class="fine">${l.renew}.</p>`; return; }
+  $('#buy-t').textContent = 'Get coins'; b.innerHTML = `<p>${r.l ? `${m(Math.max(0, r.n))} left of your ${m(r.l.v)} ${r.l.noun}.` : 'You have no spending limit.'}</p><ul class="packs">${PACKS.map(([n, p], i) => `<li><span>${n}</span><button class="ui-btn" data-buy="${i}" aria-label="Buy ${n} for ${m(p)}">${m(p)}</button></li>`).join('')}</ul><p class="fine">In this demo nothing is paid.</p>`;
+}
+$('#buy').addEventListener('ui:open', () => { shop(); });
+$('#buy').addEventListener('close', () => { held = null; });
+$('#buy-b').onclick = (e) => { const b = e.target.closest('[data-buy]'), r = e.target.closest('[data-raise]'); if (r) { ui.close('buy'); setTimeout(() => setUp(r.dataset.raise), 60); return; } if (!b) return; const i = +b.dataset.buy, p = PACKS[i][1]; if (p > room().n) { held = i; shop(); ui.settle($('#buy-b')); $('#buy-t').focus(); return; } L.forEach((l) => { if (l.money) l.used += p; }); held = null; ui.close('buy'); draw(); ui.toast(`${PACKS[i][0]} added. ${room().l ? `${m(Math.max(0, room().n))} left this ${room().l.id}` : ''}`.trim(), { kind: 'good', replace: true }); };
+document.addEventListener('ui:state', () => { const s = ui.state; L = make(); rest = s === 'break' ? 7 : null; shift = 0; held = null; if (s === 'raise-waits') L[0].next = 80; if (s === 'raise-ready') { shift = 1; L[0].next = 80; L[0].ready = true; L[2].used = 0; } draw(); if (s === 'payment-stopped') queueMicrotask(() => { ui.open('buy'); held = 2; shop(); }); if (s === 'change') queueMicrotask(() => { setUp('week'); $('#v').value = '80'; tell(); }); });
+</script>
+</body>
+</html>

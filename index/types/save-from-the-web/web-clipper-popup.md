@@ -83,3 +83,4 @@ The form is a sheet at the bottom. Where the browser has no buttons of this kind
 - [Clip part of a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/save-from-the-web/clip-part-of-page.md): Press the parts of a page you want: a picture, a table, a price. The rest is left out.
 - [Paste a link](https://mj1618.github.io/handfeel-ux-atlas/index/types/save-from-the-web/paste-link-to-save.md): Paste a link anywhere in the collection. It becomes a card with title, picture and price.
 - [Reading list with tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/reading-list-with-tags.md) in Read later and saved things: Subjects on the left, saved articles on the right. An article can stand under several.
+- Alternative to [Browser extension popup](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/browser-button-popup.md) in App shells: A button in the browser opens a small window that knows the page and offers one action.

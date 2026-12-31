@@ -3,7 +3,7 @@
 
 People who have not signed in for 60 days, with ask, keep and take back for each.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of thirty and more, and a check before the yearly renewal.
@@ -79,4 +79,6 @@ Each person is a block: name, days away, then the three buttons.
 - [Seat pool](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/seat-pool.md): Seats bought, in use and free on top; give or take back a seat in each row below.
 - [Offboard a member](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
 - [Seat types per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/seat-types.md): Set Full, Light or View for each person, and see what they lose and what the bill becomes.
+- Alternative to [All software by renewal date](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/all-apps-by-renewal-date.md): Every program the company pays for in one list, with the next last day to cancel on top.
 - Alternative to [AI use by person or team](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-reports/ai-use-by-person.md) in AI assistant reports: A table of people or teams: what they use AI for, days used, cost and limit.
+- Alternative to [Who uses which part (adoption report)](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/use-by-feature.md): Paid parts across, teams down. Each field shows the share of people who used it.

@@ -3,7 +3,7 @@
 
 Press a text in the picture and type right there: on one line, or in a box that wraps.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Posters, slides, labels and pictures with a few words.
@@ -85,4 +85,5 @@ The first tap chooses, the second one writes. The tools stand in two rows on top
 - [Inline visual editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
 - [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
 - [Print template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
+- Alternative to [Character panel (all letter settings)](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/all-letter-settings.md): Font, size, line height, spacing, capitals and digits for the whole text or only some words.
 - Alternative to [Text box with handles](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos/text-box-with-handles.md) in Text, captions and watermarks on photos: Drag the words to their place, pull a corner to size them, and set font and colour above.

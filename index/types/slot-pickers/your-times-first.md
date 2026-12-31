@@ -3,7 +3,7 @@
 
 Tick the days and hours that suit you; only free times that fit are listed, soonest first.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: People with fixed weeks: shifts, school runs, part-time work. Clinics, tutors, trades and classes with evening or Saturday times.

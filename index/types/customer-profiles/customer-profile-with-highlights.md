@@ -3,7 +3,7 @@
 
 Name on top, then what is open now, then the history with details beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: The page behind every customer name in a shop admin, CRM, booking or support product
@@ -89,7 +89,7 @@ One column in this order: name, actions in one row, facts, open matters stacked,
 - [Customer context panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-context-panel.md): A narrow panel beside the message shows who is writing and what is open.
 - Alternative to [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/log-a-call.md): After a call, press how it went, write a line, and set the next step in one form.
 - Alternative to [Account record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
-- Alternative to [Employee profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/everything-about-one.md) in Staff directories and org charts: One page per person; every group of facts says who can see it.
+- Alternative to [Staff notes with one pinned on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/staff-notes.md): Notes only staff see. The important one stands above everything, until the day you set.
 
 ## Tested by agents, not by people
 

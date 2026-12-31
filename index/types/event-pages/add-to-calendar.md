@@ -3,7 +3,7 @@
 
 One button opens a short menu: your web calendar, a calendar file, or follow all dates.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everything with a date that people have booked or want to remember: events, appointments, webinars, deadlines, deliveries.
@@ -91,4 +91,5 @@ The button is as wide as the screen and the menu comes up from the bottom with r
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
 - [Event invitation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-invitation-page.md): Somebody invites you by name; answer Yes, Maybe or No with one press.
 - [Full event form](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
+- Alternative to [My own programme for the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/my-programme.md): Your marked talks as one day: how far to walk between rooms, what overlaps, and what fits in the gaps.
 - Alternative to [Form closed page with the next date](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/form-closed-with-next-date.md) in Closed, full or not eligible: Says that applications are closed, and shows the day they open again, large.

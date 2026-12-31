@@ -3,7 +3,7 @@
 
 Today’s orders or arrivals with their next step, then who needs help, money and standards.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Online shops, marketplace sellers and hosts who open the page to get today’s orders or guests done

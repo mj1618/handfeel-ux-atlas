@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam check before paying</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+  .page { max-width: 1040px; margin-inline: auto; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: var(--sp-12); align-items: start; } .two > * { min-width: 0; }
+  .pay { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .pay b { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .new { color: var(--warn); }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } legend { padding: 0; margin-bottom: var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .qs { display: grid; gap: var(--sp-6); } .qs .ui-choice { min-height: 40px; align-items: center; }
+  .ans { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .ans h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); outline: 0; text-wrap: balance; } .ans--stop { border: 2px solid var(--bad); } .ans--stop h2 { font-size: var(--fs-24); line-height: 32px; color: var(--bad); }
+  .ans ul { display: grid; gap: var(--sp-3); padding: 0; list-style: none; } .ans li { display: flex; gap: 10px; } .ans li .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); } .acts { display: grid; gap: var(--sp-2); } .acts .ui-btn { min-height: 44px; } .wait { color: var(--text-muted); }
+  .res { display: grid; justify-items: start; gap: var(--sp-4); max-width: 560px; } .res > .ui-icon { width: 36px; height: 36px; } .res h2 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .res .ui-timeline { margin: 0; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .ans { position: static; padding: var(--sp-5) var(--sp-4); } .res .acts { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-stack ui-stack--sm"><h1 class="ui-title" id="h">Check this payment first</h1><div class="pay"><span class="ui-avatar" aria-hidden="true">HT</span><span class="ui-two ui-two--wrap"><span>Harlan Trading, 000-377 5520 1846</span><small class="new">You have never paid this account</small></span><b>$1,900.00</b></div></header>
+  <div class="two" id="ask"><div class="qs" id="qs"></div><section class="ans" id="ans" aria-live="polite"></section></div>
+  <section class="res" id="res" hidden></section>
+  <p class="ui-small ui-muted">Example data, not advice from a bank.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), I = ui.icon, SUM = '$1,900.00';
+const WHY = [['bill', 'A bill or invoice'], ['buy', 'Something I am buying'], ['friend', 'Family or a friend'], ['invest', 'An investment'], ['safe', 'Moving my money to keep it safe'], ['other', 'Something else']];
+const HOW = [['had', 'I had it already, or got it in person'], ['mail', 'By email, text or chat'], ['web', 'From a website or an advert'], ['call', 'Somebody told me on the phone']];
+/* Each answer: how risky, what we say, what to do. Two or three lines, never a wall of text. */
+const CHECK = ['phone', 'Call them on a number you had before. Not the number in the message.'];
+const TELL = {
+  bill: { lvl: 1, t: 'Call them before you pay', do: ['A changed account number on a real invoice is a common trick.', CHECK, ['eye', 'Ask them to read the account number to you.']] },
+  buy: { lvl: 1, t: 'Have you seen it yourself?', do: ['Sellers who only take a bank transfer often have nothing to sell.', ['card', 'Pay by card instead. Then you can ask for the money back.'], ['eye', 'Look at the thing before you pay for it.']] },
+  friend: { lvl: 1, t: 'Hear their voice first', do: ['“This is my new number, I need money today” is often a stranger.', CHECK] },
+  invest: { lvl: 1, t: 'Take a day over an investment', do: ['A high return with no risk does not exist. Pressure to be quick is a bad sign.', ['search', 'Look the company up in the public register yourself.'], ['users', 'Talk about it with somebody you trust.']] },
+  other: { lvl: 1, t: 'Do you know who gets this?', do: ['We cannot get the money back once it has left.', CHECK] },
+  fine: { lvl: 0, t: 'Nothing odd in your answers', do: ['Still, look at the account number once more. We cannot get the money back once it has left.'] },
+  stop: { lvl: 2, t: 'Stop. This is a scam.', do: ['No bank, police officer or tax office asks you to move money to keep it safe.', ['phone', 'Hang up. Then call us on the number on the back of your card.'], ['shield', 'Your money is safe where it is.']] },
+  phone: { lvl: 2, t: 'Stop. Hang up first.', do: ['Somebody on the phone who tells you where to pay is nearly always a scammer, also when they know your name.', ['phone', 'Hang up. Then call us on the number on the back of your card.'], ['shield', 'Your money is safe where it is.']] },
+};
+let why, how;
+const which = () => (why === 'safe' ? 'stop' : !why || !how ? null : how === 'call' ? 'phone' : how === 'had' && why !== 'invest' ? 'fine' : why);
+const group = (id, title, list, val) => `<fieldset role="radiogroup" id="${id}"><legend>${title}</legend>${list.map(([v, l]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${id}" value="${v}"${v === val ? ' checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>`;
+function questions() { $('qs').innerHTML = group('why', 'What is this payment for?', WHY, why) + group('how', 'How did you get the account number?', HOW, how); $('how').hidden = !why || why === 'safe'; }
+const btn = (d, t, k = '') => `<button type="button" class="ui-btn ${k}" data-do="${d}">${t}</button>`;
+function answer() {
+  const a = TELL[which()], el = $('ans'); el.className = `ans${a?.lvl === 2 ? ' ans--stop' : ''}`;
+  if (!a) { el.innerHTML = `<h2>${why ? 'One more question' : 'Two quick questions'}</h2><p class="wait">${why ? 'Then we can say what to look out for.' : `They show whether this looks like a scam. Answer for yourself, even if somebody tells you what to say.`}</p><div class="acts">${btn('drop', 'Cancel this payment')}</div>`; return; }
+  const [first, ...rest] = a.do;
+  el.innerHTML = `<h2>${a.t}</h2><p>${first}</p>${rest.length ? `<ul>${rest.map(([i, t]) => `<li>${I(i)}<span>${t}</span></li>`).join('')}</ul>` : ''}<div class="acts">${a.lvl === 2 ? btn('drop', 'Cancel this payment', 'ui-btn--primary') + btn('call', 'Ask us to call you') : a.lvl === 1 ? btn('hold', 'Hold it for a day', 'ui-btn--primary') + btn('send', `I have checked, send ${SUM}`) + btn('drop', 'Cancel this payment', 'ui-btn--ghost') : btn('send', `Send ${SUM}`, 'ui-btn--primary') + btn('drop', 'Cancel this payment', 'ui-btn--ghost')}</div>${a.lvl === 2 ? '<p class="ui-small ui-muted">We do not send this payment today. If we are wrong, we clear it on the phone.</p>' : a.lvl === 1 ? '<p class="ui-small ui-muted">Held money stays in your account. You can cancel at any time.</p>' : ''}`;
+}
+const END = {
+  hold: () => [I('clock'), 'Held until tomorrow, 2:40 pm', `${SUM} stays in your account. We send you a message an hour before it goes to Harlan Trading.`, btn('drop', 'Cancel this payment') + btn('sooner', 'Send it sooner', 'ui-btn--ghost')],
+  send: () => [I('check-circle'), `${SUM} is sent`, 'To Harlan Trading. If something feels wrong now, call us at once: the first hour matters most.', btn('report', 'Something is wrong') + btn('again', 'Done', 'ui-btn--primary')],
+  drop: () => [I('x-circle'), 'Cancelled. Nothing was sent.', 'Somebody pushed you to pay? Tell us, and we warn others about this account.', btn('report', 'Report this account', 'ui-btn--primary') + btn('again', 'Start again')],
+  call: () => [I('phone'), 'We call you within 10 minutes', 'The payment stays blocked until then. We never ask for your password or a code.', btn('drop', 'Cancel this payment')],
+};
+function end(k, focus = true) { const [i, t, p, b] = END[k](); $('h').textContent = k === 'hold' ? 'This payment waits' : k === 'send' ? 'Sent' : k === 'call' ? 'Blocked for now' : 'Cancelled'; $('ask').hidden = true; $('res').hidden = false; $('res').innerHTML = `${i}<h2 tabindex="-1">${t}</h2><p>${p}</p><div class="acts">${b}</div>`; if (focus) { ui.settle($('res')); $('res').querySelector('h2').focus({ preventScroll: true }); scrollTo(0, 0); } }
+function start(focus) { $('h').textContent = 'Check this payment first'; $('ask').hidden = false; $('res').hidden = true; questions(); answer(); if (focus) $('qs').querySelector('input').focus(); }
+$('qs').addEventListener('change', (e) => { if (e.target.name === 'why') why = e.target.value; else how = e.target.value; $('how').hidden = why === 'safe'; answer(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-busy') === 'true') return; const d = b.dataset.do;
+  if (d === 'again') { why = how = undefined; return start(true); }
+  if (d === 'report') { b.disabled = true; b.textContent = 'Reported. Thank you.'; ui.say('Reported'); return; }
+  if (d === 'sooner') { b.outerHTML = `<p class="ui-small ui-muted" tabindex="-1" id="soon">We cannot shorten the day. A scammer would ask you to.</p>`; $('soon').focus(); return; }
+  if (d === 'send') { b.setAttribute('aria-busy', 'true'); setTimeout(() => end('send'), 900); return; }
+  end(d); });
+document.addEventListener('ui:state', () => { const s = ui.state, set = { default: ['bill', 'mail'], 'as-it-opens': [], 'nothing-odd': ['friend', 'had'], 'full-stop': ['safe'], 'on-the-phone': ['bill', 'call'], investment: ['invest', 'web'], held: ['bill', 'mail'], cancelled: ['safe'], sent: ['friend', 'had'] }[s] || []; [why, how] = set; start(); const k = { held: 'hold', cancelled: 'drop', sent: 'send' }[s]; if (k) end(k, false); });
+</script>
+</body>
+</html>

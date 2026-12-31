@@ -4,7 +4,7 @@
 See where each figure comes from, fix what is odd and lodge in time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: tax return preparation, tax report, VAT return, GST return, BAS, activity statement, sales tax return, lodge tax, file tax return, tax filing, tax calendar, tax organiser, tax organizer, client questionnaire, document request list, tax document checklist.
+8 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: tax return preparation, tax report, VAT return, GST return, BAS, activity statement, sales tax return, lodge tax, file tax return, tax filing, tax calendar, tax organiser, tax organizer, client questionnaire, document request list, tax document checklist, e-invoicing, e-invoicing status, electronic invoice submission log, invoice clearance, personal tax return, income tax return, file taxes, self assessment, tax return interview, refund calculator, tax refund tracker, refund meter.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the books are mostly right and only the odd entries need a person: **Checks before lodging** (`checks-before-lodging`). It shows only what looks wrong, with proof and the effect on what is paid.
 - If there are several kinds of return, or they are lodged or paid late: **Tax returns and due dates** (`returns-and-due-dates`). It says what to do next, keeps lodged and paid apart, and shows if the money is there.
 - If an accountant needs answers and papers from a client first: **Questions and papers from the client** (`questions-for-the-client`). The answers decide which papers are asked for, and both sides see what is missing.
+- If each invoice has to be reported to the tax office on its own: **E-invoice status list** (`invoices-sent-to-the-tax-office`). It brings the refused ones to the top, with the reason in words and one button to correct them.
+- If private people do their own income tax once a year: **Personal tax return with refund counter** (`refund-that-counts-up`). It asks about their life, not about boxes, and the refund keeps them going to the end.
 
 ## Compare
 
@@ -22,10 +24,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Return boxes with their entries | A list of boxes | Bookkeepers | One press, beside it | Marked in box and entry | Good, entries on a page | Medium |
 | Step-by-step tax return | A plain question | Owners, a few times a year | Folded under each question | One question for each | Very good | Medium |
+| E-invoice status list | Invoices that were refused | Firms that must report invoices | Not here: one line, one invoice | The tax office names each | Good, invoices become cards | High: a link per country |
 | Tax returns and due dates | The next due date | Owners, firms with many returns | Not here: opens the return | Only a count | Good | Low |
 | Tax form look-alike | The official form | Accountants, people who sign | One press, in the margin | By eye | Fair, a long form | High: a form per country |
 | Questions and papers from the client | Questions to the client | Clients, and their accountant | Not here: collects the papers | Missing papers and answers | Very good, with the camera | Medium: rules, files, two views |
 | Checks before lodging | What looks wrong | Bookkeepers and busy owners | Only for odd entries | Its whole purpose | Good | High: good checks |
+| Personal tax return with refund counter | A pay slip | Private people, once a year | A line for each answer | You compare with the slip | Very good, refund stays on top | High: tax rules each year |
 
 ## Options
 
@@ -39,25 +43,35 @@ The boxes of the return at the left; press one to see and fix the entries behind
 One plain question per page, with your figures under it, and the amount to pay always shown. Best for: Owners who do their own return a few times a year. Avoid when: Accountants do many returns a day: five pages each are too slow.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/step-by-step-return.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/step-by-step-return.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/step-by-step-return-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/step-by-step-return.html)
 
-### 3. Tax returns and due dates (`returns-and-due-dates`)
+### 3. E-invoice status list (`invoices-sent-to-the-tax-office`)
+
+Every invoice with the answer of the tax office. Refused ones are on top, with the reason and a fix. Best for: Countries where each invoice is reported or cleared by the tax office or goes through an official network. Avoid when: Only totals are reported for a period. Then the return itself is the place to look.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/invoices-sent-to-the-tax-office.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/invoices-sent-to-the-tax-office.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/invoices-sent-to-the-tax-office-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/invoices-sent-to-the-tax-office.html)
+
+### 4. Tax returns and due dates (`returns-and-due-dates`)
 
 Every return by due date: what to do next, what is lodged, what is paid, and what to set aside. Best for: Businesses with several kinds of return, and as the first page of the tax part. Avoid when: There is one return a year: a reminder is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/returns-and-due-dates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/returns-and-due-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/returns-and-due-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/returns-and-due-dates.html)
 
-### 4. Tax form look-alike (`tax-form-look-alike`)
+### 5. Tax form look-alike (`tax-form-look-alike`)
 
 The official form on screen, filled from the books; press a figure to see what it is made of. Best for: Accountants and owners who know the form, compare it with paper or have to sign it. Avoid when: The form changes often, or people do not know it and only want to get it done.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/tax-form-look-alike.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/tax-form-look-alike.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/tax-form-look-alike-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/tax-form-look-alike.html)
 
-### 5. Questions and papers from the client (`questions-for-the-client`)
+### 6. Questions and papers from the client (`questions-for-the-client`)
 
 The client answers short questions, and the list of papers to send grows or shrinks to fit. Best for: Accounting and bookkeeping firms that collect the same kind of papers from many clients each year. Avoid when: The books hold everything already, or people fill in their return themselves. Use step by step then.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/questions-for-the-client.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/questions-for-the-client.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/questions-for-the-client-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/questions-for-the-client.html)
 
-### 6. Checks before lodging (`checks-before-lodging`)
+### 7. Checks before lodging (`checks-before-lodging`)
 
 Only the entries that look wrong, each with proof, a fix and what it does to the tax. Best for: Books that are mostly right, and people who check many returns. Avoid when: The checks are weak: an empty list then promises more than it knows.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/checks-before-lodging.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/checks-before-lodging.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/checks-before-lodging-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/checks-before-lodging.html)
+
+### 8. Personal tax return with refund counter (`refund-that-counts-up`)
+
+Questions about your life, one at a time. The refund beside them moves after every answer. Best for: Employees who do their own income tax once a year, mostly to get money back. Avoid when: Most people using it have to pay, or a professional fills it in. Then show the sum at the end.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/refund-that-counts-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/refund-that-counts-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/refund-that-counts-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/refund-that-counts-up.html)
 
 ## Pitfalls
 
@@ -71,9 +85,11 @@ Only the entries that look wrong, each with proof, a fix and what it does to the
 - Greying out Lodge without a word when somebody may not lodge. Offer to ask the person who may.
 - Leaving out empty boxes. A zero is an answer too.
 - Sending every client the same list of forty papers. Ask first, and only list what the answers call for.
+- Showing the code of the tax office ("E-114") instead of a sentence. Keep the code, but fold it away.
+- A refund that jumps up before the pay is in, then falls. Start to count only with the main income, and say “so far”.
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=tax-returns. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.json

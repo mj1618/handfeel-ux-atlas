@@ -3,7 +3,7 @@
 
 Find the customer by phone, name or card: points, own prices and account join the sale.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with points, member prices or customers who pay by the month.
@@ -80,3 +80,4 @@ The search fills the screen. The strip stands above the cart in the sheet.
 
 - [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- Alternative to [Charge to customer account](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/on-the-customers-account.md): See what the customer owes and their limit, then add this sale or take a payment.

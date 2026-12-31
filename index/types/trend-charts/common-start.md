@@ -3,7 +3,7 @@
 
 Every line starts at 0% and shows how much it grew since the day you pick.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Comparing the growth of things of very different size: a small and a large shop, channels, plans, regions, funds.
@@ -99,9 +99,9 @@ Quick buttons over the full width, then the start and the point length, each on 
 - [Small multiples](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md): A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
+- Alternative to [Price chart with periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/price-with-periods.md): The price and its gain stand on top; period buttons change them, and a drag measures between two days.
 - Alternative to [Retention curve](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/retention-curve.md) in Funnels and retention: Lines fall from 100% as customers leave; the 50% line shows when half are gone.
 - Alternative to [Slope chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/slope-and-dumbbell-charts/slope-chart.md) in Slope, dumbbell and group comparison charts: A line per item joins its value then and now. Steep lines and crossings stand out.
-- Alternative to [Log scale switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/log-scale.md) in Chart axes, gaps, limits and marked periods: A switch makes each step ten times the last, so small and large lines can be compared.
 
 ## Tested by agents, not by people
 

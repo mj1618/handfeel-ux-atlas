@@ -3,7 +3,7 @@
 
 Drag across words in a photo or screenshot to copy them; press a phone number to use it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Notes, chats, help desks, and anything with screenshots
@@ -77,3 +77,4 @@ Press and hold a word, then pull the two handles. Photo above, note below. The m
 - [Scan text into a field](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/scan-text-into-field.md): A scan button in the field opens the camera there; press Insert to take what it reads.
 - [Picture description (alt text)](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/describe-the-picture.md) in Profile picture and photo fields: A text field beside the picture for people who cannot see it. Suggest one, or listen to it.
 - [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
+- Alternative to [Check scanned text (OCR review)](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/check-the-read-text.md): Read text beside its picture. Go from one doubtful word to the next, or press any line.

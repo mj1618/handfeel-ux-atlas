@@ -2,8 +2,8 @@
   "id": "form-responses",
   "name": "Form and survey responses",
   "section": "dashboards",
-  "job": "Read what people answered: all together, one person at a time, and what needs a reply.",
-  "summary": "Summary by question, one response, table, two groups compared, comments by theme, inbox.",
+  "job": "Read what people answered, all together or one by one, see what needs a reply and who is still missing.",
+  "summary": "Summary by question, one response, table, two groups, themes, inbox, scores by week, who is missing.",
   "usefulness": 58,
   "aka": [
     "survey results",
@@ -18,7 +18,17 @@
     "poll results",
     "crosstab",
     "text analysis",
-    "submission inbox"
+    "submission inbox",
+    "CSAT report",
+    "customer satisfaction report",
+    "satisfaction score by agent",
+    "missing submissions",
+    "who has not filled it in",
+    "who has not responded",
+    "incomplete registers",
+    "unopened registers",
+    "chase colleagues",
+    "send reminders"
   ],
   "tags": [
     "survey",
@@ -26,7 +36,9 @@
     "feedback",
     "results",
     "analysis",
-    "comments"
+    "comments",
+    "CSAT",
+    "reminder"
   ],
   "decide": [
     {
@@ -58,6 +70,16 @@
       "if": "Somebody must answer or act on what arrives",
       "use": "response-inbox",
       "because": "A state and an owner stop two people from replying, or nobody."
+    },
+    {
+      "if": "The same question is asked after every conversation, and you follow the score",
+      "use": "scores-by-agent-and-week",
+      "because": "Weeks across and people or topics down show where it fell, and one press opens the words behind it."
+    },
+    {
+      "if": "Everybody on a list must answer, and some have not",
+      "use": "who-is-still-missing",
+      "because": "Not opened and half done stand apart, and one press reminds all of them."
     }
   ],
   "compare": {
@@ -117,6 +139,22 @@
         "Take, reply, mark as done",
         "People, and a rule",
         "Very good"
+      ],
+      "scores-by-agent-and-week": [
+        "Where did the score fall?",
+        "100 or more a month",
+        "Behind each figure, unhappy first",
+        "Open the conversations",
+        "Person and topic on each answer",
+        "Good, weeks under each name"
+      ],
+      "who-is-still-missing": [
+        "Who has not answered?",
+        "A known list of people",
+        "Not shown",
+        "Remind, or fill it in",
+        "A list of who must answer",
+        "Very good, button at the bottom"
       ]
     }
   },
@@ -129,7 +167,8 @@
     "Average instead of shares for a rating question",
     "A public page with the summary and no names",
     "Live results that move while people answer",
-    "A tag for the tone of a comment"
+    "A tag for the tone of a comment",
+    "Thumbs or faces instead of 1 to 5 in the satisfaction score"
   ],
   "pitfalls": [
     "Percentages from a handful of answers. Under about 20, show “2 of 3”",
@@ -142,7 +181,9 @@
     "Sorting comments into one theme only when they are about two things",
     "Showing names when the form promised to be anonymous, or groups so small that a person can be recognised",
     "Deleting an answer without saying whether the totals leave it out",
-    "A reply box on an answer from somebody who said no to contact"
+    "A reply box on an answer from somebody who said no to contact",
+    "Judging a colleague by three ratings, or by a week in which everybody got the same broken topic",
+    "One reminder text for all. Somebody who is half done thinks it is not meant for them"
   ],
   "usedIn": [
     "analytics-report-pages",
@@ -156,7 +197,10 @@
     "ratings",
     "table-filters",
     "bar-share-charts",
-    "saved-views"
+    "saved-views",
+    "support-inboxes",
+    "attendance",
+    "time-tracking"
   ],
   "sources": [
     {
@@ -213,6 +257,38 @@
       "publisher": "Jotform",
       "howUsed": "A state on every submission in a list, with the submission opened beside it.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Customer satisfaction (CSAT) reporting",
+      "url": "https://www.intercom.com/help/en/articles/10244420-surveyed-csat-reporting",
+      "publisher": "Intercom",
+      "howUsed": "Score over time and by teammate, request and response rates, remarks, and topics that drive dissatisfaction. Informed scores-by-agent-and-week.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Customer Satisfaction reporting",
+      "url": "https://help.featurebase.app/articles/5114902-customer-satisfaction-reporting",
+      "publisher": "Featurebase",
+      "howUsed": "Scores, ratings, remarks and response rates in one report.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Completing incomplete or unopened attendance registers",
+      "url": "https://support.arbor-education.com/hc/en-us/articles/115000324325-Completing-incomplete-or-unopened-attendance-registers",
+      "publisher": "Arbor",
+      "howUsed": "Unopened and incomplete registers apart, tick several to remind the teachers, or fill one in from the list. Informed who-is-still-missing.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Reminder and thank you emails",
+      "url": "https://help.surveymonkey.com/en/surveymonkey/send/reminder-thank-you-emails/",
+      "publisher": "SurveyMonkey",
+      "howUsed": "Reminders go to people with no response or with a partial response.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -842,6 +918,236 @@
       "height": 900,
       "width": "container",
       "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "scores-by-agent-and-week",
+      "name": "Satisfaction by agent and week",
+      "usefulness": 46,
+      "idea": "One score in a grid: weeks across, people or topics down. Press a low one to read why.",
+      "bestFor": "Support teams that ask “How was our help?” after each conversation",
+      "avoidWhen": "A survey with many questions, or a team so small that every week has a handful of answers",
+      "tradeoffs": {
+        "gains": [
+          "Shows whether a person or a topic is behind a fall",
+          "A figure leads to the conversations it is made of",
+          "Warns when too few answered"
+        ],
+        "costs": [
+          "Easily misread as a ranking of colleagues",
+          "Weeks with few answers stay without a share"
+        ]
+      },
+      "seenIn": [
+        "Intercom (CSAT report)",
+        "Featurebase (customer satisfaction report)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and the question that is asked; switch By person or By topic",
+          "One large figure for the last 4 weeks, the 4 weeks before, the topic that explains most of the change, and how many of those asked answered",
+          "A grid: 8 weeks across and the total at the end. First row Everybody as columns with the figure on top",
+          "One row per person or topic, each cell the share of happy answers",
+          "Key: below 75% is tinted; 3/4 means too few answers for a share",
+          "Below: the conversations behind the chosen cell, 5 at first"
+        ],
+        "flow": [
+          "Read the sentence, then look for tinted cells",
+          "Press one: its answers open below, unhappy ones with a comment first, and a line says what most of them share",
+          "Switch to topics to see whether it is the person or the topic",
+          "Open a conversation"
+        ],
+        "behaviour": [
+          "Happy = 4 or 5 of 5. Share = happy ÷ answers",
+          "An answer counts in the week it was given",
+          "Fewer than 5 answers in a cell: the numbers, never a percentage, never tinted",
+          "Below 75% is tinted. The line is the same for everybody",
+          "The sentence names the topic whose share fell most, never a person",
+          "Under 20% answering: a warning above everything, and the sentence names no cause",
+          "People stay in the order of the team, not sorted by score",
+          "The line above the answers says it when more than half of the unhappy ones share a topic or person",
+          "Pressing the cell again closes the answers. The switch closes them too"
+        ],
+        "states": [
+          "Default: by person",
+          "By topic: invoices fell",
+          "Week open: 14 unhappy answers of one person, 11 about one topic",
+          "Few answers: warning, numbers instead of shares",
+          "Nobody answered: when the question goes out"
+        ],
+        "keyboard": [
+          "Tab into the grid, arrow keys from cell to cell",
+          "Enter: open the answers behind the cell"
+        ],
+        "phone": "Each name stands above its own row of 8 cells, so all weeks fit without scrolling sideways. The answers follow below.",
+        "a11y": [
+          "A real table with headings for rows and columns",
+          "Each cell is named in full: “Tom Becker, week of 14 Dec: 39% happy, 23 answers”",
+          "Tint comes with bold figures, and the key says the line"
+        ],
+        "copy": [
+          "“78% happy”, not “CSAT 78”",
+          "“11 of the 14 are about Invoices”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The sentence and the row Everybody; people below"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "“78% happy this week, 92% before”"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Monday message to the lead: the sentence and three unhappy answers"
+        },
+        {
+          "formFactor": "TV",
+          "ref": "",
+          "how": "Only the row Everybody, never people"
+        }
+      ],
+      "alternatives": [
+        "question-summary",
+        "compare-groups",
+        "support-inboxes/ticket-table-for-managers",
+        "ratings"
+      ],
+      "states": [
+        "default",
+        "by-topic",
+        "week-open",
+        "few-answers",
+        "nobody-answered"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "support",
+        "crm",
+        "analytics"
+      ]
+    },
+    {
+      "id": "who-is-still-missing",
+      "name": "Who has not answered yet",
+      "usefulness": 44,
+      "idea": "Two lists, not opened and half done. Remind all ticked people at once, or fill it in for them.",
+      "bestFor": "Time sheets, registers, checks and forms that every person on a list must fill in by a day",
+      "avoidWhen": "Anybody may answer and nobody has to: there is no list to compare with",
+      "tradeoffs": {
+        "gains": [
+          "The one who chases works from one page",
+          "Two lists, because the two need different words",
+          "A way out when somebody is away"
+        ],
+        "costs": [
+          "Needs to know who should answer, so not for anonymous forms",
+          "Reminders lose their force when they come daily"
+        ]
+      },
+      "seenIn": [
+        "Arbor (incomplete and unopened registers)",
+        "SurveyMonkey (reminder to no response or partial responses)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title of the form with the week, when it was due and what waits for it; a list to choose a team",
+          "Large: “8 of 42 are missing”, with a bar of how many are in",
+          "Two lists side by side, Not opened and Half done, each with a number and a tick for all",
+          "Row: tick, name, team, how much is filled in, when last reminded, Fill in",
+          "Bar at the bottom: who gets which words, See the message, “Remind 7 people”",
+          "Folded at the end: who has finished"
+        ],
+        "flow": [
+          "Everybody who can be reminded is ticked already",
+          "Take somebody out if needed, look at the message, press Remind 7 people",
+          "The rows say “Reminded just now”; Undo for 10 seconds",
+          "Fill in opens the person’s form with what is already there; saving moves them to finished"
+        ],
+        "behaviour": [
+          "Order: as in the team list, so that a name keeps its place",
+          "Somebody who is away is not ticked, and the row says until when",
+          "Reminded today cannot be ticked again until tomorrow",
+          "Two texts: one for an empty form, one that names what is missing and says that the rest is saved",
+          "The button in the reminder opens the first empty field",
+          "Filling in for somebody: they get a message and can correct it until the closing day. The finished list says who filled it in",
+          "Choosing a team changes numbers, lists and the button together. Ticks outside the team are not sent",
+          "The page follows people who answer while it is open, but moves no row under the pointer"
+        ],
+        "states": [
+          "Default: five not opened, three half done",
+          "Message: the two texts",
+          "Fill in: a half-done sheet, first empty day in focus",
+          "Reminded: no ticks, wait until tomorrow",
+          "All in: one line, the finished list"
+        ],
+        "keyboard": [
+          "Tab: through the ticks and buttons; Space ticks",
+          "Enter in Fill in: save; an empty day is marked and focused",
+          "Escape: close without saving"
+        ],
+        "phone": "Lists below each other, the button fixed at the bottom, Fill in as a sheet.",
+        "a11y": [
+          "Each tick is labelled with name, team and state",
+          "The tick for all shows “some” when only part is chosen",
+          "The number missing is a status and is read out after each change"
+        ],
+        "copy": [
+          "“8 of 42 are missing”, not “81% complete”",
+          "“Better fill it in” beside somebody who is away",
+          "“What you filled in is saved” for those half done"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same lists; swipe a row to remind one person"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "For the person: “2 days are missing in your time sheet”, with Open"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "To the manager on the closing day: who is missing, with Remind all"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Both lists side by side"
+        }
+      ],
+      "alternatives": [
+        "response-inbox",
+        "attendance",
+        "bulk-actions",
+        "time-tracking"
+      ],
+      "states": [
+        "default",
+        "message",
+        "fill-in",
+        "reminded",
+        "all-in"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "hr",
+        "education",
+        "projects",
         "any"
       ]
     }

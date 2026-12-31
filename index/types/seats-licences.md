@@ -4,7 +4,7 @@
 Give the right people a paid seat, and do not pay for seats nobody uses.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: seats, pool of seats, seat management, licences, licenses, license management, user licenses, assign seats, assign licence, paid seats, per-seat pricing, per-user billing, buy seats, add seats, remove seats, seat request, inactive users, floating licence, concurrent licence, full seat, view-only seat, proration.
+8 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: seats, pool of seats, seat management, licences, licenses, license management, user licenses, assign seats, assign licence, paid seats, per-seat pricing, per-user billing, buy seats, add seats, remove seats, seat request, inactive users, floating licence, concurrent licence, full seat, view-only seat, proration, SaaS list, software licence register, software license register, SaaS management, subscription tracker, contract renewals, renewal calendar, app inventory, adoption report, feature adoption, active users report, workspace insights, usage analytics for admins, usage by team.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If members run into a locked action and cannot buy: **Seat request and approval** (`seat-requests`). They ask where they are stuck, and the owner answers with the price in view.
 - If the team is large and the bill has grown for years: **Inactive seats clean-up** (`inactive-seats`). It finds seats nobody uses, asks first, and says when the money is really saved.
 - If many people use a costly tool now and then: **Floating licences** (`floating-licences`). Five licences can serve thirteen people when they do not all work at once.
+- If the company pays for many programs, and contracts renew before anybody looks: **All software by renewal date** (`all-apps-by-renewal-date`). The nearest last day to cancel is on top, with owner, unused seats and cost beside it.
+- If you pay for parts of a product and do not know which teams use them: **Who uses which part (adoption report)** (`use-by-feature`). It shows where a short introduction is enough and where you can stop paying.
 
 ## Compare
 
@@ -25,6 +27,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Seat types per person | Owner or admin | By type, per person | On each change and in total | 10 to 500 | Somebody loses a tool they need | High: rights for each type |
 | Seat request and approval | The member | After the owner's yes | In the request | Any | Requests wait for an answer | Medium: request, email, answer |
 | Inactive seats clean-up | Owner, or a monthly email | Already paid | Per finding, and as saving | 30 and more | Taking a seat from somebody away | Medium: reliable last use |
+| All software by renewal date | Whoever answers for software | Per contract, once a year | Per app, and as saving | 10 and more | Contracts that nobody entered | Medium: contracts, dates, reminders |
+| Who uses which part (adoption report) | Admin, before a renewal | Per part, for everybody | Per part and per user | 20 and more | Feels like being watched | High: counting use per part |
 | Floating licences | The member, on opening | In advance, for all | When buying one more | 10 and more | Everybody needs it at once | High: live use, waiting line |
 
 ## Options
@@ -54,7 +58,17 @@ Someone without a seat asks where they are stuck; the owner says yes with the pr
 People who have not signed in for 60 days, with ask, keep and take back for each. Best for: Teams of thirty and more, and a check before the yearly renewal. Avoid when: The team is small enough to know by heart, or only active people are billed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/inactive-seats.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/previews/inactive-seats.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/previews/inactive-seats-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/inactive-seats.html)
 
-### 6. Floating licences (`floating-licences`)
+### 6. All software by renewal date (`all-apps-by-renewal-date`)
+
+Every program the company pays for in one list, with the next last day to cancel on top. Best for: Companies with ten or more subscriptions, and whoever answers for the software bill. Avoid when: You sell one product and only need its seats. Start with a seat pool.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/all-apps-by-renewal-date.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/previews/all-apps-by-renewal-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/previews/all-apps-by-renewal-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/all-apps-by-renewal-date.html)
+
+### 7. Who uses which part (adoption report) (`use-by-feature`)
+
+Paid parts across, teams down. Each field shows the share of people who used it. Best for: Products sold in parts, and admins who must show that the money is well spent. Avoid when: Everybody gets one plan with everything in it, or the team has fewer than ten people.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/use-by-feature.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/previews/use-by-feature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/previews/use-by-feature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/use-by-feature.html)
+
+### 8. Floating licences (`floating-licences`)
 
 A few licences shared by many: see who has one, take a free one or wait in line. Best for: Costly tools that each person uses for an hour now and then: design, simulation, report builders. Avoid when: People have the tool open all day. Then a seat for each is simpler and cheaper to run.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/floating-licences.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/previews/floating-licences.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/previews/floating-licences-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/seats-licences/floating-licences.html)
@@ -72,9 +86,11 @@ A few licences shared by many: see who has one, take a free one or wait in line.
 - A request that ends in "contact your administrator", without a name
 - Seat types that differ in words nobody can tell apart. Name what each can do
 - Buttons for buying shown to people who cannot buy
+- Sorting contracts by renewal date. The notice period decides, so sort by the last day to cancel
+- Counting that somebody opened a part as use
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md), [Licence keys and activation](https://mj1618.github.io/handfeel-ux-atlas/index/types/licence-keys.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Subscription changes: pause, renew, restore, refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes.md), [AI assistant reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-reports.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md), [Licence keys and activation](https://mj1618.github.io/handfeel-ux-atlas/index/types/licence-keys.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=seats-licences. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.json

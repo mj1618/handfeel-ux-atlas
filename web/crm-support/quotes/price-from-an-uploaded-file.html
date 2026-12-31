@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price from an uploaded drawing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p, h1, h2, h3, ul, dl, dd { margin: 0; } p { text-wrap: pretty; } ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 32px; border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); }
+.pg { max-width: 1200px; margin-inline: auto; width: 100%; } .hd { display: grid; gap: 4px; } .hd h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } .hd p { color: var(--text-muted); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 368px; gap: 40px; align-items: start; } .left, .side { display: grid; gap: 16px; min-width: 0; grid-template-columns: minmax(0, 1fr); } .side { gap: 24px; } .side > section { display: grid; gap: 10px; min-width: 0; }
+.file { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .file > .ui-icon { color: var(--text-muted); } .file p { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.sheet { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); padding: 12px; } .sheet svg { display: block; width: 100%; height: auto; overflow: visible; } .sheet text { fill: var(--text); font-family: var(--font-ui); } .shape { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; vector-effect: non-scaling-stroke; } .hole { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.bad { fill: color-mix(in oklab, var(--bad) 22%, var(--surface)); stroke: var(--bad); stroke-width: 2; vector-effect: non-scaling-stroke; } .badline { stroke: var(--bad); stroke-width: 2; vector-effect: non-scaling-stroke; } .sheet text.badt { fill: var(--bad); font-weight: 600; }
+.prob { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid color-mix(in oklab, var(--bad) 45%, var(--surface)); border-radius: var(--r-lg); } .prob h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); display: flex; gap: 8px; } .prob h3 .ui-icon { color: var(--bad); flex: none; } .prob p { color: var(--text-muted); } .prob div { display: flex; flex-wrap: wrap; gap: 8px; }
+.mat .ui-choice { width: 100%; } .mat .ui-choice__text { flex: 1; } .mat .pr { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pt { display: grid; grid-template-columns: minmax(0, 1fr) auto 84px; gap: 4px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .pt small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .pt .pr { text-align: right; font-variant-numeric: tabular-nums; } .pt .no { color: var(--bad); font-size: var(--fs-13); line-height: 18px; } .pt .ui-stepper { width: 112px; }
+.tot { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-variant-numeric: tabular-nums; } .tot strong { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; } .tot dt, .tot small { color: var(--text-muted); } .tot dd { text-align: right; } .buy { display: grid; gap: 8px; }
+.start { display: grid; gap: 16px; max-width: 720px; } .start .ui-drop { min-height: 220px; align-content: center; } .read { display: grid; gap: 8px; max-width: 480px; }
+@media (max-width: 860px) { .top { padding: 0 16px; min-height: 56px; } .hd h1 { font-size: 22px; line-height: 28px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .buy { position: sticky; bottom: 0; padding-block: 12px; background: var(--surface); } }
+@media (max-width: 420px) { .pt { grid-template-columns: minmax(0, 1fr) auto; } .pt > :first-child { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northside Bathrooms</span></header>
+<main class="ui-page pg"><div class="hd"><h1 id="h" tabindex="-1">Tops and shelves, cut to your drawing</h1><p id="lead">Upload a drawing, choose the material and see the price.</p></div><div id="app"></div><p class="ui-small ui-muted">Example data. Prices and limits are invented.</p></main>
+<input type="file" id="pick" accept=".dxf,.dwg,.svg,.pdf" hidden aria-label="Choose another drawing">
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), { icon, toast, money } = ui, h = ui.escape;
+  /* millimetres. Holes: [kind, x, y, width or radius, height, name] from the top left corner of the part */
+  const PARTS = [{ id: 'top', name: 'Vanity top', w: 900, h: 460, holes: [['c', 450, 210, 170, 0, 'Basin'], ['c', 450, 425, 17.5, 0, 'Tap hole']] }, { id: 'back', name: 'Splashback', w: 900, h: 180, holes: [['r', 120, 52, 75, 75, 'Socket'], ['r', 700, 52, 75, 75, 'Socket']] }, { id: 'shelf', name: 'Shelf', w: 400, h: 150, holes: [] }];
+  /* price per square metre, per metre cut, smallest distance to an edge, largest sheet */
+  const MATS = [{ id: 'stone', name: 'Engineered stone', note: '20 mm. Hard to scratch', m2: 390, cut: 34, min: 40, days: 9 }, { id: 'porc', name: 'Porcelain', note: '12 mm. Takes hot pans', m2: 330, cut: 41, min: 25, days: 12 }, { id: 'solid', name: 'Solid surface', note: '12 mm. Scratches can be sanded out', m2: 280, cut: 22, min: 15, days: 7 }];
+  const SETUP = 90, STEPS = [[10, .82], [5, .9], [1, 1]];
+  let parts, mat, qty, view, file, unit, timer, error;
+  const M = (id = mat) => MATS.find((m) => m.id === id), num = (n) => (Math.round(n * 10) / 10).toLocaleString('en-AU');
+  const gapOf = (p, [k, x, y, a, b]) => k === 'c' ? Math.min(x - a, y - a, p.w - x - a, p.h - y - a) : Math.min(x, y, p.w - x - a, p.h - y - b);
+  const probs = (p, m = M()) => unit || p.w < 100 ? [{ small: true }] : p.holes.map((q) => ({ q, gap: gapOf(p, q) })).filter((o) => o.gap < m.min);
+  const cut = (p) => (2 * (p.w + p.h) + p.holes.reduce((s, [k, , , a, b]) => s + (k === 'c' ? 2 * Math.PI * a : 2 * (a + b)), 0)) / 1000;
+  const each = (p, m = M(), n = qty[p.id]) => Math.round((p.w * p.h / 1e6 * m.m2 + cut(p) * m.cut) * STEPS.find(([k]) => Math.max(1, n) >= k)[1] * 100) / 100;
+  const makes = (m = M()) => parts.filter((p) => qty[p.id] && !probs(p, m).length), total = (m = M()) => { const l = makes(m); return l.length ? SETUP + l.reduce((s, p) => s + each(p, m) * qty[p.id], 0) : 0; };
+  const scaled = (k) => PARTS.map((p) => ({ ...p, w: p.w * k, h: p.h * k, holes: p.holes.map(([t, ...n]) => [t, ...n.slice(0, 4).map((v) => v * k), n[4]]) }));
+  function sheet() {
+    const box = $('#sheet'); if (!box) return; const narrow = box.clientWidth < 560, W = Math.max(...parts.map((p) => p.w)), S = parts[2], G = narrow ? .11 * W : .12 * W, wide = narrow ? W : W + G + S.w, u = wide / Math.max(280, box.clientWidth - 24), f = 13 * u, lab = f * 2;
+    let y = 0; const pos = narrow ? parts.map((p) => { const o = [0, y + lab]; y += lab + p.h + f; return o; }) : [[0, lab], [0, lab * 2 + f + parts[0].h], [W + G, lab]], H = narrow ? y : lab * 2 + f + parts[0].h + parts[1].h; let n = 0;
+    box.innerHTML = `<svg viewBox="0 0 ${wide} ${H}" role="img" aria-label="Drawing with ${parts.map((p) => `${p.name}, ${num(p.w)} by ${num(p.h)} millimetres${probs(p).length ? ', cannot be made' : ''}`).join('. ')}">${parts.map((p, i) => { const [px, py] = pos[i], bad = probs(p);
+      return `<g transform="translate(${px} ${py})"><text x="0" y="${-f * .7}" font-size="${f}"><tspan font-weight="600">${p.name}</tspan><tspan dx="${f * .5}">${num(p.w)} × ${num(p.h)} mm</tspan></text><rect class="shape" width="${p.w}" height="${p.h}"/>${p.holes.map((q) => { const b = bad.find((o) => o.q === q), c = b ? 'bad' : 'hole', [k, x, yy, a, bb] = q; return k === 'c' ? `<circle class="${c}" cx="${x}" cy="${yy}" r="${a}"/>` : `<rect class="${c}" x="${x}" y="${yy}" width="${a}" height="${bb}"/>`; }).join('')}${bad.filter((o) => o.q).map((o) => { const [, x, yy, a] = o.q; n++; const r = 13 * u, cx = x + a + r + 12 * u, cy = p.h - r - 4 * u; return `<circle cx="${x}" cy="${yy}" r="${a + 9 * u}" fill="none" class="badline"/><line class="badline" x1="${x}" x2="${x}" y1="${yy + a}" y2="${p.h}"/><text class="badt" x="${cx - r}" y="${cy + f * .75}" font-size="${f}">${n}. ${num(o.gap)} mm to the edge</text>`; }).join('')}</g>`; }).join('')}</svg>`;
+  }
+  const probCards = () => { let n = 0; if (parts.every((p) => p.w < 100)) return `<section class="prob"><h3>${icon('alert')}<span>All parts are too small</span></h3><p>We cannot hold a part under 100 mm while we cut it. Check the unit, or call Marco.</p></section>`; return parts.flatMap((p) => probs(p).filter((o) => o.q).map((o) => { n++; const need = Math.ceil((M().min - o.gap) / 5) * 5, other = MATS.filter((m) => !probs(p, m).length); return `<section class="prob"><h3>${icon('alert')}<span>${n}. ${o.q[5]} is too close to the edge of the ${p.name.toLowerCase()}</span></h3><p>${num(o.gap)} mm are left. ${M().name} breaks under ${M().min} mm.</p><div><button class="ui-btn ui-btn--sm" data-fix="${p.id}" data-by="${need}">Make it ${num(p.h + need)} mm deep</button>${other.map((m) => `<button class="ui-btn ui-btn--sm" data-mat="${m.id}">Use ${m.name.toLowerCase()}</button>`).join('')}</div></section>`; })).join(''); };
+  const partRow = (p) => { const bad = probs(p).length, n = qty[p.id], more = n < 5 ? 5 : n < 10 ? 10 : 0; return `<li class="pt"><span>${p.name}<small>${unit ? 'Size not clear yet' : bad ? 'Not in the price' : !n ? 'Left out' : `${money(each(p))} each${more ? `. From ${more}: ${money(each(p, M(), more))}` : ''}`}</small></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One ${p.name} fewer">${icon('minus', 'sm')}</button><input class="ui-input" type="number" min="0" max="50" value="${n}" data-q="${p.id}" aria-label="How many: ${p.name}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One ${p.name} more">${icon('plus', 'sm')}</button></div><span class="pr">${unit ? '' : bad ? '<span class="no">Cannot be made</span>' : money(each(p) * n)}</span></li>`; };
+  const figures = () => { const l = makes(), t = total(), bad = parts.filter((p) => qty[p.id] && probs(p).length).length; $('#rows').querySelectorAll('.pt').forEach((li, i) => { const x = document.createElement('ul'); x.innerHTML = partRow(parts[i]); li.querySelector('small').textContent = x.querySelector('small').textContent; li.querySelector('.pr').innerHTML = x.querySelector('.pr').innerHTML; });
+    MATS.forEach((m) => { const b = parts.filter((p) => qty[p.id] && probs(p, m).length).length; $(`#m-${m.id}`).innerHTML = unit ? '' : b ? `<span class="ui-small ui-muted">${b === 1 ? '1 part' : `${b} parts`} not possible</span>` : money(total(m)); });
+    $('#tot').innerHTML = `${l.length ? `<div class="tot"><span>Set-up, once</span><span>${money(SETUP)}</span><strong>${money(t)}</strong><span></span></div>` : ''}<p class="ui-small ui-muted">${l.length ? `Includes GST. Ready ${ready()}.` : unit ? 'The price comes when the unit is clear.' : 'Nothing to make yet.'}</p>`;
+    $('#buy').innerHTML = `<button class="ui-btn ui-btn--primary ui-btn--lg" data-buy ${l.length && !unit ? '' : 'disabled'}>${!l.length ? 'Order' : bad ? `Order ${l.length === 1 ? 'the 1 part' : `the ${l.length} parts`} that can be made` : `Order for ${money(t)}`}</button>${bad && l.length && !unit ? `<p class="ui-small ui-muted">${money(t)}, without the ${parts.filter((p) => qty[p.id] && probs(p).length).map((p) => p.name.toLowerCase()).join(' and ')}.</p>` : ''}`; };
+  const ready = () => { let d = ui.date.today(), n = M().days; while (n) { d = ui.date.addDays(d, 1); if (d.getDay() % 6) n--; } return ui.date.text(d); };
+  function draw(focus) {
+    clearTimeout(timer); $('#lead').hidden = view === 'priced';
+    if (view === 'start') $('#app').innerHTML = `<div class="start"><label class="ui-drop ${error ? 'is-bad' : ''}">${icon('upload')}<b>Drop a drawing here</b><span>or choose a file. DXF, DWG, SVG or PDF, drawn 1 to 1</span><input type="file" id="up" accept=".dxf,.dwg,.svg,.pdf" aria-label="Choose a drawing"></label>${error ? `<p class="ui-error" role="alert">${icon('alert', 'sm')}<span>${h(error)}</span></p>` : ''}<div class="ui-row ui-row--wrap"><button class="ui-btn" data-sample>Try it with an example drawing</button></div><p class="ui-small ui-muted">Only we see your file. It is deleted after 30 days if you do not order.</p></div>`;
+    else if (view === 'reading') { $('#app').innerHTML = `<div class="read"><p>Reading ${h(file)}</p><progress class="ui-progress" max="3" value="1" aria-label="Reading the drawing"></progress><p class="ui-small ui-muted" id="st" role="status">Finding the outlines</p><div><button class="ui-btn" data-stop>Stop</button></div></div>`; if (ui.state !== 'reading') { timer = setTimeout(() => { $('.ui-progress').value = 2; $('#st').textContent = '3 parts found. Measuring them'; timer = setTimeout(() => { view = 'priced'; draw('#h'); ui.say('3 parts read'); }, 700); }, 600); } }
+    else { $('#app').innerHTML = `<div class="cols"><div class="left"><div class="file">${icon('file')}<p><b class="ui-strong">${h(file)}</b> <span class="ui-muted">3 parts</span></p><button class="ui-btn ui-btn--sm" data-other>Use another file</button></div>
+      ${unit ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The largest part is only 90 mm wide</p><p>The file does not say its unit. We read it as millimetres.</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" data-unit>It is centimetres</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-mm>Millimetres is right</button></div></div>` : ''}
+      <div class="sheet" id="sheet"></div><div id="probs" class="left">${unit ? '' : probCards()}</div></div>
+      <aside class="side" aria-label="Material, number and price"><section><h2 id="mt">Material</h2><div class="ui-choices ui-choices--list mat" role="radiogroup" aria-labelledby="mt">${MATS.map((m) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="mat" value="${m.id}" ${m.id === mat ? 'checked' : ''}><span class="ui-choice__text"><span>${m.name}</span><span class="ui-small ui-muted">${m.note}</span></span><span class="pr" id="m-${m.id}"></span></label>`).join('')}</div></section>
+      <section><h2>How many</h2><ul id="rows">${parts.map(partRow).join('')}</ul><div id="tot" role="status"></div></section><div class="buy" id="buy"></div></aside></div>`; figures(); sheet(); }
+    if (focus) $(focus)?.focus({ preventScroll: true });
+  }
+  const take = (name) => { if (!/\.(dxf|dwg|svg|pdf)$/i.test(name)) { view = 'start'; error = `We cannot read ${name}. Save it as DXF, DWG, SVG or PDF and try again.`; draw('#up'); return; } error = ''; file = name; parts = scaled(1); unit = false; view = 'reading'; draw('[data-stop]'); };
+  const material = (id, focus) => { mat = id; draw(focus); ui.say(`${M().name}, ${money(total())}`); };
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if (on('[data-sample]')) take('vanity-set.dxf'); if (on('[data-stop]')) { view = 'start'; draw('#up'); } if (on('[data-other]')) $('#pick').click();
+    if ((x = on('[data-fix]'))) { const p = parts.find((q) => q.id === x.dataset.fix), was = p.h; p.h += +x.dataset.by; draw('#h'); toast(`${p.name} is now ${num(p.h)} mm deep. The rest stays where it was.`, { ms: 10000, action: 'Undo', onAction() { p.h = was; draw('[data-fix]'); } }); }
+    if ((x = on('[data-mat]'))) material(x.dataset.mat, `[value="${x.dataset.mat}"]`);
+    if (on('[data-unit]')) { parts = scaled(1); unit = false; draw('#h'); toast('Read again in centimetres. The top is 900 mm wide.'); }
+    if (on('[data-mm]')) { unit = false; draw('#h'); }
+    if (on('[data-buy]')) toast(`${makes().length === 1 ? '1 part' : `${makes().length} parts`} for ${money(total())}. You see the drawing again before you pay.`, { kind: 'good' }); });
+  document.addEventListener('change', (e) => { const t = e.target; if (t.name === 'mat') material(t.value, `[value="${t.value}"]`); if (t.id === 'up' || t.id === 'pick') { if (t.files[0]) take(t.files[0].name); t.value = ''; } });
+  document.addEventListener('ui:files', (e) => { if (view === 'start' && e.detail.files[0]) take(e.detail.files[0].name); });
+  document.addEventListener('input', (e) => { const id = e.target.dataset?.q; if (!id) return; qty[id] = Math.min(50, Math.max(0, Math.floor(+e.target.value) || 0)); figures(); $('#probs').innerHTML = unit ? '' : probCards(); });
+  addEventListener('resize', sheet);
+  document.addEventListener('ui:state', () => { const s = ui.state; parts = scaled(s === 'unit-unclear' ? .1 : 1); unit = s === 'unit-unclear'; mat = s === 'all-fine' ? 'solid' : 'stone'; qty = { top: 1, back: 1, shelf: 2 }; if (s === 'twelve-pieces') { qty = { top: 0, back: 0, shelf: 12 }; } file = 'vanity-set.dxf'; error = s === 'cannot-read' ? 'We cannot read vanity-photo.jpg. Save it as DXF, DWG, SVG or PDF and try again.' : ''; view = ['no-file', 'cannot-read'].includes(s) ? 'start' : s === 'reading' ? 'reading' : 'priced'; draw(); });
+}
+</script>
+</body>
+</html>

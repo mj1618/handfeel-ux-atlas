@@ -4,7 +4,7 @@
   "section": "inputs",
   "usefulness": 91,
   "job": "Let someone enter a date, a time or a length, and see what was understood.",
-  "summary": "Date input with calendar or words, several, partial or past dates, month, time, duration, zones, birthday.",
+  "summary": "Date input with calendar or words, partial or past dates, other calendars, month, time, duration, birthday.",
   "aka": [
     "date picker",
     "datepicker",
@@ -50,7 +50,21 @@
     "record in the past",
     "effective date",
     "entered late",
-    "log past activity"
+    "log past activity",
+    "Hijri date picker",
+    "Hijri calendar",
+    "Jalali date picker",
+    "Persian calendar",
+    "Hebrew calendar",
+    "Buddhist calendar",
+    "non-Gregorian calendar",
+    "calendar systems",
+    "Japanese era date",
+    "wareki",
+    "imperial year",
+    "era year field",
+    "Minguo year",
+    "Bikram Sambat"
   ],
   "tags": [
     "date",
@@ -61,7 +75,9 @@
     "form field",
     "month",
     "quarter",
-    "year"
+    "year",
+    "calendar system",
+    "international"
   ],
   "decide": [
     {
@@ -133,6 +149,11 @@
       "if": "People write something down after it happened: a call, a payment, a stock count",
       "use": "backdate-an-entry",
       "because": "Now is ready to go, Earlier takes two boxes, and the list shows both times, so nobody has to pretend."
+    },
+    {
+      "if": "People count their days in another calendar: Hijri, Persian, Hebrew, Buddhist or by era",
+      "use": "another-calendar-system",
+      "because": "They choose in their own calendar and see the common date beside it. You store one date."
     }
   ],
   "compare": {
@@ -241,6 +262,13 @@
         "The last 30 days",
         "None for now, 6 keys else",
         "Good: one column"
+      ],
+      "another-calendar-system": [
+        "One date, in your calendar",
+        "Type, or pick from its month",
+        "Within a few years",
+        "4 keys or 2 presses",
+        "Good: field first"
       ]
     }
   },
@@ -280,7 +308,9 @@
     "Q1 without its months. It means January to one firm and July to the next.",
     "Reading every word that could be a date: \"the march report\" then gets a due date. Take only what is certain, and let people say it is not one.",
     "Saving \"2019\" as 1 January 2019. Later nobody can tell a known day from an invented one.",
-    "Overwriting the time of entry with the time it happened. Keep both, and show both when they are far apart."
+    "Overwriting the time of entry with the time it happened. Keep both, and show both when they are far apart.",
+    "Storing 8/12/1448 as text. Keep one common date and write it in the calendar of the reader.",
+    "Working out months of another calendar by a rule of your own. Take them from the platform: they have 29 or 30 days, in no simple order."
   ],
   "usedIn": [
     "event-editors",
@@ -566,6 +596,30 @@
       "url": "https://docs.stripe.com/billing/subscriptions/backdating",
       "publisher": "Stripe",
       "howUsed": "A start date in the past is a setting of its own, with a choice of what happens to the time in between",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "DatePicker: international calendars",
+      "url": "https://react-aria.adobe.com/DatePicker",
+      "publisher": "Adobe React Aria",
+      "howUsed": "The field follows the calendar of the reader and still gives one kind of date. List of 13 systems.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Calendar systems",
+      "url": "https://mui.com/x/react-date-pickers/calendar-systems/",
+      "publisher": "MUI X",
+      "howUsed": "A date picker in the Jalali calendar.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "UmAlQuraCalendar class",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.globalization.umalquracalendar",
+      "publisher": "Microsoft",
+      "howUsed": "Months have 29 or 30 days in no fixed order, from a table, and it differs from other Hijri calendars.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2205,6 +2259,119 @@
       ],
       "height": 320,
       "width": "small",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "another-calendar-system",
+      "name": "Date in another calendar (Hijri, Persian, era)",
+      "usefulness": 38,
+      "idea": "Pick the day in the Hijri, Persian, Hebrew or era calendar, with the common date shown beside it.",
+      "bestFor": "Products used in the Gulf, Iran, Israel, Thailand, Japan or Taiwan, and forms for authorities there",
+      "avoidWhen": "All your readers use the common calendar: then a second one only confuses",
+      "tradeoffs": {
+        "gains": [
+          "Nobody has to look up a conversion",
+          "Both dates in view, so a slip is seen",
+          "The browser knows the calendars: no tables of your own"
+        ],
+        "costs": [
+          "Hijri dates by moon sighting may be a day off",
+          "Twice as many numbers in each day"
+        ]
+      },
+      "seenIn": [
+        "React Aria (13 calendar systems)",
+        "MUI X (Jalali)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Calendar: a select with the systems, by their common names",
+          "Due date: a text field in that calendar, with a calendar button",
+          "Under it: Same as Friday 14 May 2027",
+          "Month: name and year in the chosen calendar, the common months in small print under it. In each day the chosen calendar large, the common day small",
+          "For a date somebody knows by heart: era, year, month, day in one group, and under it the common year",
+          "Beside it the same day in the other calendars, for comparison"
+        ],
+        "flow": [
+          "The calendar is the one of the person’s settings. The select changes it for this field",
+          "Type 8 dhul hijjah 1448 or 8/12/1448, or press a day",
+          "The line below shows the common date with its weekday",
+          "Change the calendar: the day stays the same, its writing changes",
+          "Era and year: choose Showa, type 63, 3, 27. Below stands Showa 63 is 1988"
+        ],
+        "behaviour": [
+          "Store one common date (2027-05-14). The calendar is only the way it is written",
+          "Take months, names and eras from the platform (Intl in browsers). Never work out the length of a month yourself",
+          "Month names may be typed by their first letters, without accents or signs. A year left out is this year",
+          "The week starts as in the place: Saturday in Iran, Sunday in Israel and the Gulf",
+          "In a year with a leap month (Hebrew) there are 13 months, and the number counts through them",
+          "An era ends on a day, not with a year: 20 March of Showa 64 is refused with the day it ended",
+          "Name the kind of Hijri calendar (Umm al-Qura). Where the day decides something religious, say that a local sighting may differ by a day",
+          "Changing the calendar in one field does not change the setting for the whole product"
+        ],
+        "states": [
+          "Open: the chosen day is filled, today has a frame",
+          "Other calendar: Persian, Hebrew",
+          "No such day: Muharram 1448 has 29 days. The text stays, the month is shown",
+          "After the era: Showa ended on 7 January 1989. After that it is Heisei 1"
+        ],
+        "keyboard": [
+          "Enter in the field: read it",
+          "Down in the field: into the month",
+          "Arrow keys: by day and week. Page Up and Page Down: by month",
+          "Enter: take the day"
+        ],
+        "phone": "One column. Days are 46 px high so that both numbers stay readable. Field first, then the month.",
+        "a11y": [
+          "Each day is named with both dates: 8 Dhu’l-Hijjah 1448 AH, Friday 14 May 2027",
+          "The common date under the field is announced after a change",
+          "In Arabic, Hebrew and Persian the month runs from right to left, with the digits of the language"
+        ],
+        "copy": [
+          "Always write the month as a word: 8/12/1448 looks like a common date",
+          "Add AH, AP, AM, BE or the era behind the year",
+          "“Same as Friday 14 May 2027”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Follows the calendar set in the phone. The common date in small print under each day"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Today in both calendars as a small part of the watch face"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Remind me on the first of Ramadan.” It answers with both dates"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "Two boxes, one for each calendar, with the era to circle"
+        }
+      ],
+      "alternatives": [
+        "type-or-pick",
+        "three-parts",
+        "month-or-quarter"
+      ],
+      "states": [
+        "default",
+        "persian",
+        "hebrew",
+        "no-such-day",
+        "after-the-era"
+      ],
+      "height": 620,
+      "width": "container",
       "apps": [
         "any"
       ]

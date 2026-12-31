@@ -3,7 +3,7 @@
  "name": "Checkboxes and switches",
  "section": "inputs",
  "job": "Let someone turn things on or off, or tick any number of choices.",
- "summary": "Checkboxes that wait for Save, switches that work at once, and six useful variations of the two.",
+ "summary": "Checkboxes that wait for Save, switches that work at once, and seven useful variations of the two.",
  "usefulness": 92,
  "aka": [
   "checkbox",
@@ -41,7 +41,14 @@
   "tick all of one kind",
   "select by category",
   "count button that selects",
-  "select only new"
+  "select only new",
+  "shift-click range",
+  "shift-click ticks",
+  "drag to select",
+  "drag-select checkboxes",
+  "sweep select",
+  "drag to check rows",
+  "range selection"
  ],
  "tags": [
   "settings",
@@ -89,6 +96,11 @@
    "if": "The list mixes a few types, and people often want all of one type: new, changed or removed",
    "use": "tick-all-of-one-kind",
    "because": "One press on the count ticks them all, wherever they stand in the list"
+  },
+  {
+   "if": "People tick long stretches that stand together, such as rows 5 to 30",
+   "use": "sweep-over-many",
+   "because": "One drag, or two clicks with Shift, does what would be 26 clicks"
   }
  ],
  "compare": {
@@ -155,6 +167,13 @@
     "10 to a few hundred",
     "One press per type",
     "Some of a type, blocked line"
+   ],
+   "sweep-over-many": [
+    "On Send",
+    "Yes",
+    "About 12 to several hundred",
+    "One drag, or Clear",
+    "Stretch, scrolling at the edge, undo"
    ]
   }
  },
@@ -176,7 +195,8 @@
   "Negative labels: Do not send emails takes two readings",
   "A disabled control without the reason next to it",
   "A consent box that is ticked beforehand",
-  "A plain switch for a setting that can also be taken over from above: nobody sees whether off was chosen or inherited"
+  "A plain switch for a setting that can also be taken over from above: nobody sees whether off was chosen or inherited",
+  "A drag over the boxes that also scrolls the page under the finger, or marks the text"
  ],
  "usedIn": [
   "settings-pages",
@@ -195,7 +215,8 @@
   "bulk-actions",
   "form-layouts",
   "permissions",
-  "company-defaults"
+  "company-defaults",
+  "data-tables"
  ],
  "sources": [
   {
@@ -295,6 +316,22 @@
    "url": "https://winscp.net/eng/docs/ui_synchronize_checklist",
    "publisher": "WinSCP",
    "howUsed": "Pressing a section of the status bar selects all actions of that type; Ctrl and a press adds them to the selection.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Select items on your Mac screen",
+   "url": "https://support.apple.com/guide/mac-help/select-items-mchlp1378/mac",
+   "publisher": "Apple",
+   "howUsed": "Shift and a click takes all items in between; pressing and dragging takes everything the pointer passes.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Microinteractions: Drag to select",
+   "url": "https://microinteractions.dev",
+   "publisher": "Microinteractions",
+   "howUsed": "Drag to select as a known pattern of direct manipulation.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1174,7 +1211,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "checkboxes-switches/sweep-over-many",
+     "as": "alternative"
+    }
+   ],
    "path": "web/inputs/checkboxes-switches/tick-all-of-one-kind.html",
    "preview": "web/inputs/checkboxes-switches/previews/tick-all-of-one-kind.jpg",
    "previewSize": [
@@ -1182,6 +1224,127 @@
     686
    ],
    "previewPhone": "web/inputs/checkboxes-switches/previews/tick-all-of-one-kind-phone.jpg"
+  },
+  {
+   "id": "sweep-over-many",
+   "name": "Drag or Shift-click to tick a range",
+   "usefulness": 42,
+   "idea": "Drag down the boxes, or tick one and Shift-click another: all between them are ticked.",
+   "bestFor": "Long sorted lists where the wanted rows stand together: the oldest, the largest, one week",
+   "avoidWhen": "There are fewer than about ten rows, or the wanted ones are scattered",
+   "tradeoffs": {
+    "gains": [
+     "A stretch of any length in one movement",
+     "Works the same for taking ticks off",
+     "The count beside the pointer says how many before you let go"
+    ],
+    "costs": [
+     "Invisible: people must be told, or already know it",
+     "Too easy to take one row too many, so it needs Undo"
+    ]
+   },
+   "seenIn": [
+    "Mac Finder (Shift and drag over items)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "One line of help above the list: “Drag down the boxes to tick a stretch, or tick one and Shift-click another.”",
+     "List with a box column 52 px wide, name with a second line, amount at the right",
+     "While dragging: the stretch is tinted, its box column darker, and a small dark label beside the pointer says 5 ticked",
+     "Foot: 5 of 17 chosen, Undo, Clear, and the main button with the count: Send 5 reminders"
+    ],
+    "flow": [
+     "Press on a box and drag down or up: every row up to the pointer gets the new state of the first one",
+     "Drag back: rows you leave get back the state they had before",
+     "Let go: done. Undo appears in the foot",
+     "Or tick one row, hold Shift and point at another: the rows between are tinted. Click: they are ticked",
+     "Start on a ticked row, and the drag takes ticks off"
+    ],
+    "behaviour": [
+     "The first row decides. If it was empty the whole stretch is ticked, otherwise the whole stretch is unticked. Never flip each row on its own",
+     "A press without movement to another row stays an ordinary tick",
+     "With a mouse the drag may start anywhere in the row. With a finger only on the box column, so that the rest of the list still scrolls",
+     "Within 36 px of the edge the list scrolls by itself, faster the nearer the pointer is to the edge",
+     "Rows that cannot be ticked are passed over and not counted",
+     "Shift counts from the row that was pressed last, also after a drag",
+     "Undo takes back the last step, up to 20 steps. It covers single ticks too",
+     "In a list that loads as you scroll, a stretch only covers loaded rows: say so, or offer All 1,284"
+    ],
+    "states": [
+     "Nothing chosen: the main button is grey",
+     "Dragging: tint, label at the pointer",
+     "Taking ticks off: the same, the label says 4 unticked",
+     "Shift held: the rows that would be taken are tinted",
+     "Chosen: count, Undo and Clear"
+    ],
+    "keyboard": [
+     "Up and Down: from box to box",
+     "Space: tick",
+     "Shift+Space: everything since the last box pressed",
+     "Shift+Down or Shift+Up: carry the state of this row to the next",
+     "Ctrl+Z or Command+Z: undo",
+     "Escape while dragging: stop, nothing changes"
+    ],
+    "phone": "Drag down the box column with a finger. The rest of the row scrolls the list. The label stands above the finger. Rows are 56 px high.",
+    "a11y": [
+     "Native checkboxes, so everything also works one by one",
+     "After a stretch it is announced: 5 ticked, 9 chosen",
+     "Dragging is never the only way: Shift and the keyboard do the same"
+    ],
+    "copy": [
+     "Say the way in one line above the list, and leave out Shift where there is no keyboard",
+     "“5 ticked” or “4 unticked” beside the pointer"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A finger down the box column. The label with the count stands above the finger"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a phone. With a keyboard Shift works too"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "As here, in any table with a box column"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "v starts a stretch, j and k make it longer, Space ticks it"
+    }
+   ],
+   "alternatives": [
+    "ticks-with-select-all",
+    "tick-all-of-one-kind",
+    "data-tables/tick-and-act",
+    "bulk-actions/select-by-a-rule"
+   ],
+   "states": [
+    "default",
+    "dragging",
+    "taking-ticks-off",
+    "shift-held",
+    "chosen"
+   ],
+   "height": 640,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/checkboxes-switches/sweep-over-many.html",
+   "preview": "web/inputs/checkboxes-switches/previews/sweep-over-many.jpg",
+   "previewSize": [
+    791,
+    653
+   ],
+   "previewPhone": "web/inputs/checkboxes-switches/previews/sweep-over-many-phone.jpg"
   },
   {
    "id": "none-of-these",
@@ -1298,7 +1461,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "field-helpers/help-you-need",
+     "as": "alternative"
+    }
+   ],
    "origin": "sourced",
    "path": "web/inputs/checkboxes-switches/none-of-these.html",
    "preview": "web/inputs/checkboxes-switches/previews/none-of-these.jpg",

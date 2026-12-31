@@ -4,7 +4,7 @@
 Place, line up and write things on a canvas.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: transform handles, bounding box, resize and rotate box, align panel, arrange panel, smart selection, type tool, artboard presets, new image dialog, library browser, content browser, elements panel.
+10 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: transform handles, bounding box, resize and rotate box, align panel, arrange panel, smart selection, type tool, artboard presets, new image dialog, library browser, content browser, elements panel, flex layout panel, stack settings, auto layout panel, grid repeat, step and repeat, clones array, pattern along path, mirror, flip horizontal, flip vertical, reflect, character panel, type settings, font size leading tracking, kerning, line spacing.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the result has a fixed size, for a post, a page or a label: **New document dialog** (`new-document-dialog`). Nobody remembers how large a story or an A5 is.
 - If several things must stand in line, or at a set distance: **Align and distribute** (`align-and-distribute`). One press, exact, and it works on things of any size.
 - If things of one size stand in a row or grid, such as product pictures: **Spacing handles (smart selection)** (`spacing-handles`). One drag changes every gap, and a swap keeps the order tidy.
+- If words change or get translated, and the things around them must move along: **Auto layout** (`auto-layout`). A longer text pushes its neighbours. Nobody moves things by hand.
+- If the look of the text itself is designed, down to single words: **Character panel (all letter settings)** (`all-letter-settings`). All settings in one panel, for everything or for one word.
+- If pictures have to face the other way, or two halves must match: **Flip and mirror** (`flip-and-mirror`). One press, and the same press undoes it.
+- If the same thing is needed many times at an even distance: **Repeat in rows, a circle or along a line** (`repeat-along-a-grid-or-line`). Number and gap stay changeable, and all copies follow the original.
 
 ## Compare
 
@@ -23,9 +27,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Selection box with handles | Moves, sizes, turns | Around the thing | Yes, three fields | Everything | Good, larger grips | Medium to high |
 | Asset library panel | Finds and adds material | Panel at the side | No | Everything | Good, panel below | High, needs a collection |
 | On-canvas text editing | Writes and wraps words | In the picture | Text size only | Everything | Good | High |
+| Character panel (all letter settings) | Sets how letters look | Panel at the side | Yes, for every setting | Everything | Good, panel below | Medium |
 | New document dialog | Sets size and background | Dialog before the start | Yes, with units | Everything | Good, full screen | Low to medium |
 | Align and distribute | Lines up, spaces out | Panel or toolbar | Yes, the gap | Everything | Good | Low |
+| Auto layout | Keeps gaps when content changes | In the group, and panel | Yes, gap and padding | Everything | Good | High |
+| Flip and mirror | Turns things the other way | Toolbar, or the box | No | Everything | Good | Low; mirror line medium |
 | Spacing handles (smart selection) | Changes gaps, swaps order | Between the things | Yes, two fields | Everything | Fair, small grips | Medium |
+| Repeat in rows, a circle or along a line | Makes even copies | At the edge of the thing | Yes, number and gap | Everything | Good | Medium to high |
 
 ## Options
 
@@ -44,20 +52,40 @@ Search ready-made and own pictures, icons and shapes at the side, and drag them 
 Press a text in the picture and type right there: on one line, or in a box that wraps. Best for: Posters, slides, labels and pictures with a few words. Avoid when: Long texts, or words that have to be the same in many places: use fields beside the picture.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/on-canvas-text-editing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/on-canvas-text-editing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/on-canvas-text-editing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/on-canvas-text-editing.html)
 
-### 4. New document dialog (`new-document-dialog`)
+### 4. Character panel (all letter settings) (`all-letter-settings`)
+
+Font, size, line height, spacing, capitals and digits for the whole text or only some words. Best for: Editors where text is designed: posters, price lists, packaging, brand material. Avoid when: People only write. Bold, italic and a size are enough, and styles keep a document even.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/all-letter-settings.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/all-letter-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/all-letter-settings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/all-letter-settings.html)
+
+### 5. New document dialog (`new-document-dialog`)
 
 Pick a ready size by its use, type your own, or start from a copied picture or template. Best for: Editors whose result has a fixed size: posts, flyers, labels, slides. Avoid when: Every document has the same size, or no size at all: open an empty one at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/new-document-dialog.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/new-document-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/new-document-dialog-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/new-document-dialog.html)
 
-### 5. Align and distribute (`align-and-distribute`)
+### 6. Align and distribute (`align-and-distribute`)
 
 Choose several things and press Left, Middle or Bottom to line them up, or space them out. Best for: Things of different sizes that have to stand in line, exactly. Avoid when: Things are placed one at a time by hand: lines that appear while dragging do it sooner.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/align-and-distribute.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/align-and-distribute.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/align-and-distribute-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/align-and-distribute.html)
 
-### 6. Spacing handles (smart selection) (`spacing-handles`)
+### 7. Auto layout (`auto-layout`)
+
+A group with rules: direction, gap and padding. When a text gets longer, everything moves along. Best for: Buttons, cards, lists and menus whose words change or get translated. Avoid when: A poster or a picture where each thing has its own place.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/auto-layout.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/auto-layout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/auto-layout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/auto-layout.html)
+
+### 8. Flip and mirror (`flip-and-mirror`)
+
+Two buttons turn a picture left to right or top to bottom. A drawn line makes a mirrored copy. Best for: Pictures, icons, arrows and furniture that have to face the other way. Avoid when: Photos with writing, faces people know, or maps: they become wrong.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/flip-and-mirror.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/flip-and-mirror.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/flip-and-mirror-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/flip-and-mirror.html)
+
+### 9. Spacing handles (smart selection) (`spacing-handles`)
 
 Drag the bar between two pictures and all gaps change. Drag a dot to swap places. Best for: Rows and grids of equal things: product pictures, cards, logos, slides. Avoid when: Things have different sizes, or stand in no order on purpose.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/spacing-handles.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/spacing-handles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/spacing-handles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/spacing-handles.html)
+
+### 10. Repeat in rows, a circle or along a line (`repeat-along-a-grid-or-line`)
+
+Make one, get many: in rows and columns, round a circle or along a line. Change one, all change. Best for: Labels on a sheet, seats, patterns, fence posts, dials, product walls. Avoid when: The copies should each be different. Duplicate them instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/repeat-along-a-grid-or-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/repeat-along-a-grid-or-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/repeat-along-a-grid-or-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/repeat-along-a-grid-or-line.html)
 
 ## Pitfalls
 
@@ -74,9 +102,12 @@ Drag the bar between two pictures and all gaps change. Drag a dot to swap places
 - Asking for resolution and colour mode before anybody has drawn a line.
 - A search that looks only in the open tab of the library.
 - Dragging as the only way. Every drag needs a press, a number or a key that does the same.
+- A flip that reverses the writing on a label. Flip its place, and leave the letters readable.
+- A field that shows the setting of the first word when the chosen words differ. Say Mixed.
+- Copies that stay as they were when the original changes, without a word. Keep them linked, or say that they are separate now.
 
 ## Often used with it
 
-[Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md), [Design tokens, shared styles and components](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md), [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md)
+[Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md), [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md), [Design tokens, shared styles and components](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md), [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=design-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.json

@@ -4,7 +4,7 @@
 Point the camera at something printed and have the form filled in.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: ID card scanner, ID scanner, document capture, document scanner, OCR field, scan text, text from camera, live text, text extractor, scan text into field, business card scanner, contact scanner, meter reading scanner, passport scanner, MRZ scanner, copy text from image.
+6 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: ID card scanner, ID scanner, document capture, document scanner, OCR field, scan text, text from camera, live text, text extractor, scan text into field, business card scanner, contact scanner, meter reading scanner, passport scanner, MRZ scanner, copy text from image, OCR review, OCR correction, proofread scanned text, scanned text review, check recognised text.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people come home from a fair with a stack of cards: **Business card scanner** (`business-card-scanner`). It sorts the lines into fields and finds contacts you already have.
 - If the person already has a photo or screenshot, or wants a few words from a page: **Select text in a photo** (`select-text-in-photo`). Words in the photo can be marked like text. No form is needed.
 - If customers send you a reading from a meter or counter: **Meter reading scanner** (`meter-reading-scanner`). It compares with the last reading before a wrong bill goes out.
+- If a whole page was read, and the words must be right before you keep them: **Check scanned text (OCR review)** (`check-the-read-text`). It leads from one doubtful word to the next, each beside its picture. Nobody has to compare every line.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Scan text into a field | One field | Nobody: it reads live | Shows the cut-out | Poorly | Medium |
 | Business card scanner | A whole contact | You | Press a line, move it | From a photo | Medium, or a service |
 | Select text in a photo | Whatever you mark | Already taken | Edit as plain text | Yes, very well | Medium |
+| Check scanned text (OCR review) | A page of text | Already taken | Marks the word, shows the cut-out | Yes, best there | High: position of each word |
 | Meter reading scanner | One number | The camera | Compares with last time | No | Medium |
 
 ## Options
@@ -47,7 +49,12 @@ Take a photo of the card; name, phone and email go into the right contact fields
 Drag across words in a photo or screenshot to copy them; press a phone number to use it. Best for: Notes, chats, help desks, and anything with screenshots. Avoid when: You know exactly which field to fill.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/select-text-in-photo.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-capture/previews/select-text-in-photo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-capture/previews/select-text-in-photo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-capture/select-text-in-photo.html)
 
-### 5. Meter reading scanner (`meter-reading-scanner`)
+### 5. Check scanned text (OCR review) (`check-the-read-text`)
+
+Read text beside its picture. Go from one doubtful word to the next, or press any line. Best for: Letters, contracts, old records and price lists that are kept or searched as text. Avoid when: You need four fields from the page: use a scanner that fills those.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/check-the-read-text.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-capture/previews/check-the-read-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-capture/previews/check-the-read-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-capture/check-the-read-text.html)
+
+### 6. Meter reading scanner (`meter-reading-scanner`)
 
 Point at the meter; it reads the numbers and compares them with last time. Best for: Energy and water suppliers, landlords, vehicle and machine hours. Avoid when: Meters that send their reading themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/meter-reading-scanner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-capture/previews/meter-reading-scanner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-capture/previews/meter-reading-scanner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-capture/meter-reading-scanner.html)
@@ -63,9 +70,10 @@ Point at the meter; it reads the numbers and compares them with last time. Best 
 - A light that blinds a glossy card
 - A scan overwrites what somebody already typed
 - The frame cuts off the edges of the document
+- Read text without the picture beside it: nobody can tell a wrong figure from a right one
 
 ## Often used with it
 
-[Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Profile picture and photo fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md), [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Reporting a problem and putting it right](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Publishing a video or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md)
+[Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Profile picture and photo fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md), [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Reporting a problem and putting it right](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Publishing a video or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=camera-capture. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.json

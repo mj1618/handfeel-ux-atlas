@@ -3,7 +3,7 @@
 
 An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 - Best for: Email-like messages to customers in other time zones or outside working hours

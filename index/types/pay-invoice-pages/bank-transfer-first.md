@@ -3,7 +3,7 @@
 
 Amount, account and reference, each with a Copy button, and a code for the bank app.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses that never pay by card, large sums where card fees hurt, and countries where transfer is the habit.
@@ -85,6 +85,7 @@ The label sits above its value, with Copy at the right of each row. The code is 
 - paper: The same five lines and the same code on the printed invoice.
 - kiosk: A bank machine that reads the code from the paper and asks only for a yes.
 - tablet: Rows and code beside each other. The code is for the phone in the other hand.
+- Equivalent to [QR code on a paper bill](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/code-on-the-paper-bill.md): Scan the code on the printed bill, and your own bank app opens with everything filled in.
 
 ## Also consider
 

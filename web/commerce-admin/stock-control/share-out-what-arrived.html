@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share out what arrived among waiting orders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; display: block; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic--red { --tone: color-mix(in oklab, var(--bad) 45%, var(--surface)); } .pic--blue { --tone: color-mix(in oklab, var(--info) 45%, var(--surface)); } .pic--sun { --tone: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .pic--leaf { --tone: color-mix(in oklab, var(--good) 40%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 24%, var(--surface)); } .pic--plain { --tone: var(--surface); }
+  .ui-page { max-width: 1180px; margin-inline: auto; padding-bottom: 120px; }
+  .both { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; align-items: start; } .both > * { min-width: 0; }
+  .prods { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .prods button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .prods button:hover { background: var(--wash-1); } .prods [aria-current] { background: var(--wash-accent); } .prods .ui-two { flex: 1; min-width: 0; }
+  .sum { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: 20px; } .sum h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .sum p { margin: 2px 0 0; color: var(--text-muted); } .left { text-align: right; } .left b { display: block; font-size: 40px; line-height: 44px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .left.is-bad { color: var(--bad); } .left span { color: var(--text-muted); white-space: nowrap; } .left.is-bad span { color: inherit; }
+  .how { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+  .ords { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .ords li { display: grid; grid-template-columns: minmax(0, 1fr) 92px 60px 132px 170px; gap: 4px 16px; align-items: center; min-height: 64px; padding: 8px 0; border-bottom: 1px solid var(--line); } .ords .hd { min-height: 36px; color: var(--text-muted); font-size: var(--fs-13); } .ords .num { text-align: right; font-variant-numeric: tabular-nums; } .ords .ui-stepper { width: 132px; } .ords .ok { display: flex; align-items: center; gap: 6px; color: var(--good); } .ords .ok .ui-icon { flex: none; } .ords .part { font-weight: var(--fw-medium); } .ords .need { color: var(--warn); font-weight: var(--fw-medium); }
+  .foot { position: fixed; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line-press); } .foot > div { max-width: 1180px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 20px; } .foot p { flex: 1 1 260px; margin: 0; }
+  .back { display: none; }
+  @media (max-width: 1040px) { .ords li { grid-template-columns: minmax(0, 1fr) 60px 132px; } .ords .hd { display: none; } .ords .num.wait { display: none; } .ords .res { grid-column: 1 / -1; } .ords .num.wants::before { content: "wants "; color: var(--text-muted); } .ords li { grid-template-columns: minmax(0, 1fr) 84px 132px; } }
+  @media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); } .is-one .prods-side, .is-list .one { display: none; } .is-list .foot { display: none; } .is-one .back { display: inline-flex; } .is-one .ui-pagehead { display: none; } .foot > div { padding: 10px 16px; } .foot .ui-btn { flex: 1; } .ui-page { padding-bottom: 200px; } .sum { align-items: start; flex-wrap: nowrap; } .ords li { grid-template-columns: minmax(0, 1fr) 140px; padding: 12px 0; } .ords .num.wants { grid-column: 1; grid-row: 2; text-align: left; } .ords .ui-stepper { grid-row: 1 / 3; grid-column: 2; width: 140px; } .how .ui-segment { width: 100%; } .how .ui-segment button { flex: 1; white-space: normal; } }
+</style>
+</head>
+<body>
+<main class="ui-page is-list" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders waiting for stock</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="both"><nav class="prods-side" aria-label="Missing products"><ul class="prods" id="prods"></ul></nav>
+    <section class="one" aria-labelledby="ot"><button class="ui-btn ui-btn--ghost back" id="back" style="margin-left:-12px"><i data-ui-icon="arrow-left"></i>All missing products</button><div id="one"></div></section></div>
+</main>
+<div class="foot" id="foot" data-ui-foot></div>
+<script>
+  // Pinecone Outdoor Toys on Monday 28 December 2026: PO-1182 has just been put into stock.
+  const P = Object.fromEntries([
+    ['SKP', 'Skipping rope', '2.4 m', '9350021004017', '2A', 'rope', 'red', 4.2, 12, 'lark', 14, 24, [10, 2, 0, 0], [6, 0, 0, 0], [4, 0, 0, 0]],
+    ['RSW', 'Rope swing', 'Natural', '9350021004024', '2B', 'swing', 'wood', 21, 4, 'oak', 3, 8, [20, 6, 0, 0], [0, 0, 0, 0], [3, 0, 0, 0]],
+    ['KTB', 'Box kite', 'Red', '9350021004031', '2C', 'boxkite', 'red', 14, 10, 'lark', 6, 12, [9, 3, 0, 40], [4, 0, 0, 0], [2, 0, 1, 0]],
+    ['KTD', 'Delta kite', 'Rainbow', '9350021004048', '2C', 'kite', 'blue', 11, 10, 'lark', 4, 8, [16, 1, 0, 20], [5, 0, 0, 0], [3, 0, 0, 0]],
+    ['FRB', 'Foam frisbee', 'Orange', '9350021004055', '3A', 'frisbee', 'sun', 3.1, 24, 'bright', 9, 24, [64, 4, 0, 0], [18, 0, 0, 0], [11, 0, 0, 0]],
+    ['FTB', 'Football', 'Size 5', '9350021004062', '3A', 'ball', 'plain', 13.5, 10, 'bright', 7, 14, [8, 2, 1, 0], [3, 0, 0, 0], [2, 1, 0, 0]],
+    ['BAD', 'Badminton set', '4 players', '9350021004079', '3B', 'racket', 'leaf', 19, 6, 'bright', 2, 4, [9, 0, 0, 0], [2, 0, 0, 0], [1, 0, 0, 0]],
+    ['SKT', 'Garden skittles', 'Set of 9', '9350021004086', '1A', 'skittles', 'wood', 17, 6, 'oak', 3, 6, [12, 1, 0, 0], [14, 3, 0, 0], [2, 0, 0, 0]],
+    ['BUB', 'Bubble refill', '1 litre', '9350021004093', '2D', 'bottle', 'blue', 2.6, 12, 'lark', 11, 24, [31, 0, 0, 24], [9, 0, 0, 0], [0, 0, 0, 0]],
+    ['CHK', 'Pavement chalk', '20 sticks', '9350021004109', '2D', 'chalk', 'sun', 2.2, 24, 'lark', 8, 24, [26, 3, 0, 48], [0, 0, 0, 0], [5, 0, 0, 0]],
+    ['SCR', 'Scooter', 'Red', '9350021004116', '4A', 'scooter', 'red', 58, 2, 'bright', 2, 4, [7, 1, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0]],
+    ['SCB', 'Scooter', 'Blue', '9350021004123', '4A', 'scooter', 'blue', 58, 2, 'bright', 2, 4, [11, 0, 0, 0], [2, 0, 0, 0], [0, 0, 0, 0]],
+    ['HPS', 'Hula hoop', '70 cm', '9350021004130', '1B', 'hoop', 'sun', 3.8, 20, 'lark', 5, 15, [22, 0, 0, 0], [8, 1, 0, 0], [6, 0, 0, 0]],
+    ['HPL', 'Hula hoop', '90 cm', '9350021004147', '1B', 'hoop', 'blue', 4.4, 20, 'lark', 4, 12, [19, 2, 0, 20], [7, 0, 0, 0], [4, 0, 0, 0]],
+    ['BKT', 'Bucket and spade', 'Yellow', '9350021004154', '2A', 'bucket', 'sun', 3.4, 12, 'lark', 13, 24, [14, 6, 0, 0], [0, 0, 0, 0], [3, 0, 0, 0]],
+    ['GLV', 'Gardening gloves', 'Ages 4 to 6', '9350021004161', '2D', 'glove', 'leaf', 3, 12, 'lark', 2, 6, [18, 0, 0, 12], [4, 0, 0, 0], [4, 0, 0, 0]],
+    ['WTR', 'Water blaster', '800 ml', '9350021004178', '3B', 'blaster', 'leaf', 7.2, 12, 'bright', 10, 12, [15, 3, 0, 24], [-2, 0, 0, 0], [6, 0, 0, 0]],
+    ['CRK', 'Cricket set', 'Junior', '9350021004185', '3B', 'bat', 'wood', 23, 4, 'bright', 3, 6, [10, 1, 1, 0], [3, 0, 0, 0], [4, 0, 0, 0]],
+    ['TNT', 'Play tent', 'Forest', '9350021004192', '4B', 'tent', 'leaf', 41, 2, 'oak', 1, 2, [0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0]],
+    ['BEM', 'Balance beam and stepping stones', 'Set for nurseries and schools', '9350021004208', '4B', 'beam', 'wood', 128, 1, 'oak', .5, 1, [2, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+    ['TRM', 'Trampoline', '3 m', '9350021004215', '4C', 'tramp', 'blue', 170, 1, 'bright', .5, 1, [4, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+  ].map(([id, name, ver, code, shelf, art, tone, cost, pack, sup, week, low, wh, city, harb]) => [id, { id, name, ver, code, shelf, art, tone, cost, pack, sup, week, low, at: { wh, city, harb } }]));
+  const DRAW = {
+    rope: '<path d="M11 14C4 34 20 42 24 30s14-10 14 2" fill="none" stroke-width="2.4"/><rect x="8" y="5" width="6" height="12" rx="3" transform="rotate(12 11 11)"/><rect x="35" y="30" width="6" height="12" rx="3" transform="rotate(-8 38 36)"/>',
+    swing: '<path d="M15 5l-3 28M33 5l3 28M9 5h30" fill="none"/><rect x="7" y="32" width="34" height="6" rx="2"/>',
+    boxkite: '<path d="M14 6l14 3v11l-14-3zM28 9l8-4v11l-8 4zM14 27l14 3v11l-14-3zM28 30l8-4v11l-8 4z"/><path d="M14 17v10M28 20v10M36 16v10" fill="none"/>',
+    kite: '<path d="M24 6L5 28l19-6 19 6z"/><path d="M24 6v16M24 22c0 8 6 6 5 12s-5 4-4 9" fill="none"/>',
+    frisbee: '<ellipse cx="24" cy="24" rx="19" ry="11"/><ellipse cx="24" cy="22" rx="11" ry="5.5" fill="none"/>',
+    ball: '<circle cx="24" cy="24" r="17"/><path d="M24 16l7 5-3 8h-8l-3-8z" fill="currentColor"/><path d="M24 16V7M31 21l9-3M28 29l5 9M20 29l-5 9M17 21l-9-3" fill="none"/>',
+    racket: '<ellipse cx="18" cy="16" rx="10" ry="11"/><path d="M12 9l12 14M9 16h18M18 5v22M24 25l13 17" fill="none"/><path d="M35 9l7 5-6 6z"/>',
+    skittles: '<path d="M14 8a4 4 0 0 1 4 4c0 4 4 9 4 18 0 6-1 10-2 10H8c-1 0-2-4-2-10 0-9 4-14 4-18a4 4 0 0 1 4-4zM11 17h6"/><circle cx="34" cy="32" r="8"/>',
+    bottle: '<path d="M18 6h8v7h-8zM15 13h14a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4z"/><path d="M11 23h22M11 33h22" fill="none"/><circle cx="39" cy="10" r="3"/>',
+    chalk: '<path d="M10 20V9h6v11M18 20V6h6v14M26 20V9h6v11M34 20V12h5v8"/><path d="M7 20h34v20H7z"/>',
+    scooter: '<path d="M28 7h9M32 7l5 27M12 34h18l6-8" fill="none" stroke-width="2.4"/><circle cx="11" cy="37" r="4.5"/><circle cx="38" cy="37" r="4.5"/>',
+    hoop: '<path fill-rule="evenodd" d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm0 5a13 13 0 1 1 0 26 13 13 0 0 1 0-26z"/>',
+    bucket: '<path d="M8 19h22l-3 21H11z"/><path d="M8 19a11 11 0 0 1 22 0M39 6v20" fill="none"/><path d="M35 26h8v9a4 4 0 0 1-8 0z"/>',
+    glove: '<path d="M14 42V29l-6-8c-2-3 2-6 4-3l4 4V9a3 3 0 0 1 6 0v9-11a3 3 0 0 1 6 0v11-8a3 3 0 0 1 6 0v18c0 6-3 8-3 14z"/><path d="M14 36h17" fill="none"/>',
+    blaster: '<path d="M4 18h9v-3h22v3h5v8H28l-2 13h-9l2-13H13v-2H4z"/><rect x="17" y="7" width="15" height="8" rx="3"/>',
+    bat: '<path d="M31 5l5 3-6 10-5-3zM24 14l8 5-13 22c-2 3-10-2-8-5z"/><circle cx="37" cy="36" r="5"/>',
+    tent: '<path d="M24 7L5 39h38z"/><path d="M24 17l-7 22h14z" fill="currentColor"/>',
+    beam: '<path d="M4 20h40v5H4zM8 25h5v8H8zM35 25h5v8h-5z"/><ellipse cx="14" cy="39" rx="7" ry="3"/><ellipse cx="33" cy="39" rx="7" ry="3"/>',
+    tramp: '<ellipse cx="24" cy="20" rx="20" ry="8"/><path d="M4 20v4c0 4 9 8 20 8s20-4 20-8v-4M10 29v11M38 29v11M24 32v9" fill="none"/>' };
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today();
+  const pic = (id) => `<svg class="pic pic--${P[id].tone}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[P[id].art]}</svg>`;
+  const full = (id) => `${P[id].name}, ${P[id].ver}`;
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${Math.abs(n) === 1 ? one : many}`;
+  const num = (n) => String(n).replace('-', '−'), plus = (n) => n > 0 ? `+${n}` : num(n);
+  const dayOf = (n, long) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, long ? 9 : 3)}`)([ui.date.addDays(TODAY, n)]);
+  // product: [came today, next delivery in days and pieces, orders: number, who, waiting since (days), pieces, a date they need it by]
+  const W = { KTB: { came: 35, next: [15, 40], orders: [[2291, 'Sunny Days Preschool', 19, 12], [2304, 'Margaux Oyelaran', 16, 1], [2310, 'The Toy Cupboard, Hobart', 14, 20], [2318, 'Ailsa McKinnon', 11, 2], [2326, 'Riverside Council Holiday Program', 9, 8, 'Needs it by Mon 4 Jan'], [2331, 'Tom Hargreaves', 6, 1], [2337, 'Grace Okonkwo', 2, 4]] },
+    BUB: { came: 24, next: null, orders: [[2320, 'Bellbird Primary School', 10, 12], [2329, 'Nora Papadakis', 7, 2], [2335, 'Mei Tanaka', 4, 4]] },
+    CHK: { came: 48, next: [22, 48], orders: [[2299, 'Sunny Days Preschool', 17, 24], [2312, 'The Toy Cupboard, Hobart', 13, 48], [2333, 'Graham Lindqvist', 5, 2]] },
+    WTR: { came: 0, next: [8, 24], orders: [[2322, 'The Toy Cupboard, Hobart', 10, 12], [2338, 'Rosa Adeyemi', 1, 1]] },
+    TNT: { came: 0, next: null, orders: [[2288, 'Bram Achterberg', 21, 1], [2316, 'Riverside Council Holiday Program', 12, 2]] } };
+  let cur = 'KTB'; const HOW = { old: 'Oldest first', whole: 'Most whole orders', same: 'Same share for all' };
+  Object.entries(W).forEach(([id, w]) => { w.orders = w.orders.map(([no, who, days, wants, need]) => ({ no, who, days, wants, need, gets: 0 })); w.how = 'old'; w.tell = true; if (w.came) share(id, 'old'); });
+  function share(id, how) {
+    const w = W[id], o = w.orders, want = o.reduce((n, x) => n + x.wants, 0); let left = w.came; w.how = how;
+    if (how === 'same' && want > left) { o.forEach((x) => { x.gets = Math.floor(x.wants * w.came / want); left -= x.gets; }); [...o].sort((a, b) => (b.wants * w.came / want % 1) - (a.wants * w.came / want % 1)).forEach((x) => { if (left && x.gets < x.wants) { x.gets++; left--; } }); return; }
+    [...o].sort((a, b) => how === 'whole' ? a.wants - b.wants || b.days - a.days : b.days - a.days).forEach((x) => { x.gets = Math.min(x.wants, left); left -= x.gets; });
+  }
+  const given = (w) => w.orders.reduce((n, x) => n + (x.gets || 0), 0), wanted = (w) => w.orders.reduce((n, x) => n + x.wants, 0), nextDay = (w) => w.next ? dayOf(w.next[0]) : '';
+  const state = (w) => w.done ? ['Shared out', 'done'] : w.came ? [`${w.came} came`, ''] : w.next ? [nextDay(w), ''] : ['None coming', 'warn'];
+  function result(w, x) { const rest = x.wants - x.gets, later = w.next ? `for ${nextDay(w)}` : 'with no date'; return x.gets >= x.wants ? `<span class="ok">${ui.icon('check', 'sm')}<span>Whole order goes out</span></span>` : x.gets ? `<span class="part">${x.gets} go out, ${rest} ${rest === 1 ? 'waits' : 'wait'} ${later}</span>` : `<span class="ui-muted">Waits ${later}</span>`; }
+  function drawList() {
+    const open = Object.values(W).filter((w) => !w.done), n = open.reduce((t, w) => t + w.orders.length, 0), now = open.filter((w) => w.came).length; by('lead').textContent = now ? `${some(now, 'missing product')} came in today. ${some(n, 'order line')} ${n === 1 ? 'waits' : 'wait'} in all.` : 'Everything that came in is shared out.';
+    by('prods').innerHTML = Object.entries(W).map(([id, w]) => { const [t, k] = state(w); return `<li><button data-id="${id}" ${id === cur ? 'aria-current="true"' : ''}>${pic(id)}<span class="ui-two ui-two--wrap"><span>${full(id)}</span><small>${w.done ? `${given(w)} given out` : `${some(w.orders.length, 'order')} want ${wanted(w)}`}</small></span><span class="ui-badge ${w.came && !w.done ? 'ui-badge--accent' : k === 'warn' ? 'ui-badge--warn' : ''}">${t}</span></button></li>`; }).join('');
+  }
+  function drawOne() {
+    const w = W[cur], can = w.came && !w.done;
+    by('one').innerHTML = `<div class="sum"><div><h2 id="ot">${full(cur)}</h2><p>${w.came ? `${w.came} came in today, ${w.orders.length} orders want ${wanted(w)}.` : `${w.orders.length} orders want ${wanted(w)}. None came in yet.`} ${w.next ? `${w.next[1]} more on ${nextDay(w)}.` : w.came >= wanted(w) ? '' : 'No delivery is planned.'}</p></div>${can ? '<div class="left" id="left" role="status"></div>' : ''}</div>
+      ${can ? `<div class="how"><span id="howl">Share</span><span class="ui-segment" role="group" aria-labelledby="howl" id="how">${Object.entries(HOW).map(([k, t]) => `<button data-value="${k}" aria-pressed="${w.how === k}">${t}</button>`).join('')}</span></div>` : ''}
+      ${w.done ? `<div class="ui-alert ui-alert--good" style="margin-bottom:16px">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${given(w)} shared out</p><p>${w.said}</p></div></div>` : !w.came ? `<div class="ui-alert" style="margin-bottom:16px">${ui.icon(w.next ? 'calendar' : 'alert')}<div class="ui-alert__body"><p class="ui-alert__title">${w.next ? `Nothing to share until ${dayOf(w.next[0], true)}` : 'Nobody has ordered more of these'}</p><p>${w.next ? 'The customers were told that day.' : 'Order some, or tell the customers.'}</p></div>${w.next ? '' : '<button class="ui-btn" id="order">Order some</button>'}</div>` : ''}
+      <ul class="ords"><li class="hd" aria-hidden="true"><span>Order, longest wait first</span><span class="num wait">Waiting</span><span class="num wants">Wants</span><span class="${can ? '' : 'num'}">${can ? 'Gets' : w.done ? 'Got' : ''}</span><span></span></li>${w.orders.map((x, i) => `<li><span class="ui-two ui-two--wrap"><span>${esc(x.who)}</span><small>#${x.no}, since ${dayOf(-x.days)}${x.need ? `. <span class="need">${x.need}</span>` : ''}</small></span><span class="num wait">${some(x.days, 'day')}</span><span class="num wants">${x.wants}</span>${can ? `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer for ${esc(x.who)}">${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" min="0" max="${x.wants}" value="${x.gets}" data-i="${i}" aria-label="${esc(x.who)} gets, of ${x.wants}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more for ${esc(x.who)}">${ui.icon('plus', 'sm')}</button></div>` : `<span class="num">${w.done ? x.gets : ''}</span>`}<span class="res" id="r${i}"></span></li>`).join('')}</ul>`;
+    live();
+  }
+  /** What changes with every step, without drawing the fields again */
+  function live() {
+    const w = W[cur], g = given(w), left = w.came - g, can = w.came && !w.done, whole = w.orders.filter((x) => x.gets >= x.wants).length, wait = w.orders.length - whole, bad = left < 0;
+    w.orders.forEach((x, i) => { by(`r${i}`).innerHTML = w.came ? result(w, x) : ''; });
+    if (can) { by('left').className = `left ${bad ? 'is-bad' : ''}`; by('left').innerHTML = `<b>${bad ? -left : left}</b><span>${bad ? 'too many given' : left ? 'left to give' : `left of ${w.came}`}</span>`; by('how').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === w.how)); }
+    by('foot').hidden = !can; if (!can) { by('foot').innerHTML = ''; return; }
+    by('foot').innerHTML = `<div><p><b>${some(whole, 'order')} ${whole === 1 ? 'goes' : 'go'} out whole</b>${wait ? `, ${wait} ${wait === 1 ? 'waits' : 'wait'}` : ''}${left > 0 && !bad ? `. ${left} ${left === 1 ? 'goes' : 'go'} on the shelf` : ''}</p>${wait ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="tell" ${w.tell ? 'checked' : ''}><span>Email ${wait === 1 ? 'the one who waits' : `the ${wait} who wait`}</span></label>` : ''}<button class="ui-btn ui-btn--primary ui-btn--lg" id="go">${bad ? `Give out ${w.came}` : `Give out ${g}`}</button></div>`;
+  }
+  function draw() { drawList(); drawOne(); }
+  by('prods').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.id; by('page').className = 'ui-page is-one'; draw(); by('prods').querySelector(`[data-id="${cur}"]`)?.focus({ preventScroll: true }); if (innerWidth < 861) { scrollTo(0, 0); by('back').focus({ preventScroll: true }); } };
+  by('back').onclick = () => { by('page').className = 'ui-page is-list'; by('foot').hidden = true; by('prods').querySelector(`[data-id="${cur}"]`).focus(); };
+  by('one').addEventListener('input', (e) => { const i = e.target.dataset.i; if (i === undefined) return; const w = W[cur]; w.orders[i].gets = Math.max(0, Math.floor(+e.target.value || 0)); w.how = ''; live(); });
+  by('one').addEventListener('change', (e) => { const i = e.target.dataset.i; if (i === undefined) return; const x = W[cur].orders[i], v = Math.min(x.gets, x.wants); if (+e.target.value !== v) { x.gets = v; e.target.value = v; live(); } });
+  by('one').addEventListener('ui:change', (e) => { if (e.target.closest('#how')) { share(cur, e.detail.value); W[cur].orders.forEach((x, i) => { by('one').querySelector(`[data-i="${i}"]`).value = x.gets; }); live(); } });
+  by('one').addEventListener('click', (e) => { if (e.target.closest('#order')) ui.toast(`${full(cur)} added to the next order for Oakhand Woodcraft`, { action: 'Undo', onAction() {} }); });
+  by('foot').addEventListener('change', (e) => { if (e.target.id === 'tell') W[cur].tell = e.target.checked; });
+  by('foot').addEventListener('click', (e) => {
+    if (!e.target.closest('#go')) return; const w = W[cur], id = cur, left = w.came - given(w); if (left < 0) { ui.toast(`Take ${-left} away first: only ${w.came} came in`, { kind: 'bad' }); by('one').querySelector('[data-i="0"]').focus(); return; }
+    const out = w.orders.filter((x) => x.gets).length, wait = w.orders.filter((x) => x.gets < x.wants).length; w.done = true; w.said = `${some(out, 'order')} can be packed.${wait ? w.tell ? ` ${some(wait, 'customer')} got an email${w.next ? ` with ${nextDay(w)}` : ''}.` : ` ${some(wait, 'order')} ${wait === 1 ? 'waits' : 'wait'}, nobody was told.` : ''}${left ? ` ${left} went on the shelf.` : ''}`;
+    draw(); by('back').offsetParent ? by('back').focus() : by('prods').querySelector('[aria-current]').focus(); ui.toast(`${given(w)} shared out`, { action: 'Undo', ms: 10000, onAction() { w.done = false; cur = id; draw(); } });
+  });
+  document.addEventListener('ui:state', () => { const s = ui.state, w = W[cur]; if (s === 'most-whole-orders') share(cur, 'whole'); if (s === 'too-many') { w.orders[4].gets = 8; w.how = ''; } if (s === 'enough-for-all') cur = 'BUB'; if (s === 'nothing-came') cur = 'TNT'; if (s !== 'default' || innerWidth > 860) by('page').className = 'ui-page is-one'; draw(); if (s === 'shared-out') by('go').click(); if (by('page').className.includes('is-list')) by('foot').hidden = innerWidth < 861; });
+</script>
+</body>
+</html>

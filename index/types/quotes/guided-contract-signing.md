@@ -3,7 +3,7 @@
 
 Next takes you through a contract, from one place to initial or sign to the following one.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 - Best for: Contracts, leases, employment papers and agreements with several places to fill in.

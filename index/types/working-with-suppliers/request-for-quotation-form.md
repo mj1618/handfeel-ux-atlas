@@ -3,7 +3,7 @@
 
 List what you need, tick who to ask, choose two dates and send one request to all.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Purchases that two or more suppliers can deliver: packaging, print, parts, furniture, services.

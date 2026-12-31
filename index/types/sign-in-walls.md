@@ -4,7 +4,7 @@
 Ask people to sign in when they are in the middle of something, without losing it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: login wall, sign-in wall, sign in to continue, login modal, sign-in popup, auth gate, registration wall, members only page, gated content, soft wall, guest checkout, guest access, continue without an account, lazy registration, deferred sign-up.
+6 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: login wall, sign-in wall, sign in to continue, login modal, sign-in popup, auth gate, registration wall, members only page, gated content, soft wall, guest checkout, guest access, continue without an account, lazy registration, deferred sign-up, metered wall, metered paywall, article limit meter, article limit, free articles left, soft paywall, hard paywall, paywall meter.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a link leads to something private, or meant for members: **Login wall (message in place of the content)** (`message-in-place-of-content`). There is nothing to show behind a dialog. Say what is there and who may see it.
 - If people write before they sign in: comments, reviews, questions: **Sign-in asked at the action (inline)** (`asked-at-the-action`). What they wrote stays in view, and signing in takes one line under it.
 - If you give readers a sample and want an email for the rest: **Content fades out (soft wall)** (`content-fades-out`). People judge the text before they decide. It also works when they arrive from a search.
+- If you publish often, and want strangers to read freely and regulars to pay: **Free articles left (metered wall)** (`free-reads-left`). People who read one article never meet a wall. The line tells regulars in time how many are left.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Login wall (message in place of the content) | Name and list of contents | It is the page | The page opens in place | A closed door with a sign | Strangers often turn back | Good, long when joining |
 | Sign-in asked at the action (inline) | Everything, even writing | No, it opens under the button | The pressed action is done | A question while you work | Needs a place at each button | Very good, one field |
 | Content fades out (soft wall) | The first part | No, the page grows | The rest opens there | A sample, then a price | Annoys people sent by a search | Good, but far down |
+| Free articles left (metered wall) | A few whole articles a month | No, the text stops there | The article opens in place | A fair countdown | Private windows start it again | Good, one line at the bottom |
 
 ## Options
 
@@ -52,6 +54,11 @@ Everything is open. Press Save or Post, and one email field opens right under it
 Read the first part. The text fades into a box, and the rest opens there with your email. Best for: Long guides, reports and news where a sample shows the worth. Avoid when: Help pages, product facts, and anything people need right now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/content-fades-out.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/content-fades-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/content-fades-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/content-fades-out.html)
 
+### 6. Free articles left (metered wall) (`free-reads-left`)
+
+Read whole articles. A line at the bottom counts down how many free ones are left this month. Best for: News, magazines and guide libraries with many articles, where regular readers may pay. Avoid when: You publish little, or each article must earn an email. Then let the content fade out.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/free-reads-left.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/free-reads-left.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/previews/free-reads-left-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-walls/free-reads-left.html)
+
 ## Pitfalls
 
 - Forgetting what was pressed. People sign in to save something and must press Save again, or land on a home page. Keep the action and do it.
@@ -65,9 +72,10 @@ Read the first part. The text fades into a box, and the rest opens there with yo
 - Showing the same wall to somebody who is signed in with the wrong account. Say which account it is, who can give access, and offer another account.
 - A dialog that opens again after somebody closed it. Closed means no.
 - Telling a guest "this email has an account" on the page. Strangers can test addresses that way. Say it in the email.
+- A count nobody mentioned until the wall is there. Show what is left from the first article on.
 
 ## Often used with it
 
-[Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md)
+[Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Magazine and membership websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=sign-in-walls. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.json

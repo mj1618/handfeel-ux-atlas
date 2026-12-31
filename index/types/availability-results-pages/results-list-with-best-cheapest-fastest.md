@@ -3,7 +3,7 @@
 
 Three tiles name the best, cheapest and fastest; press one to reorder the list.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Flights, long-distance trains, ferries and car hire from several sellers, on a day that is fixed
@@ -98,7 +98,7 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 - [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/room-and-rate-table.md): Flights or rooms down, rates across: press the price with the conditions you want.
 - Alternative to [Full search form with trip type](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/full-form-with-trip-type.md) in Travel search forms: Tabs for flights, stays and cars. Return or one way on top, and every field in view.
-- Alternative to [Timeline of departures](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/timeline-of-departures.md): Each journey is a bar on the hours of the day; a line marks when you must be there.
+- Alternative to [Fares in or out of policy](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/in-or-out-of-policy.md): Every fare says if your company allows it. One that breaks a rule needs a reason and a yes.
 
 ## Tested by agents, not by people
 

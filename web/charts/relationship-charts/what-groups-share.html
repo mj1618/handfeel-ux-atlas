@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venn diagram: customers in several groups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 360px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .cross { stroke: var(--text); shape-rendering: crispEdges; }
+  .ui-chart__tip { z-index: 4; min-width: 150px; pointer-events: none; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 84ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 290px; } }
+
+  /* this option */
+  .groups { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .groups > span { color: var(--text-muted); margin-right: var(--sp-1); }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-6); align-items: start; } .main > * { min-width: 0; } .stage { position: relative; height: 420px; } .stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fill { fill: color-mix(in oklab, var(--_s) 15%, transparent); } .ring { fill: none; stroke: var(--_s); stroke-width: 2; } .hot { fill: color-mix(in oklab, var(--text) 9%, transparent); } .on { fill: var(--primary); }
+  .stage svg { cursor: pointer; } .area { position: absolute; left: 0; top: 0; min-width: 40px; height: 32px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; cursor: pointer; } .area:hover { background: var(--wash-1); } .area[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); } .area.is-none { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .nm { position: absolute; left: 0; top: 0; margin: 0; line-height: 20px; white-space: nowrap; } .nm b { font-weight: var(--fw-strong); } .nm span { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .who { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .who h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .who p { margin: 0; color: var(--text-muted); } .people { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow: auto; } .people li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); min-height: 36px; align-items: center; border-top: 1px solid var(--line); } .people li > :last-child { padding-right: 4px; }
+  .combo { width: 100%; } .combo tr { cursor: pointer; } .combo .tick { text-align: center; width: 1%; white-space: nowrap; } .combo tr.is-on { background: var(--wash-accent); } .bar { display: block; height: 14px; width: var(--w); min-width: 1px; background: var(--c1); border-radius: 0 2px 2px 0; } .combo .b { width: 24%; } .combo td:first-child { white-space: nowrap; } .pick { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 32px; } .no { color: var(--text-muted); }
+  @media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } } @media (max-width: 640px) { .stage { height: 340px; } .area { min-width: 44px; height: 44px; } .combo .b { display: none; } .combo td:first-child { white-space: normal; } .combo :is(td, th) { padding-left: 4px; padding-right: 4px; } .combo .tick { white-space: normal; font-size: var(--fs-12); } .pick { min-height: 44px; } .people { max-height: none; } .groups > span { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+    <div class="tools"><span class="ui-segment" id="size" role="group" aria-label="Circles"><button type="button" data-value="same" aria-pressed="true">Same size</button><button type="button" data-value="true" aria-pressed="false">To scale</button></span>
+      <span class="ui-segment" id="view" role="group" aria-label="Show as"><button type="button" data-value="chart" aria-pressed="true">Circles</button><button type="button" data-value="table" aria-pressed="false">Table</button></span></div></header>
+  <div class="groups" id="groups" role="group" aria-label="Groups, two or three"></div>
+  <div class="main"><div><div class="stage" id="stage"><svg aria-hidden="true"></svg></div><table class="ui-table ui-table--compact combo" id="combo" hidden></table></div>
+    <section class="who" id="who" aria-live="polite"></section></div>
+  <p class="foot" id="foot"></p>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0), num = (n) => Math.round(n).toLocaleString('en-AU');
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === String(value))));
+
+  /* this option */
+  /* Customers of a homewares shop. Each person can be in several groups, so a group is one bit: 1, 2, 4, 8. How many people are in exactly which groups: */
+  const GROUPS = [['Online store', 'bought online'], ['City shop', 'bought in the shop'], ['Newsletter', 'read the newsletter'], ['Trade accounts', 'buy for a business']], EXACT = { 1: 412, 2: 286, 4: 134, 3: 96, 5: 308, 6: 58, 7: 121, 8: 47, 12: 41 };
+  const PEOPLE = (() => { let s = 99; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, A = 'Margaux,Teodor,Aroha,Lachlan,Simone,Vikram,Petra,Gus,Halina,Omar,Bronte,Keiko,Ruben,Sadie,Winnie,Ilya,Noemi,Priya,Callum,Yusuf'.split(','), B = 'Oyelaran,Brandt,Ngata,Fairweather,Castellanos,Menon,Hruska,Pemberton,Zielinska,Haddad,Ashworth,Mori,van der Westhuizen,Lindqvist,Okafor'.split(','); return Object.entries(EXACT).flatMap(([m, n]) => Array.from({ length: n }, () => ({ m: +m, name: `${A[Math.floor(r() * 20)]} ${B[Math.floor(r() * 15)]}`, v: Math.round(28 + Math.exp(3.6 + r() * 2.9 + (m & 1 && m & 2 ? .5 : 0))) }))).sort((a, b) => b.v - a.v); })();
+  const stage = $('#stage'), svg = $('svg', stage); let on = [0, 1, 2], size = 'same', view = 'chart', sel = null, hot = null, more = 6, C = [], spot = {};
+  /* The part of everybody's groups that is on the screen: bit i is the i-th chosen group. */
+  const part = (p) => on.reduce((t, g, i) => t | (p.m >> g & 1) << i, 0), of = (k) => PEOPLE.filter((p) => part(p) === k), keys = () => Array.from({ length: (1 << on.length) - 1 }, (_, i) => i + 1), has = (k, i) => k >> i & 1, total = (i) => sum(keys().filter((k) => has(k, i)).map((k) => of(k).length));
+  const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`), named = (k) => on.map((g) => GROUPS[g][0]).filter((_, i) => has(k, i));
+  const title = (k) => (k === (1 << on.length) - 1 ? (on.length === 2 ? 'In both groups' : 'In all three groups') : named(k).length === 1 ? `Only ${named(k)[0].toLowerCase()}` : `${named(k)[0]} and ${named(k)[1].toLowerCase()}`), not = (k) => on.map((g) => GROUPS[g][0]).filter((_, i) => !has(k, i));
+  /* Area two circles share, and the distance at which they share a given area. */
+  const lens = (a, b, d) => { if (d >= a + b) return 0; if (d <= Math.abs(a - b)) return Math.PI * Math.min(a, b) ** 2; const p = Math.acos((d * d + a * a - b * b) / (2 * d * a)), q = Math.acos((d * d + b * b - a * a) / (2 * d * b)); return a * a * (p - Math.sin(2 * p) / 2) + b * b * (q - Math.sin(2 * q) / 2); };
+  const apart = (a, b, want) => { if (want <= 0) return a + b + .12; let lo = Math.abs(a - b), hi = a + b; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (lens(a, b, m) > want) lo = m; else hi = m; } return lo; };
+  function layout(W, H) {
+    const n = on.length, r = size === 'same' ? on.map(() => 1) : on.map((_, i) => Math.sqrt(total(i) / Math.PI)), both = (i, j) => sum(keys().filter((k) => has(k, i) && has(k, j)).map((k) => of(k).length)), d = (i, j) => (size === 'same' ? 1.12 : apart(r[i], r[j], both(i, j)));
+    let c = [[0, 0], [d(0, 1), 0]]; if (n === 3) { const a = d(0, 1), b = d(0, 2), e = d(1, 2), x = clamp((a * a + b * b - e * e) / (2 * a), -b, b); c.push([x, Math.sqrt(Math.max(0, b * b - x * x))]); }
+    const X0 = Math.min(...c.map((p, i) => p[0] - r[i])), X1 = Math.max(...c.map((p, i) => p[0] + r[i])), Y0 = Math.min(...c.map((p, i) => p[1] - r[i])), Y1 = Math.max(...c.map((p, i) => p[1] + r[i])), top = 48, low = n === 3 ? 46 : 6, z = Math.min((W - 8) / (X1 - X0), (H - top - low) / (Y1 - Y0)), ox = (W - z * (X1 - X0)) / 2, oy = top + (H - top - low - z * (Y1 - Y0)) / 2;
+    C = c.map((p, i) => ({ x: ox + (p[0] - X0) * z, y: oy + (p[1] - Y0) * z, r: r[i] * z }));
+    /* The number stands where its area is widest. */
+    spot = {}; for (let x = 0; x < W; x += 5) for (let y = 0; y < H; y += 5) { const k = hit(x, y); if (!k) continue; const e = Math.min(...C.map((q) => Math.abs(Math.hypot(x - q.x, y - q.y) - q.r))); if (!spot[k] || e > spot[k].e) spot[k] = { x, y, e }; }
+  }
+  const hit = (x, y) => C.reduce((t, q, i) => t | (Math.hypot(x - q.x, y - q.y) < q.r) << i, 0);
+  function draw() {
+    const W = stage.clientWidth, H = stage.clientHeight; if (!W) return; layout(W, H); const circ = (q) => `<circle cx="${q.x}" cy="${q.y}" r="${q.r}"/>`;
+    const shape = (k, cls) => { let g = `<rect class="${cls}" width="${W}" height="${H}"/>`; C.forEach((_, i) => { g = `<g ${has(k, i) ? `clip-path="url(#c${i})"` : `clip-path="url(#m${i})"`}>${g}</g>`; }); return g; };
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = `<defs>${C.map((q, i) => `<clipPath id="c${i}">${circ(q)}</clipPath><clipPath id="m${i}"><path clip-rule="evenodd" d="M0 0H${W}V${H}H0ZM${q.x - q.r} ${q.y}a${q.r} ${q.r} 0 1 0 ${q.r * 2} 0a${q.r} ${q.r} 0 1 0 ${-q.r * 2} 0Z"/></clipPath>`).join('')}</defs>${C.map((q, i) => `<g class="ui-s${on[i] + 1}"><circle class="fill" cx="${q.x}" cy="${q.y}" r="${q.r}"/></g>`).join('')}${sel ? shape(sel, 'on') : ''}${hot && hot !== sel ? shape(hot, 'hot') : ''}${C.map((q, i) => `<g class="ui-s${on[i] + 1}"><circle class="ring" cx="${q.x}" cy="${q.y}" r="${q.r}"/></g>`).join('')}`;
+    /* Buttons and names are made once and then moved, so that a press never loses its focus. */
+    const key = on.join(); if (stage.key !== key) { stage.key = key; $$('.area, .nm', stage).forEach((e) => e.remove()); stage.insertAdjacentHTML('beforeend', on.map((g, i) => `<p class="nm" data-g="${i}"><b>${GROUPS[g][0]}</b><span>${num(total(i))} people</span></p>`).join('') + keys().map((k) => { const n = of(k).length; return `<button class="area${n ? '' : ' is-none'}" type="button" data-k="${k}" aria-label="${title(k)}: ${n} people">${num(n)}</button>`; }).join('')); }
+    $$('.area', stage).forEach((b) => { const s = spot[b.dataset.k]; b.hidden = !s; b.setAttribute('aria-pressed', +b.dataset.k === sel); if (s) b.style.transform = `translate(${s.x - b.offsetWidth / 2}px, ${s.y - b.offsetHeight / 2}px)`; });
+    $$('.nm', stage).forEach((e, i) => { const q = C[i], w = e.offsetWidth, low = i === 2; e.style.transform = `translate(${clamp(low ? q.x - w / 2 : i ? q.x + q.r * .3 - w / 2 + 20 : q.x - q.r * .3 - w / 2 - 20, 0, W - w)}px, ${low ? q.y + q.r + 4 : q.y - q.r - 42}px)`; });
+  }
+  function side() {
+    const el = $('#who'), l = of(sel), n = l.length; if (!n) { el.innerHTML = `<div><h2>${title(sel)}</h2><p>Nobody is here.</p></div>`; return; }
+    el.innerHTML = `<div><h2>${title(sel)}</h2><p>${num(n)} ${n === 1 ? 'person' : 'people'}, ${Math.round(n / sum(keys().map((k) => of(k).length)) * 100)}% of all${not(sel).length ? `. Not in ${list(not(sel).map((t) => t.toLowerCase()))}` : ''}</p></div><ul class="people">${l.slice(0, more).map((p) => `<li><span class="ui-truncate">${esc(p.name)}</span><span class="ui-num">$${num(p.v)}</span></li>`).join('')}</ul><div class="tools">${n > more ? '<button class="ui-btn" type="button" data-more>Show more</button>' : ''}<button class="ui-btn ui-btn--primary" type="button" data-save>Save as a list</button></div>`;
+  }
+  function table() {
+    const L = keys().map((k) => [k, of(k).length]).sort((a, b) => b[1] - a[1]), top = L[0][1]; $('#combo').innerHTML = `<thead><tr><th scope="col">In</th>${on.map((g) => `<th scope="col" class="tick">${GROUPS[g][0]}</th>`).join('')}<th scope="col" class="is-num">People</th><th class="b"><span class="ui-sr">Size</span></th></tr></thead><tbody>${L.map(([k, n]) => `<tr data-k="${k}" class="${k === sel ? 'is-on' : ''}"><td><button class="pick" type="button" aria-pressed="${k === sel}">${title(k)}</button></td>${on.map((_, i) => `<td class="tick">${has(k, i) ? `${ui.icon('check', 'sm')}<span class="ui-sr">Yes</span>` : '<span class="no">–</span>'}</td>`).join('')}<td class="is-num">${num(n)}</td><td class="b"><span class="bar" style="--w:${n / top * 100}%"></span></td></tr>`).join('')}</tbody>`;
+  }
+  function all() {
+    const n = on.length, full = (1 << n) - 1, c = of(full).length, N = sum(keys().map((k) => of(k).length)); if (!sel || sel > full) sel = full;
+    $('#t').textContent = !c ? 'These groups have nobody in common' : `${num(c)} customers are in ${n === 2 ? 'both groups' : 'all three groups'}`; $('#sub').textContent = `${num(N)} people, each counted once. Press an area to see who is in it.`;
+    const G = $('#groups'); if (!G.children.length) G.innerHTML = `<span>Compare two or three</span>${GROUPS.map(([g], i) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-g="${i}">${g}</button>`).join('')}`;
+    $$('button', G).forEach((b, i) => { const p = on.includes(i); b.setAttribute('aria-pressed', p); b.disabled = !p && n === 3; }); pick('size', size); pick('view', view); $('#size').hidden = view === 'table'; stage.hidden = view === 'table'; $('#combo').hidden = view !== 'table';
+    $('#foot').textContent = view === 'table' ? 'A list like this also works for four groups or more, where circles do not.' : size === 'same' ? 'The circles show who overlaps, not how many. Read the numbers.' : n === 2 ? 'Circles and overlap are drawn to scale.' : 'Circles and pairs are drawn to scale. The middle of three circles is only close: read the numbers.'; draw(); table(); side();
+  }
+  const choose = (k) => { sel = k; more = 6; draw(); $$('#combo tr[data-k]').forEach((r) => { const y = +r.dataset.k === k; r.classList.toggle('is-on', y); $('.pick', r).setAttribute('aria-pressed', y); }); side(); }, at = (e) => { const r = stage.getBoundingClientRect(); return hit(e.clientX - r.left, e.clientY - r.top); };
+  stage.addEventListener('click', (e) => { const b = e.target.closest('.area'), k = b ? +b.dataset.k : at(e); if (k) choose(k); }); stage.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const b = e.target.closest('.area'), k = b ? +b.dataset.k : at(e); if (k !== hot) { hot = k; svg.style.cursor = k ? 'pointer' : 'default'; draw(); } }); stage.addEventListener('pointerleave', () => { hot = null; draw(); });
+  $('#combo').addEventListener('click', (e) => { const r = e.target.closest('tr[data-k]'); if (r) choose(+r.dataset.k); });
+  $('#who').addEventListener('click', (e) => { if (e.target.closest('[data-more]')) { more += 40; side(); const p = $('.people'); p.tabIndex = -1; p.focus({ preventScroll: true }); } if (e.target.closest('[data-save]')) ui.toast(`Saved “${title(sel)}”, ${num(of(sel).length)} people`, { kind: 'good' }); });
+  $('#groups').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; const g = +b.dataset.g; if (on.includes(g) && on.length === 2) { ui.toast('Two groups are the least. Add another one first.'); return; } on = on.includes(g) ? on.filter((x) => x !== g) : [...on, g].sort(); sel = null; all(); }); $('#size').addEventListener('ui:change', (e) => { size = e.detail.value; draw(); all(); }); $('#view').addEventListener('ui:change', (e) => { view = e.detail.value; all(); });
+  new ResizeObserver(draw).observe(stage);
+  document.addEventListener('ui:state', () => { const s = ui.state; on = s === 'two-groups' ? [0, 1] : s === 'nothing-shared' ? [0, 3] : [0, 1, 2]; size = ['to-scale', 'nothing-shared'].includes(s) ? 'true' : 'same'; view = s === 'table' ? 'table' : 'chart'; sel = s === 'only-one' ? 1 : null; all(); });
+
+</script>
+</body>
+</html>

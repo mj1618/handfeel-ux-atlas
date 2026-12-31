@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote revisions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p, h1, h2, h3, dl, dd, ol { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 32px; border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); min-width: 0; } .top .ui-segment { margin-left: auto; }
+.pg { max-width: 1160px; margin-inline: auto; width: 100%; } .hd { display: grid; gap: 4px; } .hd h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .hd p { color: var(--text-muted); }
+.revs { list-style: none; padding: 0; display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; } .revs li { flex: 0 1 196px; min-width: 0; display: grid; }
+.rev { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-content: start; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .rev:hover { background: var(--wash-1); } .rev[aria-current] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .rev:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rev b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .rev span { font-variant-numeric: tabular-nums; } .rev .p { text-align: right; line-height: 24px; } .rev small { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 48px; align-items: start; } .main { display: grid; gap: 12px; min-width: 0; grid-template-columns: minmax(0, 1fr); } .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; min-height: 36px; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.side { position: sticky; top: 24px; display: grid; gap: 16px; } .sum { display: grid; gap: 2px; } .sum span { color: var(--text-muted); } .sum strong { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .do { display: grid; gap: 8px; }
+.ln { width: 100%; border-collapse: collapse; } .ln :is(th, td) { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); } .ln td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 16px; } .ln small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .ln del { color: var(--text-muted); font-size: var(--fs-13); display: block; }
+.ln thead :is(th, td) { padding-top: 0; font-weight: var(--fw-strong); border-color: var(--text); } .ln tfoot :is(th, td) { font-weight: var(--fw-strong); border-bottom: 3px double var(--text); } .ln .new { background: var(--wash-accent); } .ln .new > :first-child { padding-left: 10px; } .ln .new > :last-child { padding-right: 10px; } .ln .gone th, .ln .gone td { color: var(--text-muted); }
+.ln .ui-control { width: 130px; margin-left: auto; } .ln td.x { width: 44px; padding-left: 4px; }
+.cmp thead .ui-select { min-width: 92px; }
+@media (max-width: 860px) { .top { padding: 0 16px; min-height: 56px; } .hd h1 { font-size: 22px; line-height: 28px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .side { position: static; order: -1; } .cols:has([data-send]) .side { order: 0; } }
+@media (max-width: 640px) { .top > b { display: none; } .top .ui-segment { margin: 0; flex: 1; } .revs { display: grid; } .cmp td { padding-left: 8px; font-size: var(--fs-13); } .cmp .diff { display: none; } .cmp thead .ui-select { min-width: 0; } .ln .ui-control { width: 108px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><b>Northside Bathrooms</b><span class="ui-segment" role="group" aria-label="See the quote as" id="role"><button data-value="us" aria-pressed="true">Marco, seller</button><button data-value="her" aria-pressed="false">Sarah, customer</button></span></header>
+<main class="ui-page pg" id="app"></main>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), { icon, toast, money } = ui, h = ui.escape, D = ui.date, WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const day = (s) => { const d = D.fromIso(s); return `${WD[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, cents = (n) => Math.round(n * 100) / 100;
+  /* prices include GST */
+  const R1 = [['strip', 'Strip-out and disposal', 'Old tiles, bath, vanity and toilet, skip included', 1595], ['plumb', 'Plumbing', 'New pipes and drain, same positions as now', 2860], ['seal', 'Waterproofing', 'With certificate', 1078], ['elec', 'Electrical', 'Fan, 3 ceiling lights, 2 power points', 1298], ['tiles', 'Wall and floor tiles', '28 m². Laid to the ceiling, matt white, 300 by 600 mm', 4466], ['shower', 'Walk-in shower', 'Fixed glass 1,200 mm, rain shower and hand shower', 2255], ['vanity', 'Vanity with basin', 'Oak, 900 mm, two drawers', 1364], ['toilet', 'Toilet', 'Wall-faced, soft-close seat', 759], ['taps', 'Taps and fittings', 'Brushed nickel', 946], ['paint', 'Painting', 'Ceiling, door and frame', 473]].map(([id, name, note, p]) => ({ id, name, note, p }));
+  const with_ = (l, o, add = []) => [...l.filter((x) => o[x.id] !== null).map((x) => ({ ...x, ...o[x.id] })), ...add];
+  const R2 = with_(R1, { tiles: { note: '28 m². Laid to the ceiling, sage green, 300 by 600 mm', p: 4551 }, paint: null }), R3 = with_(R2, { vanity: { note: 'White, 750 mm, two drawers', p: 1089 } }, [{ id: 'rail', name: 'Heated towel rail', note: 'Brushed nickel, 500 mm, wired in', p: 396 }]);
+  let revs, at, role, cmp, only, draft, seq;
+  const sum = (l) => cents(l.reduce((s, x) => s + (x.p || 0), 0)), last = () => revs.at(-1), rev = (n) => revs.find((r) => r.n === n), state = (r) => r.draft ? 'Draft, not sent' : r.yes ? `Accepted ${day(r.yes)}` : r === revs.filter((x) => !x.draft).at(-1) ? `Open until ${day(r.until)}` : `Closed ${day(r.closed)}`;
+  const isOpen = (r) => !r.draft && !r.yes && r === revs.filter((x) => !x.draft).at(-1), plus = (n) => `${n > 0 ? '+' : ''}${money(n)}`;
+  const diff = (a, b) => { const out = b.map((x) => { const o = a.find((y) => y.id === x.id); return { x, o, ch: !o || o.p !== x.p || o.note !== x.note }; }); a.forEach((o, i) => { if (!b.some((x) => x.id === o.id)) out.splice(Math.min(i, out.length), 0, { x: null, o, ch: true }); }); return out; };
+  const strip = () => `<ol class="revs" aria-label="Revisions of this quote">${revs.filter((r) => role === 'us' || !r.draft).map((r) => `<li><button class="rev" data-rev="${r.n}" ${!cmp && at === r.n ? 'aria-current="true"' : ''}><b>R${r.n}</b><span class="p">${money(sum(r.l))}</span><small>${state(r)}</small></button></li>`).join('')}</ol>`;
+  const foot = (l, more = '') => `<tfoot><tr><th scope="row">Total<small>Includes GST of ${money(cents(sum(l) / 11))}</small></th><td>${money(sum(l))}</td>${more}</tr></tfoot>`;
+  function lines(r) {
+    const p = rev(r.n - 1), d = p ? diff(p.l, r.l) : r.l.map((x) => ({ x, o: x })), n = d.filter((q) => q.ch).length, show = only && n ? d.filter((q) => q.ch) : d;
+    return `<div class="bar"><h2>${p ? `${n} ${n === 1 ? 'change' : 'changes'} since R${p.n}` : 'What was offered first'}</h2>${n ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="only" ${only ? 'checked' : ''}><span>Only the changes</span></label>` : ''}</div>${p && r.why ? `<p class="ui-muted">${h(r.why)}</p>` : ''}
+      <table class="ln"><caption class="ui-sr">Lines of R${r.n}</caption><tbody>${show.map(({ x, o, ch }) => x ? `<tr class="${ch ? 'new' : ''}"><th scope="row">${h(x.name)}${ch && !o ? ' <span class="ui-badge">New</span>' : ''}<small>${h(x.note)}</small>${ch && o && o.note !== x.note ? `<del>${h(o.note)}</del>` : ''}</th><td>${money(x.p)}${ch && o && o.p !== x.p ? `<del aria-label="was ${money(o.p)}">${money(o.p)}</del>` : ''}</td></tr>` : `<tr class="new gone"><th scope="row">${h(o.name)} <span class="ui-badge">Taken out</span><small>${h(o.note)}</small></th><td><del aria-label="was ${money(o.p)}">${money(o.p)}</del></td></tr>`).join('')}</tbody>${foot(r.l)}</table>${only && n && r.l.length > n ? `<p class="ui-small ui-muted">All other lines are the same as in R${p.n}.</p>` : ''}`;
+  }
+  const edit = (r) => `<div class="bar"><h2>R${r.n}, a copy of R${r.from}</h2><button class="ui-btn ui-btn--sm" data-add>${icon('plus', 'sm')}Add a line</button></div><table class="ln"><caption class="ui-sr">Lines of the draft</caption><tbody>${r.l.map((x) => `<tr><th scope="row">${x.own ? `<input class="ui-input" data-name="${x.id}" value="${h(x.name)}" aria-label="What is it?" placeholder="What is it?">` : `${h(x.name)}<small>${h(x.note)}</small>`}</th><td><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" data-p="${x.id}" value="${money(x.p, '')}" aria-label="Price of ${h(x.name || 'the new line')}"></div></td><td class="x"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-cut="${x.id}" aria-label="Take out ${h(x.name || 'the new line')}">${icon('x', 'sm')}</button></td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total<small>R${last().n - 1} was ${money(sum(rev(r.n - 1).l))}</small></th><td id="dt">${money(sum(r.l))}</td><td></td></tr></tfoot></table>
+      <div class="ui-field"><label class="ui-label" for="why">What is different? <span class="ui-label__hint">Sarah reads this first</span></label><textarea class="ui-textarea" id="why">${h(r.why || '')}</textarea></div>`;
+  const pickers = (k) => `<span class="ui-select ui-select--sm"><select data-cmp="${k}" aria-label="${k ? 'Second' : 'First'} revision">${revs.filter((r) => !r.draft).map((r) => `<option value="${r.n}" ${cmp[k] === r.n ? 'selected' : ''}>R${r.n}</option>`).join('')}</select></span>`;
+  function compare() { const [a, b] = cmp.map(rev), d = diff(a.l, b.l);
+    return `<div class="main cmp"><div class="bar"><h2 id="c" tabindex="-1">R${a.n} and R${b.n} side by side</h2><button class="ui-btn ui-btn--sm" data-back>Close comparison</button></div><table class="ln"><thead><tr><th scope="col">Line</th><td>${pickers(0)}</td><td>${pickers(1)}</td><td class="diff">Difference</td></tr></thead><tbody>${d.map(({ x, o, ch }) => `<tr class="${ch ? 'new' : ''}"><th scope="row">${h((x || o).name)}<small>${h((x || o).note)}</small>${x && o && x.note !== o.note ? `<small>R${a.n}: ${h(o.note)}</small>` : ''}</th><td>${o ? money(o.p) : 'None'}</td><td>${x ? money(x.p) : 'None'}</td><td class="diff">${ch ? plus(cents((x?.p || 0) - (o?.p || 0))) : '<span class="ui-muted">Same</span>'}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total</th><td>${money(sum(a.l))}</td><td>${money(sum(b.l))}</td><td class="diff">${plus(cents(sum(b.l) - sum(a.l)))}</td></tr></tfoot></table></div>`; }
+  function side(r) { const cur = revs.filter((x) => !x.draft).at(-1), next = last().n + 1, us = role === 'us', done = cur.yes, B = (t, d, main) => `<button class="ui-btn ui-btn--lg${main ? ' ui-btn--primary' : ''}" ${d}>${t}</button>`;
+    let note = '', act = '';
+    if (r.draft) { note = `Sending it closes R${cur.n}. Sarah can then only accept R${r.n}.`; act = B(`Send R${r.n}, close R${cur.n}`, 'data-send', 1) + B('Throw the draft away', 'data-toss'); }
+    else if (r.yes) note = `${us ? 'Sarah' : 'You'} accepted R${r.n} on ${day(r.yes)}. The other revisions stay here to read.`;
+    else if (isOpen(r)) { note = us ? 'This is the one Sarah can accept.' : `Valid until ${day(r.until)}. Nothing is charged now.`; act = us ? (last().draft ? B(`Go on with draft R${last().n}`, `data-rev="${last().n}"`, 1) : B(`New revision, R${next}`, `data-new="${r.n}"`, 1)) : B(`Accept R${r.n}`, 'data-yes', 1); }
+    else { note = `Closed when R${r.n + 1} was sent. ${us ? 'Sarah can read it, but not accept it.' : 'You can read it, but not accept it.'}`; act = B(done ? `Go to accepted R${cur.n}` : `Go to R${cur.n}, the ${us ? 'open' : 'newest'} one`, `data-rev="${cur.n}"`, !us) + (us && !done && !last().draft ? B(`Offer this again as R${next}`, `data-new="${r.n}"`) : ''); }
+    return `<aside class="side" aria-label="Total and what you can do"><div class="sum"><span>Total, R${r.n}</span><strong id="st">${money(sum(r.l))}</strong><span>${state(r)}</span></div><p>${note}</p><div class="do">${act}${revs.length > 1 && !r.draft ? `<button class="ui-btn ui-btn--lg" data-compare>${icon('columns')}Compare two revisions</button>` : ''}</div></aside>`; }
+  function draw(focus) { const r = rev(at); document.querySelectorAll('#role button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === role));
+    const closed = !cmp && role === 'her' && !isOpen(r) && !r.yes;
+    $('#app').innerHTML = `<div class="hd"><h1>Bathroom renovation, 14 Banksia Street, Thornbury</h1><p>Quote Q-1048 for Sarah Whitfield</p></div>${strip()}${closed ? `<div class="ui-alert ui-alert--info">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">This is an older offer</p><p>R${revs.filter((x) => !x.draft).at(-1).n} replaced it. You can still read this one.</p></div></div>` : ''}${cmp ? compare() : `<div class="cols"><div class="main" id="m" tabindex="-1">${r.draft ? edit(r) : lines(r)}</div>${side(r)}</div>`}`;
+    if (focus) $(focus)?.focus({ preventScroll: true }); }
+  const undo = (text, fn, focus) => { const was = structuredClone({ revs, at }); fn(); draw(focus); toast(text, { ms: 10000, action: 'Undo', onAction() { ({ revs, at } = was); cmp = null; draw('.rev[aria-current]'); } }); };
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if ((x = on('[data-rev]'))) { at = +x.dataset.rev; cmp = null; draw('.rev[aria-current]'); if (!x.matches('.rev')) scrollTo(0, 0); }
+    if ((x = on('[data-new]'))) { const from = rev(+x.dataset.new); revs.push({ n: last().n + 1, from: from.n, l: structuredClone(from.l), draft: true }); at = last().n; draw('[data-p]'); toast(`R${at} started as a copy of R${from.n}. Sarah does not see it yet.`); }
+    if (on('[data-add]')) { last().l.push({ id: `n${++seq}`, name: '', note: '', p: 0, own: true }); draw(`[data-name="n${seq}"]`); }
+    if ((x = on('[data-cut]'))) { const id = x.dataset.cut; undo('Line taken out', () => (last().l = last().l.filter((q) => q.id !== id)), '[data-add]'); }
+    if (on('[data-toss]')) undo('Draft thrown away', () => { revs.pop(); at = last().n; }, '.rev[aria-current]');
+    if (on('[data-send]')) { const r = last(), o = rev(r.n - 1); r.l = r.l.filter((q) => q.name.trim()); if (!diff(o.l, r.l).some((q) => q.ch)) { toast(`R${r.n} is the same as R${o.n}. Change something first.`, { kind: 'warn' }); return; } undo(`R${r.n} sent to Sarah. R${o.n} is closed.`, () => { const q = last(); q.draft = false; q.until = '2027-01-27'; rev(q.n - 1).closed = D.iso(D.today()); }, '.rev[aria-current]'); }
+    if (on('[data-yes]')) undo(`You accepted R${at} for ${money(sum(rev(at).l))}`, () => (rev(at).yes = D.iso(D.today())), '.rev[aria-current]');
+    if (on('[data-compare]')) { const s = revs.filter((r) => !r.draft); cmp = at > 1 && !rev(at).draft ? [at - 1, at] : [s[0].n, s.at(-1).n]; draw('#c'); }
+    if (on('[data-back]')) { cmp = null; draw('.rev[aria-current]'); } });
+  document.addEventListener('input', (e) => { const t = e.target; if (t.id === 'why') last().why = t.value; if (t.dataset.name) last().l.find((x) => x.id === t.dataset.name).name = t.value; });
+  document.addEventListener('change', (e) => { const t = e.target; if (t.id === 'only') { only = t.checked; draw('#only'); } if (t.dataset.cmp) { cmp[+t.dataset.cmp] = +t.value; draw(`[data-cmp="${t.dataset.cmp}"]`); }
+    if (t.dataset.p) { const v = parseFloat(t.value.replace(/[$,\s]/g, '')), x = last().l.find((q) => q.id === t.dataset.p); if (isNaN(v) || v < 0) { t.setAttribute('aria-invalid', 'true'); ui.say('Write a price, such as 1,250'); return; } t.removeAttribute('aria-invalid'); x.p = cents(v); ui.write(t, money(x.p, '')); $('#dt').textContent = $('#st').textContent = $('.rev[aria-current] .p').textContent = money(sum(last().l)); } });
+  $('#role').addEventListener('ui:change', (e) => { role = e.detail.value; if (role === 'her' && rev(at).draft) at = revs.filter((r) => !r.draft).at(-1).n; draw(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; seq = 0; role = ['customer', 'customer-old-link', 'accepted'].includes(s) ? 'her' : 'us'; cmp = s === 'compare' ? [1, 3] : null; only = false;
+    revs = structuredClone([{ n: 1, l: R1, closed: '2026-12-23', until: '2027-01-20' }, { n: 2, l: R2, closed: '2026-12-28', until: '2027-01-22', why: 'Sage green tiles as you asked. You paint yourselves, so that is out.' }, { n: 3, l: R3, until: '2027-01-27', why: 'The smaller vanity you liked, and a towel rail in its place.' }]); if (s === 'first-offer') { revs.length = 1; revs[0].closed = ''; } if (s === 'accepted') revs[2].yes = '2026-12-28'; if (s === 'draft') revs.push({ n: 4, from: 3, l: structuredClone(R3), draft: true, why: '' }); at = s === 'old-revision' || s === 'customer-old-link' ? 1 : s === 'first-offer' ? 1 : last().n; draw(); });
+}
+</script>
+</body>
+</html>

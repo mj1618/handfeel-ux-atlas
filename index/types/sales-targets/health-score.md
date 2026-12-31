@@ -3,7 +3,7 @@
 
 One number for a customer, how it moved, and the factors that pull it down, worst first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The customer page in customer success, support and subscription tools, before a call or a renewal.

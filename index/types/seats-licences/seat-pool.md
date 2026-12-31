@@ -3,7 +3,7 @@
 
 Seats bought, in use and free on top; give or take back a seat in each row below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans sold as a number of seats, for teams of five and more.
@@ -83,5 +83,5 @@ The numbers stay on one line. Each person becomes a card with the button at the 
 - [Inactive seats clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/inactive-seats.md): People who have not signed in for 60 days, with ask, keep and take back for each.
 - [Invite with seat price](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/invite-with-price.md): Type the addresses and see what they add today and each month before you send.
 - Alternative to [Seat types per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/seat-types.md): Set Full, Light or View for each person, and see what they lose and what the bill becomes.
+- Alternative to [All software by renewal date](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/all-apps-by-renewal-date.md): Every program the company pays for in one list, with the next last day to cancel on top.
 - Alternative to [Redeem a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/redeem-code.md) in Subscription changes: pause, renew, restore, refund: Enter a code or open its link, see what changes on your bill, then use it.
-- Alternative to [Sign out another computer](https://mj1618.github.io/handfeel-ux-atlas/index/types/licence-keys/sign-out-another-computer.md) in Licence keys and activation: All computers are taken: choose the one you no longer use, and activate here in one press.

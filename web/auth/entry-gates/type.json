@@ -3,7 +3,7 @@
   "name": "Choices before you enter",
   "section": "auth",
   "job": "Ask the one thing that must be known before a person can go in.",
-  "summary": "Which sign-in, who is watching, over 18 or not, and which language: one question, then you are in.",
+  "summary": "Which sign-in, who is watching, over 18, a task for adults, which language, guest Wi-Fi: one question, then in.",
   "usefulness": 46,
   "aka": [
     "age gate",
@@ -27,7 +27,18 @@
     "language gate",
     "select a language",
     "first screen language",
-    "kiosk language screen"
+    "kiosk language screen",
+    "captive portal",
+    "guest wifi login",
+    "wifi splash page",
+    "hotspot login",
+    "parental gate",
+    "grown-up check",
+    "kids gate",
+    "ask a grown-up",
+    "Wi-Fi splash page",
+    "guest Wi-Fi login",
+    "adult check"
   ],
   "tags": [
     "sign-in",
@@ -36,7 +47,9 @@
     "language",
     "household",
     "kiosk",
-    "privacy"
+    "privacy",
+    "wifi",
+    "children"
   ],
   "decide": [
     {
@@ -73,6 +86,16 @@
       "if": "The law asks for real proof of age",
       "use": "age-by-face-or-id",
       "because": "A look at the face is enough for most people. An ID settles the close cases."
+    },
+    {
+      "if": "Visitors use your network: hotel, café, office, train",
+      "use": "guest-wifi-page",
+      "because": "It opens by itself before the internet does, and says how long it lasts. Free comes first, room or code below."
+    },
+    {
+      "if": "A children’s product has a shop, a link out or settings for parents",
+      "use": "task-only-adults-can-do",
+      "because": "A sum in words stops a small child, takes an adult five seconds and stores nothing."
     }
   ],
   "compare": {
@@ -132,6 +155,20 @@
         "Real evidence",
         "Once per account",
         "Uses its camera"
+      ],
+      "guest-wifi-page": [
+        "How you get online",
+        "One, or a room number",
+        "That you are a guest, perhaps",
+        "When the time is over",
+        "Opens by itself, full width"
+      ],
+      "task-only-adults-can-do": [
+        "A small sum, or two fingers",
+        "A number and one press",
+        "Older than about nine",
+        "Every time",
+        "Two thumbs at once"
       ]
     }
   },
@@ -143,7 +180,8 @@
     "The gate as a dialog over the page instead of a page of its own",
     "Flags never stand for languages, so leave them out",
     "A picture behind the card",
-    "Language list in one column"
+    "Language list in one column",
+    "The task for adults: a sum, two buttons to hold, a year of birth, or a word to type"
   ],
   "pitfalls": [
     "A gate in front of a page that needs none",
@@ -158,7 +196,9 @@
     "A language chosen by location without a way to change it",
     "A sign-in list with internal product names and no explanation",
     "Asking again at each visit what was answered before",
-    "A gate that hides the page from people who arrive with a direct link and never brings them there"
+    "A gate that hides the page from people who arrive with a direct link and never brings them there",
+    "A Wi-Fi page that asks for an email address and a birthday to read the news. People invent both.",
+    "A parental gate that offers three answers to press. A child has it right at the third try."
   ],
   "usedIn": [
     "navbars",
@@ -172,7 +212,8 @@
     "language-region-pickers",
     "identity-checks",
     "id-number-fields",
-    "first-run"
+    "first-run",
+    "parental-controls"
   ],
   "sources": [
     {
@@ -269,6 +310,38 @@
       "publisher": "U.S. Web Design System",
       "howUsed": "Names of languages in their own language, and no flags.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "RFC 8908: Captive Portal API",
+      "url": "https://www.rfc-editor.org/rfc/rfc8908",
+      "publisher": "IETF",
+      "howUsed": "A network tells the device the address of its page, how many seconds are left and whether the time can be extended.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Splash Page Overview",
+      "url": "https://documentation.meraki.com/MR/MR_Splash_Page/Splash_Page_Overview",
+      "publisher": "Cisco Meraki",
+      "howUsed": "Click-through, sign-on and paid as the kinds of page that stand before the network, with a free trial beside the paid one.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Captive Portal Vouchers",
+      "url": "https://docs.netgate.com/pfsense/en/latest/captiveportal/vouchers.html",
+      "publisher": "Netgate",
+      "howUsed": "Codes for a set number of minutes. The time starts at the first use, runs on after signing out, and a code works on one device at a time.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Building apps for kids",
+      "url": "https://developer.apple.com/app-store/kids-apps/",
+      "publisher": "Apple",
+      "howUsed": "A parental gate is a task for adults before a purchase or a link out of a children’s app. A spoken prompt helps children who cannot read yet.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1071,6 +1144,247 @@
         "content",
         "commerce",
         "any"
+      ]
+    },
+    {
+      "id": "guest-wifi-page",
+      "name": "Guest Wi-Fi sign-in page",
+      "usefulness": 38,
+      "idea": "Opens before the internet does: agree, give a room number or a code, and see the time left.",
+      "bestFor": "Hotels, cafés, offices, trains, clinics and libraries with a network for visitors.",
+      "avoidWhen": "A password on a card at the counter is enough. It is quicker, and safer because the network is then encrypted.",
+      "tradeoffs": {
+        "gains": [
+          "Guests help themselves, nobody asks at the counter",
+          "Free, room, code and paid time share one page",
+          "Says when it ends, so nobody is cut off by surprise"
+        ],
+        "costs": [
+          "Some devices do not open it by themselves",
+          "The network itself is open to listeners",
+          "Every device has to go through it again when the time is over"
+        ]
+      },
+      "seenIn": [
+        "Cisco Meraki",
+        "pfSense",
+        "Hotels, airports and trains"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Wi-Fi mark and “Wi-Fi at Harbour View Hotel”",
+          "One choice with four lines, each with what it is good for and how long: Free 1 hour, Hotel guest, I have a code, Buy a day",
+          "The fields of the chosen line open under it: room and last name, or the code",
+          "One button that says what happens: “Agree and connect”, “Connect”, “Go to payment, $8”",
+          "The terms, folded, in four sentences",
+          "Once online: “You are online”, the time left in large, until when, “Go on to news.example”, Disconnect"
+        ],
+        "flow": [
+          "Join the network. The device opens the page by itself",
+          "Free is chosen: press “Agree and connect”",
+          "Or choose Hotel guest, type room and last name, press Connect",
+          "You are online: press “Go on to …” and get the page you typed first",
+          "Five minutes before the end the page can be opened again to add time"
+        ],
+        "behaviour": [
+          "The page stays under 100 KB, loads nothing from outside and works in the small window that phones open for it: no new tabs, no pop-ups",
+          "Only one way open means no choice: show its fields at once",
+          "Room and name are compared without capitals and accents. After five wrong tries a pause of a minute, and the counter’s number from the second try",
+          "A code is grouped while typing and takes small letters. Its time starts at the first use and runs on after Disconnect",
+          "The device is known for the rest of the time, so walking out and back asks nothing",
+          "The address people wanted first is kept and offered. Never send them to an advert instead",
+          "The time left is also told to the device (captive portal API), so that it can remind by itself",
+          "Time over: the same page says so first, with the free hour marked as used",
+          "The page for payment is reachable before the internet is",
+          "Marketing mail is a separate box, not ticked, and never the price of the free hour"
+        ],
+        "states": [
+          "Choose, free is set",
+          "Room number and name",
+          "No match, with who can help",
+          "Code",
+          "Online with the time left",
+          "Ends soon, the bar in amber",
+          "Hour over"
+        ],
+        "keyboard": [
+          "Arrow keys: between the ways, the fields open below",
+          "Tab: into the fields, then Connect",
+          "Enter in a field: connects"
+        ],
+        "phone": "Made for it: one column, 44 px lines, no scrolling before the button. The number keyboard for the room.",
+        "a11y": [
+          "The ways are a radio group; the fields follow directly after the chosen line",
+          "The error is tied to the field, gets the focus and says who can help",
+          "The time left is text, and the bar only repeats it"
+        ],
+        "copy": [
+          "“Agree and connect” on the button, not a box to tick and then a button",
+          "“until Wednesday 30 December, 11 am”, not “2,660 minutes”",
+          "“Room and name do not match. Use the name on the booking.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The small window the system opens, the same card without a browser bar"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The room TV shows a code and an address for the phone; the TV is let in by the room number"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same page in the browser, opened by the system"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "A slip printer at the counter gives the code"
+        }
+      ],
+      "alternatives": [
+        "sign-in",
+        "sign-in-options-page",
+        "app-authorisation/code-from-another-device"
+      ],
+      "states": [
+        "default",
+        "room-number",
+        "no-match",
+        "code",
+        "online",
+        "ends-soon",
+        "time-over"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "booking",
+        "any"
+      ]
+    },
+    {
+      "id": "task-only-adults-can-do",
+      "name": "Parental gate: a small task for adults",
+      "usefulness": 36,
+      "idea": "Before a shop or a link in a children’s app: a sum in words, or two buttons held at once.",
+      "bestFor": "Apps for children up to about eight, before a purchase, a link out or the settings.",
+      "avoidWhen": "Children who can do sums, or anything that costs money with one press. Then ask for the PIN or password.",
+      "tradeoffs": {
+        "gains": [
+          "Five seconds for an adult, nothing to remember",
+          "Stores and sends nothing about anybody",
+          "The child learns whom to ask, instead of meeting a locked door"
+        ],
+        "costs": [
+          "Proves only that somebody can do sums",
+          "In the way of parents every single time",
+          "Holding with two fingers is impossible for some adults, so a second task is needed"
+        ]
+      },
+      "seenIn": [
+        "Apps in Apple’s Kids category"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "In the child’s page: buttons for adults at the bottom, plain, with a lock",
+          "Small window “Ask a grown-up”, with close",
+          "One line on what is behind it",
+          "The task in large: “What is seven times six?”, a field and Go on",
+          "Below: Read aloud, and the other task: “Hold two buttons instead”",
+          "Behind it the page for adults, with a way back to the child’s page"
+        ],
+        "flow": [
+          "The child presses More stories. The window says “Ask a grown-up”",
+          "The adult types 42 and presses Go on",
+          "The shop opens. A purchase still asks for the password",
+          "Back to Mia’s stories: next time the task comes again"
+        ],
+        "behaviour": [
+          "The numbers are written as words, are new each time, and the answer has two digits",
+          "The answer is typed, never chosen from a few",
+          "Wrong: a new sum, no hint. After three wrong answers a pause of 30 seconds with the way back to the stories",
+          "Two buttons: both at once for 3 seconds, a ring fills round each. Letting go of one starts again. With a keyboard F and J together",
+          "Year of birth is a third form: it is compared and forgotten, and a child who has learned one passes, so use it last",
+          "Passing counts for this one press and place. Nothing is remembered, on purpose",
+          "The window takes no press for the first half second, so wild tapping does nothing",
+          "Everything for the child works without ever meeting the task",
+          "It is not a consent of the parent in the sense of a law. Accounts and data of children need more"
+        ],
+        "states": [
+          "Sum",
+          "Hold two buttons",
+          "Year of birth",
+          "Wrong, with a new sum",
+          "Pause after three",
+          "Passed: the page for adults",
+          "Child’s page"
+        ],
+        "keyboard": [
+          "The cursor is in the field; Enter goes on",
+          "F and J held together for 3 seconds",
+          "Escape: back to the child’s page, on the same button"
+        ],
+        "phone": "The same window. The two buttons are 108 px wide and 28 px apart, for two thumbs.",
+        "a11y": [
+          "There is always a second task, and the sum can be read aloud",
+          "The new sum after a mistake is announced together with it",
+          "No picture puzzles, and no time limit for the sum"
+        ],
+        "copy": [
+          "“Ask a grown-up”: said to the child, friendly",
+          "“This opens a website outside Pellmere Kids.” Said to the adult",
+          "Never “Wrong!”; “Not right. Here is another one.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same window, two thumbs"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same; most children’s apps are used here"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Up, down, left, right in a shown order on the remote, or the PIN of the household"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Please get a grown-up. What is seven times six?”"
+        }
+      ],
+      "alternatives": [
+        "profile-picker",
+        "age-by-birth-date",
+        "parental-controls",
+        "extra-checks"
+      ],
+      "states": [
+        "default",
+        "hold-two",
+        "birth-year",
+        "wrong",
+        "wait",
+        "passed",
+        "childs-page"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "education",
+        "content"
       ]
     }
   ],

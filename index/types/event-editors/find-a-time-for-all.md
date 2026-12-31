@@ -3,7 +3,7 @@
 
 Add people and a length. It offers the best times and shows everybody’s day side by side.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Meetings of three or more people whose calendars you may see: teams, interviews, reviews.

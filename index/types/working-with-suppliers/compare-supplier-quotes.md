@@ -3,7 +3,7 @@
 
 Suppliers in columns, items in rows. Take one supplier, or the best price per item.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to five answers to the same request.
@@ -79,6 +79,6 @@ No table. One supplier: a card each with total, arrival and what is missing; pri
 - [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
+- Alternative to [Supplier scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-scorecard.md): On time, faulty and price by month. Press a figure to see the deliveries behind it.
 - Alternative to [Bids on a job](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/bids-on-a-job.md) in Hiring a freelancer: bids and safe payment: A list of offers: price, days and the start of the message. Open one to hire.
 - Alternative to [Ask carriers for bids](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/ask-carriers-for-bids.md) in Freight quotes and load tracking: Send one load to several carriers. Their prices arrive until a set time, and you accept one.
-- Alternative to [Compare proposals side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/compare-proposals.md) in Hiring a freelancer: bids and safe payment: Finalists in columns. What a bid leaves out is added to its price at the bottom.

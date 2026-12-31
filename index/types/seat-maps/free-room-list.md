@@ -3,7 +3,7 @@
 
 Say how many people and how long; see free rooms, nearest first, with one button each.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Somebody who needs a meeting room now or later today.
@@ -80,3 +80,4 @@ Needs in two columns, rooms below each other, buttons as wide as the screen.
 - [Room added in the meeting form](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/room-in-meeting-form.md): While you make the meeting, it offers free rooms that fit its time and people.
 - [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - Alternative to [Desk booking on a floor plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/desk-floor-plan.md): Pick a free desk on the office plan, near your team, or take your last one again.
+- Alternative to [Meeting room door screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/screen-at-the-door.md): One room fills the screen on the wall: free or taken, until when, and big buttons to book or check in.

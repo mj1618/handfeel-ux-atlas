@@ -3,7 +3,7 @@
 
 Tick as many as you like; nothing changes until you press Save.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms: agreeing to terms, choosing options, picking a few things from a short list

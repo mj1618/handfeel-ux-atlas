@@ -3,7 +3,7 @@
   "name": "Stock and receiving",
   "section": "commerce-admin",
   "job": "Know what is in stock and where, keep the counts right, and order in time.",
-  "summary": "Stock by place, corrections with a reason, receiving, stocktakes, reordering and tracing.",
+  "summary": "Stock by place, corrections, receiving, stocktakes, reordering, tracing, states by scan, and who sends or gets what.",
   "usefulness": 58,
   "aka": [
     "inventory management",
@@ -21,7 +21,17 @@
     "warehouse",
     "stock ledger",
     "stock movements",
-    "stock transfer"
+    "stock transfer",
+    "order routing",
+    "location priority",
+    "fulfilment locations",
+    "backorders",
+    "backorder list",
+    "order allocation",
+    "allocate stock",
+    "scan to set status",
+    "batch scan",
+    "bin locations"
   ],
   "tags": [
     "inventory",
@@ -30,7 +40,9 @@
     "suppliers",
     "purchasing",
     "e-commerce",
-    "retail"
+    "retail",
+    "backorders",
+    "locations"
   ],
   "decide": [
     {
@@ -67,6 +79,21 @@
       "if": "A stocktake leaves many differences, and orders, deliveries and moves are all in the same system",
       "use": "find-the-difference",
       "because": "It names the likely cause of each one and repairs that, so less is written off as lost."
+    },
+    {
+      "if": "Online orders can go out from several places",
+      "use": "which-place-sends-first",
+      "because": "The order of the list is the rule, and a test order shows what it does."
+    },
+    {
+      "if": "Goods come in and more people wait than you can serve",
+      "use": "share-out-what-arrived",
+      "because": "It shares by a rule you can see, and lets you change it for the one who needs it by Monday."
+    },
+    {
+      "if": "Many single items get the same new state or place",
+      "use": "state-first-then-scan",
+      "because": "You choose once and then only scan. A wrong one is taken back in one press."
     }
   ],
   "compare": {
@@ -134,6 +161,30 @@
         "Orders, deliveries, moves linked",
         "Good, one card each",
         "High: finding fits"
+      ],
+      "state-first-then-scan": [
+        "Single items, one by one",
+        "Many items, same new state",
+        "When a pile is sorted",
+        "States, barcodes, a scanner",
+        "Made for it",
+        "Low to medium"
+      ],
+      "which-place-sends-first": [
+        "All places",
+        "Deciding who sends",
+        "Set once, seldom changed",
+        "Two or more places",
+        "Good, drag or menu",
+        "Medium: the choosing rule"
+      ],
+      "share-out-what-arrived": [
+        "One missing product",
+        "Fair shares when short",
+        "After each delivery",
+        "Open orders with dates",
+        "Good, product first",
+        "Medium"
       ]
     }
   },
@@ -145,7 +196,9 @@
     "Units: single, box, pallet, metres or kilos",
     "A photo for damaged goods",
     "Count with the expected number shown, for small shops that prefer speed",
-    "Sound or vibration for each scan"
+    "Sound or vibration for each scan",
+    "Places in groups with the same rank, where the nearest one sends",
+    "A different reason or note for each state, such as what is broken"
   ],
   "pitfalls": [
     "One number called \"stock\". In stock, promised, set aside, for sale and on the way are different figures. Say which one it is.",
@@ -157,7 +210,10 @@
     "Setting everything that was not scanned to zero without asking.",
     "Boxes typed as single items. Show the sum: 2 boxes of 6 = 12.",
     "A reorder number without its reasons. People do not trust it, and go back to guessing.",
-    "Changing or deleting old entries. Add a correcting entry and link the two."
+    "Changing or deleting old entries. Add a correcting entry and link the two.",
+    "Giving scarce goods to whoever ordered last because that order is on top. Show since when each one waits.",
+    "Scanning on in the wrong state. Keep the state large beside the field, and show it with every item.",
+    "A list of places whose order means nothing. If it decides who sends, number it and say so."
   ],
   "usedIn": [
     "logistics-screen",
@@ -173,7 +229,8 @@
     "comboboxes",
     "number-fields",
     "imports-exports",
-    "change-history"
+    "change-history",
+    "organisation-settings"
   ],
   "sources": [
     {
@@ -281,6 +338,46 @@
       "publisher": "Shopify",
       "howUsed": "The usual causes and how to look into them by hand: recent sales, moves, similar variants and receiving logs. The steps that find-the-difference does for you.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Status change dialog",
+      "url": "https://www.apesoftware.com/calibration-control/help/status-change",
+      "publisher": "Ape Software",
+      "howUsed": "Choose the status once, then scan item after item; every change is logged",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Understanding order routing",
+      "url": "https://help.shopify.com/en/manual/fulfillment/setup/order-routing/understanding-order-routing",
+      "publisher": "Shopify",
+      "howUsed": "Ranked locations, and fewest parcels when no place has everything",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Setting up order fulfillment for locations",
+      "url": "https://help.shopify.com/en/manual/inventory-and-locations/locations/fulfillment",
+      "publisher": "Shopify",
+      "howUsed": "A switch per place for sending online orders",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Reallocating items",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N2263567.html",
+      "publisher": "Oracle NetSuite",
+      "howUsed": "One item, all open orders with ordered, remaining and committed; automatic by age of the order",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Allocation reports",
+      "url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/manufacturing/reporting/allocation.html",
+      "publisher": "Odoo",
+      "howUsed": "New goods assigned to waiting orders, each with its delivery date, and taken back again",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1068,6 +1165,331 @@
         "finished"
       ],
       "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "state-first-then-scan",
+      "name": "Scan to set a status",
+      "usefulness": 35,
+      "idea": "Choose a state or a place once; every scan then changes one item at once.",
+      "bestFor": "Sorting a pile: damaged goods, returns, display pieces, moves to a shop, equipment in repair.",
+      "avoidWhen": "You want to know how many there are. That is a stocktake.",
+      "tradeoffs": {
+        "gains": [
+          "One press for a whole pile",
+          "Each item is done when it beeps, nothing to save",
+          "A wrong scan is taken back alone"
+        ],
+        "costs": [
+          "A forgotten state changes the wrong things",
+          "One scan per piece is slow for full boxes"
+        ]
+      },
+      "seenIn": [
+        "Ape Software Calibration Control"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading with the place you are in, and Finish",
+          "“Every scan sets”: six large buttons for states and places, one of them filled",
+          "Scan field, always ready",
+          "Last item: picture, name, the new state at 28 px, “was for sale”, how many are left for sale, Undo this scan",
+          "At the right: everything changed so far, newest first, with state, time and Take back"
+        ],
+        "flow": [
+          "Press a state, or scan its card on the wall",
+          "Scan item after item. Each one changes at once and goes on top of the list",
+          "Press another state and go on: the list stays",
+          "Wrong item: Undo, or Take back in the list",
+          "Finish shows how many went into each state"
+        ],
+        "behaviour": [
+          "One scan moves one piece from For sale to the chosen state. Scanning the same product again moves one more",
+          "Choosing For sale turns it round: the piece leaves the state it was last given",
+          "State cards have barcodes of their own, so hands never leave the scanner",
+          "Nothing is saved at the end. Finish is only a summary",
+          "No piece left for sale by the count: nothing changes, and one press adds the missing piece and sets the state",
+          "An unknown code changes nothing and does not stop the next scan",
+          "The field keeps the focus after each press, except on a touch screen",
+          "Every change is kept in the stock history with person and time",
+          "After Finish the state is empty, so the next person has to choose"
+        ],
+        "states": [
+          "Damaged chosen, five items done",
+          "Ready: state chosen, nothing scanned",
+          "No state chosen",
+          "Unknown code",
+          "None left for sale",
+          "Moved to a shop",
+          "Taken back",
+          "Finished: a count per state"
+        ],
+        "keyboard": [
+          "The scanner types the digits and Enter",
+          "Ctrl or Command Z: take the last scan back",
+          "Escape: empty the field"
+        ],
+        "phone": "States in two columns on top, then the field, the last item and the list. In a real app the camera takes the place of the field.",
+        "a11y": [
+          "The last item is a status region: name and new state are read out",
+          "The chosen state has aria-pressed and a filled button",
+          "Each Take back names its product and state"
+        ],
+        "copy": [
+          "“Every scan sets”",
+          "“No Play tent, Forest is left for sale here. The count says 0, but you hold one.”",
+          "“Taken back”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The camera scans in a strip on top, with a buzz for each item"
+        },
+        {
+          "formFactor": "scanner glove or watch",
+          "ref": "",
+          "how": "State cards on the wall choose the state; the wrist shows the last item"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Damaged”, then only beeps"
+        }
+      ],
+      "alternatives": [
+        "count-with-a-scanner",
+        "change-with-a-reason",
+        "order-handling/scan-to-pack"
+      ],
+      "states": [
+        "default",
+        "ready",
+        "choose-a-state",
+        "unknown-code",
+        "none-left",
+        "moved-to-a-shop",
+        "taken-back",
+        "finished"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "which-place-sends-first",
+      "name": "Locations in shipping order",
+      "usefulness": 43,
+      "idea": "Drag places into the order in which they send, and switch what each may do.",
+      "bestFor": "Shops with a warehouse and one or more stores that also send online orders.",
+      "avoidWhen": "There is one place, or the nearest place should always send.",
+      "tradeoffs": {
+        "gains": [
+          "The rule is the list, so everybody can read it",
+          "A test order shows the result before customers do",
+          "A busy shop can stop for a day"
+        ],
+        "costs": [
+          "Ignores distance and postage",
+          "One order for all products"
+        ]
+      },
+      "seenIn": [
+        "Shopify (order routing, ranked locations)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading, and the rule in one sentence: “An online order goes to the first place in this list that has everything.”",
+          "Row per place: handle, number, name, address and pieces, three switches (sends online, pick up here, takes returns), menu",
+          "When no place has everything: split it, or wait",
+          "Try an order: choose one, see who sends it, and why every other place does not",
+          "Add a place"
+        ],
+        "flow": [
+          "Drag a row by its handle. The numbers and the test order change at once",
+          "Switch what a place may do",
+          "Menu: send from here first, send nothing today, shelves",
+          "Choose another test order to see a split or a wait",
+          "Add a place: name and address. It goes to the end and sends nothing until you switch it on"
+        ],
+        "behaviour": [
+          "Only places that send have a number. The others keep their position and show a dash",
+          "The first sending place with the full quantity of everything gets the order. Promised and set-aside pieces do not count",
+          "Split takes as few parcels as possible. With equal numbers the places higher in the list win",
+          "Every change works at once and offers Undo. Orders already given to a place stay there",
+          "The last sending place cannot be switched off or paused",
+          "Paused ends by itself the next day",
+          "A shelf is only a label inside a place and has no rank"
+        ],
+        "states": [
+          "Warehouse first",
+          "A shop first",
+          "Split into two parcels",
+          "Nobody has it all: it waits",
+          "Paused until tomorrow",
+          "Shelves open, one chosen",
+          "Add a place"
+        ],
+        "keyboard": [
+          "Arrow up and down on the handle moves the row, focus stays on it",
+          "Tab: handle, switches, menu",
+          "Escape in the dialog closes it"
+        ],
+        "phone": "Handle, number and name in the first line, the three switches with their names below it. The test order follows the list.",
+        "a11y": [
+          "The handle says name and position: “Move City shop, 2 of 4. Arrow keys move it”",
+          "Every switch has the place in its name",
+          "The result of the test order is a status region",
+          "Send from here first does the same without dragging"
+        ],
+        "copy": [
+          "“Sends online”, “Pick up here”, “Takes returns”",
+          "“Has everything, but comes later”",
+          "“One place has to send online orders. Switch another one on first”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Hold and drag the row, or use the menu"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same page with the test order below"
+        }
+      ],
+      "alternatives": [
+        "counts-by-place",
+        "organisation-settings/branch-list-with-map"
+      ],
+      "states": [
+        "default",
+        "shop-first",
+        "split",
+        "nobody-has-it",
+        "paused",
+        "shelves",
+        "add-a-place"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "share-out-what-arrived",
+      "name": "Backorder allocation",
+      "usefulness": 41,
+      "idea": "Pick a missing product, see who waits since when, and share out what came in.",
+      "bestFor": "Wholesale and shops that sell goods before they are in, with more orders than pieces.",
+      "avoidWhen": "Orders are always filled strictly by date. Let the system do it and show a list.",
+      "tradeoffs": {
+        "gains": [
+          "Fair by a rule, with room for the exception",
+          "Whole orders and waiting ones are counted as you change it",
+          "Those who wait hear a date the same day"
+        ],
+        "costs": [
+          "Somebody has to decide after each delivery",
+          "Two part deliveries cost postage twice"
+        ]
+      },
+      "seenIn": [
+        "NetSuite (Reallocate Items)",
+        "Odoo (allocation report)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left: missing products with orders, pieces wanted, and “35 came”, the next delivery day or “None coming”",
+          "Heading: product, what came, what is wanted, the next delivery",
+          "Large figure at the right: left to give",
+          "Share: Oldest first, Most whole orders, Same share for all",
+          "Row per order: customer, number, since when, days waiting, wants, gets (field with minus and plus), what that means",
+          "Bar at the bottom: whole orders and waiting ones, “Email the 3 who wait”, “Give out 35”"
+        ],
+        "flow": [
+          "Press a product that came in. It is already shared, oldest first",
+          "Choose another way to share, or change single numbers",
+          "Read each line: “Whole order goes out”, “7 go out, 13 wait for Tue 12 Jan” or “Waits”",
+          "Press Give out. The orders can be packed, and those who wait get an email with the date"
+        ],
+        "behaviour": [
+          "Oldest first fills orders by date until nothing is left; the last one may get a part",
+          "Most whole orders starts with the smallest",
+          "Same share gives each the same part, rounded down; pieces left over go to the largest remainders",
+          "Nobody can get more than they want",
+          "More given than came: the figure turns red, and Give out says how many to take away",
+          "Pieces that nobody wants go on the shelf",
+          "A date the customer needs it by is shown in the row, and is not part of any rule",
+          "Give out has Undo for 10 seconds, before emails and packing lists leave",
+          "Rows stay in the order of waiting, whatever the way of sharing"
+        ],
+        "states": [
+          "More wanted than came",
+          "Most whole orders",
+          "Too many given",
+          "Enough for all: the rest goes on the shelf",
+          "Nothing came and none is on the way",
+          "Shared out: who got what"
+        ],
+        "keyboard": [
+          "Tab from number to number, arrows change it by one",
+          "Left and right in the ways to share",
+          "After Give out the focus is on the product in the list"
+        ],
+        "phone": "First the list of products, then one product on its own page with a way back. Each order has its field at the right, and the bar stays at the bottom.",
+        "a11y": [
+          "Each field is named after the customer and what they want",
+          "The figure left to give is a status region",
+          "Whole, part and waiting are said in words"
+        ],
+        "copy": [
+          "“35 came in today, 7 orders want 48. 40 more on Tue 12 Jan.”",
+          "“4 orders go out whole, 3 wait”",
+          "“Take 8 away first: only 35 came in”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Product first, then its orders"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "To those who wait: what, how many, which day, and a link to cancel"
+        }
+      ],
+      "alternatives": [
+        "what-arrived",
+        "order-before-it-runs-out",
+        "order-handling"
+      ],
+      "states": [
+        "default",
+        "most-whole-orders",
+        "too-many",
+        "enough-for-all",
+        "nothing-came",
+        "shared-out"
+      ],
+      "height": 820,
       "width": "full",
       "apps": [
         "commerce",

@@ -3,7 +3,7 @@
 
 Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Trains, coaches, ferries and shuttles that run all day, and people who travel the same way often
@@ -95,6 +95,7 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 - [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - [Trip itinerary by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
+- Alternative to [Fares in or out of policy](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/in-or-out-of-policy.md): Every fare says if your company allows it. One that breaks a rule needs a reason and a yes.
 - Alternative to [Bus timetable by stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/departure-timetable.md) in Public timetables: Pick your stop: the next departures large, the full table of stops and trips below.
 
 ## Tested by agents, not by people

@@ -3,7 +3,7 @@
 
 Read the first part. The text fades into a box, and the rest opens there with your email.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long guides, reports and news where a sample shows the worth.
@@ -79,3 +79,4 @@ Three faded lines instead of five, so the box shows sooner. Field and button und
 - [Login wall (message in place of the content)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/message-in-place-of-content.md): The page says what is behind it and why, with sign in and join beside it.
 - [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
 - [Sign-in dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/sign-in-dialog.md): A dialog over the page. Sign in, and the button you pressed does its work.
+- Alternative to [Free articles left (metered wall)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/free-reads-left.md): Read whole articles. A line at the bottom counts down how many free ones are left this month.

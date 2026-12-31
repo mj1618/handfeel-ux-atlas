@@ -87,6 +87,7 @@ The channel comes first. A thread covers it as its own screen with Back. Below 9
 - [Comment thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
 - Alternative to [Quoted reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions/quoted-reply.md) in Message actions, replies and read receipts: The message you answer stands above your reply. Press it to jump to the original and back.
 - Alternative to [Ask about selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
+- Alternative to [Outline of a long chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/jump-between-questions.md) in AI assistant pages: Your own questions stand as a list, or as ticks at the edge. Press one to go to that place.
 
 ## Tested by agents, not by people
 

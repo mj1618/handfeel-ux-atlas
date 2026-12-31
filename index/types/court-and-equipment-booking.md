@@ -4,7 +4,7 @@
 Reserve a court, machine or tool that many people share, for some hours or days.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: court booking, tennis court grid, pitch booking, lane booking, tee sheet, tee times, facility booking, resource booking, equipment reservation, instrument booking, loan booking, asset reservation, equipment calendar, machine booking, makerspace booking, pick-up match.
+9 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: court booking, tennis court grid, pitch booking, lane booking, tee sheet, tee times, facility booking, resource booking, equipment reservation, instrument booking, loan booking, asset reservation, equipment calendar, machine booking, makerspace booking, pick-up match, rental availability, equipment hire calendar, rental stock calendar, stock by day, gear availability, motor pool, fleet booking, company car booking, pool car, car sharing at work, vehicle booking.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,7 +12,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people take something away for days and bring it back: **Equipment booking by dates** (`equipment-by-dates`). Pick up and bring back are two presses in a calendar that shows what is free.
 - If you rent out a few equal places by the hour: **Court grid by the hour** (`court-grid`). Every free hour of every court is in one picture.
 - If staff look after many things and loans: **Equipment calendar** (`equipment-calendar`). One row for each thing, and the late one is the headline.
+- If you have many of the same thing and hire them out: **How many are free each day** (`free-count-per-day`). The number still free per day matters, not which piece.
 - If one machine is shared by people who know each other: **Machine booking by the hour** (`machine-hours`). A whole week of it, with a fair limit for each person.
+- If staff share a few company cars: **Company car from a shared pool** (`pool-car`). Time first, then a free car, unlock and hand back in one place.
 - If people come alone or are one player short: **Open matches to join** (`open-match`). They join a match instead of booking a court.
 - If a machine is dangerous without a training: **Booking for trained people only** (`training-first`). The training is booked where the lock is.
 - If small groups start one after the other: **Tee times list** (`tee-times`). Each start shows its places, and only those with room for the group.
@@ -24,7 +26,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Equipment booking by dates | An item and two days | Days | How many are free | Hundreds of items | Very good | Medium |
 | Court grid by the hour | A court and hours | Hours | Only “Taken” | 8 courts | Good up to 4 courts | Medium |
 | Equipment calendar | A row and days | Days | Names, staff only | About 50 things | Fair: 7 days | High: dragging, bars |
+| How many are free each day | A kind and a day | Whole days | Names, staff only | Hundreds, in few kinds | Good: 7 days | Medium: counting per day |
 | Machine booking by the hour | Hours in a week | Hours | Names of members | One machine | Good, day by day | Medium |
+| Company car from a shared pool | Hours, then a free car | Hours | Only “Free from 3 pm” | About 30 cars | Best: made for it | High: box in the car |
 | Open matches to join | People to play with | One place | First names and levels | About 50 matches | Very good | Medium: pay and refund |
 | Booking for trained people only | A machine you may use | Next free hour | Nothing | About 30 machines | Very good | Medium: training records |
 | Tee times list | A start with free places | Places | Number of places | 60 starts a day | Very good | Low |
@@ -46,22 +50,32 @@ Courts across, hours down; press a free hour, press a later one to make it longe
 A row for each thing, days across, a bar for each loan; drag over free days to reserve. Best for: The person who looks after the equipment: up to about fifty things, many loans, questions all day. Avoid when: Customers book by themselves: they do not need to see all things and all names.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/equipment-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/equipment-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/equipment-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/equipment-calendar.html)
 
-### 4. Machine booking by the hour (`machine-hours`)
+### 4. How many are free each day (`free-count-per-day`)
+
+A row for each kind of thing, a column for each day, and in the cell the number still free. Best for: Rental shops and stores with many of the same thing: chairs, tents, cameras, tools. Avoid when: Every piece is different, or people hire by the hour. Then each piece needs its own row.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/free-count-per-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/free-count-per-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/free-count-per-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/free-count-per-day.html)
+
+### 5. Machine booking by the hour (`machine-hours`)
 
 One machine, a week of hours; drag over the free ones and see how many you have left. Best for: One popular machine that people use in turns: laser cutter, microscope, studio, washing machine. Avoid when: There are several equal ones side by side: show them as columns.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/machine-hours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/machine-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/machine-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/machine-hours.html)
 
-### 5. Open matches to join (`open-match`)
+### 6. Company car from a shared pool (`pool-car`)
+
+Say when you need a car, take one of the free ones, unlock it by phone and hand it back with km and fuel. Best for: Companies, councils and clubs with a few cars that many people share. Avoid when: Everybody has a car of their own, or a driver comes with it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/pool-car.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/pool-car.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/pool-car-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/pool-car.html)
+
+### 7. Open matches to join (`open-match`)
 
 Matches that still need players; press Join and you have a place, a court and a time. Best for: Doubles, padel, five-a-side and any sport where people come alone or are one short. Avoid when: Members only come in fixed groups, or there are too few players to fill a match.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/open-match.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/open-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/open-match-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/open-match.html)
 
-### 6. Booking for trained people only (`training-first`)
+### 8. Booking for trained people only (`training-first`)
 
 Each machine says whether you may book it; if not, book the training right there and hold your first hour. Best for: Workshops, labs, gyms and studios where a machine can hurt people or break. Avoid when: Everybody may use everything, or staff run the machine for you.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/training-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/training-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/training-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/training-first.html)
 
-### 7. Tee times list (`tee-times`)
+### 9. Tee times list (`tee-times`)
 
 Start times in a list, each with four dots for its places; only times with room for you are shown. Best for: Golf, climbing sessions, boat trips, tours: many starts, small groups, strangers may share one. Avoid when: People rent the whole place for themselves by the hour.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/tee-times.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/tee-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/previews/tee-times-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/court-and-equipment-booking/tee-times.html)

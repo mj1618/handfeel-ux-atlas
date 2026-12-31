@@ -3,7 +3,7 @@
 
 Each step is a bar on one time axis, so waiting and overlap are visible at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Making an assistant faster, and runs with many steps at the same time.

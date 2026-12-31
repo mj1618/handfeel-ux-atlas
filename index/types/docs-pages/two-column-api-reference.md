@@ -3,7 +3,7 @@
 
 The explanation on the left, the matching request and response on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: APIs and tools with many calls, for people who know what they want and need the exact form

@@ -3,7 +3,7 @@
 
 Reads like the chat. Over each answer one line says how long it worked. Open it to see the steps.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reviewing what customers were told, for support leads, product people and anybody who is not an engineer.
@@ -75,3 +75,4 @@ The same column with smaller edges. Lines and steps are at least 44 px high.
 - [Thinking indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
 - [Session replays and heat maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays.md): See where people got stuck on a page.
 - Alternative to [Assistant conversation log](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-reports/assistant-conversation-log.md) in AI assistant reports: The bad conversations wait in their own list; open one and fix the marked answer.
+- Alternative to [Receipt of a finished run](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/receipt-at-the-end.md): One line after the work: time, cost and what changed. Open it for what was read and left undone.

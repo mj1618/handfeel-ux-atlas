@@ -3,7 +3,7 @@
 
 The steps before the year can close, in any order, with proof, a person and what is left.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies whose year end takes weeks and passes between the office and an outside accountant.
@@ -77,5 +77,6 @@ One column. “Close the year” is full width under the bar. Actions in a step 
 
 - [Year-end closing wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/year-end-wizard.md): Four steps: fix, decide where the profit goes, see the new year, lock.
 - [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
+- Alternative to [Pack for the accountant](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/pack-for-the-accountant.md): What the accountant asked, the papers and the reports in one list. Send it, or let them look in.
 - Alternative to [Account reconciliation sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/account-reconciliation-sheet.md): List what a balance is made of until nothing is unexplained, then two people sign.
 - Alternative to [Period lock grid by month and area](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/period-lock-grid.md): Months down, areas across: press a cell to lock it, or open it again until a day.

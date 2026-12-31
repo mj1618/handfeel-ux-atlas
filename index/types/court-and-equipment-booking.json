@@ -3,7 +3,7 @@
  "name": "Court and equipment booking",
  "section": "calendar-booking",
  "job": "Reserve a court, machine or tool that many people share, for some hours or days.",
- "summary": "Court grid, tee times, open matches, equipment by dates, equipment calendar, machine hours, training first.",
+ "summary": "Courts, tee times, open matches, things for days, free count per day, one machine, company cars, training first.",
  "usefulness": 37,
  "aka": [
   "court booking",
@@ -21,7 +21,18 @@
   "equipment calendar",
   "machine booking",
   "makerspace booking",
-  "pick-up match"
+  "pick-up match",
+  "rental availability",
+  "equipment hire calendar",
+  "rental stock calendar",
+  "stock by day",
+  "gear availability",
+  "motor pool",
+  "fleet booking",
+  "company car booking",
+  "pool car",
+  "car sharing at work",
+  "vehicle booking"
  ],
  "tags": [
   "booking",
@@ -30,7 +41,10 @@
   "loans",
   "sharing",
   "workshop",
-  "lab"
+  "lab",
+  "rental",
+  "stock",
+  "cars"
  ],
  "decide": [
   {
@@ -49,9 +63,19 @@
    "because": "One row for each thing, and the late one is the headline."
   },
   {
+   "if": "You have many of the same thing and hire them out",
+   "use": "free-count-per-day",
+   "because": "The number still free per day matters, not which piece."
+  },
+  {
    "if": "One machine is shared by people who know each other",
    "use": "machine-hours",
    "because": "A whole week of it, with a fair limit for each person."
+  },
+  {
+   "if": "Staff share a few company cars",
+   "use": "pool-car",
+   "because": "Time first, then a free car, unlock and hand back in one place."
   },
   {
    "if": "People come alone or are one player short",
@@ -134,6 +158,22 @@
     "About 30 machines",
     "Very good",
     "Medium: training records"
+   ],
+   "free-count-per-day": [
+    "A kind and a day",
+    "Whole days",
+    "Names, staff only",
+    "Hundreds, in few kinds",
+    "Good: 7 days",
+    "Medium: counting per day"
+   ],
+   "pool-car": [
+    "Hours, then a free car",
+    "Hours",
+    "Only “Free from 3 pm”",
+    "About 30 cars",
+    "Best: made for it",
+    "High: box in the car"
    ]
   }
  },
@@ -147,7 +187,8 @@
   "Booking the same hour every week",
   "A deposit for things that break",
   "Bookings that staff have to approve",
-  "A code for the door or the locker"
+  "A code for the door or the locker",
+  "Time to clean or charge between two bookings"
  ],
  "pitfalls": [
   "A full grid without a way on. Say where the next free hour is.",
@@ -221,6 +262,30 @@
    "howUsed": "From the search result only, the page itself did not open: join a match for one place, a level range, a request when outside it. Basis for open-match.",
    "accessed": "2026-12-31",
    "verified": false
+  },
+  {
+   "title": "Rental",
+   "url": "https://www.odoo.com/documentation/18.0/applications/sales/rental.html",
+   "publisher": "Odoo",
+   "howUsed": "Rental periods, pick-up and return, and time kept free between two rentals.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Use the availability calendar",
+   "url": "https://ezo.io/ezrentout/blog/using-the-availability-calendar-with-equipment-rental-software",
+   "publisher": "EZO",
+   "howUsed": "Items in groups with counts per day: total, free, out and reserved.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to start and finish a booking via the fleetster mobile app",
+   "url": "https://www.nyc.gov/assets/dcas/downloads/pdf/fleet/nyc-fleet-how-to-start-and-finish-a-booking-via-fleetster-mobile-app.pdf",
+   "publisher": "NYC Department of Citywide Administrative Services",
+   "howUsed": "Old damage first, unlock by app, extend, and finish with km and damage.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -339,6 +404,14 @@
     "education"
    ],
    "linkedFrom": [
+    {
+     "ref": "court-and-equipment-booking/free-count-per-day",
+     "as": "alternative"
+    },
+    {
+     "ref": "court-and-equipment-booking/pool-car",
+     "as": "alternative"
+    },
     {
      "ref": "court-and-equipment-booking/training-first",
      "as": "alternative"
@@ -584,7 +657,16 @@
     "booking",
     "logistics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "court-and-equipment-booking/free-count-per-day",
+     "as": "alternative"
+    },
+    {
+     "ref": "court-and-equipment-booking/pool-car",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/court-and-equipment-booking/equipment-calendar.html",
    "preview": "web/calendar-booking/court-and-equipment-booking/previews/equipment-calendar.jpg",
    "previewSize": [
@@ -592,6 +674,116 @@
     700
    ],
    "previewPhone": "web/calendar-booking/court-and-equipment-booking/previews/equipment-calendar-phone.jpg"
+  },
+  {
+   "id": "free-count-per-day",
+   "name": "How many are free each day",
+   "usefulness": 35,
+   "idea": "A row for each kind of thing, a column for each day, and in the cell the number still free.",
+   "bestFor": "Rental shops and stores with many of the same thing: chairs, tents, cameras, tools.",
+   "avoidWhen": "Every piece is different, or people hire by the hour. Then each piece needs its own row.",
+   "tradeoffs": {
+    "gains": [
+     "Answers “do you have 20 tables on Thursday?” at a glance",
+     "Shows a shortage days before it happens",
+     "Hundreds of pieces fit in a few rows"
+    ],
+    "costs": [
+     "Does not say which piece goes out",
+     "Needs honest counts: a broken one must come off the stock"
+    ]
+   },
+   "seenIn": [
+    "Odoo Rental",
+    "EZRentOut"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Headline with the first shortage and a button that goes there",
+     "First column: kind of thing and how many there are",
+     "Fourteen day columns, today first, weekends shaded",
+     "Cells with the number free. 0 is grey, a number below 0 is red",
+     "Panel at the side for the pressed cell: free, out, and who has them",
+     "Reserve form in the panel: number, from, back, name"
+    ],
+    "flow": [
+     "Look along the row to the day",
+     "Press the number",
+     "See who has the others and when they come back",
+     "Change or cancel one of them, or reserve the free ones",
+     "The numbers change on every day in between, with Undo"
+    ],
+    "behaviour": [
+     "The number is what is free on the whole day: pieces that come back that day count from the next one",
+     "A reservation counts on every day from pick-up to return",
+     "More than is free cannot be reserved. The form says how many there are on the shortest day",
+     "A number below 0 means promised twice, for example after a piece broke or a loan was made longer",
+     "“Next free” names the first day with enough",
+     "14 days at once, 7 on a phone; arrows move by the same"
+    ],
+    "states": [
+     "Default: two folding tables too few on Thursday",
+     "None left: 0 free, with the next free day",
+     "Some free: panel with the reserve form",
+     "Nothing out: all are in the store"
+    ],
+    "keyboard": [
+     "Arrows: move between days and rows",
+     "Enter: open the panel for that day",
+     "Escape: close the panel"
+    ],
+    "phone": "Seven days, names of things above their numbers stay at the left. The panel comes up from below.",
+    "a11y": [
+     "A grid with named cells: “Folding tables, Thu 7 Jan, 2 too few”",
+     "Red is never alone: the minus sign says it too",
+     "The focus goes into the panel and back to the cell"
+    ],
+    "copy": [
+     "“Folding tables: 2 too few on Thu 7 Jan”",
+     "“Promised twice”",
+     "“Next free: Sat 9 Jan”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Seven days, the panel as a sheet from below"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The shortages of this week on a screen in the store"
+    }
+   ],
+   "alternatives": [
+    "equipment-calendar",
+    "equipment-by-dates",
+    "asset-registers/equipment-check-out",
+    "team-schedulers/stays-across-weeks"
+   ],
+   "states": [
+    "default",
+    "none-left",
+    "some-free",
+    "nothing-out"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "booking",
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/court-and-equipment-booking/free-count-per-day.html",
+   "preview": "web/calendar-booking/court-and-equipment-booking/previews/free-count-per-day.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/calendar-booking/court-and-equipment-booking/previews/free-count-per-day-phone.jpg"
   },
   {
    "id": "machine-hours",
@@ -701,6 +893,127 @@
     780
    ],
    "previewPhone": "web/calendar-booking/court-and-equipment-booking/previews/machine-hours-phone.jpg"
+  },
+  {
+   "id": "pool-car",
+   "name": "Company car from a shared pool",
+   "usefulness": 32,
+   "idea": "Say when you need a car, take one of the free ones, unlock it by phone and hand it back with km and fuel.",
+   "bestFor": "Companies, councils and clubs with a few cars that many people share.",
+   "avoidWhen": "Everybody has a car of their own, or a driver comes with it.",
+   "tradeoffs": {
+    "gains": [
+     "No key cupboard and no list on paper",
+     "Damage is known before the trip, so nobody is blamed for it later",
+     "A late car is seen before the next person stands there"
+    ],
+    "costs": [
+     "Unlocking by phone needs a box in each car",
+     "People forget to hand back: the app has to remind them"
+    ]
+   },
+   "seenIn": [
+    "fleetster"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Day, From and Back by on top",
+     "Free cars: name, plate, seats, fuel or charge, where it stands and minutes on foot",
+     "Taken cars folded below, each with the hour from which it is free",
+     "My booking: car, place, time and what to do next",
+     "Damage already known, with place on the car",
+     "Hand back: km, fuel or charge, where it is parked, new damage"
+    ],
+    "flow": [
+     "Choose day and hours",
+     "Press Book on a car",
+     "From 15 minutes before: look at the damage, then unlock",
+     "Lock, unlock or keep it longer on the way",
+     "Hand back: km, fuel, place, damage",
+     "The car is free for the next person"
+    ],
+    "behaviour": [
+     "Only cars free for the whole time are offered, the nearest first",
+     "Unlock works from 15 minutes before the start. Before that the button says when",
+     "New damage is asked before the first unlock, not after",
+     "Longer only until the next booking of this car. The limit is shown",
+     "The km must be higher than at the start, or the field says so",
+     "If the car does not answer: try again, stand closer, or a number to call"
+    ],
+    "states": [
+     "Default: free cars for this afternoon",
+     "None free: nearest hours that work",
+     "Booked: before the start",
+     "On the road: lock, unlock, keep it longer",
+     "Car does not answer",
+     "Hand back: the form",
+     "Handed back: done, with a sum of the trip"
+    ],
+    "keyboard": [
+     "Tab goes through times, cars and buttons in reading order",
+     "Enter: book",
+     "Errors take the focus to the first wrong field"
+    ],
+    "phone": "One column. Unlock and Lock are across the full width, because people stand beside the car.",
+    "a11y": [
+     "Each Book button names its car",
+     "Lock and Unlock say in words what the car is now",
+     "Damage is a list in words, not only marks on a drawing"
+    ],
+    "copy": [
+     "“Unlock from 8:45 am”",
+     "“Is anything new?”",
+     "“Free until 3 pm”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The main form: people stand beside the car"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Unlock, Lock and the time to be back"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "A reminder on the screen when the time is nearly up"
+    }
+   ],
+   "alternatives": [
+    "equipment-by-dates",
+    "equipment-calendar",
+    "asset-registers/equipment-check-out",
+    "ride-booking"
+   ],
+   "states": [
+    "default",
+    "none-free",
+    "booked",
+    "on-the-road",
+    "car-does-not-answer",
+    "hand-back",
+    "handed-back"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "hr",
+    "logistics",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/court-and-equipment-booking/pool-car.html",
+   "preview": "web/calendar-booking/court-and-equipment-booking/previews/pool-car.jpg",
+   "previewSize": [
+    864,
+    568
+   ],
+   "previewPhone": "web/calendar-booking/court-and-equipment-booking/previews/pool-car-phone.jpg"
   },
   {
    "id": "open-match",

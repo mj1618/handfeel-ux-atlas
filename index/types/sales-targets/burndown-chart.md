@@ -3,7 +3,7 @@
 
 A line of work left falls towards zero, beside a straight plan line to the end date.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A sprint, a release or a move with a fixed date and a list of tasks that stays about the same.
@@ -77,3 +77,4 @@ The chart is 290 px high with fewer dates. Press or drag to choose a day; the pa
 - [Burn-up chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/burnup-chart.md): Two lines rise: work done and all work. A step in the upper line is work that was added.
 - [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
 - [Progress against time](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/progress-against-time.md) in Goals and project progress: A mark for today on every bar shows which projects have less work done than time gone.
+- Alternative to [Velocity chart: planned and finished](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/planned-and-finished-per-period.md): Two bars for each past sprint, planned and finished, with the usual range drawn across.

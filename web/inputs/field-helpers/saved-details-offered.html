@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autofill suggestions at the field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+.stage { max-width: 960px; margin: 0 auto; padding: 40px 32px 48px; }
+.cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.form { display: grid; gap: 18px; align-content: start; min-width: 0; } .form > .ui-btn { justify-self: start; }
+.two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px 56px; align-items: start; } .two > * { min-width: 0; } .side { display: grid; gap: 40px; }
+.g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 16px; } .g > .full { grid-column: 1 / -1; } .ui-field { position: relative; }
+.is-filled { background: var(--wash-accent); } .ui-input.is-ahead::placeholder { color: var(--text-muted); font-style: italic; }
+.saved { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; width: max(100%, 330px); max-width: calc(100vw - 32px); padding: 4px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); }
+.saved button { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; align-items: center; width: 100%; min-height: 52px; padding: 7px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .saved button > .ui-icon { color: var(--text-muted); } .saved .is-on { background: var(--wash-2); } .saved b { font-weight: var(--fw-medium); } .saved span { min-width: 0; overflow-wrap: anywhere; } .saved small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .saved .end { min-height: 40px; margin-top: 4px; border-top: 1px solid var(--line); border-radius: 0 0 var(--r-md) var(--r-md); }
+.line { margin: 0; min-height: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .ask { padding: 16px; display: grid; gap: 12px; } .ask p { margin: 0; } .ask .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+/* On a phone the suggestions stand in one strip at the bottom: there the keyboard ends */
+.strip { position: fixed; z-index: 8; inset: auto 0 0; display: flex; gap: 8px; padding: 8px 12px; overflow-x: auto; background: var(--surface-2); border-top: 1px solid var(--line); } .strip button { flex: 0 0 auto; max-width: 76vw; min-height: 48px; padding: 5px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-14); line-height: 18px; text-align: left; } .strip b, .strip small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); } .strip small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.who { list-style: none; margin: 0; padding: 0; } .who button { width: 100%; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .stage { padding: 20px 16px 90px; } html { --bar-bottom: 72px; } .form > .ui-btn { --_h: var(--h-xl); justify-self: stretch; } .g .phone { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="two">
+<!-- handfeel:component:start -->
+  <form class="form" id="deliver" novalidate autocomplete="off"><h2 class="cap">Contact and address</h2>
+    <div class="g"><div class="ui-field full"><label class="ui-label" for="name">Full name</label><input class="ui-input" id="name" autocomplete="off"></div>
+      <div class="ui-field phone"><label class="ui-label" for="email">Email</label><input class="ui-input" id="email" inputmode="email" autocomplete="off"></div><div class="ui-field phone"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" inputmode="tel" autocomplete="off"></div>
+      <div class="ui-field full"><label class="ui-label" for="street">Street address</label><input class="ui-input" id="street" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="town">Suburb</label><input class="ui-input" id="town" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="post">Postcode</label><input class="ui-input" id="post" inputmode="numeric" autocomplete="off"></div></div>
+    <p class="line ui-small" id="from" role="status" hidden></p>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Continue</button>
+    <div class="ui-card ask" id="ask" role="group" aria-labelledby="askt" tabindex="-1" hidden></div>
+  </form>
+  <div class="side">
+    <form class="form" id="signin" novalidate autocomplete="off"><h2 class="cap">Sign in: passkey or saved password</h2>
+      <div class="ui-field"><label class="ui-label" for="user">Email</label><input class="ui-input" id="user" inputmode="email" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="pw">Password</label><input class="ui-input" id="pw" type="password" autocomplete="off"></div>
+      <button class="ui-btn ui-btn--lg" id="in">Sign in</button><p class="line ui-small" id="inn" role="status" hidden></p></form>
+    <form class="form" id="card" novalidate autocomplete="off"><h2 class="cap">Card: all but the security code</h2>
+      <div class="g"><div class="ui-field full"><label class="ui-label" for="num">Card number</label><input class="ui-input" id="num" inputmode="numeric" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="exp">Expires</label><input class="ui-input" id="exp" placeholder="MM / YY" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="cvc">Security code</label><input class="ui-input" id="cvc" inputmode="numeric" maxlength="4" autocomplete="off"></div></div></form>
+  </div>
+<!-- handfeel:component:end -->
+</div></main>
+<div class="strip" id="strip" role="group" aria-label="Saved details" hidden></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="acc"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Sign in with a saved account</h2></div><div class="ui-dialog__body"><div class="who saved" style="position:static;width:auto;border:0;box-shadow:none;padding:0" id="who"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Type it instead</button></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), KEYS = ['name', 'email', 'phone', 'street', 'town', 'post'], phone = () => matchMedia('(max-width: 640px)').matches;
+  let SETS = [{ id: 'Home', name: 'Priya Raghunathan', email: 'priya.r@postbox.example', phone: '0412 555 018', street: '14 Jetty Road', town: 'Harrow Bay', post: '6160' }, { id: 'Work', name: 'Priya Raghunathan', email: 'priya@bellbird.example', phone: '(03) 5550 4821', street: 'Bellbird Trading, 22 Mill Lane', town: 'Harrow Bay', post: '6160' }];
+  const LOGINS = [{ kind: 'key', user: 'priya.r@postbox.example', how: 'Passkey on this device' }, { kind: 'lock', user: 'priya@bellbird.example', how: 'Password ••••••••••' }], CARDS = [{ num: '•••• •••• •••• 4471', exp: '08 / 28', how: 'Everyday card, 08 / 28' }, { num: '•••• •••• •••• 9020', exp: '01 / 29', how: 'Company card, 01 / 29' }];
+  if (ui.state === 'nothing-saved' || ui.state === 'offer-to-save') SETS = [];
+  let field = null, on = -1, list = null, items = [], from = null, before = null, mine = new Set(), shut = false;
+  const esc = ui.escape;
+  /* What fits this field: everything while it is empty, then only what starts like the typed text */
+  function offers(f) {
+    const t = f.value.trim().toLowerCase(), k = f.id, fits = (v) => !t || (v.toLowerCase().startsWith(t) && v.toLowerCase() !== t);
+    if (KEYS.includes(k)) return SETS.filter((s) => fits(s[k])).map((s) => ({ set: s, icon: s.id === 'Work' ? 'building' : 'home', top: s[k], sub: KEYS.filter((x) => x !== k && ['name', 'street', 'email'].includes(x)).map((x) => s[x]).slice(0, 2).join(', '), short: s.id }));
+    if (k === 'user') return LOGINS.filter((l) => fits(l.user)).map((l) => ({ login: l, icon: l.kind, top: l.user, sub: l.how }));
+    return k === 'num' && !t ? CARDS.map((c) => ({ card: c, icon: 'card', top: `Ending ${c.num.slice(-4)}`, sub: c.how })) : [];
+  }
+  function close() { list?.remove(); list = null; on = -1; items = []; $('strip').hidden = true; ahead(null); if (field) { field.removeAttribute('aria-expanded'); field.removeAttribute('aria-activedescendant'); } }
+  const row = (x, i) => `<button type="button" role="option" id="o${i}" tabindex="-1" data-i="${i}" aria-selected="false">${ui.icon(x.icon)}<span><b>${esc(x.top)}</b><small>${esc(x.sub)}</small></span></button>`;
+  function open(f) {
+    close(); field = f; items = offers(f); if (!items.length) return;
+    if (phone()) { if (f.id === 'user' && !f.value) { $('who').innerHTML = items.map(row).join(''); ui.open('acc'); return; } $('strip').innerHTML = items.map((x, i) => `<button type="button" data-i="${i}"><b>${esc(x.top)}</b><small>${esc(x.short ? `${x.short}, ${x.set.street}` : x.sub)}</small></button>`).join(''); $('strip').scrollLeft = 0; $('strip').hidden = false; return; }
+    list = document.createElement('div'); list.className = 'saved'; list.id = 'saved'; list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Saved details'); list.innerHTML = items.map(row).join('') + `<button type="button" class="end" tabindex="-1" data-manage>${ui.icon('settings')}<span>Manage saved ${f.id === 'user' ? 'logins' : f.id === 'num' ? 'cards' : 'details'}</span></button>`;
+    f.parentNode.append(list); f.setAttribute('aria-expanded', 'true'); f.setAttribute('aria-controls', 'saved');
+  }
+  /* Pointing at a set shows in every empty field what would come */
+  function ahead(x) { for (const k of [...KEYS, 'num', 'exp']) { const f = $(k), v = x?.set?.[k] ?? x?.card?.[k]; if (v && !f.value) { f.placeholder = v; f.classList.add('is-ahead'); } else { f.placeholder = k === 'exp' ? 'MM / YY' : ''; f.classList.remove('is-ahead'); } } }
+  const light = (i) => { on = i; list.querySelectorAll('[data-i]').forEach((b, n) => { b.classList.toggle('is-on', n === i); b.setAttribute('aria-selected', n === i); }); i < 0 ? field.removeAttribute('aria-activedescendant') : field.setAttribute('aria-activedescendant', 'o' + i); ahead(items[i]); };
+  const put = (f, v) => { ui.write(f, v); f.classList.add('is-filled'); };
+  function take(x) {
+    const f = field; close(); shut = true;
+    if (x.set) { before = Object.fromEntries(KEYS.map((k) => [k, $(k).value])); from = x.set; KEYS.forEach((k) => { if (k === f.id || !mine.has(k)) { put($(k), x.set[k]); mine.delete(k); } }); told(); $('next').focus({ preventScroll: true }); }
+    if (x.card) { put($('num'), x.card.num); put($('exp'), x.card.exp); $('cvc').focus(); }
+    if (x.login) { put($('user'), x.login.user); if (x.login.kind === 'lock') { put($('pw'), 'saved-in-demo'); $('in').focus({ preventScroll: true }); } else { $('pw').closest('.ui-field').hidden = true; enter('Waiting for your fingerprint, face or screen lock'); } }
+    shut = false;
+  }
+  const told = () => { const p = $('from'); p.hidden = !from; if (from) p.innerHTML = `<span>Filled from ${esc(from.id)}</span><button class="ui-link" type="button" id="unfill">Undo</button>`; };
+  $('from').onclick = (e) => { if (e.target.id !== 'unfill') return; KEYS.forEach((k) => { ui.write($(k), before[k]); $(k).classList.remove('is-filled'); }); from = null; told(); shut = true; $('name').focus(); shut = false; };
+  function enter(text) { const b = $('in'); b.setAttribute('aria-busy', 'true'); $('inn').hidden = false; $('inn').textContent = text; setTimeout(() => { b.removeAttribute('aria-busy'); b.hidden = true; $('inn').innerHTML = `${ui.icon('check-circle')}<span>Signed in as ${esc($('user').value)}</span><button class="ui-link" type="button" id="out">Sign out</button>`; }, 1100); }
+  $('inn').onclick = (e) => { if (e.target.id !== 'out') return; $('in').hidden = false; $('inn').hidden = true; $('pw').closest('.ui-field').hidden = false; for (const k of ['user', 'pw']) { $(k).value = ''; $(k).classList.remove('is-filled'); } $('user').focus(); };
+  $('signin').onsubmit = (e) => { e.preventDefault(); if (!$('user').value || !$('pw').value) return $($('user').value ? 'pw' : 'user').focus(); enter('Checking'); }; $('card').onsubmit = (e) => e.preventDefault();
+
+  for (const f of document.querySelectorAll('.ui-input')) {
+    if ([...KEYS, 'user', 'num'].includes(f.id)) { f.setAttribute('role', 'combobox'); f.setAttribute('aria-autocomplete', 'list'); f.setAttribute('aria-expanded', 'false'); }
+    f.addEventListener('focus', () => { if (!shut) open(f); }); f.addEventListener('click', () => { if (!list && $('strip').hidden && !shut && !$('acc').open) open(f); });
+    f.addEventListener('input', (e) => { if (shut || !e.isTrusted) return; f.classList.remove('is-filled'); f.value ? mine.add(f.id) : mine.delete(f.id); $('ask').hidden = true; open(f); });
+    f.addEventListener('blur', () => { if (field === f && !$('acc').open) close(); });
+    f.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); if (!list) return open(f); const n = items.length; light((on + d + n + (on < 0 && d < 0 ? 1 : 0)) % n); } else if (e.key === 'Enter' && list && on >= 0) { e.preventDefault(); take(items[on]); } else if (e.key === 'Escape' && list) { e.preventDefault(); close(); } });
+  }
+  addEventListener('pointerdown', (e) => { if (e.target.closest('.saved, .strip')) e.preventDefault(); else if (list && !e.target.closest('.ui-field')?.contains(list)) close(); });
+  document.addEventListener('pointerover', (e) => { const b = list && e.target.closest('.saved [data-i]'); if (b && list.contains(b)) light(+b.dataset.i); });
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-manage]')) { close(); ui.toast('The list of saved details opens'); return; } const b = e.target.closest('.saved [data-i], .strip [data-i]'); if (!b) return; const x = items[+b.dataset.i]; if ($('acc').open) { shut = true; ui.close('acc'); setTimeout(() => take(x)); } else take(x); });
+  $('acc').addEventListener('close', () => { shut = true; field?.focus(); setTimeout(() => { shut = false; }); });
+
+  /* Typed something new? Offer to keep it, once, after Continue and never before */
+  function ask() {
+    const now = Object.fromEntries(KEYS.map((k) => [k, $(k).value.trim()])), box = $('ask'), first = $('deliver').querySelector('input:placeholder-shown'), gap = KEYS.find((k) => !now[k]); if (gap) return $(gap).focus();
+    if (SETS.some((s) => KEYS.every((k) => s[k] === now[k]))) return ui.toast('Details taken'); const other = from && KEYS.filter((k) => from[k] !== now[k]).length < 3;
+    const what = other ? KEYS.filter((k) => from[k] !== now[k]).map((k) => now[k]).join(', ') : `${now.name}, ${now.street}, ${now.town} ${now.post}`;
+    box.innerHTML = `<div><p id="askt"><b>${other ? `Change this in ${esc(from.id)} too?` : 'Save these details for next time?'}</b></p><p class="ui-muted">${esc(what)}</p></div><div class="acts"><button class="ui-btn" type="button" data-a="${other ? 'change' : 'save'}">${other ? `Change ${esc(from.id)}` : 'Save details'}</button>${other ? '<button class="ui-btn" type="button" data-a="save">Save as new</button>' : ''}<button class="ui-btn ui-btn--ghost" type="button" data-a="no">Not now</button></div>`;
+    box.hidden = false; box.onclick = (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'change') Object.assign(from, now); if (a === 'save') SETS.push({ id: now.street, ...now }); box.hidden = true; $('next').focus({ preventScroll: true }); ui.toast(a === 'no' ? 'Not saved. You will not be asked again for this form' : a === 'change' ? `${from.id} changed` : 'Saved. It is offered the next time'); }; ui.settle(box); box.focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' });
+  }
+  $('deliver').onsubmit = (e) => { e.preventDefault(); close(); ask(); };
+
+  const S = ui.state, fill = (s, k = KEYS) => k.forEach((x) => put($(x), s[x]));
+  if (S === 'default') open($('name'));
+  if (S === 'filled') { before = Object.fromEntries(KEYS.map((k) => [k, ''])); from = SETS[0]; fill(from); told(); }
+  if (S === 'offer-to-save') { KEYS.forEach((k, i) => { $(k).value = ['Daniel Okafor', 'daniel@okafor-daughters.example', '0491 570 157', '8 Wharf Street', 'Harrow Bay', '6160'][i]; }); ask(); }
+  if (S === 'offer-to-change') { from = SETS[0]; fill(from); $('phone').value = '0412 555 907'; $('phone').classList.remove('is-filled'); ask(); }
+  if (S === 'sign-in') open($('user'));
+});
+</script>
+</body>
+</html>

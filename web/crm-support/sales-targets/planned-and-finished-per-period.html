@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planned and finished per period</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; } .stack > * { min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.big { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; }
+.chart { position: relative; --h: 260px; margin-top: var(--sp-2); }
+.key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; } .key li { display: flex; align-items: center; gap: 7px; } .key i { width: 12px; height: 12px; border-radius: 3px; } .key .k-p { background: color-mix(in oklab, var(--text-muted) 38%, var(--surface)); } .key .k-d { background: var(--accent); } .key .k-r { background: var(--band); box-shadow: inset 0 1.5px var(--accent), inset 0 -1.5px var(--accent); border-radius: 0; }
+:root { --band: color-mix(in oklab, var(--accent) 13%, var(--surface)); }
+.cols { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+.cols li { min-width: 0; }
+.col { position: relative; z-index: 1; width: 100%; display: grid; grid-template-rows: calc(var(--h) + 22px) 38px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; cursor: pointer; }
+.col:hover { background: var(--wash-1); } .col[aria-pressed="true"] { background: var(--wash-2); }
+.bars { display: flex; align-items: flex-end; justify-content: center; gap: 3px; border-bottom: 1px solid var(--line-press); }
+.bars span { width: min(26px, 36%); display: grid; gap: 2px; font-size: var(--fs-13); line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; } .bars span b { font-weight: var(--fw-strong); } .bars span em { font-style: normal; color: var(--text-muted); } .bars i { display: block; border-radius: 3px 3px 0 0; background: var(--accent); height: calc(var(--v) * var(--h)); } .bars .p i { background: color-mix(in oklab, var(--text-muted) 38%, var(--surface)); }
+.next .bars .p i { background: var(--surface); border: 1.5px dashed var(--text-muted); border-bottom: 0; box-sizing: border-box; } .next .bars .p em { color: var(--text); font-weight: var(--fw-strong); } .next .bars span { width: min(40px, 60%); }
+.out .bars i { background: repeating-linear-gradient(135deg, var(--line-press) 0 2px, var(--surface) 2px 6px); box-shadow: inset 0 0 0 1px var(--line-press); } 
+.lab { padding-top: 5px; font-size: var(--fs-12); line-height: 15px; color: var(--text-muted); } .next .lab { color: var(--text); font-weight: var(--fw-medium); }
+.range { position: absolute; left: 0; right: 0; background: var(--band); border-block: 1.5px solid var(--accent); pointer-events: none; }
+.plan { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-block: 1px solid var(--line); } .plan .ui-stepper { width: 136px; } .plan p { margin: 0; flex: 1 1 280px; min-width: 0; } .plan label { font-weight: var(--fw-medium); }
+.det { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-5); min-height: 64px; } .det p { margin: 0; } .det > div { flex: 1 1 300px; min-width: 0; }
+@media (max-width: 640px) { .big { font-size: 26px; line-height: 33px; } .chart { --h: 210px; } .bars { gap: 1px; } .bars span { width: 44%; font-size: var(--fs-12); } .cols { margin-inline: -8px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="quiet">Web team, finished per <span id="per-w">sprint</span></h1><p class="big" id="say"></p><p class="p" id="sub"></p></div>
+    <span class="ui-segment" role="group" aria-label="Period" id="per"><button data-value="sprint" aria-pressed="true">Sprints</button><button data-value="week" aria-pressed="false">Weeks</button></span></header>
+  <section id="full" class="stack"><div><ul class="key" id="key"></ul><div class="chart" id="chart"><div class="range" id="range" hidden></div><ol class="cols" id="cols"></ol></div></div>
+    <div class="plan" id="plan"><label for="n" id="n-l"></label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One task fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="0" max="45" value="31"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One task more"><i data-ui-icon="plus sm"></i></button></div><p id="fit" role="status"></p></div>
+    <div class="det" id="det"></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, esc = ui.escape, tasks = (n) => `${n} task${n === 1 ? '' : 's'}`;
+const day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* planned at the start, finished in each of the two weeks, added on the way; the last sprint ended on 18 December */
+const RAW = [[28, 10, 12, 2], [30, 13, 11, 0], [26, 12, 13, 0], [24, 9, 12, 5], [28, 14, 12, 0], [26, 13, 14, 1], [30, 6, 10, 0, 'Two people were ill for a week'], [27, 11, 13, 3]];
+const LAST = D.fromIso('2026-12-18');
+const SPRINTS = RAW.map(([p, a, b, add, why], i) => { const end = D.addDays(LAST, (i - 7) * 14); return { name: `Sprint ${17 + i}`, from: D.addDays(end, -11), end, p, d: a + b, add, why: why || '' }; });
+const WEEKS = RAW.slice(-4).flatMap(([, a, b], i) => [a, b].map((d, k) => { const end = D.addDays(LAST, (i - 3) * 14 + (k - 1) * 7); return { name: 'Week', from: D.addDays(end, -4), end, d, add: 0, why: i === 2 ? 'Two people were ill' : '' }; }));
+let unit = ui.state === 'by-week' ? 'week' : 'sprint', on = -1, plan = { sprint: 31, week: 14 };
+const out = { sprint: new Set(ui.state === 'one-left-out' ? [6] : []), week: new Set() };
+if (ui.state === 'plan-fits') plan.sprint = 24; if (ui.state === 'sprint-open') on = 6; if (ui.state === 'one-left-out') on = 6;
+const list = () => { const l = unit === 'sprint' ? SPRINTS : WEEKS; return ui.state === 'too-few' ? l.slice(-2) : l; };
+/** The usual: without the lowest and the highest when there are five or more. */
+function usual() { const v = list().filter((_, i) => !out[unit].has(i)).map((x) => x.d).sort((a, b) => a - b); if (v.length < 3) return null; const m = v.length > 4 ? v.slice(1, -1) : v; return { lo: m[0], hi: m.at(-1), n: v.length, max: v.at(-1), v }; }
+function words() {
+  const u = usual(), l = list(), n = plan[unit], s = unit === 'sprint'; $('per-w').textContent = unit;
+  $('say').textContent = u ? `Usually ${u.lo} to ${u.hi} tasks a ${unit}` : `${3 - l.length} more ${unit}${3 - l.length === 1 ? '' : 's'} until there is a usual`;
+  $('sub').textContent = u ? `From the last ${u.n} ${unit}s, without the best and the weakest.` : `Two ${unit}s can both be odd. Until then, plan about as much as was finished last time.`;
+  $('n-l').textContent = s ? 'Plan for 4 to 15 January' : 'Plan for 28 December to 1 January'; 
+  const made = u ? u.v.filter((x) => x >= n).length : 0;
+  $('fit').innerHTML = !u ? '' : n > u.hi ? `<b class="${n > u.max ? 'bad' : 'warn'}">${tasks(n - u.hi)} more than usual.</b> The team finished ${n} or more in ${made ? made : 'none'} of the last ${u.n} ${unit}s.` : n < u.lo ? `<b>${tasks(u.lo - n)} fewer than usual.</b> There is room for more.` : `<b class="good">Within the usual range.</b> The team finished ${n} or more in ${made} of the last ${u.n} ${unit}s.`;
+}
+function chart() {
+  const l = list(), s = unit === 'sprint', max = Math.max(...l.map((x) => Math.max(x.p || 0, x.d)), plan[unit], 1) * 1.04, u = usual(), n = plan[unit];
+  $('key').innerHTML = `${s ? '<li><i class="k-p"></i>Planned at the start</li>' : ''}<li><i class="k-d"></i>Finished</li>${u ? '<li><i class="k-r"></i>Usual range</li>' : ''}`;
+  $('cols').innerHTML = l.map((x, i) => { const [a, b] = day(x.end).split(' '), left = out[unit].has(i); return `<li class="${left ? 'out' : ''}"><button class="col" data-i="${i}" aria-pressed="${on === i}" aria-label="${x.name} to ${day(x.end)}: ${s ? `planned ${x.p}, ` : ''}finished ${x.d}${left ? ', left out' : ''}"><span class="bars">${s ? `<span class="p"><em>${x.p}</em><i style="--v:${x.p / max}"></i></span>` : ''}<span><b>${x.d}</b><i style="--v:${x.d / max}"></i></span></span><span class="lab">${a}<br>${b}</span></button></li>`; }).join('') + `<li class="next"><span class="col" style="cursor:default;background:none"><span class="bars"><span class="p"><em>${n}</em><i style="--v:${n / max}"></i></span></span><span class="lab" style="text-align:center">Next<br>plan</span></span></li>`;
+  $('range').hidden = !u; if (u) { $('range').style.top = `calc(22px + var(--h) * ${1 - u.hi / max})`; $('range').style.height = `calc(var(--h) * ${Math.max(.004, (u.hi - u.lo) / max)})`; }
+}
+function detail() {
+  const x = list()[on]; if (!x) { $('det').innerHTML = `<p class="quiet">Press a ${unit} to see what happened, or to leave it out of the range.</p>`; return; }
+  const left = out[unit].has(on), s = unit === 'sprint';
+  $('det').innerHTML = `<div><p class="ui-strong">${s ? x.name + ', ' : ''}${day(x.from)} to ${day(x.end)}: ${s ? `${x.d} of ${x.p} finished` : `${x.d} finished`}</p><p class="quiet">${[x.add ? `${tasks(x.add)} added on the way` : '', x.why].filter(Boolean).join('. ') || 'Nothing added on the way'}${left ? '. Not counted in the range' : ''}</p></div><button class="ui-btn ui-btn--sm" id="skip">${left ? 'Count it again' : 'Leave out of the range'}</button>`;
+}
+const draw = () => { words(); chart(); detail(); };
+$('cols').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; on = on === i ? -1 : i; draw(); document.querySelector(`[data-i="${i}"]`).focus(); });
+$('cols').addEventListener('keydown', (e) => { const b = e.target.closest('[data-i]'), step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!b || !step) return; e.preventDefault(); document.querySelector(`[data-i="${+b.dataset.i + step}"]`)?.focus(); });
+$('det').addEventListener('click', (e) => { if (!e.target.closest('#skip')) return; const o = out[unit]; if (o.has(on)) o.delete(on); else o.add(on); draw(); $('skip').focus(); ui.say($('say').textContent); });
+$('n').addEventListener('input', () => { plan[unit] = Math.max(0, Math.min(45, +$('n').value || 0)); words(); chart(); });
+$('per').addEventListener('ui:change', (e) => { unit = e.detail.value; on = -1; $('n').value = plan[unit]; draw(); });
+$('n').value = plan[unit]; if (unit === 'week') $('per').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'week'));
+draw(); $('plan').hidden = !usual();
+</script>
+</body>
+</html>

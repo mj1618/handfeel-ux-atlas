@@ -3,7 +3,7 @@
 
 The likely finish date with its chance, and a bar for every day it could be.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Promising a date to a customer or a boss, and deciding what to leave out to keep it.
@@ -75,3 +75,4 @@ Controls wrap into two lines, bars get narrow; press or drag over them.
 - [Forecast chart with range](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
 - [Savings goal with date forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/date-forecast.md) in Savings goals: A date in large type. Slide the monthly amount and see the day you get there move.
 - [Burn-up chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/burnup-chart.md): Two lines rise: work done and all work. A step in the upper line is work that was added.
+- Alternative to [Velocity chart: planned and finished](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/planned-and-finished-per-period.md): Two bars for each past sprint, planned and finished, with the usual range drawn across.

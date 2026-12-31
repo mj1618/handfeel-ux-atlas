@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.page { height: 100vh; height: 100dvh; min-height: 560px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
+.cv { position: relative; min-width: 0; overflow: auto; background: var(--bg); display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+.sheet { --accent: #02587d; --surface: #fff; box-sizing: border-box; width: 100%; max-width: 760px; padding: 52px 60px; background: #fbf7f0; color: #24302d; box-shadow: 0 0 0 1px var(--line); font-family: var(--font-display); outline: none; user-select: none; -webkit-user-select: none; cursor: text; touch-action: pan-y; } .sheet:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+.sheet p { margin: 0; min-width: 0; } .sheet .price { display: flex; justify-content: space-between; gap: 16px; }
+.w { border-radius: 2px; } .w:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); } .w.is-on { background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 2px 0 var(--accent); border-radius: 0; }
+.side { border-left: 1px solid var(--line); overflow: auto; display: grid; align-content: start; } .part { display: grid; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); } .part:last-child { border: 0; } .side h2 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; } .part .ui-segment { display: flex; } .part .ui-segment button { flex: 1; padding-inline: 4px; min-width: 0; } .side p { margin: 0; }
+.what { position: sticky; top: 0; z-index: 3; background: var(--surface); } .what .ui-truncate { min-width: 0; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .fld { display: grid; gap: 4px; font-size: 13px; line-height: 18px; min-width: 0; align-content: start; } .fld .ui-select, .fld .ui-control { width: 100%; box-sizing: border-box; min-width: 0; } .fld .lab { display: flex; justify-content: space-between; gap: 6px; min-height: 18px; } .fld .ui-input { min-width: 0; }
+.scrub { cursor: ew-resize; touch-action: none; user-select: none; -webkit-user-select: none; } .back { border: 0; background: none; padding: 0 2px; margin: -4px 0; color: var(--accent); font: 500 13px/26px var(--font-ui); cursor: pointer; border-radius: 4px; } .back:hover { text-decoration: underline; } .back:focus-visible { outline: 2px solid var(--accent); }
+.rowl { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .rowl > span:first-child { font-size: 13px; min-width: 0; } .rowl .ui-segment { flex: 0 1 190px; } .ic { font-size: 15px; } sup.s, sub.s { font-size: 9px; line-height: 0; }
+.only-phone { display: none; }
+@media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(230px, 42%) minmax(0, 1fr); } .side { border: 0; border-top: 1px solid var(--line); } .part { padding: 12px 16px; } .cv { padding: 12px; place-items: start stretch; } .sheet { padding: 20px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="cv" aria-label="Page"><div class="sheet" id="sheet" tabindex="0" role="group" aria-label="Text. Arrow keys choose a word, with Shift several. Escape chooses the whole text."></div></section>
+  <section class="side" id="side" aria-label="Characters">
+    <div class="part what"><span class="ui-segment" role="group" aria-label="Change" id="scope"><button data-value="all">Whole text</button><button data-value="sel"><span class="ui-truncate" id="sels">Chosen word</span></button></span></div>
+    <div class="part">
+      <div class="fields"><label class="fld"><span class="lab">Font</span><span class="ui-select ui-select--sm"><select data-s="font"><option value="sans">Sans serif</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></span></label><label class="fld"><span class="lab">Weight</span><span class="ui-select ui-select--sm"><select data-s="weight"><option value="300">Light</option><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semibold</option><option value="700">Bold</option><option value="800">Extra bold</option></select></span></label></div>
+      <span class="ui-btn-group" role="group" aria-label="Style" id="style"><button class="ui-btn ui-btn--icon" data-b="bold" data-ui-tip="Bold" data-ui-tip-key="mod+b"><i data-ui-icon="bold"></i></button><button class="ui-btn ui-btn--icon" data-b="italic" data-ui-tip="Italic" data-ui-tip-key="mod+i"><i data-ui-icon="italic"></i></button><button class="ui-btn ui-btn--icon" data-b="under" data-ui-tip="Underline" data-ui-tip-key="mod+u"><i data-ui-icon="underline"></i></button><button class="ui-btn ui-btn--icon" data-b="strike" data-ui-tip="Strike through"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M14 6c-.5-1.800-2-2.500-4-2.500-2.300 0-4 1-4 3 0 1 .4 1.700 1.200 2.200M6 13.500c.4 2 2 3 4.200 3 2.300 0 4-1 4-3 0-.5-.1-1-.4-1.400" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg></button></span>
+    </div>
+    <div class="part"><h2>Size and spacing</h2><div class="fields" id="nums"></div></div>
+    <div class="part"><h2>Letters</h2>
+      <div class="fld"><span class="lab" id="lc">Capitals</span><span class="ui-segment" role="group" aria-labelledby="lc" data-g="case"><button data-value="none" aria-label="As typed">Aa</button><button data-value="uppercase" aria-label="All capitals">AA</button><button data-value="lowercase" aria-label="All small">aa</button><button data-value="small-caps" aria-label="Small capitals">A<small>A</small></button></span></div>
+      <div class="fld"><span class="lab" id="lp">Position</span><span class="ui-segment" role="group" aria-labelledby="lp" data-g="pos"><button data-value="none">Normal</button><button data-value="super">Raised</button><button data-value="sub">Lowered</button></span></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" data-c="liga"><span>Join letters such as fi and ff</span></label></div>
+    <div class="part" id="dig"><h2>Digits</h2>
+      <div class="fld"><span class="lab" id="ld">Width</span><span class="ui-segment" role="group" aria-labelledby="ld" data-g="digits"><button data-value="prop">Natural</button><button data-value="tab">In columns</button></span></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" data-c="frac"><span>Write 1/2 as a fraction</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" disabled><span class="ui-choice__text"><span>Line through zero</span><span class="ui-small ui-muted">This font does not have one</span></span></label></div>
+    <div class="part"><div class="rowl"><button class="ui-btn ui-btn--sm" id="reset">Reset all</button><span class="ui-row"><button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" id="undo" data-ui-key="mod+z" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" id="redo" data-ui-key="mod+shift+z" data-ui-tip="Do it again"><i data-ui-icon="redo"></i></button></span></div></div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], copy = (o) => JSON.parse(JSON.stringify(o)), thin = innerWidth < 640;
+/* every word has its own settings; what is not set comes from its line, and that from the text */
+const FONTS = { sans: 'var(--font-display)', serif: 'Georgia, "Times New Roman", serif', mono: 'var(--font-mono)' };
+const BASE = { font: 'sans', weight: '400', italic: false, under: false, strike: false, size: thin ? 20 : 25, line: 140, letter: 0, word: 0, para: 16, up: 0, case: 'none', pos: 'none', liga: true, digits: 'prop', frac: false };
+const LINES = [{ t: 'Summer sale', s: { size: thin ? 44 : 76, weight: '700', line: 105, letter: -2 } }, { t: 'Up to 40% off desks, lamps and chairs until 31 January.', s: {} }, { t: 'Desk, 1 1/2 m|$1,110.00', s: {} }, { t: 'Office lamp|$89.50', s: {} }, { t: 'Shelf, 10 boards|$407.10', s: {} }];
+const words = () => LINES.flatMap((l, i) => l.t.split('|').flatMap((c, k) => c.replace('1 1/2', '1\u20091/2').split(' ').map((t) => ({ t: t.replace('\u2009', ' '), line: i, cell: k, s: { ...l.s } }))));
+let S = { w: words() }, sel = null, past = [], next = [], act = null; const A = S.w.findIndex((w) => w.t === '40%');
+const put = (from, to, s) => { for (let i = from; i <= to; i++) Object.assign(S.w[i].s, s); };
+const ONE = () => { put(A, A + 1, { weight: '800', size: thin ? 28 : 36 }); sel = [A, A + 1]; }; if (ui.state === 'default') ONE();
+({ columns: () => { ONE(); sel = null; put(0, S.w.length - 1, { digits: 'tab' }); requestAnimationFrame(() => $('#dig').scrollIntoView({ block: 'nearest' })); }, mixed: () => { sel = [0, 4]; }, capitals: () => { sel = [0, 1]; put(0, 1, { case: 'uppercase', letter: 6, size: thin ? 34 : 62 }); } }[ui.state] || (() => {}))();
+const range = () => (sel ? S.w.slice(sel[0], sel[1] + 1) : S.w), val = (w, k) => w.s[k] ?? BASE[k], same = (k) => { const r = range(), v = val(r[0], k); return r.every((w) => val(w, k) === v) ? v : null; };
+const mark = () => { past.push(copy(S)); next = []; if (past.length > 100) past.shift(); };
+/* line height and the space below belong to whole lines, so they are set for every word of the lines touched */
+const WHOLE = ['line', 'para'], set = (k, v) => { const r = range(); if (WHOLE.includes(k)) { const L = new Set(r.map((w) => w.line)); for (const w of S.w) if (L.has(w.line)) w.s[k] = v; } else for (const w of r) w.s[k] = v; };
+const change = (k, v) => { mark(); set(k, v); draw(); };
+const css = (w) => { const g = (k) => val(w, k), f = [g('digits') === 'tab' ? 'tabular-nums' : 'proportional-nums', g('frac') && /\d\/\d/.test(w.t) && 'diagonal-fractions'].filter(Boolean).join(' '), pos = g('pos'), z = g('size') * (pos === 'none' ? 1 : 0.62), up = pos === 'super' ? 0.42 : pos === 'sub' ? -0.18 : 0; return `font-family:${FONTS[g('font')].replace(/"/g, "'")};font-size:${z}px;font-weight:${g('weight')};font-style:${g('italic') ? 'italic' : 'normal'};text-decoration:${[g('under') && 'underline', g('strike') && 'line-through'].filter(Boolean).join(' ') || 'none'};letter-spacing:${g('letter') / 100}em;text-transform:${g('case') === 'small-caps' ? 'none' : g('case')};font-variant-caps:${g('case') === 'small-caps' ? 'small-caps' : 'normal'};font-variant-numeric:${f};font-variant-ligatures:${g('liga') ? 'normal' : 'none'};position:relative;top:${-(up * g('size') + g('up'))}px;line-height:${Math.round(g('size') * g('line') / 100)}px`; };
+function draw() {
+  $('#sheet').innerHTML = LINES.map((l, i) => { const W = S.w.map((w, n) => ({ w, n })).filter((o) => o.w.line === i), small = Math.min(...W.map((o) => val(o.w, 'size'))), first = W[0].w, cell = (k) => W.filter((o) => o.w.cell === k).map((o, j, L) => `<span class="w${sel && o.n >= sel[0] && o.n <= sel[1] ? ' is-on' : ''}" data-n="${o.n}" style="${css(o.w)}">${ui.escape(o.w.t)}</span>${j < L.length - 1 ? `<span style="font-size:${val(o.w, 'size')}px;line-height:0;word-spacing:${val(o.w, 'word') / 100}em"${sel && o.n >= sel[0] && o.n < sel[1] ? ' class="w is-on"' : ''}> </span>` : ''}`).join(''); return `<p class="${l.t.includes('|') ? 'price' : ''}" style="font-size:${small}px;line-height:${Math.round(small * val(first, 'line') / 100)}px;margin-bottom:${i < LINES.length - 1 ? (l.t.includes('|') ? val(first, 'para') / 2 : val(first, 'para')) : 0}px">${l.t.includes('|') ? `<span>${cell(0)}</span><span>${cell(1)}</span>` : cell(0)}</p>`; }).join('');
+  panel();
+}
+const NUMS = [['size', 'Size', 'px', 6, 200, 1], ['line', 'Line height', '%', 60, 300, 5], ['letter', 'Between letters', '%', -20, 100, 1], ['word', 'Between words', '%', -50, 200, 5], ['para', 'Below the line', 'px', 0, 200, 2], ['up', 'Raise', 'px', -100, 100, 1]];
+$('#nums').innerHTML = NUMS.map(([k, n, u]) => `<div class="fld"><span class="lab"><label class="scrub" for="n-${k}" data-k="${k}">${n}</label><button class="back" data-back="${k}" aria-label="Reset ${n.toLowerCase()}" hidden>Reset</button></span><div class="ui-control ui-control--sm"><input class="ui-input ui-input--num" id="n-${k}" data-k="${k}" inputmode="decimal"><span class="ui-control__affix">${u}</span></div></div>`).join('');
+/* what a line starts with, for Reset and for its small button */
+const start = (w, k) => LINES[w.line].s[k] ?? BASE[k];
+function panel() {
+  const r = range(), t = r.map((w) => w.t).join(' '); for (const b of $('#scope').children) b.setAttribute('aria-pressed', (b.dataset.value === 'sel') === !!sel); $('#sels').textContent = sel ? `“${t.length > 16 ? t.slice(0, 15).trim() + '…' : t}”` : 'One word';
+  for (const [k] of NUMS) { const f = $('#n-' + k), v = same(k); if (document.activeElement !== f || act) f.value = v === null ? '' : v; f.placeholder = v === null ? 'Mixed' : ''; $(`[data-back="${k}"]`).hidden = r.every((w) => val(w, k) === start(w, k)); }
+  for (const e of $$('select[data-s]')) { const v = same(e.dataset.s); let m = e.querySelector('[value=mixed]'); if (v === null && !m) { m = document.createElement('option'); m.value = 'mixed'; m.textContent = 'Mixed'; m.disabled = true; e.prepend(m); } if (v !== null) m?.remove(); e.value = v ?? 'mixed'; }
+  for (const b of $$('[data-b]')) { const k = b.dataset.b; b.setAttribute('aria-pressed', k === 'bold' ? r.every((w) => +val(w, 'weight') >= 600) : same(k) === true); }
+  for (const g of $$('[data-g]')) { const v = same(g.dataset.g); for (const b of g.children) b.setAttribute('aria-pressed', b.dataset.value === v); }
+  for (const c of $$('[data-c]')) { const v = same(c.dataset.c); c.checked = v === true; c.indeterminate = v === null; }
+  $('#undo').disabled = !past.length; $('#redo').disabled = !next.length; $('#reset').disabled = r.every((w) => Object.keys(w.s).every((k) => w.s[k] === start(w, k)));
+}
+const clampNum = (k, v) => { const [, , , a, b] = NUMS.find((n) => n[0] === k); return Math.max(a, Math.min(b, Math.round(v * 10) / 10)); };
+/* a step on mixed values moves each by the same amount and keeps the difference */
+const step = (k, d) => { mark(); if (same(k) !== null) set(k, clampNum(k, same(k) + d)); else for (const w of range()) w.s[k] = clampNum(k, val(w, k) + d); draw(); const f = $('#n-' + k); f.value = same(k) ?? ''; };
+for (const [k, , , , , by] of NUMS) { const f = $('#n-' + k); f.onchange = () => { const v = parseFloat(f.value.replace(',', '.')); if (Number.isFinite(v) && v !== same(k)) change(k, clampNum(k, v)); f.value = same(k) ?? ''; }; f.onkeydown = (e) => { if (e.key === 'Enter') f.onchange(); const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); step(k, d * by * (e.shiftKey ? 10 : 1)); } }; }
+/* drag on a name to change its number */
+$('#nums').addEventListener('pointerdown', (e) => { const l = e.target.closest('.scrub'); if (!l || e.button) return; act = { k: l.dataset.k, x: e.clientX, was: copy(S), by: NUMS.find((n) => n[0] === l.dataset.k)[5] }; l.setPointerCapture(e.pointerId); });
+$('#nums').addEventListener('pointermove', (e) => { if (!act?.k) return; const n = Math.round((e.clientX - act.x) / 4) * act.by; if (!act.went && !n) return; act.went = true; S = copy(act.was); const k = act.k; for (const w of range()) w.s[k] = clampNum(k, val(w, k) + n); if (WHOLE.includes(k)) set(k, val(range()[0], k)); draw(); });
+let went = 0; $('#nums').addEventListener('click', (e) => { if (performance.now() - went < 80) e.preventDefault(); }, true);
+const drop = () => { if (act?.k) { if (act.went) { past.push(act.was); next = []; went = performance.now(); } act = null; panel(); } }; $('#nums').addEventListener('pointerup', drop); $('#nums').addEventListener('pointercancel', () => { if (act?.k) { S = act.was; act = null; draw(); } });
+const toStart = (keys) => { mark(); const r = range(), L = new Set(r.map((w) => w.line)); for (const k of keys) for (const w of WHOLE.includes(k) ? S.w.filter((q) => L.has(q.line)) : r) w.s[k] = start(w, k); draw(); };
+$('#side').addEventListener('click', (e) => { const b = e.target.closest('[data-b]'), k = e.target.closest('[data-back]'); if (k) { toStart([k.dataset.back]); $('#n-' + k.dataset.back).focus(); } if (b) toggle(b.dataset.b); });
+const toggle = (k) => { if (k === 'bold') { const on = range().every((w) => +val(w, 'weight') >= 600); change('weight', on ? '400' : '700'); } else change(k, same(k) !== true); };
+for (const e of $$('select[data-s]')) e.onchange = () => change(e.dataset.s, e.value); for (const g of $$('[data-g]')) g.addEventListener('ui:change', (e) => change(g.dataset.g, e.detail.value)); for (const c of $$('[data-c]')) c.onchange = () => change(c.dataset.c, c.checked);
+$('#reset').onclick = () => { toStart(Object.keys(BASE)); ui.say('Reset'); }; const go = (a, b) => { if (!a.length) return; b.push(copy(S)); S = a.pop(); draw(); }; $('#undo').onclick = () => go(past, next); $('#redo').onclick = () => go(next, past);
+let lastSel = [A, A]; $('#scope').addEventListener('ui:change', (e) => { if (e.detail.value === 'all') { if (sel) lastSel = sel; sel = null; } else sel = sel || lastSel; draw(); });
+/* press a word, drag over several, Shift and press to reach further; a press beside the words means the whole text */
+let from = 0; const wordAt = (x, y) => { const e = document.elementFromPoint(x, y)?.closest('.w[data-n]'); return e ? +e.dataset.n : null; };
+$('#sheet').addEventListener('pointerdown', (e) => { if (e.button) return; const n = wordAt(e.clientX, e.clientY); if (n === null) { if (sel) { lastSel = sel; sel = null; draw(); } return; } if (e.shiftKey && sel) { sel = [Math.min(from, n), Math.max(from, n)]; } else { from = n; sel = [n, n]; act = { pick: 1 }; } draw(); });
+addEventListener('pointermove', (e) => { if (!act?.pick) return; const n = wordAt(e.clientX, e.clientY); if (n === null) return; const s = [Math.min(from, n), Math.max(from, n)]; if (s.join() !== sel.join()) { sel = s; draw(); } }); addEventListener('pointerup', () => { if (act?.pick) act = null; }); addEventListener('pointercancel', () => { if (act?.pick) act = null; });
+$('#sheet').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], N = S.w.length - 1; if (d) { e.preventDefault(); if (!sel) { from = d > 0 ? 0 : N; sel = [from, from]; } else if (e.shiftKey) { const to = Math.max(0, Math.min(N, (from === sel[0] ? sel[1] : sel[0]) + d)); sel = [Math.min(from, to), Math.max(from, to)]; } else { from = Math.max(0, Math.min(N, (d > 0 ? sel[1] : sel[0]) + d)); sel = [from, from]; } draw(); ui.say(range().map((w) => w.t).join(' ')); } else if (e.key === 'Escape' || ui.isKey(e, 'mod+a')) { e.preventDefault(); sel = null; draw(); ui.say('Whole text'); } });
+document.addEventListener('keydown', (e) => { for (const [k, b] of [['mod+b', 'bold'], ['mod+i', 'italic'], ['mod+u', 'under']]) if (ui.isKey(e, k)) { e.preventDefault(); toggle(b); } });
+if (sel) from = sel[0]; draw();
+</script>
+</body>
+</html>

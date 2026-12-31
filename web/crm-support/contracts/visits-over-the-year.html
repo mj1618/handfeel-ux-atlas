@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service contract visits by month</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .open { padding: 0; min-height: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  tr[data-id] { cursor: pointer; } tr[data-id]:hover .open { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .wraps, .wraps > * { white-space: normal !important; overflow-wrap: anywhere; }
+  /* this option: a row per contract, a column per month, a mark per visit */
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: var(--sp-2); }
+  .yr { width: 100%; border-collapse: collapse; table-layout: fixed; } .yr th { padding: 6px 2px; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); text-align: center; } .yr thead th { border-bottom: 1px solid var(--line-press); } .yr th:first-child { width: 270px; text-align: left; } .yr tbody th { padding: 10px 12px 10px 0; color: var(--text); font-size: var(--fs-14); } .yr .cnt { width: 76px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .yr td.cnt { color: var(--text-muted); } .yr td { padding: 4px 2px; border-bottom: 1px solid var(--line); text-align: center; height: 60px; } .yr tbody th { border-bottom: 1px solid var(--line); }
+  .yr .is-now { background: var(--wash-accent); } .yr thead .is-now { color: var(--text); font-weight: var(--fw-strong); } .yr .out { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--line) 5px 6px); }
+  .v { display: inline-grid; place-items: center; width: 40px; height: 36px; margin: 2px 0; padding: 0; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; cursor: pointer; } .key .v { width: 28px; height: 24px; margin: 0; font-size: var(--fs-12); cursor: default; }
+  .v--done { background: var(--surface-2); color: var(--text-muted); } .v--job { border-color: var(--line-field); background: var(--surface); } .v--none { border: 1px dashed var(--line-field); color: var(--text-muted); } .v--late { background: var(--bad); color: var(--surface); font-weight: var(--fw-strong); } button.v:hover { box-shadow: 0 0 0 3px var(--wash-2); }
+  .v.is-fresh { animation: pop .3s var(--ease-out) backwards; } @keyframes pop { from { transform: scale(.6); opacity: 0; } }
+  .pop { width: 300px; max-width: 100%; } .pop p { margin: 0; } .m { display: none; }
+  @media (max-width: 900px) { .yr, .yr tbody, .yr tr, .yr th, .yr td { display: block; } .yr thead { display: none; } .yr tbody tr { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line-press); } .yr tbody th { grid-column: 1 / 6; width: auto !important; padding: 0 0 var(--sp-2); border: 0; } .yr td { height: auto; min-height: 68px; padding: 2px; border: 0; } .yr td.cnt { grid-column: 6; grid-row: 1; width: auto; min-height: 0; } .m { display: block; color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; } .v { width: 44px; height: 44px; } .pop { width: 100%; } .ui-pagehead__actions .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="t"></h1></div><div class="ui-pagehead__actions" id="acts"></div><p class="ui-pagehead__lead" id="p"></p></header>
+  <div id="body"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="vis" popover aria-label="Visit"><div class="pop ui-stack" id="visin"></div></div>
+<script>
+/* one business, the same in every option of this type: Brightwater Cleaning, its customers and suppliers */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, D = ui.date;
+const TODAY = '2026-12-28', add = (s, n) => D.iso(D.addDays(D.fromIso(s), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const day = (s, year = true) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${D.MONTHS[m - 1].slice(0, 3)}${year ? ' ' + y : ''}`; };
+const again = c => D.iso(D.addDays(D.addMonths(D.fromIso(add(c.end, 1)), 12), -1)), inDays = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 0 ? `${-n} days ago` : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30.4)} months`, cash = n => ui.money(n).replace(/\.00$/, '');
+/* number, with, what, customer or supplier, a year, start, end, renews by itself, days of notice, looked after by, state, signer */
+const CONTRACTS = [
+  ['CT-118', 'Harbour View Medical Centre', 'Office cleaning, 3 floors', 'c', 86400, '2024-03-01', '2027-02-28', 1, 60, 'Priya Raghunathan'],
+  ['CT-096', 'Northgate Fleet Hire', 'Lease of 3 vans', 's', 31200, '2023-04-01', '2027-03-31', 1, 90, 'Sam Whitford'],
+  ['CT-128', 'Cobalt Rostering', 'Roster software, 45 people', 's', 4320, '2025-03-01', '2027-02-28', 1, 30, 'Sam Whitford'],
+  ['CT-131', 'Kestrel Logistics', 'Warehouse cleaning', 'c', 52800, '2025-02-01', '2027-01-31', 0, 30, 'Priya Raghunathan'],
+  ['CT-109', 'Puretex Laundry', 'Uniform washing', 's', 7800, '2024-05-15', '2027-05-14', 1, 60, 'Sam Whitford'],
+  ['CT-140', 'Okafor and Daughters Accountants', 'Weekly office cleaning', 'c', 9360, '2025-07-01', '2027-06-30', 1, 30, 'Leo Marchetti'],
+  ['CT-137', 'Clearpath Insurance', 'Public liability cover', 's', 5640, '2026-08-01', '2027-07-31', 1, 30, 'Sam Whitford'],
+  ['CT-144', 'Association of Independent Retail Pharmacies and Health Stores', 'Window cleaning, 14 sites', 'c', 22500, '2025-10-01', '2027-09-30', 1, 60, 'Leo Marchetti'],
+  ['CT-125', 'Bellbird Primary School', 'Daily cleaning in term time', 'c', 64000, '2025-01-01', '2027-12-31', 0, 90, 'Priya Raghunathan'],
+  ['CT-133', 'Riverside Council Library', 'Evening cleaning', 'c', 41200, '2025-04-01', '2028-03-31', 0, 90, 'Leo Marchetti'],
+  ['CT-150', 'Marlow and Finch Architects', 'Office cleaning', 'c', 14400, '2027-02-01', '2029-01-31', 1, 60, 'Leo Marchetti', 'sign', 'Jonas Marlow', '2026-12-21'],
+  ['CT-151', 'Sunrise Childcare Centres', 'Daily cleaning, 2 centres', 'c', 38700, '2027-01-18', '2029-01-17', 1, 60, 'Priya Raghunathan', 'sign', 'Amara Nwosu', '2026-12-23'],
+  ['CT-087', 'Tidewater Hotel', 'Carpet cleaning', 'c', 12000, '2023-12-01', '2026-11-30', 0, 30, 'Leo Marchetti', 'ended']
+].map(([id, who, what, side, year, start, end, renews, notice, owner, state = 'on', signer = '', sent = '']) => ({ id, who, what, side, year, start, end, renews, notice, owner, state, signer, sent, plan: '' }));
+/* this option: what each contract promises. Months are counted from July 2026; [month, day, state], and no day until a job is made */
+const FROM = '2026-07-01', iso = (m, d) => D.iso(D.addDays(D.addMonths(D.fromIso(FROM), m), d - 1)), monthName = m => D.MONTHS[(6 + m) % 12].slice(0, 3), NOW = 5;
+const PLAN = [['CT-144', 'Windows outside, every quarter', [[1, 13, 'done'], [4, 12, 'done'], [6, 0], [9, 0]], 'Leo Marchetti'], ['CT-118', 'Carpets and floors, every 2 months', [[0, 18, 'done'], [2, 19, 'done'], [4, 21, 'late'], [6, 16, 'job'], [8, 0], [10, 0]], 'Priya Raghunathan'], ['CT-140', 'Windows inside and out, twice a year', [[3, 9, 'done'], [9, 0]], 'Leo Marchetti'], ['CT-131', 'Machine wash of the floor, every month', [[0, 25, 'done'], [1, 29, 'done'], [2, 26, 'done'], [3, 31, 'done'], [4, 28, 'done'], [5, 19, 'late'], [6, 0]], 'Priya Raghunathan'], ['CT-125', 'Deep clean in every school holiday', [[2, 23, 'done'], [5, 30, 'job'], [8, 0], [11, 0]], 'Priya Raghunathan'], ['CT-133', 'Quality check with the library, twice a year', [[2, 15, 'done'], [8, 15, 'job']], 'Leo Marchetti']]
+  .map(([id, what, v, who]) => ({ c: CONTRACTS.find(c => c.id === id), what, who, v: v.map(([m, d, st = 'none']) => ({ m, d, st })) }));
+const all = () => PLAN.flatMap(p => p.v.map(v => ({ p, v }))), of = st => all().filter(x => x.v.st === st), n = (k, one, many = one + 's') => `${k} ${k === 1 ? one : many}`;
+let empty = false, cur, fresh = new Set(), moving = false;
+const long = v => { const d = D.fromIso(iso(v.m, v.d)); return `${D.DAYS[d.getDay()].slice(0, 3)} ${day(iso(v.m, v.d))}`; };
+const say = { done: v => `Done ${long(v)}`, job: v => `Planned for ${long(v)}`, late: v => `Late, was planned for ${long(v)}`, none: v => `Agreed for ${D.MONTHS[(6 + v.m) % 12]}, no job yet` };
+const mark = (v, k = '') => `<${k ? `button type="button" data-v="${k}" aria-haspopup="dialog"` : 'span'} class="v v--${v.st} ${fresh.has(v) ? 'is-fresh' : ''}"${k ? ` aria-label="${E(PLAN[+k.split('-')[0]].c.who)}. ${say[v.st](v)}"` : ' aria-hidden="true"'}>${v.st === 'done' ? ui.icon('check', 'sm') : v.st === 'late' ? '!' : v.st === 'job' ? v.d : ''}</${k ? 'button' : 'span'}>`;
+/* The day for a new job: the contract's usual day of the month, moved to the next weekday, and off a day that has a job */
+function dayFor(p, v) { const used = all().filter(x => x.v.m === v.m && x.v.d).map(x => x.v.d); let d = p.v.find(x => x.d)?.d ?? 12; d = Math.min(d, 24); while ([0, 6].includes(D.fromIso(iso(v.m, d)).getDay()) || used.includes(d)) d++; return d; }
+function draw() {
+  const none = of('none').length, late = of('late').length, done = of('done').length, total = all().length;
+  if (empty) { $('#t').textContent = 'Agreed visits'; $('#p').textContent = ''; $('#acts').innerHTML = ''; $('#body').innerHTML = `<div class="ui-empty">${ui.art('calendar')}<h3>No contract promises visits yet</h3><p>Write on a contract how often you come, and its year shows here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-a="first">Add visits to a contract</button></div></div>`; return; }
+  $('#t').textContent = late ? `${n(late, 'agreed visit')} ${late === 1 ? 'is' : 'are'} late` : none ? 'No visit is late' : 'Every agreed visit is planned'; $('#p').textContent = `${done} of ${total} done from July 2026 to June 2027. ${none ? `${none} have no job yet.` : 'All the others have a job.'}`;
+  $('#acts').innerHTML = none ? `<button class="ui-btn ui-btn--primary" data-a="make">Make all ${none} jobs</button>` : `<span class="ui-badge ui-badge--good">All jobs are made</span>`;
+  $('#body').innerHTML = `<ul class="key" aria-label="What the marks mean" style="margin-bottom:16px"><li>${mark({ st: 'done' })}Done</li><li>${mark({ st: 'job', d: 15 })}Planned for that day</li><li>${mark({ st: 'none' })}Agreed, no job yet</li><li>${mark({ st: 'late' })}Late</li></ul>
+    <table class="yr"><thead><tr><th scope="col">Contract</th>${Array.from({ length: 12 }, (_, m) => `<th scope="col" class="${m === NOW ? 'is-now' : ''}">${monthName(m)}${m === 0 || m === 6 ? `<br>${m ? 2027 : 2026}` : ''}</th>`).join('')}<th scope="col" class="cnt">Done</th></tr></thead><tbody>${PLAN.map((p, i) => { const end = gap(FROM, p.c.end) < 365 && !p.c.renews ? Math.round(gap(FROM, p.c.end) / 30.4) : 12;
+      return `<tr><th scope="row"><button class="open" data-c="${i}"><span class="ui-two ui-two--wrap"><span>${E(p.c.who)}</span><small>${E(p.what)}</small></span></button></th>${Array.from({ length: 12 }, (_, m) => { const vs = p.v.map((v, j) => [v, j]).filter(([v]) => v.m === m); return `<td class="${m === NOW ? 'is-now' : ''} ${m >= end ? 'out' : ''}" ${m >= end ? `title="Contract ends ${day(p.c.end)}"` : ''}><span class="m" aria-hidden="true">${monthName(m)}</span>${vs.map(([v, j]) => mark(v, `${i}-${j}`)).join('')}${m === end ? '<span class="ui-sr">Contract has ended</span>' : ''}</td>`; }).join('')}<td class="cnt">${p.v.filter(v => v.st === 'done').length} of ${p.v.length}</td></tr>`; }).join('')}</tbody></table>`;
+}
+const pick = k => { const [i, j] = k.split('-').map(Number); return { p: PLAN[i], v: PLAN[i].v[j], k }; };
+function visit() {
+  const { p, v } = cur; $('#visin').innerHTML = `<div class="ui-two ui-two--wrap"><b>${E(p.c.who)}</b><small>${E(p.what)}</small></div><p class="${v.st === 'late' ? 'bad' : ''}">${say[v.st](v)}</p>
+    ${moving ? `<div class="ui-field"><label class="ui-label" for="nd">New day</label><div class="ui-control" data-ui-date><input class="ui-input" id="nd" data-value="${v.st === 'late' ? '2027-01-06' : iso(v.m, v.d || dayFor(p, v))}" data-min="${TODAY}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><button class="ui-btn ui-btn--primary" data-a="save">Plan this day</button>`
+      : v.st === 'done' ? `<p class="ui-muted">Signed by the customer. ${E(p.who)} was there.</p>` : `<p class="ui-muted">Looked after by ${E(p.who)}</p><div class="ui-row ui-row--wrap">${v.st === 'none' ? '<button class="ui-btn ui-btn--primary" data-a="one">Make this job</button>' : `<button class="ui-btn ${v.st === 'late' ? 'ui-btn--primary' : ''}" data-a="move">Plan a new day</button><button class="ui-btn" data-a="done">It is done</button>`}</div>`}`;
+}
+const keep = () => { const s = all().map(x => ({ v: x.v, o: { ...x.v } })); return () => { s.forEach(({ v, o }) => Object.assign(v, o)); fresh.clear(); draw(); }; };
+const back = k => $(`[data-v="${k}"]`)?.focus({ preventScroll: true });
+$('#body').addEventListener('click', e => {
+  const m = e.target.closest('[data-v]'), c = e.target.closest('[data-c]'); if (m) { cur = pick(m.dataset.v); moving = false; visit(); ui.show($('#vis'), m); } if (c) { const p = PLAN[+c.dataset.c]; ui.toast(`Opens the contract ${p.c.id} with ${p.c.who}`); } if (e.target.closest('[data-a=first]')) { empty = false; draw(); ui.toast('Visits are written on six contracts'); }
+});
+/* arrows go from mark to mark: left and right in time, up and down to the nearest month in the next contract */
+$('#body').addEventListener('keydown', e => { const k = e.target.dataset?.v; if (!k || !e.key.startsWith('Arrow')) return; e.preventDefault(); const [i, j] = k.split('-').map(Number), row = PLAN[i + (e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0)]; if (!row) return; const x = ['ArrowLeft', 'ArrowRight'].includes(e.key) ? j + (e.key === 'ArrowRight' ? 1 : -1) : row.v.reduce((b, v, q) => Math.abs(v.m - PLAN[i].v[j].m) < Math.abs(row.v[b].m - PLAN[i].v[j].m) ? q : b, 0); back(`${PLAN.indexOf(row)}-${x}`); });
+$('#acts').addEventListener('click', e => { if (!e.target.closest('[data-a=make]')) return; const undo = keep(), l = of('none'); fresh = new Set(l.map(x => x.v)); l.forEach(({ p, v }) => { v.d = dayFor(p, v); v.st = 'job'; }); draw(); back(`${PLAN.indexOf(l[0].p)}-${l[0].p.v.indexOf(l[0].v)}`); ui.toast(`${l.length} jobs made, all on weekdays`, { kind: 'good', ms: 10000, action: 'Undo', onAction: undo }); });
+$('#visin').addEventListener('click', e => {
+  const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const { p, v, k } = cur, undo = keep(); if (a === 'move') { moving = true; visit(); return setTimeout(() => $('#nd')?.focus(), 30); }
+  if (a === 'one') { v.d = dayFor(p, v); v.st = 'job'; } if (a === 'done') { if (iso(v.m, v.d) > TODAY) { const [y, mo, d] = TODAY.split('-').map(Number); v.m = (y - 2026) * 12 + mo - 7; v.d = d; } v.st = 'done'; }
+  if (a === 'save') { const box = $('#nd').closest('[data-ui-date]'), to = box.uiValue; if (!to || $('#nd').getAttribute('aria-invalid') === 'true') return $('#nd').focus(); const [y, mo, d] = to.split('-').map(Number), m2 = (y - 2026) * 12 + mo - 7; if (m2 > 11 || (!p.c.renews && to > p.c.end)) return ui.toast(m2 > 11 ? 'Choose a day before July 2027' : `The contract ends ${day(p.c.end)}. Choose a day before that`, { kind: 'bad' }); v.m = m2; v.d = d; v.st = 'job'; }
+  fresh = new Set([v]); ui.hide($('#vis')); draw(); back(k); ui.toast(`${p.c.who}. ${say[v.st](v)}`, { action: 'Undo', onAction: undo });
+});
+document.addEventListener('ui:state', () => { const s = ui.state; empty = s === 'no-visits-yet'; if (s === 'nothing-late') of('late').forEach(({ v }) => { v.st = 'done'; }); draw(); setTimeout(() => { if (s === 'jobs-made') $('[data-a=make]').click(); if (s === 'late-visit') $('[data-v="1-2"]').click(); if (s === 'plan-a-new-day') { $('[data-v="3-5"]').click(); $('[data-a=move]').click(); } }, 60); });
+</script>
+</body>
+</html>

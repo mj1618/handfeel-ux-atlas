@@ -3,7 +3,7 @@
 
 A large headline with the offer, the last day right below it, one button and the terms.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A sale, a seasonal offer, a code for a group of customers, an early-bird price: one offer for a limited time.

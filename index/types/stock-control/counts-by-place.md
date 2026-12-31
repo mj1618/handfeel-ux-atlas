@@ -3,7 +3,7 @@
 
 Every product shows what can be sold; open it to see where it is and what is promised.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Any shop or warehouse with stock, and above all with two or more places.
@@ -87,7 +87,7 @@ Each product is a card: name, For sale on the right, the places in one line belo
 - [Always-open input column](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.
 - Alternative to [Stock adjustment with reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/change-with-a-reason.md): Remove, add or set the count, say why, and see the new number before you save.
 - Alternative to [Reorder suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/order-before-it-runs-out.md): See when each product runs out and send a ready-made order to each supplier.
-- Alternative to [Asset register](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/asset-register.md) in Asset registers: A list of everything you own with who has it and where. Press one to hand it over.
+- Alternative to [Locations in shipping order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/which-place-sends-first.md): Drag places into the order in which they send, and switch what each may do.
 
 ## Tested by agents, not by people
 

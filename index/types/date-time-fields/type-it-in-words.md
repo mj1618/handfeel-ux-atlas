@@ -3,7 +3,7 @@
 
 Type next friday or in 3 weeks; each suggestion shows the date it means.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with their hands on the keyboard: task lists, quick add, notes, follow-ups. Dates known as a distance or a weekday.

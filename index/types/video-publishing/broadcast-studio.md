@@ -81,4 +81,4 @@ Stage on top at full width, then your buttons, the people, and the scenes in two
 
 - [Go live with preview and checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/go-live-with-checks.md): See and hear yourself first, with ticks for camera, sound and connection, then go live.
 - [Stream key and stream health](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/stream-key-and-health.md): Copy an address and a key into your streaming software, wait for the picture, go live.
-- [Waiting room, screen sharing and webinar controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md): Run an online meeting without surprises.
+- [Waiting room, people, screen sharing and webinar controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md): Run an online meeting without surprises.

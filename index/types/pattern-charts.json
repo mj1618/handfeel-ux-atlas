@@ -3,7 +3,7 @@
  "name": "Heat maps, scatter plots, histograms and risk matrix",
  "section": "charts",
  "job": "See when it is busy, how values are spread, and which things do not fit the rest.",
- "summary": "Heat map by hour, calendar, scatter plot, histogram, box plot, matrix heat map, risk matrix.",
+ "summary": "Heat map by hour, calendar, scatter plot, trend line, histogram, box plot, matrix heat map, risk matrix.",
  "usefulness": 56,
  "aka": [
   "heatmap",
@@ -30,7 +30,13 @@
   "impact likelihood matrix",
   "5x5 matrix",
   "priority matrix",
-  "risk assessment matrix"
+  "risk assessment matrix",
+  "trend line",
+  "trendline",
+  "regression line",
+  "line of best fit",
+  "best fit line",
+  "scatter plot with trend line"
  ],
  "tags": [
   "chart",
@@ -40,7 +46,9 @@
   "outliers",
   "matrix",
   "risk",
-  "drag"
+  "drag",
+  "trend line",
+  "regression"
  ],
  "decide": [
   {
@@ -77,6 +85,11 @@
    "if": "A team weighs risks by how likely and how bad they are",
    "use": "risk-matrix",
    "because": "Names on a 5 by 5 grid show what comes first, and an arrow shows what a measure changed."
+  },
+  {
+   "if": "Two numbers seem to go together and you ask what a little more would bring",
+   "use": "line-through-the-dots",
+   "because": "It puts the direction into words and says how sure the answer is. For odd ones and groups take the plain scatter plot."
   }
  ],
  "compare": {
@@ -144,6 +157,14 @@
     "Score in square and panel",
     "No",
     "Numbers, names below"
+   ],
+   "line-through-the-dots": [
+    "What does a little more bring?",
+    "One week or one thing",
+    "8 or more, two numbers",
+    "Type a value, or point",
+    "A little: the shaded range",
+    "Good, two taps per dot"
    ]
   }
  },
@@ -152,7 +173,6 @@
   "Totals as small bars at the end of rows and columns",
   "Rounded or square cells, gap or none",
   "Dot size for a third number in a scatter plot (bubble chart)",
-  "A trend line, only when it is meant as a claim",
   "Colour by category for up to three categories, the rest grey",
   "Two histograms on top of each other for before and after",
   "Whiskers that end at 5% and 95%, or at 1.5 times the box",
@@ -268,6 +288,14 @@
    "url": "https://www.amcharts.com/demos/risk-heatmap/",
    "publisher": "amCharts",
    "howUsed": "A 5 by 5 grid coloured by rating, with circles that carry a value such as the number of risks.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Add trend lines to a visualization",
+   "url": "https://help.tableau.com/current/pro/desktop/en-us/trendlines_add.htm",
+   "publisher": "Tableau",
+   "howUsed": "Straight, logarithmic and other lines, and that both axes must hold numbers.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -614,6 +642,10 @@
    "linkedFrom": [
     {
      "ref": "pattern-charts/risk-matrix",
+     "as": "alternative"
+    },
+    {
+     "ref": "pattern-charts/line-through-the-dots",
      "as": "alternative"
     }
    ],
@@ -992,6 +1024,138 @@
    "previewPhone": "web/charts/pattern-charts/previews/matrix-heatmap-phone.jpg"
   },
   {
+   "id": "line-through-the-dots",
+   "name": "Scatter plot with trend line",
+   "usefulness": 39,
+   "idea": "A line through the dots says what one step more brings, with a shaded range and a box to ask about any value.",
+   "bestFor": "Two numbers that may go together: ad spend and orders, price and sales, staff and waiting time",
+   "avoidWhen": "Dots form separate groups or no direction at all: then a line claims something that is not there",
+   "tradeoffs": {
+    "gains": [
+     "The direction is said in words",
+     "Gives a likely result for a value you type",
+     "The shading shows how far off it may be",
+     "Leaving out an odd dot shows how much it pulled"
+    ],
+    "costs": [
+     "People read it as proof that one causes the other",
+     "One extreme dot can turn the line",
+     "Says nothing sure outside the range of the dots"
+    ]
+   },
+   "seenIn": [
+    "Tableau (trend lines: straight, logarithmic and others)",
+    "Datawrapper (trend line in a scatter plot)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title that says the trend: “Each $100 more on ads goes with about 5 more orders”, below it how many weeks",
+     "At the right: which two numbers, Straight or Curve, Chart or Table",
+     "Key: one week, trend, where 8 of 10 weeks fall",
+     "The dots, the line through them and the shaded range. Past the last dot the line is dashed and has no shading",
+     "A question to fill in: “If we spend $1,500 expect about 203 orders, likely 181 to 224”, marked on the line",
+     "How much it explains, that it is no proof, which weeks are left out, and Put it back"
+    ],
+    "flow": [
+     "Read the direction from the title",
+     "Type an amount: the answer and the mark on the line follow at every key",
+     "Move along the chart to read the likely result anywhere",
+     "Point at a dot for its week, press it to leave it out: line, title and range are worked out again",
+     "Press Curve when more brings less and less",
+     "Table lists every week with a tick for counting it"
+    ],
+    "behaviour": [
+     "The line has the smallest sum of squared distances to the dots. The curve does the same with the logarithm of the value across",
+     "The range holds 80 of 100 single weeks (about 1.3 times the usual distance from the line), and gets wider away from the middle",
+     "“Explains 77%” is R², rounded",
+     "Under 15% the line is thin and grey, without range and question, and the title says that one number says next to nothing about the other",
+     "Under 8 dots there is no line, only a sentence",
+     "A dot that is left out stays as a dashed ring and can be counted again",
+     "Outside the values seen so far the answer adds “A guess”. Beyond the end of the scale there is no answer",
+     "The upright scale starts at 0"
+    ],
+    "states": [
+     "Default: straight line, Black Friday left out",
+     "with-black-friday: the same with the odd week, the range is much wider",
+     "curve: more brings less and less",
+     "no-direction: rain and orders",
+     "too-few: four weeks, no line",
+     "table: all weeks with ticks"
+    ],
+    "keyboard": [
+     "Tab: numbers, line, view, chart, the value, Put it back",
+     "On the chart, Left and Right: read the line in steps of $25. Page keys: four steps. Home and End: ends of the scale",
+     "In the table, Space: count a week or leave it out"
+    ],
+    "phone": "The first tap on a dot shows its week, the second leaves it out. The question breaks onto two lines.",
+    "a11y": [
+     "The chart is one slider that reads “$1,500: about 203 orders, likely 181 to 224”",
+     "Weeks can be left out in the table without a mouse",
+     "Left-out dots are rings, not only paler"
+    ],
+    "copy": [
+     "“Goes with”, never “causes” or “leads to”",
+     "“Likely 181 to 224”, not “80% prediction interval”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same chart, two taps to leave a dot out"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same as on a desktop"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "One sentence: $100 more, about 5 more orders"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Chart with title, no question"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“If you spend 1,500 dollars, expect about 203 orders.”"
+    }
+   ],
+   "alternatives": [
+    "pattern-charts/scatter-plot",
+    "trend-charts/what-may-come",
+    "bar-share-charts/marked-part-against-the-rest"
+   ],
+   "states": [
+    "default",
+    "with-black-friday",
+    "curve",
+    "no-direction",
+    "too-few",
+    "table"
+   ],
+   "height": 640,
+   "width": "container",
+   "apps": [
+    "analytics",
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/pattern-charts/line-through-the-dots.html",
+   "preview": "web/charts/pattern-charts/previews/line-through-the-dots.jpg",
+   "previewSize": [
+    1033,
+    608
+   ],
+   "previewPhone": "web/charts/pattern-charts/previews/line-through-the-dots-phone.jpg"
+  },
+  {
    "id": "box-plot",
    "name": "Box plot by group",
    "usefulness": 36,
@@ -1087,7 +1251,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "bar-share-charts/dots-on-a-shared-line",
+     "as": "alternative"
+    }
+   ],
    "path": "web/charts/pattern-charts/box-plot.html",
    "preview": "web/charts/pattern-charts/previews/box-plot.jpg",
    "previewSize": [

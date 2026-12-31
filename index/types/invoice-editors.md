@@ -3,8 +3,8 @@
 
 Let someone make a correct invoice and send it to the customer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: invoice-editors/send-invoice-panel, invoice-editors/correct-a-sent-invoice, invoice-editors/one-bill-for-several-jobs, invoice-editors/terms-in-parts.
-10 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: create invoice, new invoice, invoice form, invoice builder, invoice generator, invoice maker, billing form, invoice template, invoice preview, wysiwyg invoice, recurring invoice, repeating invoice, batch invoicing, bulk invoicing, bill for time, unbilled hours, credit note, tax invoice, send invoice, email invoice, send invoice dialog, schedule invoice, invoice email, send later, consolidated invoice, combined invoice, one invoice for several jobs, one invoice for multiple projects, project invoice, invoice grouped by job, collective invoice, correct invoice, cancel and rebill, corrective invoice, credit and rebill, revise invoice, amend invoice, payment terms, instalment terms, installment plan, split payment terms, early payment discount, deposit and balance, net 30, payment schedule.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: invoice-editors/send-invoice-panel, invoice-editors/correct-a-sent-invoice, invoice-editors/one-bill-for-several-jobs, invoice-editors/terms-in-parts, invoice-editors/bill-before-the-real-one.
+11 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: create invoice, new invoice, invoice form, invoice builder, invoice generator, invoice maker, billing form, invoice template, invoice preview, wysiwyg invoice, recurring invoice, repeating invoice, batch invoicing, bulk invoicing, bill for time, unbilled hours, credit note, tax invoice, send invoice, email invoice, send invoice dialog, schedule invoice, invoice email, send later, consolidated invoice, combined invoice, one invoice for several jobs, one invoice for multiple projects, project invoice, invoice grouped by job, collective invoice, correct invoice, cancel and rebill, corrective invoice, credit and rebill, revise invoice, amend invoice, payment terms, instalment terms, installment plan, split payment terms, early payment discount, deposit and balance, net 30, payment schedule, proforma invoice, pro forma invoice, proforma, bill before delivery, prepayment request.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one customer has several jobs open and wants one bill: **One bill for several jobs** (`one-bill-for-several-jobs`). Each job keeps its heading and sum, and one can come off without starting again.
 - If an invoice is with the customer and something in it is wrong: **Correct an invoice already sent** (`correct-a-sent-invoice`). It shows the difference first, then makes the credit note and the right invoice together.
 - If the money comes in parts, or early payers get a discount: **Payment terms in parts** (`terms-in-parts`). Real dates and sums show at once, and the last part always takes the rest.
+- If the customer needs a paper to pay or approve before you deliver: **Proforma invoice** (`bill-before-the-real-one`). It looks like the invoice but counts nowhere, and turns into the real one when the money is in.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Recurring invoice | A rule and lines | Preview for each date | Six, in a dialog | Once, then by itself | Corrected one cancels it | High: dates and exceptions |
 | Batch invoicing | Everybody's plan | Preview for each customer | Quantity, price, extra lines | Fastest for dozens | Corrected one cancels it | High: queue, failures, checks |
 | Payment terms in parts | The sum of an invoice | The words printed on it | None, only parts and dates | Kept for the customer | Not here | Medium: dates and rounding |
+| Proforma invoice | An agreed order | Always, beside the steps | Quantity and price | One at a time | Change and send it again | Medium: own numbers, part payments |
 
 ## Options
 
@@ -86,6 +88,11 @@ Bill all customers together: look at the few odd ones first, then send the rest.
 
 Say how much is due when, such as 30% now and the rest in 30 days, and see dates and sums. Best for: Trades, agencies and wholesalers who take a deposit, bill in stages or reward early payment. Avoid when: Everybody pays everything within the same number of days. A due date on the invoice is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/terms-in-parts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/terms-in-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/terms-in-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/terms-in-parts.html)
+
+### 11. Proforma invoice (`bill-before-the-real-one`)
+
+A bill to pay or approve before delivery. It counts nowhere until one press makes the tax invoice. Best for: Goods ordered specially, new customers, exports, and buyers who need a paper before they can pay. Avoid when: You deliver first or at the same time: send the invoice at once.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/bill-before-the-real-one.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/bill-before-the-real-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/bill-before-the-real-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/bill-before-the-real-one.html)
 
 ## Pitfalls
 

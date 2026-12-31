@@ -3,7 +3,7 @@
  "name": "Customer, company and lead lists",
  "section": "crm-support",
  "job": "Find a customer, company or lead, or pick the group you want to work with.",
- "summary": "Customers table, companies by owner, leads by score, a list of segments and a segment builder.",
+ "summary": "Customers table, companies by owner, leads by score, segments and their builder, and filling in missing facts.",
  "usefulness": 58,
  "aka": [
   "customers page",
@@ -20,7 +20,13 @@
   "audiences",
   "segment builder",
   "CRM list",
-  "customer groups"
+  "customer groups",
+  "data enrichment",
+  "contact data enrichment",
+  "enrich contacts",
+  "company autocomplete",
+  "fill in company facts",
+  "missing data"
  ],
  "tags": [
   "customers",
@@ -56,6 +62,11 @@
    "if": "Marketing makes new groups itself, without asking for a report",
    "use": "segment-from-rules",
    "because": "The number and ten real people change with each rule, so mistakes show at once."
+  },
+  {
+   "if": "Company records have holes: no trade, no size, no phone number",
+   "use": "fill-in-missing-facts",
+   "because": "It looks them up from the web address, and you accept what is right row by row."
   }
  ],
  "compare": {
@@ -101,6 +112,13 @@
     "Rules, top to bottom",
     "Works, count stays below",
     "High: fast live counts"
+   ],
+   "fill-in-missing-facts": [
+    "A firm with gaps",
+    "Fill in what is empty",
+    "As the list, gaps only",
+    "Good, one block each",
+    "High: lookup service, matching"
    ]
   }
  },
@@ -113,7 +131,9 @@
   "The customer opens as a page, a drawer or a pane beside the list",
   "Score as a number, a bar, three levels or a letter",
   "Tags as filters above the table",
-  "Segments with a small line of their growth in the row"
+  "Segments with a small line of their growth in the row",
+  "Which facts are looked up: trade, size, phone, address, company number",
+  "Looking up as somebody types a new company’s name, instead of a list of gaps"
  ],
  "pitfalls": [
   "Search that wants the exact name. People type part of it, a phone number with spaces, or the company.",
@@ -127,7 +147,9 @@
   "A count that comes only after saving. People then save ten versions to find the right one.",
   "“And” and “or” in one list without saying which. Ask once, in words: all rules, or any rule.",
   "Never ordered shown as an old date or as zero days. Say Never.",
-  "Companies whose owner left. Put those with nobody on top."
+  "Companies whose owner left. Put those with nobody on top.",
+  "Overwriting what a colleague typed with something from a website. Tick only what fills a gap, and show both values where they differ.",
+  "A found fact without its source. Nobody can check it, so nobody trusts it."
  ],
  "usedIn": [
   "crm-screen",
@@ -201,6 +223,22 @@
    "publisher": "Klaviyo",
    "howUsed": "A usage tab lists the flows and campaigns that use a segment, and the same table is in the question before deleting. Basis for Used by in segments-with-size.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Get started with data enrichment",
+   "url": "https://knowledge.hubspot.com/records/get-started-with-data-enrichment",
+   "publisher": "HubSpot",
+   "howUsed": "Companies are matched by domain; one record, many records or automatically; the facts to fill can be chosen for one record. Basis for fill-in-missing-facts.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Enrich contacts with partner autocomplete",
+   "url": "https://www.odoo.com/documentation/18.0/applications/sales/crm/optimize/partner_autocomplete.html",
+   "publisher": "Odoo",
+   "howUsed": "Suggests companies while a name is typed and fills in phone, email, tax number and address. Only companies, not people, and one credit per lookup.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -486,6 +524,10 @@
     },
     {
      "ref": "project-portfolios/clients-with-projects",
+     "as": "alternative"
+    },
+    {
+     "ref": "customer-lists/fill-in-missing-facts",
      "as": "alternative"
     }
    ],
@@ -892,6 +934,125 @@
     765
    ],
    "previewPhone": "web/crm-support/customer-lists/previews/segment-from-rules-phone.jpg"
+  },
+  {
+   "id": "fill-in-missing-facts",
+   "name": "Fill in missing company facts (data enrichment)",
+   "usefulness": 36,
+   "idea": "Empty facts are looked up from the web address; you see the source and accept row by row.",
+   "bestFor": "Firms whose list came from orders and imports, where trade, size and phone are often empty and somebody sorts or calls by them.",
+   "avoidWhen": "You sell to private people: looking them up is a privacy matter. Or nobody uses the missing facts.",
+   "tradeoffs": {
+    "gains": [
+     "Hours of copying from websites become one look",
+     "Nothing you typed is overwritten without a tick",
+     "Every fact can be checked: page, words and date"
+    ],
+    "costs": [
+     "Costs money per lookup, or your own reader for websites",
+     "Small firms are often not found, or found twice",
+     "Facts grow old again: it has to be repeated"
+    ]
+   },
+   "seenIn": [
+    "HubSpot",
+    "Odoo"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: Fill in missing facts, a line with how many facts were found for how many companies, and one button: Accept all 12 ticked",
+     "Table: company with its web address, then one column per fact (trade, people, phone, city), then Accept and Skip",
+     "A cell is one of three: the value you have as plain text, a found value with a tick box and its source below, or “Nothing found” in grey",
+     "A found value that differs from yours also says “You have 5”",
+     "Rows that need an answer first show one sentence and its button instead of cells",
+     "Popover on a source: the value, the words on the page, where, when looked up, what you have, and Use / Keep"
+    ],
+    "flow": [
+     "The page lists only companies with gaps. Press Look up 9 companies",
+     "A bar counts them; you may leave, the result waits",
+     "Look along a row, untick what is wrong, press Accept 2. The row turns to plain text and says 2 facts filled in",
+     "Or press Accept all: it takes every ticked fact in all rows",
+     "Two companies fit: choose by city and size. No web address: type it in the row, and it is looked up at once"
+    ],
+    "behaviour": [
+     "Found values for empty cells are ticked. Values that differ from yours are never ticked by themselves",
+     "Accept takes the ticked facts of the row only; the number on the button follows each tick",
+     "The button is off when nothing in the row is ticked",
+     "Accept, Skip and Accept all can each be undone from the toast",
+     "Skipped companies stay in the row with their old values and can be brought back",
+     "Matching goes by web address first. Name alone may give two companies, and then a person decides",
+     "Nothing is saved before Accept, also not when you leave the page",
+     "After Accept the focus goes to Accept in the next open row"
+    ],
+    "states": [
+     "Before: gaps say Missing, one button to look up",
+     "Looking: progress with the company’s name, and Stop",
+     "Found: ticked and not ticked facts",
+     "Website did not answer: Try again in the row",
+     "Two companies fit; no web address",
+     "Some done, some skipped",
+     "Nothing is missing"
+    ],
+    "keyboard": [
+     "Tab: tick box, source, Accept, Skip, then the next row",
+     "Space: tick or untick a fact",
+     "Enter on Accept: takes the row and goes to the next Accept",
+     "Escape: closes the source"
+    ],
+    "phone": "Each company is a block: its name, then the facts below each other with their names on the left, then Accept and Skip. Accept all stands above the first. The source opens as a sheet.",
+    "a11y": [
+     "The label of each tick box has the fact’s name and value",
+     "Accept and Skip carry the company’s name",
+     "The number found is a status and is read out after each change"
+    ],
+    "copy": [
+     "Found 14 facts for 6 companies. 2 differ from what you have and are not ticked.",
+     "You have 5",
+     "Two companies fit. Which is yours?"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One company at a time as a card, with Accept and Skip in reach of the thumb"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A command on one company page: look up the empty facts of this company only"
+    }
+   ],
+   "alternatives": [
+    "customer-profiles/details-to-confirm",
+    "customer-profiles/duplicate-review-list",
+    "companies-list"
+   ],
+   "states": [
+    "default",
+    "source-open",
+    "some-done",
+    "start",
+    "looking",
+    "nothing-missing"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "crm",
+    "accounting",
+    "logistics",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/crm-support/customer-lists/fill-in-missing-facts.html",
+   "preview": "web/crm-support/customer-lists/previews/fill-in-missing-facts.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/crm-support/customer-lists/previews/fill-in-missing-facts-phone.jpg"
   }
  ],
  "linkedFrom": [
@@ -899,8 +1060,8 @@
   "purchase-requests",
   "subscriber-lists",
   "digests",
-  "project-portfolios",
-  "text-marks"
+  "relationship-charts",
+  "project-portfolios"
  ],
  "path": "web/crm-support/customer-lists",
  "doc": "index/types/customer-lists.md",

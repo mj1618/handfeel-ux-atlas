@@ -3,8 +3,8 @@
 
 Let someone get help with words or form fields right where they type, and stay in charge of the result.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: writing-help/notes-from-an-ai-reader.
-7 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: AI writing assistant, help me write, write with AI, rewrite with AI, grammar checker, autocomplete, smart compose, ghost text, AI autofill, inline suggestions, text generator, AI content label, AI feedback on a draft, AI beta reader, AI editor comments, manuscript feedback, draft critique, writing feedback.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: writing-help/notes-from-an-ai-reader, writing-help/other-words-for-this.
+8 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: AI writing assistant, help me write, write with AI, rewrite with AI, grammar checker, autocomplete, smart compose, ghost text, AI autofill, inline suggestions, text generator, AI content label, AI feedback on a draft, AI beta reader, AI editor comments, manuscript feedback, draft critique, writing feedback, thesaurus, synonyms, synonym finder, other words, word choice, word swap, synonym menu.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same kind of sentence is written many times a day: **Inline autocomplete** (`it-goes-on-for-you`). Tab finishes the sentence, and ignoring it costs nothing.
 - If somebody has to answer for the text, or readers must know what AI wrote: **AI text attribution** (`who-wrote-what`). It shows where each passage came from and which ones were checked.
 - If a draft is there and should stay in the writer’s own words, but needs a second pair of eyes: **Notes from an AI reader** (`notes-from-an-ai-reader`). It says what a reader stumbles over and leaves every change to the writer.
+- If the sentence is right, but one word is dull, repeated or not quite it: **Synonym picker (other words for this one)** (`other-words-for-this`). It offers words by meaning and changes only that one. A rewrite would touch the whole passage.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | AI field suggestions | Files and emails | It fills, you accept | Each field and its source | Medium: source is one press away | Yes, with the exact sentence | Fine: one column, more scrolling | High: reading files well |
 | Inline autocomplete | The sentence you type | It offers, you press Tab | A few grey words | Medium: easy to take unread | Says From this listing | Good: button or swipe | High: must answer very fast |
 | Notes from an AI reader | A finished draft | You, by choosing a reader | Notes, one by one | Low: writes no text | It quotes your own words | Good: note follows at bottom | Medium: notes tied to words |
+| Synonym picker (other words for this one) | One word of yours | You press the word | One word in its sentence | None | It gives no facts | Good: card at the bottom | Medium: a good word list |
 | AI text attribution | A mixed text | It records by itself | Passages nobody has checked | Low: adds no text | Yes, for each passage | Good: list under the text | High: origin of every letter |
 
 ## Options
@@ -61,7 +63,12 @@ Grey words finish your sentence; Tab takes them, typing on ignores them. Best fo
 Choose who reads your text. That reader leaves notes beside it and never changes a word. Best for: Longer texts that should stay in your own voice: adverts, reports, stories, applications. Avoid when: Only spelling is wrong. Marks under the words are quicker to work through.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/notes-from-an-ai-reader.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/notes-from-an-ai-reader.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/notes-from-an-ai-reader-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/notes-from-an-ai-reader.html)
 
-### 7. AI text attribution (`who-wrote-what`)
+### 7. Synonym picker (other words for this one) (`other-words-for-this`)
+
+Double-click a word: other words grouped by meaning. Press one and it takes its place. Best for: Text people care about: adverts, product texts, letters, schoolwork, titles. Avoid when: Whole sentences are the problem (rewrite), or terms must stay the same, as in law and manuals.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/other-words-for-this.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/other-words-for-this.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/other-words-for-this-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/other-words-for-this.html)
+
+### 8. AI text attribution (`who-wrote-what`)
 
 Marks which passages you typed, AI wrote or you pasted, and which nobody has checked. Best for: Text somebody answers for: articles, reports, course work, health and legal notes. Avoid when: Private notes and quick messages, or when people would feel watched. In the test: A quiet record beside the text. It does little for the words themselves, but nothing unread can hide.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/who-wrote-what.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/who-wrote-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/who-wrote-what-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/who-wrote-what.html)
@@ -79,6 +86,7 @@ Marks which passages you typed, AI wrote or you pasted, and which nobody has che
 - No way to switch it off, or sending private text to a service without saying so.
 - A field that no longer works when the AI is down. Typing must never depend on it.
 - Praise for everything, or ten notes at once. Three honest ones get done.
+- Synonyms in one long list. “Quiet” with little noise and “quiet” with few people are two different choices.
 
 ## Test results
 
@@ -109,6 +117,6 @@ Goals:
 
 ## Often used with it
 
-[Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md), [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md)
+[Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md), [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=writing-help. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.json

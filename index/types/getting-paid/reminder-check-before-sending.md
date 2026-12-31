@@ -3,7 +3,7 @@
 
 Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Schedules look only at the invoice, so a customer whose payment is in the bank but not matched yet is still reminded. A Xero user has asked for a fix. Closest are drafts somebody reviews (Business Central) and a list of invoices that cannot go out (Chaser). We found none that checks unmatched bank lines and shows the line beside the decision. It could fail when bank data is old, when two customers owe the same sum, or when people press Send without reading the held ones.

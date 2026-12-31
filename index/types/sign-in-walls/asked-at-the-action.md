@@ -3,7 +3,7 @@
 
 Everything is open. Press Save or Post, and one email field opens right under it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Comments, reviews, questions, saved lists and votes on pages that everybody may read.

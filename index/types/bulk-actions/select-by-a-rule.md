@@ -90,3 +90,4 @@ The panel is as wide as the screen: field and comparison side by side, the value
 - [Paste a list to select rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/paste-a-list.md): Paste order numbers from an email: matching rows are ticked, missing ones are named.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- Alternative to [Drag or Shift-click to tick a range](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/sweep-over-many.md) in Checkboxes and switches: Drag down the boxes, or tick one and Shift-click another: all between them are ticked.

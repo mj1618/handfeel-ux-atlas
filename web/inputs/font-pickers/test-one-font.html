@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type tester for one font</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+.stage { max-width: 960px; margin: 0 auto; padding: 40px 32px 48px; }
+.cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.form { display: grid; gap: 18px; align-content: start; min-width: 0; } .form > .ui-btn { justify-self: start; }
+.stage { max-width: 1080px; padding: 28px 24px 40px; display: grid; gap: 22px; } .stage > * { min-width: 0; }
+.tools { display: grid; grid-template-columns: minmax(0, 200px) repeat(3, minmax(0, 1fr)); gap: 12px 28px; align-items: end; } .tools > * { min-width: 0; } .tools output { font-variant-numeric: tabular-nums; }
+.line { display: block; width: 100%; min-height: 1.2em; margin: 0; padding: 18px 20px; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font-family: var(--f); font-size: var(--size); font-weight: var(--w); line-height: var(--lh); letter-spacing: var(--ls); resize: none; overflow: hidden; field-sizing: content; overflow-wrap: anywhere; } .line:focus { outline: 2px solid var(--accent); outline-offset: 1px; } .hold p { margin: 6px 0 0; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; } .duo > * { min-width: 0; } .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; } .hd h2 { margin: 0; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.fall { list-style: none; margin: 0; padding: 0; } .fall li { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); } .fall small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .fall span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--f); font-weight: var(--w); line-height: 1.25; } .fall .wrap { white-space: normal; overflow-wrap: anywhere; }
+.try { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; font-family: var(--f); line-height: 1.5; min-height: 340px; } .try p, .try h3 { margin: 0; overflow-wrap: anywhere; } .doc { display: grid; gap: 14px; padding: 28px; } .doc h3 { font-size: 30px; line-height: 1.15; font-weight: var(--h); } .doc dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 16px; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); } .doc dd { margin: 0; text-align: right; }
+.web .bar { display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); font-size: 14px; } .web .doc h3 { font-size: 38px; } .web .cta, .app .cta { justify-self: start; padding: 9px 16px; border-radius: var(--r-md); background: var(--text); color: var(--surface); font-size: 14px; font-weight: var(--h); } .app .doc { gap: 0; padding: 16px 20px; font-size: 14px; } .app .r { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .app small { display: block; font-size: 12px; color: var(--text-muted); } .app .cta { margin-top: 14px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 16px; border-top: 1px solid var(--line); } .foot p { flex: 1 1 260px; margin: 0; }   .foot .miss { font-weight: var(--fw-medium); color: var(--warn); }
+@media (max-width: 760px) { .stage { padding: 16px; } .tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 28px; } .line { padding: 14px; } .fall li { grid-template-columns: 62px minmax(0, 1fr); } .hd .ui-segment { flex: 1 1 100%; } .hd .ui-segment button { flex: 1; padding-inline: 4px; } .doc { padding: 20px; } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+<!-- handfeel:component:start -->
+  <h1 class="ui-sr">Test one font</h1>
+  <div class="tools">
+    <div class="ui-field"><label class="ui-label" for="font">Font</label><span class="ui-select"><select id="font"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="size">Size <output for="size" data-text="{} px" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="size" min="10" max="140" value="64"></div>
+    <div class="ui-field"><label class="ui-label" for="weight">Weight <output id="wn" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="weight" min="0" max="1" value="0"></div>
+    <div class="ui-field"><label class="ui-label" for="lh">Line height <output for="lh" data-text="{}%" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="lh" min="90" max="180" step="5" value="115"></div>
+  </div>
+  <div class="hold"><textarea class="line" id="line" rows="1" aria-label="Type your own words" aria-describedby="tip" spellcheck="false" maxlength="240"></textarea><p class="ui-small ui-muted" id="tip">Press the text and type your own words.</p></div>
+  <div class="duo">
+    <section aria-label="Your words again"><div class="hd"><h2>Your words</h2><span class="ui-segment" role="group" aria-label="Show" id="show"><button type="button" aria-pressed="true" data-value="sizes">All sizes</button><button type="button" aria-pressed="false" data-value="weights">Weights</button><button type="button" aria-pressed="false" data-value="signs">Letters</button></span></div><ul class="fall" id="fall"></ul></section>
+    <section aria-label="On a page"><div class="hd"><h2>On a page</h2><span class="ui-segment" role="group" aria-label="Page" id="page"><button type="button" aria-pressed="true" data-value="doc">Price list</button><button type="button" aria-pressed="false" data-value="web">Website</button><button type="button" aria-pressed="false" data-value="app">App</button></span></div><div class="try" id="try"></div></section>
+  </div>
+  <div class="foot"><p class="ui-small" id="miss" role="status"></p><button class="ui-btn" type="button" id="reset">Start again</button><button class="ui-btn ui-btn--primary" type="button" id="use">Use this font</button></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), root = document.documentElement.style, esc = ui.escape, START = 'Spring price list 2027';
+  /* A demo may not load font files, so it tests what is on this computer: of each line the first font that is found */
+  const LOOKS = [['Avenir Next|Segoe UI|Ubuntu|Noto Sans', 'sans-serif'], ['Georgia|Noto Serif|DejaVu Serif', 'serif'], ['Helvetica Neue|Roboto|Liberation Sans', 'sans-serif'], ['Rockwell|Rockwell Nova', 'serif'], ['Futura|Tw Cen MT', 'sans-serif'], ['Menlo|Consolas|DejaVu Sans Mono', 'monospace']];
+  const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), wide = (f, t = 'mmMwWliI10RQg&', w = 400) => { pen.font = `${w} 72px ${f}`; return pen.measureText(t).width; }, has = (n) => ['monospace', 'serif'].some((g) => Math.abs(wide(`"${n}", ${g}`) - wide(g)) > .5);
+  let FONTS = LOOKS.map(([l, g]) => ({ name: l.split('|').find(has), g })).filter((f) => f.name).map((f) => ({ ...f, css: `"${f.name}", ${f.g}` })); if (!FONTS.length) FONTS = [['System sans', 'sans-serif'], ['System serif', 'serif']].map(([name, css]) => ({ name, css, g: css }));
+  const NAMES = { 100: 'Thin', 200: 'Extra light', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'Semibold', 700: 'Bold', 800: 'Extra bold', 900: 'Black' };
+  /* Only weights that are really drawn differently: a slider that does nothing for half its way would lie */
+  function weights(f) { const l = []; let last = null; for (const w of [100, 200, 300, 400, 500, 600, 700, 800, 900]) { const s = Math.round(wide(f.css, 'Hamburgefonstiv 0123', w) * 4); if (s !== last || w === 400) { if (w === 400 && s === last) l.pop(); l.push(w); last = s; } } return l; }
+  let f, ws, w, show = 'sizes', page = 'doc';
+  const words = () => $('line').value.trim() || START, heavy = () => ws.find((x) => x >= 600) ?? ws.at(-1);
+  function letters() { const seen = ['Il1 O0 rn m', 'àéîõü ß ø ł', '0123456789', '$ € £ % &', '“Quotes” – ( ) @']; return seen.map((t) => [['Il1 O0 rn m', 'Alike'], ['àéîõü ß ø ł', 'Accents'], ['0123456789', 'Figures'], ['$ € £ % &', 'Signs'], ['“Quotes” – ( ) @', 'Marks']].find((x) => x[0] === t)); }
+  /* A letter that looks the same with this font as without it comes from another font */
+  const shot = (font, c) => { pen.font = `400 40px ${font}`; pen.clearRect(0, 0, 64, 64); pen.fillText(c, 4, 46); return pen.getImageData(0, 0, 64, 64).data.join(); };
+  const missing = (t) => { if (f.name.startsWith('System')) return []; const g = ['monospace', 'serif', 'cursive'].filter((x) => shot(f.css, 'g') !== shot(x, 'g')); return [...new Set(t.replace(/\s/g, ''))].filter((c) => g.some((x) => wide(`"${f.name}", ${x}`, c) === wide(x, c) && shot(`"${f.name}", ${x}`, c) === shot(x, c))); };
+  const grow = () => { const t = $('line'); if (CSS.supports('field-sizing', 'content')) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+  function fall() { const t = esc(words()), li = (k, css, x = t, c = '') => `<li><small>${k}</small><span class="${c}" style="${css}">${x}</span></li>`; $('fall').innerHTML = show === 'sizes' ? [12, 14, 16, 20, 28, 40, 56].map((s) => li(`${s} px`, `font-size:${s}px`)).join('') : show === 'weights' ? ws.map((x) => li(NAMES[x], `font-size:28px;font-weight:${x}`)).join('') : letters().map(([x, k]) => li(k, 'font-size:28px', esc(x), 'wrap')).join(''); }
+  function sheet() {
+    const t = esc(words()), rows = [['Office chair', '$249.00'], ['Standing desk, 140 cm', '$685.00'], ['Desk lamp', '$59.90']];
+    $('try').className = 'try ' + page; $('try').innerHTML = page === 'doc' ? `<div class="doc"><h3>${t}</h3><p>Prices are valid from 2 March to 31 May 2027. Orders over $500 are delivered free, and you can return anything within 30 days.</p><dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>` : page === 'web' ? `<div class="bar"><span style="font-weight:var(--h)">Bellbird Trading</span><span>Shop  Contact</span></div><div class="doc"><h3>${t}</h3><p>Desks, chairs and lamps for small offices, delivered in three days.</p><span class="cta">See the prices</span></div>` : `<div class="doc">${[['INV-2046', 'Okafor and Daughters', '$2,310.00'], ['INV-2045', 'Harbour Bakery', '$418.60'], ['INV-2044', 'Bellbird Primary School', '$4,290.00'], ['INV-2043', 'Northgate Dental', '$2,480.00']].map(([a, b, c]) => `<div class="r"><span>${b}<small>${a}</small></span><span>${c}</span></div>`).join('')}<div style="display:grid"><span class="cta">Send reminders</span></div></div>`;
+  }
+  function check() { const m = missing(words()), p = $('miss'); p.className = m.length ? 'ui-small miss' : 'ui-small ui-muted'; p.textContent = m.length ? `Not in ${f.name}: ${m.slice(0, 8).join(' ')}. Another font stands in.` : `${f.name} has all the letters you typed.`; }
+  function set() { root.setProperty('--size', $('size').value + 'px'); root.setProperty('--lh', $('lh').value / 100); w = ws[+$('weight').value]; root.setProperty('--w', w); $('wn').textContent = NAMES[w]; $('weight').setAttribute('aria-valuetext', NAMES[w]); grow(); }
+  function pick(name) { f = FONTS.find((x) => x.name === name) ?? FONTS[0]; const old = w ?? 400; ws = weights(f); w = ws.reduce((a, b) => (Math.abs(b - old) < Math.abs(a - old) ? b : a)); $('weight').max = ws.length - 1; $('weight').value = ws.indexOf(w); $('weight').disabled = ws.length < 2; root.setProperty('--f', f.css); root.setProperty('--h', heavy()); $('font').value = f.name; $('use').textContent = `Use ${f.name}`; set(); fall(); sheet(); check(); }
+  $('font').innerHTML = FONTS.map((x) => `<option>${x.name}</option>`).join('');
+  $('font').onchange = () => pick($('font').value); for (const k of ['size', 'weight', 'lh']) $(k).addEventListener('input', () => { set(); if (k === 'weight') fall(); });
+  $('line').oninput = () => { if ($('line').value.includes('\n')) $('line').value = $('line').value.replace(/\s*\n\s*/g, ' '); grow(); fall(); sheet(); check(); }; $('line').onkeydown = (e) => { if (e.key === 'Enter') e.preventDefault(); }; let first = true; $('line').onfocus = () => { if (first && $('line').value === START) $('line').select(); first = false; };
+  $('show').addEventListener('ui:change', (e) => { show = e.detail.value; fall(); }); $('page').addEventListener('ui:change', (e) => { page = e.detail.value; sheet(); });
+  const small = matchMedia('(max-width: 760px)').matches, fresh = () => { $('line').value = START; $('size').value = small ? 44 : 64; $('lh').value = 115; w = 400; pick(f?.name); };
+  $('reset').onclick = () => { const was = [$('line').value, $('size').value, $('lh').value, w]; fresh(); ui.toast('Back to the start', { action: 'Undo', onAction() { [$('line').value, $('size').value, $('lh').value, w] = was; pick(f.name); } }); };
+  $('use').onclick = () => ui.toast(`${f.name} ${NAMES[w]} is now the heading font`);
+  const press = (id, v) => queueMicrotask(() => $(id).querySelector(`[data-value="${v}"]`).click());
+  fresh(); const S = ui.state; if (S === 'weights') press('show', 'weights'); if (S === 'letters') press('show', 'signs'); if (S === 'website') press('page', 'web'); if (S === 'app') press('page', 'app');
+  if (S === 'missing-letters') { $('line').value = 'Bellbird 鈴木 გამარჯობა'; $('line').oninput(); }
+  addEventListener('resize', grow);
+});
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Amount, person, then two buttons: Send or Request. Open requests stand beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Money between people who know each other: friends, flatmates, colleagues
@@ -85,6 +85,6 @@ One column: amount, person, what for, both buttons, then the requests. The quest
 - [Payments by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/payments-by-person.md) in Banking: accounts, payments and cards: People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
 - [One-page transfer form](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/one-page-transfer-form.md) in Banking: accounts, payments and cards: All fields on one page, with the balance after and the arrival time beside them.
 - [Payment link page](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.
+- Alternative to [Scam check before paying](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/scam-check-before-paying.md): Two questions before a risky payment, then advice that fits, and a button to hold it for a day.
+- Alternative to [Settle up in a group](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/settle-up-in-a-group.md): Everybody adds what they paid. You see what you owe, and the fewest payments that make it even.
 - Alternative to [Payee picker with recent faces](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/recent-payees.md) in Scheduled payments and direct debits: A row of the people you paid last. Press a face and last time's amount is ready.
-- Alternative to [Shared savings goal](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/shared-goal.md) in Savings goals: Several people fill one bar. See who put in what; taking money out needs a second yes.
-- Alternative to [Scan a QR code to pay](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/scan-qr-to-pay.md) in Paying in person with a phone: Point the camera at the shop's code, check the name and the amount, and press Pay.

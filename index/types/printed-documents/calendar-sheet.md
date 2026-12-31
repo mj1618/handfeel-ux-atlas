@@ -82,4 +82,4 @@ The settings are folded away above the page, so the paper is in view at once. Pr
 
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Pick list to tick off](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/pick-list.md): Place first, large quantities, a box to tick and room to write, in the order you walk.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice

@@ -4,14 +4,16 @@
 Keep the free nights, the prices and the listing of a place you rent out right.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: host calendar, rate calendar, pricing calendar, availability calendar for hosts, nightly price calendar, channel manager grid, multi-calendar, block dates, seasonal rates, weekend price, smart pricing, dynamic pricing, price tips, listing editor, edit your listing, manage property listing, tour listing editor, extranet.
+8 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: host calendar, rate calendar, pricing calendar, availability calendar for hosts, nightly price calendar, channel manager grid, multi-calendar, block dates, seasonal rates, weekend price, smart pricing, dynamic pricing, price tips, listing editor, edit your listing, manage property listing, tour listing editor, extranet, message timeline, automated stay messages, scheduled messages to guests, guest messaging, door code message, channel manager, yield calendar, inventory grid, rate and availability grid, rates calendar, ARI grid, stay restrictions, minimum stay, closed to arrival, bulk update rates.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If somebody rents out one place, or a few: **Host calendar, price in every day** (`host-calendar-with-side-panel`). Every night shows its price. Select nights, change them at the side.
 - If a manager looks after about five places or more: **Many places in one calendar grid** (`multi-property-calendar`). All places in one grid, and one selection changes several of them.
+- If a small hotel sells the same rooms on several websites: **Messages around a stay** (`messages-around-a-stay`). Rooms left and all prices stand under each other, and change together.
 - If prices follow summer, weekends and holidays: **Seasons and weekend prices** (`seasons-and-weekend-prices`). A few lines set the whole year. Nobody types 365 prices.
+- If every guest gets the same messages: **Rates and rooms by channel** (`rates-and-rooms-by-channel`). They go out around arrival and departure, and what is stuck is on top.
 - If hosts do not know what to ask: **Suggested prices with a reason** (`suggested-prices-with-reasons`). Each suggestion says why, and the host still decides.
 - If a listing has many parts and some are missing: **Listing editor with sections** (`listing-editor-with-sections`). The list of parts shows what is there and what is missing.
 - If hosts change a sentence or a photo now and then: **Edit the listing on the guest page** (`edit-on-guest-page`). They change what they see, where they see it, and publish together.
@@ -21,8 +23,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | What you change | Eye lands on | Best for | Goes public | On a phone |
 |---|---|---|---|---|---|
 | Host calendar, price in every day | Chosen nights of one place | The month and its prices | 1 to 4 places | On Save | Very good, sheet below |
+| Messages around a stay | What guests are told | The next message | Many stays, same words | By itself, at its hour | Very good, list then guest |
 | Many places in one calendar grid | Chosen nights of many places | Free gaps between bookings | 5 to 200 places | At once, with Undo | Usable, scrolls sideways |
 | Listing editor with sections | Any part of the listing | What is missing | New and large listings | On Save | Good, list then form |
+| Rates and rooms by channel | Rooms and price per website | Rooms left | Hotels on several websites | At once, with Undo | Usable, scrolls sideways |
 | Seasons and weekend prices | The whole year by rule | The year as bars | Prices that repeat | On Save, with a count | Good, a block per season |
 | Suggested prices with a reason | Nights that look wrong | Old and new price | Hosts unsure of prices | On Use, or by itself | Very good |
 | Edit the listing on the guest page | One part of the page | The page itself | Small changes | On Publish, together | Very good |
@@ -34,27 +38,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 A month with a price in every night. Select nights, then price or block them at the side. Best for: Anybody who rents out one place or a few, on a phone or a computer. Avoid when: There are more than about five places. Switching between months of each takes too long.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/host-calendar-with-side-panel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/host-calendar-with-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/host-calendar-with-side-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/host-calendar-with-side-panel.html)
 
-### 2. Many places in one calendar grid (`multi-property-calendar`)
+### 2. Messages around a stay (`messages-around-a-stay`)
+
+All messages to one guest on a line around arrival and departure: sent, next, or stopped, and why. Best for: Hosts who send every guest the same things: the way, the door code, how to leave. Avoid when: There are two or three stays a year. Writing by hand is quicker and warmer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/messages-around-a-stay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/messages-around-a-stay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/messages-around-a-stay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/messages-around-a-stay.html)
+
+### 3. Many places in one calendar grid (`multi-property-calendar`)
 
 Places down, nights across. Drag over several places and price or block them together. Best for: Managers with 5 to 200 places, small hotels and hostels with single rooms. Avoid when: There are one or two places. A month shows more of the year.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/multi-property-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/multi-property-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/multi-property-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/multi-property-calendar.html)
 
-### 3. Listing editor with sections (`listing-editor-with-sections`)
+### 4. Listing editor with sections (`listing-editor-with-sections`)
 
 The parts of the listing on the left, each with its content or what is missing. Best for: New listings, listings with many facts, and tours or places that several people look after. Avoid when: Somebody only wants to correct one sentence. Then the page itself is the quicker way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/listing-editor-with-sections.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/listing-editor-with-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/listing-editor-with-sections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/listing-editor-with-sections.html)
 
-### 4. Seasons and weekend prices (`seasons-and-weekend-prices`)
+### 5. Rates and rooms by channel (`rates-and-rooms-by-channel`)
+
+Kinds of room down, days across: rooms left on top, below it the price on each website. Best for: Small hotels, hostels and guest houses that sell the same rooms on several websites. Avoid when: Every place is different, or it is sold on one website only.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/rates-and-rooms-by-channel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/rates-and-rooms-by-channel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/rates-and-rooms-by-channel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/rates-and-rooms-by-channel.html)
+
+### 6. Seasons and weekend prices (`seasons-and-weekend-prices`)
 
 One line per season: dates, weekday price, weekend price. Bars show the year. Best for: Hosts and small hotels whose prices repeat every year: summer, Easter, winter, weekends. Avoid when: Prices follow demand from day to day. Then suggestions or single nights work better.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/seasons-and-weekend-prices.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/seasons-and-weekend-prices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/seasons-and-weekend-prices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/seasons-and-weekend-prices.html)
 
-### 5. Suggested prices with a reason (`suggested-prices-with-reasons`)
+### 7. Suggested prices with a reason (`suggested-prices-with-reasons`)
 
 A short list of nights: your price, a better one, and why. Use, change or keep. Best for: Hosts who do not follow the market, and tools with data about similar places. Avoid when: There is no honest data. A guess with a reason is still a guess.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/suggested-prices-with-reasons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/suggested-prices-with-reasons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/suggested-prices-with-reasons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/suggested-prices-with-reasons.html)
 
-### 6. Edit the listing on the guest page (`edit-on-guest-page`)
+### 8. Edit the listing on the guest page (`edit-on-guest-page`)
 
 The page as guests see it, with Edit on every part. Publish all changes together. Best for: Hosts who change a sentence, a photo or a price now and then and want to see the result. Avoid when: Many facts are missing, or some are never shown on the page, such as the door code.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/edit-on-guest-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/edit-on-guest-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/previews/edit-on-guest-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/holiday-rental-hosting/edit-on-guest-page.html)
@@ -75,6 +89,6 @@ The page as guests see it, with Edit on every part. Publish all changes together
 
 ## Often used with it
 
-[Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Holiday rental websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Checking guests in](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md)
+[Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Holiday rental websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Checking guests in](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Message and email templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=holiday-rental-hosting. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.json

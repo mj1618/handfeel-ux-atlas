@@ -3,7 +3,7 @@
   "name": "Chart of accounts",
   "section": "accounting",
   "job": "Find, add and tidy the accounts a business books to.",
-  "summary": "List, tree, report view, clean-up, bank accounts with their feeds, and two ways to split a transaction.",
+  "summary": "List, tree, report view, clean-up, old codes to new, bank accounts and feeds, and two ways to split.",
   "usefulness": 48,
   "aka": [
     "account tree",
@@ -18,7 +18,11 @@
     "bank sync status",
     "split transaction",
     "split transaction editor",
-    "allocation across codes"
+    "allocation across codes",
+    "account mapping",
+    "chart of accounts import",
+    "chart of accounts mapping",
+    "map old accounts to new"
   ],
   "tags": [
     "ledger",
@@ -63,6 +67,11 @@
       "if": "A bill is shared out by a fixed key, such as rent, power or phone",
       "use": "split-by-percent",
       "because": "The shares always make 100%, and the same split can be used for every next bill."
+    },
+    {
+      "if": "A company moves from another program with its own account codes",
+      "use": "old-codes-to-new",
+      "because": "Each old account gets a partner in the new list, and the totals prove that nothing got lost."
     }
   ],
   "compare": {
@@ -130,6 +139,14 @@
         "Shares always make 100%",
         "Good, bar can be dragged",
         "Medium"
+      ],
+      "old-codes-to-new": [
+        "Moving from another program",
+        "Old and new, with balances",
+        "Made from the old one",
+        "Equal totals before the move",
+        "Good, one below the other",
+        "Medium: guesses, file reading"
       ]
     }
   },
@@ -166,7 +183,9 @@
     "bank-overview-pages",
     "tree-tables",
     "line-items",
-    "integrations"
+    "integrations",
+    "imports-exports",
+    "closing-the-books"
   ],
   "sources": [
     {
@@ -239,6 +258,22 @@
       "publisher": "Fathom",
       "howUsed": "Every account is given a class that decides in which totals and subtotals it counts, and can be moved to another class later. Basis for accounts grouped by report.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Chart of Accounts Importer",
+      "url": "https://docs.frappe.io/erpnext/chart-of-accounts-importer",
+      "publisher": "Frappe",
+      "howUsed": "A list of accounts comes in from a file by a template, is shown first, and is then imported. Basis for the spreadsheet step in old-codes-to-new.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Chart of accounts",
+      "url": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/get_started/chart_of_accounts.html",
+      "publisher": "Odoo",
+      "howUsed": "Accounts have a code, a name and a type that decides where they count. Basis for the five kinds in the proof of old-codes-to-new.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -949,6 +984,116 @@
         "property"
       ],
       "origin": "sourced"
+    },
+    {
+      "id": "old-codes-to-new",
+      "name": "Match old accounts to new ones",
+      "usefulness": 31,
+      "origin": "sourced",
+      "idea": "Old accounts on the left, new ones on the right. Most are matched already, and totals must be equal.",
+      "bestFor": "A bookkeeper who moves a company over once, with 20 to 200 accounts.",
+      "avoidWhen": "The new program takes over the old list as it is, or nobody has balances to compare.",
+      "tradeoffs": {
+        "gains": [
+          "Most accounts are matched by name or number before anybody starts",
+          "Two equal totals prove that nothing was forgotten",
+          "Open ones are on top, so the work has an end"
+        ],
+        "costs": [
+          "Used once, so it is seldom worth more than a simple first version",
+          "A wrong match with the right kind still gives equal totals",
+          "Needs the balances of the old program"
+        ]
+      },
+      "seenIn": [
+        "ERPNext",
+        "Odoo"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title with both numbers: 38 old accounts, 35 new ones",
+          "Four counts that also filter: all, without a partner, to check, matched",
+          "Row: old code and name, balance, arrow, the new account as a button that opens a list",
+          "Under a guess: why it was chosen, and \"It is right\"",
+          "Beside the list: five totals old and new, with the difference",
+          "Switch to the new accounts: what each one gets",
+          "\"From a spreadsheet\" and one filled button, \"Move the books\""
+        ],
+        "flow": [
+          "Drop or paste the old list; accounts with the same code or name find their partner at once",
+          "Go through the ones without a partner: press, type two letters, Enter",
+          "Say yes to a guess, or choose another one",
+          "Add as new account, if nothing in the new list fits",
+          "When the five totals are equal, move. The page says what stands where from which day, with Undo"
+        ],
+        "behaviour": [
+          "The list to choose from has the most likely ones first and searches codes and names",
+          "Several old accounts may go to one new account",
+          "An account without a balance may be left out",
+          "An account that changes its kind, such as a cost that becomes income, is marked, because it moves profit",
+          "Rows stay in place while somebody works; they are sorted again when the filter changes",
+          "Move the books goes to the first open row if something is missing",
+          "A line in the pasted text that cannot be read is named with its number"
+        ],
+        "states": [
+          "Default: four without a partner, three to check, two totals differ",
+          "New side: the new accounts, each with the old ones in it",
+          "All equal: the totals agree and it can move",
+          "From a spreadsheet: drop or paste",
+          "Moved: what was done, and Undo"
+        ],
+        "keyboard": [
+          "Enter opens the list, typing searches, arrow keys choose, Enter takes it",
+          "The focus goes back to the row, so Tab reaches the next one",
+          "Escape closes the list"
+        ],
+        "phone": "The totals come first, then the rows: old account and balance on one line, the new account below it at full width.",
+        "a11y": [
+          "The button of a row is named after its old account",
+          "The state of the totals is a polite live region",
+          "The arrow is decoration",
+          "Differences are written as amounts, not only coloured"
+        ],
+        "copy": [
+          "\"Without a partner\", not \"unmapped\"",
+          "\"Only guessed: \"cafe\" could also mean cakes\" says why to look",
+          "\"It is right\", not \"Approve mapping\"",
+          "\"Both sides are equal\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "One old account at a time with three likely partners as buttons"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A spreadsheet with old code, new code and a check sum"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Both lists side by side, matched by dragging or by two taps"
+        }
+      ],
+      "alternatives": [
+        "closing-the-books/opening-balances",
+        "chart-of-accounts/clean-up-accounts"
+      ],
+      "states": [
+        "default",
+        "new-side",
+        "all-equal",
+        "from-a-spreadsheet",
+        "moved"
+      ],
+      "height": 1000,
+      "width": "full",
+      "apps": [
+        "accounting"
+      ]
     }
   ],
   "created": "2026-12-29"

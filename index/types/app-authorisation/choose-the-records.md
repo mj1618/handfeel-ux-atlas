@@ -3,7 +3,7 @@
 
 Search and tick the projects, pages or folders the app may touch; the rest stays closed.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Workspaces with many projects, clients, repositories, pages, folders or shops
@@ -87,4 +87,5 @@ One column: title, choice, search, list. The page scrolls, not the list. The foo
 - [Consent with a preview of your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/see-what-it-sees.md): Beside each right you see your real projects and names that the app would get.
 - [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/choose-the-rights.md): Needed rights are fixed; each extra is a switch that says what stops without it.
 - [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+- Alternative to [Open banking consent with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/bank-data-until-a-date.md): Names the data and an end date, sends you to your bank to agree, and asks before it ends.
 - Alternative to [Access per project](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/access-per-project.md) in Apps and people with access: Choose where an add-on may work: on press, in chosen projects, or everywhere.

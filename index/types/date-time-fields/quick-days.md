@@ -3,7 +3,7 @@
 
 A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Due dates, reminders and follow-ups, changed often and from a list.

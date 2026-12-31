@@ -3,7 +3,7 @@
 
 List what a balance is made of until nothing is unexplained, then two people sign.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Balance sheet accounts at month or year end: prepaid costs, loans, wages owing, tax, stock.

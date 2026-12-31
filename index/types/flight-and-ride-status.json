@@ -3,7 +3,7 @@
  "name": "Flight and ride status",
  "section": "calendar-booking",
  "job": "See where your flight or car is now, whether it is late, and what to do next.",
- "summary": "Flight status, driver on the way, inbound plane, missed connections, a shared trip and the lock screen card.",
+ "summary": "Flight status, driver on the way, every stop of a train, inbound plane, connections, shared trip, lock screen card.",
  "usefulness": 35,
  "aka": [
   "flight tracker",
@@ -18,7 +18,15 @@
   "share my trip",
   "live activity",
   "gate change",
-  "baggage belt"
+  "baggage belt",
+  "train status",
+  "live train tracker",
+  "stop list",
+  "calling points",
+  "route stops",
+  "train stops",
+  "bus stops on the way",
+  "where is my train"
  ],
  "tags": [
   "flight",
@@ -26,7 +34,10 @@
   "ride",
   "travel",
   "live",
-  "map"
+  "map",
+  "train",
+  "bus",
+  "stops"
  ],
  "decide": [
   {
@@ -38,6 +49,11 @@
    "if": "A car is coming, or somebody sits in it",
    "use": "ride-in-progress",
    "because": "Minutes, number plate and the safety button stay in view all the way."
+  },
+  {
+   "if": "A train or bus stops several times on the way",
+   "use": "every-stop-with-live-position",
+   "because": "Every stop has its time and platform, and the line shows where the train is."
   },
   {
    "if": "People open the app again and again for one fact",
@@ -110,6 +126,13 @@
     "Frequent flyer, hours before",
     "0",
     "High: plane positions, estimate"
+   ],
+   "every-stop-with-live-position": [
+    "How many stops still?",
+    "Your stop and new time",
+    "Passenger on the way",
+    "0",
+    "Medium: times per stop"
    ]
   }
  },
@@ -145,7 +168,8 @@
   "ride-booking",
   "journey-planners",
   "maps",
-  "notification-centres"
+  "notification-centres",
+  "mobile-tickets"
  ],
  "sources": [
   {
@@ -201,6 +225,14 @@
    "url": "https://www.uber.com/en-AU/ride/safety/",
    "publisher": "Uber",
    "howUsed": "Shield button during the trip, emergency call, sharing with trusted contacts, the check when a car stands still for long.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Check your train’s live status across the site",
+   "url": "https://tickets.railforums.co.uk/blog/check-live-status-across-trainsplit",
+   "publisher": "RailUK Tickets",
+   "howUsed": "Live time and platform for each stop of a journey.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -330,6 +362,10 @@
     "no-news"
    ],
    "linkedFrom": [
+    {
+     "ref": "flight-and-ride-status/every-stop-with-live-position",
+     "as": "alternative"
+    },
     {
      "ref": "flight-and-ride-status/shared-trip-page",
      "as": "alternative"
@@ -474,6 +510,129 @@
     760
    ],
    "previewPhone": "web/calendar-booking/flight-and-ride-status/previews/ride-in-progress-phone.jpg"
+  },
+  {
+   "id": "every-stop-with-live-position",
+   "name": "All stops with the train’s position",
+   "usefulness": 47,
+   "idea": "Every stop on one line with planned and real time and platform. The train moves down the line.",
+   "bestFor": "Trains, buses, trams and ferries: anything with stops in between.",
+   "avoidWhen": "The trip has no stops, like a flight or a taxi. A map or one card says more.",
+   "tradeoffs": {
+    "gains": [
+     "Says how many stops are left, also in a tunnel or at night",
+     "Delay stands at each stop, not once for the trip",
+     "Needs no map"
+    ],
+    "costs": [
+     "Long lines need folding",
+     "Does not show where the stops are"
+    ]
+   },
+   "seenIn": [
+    "RailUK Tickets"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Which train, and how fresh the news is",
+     "Headline: your stop, new time, minutes late",
+     "Below: minutes left, stops left, platform",
+     "Wake me 5 min before; tell somebody",
+     "Line from top to bottom, dark where the train has been",
+     "A stop: planned time crossed out, new time, name, platform",
+     "Train on the line, with the next stop and its minutes",
+     "Your stop larger, with “You get off here”"
+    ],
+    "flow": [
+     "Open the trip: your stop is on top",
+     "Look where the train is on the line",
+     "Turn on the alarm if you want to sleep",
+     "Open the passed stops if you ask yourself where you were",
+     "Press another stop to get off there instead, with Undo"
+    ],
+    "behaviour": [
+     "The train stands between two stops by time, not by map distance",
+     "Stops behind it are folded to one line; the last one stays",
+     "Planned time is crossed out only when the new one differs",
+     "A changed platform names both: “Platform 2, not 1”",
+     "A stop left out stays in the list, crossed out, with the way round it",
+     "Without news for 5 minutes the train turns grey and the page says when it last heard"
+    ],
+    "states": [
+     "Default: between two stops, 6 minutes late",
+     "At a stop",
+     "Platform changed",
+     "Stop left out: what to do instead",
+     "No news: the last known place",
+     "Arrived",
+     "On time: no crossed-out times"
+    ],
+    "keyboard": [
+     "Tab: from stop to stop",
+     "Enter on a stop: get off there instead",
+     "Enter on “Show 6 stops passed”: open or close them"
+    ],
+    "phone": "The same line with narrower times. The headline keeps to two rows.",
+    "a11y": [
+     "An ordered list. The place of the train is marked as the current step",
+     "The name of each stop has time and platform in it",
+     "The arrival at a stop is announced once, the movement is not",
+     "No gliding when less motion is asked for"
+    ],
+    "copy": [
+     "“Castlemaine at 9:59 am, 6 min late”",
+     "“In 38 min, after 3 more stops. Platform 1.”",
+     "“Woodend in 4 min”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same line, full width"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Next stop, minutes, and a tap on the wrist before yours"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The screen in the carriage: the next five stops, large"
+    }
+   ],
+   "alternatives": [
+    "flight-status-card",
+    "shared-trip-page",
+    "journey-planners/get-off-alert",
+    "status-trackers"
+   ],
+   "states": [
+    "default",
+    "at-a-stop",
+    "platform-changed",
+    "stop-left-out",
+    "no-news",
+    "arrived",
+    "on-time"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any",
+    "booking",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/flight-and-ride-status/every-stop-with-live-position.html",
+   "preview": "web/calendar-booking/flight-and-ride-status/previews/every-stop-with-live-position.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/calendar-booking/flight-and-ride-status/previews/every-stop-with-live-position-phone.jpg"
   },
   {
    "origin": "sourced",
@@ -841,7 +1000,12 @@
     "no-signal",
     "link-ended"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "flight-and-ride-status/every-stop-with-live-position",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/flight-and-ride-status/shared-trip-page.html",
    "preview": "web/calendar-booking/flight-and-ride-status/previews/shared-trip-page.jpg",
    "previewSize": [

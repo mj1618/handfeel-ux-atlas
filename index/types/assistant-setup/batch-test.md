@@ -3,7 +3,7 @@
 
 Run old customer questions, mark each answer good or poor, change, run again.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Before going live, and after every larger change of sources or rules.
@@ -81,6 +81,6 @@ The list alone, then one answer on the whole screen with a way back. Good opens 
 - [Fix from a wrong answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/fix-from-wrong-answer.md): Open a bad answer, see which text or rule caused it, and repair that.
 - [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
 - [Batch prompt table](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
+- Alternative to [Set of test questions with wanted answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/question-set-to-keep.md): A table of real questions, each with the answer you want, and who still has to agree.
 - Alternative to [Staged rollout](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/staged-rollout.md): Release to the team, then 10% of chats, then all, with a limit that stops it.
 - Alternative to [Check conversations one by one](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-reports/review-conversations-one-by-one.md) in AI assistant reports: Ten random conversations, one question each: did this help? Then you see if the report is right.
-- Alternative to [Prompt test table](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-test-table.md) in Prompt libraries and playgrounds: Rows are cases, columns are versions; every answer passes or fails, and the total is on top.

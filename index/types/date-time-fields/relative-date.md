@@ -3,7 +3,7 @@
 
 Set 3 days before Launch, and the date moves when Launch moves.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Dates that hang on another one: a reminder before a renewal, payment after an invoice, tasks around a launch.

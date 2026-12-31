@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say what help or format you need</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+.stage { max-width: 960px; margin: 0 auto; padding: 40px 32px 48px; }
+.cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.form { display: grid; gap: 18px; align-content: start; min-width: 0; } .form > .ui-btn { justify-self: start; }
+.two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px 56px; align-items: start; } .two > * { min-width: 0; }
+.set { border: 0; margin: 0; padding: 0; min-width: 0; } .set legend { padding: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .set > p { margin: 2px 0 12px; }
+.need { border-bottom: 1px solid var(--line); } .need .ui-choice { padding: 10px 0; } .more { padding: 0 0 16px 32px; display: grid; gap: 12px; } .more .ui-choice { padding: 4px 0; } .or { margin: 14px 0 2px; font-size: var(--fs-13); color: var(--text-muted); }
+.kept { display: grid; gap: 16px; } .kept h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .kept ul { margin: 0; padding: 0; list-style: none; } .kept li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .kept li .ui-icon { color: var(--text-muted); } .kept li small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .kept li span { overflow-wrap: anywhere; min-width: 0; } .kept p { margin: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .kept .ui-link { padding: 4px 0; }
+.ok { display: flex; gap: 8px; } .ok .ui-icon { color: var(--good); flex: none; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .stage { padding: 20px 16px 48px; } .form > .ui-btn { --_h: var(--h-xl); justify-self: stretch; } .need .ui-choice { padding: 12px 0; } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="two">
+<!-- handfeel:component:start -->
+  <form class="form" id="form" novalidate autocomplete="off"><h2 class="cap">The first time: asked once</h2>
+    <fieldset class="set"><legend>Do you need any of these for your visit?</legend><p class="ui-small ui-muted">We arrange it before you come. You do not have to say why.</p>
+      <div id="needs"></div><p class="or">or</p><div class="need" style="border:0"><label class="ui-choice"><input class="ui-check" type="checkbox" id="none"><span>No, nothing</span></label></div></fieldset>
+    <p class="ui-error" id="err" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save and continue</button></form>
+  <section aria-label="The next time"><h2 class="cap">The next time: offered again</h2><div class="kept" id="kept" tabindex="-1"></div></section>
+<!-- handfeel:component:end -->
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const sel = (id, label, list) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><span class="ui-select"><select id="${id}"><option value="">Choose</option>${list.map((x) => `<option>${x}</option>`).join('')}</select></span><p class="ui-error" id="${id}-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></div>`;
+  const ticks = (name, list) => list.map((x) => `<label class="ui-choice"><input class="ui-check" type="checkbox" name="${name}" value="${x}"><span>${x}</span></label>`).join('');
+  /* name on the form, one line of help, what opens under it, and what we then do */
+  const NEEDS = [
+    { id: 'talk', icon: 'chat', name: 'An interpreter', help: 'For a spoken or a sign language', more: sel('lang', 'Which language?', ['Arabic', 'Auslan (sign language)', 'Cantonese', 'Greek', 'Italian', 'Mandarin', 'Vietnamese', 'Another language']) + '<div class="ui-field" id="other" hidden><label class="ui-label" for="lang2">Which one?</label><input class="ui-input" id="lang2"></div>', does: 'We book one for every visit' },
+    { id: 'print', icon: 'mail', name: 'Letters in another format', help: 'Large print, braille, audio or email', more: `<div class="ui-choices" role="group" aria-label="Which format?">${ticks('format', ['Large print', 'Braille', 'Audio', 'Email I can read aloud', 'Easy words and pictures'])}</div><p class="ui-error" id="format-e" hidden>${ui.icon('alert', 'sm')}<span></span></p>`, does: 'From the next letter on' },
+    { id: 'step', icon: 'building', name: 'Step-free access', help: 'No stairs from the street to the room', does: 'We use the room on the ground floor' },
+    { id: 'time', icon: 'clock', name: 'More time, or a quiet place to wait', does: 'We book a longer visit' },
+    { id: 'own', icon: 'edit', name: 'Something else', help: 'In your own words', more: '<div class="ui-field"><label class="ui-label" for="words">What would help you?</label><textarea class="ui-textarea" id="words" rows="3" placeholder="For example: please write things down for me"></textarea><p class="ui-error" id="words-e" hidden>' + ui.icon('alert', 'sm') + '<span></span></p></div>', does: 'We ring you if we have a question' }];
+  $('needs').innerHTML = NEEDS.map((n) => `<div class="need"><label class="ui-choice"><input class="ui-check" type="checkbox" id="${n.id}" ${n.more ? `aria-controls="${n.id}-m" aria-expanded="false"` : ''}><span class="ui-choice__text"><span>${n.name}</span>${n.help ? `<span class="ui-small ui-muted">${n.help}</span>` : ''}</span></label>${n.more ? `<div class="more" id="${n.id}-m" hidden>${n.more}</div>` : ''}</div>`).join('');
+  let kept = { talk: 'Auslan (sign language)', print: 'Large print' }, when = 'Last used on 14 October 2026', still = false;
+  const formats = () => [...document.querySelectorAll('[name=format]:checked')].map((x) => x.value);
+  const look = () => { for (const n of NEEDS) { const i = $(n.id); if (n.more) { $(n.id + '-m').hidden = !i.checked; i.setAttribute('aria-expanded', i.checked); } } $('other').hidden = $('lang').value !== 'Another language'; };
+  const wrong = (id, text) => { const p = $(id + '-e'); p.hidden = !text; p.lastElementChild.textContent = text || ''; const f = $(id); if (f) text ? (f.setAttribute('aria-invalid', 'true'), f.setAttribute('aria-describedby', id + '-e')) : f.removeAttribute('aria-invalid'); return !!text; };
+  $('form').addEventListener('change', (e) => {
+    const t = e.target; $('err').hidden = true;
+    if (t === $('none') && t.checked) NEEDS.forEach((n) => { $(n.id).checked = false; }); else if (NEEDS.some((n) => $(n.id) === t) && t.checked) $('none').checked = false;
+    look(); if (t.checked && $(t.id + '-m')) $(t.id + '-m').querySelector('select, textarea, input')?.focus({ preventScroll: true });
+    if (t.id === 'lang' || !$('talk').checked) wrong('lang'); if (t.name === 'format' || !$('print').checked) wrong('format'); if (!$('own').checked) wrong('words');
+  });
+  $('words').oninput = () => wrong('words');
+  function save(e) {
+    e?.preventDefault(); const got = {}, bad = [], c = (id) => $(id).checked;
+    if (!NEEDS.some((n) => c(n.id)) && !c('none')) { $('err').hidden = false; $('err').lastElementChild.textContent = 'Tick what you need, or “No, nothing”'; $('talk').focus(); return; }
+    if (c('talk')) { got.talk = $('lang').value === 'Another language' ? $('lang2').value.trim() || 'Another language' : $('lang').value; if (wrong('lang', $('lang').value ? '' : 'Choose the language, so that we book the right person')) bad.push($('lang')); }
+    if (c('print')) { got.print = formats().join(', '); if (wrong('format', got.print ? '' : 'Tick at least one format')) bad.push(document.querySelector('[name=format]')); }
+    if (c('step')) got.step = ''; if (c('time')) got.time = ''; if (c('own')) { got.own = $('words').value.trim(); if (wrong('words', got.own ? '' : 'Write what would help, or untick it')) bad.push($('words')); }
+    if (bad.length) return bad[0].focus(); kept = got; when = 'Saved just now'; still = false; draw(); if (e) { $('kept').focus({ preventScroll: true }); $('kept').scrollIntoView({ block: 'nearest' }); ui.toast('Saved. We ask again only to check'); }
+  }
+  $('form').onsubmit = save;
+  function draw() {
+    const l = NEEDS.filter((n) => n.id in kept), k = $('kept');
+    k.innerHTML = `<div><h3>${l.length ? 'Is this still what you need?' : 'Still nothing you need?'}</h3><p class="ui-small ui-muted">For your visit on Tuesday 12 January. ${when}</p></div>${l.length ? `<ul>${l.map((n) => `<li>${ui.icon(n.icon)}<span>${n.id === 'own' ? `“${esc(kept.own)}”` : n.id === 'talk' ? `Interpreter: ${esc(kept.talk)}` : n.id === 'print' ? `Letters: ${esc(kept.print.charAt(0).toLowerCase() + kept.print.slice(1))}` : n.name}<small>${n.does}</small></span></li>`).join('')}</ul>` : ''}${still ? `<p class="ok">${ui.icon('check-circle')}<span>${l.length ? 'Arranged for 12 January, as before' : 'Noted. You can tell us at any time'}</span></p>` : `<div class="acts"><button class="ui-btn" type="button" data-yes>${l.length ? 'Yes, the same again' : 'Yes, nothing'}</button><button class="ui-btn ui-btn--ghost" type="button" data-change>Change it</button></div>`}<p class="ui-small ui-muted">Seen by the people who run your visit, nobody else. <button class="ui-link" type="button" data-del>Remove it</button></p>`;
+  }
+  function fill() { NEEDS.forEach((n) => { $(n.id).checked = n.id in kept; }); if (kept.talk) { const o = [...$('lang').options].some((x) => x.text === kept.talk); $('lang').value = o ? kept.talk : 'Another language'; if (!o) $('lang2').value = kept.talk; } document.querySelectorAll('[name=format]').forEach((x) => { x.checked = (kept.print || '').split(', ').includes(x.value); }); $('words').value = kept.own || ''; $('none').checked = !Object.keys(kept).length; look(); }
+  $('kept').onclick = (e) => { const t = e.target; if (t.closest('[data-yes]')) { still = true; draw(); $('kept').focus({ preventScroll: true }); ui.say('Arranged as before'); } if (t.closest('[data-change]')) { fill(); $('needs').querySelector('input:checked')?.focus(); $('form').scrollIntoView({ block: 'nearest' }); } if (t.closest('[data-del]')) { const was = kept, w = when; kept = {}; when = 'Nothing is kept'; draw(); $('kept').focus({ preventScroll: true }); ui.toast('Removed', { action: 'Undo', onAction() { kept = was; when = w; draw(); } }); } };
+  const S = hf.preview && ui.state === 'default' ? 'some-ticked' : ui.state, tick = (...a) => { a.forEach((x) => { $(x).checked = true; }); look(); };
+  if (S === 'some-ticked') { tick('talk', 'step'); $('lang').value = 'Auslan (sign language)'; }
+  if (S === 'own-words') { tick('own'); $('words').value = 'I read lips. Please face me when you speak, and write down any numbers.'; kept = { own: $('words').value }; }
+  if (S === 'language-missing') { tick('talk'); wrong('lang', 'Choose the language, so that we book the right person'); }
+  if (S === 'nothing-needed') { tick('none'); kept = {}; } if (S === 'same-again') still = true;
+  draw();
+});
+</script>
+</body>
+</html>

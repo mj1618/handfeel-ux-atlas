@@ -3,7 +3,7 @@
 
 Firms grouped by who looks after them, with people, open deals and last contact.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 2 to 50 who sell to firms and share them out
@@ -92,3 +92,4 @@ Groups stay as headings. Each firm is a card with name, kind and city, people, o
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 - Alternative to [Leads by score](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/leads-by-score.md): The likeliest buyer on top with the reason, and Call, Later or Not a fit beside it.
 - Alternative to [Clients with their projects](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios/clients-with-projects.md) in Project portfolios: One line per client with what is open; open it to see the projects that run for them.
+- Alternative to [Fill in missing company facts (data enrichment)](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/fill-in-missing-facts.md): Empty facts are looked up from the web address; you see the source and accept row by row.

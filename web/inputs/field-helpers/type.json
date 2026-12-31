@@ -2,9 +2,9 @@
   "id": "field-helpers",
   "name": "Fields for hard-to-type things",
   "section": "inputs",
-  "job": "Get a number, an address or contact details right the first time.",
-  "summary": "Confirm field, read back, serial number, scan, where to find it, split input, contact details, emergency contact.",
-  "usefulness": 38,
+  "job": "Get a number, an address, details or a need right the first time, with little typing.",
+  "summary": "Autofill, contact details, confirm, serial number, split input, network address, help needed, scan and more.",
+  "usefulness": 52,
   "aka": [
     "confirm email",
     "repeat field",
@@ -20,7 +20,27 @@
     "emergency contact",
     "next of kin",
     "contact preferences",
-    "barcode field"
+    "barcode field",
+    "autofill",
+    "form fill",
+    "password autofill",
+    "saved details",
+    "credential suggestions",
+    "conditional UI",
+    "passkey in autofill",
+    "save password prompt",
+    "save address prompt",
+    "accessibility needs",
+    "reasonable adjustments",
+    "support needs",
+    "interpreter request",
+    "alternative format request",
+    "large print",
+    "IP address field",
+    "IP input",
+    "CIDR input",
+    "subnet field",
+    "network address field"
   ],
   "tags": [
     "forms",
@@ -28,7 +48,10 @@
     "numbers",
     "codes",
     "scan",
-    "contact"
+    "contact",
+    "autofill",
+    "accessibility",
+    "network"
   ],
   "decide": [
     {
@@ -70,6 +93,21 @@
       "if": "You need another person to ring in a crisis",
       "use": "emergency-contact",
       "because": "It asks for the person, their phone and who they are, in the order you will ring."
+    },
+    {
+      "if": "People have typed the same details before: name, address, login or card",
+      "use": "saved-details-offered",
+      "because": "One press fills the whole group. Mark the fields rightly and the browser does it for you."
+    },
+    {
+      "if": "Somebody comes to you, or you write to them, and may need an interpreter, large print or a lift",
+      "use": "help-you-need",
+      "because": "A short list plus their own words, asked once. Next time they only confirm."
+    },
+    {
+      "if": "An address opens access or sets up a network",
+      "use": "network-address-with-range",
+      "because": "First, last and how many are read before it is saved. A wrong size is seen at once."
     }
   ],
   "compare": {
@@ -127,6 +165,24 @@
         "Three answers per person",
         "Somebody who will ring",
         "Good"
+      ],
+      "saved-details-offered": [
+        "Typing slips, forgotten parts",
+        "Less: one press",
+        "Right field names, or a store",
+        "Best there: strip above the keyboard"
+      ],
+      "help-you-need": [
+        "Needs that nobody asked about",
+        "A few ticks, once",
+        "Somebody who arranges it",
+        "Good, one column"
+      ],
+      "network-address-with-range": [
+        "Wrong size, impossible numbers",
+        "None, a look at the range",
+        "Nothing",
+        "Good, the range as rows"
       ]
     }
   },
@@ -137,7 +193,9 @@
     "Unit as a list, or as plain text when there is only one",
     "The help picture beside the box instead of under it on a wide screen",
     "Counter \"9 of 16\" in the label or under the box",
-    "Preferred way as radio buttons, or as a list when there are more than four"
+    "Preferred way as radio buttons, or as a list when there are more than four",
+    "Where the suggestion stands: under the field, in a strip above the keyboard, or in a sheet",
+    "The support question as part of a booking form, or in the profile"
   ],
   "pitfalls": [
     "Asking for everything twice. Keep it for the one answer whose mistake cannot be mended later.",
@@ -149,7 +207,11 @@
     "Saying only \"invalid\". Say how many characters there are and how many there should be.",
     "A picture of the number that shows another version of the card or label than people have.",
     "Asking for a phone number without saying what it is for, or offering a way to be reached that nobody will use.",
-    "Asking for \"next of kin\". It is unclear, and some people have none. Ask who to ring, and accept nobody."
+    "Asking for \"next of kin\". It is unclear, and some people have none. Ask who to ring, and accept nobody.",
+    "Boxes without the right autocomplete names, or one address cut into odd parts: autofill then fails or fills the wrong box.",
+    "Asking for a diagnosis. Ask what would help, and say who sees the answer.",
+    "Asking about help and then not arranging it. Name what happens next beside each answer.",
+    "Taking 10.24.18.7/16 without a word: it opens 65,536 addresses, not one."
   ],
   "usedIn": [
     "checkouts",
@@ -157,7 +219,10 @@
     "patient-forms",
     "traveller-details",
     "my-bookings-pages",
-    "payment-fields"
+    "payment-fields",
+    "sign-in",
+    "event-pages",
+    "domain-settings"
   ],
   "goesWith": [
     "text-fields",
@@ -166,7 +231,11 @@
     "form-validation",
     "form-layouts",
     "address-fields",
-    "field-labels"
+    "field-labels",
+    "sign-in",
+    "payment-fields",
+    "patient-forms",
+    "domain-settings"
   ],
   "sources": [
     {
@@ -224,9 +293,212 @@
       "howUsed": "A component for one code spread over several boxes. Shows that the pattern is shipped, not how it behaves.",
       "accessed": "2026-12-31",
       "verified": true
+    },
+    {
+      "title": "Fill out forms automatically in Chrome",
+      "url": "https://support.google.com/chrome/answer/142893",
+      "publisher": "Google",
+      "howUsed": "What browsers save and fill: logins, payments, contact details, identity papers. Each can be turned off.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "HTML attribute: autocomplete",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete",
+      "publisher": "MDN",
+      "howUsed": "The names that tell the browser what a field holds, sections for two addresses, and webauthn for passkeys.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Payment and address form best practices",
+      "url": "https://web.dev/articles/payment-and-address-form-best-practices",
+      "publisher": "web.dev",
+      "howUsed": "Stable names, one box for the card number, no home-made selects.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Sign in with a passkey through form autofill",
+      "url": "https://web.dev/articles/passkey-form-autofill",
+      "publisher": "web.dev",
+      "howUsed": "Passkeys offered in the same list as saved passwords.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Choose alternative contact formats",
+      "url": "https://design-system.dwp.gov.uk/patterns/alternative-formats",
+      "publisher": "DWP Design System",
+      "howUsed": "Ask which format somebody needs, such as large print, braille or sign language. Needs may change.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Ask users about disabilities and health conditions",
+      "url": "https://github.com/nhsuk/nhsuk-service-manual-community-backlog/issues/421",
+      "publisher": "NHS service manual community",
+      "howUsed": "The talk about what to ask, and not raising hopes that cannot be met.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "VPC CIDR blocks",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
+      "publisher": "Amazon Web Services",
+      "howUsed": "A size of /16 is 65,536 addresses, /28 is 16.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "CIDR.xyz",
+      "url": "https://cidr.xyz/",
+      "publisher": "Magic Monad",
+      "howUsed": "First, last and count shown while the address is typed.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "IP input",
+      "url": "https://raw.githubusercontent.com/siemens/element/main/docs/components/forms-inputs/ip-input.md",
+      "publisher": "Siemens Element",
+      "howUsed": "One field with a check for version 4 and 6, with or without the size.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Subnet CIDR blocks",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html",
+      "publisher": "Amazon Web Services",
+      "howUsed": "Five addresses in each network are kept back by the platform.",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "variants": [
+    {
+      "id": "saved-details-offered",
+      "name": "Autofill suggestions at the field",
+      "usefulness": 52,
+      "idea": "Press the field, choose a saved set, and the whole group of fields is filled at once.",
+      "bestFor": "Every form with a name, an address, a login or a card",
+      "avoidWhen": "The details belong to somebody else each time, as at a front desk",
+      "tradeoffs": {
+        "gains": [
+          "A whole form in two presses",
+          "No slips in long numbers",
+          "The browser does most of it for nothing"
+        ],
+        "costs": [
+          "An old address is filled in as easily as the right one",
+          "On a shared computer it shows the details of others"
+        ]
+      },
+      "seenIn": [
+        "Chrome",
+        "Android autofill",
+        "Passkeys in the sign-in field"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "An ordinary form",
+          "List under the pressed field: icon, the value for this field in bold, two other values of the set below it. Last line: Manage saved details",
+          "After choosing: every filled field has a tint, and under the group stands Filled from Home, Undo",
+          "Sign-in: the same list holds passkeys (Passkey on this device) and passwords (dots)",
+          "Card: the last four digits and the end date. The security code stays empty",
+          "After Continue: one question with what would be saved, Save details and Not now"
+        ],
+        "flow": [
+          "Press or tab into a field: the list opens. Nothing is chosen yet",
+          "Point at a set, or press Down: its values show in grey in all empty fields",
+          "Choose: the group is filled and the focus goes to the button, or to the first field that is still empty",
+          "Passkey: choosing asks for fingerprint, face or screen lock and signs in. The password field goes away",
+          "Continue with details that are new: “Save these details for next time?” If only one or two values of a set differ: “Change this in Home too?”"
+        ],
+        "behaviour": [
+          "First give each field its right autocomplete name (name, email, tel, street-address, postal-code, username webauthn, cc-number). Then browser and phone do all of this. Build your own list only for details your product keeps",
+          "Turn the list of the browser off where your own opens, so that never two stand above each other",
+          "Typing narrows the list to what starts that way. No match: the list goes away without a word",
+          "What somebody typed by hand is not overwritten, except in the field where they chose",
+          "A tint goes away when that field is changed",
+          "Undo brings back what stood there before, field by field",
+          "The offer to save comes once, after the form is sent. Never while typing, and not again after Not now",
+          "Never fill hidden fields, and never save the security code of a card"
+        ],
+        "states": [
+          "Open: two saved sets",
+          "Filled: tinted fields and Undo",
+          "Offer to save: something new",
+          "Offer to change: a set with one new value",
+          "Nothing saved: an ordinary form, no empty list",
+          "Sign-in: passkey first, then passwords"
+        ],
+        "keyboard": [
+          "Down and Up: through the sets",
+          "Enter: take it",
+          "Escape: close the list and keep typing",
+          "Tab: go on without choosing"
+        ],
+        "phone": "A strip above the keyboard with one button for each set, to be pushed sideways. For sign-in a sheet from the bottom with the saved accounts and Type it instead.",
+        "a11y": [
+          "The field is a combobox with a list. The focus stays in the field",
+          "That fields were filled is announced once: Filled from Home",
+          "The tint is not the only sign: the line below says it too"
+        ],
+        "copy": [
+          "Name sets by what people call them: Home, Work",
+          "“Save these details for next time?” with the details under it",
+          "“Type it instead” is always there"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Strip above the keyboard. For logins a sheet with the saved accounts"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "As on a phone, or the list under the field with a keyboard"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Sign in with the phone: it fills the details in there"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Address from the phone, one press"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Never saves. A code from the phone fills the form"
+        }
+      ],
+      "alternatives": [
+        "address-fields/saved-first",
+        "password-vaults/fill-in-panel",
+        "dependent-fields/autofill-from-record",
+        "sign-in/passkey-first"
+      ],
+      "states": [
+        "default",
+        "filled",
+        "offer-to-save",
+        "offer-to-change",
+        "nothing-saved",
+        "sign-in"
+      ],
+      "height": 640,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
     {
       "id": "contact-details",
       "name": "Contact details section",
@@ -1022,6 +1294,239 @@
         "camera-off"
       ],
       "height": 560,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "help-you-need",
+      "name": "Support needs question (help or format)",
+      "usefulness": 30,
+      "idea": "Tick an interpreter, large print or step-free access, or write it. Next time you only confirm.",
+      "bestFor": "Appointments, courses, events, interviews, schools and public services",
+      "avoidWhen": "Nobody would act on the answer",
+      "tradeoffs": {
+        "gains": [
+          "Help is ready before the person arrives",
+          "Nobody has to explain themselves at every visit",
+          "Own words catch what no list has"
+        ],
+        "costs": [
+          "Sensitive details that need care and a reason to keep them",
+          "Every line on the list is a promise"
+        ]
+      },
+      "seenIn": [
+        "DWP Design System"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Question: Do you need any of these for your visit? Under it: We arrange it before you come. You do not have to say why",
+          "Boxes with a line of help: An interpreter, Letters in another format, Step-free access, More time or a quiet place, Something else",
+          "Under a ticked box its own question: which language, which formats, or a field for own words",
+          "After the word or: No, nothing",
+          "The next time: Is this still what you need? with each need, what happens about it, Yes the same again, Change it",
+          "Last line: who sees it, and Remove it"
+        ],
+        "flow": [
+          "Tick what you need. Its question opens under it with the focus in it",
+          "Save and continue",
+          "At the next booking the kept needs are shown. One press confirms them",
+          "Change it opens the same list, filled in"
+        ],
+        "behaviour": [
+          "Ask what would help, never which illness or disability",
+          "Offer only what you can arrange. Beside each kept need stands what happens: We book one for every visit",
+          "No, nothing unticks the rest, and ticking a need unticks it. An untouched list is not an answer",
+          "Formats can be several at once. Language is one, with Another language as free text",
+          "Kept needs are shown with the day they were last used, and asked about again at each booking, because needs change",
+          "They go to the people who run the visit, with the booking, not into a note that nobody opens",
+          "Remove it works at once, with Undo"
+        ],
+        "states": [
+          "First time",
+          "Ticked with its question open",
+          "Own words",
+          "Language missing: said at that question",
+          "Nothing needed: next time “Still nothing you need?”",
+          "The same again: arranged, with the date"
+        ],
+        "keyboard": [
+          "Tab and Space through the boxes",
+          "After ticking, the focus is in the new question",
+          "Enter: save"
+        ],
+        "phone": "One column with full-width rows. The next time only the kept needs are shown, with the two buttons.",
+        "a11y": [
+          "A fieldset with the question as its legend",
+          "A box that opens a question says so (aria-expanded)",
+          "Errors stand at the question and take the focus",
+          "This page above all must work with a screen reader, large text and the keyboard"
+        ],
+        "copy": [
+          "“You do not have to say why.”",
+          "Short words: Easy words and pictures, not Easy Read format",
+          "“Seen by the people who run your visit, nobody else.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list. The reminder before the visit names what was arranged"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Do you need an interpreter or any other help?” asked by the person on the phone and typed in here"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Language first, on the first screen"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "The same boxes on the letter, in large print"
+        }
+      ],
+      "alternatives": [
+        "traveller-details/say-what-help-you-need",
+        "patient-forms/front-desk-registration",
+        "checkboxes-switches/none-of-these",
+        "contact-details"
+      ],
+      "states": [
+        "default",
+        "some-ticked",
+        "own-words",
+        "language-missing",
+        "nothing-needed",
+        "same-again"
+      ],
+      "height": 680,
+      "width": "container",
+      "apps": [
+        "health",
+        "booking",
+        "education",
+        "hr"
+      ]
+    },
+    {
+      "id": "network-address-with-range",
+      "name": "IP address and network field (CIDR)",
+      "usefulness": 28,
+      "idea": "Type an address with its size and read the first, the last and how many it covers.",
+      "bestFor": "Firewall rules, allowed networks, cloud networks, routers",
+      "avoidWhen": "Home users only need “this device”: offer a button for it",
+      "tradeoffs": {
+        "gains": [
+          "A wrong digit in the size is seen before it opens too much",
+          "No table or calculator needed",
+          "Pasted addresses just work"
+        ],
+        "costs": [
+          "People must know that a smaller number means more addresses",
+          "Version 6 ranges are too large to picture"
+        ]
+      },
+      "seenIn": [
+        "Siemens Element",
+        "CIDR.xyz"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "One field in even letters, for address and size: 10.24.0.0/16",
+          "Under it the range in large letters: the fixed part bold, the free part tinted (0–255)",
+          "Three figures: First, Last, Covers",
+          "Size: minus, a list from /32 to /0 with the number of addresses, plus",
+          "A notice when the range is wider than usual or the address does not stand at its start",
+          "Separate: Is this address inside? with a yes or no",
+          "Second form, for one address without a size: four boxes with dots between them"
+        ],
+        "flow": [
+          "Type or paste. As soon as it can be read, the range follows at every key",
+          "Minus halves it, plus doubles it. The address stays",
+          "An address inside a range (10.24.18.7/16): choose Only 10.24.18.7 or All of 10.24.0.0/16",
+          "Leave the field: what is wrong is said, with the number that is wrong"
+        ],
+        "behaviour": [
+          "Without a size it is one address (/32, or /128 for version 6)",
+          "Spaces are taken out. Nothing else is changed without asking",
+          "From /14 on (262,144 addresses) there is a notice, with a smaller size to press. Set the limit to what is usual in your product",
+          "0.0.0.0/0 is named in words: every address there is",
+          "Both versions go into the same field. Version 6 is counted in networks of /64",
+          "If your platform keeps some addresses for itself, show the usable number too: some clouds keep five in each network",
+          "Four boxes: a third digit, the dot or Space goes on, Backspace in an empty box goes back, and a pasted address fills all four"
+        ],
+        "states": [
+          "Read: range and figures",
+          "Not at the start: two ways out",
+          "Too wide: a notice with a smaller size",
+          "Everyone: 0.0.0.0/0",
+          "One address",
+          "IPv6",
+          "Cannot be read: the range goes away and the field says why"
+        ],
+        "keyboard": [
+          "Up and Down in the field: one size wider or narrower",
+          "Tab: field, then the size",
+          "Four boxes: dot, arrows and Backspace move between them"
+        ],
+        "phone": "The figures become three rows with the values at the right. The four boxes share the width. Use the ordinary keyboard, as the number pad has no slash.",
+        "a11y": [
+          "One text field with one label. The figures are a description list",
+          "Up and Down announce the new size and count",
+          "The four boxes are a group named by the question, each with its place: First number"
+        ],
+        "copy": [
+          "“Each number goes up to 255. The third is 300”",
+          "“10.24.18.7 stands inside this range, not at its start”",
+          "Say how many addresses, not netmask or prefix length"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Field on top, the three figures as rows"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Four boxes in the settings of the system"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The command repeats first, last and count, and asks before a very wide range"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Four boxes with a number pad"
+        }
+      ],
+      "alternatives": [
+        "domain-settings/ip-allow-list",
+        "split-input",
+        "serial-number-field"
+      ],
+      "states": [
+        "default",
+        "not-at-the-start",
+        "too-wide",
+        "everyone",
+        "one-address",
+        "ipv6",
+        "cannot-be-read"
+      ],
+      "height": 620,
       "width": "container",
       "apps": [
         "any"

@@ -3,7 +3,7 @@
 
 Type or paste the old closing balances until debits and credits are equal.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first day in a new accounting system, and companies taken over from another one.
@@ -79,3 +79,4 @@ The code goes away and the two columns stay. The bar at the bottom shows only th
 - [Journal entry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/journal-entry-form.md) in Financial reports and ledgers: Lines with debit and credit that must come out equal; what is missing is always shown.
 - [Accounts list with type tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/accounts-list-with-type-tabs.md) in Chart of accounts: One flat list with code, type, tax and balance; tabs show one type at a time.
 - [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- Alternative to [Match old accounts to new ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/old-codes-to-new.md) in Chart of accounts: Old accounts on the left, new ones on the right. Most are matched already, and totals must be equal.

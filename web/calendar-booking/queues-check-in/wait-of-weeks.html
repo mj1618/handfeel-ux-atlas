@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting list status for care</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; }
+.page { width: min(620px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.big { margin-top: 20px; font: var(--fw-strong) 44px/50px var(--font-display); letter-spacing: -.028em; text-wrap: balance; } .lead { margin-top: 8px; font-size: 18px; line-height: 26px; }
+.weeks { margin: 32px 0 28px; } .weeks__t { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); } .weeks__t i { position: absolute; inset-block: 0; border-radius: 7px; } .weeks__t .is-done { left: 0; background: var(--accent); } .weeks__t .is-likely { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); box-shadow: inset 0 0 0 1.5px var(--accent); } .weeks__t .is-late { background: var(--warn); border-radius: 0 7px 7px 0; }
+.weeks__k { position: relative; display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: var(--fs-13); line-height: 18px; } .weeks__k > * { min-width: 0; } .weeks__k > :last-child { text-align: end; } .weeks__k small { display: block; font-size: inherit; color: var(--text-muted); }
+.facts { margin: 0; padding: 0; list-style: none; } .facts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); } .facts li:last-child { border-bottom: 1px solid var(--line); } .facts b { font-weight: var(--fw-strong); }
+.box { margin-top: 20px; padding: 20px; border-radius: var(--r-lg); background: var(--wash-accent); } .box h2 { font: var(--fw-strong) 18px/26px var(--font-display); } .box .big { margin: 0; font-size: 32px; line-height: 40px; } .box p + p { margin-top: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; } .note { margin-top: 20px; } .now { margin-top: 12px; }
+@media (max-width: 640px) { .page { width: calc(100% - 32px); padding-block: 20px 32px; } .big { font-size: 34px; line-height: 40px; margin-top: 16px; } .acts > .ui-btn { flex: 1 1 100%; } }
+@media (max-width: 480px) { .facts .is-press { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+</style>
+</head>
+<body>
+<main class="page"><p class="fine" id="where"></p><div id="view"></div><p class="fine note" id="end">Example data, not medical advice.</p></main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="worse"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">What has changed?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What has changed" id="how">
+<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="more" checked><span class="ui-choice__text"><span>It hurts more, but I manage</span></span></label>
+<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="life"><span class="ui-choice__text"><span>I can no longer work, sleep or walk as before</span></span></label>
+<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="now"><span class="ui-choice__text"><span>It is sudden, or I feel very unwell</span></span></label></div>
+<div class="ui-alert ui-alert--bad" id="urgent" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Do not wait for us</p><p>Call emergency services, or go to the nearest emergency department now. You keep your place here.</p></div></div>
+<div class="ui-field" id="say"><label class="ui-label" for="txt">In your words <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="txt" rows="3"></textarea></div>
+<p class="fine" id="then">A nurse reads this today and calls you by Tuesday, 5 pm. You keep your place.</p></div>
+<div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" data-ui-close="send" id="send">Tell the clinic</button></div></dialog>
+
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="quit"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Leave the waiting list?</h2></div><div class="ui-dialog__body"><p>Your place goes to somebody else, and Dr Osei gets a note. You can come back to the same place until 11 January.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus type="button">Stay on the list</button><button class="ui-btn ui-btn--danger" data-ui-close="yes" type="button">I no longer need it</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), D = ui.date, s = ui.state, today = D.today();
+const day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, inWeeks = (n) => day(D.addDays(today, n * 7));
+/* been = weeks waited, usual = most people are seen between these weeks, left = weeks still to go */
+const S = { mode: 'wait', been: 7, usual: [10, 12], left: [3, 5], level: 'Soon', soon: true, told: false, off: false };
+if (s === 'told') S.told = true;
+if (s === 'moved-up') Object.assign(S, { level: 'Urgent', usual: [8, 9], left: [1, 2], moved: true });
+if (s === 'longer') Object.assign(S, { been: 14, left: [2, 4], late: true });
+if (s === 'still-needed') S.mode = 'ask'; if (s === 'date-offered') S.mode = 'offer'; if (s === 'left') S.mode = 'left';
+function bar() {
+  const max = S.late ? S.been + S.left[1] : S.usual[1], pc = (n) => `${(n / max) * 100}%`;
+  return `<div class="weeks" role="img" aria-label="You have waited ${S.been} weeks. Most people are seen in week ${S.usual[0]} to ${S.usual[1]}."><div class="weeks__t">${S.late ? `<i class="is-late" style="left:${pc(S.usual[1])};width:${pc(S.been - S.usual[1])}"></i><i class="is-likely" style="left:${pc(S.been + S.left[0])};right:0"></i>` : `<i class="is-likely" style="left:${pc(S.usual[0])};right:0"></i>`}<i class="is-done" style="width:${pc(S.late ? S.usual[1] : S.been)};${S.late ? 'border-radius:7px 0 0 7px' : ''}"></i></div>
+  <div class="weeks__k" aria-hidden="true"><span>Week ${S.been}<small>You are here</small></span><span>${S.late ? `Week ${S.been + S.left[0]} to ${S.been + S.left[1]}<small>Now expected</small>` : `Week ${S.usual[0]} to ${S.usual[1]}<small>Most people are seen</small>`}</span></div></div>`;
+}
+const rows = () => `<ul class="facts">
+  <li class="is-press"><span><b>Has it got worse?</b><p class="fine">Tell us. A nurse checks if you should be seen sooner.</p></span><button class="ui-btn ui-btn--lg" type="button" data-ui-dialog="worse" id="b-worse">It has got worse</button></li>
+  <li><span><b id="sn">I can come at short notice</b><p class="fine">We text when somebody cancels. No answer costs nothing.</p></span><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="soon" aria-labelledby="sn" ${S.soon ? 'checked' : ''}></li>
+  <li><span><b>Your urgency: ${S.level}</b><p class="fine">${S.level === 'Soon' ? '8 in 10 people marked Soon are seen within 12 weeks. More urgent people can go before you, so we show no place number.' : 'Changed today by nurse Hana Sato, after your call. Your 7 weeks still count.'}</p></span></li></ul>
+  <div class="acts"><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-ui-dialog="quit" style="margin-left:-12px">I no longer need this</button></div>`;
+function draw(to) {
+  $('#where').textContent = `Elm Street Clinic, knee specialist. On the list since ${day(D.addDays(today, -S.been * 7))}.`;
+  const [a, b] = S.left, v = $('#view');
+  if (S.mode === 'left') v.innerHTML = '<h1 class="big" tabindex="-1">You are off the list</h1><p class="lead">Dr Osei knows. If it comes back, you can have the same place until 11 January.</p><div class="acts"><button class="ui-btn ui-btn--lg" id="again" type="button">Put me back</button></div>';
+  else if (S.mode === 'booked') v.innerHTML = '<h1 class="big" tabindex="-1">See you on 19 January</h1><p class="lead">Tuesday, 9:30 am, with Dr Alexandra Papadopoulos. Elm Street Clinic, level 2.</p><div class="acts"><button class="ui-btn ui-btn--lg" id="undo" type="button">I cannot come after all</button></div>';
+  else if (S.mode === 'offer') v.innerHTML = `<h1 class="big" tabindex="-1">We have a date for you</h1><div class="box"><p class="big">Tue 19 January, 9:30 am</p><p>Dr Alexandra Papadopoulos, level 2. About 40 minutes.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="take" type="button">I will come</button><button class="ui-btn ui-btn--xl" id="other" type="button">I need another date</button></div></div><p class="fine now">Please answer by Mon 4 January. You keep your place if you ask for another date.</p>`;
+  else v.innerHTML = `${S.mode === 'ask' ? '<div class="box" id="ask"><h2>Do you still need this appointment?</h2><p class="fine">We ask everybody every 8 weeks. If you do not answer, you stay on the list.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="yes" type="button">Yes, keep my place</button><button class="ui-btn ui-btn--lg" type="button" data-ui-dialog="quit">No longer</button></div></div>' : ''}
+    ${S.told ? `<div class="ui-alert ui-alert--info" style="margin-top:20px" tabindex="-1" id="told">${ui.icon('phone')}<div class="ui-alert__body"><p class="ui-alert__title">A nurse calls you by Tuesday, 5 pm</p><p>You told us today that it got worse. The number is 03 5550 0142.</p></div></div>` : ''}
+    <h1 class="big" tabindex="-1">About ${a} to ${b} weeks left</h1><p class="lead">${S.late ? `You have waited ${S.been} weeks. That is longer than usual, and we are sorry. One of our two specialists is away until February.` : S.moved ? `You were moved up today. Expect a date between ${inWeeks(a)} and ${inWeeks(b)}.` : `So probably between ${inWeeks(a)} and ${inWeeks(b)}. We text you the date at least 10 days before.`}</p>${bar()}
+    ${S.late ? `<div class="box" style="margin:0 0 24px"><h2>Northgate Clinic has a shorter wait</h2><p>About 1 to 2 weeks, 6 km from here. Your 14 weeks count there too.</p><div class="acts"><button class="ui-btn ui-btn--lg" id="move" type="button" ${S.asked ? 'aria-disabled="true"' : ''}>${S.asked ? 'Asked. They answer in 2 days' : 'Ask to move there'}</button></div></div>` : ''}${rows()}`;
+  if (to) { const n = $(to); n?.focus({ focusVisible: false }); if (n) ui.settle(n); }
+}
+$('#how').addEventListener('change', () => { const now = $('[name=w]:checked').value === 'now'; $('#urgent').hidden = !now; $('#say').hidden = $('#then').hidden = $('#send').hidden = now; });
+$('#worse').addEventListener('close', () => { if ($('#worse').returnValue !== 'send') return; S.told = true; draw('#told'); ui.say('Sent. A nurse calls you by Tuesday, 5 pm.'); });
+$('#quit').addEventListener('close', () => { if ($('#quit').returnValue === 'yes') { S.was = S.mode; S.mode = 'left'; draw('h1'); } });
+$('#view').addEventListener('change', (e) => { if (e.target.id === 'soon') { S.soon = e.target.checked; ui.toast(S.soon ? 'We text you when somebody cancels' : 'You only get your own date'); } });
+$('#view').addEventListener('click', (e) => {
+  const id = e.target.closest('button')?.id;
+  if (id === 'again') { S.mode = 'wait'; draw('h1'); ui.toast('You are back, with your 7 weeks'); }
+  if (id === 'yes') { S.mode = 'wait'; draw('h1'); ui.toast('Thank you. You keep your place'); }
+  if (id === 'take') { S.mode = 'booked'; draw('h1'); }
+  if (id === 'undo') { S.mode = 'offer'; draw('h1'); }
+  if (id === 'other') { S.mode = 'wait'; S.left = [4, 5]; draw('h1'); ui.toast('You get another date. You keep your place', { action: 'Undo', onAction() { S.mode = 'offer'; S.left = [3, 5]; draw('h1'); } }); }
+  if (id === 'move' && !S.asked) { S.asked = true; draw('#move'); }
+});
+draw();
+</script>
+</body>
+</html>

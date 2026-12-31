@@ -161,12 +161,12 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Property grid `property-grid` | component | 30 | built | `side-panels` | 2 of 2 | Every setting of a thing as a name and a value to edit |
 | Lock a record `record-lock` | element | 30 | mapped |  | 0 of 3 | Close a reviewed record against change; unlocking needs the right and sometimes a reason |
 | Pause live updates `refresh-paused` | component | 30 | reviewed | `data-tables` `log-explorers` | 2 of 2 | Stop the rows from moving while someone reads |
-| Scenarios `scenario-manager` | screen | 30 | mapped |  | 0 of 2 | Named sets of inputs to swap and compare |
+| Scenarios `scenario-manager` | screen | 30 | built | `budgets-forecasts` | 1 of 3 | Named sets of inputs to swap and compare |
 | Sheet tabs `sheet-tabs` | component | 30 | built | `spreadsheet-parts` | 1 of 4 | Several sheets of one file, as tabs along the bottom |
 | News and insights panels on a home page `news-and-insights-panels-on-a-home-page` | component | 29 | mapped |  | 0 of 0 | Company news and business hints on a home page |
 | Ten-day forecast `daily-forecast` | component | 28 | built | `weather-forecasts` | 2 of 2 | Low and high of each day on one scale |
 | Dependency graph `dependency-graph` | component | 28 | mapped |  | 1 of 3 | What needs what, and what breaks if it stops |
-| Exchange rate table `exchange-rates` | component | 28 | mapped |  | 0 of 3 | Today's prices of currencies or metals |
+| Exchange rate table `exchange-rates` | component | 28 | built | `rates-and-fees-pages` | 1 of 4 | Today's prices of currencies or metals |
 | Formula bar `formula-bar` | component | 28 | built | `spreadsheet-parts` | 1 of 4 | Shows and edits what is really in the chosen cell |
 | What I changed today `my-recent-changes` | screen | 28 | reviewed | `change-history` | 1 of 1 | Someone's own edits on all records, each to put back |
 | Remove duplicate rows `remove-duplicate-rows` | component | 28 | built | `spreadsheet-parts` | 1 of 3 | Choose what counts as the same and see how many rows go |

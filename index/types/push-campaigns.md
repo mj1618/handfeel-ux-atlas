@@ -4,7 +4,7 @@
 Write a short message, see it as people will, and send it to the right ones.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: push notification composer, push message composer, push preview, push campaign, notification composer, mobile push, system announcement composer, announcement manager, broadcast message, admin banner, in-app message editor, in-app announcement, maintenance notice, site-wide notice editor, announcement audience, push A/B test.
+6 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: push notification composer, push message composer, push preview, push campaign, notification composer, mobile push, system announcement composer, announcement manager, broadcast message, admin banner, in-app message editor, in-app announcement, maintenance notice, site-wide notice editor, announcement audience, push A/B test, outage notice, delay notice, incident notification, proactive message, proactive support, service disruption message.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several people write announcements, or more than one a month goes out: **Announcement list with seen and closed counts** (`announcement-list`). It shows what is up right now, what comes next, and whether anybody saw the last one.
 - If the news concerns only some plans or roles: **Audience by plan and role** (`audience-by-plan-and-role`). All groups and their sizes are in one table, so a wrong choice is seen before sending.
 - If you send to thousands and have two ideas for the title: **Push message A/B test** (`push-ab-test`). A small part decides, and the others get only the better one.
+- If something is broken or late, and it hits only some customers: **Outage or delay notice to those affected** (`notice-to-those-affected`). It finds exactly those, says what happened to each, and keeps you to the next update.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Announcement composer with preview in place | Only inside the product | The notice in its place | Yes, at any time | Stays up too long | Medium |
 | Announcement list with seen and closed counts | Does not send by itself | What runs now, with counts | Yes, one press | Counts read as agreement | Low, needs view counts |
 | Audience by plan and role | Exactly the groups you press | Groups and their sizes | Until it is sent | A third fact does not fit | Low |
+| Outage or delay notice to those affected | Only those with the problem | The message for one real person | For 10 seconds | A wrong rule for who | High: faults linked to customers |
 | Push message A/B test | A part first, then the rest | Two messages side by side | The rest, not the test | Too few people to tell | High: split, wait, compare |
 
 ## Options
@@ -47,7 +49,12 @@ The notice that is up now, with how many saw and closed it, then the next and th
 New idea, not seen in a product yet. A table of plans and roles with the number of people in each; press the groups that get it. Best for: Business products with a few plans and roles, where news often concerns only some of them. Avoid when: You choose by what people did, such as last order or city. Then use rules.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/audience-by-plan-and-role.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/push-campaigns/previews/audience-by-plan-and-role.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/push-campaigns/previews/audience-by-plan-and-role-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/push-campaigns/audience-by-plan-and-role.html)
 
-### 5. Push message A/B test (`push-ab-test`)
+### 5. Outage or delay notice to those affected (`notice-to-those-affected`)
+
+Start from the fault: it finds who is hit, tells each what happened, and promises the next update. Best for: A payment fault, a late delivery run or a delayed feed that hits some hundred of your customers, not all. Avoid when: Everybody is hit: use the status page and a banner. Or you cannot tell from your data who is hit.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/notice-to-those-affected.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/push-campaigns/previews/notice-to-those-affected.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/push-campaigns/previews/notice-to-those-affected-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/push-campaigns/notice-to-those-affected.html)
+
+### 6. Push message A/B test (`push-ab-test`)
 
 Write two versions, send each to a small part, and the one more people open goes to the rest. Best for: Apps that send to several thousand people and care which words work. Avoid when: Fewer than about 3,000 people get it, or it has to reach everybody now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/push-ab-test.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/push-campaigns/previews/push-ab-test.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/push-campaigns/previews/push-ab-test-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/push-campaigns/push-ab-test.html)
@@ -63,9 +70,10 @@ Write two versions, send each to a small part, and the one more people open goes
 - “Closed” read as “understood”. It only means that somebody wanted it gone.
 - A push for what only concerns people in the product, such as a pause at night. They turn all messages off.
 - A winner named after 40 people have opened. Say that there is no real difference.
+- A notice of a fault that ends with “we will keep you posted”. Name the time of the next message, and keep it.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Customer journey builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md), [Subscriber lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Parking and car charging](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Customer journey builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md), [Subscriber lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Parking and car charging](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=push-campaigns. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.json

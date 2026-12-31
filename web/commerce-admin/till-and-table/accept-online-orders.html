@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accept online orders at the till</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.okhead { display: flex; gap: 10px; } .okhead .ui-icon { color: var(--good); flex: none; margin-top: 6px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.hub { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .hub > * { min-width: 0; } .hub > .ls { order: -1; }
+.ls h2 { display: flex; justify-content: space-between; margin: 0; padding: var(--sp-2) 0; } .ls section + section { margin-top: var(--sp-5); } .ls ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.o { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); width: 100%; min-height: 60px; padding: 9px 10px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .o:hover { background: var(--wash-1); } .o[aria-current] { background: var(--wash-accent); } .o b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .o small { color: var(--text-muted); font-size: var(--fs-13); } .o .t { text-align: right; font-variant-numeric: tabular-nums; } .o .urgent { color: var(--bad); font-weight: var(--fw-strong); }
+.card { display: grid; gap: var(--sp-5); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .card.rings { border: 2px solid var(--accent); padding: 23px; } .card__h { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-4); align-items: start; } .card__h h2 { margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -.02em; overflow-wrap: anywhere; } .card__h .sum { font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.bell { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--accent); font-weight: var(--fw-strong); } .rings .bell .ui-icon { animation: ring 1.2s infinite; transform-origin: 50% 10%; } @keyframes ring { 0%, 40%, 100% { transform: none; } 10%, 30% { transform: rotate(14deg); } 20% { transform: rotate(-14deg); } } @media (prefers-reduced-motion: reduce) { .rings .bell .ui-icon { animation: none; } }
+.it { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .it li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 var(--sp-2); padding: 10px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-16); line-height: 22px; } .it b { font-variant-numeric: tabular-nums; } .it small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); } .note { margin: 0; padding: 10px 12px; background: color-mix(in oklab, var(--warn) 14%, var(--surface)); border-radius: var(--r-md); }
+.mins { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-2); } .mins button { min-height: 60px; padding: 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; cursor: pointer; } .mins b { display: block; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .mins small { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .mins [aria-pressed=true] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.go { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .go .ui-btn--primary { flex: 1 1 260px; min-height: 60px; font-size: var(--fs-20); } .go .ui-btn { min-height: 60px; } .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); } .why .ui-btn { min-height: 60px; white-space: normal; }
+.pop { width: 320px; max-width: 100%; }
+@media (max-width: 860px) { .hub { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .hub > .ls { order: 0; } .card, .card.rings { padding: var(--sp-4); gap: var(--sp-4); } .card__h h2, .card__h .sum { font-size: 22px; line-height: 28px; } .mins { gap: 6px; } .mins .u { display: none; } .go { position: sticky; bottom: 0; margin: 0 calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); } .go .ui-btn--primary { flex: 1 1 100%; } .go .ui-btn { flex: 1; } .pop { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Online orders</h1><p class="p ui-muted" id="sub"></p></div><div class="acts"><button class="ui-btn ui-btn--lg" id="snd" aria-pressed="true"></button><button class="ui-btn ui-btn--lg" data-ui-popover="take" data-ui-align="end" id="takeb"></button></div></header>
+  <div class="ui-alert ui-alert--warn" id="stop" hidden></div>
+  <div class="hub"><div class="main" id="main"></div><div class="ls" id="ls"></div></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="take" popover aria-label="New orders"><div class="pop ui-stack" id="takein"></div></div>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state, money = ui.money;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, sum = (a, f) => a.reduce((t, x) => t + f(x), 0), cents = (n) => Math.round(n * 100) / 100;
+/* Harrow Street: a homeware shop with a cafe. The till, the tables and the counter belong to the same place. */
+const SHOP = 'Harrow Street', TABLE = 12;
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]:not(:disabled)`) || el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.parentElement.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+/* Where orders come from: two delivery apps (made-up names) and the shop's own page. Each app cancels by itself when nobody answers. */
+let now = 12 * 60 + 34, extra = 0, stopped = '', sound = true, step = 'order', sel, tick = 0;
+const at = (m) => `${((now + m) / 60 | 0) % 12 || 12}:${String((now + m) % 60).padStart(2, '0')}`;
+const mk = (no, app, who, how, total, items, o = {}) => ({ no, app, who, how, total, items, st: 'new', left: 300, need: 20, ...o });
+let O = [
+  mk('4821', 'Tuckbox', 'Rosa A.', 'Courier picks up', 42.5, [[2, 'Chicken and leek pie', 'No gravy'], [1, 'Roast pumpkin salad'], [1, 'Lemon tart']], { note: 'Nut allergy. Please keep the tart apart.', left: 252 }),
+  mk('W-318', 'Our own page', 'Lindqvist-Ferreira', 'They collect', 27, [[1, 'Ham and cheese toastie'], [2, 'Tomato soup']], { left: 288, need: 15 }),
+  mk('4817', 'Tuckbox', 'Tom H.', 'Courier picks up', 31, [[2, 'Tomato soup'], [1, 'Lemon tart']], { st: 'made', ready: 12 * 60 + 41 }),
+  mk('QP-77', 'Quickplate', 'Aisha R.', 'Courier picks up', 58.5, [[3, 'Chicken and leek pie'], [1, 'Roast pumpkin salad']], { st: 'made', ready: 12 * 60 + 50 }),
+  mk('W-316', 'Our own page', 'Bram Achterberg', 'They collect', 14.5, [[1, 'Ham and cheese toastie']], { st: 'ready', ready: 12 * 60 + 30 })];
+const NEW = [mk('QP-79', 'Quickplate', 'Ines C.', 'Courier picks up', 36, [[2, 'Ham and cheese toastie'], [1, 'Lemon tart']]), mk('4826', 'Tuckbox', 'Malik O.', 'Courier picks up', 19.5, [[1, 'Chicken and leek pie']], { need: 15 })];
+const REASONS = ['Something is sold out', 'Too busy', 'Closing soon', 'Wrong area'], byNo = (no) => O.find((x) => x.no === no), news = () => O.filter((x) => x.st === 'new'), clock = (s) => `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`;
+/* Rings every three seconds while one waits. A browser lets a page sound only after the first press. */
+let ac; function ring() { if (!sound || !ac || !news().length) return; [0, .18].forEach((d) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = d ? 1175 : 880; g.gain.setValueAtTime(.12, ac.currentTime + d); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d + .4); o.connect(g).connect(ac.destination); o.start(ac.currentTime + d); o.stop(ac.currentTime + d + .4); }); }
+document.addEventListener('pointerdown', () => { try { ac ??= new AudioContext(); } catch { /* no sound here */ } }, { once: true });
+function status() {
+  const n = news().length; $('sub').textContent = n ? `${count(n, 'new order')} ${n === 1 ? 'waits' : 'wait'} for an answer` : 'Nothing new. The next order rings.';
+  $('snd').innerHTML = `${icon(sound ? 'bell' : 'bell-off')}${sound ? 'Rings' : 'Silent'}`; $('snd').setAttribute('aria-pressed', sound);
+  $('takeb').innerHTML = `${stopped ? 'Stopped' : extra ? `Busy, +${extra} min` : 'Taking orders'}${icon('chevron-down', 'sm')}`;
+  $('stop').hidden = !stopped; $('stop').innerHTML = stopped ? `${icon('pause')}<div class="ui-alert__body"><p class="ui-alert__title">No new orders ${stopped}</p><p>All apps and your own page say so. Orders you have accepted go on.</p></div><button class="ui-btn" id="again">Take orders again</button>` : '';
+}
+function list() {
+  const row = (x) => `<li><button type="button" class="o" data-no="${x.no}" data-k="o${x.no}" ${x.no === sel ? 'aria-current="true"' : ''}><b>${x.who}</b><span class="t ${x.st === 'new' && x.left < 60 || x.st === 'made' && x.ready < now ? 'urgent' : ''}" data-left="${x.no}">${x.st === 'new' ? clock(x.left) : x.st === 'made' ? at(x.ready - now) : x.st === 'ready' ? 'Ready' : x.st === 'lost' ? 'Missed' : ''}</span><small>${x.app} ${x.no}</small><small class="t">${x.st === 'new' ? 'to answer' : x.st === 'made' ? `in ${x.ready - now} min` : x.st === 'ready' ? `since ${at(x.ready - now)}` : ''}</small></button></li>`;
+  paint($('ls'), [['new', 'New'], ['made', 'In the kitchen'], ['ready', 'Ready to go'], ['lost', 'Not answered in time']].map(([st, t]) => { const l = O.filter((x) => x.st === st).sort((a, b) => st === 'new' ? a.left - b.left : a.ready - b.ready); return l.length || st === 'new' ? `<section><h2 class="h2">${t}<span class="ui-num ui-muted">${l.length}</span></h2><ul>${l.map(row).join('') || '<li class="p ui-muted" style="padding:14px 10px">None</li>'}</ul></section>` : ''; }).join(''));
+}
+function card() {
+  const x = byNo(sel); if (!x) return paint($('main'), `<div class="ui-empty">${ui.art('done')}<h3>All orders are answered</h3><p>The next one opens here and rings.</p><div class="ui-empty__actions"><button class="ui-btn" data-a="more" data-k="main">Let one come in</button></div></div>`);
+  const min = x.need + extra, body = `<ul class="it">${x.items.map(([n, t, s]) => `<li><b>${n}</b><span>${t}</span>${s ? `<small>${s}</small>` : ''}</li>`).join('')}</ul>${x.note ? `<p class="note"><b>Note:</b> ${x.note}</p>` : ''}`;
+  const head = (t) => `<div class="card__h"><div><p class="p ${x.st === 'new' ? 'bell' : 'ui-muted'}">${x.st === 'new' ? icon('bell') : ''}<span>${t}</span></p><h2 tabindex="-1" id="ch">${x.who}</h2></div><div class="sum">${money(x.total)}</div><p class="p ui-muted" style="grid-column:1/-1">${x.app} ${x.no}. ${x.how}. Paid online.</p></div>`;
+  if (x.st === 'new' && step === 'no') return paint($('main'), `<div class="card">${head('New order')}<div><h3 class="h2" style="margin-bottom:8px">Why can’t you make it?</h3><div class="why">${REASONS.map((r, i) => `<button class="ui-btn" data-why="${r}" data-k="r${i}">${r}</button>`).join('')}</div></div><p class="quiet">${x.who} is told at once and gets ${money(x.total)} back.</p><div><button class="ui-btn ui-btn--ghost ui-btn--lg" data-a="keep" data-k="keep">Back to the order</button></div></div>`);
+  if (x.st === 'new') return paint($('main'), `<div class="card rings">${head(`New order. <span id="cd">${clock(x.left)}</span> left to answer`)}${body}<div><h3 class="h2" id="mh">Ready in how many minutes?</h3><div class="mins" role="group" aria-labelledby="mh">${[10, 15, 20, 30, 45].map((m) => `<button type="button" data-min="${m}" data-k="m${m}" aria-pressed="${m === (x.set ?? near(min))}"><b>${m}<span class="u"> min</span></b><small>${at(m)}</small></button>`).join('')}</div></div><div class="go" data-ui-foot><button class="ui-btn ui-btn--primary" data-a="yes" data-k="main">Accept, ready at ${at(x.set ?? near(min))}</button><button class="ui-btn ui-btn--lg" data-a="no" data-k="no">Can’t make it</button></div></div>`);
+  if (x.st === 'made') return paint($('main'), `<div class="card">${head(`In the kitchen, ready at ${at(x.ready - now)}`)}${body}<div class="go"><button class="ui-btn ui-btn--primary" data-a="ready" data-k="main">Ready</button><button class="ui-btn ui-btn--lg" data-a="later" data-k="later">10 minutes later</button></div></div>`);
+  if (x.st === 'ready') return paint($('main'), `<div class="card">${head('Ready to go')}${body}<div class="go"><button class="ui-btn ui-btn--primary" data-a="gone" data-k="main">${x.how === 'They collect' ? 'Handed over' : 'Courier has it'}</button></div></div>`);
+  paint($('main'), `<div class="card">${head('Not answered in time')}<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${x.app} cancelled it at ${at(0)}</p><p>${x.who} got the money back. If this happens often, let a second till ring too.</p></div></div>${body}<div class="go"><button class="ui-btn ui-btn--lg" data-a="gone" data-k="main">Clear</button></div></div>`);
+}
+const near = (m) => [10, 15, 20, 30, 45].find((x) => x >= m) ?? 45, first = () => [...news()].sort((a, b) => a.left - b.left)[0]?.no;
+function takeIn() { $('takein').innerHTML = `<h2 class="h2">New orders</h2><fieldset class="ui-choices"><legend class="ui-sr">How many can you take?</legend>${[['0', 'Taking orders', 'Usual times'], ['15', 'Busy', '15 minutes more on every new order'], ['s20', 'Stop for 20 minutes', `Starts again at ${at(20)}`], ['s', 'Stop for today', 'Starts again tomorrow']].map(([v, t, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="tk" value="${v}" ${(stopped ? (stopped.includes('today') ? 's' : 's20') : String(extra)) === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${s}</span></span></label>`).join('')}</fieldset><p class="quiet">Tells both apps and your own page at once.</p>`; }
+function draw() { status(); list(); card(); }
+function next(focus = true) { step = 'order'; sel = first(); draw(); ui.settle($('main')); if (focus) $('main').querySelector('[data-k=main]')?.focus({ preventScroll: true }); if (innerWidth < 861) scrollTo(0, 0); }
+$('ls').onclick = (e) => { const b = e.target.closest('[data-no]'); if (!b) return; sel = b.dataset.no; step = 'order'; draw(); if (innerWidth < 861) { scrollTo(0, 0); $('ch')?.focus({ preventScroll: true }); } };
+$('main').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return; const x = byNo(sel), { a, min, why } = b.dataset, old = x && { ...x }, back = () => { Object.assign(x, old); if (!O.includes(x)) O.push(x); sel = x.no; step = 'order'; draw(); };
+  if (min) { x.set = +min; return card(); }
+  if (a === 'yes') { const m = x.set ?? near(x.need + extra); x.st = 'made'; x.ready = now + m; next(); return ui.toast(`${x.who} is told ${at(m)}. The kitchen has it`, { kind: 'good', action: 'Undo', onAction: back }); }
+  if (a === 'no') { step = 'no'; card(); $('main').querySelector('[data-k=r0]').focus({ preventScroll: true }); return; } if (a === 'keep') { step = 'order'; card(); return $('main').querySelector('[data-k=no]').focus({ preventScroll: true }); }
+  if (why) { O = O.filter((y) => y !== x); next(); return ui.toast(`${x.who} is told: ${why.toLowerCase()}`, { action: 'Undo', onAction: back }); }
+  if (a === 'ready') { x.st = 'ready'; x.ready = now; next(); return ui.toast(x.how === 'They collect' ? `${x.who} got a text` : `${x.app} sends the courier in`, { action: 'Undo', onAction: back }); }
+  if (a === 'later') { x.ready += 10; draw(); return ui.toast(`${x.who} is told ${at(x.ready - now)}`, { action: 'Undo', onAction: back }); }
+  if (a === 'gone') { O = O.filter((y) => y !== x); next(); return ui.toast(`${x.app} ${x.no} is finished`, { action: 'Undo', onAction: back }); }
+  if (a === 'more') { const n = NEW.shift() ?? mk(`48${30 + tick}`, 'Tuckbox', 'Rosa A.', 'Courier picks up', 12, [[1, 'Tomato soup']]); O.push({ ...n }); next(); ring(); ui.say(`New order from ${n.who}, ${money(n.total)}`); }
+};
+$('snd').onclick = () => { sound = !sound; status(); ui.toast(sound ? 'New orders ring until somebody answers' : 'Silent at this till. Other tills still ring'); if (sound) ring(); };
+$('take').addEventListener('ui:open', takeIn); $('takeb').addEventListener('click', takeIn);
+$('take').addEventListener('change', (e) => { const v = e.target.value; stopped = v === 's' ? 'today' : v === 's20' ? `until ${at(20)}` : ''; extra = v === '15' ? 15 : 0; draw(); });
+$('stop').onclick = (e) => { if (e.target.closest('#again')) { stopped = ''; draw(); $('takeb').focus(); ui.toast('Taking orders again on both apps and your own page', { kind: 'good' }); } };
+function second() { tick++; news().forEach((x) => { x.left--; const el = document.querySelector(`[data-left="${x.no}"]`); if (el) { el.textContent = clock(x.left); el.classList.toggle('urgent', x.left < 60); } if (x.no === sel && $('cd')) $('cd').textContent = clock(x.left); if (x.left <= 0) { x.st = 'lost'; x.ready = now; draw(); } }); if (tick % 3 === 0) ring(); }
+document.addEventListener('ui:state', () => { if (S === 'nothing-new') O = O.filter((x) => x.st !== 'new'); if (S === 'busy') extra = 15; if (S === 'stopped') stopped = `until ${at(20)}`; if (S === 'missed') { O[0].st = 'lost'; O[0].ready = now; O = O.filter((x) => x.no !== 'W-318'); }
+  sel = S === 'missed' ? '4821' : S === 'in-the-kitchen' ? '4817' : first(); if (S === 'cannot-make-it') step = 'no'; draw(); setInterval(() => { if (!hf.paused) second(); }, 1000); });
+</script>
+</body>
+</html>

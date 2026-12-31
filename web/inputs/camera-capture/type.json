@@ -3,7 +3,7 @@
   "name": "Camera scanners",
   "section": "inputs",
   "job": "Point the camera at something printed and have the form filled in.",
-  "summary": "Five ways: ID document, text into a field, business card, meter reading, text in a photo.",
+  "summary": "Six ways: ID document, text into a field, business card, text in a photo, check the text, meter reading.",
   "usefulness": 38,
   "aka": [
     "ID card scanner",
@@ -21,7 +21,12 @@
     "meter reading scanner",
     "passport scanner",
     "MRZ scanner",
-    "copy text from image"
+    "copy text from image",
+    "OCR review",
+    "OCR correction",
+    "proofread scanned text",
+    "scanned text review",
+    "check recognised text"
   ],
   "tags": [
     "camera",
@@ -55,6 +60,11 @@
       "if": "Customers send you a reading from a meter or counter",
       "use": "meter-reading-scanner",
       "because": "It compares with the last reading before a wrong bill goes out."
+    },
+    {
+      "if": "A whole page was read, and the words must be right before you keep them",
+      "use": "check-the-read-text",
+      "because": "It leads from one doubtful word to the next, each beside its picture. Nobody has to compare every line."
     }
   ],
   "compare": {
@@ -100,6 +110,13 @@
         "Compares with last time",
         "No",
         "Medium"
+      ],
+      "check-the-read-text": [
+        "A page of text",
+        "Already taken",
+        "Marks the word, shows the cut-out",
+        "Yes, best there",
+        "High: position of each word"
       ]
     }
   },
@@ -122,7 +139,8 @@
     "Two numbers in view and the wrong one is taken without a word",
     "A light that blinds a glossy card",
     "A scan overwrites what somebody already typed",
-    "The frame cuts off the edges of the document"
+    "The frame cuts off the edges of the document",
+    "Read text without the picture beside it: nobody can tell a wrong figure from a right one"
   ],
   "usedIn": [
     "identity-checks",
@@ -136,7 +154,8 @@
     "picture-fields",
     "id-number-fields",
     "device-permission-prompts",
-    "text-fields"
+    "text-fields",
+    "file-viewers"
   ],
   "sources": [
     {
@@ -208,6 +227,22 @@
       "url": "https://apps.apple.com/lr/app/pixometer/id934332635",
       "publisher": "pixolus",
       "howUsed": "Reading mechanical counters with the camera, photo as proof, use over time.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Scribe OCR",
+      "url": "https://github.com/scribeocr/scribeocr",
+      "publisher": "Scribe OCR",
+      "howUsed": "Proofreading with the read text lying exactly over the picture of the page.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "OCR review: keep corrections tied to source",
+      "url": "https://screensdesign.com/articles/mobile-ocr-text-review-correction-ux/",
+      "publisher": "ScreensDesign",
+      "howUsed": "How phone scanners switch between picture and text, and why a correction must stay tied to its place.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -650,6 +685,117 @@
       "apps": [
         "support",
         "content",
+        "any"
+      ]
+    },
+    {
+      "id": "check-the-read-text",
+      "name": "Check scanned text (OCR review)",
+      "usefulness": 29,
+      "idea": "Read text beside its picture. Go from one doubtful word to the next, or press any line.",
+      "bestFor": "Letters, contracts, old records and price lists that are kept or searched as text",
+      "avoidWhen": "You need four fields from the page: use a scanner that fills those",
+      "tradeoffs": {
+        "gains": [
+          "Only the doubtful words are read twice",
+          "The enlarged cut-out settles most of them at a glance",
+          "Any other line can be corrected as well"
+        ],
+        "costs": [
+          "Mistakes that the reader did not doubt stay unless somebody sees them",
+          "Needs a reader that gives the place and the certainty of each word"
+        ]
+      },
+      "seenIn": [
+        "Scribe OCR",
+        "Phone scanners with a text view, such as iScan"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left: the scanned page. A yellow frame marks the word or line in question",
+          "Right, on top: the checker. “Doubtful word 2 of 6”, arrows back and forward, an enlarged cut-out of the picture, the field Read as, one main button",
+          "Under the field: the second guess of the reader, as a button (Or is it 2027)",
+          "Right, below: the read text, line for line as on the page. Doubtful words have a dotted underline, the current one is filled",
+          "Foot: Save text, Copy all, and how many doubtful words are left"
+        ],
+        "flow": [
+          "It opens at the first doubtful word: framed in the picture, enlarged in the checker, ready in the field",
+          "Right: press the button or Enter. Wrong: type it, or press the second guess. Both go on to the next doubtful word",
+          "Press any line, in the text or in the picture: the checker shows that whole line and its text to correct",
+          "Back to doubtful words goes on where you were",
+          "After the last one the checker says that all are checked, and Save text becomes the main button"
+        ],
+        "behaviour": [
+          "A word counts as doubtful below a certainty you set. Aim for fewer than one in ten: more, and nobody checks them",
+          "Doubtful is not wrong: some are right, and one press says so",
+          "Names, amounts, dates and phone numbers get a stricter limit than ordinary words, as a wrong one costs more",
+          "What is typed appears in the text at once. The line keeps its place in the picture, however long the new text is",
+          "The cut-out shows the word with its neighbours, about five times as wide as high. For a line it shows the line above and below",
+          "The text may be saved at any time. Words not yet checked stay marked and can be checked later",
+          "Above about half the page in doubt, say so and offer a new photo first"
+        ],
+        "states": [
+          "Doubtful word: cut-out, field, second guess",
+          "A line chosen: the whole line in the field, no second guess",
+          "All checked: a tick and Save text as main button",
+          "Poor picture: a notice with the number of words and New photo"
+        ],
+        "keyboard": [
+          "Enter: right, or save the correction, and go to the next",
+          "Escape: back to what was read",
+          "Up and Down in the text: from line to line. Enter opens it in the checker"
+        ],
+        "phone": "The checker sticks to the top with the cut-out, the text runs below it, and the whole page comes last. The buttons stick to the bottom.",
+        "a11y": [
+          "The place is announced: Doubtful word 2 of 6",
+          "The field has the label Read as. The picture is one image with a name, as its words are all in the text",
+          "Doubt is shown by a dotted line, never by colour alone"
+        ],
+        "copy": [
+          "“Right, next” while nothing was changed, “Save, next” after a change",
+          "“2 doubtful words left”",
+          "“Half of the page is hard to read. A sharper photo is quicker than checking 14 words.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The cut-out on top, the word and its second guess below it, Right near the thumb"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Page and text side by side. The pen strikes out a word and writes the right one"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Two windows that scroll together, all checking from the keyboard"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "It reads the line aloud and spells the doubtful word"
+        }
+      ],
+      "alternatives": [
+        "select-text-in-photo",
+        "bills-expenses/bill-capture-beside-document",
+        "file-viewers"
+      ],
+      "states": [
+        "default",
+        "line-chosen",
+        "all-checked",
+        "poor-picture"
+      ],
+      "height": 700,
+      "width": "container",
+      "apps": [
+        "content",
+        "accounting",
         "any"
       ]
     },

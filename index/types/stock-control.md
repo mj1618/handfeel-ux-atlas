@@ -3,8 +3,8 @@
 
 Know what is in stock and where, keep the counts right, and order in time.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inventory management, inventory, stock levels, stock adjustment, stocktake, stock take, cycle count, purchase order, goods receipt, receiving, reorder point, replenishment, warehouse, stock ledger, stock movements, stock transfer.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stock-control/which-place-sends-first, stock-control/share-out-what-arrived, stock-control/state-first-then-scan.
+10 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inventory management, inventory, stock levels, stock adjustment, stocktake, stock take, cycle count, purchase order, goods receipt, receiving, reorder point, replenishment, warehouse, stock ledger, stock movements, stock transfer, order routing, location priority, fulfilment locations, backorders, backorder list, order allocation, allocate stock, scan to set status, batch scan, bin locations.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If regular goods run out, or are ordered by gut feeling: **Reorder suggestions** (`order-before-it-runs-out`). It turns sales and delivery times into an order per supplier that is ready to send.
 - If people ask where the stock went: **Stock history with running balance** (`stock-history`). Every change is there with its cause and the count after it.
 - If a stocktake leaves many differences, and orders, deliveries and moves are all in the same system: **Stock difference finder** (`find-the-difference`). It names the likely cause of each one and repairs that, so less is written off as lost.
+- If online orders can go out from several places: **Locations in shipping order** (`which-place-sends-first`). The order of the list is the rule, and a test order shows what it does.
+- If goods come in and more people wait than you can serve: **Backorder allocation** (`share-out-what-arrived`). It shares by a rule you can see, and lets you change it for the one who needs it by Monday.
+- If many single items get the same new state or place: **Scan to set a status** (`state-first-then-scan`). You choose once and then only scan. A wrong one is taken back in one press.
 
 ## Compare
 
@@ -27,7 +30,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Barcode stocktake | A shelf, aisle or shop | Fast, honest counting | Monthly or yearly | Barcodes, scanner or camera | Made for it | High: offline, several people |
 | Reorder suggestions | All that runs low | Ordering in time | Weekly | Sales history, delivery times | Good, better at a desk | High: the forecast |
 | Stock history with running balance | One product at one place | Answering where it went | When a count looks odd | Every change kept | Good | Medium |
+| Locations in shipping order | All places | Deciding who sends | Set once, seldom changed | Two or more places | Good, drag or menu | Medium: the choosing rule |
+| Backorder allocation | One missing product | Fair shares when short | After each delivery | Open orders with dates | Good, product first | Medium |
 | Stock difference finder | All differences of a count | Repairing the real cause | After each stocktake | Orders, deliveries, moves linked | Good, one card each | High: finding fits |
+| Scan to set a status | Single items, one by one | Many items, same new state | When a pile is sorted | States, barcodes, a scanner | Made for it | Low to medium |
 
 ## Options
 
@@ -61,10 +67,25 @@ See when each product runs out and send a ready-made order to each supplier. Bes
 Every change of one product in a list, with who, why and the count after it. Best for: Answering "where did it go?" for one product, and undoing a wrong entry properly. Avoid when: You want to settle a whole stocktake: the difference finder goes through them for you. In the test: Reads like a bank statement, and the chart takes you to the odd jump.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/stock-history.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/stock-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/stock-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/stock-history.html)
 
-### 7. Stock difference finder (`find-the-difference`)
+### 7. Locations in shipping order (`which-place-sends-first`)
+
+Drag places into the order in which they send, and switch what each may do. Best for: Shops with a warehouse and one or more stores that also send online orders. Avoid when: There is one place, or the nearest place should always send.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/which-place-sends-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/which-place-sends-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/which-place-sends-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/which-place-sends-first.html)
+
+### 8. Backorder allocation (`share-out-what-arrived`)
+
+Pick a missing product, see who waits since when, and share out what came in. Best for: Wholesale and shops that sell goods before they are in, with more orders than pieces. Avoid when: Orders are always filled strictly by date. Let the system do it and show a list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/share-out-what-arrived.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/share-out-what-arrived.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/share-out-what-arrived-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/share-out-what-arrived.html)
+
+### 9. Stock difference finder (`find-the-difference`)
 
 New idea, not seen in a product yet. For each count that differs it names the likely cause, and one press repairs it. Best for: After a stocktake, when orders, deliveries and moves are all recorded in the same system. Avoid when: Sales or deliveries are kept elsewhere: then there is nothing to compare with. In the test: A detective who shows the evidence and then waits for your yes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/find-the-difference.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/find-the-difference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/find-the-difference-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/find-the-difference.html)
+
+### 10. Scan to set a status (`state-first-then-scan`)
+
+Choose a state or a place once; every scan then changes one item at once. Best for: Sorting a pile: damaged goods, returns, display pieces, moves to a shop, equipment in repair. Avoid when: You want to know how many there are. That is a stocktake.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/state-first-then-scan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/state-first-then-scan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/state-first-then-scan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/state-first-then-scan.html)
 
 ## Pitfalls
 
@@ -78,6 +99,9 @@ New idea, not seen in a product yet. For each count that differs it names the li
 - Boxes typed as single items. Show the sum: 2 boxes of 6 = 12.
 - A reorder number without its reasons. People do not trust it, and go back to guessing.
 - Changing or deleting old entries. Add a correcting entry and link the two.
+- Giving scarce goods to whoever ordered last because that order is on top. Show since when each one waits.
+- Scanning on in the wrong state. Keep the state large beside the field, and show it with every item.
+- A list of places whose order means nothing. If it decides who sends, number it and say so.
 
 ## Test results
 
@@ -111,6 +135,6 @@ Goals:
 
 ## Often used with it
 
-[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md)
+[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=stock-control. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.json

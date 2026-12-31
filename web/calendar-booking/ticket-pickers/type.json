@@ -3,7 +3,7 @@
   "name": "Ticket type and quantity pickers",
   "section": "calendar-booking",
   "job": "Choose which tickets and how many for an event, museum or attraction.",
-  "summary": "Choosing ticket types and numbers before paying: rows with counters, entry times, levels, groups and names.",
+  "summary": "Choosing ticket types and numbers before paying: rows with counters, entry times, levels, codes, groups and names.",
   "usefulness": 52,
   "aka": [
     "ticket selector",
@@ -19,13 +19,22 @@
     "attendee names",
     "admission tickets",
     "museum tickets",
-    "event registration types"
+    "event registration types",
+    "presale code",
+    "access code",
+    "unlock code",
+    "member code",
+    "hidden tickets",
+    "voucher code tickets",
+    "discount and access codes"
   ],
   "tags": [
     "tickets",
     "events",
     "quantity",
-    "booking"
+    "booking",
+    "codes",
+    "presale"
   ],
   "decide": [
     {
@@ -52,6 +61,11 @@
       "if": "Prices depend on age, group size or number of days",
       "use": "cheapest-for-your-group",
       "because": "People know who is coming, not which mix of tickets is cheapest."
+    },
+    {
+      "if": "Members, staff or presale buyers may have tickets that others should not see",
+      "use": "code-opens-hidden-tickets",
+      "because": "The code opens them on the same page, with its limit and its end in view."
     }
   ],
   "compare": {
@@ -97,6 +111,13 @@
         "Works it out",
         "Passes for more days",
         "People doubt the result"
+      ],
+      "code-opens-hidden-tickets": [
+        "A code, then how many",
+        "4",
+        "Easy, up to the limit",
+        "Little",
+        "Shared codes, unclear refusals"
       ]
     }
   },
@@ -109,7 +130,8 @@
     "Extras such as parking or a programme as more rows under the tickets",
     "Pay what you can: a price field in the row",
     "Places left shown only when there are ten or fewer",
-    "A donation row before paying"
+    "A donation row before paying",
+    "A discount from a code as its own line in the total"
   ],
   "pitfalls": [
     "Prices without the fee, and a higher total at the end. Show the price people will pay from the start.",
@@ -121,7 +143,9 @@
     "Losing the choice when people go back from paying.",
     "A limit for each order that shows only as an error at the end.",
     "Names that must be filled in before paying. People do not know yet who is coming.",
-    "Concession tickets without a word about who gets them and what to bring."
+    "Concession tickets without a word about who gets them and what to bring.",
+    "\"Invalid code\" for everything. Say if it has ended, has not started or is used up.",
+    "A code whose limit shows only after paying is tried."
   ],
   "usedIn": [
     "event-pages",
@@ -191,6 +215,22 @@
       "publisher": "TouringPlans",
       "howUsed": "A calculator that asks for people and days, then recommends the cheapest set and shows what is saved. Basis for the cheapest set.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Vouchers",
+      "url": "https://docs.pretix.eu/guides/vouchers/",
+      "publisher": "pretix",
+      "howUsed": "A product can stay hidden until a voucher is typed or its link is opened; vouchers have a number of uses, an end and a price effect. Basis for code-opens-hidden-tickets.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Ticket access codes",
+      "url": "https://eventhelp.helpscoutdocs.com/article/58-ticket-access-codes",
+      "publisher": "Event Help",
+      "howUsed": "A code reveals hidden ticket types, ignores capitals, has an end time and a number of orders. Used for the limits and the end.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -727,6 +767,125 @@
         "big-group",
         "one-person",
         "held"
+      ],
+      "height": 620,
+      "width": "full",
+      "apps": [
+        "booking",
+        "commerce"
+      ]
+    },
+    {
+      "id": "code-opens-hidden-tickets",
+      "name": "Presale code that opens hidden tickets",
+      "usefulness": 42,
+      "idea": "A presale or member code shows extra kinds of ticket, how many it still allows, and until when.",
+      "bestFor": "Presales, members, staff, sponsors, guests and press: some people may buy what others should not even see.",
+      "avoidWhen": "The code only takes money off. Then a code line in the total is enough, as in Ticket types with quantity buttons.",
+      "tradeoffs": {
+        "gains": [
+          "Others do not see tickets they cannot have",
+          "The limit and the end are clear before choosing",
+          "One page for everybody, no secret link needed"
+        ],
+        "costs": [
+          "Codes get passed on: they need a limit",
+          "One more field that most people do not need",
+          "Every reason why a code does not work needs its own words"
+        ]
+      },
+      "seenIn": [
+        "pretix"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Before: one field, \"Presale or member code\", with the button Show tickets, above the tickets for everybody",
+          "After: a framed part \"Only with MEMBER27\" in its place, with Remove code",
+          "In it, first: \"4 tickets for you, until Sun 3 January, 11:59 pm\"",
+          "The hidden kinds as rows: name, when or for whom, price, places left, minus and plus",
+          "Below, unchanged: For everybody",
+          "At the side the total of both"
+        ],
+        "flow": [
+          "Type the code, or come by a link that has it in it",
+          "The field turns into the framed part with the extra kinds. The focus goes to its heading",
+          "Choose. The line on top counts: \"2 of 4 chosen\"",
+          "At the limit every plus in that part switches off: \"All 4 chosen\"",
+          "Remove code takes the extra tickets out of the basket too, with Undo",
+          "Continue holds the tickets, and says how many are taken off the code"
+        ],
+        "behaviour": [
+          "Capitals, spaces and dashes in a code do not matter",
+          "The limit counts tickets over all hidden kinds together, and over earlier orders with the same code",
+          "Tickets for everybody do not count towards the code",
+          "A kind with few places stops at what is left, even when the code allows more",
+          "The code is used up only after paying. A held order that runs out gives the tickets back to it",
+          "One code at a time",
+          "An unknown code never says whether hidden tickets exist. After 5 wrong tries, wait a minute",
+          "Each known code that does not work says why: ended and when, not yet and from when, all used and on what day",
+          "When the time is over while somebody chooses, held tickets stay valid until the hold ends"
+        ],
+        "states": [
+          "Default: opened by a link with a code, three extra kinds",
+          "No code: the field, and the tickets for everybody",
+          "Wrong: check the letters and numbers",
+          "Ended: when it ended, and that the rest is on sale",
+          "Not yet: from when it works",
+          "Used up: when the tickets were bought, and whom to ask",
+          "Some used: 1 ticket left of 4",
+          "Limit reached: all 4 chosen, plus switched off"
+        ],
+        "keyboard": [
+          "Enter in the field: shows the tickets",
+          "Tab: from number to number, hidden kinds first",
+          "Up and down: one more or fewer"
+        ],
+        "phone": "The code part fills the width, with the counter right of the name and the price below. Total and Continue stay at the bottom.",
+        "a11y": [
+          "After a code: \"3 more kinds of ticket. 4 tickets with this code\" is read out",
+          "The error belongs to the field and is an alert",
+          "The part has the code in its heading, so it is not only a colour"
+        ],
+        "copy": [
+          "\"Only with MEMBER27\"",
+          "\"4 tickets for you, until Sun 3 January, 11:59 pm\"",
+          "\"This code ended on 20 December\", not \"Invalid code\"",
+          "\"Show tickets\", not \"Apply\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "number-fields-on-phone",
+          "how": "The same rows; the link from the email opens them with the code filled in"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "At the door: scan the member card instead of typing a code"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Say the code letter by letter; it answers with the extra kinds and how many are left"
+        }
+      ],
+      "alternatives": [
+        "rows-with-counters",
+        "ticket-levels-as-cards",
+        "queues-check-in/waiting-room-before-a-sale",
+        "baskets/promo-code-field"
+      ],
+      "states": [
+        "default",
+        "no-code",
+        "wrong",
+        "ended",
+        "not-yet",
+        "used-up",
+        "some-used",
+        "limit-reached"
       ],
       "height": 620,
       "width": "full",

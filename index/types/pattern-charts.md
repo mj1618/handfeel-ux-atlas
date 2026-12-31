@@ -4,7 +4,7 @@
 See when it is busy, how values are spread, and which things do not fit the rest.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: heatmap, heat map, punch card chart, contribution graph, calendar heatmap, activity calendar, scatter chart, bubble chart, quadrant chart, histogram, distribution chart, box plot, box and whisker, range chart, correlation matrix, cross table, pivot heatmap, risk matrix, risk heat map, risk heatmap, likelihood and impact grid, impact likelihood matrix, 5x5 matrix, priority matrix, risk assessment matrix.
+8 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: heatmap, heat map, punch card chart, contribution graph, calendar heatmap, activity calendar, scatter chart, bubble chart, quadrant chart, histogram, distribution chart, box plot, box and whisker, range chart, correlation matrix, cross table, pivot heatmap, risk matrix, risk heat map, risk heatmap, likelihood and impact grid, impact likelihood matrix, 5x5 matrix, priority matrix, risk assessment matrix, trend line, trendline, regression line, line of best fit, best fit line, scatter plot with trend line.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several teams, places or suppliers have the same average: **Box plot by group** (`box-plot`). The width of the range shows who is reliable. Use it for three to about fifteen groups.
 - If two lists cross: product and region, page and device: **Matrix heat map** (`matrix-heatmap`). Shade and number together find strong pairs, and “more than expected” removes the effect of size.
 - If a team weighs risks by how likely and how bad they are: **Risk matrix with drag to move** (`risk-matrix`). Names on a 5 by 5 grid show what comes first, and an arrow shows what a measure changed.
+- If two numbers seem to go together and you ask what a little more would bring: **Scatter plot with trend line** (`line-through-the-dots`). It puts the direction into words and says how sure the answer is. For odd ones and groups take the plain scatter plot.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Calendar heat map | Which days stand out? | One day | A count per day | Point at a day | Hardly | Four quarters below each other |
 | Risk matrix with drag to move | What do we tackle first? | A named risk | A list and two opinions each | Score in square and panel | No | Numbers, names below |
 | Matrix heat map | Which pairs are strong? | A pair | Two lists, up to 15 by 12 | Written in every cell | “Expected” needs a line | Up to eight columns |
+| Scatter plot with trend line | What does a little more bring? | One week or one thing | 8 or more, two numbers | Type a value, or point | A little: the shaded range | Good, two taps per dot |
 | Box plot by group | Who is reliable? | A group | 10 or more in each group | Open a group | Yes: keep the key | Good, names above bars |
 
 ## Options
@@ -61,7 +63,12 @@ Named risks stand on a grid of how likely and how bad; drag one and see where it
 One list down, one across, a number in each cell, shaded by how strong the pair is. Best for: Product and region, page and device, reason and team: finding pairs worth acting on. Avoid when: One of the lists has more than about 15 entries.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/matrix-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/matrix-heatmap-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/matrix-heatmap.html)
 
-### 7. Box plot by group (`box-plot`)
+### 7. Scatter plot with trend line (`line-through-the-dots`)
+
+A line through the dots says what one step more brings, with a shaded range and a box to ask about any value. Best for: Two numbers that may go together: ad spend and orders, price and sales, staff and waiting time. Avoid when: Dots form separate groups or no direction at all: then a line claims something that is not there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/line-through-the-dots.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/line-through-the-dots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/line-through-the-dots-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/line-through-the-dots.html)
+
+### 8. Box plot by group (`box-plot`)
 
 One bar per group from low to high, the middle marked, so ranges can be compared. Best for: Delivery times, response times and prices across three to fifteen carriers, teams or places. Avoid when: Readers see it once and nobody can explain it, or groups have under ten values.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/box-plot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/box-plot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/box-plot.html)

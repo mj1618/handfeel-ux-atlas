@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff notes with a pinned note on top</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .pin { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 12px; padding: 16px; border: 1px solid color-mix(in oklab, var(--warn) 45%, var(--surface)); border-radius: var(--r-lg); background: color-mix(in oklab, var(--warn) 9%, var(--surface)); }
+  .pin > .ui-icon { margin-top: 2px; } .pin__t { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .pin small { grid-column: 2; font-size: var(--fs-13); line-height: 20px; color: var(--text); }
+  .pin > .ui-btn { grid-column: 3; grid-row: 1 / span 2; align-self: start; }
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; } .who__id { min-width: 0; } .who__id p { color: var(--text-muted); } .who__do { display: flex; gap: 8px; }
+  .notes { display: grid; gap: 16px; min-width: 0; } .only { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); }
+  .write { display: grid; gap: 12px; } .write textarea { min-height: 44px; } .write.is-open textarea { min-height: 84px; }
+  .write__pin { display: grid; gap: 10px; padding-left: 28px; } .write__pin .ui-control { max-width: 220px; } .write__pin .ui-segment { justify-self: start; } .write__do { display: flex; flex-wrap: wrap; gap: 8px; }
+  .n { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); } .n:last-child { border: 0; }
+  .n__h { display: flex; flex-wrap: wrap; gap: 0 8px; } .n__h b { font-weight: var(--fw-medium); } .n__h span { color: var(--text-muted); font-size: var(--fs-13); } .n__t { grid-column: 2; overflow-wrap: anywhere; } .n__p { grid-column: 2; display: flex; gap: 6px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .n > .ui-row { grid-column: 3; grid-row: 1 / span 2; align-self: start; gap: 2px; }
+  .side { display: grid; gap: var(--sp-6); align-content: start; } .side dd { overflow-wrap: anywhere; } .side h2 { margin-bottom: 8px; }
+  @media (max-width: 860px) { .ui-page { padding-top: var(--sp-4); } nav:has(> .ui-crumbs) { display: none; } h1 { font-size: 22px; line-height: 28px; } .who { grid-template-columns: auto minmax(0, 1fr); } .who__do { grid-column: 1 / -1; } .who__do .ui-btn { flex: 1; } }
+  @media (max-width: 640px) { .pin { grid-template-columns: 20px minmax(0, 1fr); padding: 14px; } .pin > .ui-btn { grid-column: 2; grid-row: auto; justify-self: start; margin-top: 8px; } .write__pin { padding-left: 0; } .write__pin .ui-segment { flex-wrap: wrap; height: auto; } .n { grid-template-columns: auto minmax(0, 1fr); } .n > .ui-row { grid-column: 2; grid-row: auto; margin-left: -10px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Inbox</a><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#" aria-current="page">Customers</a><a class="ui-tab" href="#">Invoices</a><a class="ui-tab" href="#">Products</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#" aria-label="Back to customers"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Customers</span></div>
+<main class="ui-page ui-page--wide">
+  <div id="pin"></div>
+  <header class="who"><span class="ui-avatar ui-avatar--lg ui-avatar--4" aria-hidden="true">MA</span><div class="who__id"><h1>Marta Achterberg</h1><p>Practice manager at Lindqvist Dental Group, Fitzroy</p></div><div class="who__do"><button class="ui-btn" data-demo><i data-ui-icon="phone"></i>Call</button><button class="ui-btn" data-demo><i data-ui-icon="mail"></i>Email</button><button class="ui-btn" data-demo>New order</button></div></header>
+  <div class="ui-with-aside">
+    <section class="notes" aria-labelledby="nt">
+      <div class="ui-heading"><h2 id="nt" tabindex="-1">Staff notes</h2><span class="only"><i data-ui-icon="lock sm"></i>Only staff see these</span></div>
+      <form class="write" id="write"><div class="ui-field"><textarea class="ui-textarea" id="text" rows="1" aria-label="Write a note for your colleagues" placeholder="Write a note for your colleagues" aria-describedby="text-e"></textarea><p class="ui-error" id="text-e" hidden></p></div>
+        <div id="more" hidden class="write"><label class="ui-choice"><input class="ui-check" type="checkbox" id="top"><span class="ui-choice__text"><span>Pin on top of this page</span><span class="ui-small ui-muted" id="instead"></span></span></label>
+          <div class="write__pin" id="until" hidden><span class="ui-segment" role="group" aria-label="Pinned until" id="len"><button type="button" data-value="0" aria-pressed="false">Tonight</button><button type="button" data-value="7" aria-pressed="true">1 week</button><button type="button" data-value="30" aria-pressed="false">30 days</button><button type="button" data-value="date" aria-pressed="false">Date</button></span>
+            <div class="ui-field" id="day" hidden><label class="ui-label" for="end">Last day on top</label><div class="ui-control" data-ui-date id="endbox"><input class="ui-input" id="end" data-value="2027-01-11" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p class="ui-small ui-muted" id="gone" role="status"></p></div>
+          <div class="write__do"><button class="ui-btn ui-btn--primary" id="save">Add note</button><button class="ui-btn ui-btn--ghost" type="button" id="cancel">Cancel</button></div></div></form>
+      <div id="list"></div>
+    </section>
+    <aside class="side" aria-label="Details"><section><h2>Contact</h2><dl class="ui-dl"><dt>Email</dt><dd>marta@lindqvistdental.example</dd><dt>Mobile</dt><dd class="ui-num">0491 570 156</dd><dt>Delivers to</dt><dd>214 Harrow Street, Fitzroy</dd></dl></section><section><h2>Money</h2><dl class="ui-dl"><dt>Owes now</dt><dd class="ui-num">$1,284.50</dd><dt>Bought this year</dt><dd class="ui-num">$12,640.00</dd></dl></section></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="act" popover aria-label="This note"><button class="ui-menu__item" data-do="edit"><i data-ui-icon="edit"></i><span>Edit</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  let now, notes, edit = null, cur = null, seq = 9;
+  const day = (s) => { const d = D.fromIso(s); return `${WD[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const left = (s) => Math.round((D.fromIso(s) - D.fromIso(now)) / 864e5), plus = (n) => D.iso(D.addDays(D.fromIso(now), n));
+  const ended = (s) => (left(s) === 0 ? 'Goes tonight' : left(s) === 1 ? 'Goes tomorrow night' : `Goes by itself after ${day(s)}`);
+  const BASE = [
+    { id: 1, by: 'Imogen Kerr', c: 2, on: '2026-12-22', text: 'No deliveries to Fitzroy until 8 January. The clinic is being painted and nobody can sign.', until: '2027-01-08', pin: true },
+    { id: 2, by: 'Malik Osei', c: 3, on: '2026-12-22', text: 'Sent a new left armrest for the broken chair. She keeps the chair, no pick-up needed.' },
+    { id: 3, by: 'Priya Raghunathan', c: 1, on: '2026-11-30', text: 'Two more treatment rooms are planned for March. She would like a quote in January.' },
+    { id: 4, by: 'Tess Holloway', c: 5, on: '2026-11-02', text: 'On leave. Ask Tobias in Brunswick for anything urgent.', until: '2026-11-20' },
+    { id: 5, by: 'Imogen Kerr', c: 2, on: '2026-09-02', text: 'Invoices go to Sunita Rao in finance. Marta gets a copy.' }];
+  const top = () => notes.find((x) => x.pin && left(x.until) >= 0), may = () => ui.state !== 'read-only';
+  const ini = (n) => n.split(' ').map((w) => w[0]).join('');
+  function draw() {
+    const p = top();
+    $('#pin').innerHTML = p ? `<section class="pin" aria-label="Pinned staff note">${icon('pin')}<p class="pin__t">${h(p.text)}</p><small>${h(p.by)}, ${day(p.on)}. ${ended(p.until)}. Only staff see this.</small>${may() ? '<button class="ui-btn ui-btn--sm" data-unpin>Take off top</button>' : ''}</section>` : ''; $('#pin').hidden = !p;
+    $('#write').hidden = !may(); $('#instead').textContent = p && p.id !== edit ? `Takes the place of “${p.text.length > 42 ? p.text.slice(0, 40).trim() + '…' : p.text}”` : 'Everybody who opens this customer sees it first';
+    const l = notes.filter((x) => x !== p);
+    $('#list').innerHTML = l.length ? l.map((x) => `<article class="n" data-n="${x.id}"><span class="ui-avatar ui-avatar--sm ui-avatar--${x.c}" aria-hidden="true">${ini(x.by)}</span><div class="n__h"><b>${h(x.by)}</b><span>${x.on === now ? 'Today' : day(x.on)}</span></div><p class="n__t">${h(x.text)}</p>${x.until && !(x.pin && left(x.until) >= 0) ? `<p class="n__p">${icon('pin', 'sm')}Was on top until ${day(x.until)}</p>` : ''}${may() ? `<span class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-pin="${x.id}" aria-label="Pin this note by ${h(x.by)}">Pin</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="act" data-ui-align="end" data-more="${x.id}" aria-label="More for this note by ${h(x.by)}">${icon('more')}</button></span>` : ''}</article>`).join('') : `<p class="ui-muted">${p ? 'No other notes.' : 'No notes yet. Write down what a colleague should know before they call or deliver.'}</p>`;
+  }
+  const len = () => $('#len [aria-pressed="true"]').dataset.value, end = () => (len() === 'date' ? $('#endbox').uiValue : plus(+len()));
+  function until() { const on = $('#top').checked; $('#until').hidden = !on; $('#day').hidden = len() !== 'date'; const e = end(); $('#gone').textContent = !on || !e ? '' : left(e) === 0 ? 'Leaves the top tonight. The note stays in the list.' : `Leaves the top after ${day(e)}. The note stays in the list.`; $('#save').textContent = edit ? 'Save note' : on ? 'Pin note' : 'Add note'; }
+  function form(on, note, pin) { edit = note?.id ?? null; $('#more').hidden = !on; $('#write').classList.toggle('is-open', on); $('#text').value = note?.text ?? ''; $('#top').checked = !!(pin || note && note === top()); $('#text-e').hidden = true; $('#text').removeAttribute('aria-invalid'); $('#len').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === (note && note === top() ? 'date' : '7'))); if (note && note === top()) $('#endbox').uiSet?.(note.until); draw(); until(); if (note) { $('#text').focus(); $('#write').scrollIntoView({ block: 'nearest' }); } }
+  const change = (text, fn, focus = '#nt') => { const was = structuredClone(notes); fn(); draw(); $(focus)?.focus({ preventScroll: true }); toast(text, { action: 'Undo', onAction() { notes = was; draw(); $('#nt').focus({ preventScroll: true }); } }); };
+  const putTop = (x, date) => { notes.forEach((o) => { if (o.pin && o !== x) { o.pin = false; o.until = left(o.until) >= 0 ? now : o.until; } }); x.pin = true; x.until = date; };
+  $('#text').addEventListener('focus', () => { if ($('#more').hidden) { $('#more').hidden = false; $('#write').classList.add('is-open'); until(); } }); $('#text').addEventListener('input', () => { $('#text-e').hidden = true; $('#text').removeAttribute('aria-invalid'); });
+  $('#top').addEventListener('change', until); $('#len').addEventListener('ui:change', () => { until(); if (len() === 'date') $('#end').focus(); }); $('#endbox').addEventListener('ui:change', until);
+  $('#cancel').addEventListener('click', () => { form(false); $('#nt').focus({ preventScroll: true }); });
+  $('#text').addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#write').requestSubmit(); } });
+  $('#write').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#text').value.trim(), pin = $('#top').checked, date = end(), id = edit;
+    if (!t) { $('#text-e').innerHTML = `${icon('alert', 'sm')}<span>Write the note first</span>`; $('#text-e').hidden = false; $('#text').setAttribute('aria-invalid', 'true'); $('#text').focus(); return; } if (pin && !date) { $('#end').focus(); return; }
+    change(id ? 'Note saved' : pin ? `Pinned on top until ${day(date)}` : 'Note added', () => { let x = notes.find((o) => o.id === id); if (x) x.text = t; else { x = { id: ++seq, by: 'Priya Raghunathan', c: 1, on: now, text: t }; notes.unshift(x); } if (pin) putTop(x, date); else if (x.pin) { x.pin = false; x.until = now; } }); form(false); });
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let x;
+    if (on('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); }
+    if (on('[data-unpin]')) change('Taken off the top. It stays in the list.', () => { const p = top(); p.pin = false; p.until = now; });
+    if ((x = on('[data-pin]'))) { const o = notes.find((q) => q.id === +x.dataset.pin), d = plus(7); change(`Pinned on top until ${day(d)}`, () => putTop(o, d)); }
+    if ((x = on('[data-more]'))) cur = +x.dataset.more;
+    if ((x = on('[data-do]'))) { const o = notes.find((q) => q.id === cur); ui.hide($('#act')); if (x.dataset.do === 'edit') setTimeout(() => form(true, o)); else change('Note deleted', () => (notes = notes.filter((q) => q !== o))); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; now = s === 'after-it-ended' ? '2027-01-11' : D.iso(D.today()); notes = s === 'no-notes' ? [] : structuredClone(BASE); if (s === 'nothing-pinned') notes[0].pin = false, notes[0].until = '2026-12-24'; form(false); if (s === 'writing') { form(true, null, true); $('#text').value = 'Ask for the purchase number before you take an order. Their finance team sends invoices back without it.'; } });
+}
+</script>
+</body>
+</html>

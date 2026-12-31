@@ -3,7 +3,7 @@
 
 Buttons for 1 month to all, and two boxes beside them for any other dates.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One number with a long history: sales, visits, a price, a balance, energy use
@@ -87,4 +87,5 @@ The buttons take the whole width, each of the same size. From and To stand side 
 - [Date range picker with presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
 - [Start and end date fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
+- Alternative to [Price chart with periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/price-with-periods.md): The price and its gain stand on top; period buttons change them, and a drag measures between two days.
 - Alternative to [Stock page with chart first](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/stock-page-chart-first.md) in Investor and annual report pages: A big price and a wide chart. Drag across it to see the change between any two days.

@@ -82,4 +82,4 @@ Each task is three lines: name, days with person, reason; Change at the right. T
 
 - [Fill only the gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan/fill-only-the-gaps.md): Open tasks are offered free places between what is planned. Nothing already planned moves.
 - [Lock tasks and replan the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan/lock-and-replan.md): Put a lock on what must stay, press Replan, and see which other tasks would move where.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice

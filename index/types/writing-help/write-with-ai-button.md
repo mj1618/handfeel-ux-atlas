@@ -3,7 +3,7 @@
 
 Press a button in an empty field, give a few words, and get a draft to use or discard.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
 Rebuild it with the product's own components. 
 
 - Best for: Descriptions, job ads, posts and emails that many people have to write and few like to start.

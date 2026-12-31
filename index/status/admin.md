@@ -50,7 +50,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Billing address and tax number `billing-details` | component | 59 | built | `billing-pages` | 3 of 3 | Who the bill is made out to, and the tax number on it |
 | Shipping zones and rates `shipping-zones` | page | 59 | reviewed | `rates-zones` | 5 of 6 | What delivery costs by place, weight or basket |
 | Manage a subscription `subscription-management` | page | 59 | reviewed | `billing-pages` `customer-account-pages` | 1 of 5 | See, change, pause or end a plan I pay for |
-| Branding settings `branding-settings` | page | 58 | reviewed | `colour-pickers` | 0 of 4 | Put our logo and colours on mails, documents and pages |
+| Branding settings `branding-settings` | page | 58 | built | `colour-pickers` | 0 of 4 | Put our logo and colours on mails, documents and pages |
 | Column mapping `column-mapping` | section | 58 | reviewed | `imports-exports` | 2 of 5 | Pair the columns of a file with the fields of the product |
 | Custom domain setup `custom-domain` | flow | 58 | built | `connect-and-verify` | 3 of 3 | Use our own web address with this product |
 | Export menu `export-menu` | component | 58 | built | `imports-exports` | 0 of 0 | Takes the list out in a format |
@@ -243,7 +243,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Redirect manager `redirects` | page | 32 | built | `site-settings` | 2 of 3 | Send old addresses to new ones |
 | Restore from earlier copies `restore-browser` | screen | 32 | built | `storage-and-backups` | 1 of 4 | Go back through dates and take one thing out |
 | Saved signature settings `saved-signature` | component | 32 | built | `signature-fields` | 1 of 4 | Keep my signature or stamp for documents |
-| Adoption report for admins `adoption-report` | page | 31 | mapped |  | 0 of 3 | Who uses what we pay for |
+| Adoption report for admins `adoption-report` | page | 31 | built | `seats-licences` | 2 of 4 | Who uses what we pay for |
 | Clear stored data `clear-stored-data` | flow | 31 | built | `back-and-history` | 1 of 4 | Delete cookies, history or cache of a browser or app |
 | Consent record `consent-record` | page | 31 | mapped |  | 0 of 3 | Prove who agreed to what and when |
 | Find my device `find-my-device` | screen | 31 | mapped |  | 0 of 2 | See where a lost device is, make it ring, lock or wipe it |
@@ -251,7 +251,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Playback settings `playback-settings` | component | 31 | built | `sound-and-voice-settings` | 2 of 3 | Quality, autoplay, speed and joining of songs |
 | Text message and phone number settings `sender-numbers` | page | 31 | mapped |  | 0 of 3 | Which number or service sends texts and calls |
 | Alert sound settings `sound-alert-settings` | component | 31 | built | `sound-and-voice-settings` | 3 of 3 | Which sound or buzz means what |
-| Staff notes on an account `staff-notes` | component | 31 | mapped |  | 0 of 2 | Notes about a customer that only staff see |
+| Staff notes on an account `staff-notes` | component | 31 | built | `customer-profiles` | 1 of 3 | Notes about a customer that only staff see |
 | Win-back offer when cancelling `win-back-offer-when-cancelling` | flow | 31 | reviewed | `billing-pages` | 1 of 1 | A pause or lower price before leaving |
 | User profiles on one device `browser-profiles` | component | 30 | reviewed | `switchers` | 1 of 2 | Keep people, or work and home, apart |
 | Change rights of many people `bulk-access-change` | flow | 30 | reviewed | `team-members` | 1 of 2 | Move many members to another role or group at once |
@@ -264,7 +264,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Simple and advanced mode `simple-advanced-mode` | element | 30 | mapped |  | 0 of 3 | One switch for the whole product: fewer controls with safe values, or everything |
 | Voice and speech settings `speech-settings` | component | 30 | built | `sound-and-voice-settings` | 3 of 5 | Which voice reads or answers, and how fast |
 | App install requests `app-install-requests` | page | 29 | built | `app-authorisation` | 0 of 2 | Members ask for an add-on, an admin says yes or no |
-| Article limit meter `article-limit-meter` | component | 29 | mapped |  | 0 of 3 | Free reads left before paying |
+| Article limit meter `article-limit-meter` | component | 29 | built | `sign-in-walls` | 1 of 4 | Free reads left before paying |
 | Personal or shared connection `connection-owner` | component | 29 | mapped |  | 0 of 2 | Whose sign-in a connection uses, and what happens when they leave |
 | Open with `open-with` | component | 29 | built | `in-between-pages` | 1 of 5 | Chooses which app or tool opens this file or link |
 | Who viewed my record `record-access-log` | page | 29 | reviewed | `privacy-choices` | 1 of 1 | Everyone who opened a personal record |
@@ -280,7 +280,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Offline access setting `offline-setting` | component | 28 | built | `digital-downloads` | 1 of 3 | What is kept on this device for use without a connection |
 | One-time secret link `one-time-secret-link` | flow | 28 | mapped |  | 0 of 3 | Paste a password or note, get a link that opens once or for a day, then the text is gone |
 | Rate limit settings `rate-limit-settings` | component | 28 | mapped |  | 0 of 5 | How many calls a client may make |
-| Self-set limits and breaks `self-limits` | flow | 28 | mapped |  | 0 of 4 | Cap my own spending or time, or shut myself out |
+| Self-set limits and breaks `self-limits` | flow | 28 | built | `usage-limits` | 1 of 4 | Cap my own spending or time, or shut myself out |
 | Settings as text `settings-as-text` | screen | 28 | built | `code-editors` | 1 of 3 | Edit all settings as one file, with hints |
 | Site permissions panel `site-permissions` | component | 28 | mapped |  | 0 of 2 | What one site may do, changed from the address bar |
 | VPN connect screen `vpn-screen` | screen | 28 | built | `wifi-and-vpn` | 4 of 8 | Protection on or off, place and speed |

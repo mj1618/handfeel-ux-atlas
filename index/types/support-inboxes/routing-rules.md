@@ -3,7 +3,7 @@
 
 A list of rules decides who gets each new ticket: the first one that fits wins.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of about four to forty people with different skills, where tickets, leads or orders arrive all day
@@ -89,6 +89,6 @@ Rules become blocks: number and condition, then the people, then the count. The 
 - [Decision table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/decision-table.md) in Rule and condition builders: Every rule is a table row; the first row that fits decides what happens.
 - [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
 - [Suggested staff and times](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
+- Alternative to [Macros: one press for several steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/one-press-several-steps.md): Pick a macro, see its steps filled in for this ticket, and do them all with one press.
 - Alternative to [Reply time targets (SLA policies)](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/reply-time-targets.md): Set reply and solve times by priority, and see how many of last month’s tickets would be late.
 - Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.
-- Alternative to [Routing form before booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing/routing-form.md) in Sharing calendars and booking links: Two short questions decide who you meet, or show that you need no meeting.

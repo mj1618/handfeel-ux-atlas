@@ -3,7 +3,7 @@
 
 Pick a ready size by its use, type your own, or start from a copied picture or template.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors whose result has a fixed size: posts, flyers, labels, slides.

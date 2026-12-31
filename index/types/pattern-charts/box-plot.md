@@ -3,7 +3,7 @@
 
 One bar per group from low to high, the middle marked, so ranges can be compared.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Delivery times, response times and prices across three to fifteen carriers, teams or places
@@ -74,3 +74,4 @@ Name and share stand above the bar, which takes the full width.
 - [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md): Columns count how many values fall in each range, with the middle one marked.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
 - [Small multiples](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
+- Alternative to [Dot plot](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/dots-on-a-shared-line.md) in Bar and share charts: A dot on a line marks each value, so 91 and 94 are easy to tell apart, also for three groups in one row.

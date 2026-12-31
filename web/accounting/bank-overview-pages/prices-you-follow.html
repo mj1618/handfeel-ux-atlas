@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchlist of prices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1120px; width: 100%; margin-inline: auto; gap: var(--sp-5); } .page > * { min-width: 0; }
+  h1, h2, p { margin: 0; }
+  /* this option */
+  .head { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3) var(--sp-5); } .head > div:first-child { flex: 1 1 260px; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .live { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; } .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); } .live.is-on::before { background: var(--good); }
+  .tools { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; } .tools .ui-combo { flex: 1 1 260px; max-width: 380px; } .tools .ui-segment { margin-left: auto; }
+  .w { width: 100%; border-collapse: collapse; } .w :is(th, td) { padding: 0 var(--sp-3); text-align: left; font-weight: inherit; } .w :is(th, td):first-child { padding-left: 0; } .w :is(th, td):last-child { padding-right: 0; }
+  .w thead th { height: 32px; font-size: var(--fs-13); color: var(--text-muted); border-bottom: 1px solid var(--line-press); } .w .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .w tr[data-id] { cursor: pointer; } .w tr[data-id]:hover { background: var(--wash-1); } .w tr[data-id] td { height: 56px; border-bottom: 1px solid var(--line); }
+  .grp th { padding-top: var(--sp-5); border-bottom: 1px solid var(--line-press); } .fold { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); cursor: pointer; } .fold span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .open { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; min-height: 24px; overflow-wrap: anywhere; } .w small, .tile small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .p { font-size: var(--fs-16); font-weight: var(--fw-strong); border-radius: var(--r-sm); } .p.is-new { animation: tick .9s var(--ease-out); } @keyframes tick { from { background: var(--wash-accent); box-shadow: 0 0 0 5px var(--wash-accent); } }
+  .sp { display: block; width: 120px; height: 30px; overflow: visible; } .sp path { fill: none; stroke: var(--c1); stroke-width: 1.75; stroke-linejoin: round; } .sp line { stroke: var(--line-press); stroke-dasharray: 2 3; } .only, .w small.only { display: none; }
+  .hit { color: var(--warn); font-weight: var(--fw-strong); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: var(--sp-2); margin: var(--sp-2) 0 var(--sp-5); } .tiles + h2, h2.g { font-size: var(--fs-14); line-height: 24px; }
+  .tile { display: grid; gap: 2px; align-content: space-between; min-height: 112px; padding: 12px; border: 0; border-radius: var(--r-md); color: var(--text); font: inherit; text-align: left; cursor: pointer; background: color-mix(in oklab, var(--mix) var(--much), var(--surface-2)); } .tile b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .tile strong { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .tile small { color: var(--text); } .tile:hover { box-shadow: 0 0 0 2px var(--line-press); }
+  .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .dr { display: grid; gap: var(--sp-6); } .dr > * { min-width: 0; } .ask { display: flex; gap: var(--sp-2); } .ask .ui-control { flex: 1; min-width: 0; }
+  @media (max-width: 760px) { .hide { display: none; } .only { display: inline; } .w small.only { display: block; } .sp { width: 64px; } .w :is(th, td) { padding-inline: 0 var(--sp-3); } .tools .ui-segment { margin-left: 0; } .tools .ui-combo { flex-basis: 100%; max-width: none; } .tiles { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .p.is-new { animation: none; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#page"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">P</span>Priya, personal</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x">Payments</a><a class="ui-tab" href="#x">Cards</a><a class="ui-tab" href="#page" aria-current="page">Investments</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">PN</span><span>Priya</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">P</span><span class="ui-truncate">Priya, personal</span><span class="ui-avatar ui-avatar--sm ui-avatar--3" style="margin-right:8px">PN</span></div>
+<main class="ui-page page" id="page">
+  <div class="head"><div><h1>Watchlist</h1><p class="ui-muted" id="when"></p></div><button class="ui-btn ui-btn--sm" type="button" id="live"></button></div>
+  <div class="tools" id="tools"><div class="ui-combo" data-ui-combo id="add"><div class="ui-control"><i data-ui-icon="plus"></i><input class="ui-input" id="add-i" aria-label="Follow something new" placeholder="Follow a share, fund or currency"></div><div class="ui-listbox" role="listbox" aria-label="Not followed yet" id="add-l"></div></div>
+    <span class="ui-select hide-e"><select id="order" aria-label="Order"><option value="mine">My order</option><option value="move">Biggest change first</option></select></span>
+    <span class="ui-segment" role="group" aria-label="View" id="view"><button type="button" aria-pressed="true" data-value="list">List</button><button type="button" aria-pressed="false" data-value="tiles">Tiles</button></span></div>
+  <div id="hits"></div>
+  <div id="out"></div>
+  <p class="ui-small ui-muted">Example names and prices, not investment advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body dr" id="one-b"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape;
+$$('.ui-navbar__links a').forEach(a => { a.removeAttribute('aria-current'); if (a.textContent === 'Investments') a.setAttribute('aria-current', 'page'); });
+/* code, name, price now, close before, how far it moved in a month, what one is */
+const ALL = [['TCF', 'Tallow Creek Foods', 18.42, 18.11, .06], ['MDF', 'Meridian Freight', 6.48, 6.71, -.11], ['NLS', 'Northlight Software', 142.8, 141.95, .09],
+  ['SFS', 'Sunfield Solar', 3.94, 3.79, .17], ['HGN', 'Harbour Gas Networks', 11.26, 11.3, -.02], ['REN', 'Ridgeway Energy', 9.85, 9.98, -.05, 'You hold 300'],
+  ['USD', 'US dollar in Australian dollars', 1.524, 1.5215, .012, '', 4], ['EUR', 'Euro in Australian dollars', 1.671, 1.6748, -.008, '', 4], ['GLD', 'Gold, one ounce', 4012, 3988.5, .034],
+  ['BWT', 'Bellweather Telecommunications and Media Holdings', 4.07, 4.07, .01], ['CPB', 'Copperline Mining', 27.6, 26.9, .08], ['ASH', 'Australian shares index fund', 98.4, 98.05, .021, 'You hold 420'], ['GBP', 'British pound in Australian dollars', 1.948, 1.944, .006, '', 4], ['OAK', 'Oakhurst Property Trust', 2.31, 2.34, -.03]]
+  .map(([c, n, p, was, m, own, d]) => ({ c, n, p, was, m, own: own || '', d: d || 2 }));
+const by = c => ALL.find(x => x.c === c), P = (x, v = x.p) => '$' + v.toLocaleString('en-AU', { minimumFractionDigits: x.d, maximumFractionDigits: x.d });
+const ch = x => (x.p / x.was - 1) * 100, pct = v => (v > 0.004 ? '+' : v < -0.004 ? '−' : '') + Math.abs(v).toFixed(2) + '%', abs = x => { const v = x.p - x.was, t = P(x, Math.abs(v)); return (+Math.abs(v).toFixed(x.d) ? (v > 0 ? '+' : '−') : '') + t; };
+const rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const line = (x, n) => { if (x['h' + n]) return x['h' + n]; const r = rnd(x.c.charCodeAt(0) * 971 + x.c.charCodeAt(1) * 13 + n), from = x.was / (1 + x.m * (n > 30 ? 2.6 : 1)), o = []; let w = 0; for (let i = 0; i < n; i++) { w = w * .8 + (r() - .5) * .03; o.push(from + (x.was - from) * i / (n - 1) + x.was * w * (i === n - 1 ? 0 : 1)); } return x['h' + n] = o; };
+let G, tell, view, order, shut, live, closed, clock, used, seq;
+const spark = x => { const v = [...line(x, 21), x.p], lo = Math.min(...v), hi = Math.max(...v), y = q => 28 - (q - lo) / (hi - lo || 1) * 26; return `<svg class="sp" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="120" y1="${y(v[0]).toFixed(1)}" y2="${y(v[0]).toFixed(1)}" vector-effect="non-scaling-stroke"/><path vector-effect="non-scaling-stroke" d="M${v.map((q, i) => `${(i / (v.length - 1) * 120).toFixed(1)} ${y(q).toFixed(1)}`).join('L')}"/></svg>`; };
+const reached = x => { const t = tell[x.c]; return t && (t.side < 0 ? x.p <= t.at : x.p >= t.at); };
+const words = x => { const t = tell[x.c]; return !t ? '' : reached(x) ? `<span class="hit">Reached ${P(x, t.at)}</span>` : `${t.side < 0 ? 'Falls' : 'Rises'} to ${P(x, t.at)}`; };
+const sorted = l => order === 'move' ? [...l].sort((a, b) => Math.abs(ch(by(b))) - Math.abs(ch(by(a)))) : l;
+function row(c) { const x = by(c), w = words(x); return `<tr data-id="${c}"><td><button class="open" type="button">${E(x.n)}</button><small>${c}${x.own ? `, ${x.own.toLowerCase()}` : ''}${w ? `<span class="only">, ${w.replace(/^[FR]/, m => m.toLowerCase())}</span>` : ''}</small></td><td>${spark(x)}</td><td class="n"><span class="p">${P(x)}</span><small class="only" data-ch>${pct(ch(x))}</small></td><td class="n hide"><span data-pct>${pct(ch(x))}</span><small data-abs>${abs(x)}</small></td><td class="hide" data-tell>${w || '<span class="ui-muted">No price set</span>'}</td></tr>`; }
+const tile = c => { const x = by(c), v = ch(x); return `<button class="tile" type="button" data-id="${c}" style="--mix:var(--${v < 0 ? 'bad' : 'good'});--much:${Math.min(34, Math.abs(v) * 9).toFixed(0)}%"><span><b>${E(x.n)}</b></span><span><strong>${pct(v)}</strong><small>${P(x)}${reached(x) ? ', reached your price' : ''}</small></span></button>`; };
+function draw() {
+  const none = !G.some(g => g.l.length);
+  $('#order').parentElement.hidden = $('#view').hidden = $('#live').hidden = none;
+  $('#out').innerHTML = none ? `<div class="ui-empty">${ui.art('search')}<h2>Nothing followed yet</h2><p>Look for a share, fund or currency above. Its price stands here, and you can be told when it reaches a figure you choose.</p></div>`
+    : view === 'tiles' ? G.filter(g => g.l.length).map(g => `<h2 class="g">${E(g.n)}</h2><div class="tiles">${sorted(g.l).map(tile).join('')}</div>`).join('') + '<p class="ui-small ui-muted">Stronger colour is a larger change today. Green is up, red is down.</p>'
+    : `<table class="w"><thead><tr><th>Name</th><th>1 month</th><th class="n">Price</th><th class="n hide">Today</th><th class="hide">Tell me when it</th></tr></thead>${G.map((g, i) => g.l.length ? `<tbody><tr class="grp"><th colspan="5" scope="rowgroup"><button class="fold" type="button" data-g="${i}" aria-expanded="${!shut.has(g.n)}">${ui.icon(shut.has(g.n) ? 'chevron-right' : 'chevron-down', 'sm')}${E(g.n)} <span>${g.l.length}</span></button></th></tr>${shut.has(g.n) ? '' : sorted(g.l).map(row).join('')}</tbody>` : '').join('')}</table>`;
+  hits(); head();
+}
+function hits() { const l = G.flatMap(g => g.l).map(by).filter(x => reached(x) && !tell[x.c].seen); $('#hits').innerHTML = l.map(x => `<div class="ui-alert ui-alert--warn">${ui.icon('bell')}<div class="ui-alert__body"><p class="ui-alert__title">${E(x.n)} ${tell[x.c].side < 0 ? 'fell' : 'rose'} to ${P(x, tell[x.c].at)}</p><p>You asked to be told. It is ${P(x)} now.</p></div><button class="ui-btn ui-btn--sm" type="button" data-look="${x.c}">Open</button><button class="ui-btn ui-btn--sm" type="button" data-seen="${x.c}">Done</button></div>`).join(''); }
+function head() { const t = `${Math.floor(clock / 60) - 12}:${String(clock % 60).padStart(2, '0')} pm`; $('#when').innerHTML = closed ? 'Market closed. Prices from Thursday 24 December, 2:10 pm' : `<span class="live${live ? ' is-on' : ''}">${live ? 'Live' : 'Held'}, ${t}</span>`; $('#live').hidden = closed || !G.some(g => g.l.length); $('#live').textContent = live ? 'Hold prices still' : 'Go live again'; }
+const options = () => { const have = G.flatMap(g => g.l); $('#add-l').innerHTML = ALL.filter(x => !have.includes(x.c)).map(x => `<div class="ui-option" role="option" data-value="${x.c}" data-label="${E(x.n)}"><span class="ui-two"><span>${E(x.n)}</span><small>${x.c}${x.own ? `, ${x.own.toLowerCase()}` : ''}</small></span><span class="ui-option__end">${P(x)}</span></div>`).join(''); $('#add').uiRefresh?.(); };
+/* one price moves at a time. Only its own figures are written, never the row */
+function tick() {
+  if (!live || closed || window.hf?.paused || document.hidden) return; const l = G.flatMap(g => g.l); if (!l.length) return; const x = by(l[Math.floor(seq() * l.length)]), had = reached(x); x.p = Math.max(.01, +(x.p * (1 + (seq() - .5) * .004)).toFixed(x.d)); if (seq() > .7) clock++; head();
+  const r = $(`#out tr[data-id="${x.c}"]`); if (r) { const p = $('.p', r); p.textContent = P(x); p.classList.remove('is-new'); void p.offsetWidth; p.classList.add('is-new'); $('[data-ch]', r).textContent = $('[data-pct]', r).textContent = pct(ch(x)); $('[data-abs]', r).textContent = abs(x); }
+  const t = $(`#out .tile[data-id="${x.c}"]`); if (t) { $('strong', t).textContent = pct(ch(x)); $('small', t).textContent = P(x) + (reached(x) ? ', reached your price' : ''); }
+  if ($('#one').open && $('#one').dataset.c === x.c) { $('#d-p').textContent = P(x); $('#d-c').textContent = `${abs(x)} today, ${pct(ch(x))}`; }
+  if (had !== reached(x) && reached(x)) { hits(); if (r) $('[data-tell]', r).innerHTML = words(x); ui.say(`${x.n} reached ${P(x, tell[x.c].at)}`); }
+}
+function openOne(c, from) {
+  const x = by(c), g = G.find(q => q.l.includes(c)), t = tell[c]; $('#one').dataset.c = c; $('#one-t').textContent = x.n;
+  $('#one-b').innerHTML = `<div><p class="big" id="d-p">${P(x)}</p><p id="d-c">${abs(x)} today, ${pct(ch(x))}</p>${x.own ? `<p class="ui-muted">${x.own} of them</p>` : ''}</div>
+    <div class="ui-stack ui-stack--sm"><span class="ui-segment" role="group" aria-label="How far back" id="d-span"><button type="button" aria-pressed="true" data-value="21">1 month</button><button type="button" aria-pressed="false" data-value="60">1 year</button></span><figure class="ui-chart" id="d-chart"></figure></div>
+    <form id="d-f" novalidate><div class="ui-field"><label class="ui-label" for="d-at">Tell me when it reaches</label><div class="ask"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="d-at" inputmode="decimal" autocomplete="off" value="${t ? t.at.toFixed(x.d) : ''}" aria-describedby="d-h"></div><button class="ui-btn ui-btn--lg ui-btn--primary">${t ? 'Change' : 'Set price'}</button></div><p class="ui-help" id="d-h"></p></div>${t ? '<button class="ui-btn ui-btn--link" type="button" id="d-off">Do not tell me</button>' : ''}</form>
+    <div class="ui-field"><label class="ui-label" for="d-g">Group</label><div class="ui-combo" data-ui-combo data-ui-create="New group “{}”" id="d-gb"><div class="ui-control"><input class="ui-input" id="d-g"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show groups">${ui.icon('up-down', 'sm')}</button></div><div class="ui-listbox" role="listbox" aria-label="Groups">${G.map(q => `<div class="ui-option" role="option" data-value="${E(q.n)}" aria-selected="${q === g}"><span class="ui-option__text">${E(q.n)}</span></div>`).join('')}</div></div></div>
+    <div><button class="ui-btn ui-btn--danger-quiet" type="button" id="d-stop">Stop following</button></div>`;
+  ui.enhance($('#one-b')); chart(x, 21); say(); ui.open('one', from);
+}
+function chart(x, n) { const v = [...line(x, n), x.p], T = ui.date.today(); $('#d-chart').innerHTML = ''; ui.chart($('#d-chart'), { type: 'line', format: 'money', zero: false, height: 170, labels: v.map((_, i) => { const d = ui.date.addDays(T, -(v.length - 1 - i) * (n > 30 ? 6 : 1)); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; }), series: [{ name: 'Price', values: v.map(q => +q.toFixed(x.d)), colour: 1 }] }); }
+const typed = () => { const s = $('#d-at').value.replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(s) && +s > 0 ? +s : NaN; };
+function say(bad) { const x = by($('#one').dataset.c), n = typed(), h = $('#d-h'); $('#d-at').toggleAttribute('aria-invalid', !!bad); if (bad) $('#d-at').setAttribute('aria-invalid', 'true'); h.className = bad ? 'ui-error' : 'ui-help'; h.textContent = bad ? `Write a price, such as ${P(x, x.p * .95).slice(1)}` : isNaN(n) ? 'Higher or lower than now, both work. You get one message.' : n === x.p ? 'That is the price now.' : `${Math.abs((n / x.p - 1) * 100).toFixed(1)}% ${n < x.p ? 'below' : 'above'} now. You get one message when it ${n < x.p ? 'falls' : 'rises'} there.`; }
+$('#one').addEventListener('input', e => { if (e.target.id === 'd-at') say(); });
+$('#one').addEventListener('submit', e => { e.preventDefault(); const x = by($('#one').dataset.c), n = typed(); if (isNaN(n) || n === x.p) { say(isNaN(n)); return $('#d-at').focus(); } const old = tell[x.c]; tell[x.c] = { at: n, side: n < x.p ? -1 : 1 }; ui.close('one'); draw(); ui.toast(`You will be told when ${x.n} ${n < x.p ? 'falls' : 'rises'} to ${P(x, n)}`, { action: 'Undo', onAction() { if (old) tell[x.c] = old; else delete tell[x.c]; draw(); } }); });
+$('#one').addEventListener('ui:change', e => { const x = by($('#one').dataset.c); if (e.target.closest('#d-span')) return chart(x, +e.detail.value); if (e.target.id !== 'd-gb' || !e.detail.value) return; const name = e.detail.chosen?.[0]?.label || e.detail.value, from = G.find(g => g.l.includes(x.c)); if (from.n === name) return; let to = G.find(g => g.n === name); if (!to) G.push(to = { n: name, l: [] }); from.l.splice(from.l.indexOf(x.c), 1); to.l.push(x.c); used = name; draw(); ui.say(`Moved to ${name}`); });
+$('#one').addEventListener('click', e => { const x = by($('#one').dataset.c); if (e.target.closest('#d-off')) { const old = tell[x.c]; delete tell[x.c]; ui.close('one'); draw(); ui.toast(`No message for ${x.n}`, { action: 'Undo', onAction() { tell[x.c] = old; draw(); } }); } if (e.target.closest('#d-stop')) { const g = G.find(q => q.l.includes(x.c)), i = g.l.indexOf(x.c), old = tell[x.c]; g.l.splice(i, 1); delete tell[x.c]; ui.close('one'); draw(); options(); $('#add-i').focus(); ui.toast(`${x.n} is off your list`, { action: 'Undo', onAction() { g.l.splice(i, 0, x.c); if (old) tell[x.c] = old; draw(); options(); } }); } });
+$('#add').addEventListener('ui:change', e => { const c = e.detail.value; if (!c || !by(c)) return; const g = G.find(q => q.n === used) || G[0]; g.l.push(c); shut.delete(g.n); queueMicrotask(() => { $('#add').uiSet(''); options(); }); draw(); ui.toast(`${by(c).n} added to ${g.n}`, { action: 'Undo', onAction() { g.l.splice(g.l.indexOf(c), 1); draw(); options(); } }); });
+$('#order').addEventListener('change', e => { order = e.target.value; draw(); }); $('#view').addEventListener('ui:change', e => { view = e.detail.value; draw(); });
+$('#live').addEventListener('click', () => { live = !live; head(); });
+$('#hits').addEventListener('click', e => { const a = e.target.closest('[data-look]'), b = e.target.closest('[data-seen]'); if (a) openOne(a.dataset.look, a); if (b) { tell[b.dataset.seen].seen = true; hits(); $('#add-i').focus(); } });
+$('#out').addEventListener('click', e => { const f = e.target.closest('[data-g]'), r = e.target.closest('[data-id]'); if (f) { const n = G[f.dataset.g].n; shut.has(n) ? shut.delete(n) : shut.add(n); draw(); $(`[data-g="${f.dataset.g}"]`).focus(); } else if (r) openOne(r.dataset.id, $('.open', r) || r); });
+document.addEventListener('click', e => { if (e.target.closest('a[href="#x"]')) { e.preventDefault(); ui.toast('Only the watchlist is built in this example'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; seq = rnd(4711); clock = 14 * 60 + 41; live = true; closed = s === 'market-closed'; used = 'Might buy'; order = 'mine'; shut = new Set(); view = s === 'tiles' ? 'tiles' : 'list'; tell = { TCF: { at: 17.5, side: -1 }, USD: { at: 1.55, side: 1 } };
+  G = s === 'empty' ? [{ n: 'Might buy', l: [] }] : [{ n: 'Might buy', l: ['TCF', 'MDF', 'NLS'] }, { n: 'Energy', l: ['SFS', 'HGN', 'REN'] }, { n: 'Currencies and gold', l: ['USD', 'EUR', 'GLD'] }]; by('MDF').p = s === 'price-reached' ? 6.38 : 6.48; if (s === 'price-reached') tell.MDF = { at: 6.4, side: -1 };
+  $$('#view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view)); $('#order').value = order; draw(); queueMicrotask(options); if (s === 'one-open') setTimeout(() => openOne('TCF', $('[data-id="TCF"] .open')), 60); });
+setInterval(tick, 2200);
+</script>
+</body>
+</html>

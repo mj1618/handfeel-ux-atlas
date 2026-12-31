@@ -3,7 +3,7 @@
   "name": "Support inboxes and tickets",
   "section": "crm-support",
   "job": "Let a support team answer the right customer next, with the order and history at hand.",
-  "summary": "Three panes, a table, tabs, next ticket by itself, one answer for many, handing over, routing rules, reply time targets.",
+  "summary": "Three panes, table, tabs, next ticket by itself, macros, one answer for many, hand-over, routing, reply times.",
   "usefulness": 64,
   "aka": [
     "help desk",
@@ -41,7 +41,12 @@
     "service levels",
     "reply time targets",
     "response time goals",
-    "business hours"
+    "business hours",
+    "macros",
+    "macro builder",
+    "bulk ticket actions",
+    "canned actions",
+    "quick actions"
   ],
   "tags": [
     "support",
@@ -60,7 +65,8 @@
     "rules",
     "workload",
     "targets",
-    "working hours"
+    "working hours",
+    "one-click actions"
   ],
   "decide": [
     {
@@ -107,6 +113,11 @@
       "if": "You promise customers a time, or want to know which one you can promise",
       "use": "reply-time-targets",
       "because": "Times by priority and working hours, tried on last month’s tickets before you save."
+    },
+    {
+      "if": "Agents do the same four things on many tickets: reply, tag, pass on, close",
+      "use": "one-press-several-steps",
+      "because": "One named press does them all, and the steps can be read first. Add it to any inbox."
     }
   ],
   "compare": {
@@ -190,6 +201,14 @@
         "All priorities in one table",
         "Says how soon, not who",
         "Result first, rows as blocks"
+      ],
+      "one-press-several-steps": [
+        "Used inside another inbox",
+        "One, with macros beside it",
+        "Best for the usual cases",
+        "One at a time",
+        "Can pass on as a step",
+        "Whole screen, one wide button"
       ]
     }
   },
@@ -216,7 +235,8 @@
     "Red everywhere. Only late is red. Less than an hour is amber. Everything else is grey.",
     "Handing over without a note. The colleague reads forty messages, or asks the customer again.",
     "A rule that sends tickets to somebody on holiday. Pass over who is away, and say what happens when nobody is left.",
-    "A target that nobody tried. Work out how many of last month’s tickets would have missed it before you promise it."
+    "A target that nobody tried. Work out how many of last month’s tickets would have missed it before you promise it.",
+    "A macro that runs before anybody saw its steps. Show the reply filled in, and hold the email for some seconds."
   ],
   "usedIn": [
     "record-pages",
@@ -238,7 +258,9 @@
     "rule-builders",
     "team-schedulers",
     "countdowns",
-    "status-trackers"
+    "status-trackers",
+    "message-templates",
+    "automation-builders"
   ],
   "sources": [
     {
@@ -390,6 +412,14 @@
       "url": "https://knowledge.hubspot.com/help-desk/set-sla-goals-in-help-desk",
       "publisher": "HubSpot",
       "howUsed": "Time to first reply, next reply and close for each priority, when it is due soon, and a schedule in which it counts. Informed reply-time-targets.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Creating macros for repetitive ticket responses and actions",
+      "url": "https://support.zendesk.com/hc/en-us/articles/4408844187034",
+      "publisher": "Zendesk",
+      "howUsed": "A macro is a prepared reply and a list of changes that an agent applies by hand; personal or for everybody. Informed one-press-several-steps.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1466,6 +1496,122 @@
         "property",
         "hr",
         "any"
+      ]
+    },
+    {
+      "id": "one-press-several-steps",
+      "name": "Macros: one press for several steps",
+      "usefulness": 52,
+      "idea": "Pick a macro, see its steps filled in for this ticket, and do them all with one press.",
+      "bestFor": "Teams that get the same kinds of tickets every day",
+      "avoidWhen": "The same thing should happen to every new ticket without a person looking: use routing rules",
+      "tradeoffs": {
+        "gains": [
+          "Four steps and twenty seconds become one press",
+          "Nothing is forgotten: the tag and the status come with the reply",
+          "A new colleague answers like an old one"
+        ],
+        "costs": [
+          "Old macros pile up and give wrong promises",
+          "People send the ready text without reading the ticket"
+        ]
+      },
+      "seenIn": [
+        "Zendesk (macros)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The ticket: subject, status, owner, tags, messages",
+          "Panel at the right. First a list: search field, macros for everybody with their steps in one line, then “Only for me”, and New macro",
+          "After choosing: back, the name, Edit",
+          "The steps in order, each with a tick: Reply with the text ready to change, Note, Tag, Assign, Status",
+          "Foot: “Do all 4 steps”, and below it “The email waits 10 seconds, so you can undo”",
+          "Editor in a dialog: name, steps with kind and value, up and remove, Add step, “Everybody in the team can use it”"
+        ],
+        "flow": [
+          "Type a few letters or press a macro",
+          "Read the steps. Names, order and date are already filled in",
+          "Change a word, or take the tick off a step",
+          "Press Do all 4 steps: the reply stands in the conversation, status, owner and tag change and are marked",
+          "Undo in the message for 10 seconds; after that the email is out"
+        ],
+        "behaviour": [
+          "Choosing a macro changes nothing. Only the button does",
+          "Steps run from top to bottom. Without a tick a step is left out this once, the macro stays as it is",
+          "The button counts: “Do 3 of 4 steps”",
+          "A person who is away: the step says so before, and names who gets it instead",
+          "A tag that is already there is not added twice",
+          "The conversation keeps one line: which macro, and what it did",
+          "A macro has no conditions. What should run by itself belongs to rules",
+          "A word that cannot be filled in stops the press and is marked in the text",
+          "New steps in the editor start with the kind that is still missing"
+        ],
+        "states": [
+          "Default: one macro open with its steps",
+          "List: all macros",
+          "Step left out: one tick off, the button counts",
+          "Person away: a warning at the step",
+          "Done: reply sent, facts marked, message with Undo",
+          "Edit: the editor",
+          "Nothing found: Make one, with the typed word as its name"
+        ],
+        "keyboard": [
+          "M: search the macros",
+          "Enter in the search: open the first one",
+          "Up and down arrow: through the list",
+          "Cmd or Ctrl Enter: do the steps",
+          "Escape: back to the list"
+        ],
+        "phone": "A wide Macros button under the conversation. The steps take the whole screen with the button at the bottom, and it returns to the ticket.",
+        "a11y": [
+          "The steps are check boxes with full names",
+          "After running, the focus is on the subject and the result is read out",
+          "Changed facts are marked and also written as a line in the conversation"
+        ],
+        "copy": [
+          "A name says when to use it: “Late parcel: new date”, not “Macro 12”",
+          "“Do all 4 steps”, not “Apply”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Press and hold a ticket in the list, choose a macro, see the steps, one press"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The panel slides over the conversation"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "launchers",
+          "how": "The same macros in the command menu, by name"
+        }
+      ],
+      "alternatives": [
+        "routing-rules",
+        "linked-incident-tickets",
+        "message-templates",
+        "ticket-table-for-managers"
+      ],
+      "states": [
+        "default",
+        "list",
+        "step-left-out",
+        "person-away",
+        "done",
+        "edit",
+        "nothing-found"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "support",
+        "crm",
+        "commerce"
       ]
     }
   ],

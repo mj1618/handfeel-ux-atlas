@@ -78,6 +78,6 @@ Always the list. After a choice a bar at the bottom says "1 job chosen" and lead
 ## Also consider
 
 - [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md): A week of days on top, the classes of one day below, each with places left and one button.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
 - [Team shifts table](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/shifts-by-person.md) in Opening hours and booking rules: People down, days across: press a cell to change a shift, for one day or every week.
 - [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guest-list-with-counts.md): Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.

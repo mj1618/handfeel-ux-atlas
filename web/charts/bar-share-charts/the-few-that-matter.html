@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pareto chart: returned orders by reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 360px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .cross { stroke: var(--text); shape-rendering: crispEdges; }
+  .ui-chart__tip { z-index: 4; min-width: 150px; pointer-events: none; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 84ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 290px; } }
+
+  /* this option */
+  .cum { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .cum.is-past { stroke: var(--line-field); } .pt { fill: var(--text); } .pt.is-past { fill: var(--line-field); } .is-seen { opacity: .8; } .cutline { stroke: var(--accent); stroke-width: 2; } .no { font-weight: var(--fw-strong); fill: var(--text); }
+  .cut { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--primary); color: var(--on-primary); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: ew-resize; touch-action: none; z-index: 2; } .cut::after { content: ""; position: absolute; inset: -6px; } .cut:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .list { width: 100%; } .list td, .list th { white-space: nowrap; } .list :is(td, th):nth-child(2) { white-space: normal; width: 100%; min-width: 0; } .list :is(td, th):first-child { width: 28px; color: var(--text-muted); } .list .is-rest { color: var(--text-muted); }
+  .by { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); }
+  @media (max-width: 640px) { .cut { height: 36px; } .list :is(td, th) { padding-left: 6px; padding-right: 6px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+    <div class="tools"><span class="ui-select ui-select--sm"><select id="by" aria-label="Count returns by"><option value="reason">By reason</option><option value="weekday">By weekday</option></select></span>
+      <span class="ui-segment" id="unit" role="group" aria-label="Measure"><button type="button" data-value="returns" aria-pressed="true">Returns</button><button type="button" data-value="cost" aria-pressed="false">Cost</button></span>
+      <span class="by"><span id="cl">Cut at</span><span class="ui-segment" id="target" role="group" aria-labelledby="cl"><button type="button" data-value="50" aria-pressed="false">50%</button><button type="button" data-value="80" aria-pressed="true">80%</button><button type="button" data-value="95" aria-pressed="false">95%</button></span></span></div></header>
+  <div class="plot" id="plot"><svg aria-hidden="true"></svg><button class="cut" id="cut" type="button" role="slider" aria-label="Cut: how many count as the few"></button><div class="ui-chart__tip" hidden></div></div>
+  <div><table class="ui-table ui-table--compact list" id="list"></table></div>
+  <div><button class="ui-btn ui-btn--sm" type="button" id="all" aria-expanded="false"></button></div>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0), num = (n) => Math.round(n).toLocaleString('en-AU');
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === String(value))));
+  /* Reading a point: mouse, finger and arrow keys all go through here. `at` turns a place inside the element into a number. */
+  function reader(el, { count, at, read, page = 3, start }) {
+    let i = null; const go = (v) => { if (v !== i) { i = v; read(i); } }, own = (e) => !e.target.closest('button'), first = () => start?.() ?? count() - 1;
+    const from = (e) => { const r = el.getBoundingClientRect(); return clamp(at(e.clientX - r.left, e.clientY - r.top), 0, count() - 1); };
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && own(e)) go(from(e)); });
+    el.addEventListener('pointermove', (e) => { if (own(e)) go(from(e)); else if (e.pointerType === 'mouse') go(null); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? first()); }); el.addEventListener('blur', () => go(null));
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return; const k = i ?? first(), to = { ArrowLeft: k - 1, ArrowDown: k - 1, ArrowRight: k + 1, ArrowUp: k + 1, PageDown: k - page, PageUp: k + page, Home: 0, End: count() - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(clamp(to, 0, count() - 1)); } else if (e.key === 'Escape' && i !== null) { e.preventDefault(); go(null); }
+    });
+    return { get i() { return i; }, go };
+  }
+  const says = (el, name, i, n, text) => Object.entries({ role: 'slider', tabindex: 0, 'aria-label': name, 'aria-valuemin': 1, 'aria-valuemax': n, 'aria-valuenow': i + 1, 'aria-valuetext': text }).forEach(([k, v]) => el.setAttribute(k, v));
+  function placeTip(tip, x, W, html) { tip.hidden = false; tip.innerHTML = html; tip.style.top = '4px'; const w = tip.offsetWidth; tip.style.left = `${clamp(x > W / 2 ? x - w - 14 : x + 14, 0, Math.max(0, W - w))}px`; }
+
+  /* this option */
+  /* An online homewares shop: orders that came back in 2026. Name, how many, what one return costs. */
+  const SETS = {
+    reason: { many: 'reasons', head: 'Reason', list: [['Arrived broken', 412, 64], ['Does not look like the pictures', 268, 22], ['Wrong size or measurements', 176, 19], ['Came too late', 101, 15], ['Changed their mind', 38, 14], ['Wrong item sent', 31, 38], ['Lost by the courier', 26, 142], ['Faulty plug or cable', 22, 95], ['Part missing', 18, 27], ['Colour different from the last order', 16, 21], ['Ordered twice by mistake', 13, 12], ['Found it cheaper', 12, 14], ['Bad smell', 10, 24], ['Hard to put together', 9, 58], ['Present that was not wanted', 8, 13], ['Packaging damaged, item fine', 7, 9], ['Too heavy', 6, 41], ['Stained or marked', 5, 33], ['Wrong delivery address', 4, 18], ['Recall by the maker', 3, 88], ['Voucher not applied', 3, 6], ['Refused at the door', 2, 17], ['No reason given', 1, 14]] },
+    weekday: { many: 'weekdays', head: 'Weekday', list: [['Monday', 189, 38], ['Tuesday', 176, 39], ['Wednesday', 171, 37], ['Thursday', 168, 38], ['Friday', 164, 40], ['Saturday', 159, 39], ['Sunday', 164, 38]] },
+  };
+  const plot = $('#plot'), svg = $('svg', plot), tip = $('.ui-chart__tip', plot), cut = $('#cut');
+  let by = 'reason', unit = 'returns', target = 80, k = 4, all = false, seen = null, rows = [], total = 0, geo;
+  const amount = (v) => (unit === 'cost' ? `$${num(v)}` : num(v)), pct = (n) => (n > 0 && n < 1 ? 'under 1%' : n > 99 && n < 99.95 ? 'over 99%' : `${Math.round(n)}%`);
+  /* Largest first, each with the share of itself and of everything up to it. A target puts the cut after the first row that reaches it. */
+  function count() { rows = SETS[by].list.map(([name, n, each]) => ({ name, v: unit === 'cost' ? n * each : n })).sort((a, b) => b.v - a.v); total = sum(rows.map((r) => r.v)); let c = 0; rows.forEach((r) => { c += r.v; r.p = r.v / total * 100; r.c = c / total * 100; }); if (target) k = rows.findIndex((r) => Math.round(r.c) >= target) + 1; k = Math.min(k, rows.length); }
+  function draw() {
+    const W = plot.clientWidth, H = plot.clientHeight; if (!W || !rows.length) return; const phone = W < 560, L = phone ? 38 : 48, R = 42, T = 44, B = 26, n = rows.length, slot = (W - L - R) / n, y = (p) => T + (H - T - B) * (1 - p / 100), mid = (i) => L + slot * (i + .5); geo = { L, slot, n };
+    let s = ''; for (let p = 0; p <= 100; p += 25) s += `<line class="${p ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}"/><text class="ui-chart__tick" x="${W}" y="${y(p) + 4}" text-anchor="end">${p}%</text>`;
+    const raw = total / 4, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((q) => q * m >= raw * .8) * m; for (let v = 0; v <= total; v += step) s += `<text class="ui-chart__tick" x="${L - 8}" y="${y(v / total * 100) + 4}" text-anchor="end">${unit === 'cost' && v ? `$${v / 1000}k` : num(v)}</text>`;
+    const gap = Math.min(10, slot * .2);
+    rows.forEach((r, i) => { const h = Math.max(1.5, y(0) - y(r.p)); s += `<rect class="ui-chart__bar ui-s${i < k ? 1 : 0}${i === seen ? ' is-seen' : ''}" x="${(L + slot * i + gap / 2).toFixed(1)}" y="${(y(0) - h).toFixed(1)}" width="${(slot - gap).toFixed(1)}" height="${h.toFixed(1)}" rx="1"/>`;
+      const words = slot > 44 && by === 'weekday'; if (words || slot > 20 || i === 0 || (i + 1) % 5 === 0) s += `<text class="ui-chart__tick${i < k ? ' no' : ''}" x="${mid(i)}" y="${H - 6}" text-anchor="middle">${words ? r.name.slice(0, slot > 80 ? 9 : 3) : i + 1}</text>`; });
+    const path = (a) => a.map(([i, r]) => `${mid(i).toFixed(1)} ${y(r.c).toFixed(1)}`).join('L'), P = rows.map((r, i) => [i, r]); if (k < n) s += `<path class="cum is-past" d="M${path(P.slice(k - 1))}"/>`; s += `<path class="cum" d="M${path(P.slice(0, k))}"/>`;
+    s += P.map(([i, r]) => `<circle class="pt${i < k ? '' : ' is-past'}" cx="${mid(i)}" cy="${y(r.c)}" r="${i === seen ? 5 : phone ? 2.5 : 3.5}"/>`).join('');
+    const X = L + slot * k; s += `<line class="cutline" x1="${X}" x2="${X}" y1="${phone ? 34 : 30}" y2="${y(0)}"/>`; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+    cut.innerHTML = `${ui.icon('chevron-left', 'sm')}${pct(rows[k - 1].c)}${ui.icon('chevron-right', 'sm')}`; cut.style.transform = `translateX(${clamp(X - cut.offsetWidth / 2, 0, W - cut.offsetWidth)}px)`;
+    Object.entries({ 'aria-valuemin': 1, 'aria-valuemax': n, 'aria-valuenow': k, 'aria-valuetext': `The first ${k} of ${n} make ${pct(rows[k - 1].c)}` }).forEach(([a, v]) => cut.setAttribute(a, v));
+    const r = rows[seen ?? 0]; says(plot, `${SETS[by].head}, largest first`, seen ?? 0, n, `${r.name}: ${amount(r.v)}, ${pct(r.p)}. Up to here ${pct(r.c)}`);
+    if (seen === null) tip.hidden = true; else placeTip(tip, mid(seen), W, `<b>${seen + 1}. ${esc(r.name)}</b><p>${amount(r.v)}, ${pct(r.p)} of all</p><p>${seen ? `The first ${seen + 1}` : 'Alone'}: ${pct(r.c)}</p>`);
+  }
+  function words() {
+    const S = SETS[by], n = rows.length, c = pct(rows[k - 1].c), what = unit === 'cost' ? 'the cost of returns' : 'returns';
+    $('#t').textContent = k === n ? `All ${n} ${S.many} together` : k / n > .5 ? `No few stand out: it takes ${k} of ${n} ${S.many} to make ${c}` : `${k} of ${n} ${S.many} ${k === 1 ? 'makes' : 'make'} ${c} of ${what}`;
+    $('#sub').textContent = `${amount(total)}${unit === 'cost' ? ' spent on returns' : ' returned orders'}, 1 January to 28 December 2026`; pick('target', target);
+    const row = (r, i) => `<tr class="${i < k ? '' : 'is-rest'}"><td class="is-num">${i + 1}</td><td>${esc(r.name)}</td><td class="is-num">${amount(r.v)}</td><td class="is-num">${pct(r.p)}</td><td class="is-num">${pct(r.c)}</td></tr>`, rest = rows.slice(k), v = sum(rest.map((r) => r.v));
+    $('#list').innerHTML = `<thead><tr><th scope="col"><span class="ui-sr">Place</span></th><th scope="col">${S.head}</th><th scope="col" class="is-num">${unit === 'cost' ? 'Cost' : 'Returns'}</th><th scope="col" class="is-num">Share</th><th scope="col" class="is-num">Up to here</th></tr></thead><tbody>${rows.slice(0, all ? n : k).map(row).join('')}${!all && rest.length ? `<tr class="is-rest"><td></td><td>${rest.length === 1 ? '1 other' : `${rest.length} others`}</td><td class="is-num">${amount(v)}</td><td class="is-num">${pct(v / total * 100)}</td><td class="is-num">100%</td></tr>` : ''}</tbody>`;
+    const b = $('#all'); b.hidden = !rest.length; b.textContent = all ? `Show the first ${k} only` : `Show all ${n}`; b.setAttribute('aria-expanded', all);
+  }
+  const redo = () => { count(); words(); draw(); }, move = (v) => { v = clamp(v, 1, rows.length); if (v === k) return; k = v; target = null; words(); draw(); };
+  reader(plot, { count: () => rows.length, start: () => 0, page: 5, at: (x) => Math.floor((x - geo.L) / geo.slot), read: (i) => { seen = i; draw(); } });
+  cut.addEventListener('pointerdown', (e) => { cut.setPointerCapture(e.pointerId); }); cut.addEventListener('pointermove', (e) => { if (cut.hasPointerCapture(e.pointerId)) move(Math.round((e.clientX - plot.getBoundingClientRect().left - geo.L) / geo.slot)); });
+  cut.addEventListener('keydown', (e) => { const to = { ArrowLeft: k - 1, ArrowDown: k - 1, ArrowRight: k + 1, ArrowUp: k + 1, PageDown: k - 5, PageUp: k + 5, Home: 1, End: rows.length }[e.key]; if (to !== undefined) { e.preventDefault(); move(to); } });
+  $('#by').addEventListener('change', (e) => { by = e.target.value; target ??= 80; redo(); }); $('#unit').addEventListener('ui:change', (e) => { unit = e.detail.value; target ??= 80; redo(); }); $('#target').addEventListener('ui:change', (e) => { target = +e.detail.value; redo(); });
+  $('#all').addEventListener('click', () => { all = !all; words(); }); new ResizeObserver(draw).observe(plot);
+  document.addEventListener('ui:state', () => { const s = ui.state; by = s === 'no-few' ? 'weekday' : 'reason'; unit = s === 'by-cost' ? 'cost' : 'returns'; target = s === 'cut-moved' ? null : 80; if (s === 'cut-moved') k = 2; all = s === 'all-rows'; $('#by').value = by; pick('unit', unit); redo(); });
+
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Twelve months under a year; switch to quarters or whole years, or type q1 2027.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports, statements, budgets, tax returns and pay runs that cover a whole month, quarter or year.
@@ -94,3 +94,4 @@ The same panel right under the field, cells 48 px high. The field comes first, s
 - [Day, month and year fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/three-parts.md): Three small boxes for day, month and year, with no calendar.
 - [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
 - Alternative to [Approximate date field](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/as-exact-as-you-know.md): Give a year, or month and year, when the day is unknown; add About, Before or After.
+- Alternative to [Date in another calendar (Hijri, Persian, era)](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/another-calendar-system.md): Pick the day in the Hijri, Persian, Hebrew or era calendar, with the common date shown beside it.

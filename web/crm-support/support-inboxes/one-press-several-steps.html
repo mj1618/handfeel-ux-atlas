@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macros: one press for several steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; } h1, h2, h3, p { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--surface); }
+  .ui-navbar, .ui-topbar { flex: none; }
+  .two { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 460px; } .two > * { min-width: 0; min-height: 0; }
+
+  .talk { display: flex; flex-direction: column; }
+  .talkhead { padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--line); display: grid; gap: 6px; } .talkhead h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); overflow-wrap: anywhere; } .talkhead p { color: var(--text-muted); font-size: var(--fs-13); }
+  .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--sp-4); font-size: var(--fs-13); } .facts > span { display: inline-flex; align-items: center; gap: 6px; } .facts .is-new { background: color-mix(in oklab, var(--good) 14%, var(--surface)); border-radius: 4px; padding: 0 6px; margin: 0 -6px; }
+  .talkbody { flex: 1; overflow-y: auto; padding: var(--sp-6); } .talkbody:focus-visible { outline-offset: -3px; }
+  .thread { display: grid; gap: var(--sp-5); max-width: 720px; align-content: start; }
+  .msg { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 12px; } .msg > .ui-avatar { grid-row: span 2; }
+  .msg header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 22px; } .msg header b { font-weight: var(--fw-strong); } .msg header time { color: var(--text-muted); font-size: var(--fs-13); }
+  .msg__text { overflow-wrap: anywhere; white-space: pre-line; } .msg--ours .msg__text, .msg--note .msg__text { padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface-2); margin-top: 4px; }
+  .msg--note .msg__text { border: 1px dashed color-mix(in oklab, var(--warn) 50%, var(--surface)); background: color-mix(in oklab, var(--warn) 10%, var(--surface)); } .msg--note header .notetag { font-weight: var(--fw-medium); font-size: var(--fs-13); display: inline-flex; gap: 4px; align-items: center; }
+  .event { margin-left: 44px; color: var(--text-muted); font-size: var(--fs-13); }
+
+  /* the macros */
+  .mac { display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+  .mac__head { display: flex; align-items: center; gap: 8px; padding: var(--sp-4) var(--sp-5) var(--sp-2); min-height: 36px; } .mac__head h2 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .mac__body { flex: 1; overflow-y: auto; padding: var(--sp-2) var(--sp-5) var(--sp-5); display: grid; gap: var(--sp-4); align-content: start; } .mac__foot { padding: var(--sp-3) var(--sp-5) var(--sp-4); border-top: 1px solid var(--line); display: grid; gap: 6px; } .mac__foot p { font-size: var(--fs-13); color: var(--text-muted); text-align: center; }
+  .pick { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .pick button[data-m] { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; align-items: center; min-height: 60px; padding: 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .pick button[data-m]:hover { background: var(--wash-1); } .pick b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .pick small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .pick .ui-icon { grid-column: 2; grid-row: 1 / 3; color: var(--text-muted); } .pick h3 { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-medium); padding: 12px 8px 6px; }
+  .steps { list-style: none; margin: 0; padding: 0; } .steps li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .steps li > input { margin-top: 1px; } .steps li:first-child { border-top: 1px solid var(--line); } .steps label { overflow-wrap: anywhere; } .steps label b { font-weight: var(--fw-medium); } .steps li > div, .steps li > p { grid-column: 2; } .steps .is-off { color: var(--text-muted); text-decoration: line-through; } .steps textarea { min-height: 72px; field-sizing: content; } .steps .warn { color: var(--warn); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  /* the editor */
+  .ed { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); } .ed li { display: grid; grid-template-columns: minmax(0, 168px) minmax(0, 1fr) auto; gap: 8px; align-items: start; } .ed .ui-row { gap: 0; } .ed textarea { min-height: 96px; }
+  @media (max-width: 1000px) and (min-width: 861px) { .two { grid-template-columns: minmax(0, 1fr) 380px; } }
+  .phonebar { display: none; }
+  @media (max-width: 860px) {
+    .two { grid-template-columns: minmax(0, 1fr); } .two:not(.is-open) .mac, .two.is-open .talk { display: none; } .mac { border: 0; } .mac__head, .mac__body, .mac__foot { padding-inline: var(--sp-4); }
+    .talkhead { padding: 12px var(--sp-4); } .talkbody { padding: var(--sp-4); } .phonebar { display: grid; padding: 8px var(--sp-4) 12px; border-top: 1px solid var(--line); } .msg { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; } .msg > .ui-avatar { width: 28px; height: 28px; } .event { margin-left: 38px; }
+  }
+  @media (min-width: 861px) { .only-phone { display: none; } }
+  @media (max-width: 640px) { .ed li { grid-template-columns: minmax(0, 1fr) auto; padding-bottom: 12px; border-bottom: 1px solid var(--line); } .ed li > .val { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<div class="app">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fernbank Home</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#tickets" aria-current="page">Tickets</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#orders">Orders</a><a class="ui-tab" href="#answers">Help articles</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Priya Nair, you">PN</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#tickets" aria-label="Back to tickets"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Daniel Okafor</span></div>
+<main class="two" id="two">
+  <section class="talk" aria-label="Ticket">
+    <header class="talkhead"><h1 id="title" tabindex="-1">Where is my order? It was due on 23 December</h1><p>#4812, email from Daniel Okafor, order #20391</p><div class="facts" id="facts"></div></header>
+    <div class="talkbody" id="body" tabindex="0" role="region" aria-label="Messages"><div class="thread" id="thread" role="log"></div></div>
+    <div class="phonebar" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" id="open"><i data-ui-icon="bolt"></i>Macros</button></div>
+  </section>
+  <section class="mac" id="mac" aria-labelledby="mh"></section>
+</main>
+</div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="edit" data-ui-strict aria-labelledby="ed-t"><button class="ui-sheet__grip" type="button"></button><form id="ef" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="e-name">Name</label><input class="ui-input" id="e-name" placeholder="Late parcel: new date"><p class="ui-error" id="e-err" hidden><i data-ui-icon="alert sm"></i><span>Give it a name that says when to use it</span></p></div>
+    <div class="ui-field"><span class="ui-label" id="e-l">Steps, from top to bottom</span><ol class="ed" id="e-steps" aria-labelledby="e-l"></ol><div><button class="ui-btn ui-btn--sm" type="button" id="e-add"><i data-ui-icon="plus sm"></i>Add step</button></div><p class="ui-help">{first name}, {order} and {date} are filled in from the ticket.</p></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="e-team"><span>Everybody in the team can use it</span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save macro</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, ic = ui.icon, copy = (x) => JSON.parse(JSON.stringify(x));
+const PEOPLE = { pn: ['Priya Nair', 3], er: ['Elena Rossi', 2], mo: ['Malik Osei', 4], tb: ['Tom Becker', 5] }, AWAY = { tb: 'Tom is away until Wednesday. The ticket goes to Malik instead.' };
+const STATE = { wait: 'Waiting for customer', closed: 'Closed', team: 'Waiting for the team' };
+const TAGS = ['late delivery', 'refund', 'damaged', 'thank you'], FILL = { '{first name}': 'Daniel', '{order}': '#20391', '{date}': 'Wednesday 30 December' };
+const fill = (t) => t.replace(/\{[^}]+\}/g, (k) => FILL[k] || k);
+/* reply: text, note: text, tag: word, to: person, state: key, refund: percent */
+const KIND = { reply: 'Reply', note: 'Note for the team', tag: 'Add a tag', to: 'Assign to', state: 'Set status to' };
+let macros = [
+  { id: 1, name: 'Late parcel: new date', team: true, n: 41, steps: [['reply', 'Hello {first name},\n\nI am sorry, your order {order} is late. The courier has it again, and it reaches you on {date}. The delivery fee is on its way back to you.\n\nIf that is too late, answer this email and we refund the whole order.\n\nPriya, Fernbank Home'], ['tag', 'late delivery'], ['to', 'mo'], ['state', 'wait']] },
+  { id: 2, name: 'Late parcel: refund', team: true, n: 12, steps: [['reply', 'Hello {first name},\n\nI am sorry that order {order} did not come in time. We refund all of it today. Your bank needs up to 5 working days.\n\nPriya, Fernbank Home'], ['note', 'Refund order {order} in full. Ask the courier to send the parcel back.'], ['tag', 'refund'], ['to', 'tb'], ['state', 'team']] },
+  { id: 3, name: 'Close after a thank you', team: true, n: 58, steps: [['tag', 'thank you'], ['state', 'closed']] },
+  { id: 4, name: 'Damaged: ask for a photo', team: true, n: 23, steps: [['reply', 'Hello {first name},\n\nI am sorry about that. Please answer with a photo of the damage and of the box. We then send a new one straight away.\n\nPriya, Fernbank Home'], ['tag', 'damaged'], ['state', 'wait']] },
+  { id: 5, name: 'Call back tomorrow', team: false, n: 6, steps: [['note', 'Rang, nobody answered. Try again tomorrow after 10 am.'], ['to', 'pn'], ['state', 'team']] }];
+let view = 'list', cur = null, query = '', off = new Set(), text = {}, ticket = { to: 'pn', state: 'Needs a reply', tags: ['delivery'], fresh: [] }, extra = [], editing = null;
+const MSGS = [['c', 'Sat 26 Dec', 'Hi, my order was meant to arrive by Wednesday 23 December. It is a present for my mother. Can you tell me where it is?'], ['note:mo', 'Sun 27 Dec', 'Rang the courier. The parcel sits in their Newcastle depot with a torn label. They print a new one today.'], ['c', 'Today, 5:45 am', 'It is now the 28th and there is still no sign of it. My mother has gone home. The tracking page has said “in transit” for five days.\n\nPlease tell me today when it arrives, or give me my money back.']];
+const face = (k, s = '') => k === 'c' ? `<span class="ui-avatar ${s} ui-avatar--1" aria-hidden="true">DO</span>` : `<span class="ui-avatar ${s} ui-avatar--${PEOPLE[k][1]}" aria-hidden="true">${PEOPLE[k][0].split(' ').map((w) => w[0]).join('')}</span>`;
+function talk() {
+  const f = (k) => ticket.fresh.includes(k) ? 'is-new' : '';
+  $('facts').innerHTML = `<span class="${f('state')}"><span class="ui-status ${ticket.state === 'Closed' ? 'ui-status--done' : ''}">${ticket.state}</span></span><span class="${f('to')}">${face(ticket.to, 'ui-avatar--xs')}${PEOPLE[ticket.to][0]}</span><span class="${f('tag')}">${ic('tag', 'sm')}${ticket.tags.map(esc).join(', ')}</span>`;
+  $('thread').innerHTML = [...MSGS, ...extra].map(([w, at, t]) => { if (w === 'event') return `<p class="event">${esc(t)}</p>`; const note = w.startsWith('note:'), k = note ? w.slice(5) : w; return `<article class="msg ${note ? 'msg--note' : k === 'c' ? '' : 'msg--ours'}">${face(k)}<header><b>${k === 'c' ? 'Daniel Okafor' : PEOPLE[k][0]}</b>${note ? `<span class="notetag">${ic('lock', 'sm')}Only the team sees it</span>` : ''}<time>${at}</time></header><div class="msg__text">${esc(t)}</div></article>`; }).join('');
+  requestAnimationFrame(() => { $('body').scrollTop = extra.length ? 1e5 : 0; });
+}
+const who = (v) => AWAY[v] ? 'mo' : v;
+const says = ([k, v]) => k === 'reply' || k === 'note' ? k : k === 'tag' ? `tag “${v}”` : k === 'to' ? (v === 'pn' ? 'to me' : `to ${PEOPLE[v][0].split(' ')[0]}`) : STATE[v].toLowerCase();
+const line = (m) => { const t = m.steps.map(says).join(', '); return t.charAt(0).toUpperCase() + t.slice(1); };
+function list() { const hit = macros.filter((m) => ui.matches(`${m.name} ${line(m)}`, query)), row = (m) => `<li><button type="button" data-m="${m.id}"><b>${ui.mark(m.name, query)}</b><small>${ui.mark(line(m), query)}</small>${ic('chevron-right', 'sm')}</button></li>`, a = hit.filter((m) => m.team), b = hit.filter((m) => !m.team);
+  $('rows').innerHTML = hit.length ? `${a.map(row).join('')}${b.length ? `<li><h3>Only for me</h3></li>${b.map(row).join('')}` : ''}` : `<li style="padding:16px 8px">No macro for “${esc(query)}”. <button class="ui-btn ui-btn--sm" type="button" data-make style="margin-left:8px">Make one</button></li>`; }
+function panel() {
+  const back = `<button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" type="button" data-shut aria-label="Back to the ticket">${ic('x')}</button>`;
+  if (view === 'list') { $('mac').innerHTML = `<div class="mac__head"><h2 id="mh">Macros</h2><button class="ui-btn ui-btn--sm" type="button" id="make" data-make>${ic('plus', 'sm')}New macro</button>${back}</div><div class="mac__body"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find a macro" aria-label="Find a macro" data-ui-key="m" value="${esc(query)}"></div><ul class="pick" id="rows"></ul></div>`; list(); return; }
+  $('mac').innerHTML = `<div class="mac__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-list aria-label="All macros">${ic('arrow-left')}</button><h2 id="mh" tabindex="-1">${esc(cur.name)}</h2><button class="ui-btn ui-btn--sm" type="button" id="change">Edit</button>${back}</div>
+    <div class="mac__body"><ol class="steps">${cur.steps.map(([k, v], i) => { const on = !off.has(i), body = (k === 'reply' || k === 'note') && on ? `<div><textarea class="ui-textarea" data-t="${i}" aria-label="${k === 'reply' ? 'Reply to Daniel' : 'Note for the team'}">${esc(text[i])}</textarea></div>` : k === 'to' && AWAY[v] && on ? `<p class="warn">${AWAY[v]}</p>` : ''; return `<li><input class="ui-check" type="checkbox" id="s${i}" data-s="${i}" ${on ? 'checked' : ''}><label for="s${i}" class="${on ? '' : 'is-off'}">${k === 'reply' ? '<b>Reply</b> to Daniel by email' : k === 'note' ? '<b>Note</b> for the team' : k === 'tag' ? `<b>Tag</b> “${esc(v)}”` : k === 'to' ? `<b>Assign</b> to ${v === 'pn' ? 'me' : PEOPLE[v][0]}` : `<b>Status:</b> ${STATE[v]}`}</label>${body}</li>`; }).join('')}</ol></div>
+    <div class="mac__foot" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="run"></button><p id="after"></p></div>`; foot();
+}
+function foot() { const n = cur.steps.length - off.size, mail = cur.steps.some(([k], i) => k === 'reply' && !off.has(i)); $('run').textContent = n ? (n === 1 ? 'Do this step' : off.size ? `Do ${n} of ${cur.steps.length} steps` : `Do all ${n} steps`) : 'Nothing ticked'; $('run').disabled = !n; $('after').textContent = mail ? 'The email waits 10 seconds, so you can undo.' : 'You can undo it for 10 seconds.'; }
+function choose(id) { cur = macros.find((m) => m.id === id); off = new Set(); text = Object.fromEntries(cur.steps.map(([, v], i) => [i, fill(v)])); view = 'steps'; panel(); }
+function run() {
+  const was = copy({ ticket, extra }), did = [];
+  ticket.fresh = [];
+  cur.steps.forEach(([k, v], i) => { if (off.has(i)) return;
+    if (k === 'reply') { extra.push(['pn', 'Now', text[i]]); did.push('replied'); } if (k === 'note') { extra.push(['note:pn', 'Now', text[i]]); did.push('left a note'); }
+    if (k === 'tag') { if (!ticket.tags.includes(v)) ticket.tags.push(v); ticket.fresh.push('tag'); did.push(`added “${v}”`); } if (k === 'to') { ticket.to = who(v); ticket.fresh.push('to'); did.push(`assigned to ${PEOPLE[who(v)][0]}`); } if (k === 'state') { ticket.state = STATE[v]; ticket.fresh.push('state'); did.push(`set to ${STATE[v].toLowerCase()}`); } });
+  extra.push(['event', '', `You used “${cur.name}”: ${did.join(', ')}`]); cur.n++; const name = cur.name; view = 'list'; query = ''; $('two').classList.remove('is-open'); talk(); panel(); $('title').focus({ preventScroll: true }); ui.settle($('mac'));
+  ui.toast(`${did.length} ${did.length === 1 ? 'step' : 'steps'} done: ${name}`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { ({ ticket, extra } = was); talk(); ui.say('Undone. No email was sent.'); } });
+}
+/* editor */
+const val = ([k, v], i) => k === 'reply' || k === 'note' ? `<textarea class="ui-textarea" data-v="${i}" aria-label="Text of step ${i + 1}">${esc(v)}</textarea>` : `<span class="ui-select"><select data-v="${i}" aria-label="Value of step ${i + 1}">${(k === 'tag' ? TAGS.map((t) => [t, t]) : k === 'to' ? Object.entries(PEOPLE).map(([a, b]) => [a, b[0]]) : Object.entries(STATE)).map(([a, b]) => `<option value="${a}" ${a === v ? 'selected' : ''}>${b}</option>`).join('')}</select></span>`;
+function rows() { $('e-steps').innerHTML = editing.steps.map((s, i) => `<li><span class="ui-select"><select data-k="${i}" aria-label="Step ${i + 1}">${Object.entries(KIND).map(([a, b]) => `<option value="${a}" ${a === s[0] ? 'selected' : ''}>${b}</option>`).join('')}</select></span><div class="val">${val(s, i)}</div><span class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-up="${i}" ${i ? '' : 'disabled'} aria-label="Move step ${i + 1} up">${ic('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x="${i}" ${editing.steps.length > 1 ? '' : 'disabled'} aria-label="Remove step ${i + 1}">${ic('x', 'sm')}</button></span></li>`).join(''); }
+function edit(m, by) { editing = m ? copy(m) : { id: 0, name: '', team: false, n: 0, steps: [['reply', 'Hello {first name},\n\n'], ['state', 'wait']] }; $('ed-t').textContent = m ? 'Edit macro' : 'New macro'; $('e-name').value = editing.name || (m ? '' : query); $('e-team').checked = editing.team; $('e-err').hidden = true; $('e-name').removeAttribute('aria-invalid'); rows(); ui.open('edit', by); }
+$('e-steps').addEventListener('change', (e) => { const d = e.target.dataset; if (d.k) { const k = e.target.value, i = +d.k; editing.steps[i] = [k, { reply: 'Hello {first name},\n\n', note: '', tag: TAGS[0], to: 'pn', state: 'wait' }[k]]; rows(); document.querySelector(`[data-v="${i}"]`).focus(); } else if (d.v) editing.steps[d.v][1] = e.target.value; });
+$('e-steps').addEventListener('input', (e) => { if (e.target.matches('textarea')) editing.steps[e.target.dataset.v][1] = e.target.value; });
+$('e-steps').addEventListener('click', (e) => { const u = e.target.closest('[data-up]'), x = e.target.closest('[data-x]'); if (u) { const i = +u.dataset.up; editing.steps.splice(i - 1, 0, editing.steps.splice(i, 1)[0]); rows(); (document.querySelector(`[data-up="${i - 1}"]:not(:disabled)`) || document.querySelector(`[data-k="${i - 1}"]`)).focus(); } if (x) { editing.steps.splice(+x.dataset.x, 1); rows(); $('e-add').focus(); } });
+$('e-add').addEventListener('click', () => { const has = editing.steps.map((s) => s[0]), k = ['tag', 'to', 'note', 'state', 'reply'].find((a) => !has.includes(a)) || 'tag'; editing.steps.push([k, { tag: TAGS[0], to: 'pn', note: '', state: 'wait', reply: '' }[k]]); rows(); document.querySelector(`[data-k="${editing.steps.length - 1}"]`).focus(); });
+$('ef').addEventListener('submit', (e) => { e.preventDefault(); const n = $('e-name').value.trim(); if (!n) { $('e-err').hidden = false; $('e-name').setAttribute('aria-invalid', 'true'); $('e-name').focus(); return; } editing.name = n; editing.team = $('e-team').checked; const i = macros.findIndex((m) => m.id === editing.id); if (i < 0) { editing.id = Date.now(); macros.unshift(editing); } else macros[i] = editing; ui.close('edit'); query = ''; choose(editing.id); $('run').focus(); ui.toast('Macro saved'); });
+document.addEventListener('click', (e) => { const t = e.target.closest('button, a'); if (!t) return;
+  if (t.matches('a[href^="#"]')) e.preventDefault(); if (t.dataset.m) { choose(+t.dataset.m); $('run').focus({ preventScroll: true }); ui.settle($('run')); } if ('list' in t.dataset) { view = 'list'; const id = cur.id; panel(); document.querySelector(`[data-m="${id}"]`)?.focus(); }
+  if (t.id === 'run') run(); if ('make' in t.dataset) edit(null, t); if (t.id === 'change') edit(cur, t); if (t.id === 'open') { $('two').classList.add('is-open'); (view === 'list' ? $('find') : $('mh')).focus(); } if ('shut' in t.dataset) { $('two').classList.remove('is-open'); $('open').focus(); } });
+$('mac').addEventListener('input', (e) => { if (e.target.id === 'find') { query = e.target.value; list(); } if (e.target.dataset.t) text[e.target.dataset.t] = e.target.value; });
+$('mac').addEventListener('change', (e) => { const i = e.target.dataset.s; if (i === undefined) return; if (e.target.checked) off.delete(+i); else off.add(+i); panel(); $(`s${i}`).focus(); });
+$('mac').addEventListener('keydown', (e) => { if (e.target.id === 'find') { if (e.key === 'ArrowDown') { e.preventDefault(); $('rows').querySelector('[data-m]')?.focus(); } if (e.key === 'Enter') { const f = $('rows').querySelector('[data-m]'); if (f && query) { e.preventDefault(); f.click(); } } } else if (e.target.dataset.m && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const a = [...$('rows').querySelectorAll('[data-m]')], n = a[a.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1)]; (n || $('find')).focus(); } if (view === 'steps' && e.key === 'Escape') { document.querySelector('[data-list]').click(); } if (view === 'steps' && ui.isKey(e, 'mod+enter') && !$('run').disabled) { e.preventDefault(); run(); } });
+const s = ui.state; talk();
+if (s === 'list') panel(); else if (s === 'nothing-found') { query = 'warranty'; panel(); } else choose(s === 'person-away' ? 2 : 1);
+if (s === 'step-left-out') { off.add(2); panel(); } if (s === 'done') run();
+if (s !== 'default' && s !== 'done') $('two').classList.add('is-open'); if (s === 'default') $('two').classList.add('is-open');
+if (s === 'edit') document.addEventListener('ui:state', () => queueMicrotask(() => edit(cur, $('change'))));
+</script>
+</body>
+</html>

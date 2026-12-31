@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outage or delay notice to those affected</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .page { max-width: 1120px; margin-inline: auto; width: 100%; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 48px; align-items: start; } .left { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); } .part { display: grid; gap: 12px; min-width: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .hit { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; } .hit b { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .hit span { font-size: var(--fs-16); line-height: 24px; }
+  .ppl li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--line); } .ppl .ui-check { margin-top: 1px; } .ppl label { min-width: 0; cursor: pointer; } .ppl label small, .ppl .w { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .ppl .w { text-align: right; } .part .ui-link { min-height: 24px; } .ppl .off { color: var(--text-muted); text-decoration: line-through; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; } .row > * { min-width: 0; } .ways { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .side { position: sticky; top: 24px; display: grid; gap: 16px; } .mail { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); padding: 18px; display: grid; gap: 12px; overflow-wrap: anywhere; } .mail h3 { font-size: var(--fs-16); line-height: 22px; } .mail p { white-space: pre-line; } .mail .fill { background: var(--wash-accent); border-radius: 3px; padding: 1px 3px; margin-inline: -1px; } .mail hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 0; }
+  .cap { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .send { display: grid; gap: 8px; }
+  .msg { min-height: 104px; } .log li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .log time { color: var(--text-muted); font-variant-numeric: tabular-nums; } .log p { overflow-wrap: anywhere; }
+  .due { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .due > div { flex: 1 1 240px; min-width: 0; } .due.is-late { border-color: var(--bad); } .due.is-late b { color: var(--bad); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } .send { position: sticky; bottom: 0; background: var(--bg); padding-block: 12px; } }
+  @media (max-width: 640px) { .ppl li { grid-template-columns: auto minmax(0, 1fr); } .ppl .w { grid-column: 2; text-align: left; margin-top: -10px; } .row > .ui-field, .row > .ui-segment { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page page" id="app"></main>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), { icon, toast } = ui, h = ui.escape, nf = (n) => n.toLocaleString('en-AU');
+  /* the fault says who is hit: rule, wider rule, and what each person met */
+  const CASES = {
+    card: { name: 'Card payments fail', since: 'Since 1:40 pm', thing: 'card payments', n: 312, rule: 'had a card payment fail since 1:40 pm', more: ['Also people who take cards but had no failure yet', 1148], ways: [312, 298, 141], ppl: [['Rosa Whitlam', 'Whitlam Florist', '3 payments, $214.00', 'three card payments, $214.00 in all'], ['Tom Nguyen', 'Nguyen Bike Repairs', '1 payment, $89.50', 'one card payment of $89.50'], ['Margaux Oyelaran-Featherstone', 'Featherstone and Daughters Catering', '7 payments, $1,920.00', 'seven card payments, $1,920.00 in all'], ['Malik Osei', 'Pellrowe staff', 'Test payment', 'one test payment']], fill: 'failed',
+      say: { look: 'Card payments have been failing since 1:40 pm. We are looking for the cause.\n\nAt your business this hit {what}. Nobody was charged. You can still take cash and bank transfers.', found: 'We found out why card payments fail and are repairing it.\n\nAt your business this hit {what}. Nobody was charged. You can still take cash and bank transfers.', fixed: 'Card payments work again since 3:05 pm.\n\nAt your business this hit {what}. Nobody was charged, so please ask those customers to pay again.' }, head: { look: 'Card payments are failing', found: 'Card payments: we found the fault', fixed: 'Card payments work again' } },
+    feed: { name: 'Merri Bank feed is late', since: 'Since this morning', thing: 'the bank feed', n: 46, rule: 'have an account at Merri Bank connected', more: ['Also people who were connected this year', 12], ways: [46, 46, 20], ppl: [['Colm Haddow', 'Haddow Joinery', '2 accounts', 'two accounts'], ['Hana Sato', 'Summit Physio', '1 account', 'one account'], ['Declan Byrne', 'Harlow Freight', '4 accounts', 'four accounts']],
+      say: { look: 'Payments from Merri Bank have not arrived in your books since this morning. We are asking the bank why.\n\nThis concerns {what}. Nothing is lost.', found: 'Merri Bank is sending yesterday’s payments late. They will arrive by themselves.\n\nThis concerns {what}. Nothing is lost.', fixed: 'Payments from Merri Bank are up to date again.\n\nThis concerned {what}. Nothing was lost.' }, head: { look: 'Merri Bank payments are late', found: 'Merri Bank payments are late', fixed: 'Merri Bank payments are up to date' } },
+    slow: { name: 'Reports open slowly', since: 'Since 11:20 am', thing: 'reports', n: 0, rule: 'waited more than 20 seconds for a report', more: ['Also everybody who opened a report today', 640], ways: [0, 0, 0], ppl: [], any: ['Rosa Whitlam', 'Whitlam Florist', '', ''], say: { look: 'Reports open slowly today. We are looking for the cause.\n\nYour figures are right, they only take longer to appear.', found: 'We found out why reports open slowly and are repairing it.\n\nYour figures are right, they only take longer to appear.', fixed: 'Reports open at their usual speed again.' }, head: { look: 'Reports open slowly', found: 'Reports open slowly', fixed: 'Reports are fast again' } } };
+  const STAGE = [['look', 'Looking into it'], ['found', 'Found the cause'], ['fixed', 'Fixed']], WAYS = [['app', 'In the product'], ['mail', 'Email'], ['sms', 'Text message']];
+  let c, stage, off, wide, ways, text, head, own, next, who, view, log, late;
+  const C = () => CASES[c], count = (i) => { const w = i == null ? C().n : C().ways[i]; return Math.max(0, w - off.size) + (wide ? C().more[1] : 0); }, to = () => count();
+  const words = () => { if (!own) { text = C().say[stage]; head = C().head[stage]; } }, first = (p) => p[0].split(' ')[0];
+  const body = (t, p, mark) => h(t).replace('{what}', mark ? `<span class="fill">${h(p[3])}</span>` : h(p[3]));
+  const ahead = () => (stage === 'fixed' ? 'This is the last message about it.' : `Next message: today at ${next}, also if nothing has changed.`);
+  const mail = () => { const p = C().ppl[who % Math.max(1, C().ppl.length)] ?? (wide && C().any); return p ? `<h3>${h(head) || 'No subject yet'}</h3><p>Hello ${h(first(p))},</p><p>${body(text, p, 1)}</p><p><b class="ui-strong">${ahead()}</b></p><hr><p class="ui-small ui-muted">You get this because you ${C().n ? C().rule : 'opened a report today'}.</p>` : '<p class="ui-muted">Nobody to show it for.</p>'; };
+  const people = () => { const p = C().ppl; return p.length ? `<ul class="ppl">${p.map((x, i) => `<li><input class="ui-check" type="checkbox" id="p${i}" data-p="${i}" ${off.has(i) ? '' : 'checked'}><label for="p${i}" class="${off.has(i) ? 'off' : ''}">${h(x[0])}<small>${h(x[1])}</small></label><span class="w ui-num">${x[2]}</span></li>`).join('')}</ul>${C().n > p.length ? `<p class="ui-small ui-muted">and ${nf(C().n - p.length)} more. <button class="ui-link" type="button" data-all>See everybody</button></p>` : ''}` : ''; };
+  const sum = () => `<b id="n">${nf(to())}</b> <span>${to() === 1 ? 'customer' : 'customers'} ${!C().n && wide ? 'opened a report today' : C().rule + (wide ? ', or could be next' : '')}</span>`;
+  const sendWords = () => `${log.length ? 'Send update to' : 'Send to'} ${nf(to())} ${to() === 1 ? 'customer' : 'customers'}`;
+  function write() {
+    return `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">${log.length ? `Update on ${C().thing}` : 'Tell those affected'}</h1></div></header>
+    <div class="cols"><div class="left">
+      ${log.length ? '' : `<div class="ui-field" style="max-width:420px"><label class="ui-label" for="case">What is wrong?</label><span class="ui-select"><select id="case">${Object.entries(CASES).map(([k, x]) => `<option value="${k}" ${k === c ? 'selected' : ''}>${x.name}, ${x.since.toLowerCase()}</option>`).join('')}</select></span></div>`}
+      <section class="part" aria-labelledby="t2"><h2 id="t2">Who is hit</h2><div class="hit" id="hit" role="status">${sum()}</div>${people()}<label class="ui-choice"><input class="ui-check" type="checkbox" id="wide" ${wide ? 'checked' : ''}><span>${C().more[0]} <span class="ui-muted ui-num">(${nf(C().more[1])})</span></span></label></section>
+      ${C().n || wide ? `<section class="part" aria-labelledby="t3"><h2 id="t3">What we know</h2>
+        <span class="ui-segment" role="group" aria-label="How far are we?" id="stage" style="justify-self:start">${STAGE.map(([k, t]) => `<button type="button" data-value="${k}" aria-pressed="${k === stage}">${t}</button>`).join('')}</span>
+        <div class="ui-field"><label class="ui-label" for="head">Subject</label><input class="ui-input" id="head" value="${h(head)}"></div>
+        <div class="ui-field"><label class="ui-label" for="text">Message</label><textarea class="ui-textarea msg" id="text" aria-describedby="text-h">${h(text)}</textarea><p class="ui-help" id="text-h">${C().n ? '{what} becomes what happened to each customer.' : 'Everybody gets the same words.'}</p></div>
+        <div class="row">${stage === 'fixed' ? '' : `<div class="ui-field"><label class="ui-label" for="next">Next message</label><span class="ui-select"><select id="next">${['3:30 pm', '4:00 pm', '5:00 pm', '9:00 am tomorrow'].map((t) => `<option ${t === next ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>`}
+        <fieldset class="ui-choices"><legend>Send by</legend><div class="ways">${WAYS.map(([k, t], i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-way="${k}" ${ways.has(k) ? 'checked' : ''}><span>${t} <span class="ui-muted ui-num" data-wn="${i}">${nf(Math.min(count(i), to()))}</span></span></label>`).join('')}</div></fieldset></div></section>` : ''}
+    </div><aside class="side" aria-label="What they get"><div class="cap"><h2>What <span id="pn">${C().ppl.length ? h(first(C().ppl[who % C().ppl.length])) : 'they'}</span> gets</h2>${C().ppl.length > 1 ? '<button class="ui-btn ui-btn--sm" data-other>Next person</button>' : ''}</div><div class="mail" id="mail">${mail()}</div>
+      <div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send" ${to() ? '' : 'disabled'}>${sendWords()}</button><p class="ui-error" id="err" role="alert" hidden></p>${to() ? '' : '<p class="ui-small ui-muted">Nobody is hit, so there is nobody to write to.</p>'}</div></aside></div>`;
+  }
+  function sent() {
+    const done = log[0].stage === 'fixed';
+    return `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">${C().name}</h1>${done ? '<span class="ui-badge">Closed</span>' : ''}</div><p class="ui-pagehead__lead">${nf(log[0].to)} customers were told ${done ? 'that it is fixed' : `at ${log[0].at}`}.</p></header>
+      ${done ? '' : `<div class="due ${late ? 'is-late' : ''}"><div><b class="ui-strong">${late ? `You promised a message for ${log[0].next}` : `Next message is due at ${log[0].next}`}</b><p class="ui-muted">${late ? 'It is 3:42 pm. Write, also if nothing has changed.' : 'We remind you 10 minutes before. Customers who are hit from now on get the latest message by themselves: 9 so far.'}</p></div><button class="ui-btn ui-btn--primary" data-update>Write the update</button></div>`}
+      <section class="part"><h2>Sent so far</h2><ol class="log">${log.map((l) => `<li><time>${l.at}</time><div><b class="ui-strong">${h(l.head)}</b><p class="ui-muted">${h(l.text.split('\n')[0])}</p><p class="ui-small ui-muted">${nf(l.to)} customers, by ${l.by}</p></div></li>`).join('')}</ol></section>`;
+  }
+  function draw(focus) { words(); $('#app').innerHTML = view === 'sent' ? sent() : write(); if (focus) { $(focus)?.focus({ preventScroll: focus !== '#h' }); if (focus === '#h') scrollTo(0, 0); } }
+  const live = () => { $('#mail').innerHTML = mail(); };
+  const entry = (at, st) => ({ at, stage: st, head: CASES.card.head[st], text: CASES.card.say[st], to: 311, by: 'the product and email', next: '3:30 pm' });
+  document.addEventListener('input', (e) => { const t = e.target; if (t.id === 'head' || t.id === 'text') { own = true; if (t.id === 'head') head = t.value; else text = t.value; $('#err').hidden = true; live(); } });
+  document.addEventListener('change', (e) => { const t = e.target; if (t.id === 'case') { c = t.value; off = new Set(); wide = false; own = false; who = 0; draw('#case'); } if (t.id === 'next') { next = t.value; live(); } if (t.id === 'wide') { wide = t.checked; draw('#wide'); }
+    if (t.dataset.p != null) { t.checked ? off.delete(+t.dataset.p) : off.add(+t.dataset.p); draw(`#${t.id}`); } if (t.dataset.way) { t.checked ? ways.add(t.dataset.way) : ways.delete(t.dataset.way); $('#err').hidden = true; } });
+  document.addEventListener('ui:change', (e) => { if (!e.target.closest('#stage')) return; const mine = own, old = [head, text], was = stage; stage = e.detail.value; own = false; draw(`#stage [data-value="${stage}"]`); if (mine) toast('The words were replaced to fit the stage', { action: 'Undo', onAction() { stage = was; [head, text] = old; own = true; draw('#text'); } }); });
+  document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s);
+    if (on('[data-all]')) toast('The full list is not part of this demo', { kind: 'info' });
+    if (on('[data-other]')) { who++; $('#pn').textContent = first(C().ppl[who % C().ppl.length]); live(); ui.say(`Shown for ${C().ppl[who % C().ppl.length][0]}`); }
+    if (on('[data-update]')) { view = 'write'; own = false; stage = 'found'; next = '4:00 pm'; draw('#h'); }
+    if (on('#send')) { const bad = !head.trim() ? ['Write a subject first', '#head'] : !text.trim() ? ['Write the message first', '#text'] : !ways.size ? ['Choose at least one way to send it', '[data-way]'] : null; if (bad) { $('#err').innerHTML = `${icon('alert', 'sm')}<span>${bad[0]}</span>`; $('#err').hidden = false; $(bad[1]).focus(); return; }
+      const names = WAYS.filter(([k]) => ways.has(k)).map(([, t]) => (t === 'In the product' ? 'the product' : t.toLowerCase())), was = [...log]; log = [{ at: log.length ? '3:28 pm' : '2:45 pm', stage, head, text: text.replace('{what}', 'what happened to each'), to: to(), by: names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0], next }, ...log]; late = false; view = 'sent'; draw('#h'); toast(`Goes out in 10 seconds to ${nf(log[0].to)} customers`, { ms: 10000, action: 'Stop', onAction() { log = was; view = 'write'; own = true; draw('#send'); } }); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; c = { 'nobody-hit': 'slow', 'bank-delay': 'feed' }[s] || 'card'; stage = s === 'fixed' ? 'fixed' : 'look'; off = new Set([3].filter(() => c === 'card')); wide = false; ways = new Set(['app', 'mail']); own = false; next = '3:30 pm'; who = 0; late = s === 'update-late'; view = ['sent', 'update-late'].includes(s) ? 'sent' : 'write'; log = view === 'sent' || s === 'fixed' ? [entry('2:45 pm', 'look')] : []; draw(); });
+}
+</script>
+</body>
+</html>

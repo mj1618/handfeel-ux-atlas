@@ -3,7 +3,7 @@
 
 Shows people who stopped buying their last order, with money off and one button to repeat it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and services people use again and again: supplies, food, bookings, plans. Also the goodbye after somebody cancels.

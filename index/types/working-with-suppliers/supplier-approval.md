@@ -3,7 +3,7 @@
 
 Go through a new supplier's checks. The call about the bank account comes first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every business that pays by bank transfer, and every change of a bank account.
@@ -80,4 +80,6 @@ One column. The number can be tapped to call. The bar stays at the bottom, with 
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Approvals side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/any-order-together.md) in Approvals: Everybody is asked at once and answers in any order. It goes on when enough of them said yes.
 - [Apply to sell and wait for approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-onboarding/apply-for-approval.md) in Becoming a seller: Send three answers, get a date, and a reason if the answer is no.
+- Alternative to [Scam check before paying](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/scam-check-before-paying.md) in Sending and asking for money: Two questions before a risky payment, then advice that fits, and a button to hold it for a day.
+- Alternative to [Supplier scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-scorecard.md): On time, faulty and price by month. Press a figure to see the deliveries behind it.
 - Alternative to [Status of the application](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/application-status.md) in Wholesale and trade accounts: The heading says when the answer comes, or the one thing you still have to send.

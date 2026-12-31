@@ -3,8 +3,8 @@
 
 Let someone compare plans or lengths, see the full price and choose or change one.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: plan-pickers/special-price-with-proof, plan-pickers/one-price-choose-the-length.
-9 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: pricing table, pricing page, plan comparison, upgrade, subscription tiers, paywall, change plan, pricing calculator, choose a plan, feature matrix, proration, add-ons, free trial timeline, shared checkout, payment link, someone else pays, one plan pricing, flat rate pricing, single plan, prepaid subscription, top up, buy months, education discount, student discount, non-profit discount, start-up programme, discount programme, eligibility check, teacher discount.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: plan-pickers/special-price-with-proof, plan-pickers/one-price-choose-the-length, plan-pickers/what-you-can-get-at-your-address.
+10 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: pricing table, pricing page, plan comparison, upgrade, subscription tiers, paywall, change plan, pricing calculator, choose a plan, feature matrix, proration, add-ons, free trial timeline, shared checkout, payment link, someone else pays, one plan pricing, flat rate pricing, single plan, prepaid subscription, top up, buy months, education discount, student discount, non-profit discount, start-up programme, discount programme, eligibility check, teacher discount, broadband website, internet plans by address, check my address, availability checker, coverage check, postcode checker, serviceability check, mobile operator website, telecom website.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the person who chooses often has no company card: **Share checkout with the payer** (`share-checkout-with-payer`). The payer gets a page with the plan, the price and who asks. Add it to the last step of any other option.
 - If you have one plan and one price: **One price, choose the length** (`one-price-choose-the-length`). There is nothing to compare. People only say how long they want to pay for, and see the date.
 - If students, not-for-profits or new companies pay less, and have to show that they are one: **Special price after a proof** (`special-price-with-proof`). They see the price first and prove it with an email, a number or a paper.
+- If what you can sell differs from address to address: internet, energy, local services: **Plans at your address** (`what-you-can-get-at-your-address`). The address decides, so ask for it first and show only what can really be ordered, with its speed and date.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Special price after a proof | Do I get it for less? | Same discount, up to a limit | Yes, before and after proof | No, one plan | Good: price in each row | Medium: three kinds of proof |
 | Share checkout with the payer | How does someone else pay this? | Not shown | Yes, to asker and payer | No, plan and limits | Good: one column for both | High: payer page, links, invoices |
 | One price, choose the length | How long do I pay for? | No change, one team price | Yes, with the end date | No, one plan | Good: list, button stays visible | Low: one price, one date |
+| Plans at your address | What can I get here? | Not shown | Yes, for this address | Three facts per plan | Good: stacked, address on top | High: address and line data |
 
 ## Options
 
@@ -80,6 +82,11 @@ Pick the plan, then send a link so the person with the company card can pay. Bes
 One plan at one monthly price. You only choose for how many months to pay. Best for: Products with a single plan, and people who dislike subscriptions: private tools, small utilities, memberships, hosting. Avoid when: Customers differ a lot in size or needs, or your business depends on yearly discounts and automatic renewal.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/one-price-choose-the-length.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/one-price-choose-the-length.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/one-price-choose-the-length-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/one-price-choose-the-length.html)
 
+### 10. Plans at your address (`what-you-can-get-at-your-address`)
+
+Type your address first. You see only the plans that work there, with the real speed and start date. Best for: Internet, energy, delivery boxes, local services: anything that differs from street to street. Avoid when: Everybody can buy the same thing. An address field is then only a hurdle.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/what-you-can-get-at-your-address.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/what-you-can-get-at-your-address.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/what-you-can-get-at-your-address-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/what-you-can-get-at-your-address.html)
+
 ## Pitfalls
 
 - A yearly plan shown only as a price for each month. People find out the real sum on their statement
@@ -99,6 +106,7 @@ One plan at one monthly price. You only choose for how many months to pay. Best 
 - The page for changing a plan falls back to the home currency or the full price for somebody who paid in another one or with a discount
 - Time bought early that starts today, so the days already paid are lost. Add it to the end
 - A special price behind "Contact us", or a year later the full price without a word
+- "Up to 500 Mbps" for everybody, and the real speed only after the order
 
 ## Test results
 
@@ -132,6 +140,6 @@ Goals:
 
 ## Often used with it
 
-[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md)
+[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=plan-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.json

@@ -3,8 +3,8 @@
 
 Get an answer from an AI, see how far to trust it, and use it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: ai-answers/thinking-indicator, ai-answers/rate-the-answer, ai-answers/follow-up-suggestions, ai-answers/made-with-ai-label, ai-answers/how-it-got-there, ai-answers/try-again-and-compare.
-12 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: AI chat, chatbot, AI response, streaming response, message thread, citations, grounded answer, source links, generative UI, AI search, ask your documents, RAG answer, answer diff, side chat, highlight and ask, inline follow-up, thinking indicator, typing indicator, AI loading state, shimmer text, follow-up suggestions, suggested questions, related questions, suggested replies, thumbs up thumbs down, answer feedback, rate the answer, AI label, AI-generated label, AI disclosure, AI badge, content credentials, regenerate, regenerate answer, answer variations, response versions, response branches, compare answers, compare models, edit and branch, fork chat, 1 of 3, reasoning trace, reasoning, chain of thought, thinking block, thought process, thinking steps, show thinking.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: ai-answers/thinking-indicator, ai-answers/rate-the-answer, ai-answers/follow-up-suggestions, ai-answers/made-with-ai-label, ai-answers/how-it-got-there, ai-answers/try-again-and-compare, ai-answers/code-run-in-the-answer, ai-answers/likely-matches, ai-answers/likely-names-from-a-photo.
+15 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: AI chat, chatbot, AI response, streaming response, message thread, citations, grounded answer, source links, generative UI, AI search, ask your documents, RAG answer, answer diff, side chat, highlight and ask, inline follow-up, thinking indicator, typing indicator, AI loading state, shimmer text, follow-up suggestions, suggested questions, related questions, suggested replies, thumbs up thumbs down, answer feedback, rate the answer, AI label, AI-generated label, AI disclosure, AI badge, content credentials, regenerate, regenerate answer, answer variations, response versions, response branches, compare answers, compare models, edit and branch, fork chat, 1 of 3, reasoning trace, reasoning, chain of thought, thinking block, thought process, thinking steps, show thinking, code interpreter, AI code run, data analysis in chat, run code in chat, notebook answer, recognition result, classification result, label scores, confidence score, top matches, AI classifier result, sentiment result, identify by photo, visual search, plant identifier, what is this photo, image recognition.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same question is asked every week or month: **Answer that shows what changed** (`what-changed-since-last-time`). It shows what is different, so nobody compares two long answers by eye.
 - If the AI thinks for more than a few seconds before it answers, and people ask how it got there: **Reasoning trace** (`how-it-got-there`). The steps are there while they wait and fold into one line afterwards, so the answer stays first.
 - If people try the same question again, change it, or ask another model, and then have to choose: **Regenerate and compare answers** (`try-again-and-compare`). Both answers stand side by side with the differences marked. No going back and forth from memory.
+- If the answer is a count or a chart, and somebody must see or change how it was worked out: **Answer with the code it ran** (`code-run-in-the-answer`). The code stands under the result. One changed line gives a new chart.
+- If each thing that comes in has to be put under one of a few known kinds: **Likely matches with confidence** (`likely-matches`). The sure ones take one press, and the doubtful ones say that they are doubtful.
+- If somebody has a photo of a thing and does not know what it is called: **Identify by photo** (`likely-names-from-a-photo`). Pictures are compared faster than words, and one question settles things that look alike.
 
 ## Compare
 
@@ -37,7 +40,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Reasoning trace | One line, and the steps under it | Read which way it went | Open, close, answer now | After the answer | Good, one line until opened | Low, if the model gives its steps |
 | Regenerate and compare answers | Two answers, differences marked | See where two answers disagree | Pick one, copy, branch off | Goes on from the chosen one | Fair, two tabs in one place | Medium: a tree of versions |
 | Search across documents with AI | Counted groups with a quote | Read every message, correct it | Copy numbers, export messages | Starts a new count | Good, messages on own screen | High: reads every document |
+| Answer with the code it ran | A sentence, a chart, its code | Read the code | Change a line, run, copy | In words, or in the code | Fair, code scrolls sideways | High: a safe place to run |
+| Likely matches with confidence | Best match, others with percentages | See the words it went by | File it, or choose another | None, choose from the list | Very good, one column | Medium: honest percentages |
 | Answer that shows what changed | Then, now and the difference | Not at all, only the earlier figures | Copy, repeat every week | Compares if asked before | Good, a narrow table | Medium: store earlier figures |
+| Identify by photo | Two or three names with pictures | Compare photo and shop picture | Choose one, use it | It asks you, to narrow down | Very good, camera at hand | High: pictures of everything |
 
 ## Options
 
@@ -96,10 +102,25 @@ Try again keeps every answer. See two side by side, with the differences marked,
 One question reads every document and shows how many say what. Press a number to read them. Best for: 20 to a few thousand alike texts: messages, reviews, calls, tickets, interviews, survey answers. Avoid when: The answer stands in one document, or the documents are of very different kinds. In the test: The most convincing one: each number opens the messages behind it. Slow for a small question.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/ask-the-whole-archive.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/ask-the-whole-archive.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/ask-the-whole-archive-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/ask-the-whole-archive.html)
 
-### 12. Answer that shows what changed (`what-changed-since-last-time`)
+### 12. Answer with the code it ran (`code-run-in-the-answer`)
+
+Result and chart first, the code that made them folded below. Change a line and run it again. Best for: Questions about figures, asked by people who can read a little code or have a colleague who can. Avoid when: Nobody there reads code, or the few possible filters fit into buttons.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/code-run-in-the-answer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/code-run-in-the-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/code-run-in-the-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/code-run-in-the-answer.html)
+
+### 13. Likely matches with confidence (`likely-matches`)
+
+The best match stands large, the others below with how sure each is. Unsure, it asks you. Best for: Sorting documents, messages, pictures or payments into kinds that you already have. Avoid when: There are hundreds of possible names, or a wrong guess does no harm and can be put right later.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/likely-matches.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/likely-matches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/likely-matches-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/likely-matches.html)
+
+### 14. Answer that shows what changed (`what-changed-since-last-time`)
 
 New idea, not seen in a product yet. Ask the same question again and see then, now and the difference. Best for: Questions that come back every week: returns, sales, overdue invoices, open tickets, stock. Avoid when: Questions that are asked once, or answers without figures or a fixed list of points. In the test: The news is the first thing you read. For any other question it is an ordinary chat.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/what-changed-since-last-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/what-changed-since-last-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/what-changed-since-last-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/what-changed-since-last-time.html)
+
+### 15. Identify by photo (`likely-names-from-a-photo`)
+
+A photo gives two or three likely names with pictures to compare, and a question that narrows them. Best for: Finding a product, spare part, plant, bird or coin when nobody knows its name. Avoid when: It carries a code or a label that can be scanned, or a wrong name is dangerous (mushrooms, tablets).
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/likely-names-from-a-photo.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/likely-names-from-a-photo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/previews/likely-names-from-a-photo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-answers/likely-names-from-a-photo.html)
 
 ## Pitfalls
 
@@ -120,6 +141,10 @@ New idea, not seen in a product yet. Ask the same question again and see then, n
 - Asking for feedback that nobody reads, or saying it will change this answer.
 - Trying again and losing the first answer. Keep every version, and what was asked after it.
 - Showing the reasoning as proof. It is what the AI wrote down, not a check of the facts.
+- Code first and the result below it. Most people only want the result.
+- Leaving the AI’s sentence above a chart that somebody has changed. Write it again from the new figures.
+- Showing the best match large although it is at 40%. Below a limit, ask instead of guessing.
+- A percentage alone. Put a word before it, and say what the guess went by.
 
 ## Test results
 
@@ -150,6 +175,6 @@ Goals:
 
 ## Often used with it
 
-[AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [AI warnings and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md)
+[AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [AI warnings and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=ai-answers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.json

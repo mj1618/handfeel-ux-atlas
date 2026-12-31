@@ -3,7 +3,7 @@
 
 Pick part after part. What does not fit is crossed out with the reason, and the price follows.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things made of parts with rules: showers, kitchens, doors, machines, computers, vehicles, service bundles
@@ -84,3 +84,4 @@ One card per row. The drawing and the list of parts come after the groups. Price
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
 - [Product configurator](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- Alternative to [Price from an uploaded drawing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/price-from-an-uploaded-file.md): Upload a drawing, choose material and number, and see the price. What cannot be made is marked on it.

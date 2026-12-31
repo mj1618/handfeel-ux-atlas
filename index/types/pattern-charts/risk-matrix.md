@@ -3,7 +3,7 @@
 
 Named risks stand on a grid of how likely and how bad; drag one and see where it stood before.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A meeting where a team places its risks and agrees what a measure has changed

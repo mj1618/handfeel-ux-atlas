@@ -3,7 +3,7 @@
 
 Bars show how many times better than your usual post each one did.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Deciding what to make next, across networks of different size.
@@ -74,3 +74,4 @@ Picture at the left, text above the bar. The plain figure is in the opened post.
 - [Social media dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/social-media-dashboard.md): Reach, followers and best posts of all networks on one page.
 - [Content list with figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/content-list-with-figures.md): One row per video or post: who can see it, views, and comments to answer.
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
+- Alternative to [One post in full: where people stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/one-post-in-full.md): One article or episode: a curve of who is still there, and the part where most leave.

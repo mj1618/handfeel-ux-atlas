@@ -3,7 +3,7 @@
 
 Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that wants to learn from what people write.
@@ -83,3 +83,4 @@ The same dialog, lists under each other, both buttons full width with No first.
 - [AI settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-settings-page.md): One page: a main switch, a switch per function, the model, and what may be done with your data.
 - [AI access by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-access-by-team.md): A table of functions and teams: a company rule for all, or a switch for each team.
 - [Private AI chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/private-ai-chat.md) in AI warnings and limits: Switched on before you start: the page looks different, and the chat is not saved or remembered.
+- Alternative to [Choose where the AI runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/where-the-ai-runs.md): On this computer, mixed or cloud: three cards with what leaves, how fast and what it costs.

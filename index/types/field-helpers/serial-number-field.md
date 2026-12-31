@@ -3,7 +3,7 @@
 
 Groups the characters as printed, counts them and offers a fix for look-alikes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guarantees, product registration, repairs, parcel tracking, licence keys.
@@ -81,3 +81,4 @@ One box, never four. 16 px letters, capitals keyboard, no autocorrect. Put a Sca
 - [Business and tax number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/tax-number-field.md) in ID, tax, PIN, expiry date and number plate fields: Type a company number and the register shows whose it is and fills the name.
 - Alternative to [Split input (two fields, one answer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/split-input.md): Short boxes in a row that are read as one answer, such as a number and its unit.
 - Alternative to [Read it back in large type](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/read-back.md): When you leave the box, the number stands below, large and in groups, to compare.
+- Alternative to [IP address and network field (CIDR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/network-address-with-range.md): Type an address with its size and read the first, the last and how many it covers.

@@ -3,7 +3,7 @@
 
 Take a number. A large screen shows which number goes to which desk, and your phone follows.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pharmacies, laboratories, town halls, banks: several desks and kinds of visit in one room.
@@ -79,4 +79,4 @@ Your number comes first, the screen of the waiting area below it.
 - [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.
 - [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/check-in-kiosk.md): Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
 - Alternative to [Walk-in waitlist with quoted times](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/walk-in-waitlist.md) in Checking guests in: Press how many people: it says what time to quote. When a table is ready, one press texts them.
-- Alternative to [Waitlist sign-up at the stand](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/waitlist-sign-up-stand.md) in Till and table service: A tablet at the door asks how many you are, shows the wait and texts you when it is your turn.
+- Alternative to [Meeting room door screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/screen-at-the-door.md) in Seat, desk and room finders: One room fills the screen on the wall: free or taken, until when, and big buttons to book or check in.

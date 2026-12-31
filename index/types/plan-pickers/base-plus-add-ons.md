@@ -3,7 +3,7 @@
 
 Tick the features you want and watch the total add up.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with modules that only some customers need, such as payroll, payments or a second location.
@@ -88,6 +88,7 @@ One column with the bill at the end. A bar at the bottom shows the number of ext
 - [Pricing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/say-how-much-you-use.md): Enter your team size and see the cheapest plan and its full price.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/change-with-the-sum.md): Pick another plan and see what you pay today, what you pay next and what you lose.
 - Alternative to [Service packages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/packages-section.md) in Services sections and pages: Two to four fixed bundles side by side, each with its price and all that is in it.
+- Alternative to [Who uses which part (adoption report)](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/use-by-feature.md) in Seats and licences: Paid parts across, teams down. Each field shows the share of people who used it.
 - Alternative to [One pick per need, with total](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/one-pick-per-need.md) in Saved items and wish list pages: Saved things sort themselves by need; pick one of each and see the total.
 
 ## Tested by agents, not by people

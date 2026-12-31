@@ -3,7 +3,7 @@
 
 A box around the chosen thing: drag a corner to size it, the round grip to turn it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any place where people arrange things freely: posters, slides, labels, plans.
@@ -90,6 +90,6 @@ The first touch switches to the large round grips. The number fields stay on top
 - [Smart guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/smart-guides.md) in Canvas, whiteboard and drawing editors: Lines appear while you drag, when edges, centres or gaps agree, and it snaps there.
 - [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
 - [Artboard with pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.
+- Alternative to [Flip and mirror](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/flip-and-mirror.md): Two buttons turn a picture left to right or top to bottom. A drawn line makes a mirrored copy.
 - Alternative to [Position and size fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/position-and-size-fields.md) in Rulers, guides, snapping and exact sizes: X, Y, width, height and angle as numbers: type them, or a sum such as 320 / 2.
 - Alternative to [Text box with handles](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos/text-box-with-handles.md) in Text, captions and watermarks on photos: Drag the words to their place, pull a corner to size them, and set font and colour above.
-- Alternative to [Size label while drawing](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/size-label-while-drawing.md) in Rulers, guides, snapping and exact sizes: Width and height stand beside the pointer while you drag, and you can type them.

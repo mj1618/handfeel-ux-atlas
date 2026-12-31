@@ -3,7 +3,7 @@
 
 Tick the figures you want, and it writes a report. Press any figure to see its source.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Monthly results, class reports, account reviews: the same report from fresh data
@@ -78,3 +78,4 @@ Choices on top, the report below. After making, the page scrolls to it. The sour
 - [Summary card above the record](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-card-on-top.md) in AI summaries: Three lines stand above a long record, each with a button to the sentence it came from.
 - [AI research report with contents list](https://mj1618.github.io/handfeel-ux-atlas/index/types/research-reports/research-report.md) in AI research reports: A long report you can jump around in: short answer first, numbered sources, contents at the side.
 - [AI text generator](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/ai-text-generator.md): Choose kind, tone and length, write a few facts, and get a text beside the form.
+- Alternative to [Answer with the code it ran](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/code-run-in-the-answer.md) in AI answers and sources: Result and chart first, the code that made them folded below. Change a line and run it again.

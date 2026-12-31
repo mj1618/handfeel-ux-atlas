@@ -3,7 +3,7 @@
 
 Every bar has a mark for its own plan; what is missing or over is written out.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Budgets, sales goals, quotas and hours, where each row has its own target.

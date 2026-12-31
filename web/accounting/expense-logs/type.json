@@ -1,9 +1,9 @@
 {
   "id": "expense-logs",
-  "name": "Mileage and transaction rules",
+  "name": "Mileage, petty cash and transaction rules",
   "section": "accounting",
-  "job": "Write down a trip, or put bank payments into the right category with little work.",
-  "summary": "Mileage by map, odometer or automatic trips; categories by list, icons or review queue; bank rules.",
+  "job": "Write down a trip or cash from the tin, or put bank payments into the right category with little work.",
+  "summary": "Mileage by map, odometer or automatic trips; petty cash; categories by list, icons or queue; bank rules.",
   "usefulness": 39,
   "aka": [
     "mileage log",
@@ -25,7 +25,14 @@
     "spending category",
     "category picker",
     "review transactions",
-    "merchant rule"
+    "merchant rule",
+    "petty cash",
+    "petty cash log",
+    "cash float",
+    "cash book",
+    "cash box",
+    "paid in and paid out",
+    "cash count"
   ],
   "tags": [
     "mileage",
@@ -70,6 +77,11 @@
       "if": "Dozens of payments have piled up",
       "use": "category-review-queue",
       "because": "One question per business: 12 fuel payments are one press."
+    },
+    {
+      "if": "An office, shop or club pays small things from a cash tin",
+      "use": "petty-cash-book",
+      "because": "It says how much should be in the tin, and counting finds a gap while people still remember."
     }
   ],
   "compare": {
@@ -137,6 +149,14 @@
         "Every business you confirm",
         "Very good",
         "Medium"
+      ],
+      "petty-cash-book": [
+        "Cash from a tin",
+        "Type amount and reason",
+        "Two fields and a photo",
+        "Nothing, it only adds up",
+        "Good, at the tin",
+        "Low"
       ]
     }
   },
@@ -173,7 +193,8 @@
     "budgets-forecasts",
     "rule-builders",
     "maps",
-    "comboboxes"
+    "comboboxes",
+    "uploads"
   ],
   "sources": [
     {
@@ -237,6 +258,14 @@
       "url": "https://www.saasframe.io/flows/mercury-categorize-a-transaction",
       "publisher": "SaaSFrame",
       "howUsed": "A row opens a drawer where the category is set, and a message confirms it. Compared with choosing in the row itself.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Petty cash entry in ERPNext",
+      "url": "https://docs.frappe.io/erpnext/petty-cash-entry-in-erpnext",
+      "publisher": "Frappe",
+      "howUsed": "One person holds the cash, it is filled up in an entry of its own, and cash plus receipts is compared with the fixed sum. Basis for petty-cash-book.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -996,6 +1025,116 @@
       "apps": [
         "accounting",
         "logistics"
+      ]
+    },
+    {
+      "id": "petty-cash-book",
+      "name": "Petty cash book",
+      "usefulness": 29,
+      "origin": "sourced",
+      "idea": "Money in and out of a cash tin, with what should be left. Count it, and book the difference.",
+      "bestFor": "Offices, shops, clubs and schools with one tin and one person who looks after it.",
+      "avoidWhen": "Everybody pays by card, or a shop till counts its cash by itself.",
+      "tradeoffs": {
+        "gains": [
+          "The sum that should be in the tin is always on top",
+          "Counting by notes and coins finds a gap on the same day",
+          "A slip that is missing stays in sight"
+        ],
+        "costs": [
+          "Only as good as the habit of writing things down",
+          "One more book beside the bank",
+          "Cash without a slip may not count for tax"
+        ]
+      },
+      "seenIn": [
+        "ERPNext"
+      ],
+      "spec": {
+        "anatomy": [
+          "On top: how much should be in the tin now, \"Count the tin\" and \"Fill up\"",
+          "One line to write: out or in, amount, what for, category, photo of the slip, Add",
+          "Table of the month: day, what for, slip, in, out, what is left after it",
+          "A line that says how much went out and how many slips are missing",
+          "Count: a field for each note and coin, the sum, what should be there, the difference",
+          "Fill up: the sum to bring it back to, and how much to take from the bank"
+        ],
+        "flow": [
+          "Type amount and reason, press Enter. The sum on top changes and the field is ready for the next one",
+          "Add the slip now, or later in the row",
+          "Count the tin: write how many of each. The page says right, too little or too much",
+          "A difference is booked with a reason, so book and tin agree again",
+          "Fill up: take the named sum out of the bank and put it in"
+        ],
+        "behaviour": [
+          "More out than there is in the tin is refused, with the likely cause",
+          "Money in needs no category",
+          "A missing slip is a button in its row, and does not stop anybody",
+          "A count is a row of its own, also when it is right",
+          "The difference is never hidden in another payment",
+          "Filling up brings the tin back to the same sum each time",
+          "Each entry can be undone"
+        ],
+        "states": [
+          "Default: eight entries, one slip missing",
+          "First money: the tin is empty, the line stands on In",
+          "More than is there: the amount is refused",
+          "Counting: two dollars too little",
+          "Filling up: how much to take from the bank"
+        ],
+        "keyboard": [
+          "Enter in the line adds it and goes back to the amount",
+          "In the count, Enter or arrow down goes to the next coin",
+          "Escape closes the count without booking"
+        ],
+        "phone": "The line becomes a short form with large fields. Rows show the reason and one figure with plus or minus. Add slip opens the camera.",
+        "a11y": [
+          "The sum in the tin is a polite live region",
+          "Each coin field is named: \"How many $20\"",
+          "The slip picture is a button with the name of the payment",
+          "A refused amount is tied to its field"
+        ],
+        "copy": [
+          "\"Should be in the tin\", not \"Closing balance\"",
+          "\"Too little\", not \"Variance\"",
+          "\"Fill up\", not \"Replenish float\"",
+          "\"What could it be?\" and not \"Reason required\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Amount, reason and a photo, right at the tin"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Stands beside the tin, with the line always open"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "A sheet with the same columns and a place to sign for each payment"
+        }
+      ],
+      "alternatives": [
+        "company-cards",
+        "bills-expenses"
+      ],
+      "states": [
+        "default",
+        "first-money",
+        "more-than-is-there",
+        "counting",
+        "filling-up"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "education",
+        "support"
       ]
     }
   ],

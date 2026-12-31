@@ -3,7 +3,7 @@
 
 A month with a price in every night. Select nights, then price or block them at the side.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who rents out one place or a few, on a phone or a computer.
@@ -86,4 +86,5 @@ The month fills the width. Press the first night, then the last. The panel is a 
 - [Many places in one calendar grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/multi-property-calendar.md): Places down, nights across. Drag over several places and price or block them together.
 - [Seasons and weekend prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/seasons-and-weekend-prices.md): One line per season: dates, weekday price, weekend price. Bars show the year.
 - [Room price calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/room-price-calendar.md) in Hotel websites: Rooms down, nights across, a price in every cell. Press the first and the last night.
+- Alternative to [Messages around a stay](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/messages-around-a-stay.md): All messages to one guest on a line around arrival and departure: sent, next, or stopped, and why.
 - Alternative to [Suggested prices with a reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/suggested-prices-with-reasons.md): A short list of nights: your price, a better one, and why. Use, change or keep.

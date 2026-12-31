@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many are free on each day: a row per kind of thing, a number per day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.days { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 4px; } .days button { flex: 1 0 60px; max-width: 110px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; padding: 6px 4px; min-height: 48px; cursor: pointer; display: grid; justify-items: center; }
+.days button:hover { background: var(--wash-1); } .days button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); } .days b { font-variant-numeric: tabular-nums; } .days small { font-size: var(--fs-13); color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: end; }
+.lab { display: grid; gap: 6px; } .lab > span:first-child { font-size: var(--fs-13); color: var(--text-muted); }
+/* this option */
+.nav { display: flex; gap: var(--sp-2); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; }
+.g { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; } .g col.k { width: 168px; }
+.g th { font-weight: var(--fw-regular); padding: 0; } .g thead th { font-size: var(--fs-13); color: var(--text-muted); padding-bottom: 8px; border-bottom: 1px solid var(--line-press); text-align: center; } .g thead b { display: block; color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-medium); } .g .now b { background: var(--primary); color: var(--on-primary); border-radius: var(--r-sm); width: 28px; margin-inline: auto; }
+.g tbody th { text-align: left; padding-right: 12px; border-bottom: 1px solid var(--line); } .g tbody th small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .g td { padding: 0; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); height: 56px; }
+.c { width: 100%; height: 100%; min-height: 55px; border: 0; padding: 0; background: none; color: inherit; font: var(--fw-medium) var(--fs-16)/20px var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; display: grid; place-content: center; justify-items: center; } .c small { font-size: var(--fs-12); line-height: 14px; font-weight: var(--fw-regular); }
+.c:hover { background: var(--wash-1); } .c.all { color: var(--text-muted); font-weight: var(--fw-regular); } .c.none { background: var(--surface-2); } .c.short { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); font-weight: var(--fw-strong); } .c[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent); } .c:disabled { cursor: default; background: none; color: var(--text-muted); font-weight: var(--fw-regular); }
+.key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 8px; } .key b { min-width: 26px; padding: 2px 4px; text-align: center; border-radius: var(--r-sm); font-weight: var(--fw-medium); color: var(--text); border: 1px solid var(--line); } .key b.none { background: var(--surface-2); } .key b.short { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); }
+#pane { display: grid; gap: var(--sp-5); } .side { border-left: 1px solid var(--line); padding-left: var(--sp-6); }
+#pane h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .who { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); } .who li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .who .q { min-width: 28px; font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .who .ui-two { flex: 1 1 120px; } .ed { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#res { display: grid; gap: var(--sp-4); } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .pair > * { min-width: 0; }
+@media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } .side { display: none; } }
+@media (max-width: 640px) {
+  .g, .g tbody, .g thead { display: block; } .g colgroup { display: none; } .g tr { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); } .g thead { position: sticky; top: 0; z-index: 2; background: var(--surface); padding-top: 6px; } .g thead th:first-child { display: none; } .g tbody tr { padding-top: 12px; border-bottom: 1px solid var(--line-press); } .g tbody th { grid-column: 1 / -1; border: 0; display: flex; justify-content: space-between; gap: 12px; padding: 0 0 4px; font-weight: var(--fw-strong); } .g tbody th small { font-weight: var(--fw-regular); } .g td { height: 52px; border-bottom: 0; } .g td:nth-child(2) { border-left: 0; } .c { min-height: 52px; }
+  .nav { width: 100%; } .nav #now { flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1>What is free</h1><p id="s"></p></div><div class="nav"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn" id="now">Today</button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <div class="cols"><div class="ui-stack"><table class="g" id="g" aria-label="Free pieces of each kind, by day"></table><p class="key"><span><b>3</b>Free that day</span><span><b class="none">0</b>All out</span><span><b class="short">−2</b>Promised twice</span></p></div>
+  <aside class="side" id="side" aria-label="The chosen day"><div id="pane"></div></aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="sheet" aria-label="The chosen day"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__body" id="sb"></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const DAYS = ui.date.DAYS.map(d => d.slice(0, 3)), dow = s => DAYS[(D(s).getDay() + (/^Mon/.test(DAYS[0]) ? 6 : 0)) % 7], long = s => s === TODAY ? 'today' : `${dow(s)} ${day(s)}`;
+const NOW = 13 + 20 / 60, t12 = (x, end = true) => { const H = Math.floor(x), m = Math.round((x - H) * 60); return `${H % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${end ? H % 24 < 12 ? ' am' : ' pm' : ''}`; };
+const span = (a, b) => `${t12(a, (a < 12) !== (b < 12))} to ${t12(b)}`, cap = s => s[0].toUpperCase() + s.slice(1), $$$ = n => ui.money(n).replace(/\.00$/, '');
+const busy = (a, b, c) => { let x = (a * 73 + b * 151 + c * 283 + 17) * 2654435761 >>> 0; x ^= x >>> 15; return (x * 2246822519 >>> 0) % 100; };
+const dayStrip = (el, n, on) => { el.innerHTML = Array.from({ length: n }, (_, i) => add(TODAY, i)).map(d => `<button data-day="${d}" data-k="d${d}" aria-pressed="${d === on}"><small>${d === TODAY ? 'Today' : dow(d)}</small><b>${day(d)}</b></button>`).join(''); };
+
+const K = [['proj', 'Projectors', 3], ['spk', 'Speaker sets', 2], ['cam', 'Camera kits', 2], ['tab', 'Folding tables', 20], ['chr', 'Folding chairs', 60], ['tent', 'Party tents', 1]].map(([id, n, q]) => ({ id, n, q }));
+let B = [['proj', 'Rosa Lindqvist', 1, '2026-12-22', '2026-12-28'], ['proj', 'Jonah Weiss', 1, '2026-12-27', '2026-12-30'], ['proj', 'Bellbird Primary School', 1, '2026-12-29', '2026-12-31'], ['proj', 'Northside Choir', 1, '2027-01-06', '2027-01-08'], ['spk', 'New Year party', 1, '2026-12-31', '2027-01-02'], ['spk', 'Ailsa McKinnon', 1, '2027-01-04', '2027-01-06'], ['spk', 'Northside Choir', 1, '2027-01-06', '2027-01-08'], ['cam', 'Priya Raghunathan', 1, '2026-12-28', '2027-01-05'], ['cam', 'Malik Osei', 1, '2026-12-30', '2026-12-31'], ['tab', 'New Year party', 12, '2026-12-30', '2027-01-02'], ['tab', 'Bellbird Primary School', 14, '2027-01-05', '2027-01-08'], ['tab', 'Northside Choir', 8, '2027-01-07', '2027-01-08'], ['chr', 'New Year party', 45, '2026-12-30', '2027-01-02'], ['chr', 'Bellbird Primary School', 40, '2027-01-05', '2027-01-08'], ['tent', 'New Year party', 1, '2026-12-30', '2027-01-02']].map(([k, w, q, a, b], i) => ({ id: 'b' + i, k, w, q, a, b }));
+const shut = d => D(d).getDay() === 0 || d === '2027-01-01', wd = d => `${dow(d)} ${day(d)}`, small = matchMedia('(max-width: 640px)'), mid = matchMedia('(max-width: 960px)'), N = () => small.matches ? 7 : 14;
+const kind = id => K.find(k => k.id === id), on = (k, d) => B.filter(b => b.k === k && d >= b.a && d <= b.b), free = (k, d) => kind(k).q - on(k, d).reduce((s, b) => s + b.q, 0), signed = n => n < 0 ? '−' + -n : n;
+let from = TODAY, sel = { k: 'tab', d: '2027-01-07' }, edit = null, form = { q: 1, b: null, w: '' };
+if (state === 'none-left') sel = { k: 'tent', d: '2026-12-31' }; if (state === 'some-free') sel = { k: 'chr', d: '2027-01-06' }; if (state === 'nothing-out') { B = []; sel = { k: 'proj', d: TODAY }; }
+if (small.matches && sel.d >= add(TODAY, 7)) from = add(TODAY, 7);
+function grid() {
+  const ds = Array.from({ length: N() }, (_, i) => add(from, i)), last = ds.at(-1);
+  $('#g').innerHTML = `<colgroup><col class="k">${ds.map(() => '<col>').join('')}</colgroup><thead><tr><th scope="col"><span class="ui-sr">Kind</span></th>${ds.map(d => `<th scope="col" class="${d === TODAY ? 'now' : ''}">${dow(d)}<b>${D(d).getDate()}</b></th>`).join('')}</tr></thead><tbody>${K.map(k => `<tr><th scope="row">${k.n}<small>${k.q} in all</small></th>${ds.map(d => { const f = free(k.id, d), me = sel.k === k.id && sel.d === d; return `<td><button class="c ${f < 0 ? 'short' : f === 0 ? 'none' : f === k.q ? 'all' : ''}" data-k="${k.id}${d}" data-kind="${k.id}" data-d="${d}" aria-pressed="${me}" tabindex="${me ? 0 : -1}" aria-label="${k.n}, ${wd(d)}, ${f < 0 ? `${-f} short` : f ? `${f} of ${k.q} free` : 'none free'}">${signed(f)}</button></td>`; }).join('')}</tr>`).join('')}</tbody>`;
+  if (!$('#g [tabindex="0"]')) $('#g .c').tabIndex = 0; $('#prev').disabled = from <= TODAY;
+  let bad = null; for (let i = 0; i < 60 && !bad; i++) { const d = add(TODAY, i), k = K.find(k => free(k.id, d) < 0); if (k) bad = { k, d }; }
+  let end = bad?.d; while (bad && free(bad.k.id, add(end, 1)) < 0) end = add(end, 1);
+  $('#s').innerHTML = bad ? `<button class="name is-bad" data-go="${bad.k.id} ${bad.d}">${bad.k.n} ${-free(bad.k.id, bad.d)} short, ${wd(bad.d)}${end > bad.d ? ` and ${wd(end)}` : ''}</button>` : B.length ? 'Nothing is promised twice. Press a day to see who has the rest.' : 'Nothing is out. Press a day to reserve.';
+}
+const reach = (k, a) => { let d = a; const o = []; for (let i = 0; i < 14; i++, d = add(d, 1)) o.push(d); return o; }, least = (k, a, b) => { let m = 1e9; for (let d = a; d <= b; d = add(d, 1)) m = Math.min(m, free(k, d)); return m; };
+function pane() {
+  const { k, d } = sel, K1 = kind(k), f = free(k, d), L = on(k, d).sort((x, y) => x.b < y.b ? -1 : 1); let nx = d; while (free(k, nx) < 1 && gap(d, nx) < 60) nx = add(nx, 1);
+  const ends = reach(k, d).filter(x => !shut(x)), past = d < TODAY; if (!form.b || !ends.includes(form.b)) form.b = ends[0];
+  $('#pane').innerHTML = `<div><h2 id="ph">${K1.n}</h2><p>${wd(d)}: <b class="${f < 0 ? 'is-bad' : ''}">${f < 0 ? `${-f} short` : f ? `${f} of ${K1.q} free` : 'none free'}</b></p></div>
+    ${L.length ? `<section><h3 class="h">Who has ${f > 0 ? 'the rest' : 'them'}</h3><ul class="who">${L.map(b => `<li><span class="q">${b.q}</span><span class="ui-two ui-two--wrap"><span>${h(b.w)}</span><small>${b.a <= TODAY ? 'back' : `${wd(b.a)} to`} ${wd(b.b)}</small></span>${edit === b.id ? `<span class="ed"><span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${icon('minus', 'sm')}</button><input class="ui-input" id="eq" type="number" min="1" max="${K1.q}" value="${b.q}" aria-label="How many for ${h(b.w)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${icon('plus', 'sm')}</button></span><button class="ui-btn" data-a="keep" data-id="${b.id}">Save</button><button class="ui-btn ui-btn--danger-quiet" data-a="off" data-id="${b.id}">${b.a <= TODAY ? 'It is back' : 'Cancel it'}</button></span>` : `<button class="ui-btn ui-btn--sm" data-a="edit" data-k="e${b.id}" data-id="${b.id}" aria-label="Change ${h(b.w)}">Change</button>`}</li>`).join('')}</ul></section>` : ''}
+    ${f > 0 && !shut(d) && !past ? `<form id="res" novalidate><h3 class="h">Reserve from ${wd(d)}</h3><div class="pair"><div class="ui-field"><label class="ui-label" for="q">How many</label><input class="ui-input ui-input--num" id="q" inputmode="numeric" value="${form.q}" aria-describedby="qh qe"></div><div class="ui-field"><label class="ui-label" for="b">Bring back</label><span class="ui-select"><select id="b">${ends.map(x => `<option value="${x}" ${x === form.b ? 'selected' : ''}>${wd(x)}</option>`).join('')}</select></span></div></div><p class="ui-help" id="qh" style="margin-top:-8px"></p><div class="ui-field"><label class="ui-label" for="w">Who for</label><input class="ui-input" id="w" value="${h(form.w)}" maxlength="60" autocomplete="off"></div><p class="ui-error" id="qe" role="alert" hidden>${icon('alert', 'sm')}<span></span></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></form>` : shut(d) && f > 0 ? '<p class="ui-muted">The desk is closed that day. Choose another day to pick up.</p>' : gap(d, nx) < 60 ? `<button class="ui-btn" data-go="${k} ${nx}">Next free: ${wd(nx)}, ${free(k, nx)} of ${K1.q}</button>` : ''}`;
+  if ($('#res')) words();
+}
+function words() { const m = least(sel.k, sel.d, form.b); $('#qh').textContent = form.b === sel.d ? `${m} free that day` : m > 0 ? `${m} free on all these days` : 'None free on all these days'; $('#go').textContent = `Reserve ${form.q > 0 ? form.q + ' ' : ''}${form.q === 1 ? kind(sel.k).n.toLowerCase().slice(0, -1) : kind(sel.k).n.toLowerCase()}`; }
+function draw() { keep(grid); pane(); }
+const home = () => { (mid.matches ? $('#sb') : $('#side')).append($('#pane')); if (!mid.matches && $('#sheet').open) ui.close('sheet'); }; mid.addEventListener('change', home); small.addEventListener('change', () => { from = TODAY; draw(); });
+function pick(k, d, open = true) { sel = { k, d }; edit = null; form = { q: 1, b: null, w: '' }; if (d < from || gap(from, d) >= N()) from = add(TODAY, Math.max(0, Math.floor(gap(TODAY, d) / 7) * 7)); draw(); const c = $(`[data-k="${k}${d}"]`); c.focus({ preventScroll: mid.matches }); if (mid.matches && open && !$('#sheet').open) ui.open('sheet', c); }
+$('#g').onclick = e => { const c = e.target.closest('.c'); if (c) pick(c.dataset.kind, c.dataset.d); };
+$('#g').addEventListener('keydown', e => { const m = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key], c = e.target.closest('.c'); if (!m || !c) return; e.preventDefault(); const r = K.findIndex(k => k.id === c.dataset.kind) + m[0], d = add(c.dataset.d, m[1]); if (!K[r] || d < TODAY) return; if (d < from || gap(from, d) >= N()) { from = add(from, m[1] * 7); grid(); } const n = $(`[data-k="${K[r].id}${d}"]`); $$('#g [tabindex="0"]').forEach(x => x.tabIndex = -1); n.tabIndex = 0; n.focus(); });
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { const [k, d] = g.dataset.go.split(' '); pick(k, d); return; } const b = e.target.closest('[data-a]'); if (!b) return; const x = B.find(y => y.id === b.dataset.id), a = b.dataset.a, old = { ...x };
+  if (a === 'edit') { edit = x.id; pane(); $('#eq').focus(); $('#eq').select(); return; }
+  edit = null; if (a === 'keep') { x.q = Math.max(1, Math.min(kind(x.k).q, Math.round(+$('#eq').value) || 1)); draw(); $(`[data-k="e${x.id}"]`)?.focus(); } else { B = B.filter(y => y !== x); draw(); $('#pane button, #pane input')?.focus(); }
+  ui.toast(a === 'keep' ? `${x.w} has ${x.q} now` : old.a <= TODAY ? `Back from ${x.w}` : `Cancelled for ${x.w}`, { action: 'Undo', onAction() { if (B.includes(x)) Object.assign(x, old); else B.push(x); draw(); } }); });
+$('#pane').addEventListener('input', e => { if (e.target.id === 'q') { form.q = Math.round(+e.target.value) || 0; $('#qe').hidden = true; e.target.removeAttribute('aria-invalid'); words(); } if (e.target.id === 'w') { form.w = e.target.value; $('#qe').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+$('#pane').addEventListener('change', e => { if (e.target.id === 'b') { form.b = e.target.value; words(); } });
+$('#pane').addEventListener('keydown', e => { if (e.target.id === 'eq' && e.key === 'Enter') { e.preventDefault(); $('[data-a=keep]').click(); } });
+$('#pane').addEventListener('submit', e => { e.preventDefault(); const m = least(sel.k, sel.d, form.b), err = (id, t) => { $('#qe').hidden = false; $('#qe span').textContent = t; $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); };
+  if (form.q < 1) return err('#q', 'Type a number from 1'); if (form.q > m) { let d = sel.d; while (free(sel.k, d) >= form.q) d = add(d, 1); return err('#q', m < 1 && free(sel.k, d) < 1 ? `None free on ${wd(d)}. Bring them back earlier` : `Only ${free(sel.k, d)} free on ${wd(d)}`); } if (!form.w.trim()) return err('#w', 'Write who it is for');
+  const b = { id: 'n' + Date.now(), k: sel.k, w: form.w.trim(), q: form.q, a: sel.d, b: form.b }; B.push(b); form = { q: 1, b: null, w: '' }; if ($('#sheet').open) ui.close('sheet'); draw(); $(`[data-k="${sel.k}${sel.d}"]`)?.focus({ preventScroll: true }); ui.settle($('#pane')); ui.toast(`${b.q} reserved for ${b.w}`, { action: 'Undo', onAction() { B = B.filter(x => x !== b); draw(); } }); });
+$('#prev').onclick = () => { from = add(from, -7); draw(); }; $('#next').onclick = () => { from = add(from, 7); draw(); }; $('#now').onclick = () => { from = TODAY; draw(); };
+home(); draw(); if (mid.matches && state !== 'default') addEventListener('load', () => ui.open('sheet', $('#g [aria-pressed=true]')));
+</script>
+</body>
+</html>

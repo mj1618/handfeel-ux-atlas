@@ -3,7 +3,7 @@
 
 Each ticket is a line for a name. Fill it in now, later, or send a link.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Conferences, courses, sports and events where names are checked or people arrive apart.

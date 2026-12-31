@@ -3,7 +3,7 @@
 
 Choose the item, the day you pick it up and the day you bring it back; the calendar shows how many are free.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Loans over days: projectors, cameras, tools, tents, tables, in offices, schools, libraries and hire shops.
@@ -83,4 +83,6 @@ The items become one list box. The month fills the width, the number stands unde
 - [Machine booking by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/machine-hours.md): One machine, a week of hours; drag over the free ones and see how many you have left.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - [Equipment check-out and return](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/equipment-check-out.md) in Asset registers: Scan a thing: if it is here it goes out, if it is out it comes back. Late ones are on top.
+- Alternative to [How many are free each day](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/free-count-per-day.md): A row for each kind of thing, a column for each day, and in the cell the number still free.
+- Alternative to [Company car from a shared pool](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/pool-car.md): Say when you need a car, take one of the free ones, unlock it by phone and hand it back with km and fuel.
 - Alternative to [Booking for trained people only](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/training-first.md): Each machine says whether you may book it; if not, book the training right there and hold your first hour.

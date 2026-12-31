@@ -3,7 +3,7 @@
 
 Guest and sign-in side by side. The account is offered when the order is done.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checkouts, bookings, donations and any one-time job that needs only a name and an address.

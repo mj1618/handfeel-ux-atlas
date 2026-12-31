@@ -3,7 +3,7 @@
 
 A row for each thing, days across, a bar for each loan; drag over free days to reserve.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The person who looks after the equipment: up to about fifty things, many loans, questions all day.
@@ -76,6 +76,8 @@ Seven days from today. The name stands above its row, the days stay on top while
 ## Also consider
 
 - [Equipment booking by dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/equipment-by-dates.md): Choose the item, the day you pick it up and the day you bring it back; the calendar shows how many are free.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
 - [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
 - [Equipment check-out and return](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/equipment-check-out.md) in Asset registers: Scan a thing: if it is here it goes out, if it is out it comes back. Late ones are on top.
+- Alternative to [How many are free each day](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/free-count-per-day.md): A row for each kind of thing, a column for each day, and in the cell the number still free.
+- Alternative to [Company car from a shared pool](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/pool-car.md): Say when you need a car, take one of the free ones, unlock it by phone and hand it back with km and fuel.

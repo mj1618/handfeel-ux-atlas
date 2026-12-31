@@ -82,6 +82,6 @@ The photo stays at the top while tools scroll below. A finger paints; the brush 
 
 - [Edit with a prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/ai-edit-prompt.md): Write what should change. Three new versions appear beside the original.
 - [Batch edit photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/batch-edit.md): Set shape, background and light once for all photos, and check only the doubtful ones.
+- Alternative to [AI product photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/product-in-a-scene.md) in AI generators: Start with a photo of your item and choose or describe a scene. Only what is around it changes.
 - Alternative to [Pen tool](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/pen-tool.md) in Pen and brush tools: Click for a corner, drag for a curve, and press the first point to close the outline.
 - Alternative to [Brush size and hardness sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/size-and-hardness-sliders.md) in Pen and brush tools: Two sliders beside the picture. While one moves, the brush appears at its real size.
-- Alternative to [Freehand pencil](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/freehand-pencil.md) in Pen and brush tools: Draw the outline in one movement, smooth it afterwards, and draw over any part again.

@@ -3,7 +3,7 @@
 
 One plain question per page, with your figures under it, and the amount to pay always shown.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners who do their own return a few times a year
@@ -82,3 +82,4 @@ The steps become five bars on top with the amount beside the title. Answers are 
 - [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Checks before lodging](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/checks-before-lodging.md): Only the entries that look wrong, each with proof, a fix and what it does to the tax.
 - Alternative to [Questions and papers from the client](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/questions-for-the-client.md): The client answers short questions, and the list of papers to send grows or shrinks to fit.
+- Alternative to [Personal tax return with refund counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/refund-that-counts-up.md): Questions about your life, one at a time. The refund beside them moves after every answer.

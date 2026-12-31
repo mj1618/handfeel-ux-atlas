@@ -362,7 +362,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Catering website `catering-website` | page | 28 | built | `wedding-and-catering-websites` | 2 of 2 | Whole site: menus, number of people, events, quote |
 | Gift and craft shop website `craft-shop-website` | page | 28 | built | `shop-home-designs` | 1 of 2 | Whole site: makers, made to order, gift wrap |
 | Destination and tourist board website `destination-website` | page | 28 | mapped |  | 1 of 3 | Whole site: sights, events, stays, planning a trip |
-| Event recap page `event-recap-page` | page | 28 | mapped |  | 0 of 2 | Pictures, talks and results after an event |
+| Event recap page `event-recap-page` | page | 28 | built | `event-pages` | 1 of 2 | Pictures, talks and results after an event |
 | Film page `film-page` | page | 28 | built | `cinema-and-theatre-websites` | 2 of 2 | Trailer, cast, times and where to watch |
 | Film maker website `filmmaker-website` | page | 28 | built | `portfolio-designs` | 1 of 2 | Whole site: showreel, projects, services |
 | Florist website `florist-website` | page | 28 | built | `beauty-furniture-and-flower-shops` | 2 of 2 | Bunches, delivery date, occasions |
@@ -383,7 +383,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Rates page `rate-comparison-page` | page | 28 | built | `bank-and-insurance-websites` | 2 of 2 | Interest or exchange rates with terms and date |
 | Stock page `stock-quote-page` | page | 28 | built | `investor-pages` | 2 of 3 | Price, chart, key numbers, news and filings of one share |
 | Taxi and chauffeur website `taxi-website` | page | 28 | built | `car-hire-and-taxi-websites` | 4 of 4 | Whole site: price, booking, cars, airport trips |
-| Phone and internet provider website `telecom-website` | page | 28 | mapped |  | 1 of 2 | Plans, coverage, devices, help |
+| Phone and internet provider website `telecom-website` | page | 28 | reviewed | `plan-pickers` | 2 of 2 | Plans, coverage, devices, help |
 | Wedding venue and planner website `wedding-venue-website` | page | 28 | built | `wedding-and-catering-websites` | 4 of 4 | Whole site: rooms, packages, free dates, visit |
 | Wholesale and trade page `wholesale-page` | page | 28 | built | `wholesale-accounts` | 2 of 2 | Terms for shops that want to resell, and asking for an account |
 | Advertise with us page `advertise-page` | page | 27 | mapped |  | 0 of 2 | Reach, formats and prices for advertisers |

@@ -3,7 +3,7 @@
 
 Bars lead from last year’s profit to this one; you write why each large change happened.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
 Rebuild it with the product's own components. 
 
 - Best for: Month ends where an owner, board, bank or auditor asks for reasons, and outside bookkeepers who report to clients

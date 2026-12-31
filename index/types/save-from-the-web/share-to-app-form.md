@@ -77,6 +77,7 @@ The form is a sheet from the bottom, Cancel and Save at its top so the keyboard 
 - tablet: A small window in the middle, or drag and drop between two apps.
 - desktop: The Windows share window. On a Mac, the Share menu.
 - watch: Not received there. A photo or note is sent from the phone.
+- Equivalent to [Browser extension popup](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/browser-button-popup.md) in App shells: A button in the browser opens a small window that knows the page and offers one action.
 - Equivalent to [Clip part of a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/save-from-the-web/clip-part-of-page.md): Press the parts of a page you want: a picture, a table, a price. The rest is left out.
 
 ## Also consider

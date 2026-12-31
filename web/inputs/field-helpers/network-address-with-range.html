@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network address with its range</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+.stage { max-width: 960px; margin: 0 auto; padding: 40px 32px 48px; }
+.cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.form { display: grid; gap: 18px; align-content: start; min-width: 0; } .form > .ui-btn { justify-self: start; }
+.stage { max-width: 1000px; } .two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 44px 56px; align-items: start; } .two > * { min-width: 0; } .side { display: grid; gap: 32px; }
+.net .ui-input { font-family: var(--font-mono); font-size: var(--fs-16); } .net .ui-control { padding-right: 4px; }
+.big { margin: 14px 0 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .big > p { margin: 0; padding: 14px 16px; font-family: var(--font-mono); font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .big .fix { font-weight: var(--fw-strong); } .big .any { color: var(--text-muted); background: var(--wash-accent); border-radius: 4px; padding: 2px 4px; }
+.big dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); border-top: 1px solid var(--line); } .big dl div { padding: 12px 16px; min-width: 0; } .big dl div + div { border-left: 1px solid var(--line); } .big dt { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .big dd { margin: 2px 0 0; font-weight: var(--fw-strong); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.key { margin: 8px 0 0; } .say { margin: 12px 0 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.size { display: grid; gap: 8px; margin-top: 18px; } .size div { display: flex; gap: 8px; align-items: center; } .size .ui-select { flex: 1; min-width: 0; }
+.quad { display: flex; align-items: center; gap: 4px; } .quad .ui-input { flex: 1 1 0; min-width: 0; padding-inline: 4px; text-align: center; font-variant-numeric: tabular-nums; } .quad span { flex: none; color: var(--text-muted); } .quad .ui-select { flex: 0 0 82px; } .read { margin: 8px 0 0; } .join { border: 0; margin: 0; padding: 0; min-width: 0; } .join legend { padding: 0; margin-bottom: 6px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .stage { padding: 20px 16px 48px; } .big > p { font-size: var(--fs-16); line-height: 26px; } .big dl { grid-template-columns: minmax(0, 1fr); } .big dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; } .big dl div + div { border-left: 0; border-top: 1px solid var(--line); } .big dd { margin: 0; text-align: right; } .quad { gap: 2px; } .quad .ui-select { flex-basis: 76px; } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="two">
+<!-- handfeel:component:start -->
+  <section class="net"><h1 class="cap">One field, and the range it covers</h1>
+    <div class="ui-field"><label class="ui-label" for="a">Allow connections from</label><div class="ui-control"><input class="ui-input" id="a" autocomplete="off" spellcheck="false" autocapitalize="off" inputmode="text" aria-describedby="a-h a-e"></div><p class="ui-help" id="a-h">An address with its size, such as 10.24.0.0/16. Without a size it is one address.</p><p class="ui-error" id="a-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div id="res"><div class="big"><p id="shape"></p><dl><div><dt>First</dt><dd id="first"></dd></div><div><dt>Last</dt><dd id="last"></dd></div><div><dt>Covers</dt><dd id="many"></dd></div></dl></div><p class="ui-small ui-muted key" id="key"></p>
+      <div class="ui-alert ui-alert--warn say" id="warn" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="wt"></p><p id="wp"></p><div class="acts" id="wa"></div></div></div>
+      <div class="size" id="sizer"><label class="ui-label" for="s">Size</label><div><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" id="less" aria-label="Half as many"><i data-ui-icon="minus sm"></i></button><span class="ui-select"><select id="s"></select></span><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" id="more" aria-label="Twice as many"><i data-ui-icon="plus sm"></i></button></div></div></div>
+  </section>
+  <div class="side">
+    <section><h2 class="cap">Four parts, for one address</h2><fieldset class="join" id="quad"><legend class="ui-label">Printer address</legend><div class="quad"></div><p class="ui-error" id="q-e" style="margin-top:6px" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-small ui-muted read" id="q-r"></p></fieldset></section>
+    <section class="net"><h2 class="cap">Is this address inside?</h2><div class="ui-field"><label class="ui-label" for="t">Address to test</label><input class="ui-input" id="t" autocomplete="off" spellcheck="false" autocapitalize="off" value="10.24.18.7"></div><p class="ui-small read" id="t-r" role="status"></p></section>
+    <section class="net"><h2 class="cap">Error: said when you leave the field</h2><div class="ui-field"><label class="ui-label" for="b">Office network</label><input class="ui-input" id="b" autocomplete="off" spellcheck="false" autocapitalize="off" value="10.24.300.0/24" aria-describedby="b-e"><p class="ui-error" id="b-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-small ui-muted read" id="b-r"></p></div></section>
+  </div>
+<!-- handfeel:component:end -->
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id);
+  /* An address as one whole number, so that first, last and count are plain sums. Version 4 has 32 bits, version 6 has 128. */
+  function read(text) {
+    const s = text.trim().replace(/\s+/g, ''); if (!s) return { why: 'Enter an address, such as 10.24.0.0/16' }; const [ip, size, extra] = s.split('/'), v6 = ip.includes(':'), w = v6 ? 128 : 32; let n = 0n;
+    if (v6) { const half = ip.split('::'); if (half.length > 2 || !/^[0-9a-f:]+$/i.test(ip)) return { why: 'An IPv6 address looks like 2001:db8:77::/48' }; const [a, b] = half.map((x) => (x ? x.split(':') : [])), all = b === undefined ? a : [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill('0'), ...b]; if (all.length !== 8 || all.some((x) => !x || x.length > 4)) return { why: `An IPv6 address has 8 parts. This has ${a.length + (b?.length ?? 0)}` }; n = all.reduce((t, x) => t * 65536n + BigInt(parseInt(x, 16)), 0n); }
+    else { const p = ip.split('.'), bad = p.findIndex((x) => !/^\d+$/.test(x)), big = p.findIndex((x) => +x > 255); if (p.length !== 4) return { why: `An address has four numbers. This has ${p.filter(Boolean).length}` }; if (bad >= 0) return { why: `${p[bad] ? `“${p[bad]}” is not a number` : `The ${['first', 'second', 'third', 'fourth'][bad]} number is missing`}` }; if (big >= 0) return { why: `Each number goes up to 255. The ${['first', 'second', 'third', 'fourth'][big]} is ${p[big]}` }; n = p.reduce((t, x) => t * 256n + BigInt(x), 0n); }
+    if (extra !== undefined || (size !== undefined && (!/^\d+$/.test(size) || +size > w))) return { why: `The size after the slash goes from 0 to ${w}` }; const bits = size === undefined ? w : +size; return range(n, bits, w);
+  }
+  const range = (n, bits, w) => { const span = 1n << BigInt(w - bits), first = n - n % span; return { n, bits, w, first, last: first + span - 1n, span, off: first !== n }; };
+  const show = (n, w) => { if (w === 32) return [24n, 16n, 8n, 0n].map((k) => String((n >> k) & 255n)).join('.'); const p = [...Array(8)].map((_, i) => ((n >> BigInt(112 - 16 * i)) & 65535n).toString(16)); let best = [0, 0]; for (let i = 0; i < 8; i++) { let j = i; while (j < 8 && p[j] === '0') j++; if (j - i > best[1]) best = [i, j - i]; } return best[1] > 1 ? `${p.slice(0, best[0]).join(':')}::${p.slice(best[0] + best[1]).join(':')}` : p.join(':'); };
+  const count = (r) => { const h = r.w - r.bits; if (r.span <= 9999999n) return Number(r.span).toLocaleString('en-AU'); if (r.w === 32) return `${(Number(r.span) / (r.span >= 10n ** 9n ? 1e9 : 1e6)).toLocaleString('en-AU', { maximumFractionDigits: 1 })} ${r.span >= 10n ** 9n ? 'billion' : 'million'}`; return h > 64 ? `${(1n << BigInt(h - 64)).toLocaleString('en-AU')} networks of /64` : h === 64 ? 'One network' : `2 to the power of ${h}`; };
+  const full = (r) => show(r.first, r.w) + '/' + r.bits, MANY = 65536n * 4n;
+  let now = null;
+  /* The part that is the same in every address stands bold. The part that may be anything has a tint. */
+  function shape(r) {
+    if (r.w === 128) return `<span class="fix">${show(r.first, 128)}</span>${r.span > 1n ? '<span class="any">anything</span>' : ''}`; const p = show(r.first, 32).split('.'), q = show(r.last, 32).split('.'); if (r.bits === 32) return `<span class="fix">${p.join('.')}</span>`;
+    const i = p.findIndex((x, n) => x !== q[n]), same = p.slice(0, i).join('.') + (i ? '.' : ''), rest = p.slice(i).map((x, n) => (x === q[i + n] ? x : `${x}–${q[i + n]}`)).join(' . '); return `<span class="fix">${same}</span><span class="any">${rest}</span>`;
+  }
+  function draw(left) {
+    const r = read($('a').value), e = $('a-e'), good = !r.why; $('res').hidden = !good && !now; if (left || good) { e.hidden = good; e.lastElementChild.textContent = r.why || ''; good ? $('a').removeAttribute('aria-invalid') : $('a').setAttribute('aria-invalid', 'true'); } $('res').hidden = !good; if (!good) { now = null; test(); return; }
+    now = r; $('shape').innerHTML = shape(r); $('first').textContent = show(r.first, r.w); $('last').textContent = show(r.last, r.w); $('many').textContent = r.span === 1n ? '1 address' : count(r) + (r.w === 32 ? ' addresses' : ''); $('key').textContent = r.span === 1n ? 'Exactly this address.' : r.w === 128 ? 'Bold is the same in every address.' : 'Bold is the same in every address. The tinted part can be anything.';
+    const w = $('warn'), wide = r.w === 32 && r.span >= MANY; w.hidden = !(r.off || wide); w.className = `ui-alert ui-alert--${wide ? 'warn' : 'info'} say`;
+    if (r.off) { $('wt').textContent = `${show(r.n, r.w)} stands inside this range, not at its start`; $('wp').textContent = `/${r.bits} opens all of ${full(r)}, ${count(r)} addresses.`; $('wa').innerHTML = `<button class="ui-btn ui-btn--sm" type="button" data-set="${show(r.n, r.w)}/${r.w}">Only ${show(r.n, r.w)}</button><button class="ui-btn ui-btn--sm" type="button" data-set="${full(r)}">All of ${full(r)}</button>`; }
+    else if (wide) { $('wt').textContent = r.bits === 0 ? 'This is every address there is' : `That is ${count(r)} addresses`; $('wp').textContent = r.bits === 0 ? 'Anybody on the internet could connect.' : `A single office often needs 256, which is /24.`; $('wa').innerHTML = r.bits === 0 ? '' : `<button class="ui-btn ui-btn--sm" type="button" data-set="${show(r.first, 32)}/24">Use /24</button>`; }
+    $('sizer').hidden = r.w !== 32; if (r.w === 32) $('s').value = r.bits; $('less').disabled = r.bits === 32; $('more').disabled = r.bits === 0; test();
+  }
+  $('s').innerHTML = [...Array(33)].map((_, i) => 32 - i).map((b) => `<option value="${b}">/${b}, ${b === 32 ? '1 address' : count({ w: 32, bits: b, span: 1n << BigInt(32 - b) }) + ' addresses'}</option>`).join('');
+  const put = (v) => { ui.write($('a'), v); draw(true); }, size = (b) => put(`${show(now.n, 32)}/${b}`);
+  $('a').oninput = () => draw(false); $('a').onchange = () => { draw(true); if (now) ui.write($('a'), $('a').value.replace(/\s+/g, '')); }; $('a').onkeydown = (e) => { const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (d && now) { e.preventDefault(); const b = Math.max(0, Math.min(now.w, now.bits + d)); put(`${show(now.n, now.w)}/${b}`); ui.say(`Slash ${b}, ${$('many').textContent}`); } };
+  $('s').onchange = () => size($('s').value); $('less').onclick = () => size(now.bits + 1); $('more').onclick = () => size(now.bits - 1);
+  $('wa').onclick = (e) => { const b = e.target.closest('[data-set]'); if (b) { put(b.dataset.set); $('a').focus(); } };
+  function test() { const p = $('t-r'), r = read($('t').value); if (!$('t').value.trim() || r.why || !now) { p.innerHTML = r.why && $('t').value.trim() ? 'Not a whole address yet' : ''; return; } const yes = r.w === now.w && r.n >= now.first && r.n <= now.last; p.innerHTML = yes ? `<b>Yes</b>, it is in ${full(now)}` : `<b>No</b>, it is outside ${full(now)}`; }
+  $('t').oninput = test;
+
+  /* ---- Four parts: the dot and a third digit move on, Backspace in an empty part goes back, a paste is spread ---- */
+  const quad = document.querySelector('.quad'), names = ['First', 'Second', 'Third', 'Fourth']; quad.innerHTML = names.map((n, i) => `${i ? '<span>.</span>' : ''}<input class="ui-input" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="${n} number" aria-describedby="q-e" value="${[192, 168, 20, 45][i]}">`).join('');
+  const box = [...quad.querySelectorAll('input')], look = (left) => { const bad = box.map((b, i) => (b.value === '' || +b.value > 255 ? i : -1)).filter((i) => i >= 0), e = $('q-e'), over = bad.find((i) => +box[i].value > 255); box.forEach((b, i) => ((left || over === i) && bad.includes(i) ? b.setAttribute('aria-invalid', 'true') : b.removeAttribute('aria-invalid'))); const say = over !== undefined ? 'Each number goes up to 255' : left && bad.length ? `The ${names[bad[0]].toLowerCase()} number is missing` : ''; e.hidden = !say; e.lastElementChild.textContent = say; $('q-r').hidden = !!bad.length; $('q-r').textContent = 'Read as ' + box.map((b) => +b.value).join('.'); };
+  const go = (i, end) => { box[i]?.focus(); if (box[i]) end ? box[i].setSelectionRange(3, 3) : box[i].select(); };
+  box.forEach((b, i) => {
+    b.onfocus = () => b.select(); b.oninput = (e) => { const v = b.value.replace(/\D/g, ''); if (v !== b.value) b.value = v; if (e.inputType !== 'historyUndo' && e.inputType?.startsWith('insert') && v.length === 3 && +v <= 255 && b.selectionStart === 3) go(i + 1); look(false); };
+    b.onkeydown = (e) => { if ((e.key === '.' || e.key === ' ') && b.value) { e.preventDefault(); go(i + 1); } else if (e.key === 'Backspace' && !b.value && i) { e.preventDefault(); go(i - 1, true); } else if (e.key === 'ArrowRight' && b.selectionStart === b.value.length && i < 3) { e.preventDefault(); go(i + 1); } else if (e.key === 'ArrowLeft' && b.selectionEnd === 0 && i) { e.preventDefault(); go(i - 1, true); } };
+    b.onpaste = (e) => { const p = e.clipboardData.getData('text').trim().split(/[.\s]+/); if (p.length === 4 && p.every((x) => /^\d{1,3}$/.test(x))) { e.preventDefault(); p.forEach((x, n) => ui.write(box[n], x)); go(3, true); look(true); } };
+  });
+  $('quad').addEventListener('focusout', (e) => { if (!$('quad').contains(e.relatedTarget)) look(true); });
+  const office = (left) => { const r = read($('b').value), e = $('b-e'); if (left || !r.why) { e.hidden = !r.why; e.lastElementChild.textContent = r.why || ''; r.why ? $('b').setAttribute('aria-invalid', 'true') : $('b').removeAttribute('aria-invalid'); } $('b-r').textContent = r.why ? '' : r.span === 1n ? 'One address' : `${show(r.first, r.w)} to ${show(r.last, r.w)}, ${count(r)}${r.w === 32 ? ' addresses' : ''}`; }; $('b').oninput = () => office(false); $('b').onchange = () => office(true);
+
+  $('a').value = { 'not-at-the-start': '10.24.18.7/16', 'too-wide': '10.0.0.0/8', everyone: '0.0.0.0/0', 'one-address': '198.51.100.7', ipv6: '2001:db8:77::/48', 'cannot-be-read': '10.24.0/16' }[ui.state] ?? '10.24.0.0/16'; draw(true); look(true); office(true);
+});
+</script>
+</body>
+</html>

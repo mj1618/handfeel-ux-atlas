@@ -3,7 +3,7 @@
 
 Each journey is a bar on the hours of the day; a line marks when you must be there.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Work trips, connections and events with a fixed hour, and days with many changes of plane

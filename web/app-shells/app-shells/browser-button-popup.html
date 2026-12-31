@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser extension popup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface-2); } h1, h2, h3, p, dl, dd, ul { margin: 0; } h2:focus { outline: 0; }
+  /* ---- the browser and somebody else's page: only the stage ---- */
+  .desk { min-height: 100dvh; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 14px; padding: 24px 24px 14px; }
+  .browser { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; width: 100%; max-width: 1180px; margin: 0 auto; border: 1px solid var(--line-press); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); overflow: clip; }
+  .tabs { display: flex; align-items: end; gap: 4px; padding: 8px 12px 0; background: var(--surface-2); } .tabs button { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 240px; height: 34px; padding: 0 14px; border: 0; border-radius: 8px 8px 0 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); cursor: pointer; } .tabs button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); }
+  .strip { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); } .addr { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 16px; background: var(--surface-2); font-size: var(--fs-13); } .addr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .strip > .ui-icon { color: var(--text-muted); flex: none; }
+  .ext { position: relative; display: grid; place-items: center; width: 36px; height: 36px; flex: none; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; } .ext:hover, .ext[aria-expanded="true"] { background: var(--wash-2); } .f { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 6px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); font-weight: var(--fw-strong); line-height: 1; } .ext .n { position: absolute; right: -1px; bottom: 0; min-width: 16px; height: 16px; border-radius: 8px; border: 1.5px solid var(--surface); display: grid; place-items: center; background: var(--good); color: var(--surface); } .ext .n .ui-icon { width: 11px; height: 11px; } .ext.is-out .f { background: var(--surface-2); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--line-press); }
+  .site { padding: 28px 36px 40px; min-height: 480px; } .site__top { display: flex; gap: 24px; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: var(--text-muted); } .site__top b { font-size: var(--fs-20); color: var(--text); letter-spacing: -.02em; }
+  .goods { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 300px); gap: 36px; padding-top: 28px; } .pic { aspect-ratio: 1; border-radius: var(--r-lg); background: var(--surface-2); display: grid; place-items: center; color: var(--text-muted); } .pic svg { width: 62%; } .info { display: grid; gap: 12px; align-content: start; } .info h1 { font-size: var(--fs-24); line-height: 32px; } .info .price { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .news { max-width: 560px; padding-top: 28px; display: grid; gap: 12px; } .news h1 { font-size: var(--fs-24); line-height: 32px; } .news p { line-height: 22px; }
+  /* ---- this option: the small window ---- */
+  .pop { position: absolute; z-index: 5; top: 88px; right: 12px; width: 360px; max-width: calc(100% - 24px); box-sizing: border-box; border: 1px solid var(--line-press); border-radius: 12px; background: var(--surface-float); box-shadow: var(--shadow); overflow: clip; } .pop[hidden] { display: none; }
+  .pop__head { display: flex; align-items: center; gap: 10px; padding: 10px 8px 10px 16px; border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); } .pop__head .ui-btn { margin-left: auto; }
+  .pop__body { display: grid; gap: 14px; padding: 16px; } .pop h2 { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); text-wrap: balance; } .pop__body p { line-height: 20px; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .cmp { display: grid; gap: 6px; } .cmp > div { display: flex; justify-content: space-between; gap: 12px; line-height: 20px; } .cmp dt { color: var(--text-muted); } .cmp dd { font-variant-numeric: tabular-nums; } .cmp .is-good { color: var(--good); font-weight: var(--fw-medium); }
+  .pair { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; } .pop__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 16px; border-top: 1px solid var(--line); }
+  .demo { text-align: center; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 760px) {
+    .desk { padding: 0 0 8px; } .browser { border: 0; border-radius: 0; box-shadow: none; } .site { padding: 18px 16px 28px; } .site__top span { display: none; } .goods { grid-template-columns: minmax(0, 1fr); gap: 18px; } .pic { aspect-ratio: 16 / 10; } .pic svg { width: 34%; } .strip > .ui-icon { display: none; } .ext { width: 44px; height: 44px; } .tabs button { height: 44px; flex: 1; }
+    .pop { position: fixed; inset: auto 0 0; width: auto; max-width: none; border-radius: 16px 16px 0 0; border-width: 1px 0 0; max-height: 86dvh; overflow: auto; } .pair { grid-template-columns: 148px minmax(0, 1fr); } .shade { position: fixed; inset: 0; z-index: 4; background: var(--scrim); } .demo { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="desk">
+<!-- handfeel:component:start -->
+<div class="browser" id="browser">
+  <div class="tabs" role="tablist" aria-label="Open pages"><button role="tab" data-tab="chair"><i data-ui-icon="cart sm"></i><span>Office chair, mesh back</span></button><button role="tab" data-tab="news"><i data-ui-icon="file sm"></i><span>Freight strike ends</span></button></div>
+  <div class="strip"><i data-ui-icon="arrow-left sm"></i><i data-ui-icon="arrow-right sm"></i><div class="addr"><i data-ui-icon="lock sm"></i><span id="addr"></span></div>
+    <button class="ext" id="ext" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop"><span class="f" aria-hidden="true">F</span><span class="n" id="mark" hidden></span></button>
+  </div>
+  <div class="site" id="site"></div>
+  <div class="shade" id="shade" hidden></div>
+  <section class="pop" id="pop" role="dialog" aria-label="Fernhill Supplies" hidden></section>
+</div>
+<!-- handfeel:component:end -->
+<p class="demo">The browser and the page are the stage. The product is the F button and its small window. Press beside it, then open it again.</p>
+</div>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-m="full"><i data-ui-icon="external"></i><span>Open Fernhill in a tab</span></button><button class="ui-menu__item" data-m="side"><i data-ui-icon="sidebar"></i><span>Keep open at the side</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-m="out"><i data-ui-icon="logout"></i><span>Sign out</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, pop = $('#pop'), ext = $('#ext');
+const CHAIR = '<svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M42 14h36c4 0 7 3 6 7l-5 35H41l-5-35c-1-4 2-7 6-7z"/><path d="M46 24h28M47 34h26M48 44h24"/><path d="M34 66h52c4 0 6 6 2 8H32c-4-2-2-8 2-8zM60 74v22M36 104l24-9 24 9M60 95v12"/></svg>';
+const PAGE = {
+  chair: { url: 'northgate-wholesale.example/chairs/mesh-back', html: `<div class="site__top"><b>Northgate Wholesale</b><span>Chairs</span><span>Desks</span><span>Paper</span></div><div class="goods"><div class="pic">${CHAIR}</div><div class="info"><h1>Office chair, mesh back</h1><p class="price">$71.80</p><p>Black. Holds up to 120 kg. In stock, leaves in 2 days.</p><p style="color:var(--text-muted)">Price without GST, from 10 pieces.</p></div></div>` },
+  news: { url: 'transport-news.example/freight-strike-ends', html: '<div class="site__top"><b>Transport News</b><span>Road</span><span>Rail</span></div><article class="news"><h1>Freight strike ends after nine days</h1><p>Trains between Adelaide and Perth run again from Tuesday. Carriers expect normal delivery times from the second week of January.</p><p>Shops that ordered before Christmas should ask their carrier for a new date.</p></article>' } };
+const ORDERS = [['new', 'New order to Northgate'], ['318', 'PO 318, draft, 6 items'], ['316', 'PO 316, draft, 2 items']];
+let tab, open = false, signed, added, busy, fresh; const FIRST = () => ({ qty: 10, order: '318', note: '' }); let keep = FIRST();
+const state = () => (!signed ? 'sign-in' : tab === 'news' ? 'nothing' : added ? 'added' : 'known');
+function icon_() { const s = state(); ext.classList.toggle('is-out', !signed); $('#mark').hidden = !(signed && tab === 'chair' && added); $('#mark').innerHTML = icon('check', 'sm'); ext.setAttribute('aria-label', `Fernhill Supplies: ${{ 'sign-in': 'signed out', nothing: 'nothing to order on this page', known: 'you sell this item', added: 'on a purchase order' }[s]}`); }
+const HEAD = () => `<div class="pop__head"><span class="f" aria-hidden="true">F</span>Fernhill Supplies${signed ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More">${icon('more')}</button>` : ''}</div>`;
+const BODY = {
+  'sign-in': () => '<div class="pop__body"><div><h2 tabindex="-1">Sign in to order from any page</h2><p class="ui-muted" style="margin-top:4px">See what you pay and sell for, and add items to a purchase order.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-do="sign">Sign in to Fernhill</button><p class="fine">Opens a tab and comes back here. It reads a page only when you press the F button.</p></div>',
+  nothing: () => '<div class="pop__body"><div><h2 tabindex="-1">No item on this page</h2><p class="ui-muted" style="margin-top:4px">Open a supplier’s product page and press F again.</p></div><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" placeholder="Find an item or order" aria-label="Find an item or order"></div></div><div class="pop__foot"><span class="fine">2 draft orders</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="full">Open Fernhill</button></div>',
+  known: () => `<div class="pop__body"><div><p class="fine">On this page</p><h2 tabindex="-1">Office chair, mesh back</h2></div><dl class="cmp"><div><dt>Price here</dt><dd>$71.80</dd></div><div><dt>You paid last time</dt><dd>$78.40</dd></div><div><dt>In stock</dt><dd>4 left, 11 on order by customers</dd></div></dl><div class="pair"><div class="ui-field"><label class="ui-label" for="qty">Quantity</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${icon('minus', 'sm')}</button><input class="ui-input" id="qty" type="number" min="1" max="500" value="${keep.qty}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${icon('plus', 'sm')}</button></div></div><div class="ui-field"><label class="ui-label" for="po">Add to</label><span class="ui-select"><select id="po">${ORDERS.map(([v, t]) => `<option value="${v}"${v === keep.order ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-do="add">Add for <span id="sum">${ui.money(keep.qty * 71.8)}</span></button></div><div class="pop__foot"><span class="fine" id="kept">${fresh ? 'Kept from before' : 'Emma, warehouse'}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="item">Open item</button></div>`,
+  added: () => `<div class="pop__body"><div style="display:flex;gap:10px"><span style="color:var(--good)">${icon('check-circle')}</span><div><h2 tabindex="-1">${added.qty} chairs are on ${added.order === 'new' ? 'PO 319' : `PO ${added.order}`}</h2><p class="ui-muted" style="margin-top:2px">${ui.money(added.qty * 71.8)} without GST. The order is still a draft.</p></div></div><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" data-do="order">Open the order</button><button class="ui-btn ui-btn--ghost" type="button" data-do="undo">Take off again</button></div></div>` };
+function draw(focus) { const s = state(); pop.innerHTML = HEAD() + BODY[s](); icon_(); if (focus) (s === 'known' ? $('[data-do=add]', pop) : $('h2', pop)).focus({ preventScroll: true }); }
+function show(on, focus) { open = on; pop.hidden = !on; $('#shade').hidden = !on; ext.setAttribute('aria-expanded', on); if (on) draw(focus); fresh = false; }
+function go(t) { tab = t; $$('[data-tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t)); $('#addr').textContent = PAGE[t].url; $('#site').innerHTML = PAGE[t].html; show(false); icon_(); }
+/* Closing loses nothing: what was typed is written down at every change */
+const remember = () => { const q = $('#qty'), p = $('#po'); if (!q) return; keep.qty = Math.min(500, Math.max(1, Math.round(+q.value) || 1)); keep.order = p.value; keep.touched = true; $('#sum').textContent = ui.money(keep.qty * 71.8); };
+pop.addEventListener('input', remember); pop.addEventListener('change', remember); pop.addEventListener('click', (e) => { if (e.target.closest('[data-ui-step]')) setTimeout(remember); });
+const toggle = () => { if (open) return show(false); fresh = !!keep.touched && state() === 'known'; show(true, true); };
+ext.onclick = toggle;
+document.addEventListener('pointerdown', (e) => { if (open && !e.target.closest('.pop, .ext, .ui-menu, .ui-toast')) show(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && !$('.ui-menu:popover-open')) { show(false); ext.focus({ preventScroll: true }); } if (e.altKey && e.shiftKey && e.code === 'KeyF') { e.preventDefault(); toggle(); } });
+const away = (t) => { show(false); ui.toast(`In the browser, ${t} opens in a new tab`); };
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-tab]')?.dataset.tab, d = e.target.closest('[data-do]'), m = e.target.closest('[data-m]')?.dataset.m; if (t) go(t);
+  if (m) { ui.hide($('#more')); if (m === 'out') { signed = false; draw(true); } if (m === 'full') away('Fernhill'); if (m === 'side') ui.toast('It would move into the browser’s side panel and stay while you change pages'); }
+  if (!d) return; const k = d.dataset.do;
+  if (k === 'sign') { d.setAttribute('aria-busy', 'true'); setTimeout(() => { signed = true; if (open) { draw(true); ui.settle(pop); } else icon_(); }, 900); }
+  if (k === 'add') { if (busy) return; busy = true; remember(); d.setAttribute('aria-busy', 'true'); setTimeout(() => { busy = false; added = { ...keep }; keep = FIRST(); if (open && tab === 'chair') { draw(true); ui.settle(pop); ui.say('Added'); } else icon_(); }, 700); }
+  if (k === 'undo') { keep = { ...added, touched: true }; added = null; draw(true); ui.settle(pop); } if (k === 'full') away('Fernhill'); if (k === 'item') away('the item'); if (k === 'order') away('the order');
+});
+document.addEventListener('ui:state', () => { const s = ui.state; signed = s !== 'signed-out'; added = s === 'added' ? { qty: 10, order: '318' } : null; keep = FIRST(); fresh = busy = false; go(s === 'nothing-here' ? 'news' : 'chair'); if (s === 'kept') { keep = { qty: 24, order: 'new', touched: true }; fresh = true; } if (s !== 'closed') show(true); });
+</script>
+</body>
+</html>

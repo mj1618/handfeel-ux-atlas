@@ -3,7 +3,7 @@
 
 A box on top ticks the whole group, and shows a dash when only some are ticked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists of about 6 to 40 choices where people take most or all, sent with one button

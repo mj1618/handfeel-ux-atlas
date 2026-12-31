@@ -4,13 +4,14 @@
 See where your flight or car is now, whether it is late, and what to do next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: flight tracker, flight status, live flight card, flight status card, driver on the way, trip status, ride in progress, ride tracking, inbound plane tracker, share my trip, live activity, gate change, baggage belt.
+7 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: flight tracker, flight status, live flight card, flight status card, driver on the way, trip status, ride in progress, ride tracking, inbound plane tracker, share my trip, live activity, gate change, baggage belt, train status, live train tracker, stop list, calling points, route stops, train stops, bus stops on the way, where is my train.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If somebody asks whether a flight is on time and where to go: **Flight status card** (`flight-status-card`). New time, gate and boarding stand on top. Start here for flights.
 - If a car is coming, or somebody sits in it: **Ride in progress with safety button** (`ride-in-progress`). Minutes, number plate and the safety button stay in view all the way.
+- If a train or bus stops several times on the way: **All stops with the train’s position** (`every-stop-with-live-position`). Every stop has its time and platform, and the line shows where the train is.
 - If people open the app again and again for one fact: **Lock screen live card** (`lock-screen-live-card`). Gate, belt or plate shows without opening anything.
 - If the trip has a change and the first flight is late: **Connection risk and rebooking** (`connection-and-rebooking`). It says whether the change works and lets people act before the desk fills up.
 - If somebody else waits: a pick-up, a parent, a host: **Shared trip page** (`shared-trip-page`). It says when they have to leave home, not only when the plane lands.
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Flight status card | Is it late, where do I go? | New time, minutes late | Traveller, at any time | 0 | Low: one flight feed |
 | Ride in progress with safety button | Where is my car? | Minutes, number plate | Rider, on the street | 0 | High: live position, map |
+| All stops with the train’s position | How many stops still? | Your stop and new time | Passenger on the way | 0 | Medium: times per stop |
 | Lock screen live card | The one fact for now | Gate, belt or plate | Traveller, hands full | 0, phone stays locked | Medium: phone app needed |
 | Connection risk and rebooking | Will I miss the next one? | Yes or no, then choices | Traveller with a change | 1 to rebook | High: seats, rules, bags |
 | Shared trip page | When do I have to be there? | Time to leave home | The person who waits | 0, no account | Medium: link, travel time |
@@ -39,22 +41,27 @@ On time or late, gate, boarding time and seat, then the day of the flight on one
 Minutes and number plate over a live map, with call, message, share and safety below. Best for: Taxi, ride, transfer and shuttle services, from booking to the door. Avoid when: You have no live position. Use dated steps instead of a map that stands still.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/ride-in-progress.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/ride-in-progress.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/ride-in-progress-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/ride-in-progress.html)
 
-### 3. Lock screen live card (`lock-screen-live-card`)
+### 3. All stops with the train’s position (`every-stop-with-live-position`)
+
+Every stop on one line with planned and real time and platform. The train moves down the line. Best for: Trains, buses, trams and ferries: anything with stops in between. Avoid when: The trip has no stops, like a flight or a taxi. A map or one card says more.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/every-stop-with-live-position.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/every-stop-with-live-position.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/every-stop-with-live-position-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/every-stop-with-live-position.html)
+
+### 4. Lock screen live card (`lock-screen-live-card`)
 
 One card on the locked phone that shows the one fact you need now, and changes by itself. Best for: Travel and ride apps whose people walk, carry bags and look for one number. Avoid when: You only have a website. Send a short message at each change instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/lock-screen-live-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/lock-screen-live-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/lock-screen-live-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/lock-screen-live-card.html)
 
-### 4. Connection risk and rebooking (`connection-and-rebooking`)
+### 5. Connection risk and rebooking (`connection-and-rebooking`)
 
 Says whether you make the next flight. If not, choose a new one with one press. Best for: Airlines, rail and trip apps with changes on the way. Avoid when: You cannot hold or change a seat yourself. Then say whom to ask.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/connection-and-rebooking.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/connection-and-rebooking.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/connection-and-rebooking-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/connection-and-rebooking.html)
 
-### 5. Shared trip page (`shared-trip-page`)
+### 6. Shared trip page (`shared-trip-page`)
 
 A link for the person who waits: when to leave home, where to meet, and a quick answer. Best for: Pick-ups at the airport or station, parents, hosts, hotels and offices. Avoid when: Many strangers would see it. A place and a name belong to people you know.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/shared-trip-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/shared-trip-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/shared-trip-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/shared-trip-page.html)
 
-### 6. Inbound plane tracker (`inbound-plane-tracker`)
+### 7. Inbound plane tracker (`inbound-plane-tracker`)
 
 Shows where your plane is now, and what that means for your own departure time. Best for: Trackers for people who fly often, and airline staff at the gate. Avoid when: You cannot say which plane flies. A wrong guess makes people miss flights.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/inbound-plane-tracker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/inbound-plane-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/inbound-plane-tracker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/inbound-plane-tracker.html)
@@ -74,6 +81,6 @@ Shows where your plane is now, and what that means for your own departure time. 
 
 ## Often used with it
 
-[My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Ride booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Car hire and taxi websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md)
+[My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Ride booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Tickets on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets.md), [Car hire and taxi websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=flight-and-ride-status. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.json

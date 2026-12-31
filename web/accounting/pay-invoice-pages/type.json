@@ -3,7 +3,7 @@
   "name": "Pay an invoice online",
   "section": "accounting",
   "job": "Let a customer see what they owe, trust it, and pay it from a link.",
-  "summary": "The page behind Pay now in an invoice email: what it is for, how much, how to pay, and the receipt.",
+  "summary": "The page behind Pay now in an invoice email, or the code on a paper bill: what for, how much, how to pay, the receipt.",
   "usefulness": 67,
   "aka": [
     "pay now page",
@@ -22,7 +22,15 @@
     "short pay",
     "invoice dispute",
     "dispute a charge",
-    "pay the undisputed amount"
+    "pay the undisputed amount",
+    "QR bill",
+    "QR-bill",
+    "GiroCode",
+    "payment slip",
+    "scan to pay",
+    "QR code on an invoice",
+    "code on a paper bill",
+    "EPC QR code"
   ],
   "tags": [
     "payment",
@@ -35,7 +43,10 @@
     "statement",
     "approval",
     "dispute",
-    "credit note"
+    "credit note",
+    "QR code",
+    "paper",
+    "bank app"
   ],
   "decide": [
     {
@@ -72,6 +83,11 @@
       "if": "One person checks the invoice and another pays",
       "use": "approve-then-pay",
       "because": "One press sends it on, and the approval and the note travel with it."
+    },
+    {
+      "if": "Bills go out on paper, or as a PDF that people print",
+      "use": "code-on-the-paper-bill",
+      "because": "The code fills in the customer’s own bank app. There is no page to build, and nothing to type."
     }
   ],
   "compare": {
@@ -139,6 +155,14 @@
         "Good, form opens under the line",
         "At once, except the questioned part",
         "High: tax split, credit notes"
+      ],
+      "code-on-the-paper-bill": [
+        "The printed bill",
+        "On the same sheet",
+        "None: scan, then approve",
+        "Best: the phone reads the code",
+        "In 1 to 2 days",
+        "Low: print a code"
       ]
     }
   },
@@ -164,7 +188,8 @@
     "New bank details in an email. Say on the page that the account never changes by email, and how to check.",
     "A second press that charges twice, or that charges at all. Pay stops at the first press, and Pay in a sheet ignores the double tap that opened it.",
     "A receipt that goes only to the person who paid. The bookkeeper needs it, with tax and invoice number.",
-    "Pay all or nothing when one line is wrong. People put the whole invoice aside, or pay an odd amount that nobody can explain."
+    "Pay all or nothing when one line is wrong. People put the whole invoice aside, or pay an odd amount that nobody can explain.",
+    "A code on paper without the same details in words beside it. Folded or damp paper cannot be read, and nobody can check where the money goes."
   ],
   "usedIn": [
     "accounting-screen",
@@ -177,7 +202,8 @@
     "order-confirmation-pages",
     "bills-expenses",
     "choice-lists",
-    "form-validation"
+    "form-validation",
+    "printed-documents"
   ],
   "sources": [
     {
@@ -385,6 +411,22 @@
       "publisher": "Stripe",
       "howUsed": "A credit note for a quantity or an amount of one invoice line, with its tax, and discounts split over the lines. Used for the sum in question and for Accept.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "QR-bill",
+      "url": "https://www.six-group.com/en/products-services/banking-services/payment-standardization/standards/qr-bill.html",
+      "publisher": "SIX",
+      "howUsed": "Payment part and receipt, code and plain text side by side, check before approving, perforation",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "EPC QR code",
+      "url": "https://en.wikipedia.org/wiki/EPC_QR_code",
+      "publisher": "Wikipedia",
+      "howUsed": "What a transfer code holds, and its names in Europe",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1310,6 +1352,125 @@
         "paid"
       ],
       "height": 860
+    },
+    {
+      "id": "code-on-the-paper-bill",
+      "name": "QR code on a paper bill",
+      "usefulness": 43,
+      "origin": "sourced",
+      "idea": "Scan the code on the printed bill, and your own bank app opens with everything filled in.",
+      "bestFor": "Bills that arrive by post or are handed over: trades, clinics, councils, clubs. Countries where bank apps read a common payment code.",
+      "avoidWhen": "Bank apps in your country do not read such a code, or money has to be there at once. Then print a short link to a payment page.",
+      "tradeoffs": {
+        "gains": [
+          "No typing of account and reference, so payments find their invoice",
+          "Customers stay in the bank app they trust. There is no page to doubt",
+          "No card fee and no payment page to build"
+        ],
+        "costs": [
+          "You learn that it is paid only when the money arrives",
+          "Useless for people whose bank app cannot read the code",
+          "A false code can be stuck over the real one"
+        ]
+      },
+      "seenIn": [
+        "Swiss QR-bill (payment part with code and plain text)",
+        "EPC QR code for transfers in euro"
+      ],
+      "spec": {
+        "anatomy": [
+          "The bill on one sheet: sender, customer, lines, what was already paid, left to pay",
+          "A dashed line with scissors, then the payment part at the foot of the same page",
+          "Payment part, left: the code, large (4 to 5 cm on paper) with a white edge, and \"Scan with your bank app\"",
+          "Payment part, right: amount in larger figures, account name, bank and account number, reference, pay by. The same facts the code holds",
+          "In the bank app: \"Filled in from the code. Compare it with the bill.\", amount with Change, name with the result of the name check, account, reference, account it leaves from",
+          "Two choices for the day: the due day (chosen) or today",
+          "One button that says amount and day: \"Pay $4,620.00 on 8 January\""
+        ],
+        "flow": [
+          "Open the bank app, press the camera and hold it over the code",
+          "The app reads it in about half a second and shows the filled form",
+          "Compare name and amount with the paper. Change the amount if only a part is paid",
+          "Press Pay. The app says when the money leaves and when it arrives",
+          "A planned payment can be cancelled from the same screen"
+        ],
+        "behaviour": [
+          "The code holds only account name, account, amount, currency and reference. No link, so it cannot lead to a false page",
+          "Reference and account cannot be edited after a scan. The amount can",
+          "Another amount: the form says how much of the bill stays open",
+          "The bank compares the name in the code with the name on the account before Pay can be pressed",
+          "A different name: red notice with the real holder, \"Do not pay\" is the filled button, paying anyway is a quiet one",
+          "Same reference and account already paid: the app says when, and offers the receipt before paying again",
+          "Print the code in black on white, with no logo in the middle, and test it from a photocopy",
+          "Leave the amount out of the code only when the customer decides it, such as a donation"
+        ],
+        "states": [
+          "Camera: frame, \"Hold the phone over the code on the bill.\", Type it instead",
+          "Filled in: the form",
+          "Cannot be read: advice about folds and light, Try again, Type it from the bill",
+          "Typed by hand: five fields in the order they are printed",
+          "Other amount: what stays open",
+          "Name differs: who really owns the account",
+          "Already paid: date and amount, send the receipt",
+          "Planned, or paid today: amount, day, when it arrives"
+        ],
+        "keyboard": [
+          "Tab: the code on the paper, camera, Change, day, Pay",
+          "Enter on the code: scan it (in the demo)",
+          "In a dialog Enter takes the amount, Escape leaves it"
+        ],
+        "phone": "The paper is on the table and the phone is the reader. In the demo a switch at the top changes between the bill and the bank app; on a desktop both stand side by side.",
+        "a11y": [
+          "Everything in the code is also printed as text, for people who cannot scan",
+          "The code has a name: \"Scan the code with the bank app\"",
+          "After a scan the focus goes to the title of the filled form, and \"Code read\" is announced",
+          "The warning about another name is an alert, in words and not only in red"
+        ],
+        "copy": [
+          "\"Scan with your bank app\", not \"Scan me\"",
+          "\"Filled in from the code. Compare it with the bill.\"",
+          "\"The account belongs to M Harlan\"",
+          "\"Pay $4,620.00 on 8 January\": amount and day in the button"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The bank app itself: camera, filled form, approve with face or finger."
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "pay-invoice-pages/bank-transfer-first",
+          "how": "The same five details on a web page, each with Copy, and the code for the phone beside them."
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "The payment part at the foot of the A4 page, with a line to cut along. It can also be handed in at a counter."
+        }
+      ],
+      "alternatives": [
+        "pay-invoice-pages/bank-transfer-first",
+        "pay-invoice-pages/amount-first-payment-link",
+        "till-and-table/pay-at-the-table"
+      ],
+      "states": [
+        "default",
+        "camera",
+        "cannot-be-read",
+        "typed-by-hand",
+        "other-amount",
+        "name-differs",
+        "already-paid",
+        "planned",
+        "paid"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
     }
   ],
   "created": "2026-12-28"

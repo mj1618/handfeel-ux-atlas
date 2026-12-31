@@ -93,7 +93,7 @@ The button is in the top bar beside the search. The panel comes up from the bott
 - [Agent task list](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/all-that-is-running.md) in Agents at work: All jobs on one page: those that need you on top, then those at work, then the finished ones.
 - Alternative to [Run in background](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/send-it-to-the-background.md): A progress window with a “Run in background” button. Press it and the job moves to a list below.
 - Alternative to [Blocking wait dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/busy-dialog.md) in Results, celebrations and error details: A window over the screen says what is running. Nothing else can be pressed until it ends.
-- Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
+- Alternative to [Picture queue beside the work](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/queue-beside-the-work.md) in AI generators: Ask for the next picture while the last is being made. Waiting and finished ones stay in a strip.
 
 ## Tested by agents, not by people
 

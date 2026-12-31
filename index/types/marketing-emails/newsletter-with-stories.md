@@ -3,7 +3,7 @@
 
 One large story on top, then three short ones with a small picture and a link each.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A shop, a school, a software company or a club that has three or four pieces of news a month for the same readers.
@@ -89,3 +89,4 @@ The sheet fills the width with 20 px at the sides. The lead button goes across. 
 - [Daily or weekly digest](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/digest-email.md) in Transactional emails: Many updates in one email: what waits for you on top, the rest grouped by topic.
 - [New products email with a product grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/new-products-email.md): Six products in two columns, each with a picture, one line and its price.
 - Alternative to [Product update email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/product-update-email.md): Each new feature gets a picture of the screen, two sentences and a link that opens it.
+- Alternative to [Interactive email with accordion and carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/parts-that-open-in-the-mail.md): Turn through pictures and open sections inside the email, without leaving it.

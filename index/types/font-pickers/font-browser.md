@@ -3,7 +3,7 @@
 
 Your own words in every font. Narrow the list by kind or show only your favourites.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Libraries of hundreds of fonts: logos, headlines, posters, themes
@@ -79,4 +79,5 @@ The two fields stand above each other, kinds slide sideways with Favourites firs
 - [Font menu with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-menu.md): A menu where each name is written in its own font. Point at one to try it on your text.
 - [Similar fonts and missing font](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/similar-fonts.md): Start from a font you know or miss. See the closest ones and how much wider the text gets.
 - [Font pairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-pairs.md): Each card is a heading font and a text font that go together. One press sets both.
+- Alternative to [Type tester for one font](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/test-one-font.md): Type your own words in one font and see them in every size, every weight and on a page.
 - Alternative to [Font dialog with fonts from this computer](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-dialog.md): Family, style and size side by side, with a sample. It can add the fonts of this computer.

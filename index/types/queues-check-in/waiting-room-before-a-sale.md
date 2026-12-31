@@ -3,7 +3,7 @@
 
 Wait on one page until the sale opens. Then you get a place and it counts down to your turn.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Concert tickets, new products, course sign-up and vaccination dates that all want at once.
@@ -85,3 +85,4 @@ The same page. The screen may sleep: the text brings people back.
 - [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.
 - [Countdown with days, hours, minutes](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/days-hours-countdown.md) in Countdowns and time left: Large numbers count down to one moment: 6 days, 09 hours, 19 minutes, 00 seconds.
 - [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/ticket-checkout-with-timer.md) in Traveller details and places: Date, seats, names, pay. The summary shows how long your seats are kept.
+- Alternative to [Presale code that opens hidden tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/code-opens-hidden-tickets.md) in Ticket type and quantity pickers: A presale or member code shows extra kinds of ticket, how many it still allows, and until when.

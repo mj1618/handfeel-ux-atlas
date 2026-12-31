@@ -3,7 +3,7 @@
 
 Log something as Now or Earlier. A late entry shows when it happened and when it was written down.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Logs of what people did: calls, visits, payments, readings, stock counts, time sheets, incidents.

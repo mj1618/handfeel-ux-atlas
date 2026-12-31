@@ -3,7 +3,7 @@
 
 Drag a frame around the odd points: bars show what they have in common and the others do not.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding the cause of late orders, slow pages or returns when each record has many fields.
@@ -86,4 +86,6 @@ The menu of ready frames stands above the chart in full width, because drawing w
 - [Waterfall chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/how-it-got-here.md): Steps up and down lead from the old total to the new one.
 - [Pinned tooltip with actions for selected points](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/actions-for-marked-points.md) in Chart legends, tooltips and goal lines: Press a point or drag a frame: the box stays and offers keep only, leave out, group, see orders.
 - [Cross-filter dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/press-to-narrow.md) in Dashboards: Press a bar in one chart and all the other charts show only that.
+- Alternative to [Scatter plot with trend line](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/line-through-the-dots.md) in Heat maps, scatter plots, histograms and risk matrix: A line through the dots says what one step more brings, with a shaded range and a box to ask about any value.
 - Alternative to [What your filter leaves out](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/what-the-filter-leaves-out.md) in To-do cards and insights: Under the filter: how much is outside it, and which few customers or groups weigh most there.
+- Alternative to [Pareto chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/the-few-that-matter.md): Ranked columns with a line that adds up the share, and a cut you drag: 4 of 23 reasons make 80%.

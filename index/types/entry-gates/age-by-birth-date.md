@@ -3,7 +3,7 @@
 
 Asks when you were born, without saying which age is needed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-ups and shops with an age limit, where a declared age is enough.
@@ -80,3 +80,4 @@ The three fields stay in one row, with the number keyboard for day and year.
 - [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/age-by-face-or-id.md): Prove your age with a look at the camera, a photo of your ID or an ID app.
 - [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- Alternative to [Parental gate: a small task for adults](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/task-only-adults-can-do.md): Before a shop or a link in a children’s app: a sum in words, or two buttons held at once.

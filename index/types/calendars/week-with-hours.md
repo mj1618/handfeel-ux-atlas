@@ -95,7 +95,7 @@ One day at a time. A strip with the seven days of the week, each with a dot when
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md): Tasks without a time wait in a list; drag one onto a free hour of the day.
 - [Agenda with free gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/agenda-with-free-gaps.md): A day-by-day list where each free gap is its own row, with a button to fill it.
 - [Month view](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
 - Alternative to [Agenda list](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.

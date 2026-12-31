@@ -94,7 +94,7 @@ The same list at full width. Rows have at least 64 px and the whole row selects.
 - [Returning customer checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/returning-customer-checkout.md) in Checkouts: Address, delivery and card are filled in from last time. Check three lines and pay.
 - Alternative to [Same as above checkbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/same-as-checkbox.md) in Fields that depend on other fields: One tick takes over a whole group of answers, such as the delivery address for billing.
 - Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
-- Alternative to [Parcel booking form with sizes in pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/parcel-booking-form.md) in Sending and redirecting parcels: Pick a size from pictures, then address, hand over and pay, with the price always in view.
+- Alternative to [Autofill suggestions at the field](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/saved-details-offered.md) in Fields for hard-to-type things: Press the field, choose a saved set, and the whole group of fields is filled at once.
 
 ## Tested by agents, not by people
 

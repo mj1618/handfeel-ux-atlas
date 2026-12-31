@@ -4,7 +4,7 @@
 See how far each person is from the target and what is missing
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: sales goals, sales quota, quota attainment, quota attainment gauge, target progress, customer health score, health score, engagement score, churn risk, burndown chart, burn-up chart, burnup chart, sprint chart, sprint progress, projected finish.
+9 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: sales goals, sales quota, quota attainment, quota attainment gauge, target progress, customer health score, health score, engagement score, churn risk, burndown chart, burn-up chart, burnup chart, sprint chart, sprint progress, projected finish, commission plan, commission rules, commission tiers, incentive rules, staff pay split, accelerators, sales commission calculator, velocity chart, team speed, throughput chart, sprint velocity.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a team works towards a fixed date and the work rarely changes: **Burndown chart** (`burndown-chart`). One line and one plan. Everybody can read it.
 - If work keeps being added: **Burn-up chart** (`burnup-chart`). It shows whether the team is slow or the work has grown.
 - If somebody asks for a date: **Finish date forecast** (`finish-date-forecast`). A date with its chance is honest. One date without it is a guess.
+- If you decide what a sale pays, and people ask how their amount came about: **Commission plan with tiers** (`commission-tiers`). Tiers, shares and extras are rows, and one sale beside them shows who gets what and why.
+- If the question is how much to take on next: **Velocity chart: planned and finished** (`planned-and-finished-per-period`). Planned beside finished for the last eight periods, and a number you can try against the usual range.
 
 ## Compare
 
@@ -27,7 +29,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quota gauge | How far am I? | One person | A large percentage | Try deals against the gap | Open deals with amounts |
 | Burndown chart | Are we on plan? | One project | Tasks left, how far behind | Read any day | Tasks with a done date |
 | Burn-up chart | Slow, or more work? | One project | Done, and what was added | Move added work out | History of added work |
+| Velocity chart: planned and finished | How much can we take on? | One team, last eight periods | The usual range | Try a plan against it | At least three finished periods |
 | Finish date forecast | When will it be done? | One project | A date and its chance | Change work and certainty | At least 5 days of history |
+| Commission plan with tiers | What does a sale pay? | The whole sales team | Rates, and one sale worked out | Change rates, try a sale | Sales per person and month |
 
 ## Options
 
@@ -61,10 +65,20 @@ A line of work left falls towards zero, beside a straight plan line to the end d
 Two lines rise: work done and all work. A step in the upper line is work that was added. Best for: Projects for customers and releases where the list of work grows. Avoid when: People outside the team only want to know the date: show the forecast.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/burnup-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-targets/previews/burnup-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-targets/previews/burnup-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-targets/burnup-chart.html)
 
-### 7. Finish date forecast (`finish-date-forecast`)
+### 7. Velocity chart: planned and finished (`planned-and-finished-per-period`)
+
+Two bars for each past sprint, planned and finished, with the usual range drawn across. Best for: Planning the next sprint or month in a team that works in equal periods. Avoid when: You want to know when one project ends: take the finish date forecast. Never to compare two teams.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/planned-and-finished-per-period.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-targets/previews/planned-and-finished-per-period.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-targets/previews/planned-and-finished-per-period-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-targets/planned-and-finished-per-period.html)
+
+### 8. Finish date forecast (`finish-date-forecast`)
 
 The likely finish date with its chance, and a bar for every day it could be. Best for: Promising a date to a customer or a boss, and deciding what to leave out to keep it. Avoid when: There are fewer than five working days of history, or the team is about to change.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/finish-date-forecast.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-targets/previews/finish-date-forecast.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-targets/previews/finish-date-forecast-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-targets/finish-date-forecast.html)
+
+### 9. Commission plan with tiers (`commission-tiers`)
+
+Set the rates in rows, and try one sale beside them to see who gets how much. Best for: Sales teams, salons, agencies and brokers that pay a share of each sale. Avoid when: Everybody gets the same flat share: one percentage field in the settings is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/commission-tiers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-targets/previews/commission-tiers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-targets/previews/commission-tiers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-targets/commission-tiers.html)
 
 ## Pitfalls
 
@@ -77,9 +91,11 @@ The likely finish date with its chance, and a bar for every day it could be. Bes
 - A guide line that runs through weekends, so that every Monday looks late.
 - A burndown for a project that keeps growing: the team looks slow when it is not.
 - A single forecast date without a chance beside it.
+- A commission rate that jumps for the whole month at a line. People hold a sale back, or push one too early.
+- Using velocity to compare teams. A task is not the same size in two teams.
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [Sales signals: whom to contact now](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md)
+[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [Sales signals: whom to contact now](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=sales-targets. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.json

@@ -3,8 +3,8 @@
 
 Let someone write a message to the right person and send it without regret.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: message-composers/with-attachments, message-composers/start-a-conversation, message-composers/to-cc-and-bcc, message-composers/held-for-a-while.
-11 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: chat input, message box, reply box, compose window, email composer, message input, reply editor, canned responses, macros, saved replies, internal notes, schedule send, undo send, smart reply, recipient field, To Cc Bcc, email address chips, attach files to a message, chat attachments, send photos, new message, new chat, start a chat, group chat, held email, email on hold, outbound hold, release a held email, misdirected email, wrong recipient warning, data loss prevention notice, moderation email.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: message-composers/with-attachments, message-composers/start-a-conversation, message-composers/to-cc-and-bcc, message-composers/held-for-a-while, message-composers/message-that-disappears.
+12 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: chat input, message box, reply box, compose window, email composer, message input, reply editor, canned responses, macros, saved replies, internal notes, schedule send, undo send, smart reply, recipient field, To Cc Bcc, email address chips, attach files to a message, chat attachments, send photos, new message, new chat, start a chat, group chat, held email, email on hold, outbound hold, release a held email, misdirected email, wrong recipient warning, data loss prevention notice, moderation email, disappearing messages, self-destructing messages, view once, view once message, message timer, auto-delete messages, screenshot notice.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers are in other time zones, or mistakes are seen right after sending: **Send later and undo send** (`when-and-how`). It changes only the Send button. Undo alone is worth it for every email.
 - If a wrong date or amount in a reply costs money: **Reply with pre-send checks** (`checks-before-you-send`). It compares the text with the order while you write. A newer idea: try it on real replies first.
 - If a wrong address or file would be a serious leak, and people write from many mail programs: **Email held before it goes, with a notice** (`held-for-a-while`). The mail server stops it, whatever it was written in, and the sender decides with the reason in view.
+- If people send door codes, addresses or photos that should not stay in the chat: **Disappearing and view-once messages** (`message-that-disappears`). The sender picks how long it lives, and both see the time left. Not where the law or your records need the text.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Send later and undo send | Other time zones, late hours | You type | Sent too early or too late | Waits 10 seconds or until later | Works well, as a sheet | Medium: queue on the server |
 | Reply with pre-send checks | Replies with dates and amounts | You type | Wrong facts, forgotten questions | Asks once, then Undo | List under the box, long | High: reading text reliably |
 | Email held before it goes, with a notice | Emails with sensitive files | You type, before the hold | Wrong address, wrong file | Held until you decide | Works well, buttons stacked | High: rules on mail server |
+| Disappearing and view-once messages | Codes and private things | You type | Old secrets left in chats | Gone after reading, for both | Works well, timer as sheet | High: deleting on every device |
 
 ## Options
 
@@ -94,6 +96,11 @@ New idea, not seen in a product yet. Beside your text: what does not match the o
 A risky email is stopped after Send. A notice comes back: change it, send it as it is, or do not send. Best for: Companies where one wrong address or file does real harm: health, law, finance, staff records. Avoid when: Chat and quick support replies. A hold there is a delay; use an undo of ten seconds.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/held-for-a-while.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/held-for-a-while.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/held-for-a-while-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/held-for-a-while.html)
 
+### 12. Disappearing and view-once messages (`message-that-disappears`)
+
+Choose beside the text how long it stays, or that it opens once. Both sides see the time left. Best for: Door codes, addresses, private photos and talks between people who trust each other. Avoid when: Orders, health, money or staff matters that must be kept, or a password: send that through a password manager.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/message-that-disappears.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/message-that-disappears.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/message-that-disappears-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/message-that-disappears.html)
+
 ## Pitfalls
 
 - Text that is gone after a reload, a failed send or a switch between reply and note
@@ -114,6 +121,8 @@ A risky email is stopped after Send. A notice comes back: change it, send it as 
 - A second group with the same people, because nobody was told that one exists
 - Holding an email without telling the sender. They believe it has arrived. Write at once, and say in the first line that it was not sent.
 - Letting a held email go out by itself when nobody answers. When the time is up it goes back to the drafts.
+- Promising that a disappearing message is secret. Say under the box that a photo of the screen is still possible.
+- A message that ends before the other person has read it. Start the time when it is read.
 
 ## Test results
 

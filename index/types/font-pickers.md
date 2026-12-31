@@ -4,7 +4,7 @@
 Let someone find a font by its name, its look or its use.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: font picker, font menu, font selector, font chooser, typeface picker, type chooser, font dialog, font dropdown, font family picker, font pairing picker, panel font picker, font chooser with local fonts, local fonts, font browser, similar fonts, missing font, replace font.
+7 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: font picker, font menu, font selector, font chooser, typeface picker, type chooser, font dialog, font dropdown, font family picker, font pairing picker, panel font picker, font chooser with local fonts, local fonts, font browser, similar fonts, missing font, replace font, type tester, font tester, font preview, font specimen, waterfall, test drive a font, try a font.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there are hundreds of fonts and people look for a certain look, not a name: **Font browser with filters** (`font-browser`). Their own words in every row show the difference. Kinds and favourites cut the list.
 - If people need a font that is installed on their own computer, or family, style and size at once: **Font dialog with fonts from this computer** (`font-dialog`). It has room for the permission, the styles and the warning that others may not have the font.
 - If a font is missing, too expensive or nearly right: **Similar fonts and missing font** (`similar-fonts`). It starts from the font they know and says how much the text will grow or shrink.
+- If one font is on the shortlist, and you must be sure before you buy or use it: **Type tester for one font** (`test-one-font`). Your own words in all sizes and weights and on a page show what a name in a list cannot.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Four font styles as cards | A look | 3 to 5 | None | 1 | Low |
 | Font pairs | A finished pair | 6 to 20 pairs | None | 1 | Low, but pairs need a designer |
 | Font browser with filters | Your own words | Hundreds | Kinds of font | 3 to 4 | High: loading many fonts |
+| Type tester for one font | One font, your words | 1 at a time | None | Type, then 1 | Medium: missing letters |
 | Font dialog with fonts from this computer | Family, style, size | All installed ones | Font names and styles | 3 to 4 | High: permission, missing fonts |
 | Similar fonts and missing font | A font you know | 5 nearest of any number | One font name | 2 | High: measuring every font |
 
@@ -49,12 +51,17 @@ Each card is a heading font and a text font that go together. One press sets bot
 Your own words in every font. Narrow the list by kind or show only your favourites. Best for: Libraries of hundreds of fonts: logos, headlines, posters, themes. Avoid when: The font is changed every minute, or there are fewer than about 20.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-browser.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/font-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/font-browser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/font-browser.html)
 
-### 5. Font dialog with fonts from this computer (`font-dialog`)
+### 5. Type tester for one font (`test-one-font`)
+
+Type your own words in one font and see them in every size, every weight and on a page. Best for: Font shops, brand settings and design tools, before a font is bought or set for everything. Avoid when: People only change the font of a word.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/test-one-font.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/test-one-font.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/test-one-font-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/test-one-font.html)
+
+### 6. Font dialog with fonts from this computer (`font-dialog`)
 
 Family, style and size side by side, with a sample. It can add the fonts of this computer. Best for: Design, label, print and publishing tools where people bring their own fonts. Avoid when: The result is a web page or a shared document that others open.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-dialog.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/font-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/font-dialog-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/font-dialog.html)
 
-### 6. Similar fonts and missing font (`similar-fonts`)
+### 7. Similar fonts and missing font (`similar-fonts`)
 
 Start from a font you know or miss. See the closest ones and how much wider the text gets. Best for: Opening files from others, replacing a paid font, finding something nearly the same. Avoid when: People have no font in mind yet.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/similar-fonts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/similar-fonts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/similar-fonts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/similar-fonts.html)
@@ -72,9 +79,10 @@ Start from a font you know or miss. See the closest ones and how much wider the 
 - Handwriting and display fonts offered for long text
 - Rows that jump in height because every font has other measures. Fix the row height
 - A sample such as The quick brown fox, when the own words could stand there
+- A tester that hides that a letter is missing: another font steps in, and nobody notices until it is printed
 
 ## Often used with it
 
-[Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md), [Paragraph and list formatting](https://mj1618.github.io/handfeel-ux-atlas/index/types/paragraph-formatting.md), [Text, captions and watermarks on photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos.md)
+[Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md), [Paragraph and list formatting](https://mj1618.github.io/handfeel-ux-atlas/index/types/paragraph-formatting.md), [Text, captions and watermarks on photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=font-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.json

@@ -3,7 +3,7 @@
 
 After sign-in it asks: stay signed in here for 30 days, or only this time?.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product people open often on their own laptop or phone, above all when sign-in has a second step.

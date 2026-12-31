@@ -90,7 +90,7 @@ One column at a time. Four large figures on top are the switch: Expected, Waitin
 - [Front desk check-in list](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/front-desk.md): A large list of who comes next, with Here, Form and Paid as buttons in each row.
 - [Resource day schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
 - [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
-- Alternative to [Waiting room screen for guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/waiting-room-for-guests.md) in Waiting room, screen sharing and webinar controls: Tells a guest who will let them in, how many are before them, and about how long.
+- Alternative to [Waiting room screen for guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/waiting-room-for-guests.md) in Waiting room, people, screen sharing and webinar controls: Tells a guest who will let them in, how many are before them, and about how long.
 
 ## Tested by agents, not by people
 

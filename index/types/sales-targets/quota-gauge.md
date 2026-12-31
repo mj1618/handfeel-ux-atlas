@@ -3,7 +3,7 @@
 
 A half circle fills up to your target. Tick open deals to see how far they get you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A sales person’s own start page, or one goal of one person or team.
@@ -75,3 +75,4 @@ The gauge stands on top at 320 px, the deals below as rows 56 px high.
 - [Ring with a percentage](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/ring-with-figure.md) in Meters and gauges: A circle fills up around its percentage; small ones stand in front of a name.
 - [Savings goals with progress rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/progress-rings.md) in Savings goals: One card per goal: a ring with the percentage, the amount, and when you get there.
 - [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md): See every open deal, what it needs next, and what will come in.
+- Alternative to [Commission plan with tiers](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/commission-tiers.md): Set the rates in rows, and try one sale beside them to see who gets how much.

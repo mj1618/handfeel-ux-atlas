@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disappearing and view-once messages</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: 100dvh; min-height: 520px; max-width: 1200px; margin: 0 auto; }
+  .who { display: none; }
+  .pane { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; } .pane + .pane { border-left: 1px solid var(--line); }
+  .pane > header { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 12px 20px; border-bottom: 1px solid var(--line); } .pane > header .ui-two { flex: 1; min-width: 0; } .pane h2 { font-size: var(--fs-16); line-height: 22px; }
+  .talk { overflow-y: auto; min-height: 0; padding: 16px 20px; display: flex; flex-direction: column; } .talk > .ui-chat { margin-top: auto; }
+  .ui-bubble { white-space: pre-wrap; } .ui-chat__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: var(--fs-13); line-height: 20px; } .ui-chat__meta--me { justify-content: flex-end; } .left { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+  .once { display: flex; align-items: center; gap: 8px; } .ui-bubble.is-open { background: none; border: 1px solid var(--line-field); color: var(--text); }
+  .open { min-height: 44px; } .open + small { display: block; }
+  .line { align-self: center; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin: 6px 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-align: center; text-wrap: balance; } .line svg { flex: none; } .line--warn { color: var(--text); } .line--warn svg { color: var(--warn); }
+  .words { min-height: 24px; padding: 2px 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .dock { min-width: 0; padding: 8px 20px 16px; } .box { display: flex; align-items: flex-end; gap: 4px; padding: 6px; border: 1px solid var(--line-field); border-radius: 12px; cursor: text; } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { flex: 1; min-width: 0; height: 32px; max-height: 136px; padding: 5px 6px; border: 0; outline: 0; background: none; color: inherit; font: inherit; line-height: 22px; resize: none; }
+  .box .timer { flex: none; color: var(--text-muted); } .box .timer.is-set { background: var(--wash-accent); color: var(--accent); } .box .ui-btn--primary { flex: none; }
+  .note { min-height: 20px; margin-top: 6px; padding-inline: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .secret { padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); font-size: var(--fs-20); line-height: 30px; overflow-wrap: anywhere; } .secret:focus { outline: 0; } .secret + p { margin-top: 12px; }
+  @media (max-width: 760px) { .who { display: flex; justify-content: center; padding: 8px 16px; border-bottom: 1px solid var(--line); } body { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; } .duo { width: 100%; height: auto; min-height: 0; grid-template-columns: minmax(0, 1fr); } .duo:not([data-see="dana"]) #pane-dana, .duo[data-see="dana"] #pane-sam { display: none; } .pane + .pane { border-left: 0; } .pane > header, .talk { padding-inline: 16px; } .dock { padding: 8px 12px 12px; } .box textarea { height: 40px; padding-block: 8px; font-size: 16px; line-height: 24px; } .words { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="who"><span class="ui-segment" role="group" aria-label="Whose phone" id="who"><button aria-pressed="true" data-value="sam">Sam’s phone</button><button aria-pressed="false" data-value="dana">Dana’s phone</button></span></div>
+<main class="duo" id="duo"><h1 class="ui-sr">One conversation, seen from both sides</h1></main>
+<div class="ui-menu ui-menu--sheet" id="life" popover aria-label="How long the message stays"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="once" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="once-t"></h2></div><div class="ui-dialog__body"><div class="secret" id="secret" tabindex="-1" autofocus></div><p class="ui-small ui-muted">When you close this, the message is gone for both of you.</p></div><div class="ui-dialog__foot"><button class="ui-btn is-start" id="snap2">Take a screenshot</button><button class="ui-btn ui-btn--primary" data-ui-close>Close for good</button></div></dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, icon = ui.icon, quick = hf.preview;
+  const WHO = { sam: { id: 'sam', name: 'Sam Okoro', first: 'Sam', of: 'Fernhill Office Furniture', av: 'SO', tint: 1 }, dana: { id: 'dana', name: 'Dana Whitlock', first: 'Dana', of: 'Banksia Dental Group', av: 'DW', tint: 4 } }, other = (w) => WHO[w === 'sam' ? 'dana' : 'sam'];
+  /* How long a message stays, in seconds after it was read. */
+  const LIFE = { keep: ['Keep in the chat', ''], 60: ['1 minute', '1 minute'], 3600: ['1 hour', '1 hour'], 86400: ['24 hours', '24 hours'], 604800: ['7 days', '7 days'], once: ['Can be opened once', 'Once'] };
+  const T0 = Date.now(), secs = () => (Date.now() - T0) / 1000, START = 16 * 60 + 40, at = (s = secs()) => { const m = START + Math.floor(s / 60); return `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} pm`; };
+  let serial = 0, forAll = null, menuFor = 'sam', locked = false; const boxes = {};
+  const M = (from, text, life = 'keep', sent = -540, read = sent + 60) => ({ id: `m${++serial}`, from, text, life, sent, read });
+  let log = [M('dana', 'Can I collect the chairs tonight, after you close?'), M('sam', 'Yes. Malik leaves all six inside gate B, until 8 pm.', '86400', -420, -360), M('dana', 'Good. How do I get in?', 'keep', -300), M('sam', 'The gate code is 4471. Press the star key first.', 'once', -120, null)];
+  const rest = (m) => Number(m.life) - (secs() - m.read);
+  const left = (s) => (s >= 86400 ? `${Math.floor(s / 86400)} ${s < 172800 ? 'day' : 'days'} left` : s >= 3600 ? `${Math.floor(s / 3600)} h left` : s >= 60 ? `${Math.floor(s / 60)} min left` : `${Math.max(0, Math.ceil(s))} s left`);
+  const state = (m, w) => (m.read === null ? `${LIFE[m.life][1]} after ${m.from === w ? `${other(w).first} reads` : 'you read'} it` : left(rest(m)));
+  function item(m, w) {
+    const mine = m.from === w, you = other(w).first, me = mine ? ' ui-chat__meta--me' : '', b = mine ? ' ui-bubble--me' : '', del = mine && !m.over ? `<button class="words" type="button" data-del="${m.id}" data-k="${w}-${m.id}">Delete now</button>` : '';
+    if (m.kind) return `<p class="line${m.kind === 'snap' ? ' line--warn' : ''}">${icon(m.kind === 'snap' ? 'image' : 'clock', 'sm')}<span>${esc(m.kind === 'snap' ? `${m.from === w ? 'You' : WHO[m.from].first} took a screenshot, ${at(m.sent)}` : m.set === 'keep' ? `${m.from === w ? 'You' : WHO[m.from].first} set new messages to stay` : `${m.from === w ? 'You' : WHO[m.from].first} set new messages to disappear ${LIFE[m.set][1]} after they are read`)}</span></p>`;
+    if (m.over) return `<p class="line">${icon('clock', 'sm')}<span>${m.over === 'del' ? `${mine ? 'You' : you} deleted a message` : 'A message disappeared'}</span></p>`;
+    if (m.life === 'once') {
+      if (m.opened !== undefined) return `<div class="ui-bubble${b} is-open"><span class="once">${icon('eye-off')}Opened ${at(m.opened)}</span></div><span class="ui-chat__meta${me}">${mine ? `${you} has seen it. It is gone.` : 'You have seen it. It is gone.'}</span>`;
+      return mine ? `<div class="ui-bubble${b}"><span class="once">${icon('eye')}Can be opened once</span></div><span class="ui-chat__meta${me}"><span>Not opened yet</span>${del}</span>` : `<button class="ui-btn ui-btn--lg open" type="button" data-once="${m.id}" data-k="${w}-${m.id}" style="align-self:flex-start">${icon('eye')}Open once</button><span class="ui-chat__meta" style="margin-top:4px">${you}, ${at(m.sent)}. You can read it one time.</span>`;
+    }
+    const time = m.life === 'keep' ? '' : `<span class="left">${icon('clock', 'sm')}<span data-left="${m.id}" data-w="${w}">${state(m, w)}</span></span>`;
+    return `<div class="ui-bubble${b}">${esc(m.text)}</div><span class="ui-chat__meta${me}"><span>${mine ? '' : `${you}, `}${at(m.sent)}</span>${time}${time ? del : ''}</span>`;
+  }
+  function draw(end) { const k = document.activeElement?.dataset?.k; for (const w of ['sam', 'dana']) { const t = $(`#talk-${w}`), low = end || t.scrollHeight - t.scrollTop - t.clientHeight < 40; t.innerHTML = `<div class="ui-chat">${log.map((m) => item(m, w)).join('')}</div>`; if (low) t.scrollTop = t.scrollHeight; } if (k) (document.querySelector(`[data-k="${k}"]`) || $(`#in-${k.split('-')[0]}`))?.focus({ preventScroll: true }); }
+  /* Only the seconds change, not the page. What has run out loses its text for good, on both sides. */
+  function tick() { let drawAgain = false; for (const m of log) { if (m.kind || m.over || m.life === 'keep' || m.life === 'once') continue; if (m.read === null) { const pane = $(`#pane-${other(m.from).id}`); if (pane.offsetParent !== null && secs() - m.sent > 2 && !m.waits) { m.read = secs(); } else continue; } if (rest(m) <= 0) { m.over = 'time'; m.text = ''; drawAgain = true; } }
+    if (drawAgain) draw(); document.querySelectorAll('[data-left]').forEach((el) => { const s = state(log.find((m) => m.id === el.dataset.left), el.dataset.w); if (el.textContent !== s) el.textContent = s; }); }
+  function pane(w) {
+    const me = WHO[w], you = other(w); $('#duo').insertAdjacentHTML('beforeend', `<section class="pane" id="pane-${w}" aria-label="What ${me.first} sees"><header><span class="ui-avatar ui-avatar--${you.tint}" aria-hidden="true">${you.av}</span><div class="ui-two"><h2 class="ui-truncate">${you.name}</h2><small>What ${me.first} sees</small></div>${w === 'dana' ? `<button class="ui-btn ui-btn--sm" id="snap">Take a screenshot</button>` : ''}</header><div class="talk" id="talk-${w}" role="log" tabindex="0" aria-label="Messages with ${you.name}"></div><form class="dock"><div class="box"><button class="ui-btn ui-btn--ghost timer" type="button" id="timer-${w}" data-ui-menu="life"></button><textarea id="in-${w}" rows="1" aria-label="Message ${you.name}" aria-describedby="note-${w}" placeholder="Message ${you.first}"></textarea><button class="ui-btn ui-btn--primary ui-btn--icon" aria-label="Send">${icon('arrow-up')}</button></div><p class="note" id="note-${w}" role="status"></p></form></section>`);
+    const input = $(`#in-${w}`), form = $(`#pane-${w} form`), timer = $(`#timer-${w}`), note = $(`#note-${w}`), send = $('.ui-btn--primary', form);
+    const box = boxes[w] = { life: 'keep', input, size() { input.style.height = ''; const h = input.scrollHeight; if (h > input.clientHeight) input.style.height = `${Math.min(136, h)}px`; send.setAttribute('aria-disabled', !input.value.trim()); },
+      show() { const l = box.life, set = l !== 'keep'; timer.className = `ui-btn ui-btn--ghost timer${set ? ' is-set' : ' ui-btn--icon'}`; timer.innerHTML = `${icon(l === 'once' ? 'eye' : 'clock')}${set ? `<span>${LIFE[l][1]}</span>` : ''}`; timer.setAttribute('aria-label', `How long it stays: ${LIFE[l][0]}`); timer.setAttribute('aria-disabled', locked);
+        note.textContent = locked ? 'Fernhill keeps all messages for its records, so they cannot disappear.' : l === 'once' ? `${you.first} can open it one time. A photo of the screen is still possible.` : set ? `Disappears ${LIFE[l][1]} after ${you.first} reads it, for both of you.` : ''; } };
+    input.oninput = box.size; input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) { e.preventDefault(); if (!e.repeat) form.requestSubmit(); } };
+    form.onsubmit = (e) => { e.preventDefault(); const text = input.value.trim(); if (!text) return input.focus(); log.push(M(w, text, box.life, secs(), null)); if (box.life === 'keep') log.at(-1).read = secs(); input.value = ''; box.life = forAll || 'keep'; box.show(); box.size(); input.focus(); draw(true); };
+    $('.box', form).onclick = (e) => { if (!e.target.closest('button')) input.focus(); }; box.show(); box.size();
+    timer.addEventListener('click', (e) => { if (locked) { e.preventDefault(); e.stopImmediatePropagation(); ui.say(note.textContent); return; } menuFor = w; menu(); }, true);
+  }
+  function menu() { const l = boxes[menuFor].life; $('#life').innerHTML = `<div class="ui-menu__label">After ${other(menuFor).first} has read it</div>${Object.entries(LIFE).sort((a, b) => (b[0] === 'keep') - (a[0] === 'keep')).map(([k, v]) => `${k === 'once' ? '<div class="ui-menu__sep"></div>' : ''}<button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="${k === l}" data-life="${k}">${icon('check')}<span>${v[0]}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" role="menuitemcheckbox" aria-checked="${!!forAll}" data-all>${icon('check')}<span>Use for every new message</span></button>`; }
+  $('#life').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const box = boxes[menuFor], was = forAll;
+    if (b.dataset.life) { box.life = b.dataset.life; if (forAll && box.life !== 'once') forAll = box.life === 'keep' ? null : box.life; } else if (forAll) { forAll = null; box.life = 'keep'; } else { if (box.life === 'keep' || box.life === 'once') box.life = '86400'; forAll = box.life; }
+    ui.hide($('#life')); if (was !== forAll) { boxes[other(menuFor).id].life = forAll || 'keep'; boxes[other(menuFor).id].show(); log.push({ id: `m${++serial}`, kind: 'set', set: forAll || 'keep', from: menuFor, sent: secs() }); draw(true); } box.show(); setTimeout(() => box.input.focus({ preventScroll: true })); });
+  const snap = () => { log.push({ id: `m${++serial}`, kind: 'snap', from: 'dana', sent: secs() }); draw(true); ui.say('Both see that Dana took a screenshot'); };
+  function reveal(id) { const m = log.find((x) => x.id === id); if (!m || m.opened !== undefined) return; $('#once-t').textContent = `From ${WHO[m.from].first}, to read once`; $('#secret').textContent = m.text; $('#snap2').hidden = m.from !== 'sam'; m.opened = secs(); m.text = ''; ui.open('once'); ui.settle($('#once')); draw(); }
+  document.addEventListener('click', (e) => { const d = e.target.closest('[data-del]'), o = e.target.closest('[data-once]'); if (o) reveal(o.dataset.once); if (d) { const m = log.find((x) => x.id === d.dataset.del); m.over = 'del'; m.text = ''; draw(); ui.say('Deleted for both of you'); } });
+  pane('sam'); pane('dana'); ui.enhance($('#duo'));
+  $('#snap').onclick = snap; $('#snap2').onclick = () => { snap(); $('#snap2').disabled = true; }; $('#once').addEventListener('close', () => { $('#secret').textContent = ''; $('#snap2').disabled = false; $('#in-dana').focus({ preventScroll: true }); });
+  const see = (w) => { $('#duo').dataset.see = w; document.querySelectorAll('#who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === w)); boxes[w].size(); draw(true); }; $('#who').addEventListener('ui:change', (e) => see(e.detail.value));
+  const fill = (text, life) => { const b = boxes.sam; b.input.value = text; b.life = life; b.show(); b.size(); };
+  draw(true); setInterval(tick, 500);
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; if (s === 'default' || s === 'choosing') fill('If it sticks, ring Malik at the warehouse.', '3600');
+    if (s === 'choosing') $('#timer-sam').click();
+    if (s === 'opened-once') { see('dana'); reveal(log.at(-1).id); }
+    if (s === 'every-message') { forAll = '604800'; for (const w of ['sam', 'dana']) { boxes[w].life = forAll; boxes[w].show(); } log.push({ id: `m${++serial}`, kind: 'set', set: forAll, from: 'sam', sent: -60 }, M('dana', 'Fine with me.', forAll, -50, -40)); draw(true); }
+    if (s === 'screenshot') { log.at(-1).opened = -40; log.at(-1).text = ''; log.push({ id: 'snap', kind: 'snap', from: 'dana', sent: -35 }); draw(true); }
+    if (s === 'gone') { log[1].over = 'time'; log[3].opened = -40; log.push(M('sam', 'Shut the gate behind you, please.', '60', -50, -20)); draw(true); }
+    if (s === 'not-allowed') { log = [log[0], M('sam', 'Yes. Malik leaves all six inside gate B, until 8 pm.', 'keep', -420), log[2]]; locked = true; for (const w of ['sam', 'dana']) boxes[w].show(); draw(true); }
+  }));
+})();
+</script>
+</body>
+</html>

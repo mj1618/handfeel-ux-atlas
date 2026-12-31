@@ -3,7 +3,7 @@
 
 Pick the next stage and fill in only what it needs. Losing a deal asks why.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of more than about five who rely on their figures, or sales with contracts and approvals.
@@ -88,6 +88,7 @@ The list and the deal are two pages with a way back. The path becomes a line in 
 - [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.
 - Alternative to [Deal page with closing plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/deal-page-with-closing-plan.md) in CRM screens: Dated steps to the start, in two columns: what we do and what the customer does.
 - Alternative to [Lead details](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/lead-details.md) in Customer profiles and duplicates: One new enquiry: what they asked for, how far you are, and a button to make them a customer.
+- Alternative to [Win and loss report by reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/why-won-or-lost.md): Closed deals: reasons for won and lost side by side. Press one to see its deals.
 
 ## Tested by agents, not by people
 

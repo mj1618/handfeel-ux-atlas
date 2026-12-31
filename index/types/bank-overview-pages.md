@@ -3,8 +3,8 @@
 
 See how much money there is, what came in or went out, and what is coming.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bank-overview-pages/holdings-with-gain.
-7 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: online banking home, accounts page, balance page, bank dashboard, money dashboard, account summary, cash flow dashboard, net worth page, safe to spend, left to spend, wallet home, treasury overview, investment portfolio, portfolio overview, holdings, positions table, portfolio dashboard, stocks dashboard, crypto dashboard, asset allocation.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bank-overview-pages/holdings-with-gain, bank-overview-pages/prices-you-follow.
+8 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: online banking home, accounts page, balance page, bank dashboard, money dashboard, account summary, cash flow dashboard, net worth page, safe to spend, left to spend, wallet home, treasury overview, investment portfolio, portfolio overview, holdings, positions table, portfolio dashboard, stocks dashboard, crypto dashboard, asset allocation, stock watchlist, watch list, quotes list, market watch, ticker list, price watchlist, price alert.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the question is "can I buy this?", from one payday to the next: **Safe to spend overview** (`safe-to-spend-overview`). The balance is too high as an answer. This takes off the bills that are sure to come and shows the sum.
 - If people ask if they are better off than last year, debts taken off, about once a month: **Net worth overview** (`net-worth-overview`). Only here do debts, invoices and other banks add up to one figure over time.
 - If people have funds or shares and ask how each one did: **Investments with gain and share** (`holdings-with-gain`). Every holding shows what was paid, what it is worth and its share of the whole.
+- If people follow prices of things they do not own yet, such as shares, funds or gold: **Price watchlist** (`prices-you-follow`). A list of their own, in their own groups, with today's change and one message when a price is reached.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Safe to spend overview | What is free to spend | Last five, further down | Yes or no, until one day | Only the main account counts | Known bills and a payday | Good: one figure, then why |
 | Investments with gain and share | Worth now, and the gain | Not here | No: says how it did | Good: grouped by account | Holdings, purchases, daily prices | Good: names, worth and gain |
 | Net worth overview | One total and its history | Two presses, after scrolling | No: only inside an account | Good: folded by kind | Other banks, debts, own values | Fair: a long page |
+| Price watchlist | Prices now, and today's change | Not here | No: says what it costs now | Not here: follows prices, not accounts | A price feed | Good: name, price, change |
 
 ## Options
 
@@ -65,6 +67,11 @@ Every fund and share with what you paid, what it is worth, its gain and its shar
 
 Everything you have less everything you owe, month by month, with each part below. Best for: Savers, families and owners with money, loans and things in several places, who look once a month. Avoid when: People come to pay or to check a payment: nothing here is about today. In the test: Good to look at once a month. For daily money it shows the wrong figure first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/net-worth-overview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/net-worth-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/net-worth-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/net-worth-overview.html)
+
+### 8. Price watchlist (`prices-you-follow`)
+
+Shares, funds and gold you follow, in your own groups, with price, today's change and a small line. Best for: People who look at prices every day and wait for the right one before they buy or sell. Avoid when: The question is how their own money did: then what was paid counts, not today's move.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/prices-you-follow.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/prices-you-follow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/prices-you-follow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/prices-you-follow.html)
 
 ## Pitfalls
 
@@ -112,6 +119,6 @@ Goals:
 
 ## Often used with it
 
-[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md)
+[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=bank-overview-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.json

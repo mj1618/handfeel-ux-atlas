@@ -3,7 +3,7 @@
  "name": "Push messages and announcements",
  "section": "crm-support",
  "job": "Write a short message, see it as people will, and send it to the right ones.",
- "summary": "Push composer with phone preview, in-app announcements, who gets them, results and A/B tests.",
+ "summary": "Push composer with phone preview, in-app announcements, notices of faults, who gets them, and A/B tests.",
  "usefulness": 39,
  "aka": [
   "push notification composer",
@@ -21,7 +21,13 @@
   "maintenance notice",
   "site-wide notice editor",
   "announcement audience",
-  "push A/B test"
+  "push A/B test",
+  "outage notice",
+  "delay notice",
+  "incident notification",
+  "proactive message",
+  "proactive support",
+  "service disruption message"
  ],
  "tags": [
   "push",
@@ -57,6 +63,11 @@
    "if": "You send to thousands and have two ideas for the title",
    "use": "push-ab-test",
    "because": "A small part decides, and the others get only the better one."
+  },
+  {
+   "if": "Something is broken or late, and it hits only some customers",
+   "use": "notice-to-those-affected",
+   "because": "It finds exactly those, says what happened to each, and keeps you to the next update."
   }
  ],
  "compare": {
@@ -102,6 +113,13 @@
     "The rest, not the test",
     "Too few people to tell",
     "High: split, wait, compare"
+   ],
+   "notice-to-those-affected": [
+    "Only those with the problem",
+    "The message for one real person",
+    "For 10 seconds",
+    "A wrong rule for who",
+    "High: faults linked to customers"
    ]
   }
  },
@@ -122,7 +140,8 @@
   "Two banners on top of each other. Show one, and say which goes first.",
   "“Closed” read as “understood”. It only means that somebody wanted it gone.",
   "A push for what only concerns people in the product, such as a pause at night. They turn all messages off.",
-  "A winner named after 40 people have opened. Say that there is no real difference."
+  "A winner named after 40 people have opened. Say that there is no real difference.",
+  "A notice of a fault that ends with “we will keep you posted”. Name the time of the next message, and keep it."
  ],
  "usedIn": [
   "settings-pages"
@@ -133,7 +152,8 @@
   "notification-preferences",
   "journey-builders",
   "subscriber-lists",
-  "device-permission-prompts"
+  "device-permission-prompts",
+  "status-pages"
  ],
  "sources": [
   {
@@ -205,6 +225,30 @@
    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007720-announcements-builder",
    "publisher": "HighLevel",
    "howUsed": "Content, audience, schedule and preview as the steps of an announcement.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Create an incident",
+   "url": "https://support.atlassian.com/statuspage/docs/create-an-incident/",
+   "publisher": "Atlassian",
+   "howUsed": "Name, status (investigating, identified, monitoring, resolved), message with a ready text per status, components and whether to notify. Basis for the stages.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Incident communication tips",
+   "url": "https://support.atlassian.com/statuspage/docs/incident-communication-tips/",
+   "publisher": "Atlassian",
+   "howUsed": "How to write and time updates while something is broken.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Notify customers in bulk of service outage",
+   "url": "https://sparkly.zendesk.com/hc/en-001/articles/4413107630993-Notify-customers-in-bulk-of-service-outage",
+   "publisher": "Sparkly",
+   "howUsed": "A list of affected users is imported and gets a message from a template. The finding of people is what notice-to-those-affected adds.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -448,6 +492,10 @@
     {
      "ref": "push-campaigns/audience-by-plan-and-role",
      "as": "alternative"
+    },
+    {
+     "ref": "push-campaigns/notice-to-those-affected",
+     "as": "alternative"
     }
    ],
    "path": "web/crm-support/push-campaigns/announcement-composer.html",
@@ -666,7 +714,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "push-campaigns/notice-to-those-affected",
+     "as": "alternative"
+    }
+   ],
    "path": "web/crm-support/push-campaigns/audience-by-plan-and-role.html",
    "preview": "web/crm-support/push-campaigns/previews/audience-by-plan-and-role.jpg",
    "previewSize": [
@@ -674,6 +727,121 @@
     680
    ],
    "previewPhone": "web/crm-support/push-campaigns/previews/audience-by-plan-and-role-phone.jpg"
+  },
+  {
+   "id": "notice-to-those-affected",
+   "name": "Outage or delay notice to those affected",
+   "usefulness": 33,
+   "idea": "Start from the fault: it finds who is hit, tells each what happened, and promises the next update.",
+   "bestFor": "A payment fault, a late delivery run or a delayed feed that hits some hundred of your customers, not all.",
+   "avoidWhen": "Everybody is hit: use the status page and a banner. Or you cannot tell from your data who is hit.",
+   "tradeoffs": {
+    "gains": [
+     "Only people with the problem hear about it",
+     "Each reads what happened to them, so fewer write to support",
+     "The promised next message is not forgotten"
+    ],
+    "costs": [
+     "Needs a link between faults and customer records",
+     "A wrong rule tells the wrong people",
+     "Somebody has to write again, also without news"
+    ]
+   },
+   "seenIn": [
+    "Statuspage",
+    "Sparkly Proactive Bulk Tickets"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "What is wrong: a list of the faults that are open now, with since when",
+     "Who is hit: the number large, the rule in words, the first people with what each met and a tick to leave one out, See everybody, and one box to widen it",
+     "What we know: Looking into it, Found the cause, Fixed; subject; message; next message at; send by, with the number each way reaches",
+     "Beside it: the message as one real person gets it, their own facts marked, and Next person",
+     "Send to 311 customers",
+     "After sending: when the next message is due, Write the update, and all messages so far"
+    ],
+    "flow": [
+     "Choose the fault. Number, people and words are filled in",
+     "Check two or three people against what you know",
+     "Choose how far you are, change the words if needed, set the time of the next message",
+     "Look at it as one of them, then send. For 10 seconds you can stop it",
+     "The page now shows the time you promised. Write the update to the same people, until it is fixed"
+    ],
+    "behaviour": [
+     "The rule belongs to the fault, such as “had a card payment fail since 1:40 pm”",
+     "The number counts customers, not payments, and follows each tick",
+     "{what} in the message becomes what that customer met. The preview shows it filled in",
+     "Changing the stage changes the words. Words you wrote yourself come back with Undo",
+     "Every message but Fixed names the time of the next one. There is no way to leave it out",
+     "People hit after the first message get the latest one by themselves, once",
+     "The update goes to the same people by the same ways",
+     "10 minutes before the promised time you are reminded; after it the page says so in red",
+     "Each message says why the person gets it. It is no advertising, so it also goes to people who said no to offers"
+    ],
+    "states": [
+     "Ready to send",
+     "Bank delay with 46 people",
+     "Nobody is hit: the button is off",
+     "Sent, with the next message due",
+     "Promised time has passed",
+     "Fixed: the last message"
+    ],
+    "keyboard": [
+     "Tab: fault, people, stage, words, time, ways, Next person, Send",
+     "Left and right: the stage",
+     "After sending the focus goes to the heading of the sent page"
+    ],
+    "phone": "One column: fault, people, words, then the preview and Send at the end. What each person met stands below the name.",
+    "a11y": [
+     "Number and rule are one status and are read after each change",
+     "Next person says whose message is shown",
+     "The facts filled in are marked by a wash and stand in the sentence, so nothing depends on colour"
+    ],
+    "copy": [
+     "Card payments have been failing since 1:40 pm. We are looking for the cause.",
+     "At your business this hit three card payments, $214.00 in all. Nobody was charged.",
+     "Next message: today at 3:30 pm, also if nothing has changed."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same in one column; useful for whoever is on duty away from the desk"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "For the person on duty: next message due in 10 minutes"
+    }
+   ],
+   "alternatives": [
+    "status-pages/write-an-update",
+    "announcement-composer",
+    "audience-by-plan-and-role"
+   ],
+   "states": [
+    "default",
+    "bank-delay",
+    "nobody-hit",
+    "sent",
+    "update-late",
+    "fixed"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/crm-support/push-campaigns/notice-to-those-affected.html",
+   "preview": "web/crm-support/push-campaigns/previews/notice-to-those-affected.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/crm-support/push-campaigns/previews/notice-to-those-affected-phone.jpg"
   },
   {
    "id": "push-ab-test",

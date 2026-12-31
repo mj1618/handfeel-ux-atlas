@@ -3,7 +3,7 @@
 
 The largest few have a bar each; everything else is summed in one grey bar you can open.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists where a few matter: products, customers, pages, countries, suppliers, reasons.
@@ -90,3 +90,4 @@ Each row has two lines: name, figure and share, then a 12 px bar over the full w
 - [Drill-down chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/press-a-bar-to-go-deeper.md): Press a bar to see what is inside it, level by level, down to the single orders.
 - [Pie and donut chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/pie-and-donut.md): A circle cut into slices: each has its name and share beside it, the total is in the middle.
 - [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/blocks-you-enter.md): Larger share, larger block. Press a block to see what is inside it.
+- Alternative to [Pareto chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/the-few-that-matter.md): Ranked columns with a line that adds up the share, and a cut you drag: 4 of 23 reasons make 80%.

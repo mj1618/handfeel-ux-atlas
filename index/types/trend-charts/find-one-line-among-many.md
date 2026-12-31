@@ -3,7 +3,7 @@
 
 All lines are grey. Type a name and its line lights up, with the rest still there to compare.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dozens of products, shops or people on one chart, where each reader looks for a certain one.
@@ -86,3 +86,4 @@ The field takes the first line and stays above the chart. Names stand in a narro
 - [Small multiples](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
 - [Interactive legend](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/legend-that-switches.md) in Chart legends, tooltips and goal lines: Press a name in the legend to hide or show its line, or press Only to see it alone.
 - Alternative to [Slope chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/slope-and-dumbbell-charts/slope-chart.md) in Slope, dumbbell and group comparison charts: A line per item joins its value then and now. Steep lines and crossings stand out.
+- Alternative to [Bump chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/places-in-a-ranking.md): Height is the place, first to twelfth, so you see who overtook whom and when.

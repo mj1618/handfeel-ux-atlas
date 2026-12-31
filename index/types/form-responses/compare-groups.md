@@ -3,7 +3,7 @@
 
 Choose two groups; every answer shows both shares and whether the difference is clear.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Asking whether customers on one plan, role or month answered differently from another
@@ -78,5 +78,5 @@ The two groups stand beside each other under “Compare by”. Answer and differ
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Metric explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
 - Alternative to [Summary by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/question-summary.md): One block per question, in the order of the form, each with a chart and who skipped it.
+- Alternative to [Satisfaction by agent and week](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/scores-by-agent-and-week.md): One score in a grid: weeks across, people or topics down. Press a low one to read why.
 - Alternative to [Grouped column chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/slope-and-dumbbell-charts/grouped-column-chart.md) in Slope, dumbbell and group comparison charts: Each measure has one column per group, side by side. Add or remove a group.
-- Alternative to [Agree or disagree bars (Likert chart)](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/agree-or-disagree-bars.md) in Radar, Sankey, diverging and state charts: Each question is one bar: agreement grows to the right of neutral, disagreement to the left.

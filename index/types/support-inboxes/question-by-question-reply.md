@@ -3,7 +3,7 @@
 
 A long message is split into its questions, and each one gets its own answer.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Inboxes treat a message as one thing to answer, so the third question is forgotten and the customer writes again. Splitting a ticket makes several tickets, and AI review checks a finished draft on request. Here each question is a row with its own answer, colleague or date, and the ticket stays open until all are done. It fails if the questions are found wrongly, so people can remove, add and mark them, and with one question it is an ordinary reply.

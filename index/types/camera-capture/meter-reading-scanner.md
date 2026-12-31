@@ -3,7 +3,7 @@
 
 Point at the meter; it reads the numbers and compares them with last time.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Energy and water suppliers, landlords, vehicle and machine hours

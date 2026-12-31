@@ -4,7 +4,7 @@
 Find a customer, company or lead, or pick the group you want to work with.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: customers page, customer list, contacts list, client list, companies list, accounts list, organisations list, leads list, lead scoring, lead queue, customer segments, audiences, segment builder, CRM list, customer groups.
+6 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: customers page, customer list, contacts list, client list, companies list, accounts list, organisations list, leads list, lead scoring, lead queue, customer segments, audiences, segment builder, CRM list, customer groups, data enrichment, contact data enrichment, enrich contacts, company autocomplete, fill in company facts, missing data.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If more people ask than you can call back: **Leads by score** (`leads-by-score`). The likeliest is on top with the reason, and the call is one press away.
 - If you already send emails or discounts to groups of customers: **Customer segments list** (`segments-with-size`). It shows how large each group is and what would break if you change it.
 - If marketing makes new groups itself, without asking for a report: **Segment builder with live preview** (`segment-from-rules`). The number and ten real people change with each rule, so mistakes show at once.
+- If company records have holes: no trade, no size, no phone number: **Fill in missing company facts (data enrichment)** (`fill-in-missing-facts`). It looks them up from the web address, and you accept what is right row by row.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Leads by score | Somebody to call | Work from top to bottom | By score, fixed | Good, call from the card | High: a score people trust |
 | Customer segments list | A group of customers | Check and reuse groups | As made, or by size | Good for reading | Medium: counts and uses |
 | Segment builder with live preview | A rule | Build a new group | Rules, top to bottom | Works, count stays below | High: fast live counts |
+| Fill in missing company facts (data enrichment) | A firm with gaps | Fill in what is empty | As the list, gaps only | Good, one block each | High: lookup service, matching |
 
 ## Options
 
@@ -52,6 +54,11 @@ Named groups with how many are in them, how that changed and what uses them. Bes
 Add rules such as “Spent more than $2,000” and see the number and ten people change. Best for: Marketing and shop staff who make groups themselves, without a query language. Avoid when: Three fixed groups do the job. Offer them as filters.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/segment-from-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-lists/previews/segment-from-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-lists/previews/segment-from-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-lists/segment-from-rules.html)
 
+### 6. Fill in missing company facts (data enrichment) (`fill-in-missing-facts`)
+
+Empty facts are looked up from the web address; you see the source and accept row by row. Best for: Firms whose list came from orders and imports, where trade, size and phone are often empty and somebody sorts or calls by them. Avoid when: You sell to private people: looking them up is a privacy matter. Or nobody uses the missing facts.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/fill-in-missing-facts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-lists/previews/fill-in-missing-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-lists/previews/fill-in-missing-facts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-lists/fill-in-missing-facts.html)
+
 ## Pitfalls
 
 - Search that wants the exact name. People type part of it, a phone number with spaces, or the company.
@@ -66,9 +73,11 @@ Add rules such as “Spent more than $2,000” and see the number and ten people
 - “And” and “or” in one list without saying which. Ask once, in words: all rules, or any rule.
 - Never ordered shown as an old date or as zero days. Say Never.
 - Companies whose owner left. Put those with nobody on top.
+- Overwriting what a colleague typed with something from a website. Tick only what fills a gap, and show both values where they differ.
+- A found fact without its source. Nobody can check it, so nobody trusts it.
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Customer journey builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md), [Purchase requests and suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md), [Subscriber lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md), [Digests and briefings](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md), [Marks on text and rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks.md)
+[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Customer journey builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md), [Purchase requests and suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md), [Subscriber lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md), [Digests and briefings](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests.md), [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=customer-lists. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.json

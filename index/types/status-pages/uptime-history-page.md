@@ -96,7 +96,7 @@ Starts with 30 days. Name and percentage stand above a strip of 44 px. A finger 
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
 - Alternative to [Security section with certificates](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/security-and-certificates.md) in Testimonials and social proof: A row of certificate marks; press one to see what it covers. Four short safety answers below.
 - Alternative to [Stats strip with sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/figures-that-hold.md) in Testimonials and social proof: Four large figures in a row; press "How we count" to see what each one is based on.
-- Alternative to [State timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/state-timeline.md) in Radar, Sankey, diverging and state charts: One row per system, with coloured bars as long as each state lasted.
+- Alternative to [State timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/state-timeline.md) in Radar, Sankey, Venn, diverging and state charts: One row per system, with coloured bars as long as each state lasted.
 
 ## Tested by agents, not by people
 

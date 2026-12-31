@@ -3,7 +3,7 @@
 
 Choose kind, tone and length, write a few facts, and get a text beside the form.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, agencies and offices that write product texts, emails and posts
@@ -80,3 +80,4 @@ One column: choices, button, then the text. After pressing, the page scrolls to 
 - [AI tools library](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/ai-tool-library.md): Cards for single jobs, each a short form: answer a review, late order email, job advert.
 - [Prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - Alternative to [AI report generator](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/report-from-data.md): Tick the figures you want, and it writes a report. Press any figure to see its source.
+- Alternative to [Script to speech, line by line](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/script-to-speech.md): Each line has its own voice, stress and pause, and is made again alone when it sounds wrong.

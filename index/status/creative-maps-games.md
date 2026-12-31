@@ -87,7 +87,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Basemap picker `basemap-picker` | component | 31 | built | `map-layers` | 2 of 2 | Streets, satellite or plain |
 | Bulk create from a sheet `bulk-create-from-a-sheet` | component | 31 | built | `logo-and-card-makers` | 1 of 2 | Rows of a table become finished designs |
 | Collage maker `collage-maker` | screen | 31 | mapped |  | 0 of 3 | Several pictures in one frame |
-| Font tester `font-tester` | component | 31 | mapped |  | 0 of 3 | Type your own words in a font at any size |
+| Font tester `font-tester` | component | 31 | built | `font-pickers` | 1 of 3 | Type your own words in a font at any size |
 | Live vehicle on map `live-vehicle-on-map` | component | 31 | reviewed | `status-trackers` | 1 of 2 | A moving vehicle and when it arrives |
 | Map layers panel `map-layers-panel` | component | 31 | built | `map-layers` | 2 of 2 | Turn kinds of things on the map on and off |
 | Photo search by content `photo-search-by-content` | component | 31 | built | `photo-libraries` | 2 of 3 | Find pictures by what is in them |
@@ -98,7 +98,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Paragraph and character styles `text-styles` | component | 31 | built | `design-tokens-and-styles` | 1 of 3 | Named type settings used everywhere |
 | Add a stop to a route `add-a-stop-to-a-route` | component | 30 | reviewed | `maps` | 1 of 2 | Add, order and drop stops on the way |
 | Annotation on a live screen `annotation-on-a-live-screen` | component | 30 | built | `screenshot-tools` | 1 of 1 | Draw on what is being shown in a call |
-| Auto layout controls `auto-layout-controls` | component | 30 | mapped |  | 0 of 2 | Direction, gap, padding and alignment of a group that sizes itself |
+| Auto layout controls `auto-layout-controls` | component | 30 | built | `design-editors` | 1 of 2 | Direction, gap, padding and alignment of a group that sizes itself |
 | Batch export `batch-export` | component | 30 | built | `image-editors` | 1 of 4 | Many files with one recipe |
 | Before and after photo pair `before-and-after-photo-pair` | component | 30 | reviewed | `comments` | 1 of 1 | Two photos of the same spot, taken for a report |
 | Color extraction palette `color-extraction-palette` | component | 30 | reviewed | `colour-pickers` | 1 of 1 | Pull the main colours out of a picture |
@@ -109,11 +109,11 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Draw a search area `draw-a-search-area` | component | 30 | reviewed | `maps` | 1 of 3 | Draw where you want to live |
 | Editor for locked templates `editor-for-locked-templates` | component | 30 | built | `logo-and-card-makers` | 1 of 1 | Only the parts left open can be changed |
 | Export presets and slices `export-presets-and-slices` | component | 30 | built | `export-presets` | 2 of 2 | Send out several sizes and formats in one go |
-| Flip and mirror an object `flip-object` | element | 30 | mapped |  | 0 of 3 | Turn a shape, picture or symbol over, left to right or top to bottom |
+| Flip and mirror an object `flip-object` | element | 30 | built | `design-editors` | 1 of 3 | Turn a shape, picture or symbol over, left to right or top to bottom |
 | Group and ungroup `group-and-ungroup` | component | 30 | built | `canvas-editors` | 1 of 1 | Treat several things as one |
 | Hide all panels `hide-all-panels` | component | 30 | reviewed | `app-shells` | 1 of 3 | One key clears everything away but the work |
-| Identify by photo `identify-by-photo` | component | 30 | mapped |  | 0 of 3 | A photo gives likely names and how sure it is |
-| Instant quote from a file `instant-quote-from-a-file` | flow | 30 | mapped |  | 0 of 0 | Upload a drawing or model, choose material, see the price |
+| Identify by photo `identify-by-photo` | component | 30 | built | `ai-answers` | 1 of 4 | A photo gives likely names and how sure it is |
+| Instant quote from a file `instant-quote-from-a-file` | flow | 30 | built | `quotes` | 1 of 1 | Upload a drawing or model, choose material, see the price |
 | Lock and unlock objects `lock-and-unlock-objects` | component | 30 | built | `canvas-editors` | 1 of 1 | Stop things from being chosen or moved |
 | Logo maker `logo-maker` | screen | 30 | built | `logo-and-card-makers` | 1 of 1 | Name, style, then choices |
 | Meme maker `meme-maker` | component | 30 | built | `text-on-photos` | 1 of 1 | Quick words over a picture |
@@ -128,7 +128,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Radius selector `radius-selector` | component | 30 | reviewed | `maps` | 1 of 3 | How far around to look |
 | Room planner `room-planner` | screen | 30 | built | `room-planners` | 3 of 3 | Place furniture in your own room |
 | Route options compare `route-options-compare` | component | 30 | built | `journey-planners` | 1 of 3 | Several ways with time, cost and changes |
-| Scanned text review `scanned-text-review` | component | 30 | mapped |  | 0 of 2 | Check and correct words read from a picture |
+| Scanned text review `scanned-text-review` | component | 30 | built | `camera-capture` | 1 of 2 | Check and correct words read from a picture |
 | Screenshot tool `screenshot-tool` | flow | 30 | built | `screenshot-tools` | 4 of 4 | Captures an area, window or screen as picture or film |
 | Share arrival time `share-arrival-time` | component | 30 | built | `location-sharing` | 4 of 4 | Friends see where you are and when you come |
 | Shared style and variable editor `shared-style-and-variable-editor` | component | 30 | built | `design-tokens-and-styles` | 2 of 2 | Table of named colours, sizes and type with modes |
@@ -144,12 +144,12 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | EV trip planner `ev-trip-planner` | screen | 29 | reviewed | `charge-stop-balancer` | 0 of 0 | A route with charging stops and battery left |
 | Handwriting canvas `handwriting-canvas` | component | 29 | reviewed | `ink-authorship-notes` `two-finger-hold-pen-eraser` | 0 of 4 | Write with a pen on lined or squared paper |
 | Camera viewer `live-camera` | component | 29 | mapped |  | 0 of 1 | Live picture from a camera |
-| Mind map `mind-map` | screen | 29 | mapped |  | 0 of 7 | Ideas as branches from the middle |
-| Array and repeat `array-and-repeat` | component | 28 | mapped |  | 0 of 4 | Make many evenly placed copies of one thing |
+| Mind map `mind-map` | screen | 29 | built | `diagram-editors` | 1 of 7 | Ideas as branches from the middle |
+| Array and repeat `array-and-repeat` | component | 28 | built | `design-editors` | 1 of 4 | Make many evenly placed copies of one thing |
 | Brush picker `brush-picker` | component | 28 | built | `drawing-tools` | 2 of 3 | Choose a brush by look and tag |
 | Brush size and hardness control `brush-size-and-hardness-control` | component | 28 | built | `drawing-tools` | 2 of 3 | Change size while painting |
 | Business card and flyer designer `business-card-and-flyer-designer` | screen | 28 | built | `logo-and-card-makers` | 2 of 2 | A small printed design from ready parts |
-| Character panel `character-panel` | component | 28 | mapped |  | 0 of 0 | Every setting of letters in one place |
+| Character panel `character-panel` | component | 28 | built | `design-editors` | 1 of 1 | Every setting of letters in one place |
 | Clip finder `clip-finder` | component | 28 | mapped |  | 0 of 0 | Offers the best short parts of a long recording |
 | Colour value fields `colour-value-fields` | component | 28 | reviewed | `colour-pickers` | 1 of 1 | Type a colour as hex, RGB, HSL or CMYK |
 | Controller button hints `controller-button-hints` | component | 28 | built | `game-screens` | 1 of 1 | The right button signs for the pad in use |

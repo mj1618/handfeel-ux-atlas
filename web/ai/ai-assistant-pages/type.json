@@ -3,7 +3,7 @@
   "name": "AI assistant pages",
   "section": "ai",
   "job": "Ask an AI for something, follow the answer, and find it again later.",
-  "summary": "The page around an AI: chat with history, with several people, beside a document, side panel, project, table.",
+  "summary": "The page around an AI: chat with history, outline of a long chat, several people, document, side panel, project, table.",
   "usefulness": 63,
   "aka": [
     "AI chat interface",
@@ -27,7 +27,15 @@
     "multiplayer AI chat",
     "group AI chat",
     "collaborate on an AI chat",
-    "team chat with AI"
+    "team chat with AI",
+    "chat outline",
+    "conversation outline",
+    "conversation minimap",
+    "conversation map",
+    "scroll marks",
+    "table of contents for a chat",
+    "jump to message",
+    "long chat navigation"
   ],
   "tags": [
     "ai",
@@ -71,6 +79,11 @@
       "if": "Two to ten colleagues work out one thing with the AI together",
       "use": "chat-with-several-people",
       "because": "All ask in the same chat and see the same answers, so nobody passes copies around."
+    },
+    {
+      "if": "Single chats get long, and people scroll up and down to find one answer again",
+      "use": "jump-between-questions",
+      "because": "Their own questions are the list. One press leads there, one more leads back."
     }
   ],
   "compare": {
@@ -138,6 +151,14 @@
         "By chat, for each person",
         "Very good, one column",
         "Large: live, roles, waiting"
+      ],
+      "jump-between-questions": [
+        "In the chat",
+        "What was said in this chat",
+        "Ask again for all of it",
+        "Best inside one chat",
+        "Good, “5 of 12” with arrows",
+        "Small"
       ]
     }
   },
@@ -170,7 +191,8 @@
     "A thumb up and a thumb down with nothing behind them. Ask what is wrong, and say who reads it.",
     "Filling 500 rows with a question that nobody tried on three.",
     "A shared chat that quietly makes a copy when somebody else writes. Say it, or let them write in the same one.",
-    "Several people ask at once and the answers mix. Answer one at a time, and show who is next."
+    "Several people ask at once and the answers mix. Answer one at a time, and show who is next.",
+    "A jump without a way back. People lose the place where they were reading."
   ],
   "usedIn": [
     "ai-screen",
@@ -277,6 +299,14 @@
       "url": "https://help.openai.com/en/articles/12703475-group-chats-in-chatgpt",
       "publisher": "OpenAI",
       "howUsed": "A large product ended its pilot of group chats in July 2026: a warning that few people need it often.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Conversation map",
+      "url": "https://www.assistant-ui.com/elements/conversation-map",
+      "publisher": "assistant-ui",
+      "howUsed": "One tick for each turn in the order of the chat, the present one solid, a preview when you point, press to jump. Basis for jump-between-questions.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1167,6 +1197,117 @@
         "analytics",
         "support",
         "commerce"
+      ]
+    },
+    {
+      "id": "jump-between-questions",
+      "name": "Outline of a long chat",
+      "usefulness": 45,
+      "idea": "Your own questions stand as a list, or as ticks at the edge. Press one to go to that place.",
+      "bestFor": "Long working chats, where people come back to an answer from an hour ago",
+      "avoidWhen": "Chats of two or three questions, or a narrow panel beside an app",
+      "tradeoffs": {
+        "gains": [
+          "Finds an answer without scrolling through all the others",
+          "Shows where in the chat you are",
+          "People know their own words, so nothing has to be named"
+        ],
+        "costs": [
+          "Takes 300 px at the side, or 44 px as ticks",
+          "Short questions such as “Make it shorter” say little in a list",
+          "Does not find words inside the answers"
+        ]
+      },
+      "seenIn": [
+        "assistant-ui Conversation map (one tick for each turn, preview when you point, press to jump)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The conversation in the middle, 728 px wide",
+          "Right: a column of 300 px “Your questions”: number and up to two lines of each question. The one you are reading is tinted",
+          "Its button folds the column to ticks: one short line for each question in the middle of the right edge, the present one longer and in the accent",
+          "“Back to where you were” above the question box, only after a jump",
+          "Question box"
+        ],
+        "flow": [
+          "Scroll: the mark in the list moves along",
+          "Press a question: the page glides there, the question stands at the top and lights up for a moment",
+          "“Back to where you were” returns to the place before the first jump",
+          "Fold: only the ticks stay. Point at them or press them, and the list comes out over the page. The pin keeps it open",
+          "Ask something new: it is added at the end and the page goes there"
+        ],
+        "behaviour": [
+          "The present question is the last one whose top edge has passed the upper 96 px",
+          "While the page glides, the mark already stands on the goal and does not run through all the others",
+          "Several jumps in a row keep the first place for “Back”. Asking something new clears it",
+          "The list scrolls by itself, so the present question stays in view",
+          "Pointed at, the list opens after 0.12 s and closes 0.3 s after the pointer has left",
+          "With up to two questions there is no list",
+          "With many questions the ticks move closer together, so that they never take more than 70% of the height",
+          "Only your own questions are listed, word for word. No titles made by the AI"
+        ],
+        "states": [
+          "list: open at the side",
+          "ticks: folded",
+          "ticks-open: list over the page",
+          "jumped: with “Back to where you were”",
+          "very-long: 60 questions",
+          "short-chat: no list"
+        ],
+        "keyboard": [
+          "Alt with Up or Down: question before or after, from anywhere",
+          "Up, Down, Home, End inside the list; Enter jumps",
+          "Enter on the ticks opens the list at the present question, Escape closes it",
+          "After a jump the focus is on the question, so Tab goes on from there"
+        ],
+        "phone": "No column and no ticks. In the head stand up, “5 of 12” and down. “5 of 12” opens the list as a sheet from the bottom.",
+        "a11y": [
+          "A navigation area named “Your questions in this chat”, with an ordered list and aria-current",
+          "The ticks are one button “Show your questions”, not twelve tiny ones",
+          "“Question 10 of 12” is read out after a jump",
+          "With reduced motion the page jumps instead of gliding"
+        ],
+        "copy": [
+          "“Your questions”, not “Outline” or “Map”",
+          "“Back to where you were”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Up and down with “5 of 12” in the head, the list as a sheet"
+        },
+        {
+          "formFactor": "desktop app",
+          "ref": "ai-assistant-pages/chat-with-history-sidebar",
+          "how": "The same list as a second level under the open chat in the sidebar"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Go back to what you said about the postage”"
+        }
+      ],
+      "alternatives": [
+        "chat-with-history-sidebar",
+        "docs-pages",
+        "ai-answers/ask-about-selected-text",
+        "message-threads/thread-side-panel"
+      ],
+      "states": [
+        "list",
+        "ticks",
+        "ticks-open",
+        "jumped",
+        "very-long",
+        "short-chat"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

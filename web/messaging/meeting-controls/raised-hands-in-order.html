@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-ui-toasts="left" style="--toast-bottom: 84px" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raise hand queue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .call { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100vh; min-height: 560px; }
+  .stage { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; padding: 16px; min-width: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; min-height: 0; }
+  .tile { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; min-width: 0; min-height: 110px; padding: 12px; border: 3px solid transparent; border-radius: var(--r-lg); background: var(--surface-2); text-align: center; } .tile b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .tile.is-on { border-color: var(--accent); }
+  .ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .side { display: flex; flex-direction: column; border-left: 1px solid var(--line); min-width: 0; min-height: 0; }
+  .side__head { display: flex; align-items: center; gap: 8px; padding: 12px 12px 4px 20px; } .side__head h2 { flex: 1; font-size: var(--fs-16); line-height: 24px; } .side__head h2:focus { outline: 0; }
+  .side__body { flex: 1; overflow: auto; min-height: 0; padding: 4px 20px 20px; }
+  .p { display: flex; align-items: center; gap: 10px; min-height: 60px; border-top: 1px solid var(--line); } .p .ui-two { flex: 1 1 0; min-width: 0; } .p > :is(.ui-btn, .ui-count, .ui-icon) { flex: none; }
+  .see { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .stage { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .tile .no { position: absolute; top: 8px; right: 8px; } .no { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 6px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .no svg { width: 16px; height: 16px; }
+  .grp { min-height: 32px; margin-top: 16px; font-size: var(--fs-14); line-height: 32px; } .grp:focus { outline: 0; }
+  .side .ui-btn--block { margin: 4px 0 12px; }
+  .pos { flex: none; width: 20px; text-align: right; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .p.is-me { margin-inline: -12px; padding-inline: 12px; border-radius: var(--r-md); border-top-color: transparent; background: var(--wash-accent); } .p.is-me + .p { border-top-color: transparent; }
+  .mine { display: grid; gap: 4px; margin: 8px 0 4px; padding: 16px; border-radius: var(--r-lg); background: var(--surface-2); } .mine b { font-size: var(--fs-20); line-height: 28px; } .mine .ui-row { margin-top: 10px; } .mine.is-now { background: var(--wash-accent); }
+  .none { padding: 4px 0 12px; color: var(--text-muted); }
+  .ctl .ui-btn[aria-pressed="true"] svg { flex: none; }
+  @media (max-width: 860px) { .call { height: auto; min-height: 100vh; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .side { border-left: 0; border-top: 1px solid var(--line); } .stage { padding: 12px; gap: 10px; } .tiles { gap: 8px; } .tile { min-height: 84px; padding: 6px 4px; gap: 4px; font-size: var(--fs-13); } .tile .no { top: 2px; right: 2px; gap: 2px; padding: 1px 6px 1px 4px; } .no svg { width: 13px; height: 13px; } .side__body { padding-inline: 16px; } .side__head { padding-left: 16px; } }
+</style>
+</head>
+<body>
+<main class="call">
+  <h1 class="ui-sr">Quarterly review with Okafor and Daughters</h1>
+  <section class="stage" aria-label="Call">
+    <div class="see"><span class="ui-small ui-muted" id="see-l">See it as</span><span class="ui-segment" role="group" aria-labelledby="see-l" id="see"><button aria-pressed="true" data-value="host">Nora, host</button><button aria-pressed="false" data-value="guest">Samuel, in line</button></span></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="ctl"><button class="ui-btn ui-btn--lg ui-btn--icon" id="mic" aria-label="Mute"></button><button class="ui-btn ui-btn--lg ui-btn--icon" data-ui-press aria-pressed="false" aria-label="Turn camera off"><i data-ui-icon="video"></i></button><button class="ui-btn ui-btn--lg ui-btn--toggle" id="hand" aria-pressed="false"></button></div>
+  </section>
+  <aside class="side" aria-label="Raised hands"><div class="side__head"><h2 id="t" tabindex="-1"></h2><button class="ui-btn ui-btn--ghost ui-btn--sm" id="low">Lower all</button></div><div class="side__body" id="body"></div></aside>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="About this hand"></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, quick = hf.preview;
+  const HAND = '<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.500V4.700a1.200 1.200 0 0 1 2.400 0V9M8.400 8.500V3.200a1.200 1.200 0 0 1 2.400 0V9M10.800 9V4.200a1.200 1.200 0 0 1 2.400 0V10M13.200 10V6.400a1.200 1.200 0 0 1 2.400 0V12a5.500 5.500 0 0 1-5.500 5.500c-2.300 0-3.600-1-4.600-2.800L3.400 11.400a1.200 1.200 0 0 1 2-1.300L6 11"/></svg>';
+  const NOMIC = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-mic"/><path d="M3.500 3.500l13 13" stroke="var(--surface)" stroke-width="4.500"/><path d="M3.500 3.500l13 13" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>';
+  const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.n}" aria-hidden="true">${p.name.split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase()}</span>`;
+  const P = (name, n, said = 0) => ({ id: name.replace(/\W/g, ''), name, n, said });
+  let all = [P('Nora Whitfield', 3), P('Chidi Okafor', 5, 1), P('Adaeze Okafor', 2, 2), P('Imogen Karras', 1), P('Samuel Brightwater-Nakagawa', 6), P('Tomasz Wieczorek', 4, 1)];
+  const by = (id) => all.find((p) => p.id === id), ME = 'SamuelBrightwaterNakagawa', T0 = Date.now(), now = () => Math.floor((Date.now() - T0) / 1000);
+  let line = [{ id: 'AdaezeOkafor', at: -190 }, { id: 'ImogenKarras', at: -130 }, { id: ME, at: -65 }], floor = { id: 'ChidiOkafor', at: -82 }, view = 'host', open = false, cur = null;
+  const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`, ago = (s) => (s < 60 ? 'Just now' : `${Math.floor(s / 60)} min`), clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const spoke = (p) => (p.said ? `spoke ${p.said === 1 ? 'once' : `${p.said} times`}` : 'has not spoken yet'), first = (p) => p.name.split(' ')[0], list = (a) => (a.length < 3 ? a.join(' and ') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+  function draw(focus) {
+    const host = view === 'host', k = document.activeElement?.dataset?.k, at = line.findIndex((h) => h.id === ME), f = floor && by(floor.id), mine = floor?.id === ME;
+    $('t').textContent = `Raised hands (${line.length})`; $('low').hidden = !host || !line.length;
+    const rows = line.map((h, i) => { const p = by(h.id), me = !host && h.id === ME; return `<li class="p${me ? ' is-me' : ''}"><span class="pos">${i + 1}</span>${face(p)}<span class="ui-two"><span>${esc(p.name)}</span><small>${me ? 'You' : `${ago(now() - h.at)}, ${spoke(p)}`}</small></span>${host ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-more="${h.id}" data-k="m-${h.id}" aria-label="More about ${esc(p.name)}">${ui.icon('more')}</button>` : ''}</li>`; }).join('');
+    const talk = f ? `<h3 class="grp">Has the floor</h3><ul class="plain"><li class="p">${face(f)}<span class="ui-two"><span>${esc(f.name)}</span><small class="ui-num" id="clock"></small></span>${host ? '<button class="ui-btn ui-btn--sm" data-act="done" data-k="done">Finished</button>' : ''}</li></ul>` : '';
+    let top = '';
+    if (host) top = line.length ? `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-act="next" data-k="next">Give the floor to ${esc(first(by(line[0].id)))}</button>` : '';
+    else if (mine) top = `<div class="mine is-now" role="status"><b>You have the floor</b><span>${open ? 'Everybody hears you.' : 'Your microphone is still off.'}</span><div class="ui-row ui-row--wrap">${open ? '' : '<button class="ui-btn ui-btn--primary ui-btn--lg" data-act="unmute" data-k="un">Unmute</button>'}<button class="ui-btn ui-btn--lg" data-act="done" data-k="done">I am finished</button></div></div>`;
+    else if (at >= 0) top = `<div class="mine" role="status"><b>${at ? `You are ${nth(at + 1)} in line` : 'You are next'}</b><span>${at ? `Before you: ${esc(list(line.slice(0, at).map((h) => first(by(h.id)))))}.` : f ? `After ${esc(first(f))}. Your microphone stays off until you turn it on.` : 'Nora gives you the floor.'}</span></div>`;
+    else top = '<div class="mine" role="status"><b>Your hand is down</b><span>Raise it and you go to the end of the line.</span></div>';
+    $('body').innerHTML = (host ? talk : top + talk) + `<h3 class="grp" id="q" tabindex="-1">In line</h3>${host ? top : ''}${rows ? `<ol class="plain">${rows}</ol>` : '<p class="none">No hand is up. They appear here in the order they go up.</p>'}`;
+    $('tiles').innerHTML = all.map((p) => { const i = line.findIndex((h) => h.id === p.id); return `<div class="tile${floor?.id === p.id ? ' is-on' : ''}">${face(p, 'ui-avatar--lg')}<b>${esc(p.name)}</b>${i >= 0 ? `<span class="no">${HAND}<span class="ui-sr">Hand up, number </span>${i + 1}</span>` : ''}</div>`; }).join('');
+    $('hand').hidden = host; $('hand').setAttribute('aria-pressed', at >= 0); $('hand').innerHTML = `${HAND}${at >= 0 ? 'Lower hand' : 'Raise hand'}`; $('hand').setAttribute('aria-disabled', mine);
+    const on = host || open; $('mic').innerHTML = on ? ui.icon('mic') : NOMIC; $('mic').setAttribute('aria-label', on ? 'Mute' : 'Unmute');
+    tick(); const el = focus ? document.querySelector(focus) : k && document.querySelector(`[data-k="${k}"]`); if (el || focus) (el || $('t')).focus({ preventScroll: true });
+  }
+  function tick() { const c = $('clock'); if (c && floor) c.textContent = `Speaking for ${clock(now() - floor.at)}`; }
+  /* The floor passes on: who spoke is counted, the hand goes down, everybody else moves up. */
+  function give(id) { const was = { line: [...line], floor, all: all.map((p) => p.said) }, p = by(id); if (floor) by(floor.id).said++; line = line.filter((h) => h.id !== id); floor = { id, at: now() }; open = false; draw(view === 'host' ? '[data-act="next"]' : ''); ui.settle($('body')); ui.say(id === ME && view === 'guest' ? 'You have the floor' : `${p.name} has the floor`); if (view === 'host') ui.toast(`${p.name} has the floor`, { action: 'Undo', onAction() { ({ line, floor } = was); all.forEach((x, i) => { x.said = was.all[i]; }); draw(); } }); }
+  function done() { if (!floor) return; const p = by(floor.id); p.said++; floor = null; open = false; draw(view === 'host' ? '[data-act="next"]' : '#hand'); ui.settle($('body')); ui.say(`${p.name} has finished`); }
+  const lower = (ids, words) => { const was = [...line]; line = line.filter((h) => !ids.includes(h.id)); draw('#t'); ui.toast(words, { action: 'Undo', onAction() { line = [...was, ...line.filter((h) => !was.some((w) => w.id === h.id))]; draw(); } }); };
+  $('body').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (a === 'next') give(line[0].id); if (a === 'done') done(); if (a === 'unmute') { open = true; draw('[data-act="done"]'); ui.say('Your microphone is on'); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-more]'); if (!b) return; cur = b.dataset.more; const p = by(cur); $('more').innerHTML = `<div class="ui-menu__label">${esc(p.name)}</div><button class="ui-menu__item" data-do="give">${ui.icon('mic')}<span>Give the floor now</span></button><button class="ui-menu__item" data-do="low">${ui.icon('arrow-down')}<span>Lower hand</span></button>`; }, true);
+  $('more').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide($('more')); if (d === 'give') give(cur); else lower([cur], `${by(cur).name}’s hand is down`); });
+  $('low').onclick = () => lower(line.map((h) => h.id), `${line.length} ${line.length === 1 ? 'hand' : 'hands'} lowered`);
+  const hand = () => { if (floor?.id === ME) return; const up = line.some((h) => h.id === ME); line = up ? line.filter((h) => h.id !== ME) : [...line, { id: ME, at: now() }]; draw(); ui.say(up ? 'Your hand is down' : `Your hand is up. You are ${nth(line.length)} in line`); };
+  $('hand').onclick = hand; $('mic').onclick = () => { if (view === 'host') return ui.toast('Your own microphone: not part of this demo'); open = !open; draw(); };
+  $('see').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+  const as = (v) => { view = v; document.querySelectorAll('#see button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); draw(); };
+  draw();
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state;
+    if (s === 'as-participant') as('guest');
+    if (s === 'you-are-next') { line = line.slice(2); as('guest'); }
+    if (s === 'your-turn') { line = []; floor = { id: ME, at: now() }; as('guest'); }
+    if (s === 'nobody') { line = []; draw(); }
+    if (s === 'many-hands') { 'Ailsa McKinnon,Malik Osei,Rosa Delgado,Henrik Aaltonen,Margaux Oyelaran,Priya Raghunathan,Ngaire Tamihana,Callum Wrigglesworth,Yusuf Demir'.split(',').forEach((n, i) => { const p = P(n, i % 6 + 1, i % 3); all.push(p); line.push({ id: p.id, at: -60 + i * 6 }); }); draw(); }
+    if (s === 'default' && !quick) setTimeout(() => { if (line.some((h) => h.id === 'TomaszWieczorek') || document.querySelector('.ui-menu:popover-open')) return; line.push({ id: 'TomaszWieczorek', at: now() }); draw(); ui.say('Tomasz Wieczorek raised a hand'); }, 12000);
+  }));
+  /* Seen as Samuel, the others speak in turn, so that the line moves. */
+  let turn = 0; setInterval(() => { tick(); if (quick || hf.paused || view !== 'guest' || floor?.id === ME || !line.length) { turn = 0; return; } if (++turn >= 10) { turn = 0; give(line[0].id); } }, 1000);
+})();
+</script>
+</body>
+</html>

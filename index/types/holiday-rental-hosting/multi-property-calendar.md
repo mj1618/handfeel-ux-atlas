@@ -3,7 +3,7 @@
 
 Places down, nights across. Drag over several places and price or block them together.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Managers with 5 to 200 places, small hotels and hostels with single rooms.
@@ -81,3 +81,4 @@ The names stay at the left, the nights scroll sideways. Press one corner of the 
 - [Host calendar, price in every day](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/host-calendar-with-side-panel.md): A month with a price in every night. Select nights, then price or block them at the side.
 - [Room and resource timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
 - [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Rates and rooms by channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/rates-and-rooms-by-channel.md): Kinds of room down, days across: rooms left on top, below it the price on each website.

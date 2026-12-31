@@ -4,7 +4,7 @@
 Show what things cost by kind, so nobody is surprised.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: fees, rates, tariffs, fee schedule, fee structure, price list, rate card, schedule of charges, tuition fees, transaction fees, bank fees, service charges, fee calculator, statement of fees, fee change notice, product fees.
+7 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: fees, rates, tariffs, fee schedule, fee structure, price list, rate card, schedule of charges, tuition fees, transaction fees, bank fees, service charges, fee calculator, statement of fees, fee change notice, product fees, exchange rates, currency rates, foreign exchange rates, forex table, currency converter table, gold rate, metal prices, rates by date.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,12 +15,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If fees are a percentage and there are several ways to pay: **Fee calculator for one payment** (`fee-calculator-for-one-payment`). Dollars for a real amount, cheapest first, need no arithmetic.
 - If customers ask what they really paid last month: **Statement of the fees you paid** (`statement-of-fees-you-paid`). It shows their own total, what caused it, and which payments.
 - If you raise or lower fees for existing customers: **Fee change: old and new side by side** (`fee-change-old-and-new`). Only what changes is shown, with the difference for this customer.
+- If you buy and sell currencies or metals, or people need the rate of a day: **Exchange rate table** (`exchange-rate-table`). Both prices stand side by side, and one amount is worked out for every currency.
 
 ## Compare
 
 | Option | First thing you see | Who it is for | Answers "what will I pay?" | Shows every fee | Work to build |
 |---|---|---|---|---|---|
 | Fee schedule by category | Fees under their kind | Everybody, and the regulator | By working it out | Yes | Low |
+| Exchange rate table | Currencies with two prices | Travellers, importers, bookkeepers | Yes, on every row | No, only exchange prices | Medium: live prices, old days |
 | Headline rates, then all fees | Three big rates | New customers | Roughly, for $100 | Yes, one press away | Low |
 | Rates by account type | Accounts side by side | People choosing or changing | By comparing | Yes | Low |
 | Fee calculator for one payment | Your amount and the fees | People about to pay or charge | Yes, to the cent | No, only payments | Medium |
@@ -34,27 +36,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Every fee in one list under its kind, with the price at the right and a search. Best for: Banks, payment services, marketplaces, schools and councils with ten or more fees that must all be public. Avoid when: You have three or four prices. Show them large instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/fee-schedule-by-category.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/fee-schedule-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/fee-schedule-by-category-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/fee-schedule-by-category.html)
 
-### 2. Headline rates, then all fees (`headline-rates-then-details`)
+### 2. Exchange rate table (`exchange-rate-table`)
+
+Today's price of each currency to buy and to sell, and your amount worked out on every row. Best for: Banks, exchange offices, travel and import firms, and bookkeepers who need the rate of a day. Avoid when: People change one known currency while they send money. Put the rate into that form.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/exchange-rate-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/exchange-rate-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/exchange-rate-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/exchange-rate-table.html)
+
+### 3. Headline rates, then all fees (`headline-rates-then-details`)
 
 Three large rates up front, what is free below, and all other fees folded. Best for: Public pages where somebody decides in seconds whether you are cheap enough. Avoid when: The three rates are not most of the bill. Then it hides the truth.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/headline-rates-then-details.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/headline-rates-then-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/headline-rates-then-details-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/headline-rates-then-details.html)
 
-### 3. Rates by account type (`rates-by-account-type`)
+### 4. Rates by account type (`rates-by-account-type`)
 
 One row per fee, one column per account or kind of customer, yours marked. Best for: Fees that depend on plan, membership, residence or size: accounts, clubs, universities, clinics. Avoid when: More than five groups. Ask first who the reader is, then show one list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/rates-by-account-type.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/rates-by-account-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/rates-by-account-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/rates-by-account-type.html)
 
-### 4. Fee calculator for one payment (`fee-calculator-for-one-payment`)
+### 5. Fee calculator for one payment (`fee-calculator-for-one-payment`)
 
 Type an amount and see the fee for every way to pay, cheapest first. Best for: Percentage fees with several ways to be paid or to pay: cards, transfers, cash, abroad. Avoid when: Fees are fixed amounts. A list says the same with less.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/fee-calculator-for-one-payment.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/fee-calculator-for-one-payment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/fee-calculator-for-one-payment-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/fee-calculator-for-one-payment.html)
 
-### 5. Statement of the fees you paid (`statement-of-fees-you-paid`)
+### 6. Statement of the fees you paid (`statement-of-fees-you-paid`)
 
 Your total for the month, then each fee: how often, at what rate, how much. Best for: Existing customers who ask why the bill is higher, and bookkeepers who need the figures. Avoid when: Visitors, or customers with one fixed price a month.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/statement-of-fees-you-paid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/statement-of-fees-you-paid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/statement-of-fees-you-paid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/statement-of-fees-you-paid.html)
 
-### 6. Fee change: old and new side by side (`fee-change-old-and-new`)
+### 7. Fee change: old and new side by side (`fee-change-old-and-new`)
 
 Only the fees that change: price now, new price, and what it means for you. Best for: Telling existing customers about a price change, weeks before it starts. Avoid when: Customers who are new and never saw the old price.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/fee-change-old-and-new.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/fee-change-old-and-new.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/previews/fee-change-old-and-new-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/rates-and-fees-pages/fee-change-old-and-new.html)
@@ -69,9 +76,10 @@ Only the fees that change: price now, new price, and what it means for you. Best
 - Prices in a picture or only in a PDF. They cannot be searched and are unreadable on a phone.
 - A change notice that shows only the new price. People cannot see what is different.
 - Three places with three prices. Page, calculator and bill must read the same list.
+- "We buy" and "we sell" without saying whose side it is. Write it for the customer.
 
 ## Often used with it
 
-[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Plans and prices setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Costs, fees and price changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees.md), [Bank and insurance websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites.md)
+[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Plans and prices setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Costs, fees and price changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees.md), [Bank and insurance websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=rates-and-fees-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages.json

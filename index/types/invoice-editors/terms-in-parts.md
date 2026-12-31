@@ -3,7 +3,7 @@
 
 Say how much is due when, such as 30% now and the rest in 30 days, and see dates and sums.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades, agencies and wholesalers who take a deposit, bill in stages or reward early payment.
@@ -84,3 +84,4 @@ One column: the rule first, dates and sums below. Each part is two rows, with â€
 - [Full-page invoice form](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
 - [Recurring invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/by-itself-every-month.md): Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.
 - [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
+- Alternative to [Proforma invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/bill-before-the-real-one.md): A bill to pay or approve before delivery. It counts nowhere until one press makes the tax invoice.

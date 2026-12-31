@@ -3,7 +3,7 @@
 
 Six products in two columns, each with a picture, one line and its price.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with new things every few weeks: arrivals, a season, a theme, or what goes with an earlier order.
@@ -91,3 +91,4 @@ Two columns stay, about 165 px each, so six products take two screens. Names wra
 - [Promotion with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/promotion-with-an-end.md): A large headline with the offer, the last day right below it, one button and the terms.
 - [Newsletter with several stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/newsletter-with-stories.md): One large story on top, then three short ones with a small picture and a link each.
 - [Back in stock alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.
+- Alternative to [Interactive email with accordion and carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/parts-that-open-in-the-mail.md): Turn through pictures and open sections inside the email, without leaving it.

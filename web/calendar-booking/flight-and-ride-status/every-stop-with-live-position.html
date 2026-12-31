@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All stops with the train's position: planned and real time, platform, passed stops folded</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
+  .pg { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; gap: var(--sp-6); }
+  .big { font-size: var(--fs-32); line-height: 40px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+  .is-late { color: var(--warn); } .is-off { color: var(--bad); }
+  .was { color: var(--text-muted); font-size: var(--fs-13); } .was s { text-decoration-thickness: 1px; }
+  @media (max-width: 859px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } .big { font-size: 28px; line-height: 34px; } }
+  body { background: var(--surface); } .pg { max-width: 760px; } .big { font-size: 28px; line-height: 36px; }
+  .top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; margin-top: var(--sp-4); }
+  .line { list-style: none; padding: 0; position: relative; } .line li { position: relative; }
+  .st { width: 100%; display: grid; grid-template-columns: 118px 24px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; min-height: 52px; padding: 6px 8px 6px 0; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .st:hover { background: var(--wash-1); } div.st { cursor: default; } div.st:hover { background: none; }
+  .tm { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 20px; } .tm s { display: block; font-size: var(--fs-13); color: var(--text-muted); } .tm b { font-weight: var(--fw-medium); }
+  .line li::before { content: ""; position: absolute; left: 139px; top: 0; bottom: 0; width: 6px; background: color-mix(in oklab, var(--text) 22%, var(--surface)); } .line li:first-child::before { top: 50%; border-radius: 3px 3px 0 0; } .line li:last-child::before { bottom: 50%; border-radius: 0 0 3px 3px; } .line li.was::before { background: var(--text); } .line li.part::before { background: linear-gradient(to bottom, var(--text) var(--p, 50%), color-mix(in oklab, var(--text) 22%, var(--surface)) var(--p, 50%)); }
+  .dot { position: relative; z-index: 1; justify-self: center; width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; background: var(--surface); border: 3px solid color-mix(in oklab, var(--text) 45%, var(--surface)); } .was .dot { border-color: var(--text); } .me .dot { width: 20px; height: 20px; border: 6px solid var(--accent); }
+  .nm { min-width: 0; line-height: 20px; } .nm small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .me .nm b { font-weight: var(--fw-strong); font-size: var(--fs-16); } .nm b { font-weight: var(--fw-medium); } .was .nm b, .was .tm b { color: var(--text-muted); font-weight: var(--fw-regular); } .cut .nm b, .cut .tm b { text-decoration: line-through; color: var(--text-muted); } .cut .dot { border-style: dotted; }
+  .pf { text-align: right; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .pf b { color: var(--text); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .pf .is-late b { color: var(--warn); font-weight: var(--fw-strong); }
+  .train { position: absolute; z-index: 3; left: 124px; top: 0; width: 36px; height: 36px; margin-top: -18px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; box-shadow: 0 0 0 4px var(--surface); transition: top .9s linear; pointer-events: none; } .train.old { background: var(--text-muted); color: var(--surface); } .train svg { width: 22px; height: 22px; }
+  .run { display: grid; grid-template-columns: 118px 24px minmax(0, 1fr); gap: 0 var(--sp-3); min-height: 56px; align-items: center; color: var(--accent); font-size: var(--fs-13); font-weight: var(--fw-medium); } .run span { grid-column: 3; padding-left: 8px; } .stale .run { color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .train { transition: none; } }
+  @media (max-width: 640px) { .st { grid-template-columns: 76px 24px minmax(0, 1fr) auto; gap: 0 10px; padding-right: 0; } .run { grid-template-columns: 76px 24px minmax(0, 1fr); gap: 0 10px; } .line li::before { left: 95px; } .train { left: 80px; } .acts .ui-btn { flex: 1; } .big { font-size: 24px; line-height: 30px; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <div class="top"><span class="ui-strong">8:12 am train, Melbourne to Bendigo</span><span class="ui-small ui-muted" id="upd" role="status"></span></div>
+  <div id="old"></div>
+  <header><h1 class="big" id="head" tabindex="-1"></h1><p class="ui-muted" id="sub"></p><div class="acts" id="acts"></div></header>
+  <div style="position:relative" id="wrap"><ol class="line" id="line" aria-label="All stops"></ol></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, st = ui.state;
+const TRAIN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 17l-2 4M15 17l2 4M9.500 14h0M14.500 14h0"/></svg>';
+/* name, planned minute of the day, platform, minutes late when it was or will be there */
+const STOPS = [['Melbourne Southern Cross', 492, '2', 0], ['Footscray', 500, '4', 1], ['Sunbury', 526, '1', 4], ['Clarkefield', 534, '1', 5], ['Riddells Creek', 540, '1', 6], ['Gisborne', 547, '2', 6], ['Macedon', 552, '2', 6], ['Woodend', 559, '1', 6], ['Kyneton', 571, '1', 6], ['Malmsbury', 578, '1', 6], ['Castlemaine', 593, '1', 6], ['Kangaroo Flat', 612, '1', 5], ['Bendigo', 619, '2', 4]].map(([n, t, p, l]) => ({ n, t, p, l }));
+const S = { on: 1, off: 10, now: 561, open: false, wake: false, stale: false };
+if (st === 'at-a-stop') S.now = 565; if (st === 'platform-changed') { STOPS[10].was = '1'; STOPS[10].p = '2'; S.now = 588; } if (st === 'stop-left-out') STOPS[10].cut = true; if (st === 'no-news') S.stale = true; if (st === 'arrived') S.now = 599.5; if (st === 'on-time') STOPS.forEach((s) => { s.l = 0; });
+const at = (i) => STOPS[i].t + STOPS[i].l, clock = (m) => { m = Math.floor(m); const h = Math.floor(m / 60); return `${(h + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, mins = (n) => (n >= 60 ? `${Math.floor(n / 60)} h ${n % 60 ? `${n % 60} min` : ''}`.trim() : `${n} min`);
+/* the stop it left last; a stop takes one minute */
+const last = () => STOPS.findLastIndex((s, i) => at(i) <= S.now && !s.cut), still = () => { const i = last(); return S.now - at(i) < 1 || i === STOPS.length - 1; };
+const next = (i) => STOPS.findIndex((s, k) => k > i && !s.cut);
+let key = '';
+function head() {
+  const o = STOPS[S.off], left = Math.round(at(S.off) - S.now), k = STOPS.filter((s, i) => i > last() && i < S.off && !s.cut).length;
+  let h, sub; if (o.cut) { h = `This train does not stop at ${o.n}`; sub = 'Work on the platform. Get off at Malmsbury and take the bus from the front of the station, it is there at 10:24 am.'; } else if (left <= 0) { h = `You are at ${o.n}`; sub = `Platform ${o.p}. Arrived ${clock(at(S.off))}${o.l ? `, ${o.l} min late` : ', on time'}.`; } else { h = `${o.n} at ${clock(at(S.off))}${o.l ? `, <span class="is-late">${o.l} min late</span>` : ', on time'}`; sub = `In ${mins(left)}, ${k ? `after ${k} more ${k === 1 ? 'stop' : 'stops'}` : 'the next stop'}. ${o.was ? `<b class="is-late">Platform ${o.p}, not ${o.was}.</b>` : `Platform ${o.p}.`}`; }
+  if ($('#head').innerHTML !== h) $('#head').innerHTML = h; $('#sub').innerHTML = sub; $('#upd').textContent = S.stale ? `Last heard ${clock(552 + 3)}` : `Now ${clock(S.now)}`;
+}
+function acts() { const o = STOPS[S.off]; $('#acts').innerHTML = o.cut ? '<button class="ui-btn ui-btn--primary" data-get="9">Get off at Malmsbury</button><button class="ui-btn" id="other">Other trains to Castlemaine</button>' : at(S.off) - S.now <= 0 ? '<button class="ui-btn" id="again">Travel back</button>' : `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="wake" ${S.wake ? 'checked' : ''}><span>Wake me 5 min before</span></label><button class="ui-btn" id="share">${ic('send')}Tell somebody</button>`; }
+function draw() {
+  const L = last(), N = next(L), stop = still(), from = S.open ? 0 : Math.max(0, L), rows = [], fold = !S.open && L > 0;
+  if (L > 0) rows.push(`<li class="was"><button class="st" id="fold" aria-expanded="${S.open}"><span class="tm"></span><span class="dot"></span><span class="nm"><b>${S.open ? 'Hide' : 'Show'} ${L} ${L === 1 ? 'stop' : 'stops'} passed</b></span>${ic(S.open ? 'chevron-up' : 'chevron-down', 'sm')}</button></li>`);
+  STOPS.forEach((s, i) => { if (i < from) return; const me = i === S.on || i === S.off, past = i < L || (i === L && !stop), can = i > L && i !== S.off && !s.cut;
+    const inner = `<span class="tm">${s.l && !s.cut ? `<s>${clock(s.t)}</s>` : ''}<b class="${s.l && i === S.off && !s.cut ? 'is-late' : ''}">${clock(s.cut ? s.t : at(i))}</b></span><span class="dot"></span><span class="nm"><b>${s.n}</b>${s.cut ? '<small class="is-late">Not today</small>' : i === S.off ? '<small>You get off here</small>' : i === S.on ? '<small>You got on here</small>' : ''}</span><span class="pf">${s.cut ? '' : s.was ? `<span class="is-late">Platform <b>${s.p}</b>, not ${s.was}</span>` : `Platform <b>${s.p}</b>`}</span>`;
+    rows.push(`<li data-i="${i}" class="${past || i === L ? 'was' : ''} ${me ? 'me' : ''} ${s.cut ? 'cut' : ''}" ${i === L && stop ? 'aria-current="location"' : ''}>${can ? `<button class="st" data-get="${i}" aria-label="${s.n}, ${clock(at(i))}, platform ${s.p}. Get off here instead">${inner}</button>` : `<div class="st">${inner}</div>`}</li>`);
+    if (i === L && !stop && N > 0) rows.push(`<li class="part ${S.stale ? 'stale' : ''}" id="run" aria-current="location"><div class="run"><span id="say"></span></div></li>`); });
+  const f = document.activeElement, fk = f?.id || (f?.dataset?.get ? `[data-get="${f.dataset.get}"]` : ''); $('#line').innerHTML = rows.join(''); if (!$('#train')) { $('#wrap').insertAdjacentHTML('beforeend', `<span class="train" id="train" aria-hidden="true">${TRAIN}</span>`); } $('#train').classList.toggle('old', S.stale);
+  if (fk) (fk[0] === '[' ? $(fk) : document.getElementById(fk))?.focus({ preventScroll: true }); key = `${L} ${stop}`; move(true);
+}
+function move(jump) { const L = last(), N = next(L), t = $('#train'), run = $('#run'); if (jump) t.style.transition = 'none'; let y;
+  if (run) { const p = Math.min(1, Math.max(0, (S.now - at(L)) / (at(N) - at(L)))), a = run.offsetTop + 6, b = run.offsetTop + run.offsetHeight - 6; y = a + (b - a) * p; run.style.setProperty('--p', `${p * 100}%`); const m = Math.max(1, Math.round(at(N) - S.now)); $('#say').textContent = S.stale ? `Last seen after ${STOPS[L].n}` : `${STOPS[N].n} in ${m} min`; } else { const li = $(`[data-i="${L}"]`); y = li.offsetTop + li.offsetHeight / 2; }
+  t.style.top = `${y}px`; if (jump) { t.offsetTop; t.style.transition = ''; } }
+/* one minute of the journey takes 8 seconds here */
+let woke = false; setInterval(() => { if (window.hf?.paused || S.stale || document.hidden || S.now >= at(STOPS.length - 1) || st === 'arrived') return; S.now += 1 / 8; const k = `${last()} ${still()}`; if (k !== key) { const was = key.split(' ')[0]; draw(); acts(); if (still()) ui.say(`At ${STOPS[last()].n}`); } else move(); head(); if (S.wake && !woke && at(S.off) - S.now <= 5 && at(S.off) > S.now) { woke = true; ui.toast(`${STOPS[S.off].n} in 5 minutes, platform ${STOPS[S.off].p}`, { kind: 'info', ms: 0 }); } }, 1000);
+addEventListener('resize', () => move(true));
+document.addEventListener('click', (e) => { const g = e.target.closest('[data-get]'), b = e.target.closest('button');
+  if (g) { const old = S.off; S.off = +g.dataset.get; woke = false; draw(); head(); acts(); $('#head').focus({ preventScroll: true }); if (innerHeight < $('#line').getBoundingClientRect().bottom) scrollTo({ top: 0, behavior: 'smooth' }); ui.toast(`You get off at ${STOPS[S.off].n}`, { action: 'Undo', onAction() { S.off = old; draw(); head(); acts(); } }); return; }
+  if (b?.id === 'fold') { S.open = !S.open; draw(); $('#fold').focus({ preventScroll: true }); } if (b?.id === 'share') ui.toast(`Link copied. It shows where the train is until you get off at ${STOPS[S.off].n}`); if (b?.id === 'other') ui.toast('Next train that stops at Castlemaine: 9:10 am from Melbourne, there at 10:47 am'); if (b?.id === 'again') ui.toast('Next train to Melbourne: 10:38 am, platform 2'); if (b?.id === 'retry') { ui.toast('Still no news from the train', { kind: 'warn', replace: true }); } });
+document.addEventListener('change', (e) => { if (e.target.id === 'wake') { S.wake = e.target.checked; woke = false; ui.toast(S.wake ? `We wake you at ${clock(at(S.off) - 5)}, later if the train is later` : 'No alarm', { replace: true }); } });
+if (S.stale) $('#old').innerHTML = `<div class="ui-alert ui-alert--warn">${ic('offline')}<div class="ui-alert__body"><p class="ui-alert__title">No news from the train for 6 minutes</p><p>The times are the last ones we know.</p></div><button class="ui-btn ui-btn--sm" id="retry">Try again</button></div>`;
+head(); acts(); draw(); addEventListener('load', () => move(true));
+</script>
+</body>
+</html>

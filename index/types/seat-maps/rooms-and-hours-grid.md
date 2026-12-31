@@ -3,7 +3,7 @@
 
 Rooms down the side, hours across; press or drag in a gap to book it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Front desks, assistants, and anybody who looks for a gap in a busy day.
@@ -84,3 +84,4 @@ The name stands above each line and the ten hours fill the width. Press a gap, t
 - [Resource day schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
 - Alternative to [Live calendar with instant price](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/live-calendar-and-price.md) in Venue hire, linked bookings and event tickets: Drag your event on the rooms’ day. Set-up time and the exact price follow, then book.
 - Alternative to [Table timeline across the evening](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/tables-across-the-evening.md) in Checking guests in: Tables down the side, hours across. Drag a booking to another table or time and see the gaps.
+- Alternative to [Meeting room door screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/screen-at-the-door.md): One room fills the screen on the wall: free or taken, until when, and big buttons to book or check in.

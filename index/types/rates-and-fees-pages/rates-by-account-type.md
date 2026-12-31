@@ -3,7 +3,7 @@
 
 One row per fee, one column per account or kind of customer, yours marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fees that depend on plan, membership, residence or size: accounts, clubs, universities, clinics.

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot plot: happy customers by category</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 360px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .cross { stroke: var(--text); shape-rendering: crispEdges; }
+  .ui-chart__tip { z-index: 4; min-width: 150px; pointer-events: none; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 84ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 290px; } }
+
+  /* this option */
+  .dots { --cols: 208px minmax(0, 1fr) 64px; display: block; width: 100%; } .dots.is-three { --cols: 208px minmax(0, 1fr) 104px 104px 124px; } .dots :is(thead, tbody) { display: block; }
+  .dots tr { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: var(--sp-4); min-height: 38px; } .dots :is(th, td) { padding: 0; font-weight: var(--fw-regular); text-align: left; min-width: 0; line-height: 20px; } .dots .is-num { text-align: right; font-variant-numeric: tabular-nums; } .dots tbody .is-num { font-weight: var(--fw-medium); }
+  @media (hover: hover) { .dots tbody tr:hover { background: var(--wash-1); } }
+  .track { position: relative; height: 38px; margin: 0 12px; } .track > * { position: absolute; left: var(--x); } .dots .axis { height: 20px; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .axis span { translate: -50% 0; }
+  .tick { top: 0; bottom: 0; border-left: 1px solid var(--line); } .guide { left: -12px; right: -12px; top: 50%; border-top: 1px dotted var(--line-field); } .mean { top: 0; bottom: 0; border-left: 2px dashed var(--text-muted); margin-left: -1px; }
+  .dot { top: calc(50% + var(--dy, 0px)); width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--_s); border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); transition: left var(--dur-3) var(--ease-out); } .k { display: inline-block; flex: none; width: 12px; height: 12px; background: var(--_s); border-radius: 50%; } .sh2 { border-radius: 2px; } .dot.sh3, .k.sh3 { border-radius: 2px; rotate: 45deg; scale: .88; }
+  .ui-s0 { --_s: var(--line-press); } .sortby { display: inline-flex; align-items: center; justify-content: end; gap: 6px; min-height: 32px; width: calc(100% + 8px); padding: 0 6px; margin-right: -6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); cursor: pointer; white-space: nowrap; } .sortby:hover { background: var(--wash-1); } .sortby[aria-pressed="true"] { background: var(--wash-3); font-weight: var(--fw-medium); }
+  .m { display: none; }
+  @media (max-width: 640px) {
+    .dots, .dots.is-three { --cols: minmax(0, 1fr) auto; } .dots.is-three { --cols: minmax(0, 1fr) auto auto auto; } .dots tbody tr { padding: 8px 0 0; column-gap: var(--sp-3); } .dots tr > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; } .track { height: 30px; } .m { display: inline-block; width: 9px; height: 9px; margin-right: 5px; }
+    .is-three thead tr { grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: 0; } .is-three thead tr > :first-child { display: none; } .dots thead tr > :nth-child(2) { grid-row: auto; order: 9; margin-top: var(--sp-2); } .dots thead .plain { display: none; } .sortby { min-height: 44px; width: auto; margin: 0; padding: 0 8px; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+    <div class="tools"><span class="ui-segment" id="how" role="group" aria-label="Dots per row"><button type="button" data-value="1" aria-pressed="true">One dot</button><button type="button" data-value="3" aria-pressed="false">By channel</button></span>
+      <span class="ui-segment" id="zoom" role="group" aria-label="Scale"><button type="button" data-value="close" aria-pressed="true">70 to 100%</button><button type="button" data-value="zero" aria-pressed="false">0 to 100%</button></span></div></header>
+  <table class="dots" id="dots" role="table" aria-labelledby="t"></table>
+  <p class="foot" id="foot"></p>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0), num = (n) => Math.round(n).toLocaleString('en-AU');
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === String(value))));
+
+  /* this option */
+  /* The same homewares shop: answers to “Are you happy with it?” in 2026. Category, happy in per cent: online store, Fitzroy shop, marketplaces (null: not sold there), answers. */
+  const DATA = [['Cookware', 95, 97, 90, 812], ['Bed linen', 91, 96, 84, 640], ['Lighting', 86, 94, 79, 428], ['Tableware', 93, 93, 88, 531], ['Storage and laundry', 90, 91, 89, 377], ['Cushions and throws', 88, 95, 85, 296], ['Kitchen tools and textiles', 94, 92, 91, 344], ['Bathroom', 89, 90, 86, 203], ['Rugs', 76, 92, null, 118], ['Candles and home fragrance', 96, 98, 93, 187], ['Outdoor dining and picnic', 83, 89, 74, 64]];
+  const NAME = ['Online store', 'Fitzroy shop', 'Marketplaces'], ROWS = DATA.map(([name, a, b, c, n]) => { const v = [a, b, c], w = [.55, .27, .18], ok = [0, 1, 2].filter((i) => v[i] !== null); return { name, v, n, one: Math.round(sum(ok.map((i) => v[i] * w[i])) / sum(ok.map((i) => w[i]))) }; }), MEAN = Math.round(sum(ROWS.map((r) => r.one * r.n)) / sum(ROWS.map((r) => r.n)));
+  /* Dots one point apart or less would cover each other: they stand above one another instead. */
+  const near = (v, p) => { const s = [...v].sort((a, b) => a.a - b.a), k = s.indexOf(p); let a = k, b = k; while (a && s[a].a - s[a - 1].a <= 1) a--; while (b < s.length - 1 && s[b + 1].a - s[b].a <= 1) b++; return s.slice(a, b + 1); };
+  let n = 1, zoom = 'close', sort = 0;
+  function draw() {
+    const lo = zoom === 'zero' ? 0 : 70, x = (v) => (v - lo) / (100 - lo) * 100, ticks = zoom === 'zero' ? [0, 25, 50, 75, 100] : [70, 80, 90, 100], three = n === 3, key = (r) => (three ? r.v[sort] ?? -1 : r.one), list = [...ROWS].sort((a, b) => key(b) - key(a) || a.name.localeCompare(b.name));
+    const wide = three ? [...ROWS].filter((r) => r.v[1] !== null && r.v[0] !== null).sort((a, b) => (b.v[1] - b.v[0]) - (a.v[1] - a.v[0]))[0] : null, best = list[0];
+    $('#t').textContent = three ? `${wide.name}: ${wide.v[1]}% are happy in the shop, ${wide.v[0]}% online` : `${best.name} please most, ${best.one}% are happy`; $('#sub').textContent = `Customers who are happy with what they bought, 2026${three ? ', by channel' : ''}`;
+    const el = $('#dots'), had = document.activeElement?.dataset?.s; el.classList.toggle('is-three', three);
+    el.innerHTML = `<thead role="rowgroup"><tr role="row"><th role="columnheader" class="plain"><span class="ui-small ui-muted">Category</span></th><th role="presentation"><div class="track axis" aria-hidden="true">${ticks.map((v) => `<span style="--x:${x(v)}%">${v}%</span>`).join('')}</div></th>${three ? NAME.map((t, i) => `<th role="columnheader" class="is-num" aria-sort="${i === sort ? 'descending' : 'none'}"><button class="sortby ui-s${i + 1}" type="button" data-s="${i}" aria-pressed="${i === sort}"><i class="k sh${i + 1}"></i>${t}</button></th>`).join('') : '<th role="columnheader" class="is-num plain"><span class="ui-small ui-muted">Happy</span></th>'}</tr></thead><tbody role="rowgroup">${list.map((r) => {
+      const v = three ? r.v.map((a, i) => ({ a, i })).filter((p) => p.a !== null) : [{ a: r.one, i: 0 }];
+      return `<tr role="row"><th role="rowheader" scope="row">${esc(r.name)}</th><td role="presentation"><div class="track" aria-hidden="true">${ticks.map((t) => `<span class="tick" style="--x:${x(t)}%"></span>`).join('')}<span class="guide"></span>${three ? '' : `<span class="mean" style="--x:${x(MEAN)}%"></span>`}${v.map((p) => { const same = near(v, p); return `<span class="dot ui-s${p.i + 1} sh${p.i + 1}" style="--x:${x(p.a)}%${same.length > 1 ? `;--dy:${(same.indexOf(p) - (same.length - 1) / 2) * (same.every((q) => q.a === p.a) ? 15 : 10)}px` : ''}"></span>`; }).join('')}</div></td>${three ? r.v.map((a, i) => `<td role="cell" class="is-num"${a === null ? ' aria-label="Not sold there"' : ''}><i class="m k ui-s${i + 1} sh${i + 1}"></i>${a === null ? '–' : `${a}%`}</td>`).join('') : `<td role="cell" class="is-num">${r.one}%</td>`}</tr>`; }).join('')}</tbody>`;
+    if (had) $(`[data-s="${had}"]`, el)?.focus();
+    $('#foot').textContent = `${three ? 'Rugs are not sold on marketplaces.' : `Dashed line: ${MEAN}%, all ${num(sum(ROWS.map((r) => r.n)))} answers.`} ${zoom === 'zero' ? 'From 0 the dots crowd together.' : 'The scale starts at 70%, which is fine for dots. Bars would have to start at 0.'}`;
+  }
+  $('#how').addEventListener('ui:change', (e) => { n = +e.detail.value; draw(); }); $('#zoom').addEventListener('ui:change', (e) => { zoom = e.detail.value; draw(); });
+  $('#dots').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) { sort = +b.dataset.s; draw(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; n = s === 'by-channel' || s === 'sorted-by-marketplaces' ? 3 : 1; sort = s === 'sorted-by-marketplaces' ? 2 : 0; zoom = s === 'from-zero' ? 'zero' : 'close'; pick('how', n); pick('zoom', zoom); draw(); });
+
+</script>
+</body>
+</html>

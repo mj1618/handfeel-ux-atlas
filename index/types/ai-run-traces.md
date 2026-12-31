@@ -4,7 +4,7 @@
 See what an AI did step by step, and where it went wrong.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: agent trace, LLM observability, agent debugger, agent run trace, LLM trace viewer, AI trace viewer, run trace, run tree, agent trail, agent observability, multi-agent rewind and edit, time travel debugging, live process log loader, AI state loading, terminal log loader, message queue, queued messages, prompt queue, send while busy.
+7 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: agent trace, LLM observability, agent debugger, agent run trace, LLM trace viewer, AI trace viewer, run trace, run tree, agent trail, agent observability, multi-agent rewind and edit, time travel debugging, live process log loader, AI state loading, terminal log loader, message queue, queued messages, prompt queue, send while busy, run receipt, token receipt, cost per run, run summary, AI usage summary.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,11 +15,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the cause is known and you want to test a fix: **Rewind and re-run from a step** (`rewind-and-rerun`). Only the changed step and those after it run again, and both answers stand side by side.
 - If a person waits for a job of one to ten minutes: **Running log with timer and summary** (`running-log`). Stage, time and the last lines prove that it works, then it folds into a result.
 - If people have the next request ready before the AI has finished: **Queued messages above the prompt box** (`message-queue`). They write on, and nothing interrupts the present job.
+- If the work is done, and people only want to see that all is in order: **Receipt of a finished run** (`receipt-at-the-end`). Time, cost and changes stand in one line, with Undo behind it.
 
 ## Compare
 
 | Option | Answers the question | For whom | When | Finds a wrong step | Shows time | On a phone |
 |---|---|---|---|---|---|---|
+| Receipt of a finished run | What did it change and cost | The person who asked | Right after the run | Only that something is odd | Total, against the usual | Very good |
 | Trace tree with step details | Which step went wrong, and why | Developers | Afterwards, also live | Very well | As a figure | Good, list then step |
 | Running log with timer and summary | Is it still working, how far | The person who waits | While it runs | Only the last error | A clock and stages | Very good |
 | Queued messages above the prompt box | What will it do next | Everybody who chats | While it runs | Not meant for it | A clock | Very good |
@@ -29,32 +31,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Trace tree with step details (`trace-tree`)
+### 1. Receipt of a finished run (`receipt-at-the-end`)
+
+One line after the work: time, cost and what changed. Open it for what was read and left undone. Best for: Assistants that change things in your product while nobody watches. Avoid when: The run only answered a question, or somebody has to find a fault: use the trace.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/receipt-at-the-end.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/receipt-at-the-end.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/receipt-at-the-end-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/receipt-at-the-end.html)
+
+### 2. Trace tree with step details (`trace-tree`)
 
 All steps as a tree on the left. Choose one to read what went in, what came out and what it cost. Best for: Finding out why an answer was wrong, in a product with tools, searches and several model calls. Avoid when: The question is only why it was slow, or the readers are not technical.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/trace-tree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/trace-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/trace-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/trace-tree.html)
 
-### 2. Running log with timer and summary (`running-log`)
+### 3. Running log with timer and summary (`running-log`)
 
 Stages with a clock and the last log lines while it works. When it is done it folds into a result. Best for: A job of one to ten minutes that somebody watches or comes back to. Avoid when: It takes less than ten seconds, or the reader does not care how it is done.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/running-log.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/running-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/running-log-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/running-log.html)
 
-### 3. Queued messages above the prompt box (`message-queue`)
+### 4. Queued messages above the prompt box (`message-queue`)
 
 Keep writing while the AI is busy. Messages wait in a list you can sort, edit, or send at once. Best for: Assistants that work for minutes, where people think of the next thing meanwhile. Avoid when: Answers come in seconds. Then an ordinary prompt box is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/message-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/message-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/message-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/message-queue.html)
 
-### 4. Conversation with the work folded per answer (`conversation-trace`)
+### 5. Conversation with the work folded per answer (`conversation-trace`)
 
 Reads like the chat. Over each answer one line says how long it worked. Open it to see the steps. Best for: Reviewing what customers were told, for support leads, product people and anybody who is not an engineer. Avoid when: Runs without a conversation, such as nightly jobs, or the question is about speed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/conversation-trace.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/conversation-trace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/conversation-trace-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/conversation-trace.html)
 
-### 5. Trace waterfall for an AI run (`trace-waterfall`)
+### 6. Trace waterfall for an AI run (`trace-waterfall`)
 
 Each step is a bar on one time axis, so waiting and overlap are visible at once. Best for: Making an assistant faster, and runs with many steps at the same time. Avoid when: You need to read long texts, or the run is a simple chain of two steps.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/trace-waterfall.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/trace-waterfall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/trace-waterfall-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/trace-waterfall.html)
 
-### 6. Rewind and re-run from a step (`rewind-and-rerun`)
+### 7. Rewind and re-run from a step (`rewind-and-rerun`)
 
 Go back to one step, change it, and run on from there. Old and new answer stand side by side. Best for: Testing a fix for a prompt or a tool on a real case, without running everything again. Avoid when: Steps cannot be repeated, or nobody but the author may change prompts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/rewind-and-rerun.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/rewind-and-rerun.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/previews/rewind-and-rerun-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-run-traces/rewind-and-rerun.html)
@@ -72,6 +79,7 @@ Go back to one step, change it, and run on from there. Old and new answer stand 
 - Sending queued messages after the AI has failed or was stopped. Pause the queue.
 - Sending a queued message while it is being edited.
 - Private data in traces. Mask names and numbers for people who do not need them.
+- A receipt in tokens. Show money, time and what changed.
 
 ## Often used with it
 

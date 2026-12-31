@@ -4,7 +4,7 @@
 Find, add and tidy the accounts a business books to.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: account tree, ledger accounts list, general ledger accounts, nominal codes, account codes, COA, categories, bank feed connection manager, bank accounts list, bank sync status, split transaction, split transaction editor, allocation across codes.
+8 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: account tree, ledger accounts list, general ledger accounts, nominal codes, account codes, COA, categories, bank feed connection manager, bank accounts list, bank sync status, split transaction, split transaction editor, allocation across codes, account mapping, chart of accounts import, chart of accounts mapping, map old accounts to new.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If payments come in from banks, and permission has to be renewed: **Bank accounts and feeds list** (`bank-accounts-and-feeds`). A stopped feed says what is missing and has its Reconnect button beside it.
 - If one receipt or payment covers several things with known prices: **Split a transaction by amount** (`split-by-amount`). People copy the sums from the receipt and always see what is left.
 - If a bill is shared out by a fixed key, such as rent, power or phone: **Split a transaction by percent** (`split-by-percent`). The shares always make 100%, and the same split can be used for every next bill.
+- If a company moves from another program with its own account codes: **Match old accounts to new ones** (`old-codes-to-new`). Each old account gets a partner in the new list, and the totals prove that nothing got lost.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Split a transaction by percent | Shared costs, every month | A bar with shares | Half of the rest | Shares always make 100% | Good, bar can be dragged | Medium |
 | Accounts grouped by report | Deciding what counts where | Profit and loss, balance sheet | Not here: only placed | Showing the change in profit | One report at a time | High: live report totals |
 | Clean up: merge and archive accounts | Making the list shorter | Pairs and unused accounts | Not here | Proof, tax warning, undo | Good, pairs stack | High: finding doubles |
+| Match old accounts to new ones | Moving from another program | Old and new, with balances | Made from the old one | Equal totals before the move | Good, one below the other | Medium: guesses, file reading |
 
 ## Options
 
@@ -66,6 +68,11 @@ Accounts sit under the report line they count in; move one and the totals change
 Pairs that look the same, side by side to merge, and unused accounts to archive at once. Best for: Books that were kept for years by several people, before a new year or a new accountant. Avoid when: A new business, or books in which last year may no longer change at all.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/clean-up-accounts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/clean-up-accounts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/clean-up-accounts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/clean-up-accounts.html)
 
+### 8. Match old accounts to new ones (`old-codes-to-new`)
+
+Old accounts on the left, new ones on the right. Most are matched already, and totals must be equal. Best for: A bookkeeper who moves a company over once, with 20 to 200 accounts. Avoid when: The new program takes over the old list as it is, or nobody has balances to compare.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/old-codes-to-new.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/old-codes-to-new.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/previews/old-codes-to-new-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/chart-of-accounts/old-codes-to-new.html)
+
 ## Pitfalls
 
 - Offering Delete for an account with entries. Archive it, and keep it in old reports.
@@ -81,6 +88,6 @@ Pairs that look the same, side by side to merge, and unused accounts to archive 
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md), [Correcting booked transactions](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md), [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Correcting booked transactions](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=chart-of-accounts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.json

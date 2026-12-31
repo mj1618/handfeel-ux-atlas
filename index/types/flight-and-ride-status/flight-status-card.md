@@ -3,7 +3,7 @@
 
 On time or late, gate, boarding time and seat, then the day of the flight on one line.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines, travel agents, trip apps and company travel pages.
@@ -90,4 +90,5 @@ One column. The three facts stay side by side, the boarding pass button takes th
 - [Inbound plane tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/inbound-plane-tracker.md): Shows where your plane is now, and what that means for your own departure time.
 - [Connection risk and rebooking](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/connection-and-rebooking.md): Says whether you make the next flight. If not, choose a new one with one press.
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
+- Alternative to [All stops with the train’s position](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/every-stop-with-live-position.md): Every stop on one line with planned and real time and platform. The train moves down the line.
 - Alternative to [Shared trip page](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/shared-trip-page.md): A link for the person who waits: when to leave home, where to meet, and a quick answer.

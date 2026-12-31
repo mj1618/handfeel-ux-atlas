@@ -3,7 +3,7 @@
 
 Fill in title, message and picture, and see it on a lock screen as you type.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a phone app that send news, offers or reminders by hand.

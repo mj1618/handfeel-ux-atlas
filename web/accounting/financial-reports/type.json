@@ -3,7 +3,7 @@
   "name": "Financial reports and ledgers",
   "section": "accounting",
   "job": "Read how the business did, check any figure, and close the month.",
-  "summary": "Six screens: statement, comparison, account ledger, month close, journal entry, reasons for a change.",
+  "summary": "Seven screens: statement, comparison, account ledger, month close, journal entry, prepaid income, reasons for change.",
   "usefulness": 58,
   "aka": [
     "profit and loss",
@@ -21,7 +21,13 @@
     "flux analysis",
     "variance analysis",
     "budget vs actual",
-    "management report"
+    "management report",
+    "deferred revenue",
+    "deferred revenue schedule",
+    "revenue recognition",
+    "revenue recognition waterfall",
+    "unearned income",
+    "income in advance"
   ],
   "tags": [
     "bookkeeping",
@@ -62,6 +68,11 @@
       "if": "An owner, lender or board wants reasons, not only figures",
       "use": "variance-review",
       "because": "It ranks the changes in profit and collects one written cause for each large one."
+    },
+    {
+      "if": "Customers pay up front for a year, a course or a season",
+      "use": "income-spread-over-months",
+      "because": "Each month gets its share, and the page shows how much of the money is not earned yet."
     }
   ],
   "compare": {
@@ -121,6 +132,14 @@
         "The explanations",
         "Good: list, then one line",
         "High: figures by who"
+      ],
+      "income-spread-over-months": [
+        "When is prepaid money earned?",
+        "A sale opens its months",
+        "Fair: one table, plain words",
+        "Months, spread, next posting",
+        "Fair: table scrolls sideways",
+        "Medium: rounding, posted months"
       ]
     }
   },
@@ -163,7 +182,9 @@
     "stat-tiles",
     "long-jobs",
     "change-history",
-    "line-items"
+    "line-items",
+    "closing-the-books",
+    "billing-pages"
   ],
   "sources": [
     {
@@ -281,6 +302,30 @@
       "publisher": "Ramp",
       "howUsed": "Many teams ask for an explanation only when a change passes both an amount and a percentage, and use the amount alone for new accounts. Used for the limit.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Deferred revenue",
+      "url": "https://docs.frappe.io/erpnext/deferred-revenue",
+      "publisher": "Frappe",
+      "howUsed": "A sale with a start and an end is booked to a liability first and moved to income month by month. Basis for income-spread-over-months.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Deferred revenues",
+      "url": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/customer_invoices/deferred_revenues.html",
+      "publisher": "Odoo",
+      "howUsed": "Months can be equal or by days, and entries are made at the end of each month. Basis for the two ways to spread.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Revenue recognition reports",
+      "url": "https://docs.stripe.com/revenue-recognition/reports.md",
+      "publisher": "Stripe",
+      "howUsed": "The waterfall sets sales against the months in which they are earned. Basis for the table.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1036,6 +1081,120 @@
         "accounting",
         "analytics",
         "banking"
+      ]
+    },
+    {
+      "id": "income-spread-over-months",
+      "name": "Income spread over months",
+      "usefulness": 31,
+      "origin": "sourced",
+      "idea": "Money paid up front, one row per sale and one column per month: earned so far, next, still to come.",
+      "bestFor": "Businesses that sell plans, subscriptions, courses or seasons that are paid in advance.",
+      "avoidWhen": "Everything is delivered in the month in which it is paid.",
+      "tradeoffs": {
+        "gains": [
+          "A big payment in July does not make July look rich",
+          "Says how much money still has to be earned with work",
+          "One press books the month for all sales"
+        ],
+        "costs": [
+          "Hard to explain to people who only look at the bank",
+          "A change halfway needs clear rules",
+          "Wide: twelve months need a wide screen"
+        ]
+      },
+      "seenIn": [
+        "ERPNext",
+        "Odoo",
+        "Stripe"
+      ],
+      "spec": {
+        "anatomy": [
+          "On top: still to earn, out of all that was paid in advance",
+          "One filled button that names month and amount: \"Post November, $1,366.67\"",
+          "Table: sale, paid, twelve months, later",
+          "Posted months are grey, the next one is shaded",
+          "Two sums below: earned in the month, still to earn at the end",
+          "Switch to stacked bars by kind of sale",
+          "Side panel for a sale: first month, number of months, equal or by days, and its list"
+        ],
+        "flow": [
+          "Look at the shaded month",
+          "Press Post. The entry is shown with both sides, and what is left after it",
+          "Confirm. The shade moves one month on",
+          "Press a sale to make it longer or shorter. The rest is spread again over the months that are left"
+        ],
+        "behaviour": [
+          "One month at a time, in order",
+          "A month can be posted when it is over",
+          "Posted months never change; a change moves only the rest",
+          "The last month takes the odd cents, so the row always adds up",
+          "By days gives long months a little more",
+          "The number of months cannot be less than what is posted already",
+          "Posting can be undone until the month is locked"
+        ],
+        "states": [
+          "Default: posted up to October, November is next",
+          "Bars: the same months stacked by kind",
+          "Before posting: the entry with debit and credit",
+          "One sale: its months in the side panel",
+          "Posted: December waits until it is over",
+          "Nothing in advance: what would stand here"
+        ],
+        "keyboard": [
+          "Tab goes to the names of the sales, Enter opens one",
+          "The table scrolls with the arrow keys once it has the focus",
+          "Escape closes the panel and goes back to the sale"
+        ],
+        "phone": "The names stay in place and the months scroll sideways; it opens at the month to post next. The side panel is a full screen.",
+        "a11y": [
+          "A real table with headings for months and sums",
+          "The scrolling area can be reached with Tab and has a name",
+          "Posted, next and to come are also said in the list of a sale",
+          "The bars have the same figures as a table"
+        ],
+        "copy": [
+          "\"Still to earn\", with \"Paid in advance\" for the account",
+          "\"Post November\", not \"Run recognition\"",
+          "Say when the next month can be posted: \"from 31 December\"",
+          "\"Posted up to the end of October\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A list of months with one sum each; press one for its sales"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A spreadsheet with the same rows and columns, for checking"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"How much of the plan money is still to earn?\" says the sum"
+        }
+      ],
+      "alternatives": [
+        "financial-reports/journal-entry-form",
+        "financial-reports/period-close-checklist"
+      ],
+      "states": [
+        "default",
+        "bars",
+        "before-posting",
+        "one-sale",
+        "posted",
+        "nothing-in-advance"
+      ],
+      "height": 960,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "analytics",
+        "education"
       ]
     }
   ]

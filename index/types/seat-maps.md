@@ -4,7 +4,7 @@
 Choose a seat, desk or room and hold it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: seat map, seat selection, seat picker, seating chart, seating plan, cinema seats, stadium map, plane seats, table booking, best available seats, desk booking, hot desk booking, office map, workspace booking, room booking, meeting room booking, room finder, resource booking, space booking.
+9 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: seat map, seat selection, seat picker, seating chart, seating plan, cinema seats, stadium map, plane seats, table booking, best available seats, desk booking, hot desk booking, office map, workspace booking, room booking, meeting room booking, room finder, resource booking, space booking, room display, room panel, door panel, meeting room sign, room booking tablet, room scheduling display, digital door sign.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody needs a room now or soon: **Free room list** (`free-room-list`). It lists only what is free and fits, nearest first, with one button each.
 - If one person books rooms for others, or wants to see the whole day: **Rooms and hours grid** (`rooms-and-hours-grid`). All rooms and gaps are in one view, and a booking is drawn into a gap.
 - If the room is only one part of a meeting with guests: **Room added in the meeting form** (`room-in-meeting-form`). The room follows the time and the number of people, so nobody books twice.
+- If people stand in front of a room and want to know if they can go in: **Meeting room door screen** (`screen-at-the-door`). One word fills the screen, one press books, and a room nobody checks in to is free again.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Desk booking on a floor plan | Your last desk, free again | A desk near your team | One floor, about 100 | For yourself only | Plan scrolls, list is easier | High: plans must stay true |
 | Area first, then seats | An area and its price | Area, then seats or table | 300 to many thousands | Areas without room go grey | List of areas helps | High: plan for each area |
 | Seat for each traveller | The first person | One seat per person | One vehicle, about 200 | Up to about 9 names | Good, cabin scrolls | High: rules, prices, legs |
+| Meeting room door screen | Standing at the door | How long, or check in | One room | Not asked | Same page from a code | Medium: a device per door |
 
 ## Options
 
@@ -73,6 +75,11 @@ Pick a part of the venue by price and view, then seats or a table in it. Best fo
 Go through the travellers one by one and give each a seat, for every flight. Best for: Planes, trains and coaches with named passengers. Avoid when: Tickets have no names.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-for-each-traveller.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/seat-for-each-traveller.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/seat-for-each-traveller-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/seat-for-each-traveller.html)
 
+### 9. Meeting room door screen (`screen-at-the-door`)
+
+One room fills the screen on the wall: free or taken, until when, and big buttons to book or check in. Best for: Offices, libraries, clinics and schools with shared rooms, where people walk past and need to know at once. Avoid when: People look for a room from their desk: use the free room list. Or the rooms are never short.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/screen-at-the-door.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/screen-at-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/screen-at-the-door-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/screen-at-the-door.html)
+
 ## Pitfalls
 
 - Free and taken differ only by colour. Add a cross, a filled form or a word.
@@ -87,6 +94,7 @@ Go through the travellers one by one and give each a seat, for every flight. Bes
 - Changing the time of a meeting drops the room, or keeps a room that is no longer free.
 - Drag as the only way to make or move a booking.
 - Showing who sits where to everybody. Let people hide their name.
+- A door screen that says "Free" when it has lost its connection.
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
 
 Type a few letters, choose an earlier event, and only the day is left to check.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things that come back without a rhythm: classes, interviews, payroll, visits to the same customer.

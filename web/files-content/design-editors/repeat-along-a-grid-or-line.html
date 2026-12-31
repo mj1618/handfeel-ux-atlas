@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeat in rows, a circle or along a line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.page { height: 100vh; height: 100dvh; min-height: 560px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
+.cv { position: relative; min-width: 0; overflow: hidden; background: var(--bg); user-select: none; -webkit-user-select: none; touch-action: none; }
+.sheet, #copies, #over { --accent: #02587d; --on-accent: #fff; --surface: #fff; --text: #24302d; --bad: #b3261e; } /* the page stays light in the dark theme, so its lines and grips do too */
+.sheet { position: absolute; background: #fbf7f0; box-shadow: 0 0 0 1px var(--line); }
+.cp { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; outline: none; } .cp svg { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.cp.is-first { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--accent); } .cp:focus-visible, .cp.is-on { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--accent); z-index: 2; }
+.cp.is-out { border: 2px dashed #6d7a76; background: none; } .cp.is-out svg { display: none; } .cp.is-new { border: 2px dashed var(--accent); pointer-events: none; }
+.first { position: absolute; translate: -50% 0; padding: 0 8px; border-radius: 5px; background: var(--accent); color: #fff; font: 600 12px/20px var(--font-ui); pointer-events: none; z-index: 3; }
+.frame { position: absolute; border: 2px solid var(--accent); border-radius: 6px; pointer-events: none; } .guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .guide path, .guide circle { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 5; }
+.hd { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; outline: none; z-index: 4; touch-action: none; display: grid; place-items: center; cursor: grab; } .hd i { display: grid; place-items: center; font-style: normal; box-sizing: border-box; }
+.hd.is-end i { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; } .hd.is-end svg { width: 18px; height: 18px; } .hd[data-k=across] { cursor: ew-resize; } .hd[data-k=down] { cursor: ns-resize; }
+.hd.is-dot i { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
+.hd.is-gap i { width: 6px; height: 36px; border-radius: 3px; background: var(--bad); box-shadow: 0 0 0 2px #fff; } .hd.is-gap { cursor: ew-resize; } .hd.is-gap.is-row i { width: 36px; height: 6px; } .hd.is-gap.is-row { cursor: ns-resize; } .hd:focus-visible i { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--accent); }
+.tag { position: absolute; z-index: 6; translate: -50% -100%; padding: 0 9px; border-radius: 5px; background: var(--text); color: #fff; font: 600 13px/24px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.pop { position: absolute; z-index: 7; translate: -50% 0; box-shadow: var(--shadow); border-radius: var(--r-md); background: var(--surface-float); } .hint { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0; text-align: center; color: var(--text-muted); pointer-events: none; }
+.cv.is-pen { cursor: crosshair; } .cv.is-pen .cp, .cv.is-pen .hd { pointer-events: none; }
+.side { border-left: 1px solid var(--line); padding: 20px; overflow: auto; display: grid; align-content: start; gap: 20px; } .side h2 { margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; } .side .ui-segment { display: flex; } .side .ui-segment button { flex: 1; padding-inline: 4px; } .side p { margin: 0; }
+.sum { font-size: 16px; line-height: 24px; } .sum b { font-weight: 600; } .sum small { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); } .sum small.is-warn { color: var(--warn); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .fld { display: grid; gap: 4px; font-size: 13px; line-height: 18px; min-width: 0; } .fld .ui-stepper, .fld .ui-control { width: 100%; box-sizing: border-box; min-width: 0; } .fld .ui-input { min-width: 0; }
+.pics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .pics button { padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; aspect-ratio: 1; outline: none; } .pics svg { display: block; width: 100%; height: 100%; border-radius: 50%; } .pics [aria-checked=true] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .pics button:focus-visible { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--text); }
+[hidden] { display: none !important; }
+@media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(280px, 1fr) auto; } .side { border: 0; border-top: 1px solid var(--line); padding: 10px 16px 14px; gap: 12px; } .hint { display: none; } #picbox h2 { display: none; } .pics { gap: 10px; padding-inline: 4px; } .sum small:not(.is-warn) { display: none; } #foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="cv" id="cv" aria-label="Page with labels"><div class="sheet" id="sheet"></div><div id="copies" role="group" aria-label="Copies"></div><div id="over"></div><p class="hint" id="hint"></p></section>
+  <section class="side" aria-label="Repeat">
+    <div id="way"><h2>Repeat</h2><span class="ui-segment" role="group" aria-label="Repeat" id="how"><button data-value="rows"><i data-ui-icon="grid sm"></i>Rows</button><button data-value="round"><i data-ui-icon="circle sm"></i>Circle</button><button data-value="line"><svg class="ui-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M2 14c4-12 10 4 16-8" fill="none" stroke="currentColor" stroke-width="1.600"/></svg>Line</button></span></div>
+    <div class="fields" id="f-rows"><label class="fld">Across<input class="ui-input ui-input--sm ui-input--num" data-n="across" inputmode="numeric"></label><label class="fld">Down<input class="ui-input ui-input--sm ui-input--num" data-n="down" inputmode="numeric"></label><label class="fld">Gap across<input class="ui-input ui-input--sm ui-input--num" data-n="gx" inputmode="numeric"></label><label class="fld">Gap down<input class="ui-input ui-input--sm ui-input--num" data-n="gy" inputmode="numeric"></label></div>
+    <div class="fields" id="f-round"><label class="fld">How many<input class="ui-input ui-input--sm ui-input--num" data-n="n" inputmode="numeric"></label><label class="fld">Radius<input class="ui-input ui-input--sm ui-input--num" data-n="r" inputmode="numeric"></label></div>
+    <div class="fields" id="f-line"><label class="fld">How many<input class="ui-input ui-input--sm ui-input--num" data-n="ln" inputmode="numeric"></label><div class="fld">Line<button class="ui-btn ui-btn--sm ui-btn--toggle" id="pen" aria-pressed="false"><i data-ui-icon="edit sm"></i>Draw it</button></div></div>
+    <label class="ui-choice" id="turnbox"><input class="ui-check" type="checkbox" id="turn"><span id="turnt"></span></label>
+    <div id="picbox"><h2 id="pt">Picture, in all copies</h2><div class="pics" id="pics" role="radiogroup" aria-labelledby="pt"></div></div>
+    <div id="foot"><p class="sum" id="sum" aria-live="polite"></p><div class="ui-row" style="margin-top:8px"><button class="ui-btn ui-btn--sm" id="apart">Separate the copies</button><button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" id="undo" data-ui-key="mod+z" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" id="redo" data-ui-key="mod+shift+z" data-ui-tip="Do it again"><i data-ui-icon="redo"></i></button></div></div>
+  </section>
+</main>
+<script>
+/* the pictures of the shop, drawn here; a real product shows its own photos */
+const ART = {
+  desk: ['#dfe9e4', '<path d="M14 72h72" stroke="#b9cbc3" stroke-width="1.5"/><rect x="16" y="46" width="68" height="4" rx="1" fill="#c0874f"/><path d="M23 50v22M77 50v22" stroke="#33403c" stroke-width="3"/><rect x="26" y="50" width="20" height="7" fill="#a9733f"/><path d="M33 53.500h6" stroke="#5d3d1e" stroke-width="1.400"/><rect x="42" y="27" width="22" height="14" rx="1.500" fill="#33403c"/><path d="M53 41v4M48 45.500h10" stroke="#33403c" stroke-width="2"/><path d="M72 46v-6" stroke="#33403c"/><path d="M67 36c2-6 9-6 11 0l1 4H66z" fill="#d9694a"/>'],
+  lamp: ['#f3e3cf', '<path d="M38 82h28" stroke="#3a3734" stroke-width="4" stroke-linecap="round"/><path d="M52 82L40 52 62 34" fill="none" stroke="#3a3734" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="52" r="3" fill="#3a3734"/><path d="M56 22l22 14-7 12-25-13z" fill="#d9694a"/><path d="M68 47l4 24H34z" fill="#fff6d8" opacity=".55"/>'],
+  chair: ['#dde4ee', '<path d="M34 20h26c3 0 5 2 5 5l2 27H30l1-27c0-3 1-5 3-5z" fill="#3f5f8a"/><rect x="26" y="52" width="46" height="8" rx="4" fill="#2f4a6e"/><path d="M31 60l-5 24M67 60l5 24M40 60l-1 18M58 60l1 18" stroke="#a9733f" stroke-width="3" stroke-linecap="round"/>'],
+  plant: ['#e7ecd9', '<path d="M50 62C48 40 40 28 26 22c-2 18 8 34 24 40zM50 62c0-24 6-38 22-46 4 20-6 38-22 46zM50 62c-2-18-2-34 0-48 6 14 6 32 0 48z" fill="#4f7d4c"/><path d="M36 60h28l-4 24H40z" fill="#c86f4c"/><path d="M34 58h32v6H34z" fill="#b35f3f"/>'],
+  shelf: ['#efe4e1', '<path d="M22 16v70M78 16v70" stroke="#3a3734" stroke-width="3"/><path d="M20 30h60M20 52h60M20 74h60" stroke="#c0874f" stroke-width="4"/><path d="M28 28V17h5v11zM34 28V14h4v14zM40 28l3-12 4 1-3 11zM58 50V38h14v12zM30 50c-3-8 1-10 5-10s8 2 5 10zM32 72V60h22v12z" fill="#7a8fa8"/><path d="M34 28V14h4v14zM58 50V38h14v12z" fill="#d9694a"/>'],
+  sofa: ['#e6e1ee', '<path d="M18 40c0-6 4-9 9-9h46c5 0 9 3 9 9v14H18z" fill="#7a6aa0"/><path d="M12 48c0-4 3-6 6-6s6 2 6 6v8h52v-8c0-4 3-6 6-6s6 2 6 6v18c0 3-2 5-5 5H17c-3 0-5-2-5-5z" fill="#63548a"/><path d="M20 71v7M80 71v7" stroke="#3a3734" stroke-width="3"/><path d="M50 33v22" stroke="#63548a" stroke-width="1.500"/>'] };
+const art = (k, fit = 'meet') => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid ${fit}" aria-hidden="true" style="background:${ART[k][0]}">${ART[k][1]}</svg>`;
+const NAME = { plant: 'Plant', lamp: 'Lamp', chair: 'Chair', desk: 'Desk', shelf: 'Shelf', sofa: 'Sofa' };
+const $ = (s) => document.querySelector(s), copy = (o) => JSON.parse(JSON.stringify(o)), thin = innerWidth < 640, W = thin ? 700 : 1000, H = thin ? 640 : 680, cv = $('#cv'), D = thin ? 130 : 132;
+let S = { how: 'rows', art: 'plant', across: thin ? 4 : 5, down: 3, gx: 28, gy: 28, x: thin ? 60 : 88, y: 70, n: 9, r: thin ? 210 : 230, cx: W / 2, cy: H / 2, ln: thin ? 5 : 7, pts: thin ? [[100, 470], [340, 110], [600, 440]] : [[120, 480], [440, 110], [880, 430]], free: null, turn: true, out: [], apart: null };
+let on = null, act = null, pen = false, past = [], next = [], s = 1, ox = 0, oy = 0, at = 0;
+({ circle: () => { S.how = 'round'; }, line: () => { S.how = 'line'; }, 'one-left-out': () => { S.out = ['1:2']; on = '1:2'; }, 'draw-a-line': () => { S.how = 'line'; pen = true; }, separate: () => { S.apart = places().map((p) => ({ ...p, art: S.art })); S.apart[2].art = 'lamp'; S.apart[7].y += 26; S.apart[7].x += 14; on = S.apart[2].id; } }[ui.state] || (() => {}))();
+
+/* where every copy stands, worked out from the rule. Nothing else is stored. */
+function curve() { if (S.free) return S.free; const [a, b, c] = S.pts, q = [2 * b[0] - (a[0] + c[0]) / 2, 2 * b[1] - (a[1] + c[1]) / 2]; return Array.from({ length: 81 }, (_, i) => { const t = i / 80, u = 1 - t; return [0, 1].map((k) => u * u * a[k] + 2 * u * t * q[k] + t * t * c[k]); }); }
+function along(P, n) { const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const all = L.at(-1), out = []; let j = 1; for (let i = 0; i < n; i++) { const d = n > 1 ? (all * i) / (n - 1) : 0; while (j < P.length - 1 && L[j] < d) j++; const t = (d - L[j - 1]) / (L[j] - L[j - 1] || 1), a = P[j - 1], b = P[j]; out.push({ x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, a: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI }); } out.all = all; return out; }
+function places() {
+  if (S.apart) return S.apart; if (S.how === 'rows') return Array.from({ length: S.across * S.down }, (_, i) => { const c = i % S.across, r = Math.floor(i / S.across); return { id: `${r}:${c}`, x: S.x + D / 2 + c * (D + S.gx), y: S.y + D / 2 + r * (D + S.gy), a: 0 }; });
+  if (S.how === 'round') return Array.from({ length: S.n }, (_, i) => { const a = (360 * i) / S.n, b = (a - 90) * Math.PI / 180; return { id: `o${i}`, x: S.cx + S.r * Math.cos(b), y: S.cy + S.r * Math.sin(b), a: S.turn ? a : 0 }; });
+  return along(curve(), S.ln).map((p, i) => ({ id: `l${i}`, x: p.x, y: p.y, a: S.turn ? p.a : 0 }));
+}
+const mark = (w) => { past.push(w || copy(S)); next = []; if (past.length > 100) past.shift(); }, change = (f) => { mark(); f(); draw(); };
+const go = (a, b) => { if (!a.length) return; b.push(copy(S)); S = a.pop(); draw(); };
+const PLUS = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+function draw() {
+  s = Math.min((cv.clientWidth - (thin ? 24 : 48)) / W, (cv.clientHeight - (thin ? 24 : 88)) / H); ox = (cv.clientWidth - W * s) / 2; oy = Math.max(12, (cv.clientHeight - H * s) / 2 - (thin ? 0 : 12)); $('#sheet').style.cssText = `left:${ox}px;top:${oy}px;width:${W * s}px;height:${H * s}px`;
+  const P = places(), C = $('#copies'); if (on && !P.some((p) => p.id === on)) on = null; at = Math.min(at, P.length - 1);
+  while (C.children.length > P.length) C.lastChild.remove(); while (C.children.length < P.length) { const b = document.createElement('button'); C.append(b); }
+  P.forEach((p, i) => { const e = C.children[i], a = p.art || S.art, gone = !S.apart && S.out.includes(p.id); if (e.dataset.a !== a) { e.innerHTML = art(a, 'slice'); e.dataset.a = a; } e.dataset.id = p.id; e.className = `cp${i === 0 && !S.apart && !gone ? ' is-first' : ''}${gone ? ' is-out' : ''}${on === p.id ? ' is-on' : ''}`; e.style.width = e.style.height = D * s + 'px'; e.style.transform = `translate(${ox + (p.x - D / 2) * s}px,${oy + (p.y - D / 2) * s}px) rotate(${p.a}deg)`; e.tabIndex = i === at ? 0 : -1; e.setAttribute('aria-label', `${NAME[a]} ${i + 1} of ${P.length}${gone ? ', left out' : i === 0 && !S.apart ? ', the original' : ''}`); });
+  extras(P); side(P);
+}
+/* the handles keep their elements, so the focus and the drag stay on them */
+function extras(P) {
+  const O = $('#over'), want = [], X = (x) => ox + x * s, Y = (y) => oy + y * s, step = [D + S.gx, D + S.gy], w = S.across * step[0] - S.gx, h = S.down * step[1] - S.gy; let back = '';
+  if (!S.apart && S.how === 'rows') { back = `<div class="frame" style="left:${X(S.x) - 8}px;top:${Y(S.y) - 8}px;width:${w * s + 12}px;height:${h * s + 12}px"></div>`; want.push({ k: 'across', c: 'is-end', x: X(S.x + w) + 6, y: Y(S.y + h / 2), n: 'How many across', v: S.across, i: PLUS }, { k: 'down', c: 'is-end', x: X(S.x + w / 2), y: Y(S.y + h) + 6, n: 'How many down', v: S.down, i: PLUS });
+    if (S.across > 1) want.push({ k: 'gx', c: 'is-gap', x: X(S.x + D + S.gx / 2), y: Y(S.y + D / 2 + (S.down > 1 ? step[1] : 0)), n: 'Gap across', v: S.gx }); if (S.down > 1) want.push({ k: 'gy', c: 'is-gap is-row', x: X(S.x + D / 2 + (S.across > 1 ? step[0] : 0)), y: Y(S.y + D + S.gy / 2), n: 'Gap down', v: S.gy }); }
+  if (!S.apart && S.how === 'round') { back = `<svg class="guide"><circle cx="${X(S.cx)}" cy="${Y(S.cy)}" r="${S.r * s}"/></svg>`; const b = (180 / S.n - 90) * Math.PI / 180; want.push({ k: 'r', c: 'is-dot', x: X(S.cx + S.r * Math.cos(b)), y: Y(S.cy + S.r * Math.sin(b)), n: 'Radius', v: Math.round(S.r) }, { k: 'n', c: 'is-end', x: X(S.cx), y: Y(S.cy), n: 'How many', v: S.n, i: PLUS }); }
+  if (!S.apart && S.how === 'line') { const L = act?.k === 'pen' ? act.path : pen ? null : curve(); if (L) back = `<svg class="guide"><path d="M${L.map(([x, y]) => `${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join('L')}"/></svg>`; if (!S.free && !pen) S.pts.forEach((p, i) => want.push({ k: 'p' + i, c: 'is-dot', x: X(p[0]), y: Y(p[1]), n: ['Start of the line', 'Bend of the line', 'End of the line'][i], v: Math.round(p[0]) })); }
+  let B = O.querySelector('.back'); if (!B) { B = document.createElement('div'); B.className = 'back'; O.append(B); } B.innerHTML = back;
+  for (const e of [...O.querySelectorAll('.hd')]) if (!want.some((o) => o.k === e.dataset.k)) e.remove();
+  for (const o of want) { let e = O.querySelector(`[data-k="${o.k}"]`); if (!e) { e = document.createElement('button'); e.dataset.k = o.k; e.setAttribute('role', 'slider'); e.innerHTML = `<i>${o.i || ''}</i>`; O.append(e); } e.className = `hd ${o.c}`; e.style.left = o.x + 'px'; e.style.top = o.y + 'px'; e.dataset.v = o.v; e.setAttribute('aria-label', o.n); e.setAttribute('aria-valuenow', o.v); e.setAttribute('aria-valuemin', 0); e.setAttribute('aria-valuemax', 1000); }
+  for (const c of ['first', 'tag', 'pop']) O.querySelector('.' + c)?.remove();
+  const h0 = act?.k ? O.querySelector(`[data-k="${act.k}"]`) : O.querySelector('.hd:hover, .hd:focus-visible'), copies = P.filter((p) => S.apart || !S.out.includes(p.id)).length;
+  if (h0) { const k = h0.dataset.k, t = k === 'across' || k === 'down' ? `${S.across} × ${S.down} = ${S.across * S.down}` : k === 'n' ? `${S.n} in the circle` : k[0] === 'p' ? `${copies} along the line` : `${h0.dataset.v} px`; O.insertAdjacentHTML('beforeend', `<span class="tag" style="left:${Math.max(70, Math.min(cv.clientWidth - 70, h0.offsetLeft + 22))}px;top:${h0.offsetTop - 2}px">${t}</span>`); }
+  else if (!S.apart && !pen && !S.out.includes(P[0].id) && on !== P[0].id && !act) O.insertAdjacentHTML('beforeend', `<span class="first" style="left:${X(P[0].x)}px;top:${Y(P[0].y) + D * s / 2 - 10}px">Original</span>`);
+  const p = !act && !S.apart && P.find((q) => q.id === on); if (p) { const out = S.out.includes(p.id), low = Y(p.y) + D * s / 2 + 58 > cv.clientHeight; O.insertAdjacentHTML('beforeend', `<div class="pop" style="left:${Math.max(70, Math.min(cv.clientWidth - 70, X(p.x)))}px;top:${low ? Y(p.y) - D * s / 2 - 48 : Y(p.y) + D * s / 2 + 10}px"><button class="ui-btn ui-btn--sm" id="leave">${out ? 'Bring it back' : 'Leave this one out'}</button></div>`); }
+}
+function side(P) {
+  for (const b of $('#how').children) b.setAttribute('aria-pressed', b.dataset.value === S.how); $('#way').hidden = !!S.apart; for (const k of ['rows', 'round', 'line']) $('#f-' + k).hidden = !!S.apart || S.how !== k;
+  $('#turnbox').hidden = !!S.apart || S.how === 'rows'; $('#turn').checked = S.turn; $('#turnt').textContent = S.how === 'round' ? 'Turn with the circle' : 'Turn with the line'; $('#pen').setAttribute('aria-pressed', pen); cv.classList.toggle('is-pen', pen);
+  for (const f of document.querySelectorAll('[data-n]')) if (document.activeElement !== f || act) f.value = Math.round(S[f.dataset.n]);
+  const mine = S.apart?.find((p) => p.id === on), a = S.apart ? mine?.art : S.art; $('#pt').textContent = S.apart ? 'Picture, in this one only' : 'Picture, in all copies'; $('#picbox').hidden = !!S.apart && !mine; for (const b of $('#pics').children) { b.setAttribute('aria-checked', b.dataset.a === a); b.tabIndex = b.dataset.a === (a || 'plant') ? 0 : -1; }
+  const n = S.apart ? P.length : P.filter((p) => !S.out.includes(p.id)).length, off = P.filter((p) => !(!S.apart && S.out.includes(p.id)) && (p.x < D / 2 - 1 || p.y < D / 2 - 1 || p.x > W - D / 2 + 1 || p.y > H - D / 2 + 1)).length;
+  $('#sum').innerHTML = S.apart ? `<b>${n} separate pictures</b><small>Each one moves and changes by itself.</small>` : `<b>${n} ${n === 1 ? 'picture' : 'pictures'}</b>${off ? `<small class="is-warn">${off} ${off === 1 ? 'goes' : 'go'} over the edge of the page</small>` : '<small>Linked: change one and all change.</small>'}`;
+  $('#apart').hidden = !!S.apart; $('#undo').disabled = !past.length; $('#redo').disabled = !next.length; $('#hint').textContent = pen ? 'Draw a line on the page' : S.apart ? '' : { rows: 'Drag a plus to add rows. Drag a red bar to change the gaps.', round: 'Drag the dot to change the circle, the plus for more or fewer.', line: S.free ? 'The copies stay evenly spaced on your line.' : 'Drag a dot to bend the line. The copies stay evenly spaced.' }[S.how];
+}
+$('#pics').innerHTML = Object.keys(NAME).map((k) => `<button role="radio" data-a="${k}" aria-label="${NAME[k]}">${art(k, 'slice')}</button>`).join('');
+const LIMIT = { across: [1, 20], down: [1, 20], gx: [-60, 300], gy: [-60, 300], n: [2, 60], r: [40, 600], ln: [2, 60] }, set = (k, v) => { const [a, b] = LIMIT[k]; S[k] = Math.max(a, Math.min(b, Math.round(v))); };
+$('#how').addEventListener('ui:change', (e) => change(() => { S.how = e.detail.value; S.out = []; on = null; pen = false; }));
+$('#turn').onchange = (e) => change(() => { S.turn = e.target.checked; }); $('#undo').onclick = () => go(past, next); $('#redo').onclick = () => go(next, past);
+$('#pen').onclick = () => { pen = !pen; on = null; draw(); };
+$('#apart').onclick = () => { change(() => { S.apart = places().filter((p) => !S.out.includes(p.id)).map((p) => ({ ...p, art: S.art })); on = null; }); ui.toast(`${S.apart.length} separate pictures`, { action: 'Undo', onAction: () => go(past, next) }); };
+const pick = (b) => { change(() => { if (S.apart) S.apart.find((p) => p.id === on).art = b.dataset.a; else S.art = b.dataset.a; }); b.focus(); ui.say(S.apart ? `${NAME[b.dataset.a]}, this one only` : `${NAME[b.dataset.a]} in all copies`); };
+$('#pics').onclick = (e) => { const b = e.target.closest('button'); if (b) pick(b); }; $('#pics').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const L = [...$('#pics').children]; pick(L[(L.indexOf(document.activeElement) + d + 6) % 6]); } };
+for (const f of document.querySelectorAll('[data-n]')) { const k = f.dataset.n; f.onchange = () => { const v = parseFloat(f.value.replace(',', '.')); if (Number.isFinite(v) && v !== S[k]) change(() => set(k, v)); f.value = S[k]; }; f.onkeydown = (e) => { if (e.key === 'Enter') f.onchange(); const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); change(() => set(k, S[k] + d * (e.shiftKey ? 10 : 1))); f.value = S[k]; } }; }
+function leave(id) { const out = S.out.includes(id); change(() => { S.out = out ? S.out.filter((q) => q !== id) : [...S.out, id]; }); ui.say(out ? 'Back again' : 'Left out'); }
+$('#over').addEventListener('click', (e) => { if (e.target.closest('#leave')) { const id = on; on = null; leave(id); [...$('#copies').children].find((c) => c.dataset.id === id)?.focus({ preventScroll: true }); } });
+const spot = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left - ox) / s, (e.clientY - r.top - oy) / s]; };
+cv.addEventListener('pointerdown', (e) => {
+  if (e.button || act || e.target.closest('#leave')) return; const h = e.target.closest('.hd'), c = e.target.closest('.cp'), q = spot(e);
+  if (pen) { act = { p: e.pointerId, k: 'pen', path: [q], was: copy(S) }; }
+  else if (h) { e.preventDefault(); h.focus({ preventScroll: true }); act = { p: e.pointerId, k: h.dataset.k, q, was: copy(S) }; }
+  else if (c) { act = { p: e.pointerId, id: c.dataset.id, q, was: copy(S) }; at = [...$('#copies').children].indexOf(c); }
+  else { if (on) { on = null; draw(); } return; }
+  cv.setPointerCapture(e.pointerId); draw();
+});
+cv.addEventListener('pointermove', (e) => {
+  if (!act) { if (e.target.closest?.('.hd') || $('#over .tag')) extras(places()); return; } if (act.p !== e.pointerId) return; const q = spot(e);
+  if (act.k === 'pen') { const l = act.path.at(-1); if (Math.hypot(q[0] - l[0], q[1] - l[1]) > 6) act.path.push(q); draw(); return; }
+  const dx = q[0] - act.q[0], dy = q[1] - act.q[1], w = act.was; if (!act.went && Math.hypot(dx, dy) * s < 4) return; act.went = true;
+  if (act.k === 'across') set('across', w.across + dx / (D + S.gx)); else if (act.k === 'down') set('down', w.down + dy / (D + S.gy)); else if (act.k === 'gx') set('gx', w.gx + dx); else if (act.k === 'gy') set('gy', w.gy + dy);
+  else if (act.k === 'r') set('r', w.r + Math.hypot(q[0] - S.cx, q[1] - S.cy) - Math.hypot(act.q[0] - S.cx, act.q[1] - S.cy)); else if (act.k === 'n') set('n', w.n + dx / 24);
+  else if (act.k) { const i = +act.k[1]; S.pts[i] = [Math.max(0, Math.min(W, w.pts[i][0] + dx)), Math.max(0, Math.min(H, w.pts[i][1] + dy))]; }
+  else if (S.apart) { const i = S.apart.findIndex((p) => p.id === act.id); S.apart[i].x = w.apart[i].x + dx; S.apart[i].y = w.apart[i].y + dy; on = act.id; }
+  else if (S.how === 'rows') { S.x = w.x + dx; S.y = w.y + dy; } else if (S.how === 'round') { S.cx = w.cx + dx; S.cy = w.cy + dy; } else { S.pts = w.pts.map((p) => [p[0] + dx, p[1] + dy]); if (w.free) S.free = w.free.map((p) => [p[0] + dx, p[1] + dy]); }
+  draw();
+});
+function end(e) {
+  if (!act || act.p !== e.pointerId) return; const a = act; act = null; if (e.type === 'pointercancel') S = a.was;
+  else if (a.k === 'pen') { let P = a.path; for (let k = 0; k < 4; k++) P = P.map((p, i) => (i && i < P.length - 1 ? [0, 1].map((j) => (P[i - 1][j] + 2 * p[j] + P[i + 1][j]) / 4) : p)); if (P.length > 4) { mark(a.was); S.free = P; pen = false; ui.say(`${S.ln} copies along the line`); } }
+  else if (a.went) { mark(a.was); } else if (a.id) { on = on === a.id ? null : a.id; } draw(); if (a.id) $('#copies').children[at]?.focus({ preventScroll: true });
+}
+cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('pointerleave', () => { if (!act) extras(places()); }); $('#over').addEventListener('focusin', (e) => { if (e.target.matches('.hd') && !act) extras(places()); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { if (act) { S = act.was; act = null; } pen = false; on = null; draw(); return; } const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], h = e.target.closest('.hd'), c = e.target.closest('.cp'), n = e.shiftKey ? 10 : 1;
+  if (h && d) { e.preventDefault(); const k = h.dataset.k; change(() => { if (k[0] === 'p') { const i = +k[1]; S.pts[i] = [Math.max(0, Math.min(W, S.pts[i][0] + d[0] * 2 * n)), Math.max(0, Math.min(H, S.pts[i][1] + d[1] * 2 * n))]; } else set(k, S[k] + (k === 'gy' || k === 'down' ? d[0] + d[1] : d[0] - d[1]) * (k === 'r' || k[0] === 'g' ? n : 1)); }); if (k[0] !== 'p') ui.say(String(S[k])); }
+  else if (c && d) { e.preventDefault(); if (S.apart && e.altKey) { const p = S.apart.find((q) => q.id === c.dataset.id); change(() => { p.x += d[0] * n; p.y += d[1] * n; }); return; } const L = $('#copies').children.length, step = !S.apart && S.how === 'rows' ? d[0] + d[1] * S.across : d[0] + d[1]; if (at + step >= 0 && at + step < L) { at += step; on = null; draw(); $('#copies').children[at].focus(); } }
+  else if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); on = on === c.dataset.id ? null : c.dataset.id; draw(); }
+  else if (c && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); if (S.apart) { change(() => { S.apart = S.apart.filter((p) => p.id !== c.dataset.id); }); $('#copies').children[at]?.focus(); } else leave(c.dataset.id); }
+});
+new ResizeObserver(draw).observe(cv); draw();
+</script>
+</body>
+</html>

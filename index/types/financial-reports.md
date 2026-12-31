@@ -3,8 +3,8 @@
 
 Read how the business did, check any figure, and close the month.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: profit and loss, P&L, income statement, balance sheet, general ledger, account transactions, trial balance, journal entry, manual journal, month end close, period close, lock date, flux analysis, variance analysis, budget vs actual, management report.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: financial-reports/income-spread-over-months.
+7 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: profit and loss, P&L, income statement, balance sheet, general ledger, account transactions, trial balance, journal entry, manual journal, month end close, period close, lock date, flux analysis, variance analysis, budget vs actual, management report, deferred revenue, deferred revenue schedule, revenue recognition, revenue recognition waterfall, unearned income, income in advance.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several people finish a month and nobody may change it afterwards: **Period close checklist** (`period-close-checklist`). It shows what is still open and why, and locks the month only when all of it is done.
 - If an accountant books something that has no bill or invoice: **Journal entry form** (`journal-entry-form`). It says all the time how much is missing on which side. Hide it from everybody else.
 - If an owner, lender or board wants reasons, not only figures: **Variance review (flux analysis)** (`variance-review`). It ranks the changes in profit and collects one written cause for each large one.
+- If customers pay up front for a year, a course or a season: **Income spread over months** (`income-spread-over-months`). Each month gets its share, and the page shows how much of the money is not earned yet.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Period close checklist | Is the month finished? | Proof under each check | Good | Checks and the lock | Good | High: real checks and locks |
 | Journal entry form | How do I correct the books? | You write the entry | Poor, for accountants | New entries only | Fair: one card per line | Medium to high |
 | Variance review (flux analysis) | Why did profit change? | Who made the difference | Best: bars and words | The explanations | Good: list, then one line | High: figures by who |
+| Income spread over months | When is prepaid money earned? | A sale opens its months | Fair: one table, plain words | Months, spread, next posting | Fair: table scrolls sideways | Medium: rounding, posted months |
 
 ## Options
 
@@ -58,6 +60,11 @@ Lines with debit and credit that must come out equal; what is missing is always 
 
 Bars lead from last year’s profit to this one; you write why each large change happened. Best for: Month ends where an owner, board, bank or auditor asks for reasons, and outside bookkeepers who report to clients. Avoid when: Nobody reads the explanations, or the books are too young to have something to compare with. In the test: The bars tell the story before any figure is read. Writing reasons one after another has a good pace.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/variance-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/variance-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/variance-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/variance-review.html)
+
+### 7. Income spread over months (`income-spread-over-months`)
+
+Money paid up front, one row per sale and one column per month: earned so far, next, still to come. Best for: Businesses that sell plans, subscriptions, courses or seasons that are paid in advance. Avoid when: Everything is delivered in the month in which it is paid.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/income-spread-over-months.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/income-spread-over-months.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/income-spread-over-months-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/income-spread-over-months.html)
 
 ## Pitfalls
 
@@ -102,6 +109,6 @@ Goals:
 
 ## Often used with it
 
-[Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md)
+[Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=financial-reports. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.json

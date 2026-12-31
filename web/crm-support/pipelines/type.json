@@ -3,7 +3,7 @@
  "name": "Sales pipelines",
  "section": "crm-support",
  "job": "See every open deal, what it needs next, and what will come in.",
- "summary": "Open deals as a board, a table, a to-do list, a stage path, a forecast, or a list of changes.",
+ "summary": "Open deals as a board, table, to-do list or stage path, two forecasts, what changed, and why deals were lost.",
  "usefulness": 62,
  "aka": [
   "deal board",
@@ -20,7 +20,17 @@
   "pipeline review",
   "pipeline waterfall",
   "lost reasons",
-  "stage gates"
+  "stage gates",
+  "win loss analysis",
+  "win and loss report",
+  "win rate",
+  "closed lost reasons",
+  "loss reasons report",
+  "sales forecast board",
+  "forecast report",
+  "forecast categories",
+  "commit and best case",
+  "forecast by rep"
  ],
  "tags": [
   "sales",
@@ -59,9 +69,19 @@
    "because": "Moving a deal to another month changes both totals at once and says by how much."
   },
   {
+   "if": "A sales lead has to give one number for the team and stand by it",
+   "use": "sure-likely-possible",
+   "because": "Three sums per person show how firm it is, and your own figure stands beside them."
+  },
+  {
    "if": "A team meets every week to go through the pipeline",
    "use": "what-changed",
    "because": "The two totals and every step between them are on the first screen, with the deals behind each."
+  },
+  {
+   "if": "You want to know what loses deals, and whose or which size",
+   "use": "why-won-or-lost",
+   "because": "Reasons for won and lost stand side by side, with the deals behind each."
   }
  ],
  "compare": {
@@ -121,6 +141,22 @@
     "Lists deals that stood still",
     "Good, bars lie flat",
     "High: needs a history"
+   ],
+   "why-won-or-lost": [
+    "Why do we win or lose?",
+    "None open, only closed ones",
+    "Add a missing reason",
+    "No, it looks back",
+    "Good, reasons above each other",
+    "Medium: needs reasons kept"
+   ],
+   "sure-likely-possible": [
+    "How firm is the number?",
+    "Those of one opened person",
+    "Drag, menu or keys",
+    "No",
+    "Good, a block per person",
+    "High: sums, own figures, history"
    ]
   }
  },
@@ -133,7 +169,10 @@
   "Warning about missing details instead of holding the deal back",
   "Months, quarters or weeks as forecast columns",
   "Leads kept in their own list until they are worth a deal",
-  "The same views for hiring, grants, property or student places, with other stage names"
+  "The same views for hiring, grants, property or student places, with other stage names",
+  "Reasons over time as a line for each, when you have years of deals",
+  "Other words for the three columns: commit, best case, pipeline",
+  "Won deals as a first column that cannot be changed"
  ],
  "pitfalls": [
   "Won and Lost as two more columns that grow for ever. Take closed deals off the board and keep them in a list.",
@@ -146,7 +185,9 @@
   "Counting deals whose close date has passed. They have to get a new date before they count.",
   "Reading 29 Mar as last March when somebody types a close date in December. Without a year, take the next one.",
   "Free text as the only answer to why a deal was lost. Nobody can count it.",
-  "A forecast that mixes signed deals and hopes in one number."
+  "A forecast that mixes signed deals and hopes in one number.",
+  "A win rate of 100% from two deals. Write 2 of 2 until there are enough.",
+  "Letting the sum overwrite the figure the lead wrote. Keep both, and say which is which."
  ],
  "usedIn": [
   "crm-screen",
@@ -282,6 +323,22 @@
    "publisher": "Salesforce",
    "howUsed": "A chart of how the pipeline changed over a chosen time, with metrics for increased and decreased deals that filter the list. Basis for what-changed.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Pipeline analysis",
+   "url": "https://www.odoo.com/documentation/18.0/applications/sales/crm/performance/win_loss.html",
+   "publisher": "Odoo",
+   "howUsed": "Won and lost deals grouped by reason, salesperson or stage, as a chart, a pivot or a list. Basis for why-won-or-lost, with the lost reasons of Pipedrive.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Use the forecast tool",
+   "url": "https://knowledge.hubspot.com/forecast/use-the-forecast-tool",
+   "publisher": "HubSpot",
+   "howUsed": "Forecast per person and team, deals grouped by forecast category, and a figure that a person submits beside the sum. Basis for sure-likely-possible.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -985,6 +1042,228 @@
     "nothing-changed"
    ],
    "height": 900,
+   "width": "full",
+   "apps": [
+    "crm",
+    "analytics"
+   ]
+  },
+  {
+   "id": "why-won-or-lost",
+   "name": "Win and loss report by reason",
+   "usefulness": 41,
+   "idea": "Closed deals: reasons for won and lost side by side. Press one to see its deals.",
+   "bestFor": "Owners and sales leads who look back once a month or quarter and want to change something: price, speed, or who takes which deal.",
+   "avoidWhen": "Fewer than about ten deals are closed in the period, or nobody writes down why.",
+   "tradeoffs": {
+    "gains": [
+     "Shows what to change, not only the result",
+     "Person and size show where a reason comes from",
+     "Missing reasons can be filled in on the spot"
+    ],
+    "costs": [
+     "Reasons are what the seller thinks",
+     "Small numbers look like patterns",
+     "Needs a short fixed list of reasons, also for won deals"
+    ]
+   },
+   "seenIn": [
+    "Pipedrive",
+    "Odoo"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: Why deals were won or lost, 17 of 35 deals won, 49%, a choice of period, and bars by deals or by dollars",
+     "Two columns: 17 won with their sum, 18 lost with theirs. Below each, one row per reason: name, number, dollars, and a bar",
+     "No reason given comes last among the lost, in the warning colour",
+     "Two small tables: by person and by size, with won, lost, win rate and the reason they most often lose for",
+     "The deals behind it all: company, result, reason, owner, day closed, value"
+    ],
+    "flow": [
+     "Compare the two columns: what wins, what loses?",
+     "Press Price too high: the row is marked and the list below shows its 5 deals",
+     "Press a person or a size: everything above and below counts only those deals. A chip says so and takes it away again",
+     "Add a reason to a deal that has none, right in the list: the bars follow, with Undo"
+    ],
+    "behaviour": [
+     "All bars share one scale, so won and lost can be compared",
+     "Reasons are sorted by the figure shown, deals or dollars; No reason given is always last",
+     "One reason, one person and one size can be chosen together. The second press on the same one lets go",
+     "The table by person keeps all people when one is chosen, and follows the chosen size, and the other way round",
+     "With fewer than 5 deals the win rate is written 1 of 3, never as a percentage",
+     "A reason is named for a person only when it leads and came up at least twice",
+     "The list shows the 6 newest deals and Show all 35; with a reason chosen it shows all of them",
+     "Deals count on the day they were closed, in the value they had then"
+    ],
+    "states": [
+     "Three months, all deals",
+     "A reason chosen",
+     "One person chosen",
+     "Few deals: 1 of 3 and Too few to compare",
+     "Bars in dollars",
+     "Deals without a reason",
+     "No deals closed yet"
+    ],
+    "keyboard": [
+     "Tab: through reasons, people, sizes, then the list",
+     "Enter or Space: choose or let go",
+     "The focus stays on what was pressed"
+    ],
+    "phone": "Won stands above lost, then the two tables without their last column, then the deals as cards. Pressing a reason jumps to its deals.",
+    "a11y": [
+     "Each reason is a toggle button whose name has the number and the sum",
+     "The bars are decoration: all figures are in words beside them",
+     "What was chosen and how many deals are left is announced"
+    ],
+    "copy": [
+     "17 of 35 deals won, 49%",
+     "No reason given",
+     "Lost most often because"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same, one column; a reason opens its deals"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Win rate of the quarter and the top reason on each side, in the sales office"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "Once a month: the win rate, the reason that grew most, and one link"
+    }
+   ],
+   "alternatives": [
+    "what-changed",
+    "asks-at-the-door",
+    "sure-likely-possible"
+   ],
+   "states": [
+    "default",
+    "reason-open",
+    "one-person",
+    "few-deals",
+    "in-dollars",
+    "no-reason",
+    "nothing-closed"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "crm",
+    "analytics"
+   ]
+  },
+  {
+   "id": "sure-likely-possible",
+   "name": "Forecast by person: sure, likely, possible",
+   "usefulness": 43,
+   "idea": "One row per seller with three sums that add up. Drag a deal to likely or sure.",
+   "bestFor": "Teams of 3 to 12 sellers whose lead tells somebody else a number every week or month and has to stand by it.",
+   "avoidWhen": "One person sells, or nobody asks for a number. Then the forecast by close date is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Says how firm the number is, and whose it is",
+     "Moving one deal shows the effect on person and team",
+     "The lead’s own judgement has its place beside the sum"
+    ],
+    "costs": [
+     "Three words mean different things until the team agrees",
+     "Deals have to be sorted by hand every week",
+     "Says less about the month a deal will come in"
+    ]
+   },
+   "seenIn": [
+    "HubSpot"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: Sales forecast, the lead’s figure against the goal and what is left, and a choice of month or quarter",
+     "Table heads: Person, Sure, Likely, Possible, Your figure, each with a line that says what it means",
+     "Row per person: arrow, face, name and goal, the three sums with the number of deals, and a money field",
+     "Opened row: the deals as cards under their own sum: company, value, closing day, and a menu",
+     "Last row: the team, with the same sums and its own figure"
+    ],
+    "flow": [
+     "Read the row: 7,300 sure, 82,100 likely, 65,700 possible",
+     "Open the person and go through the deals together",
+     "Drag a deal to another column, or choose it from the card’s menu. Both sums change at once and say what they were",
+     "Write your own figure beside the sums, such as 45k, when you know better. The team’s figure follows"
+    ],
+    "behaviour": [
+     "Each deal is in one column only, so the three sums never count a deal twice",
+     "At first the column follows the stage: Negotiation is sure, Proposal sent is likely, earlier is possible. Moving by hand wins",
+     "Your figure is the same as sure until you write one, and the page says which it is. Back to sure takes it away",
+     "The team’s figure adds up the figures above it until you write one there",
+     "A written figure does not change when deals move",
+     "The field reads 45000, 45,000 and 45k. Empty means back to sure",
+     "Each period has its own figures and goals",
+     "Changed sums show “was $82,100” until the page is opened again",
+     "A deal cannot be dragged to another person",
+     "Other currencies count at today’s rate; the card shows the original amount"
+    ],
+    "states": [
+     "First person open",
+     "All closed",
+     "A deal moved: both sums say what they were",
+     "Seller’s own view: only their row, the lead’s figure to read",
+     "No deals in this period"
+    ],
+    "keyboard": [
+     "Tab: to a person, a deal or a figure",
+     "Arrow keys: between deals and columns",
+     "Shift + left or right: make a deal more or less sure",
+     "Enter on a deal: its menu"
+    ],
+    "phone": "Each person is a block: name, the three sums in a row, your figure. Opened, the deals follow in three groups below each other. Deals move with the menu, which opens as a sheet; there is no dragging.",
+    "a11y": [
+     "A real table with heads; each card is named with company, value and column",
+     "A move is announced with its Undo, and the focus stays on the deal",
+     "Dragging always has the menu and the keys beside it"
+    ],
+    "copy": [
+     "Sure: will sign, only the date is open. Likely: said yes to the price. Possible: still deciding",
+     "Same as sure. You wrote this",
+     "$154,400 to go"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Blocks per person; the menu moves a deal"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Team: 87,900 sure, 183,460 likely. Your figure is 125,600.”"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "stat-tiles-on-watch",
+     "how": "Sure against the goal, for the team"
+    }
+   ],
+   "alternatives": [
+    "what-will-come-in",
+    "table-by-stage",
+    "what-changed"
+   ],
+   "states": [
+    "default",
+    "deal-moved",
+    "all-closed",
+    "seller",
+    "no-deals"
+   ],
+   "height": 820,
    "width": "full",
    "apps": [
     "crm",

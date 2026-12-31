@@ -3,7 +3,7 @@
 
 Mark each job as Urgent, Normal or Can wait. When runs get short, the last kind pauses until the reset.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Many jobs, automations or agents that share an allowance and come and go, so that nobody wants to keep them in order.

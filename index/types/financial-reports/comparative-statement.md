@@ -3,7 +3,7 @@
 
 The statement with last year, last month or the plan beside it, and large changes marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
 Rebuild it with the product's own components. 
 
 - Best for: Monthly reviews by an owner, manager or board who ask what is different this time

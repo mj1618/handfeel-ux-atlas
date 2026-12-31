@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First free office nearby</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul, dl, dd { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, 880px); padding: 32px 24px; }
+  .head { padding: 20px 24px; border-bottom: 1px solid var(--line); } .need { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 14px; }
+  .body { padding: 20px 24px 24px; } .sortbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 4px; } .sortbar h2, .part h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .offices { padding: 0; list-style: none; } .offices > li { border-bottom: 1px solid var(--line); } .offices > li:last-child { border-bottom: 0; }
+  .office { display: grid; grid-template-columns: minmax(0, 1fr) 190px 112px; gap: 4px 20px; align-items: center; padding: 16px 0; } .office b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .office small, .fine { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .office .gain { color: var(--text); } .office .ui-btn { justify-self: end; }
+  .walk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 16px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); }
+  .times { display: grid; gap: 12px; padding: 0 0 20px; } .times h3 { margin-bottom: 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .times div > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .slot { min-height: 40px; padding: 0 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: var(--fw-medium) 14px/20px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; } .slot:hover { border-color: var(--accent); background: var(--wash-accent); }
+  .visit { display: grid; grid-template-columns: 300px minmax(0, 1fr); } .visit > .is-when { display: grid; gap: 14px; align-content: start; justify-items: start; padding: 24px; border-right: 1px solid var(--line); } .when { font: var(--fw-strong) 20px/28px var(--font-display); } .part { display: grid; gap: 14px; align-content: start; padding: 24px; }
+  .papers { padding: 0; list-style: none; } .papers li { padding: 12px 0; border-top: 1px solid var(--line); } .papers li:last-child { border-bottom: 1px solid var(--line); } .papers .fine { margin: 4px 0 0 28px; } .you { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; } .go { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+  .done { display: grid; gap: 16px; justify-items: start; padding: 32px 24px; } .done .number { font: var(--fw-strong) 72px/76px var(--font-display); letter-spacing: -.03em; } .done > .papers { width: min(480px, 100%); } .end { margin-top: 12px; }
+  @media (max-width: 700px) { .visit { grid-template-columns: minmax(0, 1fr); } .visit > .is-when { padding: 20px 16px; gap: 8px; border-right: 0; border-bottom: 1px solid var(--line); } }
+  @media (max-width: 640px) {
+    .wrap { padding: 0; } .book.ui-card { border-width: 0 0 1px; border-radius: 0; min-height: 100vh; } .head, .body, .part, .done { padding: 16px; } .need, .you { grid-template-columns: minmax(0, 1fr); gap: 12px; } .slot { min-height: 44px; } .sortbar .ui-segment { flex: 1 1 100%; } .sortbar .ui-segment button { flex: 1; } .end { padding: 0 16px 20px; }
+    .office { grid-template-columns: minmax(0, 1fr) auto; } .office > :first-child { grid-column: 1 / -1; } .go .ui-btn { flex: 1 1 100%; } .walk .ui-btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap"><section class="book ui-card" id="book" aria-label="Book a visit"></section><p class="fine end">Example data. Which papers you need depends on where you live.</p></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, today = D.today(), ic = ui.icon, st = ui.state;
+const day = (d, long = true) => `${D.DAYS[d.getDay()].slice(0, long ? undefined : 3)} ${d.getDate()} ${long ? D.MONTHS[d.getMonth()] : D.MONTHS[d.getMonth()].slice(0, 3)}`, tm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const away = (n) => (n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 14 ? `in ${n} days` : `in ${Math.round(n / 7)} weeks`);
+/* what each service takes, and the papers it needs */
+const PHOTO = ['A photo of your face', 'Not older than 6 months. You can take one at the office for $12.'], OLD = ['Your old card or passport', 'Lost it? Bring the loss report, or make one at the desk.'], HOME = ['Proof of your address', 'A bill or rental contract from the last 3 months, on paper or on your phone.'], MONEY = (n) => [`$${n} by card`, 'You pay at the desk. No cash.'];
+const SERVICES = {
+  id: { name: 'Renew an identity card', len: 15, papers: [OLD, PHOTO, MONEY(38)] },
+  passport: { name: 'Renew a passport', len: 20, papers: [OLD, PHOTO, HOME, MONEY(95)] },
+  address: { name: 'Register a new address', len: 10, papers: [['Your identity card', 'Everybody who moves with you brings one.'], HOME] },
+  drive: { name: 'Take a driving test', len: 45, papers: [['Your learner permit', 'It must still be valid on the day.'], ['Glasses or lenses', 'If your permit says you need them.'], MONEY(60)] } };
+/* offices: distance, and for each service how many days until the first free one. No entry = not done there */
+const OFFICES = [
+  { id: 'fitz', name: 'Fitzroy Town Hall', at: '201 Napier Street', km: 0.8, first: { id: 15, passport: 22, address: 8 } },
+  { id: 'carl', name: 'Carlton Service Centre', at: '88 Lygon Street', km: 2.1, first: { id: 8, passport: 15, address: 2, drive: 46 }, queue: [12, 50, 47] },
+  { id: 'brun', name: 'Brunswick Library Desk', at: '12 Dawson Street', km: 4.6, first: { id: 2, address: 1 } },
+  { id: 'foot', name: 'Footscray Service Centre', at: '61 Paisley Street', km: 8.3, first: { id: 1, passport: 3, address: 1, drive: 43 }, queue: [4, 15, 23] },
+  { id: 'pres', name: 'Preston Civic Offices', at: '284 High Street', km: 9.0, first: { id: 9, passport: 8, address: 4 } }];
+const S = { svc: 'id', near: 'Fitzroy', sort: 'soon', open: null, pick: null, view: 'list', have: new Set(), queue: null, wish: false };
+if (st === 'no-time-soon') S.svc = 'drive'; if (st === 'nearest-first') S.sort = 'near'; if (st === 'times-open') S.open = 'brun';
+const svc = () => SERVICES[S.svc], off = (id) => OFFICES.find((o) => o.id === id), open_ = (d) => d.getDay() % 6 && D.iso(d) !== '2027-01-01', firstDay = (o) => { let d = D.addDays(today, o.first[S.svc]); while (!open_(d)) d = D.addDays(d, 1); return d; };
+const days = (o) => Math.round((firstDay(o) - today) / 864e5);
+/* three days with times; the first one has few, as it fills up first */
+function times(o) { const out = []; let d = firstDay(o); for (let n = 0; n < 3; d = D.addDays(d, 1)) { if (!open_(d)) continue; const k = Math.round(o.km * 10) + n; out.push([d, [560, 600, 640, 690, 780, 820, 870, 920, 960].filter((_, i) => (i + k) % (n ? 2 : 4) === 0)]); n++; } return out; }
+const start = (o) => times(o)[0][1][0];
+function list() {
+  const can = OFFICES.filter((o) => o.first[S.svc] !== undefined), not = OFFICES.filter((o) => o.first[S.svc] === undefined), near = [...can].sort((a, b) => a.km - b.km)[0];
+  const l = [...can].sort((a, b) => (S.sort === 'soon' ? days(a) - days(b) || a.km - b.km : a.km - b.km)), late = Math.min(...can.map(days)) > 30;
+  $('#list').innerHTML = `<div class="sortbar"><h2 id="found" tabindex="-1">${many(can.length, 'office')} within 10 km</h2><span class="ui-segment" role="group" aria-label="Order" id="sort"><button type="button" data-value="soon" aria-pressed="${S.sort === 'soon'}">Soonest first</button><button type="button" data-value="near" aria-pressed="${S.sort === 'near'}">Nearest first</button></span></div>
+    ${late ? `<div class="walk"><span><b>Nothing free in the next 4 weeks.</b> People often cancel.</span><button class="ui-btn" type="button" id="wish" ${S.wish ? 'aria-disabled="true"' : ''}>${S.wish ? 'We will text you' : 'Text me if one gets free'}</button></div>` : ''}
+    <ul class="offices">${l.map((o) => { const n = days(o), less = days(near) - n, is = S.open === o.id; return `<li data-o="${o.id}"><div class="office"><div><b>${o.name}</b><small>${o.km.toFixed(1)} km, ${o.at}</small></div><div><b>${day(firstDay(o), false)}, ${tm(start(o))}</b><small class="${less > 0 ? 'gain' : ''}">${away(n)}${o === near ? ', your nearest' : less > 0 ? `, ${many(less, 'day')} sooner` : ''}</small></div><button class="ui-btn ${is ? 'ui-btn--fold' : ''}" type="button" data-open="${o.id}" aria-expanded="${is}" aria-label="${is ? 'Hide' : 'See'} times, ${o.name}">${is ? 'Hide times' : 'See times'}</button></div>
+      ${is ? `<div class="times">${times(o).map(([d, t]) => `<div><h3>${day(d)}</h3><div>${t.map((m) => `<button class="slot" type="button" data-t="${D.iso(d)} ${m}" aria-label="${day(d)}, ${tm(m)}">${tm(m)}</button>`).join('')}</div></div>`).join('')}</div>` : ''}
+      ${o.queue && S.svc !== 'drive' && (is || S.sort === 'soon' && days(o) < 2) ? `<div class="walk"><span>Or go today without a time: ${o.queue[0]} people wait, about ${o.queue[1]} minutes.</span><button class="ui-btn ui-btn--sm" type="button" data-q="${o.id}">Take a number</button></div>` : ''}</li>`; }).join('')}</ul>
+    ${not.length ? `<p class="fine" style="margin-top:12px">Not done at ${not.map((o) => o.name).join(' or ')}.</p>` : ''}`;
+}
+function draw(to) {
+  const b = $('#book'), o = S.pick && off(S.pick.o);
+  if (S.view === 'list') {
+    b.innerHTML = `<header class="head"><h1 class="ui-title">Book a visit to an office</h1><div class="need"><div class="ui-field"><label class="ui-label" for="svc">What do you need?</label><span class="ui-select"><select id="svc">${Object.entries(SERVICES).map(([k, x]) => `<option value="${k}" ${k === S.svc ? 'selected' : ''}>${x.name}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="near">Near</label><div class="ui-control">${ic('map-pin')}<input class="ui-input" id="near" value="${ui.escape(S.near)}" autocomplete="postal-code"></div></div></div></header><div class="body" id="list"></div>`; list();
+  } else if (S.view === 'queue') {
+    b.innerHTML = `<div class="done"><p>${o.name}, today</p><h1 class="number" tabindex="-1" aria-label="Your number is A ${o.queue[2]}">A ${o.queue[2]}</h1><p>${o.queue[0]} people before you, about ${o.queue[1]} minutes. We text you when 3 are left.</p><h2 class="ui-title">Bring with you</h2><ul class="papers">${svc().papers.map(([a, c]) => `<li><b>${a}</b><p class="fine" style="margin-left:0">${c}</p></li>`).join('')}</ul><button class="ui-btn ui-btn--lg" type="button" data-back>Give the number back</button></div>`;
+  } else {
+    const d = D.fromIso(S.pick.d), when = `${day(d)}, ${tm(S.pick.m)}`, papers = svc().papers;
+    b.innerHTML = S.view === 'done' ? `<div class="done"><h1 class="ui-title" tabindex="-1">Booked: ${when}</h1><p>${o.name}, ${o.at}. Come 5 minutes early.</p><h2 class="ui-title" style="font-size:16px">Bring with you</h2><ul class="papers">${papers.map(([a, c]) => `<li><b>${a}</b><p class="fine" style="margin-left:0">${c}</p></li>`).join('')}</ul><p class="fine">We text this list to you now, and again the day before.</p><div class="go"><button class="ui-btn ui-btn--lg" type="button" onclick="ui.toast('Added to your calendar, with the list')">Add to calendar</button><button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" data-back>Change</button></div></div>`
+      : `<div class="visit"><div class="is-when"><button class="ui-btn ui-btn--ghost" type="button" data-back style="margin-left:-10px">${ic('arrow-left')}Other times</button><p class="when">${when}</p><p>${o.name}<br>${o.at}, ${o.km.toFixed(1)} km</p><p class="fine">${svc().name}, about ${svc().len} minutes. Held for you until 9:50 am.</p></div>
+      <form class="part" id="form" novalidate><div><h2 tabindex="-1" id="bring">What to bring</h2><p class="fine">Tick what you have. Without these the visit has to be repeated.</p></div><ul class="papers">${papers.map(([a, c], i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-p="${i}" ${S.have.has(i) ? 'checked' : ''}><span>${a}</span></label><p class="fine">${c}</p></li>`).join('')}</ul><div class="you"><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autocomplete="name"></div><div class="ui-field"><label class="ui-label" for="tel">Mobile</label><input class="ui-input" id="tel" type="tel" autocomplete="tel"></div></div><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="ok">Book this visit</button></div><p class="fine" id="miss" role="status"></p></form></div>`; miss();
+  }
+  if (to) { const n = $(to); n?.focus({ focusVisible: false }); if (S.view !== 'list') { ui.settle(b); scrollTo(0, 0); } }
+}
+function miss() { const l = svc().papers.length - S.have.size, m = $('#miss'); if (m) m.textContent = l ? `${many(l, 'thing')} still to find. You can book now and look later.` : 'You have everything.'; }
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#sort')) { S.sort = e.detail.value; list(); $(`#sort [data-value="${S.sort}"]`).focus(); } });
+$('#book').addEventListener('change', (e) => { const t = e.target; if (t.id === 'svc') { S.svc = t.value; S.open = null; S.have.clear(); list(); ui.say($('#found').textContent); } if (t.id === 'near') { S.near = t.value; ui.toast('The demo only knows offices around Fitzroy'); } if (t.dataset.p) { S.have[t.checked ? 'add' : 'delete'](+t.dataset.p); miss(); } });
+$('#book').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.open) { S.open = S.open === d.open ? null : d.open; list(); $(`[data-open="${d.open}"]`).focus({ focusVisible: false }); }
+  else if (d.t) { const [i, m] = d.t.split(' '); S.pick = { o: b.closest('[data-o]').dataset.o, d: i, m: +m }; S.view = 'visit'; draw('#bring'); }
+  else if (d.q) { S.pick = { o: d.q }; S.view = 'queue'; draw('h1'); }
+  else if ('back' in d) { const from = S.pick.o; S.view = 'list'; draw(); $(`[data-open="${from}"]`)?.focus({ focusVisible: false }); }
+  else if (b.id === 'wish' && !S.wish) { S.wish = true; list(); $('#wish').focus(); }
+});
+$('#book').addEventListener('submit', (e) => { e.preventDefault(); let bad = null; [['#nm', 'Add your name'], ['#tel', 'Add a mobile number, so we can send the list']].forEach(([k, t]) => { const i = $(k), f = i.closest('.ui-field'); $('.ui-error', f)?.remove(); const no = !i.value.trim(); i.setAttribute('aria-invalid', no); if (no) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${i.id}-e">${ic('alert', 'sm')}<span>${t}</span></p>`); i.setAttribute('aria-describedby', `${i.id}-e`); bad ??= i; } }); if (bad) return bad.focus(); S.view = 'done'; draw('h1'); });
+if (['papers', 'booked'].includes(st)) { const o = off('brun'); S.pick = { o: 'brun', d: D.iso(firstDay(o)), m: start(o) }; S.open = 'brun'; S.view = st === 'papers' ? 'visit' : 'done'; if (st === 'papers') S.have.add(0); } if (st === 'queue-number') { S.pick = { o: 'foot' }; S.view = 'queue'; }
+draw();
+</script>
+</body>
+</html>

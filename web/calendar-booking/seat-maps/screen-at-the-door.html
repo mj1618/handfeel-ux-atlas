@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting room door screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; } h1, h2, p, ol { margin: 0; } h1:focus { outline: 0; }
+  .door { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 100vh; min-height: 100dvh; }
+  .now { --ink: var(--surface); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 24px; min-width: 0; padding: 32px 40px 40px; color: var(--ink); background: var(--good); } .now[data-is="taken"] { background: var(--bad); } .now[data-is="check"] { background: var(--warn); } .now[data-is="cut"] { --ink: var(--text); background: var(--surface-2); }
+  .now__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; } .now__top b { display: block; font: var(--fw-strong) 28px/34px var(--font-display); letter-spacing: -.015em; } .now__top p { font-size: var(--fs-16); line-height: 24px; } .now__top time { font: var(--fw-strong) 28px/34px var(--font-display); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .now__say { align-self: center; min-width: 0; } .now h1 { font: var(--fw-strong) clamp(60px, 11vw, 136px)/1 var(--font-display); letter-spacing: -.045em; } .now h1.is-long { font-size: clamp(44px, 7vw, 84px); letter-spacing: -.035em; } .now__say p { margin-top: 14px; font-size: clamp(22px, 2.8vw, 34px); line-height: 1.25; } .now__say p + p { margin-top: 8px; font-size: 18px; line-height: 26px; }
+  .do h2 { margin-bottom: 10px; font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); } .do__row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .key { flex: 1 1 120px; min-width: 0; min-height: 72px; padding: 10px 16px; border: 2px solid var(--surface); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: var(--fw-strong) 20px/26px var(--font-ui); cursor: pointer; } .key:active { transform: translateY(1px); } .key.is-quiet { background: none; border-color: currentColor; color: var(--ink); } .key:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .day { min-width: 0; padding: 32px 24px; background: var(--surface); } .day h2 { margin-bottom: 12px; font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); } .day ol { padding: 0; list-style: none; } .day li { display: grid; gap: 1px; padding: 12px; border-top: 1px solid var(--line); font-size: var(--fs-16); line-height: 22px; overflow-wrap: anywhere; } .day li small { font-size: 14px; line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .day li.is-past { color: var(--text-muted); } .day li.is-now { border-radius: var(--r-md); background: var(--surface-2); border-color: transparent; } .day li.is-now + li { border-color: transparent; } .day li.is-now b::after { content: " (now)"; font-weight: var(--fw-regular); }
+  .near { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line-press); font-size: var(--fs-16); line-height: 22px; } .near small { display: block; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 860px) { .door { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; } .now { min-height: 76vh; padding: 20px 20px 24px; } .day { padding: 20px 12px 28px; } .day h2, .near { margin-inline: 12px; } }
+  @media (max-width: 480px) { .now__top b, .now__top time { font-size: 22px; line-height: 28px; } .key { flex-basis: calc(50% - 6px); min-height: 64px; font-size: 18px; padding-inline: 8px; } }
+</style>
+</head>
+<body>
+<main class="door"><section class="now" id="now" aria-label="This room now"></section><aside class="day" id="day" aria-label="Today in this room"></aside></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, s = ui.state;
+/* The same room and day as in the other room options. Hours are decimals: 14.5 is 2:30 pm. */
+const SHUT = 18, tm = (h) => { const m = Math.round(h * 60), q = Math.floor(m / 60); return `${(q + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${q < 12 ? 'am' : 'pm'}`; }, long = (h) => { const m = Math.round(h * 60); return m < 60 ? `${m} minutes` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
+const clock = { taken: 16.4, 'check-in': 16.05, 'given-away': 16 + 11 / 60, 'nearly-taken': 15 + 48 / 60, 'last-minutes': 16 + 53 / 60 }[s] ?? 14 + 40 / 60;
+const S = { t: clock, list: [[9, 10.5, 'Sales stand-up', 'Theo Lindqvist', true], [13, 14, 'Private meeting', '', true], [16, 17, 'Budget review', 'Priya Raghunathan', ['taken', 'last-minutes'].includes(s)]], wait: 7 * 60, gone: s === 'given-away' };
+if (S.gone) S.list.pop(); if (s === 'last-minutes') S.list.push([17, 17.5, 'Supplier call', 'Omar Haddad', false]);
+const cur = () => S.list.find((x) => x[0] <= S.t + .001 && x[1] > S.t + .001), next = () => S.list.filter((x) => x[0] > S.t + .001).sort((a, b) => a[0] - b[0])[0], mmss = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const first = (n) => n.split(' ')[0];
+function draw(to) {
+  const c = cur(), n = next(), end = n ? n[0] : SHUT, spare = end - S.t, el = $('#now'), cut = s === 'offline', is = cut ? 'cut' : !c ? 'free' : c[4] ? 'taken' : 'check';
+  el.dataset.is = is; const key = (d, t, q = '') => `<button class="key ${q}" type="button" data-do="${d}">${t}</button>`; let big, lines, does = '', long_ = false;
+  if (cut) { long_ = true; big = 'No connection'; lines = `<p>Last seen at 2:12 pm: free until ${tm(end)}</p><p>Look in your calendar, or knock. Booking works again by itself.</p>`; }
+  else if (is === 'free') {
+    const o = [.25, .5, 1].filter((x) => x < spare - .02); big = 'Free'; lines = `<p>${spare < .4 ? `For ${long(spare)} only` : `Until ${tm(end)}`}</p>${S.gone ? '<p>Nobody checked in for Budget review, so the room is free again.</p>' : ''}`;
+    does = `<h2>Book now</h2><div class="do__row">${o.map((x) => key(`book ${x}`, x === 1 ? '1 hour' : `${x * 60} min`)).join('')}${key(`book ${spare}`, `Until ${tm(end)}`)}</div>`;
+  } else if (is === 'check') { long_ = true; big = `${esc(c[2])}, ${tm(c[0])}`; lines = `<p>${esc(c[3])}, are you here?</p><p>Check in within <b class="ui-num" id="left">${mmss(S.wait)}</b>, or the room becomes free for others.</p>`; does = `<div class="do__row">${key('in', 'Check in')}${key('drop', 'We do not need it', 'is-quiet')}</div>`; }
+  else { const more = c[1] + .25 <= (n ? n[0] : SHUT) + .001; big = 'Taken'; lines = `<p>Until ${tm(c[1])}</p><p>${esc(c[2])}${c[3] ? `, ${esc(c[3])}` : ''}${c[1] - S.t < .2 && n ? `. Next: ${esc(n[2])} at ${tm(n[0])}` : ''}</p>`; does = `<div class="do__row">${more ? key('more', '15 min longer', 'is-quiet') : ''}${key('end', 'End now', 'is-quiet')}</div>`; }
+  el.innerHTML = `<div class="now__top"><div><b>Harbour</b><p>6 seats, level 3</p></div><time>${tm(S.t)}</time></div><div class="now__say" role="status"><h1 class="${long_ ? 'is-long' : ''}" tabindex="-1">${big}</h1>${lines}</div><div class="do">${does}</div>`;
+  const items = [...S.list].sort((a, b) => a[0] - b[0]); $('#day').innerHTML = `<h2>Today</h2><ol>${items.map((x) => `<li class="${x[1] <= S.t + .001 ? 'is-past' : x === c ? 'is-now' : ''}"><b>${esc(x[2])}</b><small>${tm(x[0])} to ${tm(x[1])}${x[3] ? `, ${esc(x[3])}` : ''}</small></li>`).join('')}</ol>${is === 'taken' ? '<div class="near"><b>Need a room now?</b><small>Juno, 4 seats, is free until 6:00 pm. 2 min walk, level 3.</small></div>' : ''}`;
+  if (to) { ui.settle(el); $(to)?.focus({ preventScroll: true, focusVisible: false }); }
+}
+const back = (text, was) => ui.toast(text, { at: 'top', action: 'Undo', onAction() { S.list = was; draw('h1'); } });
+$('#now').addEventListener('click', (e) => {
+  const [d, v] = (e.target.closest('[data-do]')?.dataset.do ?? '').split(' '), c = cur(), was = S.list.map((x) => [...x]); if (!d) return;
+  if (d === 'book') { S.gone = false; S.list.push([S.t, S.t + +v, 'Booked at the door', '', true]); back(`Harbour is yours until ${tm(S.t + +v)}`, was); }
+  if (d === 'in') { c[4] = true; ui.toast('Checked in', { at: 'top', kind: 'good' }); }
+  if (d === 'more') { c[1] += .25; back(`Yours until ${tm(c[1])}`, was); }
+  if (d === 'end') { if (S.t - c[0] < .02) S.list = S.list.filter((x) => x !== c); else c[1] = S.t; back('The room is free for others', was); }
+  if (d === 'drop') { S.list = S.list.filter((x) => x !== c); back('The room is free for others', was); }
+  draw('h1');
+});
+/* the check-in time runs down in view; at zero the room is given away */
+setInterval(() => { const c = cur(), l = $('#left'); if (hf.paused || !l || !c) return; S.wait--; if (S.wait > 0) { l.textContent = mmss(S.wait); return; } S.list = S.list.filter((x) => x !== c); S.gone = true; S.t = 16 + 11 / 60; draw(); }, 1000);
+draw();
+</script>
+</body>
+</html>

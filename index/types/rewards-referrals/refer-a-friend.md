@@ -72,6 +72,7 @@ Link and email under each other. Each friend is a block: name, then state and da
 - phone: Share opens the system share sheet with the message and the link. See [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
 - email: The invitation itself: from whom, how much, until when, one button.
 - kiosk: A poster or receipt with a code to scan that carries the inviter's number.
+- Equivalent to [Referral invitation email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/invitation-from-a-friend.md) in Newsletters and promotion emails: A friend’s name and own words come first, then what you both get and one button.
 
 ## Also consider
 

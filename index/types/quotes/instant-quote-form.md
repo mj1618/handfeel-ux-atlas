@@ -3,7 +3,7 @@
 
 Answer a few questions and watch a price range get narrower beside them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 - Best for: Websites of trades, movers, cleaners, printers and insurers, before anybody has talked.
@@ -87,6 +87,7 @@ One column with answers under each other. Range, number of answers and the next 
 - [Pricing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
 - Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
 - Alternative to [Estimate while you answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
+- Alternative to [Price from an uploaded drawing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/price-from-an-uploaded-file.md): Upload a drawing, choose material and number, and see the price. What cannot be made is marked on it.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Named scenarios to switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { width: 100%; max-width: 1280px; margin-inline: auto; gap: var(--sp-5); } .page > * { min-width: 0; }
+  h2, p { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; } .bad { color: var(--bad); }
+  /* ---- this option ---- */
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .bar .ui-segment { margin-left: auto; }
+  .pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--sp-3); } .pk { display: grid; gap: 2px; padding: 12px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .pk:hover { background: var(--wash-1); } .pk[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .pk b { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .pk b span { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .pk strong { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .pk small { font-size: var(--fs-13); color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+  .as { display: grid; gap: 0; margin-top: var(--sp-2); } .as label { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: var(--sp-3); align-items: center; min-height: 60px; border-top: 1px solid var(--line); } .as small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .as .is-ch { font-weight: var(--fw-strong); }
+  .save { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; padding: 12px 0 0; border-top: 1px solid var(--line); } .save p { flex: 1 0 100%; }
+  .hd { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+  #chart .ui-chart__line { stroke-width: 1.5; } #chart[data-on="5"] .ui-chart__line.ui-s5, #chart[data-on="1"] .ui-chart__line.ui-s1, #chart[data-on="2"] .ui-chart__line.ui-s2, #chart[data-on="3"] .ui-chart__line.ui-s3, #chart[data-on="4"] .ui-chart__line.ui-s4, #chart[data-on="6"] .ui-chart__line.ui-s6 { stroke-width: 3.5; }
+  .cmp { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .cmp :is(th, td) { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: right; font-weight: inherit; } .cmp td { white-space: nowrap; } .cmp :is(th, td):first-child { position: sticky; left: 0; background: var(--surface); text-align: left; min-width: 150px; } .cmp thead th { font-size: var(--fs-16); font-weight: var(--fw-strong); border-bottom-color: var(--line-press); vertical-align: bottom; } .cmp thead small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .cmp .g th { padding-top: var(--sp-5); font-weight: var(--fw-strong); border-bottom-color: var(--line-press); } .cmp .same { color: var(--text-muted); } .cmp .big { font-size: var(--fs-16); font-weight: var(--fw-strong); } .cmp td small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .cols > .res { order: -1; } .pick { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .pk { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .pk strong { font-size: var(--fs-20); grid-row: 1 / 3; grid-column: 2; } .pk small { grid-column: 1; } }
+  @media (max-width: 560px) { .cmp :is(th, td) { padding: 10px 6px; } .cmp :is(th, td):first-child { min-width: 104px; } .cmp thead th { font-size: var(--fs-14); } .bar .ui-segment { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Harrow Street Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top">Home</a><a class="ui-tab" href="#top">Sales</a><a class="ui-tab" href="#top">Bills</a><a class="ui-tab" href="#top">Bank</a><a class="ui-tab" href="#top">Reports</a><a class="ui-tab" href="#top" aria-current="page">Planning</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Street Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="cart"></i><span>Sales</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="chart"></i><span>Reports</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="trend-up"></i><span>Planning</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Scenarios</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New scenario</button></div>
+    <p class="ui-pagehead__lead">Money in the bank for the next 13 weeks. Each scenario keeps its own assumptions.</p></header>
+  <div class="bar"><p class="ui-strong" id="q">Lowest balance if things go like this</p><span class="ui-segment" role="group" aria-label="View" id="view"><button type="button" data-value="one" aria-pressed="true">One at a time</button><button type="button" data-value="all" aria-pressed="false">Side by side</button></span></div>
+  <div id="one"><div class="pick" role="radiogroup" aria-label="Scenario" id="pick"></div>
+    <div class="cols" style="margin-top:24px"><section><div class="hd"><h2 id="a-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for this scenario"><i data-ui-icon="more"></i></button></div><form class="as" id="as" autocomplete="off"></form><div class="save" id="save" hidden><p>Changed, not saved yet</p><button class="ui-btn ui-btn--sm" id="s-save"></button><button class="ui-btn ui-btn--sm" id="s-new">Save as new</button><button class="ui-btn ui-btn--sm ui-btn--ghost" id="s-back">Put back</button></div></section>
+      <section class="res ui-stack ui-stack--sm"><h2 id="r-h" aria-live="polite"></h2><p class="ui-muted" id="r-p"></p><figure class="ui-chart" id="chart"></figure><p class="ui-small ui-muted">Lowest balance in each week. Trying a scenario never changes your bills or invoices.</p></section></div></div>
+  <div id="all" hidden><div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Scenarios side by side"><table class="cmp" id="cmp"></table></div><p class="ui-small ui-muted" style="margin-top:12px" id="cmp-n"></p></div>
+</main>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-m="use"><i data-ui-icon="check"></i><span>Use as the forecast</span></button><button class="ui-menu__item" data-m="copy"><i data-ui-icon="copy"></i><span>Copy</span></button><button class="ui-menu__item" data-m="name"><i data-ui-icon="edit"></i><span>Rename</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-m="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="nm" aria-labelledby="nm-t"><form id="nm-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nm-t"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nm-i">Name</label><input class="ui-input" id="nm-i" maxlength="40" autocomplete="off" autofocus aria-describedby="nm-e"><p class="ui-help" id="nm-h"></p><p class="ui-error" id="nm-e" hidden></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="nm-ok"></button></div></form></dialog>
+<script>
+/* ---------- The scenario: the bank account of one homewares shop, 28 December 2026 to 28 March 2027. All cash options of this type use the same payments. ---------- */
+const TODAY = ui.date.today(), DAY = (iso) => ui.date.fromIso(iso), ISO = (d) => ui.date.iso(d), MON = ui.date.MONTHS.map((m) => m.slice(0, 3)), WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const START = 24380, KEEP = 5000, DAYS = 91;                       // bank balance this morning, what should always stay, 13 weeks
+const EVENTS = (() => {
+  const out = []; let id = 0;
+  const add = (day, who, amount, cat, kind, why) => out.push({ id: 'p' + (++id), day, who, amount, cat, kind, why });
+  const every = (first, step, n, fn) => { for (let i = 0; i < n; i++) fn(ISO(ui.date.addDays(DAY(first), i * step)), i); };
+  // money in: weekly takings follow the same weeks of last year; invoices follow how each customer pays
+  const online = [19400, 15900, 13200, 12800, 12300, 13100, 13500, 13200, 12900, 13900, 14300, 14700, 15200];
+  const shop = [11800, 10200, 9100, 8800, 8600, 9000, 9200, 9100, 8900, 9500, 9800, 10100, 10400];
+  every('2026-12-29', 7, 13, (d, i) => add(d, 'Online shop takings', online[i], 'online', 'estimate', 'From the same week last year'));
+  every('2026-12-28', 7, 13, (d, i) => add(d, 'Fitzroy shop takings', shop[i], 'shop', 'estimate', 'From the same week last year'));
+  add('2027-01-08', 'Bellbird Primary School', 4290, 'trade', 'invoice', 'INV-2039, usually pays 7 days late');
+  add('2027-01-19', 'Okafor and Daughters', 6850, 'trade', 'invoice', 'INV-2044, usually pays on time');
+  add('2027-02-16', 'Regent Street Hotel', 14200, 'trade', 'invoice', 'INV-2046, usually pays 4 days late');
+  // money out
+  every('2026-12-31', 14, 7, (d) => add(d, 'Wages and super', -19850, 'wages', 'fixed', 'Every second Thursday'));
+  ['2027-01-01', '2027-02-01', '2027-03-01'].forEach((d) => add(d, 'Rent, Fitzroy shop', -8420, 'rent', 'fixed', 'On the 1st of each month'));
+  add('2027-01-13', 'Lindqvist Ceramics', -16400, 'stock', 'bill', 'Bill due 13 Jan');
+  add('2027-01-22', 'Tasman Glassworks', -9750, 'stock', 'bill', 'Bill due 22 Jan');
+  add('2027-02-05', 'Lindqvist Ceramics', -19600, 'stock', 'bill', 'Bill due 5 Feb');
+  add('2027-02-22', 'Hearth and Loom, autumn order', -28600, 'stock', 'order', 'Ordered, not billed yet');
+  add('2027-03-17', 'Tasman Glassworks', -12300, 'stock', 'bill', 'Bill due 17 Mar');
+  ['2027-01-21', '2027-02-22', '2027-03-22'].forEach((d) => add(d, 'Tax on wages', -6310, 'tax', 'fixed', 'Due on the 21st, or the next working day'));
+  add('2027-03-01', 'GST for October to December', -22560, 'tax', 'fixed', 'Due 28 Feb, a Sunday, so 1 March');
+  ['2027-01-15', '2027-02-15', '2027-03-15'].forEach((d, i) => add(d, 'Swift Parcel', [-7200, -5100, -5300][i], 'running', i ? 'estimate' : 'bill', i ? 'About the same as last year' : 'Bill due 15 Jan'));
+  ['2027-01-05', '2027-02-05', '2027-03-05'].forEach((d, i) => add(d, 'Adreach advertising', [-9400, -6000, -6000][i], 'running', 'estimate', 'From your budget'));
+  ['2027-01-04', '2027-02-03', '2027-03-03'].forEach((d) => add(d, 'Software and phone', -1180, 'running', 'fixed', 'On the 3rd, or the next working day'));
+  return out.sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : b.amount - a.amount);
+})();
+const inDays = (iso) => Math.round((DAY(iso) - TODAY) / 864e5);
+const byDay = (events) => { const v = Array(DAYS).fill(0); for (const e of events) { const i = inDays(e.day); if (i >= 0 && i < DAYS) v[i] += e.amount; } let b = START; return v.map((x) => (b += x)); };
+const lowest = (bal) => { let i = 0; bal.forEach((b, k) => { if (b < bal[i]) i = k; }); return { i, day: ISO(ui.date.addDays(TODAY, i)), value: bal[i] }; };
+const cash = (n) => ui.money(Math.round(n)).replace(/\.00$/, ''), dayText = (iso) => { const d = DAY(iso); return `${WD[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; };
+const $ = (id) => document.getElementById(id), esc = ui.escape, clone = (x) => structuredClone(x), later = (iso, n) => ISO(ui.date.addDays(DAY(iso), n));
+/* the five assumptions a scenario holds: key, name, second line, unit */
+const ASK = [['shop', 'Takings', 'Both shops, against last year', '%'], ['late', 'Trade customers pay later', 'Than they usually do', 'days'], ['order', 'Autumn order', 'Hearth and Loom, 22 February', '$'], ['ads', 'Advertising each month', 'February and March', '$'], ['staff', 'More wages per pay day', 'From 1 February', '$']];
+const FIRST = [{ id: 1, name: 'Careful', c: 5, v: { shop: -10, late: 14, order: 14000, ads: 2000, staff: 0 } }, { id: 2, name: 'Likely', c: 1, v: { shop: 0, late: 0, order: 28600, ads: 6000, staff: 0 } }, { id: 3, name: 'Good', c: 2, v: { shop: 8, late: 0, order: 34000, ads: 8000, staff: 2100 } }];
+let S, cur, inUse, view, ids;
+const run = (v) => EVENTS.map((e) => /takings/.test(e.who) ? { ...e, amount: e.amount * (1 + v.shop / 100) } : e.kind === 'invoice' ? { ...e, day: later(e.day, v.late) } : /Hearth/.test(e.who) ? { ...e, amount: -v.order } : /Adreach/.test(e.who) && e.day > '2027-02' ? { ...e, amount: -v.ads } : e.cat === 'wages' && e.day > '2027-02' ? { ...e, amount: e.amount - v.staff } : e);
+const out = (v) => { const bal = byDay(run(v)), low = lowest(bal); return { bal, low, end: bal[DAYS - 1], under: bal.filter((b) => b < KEEP).length, weeks: Array.from({ length: 13 }, (_, i) => Math.round(Math.min(...bal.slice(i * 7, i * 7 + 7)))) }; };
+const at = (id) => S.find((s) => s.id === id), dirty = (s) => ASK.some(([k]) => s.v[k] !== s.kept[k]), show = (k, n) => { const u = ASK.find((a) => a[0] === k)[3]; return u === '$' ? cash(n) : u === '%' ? `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}%` : n === 1 ? '1 day' : `${n} days`; };
+const red = (n) => `<span class="${n < 0 ? 'bad' : ''}">${cash(n)}</span>`;
+function picks() { $('pick').innerHTML = S.map((s) => { const o = out(s.v); return `<button type="button" class="pk" role="radio" aria-checked="${s.id === cur}" tabindex="${s.id === cur ? 0 : -1}" data-id="${s.id}"><b>${esc(s.name)}${dirty(s) ? ' <span>changed</span>' : ''}</b><strong>${red(o.low.value)}</strong><small>${dayText(o.low.day)}${s.id === inUse ? ', used as the forecast' : ''}</small></button>`; }).join(''); }
+/* the fields are built once per scenario; typing only changes the words around them */
+function fields() { const s = at(cur); $('a-h').textContent = `What ${s.name} assumes`; $('as').innerHTML = ASK.map(([k, n, d, u]) => `<label><span><span data-n="${k}">${n}</span><small>${d}</small></span><span class="ui-control">${u === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" data-k="${k}" inputmode="${u === '%' ? 'text' : 'numeric'}" value="${u === '$' ? s.v[k].toLocaleString('en-AU') : String(s.v[k]).replace('-', '−')}">${u !== '$' ? `<span class="ui-control__affix">${u}</span>` : ''}</span></label>`).join(''); }
+function results() {
+  const s = at(cur), o = out(s.v), n = o.low.value, base = at(inUse), diff = n - out(base.v).low.value; picks();
+  $('r-h').innerHTML = n < 0 ? `<span class="bad">${esc(s.name)}: short by ${cash(-n)} on ${dayText(o.low.day)}</span>` : `${esc(s.name)}: lowest on ${dayText(o.low.day)}, ${cash(n)}`;
+  $('r-p').textContent = `${o.under ? `${o.under} ${o.under === 1 ? 'day' : 'days'} below the ${cash(KEEP)} you want to keep` : `Always above the ${cash(KEEP)} you want to keep`}. ${cash(o.end)} in the bank on 28 March.${s.id !== inUse ? ` The lowest day is ${cash(Math.abs(diff))} ${diff < 0 ? 'worse' : 'better'} than ${base.name}.` : ''}`;
+  $('chart').dataset.on = s.c; $('chart').innerHTML = ''; ui.chart($('chart'), { type: 'line', format: 'money', height: innerWidth < 640 ? 220 : 280, labels: o.weeks.map((_, i) => { const d = ui.date.addDays(TODAY, i * 7); return `${d.getDate()} ${MON[d.getMonth()]}`; }), series: S.map((q) => ({ name: q.name, values: out(q.v).weeks, colour: q.c })) });
+  $('save').hidden = !dirty(s); $('s-save').textContent = `Save ${s.name}`; ASK.forEach(([k]) => { document.querySelector(`[data-n="${k}"]`).className = s.v[k] !== s.kept[k] ? 'is-ch' : ''; });
+}
+function table() { const R = S.map((s) => out(s.v)), b = at(inUse); $('cmp').innerHTML = `<thead><tr><th></th>${S.map((s) => `<th scope="col"><button class="ui-link ui-link--quiet" data-open="${s.id}">${esc(s.name)}</button><small>${s.id === inUse ? 'the forecast' : dirty(s) ? 'changed' : ' '}</small></th>`).join('')}</tr></thead><tbody><tr class="g"><th colspan="${S.length + 1}">What comes out</th></tr><tr><th scope="row">Lowest balance</th>${R.map((o) => `<td class="big">${red(o.low.value)}<small>${dayText(o.low.day).slice(4)}</small></td>`).join('')}</tr><tr><th scope="row">Days below ${cash(KEEP)}</th>${R.map((o) => `<td>${o.under || 'None'}</td>`).join('')}</tr><tr><th scope="row">In the bank on 28 March</th>${R.map((o) => `<td>${red(o.end)}</td>`).join('')}</tr><tr class="g"><th colspan="${S.length + 1}">What you assume</th></tr>${ASK.map(([k, n]) => `<tr><th scope="row">${n}</th>${S.map((s) => `<td class="${s !== b && s.v[k] === b.v[k] ? 'same' : ''}">${show(k, s.v[k])}</td>`).join('')}</tr>`).join('')}</tbody>`; $('cmp-n').textContent = `Grey is the same as ${b.name}. Press a name to change that scenario.`; }
+function draw() { document.querySelectorAll('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view)); $('one').hidden = view !== 'one'; $('all').hidden = view !== 'all'; $('q').textContent = view === 'one' ? 'Lowest balance if things go like this' : `${S.length} scenarios, 28 December to 28 March`; if (view === 'one') { fields(); results(); } else table(); }
+const go = (id, focus) => { cur = id; view = 'one'; draw(); if (focus) $('pick').querySelector('[aria-checked="true"]').focus(); };
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+$('pick').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) go(+b.dataset.id, true); });
+$('pick').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = S.findIndex((s) => s.id === cur); go(S[(i + d + S.length) % S.length].id, true); });
+$('cmp').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) go(+b.dataset.open, true); });
+const read = (k, t) => { const s = t.replace(/[$,%\s]/g, '').replace('−', '-'); if (!/^[-+]?\d+(\.\d+)?$/.test(s)) return NaN; const n = +s; return k === 'shop' ? (Math.abs(n) <= 100 ? n : NaN) : n >= 0 && (k !== 'late' || (n <= 90 && Number.isInteger(n))) ? n : NaN; };
+let wait; $('as').addEventListener('input', (e) => { const k = e.target.dataset.k, n = read(k, e.target.value); if (isNaN(n)) return; e.target.removeAttribute('aria-invalid'); at(cur).v[k] = n; clearTimeout(wait); wait = setTimeout(results, 120); });
+$('as').addEventListener('change', (e) => { const k = e.target.dataset.k, n = read(k, e.target.value); if (isNaN(n)) { e.target.setAttribute('aria-invalid', 'true'); return ui.toast(k === 'shop' ? 'Write a percentage from −100 to 100' : k === 'late' ? 'Write whole days, from 0 to 90' : 'Write an amount, such as 6,000', { kind: 'bad' }); } if (ASK.find((a) => a[0] === k)[3] === '$') ui.write(e.target, n.toLocaleString('en-AU')); });
+$('as').addEventListener('submit', (e) => e.preventDefault());
+$('s-save').onclick = () => { const s = at(cur), old = clone(s.kept); s.kept = clone(s.v); results(); $('as').querySelector('input').focus(); ui.toast(`${s.name} saved`, { action: 'Undo', onAction() { s.kept = old; if (cur === s.id && view === 'one') results(); } }); };
+$('s-back').onclick = () => { const s = at(cur); s.v = clone(s.kept); draw(); $('as').querySelector('input').focus(); };
+let naming; const ask = (kind) => { naming = kind; const s = at(cur); $('nm-t').textContent = kind === 'name' ? `Rename ${s.name}` : 'New scenario'; $('nm-ok').textContent = kind === 'name' ? 'Rename' : 'Create scenario'; $('nm-h').textContent = kind === 'name' ? '' : `Starts with the assumptions of ${s.name}.`; $('nm-i').value = kind === 'name' ? s.name : ''; $('nm-i').placeholder = kind === 'name' ? '' : 'Second shop opens'; $('nm-e').hidden = true; $('nm-i').removeAttribute('aria-invalid'); ui.open('nm'); $('nm-i').select(); };
+$('new').onclick = () => ask('new'); $('s-new').onclick = () => ask('split');
+$('nm-f').addEventListener('submit', (e) => { e.preventDefault(); const n = $('nm-i').value.trim(), s = at(cur), taken = S.some((q) => q.name.toLowerCase() === n.toLowerCase() && !(naming === 'name' && q === s)); if (!n || taken) { $('nm-e').hidden = false; $('nm-e').textContent = n ? `There is already a scenario called ${n}` : 'Give it a name'; $('nm-i').setAttribute('aria-invalid', 'true'); return $('nm-i').focus(); }
+  if (naming === 'name') s.name = n; else { const c = [3, 4, 6, 5, 1, 2].find((x) => !S.some((q) => q.c === x)); if (!c) { ui.close('nm'); return ui.toast('Six scenarios is the most you can keep side by side'); } const x = { id: ++ids, name: n, c, v: clone(s.v), kept: clone(s.v) }; if (naming === 'split') s.v = clone(s.kept); S.push(x); cur = x.id; view = 'one'; } ui.close('nm'); draw(); $('as').querySelector('input').focus(); });
+$('more').addEventListener('click', (e) => { const m = e.target.closest('[data-m]')?.dataset.m, s = at(cur); if (!m) return; ui.hide($('more')); if (m === 'use') { const old = inUse; inUse = cur; draw(); ui.toast(`The forecast now uses ${s.name}`, { action: 'Undo', onAction() { inUse = old; draw(); } }); } if (m === 'copy') ask('new'); if (m === 'name') ask('name'); if (m === 'del') { if (s.id === inUse) return ui.toast(`${s.name} is the forecast. Use another scenario first`); const i = S.indexOf(s); S.splice(i, 1); cur = inUse; draw(); $('pick').querySelector('[aria-checked="true"]').focus(); ui.toast(`${s.name} deleted`, { action: 'Undo', onAction() { S.splice(i, 0, s); cur = s.id; draw(); } }); } });
+document.addEventListener('click', (e) => { if (e.target.closest('a[href="#top"]')) e.preventDefault(); });
+document.addEventListener('ui:state', () => { const s = ui.state; S = clone(FIRST).map((q) => ({ ...q, kept: clone(q.v) })); ids = 9; inUse = 2; cur = s === 'careful' || s === 'changed' ? 1 : 2; view = s === 'side-by-side' || s === 'six' ? 'all' : 'one'; if (s === 'changed') at(1).v.order = 20000; if (s === 'six') S.push(...[['Second shop opens', 3, { shop: 15, late: 0, order: 41000, ads: 9000, staff: 6400 }], ['Hotel does not pay', 4, { shop: 0, late: 60, order: 28600, ads: 6000, staff: 0 }], ['No autumn order', 6, { shop: -5, late: 0, order: 0, ads: 6000, staff: 0 }]].map(([name, c, v]) => ({ id: ++ids, name, c, v, kept: clone(v) }))); draw(); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses, charities and departments with a yearly budget, looked at once or twice a month

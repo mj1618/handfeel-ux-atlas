@@ -3,7 +3,7 @@
 
 One line per season: dates, weekday price, weekend price. Bars show the year.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hosts and small hotels whose prices repeat every year: summer, Easter, winter, weekends.
@@ -81,3 +81,4 @@ Each season is a block: name and remove, dates, then three small fields in a row
 - [Host calendar, price in every day](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/host-calendar-with-side-panel.md): A month with a price in every night. Select nights, then price or block them at the side.
 - [Suggested prices with a reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/suggested-prices-with-reasons.md): A short list of nights: your price, a better one, and why. Use, change or keep.
 - [Special hours and holidays](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/days-that-differ.md) in Opening hours and booking rules: A list of single days that differ from the week, with the visits already booked on them.
+- Alternative to [Rates and rooms by channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/rates-and-rooms-by-channel.md): Kinds of room down, days across: rooms left on top, below it the price on each website.

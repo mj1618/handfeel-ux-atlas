@@ -74,4 +74,5 @@ The name and the gap stand above the dots, which use the whole width. The scale 
 
 - [Arrow chart, from old to new](https://mj1618.github.io/handfeel-ux-atlas/index/types/slope-and-dumbbell-charts/arrow-chart.md): One row per item. An arrow runs from the old value to the new one.
 - [Grouped column chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/slope-and-dumbbell-charts/grouped-column-chart.md): Each measure has one column per group, side by side. Add or remove a group.
-- [Butterfly chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/butterfly-chart.md) in Radar, Sankey, diverging and state charts: Two groups share one list of names in the middle; their bars grow to the left and right.
+- [Butterfly chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/butterfly-chart.md) in Radar, Sankey, Venn, diverging and state charts: Two groups share one list of names in the middle; their bars grow to the left and right.
+- Alternative to [Dot plot](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/dots-on-a-shared-line.md) in Bar and share charts: A dot on a line marks each value, so 91 and 94 are easy to tell apart, also for three groups in one row.

@@ -87,7 +87,7 @@ The title has its own line, and Use another order and Turn on rule stand side by
 - [AI rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/describe-in-words.md): Type the rule in your own words and check how each phrase was understood.
 - [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
 - Alternative to [Automation suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/work-still-by-hand.md) in To-do cards and insights: Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
-- Alternative to [Bank rules editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs/bank-rules-editor.md) in Mileage and transaction rules: Say when and then; the real bank lines the rule would catch are listed right below.
+- Alternative to [Bank rules editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs/bank-rules-editor.md) in Mileage, petty cash and transaction rules: Say when and then; the real bank lines the rule would catch are listed right below.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Courts across, hours down; press a free hour, press a later one to make it longer, book.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tennis, squash, padel, bowling lanes, pitches, music rooms: a few equal places sold by the hour.
@@ -82,5 +82,5 @@ Up to four courts fit side by side with cells 44 px high; days scroll sideways. 
 - [Tee times list](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/tee-times.md): Start times in a list, each with four dots for its places; only times with room for you are shown.
 - [Open matches to join](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/open-match.md): Matches that still need players; press Join and you have a place, a court and a time.
 - [Week availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
 - Alternative to [Machine booking by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/machine-hours.md): One machine, a week of hours; drag over the free ones and see how many you have left.

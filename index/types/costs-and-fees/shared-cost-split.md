@@ -78,3 +78,4 @@ The three ways fill the width. Fields keep 96 px, dollars stay beside them.
 
 - [Cost by team or project](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/cost-by-team.md): The bill split by who used it; what belongs to nobody has its own line and an Assign button.
 - [Envelope budgeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/envelope-budgeting.md) in Budgets and cash forecasts: Share out the money you have into named envelopes; cover one that is over from another.
+- Alternative to [Settle up in a group](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/settle-up-in-a-group.md) in Sending and asking for money: Everybody adds what they paid. You see what you owe, and the fewest payments that make it even.

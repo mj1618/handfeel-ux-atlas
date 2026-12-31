@@ -3,7 +3,7 @@
 
 Remove, add or set the count, say why, and see the new number before you save.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Everyday corrections of one product: broken, lost, found, returned, counted.
@@ -86,6 +86,7 @@ One column in the same order, reasons as large buttons that wrap, Last changes a
 - [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
 - [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
 - Alternative to [Receive purchase order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/what-arrived.md): The order is the checklist: press All here, and type only what is missing or damaged.
+- Alternative to [Scan to set a status](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/state-first-then-scan.md): Choose a state or a place once; every scan then changes one item at once.
 
 ## Tested by agents, not by people
 

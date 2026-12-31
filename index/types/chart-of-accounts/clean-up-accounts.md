@@ -3,7 +3,7 @@
 
 Pairs that look the same, side by side to merge, and unused accounts to archive at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Books that were kept for years by several people, before a new year or a new accountant
@@ -77,3 +77,4 @@ The two accounts of a pair stack, then reason and result, then full-width button
 
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Accounts list with type tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/accounts-list-with-type-tabs.md): One flat list with code, type, tax and balance; tabs show one type at a time.
+- Alternative to [Match old accounts to new ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/old-codes-to-new.md): Old accounts on the left, new ones on the right. Most are matched already, and totals must be equal.

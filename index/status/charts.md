@@ -167,34 +167,34 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Stacked or grouped switch `stacked-or-grouped-switch` | element | 32 | built | `chart-tools` | 1 of 3 | Change how bars of several series stand |
 | Step line chart `step-line-chart` | component | 32 | built | `trend-charts` | 1 of 4 | A value that holds, then jumps, such as price or stock |
 | About the data note `about-the-data-note` | section | 30 | built | `where-figures-come-from` | 3 of 4 | Where the numbers come from, how they were counted and when |
-| Content dashboard `content-dashboard` | page | 30 | mapped |  | 0 of 3 | Posts, readers and comments, and what does well |
+| Content dashboard `content-dashboard` | page | 30 | built | `social-dashboards` | 2 of 3 | Posts, readers and comments, and what does well |
 | Notebook `data-notebook` | screen | 30 | reviewed | `analytics-report-pages` | 1 of 4 | Text, code and results in one page, to follow and repeat |
 | Metrics explorer `metrics-explorer` | screen | 30 | reviewed | `analytics-report-pages` `analytics-screen` | 2 of 3 | Try measures and groups before saving anything |
-| Price chart with periods `price-chart-with-periods` | component | 30 | mapped |  | 0 of 4 | Price over a day, month or year with a readout |
+| Price chart with periods `price-chart-with-periods` | component | 30 | built | `trend-charts` | 1 of 4 | Price over a day, month or year with a readout |
 | Realtime analytics page `realtime-analytics-page` | page | 30 | reviewed | `analytics-report-pages` | 1 of 2 | Who is here now, on which pages and from where |
 | Recruitment dashboard `recruitment-dashboard` | page | 30 | mapped |  | 0 of 2 | Openings, candidates, stages and time to hire |
-| Sales forecast board `sales-forecast-board` | screen | 30 | mapped |  | 0 of 2 | Expected sales by person: sure, likely, possible |
+| Sales forecast board `sales-forecast-board` | screen | 30 | built | `pipelines` | 1 of 3 | Expected sales by person: sure, likely, possible |
 | Search ranking dashboard `search-ranking-dashboard` | page | 30 | built | `seo-tools` | 1 of 3 | Where pages rank in search and what changed |
 | Security dashboard `security-dashboard` | page | 30 | built | `security-vulnerabilities` | 3 of 3 | Risks, alerts and open problems |
 | Set a goal for a figure `set-a-goal-for-a-figure` | flow | 30 | mapped |  | 0 of 3 | Say what number to reach, by when, and who owns it |
 | AI usage and cost page `ai-usage-and-cost-page` | page | 29 | built | `usage-cost-reports` | 2 of 3 | Requests, tokens and cost by model and person |
 | Alert contact points `alert-contact-points` | section | 29 | mapped |  | 0 of 3 | Where alerts are sent, with a test button |
-| Bump chart `bump-chart` | component | 29 | mapped |  | 0 of 2 | How places in a ranking change over time |
+| Bump chart `bump-chart` | component | 29 | built | `trend-charts` | 1 of 2 | How places in a ranking change over time |
 | Call centre dashboard `call-centre-dashboard` | page | 29 | mapped |  | 0 of 3 | Calls waiting, wait time and who is free, now |
 | Chart in a message `chart-in-a-message` | component | 29 | built | `sharing-charts` | 2 of 4 | A small chart inside a chat or an email |
 | Comments on a chart `comments-on-a-chart` | component | 29 | built | `sharing-charts` | 2 of 2 | Talk about a point or a chart where it is |
 | Decision tree `decision-tree` | component | 29 | mapped |  | 0 of 3 | Yes and no splits that lead to an answer |
-| Dot plot `dot-plot` | component | 29 | mapped |  | 0 of 2 | Compare values by place of a dot on a shared line |
+| Dot plot `dot-plot` | component | 29 | built | `bar-share-charts` | 1 of 2 | Compare values by place of a dot on a shared line |
 | Infographic `infographic` | page | 29 | mapped |  | 0 of 3 | Facts told in pictures and few words |
 | Metric alert on a figure `metric-alert-on-a-figure` | component | 29 | built | `alert-watch` | 0 of 2 | Watch one figure and get told when it passes a point |
 | Metric definitions `metric-definitions` | screen | 29 | built | `where-figures-come-from` | 4 of 5 | What a number means and how it is made |
-| Pareto chart `pareto-chart` | component | 29 | mapped |  | 0 of 2 | Ranked bars with a running share, to find the few that matter |
+| Pareto chart `pareto-chart` | component | 29 | built | `bar-share-charts` | 1 of 2 | Ranked bars with a running share, to find the few that matter |
 | Payroll dashboard `payroll-dashboard` | page | 29 | mapped |  | 0 of 2 | Pay runs, totals and dates due |
 | Places by country list `places-by-country-list` | component | 29 | reviewed | `maps` | 1 of 3 | Countries or cities ranked beside a map |
 | Print version of a dashboard `print-version-of-a-dashboard` | page | 29 | built | `sharing-charts` | 2 of 2 | A board laid out for paper or PDF |
 | Property dashboard `property-dashboard` | page | 29 | reviewed | `property-screen` | 2 of 3 | Homes, rent, repairs and leases that end |
-| Trend line on a scatter `trend-line-on-a-scatter` | element | 29 | mapped |  | 0 of 3 | Fitted line that shows the overall direction |
-| Venn diagram `venn-diagram` | component | 29 | mapped |  | 0 of 4 | What groups share and where they differ |
+| Trend line on a scatter `trend-line-on-a-scatter` | element | 29 | built | `pattern-charts` | 1 of 3 | Fitted line that shows the overall direction |
+| Venn diagram `venn-diagram` | component | 29 | built | `relationship-charts` | 1 of 4 | What groups share and where they differ |
 | Benchmark report `benchmark-report` | page | 27 | mapped |  | 0 of 3 | How you do against others like you |
 | Business profile insights `business-profile-insights` | page | 27 | mapped |  | 0 of 2 | How often a business was seen, called and visited |
 | Butterfly chart `butterfly-chart` | component | 27 | mapped |  | 0 of 2 | Two groups back to back on a shared middle |

@@ -3,7 +3,7 @@
 
 Select words in an answer and ask about them beside it. The main chat stays as it is.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: Long answers with terms and figures: reports, explanations, contracts, health and learning texts
@@ -106,7 +106,7 @@ A sheet over the lower half, at most 56% of the height. The page behind it is no
 - [Rewrite selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 - Alternative to [Follow-up suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/follow-up-suggestions.md): Under the answer stand up to three next questions. Press one to ask it, or change it first.
 - Alternative to [Ask about a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/ask-about-a-photo.md) in Prompt boxes: Take or drop a photo, press the spot you mean and ask. The answer marks its places in the photo.
-- Alternative to [Summarize selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.
+- Alternative to [Outline of a long chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/jump-between-questions.md) in AI assistant pages: Your own questions stand as a list, or as ticks at the edge. Press one to go to that place.
 
 ## Tested by agents, not by people
 

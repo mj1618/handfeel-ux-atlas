@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer with the code it ran</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- question, answer and question box: the same in every option of this type ---- */
+  body { background: var(--surface); } h2, h3, p, ul, ol { margin: 0; }
+  .said { justify-self: end; max-width: 88%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; }
+  .reply { display: grid; gap: var(--sp-4); min-width: 0; font-size: var(--fs-16); line-height: 26px; } .reply p { max-width: 66ch; overflow-wrap: anywhere; }
+  .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; }
+  .ask { display: flex; align-items: flex-end; gap: var(--sp-2); padding: 7px 7px 7px 14px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .ask input { flex: 1; min-width: 0; height: 32px; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); } .ask input::placeholder { color: var(--text-muted); opacity: 1; }
+  .chat { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; min-height: 520px; } .scroll { overflow-y: auto; padding: var(--sp-8) var(--sp-8) var(--sp-5); } .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } .thread, .dock form { max-width: 760px; margin: 0 auto; } .thread, .turn { display: grid; gap: var(--sp-8); min-width: 0; } .turn { gap: var(--sp-5); } .dock { padding: 0 var(--sp-8) var(--sp-6); }
+  /* ---- this option ---- */
+  .bars { display: grid; gap: 10px; padding: 0; list-style: none; font-size: var(--fs-14); line-height: 20px; } .bars li { display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr) 36px; gap: 12px; align-items: center; } .bars i { display: block; height: 16px; min-width: 2px; border-radius: 3px; background: var(--c1); } .bars b { text-align: right; font-variant-numeric: tabular-nums; }
+  .out { font: 13px/20px var(--font-mono); color: var(--text-muted); white-space: pre-wrap; overflow-wrap: anywhere; } .yours { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-14); line-height: 20px; }
+  .is-old { position: relative; } .old { font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); }
+  .code { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; font-size: var(--fs-14); line-height: 20px; }
+  .code__fold { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 14px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .code__fold:hover { background: var(--wash-1); } .code__fold:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .code__fold .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-1); } .code__fold[aria-expanded="true"] .ui-icon { rotate: 90deg; } .code__fold span { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); text-align: right; }
+  .code__edit { display: grid; grid-template-columns: 40px minmax(0, 1fr); border-top: 1px solid var(--line); background: var(--bg); font: 13px/22px var(--font-mono); } .code__edit ol { padding: 12px 10px 12px 0; list-style: none; text-align: right; color: var(--text-muted); user-select: none; } .code__edit li.is-changed { color: var(--text); font-weight: 700; background: var(--wash-accent); margin-right: -10px; padding-right: 10px; } .code__edit li.is-bad { color: var(--bad); font-weight: 700; }
+  .code__edit textarea { display: block; width: 100%; padding: 12px 14px 12px 6px; border: 0; background: none; color: var(--text); font: inherit; white-space: pre; overflow-x: auto; overflow-y: hidden; resize: none; } .code__edit textarea:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .code__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; border-top: 1px solid var(--line); } .code__foot p { flex: 1 1 180px; font-size: var(--fs-13); color: var(--text-muted); } .code__foot p.is-bad { color: var(--bad); }
+  @media (max-width: 640px) { .scroll { padding: var(--sp-5) var(--sp-4); } .dock { padding: 0 var(--sp-3) var(--sp-3); } .bars li { grid-template-columns: minmax(0, 1fr) 36px; gap: 2px 12px; } .bars i { grid-row: 2; grid-column: 1; height: 10px; } .bars b { grid-row: 1 / 3; grid-column: 2; } .code__edit { font-size: 16px; line-height: 26px; } .ask input { height: 44px; } .code__foot .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="chat"><div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Questions and answers"><div class="thread" id="thread"></div></div>
+<div class="dock"><form class="ask" id="ask"><input id="q" aria-label="Ask about your returns" placeholder="Ask, or say “by product”" autocomplete="off"><button class="ui-btn ui-btn--primary ui-btn--icon" aria-label="Send"><i data-ui-icon="arrow-up"></i></button></form></div></main>
+<script>
+/* ---- the business: Northgate Home, an online shop for kitchen and table. The same 96 returns as in every option of this type. ---- */
+const REASONS = ['Arrived broken', 'Wrong size', 'Changed their mind', 'Arrived too late', 'Does not work', 'No reason given'];
+const PRODUCTS = [['Glass carafe, 1 litre', 32, [19, 0, 2, 1, 0, 4]], ['Linen apron', 39, [0, 14, 1, 1, 0, 1]], ['Stoneware mug, set of 4', 58, [8, 0, 2, 1, 0, 1]], ['Cast iron pan, 28 cm', 84, [0, 3, 3, 1, 0, 2]], ['Electric kettle, 1.7 litres', 69, [0, 1, 1, 1, 4, 1]], ['Oak salad bowl, 30 cm', 58, [3, 1, 1, 1, 0, 1]], ['Tea towels, set of 3', 21, [0, 1, 2, 2, 0, 1]], ['Beech pepper mill, 18 cm', 46, [0, 0, 1, 0, 3, 1]], ['Springform cake tin, 26 cm', 28, [1, 1, 1, 0, 1, 0]], ['Oak bread board', 34, [0, 1, 0, 1, 0, 0]]];
+const PLAN = [[3, 5, 5, 18], [6, 6, 5, 5], [4, 3, 4, 3], [0, 1, 2, 6], [1, 1, 1, 5], [3, 3, 3, 3]], WEEK = [[1, 6], [7, 7], [14, 7], [21, 8]];
+const RETURNS = REASONS.flatMap((reason, r) => { let of = PRODUCTS.flatMap((p) => Array(p[2][r]).fill(p)); if (!r) of = [...of.slice(19, 29), of[0], of[1], of[29], ...of.slice(2, 19), of[30]]; let i = 0;
+  return PLAN[r].flatMap((n, w) => Array.from({ length: n }, (_, k) => { const p = of[i++], d = WEEK[w][0] + Math.floor(k * WEEK[w][1] / n); return { reason, product: p[0], price: p[1], date: `2026-12-${String(d).padStart(2, '0')}`, week: `Week of ${WEEK[w][0]} December` }; })); });
+/* ---- this option: the code is real, it runs in a worker with 2 seconds to finish ---- */
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, scroll = $('#scroll');
+const code = (by = 'reason', only = '') => `// returns has 96 rows: reason, product, price, date, week
+const since = '2026-12-01'
+const groupBy = '${by}'
+
+const rows = returns.filter(r => r.date >= since${only ? ` && r.product.includes('${only}')` : ''})
+chart(count(rows, groupBy))
+print(rows.length + ' returns since ' + since)`;
+const WORK = `onmessage = (e) => { const out = []; let table = null;
+  const count = (rows, key) => { const o = {}; rows.forEach((r) => { if (!(key in r)) throw new Error('returns has no column called "' + key + '". It has reason, product, price, date and week'); o[r[key]] = (o[r[key]] || 0) + 1; }); return o; };
+  const chart = (t) => { if (!t || typeof t !== 'object') throw new Error('chart() needs a table, such as count(rows, "reason")'); table = Object.entries(t).map(([k, v]) => [k, Number(v)]).filter((x) => isFinite(x[1])).sort((a, b) => b[1] - a[1]); }, print = (...a) => out.push(a.map((x) => typeof x === 'object' ? JSON.stringify(x) : String(x)).join(' '));
+  try { new Function('returns', 'count', 'chart', 'print', '"use strict";' + e.data.code)(e.data.rows, count, chart, print); postMessage({ out, table }); }
+  catch (err) { const m = /<anonymous>:(\\d+)/.exec(err.stack || ''); postMessage({ error: (err.name === 'SyntaxError' ? 'The code is not complete. ' : '') + err.message, line: m && err.name !== 'SyntaxError' ? m[1] - 2 : 0 }); } }`;
+const url = URL.createObjectURL(new Blob([WORK], { type: 'text/javascript' }));
+const run = (text) => new Promise((ok) => { const w = new Worker(url), t0 = performance.now(), end = (r) => { clearTimeout(t); w.terminate(); ok({ ...r, ms: performance.now() - t0 }); }, t = setTimeout(() => end({ error: 'Stopped after 2 seconds. A loop may never end' }), 2000); w.onmessage = (e) => end(e.data); w.onerror = () => end({ error: 'The code could not be run' }); w.postMessage({ code: text, rows: RETURNS }); });
+const changed = (a, b) => { const x = a.split('\n'), y = b.split('\n'), n = []; y.forEach((l, i) => { if (l !== x[i]) n.push(i + 1); }); return n; };
+let N = 0;
+function turn(question, own, lead, open, there) {
+  const id = `c${++N}`, el = document.createElement('div'); el.className = 'turn';
+  el.innerHTML = `<div class="said">${esc(question)}</div><div class="reply"><div data-p="res" style="display:grid;gap:16px"><p class="doing"><span class="ui-spinner ui-spinner--sm"></span>Counting your returns</p></div><section class="code" aria-label="Code" hidden><button class="code__fold" aria-expanded="false" aria-controls="${id}">${ui.icon('chevron-right', 'sm')}<b>Code it ran</b><span data-p="sub"></span></button><div id="${id}" hidden><div class="code__edit"><ol aria-hidden="true"></ol><textarea wrap="off" spellcheck="false" autocapitalize="off" aria-label="Code, you can change it"></textarea></div><div class="code__foot"><p role="status" data-p="say"></p><button class="ui-btn" data-p="copy">Copy</button><button class="ui-btn" data-p="back" hidden>Back to its code</button><button class="ui-btn ui-btn--primary" data-p="run">${ui.icon('play', 'sm')}Run again</button></div></div></section></div>`;
+  $('#thread').append(el); const p = (k) => $(`[data-p="${k}"]`, el), box = $('textarea', el), fold = $('.code__fold', el), body = $(`#${id}`); let ran = own, bad = 0, seconds = '', shown = '';
+  box.value = own;
+  const lines = () => { const c = changed(own, box.value), n = box.value.split('\n').length; box.rows = n; $('ol', el).innerHTML = Array.from({ length: n }, (_, i) => `<li class="${bad === i + 1 ? 'is-bad' : c.includes(i + 1) ? 'is-changed' : ''}">${i + 1}</li>`).join(''); p('back').hidden = !c.length; return c; };
+  const words = (c) => c.length === 1 ? `line ${c[0]}` : `lines ${c.slice(0, -1).join(', ')} and ${c.at(-1)}`;
+  const note = () => { const c = lines(), wait = box.value !== ran, s = p('say'); s.className = ''; s.textContent = wait ? 'Changed. The result above is from before.' : c.length ? `Ran with your change in ${words(c)}` : 'Change a line and run it again'; p('sub').textContent = wait ? 'Changed, not run yet' : `${box.value.split('\n').length} lines, ${seconds}`; };
+  const draw = (r) => { const t = r.table, sum = t ? t.reduce((a, x) => a + x[1], 0) : 0, mine = box.value !== own, max = t?.length ? Math.max(...t.map((x) => x[1]), 1) : 1; 
+    const first = !t ? '' : !t.length ? '<b>Nothing left to count.</b> No return fits what the code asks for.' : lead && !mine ? lead : `<b>${esc(t[0][0])} comes first</b> with ${t[0][1].toLocaleString('en-AU')} of ${sum.toLocaleString('en-AU')}.`;
+    shown = `${mine ? `<div class="yours"><span class="ui-badge ui-badge--accent">Your change</span><span>${esc(words(changed(own, box.value)).replace(/^l/, 'L'))} of the code</span></div>` : ''}${first ? `<p>${first}</p>` : ''}${t?.length ? `<ul class="bars">${t.slice(0, 12).map(([k, v]) => `<li><span>${esc(k)}</span><i style="width:${Math.max(0, v / max * 100)}%"></i><b>${v.toLocaleString('en-AU')}</b></li>`).join('')}</ul>${t.length > 12 ? `<p class="old">and ${t.length - 12} more</p>` : ''}` : ''}${r.out.length && (mine || !t) ? `<p class="out">${esc(r.out.join('\n'))}</p>` : ''}${!t && !r.out.length ? '<p>The code ran, but it shows nothing. End it with <b>chart(…)</b> or <b>print(…)</b>.</p>' : ''}`;
+    p('res').innerHTML = shown; };
+  const go = async (byHand) => { const b = p('run'); if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); const text = box.value, [r] = await Promise.all([run(text), new Promise((f) => setTimeout(f, byHand ? 350 : 700))]); b.removeAttribute('aria-busy'); $('.code', el).hidden = false;
+    if (r.error) { bad = r.line; lines(); const s = p('say'); s.className = 'is-bad'; s.textContent = `${r.line > 0 ? `Line ${r.line}: ` : ''}${r.error}. The result above is from before.`; p('sub').textContent = 'Did not run'; return; }
+    bad = 0; ran = text; seconds = `${Math.max(.1, r.ms / 1000).toFixed(1)} s`; if (box.value === text) draw(r); note(); if (byHand) ui.say($('p', p('res'))?.textContent || 'Done'); };
+  const show = (on) => { fold.setAttribute('aria-expanded', String(on)); body.hidden = !on; };
+  fold.onclick = () => show(body.hidden); box.oninput = () => { bad = 0; note(); }; p('run').onclick = () => go(true);
+  box.onkeydown = (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); go(true); } };
+  p('back').onclick = () => { ui.write(box, own); note(); go(true); box.focus(); }; p('copy').onclick = async () => { try { await navigator.clipboard.writeText(box.value); } catch { box.select(); document.execCommand('copy'); } ui.toast('Code copied'); };
+  show(!!open);
+  if (there) { $('.code', el).hidden = false; seconds = '0.1 s'; draw({ out: [], table: there }); note(); } /* an answer that is there already when the page opens */
+  const ready = there ? Promise.resolve() : go(); return { el, ready, set: (t) => { box.value = t; note(); }, go };
+}
+$('#ask').onsubmit = (e) => { e.preventDefault(); const q = $('#q').value.trim(); if (!q) return; $('#q').value = '';
+  const hit = PRODUCTS.map((x) => [x[0], x[0].toLowerCase().match(/carafe|apron|mug|pan|kettle|bowl|towel|mill|tin|board/)[0]]).find(([, w]) => new RegExp(`\\b${w}s?\\b`, 'i').test(q)), by = /product|item|which (one|thing)/i.test(q) ? 'product' : /week|when|over time/i.test(q) ? 'week' : /date|day/i.test(q) ? 'date' : /why|reason/i.test(q) || hit ? 'reason' : '';
+  if (by) turn(q, code(by, hit ? hit[1] : ''), '', false); else { const d = document.createElement('div'); d.className = 'turn'; d.innerHTML = `<div class="said">${esc(q)}</div><div class="reply"><p>I can only count your returns here: by reason, product, week or day, for all products or one of them.</p></div>`; $('#thread').append(d); }
+  scroll.scrollTo({ top: scroll.scrollHeight, behavior: 'smooth' }); };
+document.addEventListener('ui:state', async () => { $('#thread').innerHTML = ''; const s = ui.state, t = turn('Why are customers sending things back this month?', code(), '<b>Mostly because things arrive broken.</b> That was the reason for 31 of the 96 returns since 1 December.', s !== 'folded', s !== 'counting' && REASONS.map((r) => [r, RETURNS.filter((x) => x.reason === r).length]).sort((a, b) => b[1] - a[1]));
+  if (s === 'counting') { $('.code', t.el).style.display = 'none'; const r = $('[data-p="res"]', t.el), keep = r.innerHTML; await t.ready; r.innerHTML = keep; return; }
+  await t.ready; if (s === 'changed') t.set(code('product')); if (s === 'your-run') { t.set(code('product')); t.go(true); } if (s === 'error') { t.set(code('size')); t.go(true); } });
+</script>
+</body>
+</html>

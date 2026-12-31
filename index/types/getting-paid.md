@@ -3,8 +3,8 @@
 
 Let a business see who owes it money, record what came in, and ask for the rest.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: getting-paid/payments-received.
-7 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: accounts receivable, aged debtors, aged receivables, AR aging, debtors, record payment, receive payment, mark as paid, payment allocation, cash application, apply payment, dunning, invoice reminders, payment reminders, credit control, collections, overdue invoices, promise to pay, payments received, payments list, payment history, payments overview, payment status, failed payments, declined card, payment details, transactions.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: getting-paid/payments-received, getting-paid/late-fee-and-interest.
+8 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: accounts receivable, aged debtors, aged receivables, AR aging, debtors, record payment, receive payment, mark as paid, payment allocation, cash application, apply payment, dunning, invoice reminders, payment reminders, credit control, collections, overdue invoices, promise to pay, payments received, payments list, payment history, payments overview, payment status, failed payments, declined card, payment details, transactions, late fee, late fees, late payment interest, penalty settings, late fee rules, statutory interest calculator, interest calculator, finance charge.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers send one sum for several invoices: **Allocate a payment to invoices** (`allocate-payment-to-invoices`). It fills in the oldest first and shows what is not placed yet.
 - If payments are matched by hand, a day or two after they arrive: **Reminder check before sending** (`reminder-check-before-sending`). It holds back reminders to people whose money is already in the bank.
 - If emails no longer help and somebody has to call: **Collections call list** (`collections-call-list`). It says who is next, why, and brings people back on the day they promised.
+- If your terms allow a charge for late payment, and somebody has to work it out: **Late fee and interest** (`late-fee-and-interest`). It counts days and interest for each invoice, shows the sum, and a person adds or waives it.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Allocate a payment to invoices | One payment | What did they pay | A minute per payment | Low once saved | Works, much scrolling | High: credits, other payers |
 | Reminder check before sending | The emails due today | Is it right to ask them | A minute a day | Lowest: checks the bank | Good | High: needs bank lines |
 | Collections call list | The next customer | Whom to call, what they said | Five minutes per call | Low: a person decides | Good, call with one tap | Medium |
+| Late fee and interest | A late invoice | What they owe on top | A press per late invoice | Low: checks terms, free days | Good, list then the working | Medium: days and part payments |
 
 ## Options
 
@@ -65,6 +67,11 @@ New idea, not seen in a product yet. Today's reminders in one list. Those to peo
 
 Whom to call today and why. Note what they said, and they come back on the promised day. Best for: Somebody who spends an hour a week, or a whole job, on late payers. Avoid when: Emails bring the money in. Then the schedule alone is enough. In the test: Like a good colleague: it says whom to call, why, and when to come back to it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/collections-call-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/collections-call-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/collections-call-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/collections-call-list.html)
+
+### 8. Late fee and interest (`late-fee-and-interest`)
+
+Late invoices with fee and interest worked out by day. Add it or waive it; the rule stands beside. Best for: Businesses, landlords and clubs whose terms say that late payers are charged. Avoid when: The terms say nothing about it, or the law does not allow it for these customers.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/late-fee-and-interest.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/late-fee-and-interest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/late-fee-and-interest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/late-fee-and-interest.html)
 
 ## Pitfalls
 

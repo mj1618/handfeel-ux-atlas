@@ -3,7 +3,7 @@
 
 One row per party: how many, minutes waited of those promised, then Text or Seat.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Restaurants, barbers and clinics where walk-ins wait for a place that fits them.

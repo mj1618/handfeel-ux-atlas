@@ -3,8 +3,8 @@
 
 Ask an AI for something, follow the answer, and find it again later.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: ai-assistant-pages/chat-with-several-people.
-7 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: AI chat interface, chatbot page, copilot, AI sidebar, chat with artifacts, canvas, AI workspace, prompt library, prompt gallery, AI spreadsheet, bulk AI, assistant UI, LLM app layout, AI chat page, AI project, AI start page, chat history, shared AI chat, multiplayer AI chat, group AI chat, collaborate on an AI chat, team chat with AI.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: ai-assistant-pages/chat-with-several-people, ai-assistant-pages/jump-between-questions.
+8 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: AI chat interface, chatbot page, copilot, AI sidebar, chat with artifacts, canvas, AI workspace, prompt library, prompt gallery, AI spreadsheet, bulk AI, assistant UI, LLM app layout, AI chat page, AI project, AI start page, chat history, shared AI chat, multiplayer AI chat, group AI chat, collaborate on an AI chat, team chat with AI, chat outline, conversation outline, conversation minimap, conversation map, scroll marks, table of contents for a chat, jump to message, long chat navigation.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same question is asked for dozens of items: **Batch prompt table** (`batch-prompt-table`). A chat would need one message per item and has no place to see which answers are doubtful.
 - If people come rarely, or do not know what to ask: **Prompt home with templates** (`prompt-home-with-templates`). Sentences with blanks show what is possible and lead to a complete request.
 - If two to ten colleagues work out one thing with the AI together: **AI chat with several people** (`chat-with-several-people`). All ask in the same chat and see the same answers, so nobody passes copies around.
+- If single chats get long, and people scroll up and down to find one answer again: **Outline of a long chat** (`jump-between-questions`). Their own questions are the list. One press leads there, one more leads back.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Prompt home with templates | In the chat it opens | Your files, in the blanks | Ask again for all of it | Three unfinished ones, then search | Very good, one column | Small, but examples need care |
 | AI project workspace | In the chat, inside the project | All project files and instructions | Ask again, or change the instructions | Good: few chats, one subject | Good, files in a sheet | Medium: files and sharing |
 | AI chat with several people | In the chat, for everybody | What anybody said in it | Anybody asks again | By chat, for each person | Very good, one column | Large: live, roles, waiting |
+| Outline of a long chat | In the chat | What was said in this chat | Ask again for all of it | Best inside one chat | Good, “5 of 12” with arrows | Small |
 | Batch prompt table | In a table cell | Only its own row | One press, or edit the cell | By table, then by filter | Works, one column at a time | Large: runs, stops and retries |
 
 ## Options
@@ -61,7 +63,12 @@ One page holds the files, instructions and chats of one project. Best for: Weeks
 Colleagues ask in the same chat, with a name on every request. One person owns it and pays. Best for: A text, plan or analysis that two to ten people work out together in a day or a week. Avoid when: People only want to read the result: share a link for reading. For weeks of work use a project.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-several-people.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/chat-with-several-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/chat-with-several-people-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/chat-with-several-people.html)
 
-### 7. Batch prompt table (`batch-prompt-table`)
+### 7. Outline of a long chat (`jump-between-questions`)
+
+Your own questions stand as a list, or as ticks at the edge. Press one to go to that place. Best for: Long working chats, where people come back to an answer from an hour ago. Avoid when: Chats of two or three questions, or a narrow panel beside an app.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/jump-between-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/jump-between-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/jump-between-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/jump-between-questions.html)
+
+### 8. Batch prompt table (`batch-prompt-table`)
 
 A table where the AI fills a whole column, one answer for each row. Best for: The same small task for dozens to thousands of items: products, tickets, reviews, addresses. Avoid when: Each item needs a talk of its own, or there are fewer than about ten. In the test: A slower start, then 120 answers at once. The wrong number was found for me and put right in one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/batch-prompt-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/batch-prompt-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/batch-prompt-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/batch-prompt-table.html)
@@ -85,6 +92,7 @@ A table where the AI fills a whole column, one answer for each row. Best for: Th
 - Filling 500 rows with a question that nobody tried on three.
 - A shared chat that quietly makes a copy when somebody else writes. Say it, or let them write in the same one.
 - Several people ask at once and the answers mix. Answer one at a time, and show who is next.
+- A jump without a way back. People lose the place where they were reading.
 
 ## Test results
 
@@ -115,6 +123,6 @@ Goals:
 
 ## Often used with it
 
-[AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [AI warnings and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md)
+[AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=ai-assistant-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.json

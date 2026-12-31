@@ -3,8 +3,8 @@
 
 Let someone book an appointment, a visit or a place that suits them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: slot-pickers/guest-chooses-how-long.
-10 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: appointment booking, time slot picker, scheduling page, reservation form, booking widget, booking calendar, availability picker, delivery slot picker, arrival window, seat map, seat selection, waitlist, earlier appointment, preferred times, cancellation list, choose duration, variable duration booking, multiple durations, hourly booking, room booking, room hire, book by the hour, flexible length.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: slot-pickers/guest-chooses-how-long, slot-pickers/first-free-office.
+11 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: appointment booking, time slot picker, scheduling page, reservation form, booking widget, booking calendar, availability picker, delivery slot picker, arrival window, seat map, seat selection, waitlist, earlier appointment, preferred times, cancellation list, choose duration, variable duration booking, multiple durations, hourly booking, room booking, room hire, book by the hour, flexible length, appointment at a public office, government appointment, branch appointment, driving test booking, visit booking, book a visit to an office, nearest location with availability, first available location.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one exact hour counts, such as 5:30 pm, and any day will do: **Preferred time calendar** (`nearest-time-calendar`). One setting shows every day that suits. A plain calendar took five or six presses.
 - If seats, tables or desks differ: **Seat map picker** (`place-on-a-plan`). Where you sit is the choice, so show the room.
 - If the guest decides how long, such as a room, a court or a call: **Guest chooses how long** (`guest-chooses-how-long`). With the length first, every time shown really fits and has its price.
+- If several offices do the same, and any of them will do: **First free office nearby** (`first-free-office`). Distance and first free day stand side by side, so people see what a longer way saves.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Waitlist for an earlier time | A time | 1, 2 with the wish for earlier | Fast for evenings, else by scrolling | None: list of first times | Very good: offer opens from a text | High: matching, messages, expiry |
 | Week availability grid | A time | 1, more per week ahead | Fast: look along a row | Seven days with all times | Fair: three days at once | Medium, high with own calendar |
 | Seat map picker | A place | 2 for one, 3 for two | The time is fixed | One date at a time | Good up to 60 seats | High: a plan per room |
+| First free office nearby | A service, then an office | 2, 3 with a service | Fair: three days per office | First free day per office | Very good: a list | High: many diaries, papers |
 | Preferred time calendar | An hour | 1 to 3 | Very fast: set it once | Five weeks, best time each | Good, though the days are tight | Medium |
 
 ## Options
@@ -82,7 +84,12 @@ Seven days side by side with all free times, so the whole week is seen at once. 
 Pick a numbered seat, table or desk on a plan of the room, or from a list. Best for: Places that differ: classes, theatres, restaurants, desks, trains. Avoid when: All places are alike: ask only for the number of people. In the test: You see the room and point at your spot. It answers where, never when.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/place-on-a-plan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/place-on-a-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/place-on-a-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/place-on-a-plan.html)
 
-### 10. Preferred time calendar (`nearest-time-calendar`)
+### 10. First free office nearby (`first-free-office`)
+
+Choose the service, compare offices by distance and first free day, and see what to bring. Best for: Public offices, licence and passport desks, banks, labs, test centres and chains with several branches that do the same. Avoid when: There is one place, or people always go to the same one. Then ask for the day at once.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free-office.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/first-free-office.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/first-free-office-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/first-free-office.html)
+
+### 11. Preferred time calendar (`nearest-time-calendar`)
 
 New idea, not seen in a product yet. Set the time that suits you; every day shows its free time closest to it. Best for: People tied to an hour: after work, in the lunch break, before school ends. Avoid when: Few times a day are free, or people have a day in mind and no hour. In the test: A look of puzzlement, then the calendar answers for five weeks at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/nearest-time-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/nearest-time-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/nearest-time-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/nearest-time-calendar.html)
@@ -102,6 +109,8 @@ New idea, not seen in a product yet. Set the time that suits you; every day show
 - A seat map without a list. It shuts out people who use a screen reader or large text.
 - A waiting list that sends one free time to everybody. Most answers come too late, and people stop reading. Ask a few at a time and say how many.
 - A search that ends with "no results". Name the closest time and what is different about it, then offer a message.
+- Making people open one office after another to find a free day. Show the first free day of each in the list.
+- The papers to bring only in the confirmation. Show them before booking, with what to do if one is missing.
 
 ## Test results
 
@@ -139,6 +148,6 @@ Goals:
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Restaurant page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=slot-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.json

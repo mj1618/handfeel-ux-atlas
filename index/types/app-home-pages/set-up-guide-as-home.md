@@ -3,7 +3,7 @@
 
 Shows the set-up steps that are left until the account is ready to use.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: The first week of a new account, for the person who sets it up
@@ -88,6 +88,7 @@ The steps run from edge to edge, the time a step takes is left out, and its butt
 - [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
 - Alternative to [Sample workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
+- Alternative to [Start page for developers](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/developer-start-page.md): First your key and one example to run. Once it works: errors to repair and recent calls.
 
 ## Tested by agents, not by people
 

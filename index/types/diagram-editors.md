@@ -4,7 +4,7 @@
 Let someone explain how something works, with shapes, lines and few words.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: flowchart maker, flow chart maker, flowchart, flow chart editor, process map, process flow diagram, decision flow, BPMN editor, process modelling, org chart maker, systems model diagram, SysML, diagram as code.
+10 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: flowchart maker, flow chart maker, flowchart, flow chart editor, process map, process flow diagram, decision flow, BPMN editor, process modelling, org chart maker, systems model diagram, SysML, diagram as code, room planner, wall drawing, floor plan editor, floor planner, room layout editor, business process diagram, process map editor, BPMN, idea tree, mind map editor, mind mapping, brainstorm map, concept map.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it has to be understood in five seconds on a slide or a page: **Process arrows (chevrons)** (`process-steps`). Three to seven words in arrows, details on demand.
 - If developers keep diagrams with their documents or code: **Text beside the diagram** (`text-to-diagram`). Text can be compared, searched and changed without a mouse.
 - If the steps already are in a spreadsheet, or there are dozens: **Flow chart from a table** (`table-to-diagram`). Rows are quick to fill, sort and paste, and the chart follows.
+- If ideas come first and order later: a talk, a plan, notes: **Mind map** (`mind-map`). Tab and Enter are all it takes, and the map arranges itself.
+- If a system runs the process, or partners expect BPMN: **Process in the standard signs (BPMN)** (`standard-process-drawing`). Only the standard signs, checked, in a file other tools open.
+- If it is about real space: rooms, furniture, a shop: **Draw rooms to scale (floor plan)** (`draw-rooms-to-scale`). Lengths are typed, and areas follow.
 
 ## Compare
 
@@ -23,11 +26,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Drag-and-drop diagram editor | Shapes on a surface | You, or Tidy up | Long | Anything | Possible, slower | Small changes |
 | Flowchart maker with plus buttons | Plus buttons | The app | Short | Steps and decisions | Very good | Good |
+| Mind map | Ideas and branches | The app | Shortest | Ideas and what they contain | Best | Good, or as an outline |
 | Swimlane flow chart | Steps in lanes | You choose lanes only | Medium | Hand-overs | Good | As a list |
 | Flow chart from a description | Sentences | The app | Shortest | A process somebody can tell | Very good | Good |
 | Process arrows (chevrons) | A row of arrows | Nothing to arrange | Very short | Three to seven stages | Good | Good |
 | Text beside the diagram | Lines of text | The app | Short once learned | Technical flows | Best | Fair |
+| Process in the standard signs (BPMN) | The signs of BPMN | You, with help | Medium | Exact processes, live counts | Good | Fair, good for Live |
 | Flow chart from a table | Rows | The app | Medium | Long lists of steps | Very good | Fair |
+| Draw rooms to scale (floor plan) | Walls, doors, furniture | You, to scale | Medium: measure first | Rooms and their sizes | Possible, slower | Fair |
 
 ## Options
 
@@ -41,30 +47,45 @@ Drag shapes from a list onto a surface and draw lines between them. Best for: To
 Press a plus to add the next step; the chart arranges itself, down or across. Best for: Flow charts made by people who do not draw: help desks, operations, training. Avoid when: The diagram is no flow, or places carry a meaning.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/flowchart-maker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/flowchart-maker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/flowchart-maker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/flowchart-maker.html)
 
-### 3. Swimlane flow chart (`swimlanes`)
+### 3. Mind map (`mind-map`)
+
+One idea in the middle. Tab adds a branch, Enter one beside it, and the map arranges itself. Best for: Collecting and sorting ideas: a talk, a project, notes from a meeting. Avoid when: Order in time or decisions matter. A flow chart shows those, a mind map does not.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/mind-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/mind-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/mind-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/mind-map.html)
+
+### 4. Swimlane flow chart (`swimlanes`)
 
 One lane per person or team; drag a step to another lane to give it to them. Best for: Processes that go through several teams, and finding where work waits. Avoid when: One person does everything, or there are more than about seven lanes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/swimlanes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/swimlanes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/swimlanes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/swimlanes.html)
 
-### 4. Flow chart from a description (`describe-in-words`)
+### 5. Flow chart from a description (`describe-in-words`)
 
 Write how it works in a few sentences; the app draws it and asks what is missing. Best for: People who know the process and would never open a drawing tool. Avoid when: The exact chart is fixed already. Then copying it by hand is quicker than describing it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/describe-in-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/describe-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/describe-in-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/describe-in-words.html)
 
-### 5. Process arrows (chevrons) (`process-steps`)
+### 6. Process arrows (chevrons) (`process-steps`)
 
 Three to seven arrows in a row, one word each; press one to read what happens. Best for: Slides, help pages and web pages that show how something goes. Avoid when: There are decisions, ways back or more than seven steps. Use a flow chart.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/process-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/process-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/process-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/process-steps.html)
 
-### 6. Text beside the diagram (`text-to-diagram`)
+### 7. Text beside the diagram (`text-to-diagram`)
 
 Type lines such as “Order -> Pack” and the diagram draws itself beside them. Best for: Developers, technical writers, and documents kept as text. Avoid when: People who have never seen code. The arrow is easy, an error message is not.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/text-to-diagram.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/text-to-diagram.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/text-to-diagram-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/text-to-diagram.html)
 
-### 7. Flow chart from a table (`table-to-diagram`)
+### 8. Process in the standard signs (BPMN) (`standard-process-drawing`)
+
+Only the signs of BPMN can be placed, mistakes are named, and live counts show where cases wait. Best for: Processes that a system runs, or that go to auditors and partners who read BPMN. Avoid when: The readers do not know the signs. A flow chart or lanes say the same in words.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/standard-process-drawing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/standard-process-drawing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/standard-process-drawing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/standard-process-drawing.html)
+
+### 9. Flow chart from a table (`table-to-diagram`)
 
 One row per step with its next step; the flow chart is drawn from the rows. Best for: Steps that already are in a spreadsheet, long processes, and quality documents. Avoid when: Fewer than ten steps and no list yet. A flow chart maker is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/table-to-diagram.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/table-to-diagram.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/table-to-diagram-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/table-to-diagram.html)
+
+### 10. Draw rooms to scale (floor plan) (`draw-rooms-to-scale`)
+
+Draw walls with typed lengths, drop in doors and furniture, and see the floor area as you go. Best for: Moving, renovating, planning a shop or office, showing a flat for rent. Avoid when: Building permits and work on the structure. That takes a drawing program and a professional.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/draw-rooms-to-scale.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/draw-rooms-to-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/draw-rooms-to-scale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/draw-rooms-to-scale.html)
 
 ## Pitfalls
 
@@ -77,9 +98,12 @@ One row per step with its next step; the flow chart is drawn from the rows. Best
 - A mistake in the text that makes the whole picture vanish. Keep the last good one and name the line.
 - Shrinking a chart on a phone until nothing can be read. Scroll down instead, or show it as a list.
 - Colours without a legend.
+- Tab as the key for a new branch, and then no way out of the map by keyboard. Let Escape leave it, and say so.
+- Lengths measured along the middle of the wall. People measure inside the room.
+- Refusing to save a process drawing with a mistake in it. Name the mistake and save.
 
 ## Often used with it
 
-[Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Database tables and how they link](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md)
+[Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Database tables and how they link](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=diagram-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.json

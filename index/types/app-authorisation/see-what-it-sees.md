@@ -3,7 +3,7 @@
 
 Beside each right you see your real projects and names that the app would get.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Every consent page describes rights in the abstract. Nobody can tell that "see your projects" includes "Salary review 2027". This one shows the real rows, marks the delicate ones, and lets people leave them out on the spot. The closest thing is the photo prompt of the iPhone, which says how many photos an app would get. It can fail if the data loads slowly, if people read the preview as "already shared", or if they stop reading at the first five rows.

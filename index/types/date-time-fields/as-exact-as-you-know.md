@@ -3,7 +3,7 @@
 
 Give a year, or month and year, when the day is unknown; add About, Before or After.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things people half remember: when it was bought, installed or began, earlier jobs, medical and family history, archives.

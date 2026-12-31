@@ -3,7 +3,7 @@
 
 A text field you can type a date into, with a button that opens a calendar.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Nearly every date in a business form: due, invoice, start and delivery dates.

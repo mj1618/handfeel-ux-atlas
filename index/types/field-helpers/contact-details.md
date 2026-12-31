@@ -3,7 +3,7 @@
 
 Name, email, phone and how to be reached, in one group. Signed in, it is already filled.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checkouts, bookings, applications and support forms.
@@ -79,3 +79,4 @@ One column. The three ways stand under each other. The keyboard fits each field:
 - [Emergency contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/emergency-contact.md): Name, phone and who they are to you, in the order you want them rung.
 - [Several phones and emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/several-phones-and-emails.md) in Name, title, email, username and web address fields: A list of numbers and addresses, each with a kind, one marked as main.
 - [Single-column form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- Alternative to [Support needs question (help or format)](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/help-you-need.md): Tick an interpreter, large print or step-free access, or write it. Next time you only confirm.

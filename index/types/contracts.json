@@ -3,7 +3,7 @@
  "name": "Contracts",
  "section": "crm-support",
  "job": "Know what was agreed, with whom and when it ends.",
- "summary": "Contracts list, page, editor with clause library, renewal queue, timeline, terms after amendments, and duties.",
+ "summary": "Contracts list, page, editor, renewal queue, timeline, terms after amendments, duties, and visits by month.",
  "usefulness": 39,
  "aka": [
   "agreements",
@@ -27,7 +27,14 @@
   "key dates",
   "contract key dates",
   "contract compliance",
-  "deliverables"
+  "deliverables",
+  "service contract",
+  "maintenance agreement",
+  "maintenance contract",
+  "service plan",
+  "recurring visits",
+  "planned visits",
+  "recurring jobs"
  ],
  "tags": [
   "contract",
@@ -36,7 +43,8 @@
   "signature",
   "amendment",
   "supplier",
-  "customer"
+  "customer",
+  "visits"
  ],
  "decide": [
   {
@@ -73,6 +81,11 @@
    "if": "Contracts ask for reports, certificates or notices during the year",
    "use": "duties-and-dates",
    "because": "Each duty has a date, a person and the sentence that proves it."
+  },
+  {
+   "if": "A contract promises regular visits, such as service or cleaning",
+   "use": "visits-over-the-year",
+   "because": "A year in one row shows what is late and what nobody has planned yet."
   }
  ],
  "compare": {
@@ -140,6 +153,14 @@
     "Yes, tick it done",
     "Good: list, then sentence",
     "Medium, plus reading the texts"
+   ],
+   "visits-over-the-year": [
+    "Did we come as agreed?",
+    "This month",
+    "About 20, one row each",
+    "Yes, plan or tick off",
+    "Good: two rows of months",
+    "Medium: rules for days"
    ]
   }
  },
@@ -151,7 +172,8 @@
   "Dates written as days left",
   "The signed file as a download beside the text",
   "Calendar feed with all notice dates",
-  "Groups by owner or by customer"
+  "Groups by owner or by customer",
+  "The year from January, from July or from the start of each contract"
  ],
  "pitfalls": [
   "Showing only the end date. For a contract that renews by itself, the last day to give notice is the real deadline, and it can be months earlier.",
@@ -164,7 +186,8 @@
   "Saying signed when it was only sent or opened.",
   "Contracts of people who left the company without anybody to look after them.",
   "A changed clause that looks like the standard. Mark it, show the difference and let somebody approve it.",
-  "Duties read by software and trusted at once. A person checks each against its sentence first."
+  "Duties read by software and trusted at once. A person checks each against its sentence first.",
+  "Jobs made far beyond the end of the contract. Stop at its last day and show it."
  ],
  "usedIn": [
   "crm-screen",
@@ -178,7 +201,8 @@
   "approvals",
   "bills-expenses",
   "change-history",
-  "data-tables"
+  "data-tables",
+  "calendars"
  ],
  "sources": [
   {
@@ -266,6 +290,22 @@
    "url": "https://ironcladapp.com/resources/articles/contract-obligation-tracking",
    "publisher": "Ironclad",
    "howUsed": "Each duty has a description, a person, a due date or rhythm, its clause and a status.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Set up customer agreements to generate work orders",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/field-service/set-up-agreements-work-orders",
+   "publisher": "Microsoft Dynamics 365",
+   "howUsed": "Dates that follow from the agreement, jobs made ahead of time or by hand, and days of play around each date",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Customer agreements overview",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/field-service/agreements-overview",
+   "publisher": "Microsoft Dynamics 365",
+   "howUsed": "Which services are agreed as regular visits, with examples",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -633,6 +673,120 @@
    "previewPhone": "web/crm-support/contracts/previews/contract-renewal-queue-phone.jpg"
   },
   {
+   "id": "visits-over-the-year",
+   "name": "Service contract visits by month",
+   "usefulness": 36,
+   "idea": "A row of twelve months per contract: visits done, planned, late or without a job.",
+   "bestFor": "Cleaning, maintenance and inspection firms with agreed visits every month, quarter or half year.",
+   "avoidWhen": "Visits are daily or weekly. Use a roster or a calendar.",
+   "tradeoffs": {
+    "gains": [
+     "Broken promises are visible at once",
+     "All jobs of the year come from one press",
+     "Shows which months fill up"
+    ],
+    "costs": [
+     "Only the day, not the hour or the route",
+     "More than about 40 contracts need a filter"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Dynamics 365 Field Service (agreement dates and work orders)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading with the bad news first: “2 agreed visits are late”, below it how many are done and how many have no job",
+     "“Make all 8 jobs”",
+     "Key with four marks: done (tick), planned (day of the month), agreed without a job (dashed), late (red with !)",
+     "Row per contract: customer, what is agreed and how often, twelve months, done of agreed",
+     "This month as a tinted column. Months after the end of a contract are hatched"
+    ],
+    "flow": [
+     "Read the heading, look for red and dashed marks",
+     "Press Make all jobs: every dashed mark turns into a day, with Undo",
+     "Press a mark: what it is, who looks after it, then Plan a new day, It is done or Make this job",
+     "Press a customer to open the contract"
+    ],
+    "behaviour": [
+     "Visits come from the contract: how often, and from which month",
+     "A new job takes the contract’s usual day of the month, moves on to the next weekday, and leaves a day that already has a visit",
+     "A job whose day has passed without being done turns late by itself",
+     "A visit moved to another month moves to that column",
+     "No day after the last day of a contract that does not renew",
+     "Making jobs twice makes nothing twice: only visits without a job count",
+     "The heading goes from late visits to “No visit is late” to “Every agreed visit is planned”",
+     "Twelve months from July here. Start where your year starts"
+    ],
+    "states": [
+     "Two late, eight without a job",
+     "Late visit open",
+     "Plan a new day",
+     "All jobs made",
+     "Nothing late",
+     "No visits agreed yet"
+    ],
+    "keyboard": [
+     "Left and right go from visit to visit, up and down to the nearest month of the next contract",
+     "Enter opens a visit, Escape closes it and goes back to its mark"
+    ],
+    "phone": "Each contract is a block: name and count, then two rows of six months with their names. A visit opens as a sheet from below.",
+    "a11y": [
+     "A table with row and column headings",
+     "Every mark reads customer, state and date: “Harbour View Medical Centre. Late, was planned for Sat 21 Nov 2026”",
+     "States differ by shape and sign, not only by colour"
+    ],
+    "copy": [
+     "“2 agreed visits are late”",
+     "“Make all 8 jobs”",
+     "“The contract ends 31 Jan 2027. Choose a day before that”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "For the person on the road: the next visits as a list with address and Done"
+    },
+    {
+     "formFactor": "calendar",
+     "ref": "calendars",
+     "how": "All planned visits as a calendar feed"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "A sheet per customer with the dates of the year, signed at each visit"
+    }
+   ],
+   "alternatives": [
+    "duties-and-dates",
+    "contract-timeline"
+   ],
+   "states": [
+    "default",
+    "late-visit",
+    "plan-a-new-day",
+    "jobs-made",
+    "nothing-late",
+    "no-visits-yet"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "crm",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/crm-support/contracts/visits-over-the-year.html",
+   "preview": "web/crm-support/contracts/previews/visits-over-the-year.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/crm-support/contracts/previews/visits-over-the-year-phone.jpg"
+  },
+  {
    "origin": "sourced",
    "id": "built-from-clauses",
    "name": "Contract editor with clause library",
@@ -853,6 +1007,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "contracts/visits-over-the-year",
+     "as": "alternative"
+    },
+    {
      "ref": "contracts/duties-and-dates",
      "as": "alternative"
     }
@@ -972,7 +1130,12 @@
     "accounting",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "contracts/visits-over-the-year",
+     "as": "alternative"
+    }
+   ],
    "path": "web/crm-support/contracts/duties-and-dates.html",
    "preview": "web/crm-support/contracts/previews/duties-and-dates.jpg",
    "previewSize": [

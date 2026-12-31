@@ -3,7 +3,7 @@
 
 Keep writing while the AI is busy. Messages wait in a list you can sort, edit, or send at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants that work for minutes, where people think of the next thing meanwhile.
@@ -83,4 +83,5 @@ Rebuild it with the product's own components. Not tested yet.
 - [Interrupt and redirect](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/steer-while-it-works.md) in Prompt boxes: Type while it works to change what comes next, or stop it and keep what is done.
 - [Agent task list](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/all-that-is-running.md) in Agents at work: All jobs on one page: those that need you on top, then those at work, then the finished ones.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- Alternative to [Picture queue beside the work](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/queue-beside-the-work.md) in AI generators: Ask for the next picture while the last is being made. Waiting and finished ones stay in a strip.
 - Alternative to [Pause, stop and steer bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls/pause-stop-steer-bar.md) in Controls for AI agents: One bar at the bottom says what it does now, with Pause, Stop and a box to tell it something.

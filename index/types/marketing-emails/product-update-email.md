@@ -3,7 +3,7 @@
 
 Each new feature gets a picture of the screen, two sentences and a link that opens it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software and accounts that people use often: what is new since last time, and how to start with it.
@@ -92,3 +92,4 @@ Pictures go across the full width. Because a screen shrinks to a third, the pict
 - [Newsletter with several stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/newsletter-with-stories.md): One large story on top, then three short ones with a small picture and a link each.
 - [Changelog stream by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
 - [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.
+- Alternative to [Interactive email with accordion and carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/parts-that-open-in-the-mail.md): Turn through pictures and open sections inside the email, without leaving it.

@@ -3,7 +3,7 @@
 
 The client answers short questions, and the list of papers to send grows or shrinks to fit.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounting and bookkeeping firms that collect the same kind of papers from many clients each year.
@@ -78,6 +78,7 @@ Questions first, papers below. Under each Yes a line names the paper it asks for
 
 - phone: One question per screen, then the camera for each paper.
 - email: A reminder with one link per open thing. See [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- Equivalent to [Personal tax return with refund counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/refund-that-counts-up.md): Questions about your life, one at a time. The refund beside them moves after every answer.
 
 ## Also consider
 

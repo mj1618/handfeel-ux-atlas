@@ -3,7 +3,7 @@
 
 You type the most you want to spend a month, when to be told, and what stops at the limit.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices by use where the bill can grow without anybody pressing a button.

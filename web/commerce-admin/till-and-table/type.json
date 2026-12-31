@@ -2,8 +2,8 @@
   "id": "till-and-table",
   "name": "Till and table service",
   "section": "commerce-admin",
-  "job": "Refund at the counter, order and pay from a table, and take the next person in line.",
-  "summary": "Refund with or without a receipt, order by QR code, pay and split, waitlist, call next and sign-up stand.",
+  "job": "Refund at the counter, take in online orders, serve tables, and take the next person in line.",
+  "summary": "Refunds, online orders at the till, order by QR code, pay and split, waitlist, call next and sign-up stand.",
   "usefulness": 38,
   "aka": [
     "pos refund",
@@ -30,7 +30,16 @@
     "text when ready",
     "call next",
     "now serving",
-    "queue management"
+    "queue management",
+    "online orders on the till",
+    "delivery orders",
+    "delivery hub",
+    "order aggregator",
+    "delivery tablet",
+    "accept order",
+    "prep time",
+    "busy mode",
+    "pause online orders"
   ],
   "tags": [
     "shop",
@@ -38,7 +47,8 @@
     "counter",
     "queue",
     "refund",
-    "qr code"
+    "qr code",
+    "delivery"
   ],
   "decide": [
     {
@@ -75,6 +85,11 @@
       "if": "Nobody is free to write names down at the door",
       "use": "waitlist-sign-up-stand",
       "because": "Guests see the wait first and add themselves in four presses."
+    },
+    {
+      "if": "Orders come in from delivery apps and your own page",
+      "use": "accept-online-orders",
+      "because": "One list rings for all of them, and one press sets the time or stops new ones everywhere."
     }
   ],
   "compare": {
@@ -142,6 +157,14 @@
         "A number",
         "A tablet at the entrance",
         "Same steps by code"
+      ],
+      "accept-online-orders": [
+        "Can we make this, and when?",
+        "Till or kitchen staff",
+        "The order that rings",
+        "Accept, ready at 12:54",
+        "A link to each app",
+        "Good, order first"
       ]
     }
   },
@@ -153,7 +176,8 @@
     "Text, app message or pager when the table is ready",
     "Reasons for a refund as buttons instead of a list",
     "Waiting time as minutes, as people ahead, or both",
-    "A picture beside each dish"
+    "A picture beside each dish",
+    "A till that accepts by itself with the usual time, and only rings when it cannot"
   ],
   "pitfalls": [
     "Refunding more than was paid. Use the price after discounts, and count what already came back.",
@@ -166,7 +190,9 @@
     "A waiting time that is never checked. Show minutes waited against minutes promised, not only the list.",
     "Strict first come, first served when desks differ. Compare with what each service promises.",
     "Asking for a phone number before showing the wait. People want to know the price first.",
-    "Personal details left on a public screen. Clear the stand after 20 seconds."
+    "Personal details left on a public screen. Clear the stand after 20 seconds.",
+    "A sound that plays once. In a loud kitchen it has to go on until somebody answers.",
+    "Stopping one app and forgetting the others. Busy and Stop count for all of them."
   ],
   "usedIn": [
     "point-of-sale",
@@ -255,6 +281,30 @@
       "accessed": "2026-12-31",
       "verified": true,
       "product": "Qminder"
+    },
+    {
+      "title": "Online food delivery",
+      "url": "https://www.odoo.com/documentation/18.0/applications/sales/point_of_sale/online_food_delivery.html",
+      "publisher": "Odoo",
+      "howUsed": "New, Ongoing and Done at the till; Accept sends the order to the kitchen; Reject needs a reason, and some apps do not allow it",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Manage online order volume",
+      "url": "https://support.toasttab.com/en/article/Managing-Online-Order-Volume-Throttling-Orders-1492627940253",
+      "publisher": "Toast",
+      "howUsed": "Stop for 20 or 40 minutes or the rest of the day, and an added delay on quoted times",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Orders in Square POS",
+      "url": "https://squareup.com/help/us/en/article/6679-orders-in-square-pos-setup-guide",
+      "publisher": "Square",
+      "howUsed": "Pausing new orders from the till while accepted ones go on",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "variants": [
@@ -1008,6 +1058,119 @@
       "width": "full",
       "apps": [
         "booking",
+        "commerce"
+      ]
+    },
+    {
+      "id": "accept-online-orders",
+      "name": "Online orders at the till",
+      "usefulness": 39,
+      "idea": "Orders from all apps ring in one list until you accept, set the time or say no.",
+      "bestFor": "Cafes, restaurants and shops that sell through delivery apps and their own page.",
+      "avoidWhen": "Every order can be accepted at once. Then let the till do it and print.",
+      "tradeoffs": {
+        "gains": [
+          "One place instead of a tablet per app",
+          "No order is lost in the noise",
+          "Busy and Stop reach all apps together"
+        ],
+        "costs": [
+          "Each app has its own rules for saying no",
+          "Needs a link to every app, and those break",
+          "The ringing disturbs guests nearby"
+        ]
+      },
+      "seenIn": [
+        "Odoo Point of Sale",
+        "Toast",
+        "Square Point of Sale"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading with how many wait for an answer, Rings or Silent, and “Taking orders”",
+          "List: New (time left to answer), In the kitchen (ready at), Ready to go, Not answered in time",
+          "The order: a bell and the time left, name, amount, app and number, who fetches it, dishes with wishes, note in amber",
+          "Ready in: 10, 15, 20, 30, 45 minutes, each with the time of day",
+          "“Accept, ready at 12:54” and Can’t make it"
+        ],
+        "flow": [
+          "An order comes in, opens by itself when nothing else is open, and rings",
+          "Change the minutes if needed and press Accept. The customer hears the time, the kitchen gets the order, the next new one opens",
+          "Can’t make it: choose one of four reasons. The customer is told and gets the money back",
+          "In the kitchen: Ready, or 10 minutes later",
+          "Too much work: Busy adds 15 minutes to every new order, Stop holds new ones for 20 minutes or for today"
+        ],
+        "behaviour": [
+          "Rings every 3 seconds until nothing is new. Silent counts only for this till",
+          "New orders are sorted by the time left. Under one minute the time turns red",
+          "The suggested time is what the app expects plus the extra minutes, rounded up to the next button",
+          "Nobody answers in time: the app cancels, and the order moves to Not answered in time until somebody clears it",
+          "Busy and Stop go to all apps and the own page at once. Accepted orders go on",
+          "Stop for 20 minutes ends by itself, and a bar says until when",
+          "A new order never pushes away the one that is open",
+          "Accept, no, ready and later each offer Undo",
+          "Where an app does not allow a no, the button becomes Call the app"
+        ],
+        "states": [
+          "Two new orders",
+          "Busy: 15 minutes more",
+          "Stopped: a bar with Take orders again",
+          "Can’t make it: reasons",
+          "In the kitchen",
+          "Not answered in time",
+          "Nothing new"
+        ],
+        "keyboard": [
+          "After an answer the focus is on Accept of the next order, so Enter goes on",
+          "Tab: minutes, Accept, Can’t make it",
+          "Escape closes the choice for new orders"
+        ],
+        "phone": "The order that needs an answer stands first, with Accept at the bottom edge. The list follows below it. The minutes lose the word “min”.",
+        "a11y": [
+          "A new order is announced with name and amount; the running time is not",
+          "The bell stands still with reduced motion, the words stay",
+          "Buttons rest for half a second when the next order moves up"
+        ],
+        "copy": [
+          "“Accept, ready at 12:54”",
+          "“Tuckbox cancelled it at 12:34. Rosa A. got the money back.”",
+          "“No new orders until 12:54. All apps and your own page say so.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A loud message with Accept in it, for a manager who is not at the till"
+        },
+        {
+          "formFactor": "kitchen screen",
+          "ref": "",
+          "how": "Accepted orders arrive as tickets with their time"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A strong buzz, then Accept with the usual time"
+        }
+      ],
+      "alternatives": [
+        "order-handling/live-order-board",
+        "point-of-sale/product-tiles-with-cart"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "stopped",
+        "cannot-make-it",
+        "in-the-kitchen",
+        "missed",
+        "nothing-new"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
         "commerce"
       ]
     }

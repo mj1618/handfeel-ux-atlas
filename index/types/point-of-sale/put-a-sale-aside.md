@@ -3,7 +3,7 @@
 
 Every unfinished sale is a tab on top, so the next customer is served while one fetches her purse.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Counters where people forget something, ask for a price or are served two at a time.

@@ -3,7 +3,7 @@
 
 Drag the bar between two pictures and all gaps change. Drag a dot to swap places.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rows and grids of equal things: product pictures, cards, logos, slides.
@@ -78,3 +78,5 @@ Bars and dots have 44 px to press, and stay apart as long as things are 90 px wi
 
 - [Align and distribute](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/align-and-distribute.md): Choose several things and press Left, Middle or Bottom to line them up, or space them out.
 - [Smart guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/smart-guides.md) in Canvas, whiteboard and drawing editors: Lines appear while you drag, when edges, centres or gaps agree, and it snaps there.
+- Alternative to [Auto layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/auto-layout.md): A group with rules: direction, gap and padding. When a text gets longer, everything moves along.
+- Alternative to [Repeat in rows, a circle or along a line](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/repeat-along-a-grid-or-line.md): Make one, get many: in rows and columns, round a circle or along a line. Change one, all change.
