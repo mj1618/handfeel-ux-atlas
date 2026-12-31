@@ -3,7 +3,7 @@
 
 Change a value in the form, then press “Always use this” right under it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms that people fill in often and settings pages that nobody opens.

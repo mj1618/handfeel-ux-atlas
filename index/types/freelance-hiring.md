@@ -4,7 +4,7 @@
 Compare offers for a one-off job, set the money aside, and pay when the work is done.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: freelance marketplace, proposals, bids on a project, send a proposal, escrow, milestone payments, safe pay, deposit funds, hire a freelancer, inspection period.
+6 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: freelance marketplace, proposals, bids on a project, send a proposal, escrow, milestone payments, safe pay, deposit funds, hire a freelancer, inspection period, job feed for providers, leads near me, find local jobs, tradesperson leads, credits to answer.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you design the side of the person who wants the job: **Proposal form** (`proposal-form`). Price, days, message and payment steps are filled in once, and the steps must add up.
 - If the work takes weeks and can be handed over in parts: **Milestone payments in escrow** (`milestone-payments-in-escrow`). Nobody risks more than one step: each is set aside, handed over and released.
 - If one finished thing is shipped, and it cannot be judged before it arrives: **Escrow with an inspection period** (`escrow-with-inspection-period`). The buyer gets a few days to check it, and the seller knows the day the money comes.
+- If people with a trade look for work around them: **Jobs near me** (`jobs-near-me`). Distance, pay and how many have answered say at once which job is worth the credits.
 
 ## Compare
 
@@ -21,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Bids on a job | Client | Who is worth a closer look? | First step set aside on hiring | Bidding ends on its date | Good: one card per bid |
 | Milestone payments in escrow | Both | Whose turn is it, and where is the money? | Step by step | Paid after 14 days | Good: one action on top |
+| Jobs near me | Person with a trade | Which job is worth an answer? | Credits for each answer | Credits come back after 5 days | Good: list or map |
 | Proposal form | Freelancer | What do I ask, and what do I get? | Not yet, shows what is left | Proposal waits, can be changed | Good, a long form |
 | Compare proposals side by side | Client | Which finalist gives more for the price? | First step set aside on hiring | Nothing happens | Medium: two at a time |
 | Escrow with an inspection period | Buyer, then seller | Is it what we agreed? | All at once | Paid when the days are over | Good: one action on top |
@@ -37,17 +39,22 @@ A list of offers: price, days and the start of the message. Open one to hire. Be
 Money is set aside for each step, and you release it when that step is done. Best for: Work of more than a week that can be handed over in parts. Avoid when: A small job with one result: one payment with a few days to check is simpler.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/milestone-payments-in-escrow.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/milestone-payments-in-escrow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/milestone-payments-in-escrow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/milestone-payments-in-escrow.html)
 
-### 3. Proposal form (`proposal-form`)
+### 3. Jobs near me (`jobs-near-me`)
+
+New jobs by distance, on a list and a map. See what fits, then answer for a few credits. Best for: Trades, cleaning, moving, lessons: work at the place of the customer. Avoid when: The work is done at a desk: distance says nothing, so use a list of projects.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/jobs-near-me.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/jobs-near-me.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/jobs-near-me-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/jobs-near-me.html)
+
+### 4. Proposal form (`proposal-form`)
 
 The freelancer types a price, days, a message and payment steps that add up. Best for: Marketplaces and agencies where people apply for posted jobs. Avoid when: The client sets the price: then a short "I am interested" is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/proposal-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/proposal-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/proposal-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/proposal-form.html)
 
-### 4. Compare proposals side by side (`compare-proposals`)
+### 5. Compare proposals side by side (`compare-proposals`)
 
 Finalists in columns. What a bid leaves out is added to its price at the bottom. Best for: The last choice between two or three people. Avoid when: More than four are still in the race: sort them in the list first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/compare-proposals.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/compare-proposals.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/compare-proposals-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/compare-proposals.html)
 
-### 5. Escrow with an inspection period (`escrow-with-inspection-period`)
+### 6. Escrow with an inspection period (`escrow-with-inspection-period`)
 
 One thing arrives, you have a few days to check it, then the seller is paid. Best for: One-off things made or sold by somebody you do not know: signs, furniture, equipment. Avoid when: Work that is handed over in parts, or cheap goods where a normal return is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/escrow-with-inspection-period.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/escrow-with-inspection-period.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/escrow-with-inspection-period-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/escrow-with-inspection-period.html)
@@ -65,6 +72,6 @@ One thing arrives, you have a few days to check it, then the seller is paid. Bes
 
 ## Often used with it
 
-[Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md)
+[Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=freelance-hiring. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.json

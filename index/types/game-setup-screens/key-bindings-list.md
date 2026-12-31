@@ -76,5 +76,5 @@ Three narrow columns. Without a keyboard the list in the open line sets the key.
 ## Also consider
 
 - [Controller picture with labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/controller-picture.md): Lines go from each button of the controller to what it does; press one to change it.
-- [Defaults, layouts and shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md): Set how things start: page layout, filled-in values, the year, days off, keys and a widget.
+- [Defaults, layouts and shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md): Set how things start: page layout, filled-in values, words, the year, days off, keys and a widget.
 - [Keyboard shortcut list](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/shortcut-sheet.md) in Tooltips and popovers: Press ? and a window lists every keyboard shortcut, with a search field on top.

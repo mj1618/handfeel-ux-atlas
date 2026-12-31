@@ -3,7 +3,7 @@
 
 Hold or right-click the app’s icon and start a job, or go back to a recent thing.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps people open many times a day for the same two or three jobs: scan, new, search, what is late.

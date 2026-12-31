@@ -85,6 +85,7 @@ The menu comes up from the bottom with the search on top. Entries are 56 px high
 - [Saved view tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-as-tabs.md): Saved views stand as tabs above the table. A dot marks one you changed.
 - [Saved views dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
 - [Search with filter tokens](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
+- Alternative to [Query history and saved queries](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/past-and-saved-queries.md) in Database browsers: Every run is listed by day with time and rows. Press one to open it in a tab, or save and share it.
 
 ## Tested by agents, not by people
 

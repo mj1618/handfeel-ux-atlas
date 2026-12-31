@@ -3,7 +3,7 @@
 
 A list of sounds. Press one: it plays and it is chosen.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One kind of alert, such as new orders, a timer or a call.

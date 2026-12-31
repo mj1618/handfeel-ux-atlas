@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-17">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exhibitors from A to Z with hall and stand number, and the way in words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); min-height: 100dvh; display: flex; flex-direction: column; } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { list-style: none; padding: 0; } [hidden] { display: none !important; }
+  .top { flex: none; border-bottom: 1px solid var(--line); background: var(--surface); } .top > div { display: flex; align-items: center; gap: 6px 24px; min-height: 56px; width: min(1120px, 100% - 48px); margin-inline: auto; } .top.is-wide > div { width: calc(100% - 40px); } .top b { font-size: 15px; letter-spacing: -.01em; white-space: nowrap; } .top .when { color: var(--text-muted); font-size: var(--fs-13); margin-left: auto; font-variant-numeric: tabular-nums; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; } h1 { letter-spacing: -.015em; }
+  .no { flex: none; display: inline-grid; place-items: center; min-width: 48px; height: 28px; padding: 0 6px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .map { display: block; width: 100%; height: auto; } .map .hall { fill: var(--bg); stroke: var(--text-muted); stroke-width: 2; } .map .foyer { fill: var(--surface); stroke: var(--text-muted); stroke-width: 2; } .map .gate { stroke: var(--surface); stroke-width: 6; } .map .st rect { fill: var(--surface); stroke: var(--line-field); stroke-width: 1; } .map text { font-family: var(--font-ui); fill: var(--text); text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; } .map .hn { font-weight: 600; fill: var(--text-muted); } .map .st.is-dim rect { fill: var(--surface-2); stroke: var(--line); } .map .st.is-dim text { fill: var(--text-muted); } .map .st.is-hit rect { fill: color-mix(in oklab, var(--accent) 14%, var(--surface)); stroke: var(--accent); } .map .st.is-on rect { fill: var(--primary); stroke: var(--primary); } .map .st.is-on text { fill: var(--on-primary); font-weight: 600; } .map .st[data-s] { cursor: pointer; } .map .st:hover rect { stroke: var(--text); stroke-width: 2; }
+  .map .way { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .map .way.is-later { stroke-width: 3; stroke-dasharray: 2 8; } .map .me { fill: var(--accent); stroke: var(--surface); stroke-width: 4; } .map .me-r { fill: color-mix(in oklab, var(--accent) 25%, transparent); } .map .room { fill: var(--surface-2); stroke: var(--line-press); }
+  @media (max-width: 860px) { .top > div, .top.is-wide > div { width: calc(100% - 32px); min-height: 52px; } .wrap { width: calc(100% - 32px); } }
+  .page { padding: 28px 0 64px; width: min(960px, 100% - 48px); } .page h1 { font-size: 28px; line-height: 36px; } .tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 14px 0 12px; position: sticky; top: 0; z-index: 2; background: var(--surface); } .tools .ui-control { flex: 1 1 260px; }
+  .abc { display: flex; flex-wrap: wrap; gap: 2px; padding-bottom: 8px; margin-left: -8px; } .abc a { display: grid; place-items: center; min-width: 32px; height: 32px; border-radius: var(--r-sm); color: var(--text); text-decoration: none; font-weight: var(--fw-medium); } .abc a:hover { background: var(--wash-2); }
+  .part { display: grid; grid-template-columns: 56px minmax(0, 1fr); border-top: 1px solid var(--line-press); scroll-margin-top: 72px; } .part > h2 { font-size: var(--fs-20); line-height: 28px; padding-top: 14px; } .part.is-aisle { grid-template-columns: minmax(0, 1fr); } .part.is-aisle > h2 { padding-bottom: 6px; }
+  .row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 64px 72px 24px; gap: 4px 16px; align-items: center; min-height: 52px; padding: 8px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .part li + li { border-top: 1px solid var(--line); } .row:hover { background: var(--wash-1); } .row .hall { color: var(--text-muted); white-space: nowrap; } .row .sn { font-size: 22px; line-height: 28px; font-weight: var(--fw-strong); text-align: right; font-variant-numeric: tabular-nums; } .row .ui-icon { color: var(--text-muted); } .row[aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+  .more { padding: 0 40px 18px 0; display: grid; gap: 6px; } .more .how { font-size: var(--fs-16); line-height: 24px; } .is-gone .nm { color: var(--text-muted); text-decoration: line-through; } .is-gone .sn { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 640px) { .page { width: calc(100% - 32px); padding-top: 16px; } .page h1 { font-size: 22px; line-height: 28px; } .tools .ui-segment { flex: 1 1 auto; } .abc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 8px; } .abc a { min-width: 44px; height: 44px; } .part { grid-template-columns: 32px minmax(0, 1fr); } .row { grid-template-columns: minmax(0, 1fr) auto; } .row .hall { grid-column: 2; grid-row: 2; font-size: var(--fs-13); text-align: right; } .row .ui-icon { display: none; } .row .ui-two { grid-row: 1 / span 2; } .more { padding-right: 0; } }
+</style>
+</head>
+<body>
+<div id="top"></div>
+<main class="wrap page"><h1 id="h"></h1><div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Name, product or stand number" aria-label="Search exhibitors" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-segment" role="group" aria-label="Order" id="ord"><button aria-pressed="true" data-value="name">A to Z</button><button aria-pressed="false" data-value="stand">By stand</button></span></div><nav class="abc" id="abc" aria-label="Letters"></nav><div id="list"></div></main>
+<script>
+  const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  /* the programme of Wednesday: id, room, start, end in minutes, title, speaker */
+  const TALKS = [['t1', 'main', 600, 645, 'What shoppers will buy in 2027', 'Helen Marchetti, Harbour Retail Institute'], ['t2', 'room2', 615, 660, 'Get paid on time without chasing', 'Priya Raghunathan, bookkeeper'], ['t3', 'main', 660, 705, 'Click and collect for a shop with two people', 'Tomasz Wieczorek, Fernhill Hardware'], ['t4', 'room2', 675, 720, 'Packaging that survives the post', 'Ailsa McKinnon, Bellbird Boxes'], ['t5', 'main', 720, 765, 'Hiring your first shop assistant', 'Malik Osei, employment adviser'], ['t6', 'room2', 780, 825, 'Shop lighting on a small budget', 'Rosa Lindqvist, lighting designer'], ['t7', 'main', 840, 885, 'Panel: opening a second shop', 'Four shop owners'], ['t8', 'room2', 855, 900, 'Stocktaking in one evening', 'Dana Whitlock, Pell and Rowe'], ['t9', 'main', 930, 975, 'Product photos with your phone', 'Imogen Hale, photographer']].map(([id, room, a, b, title, who]) => ({ id, room, a, b, title, who }));
+  const ROOMS = { main: 'Main stage', room2: 'Room 2' }, NOW = 622;
+/*MAP*/
+  /* halls are drawn on 1000 by 600. A unit is 20 cm; people walk 55 m a minute in a crowd */
+  const NAMES = `Counterpoint Tills|Payments|Tills and card readers for small shops
+Bellbird Boxes|Packaging|Post boxes made from recycled card
+Fernhill Shelving|Shop fittings|Shelves, racks and counters
+Okafor Signs|Signs|Window lettering and hanging signs
+Lindqvist Lighting|Lighting|Track lights and spots for shops
+Merri Mannequins|Shop fittings|Display figures, new and used
+Paperlane Bags|Packaging|Paper bags printed from 250 pieces
+Northgate Counters|Shop fittings|Counters built to measure
+Wattle Wrapping|Packaging|Tissue, ribbon and gift wrap
+Clearview Cabinets|Shop fittings|Glass cabinets with locks
+Tilda and Sons Uniforms|Workwear|Aprons, shirts and name badges
+Sparrow Labels|Packaging|Price labels and label printers
+Brightside LED|Lighting|LED tubes and shop window lights
+Harrow Street Trolleys|Shop fittings|Baskets, trolleys and cages
+Greenleaf Fillers|Packaging|Paper filler instead of foam
+Cassidy Rugs and Floors|Shop fittings|Hard floors for busy shops
+Big Letter Company|Signs|Lit letters for shop fronts
+Kingfisher Coolers|Shop fittings|Drinks fridges and cake counters
+Quillon Tape|Packaging|Paper tape with your name on it
+Marrow and Pine|Shop fittings|Wooden display tables
+Stella Neon|Signs|Neon-look signs made of LED
+Foldwell Cartons|Packaging|Folding cartons from 100 pieces
+Humble Hangers|Shop fittings|Hangers and rails
+Apron Works|Workwear|Work clothes with your logo
+Atlas Mats|Shop fittings|Entrance mats, cleaned and changed
+Lampert and Vane|Lighting|Pendant lamps for cafes and shops
+Tern Payments|Payments|Card payments with next-day payout
+Stockwell Software|Software|Stock and orders in one place
+Rivet Online Shops|Software|Online shops linked to your till
+Parcel Post Business|Delivery|Pick-up from your shop, every day
+Gannet Couriers|Delivery|Same-day delivery in the city
+Ledgerwise|Software|Bookkeeping for shops
+Rosterly|Software|Rosters and time sheets
+Safehouse Alarms|Security|Alarms and shutters
+Ninefold Cameras|Security|Cameras with a year of storage
+Brolga Insurance|Services|Shop, stock and liability cover
+Plainsong Phones|Services|Phones and internet for shops
+Tallow Loyalty|Software|Stamp cards on the phone
+Copperline Bank|Payments|Business accounts and loans
+Swiftlet Bikes|Delivery|Cargo bikes to rent or buy
+Goodmark Reviews|Software|Ask customers for a review
+Tidewater Cleaning|Services|Cleaning before you open
+Loop Returns|Delivery|Returns dropped off anywhere
+Mosswood Waste|Services|Card and plastic picked up weekly
+Pennant Gift Cards|Payments|Gift cards for one shop or a street
+Anchor Safes|Security|Small safes for daily takings
+Dovetail Training|Services|Sales training in half a day
+Harbour Retail Institute|Services|Courses and figures for retailers
+Tagline Print|Services|Flyers, menus and price lists
+Whitlock Scales|Shop fittings|Scales that print the price
+Cloudberry Tills|Payments|A till that runs on a tablet
+Union of Small Shops|Services|Advice and legal help for members`.split('\n').map((l) => l.split('|'));
+  const HALL = { 1: 20, 2: 520 }, AISLES = [42, 166, 290, 416], STANDS = [];
+  { let k = 0; for (const h of [1, 2]) { let no = h * 100; for (let r = 0; r < 3; r++) for (const side of [0, 1]) for (const isl of [0, 1]) { for (const [i, w] of (r === 1 && isl === h - 1 ? [[0, 1], [1, 1], [2, 1]] : (r + side + isl) % 2 ? [[0, 2], [2, 1]] : [[0, 1], [1, 2]])) { no++; const x = HALL[h] + 42 + isl * 208 + i * 56, y = 64 + r * 124 + side * 40, n = NAMES[k++]; if (!n) continue; STANDS.push({ no, h, x, y, w: w * 56, name: n[0], cat: n[1], what: n[2], door: [x + w * 28, AISLES[r + side]] }); } } } }
+  const S = (no) => STANDS.find((s) => s.no === +no), CATS = [...new Set(STANDS.map((s) => s.cat))].sort();
+  /* places that are no stand */
+  const PLACES = { entrance: ['Entrance', [500, 566]], main: ['Main stage', [130, 484]], room2: ['Room 2', [870, 484]], cafe: ['Cafe', [330, 524]], toilets: ['Toilets', [730, 524]] };
+  /* the walkable net: aisles across, three ways down each hall, two doors to the foyer and one between the halls */
+  const LINES = []; for (const h of [1, 2]) { const x = HALL[h]; for (const y of AISLES) LINES.push([[x + 20, y], [x + 440, y]]); for (const v of [20, 230, 440]) LINES.push([[x + v, 42], [x + v, 416]]); LINES.push([[x + 230, 416], [x + 230, 524]]); } LINES.push([[460, 166], [540, 166]], [[130, 524], [870, 524]], [[500, 524], [500, 566]], [[130, 484], [130, 524]], [[870, 484], [870, 524]]);
+  const onLine = ([x, y], [[a, b], [c, d]]) => a === c ? x === a && y >= Math.min(b, d) && y <= Math.max(b, d) : y === b && x >= Math.min(a, c) && x <= Math.max(a, c);
+  const memo = new Map();
+  function walk(from, to) {          /* shortest way along the aisles: { m: metres, pts } */
+    const key = from + '>' + to; if (memo.has(key)) return memo.get(key); const pts = new Map(), add = (p) => pts.set(p + '', p);
+    for (const l of LINES) for (const o of LINES) if (l[0][0] === l[1][0] && o[0][1] === o[1][1]) { const p = [l[0][0], o[0][1]]; if (onLine(p, l) && onLine(p, o)) add(p); } add(from); add(to);
+    const near = new Map([...pts.keys()].map((k) => [k, []])); for (const l of LINES) { const on = [...pts.values()].filter((p) => onLine(p, l)).sort((a, b) => a[0] - b[0] || a[1] - b[1]); for (let i = 1; i < on.length; i++) { const d = Math.hypot(on[i][0] - on[i - 1][0], on[i][1] - on[i - 1][1]); near.get(on[i] + '').push([on[i - 1] + '', d]); near.get(on[i - 1] + '').push([on[i] + '', d]); } }
+    const dist = { [from + '']: 0 }, prev = {}, todo = new Set(pts.keys()); while (todo.size) { let u; for (const k of todo) if (dist[k] !== undefined && (u === undefined || dist[k] < dist[u])) u = k; if (u === undefined || u === to + '') break; todo.delete(u); for (const [v, d] of near.get(u)) if (dist[v] === undefined || dist[u] + d < dist[v]) { dist[v] = dist[u] + d; prev[v] = u; } }
+    const out = []; for (let k = to + ''; k; k = prev[k]) out.unshift(pts.get(k)); const r = { m: (dist[to + ''] || 0) * .2, pts: out }; memo.set(key, r); return r;
+  }
+  const mins = (m) => Math.max(1, Math.round(m / 55)), line = (pts) => 'M' + pts.map((p) => p.join(' ')).join('L');
+  /* o: hall (1 or 2, else both), cls(stand), size of the numbers, over: more drawing, press: stands can be pressed */
+  function plan(o = {}) {
+    const ps = o.ps || Math.min(o.size || 17, 20), box = o.hall ? [HALL[o.hall] - 6, 14, 472, 432] : [10, 10, 980, 580], fs = o.size || 17;
+    return `<svg class="map" viewBox="${box.join(' ')}" role="group" aria-label="${o.hall ? `Plan of hall ${o.hall}` : 'Plan of both halls'}">${[1, 2].map((h) => `<rect class="hall" x="${HALL[h]}" y="20" width="460" height="420" rx="4"/>`).join('')}<rect class="foyer" x="20" y="462" width="960" height="116" rx="4"/>${o.hall ? '' : `<path class="gate" d="M480 146V186M520 146V186"/><path d="M480 146H520M480 186H520" stroke="currentColor" stroke-width="1"/>`}<path class="gate" d="M225 440H275M725 440H775M225 462H275M725 462H775M470 578H530"/><path d="M225 440V462M275 440V462M725 440V462M775 440V462" stroke="currentColor"/>
+<rect class="room" x="30" y="472" width="150" height="40" rx="4"/><rect class="room" x="820" y="472" width="150" height="40" rx="4"/>${o.bare ? '' : `<text x="105" y="492" font-size="${ps}">Main stage</text><text x="895" y="492" font-size="${ps}">Room 2</text><text x="330" y="552" font-size="${ps}">Cafe</text><text x="730" y="552" font-size="${ps}">Toilets</text><text x="${530 + ps * 2.4}" y="558" font-size="${ps}">Entrance</text>`}
+${STANDS.filter((s) => !o.hall || s.h === o.hall).map((s) => `<g class="st ${o.cls?.(s) || ''}"${o.press === false ? '' : ` data-s="${s.no}"${o.keys ? ` role="button" tabindex="-1" aria-label="${esc(s.name)}, stand ${s.no}"` : ''}`}><rect x="${s.x}" y="${s.y}" width="${s.w}" height="40"/>${o.numbers === false ? '' : `<text x="${s.x + s.w / 2}" y="${s.y + 20.5}" font-size="${fs}">${s.no}</text>`}</g>`).join('')}${o.over || ''}</svg>`;
+  }
+  const meDot = ([x, y], r = 10) => `<circle class="me-r" cx="${x}" cy="${y}" r="${r * 2}"/><circle class="me" cx="${x}" cy="${y}" r="${r}"/>`;
+/*END*/
+  const topbar = (wide) => `<header class="top${wide ? ' is-wide' : ''}"><div><b>Small Shop Expo</b><span class="when">Wed 17 March, <span id="clock">${clock(NOW)}</span></span></div></header>`;
+  let q = '', by = 'name', open = 0, gone;
+  const AISLE = ['first', 'second', 'third', 'last'], key = (s) => s.name.replace(/^The /, '');
+  /* where a stand is, in words: hall, aisle counted from the foyer, side of the middle, neighbours */
+  function how(s) { const a = AISLES.indexOf(s.door[1]), mid = HALL[s.h] + 230, row = STANDS.filter((x) => x.h === s.h && x.y === s.y && (x.x < mid) === (s.x < mid)).sort((x, y) => x.x - y.x), i = row.indexOf(s), n = [row[i - 1], row[i + 1]].filter(Boolean).map((x) => x.name); return `Go into hall ${s.h} from the foyer and up the middle. Turn ${s.x < mid ? 'left' : 'right'} at the ${AISLE[3 - a]} aisle. It is on the ${(s.y < s.door[1]) === (s.x < mid) ? 'right' : 'left'}, ${n.length > 1 ? `between ${n[0]} and ${n[1]}` : `beside ${n[0]}`}.`; }
+  function draw() {
+    const l = STANDS.filter((s) => ui.matches(`${s.name} ${s.what} ${s.cat} ${s.no} hall ${s.h}`, q)); $('#h').textContent = q.trim() ? `${l.length} of ${plural(STANDS.length, 'exhibitor')}` : `${plural(STANDS.length, 'exhibitor')} in 2 halls`;
+    const parts = new Map(); [...l].sort(by === 'name' ? (a, b) => key(a).localeCompare(key(b)) : (a, b) => a.no - b.no).forEach((s) => { const k = by === 'name' ? key(s)[0] : `Hall ${s.h}, stands ${Math.floor((s.no % 100 - 1) / 9) * 9 + 1 + s.h * 100} to ${Math.min(26, Math.floor((s.no % 100 - 1) / 9) * 9 + 9) + s.h * 100}`; if (!parts.has(k)) parts.set(k, []); parts.get(k).push(s); });
+    $('#abc').hidden = by !== 'name' || q.trim() || parts.size < 6; $('#abc').innerHTML = by === 'name' ? [...parts.keys()].map((k) => `<a href="#p-${k}">${k}</a>`).join('') : '';
+    $('#list').innerHTML = [...parts].map(([k, v]) => `<section class="part${by === 'name' ? '' : ' is-aisle'}" id="p-${k.replace(/\W+/g, '-')}"><h2>${k}</h2><ul>${v.map((s) => { const off = gone.has(s.no); return `<li class="${off ? 'is-gone' : ''}"><button class="row" data-o="${s.no}" aria-expanded="${open === s.no}"><span class="ui-two"><span class="nm">${ui.mark(s.name, q)}</span><small>${ui.mark(s.what, q)}</small></span><span class="hall">${off ? '' : `Hall ${s.h}`}</span><span class="sn">${off ? 'Not coming' : ui.mark(String(s.no), q)}</span>${ui.icon('chevron-down', 'sm')}</button><div class="more" id="m-${s.no}"${open === s.no ? '' : ' hidden'}>${open === s.no ? inside(s) : ''}</div></li>`; }).join('')}</ul></section>`).join('') || `<div style="padding:40px 0;display:grid;gap:8px;justify-items:start;border-top:1px solid var(--line)"><h2 class="ui-title">Nobody for “${esc(q.trim())}”</h2><p class="ui-muted">Names, products and stand numbers were searched.</p><button class="ui-btn" id="all">Show everybody</button></div>`;
+  }
+  const inside = (s) => gone.has(s.no) ? `<p class="how">Cancelled on Monday. ${esc(STANDS.filter((x) => x.cat === s.cat && x.no !== s.no && !gone.has(x.no)).slice(0, 2).map((x) => `${x.name} (stand ${x.no})`).join(' and '))} sell something like it.</p>` : `<p class="how">${esc(how(s))}</p><p class="ui-muted">${mins(walk(PLACES.entrance[1], s.door).m)} min walk from the entrance</p>`;
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'), a = e.target.closest('.abc a'); if (b) { const n = +b.dataset.o, was = open; if (was && was !== n) { const o = $(`[data-o="${was}"]`); if (o) { o.setAttribute('aria-expanded', false); $(`#m-${was}`).hidden = true; } } open = was === n ? 0 : n; b.setAttribute('aria-expanded', !!open); const m = $(`#m-${n}`); m.innerHTML = inside(S(n)); m.hidden = !open; } else if (a) { e.preventDefault(); const p = $(a.getAttribute('href')); p.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('.row', p).focus({ preventScroll: true }); } else if (e.target.closest('#all')) { q = $('#q').value = ''; draw(); $('#q').focus(); } });
+  $('#q').addEventListener('input', () => { q = $('#q').value; open = 0; draw(); }); $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); $('.row')?.focus(); if (e.key === 'Enter') $('.row')?.click(); } });
+  $('#ord').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); });
+  $('#list').addEventListener('keydown', (e) => { const all = $$('.row'), i = all.indexOf(e.target), to = { ArrowDown: i + 1, ArrowUp: i - 1 }[e.key]; if (i >= 0 && to !== undefined) { e.preventDefault(); to < 0 ? $('#q').focus() : all[Math.min(to, all.length - 1)].focus(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; $('#top').innerHTML = topbar(); gone = new Set([107]); q = $('#q').value = s === 'searching' ? 'payments' : s === 'nothing-found' ? 'bakery ovens' : ''; by = s === 'by-stand-number' ? 'stand' : 'name'; $$('#ord button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); open = s === 'default' ? STANDS.find((x) => x.name === 'Apron Works').no : s === 'not-coming' ? 107 : 0; if (s === 'not-coming') q = $('#q').value = S(107).name; draw(); });
+</script>
+</body>
+</html>

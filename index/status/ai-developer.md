@@ -252,7 +252,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Text to speech studio `text-to-speech-studio` | screen | 28 | built | `ai-generators` | 1 of 5 | Turn a script into spoken sound, line by line |
 | Wait or approval in a flow `wait-step` | component | 28 | built | `automation-steps` | 2 of 3 | Hold until a time or until someone says yes |
 | Role play with an AI `ai-role-play` | screen | 27 | built | `ai-tutors` | 3 of 3 | Practise a hard talk and see how it went |
-| Backup and restore dialog `backup-and-restore-dialog` | screen | 27 | mapped |  | 0 of 0 | Choose parts, format and place |
+| Backup and restore dialog `backup-and-restore-dialog` | screen | 27 | built | `storage-and-backups` | 1 of 1 | Choose parts, format and place |
 | Intents and use cases of a bot `bot-intent-list` | screen | 27 | built | `chatbot-builders` | 1 of 2 | Lists what people come for, with examples and what the bot does for each |
 | Escalation policy `escalation-policy` | component | 27 | built | `alert-watch` | 1 of 3 | Who is called next when nobody answers |
 | Grant access wizard `grant-access-wizard` | flow | 27 | mapped |  | 0 of 0 | Pick things, people and rights |
@@ -270,7 +270,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Data access request `data-access-request` | flow | 26 | built | `data-catalogues` | 1 of 1 | Reason, time and who approves |
 | Data catalogue `data-catalogue` | screen | 26 | built | `data-catalogues` | 3 of 3 | Find data, know what it means and who owns it |
 | Data pipeline graph `data-pipeline-graph` | screen | 26 | built | `error-tracking` | 1 of 1 | Tasks and order with state by run |
-| Database tree `database-tree` | section | 26 | mapped |  | 0 of 0 | Servers, databases, tables and columns in a tree |
+| Database tree `database-tree` | section | 26 | built | `database-browsers` | 1 of 1 | Servers, databases, tables and columns in a tree |
 | Dataset page `dataset-page` | page | 26 | built | `data-catalogues` | 2 of 5 | What the data holds, how fresh it is and how to get it |
 | Dependency risks `dependency-risks` | screen | 26 | built | `security-vulnerabilities` | 2 of 2 | Package, hole, licence and upgrade |
 | Design tokens page `design-tokens-page` | page | 26 | built | `design-system-sites` | 3 of 3 | Colours, sizes and spaces with their names |
@@ -278,7 +278,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Show the AI your camera or screen `live-camera-ai` | screen | 26 | built | `prompt-boxes` | 1 of 3 | Talk about what the camera or screen shows, live |
 | Demo page of a model `model-demo-page` | page | 26 | built | `model-results` | 1 of 2 | Give input, press run, see output |
 | Things found in a picture `object-detection-overlay` | component | 26 | built | `model-results` | 2 of 2 | Boxes with names over what the machine saw |
-| Query history and saved queries `query-history` | component | 26 | mapped |  | 0 of 3 | Find and share a query from before |
+| Query history and saved queries `query-history` | component | 26 | built | `database-browsers` | 1 of 3 | Find and share a query from before |
 | Queue monitor `queue-monitor` | screen | 26 | built | `servers-and-services` `automation-runs` | 2 of 2 | Jobs waiting, failed and tried again |
 | Release approval `release-approval` | component | 26 | built | `releases` | 1 of 3 | Hold a release until checks and people agree |
 | Search test for AI sources `retrieval-test` | screen | 26 | built | `assistant-setup` | 1 of 2 | See which passages a question finds, with their scores |

@@ -78,3 +78,4 @@ The list comes up as a sheet from the bottom with 48 px rows. The visible arrow 
 - [Back and forward buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/back-forward-buttons.md): Two arrows at the top left: one step back to where you were, one step forward again.
 - [Recently viewed menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/recently-viewed-menu.md) in Breadcrumbs and page contents: A clock button on every page lists the last ten records you opened.
 - [Branching history tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/branching-history.md): Go back and take another way, and the first way stays as a branch you can jump to.
+- Alternative to [Card stack tab switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-tabs/card-stack.md) in Many open tabs: Pages lie on each other like cards, the last used in front. Leaf back, or swipe one away.

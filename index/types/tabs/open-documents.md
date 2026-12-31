@@ -90,6 +90,7 @@ No bar of tabs. On top is the name of what is open and a button with the number 
 - terminal: A line of numbered names. Alt and the number goes there.
 - tv: Not used. A row of recent things on the start screen does this job.
 - Equivalent to [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- Equivalent to [Tab groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-tabs/tab-groups.md) in Many open tabs: Open tabs stand together under a name and a colour. Press the name to fold them away.
 
 ## Also consider
 
@@ -97,7 +98,6 @@ No bar of tabs. On top is the name of what is open and a button with the number 
 - [Customizable sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - Alternative to [Workspace rail](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/workspace-rail.md) in Account and workspace switchers: All your companies stay in a strip at the left, with a count of what is new in each.
-- Alternative to [Split view (two tabs side by side)](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/split-tabs.md) in Windows and movable panels: Drag a tab to the side, or press Split, and two open items stand next to each other.
 
 ## Tested by agents, not by people
 

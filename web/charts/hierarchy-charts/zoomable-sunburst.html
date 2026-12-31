@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoomable sunburst</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > * { min-width: 0; max-width: 100%; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+  .t0 { --c: var(--text); } .t1 { --c: var(--c1); } .t2 { --c: var(--c2); } .t3 { --c: var(--c3); } .t4 { --c: var(--c4); } .t5 { --c: var(--c5); }
+  .d0 { --f: var(--surface-2); } .d1 { --f: color-mix(in oklab, var(--c) 28%, var(--surface)); } .d2 { --f: color-mix(in oklab, var(--c) 19%, var(--surface)); } .d3 { --f: color-mix(in oklab, var(--c) 11%, var(--surface)); }
+
+  .trail { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-md); } .trail button.ui-link { border: 0; background: none; padding: 4px 0; font: inherit; cursor: pointer; }
+  .both { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: var(--sp-10); align-items: center; }
+  .stage { position: relative; } .stage > svg { display: block; width: 100%; height: auto; } .seg { fill: var(--f); stroke: var(--surface); stroke-width: 1.5; outline: none; } .seg.can { cursor: pointer; } .seg.can:hover, .seg.is-lit { fill: color-mix(in oklab, var(--f) 72%, var(--c)); } .mark { fill: none; stroke: var(--text); stroke-width: 3; pointer-events: none; } .stage text { fill: var(--text); pointer-events: none; }
+  .mid { position: absolute; inset: 0; margin: auto; width: 29%; aspect-ratio: 1; height: auto; border: 0; border-radius: 50%; background: none; color: var(--text); font: inherit; display: grid; align-content: center; justify-items: center; text-align: center; padding: 8px; line-height: 18px; } .mid:not(:disabled) { cursor: pointer; background: var(--surface-2); } .mid:not(:disabled):hover { background: var(--wash-2); } .mid b { font-size: var(--fs-24); line-height: 30px; font-variant-numeric: tabular-nums; }
+  .list li + li { border-top: 1px solid var(--line); } .item { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 48px 16px; align-items: center; gap: var(--sp-3); width: 100%; min-height: 44px; padding: 4px var(--sp-2); border: 0; background: none; color: var(--text); font: inherit; text-align: left; border-radius: var(--r-sm); } button.item { cursor: pointer; } button.item:hover, .item.is-lit { background: var(--wash-1); } .item .n { text-align: right; font-variant-numeric: tabular-nums; } .item b.n { font-weight: var(--fw-strong); } .sw { width: 14px; height: 14px; border-radius: 3px; background: var(--f); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 60%, transparent); }
+  @media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .stage { width: 100%; max-width: 440px; margin: 0 auto; } }
+  @media (max-width: 640px) { .mid { font-size: var(--fs-12); line-height: 14px; padding: 4px; } .mid b { font-size: var(--fs-16); line-height: 20px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Sales by department</h1><p>2026</p></div></header>
+  <div class="trail"><nav aria-label="Where you are"><ol class="ui-crumbs" id="crumbs"></ol></nav></div>
+  <div class="both"><div class="stage" id="stage"><svg id="svg" role="group" aria-label="Chart. Use the arrow keys to go from part to part, Enter to go in."></svg><button type="button" class="mid" id="mid"></button></div><ul class="list" id="list"></ul></div>
+</main>
+<script>
+/* An invented online clothing shop: sales in 2026, in thousands of dollars. Every option of this type uses these figures. */
+  const SHOP = ['All sales', [
+    ['Women', [['Dresses', [['Casual', 318], ['Party', 246], ['Work', 178]]], ['Tops', [['T-shirts', 231], ['Knitwear', 187], ['Shirts', 148]]], ['Jeans and trousers', [['Jeans', 292], ['Trousers', 186]]], ['Coats and jackets', [['Coats', 198], ['Jackets', 128]]]]],
+    ['Men', [['Shirts', [['Casual', 236], ['Business', 166]]], ['Jeans and trousers', [['Jeans', 221], ['Chinos', 123]]], ['T-shirts and polos', [['T-shirts', 204], ['Polos', 114]]], ['Coats and jackets', [['Jackets', 112], ['Coats', 72]]]]],
+    ['Shoes', [['Trainers', [['Everyday', 251], ['Running', 147]]], ['Boots', [['Ankle', 171], ['Tall', 91]]], ['Sandals', [['Flat', 118], ['Heeled', 68]]]]],
+    ['Children', [['Girls', [['Tops', 88], ['Dresses', 76]]], ['Boys', [['Tops', 83], ['Trousers', 59]]], ['Baby', [['Bodysuits', 58], ['Sets', 38]]]]],
+    ['Accessories', [['Bags', [['Shoulder bags', 79], ['Backpacks', 45]]], ['Hats and scarves', [['Scarves', 41], ['Hats', 27]]], ['Belts', 40]]]]];
+
+  const $ = id => document.getElementById(id), ALL = [];
+  (function add([name, inside], up, depth, tone) {
+    const n = { id: ALL.length, name, up, depth, tone, kids: [] }; ALL.push(n);
+    if (Array.isArray(inside)) { n.kids = inside.map((k, i) => add(k, n, depth + 1, depth ? tone : i + 1)); n.v = n.kids.reduce((s, k) => s + k.v, 0); } else n.v = inside;
+    return n;
+  })(SHOP, null, 0, 0);
+  const ROOT = ALL[0], money = k => k >= 1000 ? `$${(k / 1000).toFixed(2)}M` : `$${k}k`;
+  const share = (n, of) => { const p = n.v / of.v * 100; return (p < 9.95 ? p.toFixed(1) : Math.round(p)) + '%'; };
+  const path = n => n ? [...path(n.up), n] : [], within = (n, a) => path(n).includes(a);
+  /* a ring segment from angle a to b (0 = twelve o'clock), between two radii */
+  function arc(a, b, r, R) {
+    b = Math.min(b, a + 2 * Math.PI - 1e-4); const p = (t, q) => `${(q * Math.sin(t)).toFixed(2)} ${(-q * Math.cos(t)).toFixed(2)}`, big = b - a > Math.PI ? 1 : 0;
+    return `M${p(a, R)}A${R} ${R} 0 ${big} 1 ${p(b, R)}L${p(b, r)}A${r} ${r} 0 ${big} 0 ${p(a, r)}Z`;
+  }
+  const pen = document.createElement('canvas').getContext('2d');
+  const wide = (t, size, bold) => { pen.font = `${bold ? 600 : 400} ${size}px ${getComputedStyle(document.body).fontFamily}`; return pen.measureText(t).width * 1.04; };
+  /* the name inside its segment: level if there is room, else along the radius, in one or two lines, else no name at all */
+  function label(n, a, b, r, R, size, bold) {
+    const mid = (a + b) / 2, q = (r + R) / 2, arcLen = (b - a) * q, thick = R - r - 7, line = size * 1.2, w = wide(n.name, size, bold);
+    const words = n.name.split(' '), two = words.length > 1 ? [words.slice(0, -1).join(' '), words.at(-1)] : null;
+    const put = (lines, turn) => `<text transform="translate(${(q * Math.sin(mid)).toFixed(1)} ${(-q * Math.cos(mid)).toFixed(1)}) rotate(${turn})" text-anchor="middle" font-size="${size}"${bold ? ' font-weight="600"' : ''}>${lines.map((t, i) => `<tspan x="0" y="${((i - (lines.length - 1) / 2) * line + size * .35).toFixed(1)}">${t}</tspan>`).join('')}</text>`;
+    const deg = mid * 180 / Math.PI, turn = deg < 180 ? deg - 90 : deg + 90;
+    if (w < thick && arcLen > Math.max(56, w * 1.15)) return put([n.name], 0);
+    if (w < thick && arcLen > line + 1) return put([n.name], turn);
+    if (two && Math.max(...two.map(t => wide(t, size, bold))) < thick && arcLen > line * 2 + 1) return put(two, turn);
+    return '';
+  }
+
+  (function lay(n, a, b) { n.a = a; n.b = b; const all = b - a; for (const k of n.kids) { const w = all * k.v / n.v; lay(k, a, a + w); a += w; } })(ROOT, 0, 1);
+  let focus = ROOT, at = ROOT.kids[0], size = 0, timer = 0;
+  const PARTS = ALL.slice(1), still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Where a part stands when f is in the middle: f fills the circle, two levels show around it, the rest has no width. */
+  const spot = (n, f) => { const k = v => Math.min(1, Math.max(0, (v - f.a) / (f.b - f.a))) * 2 * Math.PI; return { a: k(n.a), b: k(n.b), y: n.depth - f.depth }; };
+  const ring = y => (size / 2 - 2) * (y <= 0 ? 0 : y < 1 ? .3 * y : y <= 3 ? .3 + (Math.min(y, 3) - 1) * .35 : 1);
+  function frame(f, g, t) {
+    const R = size / 2, small = size < 400, mix = (p, q) => p + (q - p) * t; let segs = '', names = '';
+    for (const n of PARTS) {
+      const p = spot(n, f), q = spot(n, g), a = mix(p.a, q.a), b = mix(p.b, q.b), y = mix(p.y, q.y), r = Math.max(ring(1), ring(y)), o = Math.max(r, ring(Math.min(3, y + 1)));
+      if (b - a < .002 || o - r < 1) continue;
+      const done = t === 1, live = done && n.kids.length;
+      segs += `<path class="seg${n.kids.length || n.up !== g ? ' can' : ''} t${n.tone} d${n.depth}" data-id="${n.id}" d="${arc(a, b, r, o)}"${done ? (live ? ` role="button" tabindex="${n === at ? 0 : -1}"` : ' role="img"') + ` aria-label="${n.name}, ${money(n.v)}, ${share(n, g)} of ${g.name}"` : ''}></path>`;
+      if (done) names += label(n, a, b, r, o, y === 1 && !small ? 14 : 12, y === 1);
+    }
+    $('svg').innerHTML = segs + `<g aria-hidden="true">${names}</g><path class="mark" id="mark"/>`; $('svg').setAttribute('viewBox', `${-R} ${-R} ${size} ${size}`);
+  }
+  function words() {
+    const p = path(focus); $('crumbs').innerHTML = p.map((n, i) => i < p.length - 1 ? `<li><button type="button" class="ui-link" data-id="${n.id}">${n.name}</button></li>` : `<li aria-current="page">${n.name}</li>`).join('');
+    $('mid').disabled = !focus.up; $('mid').innerHTML = `${focus.up ? ui.icon('arrow-left') : ''}<span>${focus.name}</span><b>${money(focus.v)}</b>`; if (focus.up) $('mid').setAttribute('aria-label', `Back to ${focus.up.name}`); else $('mid').removeAttribute('aria-label');
+    $('list').setAttribute('aria-label', `Inside ${focus.name}`);
+    $('list').innerHTML = [...focus.kids].sort((a, b) => b.v - a.v).map(n => { const tag = n.kids.length ? 'button' : 'div'; return `<li><${tag}${n.kids.length ? ' type="button"' : ''} class="item t${n.tone} d${n.depth}" data-id="${n.id}"><span class="sw"></span><span>${n.name}</span><b class="n">${money(n.v)}</b><span class="n">${share(n, focus)}</span>${n.kids.length ? ui.icon('chevron-right', 'sm') : '<span></span>'}</${tag}></li>`; }).join('');
+  }
+  function zoom(to, from) {
+    if (!to || to === focus || !to.kids.length) return; const was = focus, up = within(was, to), key = from && from.matches(':focus-visible'); focus = to;
+    at = up ? path(was)[to.depth + 1] : to.kids.find(k => k.kids.length) || to; words(); ui.say(`${to.name}, ${money(to.v)}`); cancelAnimationFrame(timer);
+    /* the way back, or the part you came from, has the focus */
+    const end = () => { frame(to, to, 1); const s = up && $('list').querySelector(`[data-id="${at.id}"]`); if (key || document.activeElement === document.body) (s || $('mid')).focus({ preventScroll: true }); };
+    if (still.matches) return end(); const t0 = performance.now(), run = now => { const t = Math.min(1, (now - t0) / 420), e = 1 - (1 - t) ** 3; if (t < 1) { frame(was, to, Math.min(e, .9999)); timer = requestAnimationFrame(run); } else end(); }; frame(was, to, 0); timer = requestAnimationFrame(run);
+  }
+  const part = e => { const s = e.target.closest?.('[data-id]'); return s ? ALL[s.dataset.id] : null; };
+  $('svg').onclick = e => { const n = part(e); if (n) zoom(n.kids.length ? n : n.up, null); };
+  $('list').onclick = e => { const n = part(e); if (n) zoom(n, e.target.closest('.item')); };
+  $('crumbs').onclick = e => zoom(part(e), e.target); $('mid').onclick = () => zoom(focus.up, $('mid'));
+  const light = n => document.querySelectorAll('.seg, .item').forEach(x => x.classList.toggle('is-lit', !!n && +x.dataset.id === n.id));
+  for (const box of [$('svg'), $('list')]) { box.addEventListener('pointerover', e => light(part(e))); box.addEventListener('pointerleave', () => light(null)); box.addEventListener('focusin', e => light(part(e))); box.addEventListener('focusout', () => light(null)); }
+  $('svg').addEventListener('focusin', e => { if (e.target.matches('.seg:focus-visible')) $('mark').setAttribute('d', e.target.getAttribute('d')); });
+  $('svg').addEventListener('focusout', () => $('mark')?.removeAttribute('d'));
+  $('svg').onkeydown = e => {
+    const live = n => n && n.kids.length && $('svg').querySelector(`[role="button"][data-id="${n.id}"]`), same = at.up ? at.up.kids.filter(live) : [], i = same.indexOf(at); let to;
+    if (e.key === 'ArrowRight') to = same[(i + 1) % same.length]; else if (e.key === 'ArrowLeft') to = same[(i - 1 + same.length) % same.length]; else if (e.key === 'ArrowUp') to = at.kids.find(live); else if (e.key === 'ArrowDown') to = live(at.up) ? at.up : null;
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return zoom(at, e.target); } else return;
+    e.preventDefault(); if (to && live(to)) { live(at)?.setAttribute('tabindex', -1); at = to; const s = live(to); s.setAttribute('tabindex', 0); s.focus({ preventScroll: true }); }
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && focus.up) zoom(focus.up, document.activeElement); });
+  new ResizeObserver(() => { const w = $('stage').clientWidth; if (w && w !== size) { size = w; frame(focus, focus, 1); } }).observe($('stage'));
+  document.addEventListener('ui:state', () => { focus = { 'one-level-in': ROOT.kids[0], 'two-levels-in': ROOT.kids[0].kids[0] }[ui.state] || ROOT; at = focus.kids.find(k => k.kids.length) || focus; words(); if (size) frame(focus, focus, 1); });
+</script>
+</body>
+</html>

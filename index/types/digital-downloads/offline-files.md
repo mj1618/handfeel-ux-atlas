@@ -3,7 +3,7 @@
 
 Switch on the files you want without internet, and see which ones are ready.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Field staff, travellers and sales people who open the same files where the connection is bad.

@@ -3,7 +3,7 @@
 
 Choose a job and get only the records that are ready for it, already ticked.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Jobs that come back: invoicing shipped orders, paying bills, sending reminders, printing labels.

@@ -3,7 +3,7 @@
 
 Names one size from what you kept and sent back, and says if this one runs small.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with accounts where people come back for clothes or shoes, and many returns are about size.

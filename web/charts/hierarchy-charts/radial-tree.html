@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radial tree</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > * { min-width: 0; max-width: 100%; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+  .t0 { --c: var(--text); } .t1 { --c: var(--c1); } .t2 { --c: var(--c2); } .t3 { --c: var(--c3); } .t4 { --c: var(--c4); } .t5 { --c: var(--c5); }
+  .d0 { --f: var(--surface-2); } .d1 { --f: color-mix(in oklab, var(--c) 28%, var(--surface)); } .d2 { --f: color-mix(in oklab, var(--c) 19%, var(--surface)); } .d3 { --f: color-mix(in oklab, var(--c) 11%, var(--surface)); }
+  .read { min-height: 24px; font-size: var(--fs-16); line-height: 24px; display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); } .read b { font-variant-numeric: tabular-nums; } .read span { color: var(--text-muted); }
+
+  .demo { max-width: 900px; } .stage { width: 100%; max-width: 760px; margin: 0 auto; } .stage svg { display: block; width: 100%; height: auto; }
+  .link { fill: none; stroke: color-mix(in oklab, var(--c) 62%, var(--surface)); stroke-width: 1.5; } .dot { fill: var(--c); stroke: var(--surface); stroke-width: 1.5; } .hit { cursor: pointer; outline: none; } .hit text { fill: var(--text); } .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .pill { fill: var(--f); stroke: var(--c); stroke-width: 1.5; } .hit:hover .pill { stroke-width: 2.5; } .bg { fill: transparent; }
+  .has-one .link:not(.is-on) { stroke: var(--line); } .has-one .hit:not(.is-on) .dot { fill: color-mix(in oklab, var(--text) 25%, var(--surface)); } .has-one .hit:not(.is-on) .leaf { fill: var(--text-muted); } .link.is-on { stroke: var(--c); stroke-width: 2.5; } .hit.is-one text { font-weight: 600; }
+  .hit:focus-visible .bg, .hit:focus-visible .pill { stroke: var(--text); stroke-width: 2.5; }
+  .names { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .names[hidden] { display: none; } .names .ui-btn { gap: 6px; } .names .ui-btn[aria-pressed="true"] { background: var(--wash-2); font-weight: var(--fw-strong); } .sw { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Sales by department</h1><p>2026</p></div></header>
+  <div class="names" id="names" role="group" aria-label="Spread out a department" hidden></div>
+  <p class="read" id="read" aria-live="polite"></p>
+  <div class="stage" id="stage"><svg id="svg" role="group" aria-label="Departments, categories and kinds around one centre. Use the arrow keys to go from one to the next."></svg></div>
+</main>
+<script>
+/* An invented online clothing shop: sales in 2026, in thousands of dollars. Every option of this type uses these figures. */
+  const SHOP = ['All sales', [
+    ['Women', [['Dresses', [['Casual', 318], ['Party', 246], ['Work', 178]]], ['Tops', [['T-shirts', 231], ['Knitwear', 187], ['Shirts', 148]]], ['Jeans and trousers', [['Jeans', 292], ['Trousers', 186]]], ['Coats and jackets', [['Coats', 198], ['Jackets', 128]]]]],
+    ['Men', [['Shirts', [['Casual', 236], ['Business', 166]]], ['Jeans and trousers', [['Jeans', 221], ['Chinos', 123]]], ['T-shirts and polos', [['T-shirts', 204], ['Polos', 114]]], ['Coats and jackets', [['Jackets', 112], ['Coats', 72]]]]],
+    ['Shoes', [['Trainers', [['Everyday', 251], ['Running', 147]]], ['Boots', [['Ankle', 171], ['Tall', 91]]], ['Sandals', [['Flat', 118], ['Heeled', 68]]]]],
+    ['Children', [['Girls', [['Tops', 88], ['Dresses', 76]]], ['Boys', [['Tops', 83], ['Trousers', 59]]], ['Baby', [['Bodysuits', 58], ['Sets', 38]]]]],
+    ['Accessories', [['Bags', [['Shoulder bags', 79], ['Backpacks', 45]]], ['Hats and scarves', [['Scarves', 41], ['Hats', 27]]], ['Belts', 40]]]]];
+
+  const $ = id => document.getElementById(id), ALL = [];
+  (function add([name, inside], up, depth, tone) {
+    const n = { id: ALL.length, name, up, depth, tone, kids: [] }; ALL.push(n);
+    if (Array.isArray(inside)) { n.kids = inside.map((k, i) => add(k, n, depth + 1, depth ? tone : i + 1)); n.v = n.kids.reduce((s, k) => s + k.v, 0); } else n.v = inside;
+    return n;
+  })(SHOP, null, 0, 0);
+  const ROOT = ALL[0], money = k => k >= 1000 ? `$${(k / 1000).toFixed(2)}M` : `$${k}k`;
+  const share = (n, of) => { const p = n.v / of.v * 100; return (p < 9.95 ? p.toFixed(1) : Math.round(p)) + '%'; };
+  const path = n => n ? [...path(n.up), n] : [], within = (n, a) => path(n).includes(a);
+
+  const LEAVES = ALL.filter(n => !n.kids.length), PARTS = ALL.slice(1), DEPTS = ROOT.kids;
+  let wideOne = null, over = null, held = null, at = DEPTS[0], size = 0;
+  $('names').innerHTML = DEPTS.map(d => `<button type="button" class="ui-btn ui-btn--sm t${d.tone}" data-id="${d.id}" aria-pressed="false"><span class="sw"></span>${d.name}</button>`).join('');
+
+  /* Every end gets the same slice of the circle. A department that is spread out gets 62% of it. */
+  function lay() {
+    const all = LEAVES.length, mine = wideOne ? LEAVES.filter(n => within(n, wideOne)).length : 0; let t = wideOne ? -.62 * Math.PI : 0;
+    const list = wideOne ? [...DEPTS.slice(DEPTS.indexOf(wideOne)), ...DEPTS.slice(0, DEPTS.indexOf(wideOne))] : DEPTS;
+    const walk = n => { if (n.kids.length) { n.kids.forEach(walk); n.t = (n.kids[0].t + n.kids.at(-1).t) / 2; } else { const w = 2 * Math.PI * (!wideOne ? 1 / all : within(n, wideOne) ? .62 / mine : .38 / (all - mine)); n.t = t + w / 2; t += w; } };
+    list.forEach(walk);
+  }
+  const xy = (t, r) => `${(r * Math.sin(t)).toFixed(1)} ${(-r * Math.cos(t)).toFixed(1)}`;
+  function draw() {
+    const w = $('stage').clientWidth; if (!w) return; size = w; lay(); const small = w < 560, R = w / 2, r = small ? [0, R * .2, R * .39, R * .56] : [0, R * .2, R * .51, R * .715], svg = $('svg');
+    const name = (n, lines, out, cls) => { const flip = Math.sin(n.t) < 0, deg = n.t * 180 / Math.PI - 90 + (flip ? 180 : 0), dir = (flip ? -1 : 1) * (out ? 1 : -1); return `<text class="${cls}" transform="translate(${xy(n.t, r[n.depth])}) rotate(${deg.toFixed(1)})" text-anchor="${dir > 0 ? 'start' : 'end'}" font-size="${small ? 12 : 13}">${lines.map((l, i) => `<tspan x="${dir * 9}" y="${((i - (lines.length - 1) / 2) * 14 + 4.5).toFixed(1)}">${l}</tspan>`).join('')}</text>`; };
+    const links = PARTS.map(n => { const a = r[n.depth - 1], b = r[n.depth], m = (a + b) / 2; return `<path class="link t${n.tone}" data-of="${n.id}" d="M${a ? xy(n.up.t, a) : '0 0'}C${a ? xy(n.up.t, m) : xy(n.t, b * .4)} ${xy(n.t, m)} ${xy(n.t, b)}"/>`; }).join('');
+    const nodes = PARTS.map(n => { const leaf = !n.kids.length, seen = !wideOne || within(n, wideOne), said = `aria-label="${path(n).slice(1).map(p => p.name).join(', ')}: ${money(n.v)}, ${share(n, ROOT)} of all sales"`; let in_ = '';
+      if (n.depth === 1 && !small) { const pw = n.name.length * 7.6 + 24; const away = wideOne && n !== wideOne; in_ = (away ? `<circle class="dot" transform="translate(${xy(n.t, r[1])})" r="5"/>` : '') + `<g transform="translate(${xy(n.t, away ? r[3] + 26 + Math.abs(Math.sin(n.t)) * pw / 2 : r[1])})"><rect class="pill" x="${-pw / 2}" y="-14" width="${pw}" height="28" rx="14"/><text text-anchor="middle" y="5" font-size="13" font-weight="600">${n.name}</text></g>`; }
+      else { const two = n.name.split(' '), lines = two.length > 1 && (!leaf || small) ? [two.slice(0, -1).join(' '), two.at(-1)] : [n.name]; in_ = `<circle class="dot" transform="translate(${xy(n.t, r[n.depth])})" r="${leaf ? 4 : 5}"/>` + (seen && (leaf || !small) ? name(n, lines, leaf, leaf ? 'leaf' : 'halo') : '') + `<circle class="bg" transform="translate(${xy(n.t, r[n.depth])})" r="12"/>`; }
+      return `<g class="hit t${n.tone} d2" data-id="${n.id}" role="button" tabindex="-1" ${said}>${in_}</g>`; }).join('');
+    svg.setAttribute('viewBox', `${-R} ${-R * .93} ${w} ${w * .93}`); svg.innerHTML = links + `<g class="t0"><circle class="dot" r="6"/></g>` + nodes; $('names').hidden = !small;
+    $('names').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', ALL[b.dataset.id] === wideOne)); paint();
+  }
+  function paint() {
+    const n = over || held, on = p => !!n && (within(p, n) || within(n, p)); $('svg').classList.toggle('has-one', !!n);
+    $('svg').querySelectorAll('.link').forEach(l => l.classList.toggle('is-on', on(ALL[l.dataset.of])));
+    $('svg').querySelectorAll('.hit').forEach(h => { const p = ALL[h.dataset.id]; h.classList.toggle('is-on', on(p)); h.classList.toggle('is-one', p === n); h.tabIndex = p === at ? 0 : -1; if (p.depth === 1) h.setAttribute('aria-expanded', p === wideOne); else h.setAttribute('aria-pressed', p === held); });
+    $('read').innerHTML = n ? `${path(n).slice(1).map(p => p.name).join(' › ')} <b>${money(n.v)}</b> <span>${share(n, ROOT)} of all sales</span>` : `<span>${wideOne ? 'Press a point to see its path' : 'Press a department to spread it out'}</span>`;
+  }
+  function spreadOut(d) { wideOne = wideOne === d && size >= 560 ? null : d; at = d; held = over = null; draw(); }
+  const hit = e => { const h = e.target.closest?.('.hit'); return h ? ALL[h.dataset.id] : null; }, node = n => $('svg').querySelector(`[data-id="${n.id}"]`);
+  function press(n, key) { at = n; if (n.depth === 1) spreadOut(n); else { held = held === n ? null : n; over = null; paint(); } if (key) node(n).focus({ preventScroll: true }); }
+  $('svg').onclick = e => { const n = hit(e); if (n) press(n, true); };
+  $('names').onclick = e => { const b = e.target.closest('button'); if (b) spreadOut(ALL[b.dataset.id]); };
+  $('svg').addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && hit(e) !== over) { over = hit(e); paint(); } });
+  $('svg').addEventListener('pointerleave', () => { over = null; paint(); });
+  $('svg').addEventListener('focusin', e => { const n = hit(e); if (n && e.target.matches(':focus-visible')) { at = over = n; paint(); } });
+  $('svg').addEventListener('focusout', () => { if (over) { over = null; paint(); } });
+  $('svg').onkeydown = e => {
+    const same = PARTS.filter(n => n.depth === at.depth).sort((p, q) => p.t - q.t), i = same.indexOf(at), to = { ArrowRight: same[(i + 1) % same.length], ArrowLeft: same[(i - 1 + same.length) % same.length], ArrowUp: at.kids[0], ArrowDown: at.up !== ROOT && at.up }[e.key];
+    if (e.key === 'Enter' || e.key === ' ') press(at, true); else if (to) { at = to; paint(); node(to).focus({ preventScroll: true }); } else if (!e.key.startsWith('Arrow')) return; e.preventDefault();
+  };
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (held) { held = null; paint(); } else if (wideOne && size >= 560) { const k = document.activeElement?.closest?.('.hit'); wideOne = null; draw(); if (k) node(at).focus({ preventScroll: true }); } });
+  new ResizeObserver(() => { const w = $('stage').clientWidth; if (w !== size) { if (w < 560 && !wideOne) wideOne = DEPTS[0]; else if (w >= 560 && size && size < 560) wideOne = null; draw(); } }).observe($('stage'));
+  document.addEventListener('ui:state', () => { const w = $('stage').clientWidth; wideOne = { 'one-spread': DEPTS[0], 'small-spread': DEPTS[2] }[ui.state] || (w && w < 560 ? DEPTS[0] : null); held = ui.state === 'path-marked' ? DEPTS[0].kids[0].kids[1] : null; over = null; at = held || wideOne || DEPTS[0]; draw(); });
+</script>
+</body>
+</html>

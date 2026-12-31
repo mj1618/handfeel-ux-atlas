@@ -3,7 +3,7 @@
 
 Tick rows, open just those in a small table, and edit each one. The full table changes too.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Eight to fifty records that each need their own values: prices, stock, owners, notes, dates

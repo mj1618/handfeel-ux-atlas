@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discount codes of many shops</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; padding: 0; } ul { list-style: none; } [tabindex="-1"]:focus { outline: none; }
+.bar { display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); } .bar a { color: var(--text); text-decoration: none; font-size: 18px; font-weight: var(--fw-strong); padding-block: 8px; white-space: nowrap; } .bar .ui-control { flex: 1; max-width: 440px; }
+.wrap { max-width: 960px; margin-inline: auto; padding: 28px 32px 64px; } .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; } h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); }
+.kinds { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: 16px -2px 4px; } .kinds button { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid var(--line-press); border-radius: 99px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .kinds button:hover { background: var(--wash-1); } .kinds [aria-pressed="true"] { background: var(--strong); color: var(--on-strong); border-color: var(--strong); }
+.code { display: grid; grid-template-columns: 48px minmax(0, 1fr) 172px 176px; gap: 0 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); } .code > .ui-avatar { align-self: start; } .code h3 { font-size: 18px; line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .code .ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; min-height: 24px; text-align: left; }
+.fact { display: grid; font-variant-numeric: tabular-nums; } .fact b { font-weight: var(--fw-medium); }
+.take { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 6px 10px 6px 14px; border: 1.5px dashed var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: var(--fw-strong) var(--fs-14)/20px var(--font-mono); letter-spacing: .02em; cursor: pointer; text-align: left; overflow-wrap: anywhere; } .take:hover { background: var(--wash-1); border-style: solid; } .take:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .take.is-done { border: 1.5px solid var(--good); }
+.ask { grid-column: 2 / -1; margin-top: 12px; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); display: grid; gap: 10px; } .ask .ui-row { flex-wrap: wrap; } .ask .ui-btn { background: var(--surface); }
+.old { margin-top: 24px; } .old li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .old s { font-family: var(--font-mono); }
+.shops { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 32px; margin-top: 12px; } .shops button { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; padding: 12px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .shops button:hover { background: var(--wash-1); }
+.own { margin-top: 16px; }
+@media (max-width: 760px) { .code { grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; } .code > .ui-avatar { width: 40px; height: 40px; } .fact, .code .get, .ask { grid-column: 2; } .fact { margin: 6px 0 10px; } .kinds button { min-height: 44px; } .bar { padding-inline: 16px; gap: 12px; } .wrap { padding: 20px 16px 48px; } h1 { font-size: 22px; line-height: 28px; } .head .ui-row { width: 100%; } .head .ui-select { flex: 1; } .code .ui-link { min-height: 32px; } }
+</style>
+</head>
+<body>
+<header class="bar"><a href="#x" id="home">Codeshelf</a><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a shop" placeholder="Find a shop" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header>
+<main class="wrap">
+  <button class="ui-btn ui-btn--ghost" id="back" style="margin:-8px 0 8px -12px" hidden><i data-ui-icon="arrow-left"></i>All shops</button>
+  <div class="head"><div><h1 id="h" tabindex="-1">Discount codes that work today</h1><p class="ui-muted" id="lead"></p></div>
+    <div class="ui-row" id="how"><span class="ui-segment" role="group" aria-label="Show" id="view"><button aria-pressed="true" data-value="codes">Codes</button><button aria-pressed="false" data-value="shops">Shops</button></span><span class="ui-select" id="order-w"><select id="order" aria-label="Order"><option value="best">Works best first</option><option value="last">Worked most recently</option><option value="end">Ends soonest</option></select></span></div></div>
+  <div class="kinds" id="kinds" role="group" aria-label="Kind of shop"></div>
+  <div id="own" class="ui-alert ui-alert--info own" hidden><i data-ui-icon="tag"></i><div class="ui-alert__body"><p class="ui-alert__title" id="own-t"></p><p id="own-p"></p></div></div>
+  <ul id="list" aria-label="Codes"></ul>
+  <ul id="shops" class="shops" aria-label="Shops" hidden></ul>
+  <div class="ui-empty" id="none" hidden><i data-ui-icon="search"></i><h3 id="none-t"></h3><p>We only list codes that people have tried. Tell us the shop and we look for one.</p><div class="ui-empty__actions"><button class="ui-btn" id="wish">Look for a code</button></div></div>
+  <section class="old" id="old" hidden><button class="ui-btn ui-btn--ghost ui-btn--fold" id="old-b" data-ui-toggle="old-l" style="margin-left:-12px"></button><ul id="old-l" hidden></ul></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const S = { halden: ['Halden', 'Bags and travel', 'HA', 1, 'Fashion'], tilda: ['Tilda Bedding', 'Bed linen and towels', 'TB', 4, 'Home'], northline: ['Northline Shoes', 'Shoes and boots', 'NS', 2, 'Fashion'], greengate: ['Greengate Market', 'Groceries, delivered', 'GM', 6, 'Food'], harbour: ['Harbour Kitchen', 'Restaurant and gift cards', 'HK', 1, 'Food'], pell: ['Pell & Rowe', 'Kitchen and tableware', 'PR', 5, 'Home'], papergrid: ['Papergrid', 'Icons and templates', 'PG', 3, 'Office'], ostra: ['Ostra Eyewear', 'Glasses and sunglasses', 'OE', 2, 'Fashion'], fern: ['Fernhill Plants', 'House plants', 'FP', 6, 'Home'] };
+/* minutes since it last worked; yes and no of the last 7 days; days until it ends */
+const c = (shop, code, what, rule, min, yes, no, end) => ({ id: code, shop, code, what, rule, min, yes, no, end });
+const C = [c('halden', 'PACKED15', '15% off everything', 'Not on sale items', 12, 46, 4, 13), c('greengate', 'FIRSTBOX', '$20 off your first order', 'Orders over $90, new customers', 4, 118, 14, 34), c('tilda', 'SOFT10', '10% off bed linen', 'No smallest order', 38, 27, 3, 3), c('northline', 'STEPOUT', 'Free delivery', 'Orders over $60', 95, 33, 6, 20), c('papergrid', 'TEAM25', '25% off team licences', 'Once per company', 190, 9, 1, 60), c('pell', 'TABLE20', '$20 off', 'Orders over $120', 60 * 7, 14, 6, 9), c('ostra', 'SHADE', 'Second pair at half price', 'Both pairs in one order', 60 * 26, 11, 7, 2), c('halden', 'WELCOME10', '10% off your first order', 'New customers, with an email address', 130, 21, 5, 0), c('harbour', 'DINNER2027', '$15 off a gift card', 'Gift cards from $150', 60 * 30, 4, 4, 31), c('northline', 'BOOTS30', '30% off winter boots', 'Marked styles only', 60 * 52, 3, 17, 6), c('fern', 'GREEN5', '$5 off', 'Orders over $40', -1, 0, 0, 14)];
+const OLD = [['halden', 'XMAS20', 'Ended 25 December'], ['tilda', 'NIGHT15', 'Refused 8 times in a row since Saturday'], ['pell', 'ROWE10', 'Ended 20 December'], ['ostra', 'CLEAR10', 'Refused 6 times in a row since Sunday']];
+const KINDS = ['All', 'Fashion', 'Home', 'Food', 'Office'];
+let view = 'codes', kind = 'All', shop = '', open = null; /* open: { id, step } */
+const many = (n, a) => `${n} ${n === 1 ? a : `${a}s`}`, day = (d) => { const x = ui.date.addDays(ui.date.today(), d); return `${x.getDate()} ${ui.date.MONTHS[x.getMonth()].slice(0, 3)}`; };
+const ago = (m) => (m < 0 ? 'Not tried yet' : m === 0 ? 'Worked just now' : m < 60 ? `Worked ${m} min ago` : m < 1440 ? `Worked ${many(Math.round(m / 60), 'hour')} ago` : `Worked ${many(Math.round(m / 1440), 'day')} ago`);
+const share = (x) => (x.yes + 1) / (x.yes + x.no + 3), score = (x) => (x.min < 0 ? 0 : share(x) - Math.min(x.min, 4320) / 14400);
+const tries = (x) => { const n = x.yes + x.no; return n ? (x.yes < x.no ? `<span class="ui-badge ui-badge--warn">Often refused</span> <span class="ui-small ui-muted">for ${x.no} of ${n} people</span>` : `<span class="ui-small ui-muted">for ${x.yes} of ${n} this week</span>`) : '<span class="ui-small ui-muted">Be the first to say</span>'; };
+const best = (x) => C.filter((y) => y.shop === x.shop && y !== x && y.min >= 0 && y.yes > y.no).sort((a, b) => score(b) - score(a))[0];
+function ask(x) {
+  const s = S[x.shop][0], other = best(x);
+  if (open.step === 'ask') return `<div class="ask"><p><b>Copied.</b> Paste it at the checkout of ${esc(s)}. <button class="ui-link" data-go>Open ${esc(s)}</button></p><div class="ui-row"><span>Did it work?</span><button class="ui-btn" data-say="yes">Yes</button><button class="ui-btn" data-say="no">No</button></div></div>`;
+  if (open.step === 'no') return `<div class="ask"><p><b>What did the shop say?</b></p><div class="ui-row"><button class="ui-btn" data-why="refused">Code not valid</button><button class="ui-btn" data-why="rule">My order did not fit</button><button class="ui-btn" data-why="used">Already used</button></div></div>`;
+  if (open.step === 'thanks') return `<div class="ask"><p>Thank you. The next person sees that it worked just now.</p></div>`;
+  return `<div class="ask"><p>${open.step === 'refused' ? 'Thank you, that is counted.' : open.step === 'rule' ? `It asks for: ${x.rule.charAt(0).toLowerCase() + x.rule.slice(1)}. We do not count this against the code.` : 'It works once per customer. We do not count this against the code.'}</p>${other ? `<div class="ui-row"><span>Try this one instead: ${other.what}, ${ago(other.min).toLowerCase()}</span><button class="ui-btn" data-take="${other.id}">${ui.icon('copy')}${other.code}</button></div>` : `<p class="ui-muted">There is no other code for ${esc(s)} that works.</p>`}</div>`;
+}
+const line = (x) => { const [n, , ini, k] = S[x.shop], on = open?.id === x.id; return `<li class="code" data-id="${x.id}"><span class="ui-avatar ui-avatar--lg ui-avatar--square ui-avatar--${k}" aria-hidden="true">${ini}</span><div><h3>${x.what}</h3><p>${shop ? '' : `<button class="ui-link" data-shop="${x.shop}">${esc(n)}</button> `}<span class="ui-muted">${x.rule}</span></p><p class="ui-small ${x.end <= 3 && x.end ? '' : 'ui-muted'}">${x.end ? `Ends ${day(x.end)}` : 'No end date'}</p></div><div class="fact"><b>${ago(x.min)}</b><span>${tries(x)}</span></div><div class="get"><button class="take${on ? ' is-done' : ''}" data-take="${x.id}" aria-label="Copy the code ${x.code} for ${esc(n)}"><span>${x.code}</span>${ui.icon(on ? 'check' : 'copy')}</button></div>${on ? ask(x) : ''}</li>`; };
+function draw() {
+  const q = $('#find').value.trim(), hit = (id) => ui.matches(`${S[id][0]} ${S[id][1]}`, q) && (kind === 'All' || S[id][4] === kind) && (!shop || id === shop), by = $('#order').value;
+  const L = C.filter((x) => hit(x.shop)).sort((a, b) => (by === 'last' ? (a.min < 0 ? 1e9 : a.min) - (b.min < 0 ? 1e9 : b.min) : by === 'end' ? (a.end || 1e9) - (b.end || 1e9) : score(b) - score(a))), O = OLD.filter(([s]) => hit(s)), sh = Object.keys(S).filter(hit);
+  const codes = view === 'codes' || shop, empty = !(codes ? L.length : sh.length);
+  $('#back').hidden = !shop; $('#view').hidden = $('#kinds').hidden = !!shop; $('#order-w').hidden = !codes || (shop && L.length < 2);
+  $('#h').textContent = shop ? S[shop][0] : 'Discount codes that work today'; $('#lead').textContent = shop ? S[shop][1] : `${many(C.length, 'code')} for ${many(Object.keys(S).length, 'shop')}, tried by people like you`;
+  $('#own').hidden = shop !== 'halden'; $('#own-t').textContent = '15 to 30% off without a code'; $('#own-p').textContent = 'The summer sale runs until 10 January. Codes do not work on sale items.';
+  $('#list').hidden = !codes; $('#shops').hidden = codes; $('#none').hidden = !empty; $('#none-t').textContent = `No codes for “${q}”`;
+  $('#list').innerHTML = L.map(line).join('');
+  $('#shops').innerHTML = sh.map((id) => { const l = C.filter((x) => x.shop === id).sort((a, b) => score(b) - score(a)); return `<li><button data-shop="${id}"><span class="ui-avatar ui-avatar--lg ui-avatar--square ui-avatar--${S[id][3]}" aria-hidden="true">${S[id][2]}</span><span class="ui-two ui-two--wrap"><span><b>${esc(S[id][0])}</b></span><small>${l[0].what}${l.length > 1 ? `, and ${l.length - 1} more` : ''}</small></span></button></li>`; }).join('');
+  $('#old').hidden = !codes || !O.length || empty; const t = `${many(O.length, 'code')} that stopped working`; if ($('#old-b').textContent !== t) $('#old-b').innerHTML = `${t}${ui.icon('chevron-down', 'sm')}`;
+  $('#old-l').innerHTML = O.map(([s, k, w]) => `<li><span>${esc(S[s][0])} <s>${k}</s></span><span class="ui-small ui-muted">${w}</span></li>`).join('');
+  $('#kinds').innerHTML = KINDS.map((k) => `<button aria-pressed="${k === kind}" data-kind="${k}">${k}</button>`).join('');
+}
+const redraw = (sel) => { draw(); const el = $(sel); if (el) { el.focus(); const a = $('.ask'); if (a) { ui.settle(a); a.scrollIntoView({ block: 'nearest' }); } } };
+function take(id) { const x = C.find((y) => y.id === id); navigator.clipboard?.writeText(x.code).catch(() => {}); open = { id, step: 'ask' }; redraw(`.code[data-id="${id}"] .take`); ui.say(`${x.code} copied`); }
+function goShop(id) { shop = id; open = null; draw(); $('#h').focus(); scrollTo(0, 0); }
+document.addEventListener('click', (e) => {
+  if (e.target.closest('a[href="#x"]')) { e.preventDefault(); $('#find').value = ''; kind = 'All'; shop = ''; open = null; draw(); return; }
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.take) take(d.take); if (d.shop) goShop(d.shop); if (d.kind) { kind = d.kind; redraw(`[data-kind="${kind}"]`); }
+  if ('go' in d) ui.toast('The shop opens in a new tab');
+  if (d.say || d.why) { const x = C.find((y) => y.id === open.id), was = { ...x }, at = { ...open }; if (d.say === 'yes') { x.yes++; x.min = 0; open.step = 'thanks'; } if (d.say === 'no') open.step = 'no'; if (d.why) { open.step = d.why; if (d.why === 'refused') x.no++; }
+    draw(); const a = $('.ask'); a.tabIndex = -1; (a.querySelector('button') || a).focus(); ui.settle(a); if (d.say === 'yes' || d.why === 'refused') ui.toast('Counted', { action: 'Undo', onAction() { Object.assign(x, was); open = { ...at, step: 'ask' }; draw(); } }); }
+});
+$('#back').onclick = () => { const was = shop; shop = ''; draw(); ($(`[data-shop="${was}"]`) || $('#h')).focus(); };
+$('#find').addEventListener('input', () => { shop = ''; open = null; draw(); }); $('#order').onchange = draw; $('#view').addEventListener('ui:change', (e) => { view = e.detail.value; open = null; draw(); });
+$('#wish').onclick = () => ui.toast(`We look for a code for ${$('#find').value.trim() || 'this shop'}`);
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'refused') C[0].no = 5; view = s === 'shops' ? 'shops' : 'codes'; $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view)); shop = s === 'one-shop' ? 'halden' : ''; $('#find').value = s === 'nothing-found' ? 'Bright Bikes' : ''; open = { copied: { id: 'PACKED15', step: 'ask' }, refused: { id: 'PACKED15', step: 'refused' } }[s] || null; draw(); if (s === 'stopped') { $('#old-l').hidden = false; $('#old-b').setAttribute('aria-expanded', 'true'); $('#old').scrollIntoView({ block: 'end' }); } });
+</script>
+</body>
+</html>

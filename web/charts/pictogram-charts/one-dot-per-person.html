@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot unit chart: one dot per person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > * { min-width: 0; max-width: 100%; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  .both { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-8); align-items: start; }
+  .group { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: var(--sp-1) var(--sp-4); padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .group h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); padding-top: 6px; } .group h2 b { display: block; font-size: var(--fs-24); line-height: 30px; }
+  .dots { display: flex; flex-wrap: wrap; align-content: start; min-height: 32px; } .dot { width: 32px; height: 32px; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; display: grid; place-items: center; } .dot::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: var(--g); }
+  .dot:hover::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--text); } .dot[aria-current="true"]::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--text); } .dot.is-off::before { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-field); }
+  .a0 { --g: var(--c1); } .a1 { --g: color-mix(in oklab, var(--c1) 55%, var(--surface)); } .a2 { --g: color-mix(in oklab, var(--text) 45%, var(--surface)); } .a3 { --g: var(--c2); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); } .key li { display: flex; align-items: center; gap: 6px; } .sw { width: 12px; height: 12px; border-radius: 50%; background: var(--g); }
+  .card { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-3); padding: var(--sp-5); background: var(--surface-2); border-radius: var(--r-lg); min-height: 236px; align-content: start; } .card .said { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; min-height: 72px; } .card .who { color: var(--text-muted); } .card .ans { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); } .nav { display: flex; gap: var(--sp-2); align-items: center; }
+  .foot { display: grid; gap: var(--sp-3); }
+  @media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .card { top: auto; bottom: 0; margin: 0 calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4); border-radius: 0; min-height: 0; gap: 4px; border-top: 1px solid var(--line-press); z-index: 2; } .card .said { font-size: var(--fs-14); line-height: 20px; min-height: 40px; } .card .nav { position: absolute; right: var(--sp-3); top: 4px; } .card .ans { min-height: 40px; padding-right: 100px; } .demo { padding-bottom: 0; } }
+  @media (max-width: 640px) { .group { grid-template-columns: minmax(0, 1fr); padding: var(--sp-3) 0; } .group h2 { padding: 0; display: flex; gap: 6px; align-items: baseline; } .group h2 b { font-size: var(--fs-16); line-height: 22px; order: -1; } .dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); } .dot { width: 100%; height: 34px; } .tools > * { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Would you buy from us again?</h1><p>60 customers, 1 dot each</p></div><div class="tools">
+    <span class="ui-segment" id="by" role="group" aria-label="Group by"><button type="button" data-value="answer" aria-pressed="true">By answer</button><button type="button" data-value="kind" aria-pressed="false">New or regular</button><button type="button" data-value="shop" aria-pressed="false">By shop</button></span></div></header>
+  <div class="both"><div class="foot"><ul class="key" id="key" hidden></ul><div id="chart" role="group" aria-label="60 answers, one dot each"></div>
+    <label class="ui-choice"><input type="checkbox" class="ui-check" id="only"><span>Only those who wrote a comment</span></label></div>
+  <aside class="card" id="card" aria-live="polite" aria-label="Chosen customer"><p class="ans" id="ans"></p><p class="said" id="said"></p><p class="who" id="who"></p><div class="nav"><button type="button" class="ui-btn ui-btn--icon" id="prev" aria-label="Previous customer"><i data-ui-icon="chevron-left"></i></button><button type="button" class="ui-btn ui-btn--icon" id="next" aria-label="Next customer"><i data-ui-icon="chevron-right"></i></button></div></aside></div>
+</main>
+<script>
+/* An invented clothing shop with five branches. Every option of this type uses this shop. */
+  const $ = id => document.getElementById(id), esc = ui.escape;
+  const ANSWERS = ['Yes, certainly', 'Probably', 'Not sure', 'No'], KINDS = ['Regular', 'New'], SHOPS = ['Melbourne', 'Sydney', 'Brisbane', 'Perth', 'Hobart'];
+  const SAID = [
+    ['The jeans fit first time. The size guide is spot on.', 'Quick delivery, and the box was not twice the size it needed to be.', 'Third winter in the same coat. That says it all.', 'Your Hobart team found my size in another shop and had it sent over.', 'I like that returns are free.', 'Good basics, fair prices.', 'Always my first stop for school shirts.', 'Lovely knitwear.'],
+    ['Nice shirts, but the blue was darker than in the picture.', 'If you bring back the wide-leg trousers.', 'Fine, only the parcel took nine days.', 'Would like more tall sizes.', 'Good quality. A little dear.', 'Probably in the sale.'],
+    ['One dress was great, the other came apart at the seam after two washes. I have written to you about it and have not heard back yet.', 'Depends on the price of delivery.', 'I bought a present, so I cannot say how it fits.', 'Sizes differ from one brand to the next.'],
+    ['Waited three weeks for my refund.', 'The boots leaked on the first wet day.', 'Nobody answered the phone.']];
+  /* 27 certainly, 18 probably, 9 not sure, 6 no */
+  const PEOPLE = [27, 18, 9, 6].flatMap((n, a) => Array.from({ length: n }, (_, i) => ({ a, k: (i * 7 + a) % 10 < [3, 5, 6, 8][a] ? 1 : 0, s: [0, 1, 0, 2, 1, 0, 3, 1, 2, 4, 0, 1][(i * 5 + a * 3) % 12], said: SAID[a][a < 2 ? i / 3 : i / 2] || '' }))).map((p, id) => ({ ...p, id }));
+  const dots = PEOPLE.map(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dot a' + p.a; b.dataset.id = p.id; b.tabIndex = -1; b.setAttribute('aria-label', `${ANSWERS[p.a]}, ${KINDS[p.k].toLowerCase()} customer, ${SHOPS[p.s]}${p.said ? ', wrote a comment' : ''}`); return b; });
+  let by = 'answer', only = false, now = 0;
+
+  $('key').innerHTML = ANSWERS.map((t, i) => `<li class="a${i}"><span class="sw"></span>${t}</li>`).join('');
+  const shown = () => [...$('chart').querySelectorAll('.dot:not(.is-off)')];
+
+  function group() {
+    const was = new Map(dots.filter(d => d.isConnected).map(d => [d, d.getBoundingClientRect()])), held = document.activeElement;
+    const [names, key] = { answer: [ANSWERS, 'a'], kind: [KINDS, 'k'], shop: [SHOPS, 's'] }[by];
+    $('key').hidden = by === 'answer';
+    $('chart').replaceChildren(...names.map((name, i) => { const mine = PEOPLE.filter(p => p[key] === i), el = document.createElement('section'); el.className = 'group'; el.innerHTML = `<h2>${name}<b>${mine.length}</b></h2><div class="dots"></div>`; el.lastChild.append(...mine.map(p => dots[p.id])); return el; }));
+    if (dots.includes(held)) held.focus({ preventScroll: true });
+    if (was.size && !matchMedia('(prefers-reduced-motion: reduce)').matches) for (const d of dots) { const a = was.get(d), b = d.getBoundingClientRect(); d.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2, .7, .2, 1)' }); }
+  }
+  function choose(id, focus) {
+    now = id; const p = PEOPLE[id];
+    dots.forEach((d, i) => { d.tabIndex = i === id ? 0 : -1; d.setAttribute('aria-current', i === id); });
+    $('ans').innerHTML = `<span class="sw a${p.a}"></span>${ANSWERS[p.a]}`; $('said').textContent = p.said ? `“${p.said}”` : 'No comment'; $('said').classList.toggle('ui-muted', !p.said); $('who').textContent = `${KINDS[p.k]} customer, ${SHOPS[p.s]}`;
+    if (focus) dots[id].focus();
+  }
+  function move(by, focus) { const l = shown(), i = l.indexOf(dots[now]); choose(+l[(i + by + l.length) % l.length].dataset.id, focus); }
+  function filter() { dots.forEach((d, i) => { const off = only && !PEOPLE[i].said; d.classList.toggle('is-off', off); d.disabled = off; }); if (only && !PEOPLE[now].said) choose(+shown()[0].dataset.id); }
+
+  $('chart').onclick = e => { const d = e.target.closest('.dot'); if (d) choose(+d.dataset.id); };
+  $('chart').onkeydown = e => {
+    const l = shown(), d = dots[now]; if (e.target !== d) return;
+    if (e.key === 'ArrowRight') move(1, true); else if (e.key === 'ArrowLeft') move(-1, true);
+    else if (e.key === 'Home') choose(+l[0].dataset.id, true); else if (e.key === 'End') choose(+l.at(-1).dataset.id, true);
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { /* the nearest dot in the next row up or down */
+      const a = d.getBoundingClientRect(), dir = e.key === 'ArrowDown' ? 1 : -1, c = l.map(x => ({ x, r: x.getBoundingClientRect() })).filter(o => (o.r.top - a.top) * dir > 8).sort((p, q) => (p.r.top - q.r.top) * dir || Math.abs(p.r.left - a.left) - Math.abs(q.r.left - a.left))[0];
+      if (c) choose(+c.x.dataset.id, true); }
+    else return;
+    e.preventDefault();
+  };
+  $('prev').onclick = () => move(-1); $('next').onclick = () => move(1);
+  $('only').onchange = e => { only = e.target.checked; filter(); };
+  $('by').addEventListener('ui:change', e => { by = e.detail.value; group(); });
+  document.addEventListener('ui:state', () => { by = ui.state === 'by-shop' ? 'shop' : 'answer'; only = ui.state === 'with-comment'; $('only').checked = only; $('by').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === by)); group(); filter(); choose(only ? 54 : 0); });
+</script>
+</body>
+</html>

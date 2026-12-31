@@ -3,7 +3,7 @@
 
 On the payment page, choose how many points to use and see the total drop.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Online shops where points have a fixed value in money.

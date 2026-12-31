@@ -3,7 +3,7 @@
 
 Copy first, type the name, 30 days to change your mind, then a certificate.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that companies buy. Many contracts and privacy laws ask for it.
@@ -84,4 +84,5 @@ The same three steps in one column. Dates stand above their text.
 - [Delete account flow](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
 - [Download your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
 - Alternative to [Leave or close a workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/leave-or-close.md) in Organisation and branch settings: Choose to leave alone or close it for all, settle what is still open, then go.
+- Alternative to [Blank out a person but keep the records](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/blank-out-a-person.md) in Privacy settings and data requests: See what is blanked out, what stays and who takes over. Then the name becomes a code for good.
 - Alternative to [Reset or erase a device](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/reset-or-erase.md) in Company devices looked after from afar: Three plain choices, and below them what stays and what is deleted.

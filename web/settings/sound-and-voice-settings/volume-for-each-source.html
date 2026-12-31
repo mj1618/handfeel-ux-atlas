@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volume for each source</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, ul) { margin: 0; padding: 0; } :where(ul) { list-style: none; }
+main { max-width: 720px; margin-inline: auto; padding: 40px 32px; } main > h1.ui-title { font-size: 24px; line-height: 32px; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.top { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; } .top .ui-select { flex: 0 1 260px; min-width: 0; }
+.src { display: grid; grid-template-columns: 44px minmax(0, 200px) minmax(0, 1fr) 48px; gap: 0 14px; align-items: center; min-height: 64px; padding: 8px 0; border-top: 1px solid var(--line); }
+.src .n { overflow-wrap: anywhere; } .src .n b { font-weight: var(--fw-medium); } .src output { text-align: right; font-variant-numeric: tabular-nums; }
+.main { margin-top: 24px; padding: 12px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .main .n b, .main output { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.mute { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: none; color: var(--text); cursor: pointer; } .mute:hover { background: var(--wash-1); } .mute:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .mute[aria-pressed="true"] { background: var(--surface-2); border-color: var(--line-press); } .mute .off { display: none; } .mute[aria-pressed="true"] .off { display: inline; } .mute[aria-pressed="true"] .on { display: none; }
+.bar { display: grid; gap: 6px; min-width: 0; } .lev { height: 4px; border-radius: 2px; overflow: hidden; } .is-test .lev { background: var(--surface-2); } .lev i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: 0 0; transform: scaleX(var(--l, 0)); }
+.src.is-off .ui-range { --primary: var(--line-field); } .src.is-off output, .src.is-off .n b { color: var(--text-muted); }
+section { margin-top: 28px; } section > h2 { padding-bottom: 8px; } .warn { grid-column: 2 / -1; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; padding-bottom: 4px; } .warn .ui-icon { color: var(--warn); flex: none; }
+.test { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 20px; } .set { display: flex; gap: 8px 24px; align-items: center; justify-content: space-between; min-height: 60px; padding: 10px 0; border-block: 1px solid var(--line); cursor: pointer; margin-top: 28px; }
+@media (max-width: 640px) { main { padding: 20px 16px 32px; } main > h1.ui-title { font-size: 22px; } .top .ui-select { flex: 1 1 100%; } .src { grid-template-columns: 44px minmax(0, 1fr) 48px; padding: 10px 0; } .main { padding: 12px; margin-top: 16px; } .src .n { grid-row: 1; grid-column: 2; } .src output { grid-row: 1; grid-column: 3; } .src .bar { grid-column: 2 / -1; } .test .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1 class="ui-title">Volume</h1><span class="ui-select"><select id="out" aria-label="Play through"><option value="sp">Computer speakers</option><option value="hp">Headphones</option></select></span></div>
+  <div id="main"></div>
+  <section aria-labelledby="a"><h2 id="a">Sounds</h2><ul id="apps"></ul></section>
+  <section aria-labelledby="c" id="call"><h2 id="c">In your call</h2><ul id="people"></ul></section>
+  <div class="test"><button class="ui-btn ui-btn--primary" type="button" id="test"></button><p class="sub" id="say" role="status">Music, voice and an alert at the same time</p></div>
+  <label class="set"><span>Lower the music while somebody speaks<span class="sub">To a third, and back up after the last word</span></span><input class="ui-switch" type="checkbox" role="switch" id="duck" checked></label>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon } = ui;
+const SPK = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 8v4h2.800L10 15.200V4.800L6.300 8z"/><path class="on" d="M12.800 7.500a3.500 3.500 0 0 1 0 5M15 5.300a6.600 6.600 0 0 1 0 9.400"/><path class="off" d="m13 8 4 4m0-4-4 4"/></svg>', STOP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.500" y="5.500" width="9" height="9" rx="1.500" fill="currentColor" stroke="none"/></svg>';
+/* Levels belong to the speaker or headphones they were set for */
+const NEW = () => ({ sp: { all: [70], music: [40], voice: [80], alert: [90], web: [60], pr: [75], ma: [100] }, hp: { all: [45], music: [55], voice: [70], alert: [50], web: [60], pr: [70], ma: [85] } });
+const SRC = [['music', 'Music', 'Playing: Morning in the shop'], ['voice', 'Reading voice', 'Reads messages to you'], ['alert', 'Alerts', 'New orders, failed payments'], ['web', 'Browser', 'Product video is paused']], WHO = [['pr', 'Priya Raghunathan', ''], ['ma', 'Malik Osei', 'Quiet microphone']];
+let L, dev, duck = true, run = 0;
+const v = (k) => L[dev][k][1] ? 0 : L[dev][k][0] / 100, name = (k) => [['all', 'All sounds'], ...SRC, ...WHO].find((x) => x[0] === k)[1];
+const row = ([k, n, d], tag = 'li', cls = '') => `<${tag} class="src ${cls}" data-src="${k}"><button class="mute" type="button" data-mute="${k}" aria-label="Mute ${n}">${SPK}</button><span class="n"><b>${n}</b>${d ? `<span class="sub">${d}</span>` : ''}</span><span class="bar"><input class="ui-range" type="range" min="0" max="100" data-vol="${k}" aria-label="Volume of ${n}">${k === 'all' ? '' : '<span class="lev" aria-hidden="true"><i></i></span>'}</span><output></output>${k === 'alert' ? `<p class="warn" hidden>${icon('alert', 'sm')}<span>You will not hear when a payment fails.</span></p>` : ''}</${tag}>`;
+const show = (k) => { const el = $(`[data-src="${k}"]`), [n, off] = L[dev][k], r = $('input', el), silent = off || !n; if (+r.value !== n) r.value = n; $('.mute', el).setAttribute('aria-pressed', !!off); el.classList.toggle('is-off', !!off); $('output', el).textContent = off ? 'Off' : n + '%'; r.setAttribute('aria-valuetext', off ? `${n} percent, muted` : `${n} percent`); if (k === 'alert') $('.warn', el).hidden = !silent; };
+const all = () => Object.keys(L[dev]).forEach(show);
+/* Sounds are made here, so nothing is loaded */
+let ctx, out, G = {}, timer, frame;
+const note = (k, f, at, len, type = 'sine', vol = .3) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(G[k].g); o.start(t); o.stop(t + len + .02); };
+const level = () => { if (!run) return; out.gain.setTargetAtTime(v('all'), ctx.currentTime, .03); Object.keys(G).forEach((k) => G[k].g.gain.setTargetAtTime(v(k) * (k === 'music' && duck && talking() ? .33 : 1), ctx.currentTime, .06)); };
+const T0 = () => (performance.now() - run) / 1000, talking = () => run && T0() > 1.6 && T0() < 4.6 && (v('voice') > 0 || v('pr') > 0);
+const stop = () => { clearTimeout(timer); cancelAnimationFrame(frame); if (out) { out.gain.setTargetAtTime(0, ctx.currentTime, .02); const o = out; setTimeout(() => o.disconnect(), 200); } out = null; run = 0; document.body.classList.remove('is-test'); $$('.lev i').forEach((i) => i.style.setProperty('--l', 0)); $('#test').innerHTML = `${icon('play')}Hear them together`; };
+const only = (k) => { const was = run; stop(); begin([k], .5); if (!was) return; };
+const begin = (keys, len) => { ctx ||= new AudioContext(); if (ctx.state === 'suspended') ctx.resume(); out = ctx.createGain(); out.gain.value = v('all'); out.connect(ctx.destination); G = {}; keys.forEach((k) => { const g = ctx.createGain(), a = ctx.createAnalyser(); a.fftSize = 256; g.gain.value = v(k); g.connect(a); a.connect(out); G[k] = { g, a, d: new Uint8Array(256) }; }); run = performance.now(); document.body.classList.add('is-test');
+  const full = keys.length > 1;
+  if (G.music) for (let i = 0; i < (full ? 24 : 2); i++) note('music', [262, 330, 392, 523, 392, 330][i % 6], i * .25, .5, 'triangle', .28);
+  const talk = (k, f, at, n) => { for (let i = 0; i < n; i++) note(k, f * (1 + .12 * Math.sin(i * 2.1)), at + i * .19, .2, 'sawtooth', .12); };
+  if (G.voice) talk('voice', 210, full ? 1.6 : 0, full ? 8 : 3); if (G.pr) talk('pr', 235, full ? 3.2 : 0, full ? 7 : 3); if (G.ma) talk('ma', 130, 0, 3);
+  if (G.alert) [[880, 0], [1175, .14]].forEach(([f, d]) => note('alert', f, (full ? 5 : 0) + d, .7)); if (G.web) [[523, 0], [659, .15]].forEach(([f, d]) => note('web', f, d, .4));
+  const tick = () => { if (!run) return; level(); Object.keys(G).forEach((k) => { G[k].a.getByteTimeDomainData(G[k].d); const p = Math.max(...G[k].d) - 128, i = $(`[data-src="${k}"] .lev i`); if (i) i.style.setProperty('--l', Math.min(1, p / 16 * v('all')).toFixed(2)); }); frame = requestAnimationFrame(tick); }; tick(); timer = setTimeout(() => { stop(); $('#say').textContent = 'Music, voice and an alert at the same time'; }, len * 1000 + 300); };
+const draw = () => { $('#main').innerHTML = row(['all', 'All sounds', ''], 'div', 'main'); $('#apps').innerHTML = SRC.map((s) => row(s)).join(''); $('#people').innerHTML = WHO.map((s) => row(s)).join(''); all(); };
+document.addEventListener('input', (e) => { const k = e.target.dataset.vol; if (!k) return; L[dev][k] = [+e.target.value]; show(k); level(); });
+document.addEventListener('change', (e) => { const k = e.target.dataset.vol; if (k && !run) { if (k === 'all') begin(['alert'], .7); else only(k); } if (e.target.id === 'duck') { duck = e.target.checked; level(); } if (e.target.id === 'out') { dev = e.target.value; all(); level(); ui.say(`Levels for ${e.target.selectedOptions[0].text}`); $('#say').textContent = dev === 'hp' ? 'These are your levels for the headphones' : 'These are your levels for the speakers'; } });
+document.addEventListener('click', (e) => { const m = e.target.closest('[data-mute]'); if (m) { const k = m.dataset.mute, x = L[dev][k]; x[1] = !x[1]; show(k); level(); ui.say(`${name(k)} ${x[1] ? 'muted' : 'on'}`); }
+  if (e.target.closest('#test')) { if (run) return stop(); if (!v('all')) { $('#say').textContent = 'All sounds are off. Turn them on to hear the test.'; $('[data-mute="all"]').focus(); return; } begin(['music', 'voice', 'alert', ...($('#call').hidden ? [] : ['pr'])], 6); $('#test').innerHTML = `${STOP}Stop`; $('#say').textContent = 'Move a slider while it plays'; } });
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; if (run) stop(); L = NEW(); dev = s === 'headphones' ? 'hp' : 'sp'; $('#out').value = dev; if (s === 'all-off') L.sp.all[1] = true; if (s === 'alerts-off') L.sp.alert[1] = true; $('#call').hidden = s === 'no-call'; $('#test').innerHTML = `${icon('play')}Hear them together`; draw(); }));
+</script>
+</body>
+</html>

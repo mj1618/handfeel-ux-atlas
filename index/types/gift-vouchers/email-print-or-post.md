@@ -3,7 +3,7 @@
 
 First choose how it arrives; each way shows its cost and whether it comes in time.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Restaurants, theatres and shops that also hand out something on paper.
@@ -75,3 +75,4 @@ The three ways are rows with the radio button at the right. The preview comes af
 
 - [Gift card form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/gift-card-form.md): Pick amount, design and date in a form; the card beside it shows what they will get.
 - [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
+- Alternative to [Unwrap and choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/unwrap-and-choose.md): A link opens a wrapped present. Unwrap it, choose colour and size, or swap it.

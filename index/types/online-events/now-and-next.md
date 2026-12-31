@@ -84,4 +84,5 @@ The same order in one column. Watch goes full width under each talk. Remind me s
 
 - [Lobby with rooms as tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/online-events/rooms-as-tiles.md): A tile for each room shows what goes on inside; press one to go in, or change by tab.
 - [Schedule-first event page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/schedule-first-event-page.md) in Event pages: The programme by time and room fills the page; mark the talks you want.
+- Alternative to [Event app home: now and next](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-fair-guides/now-and-next.md) in Trade fair and conference guides: Shows the talks that are on now with the time left, then what comes next and what has changed.
 - Alternative to [Drawn building as a lobby](https://mj1618.github.io/handfeel-ux-atlas/index/types/online-events/drawn-lobby.md): A drawn hall with doors, stands and tables; press a door to walk in.

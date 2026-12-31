@@ -3,7 +3,7 @@
 
 Three pictures show where to press when the browser has no install button of its own.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any web app with people on iPhone or iPad, or on Mac with Safari.

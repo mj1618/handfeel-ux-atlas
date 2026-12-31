@@ -3,7 +3,7 @@
 
 Two places to fill: the first you pay, the second is free. Press products to put them in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clearing stock, small things, refills, things people like in pairs.

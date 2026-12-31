@@ -3,7 +3,7 @@
 
 Sums and averages stand in a row that stays in view and follows filters and ticked rows.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales, stock, invoices, hours, budgets: any list where people ask “how much is that together?”
@@ -89,3 +89,4 @@ Rows become a two-line list with a box in front. The totals stay at the bottom a
 - [Tree table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - Alternative to [Table with a caption and notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/table-with-caption.md): A title above says what the table shows, and a note below gives units and source.
+- Alternative to [Table with statistics over each column](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/column-statistics.md): Each heading has a small chart, the share of empty cells and a typical value. Press it for more.

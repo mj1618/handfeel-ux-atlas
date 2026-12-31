@@ -3,7 +3,7 @@
 
 Each line is one whole version with its stock and price; choose one line.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Few versions, versions with their own prices, and buyers who know what they need.
@@ -79,3 +79,4 @@ Same lines, 48 px high. A small picture on top. With up to 12 lines let the page
 - [Variant order table](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
 - [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
 - [Option dropdowns](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/option-dropdowns.md): One menu per option; each line shows its stock and price.
+- Alternative to [Condition picker for used goods](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/how-worn-it-is.md): Grades of wear are the options, and each shows the same spot in a photo, its faults and its price.

@@ -3,7 +3,7 @@
 
 A dash, "Not yet", "n/a", "No access" or an Add button says why there is no value.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables with gaps for different reasons, above all where somebody has to fill or chase them.

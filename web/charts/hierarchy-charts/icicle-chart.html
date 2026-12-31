@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icicle chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > * { min-width: 0; max-width: 100%; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+  .t0 { --c: var(--text); } .t1 { --c: var(--c1); } .t2 { --c: var(--c2); } .t3 { --c: var(--c3); } .t4 { --c: var(--c4); } .t5 { --c: var(--c5); }
+  .d0 { --f: var(--surface-2); } .d1 { --f: color-mix(in oklab, var(--c) 28%, var(--surface)); } .d2 { --f: color-mix(in oklab, var(--c) 19%, var(--surface)); } .d3 { --f: color-mix(in oklab, var(--c) 11%, var(--surface)); }
+  .read { min-height: 24px; font-size: var(--fs-16); line-height: 24px; display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); } .read b { font-variant-numeric: tabular-nums; } .read span { color: var(--text-muted); }
+
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); min-height: var(--h-md); } .bar .ui-btn { flex: none; }
+  .ice { position: relative; height: 580px; overflow: hidden; border-radius: var(--r-md); --cols: .7fr 1fr 1.1fr 1fr; }
+  .cell { position: absolute; left: var(--x); width: var(--w); top: calc(var(--y) * 100%); height: calc(var(--h) * 100%); margin: 0; padding: 0; border: 0; border-right: 2px solid var(--surface); border-bottom: 1px solid var(--surface); background: var(--f); color: var(--text); font: inherit; text-align: left; overflow: hidden; cursor: pointer; container-type: size; transition: top .32s var(--ease-out), height .32s var(--ease-out); } .cell:hover { background: color-mix(in oklab, var(--f) 78%, var(--c)); } .cell:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; z-index: 1; } .cell.is-out { visibility: hidden; }
+  .cap { position: absolute; inset: 0 0 auto; display: none; padding: 5px 10px; justify-content: space-between; gap: 0 var(--sp-3); flex-wrap: wrap; line-height: 18px; } .cap b { font-variant-numeric: tabular-nums; } .cap > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  @container (min-height: 27px) { .cap { display: flex; } } @container (min-height: 18px) and (max-height: 26.99px) { .cap { display: flex; padding-block: 0; font-size: var(--fs-13); flex-wrap: nowrap; white-space: nowrap; } }
+  @container (min-height: 54px) { .d0 .cap, .d1 .cap { font-size: var(--fs-16); line-height: 22px; display: block; } .d0 .cap b, .d1 .cap b { display: block; } .d0 .cap b { font-size: var(--fs-20); line-height: 28px; } }
+  @media (max-width: 640px) { .ice { height: 520px; } .cap { padding: 4px 6px; } .cap { font-size: var(--fs-13); line-height: 16px; display: none; } @container (min-height: 38px) { .cap, .d0 .cap, .d1 .cap { display: block; font-size: var(--fs-13); line-height: 16px; } .cap b { display: block; } .d0 .cap { padding-inline: 4px 0; } .d0 .cap, .d0 .cap b { font-size: var(--fs-12); line-height: 16px; letter-spacing: -.02em; } } @container (min-height: 18px) and (max-height: 37.99px) { .cap { display: flex; padding-block: 0; } .d1 .cap b, .d2 .cap b, .d3 .cap b { display: none; } .d1 .cap { font-size: var(--fs-12); } } .read { font-size: var(--fs-14); line-height: 20px; min-height: 40px; align-content: start; } }
+  @media (prefers-reduced-motion: reduce) { .cell { transition: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Sales by department</h1><p>2026</p></div></header>
+  <div class="bar"><p class="read" id="read" aria-live="polite"></p><button type="button" class="ui-btn" id="up"><i data-ui-icon="arrow-left"></i><span id="uptext"></span></button></div>
+  <div class="ice" id="ice" role="group" aria-label="Sales by department, category and kind. Use the arrow keys to go from part to part, Enter to enlarge."></div>
+</main>
+<script>
+/* An invented online clothing shop: sales in 2026, in thousands of dollars. Every option of this type uses these figures. */
+  const SHOP = ['All sales', [
+    ['Women', [['Dresses', [['Casual', 318], ['Party', 246], ['Work', 178]]], ['Tops', [['T-shirts', 231], ['Knitwear', 187], ['Shirts', 148]]], ['Jeans and trousers', [['Jeans', 292], ['Trousers', 186]]], ['Coats and jackets', [['Coats', 198], ['Jackets', 128]]]]],
+    ['Men', [['Shirts', [['Casual', 236], ['Business', 166]]], ['Jeans and trousers', [['Jeans', 221], ['Chinos', 123]]], ['T-shirts and polos', [['T-shirts', 204], ['Polos', 114]]], ['Coats and jackets', [['Jackets', 112], ['Coats', 72]]]]],
+    ['Shoes', [['Trainers', [['Everyday', 251], ['Running', 147]]], ['Boots', [['Ankle', 171], ['Tall', 91]]], ['Sandals', [['Flat', 118], ['Heeled', 68]]]]],
+    ['Children', [['Girls', [['Tops', 88], ['Dresses', 76]]], ['Boys', [['Tops', 83], ['Trousers', 59]]], ['Baby', [['Bodysuits', 58], ['Sets', 38]]]]],
+    ['Accessories', [['Bags', [['Shoulder bags', 79], ['Backpacks', 45]]], ['Hats and scarves', [['Scarves', 41], ['Hats', 27]]], ['Belts', 40]]]]];
+
+  const $ = id => document.getElementById(id), ALL = [];
+  (function add([name, inside], up, depth, tone) {
+    const n = { id: ALL.length, name, up, depth, tone, kids: [] }; ALL.push(n);
+    if (Array.isArray(inside)) { n.kids = inside.map((k, i) => add(k, n, depth + 1, depth ? tone : i + 1)); n.v = n.kids.reduce((s, k) => s + k.v, 0); } else n.v = inside;
+    return n;
+  })(SHOP, null, 0, 0);
+  const ROOT = ALL[0], money = k => k >= 1000 ? `$${(k / 1000).toFixed(2)}M` : `$${k}k`;
+  const share = (n, of) => { const p = n.v / of.v * 100; return (p < 9.95 ? p.toFixed(1) : Math.round(p)) + '%'; };
+  const path = n => n ? [...path(n.up), n] : [], within = (n, a) => path(n).includes(a);
+
+  (function lay(n, a, b) { n.a = a; n.b = b; const all = b - a; for (const k of n.kids) { const w = all * k.v / n.v; lay(k, a, a + w); a += w; } })(ROOT, 0, 1);
+  let focus = ROOT, at = ROOT, over = null;
+  const COL = [.16, .25, .31, .28], X = COL.map((_, i) => COL.slice(0, i).reduce((s, v) => s + v, 0));
+  $('ice').innerHTML = ALL.map(n => `<button type="button" class="cell t${n.tone} d${n.depth}" data-id="${n.id}" style="--x:${X[n.depth] * 100}%;--w:${(n.kids.length ? COL[n.depth] : 1 - X[n.depth]) * 100}%" aria-label="${path(n).map(p => p.name).join(', ')}: ${money(n.v)}, ${share(n, ROOT)} of all sales"><span class="cap"><span>${n.name}</span><b>${money(n.v)}</b></span></button>`).join('');
+  const cells = [...$('ice').children];
+
+  /* The chosen part takes the whole height. Its parents stay as full-height columns on the left. */
+  function paint() {
+    const k = v => (v - focus.a) / (focus.b - focus.a), cut = v => Math.min(1, Math.max(0, v));
+    ALL.forEach((n, i) => { const y = cut(k(n.a)), h = cut(k(n.b)) - y, c = cells[i]; c.style.setProperty('--y', y); c.style.setProperty('--h', h); c.classList.toggle('is-out', h < 1e-6); c.tabIndex = n === at ? 0 : -1; });
+    $('up').style.visibility = focus.up ? 'visible' : 'hidden'; if (focus.up) $('uptext').textContent = focus.up.name; read();
+  }
+  function read() { const n = over || (focus.up ? focus : null); $('read').innerHTML = n ? `${path(n).slice(n.up ? 1 : 0).map(p => p.name).join(' › ')} <b>${money(n.v)}</b> <span>${share(n, ROOT)} of all sales</span>` : '<span>Press a part to enlarge it</span>'; }
+  function zoom(n, key) { if (!n) return; at = n; focus = n.kids.length ? n : n.up; if (key === undefined) over = null; paint(); if (at !== document.activeElement) cells[at.id].focus({ preventScroll: true }); }
+  $('ice').onclick = e => { const c = e.target.closest('.cell'); if (!c) return; const n = ALL[c.dataset.id]; zoom(n === focus && n.up ? n.up : n); };
+  $('up').onclick = () => { const from = focus; focus = focus.up; at = from; over = null; paint(); cells[from.id].focus({ preventScroll: true }); };
+  $('ice').addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const c = e.target.closest('.cell'); over = c ? ALL[c.dataset.id] : null; read(); } });
+  $('ice').addEventListener('pointerleave', () => { over = null; read(); });
+  $('ice').addEventListener('focusin', e => { if (e.target.matches('.cell:focus-visible')) { over = at = ALL[e.target.dataset.id]; read(); } });
+  $('ice').addEventListener('focusout', () => { over = null; read(); });
+  $('ice').onkeydown = e => {
+    if (e.key === 'Escape' && focus.up) { e.preventDefault(); return $('up').click(); }
+    const level = ALL.filter(n => n.depth === at.depth && !cells[n.id].classList.contains('is-out')), i = level.indexOf(at), to = { ArrowDown: level[i + 1], ArrowUp: level[i - 1], ArrowRight: at.kids.find(n => !cells[n.id].classList.contains('is-out')), ArrowLeft: at.up }[e.key];
+    if (to) { at = to; cells.forEach((c, j) => { c.tabIndex = j === to.id ? 0 : -1; }); cells[to.id].focus({ preventScroll: true }); } if (e.key.startsWith('Arrow')) e.preventDefault();
+  };
+  document.addEventListener('ui:state', () => { focus = { 'one-enlarged': ROOT.kids[0], 'small-part': ROOT.kids[4] }[ui.state] || ROOT; at = focus; over = null; paint(); });
+</script>
+</body>
+</html>

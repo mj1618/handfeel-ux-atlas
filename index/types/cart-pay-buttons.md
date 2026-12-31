@@ -4,7 +4,7 @@
 Put a thing in the cart or pay for it, and be sure that it worked.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: add to cart button, add to basket, add to bag, ATC button, cart icon, basket icon, cart badge, mini cart, buy now button, buy it now, one-click buy, express checkout button, pay button, pay now button, place order button, checkout button, add to cart stepper, sticky add to cart, sticky buy bar.
+7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: add to cart button, add to basket, add to bag, ATC button, cart icon, basket icon, cart badge, mini cart, buy now button, buy it now, one-click buy, express checkout button, pay button, pay now button, place order button, checkout button, add to cart stepper, sticky add to cart, sticky buy bar, sold by weight, variable weight item, catch weight, add by grams, weighed item.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If most people buy one thing, and you know their address and card or their wallet: **Buy now button** (`buy-now-button`). It saves the cart and the checkout. One small check stays in between.
 - If this press takes the money: **Pay button with the amount** (`pay-button-with-amount`). The amount in the button is the last check. Its own progress stops a second press.
 - If the product page is longer than two screens, above all on a phone: **Sticky add to cart bar** (`sticky-add-to-cart-bar`). People decide while they read further down, where the normal button is gone.
+- If you sell cheese, meat, fruit or cable, and the exact price is known after weighing: **Add by weight or by piece** (`by-weight-or-by-piece`). It says "about" and the most it can cost, so the final price is no surprise.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Add button that becomes a stepper | Adds one, then changes the amount | 1 for each one, or type | In the same place | Nothing, press minus | Same, or a round plus |
 | Buy now button | Opens one check, then pays | 2 | In the same small window | One order, cancel for a while | Bottom sheet |
 | Sticky add to cart bar | Adds one from anywhere on the page | 1, no scrolling back | In the bar and the main button | Nothing, take it out again | Fixed at the bottom |
+| Add by weight or by piece | Adds a weight or some pieces | 2: amount, then add | In the button, then the cart | A few grams more or less | Full width under the amount |
 
 ## Options
 
@@ -59,6 +61,11 @@ Skips the cart: one check of address, card and total, then it is paid. Best for:
 When the button scrolls away, a slim bar with price and button stays in view. Best for: Product pages longer than two screens, and nearly every product page on a phone. Avoid when: The page is short, or a chat button, a cookie note and a tab bar are at the bottom already.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/sticky-add-to-cart-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/previews/sticky-add-to-cart-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/previews/sticky-add-to-cart-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/sticky-add-to-cart-bar.html)
 
+### 7. Add by weight or by piece (`by-weight-or-by-piece`)
+
+Choose grams or pieces and see about what it costs. The scale decides the exact price. Best for: Food counters, fruit, fabric, cable: everything that is cut or weighed for the order. Avoid when: The packs have a fixed weight and price: then use the normal button or a stepper.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/by-weight-or-by-piece.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/previews/by-weight-or-by-piece.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/previews/by-weight-or-by-piece-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/cart-pay-buttons/by-weight-or-by-piece.html)
+
 ## Pitfalls
 
 - The number goes up before the server has said yes, and the thing is not in the cart.
@@ -75,6 +82,6 @@ When the button scrolls away, a slim bar with price and button stays in view. Be
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Ingredients and nutrition](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=cart-pay-buttons. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.json

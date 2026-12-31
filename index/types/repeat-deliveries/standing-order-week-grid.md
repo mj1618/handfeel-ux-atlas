@@ -3,7 +3,7 @@
 
 Products down, days across. Type how many you need on each day, and it comes every week.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cafés, shops, canteens and offices that order nearly the same each week

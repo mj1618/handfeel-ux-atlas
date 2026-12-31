@@ -3,7 +3,7 @@
 
 The basket has earned a gift. Pick one of four, right there, and it joins the order for free.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Beauty, food, books, bags: shops with several small things worth giving.

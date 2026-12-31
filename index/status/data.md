@@ -176,9 +176,9 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Weather page `weather-page` | screen | 28 | built | `weather-forecasts` | 5 of 5 | Now, the next hours and the days ahead |
 | Grid with a preview row `grid-with-a-preview-row` | component | 27 | built | `card-grids` | 1 of 1 | Press a picture and facts open under its row |
 | Pinboard `bulletin-wall` | component | 26 | built | `canvas-editors` | 1 of 4 | Cards placed freely on a wall |
-| Cell range picker `cell-range-picker` | component | 26 | mapped |  | 0 of 0 | Fill a field in a dialog by marking cells in the sheet behind it |
-| Large value viewer `cell-value-viewer` | component | 26 | mapped |  | 1 of 3 | Reads a long text, code or picture that is in one cell |
-| Column statistics `column-stats` | component | 26 | mapped |  | 0 of 5 | Small chart, gaps and typical values over each column |
+| Cell range picker `cell-range-picker` | component | 26 | built | `spreadsheet-parts` | 1 of 1 | Fill a field in a dialog by marking cells in the sheet behind it |
+| Large value viewer `cell-value-viewer` | component | 26 | built | `table-cells` | 2 of 3 | Reads a long text, code or picture that is in one cell |
+| Column statistics `column-stats` | component | 26 | built | `data-tables` | 1 of 5 | Small chart, gaps and typical values over each column |
 | Row and column highlight `crosshair-highlight` | element | 26 | built | `data-tables` | 1 of 4 | Lights up the row and column under the pointer |
 | Sliders that filter at once `dynamic-filters` | component | 26 | reviewed | `number-fields` | 1 of 2 | Results change while the slider moves |
 | Figure with its source `figure-with-source` | element | 26 | reviewed | `proof-sections` | 2 of 2 | Says where a number comes from and how it was worked out |

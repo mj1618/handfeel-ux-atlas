@@ -3,7 +3,7 @@
 
 Choose a region and its days off are filled in. Untick those you work, add your own.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: HR, leave, booking and support tools, where a day off changes leave, opening hours or answer times.

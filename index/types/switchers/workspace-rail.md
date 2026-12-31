@@ -78,6 +78,7 @@ No strip on the page. The top bar shows the picture, name and town of the curren
 - [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
 - [Closable document tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/open-documents.md) in Tabs: Each record you open gets a tab you can close, pin, move and reopen.
 - Alternative to [Bar shared by sister sites (network bar)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/bar-shared-by-sister-sites.md) in Navbars: The same thin dark bar on every site of a company: go across, and stay signed in.
+- Alternative to [Saved tab groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-tabs/saved-groups.md) in Many open tabs: Put a whole set of tabs away under a name and a note, and open it again in one press.
 
 ## Tested by agents, not by people
 

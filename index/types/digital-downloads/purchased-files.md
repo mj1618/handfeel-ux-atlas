@@ -3,7 +3,7 @@
 
 Everything you ever bought in one list, with a download button and new versions on top.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every shop that sells files, and every product whose customers come back for a file.

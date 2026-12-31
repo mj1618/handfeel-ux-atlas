@@ -409,12 +409,12 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Appliance and phone repair website `appliance-repair-website` | page | 26 | built | `repair-bookings` | 2 of 2 | Brand, fault, price, booking |
 | Bookshop website `bookshop-website` | page | 26 | built | `book-toy-and-sports-shops` | 2 of 2 | Whole site: books, staff picks, events |
 | Car wash and detailing website `car-wash-website` | page | 26 | built | `services-pages` | 3 of 4 | Whole site: packages, prices, booking |
-| Stock photo and digital goods website `digital-goods-website` | page | 26 | mapped |  | 1 of 2 | Whole site: search, licence, download |
+| Stock photo and digital goods website `digital-goods-website` | page | 26 | built | `digital-downloads` | 2 of 3 | Whole site: search, licence, download |
 | Energy supplier website `energy-supplier-website` | page | 26 | built | `energy-and-solar-websites` | 2 of 2 | Tariffs, moving home, meter reading, faults |
 | Handyman website `handyman-website` | page | 26 | mapped |  | 1 of 2 | Small jobs, hourly price, booking |
 | Web hosting website `hosting-website` | page | 26 | reviewed | `heroes` | 1 of 2 | Whole site: plans, domain search, uptime |
 | Escape room and leisure venue website `leisure-venue-website` | page | 26 | built | `leisure-and-attraction-websites` | 2 of 2 | Whole site: rooms or games, free times, vouchers |
-| Local price offer by country `local-price-offer` | component | 26 | mapped |  | 0 of 2 | Offers visitors from some countries a lower price that suits what people earn there |
+| Local price offer by country `local-price-offer` | component | 26 | built | `price-displays` | 1 of 2 | Offers visitors from some countries a lower price that suits what people earn there |
 | Motorcycle and bicycle shop website `motorcycle-bicycle-website` | page | 26 | built | `garage-and-car-dealer-websites` | 2 of 3 | Whole site: stock, workshop, tours |
 | Overlapping images `overlapping-images` | component | 26 | mapped |  | 0 of 0 | Two or more pictures laid partly over each other |
 | Painter and decorator website `painter-website` | page | 26 | built | `trades-websites` | 2 of 3 | Work, colours, price by room, quote |
@@ -448,7 +448,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Car brand website `car-brand-website` | page | 24 | mapped |  | 0 of 2 | Models, build your own, test drive |
 | Vehicle tile `car-model-card` | section | 24 | mapped |  | 0 of 2 | One car model with badge, main facts and a way to build it |
 | Chat with somebody like you `chat-with-somebody-like-you` | section | 24 | mapped |  | 0 of 4 | Faces of current students, members or customers; choose one and ask them your question |
-| Donor wall `donor-wall` | component | 24 | mapped |  | 0 of 5 | Names of givers, by level or newest first |
+| Donor wall `donor-wall` | component | 24 | built | `fundraising-pages` | 1 of 6 | Names of givers, by level or newest first |
 | Environmental group website `environment-group-website` | page | 24 | built | `political-campaign-websites` | 2 of 2 | Whole site: campaigns, petition, local groups |
 | Dress code and travel notes `guest-notes-section` | section | 24 | built | `visit-pages` | 1 of 3 | What guests need to know: clothes, getting there, sleeping |
 | Personal note panel `guide-panel` | component | 24 | mapped |  | 0 of 0 | Personal note that sets expectations |

@@ -3,7 +3,7 @@
 
 A bar behind or beside each number shows its size, so the column reads like a chart.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales by customer, budget used, profit by project, stock: finding the big ones and the ones over a limit.

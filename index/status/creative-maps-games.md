@@ -204,7 +204,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Frames on a whiteboard `frames-on-a-whiteboard` | component | 26 | built | `canvas-editors` | 1 of 1 | Named areas that hold notes and can be shown in order |
 | Game HUD `game-hud` | screen | 26 | mapped |  | 0 of 3 | Health, map and goal over play |
 | Game landing page `game-landing-page` | page | 26 | built | `music-and-game-websites` | 1 of 1 | Film, platforms and buy or wish list |
-| Game store page `game-store-page` | page | 26 | mapped |  | 0 of 0 | Trailer, system needs, add-ons and reviews |
+| Game store page `game-store-page` | page | 26 | built | `app-listings` | 1 of 1 | Trailer, system needs, add-ons and reviews |
 | Icon set and favicon maker `icon-set-and-favicon-maker` | component | 26 | built | `export-presets` | 1 of 1 | One picture becomes all sizes an app or site needs |
 | Isochrone map `isochrone-map` | component | 26 | reviewed | `map-search-pages` `transit-reach-meetup-map` | 1 of 3 | How far you get in a set time |
 | Isolation mode `isolation-mode` | component | 26 | built | `selection-tools` | 1 of 3 | Work inside one group while the rest steps back |

@@ -3,7 +3,7 @@
 
 Say once which lamp, car or printer you have. Every list then shows what fits it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Car and bike parts, ink, phone cases, filters, batteries, bulbs: anything that has to fit something else.
@@ -106,8 +106,8 @@ The bar stands above the list with its two buttons side by side under the text. 
 - [Specification-first product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
 - [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md): Choose version, pack and quantity on the card. The basket stays open beside it.
 - Alternative to [Works with your device](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/works-with-mine.md) in Checkers and calculators: Choose your model; its row comes to the top of the full table with what works and what does not.
+- Alternative to [Tyre finder (size from the old part)](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/size-from-the-old-part.md): A picture shows where the numbers stand on the old part, and those numbers find what fits.
 - Alternative to [Pet shop website by pet](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-and-pet-shops/shop-for-your-pet.md) in Garden centre and pet shop websites: Press your animal, then its size and age. The shop shows only what fits it.
-- Alternative to [Plant care guide by plant](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-and-pet-shops/plant-care-guides.md) in Garden centre and pet shop websites: Find the plant you have, see water, light and food, and what its yellow leaves mean.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree diagram, top down</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > * { min-width: 0; max-width: 100%; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+  .t0 { --c: var(--text); } .t1 { --c: var(--c1); } .t2 { --c: var(--c2); } .t3 { --c: var(--c3); } .t4 { --c: var(--c4); } .t5 { --c: var(--c5); }
+  .d0 { --f: var(--surface-2); } .d1 { --f: color-mix(in oklab, var(--c) 28%, var(--surface)); } .d2 { --f: color-mix(in oklab, var(--c) 19%, var(--surface)); } .d3 { --f: color-mix(in oklab, var(--c) 11%, var(--surface)); }
+
+  .demo { max-width: 1120px; }
+  .box { display: grid; gap: 1px; padding: 8px 12px; border-radius: var(--r-md); background: var(--f); min-width: 0; } .box b { font-size: var(--fs-16); line-height: 22px; font-variant-numeric: tabular-nums; } .box .is-down { color: var(--bad); }
+  .box small { font-size: var(--fs-13); line-height: 18px; }
+  .tree { --rule: color-mix(in oklab, var(--text) 38%, var(--surface)); }
+  .l0 { width: max-content; margin: 0 auto; text-align: center; padding: 10px 24px; } .l0 b { font-size: var(--fs-24); line-height: 30px; }
+  .l1s { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--sp-5); margin-top: 24px; padding-top: 24px; } .l1s::before { content: ""; position: absolute; left: 50%; top: -24px; height: 24px; border-left: 2px solid var(--rule); margin-left: -1px; }
+  .l1s > li { position: relative; } .l1s > li::before { content: ""; position: absolute; left: 50%; top: -24px; height: 24px; border-left: 2px solid var(--rule); margin-left: -1px; }
+  .l1s > li::after { content: ""; position: absolute; top: -24px; left: calc(var(--sp-5) / -2); right: calc(var(--sp-5) / -2); border-top: 2px solid var(--rule); } .l1s > li:first-child::after { left: calc(50% - 1px); } .l1s > li:last-child::after { right: calc(50% - 1px); } .l1s > li:only-child::after { display: none; }
+  .l1s > li > .box b { font-size: var(--fs-20); line-height: 26px; }
+  .l2s { padding: 12px 0 0 20px; display: grid; gap: 12px; margin-left: 12px; } .l2s li { position: relative; }
+  .l2s li::before { content: ""; position: absolute; left: -20px; top: -12px; height: calc(50% + 12px); width: 20px; border: solid var(--rule); border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; } .l2s li:not(:last-child)::after { content: ""; position: absolute; left: -20px; top: -12px; bottom: -12px; border-left: 2px solid var(--rule); }
+  .is-small .l1s { max-width: 260px; margin-inline: auto; }
+  @media (max-width: 860px) { .l0 { margin: 0; text-align: left; padding: 8px 12px; } .l1s { grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0 0 0 12px !important; padding: 16px 0 0 20px; max-width: none !important; } .l1s::before { display: none; } .l1s > li::before { left: -20px; top: -16px; height: 40px; width: 20px; margin: 0; border: solid var(--rule); border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; } .l1s > li::after, .l1s > li:first-child::after { top: -16px; bottom: -16px; left: -20px; right: auto; border: 0; border-left: 2px solid var(--rule); } .l1s > li:last-child::after { display: none; }
+    .l1s .box { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: baseline; } .l1s .box small { grid-column: 2; text-align: right; } .l1s > li > .box b { font-size: var(--fs-16); line-height: 22px; } .l2s { padding-top: 8px; gap: 8px; } .l2s li::before, .l2s li:not(:last-child)::after { top: -8px; } .l2s li::before { height: calc(50% + 8px); } .l2s li:not(:last-child)::after { bottom: -8px; } .l2s .box { padding-block: 6px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Sales by department</h1><p id="sub"></p></div><div class="tools">
+    <span class="ui-segment" id="what" role="group" aria-label="Show"><button type="button" data-value="sales" aria-pressed="true">Sales</button><button type="button" data-value="change" aria-pressed="false">Change on last year</button></span></div></header>
+  <div class="tree" id="tree"></div>
+</main>
+<script>
+/* An invented online clothing shop: sales in 2026, in thousands of dollars. Every option of this type uses these figures. */
+  const SHOP = ['All sales', [
+    ['Women', [['Dresses', [['Casual', 318], ['Party', 246], ['Work', 178]]], ['Tops', [['T-shirts', 231], ['Knitwear', 187], ['Shirts', 148]]], ['Jeans and trousers', [['Jeans', 292], ['Trousers', 186]]], ['Coats and jackets', [['Coats', 198], ['Jackets', 128]]]]],
+    ['Men', [['Shirts', [['Casual', 236], ['Business', 166]]], ['Jeans and trousers', [['Jeans', 221], ['Chinos', 123]]], ['T-shirts and polos', [['T-shirts', 204], ['Polos', 114]]], ['Coats and jackets', [['Jackets', 112], ['Coats', 72]]]]],
+    ['Shoes', [['Trainers', [['Everyday', 251], ['Running', 147]]], ['Boots', [['Ankle', 171], ['Tall', 91]]], ['Sandals', [['Flat', 118], ['Heeled', 68]]]]],
+    ['Children', [['Girls', [['Tops', 88], ['Dresses', 76]]], ['Boys', [['Tops', 83], ['Trousers', 59]]], ['Baby', [['Bodysuits', 58], ['Sets', 38]]]]],
+    ['Accessories', [['Bags', [['Shoulder bags', 79], ['Backpacks', 45]]], ['Hats and scarves', [['Scarves', 41], ['Hats', 27]]], ['Belts', 40]]]]];
+
+  const $ = id => document.getElementById(id), ALL = [];
+  (function add([name, inside], up, depth, tone) {
+    const n = { id: ALL.length, name, up, depth, tone, kids: [] }; ALL.push(n);
+    if (Array.isArray(inside)) { n.kids = inside.map((k, i) => add(k, n, depth + 1, depth ? tone : i + 1)); n.v = n.kids.reduce((s, k) => s + k.v, 0); } else n.v = inside;
+    return n;
+  })(SHOP, null, 0, 0);
+  const ROOT = ALL[0], money = k => k >= 1000 ? `$${(k / 1000).toFixed(2)}M` : `$${k}k`;
+  const share = (n, of) => { const p = n.v / of.v * 100; return (p < 9.95 ? p.toFixed(1) : Math.round(p)) + '%'; };
+  const path = n => n ? [...path(n.up), n] : [], within = (n, a) => path(n).includes(a);
+
+  /* last year, by category; departments and the total are sums */
+  const BEFORE = { Women: [681, 549, 461, 371], Men: [371, 338, 309, 171], Shoes: [341, 297, 175], Children: [151, 139, 88], Accessories: [103, 64, 43] };
+  ROOT.kids.forEach(d => { d.kids.forEach((c, i) => { c.was = BEFORE[d.name][i]; }); d.was = d.kids.reduce((s, c) => s + c.was, 0); }); ROOT.was = ROOT.kids.reduce((s, d) => s + d.was, 0);
+
+  function draw(what, small) {
+    const top = small ? { name: 'All sales', v: ROOT.kids[4].v, was: ROOT.kids[4].was, kids: [ROOT.kids[4]] } : ROOT;
+    const box = (n, cls) => { const d = n.v - n.was, p = d / n.was * 100, sign = d < 0 ? '\u2212' : '+';
+      return `<div class="box ${cls}"><span>${n.name}</span>${what === 'sales' ? `<b>${money(n.v)}</b>` : `<b${d < 0 ? ' class="is-down"' : ''}>${sign}${Math.abs(p).toFixed(0)}%</b><small${d < 0 ? ' class="is-down"' : ''}>${sign}${money(Math.abs(d))}</small>`}</div>`; };
+    $('sub').textContent = what === 'sales' ? '2026' : '2026 against 2025'; $('tree').classList.toggle('is-small', !!small);
+    $('tree').innerHTML = `<ul><li>${box(top, 'l0 d0')}<ul class="l1s" style="--n:${top.kids.length}">${top.kids.map(d => `<li>${box(d, what === 'sales' ? `t${d.tone} d2` : 'd0')}<ul class="l2s">${d.kids.map(c => `<li>${box(c, what === 'sales' ? `t${d.tone} d3` : 'd0')}</li>`).join('')}</ul></li>`).join('')}</ul></li></ul>`;
+  }
+  $('what').addEventListener('ui:change', e => draw(e.detail.value, ui.state === 'one-branch'));
+  document.addEventListener('ui:state', () => { const w = ui.state === 'change' ? 'change' : 'sales'; $('what').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === w)); draw(w, ui.state === 'one-branch'); });
+</script>
+</body>
+</html>

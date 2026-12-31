@@ -3,7 +3,7 @@
 
 Sections at the left, dishes at the right: drag them, type a price, switch one off for today.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Restaurants, cafes and caterers with one menu of 10 to 150 dishes, edited by staff between two services.
@@ -81,4 +81,5 @@ The sections are a row of buttons at the top. A row has grip, name, price and mo
 - [Option groups used by many dishes](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/shared-option-groups.md): Write "Choose a side" once, tick the dishes that use it, and change them all together.
 - [Prices per place and channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/price-per-place-or-channel.md): One base price per dish; each channel follows it with a rule, and exceptions stand out in bold.
 - [Menu with a section bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/menu-with-section-bar.md) in Restaurant menus and dish options: One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
+- Alternative to [Slow down or pause orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/pause-or-slow-orders.md): Normal, Busy or Paused. Add minutes, stop some dishes, and see what customers see.
 - Alternative to [Menus by day and time](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/menus-by-time-of-day.md): The week as a picture: breakfast, lunch and dinner as bars, and hours without a menu in between.

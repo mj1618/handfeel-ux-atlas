@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recently closed: a list with times that brings back a closed tab as it was</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { list-style: none; padding: 0; }
+  .fav { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: var(--surface); border: 1px solid var(--line-press); font-size: 10px; line-height: 1; font-weight: var(--fw-strong); color: var(--text); }
+  .strip { flex: none; display: flex; align-items: flex-end; gap: 2px; padding: 8px 12px 0; background: var(--surface-2); overflow-x: auto; scrollbar-width: none; }
+  .tabw { position: relative; flex: 1 1 170px; min-width: 40px; max-width: 200px; display: flex; align-items: center; height: 40px; border-radius: var(--r-md) var(--r-md) 0 0; color: var(--text); }
+  .tabw:hover { background: var(--wash-2); } .tabw.is-on { background: var(--surface); min-width: 132px; }
+  .tb { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 11px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; border-radius: inherit; }
+  .tb > span:last-child { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, currentColor calc(100% - 14px), transparent); } .is-on .tb { font-weight: var(--fw-medium); }
+  .tb:focus-visible, .chip:focus-visible { outline-offset: -3px; }
+  .tabw .x { flex: none; width: 26px; height: 26px; min-height: 0; min-width: 0; margin-right: 6px; padding: 0; display: none; } .tabw:hover .x, .tabw:focus-within .x, .tabw.is-on .x { display: inline-grid; place-items: center; }
+  .bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .addr { flex: 1; min-width: 0; height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 18px; background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); } .addr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .view { flex: 1; min-height: 0; overflow: auto; background: var(--surface); }
+  .pg { max-width: 760px; margin-inline: auto; padding: 36px 32px 48px; font-size: var(--fs-16); line-height: 24px; color: var(--text); } .pg-site { font-size: var(--fs-14); color: var(--text-muted); } .pg-h { margin: 6px 0 8px; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; } .pg-p { color: var(--text-muted); margin-bottom: 22px; }
+  .pg-row { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); } .pg-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .pg-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } .pg-cards > div > i { display: grid; place-items: center; height: 120px; margin-bottom: 10px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); color: var(--accent); } .pg-cards .ui-icon { width: 40px; height: 40px; } .pg-cards b, .pg-cards small { display: block; } .pg-cards small { font-size: var(--fs-14); color: var(--text-muted); }
+  .pg-bars { display: flex; align-items: flex-end; gap: 14px; height: 190px; border-bottom: 1px solid var(--line-press); } .pg-bars i { flex: 1; height: calc(var(--v) * 1%); background: color-mix(in oklab, var(--accent) 65%, var(--surface)); border-radius: 3px 3px 0 0; }
+  .pg-cal { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--line); border-width: 1px 0 0 1px; } .pg-cal span { height: 46px; padding: 4px 8px; border: 1px solid var(--line); border-width: 0 1px 1px 0; font-size: var(--fs-14); } .pg-cal .m { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); font-weight: var(--fw-strong); }
+  .pg p + p.pg-t { margin-top: 14px; }
+  .th { display: block; position: relative; overflow: hidden; background: var(--surface); } .th-in { position: absolute; left: 0; top: 0; width: 640px; transform-origin: 0 0; transform: scale(var(--k, .4)); pointer-events: none; } .th .pg { padding: 26px 32px; max-width: none; }
+  .none { display: grid; justify-items: center; gap: 8px; padding: 64px 24px; text-align: center; } .none p { color: var(--text-muted); max-width: 44ch; }
+  @media (max-width: 640px) { .strip { padding-inline: 8px; } .bar { padding-inline: 12px; } .pg { padding: 24px 16px 40px; } .pg-h { font-size: 24px; line-height: 30px; } .th .pg-h { font-size: 28px; line-height: 36px; } .view .pg:not(.th .pg) .pg-cards { grid-template-columns: minmax(0, 1fr); } .tabw .x { width: 32px; height: 32px; } }
+  .strip .clock { flex: none; margin: 0 0 4px auto; } .strip-box { flex: none; display: flex; align-items: flex-end; background: var(--surface-2); padding-right: 12px; } .strip-box .strip { flex: 1; min-width: 0; } .strip-box > .ui-btn { margin-bottom: 6px; background: var(--surface); }
+  #rc { width: 420px; padding: 0; max-height: min(600px, 100dvh - 80px); overflow: auto; } .rc-h { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 8px; background: var(--surface-float); } .rc-h h2 { font-size: var(--fs-16); line-height: 24px; }
+  .rc { padding: 0 8px 8px; } .rc li { position: relative; } .r { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .r:hover { background: var(--wash-1); } .r .ui-two { flex: 1; min-width: 0; } .r time { flex: none; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .first .r { background: var(--wash-accent); } .r .ui-kbd { flex: none; }
+  .set { display: flex; } .set .r { flex: 1; min-width: 0; } .set > .ui-btn { flex: none; align-self: center; } .rc ul { padding: 0 0 6px 28px; } .rc ul .r { min-height: 40px; }
+  .rc-f { padding: 8px 16px 12px; border-top: 1px solid var(--line); } .draft { display: grid; gap: 8px; margin-top: 24px; } .draft label { font-weight: var(--fw-medium); } .is-new { animation: pop 1.4s var(--ease-out); } @keyframes pop { from { background: color-mix(in oklab, var(--accent) 30%, var(--surface)); } } @media (prefers-reduced-motion: reduce) { .is-new { animation: none; } }
+  @media (max-width: 640px) { #rc { width: 100%; max-height: 80dvh; } .r { min-height: 56px; } .rc ul .r { min-height: 48px; } .strip .tabw:not(.is-on) { flex: none; min-width: 44px; width: 44px; } .strip .tabw:not(.is-on) .x { display: none; } .r .ui-kbd { display: none; } }
+</style>
+</head>
+<body>
+<div class="strip-box"><div class="strip" id="strip" role="group" aria-label="Open tabs"></div><button class="ui-btn" id="rb" data-ui-popover="rc" data-ui-align="end" aria-label="Recently closed"><i data-ui-icon="history"></i><i data-ui-icon="chevron-down sm"></i></button></div>
+<div class="bar"><div class="addr"><span id="addr"></span></div></div>
+<main class="view" id="view" tabindex="-1"></main>
+<div class="ui-popover ui-popover--sheet ui-popover--flush" id="rc" popover aria-label="Recently closed"></div>
+<script>
+  const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], esc = ui.escape;
+  /* id, group it belongs to, site, address, title, heading, line under it, kind of page, content */
+  const TABS = [
+    ['lap1', 'lap', 'Norwood Laptops', 'norwood.example/business/14-inch', '14-inch business laptops', '14-inch business laptops', 'In stock, delivered in 3 days.', 'cards', [['laptop', 'Norwood 14 Pro', '$1,890'], ['laptop', 'Norwood 14', '$1,420'], ['laptop', 'Norwood 14 Lite', '$1,180']]],
+    ['lap2', 'lap', 'Tessera IT', 'tessera.example/quotes/q-1182', 'Quote Q-1182 for 6 laptops', 'Quote Q-1182', 'For Pell and Rowe. Good until 8 January.', 'rows', [['6 laptops, 14 inch', '$8,940.00'], ['6 docks', '$1,314.00'], ['Set-up at your office', '$480.00'], ['Total', '$10,734.00']]],
+    ['lap3', 'lap', 'Desk and Device', 'deskanddevice.example/reviews/laptops', 'Best laptops for small offices', 'The best laptops for small offices', 'Nine laptops, used for a month each.', 'text', ['The one most people should buy weighs 1.3 kg, runs for eleven hours and costs less than the big names. Its keyboard is the best here.', 'If your team works at a desk all day, spend the money on a good screen and take the cheaper laptop.']],
+    ['lap4', 'lap', 'Sheets', 'sheets.example/budget-2027', 'IT budget 2027', 'IT budget 2027', 'Planned and spent, by quarter.', 'rows', [['Laptops', '$11,000'], ['Phones', '$3,200'], ['Software', '$9,600'], ['Repairs', '$1,500']]],
+    ['dec1', 'dec', 'Harbour Books', 'harbourbooks.example/invoices/overdue', 'Overdue invoices', 'Overdue invoices', '3 customers owe $6,512.40.', 'rows', [['Bellbird Primary School', '$4,290.00'], ['Okafor and Daughters', '$1,310.40'], ['Merri Creek Dental', '$912.00']]],
+    ['dec2', 'dec', 'Harbour Books', 'harbourbooks.example/invoices/2046', 'INV-2046 Bellbird Primary School', 'INV-2046', 'Bellbird Primary School. 9 days late.', 'rows', [['120 exercise books', '$1,140.00'], ['40 desk lamps', '$2,760.00'], ['Delivery', '$390.00'], ['Total', '$4,290.00']]],
+    ['dec3', 'dec', 'Coastline Bank', 'coastline.example/accounts/business', 'Business account', 'Business account', '$48,210.66 available', 'rows', [['Okafor and Daughters', '+$655.20'], ['Parcel post', '−$214.80'], ['Wages', '−$12,480.00'], ['Card sales', '+$3,918.35']]],
+    ['dec4', 'dec', 'Small Shop Guide', 'smallshopguide.example/late-payment', 'How to ask for a late payment', 'How to ask for a late payment', 'Four short emails you can copy.', 'text', ['Write on the first day it is late. Most people forgot, and a friendly line with the invoice attached is enough.', 'After a week, phone. After two, say what happens next and on which day.']],
+    ['team1', 'team', 'Merri Venues', 'merrivenues.example/meeting-rooms', 'Meeting rooms for 20 people', 'Meeting rooms for 20 people', 'Free on Friday 12 March.', 'cards', [['building', 'Garden room', '$380 a day'], ['building', 'Loft', '$450 a day'], ['building', 'Boat shed', '$520 a day']]],
+    ['team2', 'team', 'Olive and Thyme', 'oliveandthyme.example/catering', 'Catering menu', 'Lunch for groups', 'From 10 people, ordered 3 days ahead.', 'rows', [['Sandwich lunch', '$16 each'], ['Salad and pie', '$21 each'], ['Hot lunch', '$28 each']]],
+    ['team3', 'team', 'Calendar', 'calendar.example/2027/march', 'March 2027', 'March 2027', 'Team day on Friday 12.', 'cal', 12],
+    ['team4', 'team', 'Regional Trains', 'regionaltrains.example/geelong', 'Trains to Geelong', 'Trains to Geelong', 'Friday 12 March, from the city.', 'rows', [['8:10 am', 'arrives 9:12 am'], ['8:30 am', 'arrives 9:34 am'], ['8:50 am', 'arrives 9:52 am']]],
+    ['mail', '', 'Mail', 'mail.example/inbox', 'Inbox', 'Inbox', '3 new', 'rows', [['Tessera IT', 'Your quote Q-1182'], ['Ailsa McKinnon', 'Lunch on the 12th?'], ['Merri Venues', 'The loft is on hold for you']]],
+    ['shop', '', 'Pell and Rowe', 'pellrowe.example/admin/sales', 'Sales this week', 'Sales this week', '$9,204 so far, $8,870 last week.', 'bars', [54, 62, 48, 90, 76, 40, 22]],
+    ['track', '', 'Parcel Post', 'parcelpost.example/track/pr40218', 'Track parcel PR40218', 'On its way', 'Arrives tomorrow before 1 pm.', 'rows', [['Picked up', 'Sun 27 Dec'], ['Sorted in Melbourne', 'Today, 6:12 am'], ['With the driver', 'Tomorrow']]]
+  ].map(([id, g, site, url, title, h, p, kind, c]) => ({ id, g, site, url, title, h, p, kind, c }));
+  const T = (id) => TABS.find((t) => t.id === id);
+  const GROUPS = { lap: { name: 'New laptops', c: 1 }, dec: { name: 'Late invoices', c: 2 }, team: { name: 'Team day', c: 6 } };
+  const fav = (t) => `<span class="fav" aria-hidden="true">${esc(t.site[0])}</span>`;
+  const inside = (t) => t.kind === 'rows' ? t.c.map((r) => `<div class="pg-row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')
+    : t.kind === 'cards' ? `<div class="pg-cards">${t.c.map((r) => `<div><i>${ui.icon(r[0])}</i><b>${esc(r[1])}</b><small>${esc(r[2])}</small></div>`).join('')}</div>`
+    : t.kind === 'bars' ? `<div class="pg-bars">${t.c.map((v) => `<i style="--v:${v}"></i>`).join('')}</div>`
+    : t.kind === 'cal' ? `<div class="pg-cal">${Array.from({ length: 28 }, (_, i) => `<span${i + 1 === t.c ? ' class="m"' : ''}>${i + 1}</span>`).join('')}</div>`
+    : t.c.map((x) => `<p class="pg-t">${esc(x)}</p>`).join('');
+  const page = (t, main) => `<div class="pg"><p class="pg-site">${esc(t.site)}</p><${main ? 'h1' : 'div'} class="pg-h">${esc(t.h)}</${main ? 'h1' : 'div'}><p class="pg-p">${esc(t.p)}</p>${inside(t)}</div>`;
+  const thumb = (t) => `<div class="th" aria-hidden="true"><div class="th-in">${page(t)}</div></div>`;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const KEY = 'alt+shift+t'; let tabs, on, closed, unfolded, fresh, n = 0;      /* closed: newest first, { ids, name, at: minutes ago, place } */
+  const ago = (m) => m < 1 ? 'Just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : 'Yesterday';
+  T('mail').title = 'Reply to Ailsa McKinnon'; T('mail').h = 'Reply to Ailsa McKinnon'; T('mail').p = 'Lunch on the 12th?'; T('mail').kind = 'mail'; T('mail').draft = 'Hi Ailsa, yes please, for 20. Two of us eat no gluten and one is';
+  function draw(focus) {
+    if (!tabs.includes(on)) on = tabs[0];
+    $('#strip').innerHTML = tabs.map((id) => { const t = T(id); return `<div class="tabw${id === on ? ' is-on' : ''}${fresh?.includes(id) ? ' is-new' : ''}"><button class="tb" data-go="${id}" aria-current="${id === on}" title="${esc(t.title)}">${fav(t)}<span>${esc(t.title)}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon x" data-x="${id}" tabindex="-1" aria-label="Close ${esc(t.title)}">${ui.icon('x', 'sm')}</button></div>`; }).join('');
+    const t = on && T(on); $('#addr').textContent = t ? t.url : ''; $('#view').innerHTML = !t ? '<div class="none"><h1 class="ui-title">No tabs open</h1><p>The last one you closed is one press away.</p><button class="ui-btn ui-btn--primary" id="last">Reopen the last one</button></div>' : t.kind === 'mail' ? `<div class="pg"><p class="pg-site">${t.site}</p><h1 class="pg-h">${t.h}</h1><p class="pg-p">${t.p}</p><div class="draft"><label for="d">Your reply</label><textarea class="ui-textarea" id="d" rows="6">${esc(t.draft)}</textarea></div></div>` : page(t, true);
+    $('#view').scrollTop = 0; if (focus) $(focus)?.focus(); fresh = null; list();
+  }
+  function list() {
+    $('#rc').innerHTML = `<div class="rc-h"><h2>Recently closed</h2></div>` + (closed.length ? `<ol class="rc">${closed.map((c, i) => c.ids.length === 1 ? `<li class="${i ? '' : 'first'}"><button class="r" data-re="${c.k}">${fav(T(c.ids[0]))}<span class="ui-two"><span>${esc(T(c.ids[0]).title)}</span><small>${esc(T(c.ids[0]).site)}</small></span>${i ? `<time>${ago(c.at)}</time>` : `<kbd class="ui-kbd">${ui.keyText(KEY)}</kbd>`}</button></li>` : `<li class="${i ? '' : 'first'}"><div class="set"><button class="r" data-re="${c.k}"><span class="fav" aria-hidden="true">${c.ids.length}</span><span class="ui-two"><span>${esc(c.name)}</span><small>${c.ids.length} tabs, closed together</small></span><time>${ago(c.at)}</time></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-un="${c.k}" aria-expanded="${unfolded === c.k}" aria-label="Choose from ${esc(c.name)}">${ui.icon(unfolded === c.k ? 'chevron-up' : 'chevron-down', 'sm')}</button></div>${unfolded === c.k ? `<ul>${c.ids.map((id) => `<li><button class="r" data-re="${c.k}" data-one="${id}">${fav(T(id))}<span class="ui-truncate">${esc(T(id).title)}</span></button></li>`).join('')}</ul>` : ''}</li>`).join('')}</ol><div class="rc-f"><button class="ui-btn ui-btn--ghost ui-btn--sm" id="forget">Forget all of these</button></div>` : `<div class="none" style="padding:24px 24px 40px"><p>Nothing closed yet. The last 25 tabs you close are kept here, with what you typed in them.</p></div>`);
+  }
+  function close(ids, name) { if (ids.includes('mail') && $('#d')) T('mail').draft = $('#d').value; const place = tabs.indexOf(ids[0]); tabs = tabs.filter((x) => !ids.includes(x)); if (ids.includes(on)) on = tabs[place] || tabs[place - 1]; closed.unshift({ k: ++n, ids, name, at: 0, place }); closed.length = Math.min(closed.length, 25); draw(on ? `[data-go="${on}"]` : '#last'); ui.toast(`${T(ids[0]).title} closed`, { action: 'Reopen', onAction: () => reopen(closed.find((c) => c.k === n)?.k) }); }
+  function reopen(k, one) { const c = closed.find((x) => x.k === k); if (!c) { ui.toast('Nothing left to reopen'); return; } if ($('#d')) T('mail').draft = $('#d').value; const ids = one ? [one] : c.ids; tabs.splice(Math.min(c.place, tabs.length), 0, ...ids); if (one) c.ids = c.ids.filter((x) => x !== one); if (!one || !c.ids.length) closed = closed.filter((x) => x !== c); on = ids[0]; fresh = ids; ui.toast.clear(); if ($('#rc').matches(':popover-open')) ui.hide($('#rc')); draw(`[data-go="${on}"]`); ui.say(`${ids.length > 1 ? `${ids.length} tabs` : T(on).title} reopened`); }
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.x) close([d.x]); else if (d.go) { if ($('#d')) T('mail').draft = $('#d').value; on = d.go; draw(`[data-go="${on}"]`); } else if (d.re) reopen(+d.re, d.one); else if (d.un) { unfolded = unfolded === +d.un ? 0 : +d.un; list(); $(`[data-un="${d.un}"]`).focus(); } else if (b.id === 'last') reopen(closed[0]?.k); else if (b.id === 'forget') { const was = closed; closed = []; list(); ui.toast('List emptied', { action: 'Undo', onAction() { closed = was; list(); } }); } });
+  document.addEventListener('keydown', (e) => { if (ui.isKey(e, KEY) || (e.altKey && e.shiftKey && e.code === 'KeyT')) { e.preventDefault(); reopen(closed[0]?.k); } });
+  $('#strip').addEventListener('keydown', (e) => { const all = $$('.tb', $('#strip')), i = all.indexOf(e.target), to = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key]; if (i >= 0 && to !== undefined) { e.preventDefault(); all[(to + all.length) % all.length].focus(); } else if (i >= 0 && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); close([e.target.dataset.go]); } });
+  $('#rc').addEventListener('keydown', (e) => { const all = $$('.r', $('#rc')), i = all.indexOf(e.target), to = { ArrowDown: i + 1, ArrowUp: i - 1 }[e.key]; if (i >= 0 && to !== undefined) { e.preventDefault(); all[(to + all.length) % all.length].focus(); } });
+  const pop = () => { if (!$('#rc').matches(':popover-open')) $('#rb').click(); };
+  document.addEventListener('ui:state', () => { const s = ui.state; unfolded = 0; n = 0; tabs = ['lap1', 'lap2', 'lap4', 'team1', 'team3', 'shop']; on = 'lap2'; closed = [['mail'], ['track'], ['dec1', 'dec2', 'dec3', 'dec4'], ['team2'], ['lap3']].map((ids, i) => ({ k: ++n, ids, name: ids.length > 1 ? 'Late invoices' : '', at: [2, 18, 64, 190, 1500][i], place: [4, 6, 3, 4, 2][i] })); if (s === 'nothing-closed') closed = []; if (s === 'typed-text-is-back') { tabs.splice(4, 0, 'mail'); on = 'mail'; closed.shift(); } if (s === 'part-of-a-group') unfolded = 3;
+    draw(); if (['default', 'nothing-closed', 'part-of-a-group'].includes(s)) document.readyState === 'complete' ? setTimeout(pop, 30) : addEventListener('load', () => setTimeout(pop, 60)); });
+</script>
+</body>
+</html>

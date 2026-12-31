@@ -3,7 +3,7 @@
   "name": "Data tables",
   "section": "tables",
   "job": "Show many records of one kind so people can find, compare and act on them.",
-  "summary": "Eighteen tables: plain, captioned, clickable, sortable, wide, grouped, regrouped, turned, nested, coloured and more.",
+  "summary": "Nineteen tables: plain, captioned, clickable, sortable, wide, grouped, nested, coloured, with statistics and more.",
   "usefulness": 97,
   "aka": [
     "datatable",
@@ -74,7 +74,18 @@
     "swap rows and columns",
     "horizontal table",
     "vertical header table",
-    "records as columns"
+    "records as columns",
+    "column statistics",
+    "column profile",
+    "column summary",
+    "data profile",
+    "data profiling",
+    "data quality bar",
+    "quality bar",
+    "histogram in the header",
+    "header charts",
+    "summary statistics",
+    "missing values bar"
   ],
   "tags": [
     "rows",
@@ -174,6 +185,11 @@
       "if": "A few records have many facts each, and people read one record from top to bottom",
       "use": "swap-rows-and-columns",
       "because": "Five products with 13 facts need no sideways scrolling once each product is a column. The button turns it back."
+    },
+    {
+      "if": "People get a table they do not know, such as an import or a query result, and must judge it before using it",
+      "use": "column-statistics",
+      "because": "Gaps, odd values and the usual range stand over each column, so a bad import is seen before anybody reads a row."
     }
   ],
   "compare": {
@@ -310,6 +326,13 @@
         "Good within one record",
         "A little: the swap button",
         "Good: names stay, two columns"
+      ],
+      "column-statistics": [
+        "Nothing; headings open statistics",
+        "About 13",
+        "Good for the spread, not rows",
+        "A little: reading the small charts",
+        "Works, scrolls sideways"
       ]
     }
   },
@@ -323,7 +346,8 @@
     "Count in the foot, in the title or in the search box",
     "Numbered pages, Previous and Next, or more rows on scroll: see pagination",
     "A record opens as a page, or at the side of the table so that selection, sorting or groups stay in sight",
-    "A totals row can stand under any table with figures, and a fixed first column beside any table that scrolls sideways"
+    "A totals row can stand under any table with figures, and a fixed first column beside any table that scrolls sideways",
+    "Statistics as a strip under the headings, over them, or only in the panel for one column"
   ],
   "pitfalls": [
     "The first column is an id nobody knows by heart. Put the name there and the id in small text under it.",
@@ -336,7 +360,8 @@
     "Actions appear on hover only. They do not exist on touch and few people find them.",
     "Divs instead of a real table. Use table, caption and th with scope, and role grid only when cells take the focus.",
     "A coloured cell without a legend. Say the rule in words above the table, and never let colour be the only sign.",
-    "A running month stands beside full ones without a word, and looks like a crash. Mark it, and compare it with the same days."
+    "A running month stands beside full ones without a word, and looks like a crash. Mark it, and compare it with the same days.",
+    "Statistics worked out from the first 1,000 rows without a word. Say how many rows were counted, or count all of them."
   ],
   "usedIn": [
     "shop-orders-screen",
@@ -362,7 +387,8 @@
     "sorting",
     "table-cells",
     "kanban",
-    "trees-reordering"
+    "trees-reordering",
+    "imports-exports"
   ],
   "sources": [
     {
@@ -650,6 +676,22 @@
       "url": "https://support.microsoft.com/en-us/office/transpose-rotate-data-from-rows-to-columns-or-vice-versa-3419f2e3-beab-4318-aae5-d0f862209744",
       "publisher": "Microsoft",
       "howUsed": "Turning as a pasted copy, which goes stale. Here it is only a view."
+    },
+    {
+      "title": "Querying data using worksheets: automatic contextual statistics",
+      "url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-query",
+      "publisher": "Snowflake",
+      "howUsed": "Filled and empty meters for every column, histograms for dates and numbers, press a bar to select its rows, an overview of all columns and more for one. Used for column-statistics.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Using the data profiling tools",
+      "url": "https://learn.microsoft.com/en-us/power-query/data-profiling-tools",
+      "publisher": "Microsoft",
+      "howUsed": "Quality in percent and a small chart under each column name, distinct and unique counts, a larger profile of one column, and the choice between the first 1,000 rows and all. Used for column-statistics.",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "variants": [
@@ -2635,6 +2677,120 @@
         "support",
         "banking",
         "analytics"
+      ]
+    },
+    {
+      "id": "column-statistics",
+      "name": "Table with statistics over each column",
+      "usefulness": 42,
+      "idea": "Each heading has a small chart, the share of empty cells and a typical value. Press it for more.",
+      "bestFor": "Data somebody sees for the first time: an import before it is used, the result of a query, a file from a supplier",
+      "avoidWhen": "People know the data and look for one record: the tall heading takes the room of two rows",
+      "tradeoffs": {
+        "gains": [
+          "Gaps, slipped decimals and double spellings are seen before anybody reads a row",
+          "The chart is also the filter: press a bar to see its rows",
+          "Bars keep their place, so a filter shows what it changes in every other column"
+        ],
+        "costs": [
+          "The heading is 130 px high",
+          "A small chart needs a moment to be understood",
+          "All rows have to be counted, which takes time in a large table"
+        ]
+      },
+      "seenIn": [
+        "Snowflake (Snowsight results)",
+        "Microsoft Power Query (column quality, distribution and profile)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, number of rows, chips of the filters that are on, and a button Statistics that hides or shows them all",
+          "Each heading is one button, from top to bottom: name, chart 36 px high, one typical value, a thin bar for how full the column is, the share of empty cells in words",
+          "A warning sign beside the name when something is worth a look",
+          "Rows below, the product name fixed at the left",
+          "Panel at the right, 360 px, for one column: what is worth a look with \"Show in the table\", the large chart or the list of values, then the figures"
+        ],
+        "flow": [
+          "The table opens with statistics over all eight columns. Price, Category and Supplier carry a warning sign",
+          "Press Price: the panel says \"One value is 38 times the typical one: $2,490.00. A slipped decimal point?\"",
+          "Press \"Show in the table\": only that row is left, and a chip says which filter is on",
+          "Press a bar of the chart instead: the rows from $50 to $100 are shown, and the charts of all other columns show in a strong colour how these rows are spread",
+          "Press the same bar again, or the cross on the chip, to see all rows"
+        ],
+        "behaviour": [
+          "Numbers and dates: bars of equal steps, at most 12, with round limits. Dates have one bar per month",
+          "One far-off value does not squeeze the chart: above three times the 99th percentile the last bar means \"$350 and more\"",
+          "Words: one bar per value, the most frequent first, 12 in the heading and all in the panel. A column in which all values differ has no chart and says \"all different\"",
+          "The typical value is the median, not the average. The panel shows both",
+          "Under a filter the pale bar is all rows and the strong part is the rows shown. The pale bars never change",
+          "One filter per column, filters of several columns add up",
+          "Worth a look: empty cells, two spellings that differ only in capitals, one value more than three times as large as the 99th percentile. Gaps with a known reason get a plain note, not a warning",
+          "Rows are there first, statistics fill in when they are counted. If only a part was counted, it says so"
+        ],
+        "states": [
+          "Statistics over every column",
+          "A number open: chart, lowest, typical, average, highest",
+          "Words open: the list of values with their counts",
+          "Filtered: pale and strong bars, a chip",
+          "Hidden: plain headings",
+          "Counting: grey bars in the headings, rows readable already",
+          "No row fits all filters: one sentence"
+        ],
+        "keyboard": [
+          "Tab: reaches the headings; left and right arrows: from heading to heading, and the open panel follows",
+          "Enter: opens or closes the panel",
+          "In the chart: left and right arrows from bar to bar, Enter filters",
+          "Escape: closes the panel and goes back to its heading"
+        ],
+        "phone": "The table scrolls sideways under the same headings, with 148 px of the name fixed. The panel comes up from the bottom over 60% of the screen, so the first rows stay in view.",
+        "a11y": [
+          "The small chart is hidden from screen readers. The words under it say the same",
+          "Each bar in the panel is a button with its range and count: \"$50 to $100: 102 rows\"",
+          "The number of rows shown is a live text",
+          "The warning sign is read as \"worth a look\""
+        ],
+        "copy": [
+          "\"typical $65\", not \"median\"; the panel explains it once: \"Typical (median)\"",
+          "\"4% empty\" and \"none empty\", not \"null count\"",
+          "Say what is odd as a sentence with the value in it"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A list of the columns, each with its chart and gaps; press one for its panel"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "One page with a line per column: chart, gaps, typical value, what is odd"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "\"What is wrong with this file?\" gives the three things worth a look, each with its rows"
+        }
+      ],
+      "alternatives": [
+        "shaded-by-value",
+        "totals-row",
+        "imports-exports",
+        "sort-and-compare"
+      ],
+      "states": [
+        "over-each-column",
+        "number-open",
+        "words-open",
+        "filtered",
+        "hidden",
+        "counting"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     },
     {

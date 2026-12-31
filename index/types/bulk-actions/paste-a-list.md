@@ -3,7 +3,7 @@
 
 Paste order numbers from an email: matching rows are ticked, missing ones are named.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists that arrive from outside: a courier, a warehouse, finance or a customer sends 10 to 500 numbers.

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table with statistics over each column</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr); height: 100dvh; } .app.open { grid-template-columns: minmax(0, 1fr) 360px; }
+  .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 20px 0 0 24px; gap: 12px; }
+  .hd { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-right: 24px; } .hd p { margin-right: auto; } .chips { display: contents; }
+  .grid { position: relative; flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--line-press); overscroll-behavior: contain; }
+  .grid table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1120px; table-layout: fixed; font-size: var(--fs-14); }
+  .grid th { padding: 0; text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .grid thead th { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line-press); }
+  .grid thead th { width: calc(var(--w) * 1%); } .grid tbody th { padding: 0 12px; font-weight: var(--fw-medium); } .grid :is(td, tbody th) { height: 40px; border-bottom: 1px solid var(--line); vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--surface); } .grid td { padding: 0 12px; } .grid td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .pin { position: sticky; left: 0; z-index: 1; } .grid thead .pin { z-index: 3; }
+  .col { display: grid; gap: 4px; width: 100%; padding: 10px 12px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-12); line-height: 16px; text-align: left; cursor: pointer; } .col:hover { background: var(--wash-1); } .col[aria-expanded=true] { background: var(--wash-accent); } .col:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .col b { display: flex; gap: 4px; align-items: center; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .col b .ui-icon { color: var(--warn); } .col span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .col .gap { color: var(--text-muted); }
+  .bars { display: flex; align-items: flex-end; gap: 2px; height: 36px; } .bars i { position: relative; flex: 1; max-width: 22px; min-height: 2px; background: color-mix(in oklab, var(--c1) 26%, var(--surface)); border-radius: 1px 1px 0 0; } .bars i::after { content: ""; position: absolute; inset: auto 0 0; height: var(--p); background: var(--c1); border-radius: inherit; }
+  .bars.none { align-items: center; color: var(--text-muted); } .full { height: 4px; border-radius: 2px; background: var(--line-press); overflow: hidden; } .full u { display: block; height: 100%; background: var(--text-muted); }
+  .bare .col > :not(b) { display: none; }
+  .side { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line-press); background: var(--surface); } .side[hidden] { display: none; } .side header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 12px 12px 20px; } .side h2 { font-size: var(--fs-16); line-height: 24px; } .side .in { overflow: auto; padding: 0 20px 24px; display: grid; gap: 20px; align-content: start; } .side h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: 6px; }
+  .note { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 4px 8px; font-size: var(--fs-13); line-height: 20px; } .note .ui-icon { color: var(--warn); } .note + .note { margin-top: 10px; } .note .ui-btn { justify-self: start; grid-column: 2; }
+  .hist { display: flex; align-items: flex-end; gap: 2px; height: 112px; border-bottom: 1px solid var(--line-press); } .hist button { position: relative; flex: 1; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; } .hist button::before, .hist button::after { content: ""; position: absolute; inset: auto 0 0; height: var(--h); background: color-mix(in oklab, var(--c1) 26%, var(--surface)); border-radius: 2px 2px 0 0; } .hist button::after { height: calc(var(--h) * var(--q)); background: var(--c1); } .hist button:hover { background: var(--wash-1); } .hist button[aria-pressed=true] { background: var(--wash-accent); }
+  .ends { display: flex; justify-content: space-between; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); margin-top: 4px; font-variant-numeric: tabular-nums; } .say { min-height: 20px; font-size: var(--fs-13); line-height: 20px; }
+  .vals { list-style: none; margin: 0 -8px; padding: 0; } .vals button { position: relative; display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 34px; padding: 6px 8px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); line-height: 20px; text-align: left; cursor: pointer; border-radius: var(--r-sm); } .vals button:hover { background: var(--wash-1); } .vals button[aria-pressed=true] { background: var(--wash-accent); font-weight: var(--fw-strong); } .vals button::after { content: ""; position: absolute; left: 8px; bottom: 2px; height: 3px; width: calc((100% - 16px) * var(--w)); background: var(--c1); border-radius: 2px; } .vals span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .side .ui-dl { margin: 0; }
+  @media (max-width: 860px) { .app, .app.open { grid-template-columns: minmax(0, 1fr); } .side { position: fixed; inset: auto 0 0; height: 60dvh; z-index: 6; border: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow); } .main { padding: 16px 0 0 16px; } .hd { padding-right: 16px; } .hd p { flex: 1 1 60%; } .grid table { min-width: 0; width: 1017px; } .grid thead th { width: calc(var(--w) * 11px); } .grid thead .pin { width: 148px; } .grid tbody th { white-space: normal; line-height: 18px; padding: 6px 8px 6px 0; font-size: var(--fs-13); } .grid thead .pin .col { padding-left: 0; } .grid :is(td, tbody th) { height: 48px; } .vals button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <main class="main">
+    <header class="hd"><h1 class="ui-title">Products</h1><p class="ui-small ui-muted" id="count" aria-live="polite"></p><div class="chips" id="chips"></div><button class="ui-btn ui-btn--toggle" id="sw" aria-pressed="true"><i data-ui-icon="chart"></i>Statistics</button></header>
+    <div class="grid" id="grid" tabindex="0" role="region" aria-label="Products, scrolls both ways"><table><caption class="ui-sr">Products. Each heading sums up its column, and opens more about it.</caption><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+  </main>
+  <aside class="side" id="side" hidden aria-labelledby="st"><header><h2 id="st"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button></header><div class="in" id="in"></div></aside>
+</div>
+<script>
+/* The same 340 products in every option of this type: the product list of an invented online shop for the home. */
+const TODAY = ui.date.fromIso('2026-12-28');
+const day = (offset) => ui.date.addDays(TODAY, offset);
+const dayText = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const STATES = {
+  active: { text: 'Active', mark: ' ui-status--done ui-status--good' },
+  low: { text: 'Low stock', mark: ' ui-status--part ui-status--warn' },
+  out: { text: 'Out of stock', mark: ' ui-status--stopped ui-status--bad' },
+  draft: { text: 'Draft', mark: '' },
+  archived: { text: 'Archived', mark: ' ui-status--done' },
+};
+const SUPPLIERS = ['Harbour Textiles', 'Oak and Iron', 'Clayworks Studio', 'Brightside Lighting', 'Northgate Trading', 'Lindqvist and Daughters', 'Paper Lane'];
+const PRODUCTS = (() => {
+  let seed = 88340; // always the same numbers
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const between = (a, b, dp = 0) => +(a + rnd() * (b - a)).toFixed(dp);
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  // category, suppliers, sizes, colours, then products with price and grams
+  const kinds = [
+    ['Clothing', [0, 5], ['S', 'M', 'L', 'XL'], ['white', 'navy', 'black', 'olive', 'grey', 'sand'], [['Cotton T-shirt', 29, 180], ['Linen shirt', 79, 240], ['Wool jumper', 119, 520], ['Fleece hoodie', 89, 610], ['Denim jacket', 139, 900], ['Rain jacket', 159, 480], ['Chino shorts', 59, 310], ['Pyjama set', 69, 420], ['Lounge pants', 55, 360], ['Bathrobe', 99, 1100]]],
+    ['Bedding', [0, 5], ['Single', 'Double', 'Queen', 'King'], ['white', 'grey', 'sage', 'blush', 'navy', 'natural'], [['Linen sheet set', 189, 1900], ['Quilt cover', 129, 1300], ['Cotton blanket', 89, 1500], ['Waffle bedspread', 109, 1700], ['Pillowcase pair', 39, 260], ['Mattress protector', 65, 1200]]],
+    ['Bathroom', [0, 4], ['Hand', 'Bath', 'Sheet'], ['white', 'grey', 'sage', 'navy', 'sand', 'rust'], [['Cotton towel', 25, 520], ['Bath mat', 35, 700], ['Waffle towel', 29, 380]]],
+    ['Kitchen', [2, 1, 4], null, ['white', 'black', 'speckled', 'blue', 'green', 'cream'], [['Ceramic mug', 16, 340], ['Dinner plate', 22, 620], ['Cereal bowl', 18, 410], ['Serving platter', 48, 1150], ['Cast-iron pan', 95, 2600], ['Salad bowl', 54, 980], ['Teapot', 62, 860], ['Salt and pepper set', 28, 300], ['Bread bin', 74, 1800], ['Oven dish', 45, 1400], ['Water jug', 42, 900], ['Tea towel pair', 19, 160], ['Apron', 36, 220]]],
+    ['Lighting', [3, 1], null, ['white', 'black', 'brass', 'green', 'grey', 'red'], [['Table lamp', 85, 1600], ['Desk lamp', 69, 1300], ['Floor lamp', 179, 5200], ['Pendant light', 129, 1900], ['Wall light', 95, 1100], ['Night light', 24, 210]]],
+    ['Furniture', [1, 4, 5], null, ['oak', 'walnut', 'black', 'white', 'grey', 'green'], [['Side table', 149, 6400], ['Dining chair', 189, 5800], ['Bar stool', 129, 5100], ['Bookshelf', 299, 21000], ['Coat rack', 89, 3900], ['Storage bench', 259, 16500], ['Desk', 399, 27000], ['Shoe rack', 79, 3600]]],
+    ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
+    ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
+  ];
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes: name === 'Bath mat' ? ['Small', 'Medium', 'Large'] : sizes, price, costAt: cost, grams })); }));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
+  return all.slice(0, 340).map((k, i) => {
+    const n = i + 1, r = rnd(), late = n > 300;
+    let state = late ? (r < .56 ? 'active' : r < .7 ? 'low' : r < .8 ? 'out' : 'draft') : (r < .7 ? 'active' : r < .81 ? 'low' : r < .88 ? 'out' : r < .92 ? 'draft' : 'archived');
+    if (n === 339 || n === 338) state = 'active'; if (n === 335) state = 'active'; if (n === 337) state = 'low';
+    const names = k.sizes ?? ['One size'], per = Math.max(3, Math.round(420 / Math.sqrt(k.price) / names.length)); // cheap things are held in larger numbers
+    const stock = { active: () => names.map(() => between(per * .5, per * 2)), low: () => names.map((_, j) => (j ? between(0, 3) : between(1, 5))), out: () => names.map(() => 0), draft: () => names.map(() => (rnd() < .4 ? between(per * .5, per) : 0)), archived: () => names.map(() => 0) }[state]();
+    const p = { n, sku: 1000 + n, name: k.name, category: k.category, supplier: SUPPLIERS[pick(k.sup)], state, price: k.price, cost: +(k.price * k.costAt).toFixed(2), grams: k.grams, warehouse: pick(['Sydney', 'Sydney', 'Perth']), bay: `${pick(['A', 'B', 'C', 'D'])}${between(1, 24)}`, sizes: names.map((name, j) => ({ name, stock: stock[j] })), stock: stock.reduce((a, b) => a + b, 0), added: day(Math.round(-300 + n * .87)) };
+    p.margin = +((1 - p.cost / p.price) * 100).toFixed(1); p.worth = +(p.cost * p.stock).toFixed(2);
+    if (state === 'low' || state === 'out') Object.assign(p, { onOrder: Math.round(per * names.length / 10) * 10 + 10, due: day(between(3, 16)) });
+    if (state !== 'draft') {
+      const pace = state === 'archived' ? 0 : between(4, 900 / Math.sqrt(k.price)) * (rnd() < .15 ? 1.7 : .8);
+      p.weeks = Array.from({ length: 8 }, (_, w) => Math.round(pace / 4.3 * (1 + (w - 4) * .07) * (.7 + rnd() * .6)));
+      p.sold = p.weeks.slice(4).reduce((a, b) => a + b, 0); p.sales = p.sold * p.price; p.returns = between(.4, k.category === 'Clothing' ? 11 : 4.5, 1); p.rating = between(3.4, 4.9, 1); p.reviews = between(3, 460);
+      p.lastSold = day(state === 'archived' ? -between(40, 90) : -between(0, 3));
+    }
+    return p;
+  });
+})();
+const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))].sort();
+const esc = ui.escape;
+const num = (n, dp = 0) => (n == null ? '' : n.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const money = (n) => (n == null ? '' : ui.money(n));
+const none = (why = 'Not known yet') => `<span class="ui-muted" aria-hidden="true">–</span><span class="ui-sr">${why}</span>`;
+const stateMark = (p) => `<span class="ui-status${STATES[p.state].mark}">${STATES[p.state].text}</span>`;
+const products = (n) => `${num(n)} ${n === 1 ? 'product' : 'products'}`;
+const words = (p) => `${p.name} ${p.sku} ${p.category} ${p.supplier}`; // what a search looks through
+/* What went wrong when this list came in from a file. That is what the statistics are for. */
+PRODUCTS.filter((p) => p.category === 'Clothing').slice(4, 10).forEach((p) => { p.category = 'clothing'; });
+PRODUCTS.filter((p) => p.n % 23 === 7).forEach((p) => { p.supplier = null; });
+PRODUCTS.find((p) => p.name.startsWith('Wool rug')).price = 2490;
+</script>
+<script>
+const $ = (id) => document.getElementById(id), D = PRODUCTS;
+const COLS = [
+  { k: 'name', name: 'Product', kind: 'text', w: 21 }, { k: 'category', name: 'Category', kind: 'text', w: 12 }, { k: 'supplier', name: 'Supplier', kind: 'text', w: 15 }, { k: 'added', name: 'Added', kind: 'date', w: 11 },
+  { k: 'price', name: 'Price', kind: 'num', w: 11, f: (v) => ui.money(v), s: (v) => `$${num(v)}` }, { k: 'stock', name: 'In stock', kind: 'num', w: 10 }, { k: 'sold', name: 'Sold, 30 days', kind: 'num', w: 11 }, { k: 'rating', name: 'Rating', kind: 'num', w: 9, f: (v) => num(v, 1), s: (v) => num(v, 1) },
+];
+const val = (c, p) => (c.kind === 'date' ? +p[c.k] : p[c.k] ?? null), full = (d) => `${dayText(new Date(d))} ${new Date(d).getFullYear()}`;
+const say = (c, v) => (c.kind === 'date' ? full(v) : c.kind === 'num' ? (c.f || num)(v) : v), tick = (c, v) => (c.kind === 'date' ? dayText(new Date(v)) : c.kind === 'num' ? (c.s || num)(v) : v);
+const pct = (n, of) => { const p = of ? (n / of) * 100 : 0; return p > 0 && p < 1 ? 'under 1%' : `${Math.round(p)}%`; };
+/* The bars of a column are fixed by all rows, so they stay where they are when rows are filtered. */
+for (const c of COLS) {
+  const v = D.map((p) => val(c, p)).filter((x) => x !== null).sort((a, b) => a - b); c.look = [];
+  if (c.kind === 'text') { const m = new Map(); for (const x of v) m.set(x, (m.get(x) || 0) + 1); c.unique = m.size === v.length; c.bins = c.unique ? [] : [...m].sort((a, b) => b[1] - a[1]).map(([x, n]) => ({ all: n, label: x, has: (y) => y === x }));
+    for (const b of c.bins) { const twin = c.bins.find((o) => o !== b && o.label.toLowerCase() === b.label.toLowerCase() && o.all > b.all); if (twin) c.look.push({ t: `“${b.label}” and “${twin.label}” are counted as two values.`, label: b.label, test: b.has }); } }
+  else if (c.kind === 'date') { const a = new Date(v[0]), z = new Date(v.at(-1)); c.bins = []; for (let d = new Date(a.getFullYear(), a.getMonth(), 1); d <= z; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) { const lo = +d, hi = +new Date(d.getFullYear(), d.getMonth() + 1, 1); c.bins.push({ label: `${ui.date.MONTHS[d.getMonth()]} ${d.getFullYear()}`, has: (y) => y !== null && y >= lo && y < hi }); } }
+  else { const mid = v[Math.floor(v.length / 2)], top = v[Math.floor(v.length * .99)], cut = v.at(-1) > top * 3, lo = c.k === 'rating' ? Math.floor(v[0]) : 0, hi = cut ? top : v.at(-1), raw = (hi - lo) / 11, p10 = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((x) => x * p10).find((x) => x >= raw && (c.k === 'rating' || Number.isInteger(x)));
+    c.bins = []; for (let a = lo, i = 0; a <= hi + 1e-9; i++, a = lo + step * i) { const b = lo + step * (i + 1), last = b > hi + 1e-9; c.bins.push({ label: last && cut ? `${tick(c, a)} and more` : `${tick(c, a)} to ${tick(c, b)}`, has: (y) => y !== null && y >= a - 1e-9 && (last || y < b - 1e-9) }); }
+    if (cut) c.look.push({ t: `One value is ${Math.round(v.at(-1) / mid)} times the typical one: ${say(c, v.at(-1))}. A slipped decimal point?`, label: say(c, v.at(-1)), test: (y) => y === v.at(-1) }); }
+  c.bins.forEach((b) => { b.all = D.filter((p) => b.has(val(c, p))).length; }); c.peak = Math.max(1, ...c.bins.map((b) => b.all));
+  const gone = D.length - v.length; if (gone) c.look.push({ t: `${gone} products have no ${c.name.toLowerCase().replace(', 30 days', ' figure')}${c.k === 'sold' || c.k === 'rating' ? ', because drafts were never on sale' : ''}.`, label: 'empty', test: (y) => y === null, calm: c.k === 'sold' || c.k === 'rating' });
+}
+let on = {}, open = null, hidden = false, counting = false;
+const now = () => D.filter((p) => COLS.every((c) => !on[c.k] || on[c.k].test(val(c, p))));
+function sum(c, rows) { const v = rows.map((p) => val(c, p)).filter((x) => x !== null).sort((a, b) => a - b), n = v.length; return { v, n, empty: rows.length - n, mid: n ? v[Math.floor(n / 2)] : null, best: c.kind === 'text' && n ? c.bins.map((b) => [b.label, rows.filter((p) => b.has(val(c, p))).length]).sort((a, b) => b[1] - a[1])[0] : null }; }
+const short = (c, s, rows) => (!s.n ? 'nothing here' : c.unique ? 'all different' : c.kind === 'text' ? `${s.best[0]} ${pct(s.best[1], rows.length)}` : c.kind === 'date' ? `${dayText(new Date(s.v[0]))} to ${dayText(new Date(s.v.at(-1)))}` : `typical ${tick(c, s.mid)}`);
+function draw() {
+  const rows = now(); $('count').textContent = rows.length < D.length ? `${num(rows.length)} of ${num(D.length)} rows` : `${num(D.length)} rows, imported today`;
+  $('chips').innerHTML = COLS.filter((c) => on[c.k]).map((c) => `<span class="ui-chip"><button type="button" data-open="${c.k}">${c.name} <b>${esc(on[c.k].label)}</b></button><button type="button" data-off="${c.k}" aria-label="Remove filter ${c.name}">${ui.icon('x', 'sm')}</button></span>`).join('');
+  $('app').classList.toggle('bare', hidden);
+  $('head').innerHTML = COLS.map((c, i) => { const s = sum(c, rows), warn = c.look.some((l) => !l.calm), gap = rows.length ? s.empty / rows.length : 0;
+    const body = counting ? '<span class="ui-skel" style="height:36px"></span><span class="ui-skel" style="width:70%"></span><span class="ui-skel" style="width:40%"></span>' : `${c.unique ? `<span class="bars none">${num(s.n)} values</span>` : `<span class="bars" aria-hidden="true">${c.bins.slice(0, 12).map((b) => { const n = rows.filter((p) => b.has(val(c, p))).length; return `<i style="height:${(b.all / c.peak) * 100}%;--p:${b.all ? (n / b.all) * 100 : 0}%"></i>`; }).join('')}</span>`}<span>${esc(short(c, s, rows))}</span><span class="full" aria-hidden="true"><u style="width:${(1 - gap) * 100}%"></u></span><span class="gap">${s.empty ? `${pct(s.empty, rows.length)} empty` : 'none empty'}</span>`;
+    return `<th scope="col" style="--w:${c.w}"${i ? '' : ' class="pin"'}><button class="col" type="button" data-c="${c.k}" aria-expanded="${open === c}" aria-controls="side"><b>${c.name}${warn && !counting && !hidden ? ui.icon('alert', 'sm') + '<span class="ui-sr">, worth a look</span>' : ''}</b>${body}</button></th>`; }).join('');
+  $('rows').innerHTML = rows.map((p) => `<tr>${COLS.map((c, i) => { const v = val(c, p), t = v === null ? none(c.k === 'supplier' ? 'Empty' : 'Not known yet') : esc(say(c, v)); return i ? `<td${c.kind === 'num' ? ' class="n"' : ''}>${t}</td>` : `<th scope="row" class="pin" title="${esc(p.name)}">${t}</th>`; }).join('')}</tr>`).join('') || `<tr><td colspan="${COLS.length}">No product fits all of these filters. Take one away above.</td></tr>`;
+  panel(rows);
+}
+function panel(rows) {
+  $('side').hidden = !open; $('app').classList.toggle('open', !!open); if (!open) return; const c = open, s = sum(c, rows), sel = on[c.k]; $('st').textContent = c.name;
+  const top = c.kind === 'text' ? c.bins.map((b, i) => ({ ...b, i, n: rows.filter((p) => b.has(val(c, p))).length })) : [];
+  $('in').innerHTML = `${c.look.length ? `<div>${c.look.map((l, i) => `<div class="note">${l.calm ? ui.icon('info', 'sm') : ui.icon('alert', 'sm')}<span>${esc(l.t)}</span><button class="ui-btn ui-btn--sm" type="button" data-look="${i}">${sel?.label === l.label ? 'Show all rows' : 'Show in the table'}</button></div>`).join('')}</div>` : ''}
+    ${c.kind === 'text' ? (c.unique ? `<p>${num(s.n)} values, all different. The column can tell the rows apart.</p>` : `<div><h3>${c.bins.length} values</h3><ul class="vals">${top.map((b) => `<li><button type="button" data-b="${b.i}" aria-pressed="${sel?.label === b.label}" style="--w:${b.all / c.peak}"><span>${esc(b.label)}</span><span class="ui-num">${num(b.n)}</span></button></li>`).join('')}</ul></div>`)
+    : `<div><h3>How often each value occurs</h3><div class="hist" role="group" aria-label="${c.name}, bars that filter the table">${c.bins.map((b, i) => { const n = rows.filter((p) => b.has(val(c, p))).length; return `<button type="button" data-b="${i}" tabindex="${(sel ? sel.label === b.label : !i) ? 0 : -1}" aria-pressed="${sel?.label === b.label}" aria-label="${b.label}: ${b.all} rows" style="--h:${b.all ? Math.max(2, (b.all / c.peak) * 100) : 0}%;--q:${b.all ? n / b.all : 0}"></button>`; }).join('')}</div><div class="ends"><span>${esc(c.bins[0].label.split(' to ')[0])}</span><span>${esc(c.bins.at(-1).label.split(' to ').at(-1))}</span></div><p class="say ui-muted" id="say">${sel ? esc(`${sel.label}: ${rows.length} rows`) : 'Press a bar to see its rows.'}</p></div>`}
+    <dl class="ui-dl">${(c.kind === 'num' && s.n ? [['Lowest', say(c, s.v[0])], ['Typical (median)', say(c, s.mid)], ['Average', c.f ? c.f(s.v.reduce((a, b) => a + b, 0) / s.n) : num(s.v.reduce((a, b) => a + b, 0) / s.n, 1)], ['Highest', say(c, s.v.at(-1))]] : c.kind === 'date' && s.n ? [['First', full(s.v[0])], ['Last', full(s.v.at(-1))]] : []).concat([['Filled in', `${num(s.n)} of ${num(rows.length)}`], ['Different values', num(new Set(s.v).size)]]).map(([a, b]) => `<dt>${a}</dt><dd class="ui-num">${b}</dd>`).join('')}</dl>`;
+  if (!sel && $('say') && !c.bins[0]) $('say').remove();
+}
+const filter = (c, l) => { if (on[c.k]?.label === l.label) delete on[c.k]; else on[c.k] = { label: l.label, test: l.test || l.has }; const y = $('in').scrollTop; draw(); $('in').scrollTop = y; $('grid').scrollTop = 0; };
+const headOf = (k) => $('head').querySelector(`[data-c="${k}"]`);
+function show(c) { open = c; draw(); if (c) { headOf(c.k).scrollIntoView({ block: 'nearest', inline: 'nearest' }); $('in').scrollTop = 0; } }
+const shut = () => { const k = open?.k; show(null); if (k) headOf(k).focus(); };
+$('head').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b || counting) return; const c = COLS.find((x) => x.k === b.dataset.c); if (open === c) return shut(); show(c); headOf(c.k).focus({ preventScroll: true }); };
+$('head').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], b = e.target.closest('[data-c]'); if (!d || !b) return; const c = COLS[COLS.findIndex((x) => x.k === b.dataset.c) + d]; if (!c) return; e.preventDefault(); if (open) show(c); headOf(c.k).focus(); };
+$('in').onclick = (e) => { const b = e.target.closest('[data-b]'), l = e.target.closest('[data-look]'); if (b) { filter(open, open.bins[+b.dataset.b]); $('in').querySelector(`[data-b="${b.dataset.b}"]`).focus(); } if (l) { filter(open, open.look[+l.dataset.look]); $('in').querySelector(`[data-look="${l.dataset.look}"]`).focus(); } };
+$('in').onkeydown = (e) => { const b = e.target.closest('.hist [data-b]'), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!b || !d) return; const n = d > 0 ? b.nextElementSibling : b.previousElementSibling; if (n) { e.preventDefault(); b.tabIndex = -1; n.tabIndex = 0; n.focus(); } };
+const tell = (e) => { const b = e.target.closest?.('.hist [data-b]'); if (b) { const x = open.bins[+b.dataset.b]; $('say').textContent = `${x.label}: ${x.all} rows`; } }; $('in').addEventListener('pointerover', tell); $('in').addEventListener('focusin', tell);
+$('side').addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); }); $('head').addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) shut(); }); $('shut').onclick = shut;
+$('chips').onclick = (e) => { const o = e.target.closest('[data-off]'), p = e.target.closest('[data-open]'); if (o) { delete on[o.dataset.off]; draw(); ($('chips').querySelector('[data-off]') || $('sw')).focus(); } if (p) show(COLS.find((c) => c.k === p.dataset.open)); };
+$('sw').onclick = () => { hidden = !hidden; if (hidden) open = null; $('sw').setAttribute('aria-pressed', !hidden); draw(); };
+document.addEventListener('ui:state', () => { const C = (k) => COLS.find((c) => c.k === k), s = ui.state; on = {}; open = null; hidden = s === 'hidden'; counting = s === 'counting'; $('sw').setAttribute('aria-pressed', !hidden); if (s === 'number-open') open = C('price'); if (s === 'words-open') open = C('category'); if (s === 'filtered') { const b = C('category').bins.find((x) => x.label === 'Furniture'); on.category = { label: b.label, test: b.has }; open = C('price'); } draw(); });
+</script>
+</body>
+</html>

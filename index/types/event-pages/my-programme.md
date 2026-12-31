@@ -83,3 +83,4 @@ One column with the hours at the left. Two talks at once stand under each other.
 - [Schedule-first event page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/schedule-first-event-page.md): The programme by time and room fills the page; mark the talks you want.
 - [Add to calendar button](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/add-to-calendar.md): One button opens a short menu: your web calendar, a calendar file, or follow all dates.
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- Alternative to [Personal schedule for the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-fair-guides/my-day.md) in Trade fair and conference guides: Only your own talks, meetings and stands in order of time, with when to leave for the next one.

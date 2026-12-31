@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly offers leaflet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; padding: 0; } ul { list-style: none; } [tabindex="-1"]:focus { outline: none; }
+.bar { display: flex; align-items: center; gap: 28px; height: 60px; padding-inline: 32px; border-bottom: 1px solid var(--line); } .bar a { color: var(--text); text-decoration: none; padding: 8px 10px; border-radius: var(--r-md); } .bar a:hover { background: var(--wash-1); } .bar .brand { font-size: 18px; font-weight: var(--fw-strong); padding-inline: 0; } .bar nav { display: flex; gap: 2px; }
+.wrap { max-width: 1280px; margin-inline: auto; padding: 24px 32px 40px; } .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: 20px; } .head h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); } .head .ui-row { flex-wrap: wrap; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 32px; align-items: start; } .main > * { min-width: 0; }
+/* The leaflet: a row of paper pages, two in view on a wide screen, one on a phone */
+.pages { --gap: 16px; display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px 2px 10px; margin: -2px; } .pages::-webkit-scrollbar { display: none; }
+.sheet { flex: 0 0 calc((100% - var(--gap)) / 2); min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; border: 1px solid var(--line-press); border-radius: 4px; background: var(--surface); overflow: hidden; --k: var(--c6); }
+.sheet__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 16px; background: color-mix(in oklab, var(--k) 24%, var(--surface)); } .sheet__top h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.offers { flex: 1; display: grid; grid-template-columns: 1fr 1fr; } .offers li { display: grid; min-width: 0; border-top: 1px solid var(--line); } .offers li:not(.is-big):nth-child(even of :not(.is-big)) { border-left: 1px solid var(--line); } .offers .is-big { grid-column: 1 / -1; }
+.offer { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; padding: 16px 18px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .offer:hover { background: var(--wash-1); } .offer:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.offer .pic { height: 82px; margin-bottom: 4px; } .offer .pic svg { width: 82px; } .offer .price { font-size: 24px; line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .offer s { color: var(--text-muted); font-size: var(--fs-13); margin-left: 6px; font-weight: var(--fw-regular); letter-spacing: 0; white-space: nowrap; } .offer .name { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .offer small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.is-big .offer { grid-template-columns: 46% minmax(0, 1fr); align-items: center; align-content: center; column-gap: 16px; background: color-mix(in oklab, var(--k) 9%, var(--surface)); } .is-big .offer:hover { background: color-mix(in oklab, var(--k) 15%, var(--surface)); } .is-big .pic { grid-row: 1 / span 5; height: 158px; margin: 0; } .is-big .pic svg { width: 100%; } .is-big .price { font-size: 42px; line-height: 46px; } .is-big .name { font-size: var(--fs-16); }
+.pen { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); pointer-events: none; overflow: visible; } .pen path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; } [aria-pressed="false"] > .pen { display: none; } .drawn > .pen { animation: ring 380ms var(--ease-out); } @keyframes ring { from { clip-path: inset(-4px 100% -4px -4px); } to { clip-path: inset(-4px); } } @media (prefers-reduced-motion: reduce) { .drawn > .pen { animation: none; } }
+.on { position: absolute; top: 10px; right: 10px; display: none; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: 99px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-medium); } [aria-pressed="true"] .on { display: inline-flex; } .is-big .on { top: 14px; left: 14px; right: auto; }
+.turn { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 8px; } .turn p { min-width: 148px; text-align: center; font-variant-numeric: tabular-nums; }
+/* All offers as cards */
+.all { display: grid; gap: 16px; } .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 12px; } .cards li { display: grid; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+/* The list */
+.mine { position: sticky; top: 20px; display: grid; gap: 12px; } .mine h2, .grp { font-weight: var(--fw-strong); } .mine h2 { font-size: var(--fs-20); line-height: 28px; } .grp { padding-top: 12px; font-size: var(--fs-13); } .it { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); padding-block: 6px; } .it .ui-choice { min-width: 0; } .it :checked ~ .ui-two > span { text-decoration: line-through; color: var(--text-muted); } .own { display: flex; gap: 8px; } .own .ui-input { flex: 1; min-width: 0; } .sum { display: grid; gap: 4px; } .sum div { display: flex; justify-content: space-between; gap: 12px; } .sum b { font-size: var(--fs-16); }
+.foot { display: none; }
+@media (max-width: 1080px) { .main { grid-template-columns: minmax(0, 1fr) 264px; gap: 24px; } .is-big .offer { grid-template-columns: 40% minmax(0, 1fr); padding-inline: 12px; } .is-big .price { font-size: 32px; line-height: 36px; } }
+@media (max-width: 900px) { .main { grid-template-columns: minmax(0, 1fr); } .main > .mine { display: none; } .foot { display: flex; position: sticky; bottom: 0; z-index: 4; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); } .foot .ui-btn { flex: 1; justify-content: space-between; } html { --bar-bottom: 68px; } }
+@media (max-width: 640px) { .bar { height: 52px; padding-inline: 16px; } .bar nav { display: none; } .wrap { padding: 16px 16px 20px; } .head { margin-bottom: 14px; } .head h1 { font-size: 22px; line-height: 28px; } .head .ui-row, .head .ui-segment { width: 100%; } .head .ui-segment button { flex: 1; } .sheet { flex-basis: calc(100% - 24px); } .offer { padding-inline: 12px; } .is-big .pic { height: 132px; } .is-big .price { font-size: 34px; line-height: 38px; } .cards { grid-template-columns: 1fr 1fr; } }
+/* Drawings of food: fixed colours, on a tile that follows the theme */
+.food { display: block; width: 100%; height: 100%; } .food .r { fill: oklch(.6 .19 27); } .food .r2 { fill: oklch(.5 .17 27); } .food .g { fill: oklch(.6 .13 142); } .food .g2 { fill: oklch(.46 .1 145); } .food .y { fill: oklch(.86 .14 92); } .food .y2 { fill: oklch(.76 .14 82); } .food .n { fill: oklch(.62 .1 62); } .food .n2 { fill: oklch(.46 .08 55); } .food .c { fill: oklch(.94 .04 88); } .food .c2 { fill: oklch(.86 .06 82); } .food .w { fill: oklch(.99 0 0); } .food .w2 { fill: oklch(.9 .01 250); } .food .o { fill: oklch(.74 .15 52); } .food .o2 { fill: oklch(.82 .1 50); } .food .p { fill: oklch(.8 .08 15); } .food .p2 { fill: oklch(.7 .11 15); } .food .b { fill: oklch(.55 .1 245); } .food .k { fill: oklch(.32 .03 55); }
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="#x">Greengate Market</a><nav aria-label="Shop"><a href="#x" aria-current="page">Offers</a><a href="#x">Shops and hours</a><a href="#x">Order online</a></nav></header>
+<main class="wrap">
+  <div class="head"><div><h1 id="h">This week’s offers</h1><p class="ui-muted" id="dates"></p></div>
+    <div class="ui-row"><span class="ui-segment" role="group" aria-label="Which week" id="week"><button aria-pressed="true" data-value="now">This week</button><button aria-pressed="false" data-value="next">Next week</button></span><span class="ui-segment" role="group" aria-label="How to look" id="view"><button aria-pressed="true" data-value="pages">Leaflet</button><button aria-pressed="false" data-value="all">All offers</button></span></div></div>
+  <div class="main">
+    <div>
+      <section id="leaf" aria-label="Leaflet"><div class="pages" id="pages"></div><div class="turn"><button class="ui-btn ui-btn--icon" id="back" aria-label="Turn back"><i data-ui-icon="chevron-left"></i></button><p id="at" role="status"></p><button class="ui-btn ui-btn--icon" id="on" aria-label="Turn the page"><i data-ui-icon="chevron-right"></i></button></div></section>
+      <section id="all" class="all" aria-label="All offers" hidden><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find an offer" placeholder="Find an offer"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><ul class="cards" id="cards"></ul><div class="ui-empty" id="none" hidden><h3 id="none-t"></h3><p>It is not in this leaflet. You can still write it on your list.</p><div class="ui-empty__actions"><button class="ui-btn" id="none-add">Write it on my list</button></div></div></section>
+    </div>
+    <aside class="mine" aria-label="Your list" data-list></aside>
+  </div>
+</main>
+<div class="foot" data-ui-foot><button class="ui-btn ui-btn--lg" data-ui-dialog="sheet"><span id="foot-n"></span><span class="ui-num" id="foot-s"></span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Your list"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body"><div class="mine" data-list style="position:static"></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--block" data-ui-close>Back to the leaflet</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, cash = ui.money;
+const row = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const FOOD = {
+  strawberries: '<path class="w2" d="M16 58h68l-6 26H22z"/>' + [[30, 50], [50, 46], [70, 50], [40, 62], [61, 62]].map(([x, y]) => `<path class="r" d="M${x - 11} ${y - 6}q11-7 22 0q1 14-11 21q-12-7-11-21z"/><path class="g" d="M${x - 8} ${y - 8}l8-5 8 5-8 4z"/><path class="y" d="M${x - 5} ${y}h2v3h-2zM${x + 3} ${y}h2v3h-2zM${x - 1} ${y + 6}h2v3h-2z"/>`).join('') + '<path class="w" d="M14 66h72l-6 20H20z" fill-opacity=".85"/>',
+  tomatoes: '<circle class="r2" cx="66" cy="42" r="19"/><circle class="r" cx="34" cy="50" r="21"/><circle class="r" cx="62" cy="66" r="21"/><path class="g2" d="M34 32l3 7 9-1-7 6 3 8-8-5-8 5 3-8-7-6 9 1zM62 48l3 7 9-1-7 6 3 8-8-5-8 5 3-8-7-6 9 1z"/>',
+  bananas: '<path class="y2" d="M22 24c-6 34 18 60 56 56l4-8c-32 0-50-18-50-46z"/><path class="y" d="M32 22c-2 32 20 52 52 46l2-8C60 62 44 46 42 24z"/><path class="n2" d="M22 24l2-9h16l2 9z"/>',
+  apples: '<circle class="g" cx="66" cy="50" r="19"/><path class="r" d="M40 36c-8-6-27-3-27 19 0 18 12 30 20 30 4 0 5-2 8-2s4 2 8 2c8 0 20-12 20-30 0-22-20-25-29-19z"/><path class="n2" d="M39 38c0-9 2-14 7-18l3 3c-4 4-6 8-6 15z"/><path class="g2" d="M47 27c4-9 12-11 19-9-2 8-10 12-19 9z"/>',
+  potatoes: '<ellipse class="n" cx="38" cy="44" rx="25" ry="18" transform="rotate(-16 38 44)"/><ellipse class="c2" cx="62" cy="62" rx="26" ry="19" transform="rotate(12 62 62)"/><path class="n" d="M50 56h5v3h-5zM66 52h5v3h-5zM62 70h5v3h-5zM76 66h4v3h-4z"/>',
+  bread: '<path class="n2" d="M12 56c0-20 18-30 38-30s38 10 38 30c0 8-4 10-4 14v8H16v-8c0-4-4-6-4-14z"/><path class="n" d="M16 54c0-16 16-24 34-24s34 8 34 24c0 8-6 8-6 14H22c0-6-6-6-6-14z"/><path class="c" d="M32 36l12 22-6 2-11-20zM50 34l12 22-6 2-11-21zM67 37l9 17-6 2-9-19z"/>',
+  croissants: '<path class="n" d="M10 66c0-24 18-38 40-38s40 14 40 38c-8 2-15-1-19-9-5 4-11 6-21 6s-16-2-21-6c-4 8-11 11-19 9z"/><path class="y2" d="M36 31l5 32-12-6-5-19zM64 31l-5 32 12-6 5-19z"/>',
+  eggs: '<ellipse class="c" cx="32" cy="46" rx="12" ry="15"/><ellipse class="c2" cx="52" cy="44" rx="12" ry="15"/><ellipse class="c" cx="71" cy="46" rx="12" ry="15"/><path class="b" d="M12 52h76l-5 26c-1 4-3 6-7 6H24c-4 0-6-2-7-6z"/><path class="w" d="M34 62h32v10H34z"/>',
+  milk: '<path class="w" d="M32 36h36v50H32z"/><path class="w2" d="M32 36l8-16h20l8 16z"/><path class="b" d="M32 54h36v20H32z"/><path class="w" d="M42 60h16v8H42z"/><path class="b" d="M44 13h12v8H44z"/>',
+  cheese: '<path class="y" d="M10 56l66-28c10 4 14 12 14 22z"/><path class="y2" d="M10 56l80-6v28H10z"/><circle class="y" cx="32" cy="66" r="5"/><circle class="y" cx="56" cy="62" r="7"/><circle class="y" cx="77" cy="68" r="4"/>',
+  salmon: '<path class="o" d="M10 60c6-24 34-34 78-30-2 28-24 46-60 44-12 0-20-6-18-14z"/><path class="o2" d="M26 72c0-14 10-26 26-32l3 2C40 50 33 60 33 73zM46 72c2-12 10-22 22-28l3 2C61 54 55 62 54 71zM66 66c2-8 6-14 13-19l2 3c-5 4-7 8-8 13z"/><path class="w2" d="M10 60c-2 8 6 14 18 14 36 2 58-16 60-44l3 1c0 32-26 52-64 50-14-1-22-9-17-21z"/>',
+  chicken: '<path class="o2" d="M20 58c0-20 14-32 32-32 20 0 32 12 32 28 0 18-14 28-34 28-18 0-30-8-30-24z"/><path class="n" d="M20 58c0-20 14-32 32-32 12 0 21 4 26 11-20-5-42 3-48 36-6-3-10-8-10-15z"/><path class="c" d="M76 68l12 10c4-2 7 2 4 5 1 4-4 6-6 2L73 74z"/>',
+  ham: '<path class="p2" d="M12 58c0-20 18-32 40-32 20 0 36 10 36 26 0 20-18 30-42 30-20 0-34-8-34-24z"/><path class="p" d="M18 57c0-16 16-26 34-26 17 0 30 8 30 21 0 16-15 24-36 24-17 0-28-6-28-19z"/><path class="w" d="M36 48c8-5 18-5 24-1-7 0-16 1-22 6zM44 62c8-4 17-5 24-3-7 1-16 3-22 8z"/>',
+  yoghurt: '<path class="w" d="M24 34h52l-7 50H31z"/><path class="p2" d="M27 52h46l-3 20H30z"/><path class="w2" d="M20 26h60v9H20z"/><circle class="b" cx="43" cy="62" r="5"/><circle class="b" cx="54" cy="60" r="5"/>',
+  butter: '<path class="y" d="M18 44l14-12h54L72 44z"/><path class="y2" d="M72 44l14-12v26L72 72z"/><path class="c" d="M18 44h54v28H18z"/><path class="b" d="M34 44h38v28H34z"/><path class="w" d="M42 52h22v10H42z"/>',
+  coffee: '<path class="k" d="M28 30h44v54H28z"/><path class="n2" d="M28 30l5-14h34l5 14z"/><path class="c" d="M34 44h32v26H34z"/><path class="n2" d="M50 49c8 0 9 14 0 16-9-2-8-16 0-16zm0 2c-3 5 3 7 0 12z"/>',
+  pasta: '<path class="b" d="M30 14h40v72H30z"/><path class="c" d="M36 34h28v34H36z"/><path class="y2" d="M40 34h3v34h-3zM46 34h3v34h-3zM52 34h3v34h-3zM58 34h3v34h-3z"/><path class="w" d="M38 20h24v7H38z"/>',
+  juice: '<path class="o" d="M36 34h28l4 12v36c0 3-2 5-5 5H37c-3 0-5-2-5-5V46z"/><path class="w" d="M32 52h36v20H32z"/><path class="g" d="M40 18h20v10H40z"/><path class="o2" d="M42 28h16v6H42z"/><circle class="o" cx="50" cy="62" r="7"/>',
+  icecream: '<path class="w" d="M22 40h56l-5 44H27z"/><path class="n2" d="M24 54h52l-2 18H26z"/><path class="c" d="M26 40c0-14 10-22 24-22s24 8 24 22z"/><path class="n" d="M18 36h64v8H18z"/>',
+  chocolate: '<path class="r2" d="M20 26h60v52H20z"/><path class="n2" d="M20 26h60v20H20z"/><path class="k" d="M24 29h11v14H24zM38 29h11v14H38zM52 29h11v14H52zM66 29h10v14H66z"/><path class="y" d="M32 56h36v10H32z"/>',
+};
+const food = (k) => `<svg class="food" viewBox="0 0 100 100" aria-hidden="true">${FOOD[k]}</svg>`;
+/* id, name, price, before, size and price per unit, a limit. The first offer of a page is the large one. */
+const o = (art, name, price, was, size, note = '') => ({ art, name, price, was, size, note });
+const NOW = [['Fruit and vegetables', 'c6', [o('strawberries', 'Strawberries', 3.5, 6, '250 g punnet, $1.40 per 100 g', 'At most 4 each'), o('tomatoes', 'Vine tomatoes', 4.9, 7.9, '1 kg'), o('bananas', 'Bananas', 2.8, 3.9, '1 kg'), o('apples', 'Royal Gala apples', 3.9, 5.5, '1 kg'), o('potatoes', 'Washed potatoes', 4, 5.5, '2 kg bag, $2.00 a kg')]],
+  ['Bread and breakfast', 'c4', [o('bread', 'Sourdough loaf', 5.5, 8, '750 g, baked today'), o('croissants', 'Butter croissants', 6, 8.5, 'Pack of 4, $1.50 each'), o('eggs', 'Free-range eggs', 5.9, 7.2, '12 large, 49c each'), o('milk', 'Full cream milk', 2.6, 3.2, '2 L, $1.30 a litre'), o('butter', 'Salted butter', 4.5, 6.8, '250 g, $1.80 per 100 g')]],
+  ['Fridge and counter', 'c2', [o('salmon', 'Salmon fillets, skin on', 29.9, 38, 'A kilo, from the counter'), o('chicken', 'Whole chicken', 9.5, 13, 'About 1.8 kg'), o('ham', 'Leg ham, sliced', 5.9, 8.4, '200 g, $2.95 per 100 g'), o('cheese', 'Vintage cheddar', 8.5, 12, '500 g, $1.70 per 100 g'), o('yoghurt', 'Berry yoghurt', 4.2, 6, '500 g tub')]],
+  ['Pantry and treats', 'c1', [o('coffee', 'Whole bean coffee', 14, 22, '1 kg, medium roast', 'At most 2 each'), o('pasta', 'Spaghetti', 1.6, 2.6, '500 g'), o('juice', 'Orange juice', 4, 5.8, '1.5 L, $2.67 a litre'), o('icecream', 'Vanilla ice cream', 6.5, 11, '1 L tub'), o('chocolate', 'Dark chocolate', 3, 5, '180 g block')]]];
+const NEXT = [['Back from the holidays', 'c1', [o('coffee', 'Ground coffee', 7.5, 12, '500 g, $1.50 per 100 g'), o('milk', 'Light milk', 2.5, 3.2, '2 L, $1.25 a litre'), o('eggs', 'Free-range eggs, 700 g', 5.5, 7.2, '12 large, 46c each'), o('bread', 'Wholemeal loaf', 4.5, 6.5, '700 g'), o('yoghurt', 'Plain yoghurt', 4.8, 7, '1 kg tub')]],
+  ['Easy dinners', 'c2', [o('chicken', 'Chicken thighs', 11, 16, 'A kilo, from the counter'), o('pasta', 'Penne', 1.6, 2.6, '500 g'), o('tomatoes', 'Roma tomatoes', 3.9, 5.9, '1 kg'), o('cheese', 'Grated parmesan', 5.5, 8, '200 g, $2.75 per 100 g'), o('potatoes', 'Baby potatoes', 3.5, 5, '1 kg bag')]]];
+const O = {}; for (const [w, set] of [['now', NOW], ['next', NEXT]]) set.forEach((p, i) => p[2].forEach((x, j) => { x.id = `${w}-${i}-${j}`; x.week = w; x.page = p[0]; O[x.id] = x; }));
+O.old = { id: 'old', name: 'Muesli, 1 kg', price: 9, now: 9, was: 9, week: 'old', size: '' };
+const WEEKS = { now: ['This week’s offers', 'Until Tuesday 29 December, in all shops', 'Until Tue 29 Dec'], next: ['Next week’s offers', 'From Wednesday 30 December to Tuesday 5 January', 'From Wed 30 Dec'] };
+let week = 'now', view = 'pages', list = [];
+const has = (id) => list.some((x) => x.id === id), many = (n, a) => `${n} ${n === 1 ? a : `${a}s`}`;
+const PEN = '<svg class="pen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M60 1.500C18 .5 2 1 1.500 22c-.5 26-.5 40 .5 58 1 18 12 18 48 18.500 42 .5 48-1 48.500-20 .5-22 .5-38-.5-58C97 3 88 2 40 4"/></svg>';
+const offer = (x) => `<button class="offer" data-id="${x.id}" aria-pressed="${has(x.id)}" aria-label="${esc(x.name)}, ${cash(x.price)}, before ${cash(x.was)}, ${esc(x.size)}. On my list"><span class="pic">${food(x.art)}</span><span class="price">${cash(x.price)}<s>${cash(x.was)}</s></span><span class="name">${esc(x.name)}</span><small>${esc(x.size)}</small>${x.note ? `<small>${x.note}</small>` : ''}${PEN}<span class="on">${ui.icon('check', 'sm')}On my list</span></button>`;
+const set = () => (week === 'now' ? NOW : NEXT);
+function draw() {
+  const W = WEEKS[week]; $('#h').textContent = W[0]; $('#dates').textContent = W[1]; $('#leaf').hidden = view !== 'pages'; $('#all').hidden = view !== 'all';
+  $('#pages').innerHTML = set().map(([t, k, offers], i) => `<article class="sheet" style="--k:var(--${k})" aria-label="Page ${i + 1}, ${t}"><header class="sheet__top"><h2>${t}</h2><span class="ui-small ui-num">${i + 1}</span></header><ul class="offers">${offers.map((x, j) => `<li class="${j ? '' : 'is-big'}">${offer(x)}</li>`).join('')}</ul></article>`).join('');
+  $('#pages').scrollLeft = 0; cards(); where();
+}
+function cards() { const q = $('#find').value.trim(), hit = set().flatMap((p) => p[2]).filter((x) => ui.matches(`${x.name} ${x.page}`, q)); $('#cards').innerHTML = hit.map((x) => `<li>${offer(x)}</li>`).join(''); $('#none').hidden = !!hit.length; $('#none-t').textContent = `No offer for “${q}”`; }
+/* Which pages are in view */
+const P = $('#pages'), inView = () => { const r = P.getBoundingClientRect(); return $$('.sheet', P).map((s, i) => [i + 1, s.getBoundingClientRect()]).filter(([, b]) => b.left > r.left - 40 && b.right < r.right + 60).map(([i]) => i); };
+let said = ''; function where() { const v = inView(), n = set().length; if (!v.length) return; const t = `${v.length > 1 ? `Pages ${v[0]} and ${v.at(-1)}` : `Page ${v[0]}`} of ${n}`; if (t !== said) $('#at').textContent = said = t; $('#back').setAttribute('aria-disabled', v[0] === 1); $('#on').setAttribute('aria-disabled', v.at(-1) === n); }
+function turn(by) { const v = inView(), all = $$('.sheet', P), to = Math.max(0, Math.min(all.length - 1, (v[0] || 1) - 1 + by * Math.max(1, v.length))); P.scrollTo({ left: all[to].offsetLeft - all[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+P.addEventListener('scroll', () => requestAnimationFrame(where), { passive: true }); addEventListener('resize', where); $('#back').onclick = () => turn(-1); $('#on').onclick = () => turn(1);
+document.addEventListener('keydown', (e) => { if (view !== 'pages' || e.target.matches('input') || e.target.closest('dialog, .ui-segment') || e.altKey || e.metaKey || e.ctrlKey) return; if (e.key === 'ArrowRight') { e.preventDefault(); turn(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1); } });
+/* The list, once beside the leaflet and once in the sheet on a phone */
+$$('[data-list]').forEach((el, i) => { el.innerHTML = `<h2>Your list</h2><div data-in></div><form class="own"><input class="ui-input" aria-label="Write something else on the list" placeholder="Something else" id="own-${i}" maxlength="60"><button class="ui-btn ui-btn--lg">Add</button></form><div class="sum" data-sum></div>`; });
+function lists() {
+  const g = (w) => list.filter((x) => (O[x.id]?.week || 'own') === w), line = (x) => { const y = O[x.id], old = y?.week === 'old'; return `<li class="it"><label class="ui-choice"><input class="ui-check" type="checkbox" data-got="${x.id}"${x.got ? ' checked' : ''}><span class="ui-two ui-two--wrap"><span>${esc(y ? y.name : x.name)}</span>${old ? '<small>Offer ended on Tue 22 Dec</small>' : ''}</span></label><span class="ui-num">${y ? cash(y.price) : ''}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-out="${x.id}" aria-label="Take ${esc(y ? y.name : x.name)} off the list">${ui.icon('x', 'sm')}</button></li>`; };
+  const part = (w, t) => (g(w).length ? `<h3 class="grp">${t}</h3><ul>${g(w).map(line).join('')}</ul>` : ''), known = list.filter((x) => O[x.id]), sum = known.reduce((a, x) => a + O[x.id].price, 0), save = known.reduce((a, x) => a + O[x.id].was - O[x.id].price, 0);
+  $$('[data-in]').forEach((el) => { el.innerHTML = list.length ? part('now', WEEKS.now[2]) + part('next', WEEKS.next[2]) + part('old', 'No longer reduced') + part('own', 'Also') : '<p class="ui-muted">Press an offer in the leaflet and it lands here.</p>'; });
+  $$('[data-sum]').forEach((el) => { el.innerHTML = known.length ? `<div><span>One of each</span><b class="ui-num">${cash(sum)}</b></div><div class="ui-muted"><span>You save</span><span class="ui-num">${cash(save)}</span></div><button class="ui-btn ui-btn--block" data-copy style="margin-top:8px">${ui.icon('copy')}Copy the list</button>` : ''; });
+  $('#foot-n').textContent = list.length ? `Your list, ${many(list.length, 'thing')}` : 'Your list is empty'; $('#foot-s').textContent = known.length ? cash(sum) : '';
+  $$('.offer').forEach((b) => b.setAttribute('aria-pressed', has(b.dataset.id)));
+}
+const put = (x) => { list.push(x); lists(); }, out = (id) => { const i = list.findIndex((x) => x.id === id), [x] = list.splice(i, 1); lists(); return () => { list.splice(i, 0, x); lists(); }; };
+document.addEventListener('click', (e) => {
+  if (e.target.closest('a[href="#x"]')) { e.preventDefault(); return; }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('offer')) { const id = b.dataset.id; b.classList.add('drawn'); if (has(id)) { const back = out(id); ui.toast(`${O[id].name} is off your list`, { action: 'Undo', onAction: back }); } else { put({ id }); ui.say(`${O[id].name} is on your list, ${many(list.length, 'thing')}`); } }
+  if (b.dataset.out) { const id = b.dataset.out, box = b.closest('[data-list]'), name = O[id]?.name || list.find((x) => x.id === id).name, back = out(id); ($('[data-out]', box) || $('.own input', box)).focus(); ui.toast(`${name} is off your list`, { action: 'Undo', onAction: back }); }
+  if ('copy' in b.dataset) { const t = list.map((x) => { const y = O[x.id]; return y ? `${y.name}, ${cash(y.price)}` : x.name; }).join('\n'); navigator.clipboard?.writeText(t).catch(() => {}); ui.toast(`List copied, ${many(list.length, 'line')}`); }
+});
+document.addEventListener('change', (e) => { const id = e.target.dataset?.got; if (id) { list.find((x) => x.id === id).got = e.target.checked; $$(`[data-got="${id}"]`).forEach((c) => { c.checked = e.target.checked; }); } });
+document.addEventListener('submit', (e) => { e.preventDefault(); const i = $('input', e.target), t = i.value.trim(); if (!t) return i.focus(); put({ id: `own-${Date.now()}`, name: t }); i.value = ''; i.focus(); });
+$('#find').addEventListener('input', cards); $('#none-add').onclick = () => { const t = $('#find').value.trim(); put({ id: `own-${Date.now()}`, name: t }); ui.toast(`${t} is on your list`); };
+$('#week').addEventListener('ui:change', (e) => { week = e.detail.value; draw(); }); $('#view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+const press = (id, v) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+document.addEventListener('ui:state', () => { const s = ui.state; week = s === 'next-week' ? 'next' : 'now'; view = s === 'all-offers' || s === 'nothing-found' ? 'all' : 'pages'; press('week', week); press('view', view); $('#find').value = s === 'nothing-found' ? 'olive oil' : '';
+  list = { 'empty-list': [], 'nothing-found': [{ id: 'now-0-0' }, { id: 'now-1-2' }], 'offer-ended': [{ id: 'old' }, { id: 'now-1-3' }, { id: 'now-3-0', got: true }], 'next-week': [{ id: 'now-0-0' }, { id: 'next-0-0' }, { id: 'next-1-2' }] }[s] || [{ id: 'now-0-0' }, { id: 'now-1-2' }, { id: 'own-1', name: 'Olive oil' }]; list = list.map((x) => ({ ...x })); draw(); lists(); });
+</script>
+</body>
+</html>

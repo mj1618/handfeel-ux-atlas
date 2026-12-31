@@ -3,7 +3,7 @@
 
 Every download on one page under Today, Yesterday and older dates, with a search.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where people download many files and look for one from last week: reports, exports, invoices, pictures.

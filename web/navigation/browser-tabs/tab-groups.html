@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab groups: open tabs gathered under a name and colour that fold away</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { list-style: none; padding: 0; }
+  .fav { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: var(--surface); border: 1px solid var(--line-press); font-size: 10px; line-height: 1; font-weight: var(--fw-strong); color: var(--text); }
+  .strip { flex: none; display: flex; align-items: flex-end; gap: 2px; padding: 8px 12px 0; background: var(--surface-2); overflow-x: auto; scrollbar-width: none; }
+  .tabw { position: relative; flex: 1 1 170px; min-width: 40px; max-width: 200px; display: flex; align-items: center; height: 40px; border-radius: var(--r-md) var(--r-md) 0 0; color: var(--text); }
+  .tabw:hover { background: var(--wash-2); } .tabw.is-on { background: var(--surface); min-width: 132px; }
+  .tb { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 11px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; border-radius: inherit; }
+  .tb > span:last-child { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, currentColor calc(100% - 14px), transparent); } .is-on .tb { font-weight: var(--fw-medium); }
+  .tb:focus-visible, .chip:focus-visible { outline-offset: -3px; }
+  .tabw .x { flex: none; width: 26px; height: 26px; min-height: 0; min-width: 0; margin-right: 6px; padding: 0; display: none; } .tabw:hover .x, .tabw:focus-within .x, .tabw.is-on .x { display: inline-grid; place-items: center; }
+  .bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .addr { flex: 1; min-width: 0; height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 18px; background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); } .addr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .view { flex: 1; min-height: 0; overflow: auto; background: var(--surface); }
+  .pg { max-width: 760px; margin-inline: auto; padding: 36px 32px 48px; font-size: var(--fs-16); line-height: 24px; color: var(--text); } .pg-site { font-size: var(--fs-14); color: var(--text-muted); } .pg-h { margin: 6px 0 8px; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; } .pg-p { color: var(--text-muted); margin-bottom: 22px; }
+  .pg-row { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); } .pg-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .pg-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } .pg-cards > div > i { display: grid; place-items: center; height: 120px; margin-bottom: 10px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); color: var(--accent); } .pg-cards .ui-icon { width: 40px; height: 40px; } .pg-cards b, .pg-cards small { display: block; } .pg-cards small { font-size: var(--fs-14); color: var(--text-muted); }
+  .pg-bars { display: flex; align-items: flex-end; gap: 14px; height: 190px; border-bottom: 1px solid var(--line-press); } .pg-bars i { flex: 1; height: calc(var(--v) * 1%); background: color-mix(in oklab, var(--accent) 65%, var(--surface)); border-radius: 3px 3px 0 0; }
+  .pg-cal { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--line); border-width: 1px 0 0 1px; } .pg-cal span { height: 46px; padding: 4px 8px; border: 1px solid var(--line); border-width: 0 1px 1px 0; font-size: var(--fs-14); } .pg-cal .m { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); font-weight: var(--fw-strong); }
+  .pg p + p.pg-t { margin-top: 14px; }
+  .th { display: block; position: relative; overflow: hidden; background: var(--surface); } .th-in { position: absolute; left: 0; top: 0; width: 640px; transform-origin: 0 0; transform: scale(var(--k, .4)); pointer-events: none; } .th .pg { padding: 26px 32px; max-width: none; }
+  .none { display: grid; justify-items: center; gap: 8px; padding: 64px 24px; text-align: center; } .none p { color: var(--text-muted); max-width: 44ch; }
+  @media (max-width: 640px) { .strip { padding-inline: 8px; } .bar { padding-inline: 12px; } .pg { padding: 24px 16px 40px; } .pg-h { font-size: 24px; line-height: 30px; } .th .pg-h { font-size: 28px; line-height: 36px; } .view .pg:not(.th .pg) .pg-cards { grid-template-columns: minmax(0, 1fr); } .tabw .x { width: 32px; height: 32px; } }
+  .grp { display: flex; align-items: flex-end; flex: none; border-radius: var(--r-md) var(--r-md) 0 0; } .grp.is-open { flex: 1 1 auto; min-width: 0; box-shadow: inset 0 -3px var(--g); } .grp.is-drop { background: var(--wash-accent); } .grp + .grp, .grp + .tabw, .tabw + .grp { margin-left: 6px; }
+  .grp .tabw { height: 37px; margin-bottom: 3px; }
+  .chip { flex: none; display: flex; align-items: center; gap: 8px; height: 32px; margin: 0 0 6px 2px; padding: 0 12px; border: 1px solid var(--line-press); border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-strong); white-space: nowrap; cursor: pointer; } .chip:hover { background: var(--wash-2); }
+  .dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--g); } .chip small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .grp .edit { flex: none; width: 28px; height: 28px; min-height: 0; min-width: 0; margin: 0 2px 8px; padding: 0; }
+  .tabw.is-lift { opacity: 1; z-index: 3; background: var(--surface-float); box-shadow: var(--shadow); border-radius: var(--r-md); pointer-events: none; } .is-before::before, .is-after::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: -2px; width: 3px; border-radius: 2px; background: var(--accent); } .is-after::before { left: auto; right: -2px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 4px; border: 0; padding: 0; margin: 0; } .swatches legend { padding: 0 0 4px; font-size: var(--fs-14); font-weight: var(--fw-medium); } .swatches label { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; } .swatches input { appearance: none; width: 26px; height: 26px; margin: 0; border-radius: 50%; background: var(--g); cursor: pointer; } .swatches input:checked { outline: 2px solid var(--text); outline-offset: 3px; } .swatches input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  #gp { width: 304px; } #gp .acts { display: grid; margin: 0 -8px -8px; border-top: 1px solid var(--line); padding-top: 8px; } #gp .acts .ui-btn { justify-content: flex-start; }
+  @media (max-width: 640px) { #gp { width: 100%; } }
+  /* phone: the same groups as a list */
+  .list { padding: 8px 0 24px; } .list h1 { padding: 12px 16px 8px; font-size: 22px; line-height: 28px; } .sec { border-top: 1px solid var(--line); } .sec-h { display: flex; align-items: center; padding-right: 6px; } .sec-h > .fold { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 8px 0 16px; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-strong); text-align: left; } .sec-h .fold span:nth-child(2) { flex: 1; min-width: 0; } .sec-h small { font-weight: var(--fw-regular); font-size: var(--fs-14); color: var(--text-muted); } .sec-h .ui-icon { flex: none; } .fold[aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+  .li { display: flex; align-items: center; padding-right: 6px; } .li > .go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 8px 6px 16px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; } .sec .li .go { padding-left: 40px; } .li.is-on { background: var(--wash-accent); }
+  .foot { flex: none; display: flex; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--surface); } .foot > * { flex: 1; min-width: 0; }
+</style>
+</head>
+<body>
+<div class="strip" id="strip" role="group" aria-label="Open tabs"></div>
+<div class="bar" id="bar"><div class="addr"><span id="addr"></span></div><button class="ui-btn" id="which" data-ui-menu="tm"><span class="dot" id="wdot"></span><span id="wname"></span><i data-ui-icon="chevron-down sm"></i></button></div>
+<main class="view" id="view" tabindex="-1"></main>
+<div class="foot" id="foot" hidden><button class="ui-btn ui-btn--lg" id="back"></button><button class="ui-btn ui-btn--lg" id="which2" data-ui-menu="tm"><span class="ui-truncate">Move to a group</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="tm" popover aria-label="Put this tab in a group"></div>
+<div class="ui-popover ui-popover--sheet" id="gp" popover aria-label="Group"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="gn">Group name</label><input class="ui-input" id="gn" maxlength="40" autocomplete="off" autofocus></div><fieldset class="swatches" id="sw"><legend>Colour</legend></fieldset><div class="acts"><button class="ui-btn ui-btn--ghost" id="ungroup"><i data-ui-icon="x"></i>Ungroup, keep the tabs</button><button class="ui-btn ui-btn--ghost" id="closeall"><i data-ui-icon="trash"></i><span></span></button></div></div></div>
+<script>
+  const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], esc = ui.escape;
+  /* id, group it belongs to, site, address, title, heading, line under it, kind of page, content */
+  const TABS = [
+    ['lap1', 'lap', 'Norwood Laptops', 'norwood.example/business/14-inch', '14-inch business laptops', '14-inch business laptops', 'In stock, delivered in 3 days.', 'cards', [['laptop', 'Norwood 14 Pro', '$1,890'], ['laptop', 'Norwood 14', '$1,420'], ['laptop', 'Norwood 14 Lite', '$1,180']]],
+    ['lap2', 'lap', 'Tessera IT', 'tessera.example/quotes/q-1182', 'Quote Q-1182 for 6 laptops', 'Quote Q-1182', 'For Pell and Rowe. Good until 8 January.', 'rows', [['6 laptops, 14 inch', '$8,940.00'], ['6 docks', '$1,314.00'], ['Set-up at your office', '$480.00'], ['Total', '$10,734.00']]],
+    ['lap3', 'lap', 'Desk and Device', 'deskanddevice.example/reviews/laptops', 'Best laptops for small offices', 'The best laptops for small offices', 'Nine laptops, used for a month each.', 'text', ['The one most people should buy weighs 1.3 kg, runs for eleven hours and costs less than the big names. Its keyboard is the best here.', 'If your team works at a desk all day, spend the money on a good screen and take the cheaper laptop.']],
+    ['lap4', 'lap', 'Sheets', 'sheets.example/budget-2027', 'IT budget 2027', 'IT budget 2027', 'Planned and spent, by quarter.', 'rows', [['Laptops', '$11,000'], ['Phones', '$3,200'], ['Software', '$9,600'], ['Repairs', '$1,500']]],
+    ['dec1', 'dec', 'Harbour Books', 'harbourbooks.example/invoices/overdue', 'Overdue invoices', 'Overdue invoices', '3 customers owe $6,512.40.', 'rows', [['Bellbird Primary School', '$4,290.00'], ['Okafor and Daughters', '$1,310.40'], ['Merri Creek Dental', '$912.00']]],
+    ['dec2', 'dec', 'Harbour Books', 'harbourbooks.example/invoices/2046', 'INV-2046 Bellbird Primary School', 'INV-2046', 'Bellbird Primary School. 9 days late.', 'rows', [['120 exercise books', '$1,140.00'], ['40 desk lamps', '$2,760.00'], ['Delivery', '$390.00'], ['Total', '$4,290.00']]],
+    ['dec3', 'dec', 'Coastline Bank', 'coastline.example/accounts/business', 'Business account', 'Business account', '$48,210.66 available', 'rows', [['Okafor and Daughters', '+$655.20'], ['Parcel post', '−$214.80'], ['Wages', '−$12,480.00'], ['Card sales', '+$3,918.35']]],
+    ['dec4', 'dec', 'Small Shop Guide', 'smallshopguide.example/late-payment', 'How to ask for a late payment', 'How to ask for a late payment', 'Four short emails you can copy.', 'text', ['Write on the first day it is late. Most people forgot, and a friendly line with the invoice attached is enough.', 'After a week, phone. After two, say what happens next and on which day.']],
+    ['team1', 'team', 'Merri Venues', 'merrivenues.example/meeting-rooms', 'Meeting rooms for 20 people', 'Meeting rooms for 20 people', 'Free on Friday 12 March.', 'cards', [['building', 'Garden room', '$380 a day'], ['building', 'Loft', '$450 a day'], ['building', 'Boat shed', '$520 a day']]],
+    ['team2', 'team', 'Olive and Thyme', 'oliveandthyme.example/catering', 'Catering menu', 'Lunch for groups', 'From 10 people, ordered 3 days ahead.', 'rows', [['Sandwich lunch', '$16 each'], ['Salad and pie', '$21 each'], ['Hot lunch', '$28 each']]],
+    ['team3', 'team', 'Calendar', 'calendar.example/2027/march', 'March 2027', 'March 2027', 'Team day on Friday 12.', 'cal', 12],
+    ['team4', 'team', 'Regional Trains', 'regionaltrains.example/geelong', 'Trains to Geelong', 'Trains to Geelong', 'Friday 12 March, from the city.', 'rows', [['8:10 am', 'arrives 9:12 am'], ['8:30 am', 'arrives 9:34 am'], ['8:50 am', 'arrives 9:52 am']]],
+    ['mail', '', 'Mail', 'mail.example/inbox', 'Inbox', 'Inbox', '3 new', 'rows', [['Tessera IT', 'Your quote Q-1182'], ['Ailsa McKinnon', 'Lunch on the 12th?'], ['Merri Venues', 'The loft is on hold for you']]],
+    ['shop', '', 'Pell and Rowe', 'pellrowe.example/admin/sales', 'Sales this week', 'Sales this week', '$9,204 so far, $8,870 last week.', 'bars', [54, 62, 48, 90, 76, 40, 22]],
+    ['track', '', 'Parcel Post', 'parcelpost.example/track/pr40218', 'Track parcel PR40218', 'On its way', 'Arrives tomorrow before 1 pm.', 'rows', [['Picked up', 'Sun 27 Dec'], ['Sorted in Melbourne', 'Today, 6:12 am'], ['With the driver', 'Tomorrow']]]
+  ].map(([id, g, site, url, title, h, p, kind, c]) => ({ id, g, site, url, title, h, p, kind, c }));
+  const T = (id) => TABS.find((t) => t.id === id);
+  const GROUPS = { lap: { name: 'New laptops', c: 1 }, dec: { name: 'Late invoices', c: 2 }, team: { name: 'Team day', c: 6 } };
+  const fav = (t) => `<span class="fav" aria-hidden="true">${esc(t.site[0])}</span>`;
+  const inside = (t) => t.kind === 'rows' ? t.c.map((r) => `<div class="pg-row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')
+    : t.kind === 'cards' ? `<div class="pg-cards">${t.c.map((r) => `<div><i>${ui.icon(r[0])}</i><b>${esc(r[1])}</b><small>${esc(r[2])}</small></div>`).join('')}</div>`
+    : t.kind === 'bars' ? `<div class="pg-bars">${t.c.map((v) => `<i style="--v:${v}"></i>`).join('')}</div>`
+    : t.kind === 'cal' ? `<div class="pg-cal">${Array.from({ length: 28 }, (_, i) => `<span${i + 1 === t.c ? ' class="m"' : ''}>${i + 1}</span>`).join('')}</div>`
+    : t.c.map((x) => `<p class="pg-t">${esc(x)}</p>`).join('');
+  const page = (t, main) => `<div class="pg"><p class="pg-site">${esc(t.site)}</p><${main ? 'h1' : 'div'} class="pg-h">${esc(t.h)}</${main ? 'h1' : 'div'}><p class="pg-p">${esc(t.p)}</p>${inside(t)}</div>`;
+  const thumb = (t) => `<div class="th" aria-hidden="true"><div class="th-in">${page(t)}</div></div>`;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const COLOURS = ['Blue', 'Orange', 'Violet', 'Yellow', 'Pink', 'Green'], narrow = matchMedia('(max-width: 640px)');
+  let groups, items, on, reading, target, editing, n = 0;      /* items: { g, tabs } for a group, { t } for a loose tab */
+  const start = (s) => {
+    groups = structuredClone(GROUPS); for (const g of Object.values(groups)) g.open = false; groups.lap.open = s !== 'all-folded'; on = s === 'all-folded' ? 'mail' : 'lap2'; reading = false;
+    items = s === 'no-groups' ? TABS.map((t) => ({ t: t.id })) : [...Object.keys(groups).map((g) => ({ g, tabs: TABS.filter((t) => t.g === g).map((t) => t.id) })), ...TABS.filter((t) => !t.g).map((t) => ({ t: t.id }))];
+    if (s === 'no-groups') groups = {};
+  };
+  const groupOf = (id) => items.find((i) => i.g && i.tabs.includes(id))?.g || '';
+  const flat = () => items.flatMap((i) => i.g ? i.tabs : [i.t]);
+  const seen = () => items.flatMap((i) => i.g ? (groups[i.g].open ? i.tabs : []) : [i.t]);
+  const tint = (g) => `style="--g:var(--c${groups[g].c})"`;
+  const tabHTML = (id) => { const t = T(id); return `<div class="tabw${id === on ? ' is-on' : ''}" data-t="${id}"><button class="tb" data-go="${id}" aria-current="${id === on}" title="${esc(t.title)}" tabindex="${id === on ? 0 : -1}">${fav(t)}<span>${esc(t.title)}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon x" data-x="${id}" tabindex="-1" aria-label="Close ${esc(t.title)}">${ui.icon('x', 'sm')}</button></div>`; };
+  const liHTML = (id) => { const t = T(id); return `<li class="li${id === on ? ' is-on' : ''}" data-t="${id}"><button class="go" data-go="${id}">${fav(t)}<span class="ui-two"><span>${esc(t.title)}</span><small>${esc(t.site)}</small></span></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x="${id}" aria-label="Close ${esc(t.title)}">${ui.icon('x', 'sm')}</button></li>`; };
+  function draw(focus) {
+    const small = narrow.matches, list = small && !reading; if (!flat().includes(on)) on = seen()[0] || flat()[0];
+    $('#strip').hidden = small; $('#bar').hidden = small; $('#foot').hidden = !small || list; $('#strip').style.display = $('#bar').style.display = small ? 'none' : ''; $('#foot').style.display = !small || list ? 'none' : '';
+    $('#strip').innerHTML = small ? '' : items.map((i) => !i.g ? tabHTML(i.t) : `<div class="grp${groups[i.g].open ? ' is-open' : ''}" data-g="${i.g}" ${tint(i.g)} role="group" aria-label="${esc(groups[i.g].name)}"><button class="chip" data-fold="${i.g}" aria-expanded="${groups[i.g].open}" tabindex="${!on ? 0 : -1}"><span class="dot"></span><span class="nm">${esc(groups[i.g].name)}</span>${groups[i.g].open ? '' : `<small>${i.tabs.length}</small>`}</button>${groups[i.g].open ? `<button class="ui-btn ui-btn--ghost ui-btn--icon edit" data-edit="${i.g}" aria-label="Edit group ${esc(groups[i.g].name)}">${ui.icon('more', 'sm')}</button>${i.tabs.map(tabHTML).join('')}` : ''}</div>`).join('');
+    const t = on && T(on), g = on && groupOf(on);
+    if (list) { $('#view').innerHTML = `<div class="list"><h1>${plural(flat().length, 'open tab')}</h1>${items.filter((i) => i.g).map((i) => `<section class="sec" ${tint(i.g)}><div class="sec-h"><button class="fold" data-fold="${i.g}" aria-expanded="${groups[i.g].open}"><span class="dot"></span><span class="nm">${esc(groups[i.g].name)}</span><small>${i.tabs.length}</small>${ui.icon('chevron-down', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-edit="${i.g}" aria-label="Edit group ${esc(groups[i.g].name)}">${ui.icon('more')}</button></div>${groups[i.g].open ? `<ul>${i.tabs.map(liHTML).join('')}</ul>` : ''}</section>`).join('')}<ul style="border-top:1px solid var(--line)">${items.filter((i) => i.t).map((i) => liHTML(i.t)).join('')}</ul></div>`; }
+    else $('#view').innerHTML = t ? page(t, true) : `<div class="none"><h1 class="ui-title">No tabs open</h1><button class="ui-btn ui-btn--primary" id="again">Open them again</button></div>`;
+    $('#addr').textContent = t ? t.url : ''; $('#which').hidden = !t; $('#wname').textContent = g ? groups[g].name : 'Add to a group'; $('#wdot').hidden = !g; if (g) $('#wdot').style.setProperty('--g', `var(--c${groups[g].c})`); $('#back').textContent = `All ${flat().length} tabs`;
+    if (focus) $(focus)?.focus();
+  }
+  const go = (id) => { on = id; const g = groupOf(id); if (g) groups[g].open = true; reading = true; draw(narrow.matches ? '#view' : `[data-go="${id}"]`); };
+  const snap = () => { const s = structuredClone({ groups, items, on }); return () => { ({ groups, items, on } = s); draw(); }; };
+  const pull = (id) => { for (const i of items) if (i.g) i.tabs = i.tabs.filter((x) => x !== id); items = items.filter((i) => i.t !== id); };
+  const clean = () => { items = items.filter((i) => !i.g || i.tabs.length); for (const g of Object.keys(groups)) if (!items.some((i) => i.g === g)) delete groups[g]; };
+  function close(ids, words) {
+    const undo = snap(), all = flat(), rest = all.filter((x) => !ids.includes(x)); if (ids.includes(on)) { const at = all.indexOf(on), s = seen().filter((x) => !ids.includes(x)); on = s.find((x) => all.indexOf(x) > at) || s.at(-1) || rest[0]; }
+    ids.forEach(pull); clean(); draw(on && !narrow.matches ? `[data-go="${on}"]` : null); ui.toast(words, { action: 'Undo', onAction: undo });
+  }
+  function fold(g) {
+    const shut = groups[g].open; groups[g].open = !shut;
+    if (shut && !narrow.matches && groupOf(on) === g) { const s = seen(), all = flat(), at = all.indexOf(on); if (s.length) on = s.find((x) => all.indexOf(x) > at) || s.at(-1); else { groups[g].open = true; ui.toast('This is the only open group, so it stays unfolded'); } }
+    draw(`[data-fold="${g}"]`);
+  }
+  function put(id, g, at) {
+    const before = groupOf(id); pull(id);
+    if (g) { const i = items.find((x) => x.g === g); i.tabs.splice(at ?? i.tabs.length, 0, id); groups[g].open = groups[g].open || id === on; } else { const k = at ?? items.length; items.splice(k, 0, { t: id }); }
+    clean(); draw(); if (before !== g) ui.say(g ? `Moved to ${groups[g].name}` : 'Taken out of its group');
+  }
+  function edit(g, by) { editing = g; $('#gn').value = groups[g].name; $('#sw').innerHTML = `<legend>Colour</legend>${COLOURS.map((c, i) => `<label style="--g:var(--c${i + 1})"><input type="radio" name="sw" value="${i + 1}" aria-label="${c}"${groups[g].c === i + 1 ? ' checked' : ''}></label>`).join('')}`; const k = items.find((i) => i.g === g).tabs.length; $('#closeall span').textContent = `Close ${plural(k, 'tab')}`; ui.show($('#gp'), by, { align: 'start' }); $('#gn').focus(); $('#gn').select(); }
+  function menu(id) { target = id; const g = groupOf(id); $('#tm').innerHTML = `<div class="ui-menu__label">Put this tab in</div>${Object.keys(groups).map((k) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === g}" data-to="${k}" ${tint(k)}><span class="dot" style="margin:0 4px"></span><span>${esc(groups[k].name)}</span></button>`).join('')}<button class="ui-menu__item" data-to="+">${ui.icon('plus')}<span>New group</span></button>${g ? `<div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="">${ui.icon('x')}<span>Take out of the group</span></button>` : ''}`; }
+  $('#tm').addEventListener('beforetoggle', (e) => { if (e.newState === 'open' && !menu.at) menu(on); menu.at = false; }, true);
+  $('#tm').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; ui.hide($('#tm')); let g = b.dataset.to; if (g !== '+') { put(target, g, g ? undefined : 0 + items.length); return; }
+    g = 'n' + ++n; const used = Object.values(groups).map((x) => x.c), old = items.findIndex((i) => i.t === target || i.tabs?.includes(target)); groups[g] = { name: 'New group', c: [1, 2, 3, 4, 5, 6].find((c) => !used.includes(c)) || 3, open: true }; pull(target); items.splice(old < 0 ? 0 : old, 0, { g, tabs: [target] }); clean(); if (narrow.matches) reading = false; draw(); setTimeout(() => edit(g, $(`[data-edit="${g}"]`)), 30); });
+  document.addEventListener('contextmenu', (e) => { const t = e.target.closest('[data-t]'), g = e.target.closest('[data-fold]'); if (g) { e.preventDefault(); edit(g.dataset.fold, g); } else if (t) { e.preventDefault(); menu(t.dataset.t); menu.at = true; ui.show($('#tm'), t); } });
+  $('#gn').addEventListener('input', () => { groups[editing].name = $('#gn').value.trim() || 'No name'; for (const el of $$(`[data-fold="${editing}"] .nm`)) el.textContent = groups[editing].name; if (groupOf(on) === editing) $('#wname').textContent = groups[editing].name; });
+  $('#gn').addEventListener('keydown', (e) => { if (e.key === 'Enter') { ui.hide($('#gp')); $(`[data-fold="${editing}"]`)?.focus(); } });
+  $('#sw').addEventListener('change', (e) => { groups[editing].c = +e.target.value; const c = `var(--c${e.target.value})`; $(`.grp[data-g="${editing}"]`)?.style.setProperty('--g', c); $(`[data-fold="${editing}"]`)?.closest('.sec')?.style.setProperty('--g', c); if (groupOf(on) === editing) $('#wdot').style.setProperty('--g', c); });
+  $('#ungroup').onclick = () => { ui.hide($('#gp')); const undo = snap(), i = items.findIndex((x) => x.g === editing), name = groups[editing].name; items.splice(i, 1, ...items[i].tabs.map((t) => ({ t }))); clean(); draw(); ui.toast(`${name} ungrouped, its tabs stay open`, { action: 'Undo', onAction: undo }); };
+  $('#closeall').onclick = () => { ui.hide($('#gp')); const i = items.find((x) => x.g === editing); close([...i.tabs], `${groups[editing].name} closed, ${plural(i.tabs.length, 'tab')}`); };
+  let dragged = 0;
+  document.addEventListener('click', (e) => { if (Date.now() - dragged < 80) return; const b = e.target.closest('[data-x],[data-go],[data-fold],[data-edit],#back,#again'); if (!b) return; const d = b.dataset; if (d.x) close([d.x], `${T(d.x).title} closed`); else if (d.go) go(d.go); else if (d.fold) fold(d.fold); else if (d.edit) edit(d.edit, b); else if (b.id === 'back') { reading = false; draw(); } else { start('default'); draw(); } });
+  $('#strip').addEventListener('auxclick', (e) => { const t = e.target.closest('[data-t]'); if (t && e.button === 1) close([t.dataset.t], `${T(t.dataset.t).title} closed`); });
+  $('#strip').addEventListener('keydown', (e) => { const all = $$('.chip, .tb', $('#strip')), i = all.indexOf(e.target); if (i < 0) return; const id = e.target.dataset.go;
+    if (id && e.altKey && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); const g = groupOf(id), d = e.key === 'ArrowRight' ? 1 : -1; if (g) { const l = items.find((x) => x.g === g).tabs, k = l.indexOf(id); if (l[k + d]) put(id, g, k + d); } else { const k = items.findIndex((x) => x.t === id); if (items[k + d]) { const [x] = items.splice(k, 1); items.splice(k + d, 0, x); draw(); } } $(`[data-go="${id}"]`)?.focus(); return; }
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); all[(to + all.length) % all.length].focus(); } else if (id && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); close([id], `${T(id).title} closed`); } });
+  /* drag a tab along the strip, into a group or out of it */
+  $('#strip').addEventListener('pointerdown', (e) => {
+    const w = e.target.closest('.tabw'); if (!w || e.button || e.target.closest('.x') || e.pointerType === 'touch') return; const id = w.dataset.t, x0 = e.clientX; let go = false, spot = null;
+    const clear = () => $$('.is-before,.is-after,.is-drop').forEach((el) => el.classList.remove('is-before', 'is-after', 'is-drop'));
+    const move = (m) => { if (!go && Math.abs(m.clientX - x0) < 6) return; go = true; w.classList.add('is-lift'); w.style.transform = `translateX(${m.clientX - x0}px)`; clear(); spot = null; const el = document.elementFromPoint(m.clientX, $('#strip').getBoundingClientRect().bottom - 18), o = el?.closest('.tabw'), g = el?.closest('.grp');
+      if (o && o !== w) { const r = o.getBoundingClientRect(), after = m.clientX > r.left + r.width / 2; o.classList.add(after ? 'is-after' : 'is-before'); spot = { near: o.dataset.t, after }; } else if (g) { g.classList.add('is-drop'); spot = { g: g.dataset.g }; } else if (!o && el?.id === 'strip') spot = { end: true }; };
+    const up = (u) => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', esc1); clear(); w.classList.remove('is-lift'); w.style.transform = ''; if (!go) return; dragged = Date.now(); if (u.type !== 'pointerup' || !spot) return;
+      if (spot.end) return put(id, ''); if (spot.g) return put(id, spot.g, groupOf(id) === spot.g ? 0 : undefined); const g = groupOf(spot.near); pull(id); const l = g ? items.find((i) => i.g === g).tabs : items.map((i) => i.t), at = l.indexOf(spot.near) + (spot.after ? 1 : 0); put(id, g, at); };
+    const esc1 = (k) => { if (k.key === 'Escape') { spot = null; up({ type: 'cancel' }); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('keydown', esc1);
+  });
+  narrow.addEventListener('change', () => draw());
+  document.addEventListener('ui:state', () => { start(ui.state); draw(); if (ui.state === 'naming') { groups.n0 = { name: 'New group', c: 3, open: true }; pull('shop'); items.push({ g: 'n0', tabs: ['shop'] }); on = 'shop'; groups.lap.open = false; draw(); addEventListener('load', () => setTimeout(() => edit('n0', $('[data-edit="n0"]')), 60)); if (document.readyState === 'complete') edit('n0', $('[data-edit="n0"]')); } });
+</script>
+</body>
+</html>

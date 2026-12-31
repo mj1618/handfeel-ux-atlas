@@ -3,7 +3,7 @@
 
 Says how much is off and until when, then shows the products grouped by discount.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A sale on many products, with two to four sizes of discount.
@@ -77,4 +77,6 @@ No picture on top, so the first products show. The bar scrolls sideways, two pro
 - [Sale banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/sale-banner.md) in Promotion and sale sections: One wide band says the offer in a sentence, with a picture and one button.
 - [Sale products with old and new prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/deal-product-row.md) in Promotion and sale sections: A row of reduced products, each with old price, new price and an Add button.
 - [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- Alternative to [Weekly leaflet](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/weekly-leaflet.md): Pages to turn as on paper. Press an offer: a pen ring goes round it and it is on your list.
 - Alternative to [Countdown to the start of a sale](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/countdown-to-the-start.md): Counts down to the first minute. See the prices now, mark what you want, be reminded.
+- Alternative to [Codes of many shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/codes-of-many-shops.md): Codes with the time they last worked. Copy one, then say if it worked.

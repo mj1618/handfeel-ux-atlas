@@ -3,7 +3,7 @@
 
 One line that ends in dots; press it to read everything, or let rows show 2 lines or all.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Notes, comments, descriptions and file names in a table that is mainly about other columns.
@@ -78,3 +78,4 @@ Name and date on the first line, the text below over the full width, the file un
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- Alternative to [Whole value of a cell in a panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/whole-value-in-a-panel.md): A side panel shows the whole text, code or picture of the cell, and follows as you move.

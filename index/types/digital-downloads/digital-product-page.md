@@ -3,7 +3,7 @@
 
 Preview on the left; on the right say who will use it, pay, and download on the spot.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops that sell files with a licence: icons, fonts, photos, templates, sounds, code.
@@ -80,4 +80,5 @@ One column: preview, name, licences. The buy button stays at the bottom edge wit
 - [Free sample first](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/free-sample-first.md): Take a small part free, with no account, and buy the rest once it works for you.
 - [Bundle you can take apart](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/bundle.md): Several files at one lower price; untick what you do not need and the price follows.
 - [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- Alternative to [Pictures with a licence](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/pictures-with-a-licence.md): Search a wall of pictures, then say where you will use one. That sets licence and price.
 - Alternative to [Book page with buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-pages/book-page-with-buy-box.md) in Book and author pages: Cover at the left, what it is about in the middle, formats with prices and Add to basket at the right.

@@ -4,7 +4,7 @@
 Buy, send, check and use a gift card or voucher.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: gift voucher page, gift card page, buy a gift card, e-gift card, gift certificate, gift card purchase, experience gift, print at home voucher, gift card balance, check gift card balance, redeem gift card, store credit, split payment, store credit balance, credits page, wallet balance, benefit balance, credit that expires, several credits.
+9 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: gift voucher page, gift card page, buy a gift card, e-gift card, gift certificate, gift card purchase, experience gift, print at home voucher, gift card balance, check gift card balance, redeem gift card, store credit, split payment, store credit balance, credits page, wallet balance, benefit balance, credit that expires, several credits, gift claim page, claim your gift, e-gifting, gift redemption, gift by link, send a gift without address.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers have accounts and get cards, refunds or credit: **Add a gift card to your account** (`add-to-account-balance`). The code is typed once and never needed again.
 - If gift cards rarely match the price of an order: **Pay part with a gift card** (`pay-part-with-gift-card`). It shows what the card pays, what is left on it and what the rest costs.
 - If people have credit from several places, and some of it ends: **Store credit in several pots** (`credits-with-end-dates`). Each pot keeps its own date and use, and the one that ends first is spent first.
+- If you send a real thing, but do not know size, taste or address: **Unwrap and choose** (`unwrap-and-choose`). The receiver unwraps it, chooses colour and size or something else, and types the address.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Email, print or post a gift card | The giver | Choose how it arrives | No | Email, PDF or envelope | High: printing and posting |
 | Gift an experience | The giver, then the receiver | Choose an experience | No | Receiver picks a date | High: needs booking |
 | Store credit in several pots | The holder of an account | See what ends first | Yes | Spent in order of end date | High: a date per amount |
+| Unwrap and choose | The receiver | Unwrap it | No | A parcel on a chosen day | High: stock and swaps |
 | Write on the gift card itself | The giver | Type on the card | No | Email now or on a date | Medium |
 
 ## Options
@@ -68,7 +70,12 @@ Choose a dinner or a class instead of an amount; the receiver picks the date. Be
 Refunds, gifts and benefits are separate pots with their own end date. What ends first is spent first. Best for: Shops and employers that give credit for several reasons, with different dates and uses. Avoid when: All credit is alike and never ends: one balance is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/credits-with-end-dates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-vouchers/previews/credits-with-end-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-vouchers/previews/credits-with-end-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-vouchers/credits-with-end-dates.html)
 
-### 8. Write on the gift card itself (`write-on-the-card`)
+### 8. Unwrap and choose (`unwrap-and-choose`)
+
+A link opens a wrapped present. Unwrap it, choose colour and size, or swap it. Best for: Shops with real things that are given to people far away, and presents from companies. Avoid when: The giver has the address and is sure of the size: then just send the parcel.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/unwrap-and-choose.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-vouchers/previews/unwrap-and-choose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-vouchers/previews/unwrap-and-choose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-vouchers/unwrap-and-choose.html)
+
+### 9. Write on the gift card itself (`write-on-the-card`)
 
 The card is the form: type name, message and amount where they will stand. Best for: Small shops and presents where the words count. Avoid when: Many options, long addresses, or cards for a whole team.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/write-on-the-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-vouchers/previews/write-on-the-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-vouchers/previews/write-on-the-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-vouchers/write-on-the-card.html)
@@ -88,6 +95,6 @@ The card is the form: type name, message and amount where they will stand. Best 
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Loyalty and membership cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Shop categories: menu and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Gift registries](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md), [Personalised products](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md), [Beauty, furniture, flower and jewellery shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops.md), [Attraction, swimming pool and escape room websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Loyalty and membership cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Shop categories: menu and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Gift registries](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md), [Personalised products](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md), [Beauty, furniture, flower and jewellery shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops.md), [Attraction, swimming pool and escape room websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=gift-vouchers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.json

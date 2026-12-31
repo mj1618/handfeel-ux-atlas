@@ -3,7 +3,7 @@
 
 The cells of a chart are coloured in the sheet; drag the frame or edit the list of lines.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charts drawn from cells of a sheet or a report table in the same product.
@@ -79,3 +79,4 @@ Chart, settings and sheet stand under each other, with the chart on top. The han
 - [Small data sheet beside the chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/chart-data-sheet.md): Press Edit data: a small sheet opens beside the chart, and each number you type moves it.
 - [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
 - [Chart tools and marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md): Change how a chart is read, and see what is unusual in it.
+- Alternative to [Pick cells to fill a field](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/pick-cells-for-a-field.md): The dialog shrinks to one line while you mark cells in the sheet, and comes back with the range filled in.

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find it by the size on the old part</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:root { --rub: light-dark(color-mix(in oklab, var(--text) 86%, var(--surface)), color-mix(in oklab, var(--bg) 70%, black)); --on-rub: light-dark(var(--surface), var(--text)); }
+body { background: var(--surface); }
+h1, h2, h3, p, ul, figure { margin: 0; } ul { padding: 0; list-style: none; }
+.bar { display: flex; align-items: center; gap: 28px; height: 64px; padding: 0 32px; border-bottom: 1px solid var(--line); } .bar b { display: flex; align-items: center; gap: 8px; font-size: 18px; line-height: 24px; } .bar svg { width: 24px; height: 24px; } .bar nav { display: flex; gap: 20px; } .bar a { padding: 10px 0; color: inherit; text-decoration: none; } .bar a[aria-current] { font-weight: var(--fw-strong); } .bar .ui-btn { margin-left: auto; gap: 8px; }
+main { max-width: 1312px; margin-inline: auto; padding: 24px 32px 48px; display: grid; gap: 24px; } main > *, .find > *, .two > * { min-width: 0; }
+h1 { font-size: 28px; line-height: 36px; letter-spacing: -.015em; }
+.find { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 24px 48px; align-items: center; }
+/* the tyre */
+.tyre { display: block; width: 100%; height: auto; border-radius: var(--r-lg); background: var(--surface-2); }
+.tyre .r1 { fill: var(--rub); } .tyre .r2 { fill: none; stroke: color-mix(in oklab, var(--on-rub) 18%, var(--rub)); } .tyre .tr { fill: none; stroke: var(--surface-2); } .tyre .rim { fill: color-mix(in oklab, var(--on-rub) 58%, var(--rub)); } .tyre .rim2 { fill: color-mix(in oklab, var(--on-rub) 82%, var(--rub)); }
+.tyre text { font-family: var(--font-ui); font-weight: 700; fill: var(--on-rub); text-anchor: middle; } .tyre .faint { fill: color-mix(in oklab, var(--on-rub) 46%, var(--rub)); font-weight: 600; }
+.num { cursor: pointer; } .num rect { fill: transparent; stroke: color-mix(in oklab, var(--on-rub) 60%, var(--rub)); stroke-width: 1.5; } .num:hover rect { fill: color-mix(in oklab, var(--on-rub) 16%, var(--rub)); } .num.is-on rect { fill: var(--on-rub); stroke: var(--on-rub); } .num.is-on text { fill: var(--rub); }
+.num .lab { font-size: 15px; font-weight: 500; }
+.size { display: grid; gap: 16px; align-content: center; max-width: 480px; } .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .three .ui-help { min-height: 36px; }
+.three .is-on .ui-label { color: var(--accent); }
+.size .ui-segment { justify-self: start; max-width: 100%; } .one { display: grid; gap: 12px; } .one .ui-field { margin: 0; }
+/* the tyres that fit */
+.sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-top: 24px; border-top: 1px solid var(--line); } .sum h2 { font-size: var(--fs-20); line-height: 28px; } .sum:focus, .sum h2:focus { outline: 0; }
+.list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; } .t { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; min-width: 0; } .t svg.pic { display: block; width: 100%; aspect-ratio: 1.7; border-radius: var(--r-lg); background: var(--surface-2); } .t h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .t p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .t .ok { display: flex; gap: 6px; color: var(--text); margin-top: 4px; } .t .ok .ui-icon { flex: none; margin-top: 1px; color: var(--good); } .t .ok.is-no .ui-icon { color: var(--warn); }
+.t .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .t .foot b { font-variant-numeric: tabular-nums; } .t .foot small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.weak h2 { font-size: var(--fs-16); line-height: 24px; } .weak { display: grid; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line); }
+.nil { display: grid; gap: 12px; justify-items: start; max-width: 560px; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+[hidden] { display: none !important; }
+@media (max-width: 1040px) { .find { grid-template-columns: minmax(0, 1fr); } .size { max-width: 620px; } .list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .bar { height: 56px; padding: 0 16px; } .bar nav { display: none; } main { padding: 16px 16px 40px; gap: 16px; } h1 { font-size: 22px; line-height: 28px; } .find { gap: 16px; } .tyre { margin-inline: -16px; width: calc(100% + 32px); border-radius: 0; } .num .lab { font-size: 19px; } .three { gap: 8px; } .three .ui-help { display: none; }
+  .list { grid-template-columns: minmax(0, 1fr); gap: 0; } .t { grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto auto; gap: 8px 14px; padding: 14px 0; border-top: 1px solid var(--line); } .t svg.pic { grid-row: 1 / 3; aspect-ratio: 1; } }
+</style>
+</head>
+<body>
+<header class="bar"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.500"/><path d="M12 2v5.500M12 16.500V22M2 12h5.500M16.500 12H22"/></svg>Harlow Tyres</b><nav aria-label="Main"><a href="#tyres" aria-current="page">Tyres</a><a href="#fitting">Fitting</a><a href="#repairs">Repairs</a></nav><button class="ui-btn ui-btn--ghost" type="button" id="cart"><i data-ui-icon="cart"></i><span id="cartn">0</span><span class="ui-sr">tyres in your cart</span></button></header>
+<main>
+<h1>Find tyres that fit</h1>
+<div class="find">
+<svg class="tyre" id="tyre" viewBox="0 0 620 330" role="group" aria-label="The side of a tyre with the size on it"></svg>
+<div class="size">
+<span class="ui-segment" role="group" aria-label="Find by" id="way"><button type="button" aria-pressed="true" data-value="size">Size on the old tyre</button><button type="button" aria-pressed="false" data-value="car">Your car</button></span>
+<div class="one" id="bySize"><div class="three" id="three"></div>
+<div class="ui-field"><label class="ui-label" for="all">Or type it as it stands</label><div class="ui-control"><input class="ui-input" id="all" placeholder="205/55 R16 91V" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="allh"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><p class="ui-help" id="allh"></p><p class="ui-error" id="alle" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+<div class="one" id="byCar" hidden><div class="ui-field"><label class="ui-label" for="car">Make and model</label><span class="ui-select"><select id="car"></select></span></div><div class="ui-field"><label class="ui-label" for="yr">Built</label><span class="ui-select"><select id="yr"></select></span></div><p class="ui-small ui-muted" id="carnote" role="status"></p></div>
+</div></div>
+<div class="sum" id="sum" role="status"></div>
+<div id="out" class="ui-stack ui-stack--lg"></div>
+<p class="end">Example data, not advice about your car. The size on your tyre and in your car's papers counts.</p>
+</main>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id), M = (n) => ui.money(n).replace('.00', ''), esc = ui.escape;
+/* what we sell: name, what it is good at, price, sizes with the load and speed mark */
+const T = [
+ ['Corrin Tour 3', 'Quiet, lasts long', 119, { '205/55 R16': '91V', '195/65 R15': '91H', '185/65 R15': '88H', '225/45 R17': '94W' }], ['Corrin Sport', 'Short braking in the wet', 149, { '205/55 R16': '94W', '225/45 R17': '94Y', '225/40 R18': '92Y' }],
+ ['Maddox City', 'Low price, for short trips', 79, { '205/55 R16': '91V', '195/65 R15': '91T', '185/65 R15': '88T', '175/65 R14': '82T' }], ['Maddox All Season', 'Rain, cold and light snow', 134, { '205/55 R16': '94V', '195/65 R15': '95H', '225/45 R17': '94W' }],
+ ['Tarn Eco', 'Rolls easily, saves fuel', 128, { '205/55 R16': '91H', '195/65 R15': '91H', '185/65 R15': '88H', '215/60 R16': '95H' }], ['Tarn Trail', 'Gravel and road', 158, { '215/60 R16': '99H', '225/65 R17': '102H' }],
+ ['Tarn Van', 'For heavy loads', 145, { '215/60 R16': '103T', '195/65 R15': '95T' }], ['Corrin Quiet', 'The quietest we have', 172, { '205/55 R16': '91W', '225/45 R17': '91W', '225/40 R18': '92Y', '225/65 R17': '102H' }] ];
+const SPEED = { T: 190, H: 210, V: 240, W: 270, Y: 300 }, LOAD = { 82: 475, 88: 560, 91: 615, 92: 630, 94: 670, 95: 690, 99: 775, 102: 850, 103: 875 };
+const CARS = { 'Orla Compact': { '2018 or later': ['205/55 R16', '91V'], '2013 to 2018': ['195/65 R15', '91H'] }, 'Veno Hatch': { '2020 or later': ['225/45 R17', '91W'], '2012 to 2020': ['205/55 R16', '91V'] }, 'Tamar Estate 4x4': { '2017 or later': ['225/65 R17', '102H'] }, 'Pico Mini': { '2015 to 2020': ['185/65 R15', '88H'] } };
+const ALL = [...new Set(T.flatMap((t) => Object.keys(t[3])))].map((s) => s.match(/\d+/g)), PART = [['w', 'Width', '205', 'The first number, in mm'], ['p', 'Profile', '55', 'After the slash'], ['r', 'Rim', '16', 'After the R, in inches']];
+let v, mark, on, cart = {}, way = 'size', car, yr;
+const size = () => (v.w && v.p && v.r ? v.w + '/' + v.p + ' R' + v.r : ''), read = (m) => { const x = m && m.match(/^(\d+)([A-Z])$/); return x ? [+x[1], x[2]] : null; };
+/* the picture: each number is a button on the arc; empty ones show a question mark */
+function tyre() {
+  const at = (a, inner) => '<g transform="rotate(' + a + ' 310 430)">' + inner + '</g>', box = (k, a, w, t, l) => at(a, '<g class="num' + (on === k ? ' is-on' : '') + '" data-k="' + k + '"><text class="lab" x="310" y="34"' + (on === k ? ' style="fill:var(--on-rub)"' : '') + '>' + l + '</text><rect x="' + (310 - w / 2) + '" y="48" width="' + w + '" height="56" rx="8"/><text x="310" y="89" font-size="38">' + t + '</text></g>'), ch = (a, t, f) => at(a, '<text x="310" y="89" font-size="38"' + (f ? ' class="faint"' : '') + '>' + t + '</text>');
+  $('tyre').innerHTML = '<circle class="r1" cx="310" cy="430" r="424"/><circle class="tr" cx="310" cy="430" r="424" stroke-width="9" stroke-dasharray="3 15"/><circle class="r2" cx="310" cy="430" r="398" stroke-width="2"/><circle class="r2" cx="310" cy="430" r="312" stroke-width="2"/><circle class="rim" cx="310" cy="430" r="236"/><circle class="rim2" cx="310" cy="430" r="222"/>' + [-60, -30, 0, 30, 60].map((a) => at(a, '<path class="rim" d="M290 218h40l-8 130h-24z"/>')).join('')
+    + box('w', -24.200, 92, v.w || '?', 'Width') + ch(-15.200, '/') + box('p', -8.600, 66, v.p || '?', 'Profile') + ch(-.500, 'R') + box('r', 7.800, 66, v.r || '?', 'Rim') + at(23, '<g class="num' + (on === 'm' ? ' is-on' : '') + '" data-k="m"><text class="lab" x="310" y="34"' + (on === 'm' ? ' style="fill:var(--on-rub)"' : '') + '>Load and speed</text><rect x="262" y="48" width="96" height="56" rx="8"/><text x="310" y="89" font-size="38">' + (mark || '?') + '</text></g>') + '<g transform="rotate(-47 310 430)"><text class="faint" x="310" y="89" font-size="24">TUBELESS</text></g>';
+}
+function fields() {
+  $('three').innerHTML = PART.map(([k, l, , h], i) => { const ok = (o) => PART.every(([q], j) => q === k || !v[q] || o[j] === v[q]), list = [...new Set([...ALL.map((s) => s[i]), v[k]])].filter(Boolean).sort((a, b) => a - b), can = new Set(ALL.filter(ok).map((s) => s[i])); return '<div class="ui-field' + (on === k ? ' is-on' : '') + '"><label class="ui-label" for="f' + k + '">' + l + '</label><span class="ui-select"><select id="f' + k + '" data-k="' + k + '" aria-describedby="h' + k + '"><option value="">Choose</option>' + list.map((n) => '<option value="' + n + '"' + (v[k] === n ? ' selected' : '') + '>' + n + (can.has(n) ? '' : ', other size') + '</option>').join('') + '</select></span><p class="ui-help" id="h' + k + '">' + h + '</p></div>'; }).join('');
+}
+const help = () => { const m = read(mark); $('allh').textContent = m ? mark + ': each tyre carries ' + (LOAD[m[0]] || '?') + ' kg, up to ' + (SPEED[m[1]] || '?') + ' km/h. We show this or more.' : 'With the last part, such as 91V, we also check load and speed.'; };
+const enough = (m) => { const a = read(m), b = read(mark); if (!b) return ''; const w = []; if (a[0] < b[0]) w.push('carries less'); if (SPEED[a[1]] < SPEED[b[1]]) w.push('for lower speed'); return w.join(', '); };
+const card = (t, i, s, no) => { const n = cart[i + s] || 0; return '<li class="t"><svg class="pic" viewBox="0 0 170 100" aria-hidden="true"><g transform="translate(85 50)"><ellipse cx="10" rx="34" ry="42" fill="color-mix(in oklab, var(--on-rub) 22%, var(--rub))"/><ellipse cx="-6" rx="34" ry="42" fill="var(--rub)"/><ellipse cx="-8" rx="21" ry="27" fill="var(--surface-2)"/><ellipse cx="-8" rx="21" ry="27" fill="color-mix(in oklab, var(--on-rub) 76%, var(--rub))"/><path d="M-8-27V27M-28-9 12 9M-28 9 12-9" stroke="color-mix(in oklab, var(--on-rub) 50%, var(--rub))" stroke-width="4"/>' + Array.from({ length: 9 }, (_, k) => '<path d="M' + (28 + (k % 2 + i % 3)) + ' ' + (-32 + k * 8) + 'l' + (12 - Math.abs(k - 4) * 1.500) + ' ' + (i % 2 ? 3 : -3) + '" stroke="var(--surface-2)" stroke-width="2"/>').join('') + '</g></svg><div><h3>' + t[0] + '</h3><p>' + t[1] + '</p><p class="ok' + (no ? ' is-no' : '') + '">' + ui.icon(no ? 'alert' : 'check', 'sm') + '<span>' + s + ' ' + t[3][s] + (no ? ', ' + no : '') + '</span></p></div><div class="foot"><b>' + M(t[2]) + '<small>' + M(t[2] * 4) + ' for 4</small></b><button type="button" class="ui-btn' + (n ? ' ui-btn--done' : '') + '" data-add="' + i + '" id="add' + i + '">' + (n ? n + ' in cart' : 'Add 4') + '<span class="ui-sr"> ' + t[0] + '</span></button></div></li>'; };
+function list() {
+  const s = size(), fit = T.map((t, i) => [t, i]).filter(([t]) => t[3][s]).sort((a, b) => a[0][2] - b[0][2]), good = fit.filter(([t]) => !enough(t[3][s])), weak = fit.filter(([t]) => enough(t[3][s])), miss = PART.filter(([k]) => !v[k]);
+  $('sum').innerHTML = !s ? '<h2>' + (miss.length === 3 ? 'Copy three numbers from your old tyre' : 'Still missing: ' + miss.map((m) => m[1].toLowerCase()).join(' and ')) + '</h2>' : '<h2>' + (good.length ? good.length + (good.length === 1 ? ' tyre fits ' : ' tyres fit ') + s : 'No tyre in ' + s) + '</h2>' + (mark && good.length ? '<span class="ui-muted">' + mark + ' or more</span>' : '');
+  $('out').innerHTML = !s ? '<p class="ui-muted" style="max-width:60ch">They stand on the side of the tyre, in this order. Press a number in the picture to see which one it is.</p>' : (good.length ? '<ul class="list">' + good.map(([t, i]) => card(t, i, s)).join('') + '</ul>' : weak.length ? '' : '<div class="nil"><p>We do not sell this size. Is it copied right? The profile and the rim are easy to mix up.</p><button class="ui-btn" type="button" id="ask">Ask us to order it</button></div>') + (weak.length ? '<section class="weak"><div><h2>Right size, but below ' + mark + '</h2><p class="ui-muted">These carry less or are made for a lower speed than your old tyres.</p></div><ul class="list">' + weak.map(([t, i]) => card(t, i, s, enough(t[3][s]))).join('') + '</ul></section>' : '');
+}
+function draw() { tyre(); fields(); help(); list(); $('cartn').textContent = Object.values(cart).reduce((a, b) => a + b, 0); }
+const pick = (k) => { on = k; tyre(); document.querySelectorAll('#three .ui-field').forEach((f) => f.classList.toggle('is-on', f.contains($('f' + k)))); };
+$('three').addEventListener('change', (e) => { const k = e.target.dataset.k, n = e.target.value; v[k] = n; if (n && !ALL.some((s) => PART.every(([q], j) => !v[q] || s[j] === v[q]))) PART.forEach(([q]) => { if (q !== k) v[q] = ''; }); $('all').value = ''; $('alle').hidden = true; mark = ''; draw(); $('f' + k).focus(); });
+$('three').addEventListener('focusin', (e) => pick(e.target.dataset.k));
+$('tyre').addEventListener('click', (e) => { const g = e.target.closest('.num'); if (!g) return; if (way === 'car') swap('size'); g.dataset.k === 'm' ? $('all').focus() : $('f' + g.dataset.k).focus(); });
+$('all').addEventListener('focus', () => pick('m'));
+$('all').addEventListener('input', () => { const t = $('all').value.toUpperCase(), m = t.match(/(\d{3})\D{0,3}(\d{2})\D{0,4}(\d{2})(?!\d)\s*(\d{2,3}\s*[THVWY])?/); $('alle').hidden = true; $('all').removeAttribute('aria-invalid'); if (!m) return; [, v.w, v.p, v.r] = m; mark = (m[4] || '').replace(/\s/g, ''); draw(); });
+$('all').addEventListener('change', () => setTimeout(() => { const t = $('all').value.trim(), bad = t && !/\d{3}\D{0,3}\d{2}\D{0,4}\d{2}/.test(t); $('alle').hidden = !bad; $('all').toggleAttribute('aria-invalid', bad); if (bad) { $('all').setAttribute('aria-invalid', 'true'); $('alle').lastElementChild.textContent = 'Write it like 205/55 R16. It starts with three digits.'; } }, 250));
+$('out').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) { const i = b.dataset.add, k = i + size(), had = cart[k]; if (had) delete cart[k]; else cart[k] = 4; draw(); $('add' + i).focus(); ui.toast(had ? T[i][0] + ' taken out' : '4 × ' + T[i][0] + ' in your cart', { action: 'Undo', onAction() { had ? cart[k] = had : delete cart[k]; draw(); } }); } if (e.target.closest('#ask')) ui.toast('We look for ' + size() + ' and write to you by tomorrow'); });
+/* by car: it fills in the same three numbers */
+function cars() { $('car').innerHTML = '<option value="">Choose your car</option>' + Object.keys(CARS).map((c) => '<option' + (c === car ? ' selected' : '') + '>' + c + '</option>').join(''); $('yr').disabled = !car; $('yr').innerHTML = car ? Object.keys(CARS[car]).map((y) => '<option' + (y === yr ? ' selected' : '') + '>' + y + '</option>').join('') : '<option>Choose the car first</option>'; $('carnote').textContent = car ? 'It left the factory with ' + CARS[car][yr].join(' ') + '. Compare it with the side of your tyre: somebody may have changed the wheels.' : ''; }
+const byCar = () => { if (car) { [v.w, v.p, v.r] = CARS[car][yr][0].match(/\d+/g); mark = CARS[car][yr][1]; $('all').value = ''; } cars(); draw(); };
+$('car').addEventListener('change', () => { car = $('car').value; yr = car && Object.keys(CARS[car])[0]; byCar(); }); $('yr').addEventListener('change', () => { yr = $('yr').value; byCar(); });
+function swap(w) { way = w; [...$('way').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === w)); $('bySize').hidden = w !== 'size'; $('byCar').hidden = w !== 'car'; if (w === 'car') on = ''; cars(); draw(); }
+$('way').addEventListener('ui:change', (e) => swap(e.detail.value));
+document.addEventListener('ui:state', () => { const s = ui.state; cart = {}; car = yr = ''; mark = '91V'; on = 'w'; v = { w: '205', p: '55', r: '16' }; $('all').value = '205/55 R16 91V'; if (s !== 'default') { mark = ''; $('all').value = ''; }
+  if (s === 'nothing-yet') v = { w: '', p: '', r: '' }; if (s === 'one-missing') { v.p = ''; on = 'p'; } if (s === 'not-sold') { v = { w: '235', p: '35', r: '19' }; $('all').value = '235/35 R19'; on = ''; } if (s === 'by-car') { car = 'Veno Hatch'; yr = '2020 or later'; swap('car'); byCar(); return; } swap('size'); });
+})();
+</script>
+</body>
+</html>

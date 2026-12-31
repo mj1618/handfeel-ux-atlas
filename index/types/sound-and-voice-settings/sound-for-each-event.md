@@ -3,7 +3,7 @@
 
 One row for each event with its sound and its buzz. Two alike are pointed out.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, kitchens, clinics and teams where people react by ear.
@@ -72,5 +72,6 @@ Name on top, sound and buzz as two buttons below. The lists come up from the bot
 
 - [Notification matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/grid-of-kinds.md) in Notification preferences: A table: kinds of notifications down, channels across, a box where they meet.
 - [Alert sound list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/alert-sound-list.md): A list of sounds. Press one: it plays and it is chosen.
+- Alternative to [Volume for each source](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/volume-for-each-source.md): One main slider, then a slider and a mute button for music, voice, alerts and each person.
 - Alternative to [Small sounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/small-sounds.md) in Press, hover and vibration feedback: A short sound for sent, failed and something new, always with a switch.
 - Alternative to [Record your own vibration](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/record-a-vibration.md): Tap a rhythm on a large field, feel it again, and save it under a name.

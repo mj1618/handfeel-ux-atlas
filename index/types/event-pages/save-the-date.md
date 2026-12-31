@@ -85,3 +85,4 @@ The card fills the first screen with the calendar button in the middle. The addr
 - [Event invitation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-invitation-page.md): Somebody invites you by name; answer Yes, Maybe or No with one press.
 - [A page for each invited household](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/page-for-each-guest.md): A personal link shows only the parts you are invited to, with an answer for each person.
 - [Add to calendar button](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/add-to-calendar.md): One button opens a short menu: your web calendar, a calendar file, or follow all dates.
+- Alternative to [Event home before, during and after](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-fair-guides/before-during-after.md) in Trade fair and conference guides: One address, three pages: get ready before, what is on now during, write to people after.

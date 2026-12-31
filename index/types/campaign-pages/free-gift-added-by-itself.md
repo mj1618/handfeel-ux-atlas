@@ -3,7 +3,7 @@
 
 "Add $20 more and get a free wash bag." At that amount it goes into the basket by itself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One gift for everybody, and shops where orders end just below the limit.

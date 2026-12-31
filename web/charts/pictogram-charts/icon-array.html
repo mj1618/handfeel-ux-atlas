@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon array: people out of 100</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > * { min-width: 0; max-width: 100%; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  .both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-12); } .both.is-one { grid-template-columns: auto minmax(0, 1fr); align-items: center; } .is-one .crowd { width: 300px; } .is-one .crowd.is-many { width: 420px; }
+  .panel { display: grid; gap: var(--sp-4); align-content: start; } .panel h2 { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); }
+  .say { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--sp-2); } .say b { font-size: 40px; line-height: 44px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .say span { font-size: var(--fs-16); }
+  .crowd { display: block; width: 100%; max-width: 300px; height: auto; } .crowd.is-many { max-width: 420px; } .p0 { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .p1 { fill: var(--c2); } .p2 { fill: var(--c1); }
+  .key { display: grid; gap: var(--sp-5); } .key li { display: grid; grid-template-columns: 22px 56px minmax(0, 1fr); gap: var(--sp-2); align-items: center; font-size: var(--fs-16); line-height: 22px; } .key b { font-size: 32px; line-height: 36px; text-align: right; font-variant-numeric: tabular-nums; } .key svg { width: 20px; height: 34px; }
+  @media (max-width: 640px) { .both { gap: var(--sp-5); align-items: end; } .both.is-one { grid-template-columns: minmax(0, 1fr); } .is-one .crowd { width: 230px; } .is-one .crowd.is-many { width: 100%; } .say { display: block; } .say b, .say span { display: block; } .say span { font-size: var(--fs-14); line-height: 20px; } .panel { gap: var(--sp-3); } .tools .ui-segment, .tools .ui-select { width: 100%; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="man" viewBox="0 0 12 20"><circle cx="6" cy="3.2" r="2.9"/><path d="M6 7C3 7 1.4 8.7 1.4 11.2v3c0 .7.5 1.1 1.2 1.1h.5l.4 3.6c.1.6.5 1 1.1 1h2.8c.6 0 1-.4 1.1-1l.4-3.6h.5c.7 0 1.2-.4 1.2-1.1v-3C10.6 8.7 9 7 6 7z"/></symbol></svg>
+<main class="demo">
+  <header class="top"><div><h1 id="t"></h1></div><div class="tools">
+    <span class="ui-segment" id="how" role="group" aria-label="View"><button type="button" data-value="two" aria-pressed="true">Side by side</button><button type="button" data-value="one" aria-pressed="false">The difference</button></span>
+    <span class="ui-select"><select id="what" aria-label="Question"><option value="back">Clothes sent back</option><option value="lost">Lost parcels</option></select></span></div></header>
+  <div class="both" id="out"></div>
+</main>
+<script>
+/* An invented clothing shop with five branches. Every option of this type uses this shop. */
+  const $ = id => document.getElementById(id), num = n => n.toLocaleString('en-AU');
+  const ASK = {
+    back: { title: 'Who sends clothes back?', of: 100, cols: 10, a: ['Without the size guide', 15], b: ['With the size guide', 9], verb: 'send something back', less: 'send nothing back thanks to the guide', rest: 'send nothing back either way', still: 'send something back even so' },
+    lost: { title: 'Whose parcel gets lost?', of: 1000, cols: 40, a: ['Left at the door', 4], b: ['Handed over', 1], verb: 'lose a parcel', less: 'get it because it was handed over', rest: 'get it either way', still: 'lose it even so' } };
+  let what = 'back', how = 'two';
+
+  /* The marked people stand together at the top left. Scattered ones look like more. */
+  function crowd(ask, marks) {
+    const w = 14, h = 24, rows = ask.of / ask.cols; let s = '', i = 0;
+    marks.forEach(([n, cls]) => { s += `<g class="${cls}">`; for (let k = 0; k < n; k++, i++) s += `<use href="#man" x="${(i % ask.cols) * w + 1}" y="${Math.floor(i / ask.cols) * h + 2}" width="12" height="20"/>`; s += '</g>'; });
+    return `<svg class="crowd${ask.of > 100 ? ' is-many' : ''}" viewBox="0 0 ${ask.cols * w} ${rows * h}" aria-hidden="true">${s}</svg>`;
+  }
+  const man = cls => `<svg class="${cls}" viewBox="0 0 12 20" aria-hidden="true"><use href="#man"/></svg>`;
+
+  function draw() {
+    const ask = ASK[what], [a, b] = [ask.a[1], ask.b[1]];
+    $('t').textContent = ask.title; $('out').classList.toggle('is-one', how === 'one');
+    $('out').innerHTML = how === 'two'
+      ? [ask.a, ask.b].map(([name, n]) => `<section class="panel"><h2>${name}</h2><p class="say"><b>${n}</b><span>in ${num(ask.of)} ${n === 1 ? ask.verb.replace(/^\w+/, m => m + 's') : ask.verb}</span></p>${crowd(ask, [[n, 'p1'], [ask.of - n, 'p0']])}</section>`).join('')
+      : `${crowd(ask, [[b, 'p1'], [a - b, 'p2'], [ask.of - a, 'p0']])}<div class="panel"><h2>Out of ${num(ask.of)} customers</h2><ul class="key">${[[b, 'p1', ask.still], [a - b, 'p2', ask.less], [ask.of - a, 'p0', ask.rest]].map(([n, c, t]) => `<li>${man(c)}<b>${n}</b><span>${n === 1 ? t.replace(/^\w+/, m => m + 's') : t}</span></li>`).join('')}</ul></div>`;
+  }
+  $('how').addEventListener('ui:change', e => { how = e.detail.value; draw(); });
+  $('what').onchange = e => { what = e.target.value; draw(); };
+  document.addEventListener('ui:state', () => { how = ui.state === 'difference' ? 'one' : 'two'; what = ui.state === 'one-in-a-thousand' ? 'lost' : 'back'; $('what').value = what; $('how').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === how)); draw(); });
+</script>
+</body>
+</html>

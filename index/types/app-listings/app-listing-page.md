@@ -3,7 +3,7 @@
 
 Icon, name and Install at the top, large pictures of the app under it, then reviews.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: App stores, add-on directories and marketplaces where people see an app for the first time.
@@ -79,3 +79,5 @@ Icon and name, then Install at full width. The pictures are swiped sideways, one
 - [Versions and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/versions-and-reviews.md): Pick a version to see what changed, if it works for you, and what people say about it.
 - [App store listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/app-store-listing.md) in Download pages: The page in the store: icon, name, rating, and a row of pictures or a film that sells the app.
 - Alternative to [Package page](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/package-page.md) in Code package and project pages: Readme on the left; install command, downloads and signs of health on the right.
+- Alternative to [App store front page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/store-front-with-picks.md): Editors’ stories on top, then categories and charts. Install right from the list.
+- Alternative to [Game store page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/game-store-page.md): Trailer, “Runs well on this computer”, editions with add-ons, and reviews by hours played.

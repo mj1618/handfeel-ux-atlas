@@ -4,7 +4,7 @@
 Buy a file and get it at once, and again later.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: digital product page, digital downloads page, downloads store, digital store page, asset store page, stock media licence, licence choice, free sample, bundle, download manager, downloads list, downloads bubble, download shelf, download tray, holding space, parked files tray, purchased files, my downloads, available offline, kept for use without a net.
+8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: digital product page, digital downloads page, downloads store, digital store page, asset store page, stock media licence, licence choice, free sample, bundle, download manager, downloads list, downloads bubble, download shelf, download tray, holding space, parked files tray, purchased files, my downloads, available offline, kept for use without a net, stock photo website, stock image site, picture library, font shop website, asset store.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,11 +16,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your app makes or fetches large files while people work on: **Downloads pop-up in the top bar** (`downloads-pop-up`). The button in the bar shows how far it is, from every page.
 - If people look for a file from last week among many: **Downloads page by day** (`downloads-by-day`). They remember the day better than the name.
 - If people need files where there is no connection: **Files kept offline** (`offline-files`). They choose and check it before they leave.
+- If you sell hundreds of pictures, and the price depends on the use: **Pictures with a licence** (`pictures-with-a-licence`). People search by eye, and one question about the use gives the licence and the price.
 
 ## Compare
 
 | Option | Moment | First thing seen | Presses to the file | Works without sign-in | Many files |
 |---|---|---|---|---|---|
+| Pictures with a licence | Before buying | A wall of pictures | 3 with payment | Yes, link by email | Thousands, by search |
 | Digital product page with licence choice | Before buying | The goods and the licence | 3 with payment | Yes, link by email | One product |
 | Purchased files library | Months later | Newest version | 1 | No | Up to a hundred |
 | Downloads pop-up in the top bar | While it loads | Progress | 1 when finished | Yes | Last 24 hours |
@@ -31,37 +33,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Digital product page with licence choice (`digital-product-page`)
+### 1. Pictures with a licence (`pictures-with-a-licence`)
+
+Search a wall of pictures, then say where you will use one. That sets licence and price. Best for: Shops with many pictures, drawings, clips or sounds and prices by use. Avoid when: You sell a handful of files: a product page with a licence choice is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/pictures-with-a-licence.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/pictures-with-a-licence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/pictures-with-a-licence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/pictures-with-a-licence.html)
+
+### 2. Digital product page with licence choice (`digital-product-page`)
 
 Preview on the left; on the right say who will use it, pay, and download on the spot. Best for: Shops that sell files with a licence: icons, fonts, photos, templates, sounds, code. Avoid when: There is only one licence and one price: leave the choice out and show the price on the button.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/digital-product-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/digital-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/digital-product-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/digital-product-page.html)
 
-### 2. Purchased files library (`purchased-files`)
+### 3. Purchased files library (`purchased-files`)
 
 Everything you ever bought in one list, with a download button and new versions on top. Best for: Every shop that sells files, and every product whose customers come back for a file. Avoid when: Files are made once and never again needed, such as a ticket: send it by email and keep it with the order.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/purchased-files.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/purchased-files.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/purchased-files-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/purchased-files.html)
 
-### 3. Downloads pop-up in the top bar (`downloads-pop-up`)
+### 4. Downloads pop-up in the top bar (`downloads-pop-up`)
 
 A button in the bar fills up while files arrive; press it to open, pause or retry them. Best for: Web apps that make or fetch files themselves: exports, large pictures, videos, zip files. Avoid when: You only link to a file. The browser shows its own downloads, and a second list would say the same.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/downloads-pop-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/downloads-pop-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/downloads-pop-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/downloads-pop-up.html)
 
-### 4. Free sample first (`free-sample-first`)
+### 5. Free sample first (`free-sample-first`)
 
 Take a small part free, with no account, and buy the rest once it works for you. Best for: Goods people must try in their own work before they trust them: icons, fonts, templates, sounds, course chapters. Avoid when: The thing cannot be split, or a small part already does the whole job.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/free-sample-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/free-sample-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/free-sample-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/free-sample-first.html)
 
-### 5. Files kept offline (`offline-files`)
+### 6. Files kept offline (`offline-files`)
 
 Switch on the files you want without internet, and see which ones are ready. Best for: Field staff, travellers and sales people who open the same files where the connection is bad. Avoid when: Everything is small: keep the recent files offline by yourself and show only the state.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/offline-files.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/offline-files.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/offline-files-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/offline-files.html)
 
-### 6. Bundle you can take apart (`bundle`)
+### 7. Bundle you can take apart (`bundle`)
 
 Several files at one lower price; untick what you do not need and the price follows. Best for: Shops with a handful of files that belong together, bought by the same kind of customer. Avoid when: The files have nothing to do with each other, or there are more than about ten.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/bundle.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/bundle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/bundle-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/bundle.html)
 
-### 7. Downloads page by day (`downloads-by-day`)
+### 8. Downloads page by day (`downloads-by-day`)
 
 Every download on one page under Today, Yesterday and older dates, with a search. Best for: Products where people download many files and look for one from last week: reports, exports, invoices, pictures. Avoid when: A few files a month. The purchased files library or the pop-up is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/downloads-by-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/downloads-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/previews/downloads-by-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/digital-downloads/downloads-by-day.html)
@@ -81,6 +88,6 @@ Every download on one page under Today, Yesterday and older dates, with a search
 
 ## Often used with it
 
-[Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Licence keys and activation](https://mj1618.github.io/handfeel-ux-atlas/index/types/licence-keys.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [File and document lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Book and author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-pages.md), [Data saver](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-saver.md)
+[Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Licence keys and activation](https://mj1618.github.io/handfeel-ux-atlas/index/types/licence-keys.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [File and document lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Personal photo libraries](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md), [Book and author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-pages.md), [Data saver](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-saver.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=digital-downloads. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads.json

@@ -3,7 +3,7 @@
 
 What you tick gathers in a panel beside the list and stays there through every search and page.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Picking records one search at a time: orders for a pick-up, contacts for an invitation, papers to read, photos to send

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose where files are kept</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; text-wrap: pretty; } ul, ol { padding: 0; list-style: none; } fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend { padding: 0; }
+.h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+#msg:empty { display: none; } .ui-page { margin-inline: auto; } [tabindex="-1"]:focus { outline: none; }
+.places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; } .places .ui-badge { justify-self: start; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 24px 40px; align-items: start; } .cols .ui-fields { margin-top: 12px; }
+.test { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 14px; } .test li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 10px; align-items: start; padding: 7px 0; } .test li .sub { font-variant-numeric: tabular-nums; } .test li p { grid-column: 2 / -1; } .test .ok .ui-icon { color: var(--good); } .test .no .ui-icon { color: var(--bad); } .test .no b { color: var(--bad); } .test b { font-weight: var(--fw-regular); } .test .no b { font-weight: var(--fw-strong); }
+.dot { width: 8px; height: 8px; margin: 6px; border: 1.5px solid var(--line-field); border-radius: 50%; }
+.old { display: grid; gap: 12px; } .end { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.move { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .places { grid-template-columns: minmax(0, 1fr); gap: 8px; } .test { padding: 16px; } .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:960px">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Storage</a></li><li aria-current="page">Where files are kept</li></ol></nav><div class="ui-pagehead__title"><h1 id="t" tabindex="-1">Where files are kept</h1></div><p class="ui-pagehead__lead">Pictures, documents and videos. Orders and customers stay in our database.</p></header>
+  <div id="msg"></div>
+  <form id="f" class="ui-stack ui-stack--lg" novalidate>
+    <fieldset><legend class="h2">Keep files in</legend><div class="places">
+      <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="ours"><span class="ui-choice__text"><b>Our storage</b><span class="ui-small ui-muted">Nothing to set up. In your plan, up to 100 GB.</span><span class="ui-badge" id="now-ours">Used now, 91.4 GB</span></span></label>
+      <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="bucket"><span class="ui-choice__text"><b>Your own bucket</b><span class="ui-small ui-muted">Any S3-compatible provider. You pay them, no limit here.</span><span class="ui-badge" id="now-bucket" hidden>Used now</span></span></label>
+      <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="server"><span class="ui-choice__text"><b>Your own server</b><span class="ui-small ui-muted">Over SFTP. Files open as fast as your line.</span></span></label></div></fieldset>
+    <div class="cols" id="own"><section aria-labelledby="ch"><h2 class="h2" id="ch"></h2><div class="ui-fields" id="fields"></div></section>
+      <section class="test" aria-labelledby="th"><h2 class="h2" id="th">Test with a real file</h2><ul id="checks"></ul><button class="ui-btn" type="button" id="try">Test the connection</button><p class="sub" id="say" role="status"></p></section></div>
+    <fieldset class="old" id="old"><legend class="h2" style="margin-bottom:12px">The 18,206 files you have already</legend><div class="ui-choices">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="move" checked><span class="ui-choice__text"><span>Move them too</span><span class="ui-small ui-muted">91.4 GB, about 3 hours in the background. Links keep working and everybody can go on.</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="stay"><span class="ui-choice__text"><span>Leave them where they are</span><span class="ui-small ui-muted">Only new files go to the new place. The old ones still count towards your 100 GB.</span></span></label></div></fieldset>
+    <div class="end" id="end"><button class="ui-btn ui-btn--primary" id="use"></button><p class="sub" id="why"></p></div>
+  </form>
+  <section id="moving" class="move" aria-labelledby="mh" hidden><h2 class="h2" id="mh" tabindex="-1"></h2><progress class="ui-progress ui-progress--thick" id="pr" max="18206" aria-label="Files moved"></progress><p class="ui-num" id="pn"></p><p class="sub">New files go to the new place already. Our copies stay for 30 days, so you can come back.</p><div class="end"><button class="ui-btn" type="button" id="pause">Pause</button><button class="ui-btn ui-btn--ghost" type="button" id="back">Stop and go back to our storage</button></div></section>
+</main>
+<script>
+{
+  /* The same workspace in every option of this type: Marlow Supply, 91.4 GB of files, on a Monday afternoon */
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], I = ui.icon;
+  const field = (id, label, val, cls = '', hint = '', more = '') => `<div class="ui-field ${cls}"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${val}" autocomplete="off" spellcheck="false"${hint ? ` aria-describedby="${id}-h"` : ''} ${more}>${hint ? `<p class="ui-help" id="${id}-h">${hint}</p>` : ''}</div>`;
+  const F = { bucket: ['Your bucket', field('ad', 'Address of the provider', 'https://s3.sydney.stowage.example') + field('bu', 'Bucket', 'marlow-files', 'is-half') + field('re', 'Region', 'ap-sydney', 'is-half') + field('ke', 'Access key', 'MARLOW-FILES-APP', 'is-half') + field('se', 'Secret key', '', 'is-half', 'Saved. We never show it again.', 'type="password" placeholder="Unchanged"')],
+    server: ['Your server', field('ad', 'Server', 'files.marlow.example', 'is-half') + field('bu', 'Folder', '/uploads/workspace', 'is-half') + field('ke', 'User name', 'workspace', 'is-half') + field('se', 'Password', '', 'is-half', 'Saved. We never show it again.', 'type="password" placeholder="Unchanged"')] };
+  const STEP = [['Reach it', 0.2], ['Save a small file', 0.4], ['Read it back', 0.3], ['Open it by a link', 0.5], ['Delete it again', 0.2]];
+  let used, w, at, bad, busy, timer, n, paused;
+  const checks = () => { $('#checks').innerHTML = STEP.map(([t, s], i) => { const no = bad && at === i, ok = i < at; return `<li class="${no ? 'no' : ok ? 'ok' : ''}">${no ? I('x-circle') : ok ? I('check') : busy && i === at ? '<span class="ui-spinner ui-spinner--sm"></span>' : '<span class="dot"></span>'}<b>${t}<span class="ui-sr">${no ? ': failed' : ok ? ': works' : ': not tested'}</span></b><span class="sub">${ok ? s + ' s' : ''}</span>${no ? `<p class="sub">${bad}</p>` : ''}</li>`; }).join('');
+    const ok = at === STEP.length, b = $('#try'); b.textContent = ok || bad ? 'Test again' : 'Test the connection'; busy ? b.setAttribute('aria-busy', 'true') : b.removeAttribute('aria-busy');
+    $('#say').textContent = busy ? '' : ok ? 'Works. Tested just now.' : bad ? 'Nothing has changed: files still go to our storage.' : 'Takes a few seconds. Changes nothing yet.';
+    const own = w !== 'ours', go = $('#use'); $('#own').hidden = !own; $('#old').hidden = !own || w === used || !ok; go.disabled = own ? !ok : w === used; $('#end').hidden = w === used; go.textContent = w === 'ours' ? 'Go back to our storage' : w === 'bucket' ? 'Use this bucket' : 'Use this server'; $('#why').textContent = own && !ok ? 'Possible when the test has passed' : ''; };
+  const pick = (v) => { w = v; at = 0; bad = ''; clearTimeout(timer); busy = false; if (F[v]) { $('#ch').textContent = F[v][0]; $('#fields').innerHTML = F[v][1]; } checks(); };
+  const test = () => { const blank = $$('#fields input').find((i) => !i.value.trim() && i.id !== 'se'); if (blank) { blank.setAttribute('aria-invalid', 'true'); blank.focus(); $('#say').textContent = 'Fill in the empty field first'; return; }
+    at = 0; bad = ''; busy = true; checks(); const go = () => { timer = setTimeout(() => { if (at === 0 && /\s/.test($('#ad').value.trim())) { bad = 'No answer from this address. Check it for spaces and typing slips.'; busy = false; return checks(); } if (at === 1 && !/^\/?(marlow-files|uploads)/.test($('#bu').value.trim())) { bad = `There is no “${ui.escape($('#bu').value.trim())}”, or this key may not see it.`; busy = false; return checks(); } at++; if (at === STEP.length) { busy = false; checks(); ui.say('The test has passed'); return; } checks(); go(); }, 420); }; go(); };
+  const num = (x) => x.toLocaleString('en-AU');
+  const tick = () => { const done = n >= 18206; $('#pr').value = n; $('#pn').textContent = done ? 'All 18,206 files are moved and compared' : `${num(n)} of 18,206 files, ${(n / 18206 * 91.4).toFixed(1)} of 91.4 GB. ${paused ? 'Paused' : `About ${Math.max(1, Math.round((1 - n / 18206) * 180))} minutes left`}`; $('#pause').textContent = paused ? 'Go on' : 'Pause'; $('#pause').hidden = done; $('#mh').textContent = done ? 'Your files are in your own storage' : `Moving to ${used === 'server' ? 'your server' : 'your bucket'}`; clearTimeout(timer); if (!done && !paused) timer = setTimeout(() => { n = Math.min(18206, n + 97); tick(); }, 700); };
+  const move = (from) => { n = from; paused = false; $('#f').hidden = true; $('#moving').hidden = false; tick(); };
+  const marks = () => { $('#now-ours').hidden = used !== 'ours'; $('#now-bucket').hidden = used !== 'bucket'; };
+  $('#f').addEventListener('input', (e) => { if (!e.target.closest('#fields')) return; e.target.removeAttribute('aria-invalid'); if (at || bad || busy) { clearTimeout(timer); busy = false; at = 0; bad = ''; checks(); } });
+  $('#f').addEventListener('change', (e) => { if (e.target.name === 'w') pick(e.target.value); });
+  $('#try').addEventListener('click', () => { if (!busy) test(); });
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); if ($('#use').disabled || $('#end').hidden) return; const all = $('[name=o]:checked').value === 'move'; if (w === 'ours') { used = 'ours'; marks(); $('#msg').innerHTML = ''; checks(); return ui.toast('New files go to our storage again'); } used = w; marks(); if (all) { move(0); $('#mh').focus(); } else { $('#msg').innerHTML = `<div class="ui-alert ui-alert--good" tabindex="-1">${I('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">New files go to ${w === 'bucket' ? 'your bucket' : 'your server'}</p><p>18,206 older files stay with us. You can move them later.</p></div></div>`; checks(); $('#msg').firstChild.focus(); } });
+  $('#pause').addEventListener('click', () => { paused = !paused; tick(); }); $('#back').addEventListener('click', () => { clearTimeout(timer); used = 'ours'; marks(); $('#moving').hidden = true; $('#f').hidden = false; $('[name=w][value=ours]').checked = true; pick('ours'); $('#t').focus(); ui.toast('Files go to our storage again. Nothing was lost.'); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); $('#moving').hidden = true; $('#f').hidden = false; $('#msg').innerHTML = ''; used = s === 'storage-lost' || s === 'moving' ? 'bucket' : 'ours'; marks(); const v = s === 'our-storage' ? 'ours' : 'bucket'; $(`[name=w][value=${v}]`).checked = true; pick(v);
+    if (s === 'default') at = 5; if (s === 'test-failed') { at = 1; bad = 'Refused. This key may read but not write. Allow “write objects” for it at your provider, then test again.'; }
+    if (s === 'storage-lost') { at = 0; bad = 'The key is not accepted since 1:52 pm. It was probably replaced at your provider.'; $('#msg').innerHTML = `<div class="ui-alert ui-alert--bad">${I('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Files cannot be opened since 1:52 pm</p><p>23 new uploads wait with us and go over by themselves when it works again.</p></div></div>`; } checks(); if (s === 'storage-lost') $('#say').textContent = 'We try again every 5 minutes.'; if (s === 'moving') move(6120); });
+}
+</script>
+</body>
+</html>

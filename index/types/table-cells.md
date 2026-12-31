@@ -4,7 +4,7 @@
 Show each kind of value in a table so that it can be read and compared at a glance.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: table cell types, cell types, column types, cell renderer, cell formatting, table cell content, data cell, avatar cell, status cell, date cell, currency cell, link cell, data bar, in-cell bar, truncated cell, empty value, null value, overflow count.
+7 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: table cell types, cell types, column types, cell renderer, cell formatting, table cell content, data cell, avatar cell, status cell, date cell, currency cell, link cell, data bar, in-cell bar, truncated cell, empty value, null value, overflow count, cell value panel, value viewer, large value viewer, cell detail panel, long text viewer, JSON in cell, cell inspector, picture in a cell, expand cell.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a column holds notes, descriptions or file names: **Long text cut off (truncated cell)** (`long-text-cut-off`). Rows stay one height, and the whole text is one press away.
 - If one record has several people, tags or linked records: **Several items and +N** (`several-things-plus-more`). The row stays one line, and +4 opens the full list.
 - If people look for the largest, the smallest or what is over a limit: **Number with a bar (data bar)** (`number-with-a-bar`). Lengths are compared faster than digits, and the exact number stays.
+- If cells hold whole pages of text, code or pictures, and people read one after the other: **Whole value of a cell in a panel** (`whole-value-in-a-panel`). The panel stays open and follows from cell to cell, with room for paragraphs, folded code and a large picture.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Long text cut off (truncated cell) | Notes, descriptions, file names | Only the start | One line, or your choice | To read it all | Rarely useful | Text gets the full width |
 | Several items and +N | People, tags, linked records | The first few | One line | To see the rest | By number of items | More fits per line |
 | Number with a bar (data bar) | Comparing sizes | Yes, plus its size | One line | None | Turns into a chart | Bars stand under labels |
+| Whole value of a cell in a panel | Very long text, code, pictures | Yes, in the panel | One line | One, then it follows | Rarely useful | Panel from the bottom |
 
 ## Options
 
@@ -59,6 +61,11 @@ The first few people, tags or links, then a button such as +4 that opens the ful
 A bar behind or beside each number shows its size, so the column reads like a chart. Best for: Sales by customer, budget used, profit by project, stock: finding the big ones and the ones over a limit. Avoid when: Numbers are looked up one at a time, or differ so little that all bars look the same.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/number-with-a-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/previews/number-with-a-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/previews/number-with-a-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/number-with-a-bar.html)
 
+### 7. Whole value of a cell in a panel (`whole-value-in-a-panel`)
+
+A side panel shows the whole text, code or picture of the cell, and follows as you move. Best for: Columns with long texts, JSON, logs, code or pictures: query results, imports, support tools, content lists. Avoid when: The text has two or three sentences: let it open in place, that costs no room.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/whole-value-in-a-panel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/previews/whole-value-in-a-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/previews/whole-value-in-a-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-cells/whole-value-in-a-panel.html)
+
 ## Pitfalls
 
 - Numbers on the left or centred. Put them on the right with equal decimals and tabular digits, and the heading on the right too.
@@ -72,9 +79,10 @@ A bar behind or beside each number shows its size, so the column reads like a ch
 - Icons without words. A red dot does not say late.
 - Wrapping some cells of a column and cutting others.
 - Making the whole row a link and putting buttons in it: one press then has two meanings.
+- A panel that takes the focus when it opens, so the arrow keys no longer move through the table.
 
 ## Often used with it
 
-[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Toolbars over tables and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Rules for what goes into a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-validation.md)
+[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Toolbars over tables and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Rules for what goes into a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-validation.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=table-cells. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.json

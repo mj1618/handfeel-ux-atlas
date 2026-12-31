@@ -3,7 +3,7 @@
 
 Pick a date, change the amounts, and choose: only this day, or every week from now on.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Standing orders and boxes that differ now and then: a party, a public holiday, a quiet week

@@ -3,7 +3,7 @@
 
 Staff side: every yes and no of a person with date, place and the exact text they saw.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, clinics, schools and newsletters that need consent and may have to show it.

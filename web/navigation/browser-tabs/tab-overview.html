@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab overview: every open tab as a small picture, with search and groups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { list-style: none; padding: 0; }
+  .fav { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: var(--surface); border: 1px solid var(--line-press); font-size: 10px; line-height: 1; font-weight: var(--fw-strong); color: var(--text); }
+  .strip { flex: none; display: flex; align-items: flex-end; gap: 2px; padding: 8px 12px 0; background: var(--surface-2); overflow-x: auto; scrollbar-width: none; }
+  .tabw { position: relative; flex: 1 1 170px; min-width: 40px; max-width: 200px; display: flex; align-items: center; height: 40px; border-radius: var(--r-md) var(--r-md) 0 0; color: var(--text); }
+  .tabw:hover { background: var(--wash-2); } .tabw.is-on { background: var(--surface); min-width: 132px; }
+  .tb { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 11px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; border-radius: inherit; }
+  .tb > span:last-child { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, currentColor calc(100% - 14px), transparent); } .is-on .tb { font-weight: var(--fw-medium); }
+  .tb:focus-visible, .chip:focus-visible { outline-offset: -3px; }
+  .tabw .x { flex: none; width: 26px; height: 26px; min-height: 0; min-width: 0; margin-right: 6px; padding: 0; display: none; } .tabw:hover .x, .tabw:focus-within .x, .tabw.is-on .x { display: inline-grid; place-items: center; }
+  .bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .addr { flex: 1; min-width: 0; height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 18px; background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); } .addr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .view { flex: 1; min-height: 0; overflow: auto; background: var(--surface); }
+  .pg { max-width: 760px; margin-inline: auto; padding: 36px 32px 48px; font-size: var(--fs-16); line-height: 24px; color: var(--text); } .pg-site { font-size: var(--fs-14); color: var(--text-muted); } .pg-h { margin: 6px 0 8px; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; } .pg-p { color: var(--text-muted); margin-bottom: 22px; }
+  .pg-row { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); } .pg-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .pg-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } .pg-cards > div > i { display: grid; place-items: center; height: 120px; margin-bottom: 10px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); color: var(--accent); } .pg-cards .ui-icon { width: 40px; height: 40px; } .pg-cards b, .pg-cards small { display: block; } .pg-cards small { font-size: var(--fs-14); color: var(--text-muted); }
+  .pg-bars { display: flex; align-items: flex-end; gap: 14px; height: 190px; border-bottom: 1px solid var(--line-press); } .pg-bars i { flex: 1; height: calc(var(--v) * 1%); background: color-mix(in oklab, var(--accent) 65%, var(--surface)); border-radius: 3px 3px 0 0; }
+  .pg-cal { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--line); border-width: 1px 0 0 1px; } .pg-cal span { height: 46px; padding: 4px 8px; border: 1px solid var(--line); border-width: 0 1px 1px 0; font-size: var(--fs-14); } .pg-cal .m { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); font-weight: var(--fw-strong); }
+  .pg p + p.pg-t { margin-top: 14px; }
+  .th { display: block; position: relative; overflow: hidden; background: var(--surface); } .th-in { position: absolute; left: 0; top: 0; width: 640px; transform-origin: 0 0; transform: scale(var(--k, .4)); pointer-events: none; } .th .pg { padding: 26px 32px; max-width: none; }
+  .none { display: grid; justify-items: center; gap: 8px; padding: 64px 24px; text-align: center; } .none p { color: var(--text-muted); max-width: 44ch; }
+  @media (max-width: 640px) { .strip { padding-inline: 8px; } .bar { padding-inline: 12px; } .pg { padding: 24px 16px 40px; } .pg-h { font-size: 24px; line-height: 30px; } .th .pg-h { font-size: 28px; line-height: 36px; } .view .pg:not(.th .pg) .pg-cards { grid-template-columns: minmax(0, 1fr); } .tabw .x { width: 32px; height: 32px; } }
+  .head { flex: none; display: flex; align-items: center; gap: 16px; padding: 16px 24px 12px; } .head .ui-control { flex: 0 1 380px; } .head h1 { font-size: var(--fs-20); line-height: 28px; white-space: nowrap; } .head .end { margin-left: auto; }
+  .filt { flex: none; display: flex; gap: 8px; padding: 0 24px 14px; overflow-x: auto; scrollbar-width: none; } .filt .ui-btn { flex: none; } .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--g); }
+  .over { flex: 1; min-height: 0; overflow: auto; background: var(--bg); border-top: 1px solid var(--line); padding: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px 20px; }
+  .card { position: relative; min-width: 0; } .card .th { aspect-ratio: 16 / 10; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .card:hover .th { border-color: var(--text-muted); } .card.is-on .th { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .card .nm { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 4px 2px 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .card .nm::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } .card .nm:focus-visible { outline: 0; } .card .nm:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; } .card .nm .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card .x { position: absolute; top: 8px; right: 8px; z-index: 1; border-radius: 50%; background: var(--surface); } .hit { padding: 0 2px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  #one { display: flex; flex-direction: column; flex: 1; min-height: 0; } #one[hidden], #all[hidden] { display: none; } #all { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .open-in { animation: grow var(--dur-2) var(--ease-out); } @keyframes grow { from { transform: scale(.94); opacity: .4; } } @media (prefers-reduced-motion: reduce) { .open-in { animation: none; } }
+  @media (max-width: 640px) { .head { flex-wrap: wrap; gap: 8px 12px; padding: 12px 16px; } .head .ui-control { order: 3; flex: 1 1 100%; } .filt { padding: 0 16px 12px; } .over { padding: 16px 12px 24px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } .card .th { aspect-ratio: 4 / 5; } .card .x { top: 4px; right: 4px; } .card .nm { font-size: var(--fs-14); } }
+</style>
+</head>
+<body>
+<main id="all"><div class="head"><h1 id="h">15 open tabs</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Search open tabs" aria-label="Search open tabs" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn end" id="done">Done</button></div>
+<div class="filt" id="filt" role="group" aria-label="Groups"></div><div class="over" id="over"></div></main>
+<div id="one" hidden><div class="bar"><div class="addr"><span id="addr"></span></div><button class="ui-btn" id="show" data-ui-key="alt+shift+a" data-ui-tip="All open tabs"><i data-ui-icon="grid"></i><span id="cnt"></span></button></div><main class="view" id="view" tabindex="-1"></main></div>
+<script>
+  const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], esc = ui.escape;
+  /* id, group it belongs to, site, address, title, heading, line under it, kind of page, content */
+  const TABS = [
+    ['lap1', 'lap', 'Norwood Laptops', 'norwood.example/business/14-inch', '14-inch business laptops', '14-inch business laptops', 'In stock, delivered in 3 days.', 'cards', [['laptop', 'Norwood 14 Pro', '$1,890'], ['laptop', 'Norwood 14', '$1,420'], ['laptop', 'Norwood 14 Lite', '$1,180']]],
+    ['lap2', 'lap', 'Tessera IT', 'tessera.example/quotes/q-1182', 'Quote Q-1182 for 6 laptops', 'Quote Q-1182', 'For Pell and Rowe. Good until 8 January.', 'rows', [['6 laptops, 14 inch', '$8,940.00'], ['6 docks', '$1,314.00'], ['Set-up at your office', '$480.00'], ['Total', '$10,734.00']]],
+    ['lap3', 'lap', 'Desk and Device', 'deskanddevice.example/reviews/laptops', 'Best laptops for small offices', 'The best laptops for small offices', 'Nine laptops, used for a month each.', 'text', ['The one most people should buy weighs 1.3 kg, runs for eleven hours and costs less than the big names. Its keyboard is the best here.', 'If your team works at a desk all day, spend the money on a good screen and take the cheaper laptop.']],
+    ['lap4', 'lap', 'Sheets', 'sheets.example/budget-2027', 'IT budget 2027', 'IT budget 2027', 'Planned and spent, by quarter.', 'rows', [['Laptops', '$11,000'], ['Phones', '$3,200'], ['Software', '$9,600'], ['Repairs', '$1,500']]],
+    ['dec1', 'dec', 'Harbour Books', 'harbourbooks.example/invoices/overdue', 'Overdue invoices', 'Overdue invoices', '3 customers owe $6,512.40.', 'rows', [['Bellbird Primary School', '$4,290.00'], ['Okafor and Daughters', '$1,310.40'], ['Merri Creek Dental', '$912.00']]],
+    ['dec2', 'dec', 'Harbour Books', 'harbourbooks.example/invoices/2046', 'INV-2046 Bellbird Primary School', 'INV-2046', 'Bellbird Primary School. 9 days late.', 'rows', [['120 exercise books', '$1,140.00'], ['40 desk lamps', '$2,760.00'], ['Delivery', '$390.00'], ['Total', '$4,290.00']]],
+    ['dec3', 'dec', 'Coastline Bank', 'coastline.example/accounts/business', 'Business account', 'Business account', '$48,210.66 available', 'rows', [['Okafor and Daughters', '+$655.20'], ['Parcel post', '−$214.80'], ['Wages', '−$12,480.00'], ['Card sales', '+$3,918.35']]],
+    ['dec4', 'dec', 'Small Shop Guide', 'smallshopguide.example/late-payment', 'How to ask for a late payment', 'How to ask for a late payment', 'Four short emails you can copy.', 'text', ['Write on the first day it is late. Most people forgot, and a friendly line with the invoice attached is enough.', 'After a week, phone. After two, say what happens next and on which day.']],
+    ['team1', 'team', 'Merri Venues', 'merrivenues.example/meeting-rooms', 'Meeting rooms for 20 people', 'Meeting rooms for 20 people', 'Free on Friday 12 March.', 'cards', [['building', 'Garden room', '$380 a day'], ['building', 'Loft', '$450 a day'], ['building', 'Boat shed', '$520 a day']]],
+    ['team2', 'team', 'Olive and Thyme', 'oliveandthyme.example/catering', 'Catering menu', 'Lunch for groups', 'From 10 people, ordered 3 days ahead.', 'rows', [['Sandwich lunch', '$16 each'], ['Salad and pie', '$21 each'], ['Hot lunch', '$28 each']]],
+    ['team3', 'team', 'Calendar', 'calendar.example/2027/march', 'March 2027', 'March 2027', 'Team day on Friday 12.', 'cal', 12],
+    ['team4', 'team', 'Regional Trains', 'regionaltrains.example/geelong', 'Trains to Geelong', 'Trains to Geelong', 'Friday 12 March, from the city.', 'rows', [['8:10 am', 'arrives 9:12 am'], ['8:30 am', 'arrives 9:34 am'], ['8:50 am', 'arrives 9:52 am']]],
+    ['mail', '', 'Mail', 'mail.example/inbox', 'Inbox', 'Inbox', '3 new', 'rows', [['Tessera IT', 'Your quote Q-1182'], ['Ailsa McKinnon', 'Lunch on the 12th?'], ['Merri Venues', 'The loft is on hold for you']]],
+    ['shop', '', 'Pell and Rowe', 'pellrowe.example/admin/sales', 'Sales this week', 'Sales this week', '$9,204 so far, $8,870 last week.', 'bars', [54, 62, 48, 90, 76, 40, 22]],
+    ['track', '', 'Parcel Post', 'parcelpost.example/track/pr40218', 'Track parcel PR40218', 'On its way', 'Arrives tomorrow before 1 pm.', 'rows', [['Picked up', 'Sun 27 Dec'], ['Sorted in Melbourne', 'Today, 6:12 am'], ['With the driver', 'Tomorrow']]]
+  ].map(([id, g, site, url, title, h, p, kind, c]) => ({ id, g, site, url, title, h, p, kind, c }));
+  const T = (id) => TABS.find((t) => t.id === id);
+  const GROUPS = { lap: { name: 'New laptops', c: 1 }, dec: { name: 'Late invoices', c: 2 }, team: { name: 'Team day', c: 6 } };
+  const fav = (t) => `<span class="fav" aria-hidden="true">${esc(t.site[0])}</span>`;
+  const inside = (t) => t.kind === 'rows' ? t.c.map((r) => `<div class="pg-row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')
+    : t.kind === 'cards' ? `<div class="pg-cards">${t.c.map((r) => `<div><i>${ui.icon(r[0])}</i><b>${esc(r[1])}</b><small>${esc(r[2])}</small></div>`).join('')}</div>`
+    : t.kind === 'bars' ? `<div class="pg-bars">${t.c.map((v) => `<i style="--v:${v}"></i>`).join('')}</div>`
+    : t.kind === 'cal' ? `<div class="pg-cal">${Array.from({ length: 28 }, (_, i) => `<span${i + 1 === t.c ? ' class="m"' : ''}>${i + 1}</span>`).join('')}</div>`
+    : t.c.map((x) => `<p class="pg-t">${esc(x)}</p>`).join('');
+  const page = (t, main) => `<div class="pg"><p class="pg-site">${esc(t.site)}</p><${main ? 'h1' : 'div'} class="pg-h">${esc(t.h)}</${main ? 'h1' : 'div'}><p class="pg-p">${esc(t.p)}</p>${inside(t)}</div>`;
+  const thumb = (t) => `<div class="th" aria-hidden="true"><div class="th-in">${page(t)}</div></div>`;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  let tabs, on = 'lap2', g = 'all', q = '';
+  const many = () => [...TABS, ...Array.from({ length: 33 }, (_, i) => ({ ...TABS[(i * 4 + 5) % 15], id: 'm' + i, title: TABS[(i * 4 + 5) % 15].title + `, page ${Math.floor(i / 15) + 2}` }))];
+  const words = (t) => [t.title, t.site, t.url, t.h, t.p, ...(Array.isArray(t.c) ? t.c.flat().map(String) : [])];
+  const found = () => tabs.filter((t) => (g === 'all' || t.g === g) && ui.matches(words(t).join(' '), q));
+  const hit = (t) => { if (!q.trim() || ui.matches(t.title, q)) return ''; const w = words(t).slice(1).find((x) => ui.matches(x, q)) || t.site; return `<p class="hit">${ui.mark(w.length > 60 ? '...' + w.slice(Math.max(0, w.toLowerCase().indexOf(q.trim().split(' ')[0].toLowerCase()) - 16)).slice(0, 48) + '...' : w, q)}</p>`; };
+  function cards() {
+    const l = found();
+    $('#over').innerHTML = !tabs.length ? `<div class="none"><h2 class="ui-title">No tabs open</h2><p>Everything you close stays here until you leave.</p><button class="ui-btn ui-btn--primary" id="again">Open the last 15 again</button></div>` : l.length ? `<div class="grid">${l.map((t) => `<div class="card${t.id === on ? ' is-on' : ''}" data-t="${t.id}">${thumb(t)}<button class="nm" data-go="${t.id}"${t.id === on ? ' aria-current="true"' : ''}>${fav(t)}<span class="t">${ui.mark(t.title, q)}</span></button>${hit(t)}<button class="ui-btn ui-btn--sm ui-btn--icon x" data-x="${t.id}" aria-label="Close ${esc(t.title)}">${ui.icon('x', 'sm')}</button></div>`).join('')}</div>` : `<div class="none"><h2 class="ui-title">No open tab has “${esc(q.trim())}”</h2><p>Titles, addresses and the text on each page were searched${g === 'all' ? '' : `, in ${esc(GROUPS[g].name)} only`}.</p><button class="ui-btn" id="clear">Show all tabs</button></div>`;
+    $('#h').textContent = q.trim() ? `${l.length} of ${plural(tabs.length, 'tab')}` : plural(tabs.length, 'open tab'); fit();
+  }
+  function chips() { $('#filt').innerHTML = [['all', 'All', tabs.length], ...Object.entries(GROUPS).map(([k, v]) => [k, v.name, tabs.filter((t) => t.g === k).length])].filter((x) => x[2] || x[0] === 'all').map(([k, name, n]) => `<button class="ui-btn ui-btn--toggle" data-g="${k}" aria-pressed="${k === g}">${k === 'all' ? '' : `<span class="dot" style="--g:var(--c${GROUPS[k].c})"></span>`}${name} <span class="ui-muted ui-num">${n}</span></button>`).join(''); }
+  const fit = () => { const th = $('.th', $('#over')); if (th) $('#over').style.setProperty('--k', matchMedia('(max-width: 640px)').matches ? th.clientWidth / 400 : th.clientWidth / 640); if (th && matchMedia('(max-width: 640px)').matches) $$('.th-in').forEach((el) => { el.style.width = '400px'; }); };
+  new ResizeObserver(fit).observe($('#over'));
+  function draw() { chips(); cards(); }
+  function overview(show, focus) { $('#all').hidden = !show; $('#one').hidden = show; $('#cnt').textContent = plural(tabs.length, 'tab'); if (show) { draw(); const c = $(`[data-go="${on}"]`); if (focus) { (c || $('#q')).focus(); } c?.scrollIntoView({ block: 'nearest' }); } else { const t = tabs.find((x) => x.id === on) || tabs[0]; if (!t) return overview(true); on = t.id; $('#addr').textContent = t.url; $('#view').innerHTML = page(t, true); $('#view').scrollTop = 0; $('#view').classList.remove('open-in'); void $('#view').offsetWidth; $('#view').classList.add('open-in'); if (focus) $('#view').focus(); } }
+  function close(id) { const at = tabs.findIndex((t) => t.id === id), t = tabs[at], shown = found().map((x) => x.id), k = shown.indexOf(id), was = on; tabs.splice(at, 1); if (on === id) on = (tabs[at] || tabs[at - 1])?.id; if (g !== 'all' && !tabs.some((x) => x.g === g)) g = 'all'; draw(); const next = shown[k + 1] || shown[k - 1]; ($(`[data-go="${next}"]`) || $('#q')).focus(); ui.toast(`${t.title} closed`, { action: 'Undo', onAction() { tabs.splice(at, 0, t); on = was; draw(); $(`[data-go="${id}"]`)?.focus(); } }); }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-x],[data-go],[data-g],#done,#show,#again,#clear'); if (!b) return; if (b.dataset.x) close(b.dataset.x); else if (b.dataset.go) { on = b.dataset.go; overview(false, true); } else if (b.dataset.g) { g = b.dataset.g; draw(); $(`[data-g="${g}"]`).focus(); } else if (b.id === 'done') overview(false, true); else if (b.id === 'show') { q = $('#q').value = ''; g = 'all'; overview(true, true); } else if (b.id === 'clear') { q = $('#q').value = ''; g = 'all'; draw(); $('#q').focus(); } else { tabs = [...TABS]; on = 'lap2'; draw(); } });
+  $('#q').addEventListener('input', () => { q = $('#q').value; cards(); });
+  $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'ArrowDown') { const c = $('[data-go]', $('#over')); if (!c) return; e.preventDefault(); if (e.key === 'Enter') c.click(); else c.focus(); } else if (e.key === 'Escape' && q) { e.preventDefault(); q = $('#q').value = ''; draw(); } });
+  $('#over').addEventListener('keydown', (e) => { const all = $$('[data-go]', $('#over')), i = all.indexOf(e.target); if (i < 0) return; const cols = getComputedStyle($('.grid')).gridTemplateColumns.split(' ').length, to = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + cols, ArrowUp: i - cols, Home: 0, End: all.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); if (to < 0 && e.key === 'ArrowUp') $('#q').focus(); else (all[Math.min(to, all.length - 1)] || all[0]).focus(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); close(e.target.dataset.go); } else if (e.key === 'Escape') overview(false, true); else if (e.key.length === 1 && /[\p{L}\p{N}]/u.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) { $('#q').focus(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; tabs = s === 'many-tabs' ? many() : [...TABS]; q = $('#q').value = s === 'searching' ? 'bellbird' : s === 'nothing-found' ? 'passport' : ''; g = 'all'; on = 'lap2'; overview(s !== 'one-page-open'); });
+</script>
+</body>
+</html>

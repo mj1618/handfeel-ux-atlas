@@ -3,7 +3,7 @@
   "name": "Privacy settings and data requests",
   "section": "settings",
   "job": "See what is kept about me, change what it is used for, and get a copy or have it deleted.",
-  "summary": "Consent page and record, levels, what leaves the device, download, overview, activity, auto-delete, log, requests.",
+  "summary": "Consent, levels, what leaves the device, copies, overview, activity, auto-delete, logs, requests, blanking out.",
   "usefulness": 56,
   "aka": [
     "privacy settings",
@@ -42,7 +42,16 @@
     "consent record",
     "consent log",
     "proof of consent",
-    "consent receipt"
+    "consent receipt",
+    "anonymise user",
+    "anonymize contact",
+    "anonymise a person",
+    "pseudonymise",
+    "erase a person",
+    "personal data removal",
+    "erasure",
+    "redact personal data",
+    "former user"
   ],
   "tags": [
     "privacy",
@@ -54,7 +63,9 @@
     "retention",
     "access log",
     "compliance",
-    "consent log"
+    "consent log",
+    "anonymise",
+    "erasure"
   ],
   "decide": [
     {
@@ -111,6 +122,11 @@
       "if": "Somebody asks “when did I agree to that?”, or you have changed the wording",
       "use": "proof-of-consent",
       "because": "Each yes and no is kept with its date, place and exact text, and shows who has not answered the new one."
+    },
+    {
+      "if": "Somebody has to be forgotten, but the orders and totals they are part of must stay",
+      "use": "blank-out-a-person",
+      "because": "It shows what goes, what stays and who takes over, before the step that nobody can undo."
     }
   ],
   "compare": {
@@ -210,6 +226,14 @@
         "One answer is added, never changed",
         "Works; list, then person",
         "Medium: keep every version"
+      ],
+      "blank-out-a-person": [
+        "Can we forget this person?",
+        "Your own staff",
+        "When someone leaves or asks",
+        "One person, everywhere",
+        "Works: read, choose, confirm",
+        "High: every place with the name"
       ]
     }
   },
@@ -221,7 +245,8 @@
     "Sending the copy to a cloud drive, or a copy every two months",
     "The access log grouped by person instead of by month",
     "Showing staff by role only, where names would put them at risk",
-    "Presets such as 3, 18 and 36 months, or a number people type"
+    "Presets such as 3, 18 and 36 months, or a number people type",
+    "A blanked-out person shown as a code, as “Former colleague” or as their team"
   ],
   "pitfalls": [
     "Saying yes takes one press in the banner, and saying no takes five here. Give both the same effort.",
@@ -236,7 +261,9 @@
     "Periods and rights written as if one law held everywhere. Take the days and the reasons from the law that applies to you.",
     "Levels with nice names and no list of what they do. People choose the middle and learn what it meant when something breaks.",
     "Storing only a yes or a no. Without the wording, the date and the place nobody can say later what the yes was for.",
-    "Taking an old yes as a yes to a new text. Ask again, and keep to the old limits until there is an answer."
+    "Taking an old yes as a yes to a new text. Ask again, and keep to the old limits until there is an answer.",
+    "Deleting a person together with their orders, so last year’s totals change. Take away the name and keep the record.",
+    "Blanking out the fields and forgetting the name in other people’s notes and messages."
   ],
   "usedIn": [
     "settings-pages/menu-and-page",
@@ -254,7 +281,9 @@
     "notification-preferences",
     "integrations",
     "change-history",
-    "terms-consent"
+    "terms-consent",
+    "offboarding",
+    "team-members"
   ],
   "sources": [
     {
@@ -446,6 +475,22 @@
       "url": "https://www.iubenda.com/en/help/6473-consent-solution-getting-started",
       "publisher": "iubenda",
       "howUsed": "Each record holds the person, the notices with their version, the choices, and as proof the content of the form. Basis for the entries in proof-of-consent.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Anonymizing users",
+      "url": "https://confluence.atlassian.com/adminjiraserver/anonymizing-users-992677655.html",
+      "publisher": "Atlassian",
+      "howUsed": "A page lists what is transferred, anonymized and deleted before anything happens. A new owner is chosen for shared items, and the name becomes an alias such as user-21d5b. Basis for blank-out-a-person.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Personal data deletion",
+      "url": "https://docs.frappe.io/erpnext/personal-data-deletion",
+      "publisher": "Frappe",
+      "howUsed": "A request is verified by email, then an administrator approves it. Personal data is anonymized, and data the law requires a business to keep is left out.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1749,6 +1794,116 @@
         "commerce",
         "health",
         "education"
+      ]
+    },
+    {
+      "id": "blank-out-a-person",
+      "name": "Blank out a person but keep the records",
+      "usefulness": 43,
+      "idea": "See what is blanked out, what stays and who takes over. Then the name becomes a code for good.",
+      "bestFor": "Colleagues who left and customers who ask to be forgotten, where orders, invoices or hours must still add up.",
+      "avoidWhen": "Nothing else depends on the person. Then delete the account and be done.",
+      "tradeoffs": {
+        "gains": [
+          "Totals, orders and history stay right",
+          "Nothing shared stops working, because it has a new owner first",
+          "The person who presses knows exactly what goes"
+        ],
+        "costs": [
+          "Every place that can hold a name has to be known",
+          "Names in free text are only found by searching, and some slip through",
+          "No way back, so a mistake is final"
+        ]
+      },
+      "seenIn": [
+        "Jira (Anonymize user)",
+        "ERPNext (Personal data deletion)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the full name, “Blank out Tom Whitfield”, and one line: who he was goes, what he did stays",
+          "Before and after beside each other: the person with picture, name, email and team, an arrow, then “Person 4182” with an empty picture and a black bar for the email",
+          "Two lists beside each other. “Blanked out, who he was”: name and picture, email and phone, address and birthday, his name in other people’s notes, each with where it was found. “Stays, what was done”: orders and refunds with number and sum, hours, and payslips the law makes you keep",
+          "“Needs a new owner”: each shared thing with who depends on it and a list of people, and “Give all to Mei Tan” above",
+          "“Deleted, only he used it”: sign-in, private filters and drafts",
+          "A bar at the bottom: what is still missing on the left, the red button on the right"
+        ],
+        "flow": [
+          "Open it from the page of the person or from an open deletion request",
+          "Read the two lists",
+          "Choose a new owner for each shared thing, or give all to one person",
+          "Press “Blank out Tom Whitfield”. If an owner is missing, the focus goes to the first empty list and it says “Without an owner it stops working”",
+          "A dialog says that nobody can bring the name back, how many records change and who gets what. “Keep the name” has the focus",
+          "Press “Blank out for good”. The page becomes a report: records checked, totals the same, new owners, and until when backups still hold the name",
+          "Copy the confirmation and send it to the person"
+        ],
+        "behaviour": [
+          "Search every place for the name, email and phone before the page opens, and show real numbers",
+          "The code is new and random. It must not contain initials or the old staff number",
+          "The same code everywhere, so work of one person can still be told from work of another",
+          "Team and year of leaving may stay, unless the team is so small that everybody knows who it was",
+          "Names in free text: replace full name, first name and email in notes that are linked to the person. List the ones you are not sure about",
+          "Nothing starts before every shared thing has an owner. The new owners are told",
+          "Blocked while a complaint, a court case or an open payment needs the name. Say which one, and tell the person in charge when it is closed",
+          "What the law makes you keep stays with its name, locked away from everybody who does not need it",
+          "Backups are not rewritten. Give the date when the last one with the name is gone, and blank it out again after a restore",
+          "Write into the log who did it and when, with the code and without the name"
+        ],
+        "states": [
+          "default: one of three shared things has an owner",
+          "owner-missing: pressed too early, the empty lists are marked",
+          "on-hold: a complaint is open, the button is grey and says why",
+          "done: the report"
+        ],
+        "keyboard": [
+          "Tab: through the owner lists to the button",
+          "Enter on the button: the dialog, with the focus on “Keep the name”",
+          "Escape: closes the dialog, nothing has happened"
+        ],
+        "phone": "Before and after below each other, the two lists below each other, each owner list under its thing. The bar with the button stays at the bottom.",
+        "a11y": [
+          "The black bar is read as “Email blanked out”",
+          "An error is tied to its list, and the focus goes there",
+          "After the end the focus is on the new title"
+        ],
+        "copy": [
+          "“Blank out”, with the old name in the button and in the question",
+          "“Stays” and “Blanked out”, not “retained” and “anonymised”",
+          "Say it plainly: “Nobody can bring the name back, not even we.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page in one column. A job for a desk: it is rare and final."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The confirmation to the person: what was blanked out, what is kept and why, and until when backups hold it."
+        }
+      ],
+      "alternatives": [
+        "data-request-desk",
+        "team-members/someone-is-leaving",
+        "storage-and-backups/delete-workspace-data",
+        "auto-delete"
+      ],
+      "states": [
+        "default",
+        "owner-missing",
+        "on-hold",
+        "done"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "hr",
+        "crm",
+        "support",
+        "commerce"
       ]
     }
   ],

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-17">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive floor plan: move and zoom the whole fair, press a stand, get the way there</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); min-height: 100dvh; display: flex; flex-direction: column; } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { list-style: none; padding: 0; } [hidden] { display: none !important; }
+  .top { flex: none; border-bottom: 1px solid var(--line); background: var(--surface); } .top > div { display: flex; align-items: center; gap: 6px 24px; min-height: 56px; width: min(1120px, 100% - 48px); margin-inline: auto; } .top.is-wide > div { width: calc(100% - 40px); } .top b { font-size: 15px; letter-spacing: -.01em; white-space: nowrap; } .top .when { color: var(--text-muted); font-size: var(--fs-13); margin-left: auto; font-variant-numeric: tabular-nums; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; } h1 { letter-spacing: -.015em; }
+  .no { flex: none; display: inline-grid; place-items: center; min-width: 48px; height: 28px; padding: 0 6px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .map { display: block; width: 100%; height: auto; } .map .hall { fill: var(--bg); stroke: var(--text-muted); stroke-width: 2; } .map .foyer { fill: var(--surface); stroke: var(--text-muted); stroke-width: 2; } .map .gate { stroke: var(--surface); stroke-width: 6; } .map .st rect { fill: var(--surface); stroke: var(--line-field); stroke-width: 1; } .map text { font-family: var(--font-ui); fill: var(--text); text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; } .map .hn { font-weight: 600; fill: var(--text-muted); } .map .st.is-dim rect { fill: var(--surface-2); stroke: var(--line); } .map .st.is-dim text { fill: var(--text-muted); } .map .st.is-hit rect { fill: color-mix(in oklab, var(--accent) 14%, var(--surface)); stroke: var(--accent); } .map .st.is-on rect { fill: var(--primary); stroke: var(--primary); } .map .st.is-on text { fill: var(--on-primary); font-weight: 600; } .map .st[data-s] { cursor: pointer; } .map .st:hover rect { stroke: var(--text); stroke-width: 2; }
+  .map .way { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .map .way.is-later { stroke-width: 3; stroke-dasharray: 2 8; } .map .me { fill: var(--accent); stroke: var(--surface); stroke-width: 4; } .map .me-r { fill: color-mix(in oklab, var(--accent) 25%, transparent); } .map .room { fill: var(--surface-2); stroke: var(--line-press); }
+  @media (max-width: 860px) { .top > div, .top.is-wide > div { width: calc(100% - 32px); min-height: 52px; } .wrap { width: calc(100% - 32px); } }
+  body { height: 100dvh; overflow: hidden; } .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--surface); touch-action: none; cursor: grab; } .stage.is-drag { cursor: grabbing; } .stage .map { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; } .stage .st:focus { outline: 0; } .stage .st:focus-visible rect { stroke: var(--accent); stroke-width: 4; }
+  .find { position: absolute; left: 20px; top: 16px; width: 340px; z-index: 3; } .find .ui-control { background: var(--surface-float); box-shadow: var(--shadow); } .res { margin-top: 6px; background: var(--surface-float); border-radius: var(--r-md); box-shadow: var(--shadow); max-height: 320px; overflow: auto; }
+  .zoom { position: absolute; right: 20px; bottom: 20px; z-index: 2; display: grid; gap: 8px; } .zoom .ui-btn { background: var(--surface-float); } .halls { position: absolute; right: 20px; top: 16px; z-index: 2; background: var(--surface-2); } 
+  .card { position: absolute; left: 20px; bottom: 20px; z-index: 2; width: 340px; padding: 16px 16px 16px 20px; background: var(--surface-float); border-radius: var(--r-lg); box-shadow: var(--shadow); display: grid; gap: 12px; cursor: default; } .card h1 { font-size: var(--fs-20); line-height: 26px; padding-right: 36px; } .card .x { position: absolute; top: 10px; right: 10px; } .card .big { font-size: 24px; line-height: 30px; font-weight: var(--fw-strong); } .card .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .map .nm { font-weight: 500; }
+  @media (max-width: 640px) { .find { left: 12px; right: 12px; top: 10px; width: auto; } .halls { top: 62px; right: 12px; left: 12px; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .card { left: 12px; right: 12px; bottom: 12px; width: auto; } .zoom { right: 12px; bottom: 12px; } .has-card .zoom { display: none; } }
+</style>
+</head>
+<body>
+<div id="top"></div>
+<main class="stage" id="stage" aria-label="Floor plan"><div id="svg"></div>
+<div class="find" id="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" role="combobox" aria-expanded="false" aria-controls="res" placeholder="Exhibitor, product, toilets" aria-label="Find on the plan" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><div class="res ui-listbox" id="res" role="listbox" aria-label="Results" hidden></div></div>
+<span class="ui-segment halls" role="group" aria-label="Show" id="halls"><button aria-pressed="true" data-value="0">Both halls</button><button aria-pressed="false" data-value="1">Hall 1</button><button aria-pressed="false" data-value="2">Hall 2</button></span>
+<div class="card" id="card" hidden></div>
+<div class="zoom"><button class="ui-btn ui-btn--icon ui-btn--lg" id="in" aria-label="Zoom in"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--icon ui-btn--lg" id="outb" aria-label="Zoom out"><i data-ui-icon="minus"></i></button></div></main>
+<script>
+  const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  /* the programme of Wednesday: id, room, start, end in minutes, title, speaker */
+  const TALKS = [['t1', 'main', 600, 645, 'What shoppers will buy in 2027', 'Helen Marchetti, Harbour Retail Institute'], ['t2', 'room2', 615, 660, 'Get paid on time without chasing', 'Priya Raghunathan, bookkeeper'], ['t3', 'main', 660, 705, 'Click and collect for a shop with two people', 'Tomasz Wieczorek, Fernhill Hardware'], ['t4', 'room2', 675, 720, 'Packaging that survives the post', 'Ailsa McKinnon, Bellbird Boxes'], ['t5', 'main', 720, 765, 'Hiring your first shop assistant', 'Malik Osei, employment adviser'], ['t6', 'room2', 780, 825, 'Shop lighting on a small budget', 'Rosa Lindqvist, lighting designer'], ['t7', 'main', 840, 885, 'Panel: opening a second shop', 'Four shop owners'], ['t8', 'room2', 855, 900, 'Stocktaking in one evening', 'Dana Whitlock, Pell and Rowe'], ['t9', 'main', 930, 975, 'Product photos with your phone', 'Imogen Hale, photographer']].map(([id, room, a, b, title, who]) => ({ id, room, a, b, title, who }));
+  const ROOMS = { main: 'Main stage', room2: 'Room 2' }, NOW = 622;
+/*MAP*/
+  /* halls are drawn on 1000 by 600. A unit is 20 cm; people walk 55 m a minute in a crowd */
+  const NAMES = `Counterpoint Tills|Payments|Tills and card readers for small shops
+Bellbird Boxes|Packaging|Post boxes made from recycled card
+Fernhill Shelving|Shop fittings|Shelves, racks and counters
+Okafor Signs|Signs|Window lettering and hanging signs
+Lindqvist Lighting|Lighting|Track lights and spots for shops
+Merri Mannequins|Shop fittings|Display figures, new and used
+Paperlane Bags|Packaging|Paper bags printed from 250 pieces
+Northgate Counters|Shop fittings|Counters built to measure
+Wattle Wrapping|Packaging|Tissue, ribbon and gift wrap
+Clearview Cabinets|Shop fittings|Glass cabinets with locks
+Tilda and Sons Uniforms|Workwear|Aprons, shirts and name badges
+Sparrow Labels|Packaging|Price labels and label printers
+Brightside LED|Lighting|LED tubes and shop window lights
+Harrow Street Trolleys|Shop fittings|Baskets, trolleys and cages
+Greenleaf Fillers|Packaging|Paper filler instead of foam
+Cassidy Rugs and Floors|Shop fittings|Hard floors for busy shops
+Big Letter Company|Signs|Lit letters for shop fronts
+Kingfisher Coolers|Shop fittings|Drinks fridges and cake counters
+Quillon Tape|Packaging|Paper tape with your name on it
+Marrow and Pine|Shop fittings|Wooden display tables
+Stella Neon|Signs|Neon-look signs made of LED
+Foldwell Cartons|Packaging|Folding cartons from 100 pieces
+Humble Hangers|Shop fittings|Hangers and rails
+Apron Works|Workwear|Work clothes with your logo
+Atlas Mats|Shop fittings|Entrance mats, cleaned and changed
+Lampert and Vane|Lighting|Pendant lamps for cafes and shops
+Tern Payments|Payments|Card payments with next-day payout
+Stockwell Software|Software|Stock and orders in one place
+Rivet Online Shops|Software|Online shops linked to your till
+Parcel Post Business|Delivery|Pick-up from your shop, every day
+Gannet Couriers|Delivery|Same-day delivery in the city
+Ledgerwise|Software|Bookkeeping for shops
+Rosterly|Software|Rosters and time sheets
+Safehouse Alarms|Security|Alarms and shutters
+Ninefold Cameras|Security|Cameras with a year of storage
+Brolga Insurance|Services|Shop, stock and liability cover
+Plainsong Phones|Services|Phones and internet for shops
+Tallow Loyalty|Software|Stamp cards on the phone
+Copperline Bank|Payments|Business accounts and loans
+Swiftlet Bikes|Delivery|Cargo bikes to rent or buy
+Goodmark Reviews|Software|Ask customers for a review
+Tidewater Cleaning|Services|Cleaning before you open
+Loop Returns|Delivery|Returns dropped off anywhere
+Mosswood Waste|Services|Card and plastic picked up weekly
+Pennant Gift Cards|Payments|Gift cards for one shop or a street
+Anchor Safes|Security|Small safes for daily takings
+Dovetail Training|Services|Sales training in half a day
+Harbour Retail Institute|Services|Courses and figures for retailers
+Tagline Print|Services|Flyers, menus and price lists
+Whitlock Scales|Shop fittings|Scales that print the price
+Cloudberry Tills|Payments|A till that runs on a tablet
+Union of Small Shops|Services|Advice and legal help for members`.split('\n').map((l) => l.split('|'));
+  const HALL = { 1: 20, 2: 520 }, AISLES = [42, 166, 290, 416], STANDS = [];
+  { let k = 0; for (const h of [1, 2]) { let no = h * 100; for (let r = 0; r < 3; r++) for (const side of [0, 1]) for (const isl of [0, 1]) { for (const [i, w] of (r === 1 && isl === h - 1 ? [[0, 1], [1, 1], [2, 1]] : (r + side + isl) % 2 ? [[0, 2], [2, 1]] : [[0, 1], [1, 2]])) { no++; const x = HALL[h] + 42 + isl * 208 + i * 56, y = 64 + r * 124 + side * 40, n = NAMES[k++]; if (!n) continue; STANDS.push({ no, h, x, y, w: w * 56, name: n[0], cat: n[1], what: n[2], door: [x + w * 28, AISLES[r + side]] }); } } } }
+  const S = (no) => STANDS.find((s) => s.no === +no), CATS = [...new Set(STANDS.map((s) => s.cat))].sort();
+  /* places that are no stand */
+  const PLACES = { entrance: ['Entrance', [500, 566]], main: ['Main stage', [130, 484]], room2: ['Room 2', [870, 484]], cafe: ['Cafe', [330, 524]], toilets: ['Toilets', [730, 524]] };
+  /* the walkable net: aisles across, three ways down each hall, two doors to the foyer and one between the halls */
+  const LINES = []; for (const h of [1, 2]) { const x = HALL[h]; for (const y of AISLES) LINES.push([[x + 20, y], [x + 440, y]]); for (const v of [20, 230, 440]) LINES.push([[x + v, 42], [x + v, 416]]); LINES.push([[x + 230, 416], [x + 230, 524]]); } LINES.push([[460, 166], [540, 166]], [[130, 524], [870, 524]], [[500, 524], [500, 566]], [[130, 484], [130, 524]], [[870, 484], [870, 524]]);
+  const onLine = ([x, y], [[a, b], [c, d]]) => a === c ? x === a && y >= Math.min(b, d) && y <= Math.max(b, d) : y === b && x >= Math.min(a, c) && x <= Math.max(a, c);
+  const memo = new Map();
+  function walk(from, to) {          /* shortest way along the aisles: { m: metres, pts } */
+    const key = from + '>' + to; if (memo.has(key)) return memo.get(key); const pts = new Map(), add = (p) => pts.set(p + '', p);
+    for (const l of LINES) for (const o of LINES) if (l[0][0] === l[1][0] && o[0][1] === o[1][1]) { const p = [l[0][0], o[0][1]]; if (onLine(p, l) && onLine(p, o)) add(p); } add(from); add(to);
+    const near = new Map([...pts.keys()].map((k) => [k, []])); for (const l of LINES) { const on = [...pts.values()].filter((p) => onLine(p, l)).sort((a, b) => a[0] - b[0] || a[1] - b[1]); for (let i = 1; i < on.length; i++) { const d = Math.hypot(on[i][0] - on[i - 1][0], on[i][1] - on[i - 1][1]); near.get(on[i] + '').push([on[i - 1] + '', d]); near.get(on[i - 1] + '').push([on[i] + '', d]); } }
+    const dist = { [from + '']: 0 }, prev = {}, todo = new Set(pts.keys()); while (todo.size) { let u; for (const k of todo) if (dist[k] !== undefined && (u === undefined || dist[k] < dist[u])) u = k; if (u === undefined || u === to + '') break; todo.delete(u); for (const [v, d] of near.get(u)) if (dist[v] === undefined || dist[u] + d < dist[v]) { dist[v] = dist[u] + d; prev[v] = u; } }
+    const out = []; for (let k = to + ''; k; k = prev[k]) out.unshift(pts.get(k)); const r = { m: (dist[to + ''] || 0) * .2, pts: out }; memo.set(key, r); return r;
+  }
+  const mins = (m) => Math.max(1, Math.round(m / 55)), line = (pts) => 'M' + pts.map((p) => p.join(' ')).join('L');
+  /* o: hall (1 or 2, else both), cls(stand), size of the numbers, over: more drawing, press: stands can be pressed */
+  function plan(o = {}) {
+    const ps = o.ps || Math.min(o.size || 17, 20), box = o.hall ? [HALL[o.hall] - 6, 14, 472, 432] : [10, 10, 980, 580], fs = o.size || 17;
+    return `<svg class="map" viewBox="${box.join(' ')}" role="group" aria-label="${o.hall ? `Plan of hall ${o.hall}` : 'Plan of both halls'}">${[1, 2].map((h) => `<rect class="hall" x="${HALL[h]}" y="20" width="460" height="420" rx="4"/>`).join('')}<rect class="foyer" x="20" y="462" width="960" height="116" rx="4"/>${o.hall ? '' : `<path class="gate" d="M480 146V186M520 146V186"/><path d="M480 146H520M480 186H520" stroke="currentColor" stroke-width="1"/>`}<path class="gate" d="M225 440H275M725 440H775M225 462H275M725 462H775M470 578H530"/><path d="M225 440V462M275 440V462M725 440V462M775 440V462" stroke="currentColor"/>
+<rect class="room" x="30" y="472" width="150" height="40" rx="4"/><rect class="room" x="820" y="472" width="150" height="40" rx="4"/>${o.bare ? '' : `<text x="105" y="492" font-size="${ps}">Main stage</text><text x="895" y="492" font-size="${ps}">Room 2</text><text x="330" y="552" font-size="${ps}">Cafe</text><text x="730" y="552" font-size="${ps}">Toilets</text><text x="${530 + ps * 2.4}" y="558" font-size="${ps}">Entrance</text>`}
+${STANDS.filter((s) => !o.hall || s.h === o.hall).map((s) => `<g class="st ${o.cls?.(s) || ''}"${o.press === false ? '' : ` data-s="${s.no}"${o.keys ? ` role="button" tabindex="-1" aria-label="${esc(s.name)}, stand ${s.no}"` : ''}`}><rect x="${s.x}" y="${s.y}" width="${s.w}" height="40"/>${o.numbers === false ? '' : `<text x="${s.x + s.w / 2}" y="${s.y + 20.5}" font-size="${fs}">${s.no}</text>`}</g>`).join('')}${o.over || ''}</svg>`;
+  }
+  const meDot = ([x, y], r = 10) => `<circle class="me-r" cx="${x}" cy="${y}" r="${r * 2}"/><circle class="me" cx="${x}" cy="${y}" r="${r}"/>`;
+/*END*/
+  const topbar = (wide) => `<header class="top${wide ? ' is-wide' : ''}"><div><b>Small Shop Expo</b><span class="when">Wed 17 March, <span id="clock">${clock(NOW)}</span></span></div></header>`;
+  const stage = $('#stage'), calm = matchMedia('(prefers-reduced-motion: reduce)'); let v, on = 0, spot = '', from = 'entrance', way = false, setting = false, names = null, raf;
+  const FULL = [10, 10, 980, 580], HB = { 0: FULL, 1: [14, 14, 472, 432], 2: [514, 14, 472, 432] };
+  const at = () => from === 'entrance' ? PLACES.entrance[1] : S(from).door, goal = () => on ? S(on).door : spot ? PLACES[spot][1] : null;
+  /* v is the part that is seen: x, y, width in plan units; the height follows the window */
+  const fit = ([x, y, w, h]) => { const cw = stage.clientWidth, ch = stage.clientHeight, phone = cw < 641, card = !$('#card').hidden, l = card && !phone ? 380 : phone ? 8 : 20, t = phone ? 116 : 72, b = card && phone ? 180 : 20, k = Math.min((cw - l - (phone ? 8 : 72)) / w, (ch - t - b) / h); return { x: x + w / 2 - ((cw + l - (phone ? 8 : 72)) / 2) / k, y: y + h / 2 - ((ch + t - b) / 2) / k, w: cw / k }; };
+  const px = () => stage.clientWidth / v.w;      /* pixels for one unit */
+  function view() { const svg = $('.map', stage); svg.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.w * stage.clientHeight / stage.clientWidth}`); const big = px() > 1.45; if (big !== names) { names = big; label(); } }
+  const cut = (n, w) => { const max = Math.floor(w / 5.1), out = []; for (const word of n.split(' ')) { const l = out.at(-1); if (l !== undefined && (l + ' ' + word).length <= max) out[out.length - 1] = l + ' ' + word; else out.push(word.length > max ? word.slice(0, max - 1) + '.' : word); } if (out.length > 2) out[1] = out[1].slice(0, max - 3).trimEnd() + '...'; return out.slice(0, 2); };
+  function label() { for (const g of $$('.st', stage)) { const s = S(g.dataset.s), l = names ? cut(s.name, s.w) : []; for (const t of $$('text', g)) t.remove(); const x = s.x + s.w / 2; g.insertAdjacentHTML('beforeend', names ? l.map((t, i) => `<text class="nm" x="${x}" y="${s.y + (l.length > 1 ? 9 : 14) + i * 10}" font-size="8.500">${esc(t)}</text>`).join('') + `<text x="${x}" y="${s.y + 32}" font-size="8.500">${s.no}</text>` : `<text x="${x}" y="${s.y + 20.5}" font-size="17">${s.no}</text>`); } }
+  function to(t) { cancelAnimationFrame(raf); if (calm.matches || !v) { v = t; view(); return; } const a = { ...v }, t0 = performance.now(); const f = (n) => { const k = Math.min(1, (n - t0) / 260), e = 1 - (1 - k) ** 3; v = { x: a.x + (t.x - a.x) * e, y: a.y + (t.y - a.y) * e, w: a.w + (t.w - a.w) * e }; view(); if (k < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
+  const halls = (h) => $$('#halls button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(h)));
+  function zoom(k, cx = stage.clientWidth / 2, cy = stage.clientHeight / 2, soft) { const max = Math.max(1100, fit(FULL).w * 1.05), w = Math.min(max, Math.max(170, v.w / k)), r = stage.getBoundingClientRect(); const ux = v.x + cx / px(), uy = v.y + cy / px(), s = w / v.w, t = keep({ x: ux - (ux - v.x) * s, y: uy - (uy - v.y) * s, w }); halls(''); soft ? to(t) : (v = t, view()); }
+  const keep = (t) => { const h = t.w * stage.clientHeight / stage.clientWidth, c = (x, lo, hi) => Math.min(Math.max(x, Math.min(lo, hi)), Math.max(lo, hi)); return { ...t, x: c(t.x, 500 - t.w / 2 - 490, 500 - t.w / 2 + 490), y: c(t.y, 300 - h / 2 - 290, 300 - h / 2 + 290) }; };
+  function draw() { const g = goal(), w = way && g && walk(at(), g); $('#svg').innerHTML = plan({ keys: true, cls: (s) => s.no === on ? 'is-on' : '', over: (w ? `<path class="way" d="${line(w.pts)}"/>` : '') + (spot && !way ? meDot(PLACES[spot][1], 9) : '') + (way || setting ? meDot(at(), 10) : '') }); names = null; view(); const f = $(`[data-s="${on || 101}"]`); f.setAttribute('tabindex', 0); card(w); }
+  function card(w) {
+    const s = on && S(on); $('#card').hidden = !on && !spot; stage.classList.toggle('has-card', !!(on || spot)); if (!on && !spot) return; const name = s ? s.name : PLACES[spot][0], x = `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm x" id="shut" aria-label="Close">${ui.icon('x', 'sm')}</button>`;
+    $('#card').innerHTML = setting ? `${x}<h1>Where are you?</h1><p>Press the stand you are at. The number hangs above it.</p><button class="ui-btn" id="ent">At the entrance</button>` : w ? `${x}<div><p class="big">${mins(w.m)} min walk</p><p>to ${esc(name)}${s ? `, stand ${s.no}` : ''}</p></div><button class="ui-btn" id="where">From: ${from === 'entrance' ? 'the entrance' : esc(S(from).name)}</button>` : `${x}<div><h1>${esc(name)}</h1>${s ? `<p>Stand <b>${s.no}</b>, hall ${s.h}</p><p class="ui-muted">${esc(s.what)}</p>` : '<p class="ui-muted">In the foyer, between the halls and the entrance</p>'}</div><button class="ui-btn ui-btn--primary" id="go">${ui.icon('map-pin')}Show the way</button>`;
+  }
+  function choose(no, move = true) { if (setting) { from = no; setting = false; way = true; draw(); frame(); $('#where').focus(); return; } on = no; spot = ''; way = false; draw(); if (move) { const s = S(no), w = Math.min(v.w, stage.clientWidth < 641 ? 240 : 640), h = w * stage.clientHeight / stage.clientWidth; to(keep({ x: s.x + s.w / 2 - w / 2, y: s.y + 20 - h * .42, w })); halls(''); } }
+  const frame = () => { const p = walk(at(), goal()).pts, x = p.map((a) => a[0]), y = p.map((a) => a[1]), w = Math.max(260, Math.max(...x) - Math.min(...x) + 120); halls(''); to(fit([(Math.min(...x) + Math.max(...x)) / 2 - w / 2, Math.min(...y) - 50, w, Math.max(...y) - Math.min(...y) + 100])); };
+  /* moving and zooming with mouse, one finger or two */
+  const down = new Map(); let moved = false;
+  stage.addEventListener('pointerdown', (e) => { if (e.target.closest('.find, .halls, .card, .zoom') || e.button) return; cancelAnimationFrame(raf); if (!down.size) moved = false; down.set(e.pointerId, [e.clientX, e.clientY]); $('#res').hidden = true; });
+  addEventListener('pointermove', (e) => { const p = down.get(e.pointerId); if (!p) return; const r = stage.getBoundingClientRect(), n = [e.clientX, e.clientY]; if (down.size === 1) { if (!moved && Math.hypot(n[0] - p[0], n[1] - p[1]) < 5) return; if (!moved) { moved = true; stage.classList.add('is-drag'); } v = keep({ ...v, x: v.x - (n[0] - p[0]) / px(), y: v.y - (n[1] - p[1]) / px() }); halls(''); view(); } else if (down.size === 2) { moved = true; const o = [...down].find(([k]) => k !== e.pointerId)[1], a = Math.hypot(p[0] - o[0], p[1] - o[1]), b = Math.hypot(n[0] - o[0], n[1] - o[1]); zoom(b / Math.max(a, 1), (n[0] + o[0]) / 2 - r.left, (n[1] + o[1]) / 2 - r.top); v = keep({ ...v, x: v.x - (n[0] - p[0]) / 2 / px(), y: v.y - (n[1] - p[1]) / 2 / px() }); view(); } down.set(e.pointerId, n); });
+  const lift = (e) => { if (!down.delete(e.pointerId) || down.size) return; stage.classList.remove('is-drag'); if (e.type === 'pointerup' && !moved) { const s = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-s]'); if (s) choose(+s.dataset.s); } }; addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
+  stage.addEventListener('wheel', (e) => { if (e.target.closest('.find, .card')) return; e.preventDefault(); const r = stage.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0025)), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  $('#svg').addEventListener('keydown', (e) => { const g = e.target.closest('[data-s]'); if (!g) return; const s = S(g.dataset.s); if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(s.no); ($(`[data-s="${s.no}"]`))?.focus(); return; } const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key]; if (!d) return; e.preventDefault(); const c = [s.x + s.w / 2, s.y]; let best, cost = 1e9; for (const o of STANDS) { const dx = o.x + o.w / 2 - c[0], dy = o.y - c[1], a = dx * d[0] + dy * d[1], b = Math.abs(dx * d[1]) + Math.abs(dy * d[0]); if (a > 1 && a + b * 3 < cost) { cost = a + b * 3; best = o; } } if (best) { g.setAttribute('tabindex', -1); const n = $(`[data-s="${best.no}"]`); n.setAttribute('tabindex', 0); n.focus(); const X = (best.x + best.w / 2 - v.x) * px(), Y = (best.y + 20 - v.y) * px(); if (X < 40 || Y < 80 || X > stage.clientWidth - 40 || Y > stage.clientHeight - 60) to(keep({ ...v, x: best.x + best.w / 2 - v.w / 2, y: best.y - v.w * stage.clientHeight / stage.clientWidth / 2 })); } });
+  stage.addEventListener('keydown', (e) => { if (e.target.closest('input')) return; if (e.key === '+' || e.key === '=') zoom(1.5, undefined, undefined, true); else if (e.key === '-') zoom(1 / 1.5, undefined, undefined, true); else if (e.key === 'Escape' && !$('#card').hidden) shut(); });
+  const q = $('#q'), res = $('#res'), nav = ui.listbox(q, res, { pick(o) { res.hidden = true; q.setAttribute('aria-expanded', false); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); if (o.dataset.no) choose(+o.dataset.no); else { spot = o.dataset.p; on = 0; way = false; draw(); const p = PLACES[spot][1]; to(keep({ x: p[0] - 260, y: p[1] - 320, w: 520 })); halls(''); } setTimeout(() => $('#go')?.focus(), 0); }, first: true });
+  const results = () => { const t = q.value.trim(); res.hidden = !t; q.setAttribute('aria-expanded', !!t); if (!t) return; const pl = Object.entries(PLACES).filter(([, p]) => ui.matches(p[0], t)), st = STANDS.filter((s) => ui.matches(`${s.name} ${s.what} ${s.cat} ${s.no}`, t)).sort((a, b) => ui.matches(b.name, t) - ui.matches(a.name, t)).slice(0, 7); res.innerHTML = pl.map(([k, p]) => `<div class="ui-option" role="option" data-p="${k}"><span class="ui-option__text">${ui.mark(p[0], t)}</span><span class="ui-option__end">Foyer</span></div>`).join('') + st.map((s) => `<div class="ui-option" role="option" data-no="${s.no}"><span class="ui-two"><span>${ui.mark(s.name, t)}</span><small>${ui.mark(s.what, t)}</small></span><span class="ui-option__end">${s.no}</span></div>`).join('') || `<p style="padding:14px 16px">Nothing here for “${esc(t)}”. Try a product, such as boxes.</p>`; nav.refresh(); };
+  q.addEventListener('input', results); q.addEventListener('keydown', (e) => { if (e.key === 'Escape') res.hidden = true; });
+  const shut = () => { if (setting) { setting = false; draw(); return; } if (way) { way = false; draw(); $('#go').focus(); return; } const n = on; on = 0; spot = ''; draw(); $(`[data-s="${n || 101}"]`)?.focus(); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'in') zoom(1.6, undefined, undefined, true); else if (b.id === 'outb') zoom(1 / 1.6, undefined, undefined, true); else if (b.id === 'shut') shut(); else if (b.id === 'go') { if (from === on) from = 'entrance'; way = true; draw(); frame(); $('#where').focus(); } else if (b.id === 'where') { setting = true; way = false; draw(); to(fit(FULL)); $('#ent').focus(); } else if (b.id === 'ent') { from = 'entrance'; setting = false; way = true; draw(); frame(); $('#where').focus(); } });
+  $('#halls').addEventListener('ui:change', (e) => to(fit(HB[e.detail.value])));
+  let W = 0; new ResizeObserver(() => { if (v && stage.clientWidth !== W) { W = stage.clientWidth; start(); } }).observe(stage);
+  function start() { const s = ui.state, sm = stage.clientWidth < 641; W = stage.clientWidth; v = fit(HB[sm ? 1 : 0]); setting = false; from = 'entrance'; on = { 'stand-chosen': 116, 'way-to-a-stand': 215, default: 0 }[s] || 0; spot = s === 'toilets' ? 'toilets' : ''; way = s === 'way-to-a-stand'; draw(); halls(sm ? 1 : 0); if (way) { const p = calm.matches; frame(); } else if (spot) { const p = PLACES[spot][1], w = sm ? 420 : 900; v = keep({ x: p[0] - w * (sm ? .5 : .6), y: p[1] - w * stage.clientHeight / stage.clientWidth * (sm ? .55 : .7), w }); halls(''); view(); } else if (s === 'stand-chosen') { const t = S(116); v = keep({ x: t.x - (sm ? 90 : 230), y: t.y - (sm ? 170 : 110), w: sm ? 240 : 640 }); halls(''); view(); } q.value = s === 'nothing-found' ? 'bakery ovens' : ''; results(); }
+  document.addEventListener('ui:state', () => { $('#top').innerHTML = topbar(true); requestAnimationFrame(start); });
+</script>
+</body>
+</html>

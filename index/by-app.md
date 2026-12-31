@@ -6,7 +6,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Shop: products, orders, stock, checkout
 
 - Screens: product-listings, product-pages, baskets, shop-category-pages, point-of-sale, buying-choices, selling-forms, campaign-pages
-- Parts: price-displays, product-option-pickers, product-editors, promotion-sections, product-zoom, basket-extras, pickup-dropoff, product-personalisers
+- Parts: price-displays, product-option-pickers, product-editors, promotion-sections, product-zoom, basket-extras, pickup-dropoff, food-delivery
 
 ## Accounting: invoices, bills, bank, reports
 

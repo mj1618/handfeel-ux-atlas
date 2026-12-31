@@ -3,7 +3,7 @@
 
 Drag furniture on a measured plan of your room and see every gap in centimetres.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Furniture shops, office fit-outs and kitchens: large things, bought together, that have to fit
@@ -89,5 +89,6 @@ The plan fills the width. The list opens as a sheet from Furniture, and a press 
 - [Live camera preview (AR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/live-camera-preview.md): Point your phone at the room: the sofa stands there at real size, or the wall takes a colour.
 - [Floor plan with rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/floor-plan-with-rooms.md) in 3D models and floor plans: Press a room on the plan to see its photo and size, and where the photo was taken.
 - [Smart guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/smart-guides.md) in Canvas, whiteboard and drawing editors: Lines appear while you drag, when edges, centres or gaps agree, and it snaps there.
+- Alternative to [Kitchen planner with units and price](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/kitchen-with-units-and-price.md): Units of fixed widths snap along the walls, and the parts list and price are always right beside them.
 - Alternative to [Furniture shop with will it fit](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops/furniture-fits-my-room.md) in Beauty, furniture, flower and jewellery shops: Type wall and door in cm. Sofas that fit are drawn to scale; the others say what is too big.
 - Alternative to [Photo redesign by style](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/photo-makeover.md): Upload a photo, pick a style, and get your room redone with products you can buy.

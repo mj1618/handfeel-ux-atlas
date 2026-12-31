@@ -2,8 +2,8 @@
   "id": "storage-and-backups",
   "name": "Storage, backups and deletion",
   "section": "settings",
-  "job": "See what takes space, clear old copies, get an earlier state back, or remove all of it for good.",
-  "summary": "Storage use and clean-up, clearing the cache, photo backup, backups and restore, and deleting a whole workspace.",
+  "job": "See what takes space, choose where files are kept, get an earlier state back, or remove it for good.",
+  "summary": "What takes space, where files are kept, the cache, photo backup, backups and restore, and deleting it all.",
   "usefulness": 49,
   "aka": [
     "storage settings",
@@ -34,7 +34,21 @@
     "reset app data",
     "flush cache",
     "empty cache",
-    "cached data"
+    "cached data",
+    "file storage settings",
+    "storage location",
+    "external storage",
+    "media storage",
+    "S3 bucket",
+    "bring your own storage",
+    "storage provider",
+    "connect a bucket",
+    "backup dialog",
+    "dump options",
+    "database dump",
+    "partial backup",
+    "manual backup",
+    "export everything"
   ],
   "tags": [
     "admin",
@@ -42,7 +56,9 @@
     "backup",
     "photos",
     "phone",
-    "cache"
+    "cache",
+    "bucket",
+    "export"
   ],
   "decide": [
     {
@@ -89,6 +105,16 @@
       "if": "People say that a page, a price or a picture still shows the old version",
       "use": "clear-stored-copies",
       "because": "One address is cleared without slowing down anything else. Clearing everything is the last resort."
+    },
+    {
+      "if": "A customer must keep files in their own bucket or on their own server, by rule or for the price",
+      "use": "choose-where-files-are-kept",
+      "because": "A test with a real file runs first, and the old files can move along or stay."
+    },
+    {
+      "if": "Somebody wants a copy by hand before a move or a risky change, and not of everything",
+      "use": "choose-parts-and-format",
+      "because": "They tick the parts, and see size, time and what would be missing before it starts."
     }
   ],
   "compare": {
@@ -172,6 +198,22 @@
         "Slower for some minutes",
         "Good",
         "Low, more for one address"
+      ],
+      "choose-where-files-are-kept": [
+        "Where are our files?",
+        "All files",
+        "Yes, for 30 days",
+        "No, it runs behind",
+        "Works; a desk job",
+        "High: moving without a gap"
+      ],
+      "choose-parts-and-format": [
+        "Can I take a copy?",
+        "One part or table",
+        "Not needed: only a copy",
+        "No",
+        "Good",
+        "Medium: links between parts"
       ]
     }
   },
@@ -183,7 +225,9 @@
     "Colour of blocks by age, by kind or by owner",
     "Waiting time before deletion: 7, 14 or 30 days",
     "A code by email in addition to typing the name",
-    "Clear the cache of one device, of one store or of the whole site"
+    "Clear the cache of one device, of one store or of the whole site",
+    "A saved choice of parts for the next backup by hand",
+    "More kinds of place: a network drive or a cloud drive"
   ],
   "pitfalls": [
     "Promising free space when files only moved to the bin.",
@@ -199,7 +243,9 @@
     "Bringing back an order without its customer.",
     "Counting a photo as backed up when it was sent, not when it arrived. People then delete the only copy.",
     "“Clear cache” beside “Delete data” with the same red button. One is harmless, the other is not.",
-    "Clearing everything because one picture looked old. Offer the one address first."
+    "Clearing everything because one picture looked old. Offer the one address first.",
+    "Saving a new storage place without trying it. Write, read and delete a small file first.",
+    "A backup without the customers its orders point to."
   ],
   "usedIn": [
     "settings-pages",
@@ -214,7 +260,10 @@
     "action-panels",
     "uploads",
     "data-saver",
-    "settings-pages"
+    "settings-pages",
+    "imports-exports",
+    "integrations",
+    "export-presets"
   ],
   "sources": [
     {
@@ -344,6 +393,38 @@
       "url": "https://support.google.com/accounts/answer/32050?hl=en&co=GENIE.Platform%3DDesktop",
       "publisher": "Google",
       "howUsed": "Which kinds can be cleared, and that sites can load more slowly afterwards",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "External storage",
+      "url": "https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/external_storage_configuration_gui.html",
+      "publisher": "Nextcloud",
+      "howUsed": "A list of kinds of storage, each with its own fields, and a green, yellow or red mark for whether it can be reached. Basis for choose-where-files-are-kept.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Uploads administration",
+      "url": "https://docs.gitlab.com/administration/uploads/",
+      "publisher": "GitLab",
+      "howUsed": "Uploads go to local or object storage, and existing files are moved in a step of their own.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Backup dialog",
+      "url": "https://www.pgadmin.org/docs/pgadmin4/latest/backup_dialog.html",
+      "publisher": "pgAdmin",
+      "howUsed": "File name, four formats with what each is good for, only data or only structure, and parts to leave out. Basis for choose-parts-and-format.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tools export screen",
+      "url": "https://wordpress.org/documentation/article/tools-export-screen/",
+      "publisher": "WordPress",
+      "howUsed": "Choose all content or one kind, narrow it down, then download one file.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1316,6 +1397,217 @@
         "any"
       ],
       "origin": "sourced"
+    },
+    {
+      "id": "choose-where-files-are-kept",
+      "name": "Choose where files are kept",
+      "usefulness": 39,
+      "idea": "Our storage, your bucket or your server. A real file tests it before anything changes.",
+      "bestFor": "Products for larger companies, and self-hosted ones, where files are many or must stay in a certain place.",
+      "avoidWhen": "Small teams. They want files to work, not to choose where they lie.",
+      "tradeoffs": {
+        "gains": [
+          "No surprise: the switch only works after a passed test",
+          "A failed step says what to change at the provider",
+          "Files move while people go on working"
+        ],
+        "costs": [
+          "Somebody else’s storage can fail, and you get the call",
+          "Keys end or are replaced",
+          "Three kinds of storage to build and support"
+        ]
+      },
+      "seenIn": [
+        "Nextcloud (external storage)",
+        "GitLab (object storage)",
+        "Discourse (uploads in a bucket)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and what is meant by files. Orders and customers stay in the database",
+          "Three cards: our storage with “Used now, 91.4 GB”, your own bucket, your own server. Each says who pays and what the limit is",
+          "For your own: the fields of that kind. The secret key is never shown again",
+          "Beside them “Test with a real file”: five steps with a mark and the time each took, and the Test button",
+          "“The 18,206 files you have already”: move them too, or leave them, with size and hours",
+          "One button: “Use this bucket”"
+        ],
+        "flow": [
+          "Choose a card. Its fields open under the cards",
+          "Fill them in and press Test. The steps get their mark one after the other: reach it, save a small file, read it back, open it by a link, delete it again",
+          "If a step fails, the test stops there and says why and what to do. Files still go to the old place",
+          "After a pass the question about the old files appears, and the button works",
+          "Press “Use this bucket”: new files go there from now on, the old ones follow in the background",
+          "The page shows how many files and gigabytes are moved, with Pause and “Stop and go back”"
+        ],
+        "behaviour": [
+          "Any change in a field makes the test void",
+          "The test uses the same rights as real use: write, read, link, delete",
+          "Compare size and checksum of every moved file. Read from the old place until its file is confirmed in the new one",
+          "Links in pages and emails go through your own address, so they keep working",
+          "The old copies stay for 30 days. Then they go, after a message",
+          "“Leave them” means two places at the same time. Say that old files still count towards the plan",
+          "If the storage cannot be reached later: a red message on this page and an email to the owners. New uploads wait with you and go over by themselves. Try again every 5 minutes",
+          "Going back to our storage works the same way, and checks the space of the plan first",
+          "Only the owner may change it. The change is in the log, the secret is not"
+        ],
+        "states": [
+          "default: a bucket that passed the test, not in use yet",
+          "our-storage: nothing chosen",
+          "test-failed: the key may read but not write",
+          "moving: 6,120 of 18,206 files",
+          "storage-lost: the key stopped working, uploads wait"
+        ],
+        "keyboard": [
+          "Arrow keys: from card to card",
+          "Tab: fields, Test, then the question about old files",
+          "Enter in a field does not switch the storage before the test has passed"
+        ],
+        "phone": "Cards, fields and test below each other. Good for a look at the progress or an error. Keys are easier to paste at a desk.",
+        "a11y": [
+          "Each step says “works”, “failed” or “not tested” in words",
+          "The result of the test is read out",
+          "After the switch the focus is on the progress"
+        ],
+        "copy": [
+          "“Save a small file”, not “PutObject”. Add the technical name where the person has to look for it",
+          "Say what did not happen: “Nothing has changed: files still go to our storage.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A message when the storage cannot be reached, with the reason and Try again."
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "One command with the same five test lines, and another that moves the files."
+        }
+      ],
+      "alternatives": [
+        "integrations",
+        "folder-size-map",
+        "domain-settings"
+      ],
+      "states": [
+        "default",
+        "our-storage",
+        "test-failed",
+        "moving",
+        "storage-lost"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "choose-parts-and-format",
+      "name": "Back up chosen parts",
+      "usefulness": 42,
+      "idea": "Tick the parts, with or without their records, choose format and place, and see the size.",
+      "bestFor": "Before a move, a test copy or a risky change, and for people who hand data to another system.",
+      "avoidWhen": "Everyday safety. That must happen by itself, every night.",
+      "tradeoffs": {
+        "gains": [
+          "A small copy in a minute instead of 90 GB",
+          "The empty structure can go to a test system without real people in it",
+          "Size, time and gaps are known before it starts"
+        ],
+        "costs": [
+          "People can leave out something they need later",
+          "Formats need an explanation",
+          "A copy on a laptop is out of your hands"
+        ]
+      },
+      "seenIn": [
+        "pgAdmin (Backup dialog)",
+        "WordPress (Export)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and one line that the nightly backup goes on",
+          "A table of parts: a tick, name with how many records, a second tick “With records”, size. The head ticks all",
+          "Under it a warning when parts belong together",
+          "At the right the copy: size and time in large letters, format, where to keep it, a name, one button"
+        ],
+        "flow": [
+          "Untick what is not needed. Size and time follow at once",
+          "Untick “With records” to keep only the empty table with its fields",
+          "Choose a format. Parts it cannot hold turn grey and say so",
+          "Choose the place: your backups, your bucket, this computer",
+          "Press “Back up”. A bar shows the part and the amount. The page can be left",
+          "At the end the file was opened once to check it, and the page says where it is and until when"
+        ],
+        "behaviour": [
+          "Start with everything ticked but files, the largest part, and the change history without records",
+          "Orders without customers: warn and offer “Add customers”. It is not forbidden",
+          "Backup file: packed, can be restored here in whole or in parts. SQL script: text for another database, about four times as large. CSV: one file per part, cannot be restored",
+          "Files only go into a backup file. Settings do not go into CSV",
+          "Downloads end at 10 GB. The error names the way out",
+          "The size is an estimate from the last night. Say “about” when it is older than a day",
+          "All parts are taken at the same moment, so orders and customers match",
+          "A copy that leaves the system is written into the log with who took it. Ask for the password when it holds personal data",
+          "It is listed with the other backups as “By hand”, with its name and parts"
+        ],
+        "states": [
+          "default: five of seven parts",
+          "orders-without-customers: the warning",
+          "too-large-to-download: files to this computer",
+          "nothing-chosen: no part ticked",
+          "running: 46 percent",
+          "done: checked, with the place"
+        ],
+        "keyboard": [
+          "Tab: a part, its records, the next part",
+          "Space: tick or untick",
+          "Enter in the name: starts the backup"
+        ],
+        "phone": "The table stays a table with four short columns, and the box with size, format and place comes below it.",
+        "a11y": [
+          "Both ticks have the name of the part",
+          "The box in the head has a middle state for some",
+          "The warning and the size error are read out"
+        ],
+        "copy": [
+          "“Only the empty table with its fields”, not “schema only”",
+          "Each format says what it is good for in one line"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "One command with the parts as words and the format as an option. It prints the size before it starts."
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Start a saved choice and get a message when it is ready."
+        }
+      ],
+      "alternatives": [
+        "backup-list-and-restore",
+        "imports-exports",
+        "privacy-choices/download-your-data"
+      ],
+      "states": [
+        "default",
+        "orders-without-customers",
+        "too-large-to-download",
+        "nothing-chosen",
+        "running",
+        "done"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
     }
   ],
   "created": "2026-12-29"

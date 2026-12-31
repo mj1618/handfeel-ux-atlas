@@ -3,7 +3,7 @@
 
 Pay a monthly or yearly fee for free delivery, and see what it would have saved you.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groceries, coffee, pet food, pharmacies and supplies: small orders, often, with a delivery charge.

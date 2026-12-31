@@ -296,20 +296,20 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Unlock settings button `unlock-settings-button` | component | 26 | reviewed | `extra-checks` | 1 of 1 | Unlocks protected controls after asking for a password |
 | Validation rules settings `validation-rules-settings` | page | 26 | built | `data-validation` | 1 of 3 | Which entries are refused, and the message shown |
 | Battery and power settings `battery-settings` | page | 25 | mapped |  | 0 of 2 | What drains the battery and how to save |
-| Erase a person but keep the records `erase-person-from-records` | flow | 25 | mapped |  | 0 of 3 | Blank out who somebody was while orders, posts and totals stay |
+| Erase a person but keep the records `erase-person-from-records` | flow | 25 | built | `privacy-choices` | 1 of 3 | Blank out who somebody was while orders, posts and totals stay |
 | Reset or erase a device `factory-reset` | flow | 25 | built | `remote-device-management` | 1 of 3 | Start fresh or prepare a device for someone else |
 | Leaked data alert `leak-alert` | screen | 25 | built | `data-leak-alerts` | 5 of 6 | Which of my details leaked, where, and what to do now |
 | App catalogue for staff `staff-app-catalogue` | page | 25 | built | `remote-device-management` | 1 of 2 | Get or ask for company software |
 | Default settings for uploads `upload-defaults` | component | 25 | built | `workspace-defaults` | 1 of 4 | Audience, licence, tags and place that every new upload starts with |
 | App icon picker `app-icon-picker` | screen | 24 | mapped |  | 0 of 1 | Choose another icon for the app |
 | Blocker controls `content-blocker` | component | 24 | built | `privacy-choices` | 1 of 4 | Turn ad or tracker blocking on or off for a site |
-| Rename terms `custom-terminology` | component | 24 | mapped |  | 0 of 2 | Call things what our company calls them |
+| Rename terms `custom-terminology` | component | 24 | built | `workspace-defaults` | 1 of 2 | Call things what our company calls them |
 | Installed apps list `installed-apps` | page | 24 | built | `remote-device-management` | 1 of 2 | All apps on a device with size, repair and removal |
 | Kiosk mode setup `kiosk-mode` | flow | 24 | built | `remote-device-management` | 1 of 2 | Lock a device to one app |
 | Parallel run of old and new system `parallel-run` | flow | 24 | mapped |  | 0 of 3 | Do one real period in both systems, compare the results, then stop the old one |
 | Release channel picker `release-channel-picker` | component | 24 | mapped |  | 0 of 3 | Choose how early you get new versions: stable, beta or daily, with the risk of each |
-| Sound settings `sound-settings` | page | 24 | mapped |  | 0 of 3 | Volume, input and output, per app or device |
-| File storage settings `storage-location` | component | 24 | mapped |  | 0 of 1 | Where files are kept: ours, theirs or a bucket |
+| Sound settings `sound-settings` | page | 24 | built | `sound-and-voice-settings` | 1 of 3 | Volume, input and output, per app or device |
+| File storage settings `storage-location` | component | 24 | built | `storage-and-backups` | 1 of 1 | Where files are kept: ours, theirs or a bucket |
 | Virus and safety scan `virus-scan` | screen | 24 | built | `data-leak-alerts` | 1 of 3 | Check a device, list what was found and mend it |
 | Default app settings `default-apps` | page | 23 | mapped |  | 0 of 3 | Which app opens which kind of file or link |
 | Third-party dependency state `external-services-status` | component | 23 | mapped |  | 1 of 4 | Is the trouble here or at a connected service |

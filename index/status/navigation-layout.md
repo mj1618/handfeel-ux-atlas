@@ -227,13 +227,13 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Customise the toolbar `customise-toolbar` | component | 24 | mapped |  | 0 of 4 | Choose and order the buttons you want in view |
 | Desktop surface `desktop` | screen | 24 | mapped |  | 0 of 3 | Files and widgets behind the windows |
 | Second screen chooser `display-chooser` | component | 24 | mapped |  | 0 of 3 | Mirror, extend or use one screen only |
-| Event app home `event-guide-home` | screen | 24 | mapped |  | 0 of 3 | What is on now, what comes next, map and news |
+| Event app home `event-guide-home` | screen | 24 | built | `trade-fair-guides` | 3 of 3 | What is on now, what comes next, map and news |
 | Button that grows into its content `morphing-button` (for show) | component | 24 | mapped |  | 0 of 3 | A button opens in place into the form or menu it holds |
-| Recently closed `recently-closed` | component | 24 | mapped |  | 0 of 3 | Brings back a page or tab you closed |
+| Recently closed `recently-closed` | component | 24 | built | `browser-tabs` | 2 of 3 | Brings back a page or tab you closed |
 | Scroll bar with markers `scrollbar-markers` | component | 24 | mapped |  | 0 of 4 | Shows where hits, changes or dates are and says where you are |
 | Suggestions by time and place `suggestion-strip` | component | 24 | mapped |  | 0 of 0 | Next event, travel or weather on the first screen |
-| Tab groups `tab-groups` | component | 24 | mapped |  | 0 of 4 | Gathers open tabs under a name and colour |
-| Overview of open tabs `tab-overview` | screen | 24 | mapped |  | 0 of 3 | All open tabs as small pictures to pick or close |
+| Tab groups `tab-groups` | component | 24 | built | `browser-tabs` | 3 of 4 | Gathers open tabs under a name and colour |
+| Overview of open tabs `tab-overview` | screen | 24 | built | `browser-tabs` | 2 of 3 | All open tabs as small pictures to pick or close |
 | Window snapping `window-snapping` | component | 24 | reviewed | `scrolling-tile-strip` | 0 of 4 | Fills half or a part of the screen with a window |
 | Window switcher `window-switcher` | component | 24 | mapped |  | 0 of 3 | Moves between open windows and apps |
 | App dock `app-dock` | component | 22 | mapped |  | 0 of 4 | A row of app or tool icons at the bottom or side |

@@ -51,7 +51,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - profile-security (account page; personal info): extra-checks, avatars, saving-changes, maps, confirmations
 - notification-preferences (alert settings; preference centre): checkboxes-switches, saving-changes, date-time-fields, campaigns, working-hours, connect-and-verify, alert-watch
 - admin-panels (back office; internal tool): data-tables, change-history, table-filters, permissions, team-members, log-explorers, seller-onboarding, confirmations
-- privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, terms-consent, footers, confirmations
+- privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, terms-consent, offboarding, team-members, footers, confirmations
 - about-and-version (system information; about this device): help-blocks, multi-step-forms, storage-and-backups, menus, dialogs, long-jobs
 - client-accounts (agency account; reseller console): switchers, team-members, permissions, bulk-actions, calendars, confirmations
 - visibility-settings (Who can see and reach you; private account): connected-app-access, device-permission-prompts, feed-controls, content-moderation, share-dialogs
@@ -188,15 +188,15 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - shop-category-pages (Shop categories: menu and; subcategory page): navbars, phone-navigation, wayfinding, search-boxes, gift-registries
 - saved-items-pages (wishlist; wish list): comparisons, card-grids, share-dialogs
 - listing-detail-pages (Property and rental listings: search and; real estate listing): date-ranges, maps, description-lists, tabs, ratings, comparisons, table-filters, share-dialogs
-- rewards-referrals (Loyalty points, referrals and delivery pass; refer a friend): discounts, usage-limits, plan-pickers, checkers-calculators, share-dialogs
-- buying-choices (Subscribe, offer, bid, name a price and ask on a product; repeat delivery): price-displays, related-products
+- rewards-referrals (Loyalty points, referrals and delivery pass; refer a friend): discounts, usage-limits, plan-pickers, checkers-calculators, team-members, share-dialogs
+- buying-choices (Subscribe, offer, bid, name a price and ask on a product; repeat delivery): price-displays, related-products, returns-refunds, virtual-try-on, reminders
 - selling-forms (sell an item; create listing): identity-checks, connect-and-verify, payouts, search-boxes, multi-step-forms, setup-checklists, advert-slots
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
-- gift-vouchers (buy a gift card; print at home voucher): discounts, loyalty-cards, payment-fields, booking-forms
-- digital-downloads (asset store; stock media licence): product-galleries, licence-keys, file-lists, text-links, long-jobs, sync-presence
+- gift-vouchers (buy a gift card; print at home voucher): discounts, loyalty-cards, payment-fields, booking-forms, product-option-pickers
+- digital-downloads (asset store; stock media licence): product-galleries, licence-keys, file-lists, text-links, photo-libraries, long-jobs, sync-presence
 - fundraising-pages (crowdfunding page; campaign page): ways-to-give, meters-gauges, payment-fields, proof-sections, share-dialogs
-- app-listings (App pages and install prompts; plugin detail): launchers, app-download-designs, quick-contact-marks, plugin-managers, connected-app-access, device-permission-prompts
-- campaign-pages (sale landing; seasonal page): promotion-sections, discounts, price-displays
+- app-listings (App pages and install prompts; plugin detail): launchers, app-download-designs, quick-contact-marks, plugin-managers, connected-app-access, device-permission-prompts, software-catalogues, ratings
+- campaign-pages (sale landing; seasonal page): promotion-sections, discounts, price-displays, seller-offers
 - recipe-pages (cooking page; cook mode): number-fields, tabs
 - vehicle-listings (car listing; used cars): table-filters, comparisons, product-galleries, maps
 - trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, pickup-dropoff

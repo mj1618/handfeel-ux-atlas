@@ -3,7 +3,7 @@
 
 Choose how long data is kept, and see at once how much of today’s data goes.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Data that piles up: activity, messages, recordings, logs. Also for administrators who set how long a whole team’s data is kept.
@@ -84,6 +84,7 @@ Cards below each other. A row becomes: name, number, bars over the full width, s
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+- Alternative to [Blank out a person but keep the records](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/blank-out-a-person.md): See what is blanked out, what stays and who takes over. Then the name becomes a code for good.
 - Alternative to [Suggested clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/suggested-clean-up.md) in Storage, backups and deletion: Groups that are safe to remove, already ticked. One button frees the space.
 
 ## Tested by agents, not by people

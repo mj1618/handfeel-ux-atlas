@@ -4,7 +4,7 @@
 See what the sale is, until when, and what is in it for you.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: campaign page, sale landing page, sale page, seasonal page, brand campaign, holiday landing page, lookbook, BOGO, buy one get one, gift with purchase, free gift offer, coming soon page, black friday page, boxing day sale.
+9 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: campaign page, sale landing page, sale page, seasonal page, brand campaign, holiday landing page, lookbook, BOGO, buy one get one, gift with purchase, free gift offer, coming soon page, black friday page, boxing day sale, weekly ad, weekly flyer, circular, store leaflet, offers leaflet, coupon site, coupon codes page, voucher code website, deals website.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you want to move many small things: **Buy one, get one free** (`buy-one-get-one-free`). Two places to fill explain the offer without reading a rule.
 - If orders over an amount earn a gift, and tastes differ: **Choose your free gift** (`choose-your-free-gift`). Four gifts to pick from, and "No gift" for those who want none.
 - If there is one gift, and nobody should miss it: **Free gift added by itself** (`free-gift-added-by-itself`). It says what is missing, then puts the gift in without a press.
+- If you have new offers every week, and people plan their shopping by them: **Weekly leaflet** (`weekly-leaflet`). Pages to turn as on paper, and one press puts an offer on the shopping list.
+- If you collect codes of other shops: **Codes of many shops** (`codes-of-many-shops`). When a code last worked, and for how many, decides which one to try first.
 
 ## Compare
 
@@ -26,8 +28,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Free gift added by itself | What is missing to the gift | To lift the order value | Nothing | Medium: basket rules | A gift nobody wanted |
 | Buy one, get one free | Two empty places | To clear small stock | Choose two | Medium: basket rules | Which one is free? |
 | Story, then products | A picture and a title | A season or a launch | Read, add on the way | High: text and pictures | People came for prices |
+| Weekly leaflet | Pages full of offers | Every week | Turn pages, press for the list | High: new pages each week | Prices run out midweek |
 | Countdown to the start of a sale | The day and the clock | The week before | Mark, leave an address | Low | Nobody buys until then |
 | Lookbook with prices | One picture with prices | A new collection | Page through, press a price | High: styled pictures | Prices hide the picture |
+| Codes of many shops | Codes that worked lately | Just before paying | Copy, try, say if it worked | Medium: test codes daily | Codes that are refused |
 
 ## Options
 
@@ -56,15 +60,25 @@ Two places to fill: the first you pay, the second is free. Press products to put
 A short story in four parts. Under each picture stand the things in it, ready to add. Best for: A season, a new collection, a maker, a journey, where using it is the reason to buy. Avoid when: People come for a price or already know what they want.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/story-then-products.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/previews/story-then-products.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/previews/story-then-products-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/story-then-products.html)
 
-### 6. Countdown to the start of a sale (`countdown-to-the-start`)
+### 6. Weekly leaflet (`weekly-leaflet`)
+
+Pages to turn as on paper. Press an offer: a pen ring goes round it and it is on your list. Best for: Supermarkets, chemists and hardware shops with new offers every week. Avoid when: You have fewer than about 20 offers, or people buy online at once: use a sale page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/weekly-leaflet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/previews/weekly-leaflet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/previews/weekly-leaflet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/weekly-leaflet.html)
+
+### 7. Countdown to the start of a sale (`countdown-to-the-start`)
 
 Counts down to the first minute. See the prices now, mark what you want, be reminded. Best for: The week before a big sale, a launch or the sale of tickets. Avoid when: The sale starts without a fixed hour, or nobody knows about it yet.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/countdown-to-the-start.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/previews/countdown-to-the-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/previews/countdown-to-the-start-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/countdown-to-the-start.html)
 
-### 7. Lookbook with prices (`lookbook-with-prices`)
+### 8. Lookbook with prices (`lookbook-with-prices`)
 
 One large picture at a time with a price on each thing. Press a price to add it. Best for: Fashion, furniture, bags, table and home, shown together in real places. Avoid when: Products need facts to choose them, or you only have pictures on white.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/lookbook-with-prices.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/previews/lookbook-with-prices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/previews/lookbook-with-prices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/lookbook-with-prices.html)
+
+### 9. Codes of many shops (`codes-of-many-shops`)
+
+Codes with the time they last worked. Copy one, then say if it worked. Best for: Websites that collect codes and sales of shops they do not own. Avoid when: You are the shop: put the code on the page or into the basket by itself.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/codes-of-many-shops.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/previews/codes-of-many-shops.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/previews/codes-of-many-shops-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/campaign-pages/codes-of-many-shops.html)
 
 ## Pitfalls
 
@@ -81,6 +95,6 @@ One large picture at a time with a price on each thing. Press a price to add it.
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Product drops, draws and presales](https://mj1618.github.io/handfeel-ux-atlas/index/types/drops-and-presales.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Other sellers and brands](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers.md), [Product drops, draws and presales](https://mj1618.github.io/handfeel-ux-atlas/index/types/drops-and-presales.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=campaign-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.json

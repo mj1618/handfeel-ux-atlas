@@ -4,7 +4,7 @@
 Set up a delivery that comes again and again, and change single weeks.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: subscription box, box club, meal kit chooser, meal kit week choice, wine club, coffee subscription, gift subscription, give a subscription, standing order, standing order for wholesale, recurring wholesale order, repeat order, recurring delivery, skip a week, vacation hold, holiday pause.
+8 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: subscription box, box club, meal kit chooser, meal kit week choice, wine club, coffee subscription, gift subscription, give a subscription, standing order, standing order for wholesale, recurring wholesale order, repeat order, recurring delivery, skip a week, vacation hold, holiday pause, subscription plan setup, selling plan, subscribe and save settings, subscription rules, frequency and discount setup, subscription app settings.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a business needs different amounts on each weekday: **Standing order week grid** (`standing-order-week-grid`). The whole week is one table that is typed like a spreadsheet.
 - If single days often differ from the usual order: **Change one delivery only** (`change-one-delivery`). The date comes first, and the button says whether it is once or always.
 - If customers close or travel for days or weeks: **Pause for holidays** (`holiday-pause`). Two dates stop every delivery between them, and the usual order stays untouched.
+- If you are building the side where staff decide what can repeat: **Subscription plan setup (for shop staff)** (`rule-for-staff`). Products, rhythms and discounts stand in one rule, with the product page beside it.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Weekly menu picker | Subscribers at home | What is in it this week? | Every week | Our choice is sent | Medium: cut-off, extras |
 | Standing order week grid | Cafés, shops, offices | How many on which day? | When the usual changes | The same order comes | Medium: typing like a table |
 | Change one delivery only | Anybody with a standing order | What is different this time? | Some weeks | The usual order comes | Medium: usual and exception |
+| Subscription plan setup (for shop staff) | Shop staff | What may repeat, how much less? | Once per rule | The rule stays as it is | Medium: preview, old prices |
 | Pause for holidays | Anybody with a standing order | From when to when? | A few times a year | Deliveries go on | Low |
 | Taste quiz | New customers who are unsure | What do you like? | Once | Nothing is ordered | Medium: rules for matching |
 | Gift subscription | Somebody who gives it | How many boxes, for whom? | Once per gift | It ends by itself | Medium: codes, card, dates |
@@ -51,17 +53,22 @@ Products down, days across. Type how many you need on each day, and it comes eve
 Pick a date, change the amounts, and choose: only this day, or every week from now on. Best for: Standing orders and boxes that differ now and then: a party, a public holiday, a quiet week. Avoid when: Every delivery is different: then it is a normal order.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/change-one-delivery.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/change-one-delivery.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/change-one-delivery-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/change-one-delivery.html)
 
-### 5. Pause for holidays (`holiday-pause`)
+### 5. Subscription plan setup (for shop staff) (`rule-for-staff`)
+
+One rule says which products can repeat, how often and for how much less, with the product page beside it. Best for: The side where the shop decides: several products share the same rhythm and discount. Avoid when: One product with one rhythm: a switch on its own page is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/rule-for-staff.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/rule-for-staff.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/rule-for-staff-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/rule-for-staff.html)
+
+### 6. Pause for holidays (`holiday-pause`)
 
 Press the first and last day away. You see which deliveries stop and when they come back. Best for: Every standing order, milk round, box or cleaning service people keep for years. Avoid when: Only one delivery is to be left out: then skip it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/holiday-pause.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/holiday-pause.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/holiday-pause-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/holiday-pause.html)
 
-### 6. Taste quiz (`taste-quiz`)
+### 7. Taste quiz (`taste-quiz`)
 
 Four easy questions with pictures, then a box made for you with a reason for each thing. Best for: Coffee, wine, tea, cosmetics, books: people know what they like but not your names for it. Avoid when: There are fewer than about ten products, or answers would not change the result.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/taste-quiz.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/taste-quiz.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/taste-quiz-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/taste-quiz.html)
 
-### 7. Gift subscription (`gift-subscription`)
+### 8. Gift subscription (`gift-subscription`)
 
 Choose how many boxes, write the card, pay once. The other person does the rest. Best for: Shops whose boxes are often given: coffee, wine, flowers, books, bread. Avoid when: Nobody can use it without a size, a taste or an address you must know now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/gift-subscription.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/gift-subscription.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/gift-subscription-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/gift-subscription.html)

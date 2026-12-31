@@ -3,7 +3,7 @@
 
 One button turns the table: each product becomes a column and its facts become the rows.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to about six records with ten or more facts: a filtered list, specifications, plans, the result of a query

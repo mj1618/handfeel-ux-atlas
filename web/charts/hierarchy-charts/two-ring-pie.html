@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-ring pie chart (nested donut)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > * { min-width: 0; max-width: 100%; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+  .t0 { --c: var(--text); } .t1 { --c: var(--c1); } .t2 { --c: var(--c2); } .t3 { --c: var(--c3); } .t4 { --c: var(--c4); } .t5 { --c: var(--c5); }
+  .d0 { --f: var(--surface-2); } .d1 { --f: color-mix(in oklab, var(--c) 28%, var(--surface)); } .d2 { --f: color-mix(in oklab, var(--c) 19%, var(--surface)); } .d3 { --f: color-mix(in oklab, var(--c) 11%, var(--surface)); }
+
+  .stage svg { display: block; width: 100%; height: auto; overflow: visible; } .stage path { fill: var(--f); stroke: var(--surface); stroke-width: 2; } .stage line, .stage polyline { fill: none; stroke: color-mix(in oklab, var(--text) 40%, var(--surface)); stroke-width: 1; } .stage text { fill: var(--text); } .stage .fig { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-8); } .key li { display: flex; align-items: center; gap: 8px; } .key b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+  .lists { display: none; } .lists h2 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); line-height: 22px; padding: 14px 0 4px; } .lists li li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 5px 0 5px 22px; } .lists h2 b { margin-left: auto; } .lists b { font-variant-numeric: tabular-nums; } .lists li li b { font-weight: var(--fw-regular); } .lists > li + li { border-top: 1px solid var(--line); margin-top: 8px; } .sw { width: 14px; height: 14px; border-radius: 3px; background: var(--f); }
+  @media (max-width: 760px) { .lists { display: block; } .key { display: none; } .stage { max-width: 420px; width: 100%; margin: 0 auto; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Sales by department</h1><p>2026</p></div><div class="tools">
+    <span class="ui-segment" id="unit" role="group" aria-label="Figures"><button type="button" data-value="share" aria-pressed="true">Share</button><button type="button" data-value="money" aria-pressed="false">Dollars</button></span></div></header>
+  <ul class="key" id="key" aria-hidden="true"></ul>
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <ul class="lists" id="lists"></ul>
+  <div class="ui-sr" id="table"></div>
+</main>
+<script>
+/* An invented online clothing shop: sales in 2026, in thousands of dollars. Every option of this type uses these figures. */
+  const SHOP = ['All sales', [
+    ['Women', [['Dresses', [['Casual', 318], ['Party', 246], ['Work', 178]]], ['Tops', [['T-shirts', 231], ['Knitwear', 187], ['Shirts', 148]]], ['Jeans and trousers', [['Jeans', 292], ['Trousers', 186]]], ['Coats and jackets', [['Coats', 198], ['Jackets', 128]]]]],
+    ['Men', [['Shirts', [['Casual', 236], ['Business', 166]]], ['Jeans and trousers', [['Jeans', 221], ['Chinos', 123]]], ['T-shirts and polos', [['T-shirts', 204], ['Polos', 114]]], ['Coats and jackets', [['Jackets', 112], ['Coats', 72]]]]],
+    ['Shoes', [['Trainers', [['Everyday', 251], ['Running', 147]]], ['Boots', [['Ankle', 171], ['Tall', 91]]], ['Sandals', [['Flat', 118], ['Heeled', 68]]]]],
+    ['Children', [['Girls', [['Tops', 88], ['Dresses', 76]]], ['Boys', [['Tops', 83], ['Trousers', 59]]], ['Baby', [['Bodysuits', 58], ['Sets', 38]]]]],
+    ['Accessories', [['Bags', [['Shoulder bags', 79], ['Backpacks', 45]]], ['Hats and scarves', [['Scarves', 41], ['Hats', 27]]], ['Belts', 40]]]]];
+
+  const $ = id => document.getElementById(id), ALL = [];
+  (function add([name, inside], up, depth, tone) {
+    const n = { id: ALL.length, name, up, depth, tone, kids: [] }; ALL.push(n);
+    if (Array.isArray(inside)) { n.kids = inside.map((k, i) => add(k, n, depth + 1, depth ? tone : i + 1)); n.v = n.kids.reduce((s, k) => s + k.v, 0); } else n.v = inside;
+    return n;
+  })(SHOP, null, 0, 0);
+  const ROOT = ALL[0], money = k => k >= 1000 ? `$${(k / 1000).toFixed(2)}M` : `$${k}k`;
+  const share = (n, of) => { const p = n.v / of.v * 100; return (p < 9.95 ? p.toFixed(1) : Math.round(p)) + '%'; };
+  const path = n => n ? [...path(n.up), n] : [], within = (n, a) => path(n).includes(a);
+  /* a ring segment from angle a to b (0 = twelve o'clock), between two radii */
+  function arc(a, b, r, R) {
+    b = Math.min(b, a + 2 * Math.PI - 1e-4); const p = (t, q) => `${(q * Math.sin(t)).toFixed(2)} ${(-q * Math.cos(t)).toFixed(2)}`, big = b - a > Math.PI ? 1 : 0;
+    return `M${p(a, R)}A${R} ${R} 0 ${big} 1 ${p(b, R)}L${p(b, r)}A${r} ${r} 0 ${big} 0 ${p(a, r)}Z`;
+  }
+  const pen = document.createElement('canvas').getContext('2d');
+  const wide = (t, size, bold) => { pen.font = `${bold ? 600 : 400} ${size}px ${getComputedStyle(document.body).fontFamily}`; return pen.measureText(t).width * 1.04; };
+  /* the name inside its segment: level if there is room, else along the radius, in one or two lines, else no name at all */
+  function label(n, a, b, r, R, size, bold) {
+    const mid = (a + b) / 2, q = (r + R) / 2, arcLen = (b - a) * q, thick = R - r - 7, line = size * 1.2, w = wide(n.name, size, bold);
+    const words = n.name.split(' '), two = words.length > 1 ? [words.slice(0, -1).join(' '), words.at(-1)] : null;
+    const put = (lines, turn) => `<text transform="translate(${(q * Math.sin(mid)).toFixed(1)} ${(-q * Math.cos(mid)).toFixed(1)}) rotate(${turn})" text-anchor="middle" font-size="${size}"${bold ? ' font-weight="600"' : ''}>${lines.map((t, i) => `<tspan x="0" y="${((i - (lines.length - 1) / 2) * line + size * .35).toFixed(1)}">${t}</tspan>`).join('')}</text>`;
+    const deg = mid * 180 / Math.PI, turn = deg < 180 ? deg - 90 : deg + 90;
+    if (w < thick && arcLen > Math.max(56, w * 1.15)) return put([n.name], 0);
+    if (w < thick && arcLen > line + 1) return put([n.name], turn);
+    if (two && Math.max(...two.map(t => wide(t, size, bold))) < thick && arcLen > line * 2 + 1) return put(two, turn);
+    return '';
+  }
+
+  (function lay(n, a, b) { n.a = a; n.b = b; const all = b - a; for (const k of n.kids) { const w = all * k.v / n.v; lay(k, a, a + w); a += w; } })(ROOT, 0, 2 * Math.PI);
+  let unit = 'share', size = 0;
+  const fig = n => unit === 'share' ? share(n, ROOT) : money(n.v), OUTER = ROOT.kids.flatMap(d => d.kids);
+
+  /* Names stand in two columns, in the order of the ring, each at least one line below the last. */
+  function spread(list, top, bottom, gap) {
+    list.sort((p, q) => p.y - q.y); let y = top; list.forEach(p => { p.y = Math.max(p.y, y); y = p.y + gap; });
+    y = bottom; [...list].reverse().forEach(p => { p.y = Math.min(p.y, y); y = p.y - gap; }); return list;
+  }
+  function draw() {
+    const w = $('stage').clientWidth; if (!w) return; const names = w > 640, R = names ? Math.min(212, w * .25) : w / 2 - 2, H = names ? R * 2 + 56 : w, m = R * .36, q = R * .74, size = names ? 14 : 12;
+    let s = ROOT.kids.map(d => `<path class="t${d.tone} d1" d="${arc(d.a, d.b, m, q)}"></path>` + d.kids.map(c => `<path class="t${d.tone} d2" d="${arc(c.a, c.b, q, R)}"></path>`).join('')).join('');
+    s += ROOT.kids.map(d => { const t = label(d, d.a, d.b, m, q, size, true); return t; }).join('');
+    s += `<text text-anchor="middle" y="-6" font-size="${size}">${ROOT.name}</text><text class="fig" text-anchor="middle" y="${names ? 20 : 14}" font-size="${names ? 24 : 18}">${money(ROOT.v)}</text>`;
+    if (names) for (const side of [1, -1]) spread(OUTER.filter(c => Math.sin((c.a + c.b) / 2) * side >= 0).map(c => { const t = (c.a + c.b) / 2; return { c, t, y: -Math.cos(t) * (R + 18) }; }), -H / 2 + 12, H / 2 - 10, 24).forEach(p => {
+      const x1 = Math.sin(p.t) * R, y1 = -Math.cos(p.t) * R, x2 = Math.sin(p.t) * (R + 12), y2 = -Math.cos(p.t) * (R + 12), x = side * (R + 44), far = side * Math.min(w / 2 - 4, R + 250);
+      s += `<polyline points="${x1},${y1} ${x2},${y2} ${x - side * 6},${p.y}"/><text x="${side > 0 ? x : far}" y="${p.y + 5}" font-size="14">${p.c.name}</text><text class="fig" x="${side > 0 ? far : x}" y="${p.y + 5}" text-anchor="end" font-size="14">${fig(p.c)}</text>`.replace(side < 0 ? `x="${x}" y="${p.y + 5}" text-anchor="end"` : '\0', `x="${x}" y="${p.y + 5}" text-anchor="end"`); });
+    $('stage').innerHTML = `<svg viewBox="${-w / 2} ${-H / 2} ${w} ${H}">${s}</svg>`;
+  }
+  function lists() {
+    $('key').innerHTML = ROOT.kids.map(d => `<li class="t${d.tone} d1"><span class="sw"></span>${d.name}<b>${fig(d)}</b></li>`).join('');
+    $('lists').innerHTML = ROOT.kids.map(d => `<li><h2 class="t${d.tone} d1"><span class="sw"></span>${d.name}<b>${fig(d)}</b></h2><ul>${d.kids.map(c => `<li><span>${c.name}</span><b>${fig(c)}</b></li>`).join('')}</ul></li>`).join('');
+    $('table').innerHTML = `<table><caption>Sales by department and category, 2026</caption><thead><tr><th>Department</th><th>Category</th><th>Sales</th></tr></thead><tbody>${ROOT.kids.flatMap(d => [`<tr><th>${d.name}</th><td>All</td><td>${fig(d)}</td></tr>`, ...d.kids.map(c => `<tr><th>${d.name}</th><td>${c.name}</td><td>${fig(c)}</td></tr>`)]).join('')}</tbody></table>`;
+  }
+  $('unit').addEventListener('ui:change', e => { unit = e.detail.value; draw(); lists(); });
+  new ResizeObserver(() => { const w = $('stage').clientWidth; if (w !== size) { size = w; draw(); } }).observe($('stage'));
+  document.addEventListener('ui:state', () => { unit = ui.state === 'dollars' ? 'money' : 'share'; $('unit').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === unit)); draw(); lists(); });
+</script>
+</body>
+</html>

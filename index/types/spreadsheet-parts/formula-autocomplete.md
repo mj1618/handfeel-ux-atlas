@@ -3,7 +3,7 @@
 
 Type = and a letter: functions are offered, then each part is explained as you fill it in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sheets and formula fields for people who type formulas but do not know every function by heart.
@@ -82,3 +82,4 @@ The help is docked at the bottom above the keyboard over the full width, and the
 - [Insert function dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/insert-function.md): Say what the formula should do, pick a function, and fill in its parts as a form.
 - [Formula editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-editor.md) in Code, query and formula editors: Type a formula with suggestions, read it back in words, and see it work on real rows.
 - [Formula bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/formula-bar.md): A line above the sheet shows what is really in the chosen cell, and edits it.
+- Alternative to [Pick cells to fill a field](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/pick-cells-for-a-field.md): The dialog shrinks to one line while you mark cells in the sheet, and comes back with the range filled in.

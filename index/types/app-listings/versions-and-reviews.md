@@ -3,7 +3,7 @@
 
 Pick a version to see what changed, if it works for you, and what people say about it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plug-ins, themes and extensions for technical products, where a bad update can stop the work.
@@ -73,3 +73,4 @@ The list becomes a select box above the details, with stars and note in each lin
 - [App listing page with screenshots](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/app-listing-page.md): Icon, name and Install at the top, large pictures of the app under it, then reviews.
 - [Plugin updates](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/plugin-updates.md) in Plugins, modules and beta features: Updates in three groups: do today, safe, and look first. Each says what will change.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
+- Alternative to [Game store page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/game-store-page.md): Trailer, “Runs well on this computer”, editions with add-ons, and reviews by hours played.

@@ -4,7 +4,7 @@
 Choose a place and a dish and see when it comes, or keep the menu behind it right.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: food delivery home, food delivery app, restaurant discovery, delivery app home, takeaway ordering, restaurant marketplace, order again, reorder, restaurant menu editor, menu management, menu manager, dish manager, menu items admin, modifier groups, option sets, menu hours, sold out today, 86 list, channel pricing, location pricing.
+9 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: food delivery home, food delivery app, restaurant discovery, delivery app home, takeaway ordering, restaurant marketplace, order again, reorder, restaurant menu editor, menu management, menu manager, dish manager, menu items admin, modifier groups, option sets, menu hours, sold out today, 86 list, channel pricing, location pricing, busy mode, pause orders, order throttle, kitchen pause, order pacing, snooze restaurant, extra prep time.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If restaurant: many dishes ask the same question, such as which side: **Option groups used by many dishes** (`shared-option-groups`). The price of chips is changed once, not on 14 dishes.
 - If restaurant: breakfast, lunch and dinner have different dishes: **Menus by day and time** (`menus-by-time-of-day`). The week as a picture shows hours in which guests see no menu.
 - If restaurant: it sells in several places, or through delivery apps with other prices: **Prices per place and channel** (`price-per-place-or-channel`). Prices follow one base price, and exceptions stand out.
+- If restaurant: the kitchen cannot keep up tonight: **Slow down or pause orders** (`pause-or-slow-orders`). More minutes, fewer dishes or a pause, and each ends at its time.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Menu editor with sections | Restaurant staff | The dishes of one section | Price, order, sold out | The same change on many dishes | Good | Medium |
 | Order again first | Customers who come back | The last three orders | Ordering the usual | Trying something new | Very good | Medium: checks old orders |
 | Search for a dish or a place | Customers who know the dish | A search field | One dish across all places | People without an idea | Good, needs typing | High: good search |
+| Slow down or pause orders | Kitchen or counter staff | Normal, Busy, Paused | Slowing orders in two presses | Changes that should stay | Very good, one column | Medium: must end by itself |
 | Option groups used by many dishes | Restaurant manager | Groups with number of dishes | One change for many dishes | A single exception | Good, list then group | Medium |
 | Menus by day and time | Restaurant manager | The week with its gaps | Seeing what is on when | Single days such as holidays | Fair: small blocks | Medium |
 | Offers first, with the final price | Customers who watch the price | Offers with the final price | Comparing what it costs | Taste and quality | Good | Medium: works out every offer |
@@ -53,22 +55,27 @@ Your last three orders stand on top, with today's price and arrival time on the 
 Type "pad thai" and see it from every place, with price, time and an Add button. Best for: Cities with many places, and people who know what they feel like eating. Avoid when: Dish names in your data are poor. Then the best results are missing and people do not notice.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/search-dish-or-place.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/previews/search-dish-or-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/previews/search-dish-or-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/search-dish-or-place.html)
 
-### 5. Option groups used by many dishes (`shared-option-groups`)
+### 5. Slow down or pause orders (`pause-or-slow-orders`)
+
+Normal, Busy or Paused. Add minutes, stop some dishes, and see what customers see. Best for: Restaurants and kitchens on a busy evening, on the tablet beside the orders. Avoid when: Dishes or hours change for good: change the menu or the opening hours.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/pause-or-slow-orders.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/previews/pause-or-slow-orders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/previews/pause-or-slow-orders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/pause-or-slow-orders.html)
+
+### 6. Option groups used by many dishes (`shared-option-groups`)
 
 Write "Choose a side" once, tick the dishes that use it, and change them all together. Best for: Menus where many dishes ask for a side, a sauce or a size, such as burgers, bowls, pizza and coffee. Avoid when: Every dish has its own choices. Then keep them inside the dish.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/shared-option-groups.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/previews/shared-option-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/previews/shared-option-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/shared-option-groups.html)
 
-### 6. Menus by day and time (`menus-by-time-of-day`)
+### 7. Menus by day and time (`menus-by-time-of-day`)
 
 The week as a picture: breakfast, lunch and dinner as bars, and hours without a menu in between. Best for: Restaurants, hotels and canteens with two to six menus on different days and hours. Avoid when: One menu is on all day. Then only opening hours are needed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/menus-by-time-of-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/previews/menus-by-time-of-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/previews/menus-by-time-of-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/menus-by-time-of-day.html)
 
-### 7. Offers first, with the final price (`offers-first`)
+### 8. Offers first, with the final price (`offers-first`)
 
 A list of offers, each worked out for the same meal: what you pay, delivered. Best for: Campaigns, students and families, and evenings on which the price decides. Avoid when: Few places have offers, or places pay to be seen here. Then the order is not honest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/offers-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/previews/offers-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/previews/offers-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/offers-first.html)
 
-### 8. Prices per place and channel (`price-per-place-or-channel`)
+### 9. Prices per place and channel (`price-per-place-or-channel`)
 
 One base price per dish; each channel follows it with a rule, and exceptions stand out in bold. Best for: Restaurants with two to five places or channels, such as own website, delivery apps and a second branch. Avoid when: Prices are the same everywhere, or every branch decides alone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/price-per-place-or-channel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/previews/price-per-place-or-channel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/previews/price-per-place-or-channel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/food-delivery/price-per-place-or-channel.html)
@@ -89,6 +96,6 @@ One base price per dish; each channel follows it with a rule, and exceptions sta
 
 ## Often used with it
 
-[Restaurant page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Wedding venue and catering websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites.md), [Private messages, calls and addresses](https://mj1618.github.io/handfeel-ux-atlas/index/types/private-messaging.md), [Dish costs and allergens](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md)
+[Restaurant page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Wedding venue and catering websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites.md), [Private messages, calls and addresses](https://mj1618.github.io/handfeel-ux-atlas/index/types/private-messaging.md), [Dish costs and allergens](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=food-delivery. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.json

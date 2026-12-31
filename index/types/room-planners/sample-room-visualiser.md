@@ -3,7 +3,7 @@
 
 Pick a ready room and press a paint, floor or fabric to see it there at once.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Paint, flooring, tile and fabric shops, at the start of the search

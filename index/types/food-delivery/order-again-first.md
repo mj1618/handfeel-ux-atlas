@@ -3,7 +3,7 @@
 
 Your last three orders stand on top, with today's price and arrival time on the button.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps with regular customers, office lunches, and single restaurants with their own ordering page.

@@ -79,6 +79,6 @@ The product taken apart into floating layers. Press one to read what it is made 
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Recipe pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Recipe pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=ingredients-and-nutrition. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.json

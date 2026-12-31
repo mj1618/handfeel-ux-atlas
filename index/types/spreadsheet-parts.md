@@ -4,7 +4,7 @@
 Calculate, tidy and draw charts in a sheet of cells inside your product.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: spreadsheet components, worksheet, excel-like grid, function bar, worksheet tabs, select data, dedupe, formula hint, workbook.
+8 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: spreadsheet components, worksheet, excel-like grid, function bar, worksheet tabs, select data, dedupe, formula hint, workbook, cell range picker, range selector, range picker, reference field, collapse dialog button, shrink dialog, select cells for a field, refedit.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a chart draws from cells that are already in the sheet: **Chart data range and series** (`chart-data-range`). The coloured cells show at once what is in the chart and what is not.
 - If a chart stands in a slide, document or page without a sheet: **Small data sheet beside the chart** (`chart-data-sheet`). The numbers live with the chart and are changed right beside it.
 - If lists are pasted together from several places: **Remove duplicate rows** (`remove-duplicate-rows`). It shows which rows go before they go.
+- If a dialog or a panel asks for cells: what to add up, the choices of a list, where the result goes: **Pick cells to fill a field** (`pick-cells-for-a-field`). People point at cells faster than they write addresses, and nothing covers the sheet while they do.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Chart data range and series | Choose cells for a chart | Sheet and panel side by side | Charts made from a sheet | Wrong rows in the chart | High: ranges, lines, dragging |
 | Small data sheet beside the chart | Type a chart's numbers | Beside the chart, when opened | Slides, documents, pages | A detour through a file | Medium: small grid, paste |
 | Remove duplicate rows | Tidy a list | Panel beside the rows | Imported and joined lists | Double emails, wrong totals | Low to medium |
+| Pick cells to fill a field | Fill a field with cells | A line above the sheet | Every dialog that needs cells | People type C2:C11 from memory | Medium: ranges, keys, touch |
 
 ## Options
 
@@ -66,6 +68,11 @@ Press Edit data: a small sheet opens beside the chart, and each number you type 
 Tick what must match: the doubles are crossed out in the sheet, and the button says how many go. Best for: Lists joined from several files: contacts, products, orders, sign-ups. Avoid when: Doubles have different details worth keeping: merge them one by one instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/remove-duplicate-rows.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/previews/remove-duplicate-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/previews/remove-duplicate-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/remove-duplicate-rows.html)
 
+### 8. Pick cells to fill a field (`pick-cells-for-a-field`)
+
+The dialog shrinks to one line while you mark cells in the sheet, and comes back with the range filled in. Best for: Any dialog over a sheet that asks for cells: totals, choices of a list, coloured cells, print area, a chart. Avoid when: One range is all it needs: let people mark the cells first and take what is marked.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/pick-cells-for-a-field.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/previews/pick-cells-for-a-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/previews/pick-cells-for-a-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/pick-cells-for-a-field.html)
+
 ## Pitfalls
 
 - Showing #DIV/0! without saying which cell is empty.
@@ -76,9 +83,10 @@ Tick what must match: the doubles are crossed out in the sheet, and the button s
 - Removing rows and reporting the number only afterwards.
 - Treating "Imogen Kerr" and "imogen kerr " as two people.
 - Redrawing the text field at each key, which breaks undo and moves the cursor.
+- A dialog that covers the very cells it asks for, or that forgets the other fields while one is picked.
 
 ## Often used with it
 
-[Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Chart tools and marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Rules for what goes into a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-validation.md)
+[Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Chart tools and marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Rules for what goes into a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-validation.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=spreadsheet-parts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.json

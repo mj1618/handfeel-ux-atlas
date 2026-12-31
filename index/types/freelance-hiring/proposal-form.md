@@ -3,7 +3,7 @@
 
 The freelancer types a price, days, a message and payment steps that add up.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces and agencies where people apply for posted jobs.
@@ -80,3 +80,4 @@ What the client wants comes first, short. "You get $3,060 after our 10% fee" sta
 - [Quote reply page for suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-quote-reply.md) in Working with suppliers: A link in the email opens the list. The supplier types prices and sends, with no account.
 - [Split a total with amount remaining](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/split-a-total.md) in Repeating rows and line items: Type the total first, then share it over lines until “Left to place” is $0.00.
 - [Quote builder with margin](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/lines-and-margin.md) in Quotes and approvals by customers: Type the lines of a quote and see beside them what you earn. The customer never does.
+- Alternative to [Jobs near me](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/jobs-near-me.md): New jobs by distance, on a list and a map. See what fits, then answer for a few credits.

@@ -3,7 +3,7 @@
   "name": "Food delivery and menu editing",
   "section": "storefront",
   "job": "Choose a place and a dish and see when it comes, or keep the menu behind it right.",
-  "summary": "Four food delivery home pages and four restaurant menu editors, side by side.",
+  "summary": "Four food delivery home pages, four restaurant menu editors, and a way to slow or pause orders.",
   "usefulness": 37,
   "aka": [
     "food delivery home",
@@ -25,7 +25,14 @@
     "sold out today",
     "86 list",
     "channel pricing",
-    "location pricing"
+    "location pricing",
+    "busy mode",
+    "pause orders",
+    "order throttle",
+    "kitchen pause",
+    "order pacing",
+    "snooze restaurant",
+    "extra prep time"
   ],
   "tags": [
     "restaurant",
@@ -34,7 +41,9 @@
     "menu",
     "modifiers",
     "ordering",
-    "hospitality"
+    "hospitality",
+    "busy",
+    "pause"
   ],
   "decide": [
     {
@@ -76,6 +85,11 @@
       "if": "Restaurant: it sells in several places, or through delivery apps with other prices",
       "use": "price-per-place-or-channel",
       "because": "Prices follow one base price, and exceptions stand out."
+    },
+    {
+      "if": "Restaurant: the kitchen cannot keep up tonight",
+      "use": "pause-or-slow-orders",
+      "because": "More minutes, fewer dishes or a pause, and each ends at its time."
     }
   ],
   "compare": {
@@ -151,6 +165,14 @@
         "More than about 5 channels",
         "Fair: one channel at a time",
         "High: rules and exceptions"
+      ],
+      "pause-or-slow-orders": [
+        "Kitchen or counter staff",
+        "Normal, Busy, Paused",
+        "Slowing orders in two presses",
+        "Changes that should stay",
+        "Very good, one column",
+        "Medium: must end by itself"
       ]
     }
   },
@@ -188,7 +210,8 @@
     "status-trackers",
     "address-fields",
     "working-hours",
-    "point-of-sale"
+    "point-of-sale",
+    "status-pages"
   ],
   "sources": [
     {
@@ -278,6 +301,33 @@
       "product": "Uber Eats",
       "publisher": "Uber",
       "howUsed": "Why one shared item beats copies: a sold-out dish had to be marked in every copy. Informed the menu editor.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Manage orders",
+      "url": "https://merchants.ubereats.com/au/en/academy/orders",
+      "product": "Uber Eats",
+      "publisher": "Uber",
+      "howUsed": "Busy mode raises the preparation time and tells customers; new orders can be paused for a chosen time. Basis for pause-or-slow-orders.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Your storefront",
+      "url": "https://merchants.ubereats.com/us/en/academy/storefront/",
+      "product": "Uber Eats",
+      "publisher": "Uber",
+      "howUsed": "How many minutes are added and for how long busy mode lasts. Informed the two choices under Busy.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Automatic pausing for merchants",
+      "url": "https://www.uber.com/au/en/blog/automatic-pausing-for-merchants",
+      "product": "Uber Eats",
+      "publisher": "Uber",
+      "howUsed": "A shop is paused by itself after orders nobody accepted. Basis for the state paused by itself.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1068,6 +1118,110 @@
       "width": "full",
       "apps": [
         "commerce"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "pause-or-slow-orders",
+      "name": "Slow down or pause orders",
+      "usefulness": 40,
+      "idea": "Normal, Busy or Paused. Add minutes, stop some dishes, and see what customers see.",
+      "bestFor": "Restaurants and kitchens on a busy evening, on the tablet beside the orders.",
+      "avoidWhen": "Dishes or hours change for good: change the menu or the opening hours.",
+      "tradeoffs": {
+        "gains": [
+          "Two presses in the middle of a rush",
+          "It ends at the chosen time, so nobody forgets to open again",
+          "Staff see what customers read right now"
+        ],
+        "costs": [
+          "Longer times cost some orders",
+          "Staff may choose Paused where Busy would do",
+          "Other delivery services must follow the same switch"
+        ]
+      },
+      "spec": {
+        "anatomy": [
+          "Large switch: Normal, Busy, Paused",
+          "Under Busy: minutes to add, 10 to 45, and until when, or no end",
+          "Under Paused: until when, up to tomorrow",
+          "Dishes by kitchen station, each station and dish with its own stop",
+          "What customers see now: time, note, or closed until"
+        ],
+        "flow": [
+          "Orders pile up: press Busy",
+          "Choose 20 minutes and until 8:10 pm",
+          "If only the grill is behind, stop the grill instead",
+          "Look at what customers see",
+          "At the time it ends by itself, or press Normal"
+        ],
+        "behaviour": [
+          "Every press counts at once. There is no Save, but Undo",
+          "Each choice says the clock time it ends",
+          "Orders that were already accepted keep their time",
+          "A stopped dish is off until tomorrow, then it comes back by itself",
+          "After three orders in a row that nobody accepted, the shop is paused by itself and says why"
+        ],
+        "states": [
+          "Normal: usual time, nothing to choose",
+          "Paused: until when, and what happens to open orders",
+          "Some dishes: which station is stopped",
+          "Paused by itself: the reason and one button to open again"
+        ],
+        "keyboard": [
+          "Left and Right: change the mode",
+          "Tab: to the minutes, the end and the dishes",
+          "Enter or Space on Undo: back to before"
+        ],
+        "phone": "One column: the switch on top, then minutes, end and dishes. What customers see follows below.",
+        "a11y": [
+          "The mode is a group of choices with one name",
+          "Each change is announced with its end",
+          "Paused is a word and an icon, not only a colour"
+        ],
+        "copy": [
+          "\"Busy until 8:10 pm\"",
+          "\"What customers see now\"",
+          "\"Paused by itself at 7:08 pm\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same column, also from the note about a new order"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Busy or Normal, with the time it ends"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Add 20 minutes until 8\""
+        }
+      ],
+      "alternatives": [
+        "food-delivery/menu-editor-with-sections",
+        "working-hours",
+        "status-pages"
+      ],
+      "states": [
+        "default",
+        "normal",
+        "paused",
+        "some-dishes",
+        "paused-by-itself"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ],
+      "seenIn": [
+        "Uber Eats for merchants"
       ]
     }
   ]

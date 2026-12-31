@@ -3,7 +3,7 @@
   "name": "Sound, voice and playback settings",
   "section": "settings",
   "job": "Choose what you hear: how songs and films play, which voice reads to you, and which sound means what.",
-  "summary": "Playback, reading voices, speaking speed, alert sounds and vibration, each heard before it is chosen.",
+  "summary": "Playback, volume per source, reading voices, speed, alert sounds and vibration, heard before they are chosen.",
   "usefulness": 37,
   "aka": [
     "playback settings",
@@ -20,7 +20,17 @@
     "ringtone picker",
     "notification sound",
     "vibration pattern",
-    "custom vibration"
+    "custom vibration",
+    "sound settings",
+    "volume mixer",
+    "volume per app",
+    "app volume",
+    "volume per person",
+    "user volume",
+    "output chooser",
+    "speaker test",
+    "test tone",
+    "mute one app"
   ],
   "tags": [
     "sound",
@@ -29,7 +39,9 @@
     "speech",
     "vibration",
     "playback",
-    "settings"
+    "settings",
+    "volume",
+    "mixer"
   ],
   "decide": [
     {
@@ -71,6 +83,11 @@
       "if": "Phones are on silent, or people cannot hear",
       "use": "record-a-vibration",
       "because": "A rhythm you tapped yourself is recognised in the pocket."
+    },
+    {
+      "if": "Several things make sound at once: music, a voice, alerts, people in a call",
+      "use": "volume-for-each-source",
+      "because": "Each gets its own slider, so the music can go down without losing the alert."
     }
   ],
   "smallVariations": [
@@ -80,7 +97,7 @@
     "Voices grouped by language, by region or by favourites",
     "A colour or a face for each voice",
     "More sounds from a file of your own",
-    "Volume for alerts apart from the volume for music"
+    "Sliders lying down or standing up, as on a mixing desk"
   ],
   "pitfalls": [
     "A voice or sound that can only be judged after saving. Everything here must be heard at once.",
@@ -92,7 +109,8 @@
     "Sounds that work here while the phone is on silent, and nobody says so.",
     "Speed that starts the sentence again at every move of the slider.",
     "Only a sound for something urgent. Give it a buzz and words as well.",
-    "Ten sounds that differ by a shade. People tell four or five apart."
+    "Ten sounds that differ by a shade. People tell four or five apart.",
+    "One volume for everything. People turn down the music and miss the alarm."
   ],
   "usedIn": [
     "settings-pages",
@@ -104,7 +122,9 @@
     "music-podcast-players/playback-speed",
     "reading-settings",
     "assistant-setup",
-    "voice-input-fields"
+    "voice-input-fields",
+    "call-set-up",
+    "voice-rooms"
   ],
   "sources": [
     {
@@ -208,6 +228,14 @@
       "url": "https://developer.android.com/develop/ui/views/notifications/channels",
       "publisher": "Android",
       "howUsed": "Each kind of notice has its own sound and vibration, and the person has the last word.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Change the sound volume",
+      "url": "https://help.gnome.org/gnome-help/sound-volume.html",
+      "publisher": "GNOME",
+      "howUsed": "Volume Levels lists each application that plays sound, with its own slider and a button to mute it. Basis for volume-for-each-source.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -941,6 +969,115 @@
       "apps": [
         "any"
       ]
+    },
+    {
+      "id": "volume-for-each-source",
+      "name": "Volume for each source",
+      "usefulness": 42,
+      "idea": "One main slider, then a slider and a mute button for music, voice, alerts and each person.",
+      "bestFor": "Products where sounds overlap: calls, shop tills with music, games, screen readers, control rooms.",
+      "avoidWhen": "There is one sound at a time. One volume, or the keys of the device, are enough.",
+      "tradeoffs": {
+        "gains": [
+          "The loud one goes down and the others stay",
+          "A muted source is seen at once",
+          "The balance can be tried without waiting for a real alert"
+        ],
+        "costs": [
+          "Two places decide how loud something is: its slider and the main one",
+          "People forget what they muted",
+          "A website cannot reach the volume of other apps"
+        ]
+      },
+      "seenIn": [
+        "GNOME (Volume Levels)",
+        "Windows (volume mixer)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and, at its right, “Play through” with the speakers and headphones that are connected",
+          "The main slider in a frame: mute button, “All sounds”, slider, percent",
+          "“Sounds”: a row for each source with mute button, name, what it is doing now, slider, percent",
+          "“In your call”: a row for each person, only during a call",
+          "“Hear them together”, with one line about what will play",
+          "Switch: “Lower the music while somebody speaks”"
+        ],
+        "flow": [
+          "Move a slider: a short sound of that source plays when you let go",
+          "Press the speaker button: the row says Off, the slider stays where it was. Press again and it is back",
+          "Press “Hear them together”: music, then a voice, then an alert for six seconds. Move sliders while it plays. A thin bar under each slider shows what is heard. The button now says Stop",
+          "Choose the headphones: all sliders jump to the levels set for the headphones"
+        ],
+        "behaviour": [
+          "What you hear = main slider times the slider of the source. The percent beside a source is its own, not the product",
+          "Moving a muted slider turns the source on again",
+          "Levels are kept per output. What was right for the speakers is too loud in headphones",
+          "Everything counts at once, there is no Save",
+          "Only sources that can make a sound are listed. A person is listed while they are in the call, and their level is remembered for the next one",
+          "Muting alerts gives a warning in that row: “You will not hear when a payment fails.”",
+          "Speech lowers the music to a third within a tenth of a second. It comes back after the last word",
+          "The test follows the real settings: with all sounds off it plays nothing and says so",
+          "100% is the loudest, never more. For a quiet person raise their microphone first"
+        ],
+        "states": [
+          "default: speakers, two people in a call",
+          "alerts-off: one source muted, with the warning",
+          "all-off: the main button muted, the others keep their place",
+          "headphones: other levels",
+          "no-call: only the four sources"
+        ],
+        "keyboard": [
+          "Left and right: one percent. Page up and down: ten. Home and End: 0 and 100",
+          "Tab: mute button, then slider, row by row",
+          "Space on the speaker button: mute and back"
+        ],
+        "phone": "The name and percent stand above the slider, which then has the full width. The keys at the side of the phone move the main slider only.",
+        "a11y": [
+          "The mute button is a pressed or not pressed button named “Mute Music”",
+          "The slider says “40 percent, muted” when it is off",
+          "Off is written, not only shown by a crossed speaker",
+          "The level bars are hidden from screen readers"
+        ],
+        "copy": [
+          "Name what makes the sound: “Reading voice”, “Alerts”. No “channel” and no “output level”",
+          "“Off”, not “0%”, for a muted source"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A panel over the screen after pressing a volume key, with the same sliders for media, calls and alerts."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The volume keys change all sounds. A menu has voices apart from music and effects."
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "The knob changes what sounds right now: guidance while it speaks, otherwise music."
+        }
+      ],
+      "alternatives": [
+        "playback-settings",
+        "sound-for-each-event",
+        "call-set-up"
+      ],
+      "states": [
+        "default",
+        "alerts-off",
+        "all-off",
+        "headphones",
+        "no-call"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
     }
   ],
   "created": "2026-12-31",
@@ -1017,6 +1154,14 @@
         "Tap, then save",
         "Best here",
         "Medium, in an app"
+      ],
+      "volume-for-each-source": [
+        "How loud each thing is",
+        "All together, while you move sliders",
+        "One slider per source",
+        "One move",
+        "Good, slider under the name",
+        "Medium, easy inside one app"
       ]
     }
   }

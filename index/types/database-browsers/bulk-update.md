@@ -3,7 +3,7 @@
 
 Say where and what to set. See every row with old and new value, then run it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The same change in dozens or thousands of rows, by people who should not type UPDATE.

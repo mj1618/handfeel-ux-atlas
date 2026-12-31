@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim missing points</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .top { display: flex; align-items: center; gap: var(--sp-8); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: inherit; text-decoration: none; } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .top__nav { display: flex; gap: var(--sp-6); margin-right: auto; } .top__nav a { padding: 10px 0; color: var(--text-muted); text-decoration: none; } .top__nav a:hover { color: var(--text); }
+  .ui-page { width: 100%; max-width: 944px; margin-inline: auto; }
+  .ui-pagehead__title { flex-wrap: wrap; } .ui-pagehead__lead, .pretty { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div, section)[tabindex="-1"]:focus { outline: 0; }
+  .big { font-size: 44px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .big small { font-size: var(--fs-20); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); justify-content: space-between; } .top__nav { display: none; } }
+
+  [hidden] { display: none !important; } .ui-link { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: var(--sp-6) var(--sp-12); align-items: start; } .two > * { min-width: 0; }
+  .buys { border-bottom: 1px solid var(--line); } .buy { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; min-height: 64px; padding: 10px 12px; margin-inline: -12px; border-radius: var(--r-md); cursor: pointer; } .buys li { border-top: 1px solid var(--line); } .buy:hover { background: var(--wash-1); } .buy:has(:checked) { background: var(--wash-accent); } .buy small, .no small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .buy b, .no b { font-weight: var(--fw-medium); } .buy .p { text-align: right; font-variant-numeric: tabular-nums; } .buy .p b { font-weight: var(--fw-strong); }
+  .others { margin-top: var(--sp-4); } .no { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: 10px 0; border-top: 1px solid var(--line); } .no span:last-child { font-size: var(--fs-13); color: var(--text-muted); text-align: right; }
+  .way { margin-top: var(--sp-5); display: grid; gap: var(--sp-5); } .way .ui-fields { max-width: 520px; } .none { padding: var(--sp-6) 0; display: grid; gap: 8px; justify-items: start; }
+  .slip { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: var(--sp-5); align-items: start; } .slip svg { display: block; width: 116px; border-radius: var(--r-md); background: var(--surface-2); } .slip .ui-dl { margin: 0 0 10px; }
+  .side { display: grid; gap: var(--sp-4); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--bg); } .side .n { font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .side .n small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); } .side .ui-small { color: var(--text-muted); }
+  .claims li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .claims small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .claims { border-bottom: 1px solid var(--line); margin-top: var(--sp-3); }
+  .done { display: grid; gap: var(--sp-5); max-width: 620px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .side { position: sticky; bottom: 0; margin-inline: -16px; border-radius: 0; border-top: 1px solid var(--line-press); padding: 12px 16px; gap: 8px; } .side .n { font-size: 24px; line-height: 30px; } .side h2, .side .n + .ui-small { display: none; } main.ui-page { padding-bottom: 0; } }
+  @media (max-width: 640px) { .slip { grid-template-columns: 84px minmax(0, 1fr); gap: var(--sp-4); } .slip svg { width: 84px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM19 12h2a3 3 0 0 1 0 6h-2M9.500 3.500c-1.200 1.500 1.200 2 0 3.500M14.500 3.500c-1.200 1.500 1.200 2 0 3.500"/></svg><span>Fernlea Coffee</span></a>
+  <nav class="top__nav" aria-label="Main"><a href="#shop">Shop</a><a href="#subscriptions">Subscriptions</a><a href="#cafes">Cafes</a></nav>
+  <span class="ui-avatar ui-avatar--4" id="me" role="img" aria-label="Signed in as Nadia Rahman">NR</span>
+</header>
+<main class="ui-page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#rewards">Your rewards</a></li><li><a href="#history">Points history</a></li><li aria-current="page">Missing points</li></ol></nav>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="h">Claim missing points</h1></div><p class="ui-pagehead__lead" id="lead">For anything you bought in the last 90 days, online or in a cafe.</p></header>
+  <div class="two" id="work"><section aria-label="What did you buy?">
+    <div class="ui-tabs" role="tablist" aria-label="How to find it" id="tabs"><button class="ui-tab" role="tab" aria-controls="p-list" data-value="list">Your purchases</button><button class="ui-tab" role="tab" aria-controls="p-num" data-value="num">Receipt number</button><button class="ui-tab" role="tab" aria-controls="p-photo" data-value="photo">Photo of the receipt</button></div>
+    <div id="p-list"><div class="way"><div id="open"></div></div></div>
+    <div id="p-num"><form class="way" id="num"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="no">Receipt number</label><input class="ui-input ui-input--xl" id="no" inputmode="numeric" autocomplete="off" aria-describedby="noh" placeholder="C3-20481"><p class="ui-help" id="noh">Under the total. On an online order it is the order number.</p><p class="ui-error" id="noe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><button class="ui-btn" style="justify-self:start">Find it</button><div id="found" role="status"></div></form></div>
+    <div id="p-photo"><div class="way" id="photo"></div></div>
+  </section>
+  <aside class="side" aria-labelledby="sh" id="side"></aside></div>
+  <div class="done" id="done" hidden></div>
+  <section id="claims"></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), { today, addDays, fromIso, MONTHS, DAYS } = ui.date, M = ui.money;
+const say = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]}`, day = (iso) => { const d = fromIso(iso); return `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; }, pts = (pay) => Math.floor(pay * 1.25), points = (n) => `${n} point${n === 1 ? '' : 's'}`;
+/* what we know of Nadia: paid with her card or her email, but no points were counted */
+const FOUND = [{ id: 'C3-20481', t: 'Northcote cafe', d: '2026-12-19', pay: 24, why: 'Paid with your card, app not scanned' }, { id: '#5098', t: 'Online order #5098', d: '2026-12-12', pay: 38, why: 'Ordered as a guest with your email' }, { id: 'C1-18022', t: 'Carlton cafe', d: '2026-11-21', pay: 11.2, why: 'Paid with your card, app not scanned' }];
+const NOT = [{ t: 'Online order #5182', d: '2026-12-22', pay: 48, why: 'On its way: 60 points on 5 January' }, { t: 'Gift card', d: '2026-12-15', pay: 50, why: 'Gift cards earn when they are used' }];
+/* receipts from a till that we can look up by number */
+const TILL = { 'C2-20977': { id: 'C2-20977', t: 'Brunswick cafe', d: '2026-12-27', pay: 16.8, why: 'Paid in cash' }, 'C1-14410': { id: 'C1-14410', t: 'Carlton cafe', d: '2026-08-30', pay: 21, old: true }, '#5120': { id: '#5120', t: 'Online order #5120', d: '2026-12-18', pay: 64, had: 80 } };
+let way, pick, claims, shot;
+const key = (s) => { const t = s.toUpperCase().replace(/[^A-Z0-9]/g, ''); return /^C\d/.test(t) ? `${t.slice(0, 2)}-${t.slice(2)}` : `#${t}`; };
+function list() {
+  const free = FOUND.filter((f) => !claims.some((c) => c.id === f.id)), row = (f) => `<li><label class="buy"><input class="ui-radio" type="radio" name="b" value="${f.id}"${pick?.id === f.id ? ' checked' : ''}><span><b>${f.t}</b><small>${day(f.d)}, ${M(f.pay)}. ${f.why}</small></span><span class="p"><b>${pts(f.pay)}</b><small>points</small></span></label></li>`;
+  $('open').innerHTML = (free.length ? `<h2>${free.length === 1 ? 'One purchase' : `${free.length} purchases`} without points</h2><ul class="buys" role="radiogroup" aria-label="Purchases without points" style="margin-top:12px">${free.map(row).join('')}</ul>` : `<div class="none"><h2>Everything we know of has its points</h2><p class="ui-muted">Paid in cash, or with another card? Then we need the receipt.</p><button type="button" class="ui-btn" data-go="num">Type the receipt number</button></div>`)
+    + `<div class="others"><h2 style="margin-bottom:8px">These come by themselves, or earn nothing</h2>${NOT.map((f) => `<div class="no"><span><b>${f.t}</b><small>${day(f.d)}, ${M(f.pay)}</small></span><span>${f.why}</span></div>`).join('')}</div>${free.length ? '<p style="margin-top:16px"><span class="ui-muted">Not in the list?</span> <button type="button" class="ui-link" style="padding-block:4px" data-go="num">Use the receipt</button></p>' : ''}`;
+}
+function side() {
+  const n = pick ? pts(pick.pay) : 0; $('side').innerHTML = pick ? `<h2 id="sh">Your claim</h2><p class="n">${n} <small>points</small></p><p class="ui-small">${pick.t}, ${day(pick.d)}. ${M(pick.pay)} at 1.25 points each dollar.</p><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="go">Claim ${points(n)}</button><p class="ui-small">${pick.by === 'photo' ? `We read the receipt by ${say(addDays(today(), 3))}.` : 'We have found this purchase, so the points are there at once.'}</p>` : `<h2 id="sh">Your claim</h2><p class="ui-muted">Choose what you bought, and see how many points it brings.</p>`;
+}
+function found(r, bad) { $('noe').hidden = !bad; bad ? $('no').setAttribute('aria-invalid', 'true') : $('no').removeAttribute('aria-invalid'); if (bad) $('noe').lastElementChild.textContent = bad; $('found').innerHTML = r ? `<ul class="buys"><li><label class="buy"><input class="ui-radio" type="radio" name="n" checked><span><b>${r.t}</b><small>${day(r.d)}, ${M(r.pay)}. ${r.why}</small></span><span class="p"><b>${pts(r.pay)}</b><small>points</small></span></label></li></ul>` : ''; pick = r || null; side(); }
+function find() {
+  const t = $('no').value.trim(); if (!t) return found(null, 'Type the number first.'); const k = key(t), r = TILL[k] || FOUND.find((f) => f.id === k); if (r) $('no').value = r.id;
+  if (!r) return found(null, 'We cannot find this number. Check it, or send a photo of the receipt.'); if (claims.some((c) => c.id === r.id)) return found(null, 'You have claimed this one already. It is in the list below.');
+  if (r.old) return found(null, `This is from ${say(fromIso(r.d))}. Points can be claimed for 90 days.`); if (r.had) return found(null, `This one has its points already: ${r.had} on ${say(fromIso(r.d))}.`); found(r);
+}
+const SLIP = '<svg viewBox="0 0 116 156" role="img" aria-label="Your photo of a receipt"><g transform="rotate(-3 58 78)"><path d="M24 12h68v130l-7-5-7 5-6-5-7 5-7-5-7 5-7-5-7 5-6-5-7 5z" fill="var(--surface)" stroke="var(--line-press)"/><path d="M42 26h32M36 44h30M36 54h24M36 64h28" stroke="var(--text-muted)" stroke-width="3"/><path d="M74 44h8M74 54h8M74 64h8" stroke="var(--text)" stroke-width="3"/><path d="M34 78h48" stroke="var(--line-press)" stroke-dasharray="3 3"/><path d="M36 90h20M66 90h16" stroke="var(--text)" stroke-width="5"/><path d="M44 106v14M48 106v14M53 106v14M56 106v14M61 106v14M66 106v14M69 106v14" stroke="var(--text)" stroke-width="2"/></g></svg>';
+function photo() {
+  $('photo').innerHTML = shot ? `<div class="slip">${SLIP}<div><h2 style="margin-bottom:8px">We read this. Is it right?</h2><dl class="ui-dl ui-dl--rows"><div><dt>Where</dt><dd>Brunswick cafe</dd></div><div><dt>When</dt><dd>${day('2026-12-27')}</dd></div><div><dt>Total</dt><dd class="ui-num">${M(16.8)}</dd></div></dl><button type="button" class="ui-btn ui-btn--sm" id="again">Take another photo</button></div></div>` : `<label class="ui-drop"><i data-ui-icon="upload"></i><b>Add a photo of the receipt</b><span>Shop, day and total must be readable</span><input type="file" accept="image/*,.pdf" aria-label="Add a photo of the receipt"></label><button type="button" class="ui-btn" id="sample" style="justify-self:start">Use a sample photo</button>`;
+}
+function mine() { $('claims').hidden = !claims.length; $('claims').innerHTML = `<h2>Your claims</h2><ul class="claims">${claims.map((c) => `<li><span>${c.t}<small>${day(c.d)}, ${M(c.pay)}</small></span><span class="ui-status ${c.state === 'in' ? 'ui-status--done' : c.state === 'no' ? 'ui-status--stopped' : ''}">${c.state === 'in' ? `${points(pts(c.pay))} added` : c.state === 'no' ? 'No points: paid with points' : `We answer by ${say(addDays(today(), 3))}`}</span></li>`).join('')}</ul>`; }
+function draw() { list(); photo(); side(); mine(); }
+function claim() { const by = pick.by === 'photo', c = { ...pick, state: by ? 'look' : 'in' }, n = pts(c.pay); claims.unshift(c); $('work').hidden = $('lead').hidden = true; $('done').hidden = false; $('h').textContent = by ? 'We look at your receipt' : `${points(n)} added`; $('done').innerHTML = `<p>${by ? `You hear from us by ${say(addDays(today(), 3))}. If all is right, ${points(n)} are added.` : `You have <b>${340 + n} points</b> now. These end on 30 June 2027, like all points earned in December.`}</p><div class="ui-row ui-row--wrap"><a class="ui-btn ui-btn--primary" href="#rewards">See your rewards</a><button type="button" class="ui-btn" id="more">Claim another</button></div>`; pick = null; mine(); $('h').focus(); scrollTo(0, 0); ui.settle($('done')); }
+function back() { $('work').hidden = $('lead').hidden = false; $('done').hidden = true; $('h').textContent = 'Claim missing points'; shot = false; $('no').value = ''; found(null); draw(); }
+const go = (w) => { const t = document.querySelector(`#tabs [data-value="${w}"]`); t.click(); if (w === 'num') $('no').focus(); };
+$('tabs').addEventListener('ui:change', (e) => { if (way === e.detail.value) return; way = e.detail.value; pick = way === 'photo' && shot ? { ...TILL['C2-20977'], by: 'photo' } : null; list(); side(); if (way === 'num' && $('no').value) find(); });
+document.addEventListener('change', (e) => { if (e.target.name === 'b') { pick = FOUND.find((f) => f.id === e.target.value); side(); } });
+$('num').addEventListener('submit', (e) => { e.preventDefault(); find(); if ($('no').hasAttribute('aria-invalid')) $('no').focus(); });
+const snap = () => { shot = true; pick = { ...TILL['C2-20977'], by: 'photo' }; photo(); side(); $('again').focus(); ui.say('We read Brunswick cafe, 27 December, $16.80'); };
+document.addEventListener('ui:files', snap);
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go) go(b.dataset.go); else if (b.id === 'go') claim(); else if (b.id === 'sample') snap(); else if (b.id === 'again') { shot = false; pick = null; photo(); side(); } else if (b.id === 'more') { back(); $('h').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; shot = s === 'photo'; way = 'list'; claims = s === 'all-counted' ? FOUND.map((f, i) => ({ ...f, state: i === 2 ? 'no' : 'in' })) : []; pick = s === 'default' || s === 'claimed' ? FOUND[0] : null; $('work').hidden = $('lead').hidden = false; $('done').hidden = true; $('h').textContent = 'Claim missing points'; draw(); if (s === 'claimed') claim();
+  queueMicrotask(() => setTimeout(() => { if (s === 'by-number') { $('no').value = 'c2 20977'; go('num'); find(); } if (s === 'too-old') { $('no').value = 'C1-14410'; go('num'); find(); } if (s === 'photo') { go('photo'); } })); });
+</script>
+</body>
+</html>

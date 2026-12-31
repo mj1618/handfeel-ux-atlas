@@ -3,7 +3,7 @@
   "name": "Bulk actions",
   "section": "tables",
   "job": "Change many records at once, without changing the wrong ones.",
-  "summary": "Action bar, edit form, exceptions, pasted lists, rules, runs, a tray across pages, handover, box selection, converting.",
+  "summary": "Action bar, edit form, exceptions, pasted lists, rules, runs, a tray, handover, box selection, converting, renumbering.",
   "usefulness": 79,
   "aka": [
     "batch actions",
@@ -66,7 +66,15 @@
     "convert record type",
     "change issue type",
     "move to another project",
-    "map fields when converting"
+    "map fields when converting",
+    "renumber",
+    "renumber records",
+    "resequence",
+    "renumber invoices",
+    "fill gaps in numbering",
+    "sequential numbering",
+    "number series",
+    "auto number rows"
   ],
   "tags": [
     "selection",
@@ -76,7 +84,8 @@
     "select all matching",
     "owner",
     "drag",
-    "convert"
+    "convert",
+    "numbering"
   ],
   "decide": [
     {
@@ -148,6 +157,11 @@
       "if": "Records were made as the wrong kind, or belong in another project",
       "use": "turn-into-another-kind",
       "because": "It asks only about what does not fit, and shows what would be lost before it happens."
+    },
+    {
+      "if": "Records in a series have gaps or the same number twice",
+      "use": "renumber",
+      "because": "One first number and an order put them right, and old and new stand side by side first."
     }
   ],
   "compare": {
@@ -263,6 +277,14 @@
         "Named, stay as they are",
         "Works, long form",
         "High: mapping per pair"
+      ],
+      "renumber": [
+        "All, or ticked rows",
+        "Gaps and doubled numbers",
+        "Old and new numbers",
+        "Left out, with the reason",
+        "Good: one column",
+        "Medium: skipping, history"
       ]
     }
   },
@@ -309,7 +331,8 @@
     "team-members",
     "offboarding",
     "card-grids",
-    "file-managers"
+    "file-managers",
+    "number-fields"
   ],
   "sources": [
     {
@@ -527,6 +550,30 @@
       "url": "https://confluence.atlassian.com/jirasoftware/moving-an-issue-1528533352.html",
       "publisher": "Atlassian",
       "howUsed": "Asks for a new status only when the old one does not exist there, and for required fields that are missing."
+    },
+    {
+      "title": "Subsurface user manual",
+      "url": "https://subsurface-divelog.org/subsurface-user-manual/",
+      "publisher": "Subsurface",
+      "howUsed": "Renumber all dives or the selected ones, from a first number.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Automatically number rows",
+      "url": "https://support.microsoft.com/en-us/office/automatically-number-rows-76ce49e3-d8d2-459b-bd85-ee1d3973e6e6",
+      "publisher": "Microsoft",
+      "howUsed": "Numbers by filling a column, and zeros at the front kept by a format.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Create number series",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series",
+      "publisher": "Microsoft",
+      "howUsed": "A first and last number per series, and whether gaps are allowed.",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "variants": [
@@ -2132,6 +2179,115 @@
         "projects",
         "support",
         "crm"
+      ]
+    },
+    {
+      "id": "renumber",
+      "name": "Renumber records",
+      "usefulness": 33,
+      "idea": "Give the first number and an order, and see the old number beside the new one before it happens.",
+      "bestFor": "Drafts, parts, dives or pages whose numbers have gaps or stand twice.",
+      "avoidWhen": "Numbers are on papers that others have already: leave them, and note the gap.",
+      "tradeoffs": {
+        "gains": [
+          "Gaps and doubles are gone in one go",
+          "Old and new stand side by side before the press",
+          "Numbers in use elsewhere are stepped over"
+        ],
+        "costs": [
+          "Links and notes with an old number point to nothing",
+          "Sent or printed numbers must stay out"
+        ]
+      },
+      "seenIn": [
+        "Subsurface: renumber all dives or the chosen ones, from a first number",
+        "Business Central: number series with a first and last number",
+        "Excel: a filled column of numbers"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Which ones: all, or only the ticked ones",
+          "In the order of: date, number now, customer",
+          "First number, with its letters and zeros",
+          "Table: now, new, customer, date. What stays is grey",
+          "A line where a number is left out, with the reason",
+          "Foot that stays: from and to, \"Renumber 5 invoices\""
+        ],
+        "flow": [
+          "Choose all, or tick some",
+          "Choose the order they are counted in",
+          "Check the first number",
+          "Read the table",
+          "Press \"Renumber 5 invoices\""
+        ],
+        "behaviour": [
+          "The table follows every change at once",
+          "Letters and zeros at the front are kept: 2027-001 goes on with 2027-002",
+          "Numbers on sent invoices, and those that unticked ones keep, are left out and named",
+          "A first number that is taken is a mistake, with the next free one as a button",
+          "Records whose number stays are not counted in the button",
+          "All change together or none does",
+          "Each record keeps its old number in its history, and search finds it"
+        ],
+        "states": [
+          "All drafts: five new, four stay",
+          "Only ticked ones",
+          "The first number is taken: which one is free",
+          "Another series: 2027-001",
+          "Done: old and new, Undo"
+        ],
+        "keyboard": [
+          "Tab: down the form, then the ticks, then the button",
+          "Space: ticks a row",
+          "Enter in the first number: renumbers"
+        ],
+        "phone": "The form first, then a row per invoice: new number at the right, \"was INV-2234\" below it. The button stays at the bottom edge.",
+        "a11y": [
+          "The number of changes is read out after each choice",
+          "The arrow has the words \"becomes\" in the table head",
+          "After it is done the focus is on the new title"
+        ],
+        "copy": [
+          "\"INV-2236 is left out: sent to City Gym already\"",
+          "\"5 new, 4 stay as they are\"",
+          "\"was INV-2241\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page in one column."
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "\"Close the gaps in the drafts\" answers with old and new, and asks once."
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "A list of old and new numbers for the folder."
+        }
+      ],
+      "alternatives": [
+        "change-many-at-once",
+        "some-cannot",
+        "trees-reordering"
+      ],
+      "states": [
+        "default",
+        "only-ticked",
+        "number-taken",
+        "new-series",
+        "done"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "commerce"
       ]
     }
   ],

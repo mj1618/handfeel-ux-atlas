@@ -74,5 +74,5 @@ The list first, then one kind on its own page with Back. The result stands under
 ## Also consider
 
 - [Leave balance over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-balance-over-time.md): A line shows the balance day by day: earned, taken, and what ends with the leave year.
-- [Defaults, layouts and shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md): Set how things start: page layout, filled-in values, the year, days off, keys and a widget.
+- [Defaults, layouts and shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md): Set how things start: page layout, filled-in values, words, the year, days off, keys and a widget.
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.

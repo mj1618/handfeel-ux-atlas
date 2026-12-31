@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collapsible tree, left to right</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > * { min-width: 0; max-width: 100%; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+  .t0 { --c: var(--text); } .t1 { --c: var(--c1); } .t2 { --c: var(--c2); } .t3 { --c: var(--c3); } .t4 { --c: var(--c4); } .t5 { --c: var(--c5); }
+  .d0 { --f: var(--surface-2); } .d1 { --f: color-mix(in oklab, var(--c) 28%, var(--surface)); } .d2 { --f: color-mix(in oklab, var(--c) 19%, var(--surface)); } .d3 { --f: color-mix(in oklab, var(--c) 11%, var(--surface)); }
+
+  .demo { max-width: 1120px; }
+  .find { width: 230px; }
+  .view { overflow-x: auto; margin: 0 -8px; padding: 4px 8px 12px; min-height: 520px; }
+  .tree, .tree ul { --rule: color-mix(in oklab, var(--text) 34%, var(--surface)); }
+  .tree li { position: relative; display: flex; align-items: flex-start; width: max-content; } .tree ul { margin-left: 44px; display: grid; gap: 8px; } .tree ul[hidden] { display: none; }
+  .node { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 0 8px; width: 206px; min-height: 40px; padding: 4px 6px 4px 12px; border-radius: var(--r-md); background: var(--f); } .node.is-leaf { grid-template-columns: minmax(0, 1fr) auto; padding-right: 12px; } .node b { font-variant-numeric: tabular-nums; } .node .ui-icon { width: 18px; height: 18px; } li[aria-expanded] > .node { cursor: pointer; } li[aria-expanded] > .node:hover { box-shadow: 0 0 0 1px var(--line-press); } li[aria-expanded="true"] > .node .ui-icon { transform: rotate(180deg); }
+  .tree li:focus { outline: none; } .tree li:focus-visible > .node { outline: 2px solid var(--accent); outline-offset: 2px; } .node.is-hit { box-shadow: 0 0 0 2px var(--text); }
+  .tree ul > li::before { content: ""; position: absolute; left: -22px; top: -8px; height: 28px; width: 22px; border: solid var(--rule); border-width: 0 0 2px 2px; border-bottom-left-radius: 10px; } .tree ul > li:first-child::before { left: -44px; width: 44px; top: 0; height: 20px; border-left: 0; border-radius: 0; }
+  .tree ul > li:not(:last-child)::after { content: ""; position: absolute; left: -22px; top: 0; bottom: -8px; border-left: 2px solid var(--rule); } .tree ul > li:first-child:not(:last-child)::after { top: 19px; }
+  @media (max-width: 860px) { .view { min-height: 0; overflow: visible; margin: 0; padding: 0; } .find, .tools { width: 100%; } .tree li { display: block; width: auto; } .tree ul { margin: 8px 0 0 20px; } .tree ul ul { margin-left: 20px; } .node { width: auto; min-height: 44px; } li[aria-expanded="true"] > .node .ui-icon { transform: rotate(90deg) !important; } .tree ul > li::before, .tree ul > li:first-child::before { left: -12px; width: 12px; top: -8px; height: 30px; border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; } .tree ul > li:not(:last-child)::after, .tree ul > li:first-child:not(:last-child)::after { left: -12px; top: -8px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Sales by department</h1><p>2026</p></div><div class="tools">
+    <span class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a category" placeholder="Find a category" autocomplete="off"></span>
+    <button type="button" class="ui-btn" id="all">Open all</button></div></header>
+  <p class="ui-muted" id="none" role="status" hidden></p>
+  <div class="view"><ul class="tree" id="tree" role="tree" aria-label="Sales by department"></ul></div>
+</main>
+<script>
+/* An invented online clothing shop: sales in 2026, in thousands of dollars. Every option of this type uses these figures. */
+  const SHOP = ['All sales', [
+    ['Women', [['Dresses', [['Casual', 318], ['Party', 246], ['Work', 178]]], ['Tops', [['T-shirts', 231], ['Knitwear', 187], ['Shirts', 148]]], ['Jeans and trousers', [['Jeans', 292], ['Trousers', 186]]], ['Coats and jackets', [['Coats', 198], ['Jackets', 128]]]]],
+    ['Men', [['Shirts', [['Casual', 236], ['Business', 166]]], ['Jeans and trousers', [['Jeans', 221], ['Chinos', 123]]], ['T-shirts and polos', [['T-shirts', 204], ['Polos', 114]]], ['Coats and jackets', [['Jackets', 112], ['Coats', 72]]]]],
+    ['Shoes', [['Trainers', [['Everyday', 251], ['Running', 147]]], ['Boots', [['Ankle', 171], ['Tall', 91]]], ['Sandals', [['Flat', 118], ['Heeled', 68]]]]],
+    ['Children', [['Girls', [['Tops', 88], ['Dresses', 76]]], ['Boys', [['Tops', 83], ['Trousers', 59]]], ['Baby', [['Bodysuits', 58], ['Sets', 38]]]]],
+    ['Accessories', [['Bags', [['Shoulder bags', 79], ['Backpacks', 45]]], ['Hats and scarves', [['Scarves', 41], ['Hats', 27]]], ['Belts', 40]]]]];
+
+  const $ = id => document.getElementById(id), ALL = [];
+  (function add([name, inside], up, depth, tone) {
+    const n = { id: ALL.length, name, up, depth, tone, kids: [] }; ALL.push(n);
+    if (Array.isArray(inside)) { n.kids = inside.map((k, i) => add(k, n, depth + 1, depth ? tone : i + 1)); n.v = n.kids.reduce((s, k) => s + k.v, 0); } else n.v = inside;
+    return n;
+  })(SHOP, null, 0, 0);
+  const ROOT = ALL[0], money = k => k >= 1000 ? `$${(k / 1000).toFixed(2)}M` : `$${k}k`;
+  const share = (n, of) => { const p = n.v / of.v * 100; return (p < 9.95 ? p.toFixed(1) : Math.round(p)) + '%'; };
+  const path = n => n ? [...path(n.up), n] : [], within = (n, a) => path(n).includes(a);
+
+  const open = new Set(); let at = ROOT, hits = new Set();
+  /* Each branch starts on the line of its parent, so what you press never moves. */
+  const row = n => `<li role="treeitem" id="n${n.id}" data-id="${n.id}" tabindex="-1" aria-level="${n.depth + 1}" aria-label="${n.name}, ${money(n.v)}"${n.kids.length ? ' aria-expanded="false"' : ''}><div class="node t${n.tone} d${n.depth}${n.kids.length ? '' : ' is-leaf'}"><span>${n.name}</span><b>${money(n.v)}</b>${n.kids.length ? ui.icon('chevron-right') : ''}</div>${n.kids.length ? `<ul role="group" hidden>${n.kids.map(row).join('')}</ul>` : ''}</li>`;
+  $('tree').innerHTML = row(ROOT);
+  const el = n => $('n' + n.id), INNER = ALL.filter(n => n.kids.length);
+
+  function paint() {
+    INNER.forEach(n => { el(n).setAttribute('aria-expanded', open.has(n)); el(n).lastElementChild.hidden = !open.has(n); });
+    ALL.forEach(n => { el(n).tabIndex = n === at ? 0 : -1; el(n).firstElementChild.classList.toggle('is-hit', hits.has(n)); });
+    const full = open.size === INNER.length; if ($('all').textContent !== (full ? 'Close all' : 'Open all')) $('all').textContent = full ? 'Close all' : 'Open all';
+  }
+  const visible = () => ALL.filter(n => path(n.up).every(a => open.has(a)));
+  function toggle(n, to = !open.has(n)) { if (to) open.add(n); else { open.delete(n); if (within(at, n)) at = n; } paint(); }
+  function go(n) { at = n; paint(); el(n).focus({ preventScroll: true }); el(n).firstElementChild.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+
+  $('tree').onclick = e => { const li = e.target.closest('.node')?.parentElement; if (!li) return; const n = ALL[li.dataset.id]; at = n; if (n.kids.length) toggle(n); else paint(); el(n).focus({ preventScroll: true }); if (open.has(n)) el(n.kids[0]).firstElementChild.scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
+  $('tree').onkeydown = e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const l = visible(), i = l.indexOf(at);
+    if (e.key === 'ArrowDown') { if (l[i + 1]) go(l[i + 1]); } else if (e.key === 'ArrowUp') { if (i) go(l[i - 1]); }
+    else if (e.key === 'ArrowRight') { if (at.kids.length) open.has(at) ? go(at.kids[0]) : toggle(at, true); }
+    else if (e.key === 'ArrowLeft') { if (open.has(at)) toggle(at, false); else if (at.up) go(at.up); }
+    else if (e.key === 'Home') go(ROOT); else if (e.key === 'End') go(l.at(-1));
+    else if (e.key === 'Enter' || e.key === ' ') { if (at.kids.length) toggle(at); }
+    else if (e.key === '*') { (at.up ? at.up.kids : [at]).forEach(n => n.kids.length && open.add(n)); paint(); }
+    else return; e.preventDefault();
+  };
+  $('all').onclick = () => { const full = open.size === INNER.length; open.clear(); if (!full) INNER.forEach(n => open.add(n)); else { open.add(ROOT); at = ROOT; } paint(); };
+  function find() {
+    const q = $('q').value.trim(); hits = new Set(q ? ALL.filter(n => n !== ROOT && ui.matches(n.name, q)) : []);
+    if (q) { open.clear(); open.add(ROOT); hits.forEach(n => path(n.up).forEach(a => open.add(a))); at = [...hits][0] || ROOT; }
+    $('none').hidden = !q || hits.size > 0; $('none').textContent = $('none').hidden ? '' : `No category called “${q}”`; paint();
+    if (hits.size) { el(at).firstElementChild.scrollIntoView({ block: 'nearest', inline: 'nearest' }); ui.say(`${hits.size} found`); }
+  }
+  $('q').oninput = find;
+  $('q').onkeydown = e => { if (e.key === 'Enter' && hits.size) { e.preventDefault(); go([...hits][0]); } else if (e.key === 'Escape' && $('q').value) { ui.write($('q'), ''); find(); } };
+  document.addEventListener('ui:state', () => { open.clear(); hits.clear(); at = ROOT; if (ui.state === 'all-open') INNER.forEach(n => open.add(n)); else if (ui.state !== 'closed') { open.add(ROOT); if (ui.state === 'default') { open.add(ROOT.kids[0]); open.add(ROOT.kids[0].kids[0]); } } if (ui.state === 'found') { $('q').value = 'coats'; find(); } else { $('q').value = ''; $('none').hidden = true; paint(); } });
+</script>
+</body>
+</html>

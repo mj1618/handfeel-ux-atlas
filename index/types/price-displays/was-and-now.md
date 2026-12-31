@@ -3,7 +3,7 @@
 
 One plain price. In a sale the new price, the old one struck through, and the saving.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every shop, catalogue and booking page
@@ -81,3 +81,4 @@ The same block. The price keeps 32 px, the saving may go under it.
 - [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
 - Alternative to [First price, then the later price](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/first-price-then-later.md): What it costs now, for how long, what it costs after that, and the day it changes.
 - Alternative to [Low, typical or high scale](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/low-typical-high-scale.md) in Price history and price advice: A three-part scale says whether today's price is low, typical or high for this thing.
+- Alternative to [Regional price (purchasing power parity)](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/lower-price-for-your-country.md): A bar says that people in this country pay less, and one press puts the lower price everywhere.

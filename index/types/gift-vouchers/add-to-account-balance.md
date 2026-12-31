@@ -3,7 +3,7 @@
 
 Type the code once; its money joins your balance and comes off the next order.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with accounts, marketplaces, travel and subscriptions, and wherever refunds become credit.

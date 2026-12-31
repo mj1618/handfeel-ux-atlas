@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card stack: open tabs as overlapping cards to leaf through, last used in front</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { list-style: none; padding: 0; }
+  .fav { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: var(--surface); border: 1px solid var(--line-press); font-size: 10px; line-height: 1; font-weight: var(--fw-strong); color: var(--text); }
+  .strip { flex: none; display: flex; align-items: flex-end; gap: 2px; padding: 8px 12px 0; background: var(--surface-2); overflow-x: auto; scrollbar-width: none; }
+  .tabw { position: relative; flex: 1 1 170px; min-width: 40px; max-width: 200px; display: flex; align-items: center; height: 40px; border-radius: var(--r-md) var(--r-md) 0 0; color: var(--text); }
+  .tabw:hover { background: var(--wash-2); } .tabw.is-on { background: var(--surface); min-width: 132px; }
+  .tb { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 11px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; border-radius: inherit; }
+  .tb > span:last-child { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, currentColor calc(100% - 14px), transparent); } .is-on .tb { font-weight: var(--fw-medium); }
+  .tb:focus-visible, .chip:focus-visible { outline-offset: -3px; }
+  .tabw .x { flex: none; width: 26px; height: 26px; min-height: 0; min-width: 0; margin-right: 6px; padding: 0; display: none; } .tabw:hover .x, .tabw:focus-within .x, .tabw.is-on .x { display: inline-grid; place-items: center; }
+  .bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .addr { flex: 1; min-width: 0; height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 18px; background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); } .addr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .view { flex: 1; min-height: 0; overflow: auto; background: var(--surface); }
+  .pg { max-width: 760px; margin-inline: auto; padding: 36px 32px 48px; font-size: var(--fs-16); line-height: 24px; color: var(--text); } .pg-site { font-size: var(--fs-14); color: var(--text-muted); } .pg-h { margin: 6px 0 8px; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; } .pg-p { color: var(--text-muted); margin-bottom: 22px; }
+  .pg-row { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); } .pg-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .pg-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } .pg-cards > div > i { display: grid; place-items: center; height: 120px; margin-bottom: 10px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); color: var(--accent); } .pg-cards .ui-icon { width: 40px; height: 40px; } .pg-cards b, .pg-cards small { display: block; } .pg-cards small { font-size: var(--fs-14); color: var(--text-muted); }
+  .pg-bars { display: flex; align-items: flex-end; gap: 14px; height: 190px; border-bottom: 1px solid var(--line-press); } .pg-bars i { flex: 1; height: calc(var(--v) * 1%); background: color-mix(in oklab, var(--accent) 65%, var(--surface)); border-radius: 3px 3px 0 0; }
+  .pg-cal { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--line); border-width: 1px 0 0 1px; } .pg-cal span { height: 46px; padding: 4px 8px; border: 1px solid var(--line); border-width: 0 1px 1px 0; font-size: var(--fs-14); } .pg-cal .m { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); font-weight: var(--fw-strong); }
+  .pg p + p.pg-t { margin-top: 14px; }
+  .th { display: block; position: relative; overflow: hidden; background: var(--surface); } .th-in { position: absolute; left: 0; top: 0; width: 640px; transform-origin: 0 0; transform: scale(var(--k, .4)); pointer-events: none; } .th .pg { padding: 26px 32px; max-width: none; }
+  .none { display: grid; justify-items: center; gap: 8px; padding: 64px 24px; text-align: center; } .none p { color: var(--text-muted); max-width: 44ch; }
+  @media (max-width: 640px) { .strip { padding-inline: 8px; } .bar { padding-inline: 12px; } .pg { padding: 24px 16px 40px; } .pg-h { font-size: 24px; line-height: 30px; } .th .pg-h { font-size: 28px; line-height: 36px; } .view .pg:not(.th .pg) .pg-cards { grid-template-columns: minmax(0, 1fr); } .tabw .x { width: 32px; height: 32px; } }
+  .head { flex: none; display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 1px solid var(--line); } .head h1 { font-size: var(--fs-20); line-height: 28px; } .head .ui-btn { margin-left: auto; }
+  .pile-box { flex: 1; min-height: 0; overflow: auto; background: var(--bg); padding: 28px 24px 40px; overflow-x: hidden; }
+  .pile { width: min(680px, 100%); margin-inline: auto; }
+  .card { position: relative; margin-inline: calc(var(--back) * 9px); height: 400px; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); box-shadow: 0 -6px 18px -8px color-mix(in oklab, var(--text) 26%, transparent); overflow: hidden; touch-action: pan-y; transition: transform var(--dur-2) var(--ease-out), margin var(--dur-2) var(--ease-out); } .card + .card { margin-top: -318px; }
+  @media (hover: hover) { .card:not(:last-child):hover, .card:not(:last-child):has(.go:focus-visible) { transform: translateY(-14px); } } .card.is-drag { transition: none; }
+  .card-h { display: flex; align-items: center; height: 48px; padding-right: 8px; border-bottom: 1px solid var(--line); } .card .go { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 16px; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .card .go::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } .card .go:focus-visible { outline: 0; } .card .go:focus-visible::after { outline: 3px solid var(--accent); outline-offset: -4px; }
+  .go .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .go small { flex: none; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .card .x { position: relative; z-index: 1; }
+  .card .th { height: 350px; } .card .pg { padding-top: 10px; }
+  #one { display: flex; flex-direction: column; flex: 1; min-height: 0; } #all { display: flex; flex-direction: column; flex: 1; min-height: 0; } #one[hidden], #all[hidden] { display: none; }
+  @media (max-width: 640px) { .head { padding: 10px 16px; } .pile-box { padding: 20px 12px 32px; } .card { margin-inline: calc(var(--back) * 5px); height: 430px; } .card + .card { margin-top: -340px; } .card .th { height: 380px; } }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<main id="all"><div class="head"><h1 id="h"></h1><button class="ui-btn" id="done">Done</button></div><div class="pile-box" id="box"><div class="pile" id="pile"></div></div></main>
+<div id="one" hidden><div class="bar"><div class="addr"><span id="addr"></span></div><button class="ui-btn" id="show"><i data-ui-icon="layers"></i><span id="cnt"></span></button></div><main class="view" id="view" tabindex="-1"></main></div>
+<script>
+  const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], esc = ui.escape;
+  /* id, group it belongs to, site, address, title, heading, line under it, kind of page, content */
+  const TABS = [
+    ['lap1', 'lap', 'Norwood Laptops', 'norwood.example/business/14-inch', '14-inch business laptops', '14-inch business laptops', 'In stock, delivered in 3 days.', 'cards', [['laptop', 'Norwood 14 Pro', '$1,890'], ['laptop', 'Norwood 14', '$1,420'], ['laptop', 'Norwood 14 Lite', '$1,180']]],
+    ['lap2', 'lap', 'Tessera IT', 'tessera.example/quotes/q-1182', 'Quote Q-1182 for 6 laptops', 'Quote Q-1182', 'For Pell and Rowe. Good until 8 January.', 'rows', [['6 laptops, 14 inch', '$8,940.00'], ['6 docks', '$1,314.00'], ['Set-up at your office', '$480.00'], ['Total', '$10,734.00']]],
+    ['lap3', 'lap', 'Desk and Device', 'deskanddevice.example/reviews/laptops', 'Best laptops for small offices', 'The best laptops for small offices', 'Nine laptops, used for a month each.', 'text', ['The one most people should buy weighs 1.3 kg, runs for eleven hours and costs less than the big names. Its keyboard is the best here.', 'If your team works at a desk all day, spend the money on a good screen and take the cheaper laptop.']],
+    ['lap4', 'lap', 'Sheets', 'sheets.example/budget-2027', 'IT budget 2027', 'IT budget 2027', 'Planned and spent, by quarter.', 'rows', [['Laptops', '$11,000'], ['Phones', '$3,200'], ['Software', '$9,600'], ['Repairs', '$1,500']]],
+    ['dec1', 'dec', 'Harbour Books', 'harbourbooks.example/invoices/overdue', 'Overdue invoices', 'Overdue invoices', '3 customers owe $6,512.40.', 'rows', [['Bellbird Primary School', '$4,290.00'], ['Okafor and Daughters', '$1,310.40'], ['Merri Creek Dental', '$912.00']]],
+    ['dec2', 'dec', 'Harbour Books', 'harbourbooks.example/invoices/2046', 'INV-2046 Bellbird Primary School', 'INV-2046', 'Bellbird Primary School. 9 days late.', 'rows', [['120 exercise books', '$1,140.00'], ['40 desk lamps', '$2,760.00'], ['Delivery', '$390.00'], ['Total', '$4,290.00']]],
+    ['dec3', 'dec', 'Coastline Bank', 'coastline.example/accounts/business', 'Business account', 'Business account', '$48,210.66 available', 'rows', [['Okafor and Daughters', '+$655.20'], ['Parcel post', '−$214.80'], ['Wages', '−$12,480.00'], ['Card sales', '+$3,918.35']]],
+    ['dec4', 'dec', 'Small Shop Guide', 'smallshopguide.example/late-payment', 'How to ask for a late payment', 'How to ask for a late payment', 'Four short emails you can copy.', 'text', ['Write on the first day it is late. Most people forgot, and a friendly line with the invoice attached is enough.', 'After a week, phone. After two, say what happens next and on which day.']],
+    ['team1', 'team', 'Merri Venues', 'merrivenues.example/meeting-rooms', 'Meeting rooms for 20 people', 'Meeting rooms for 20 people', 'Free on Friday 12 March.', 'cards', [['building', 'Garden room', '$380 a day'], ['building', 'Loft', '$450 a day'], ['building', 'Boat shed', '$520 a day']]],
+    ['team2', 'team', 'Olive and Thyme', 'oliveandthyme.example/catering', 'Catering menu', 'Lunch for groups', 'From 10 people, ordered 3 days ahead.', 'rows', [['Sandwich lunch', '$16 each'], ['Salad and pie', '$21 each'], ['Hot lunch', '$28 each']]],
+    ['team3', 'team', 'Calendar', 'calendar.example/2027/march', 'March 2027', 'March 2027', 'Team day on Friday 12.', 'cal', 12],
+    ['team4', 'team', 'Regional Trains', 'regionaltrains.example/geelong', 'Trains to Geelong', 'Trains to Geelong', 'Friday 12 March, from the city.', 'rows', [['8:10 am', 'arrives 9:12 am'], ['8:30 am', 'arrives 9:34 am'], ['8:50 am', 'arrives 9:52 am']]],
+    ['mail', '', 'Mail', 'mail.example/inbox', 'Inbox', 'Inbox', '3 new', 'rows', [['Tessera IT', 'Your quote Q-1182'], ['Ailsa McKinnon', 'Lunch on the 12th?'], ['Merri Venues', 'The loft is on hold for you']]],
+    ['shop', '', 'Pell and Rowe', 'pellrowe.example/admin/sales', 'Sales this week', 'Sales this week', '$9,204 so far, $8,870 last week.', 'bars', [54, 62, 48, 90, 76, 40, 22]],
+    ['track', '', 'Parcel Post', 'parcelpost.example/track/pr40218', 'Track parcel PR40218', 'On its way', 'Arrives tomorrow before 1 pm.', 'rows', [['Picked up', 'Sun 27 Dec'], ['Sorted in Melbourne', 'Today, 6:12 am'], ['With the driver', 'Tomorrow']]]
+  ].map(([id, g, site, url, title, h, p, kind, c]) => ({ id, g, site, url, title, h, p, kind, c }));
+  const T = (id) => TABS.find((t) => t.id === id);
+  const GROUPS = { lap: { name: 'New laptops', c: 1 }, dec: { name: 'Late invoices', c: 2 }, team: { name: 'Team day', c: 6 } };
+  const fav = (t) => `<span class="fav" aria-hidden="true">${esc(t.site[0])}</span>`;
+  const inside = (t) => t.kind === 'rows' ? t.c.map((r) => `<div class="pg-row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')
+    : t.kind === 'cards' ? `<div class="pg-cards">${t.c.map((r) => `<div><i>${ui.icon(r[0])}</i><b>${esc(r[1])}</b><small>${esc(r[2])}</small></div>`).join('')}</div>`
+    : t.kind === 'bars' ? `<div class="pg-bars">${t.c.map((v) => `<i style="--v:${v}"></i>`).join('')}</div>`
+    : t.kind === 'cal' ? `<div class="pg-cal">${Array.from({ length: 28 }, (_, i) => `<span${i + 1 === t.c ? ' class="m"' : ''}>${i + 1}</span>`).join('')}</div>`
+    : t.c.map((x) => `<p class="pg-t">${esc(x)}</p>`).join('');
+  const page = (t, main) => `<div class="pg"><p class="pg-site">${esc(t.site)}</p><${main ? 'h1' : 'div'} class="pg-h">${esc(t.h)}</${main ? 'h1' : 'div'}><p class="pg-p">${esc(t.p)}</p>${inside(t)}</div>`;
+  const thumb = (t) => `<div class="th" aria-hidden="true"><div class="th-in">${page(t)}</div></div>`;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  /* oldest first: the last one lies in front */
+  const ORDER = ['team4', 'track', 'dec4', 'team2', 'lap4', 'dec3', 'team3', 'shop', 'dec1', 'lap3', 'team1', 'dec2', 'mail', 'lap1', 'lap2'], AGO = ['Now', '4 min', '12 min', '25 min', '40 min', '1 h', '1 h', '2 h', '2 h', '3 h', '4 h', 'Yesterday', 'Yesterday', 'Yesterday', 'Sat'];
+  let pile, seenAt;
+  const box = $('#box'), small = matchMedia('(max-width: 640px)');
+  const fit = () => { const w = $('.card:last-child')?.clientWidth; if (w) { box.style.setProperty('--k', small.matches ? w / 400 : w / 640); $$('.th-in').forEach((el) => { el.style.width = small.matches ? '400px' : '640px'; }); } };
+  function draw(place) {
+    $('#h').textContent = plural(pile.length, 'open tab');
+    $('#pile').innerHTML = pile.map((id, i) => { const t = T(id); return `<div class="card" data-t="${id}" style="--back:${Math.min(pile.length - 1 - i, 5)}"><div class="card-h"><button class="go" data-go="${id}">${fav(t)}<span class="t">${esc(t.title)}</span><small>${seenAt[id]}</small></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm x" data-x="${id}" aria-label="Close ${esc(t.title)}">${ui.icon('x', 'sm')}</button></div>${thumb(t)}</div>`; }).join('') || '<div class="none"><h2 class="ui-title">No tabs open</h2><button class="ui-btn ui-btn--primary" id="again">Open the last ones again</button></div>';
+    fit(); if (place === 'front') box.scrollTop = box.scrollHeight;
+  }
+  new ResizeObserver(fit).observe(box);
+  function show(all, focus) { $('#all').hidden = !all; $('#one').hidden = all; $('#cnt').textContent = plural(pile.length, 'tab'); const id = pile.at(-1); if (all) { draw('front'); if (focus) $(`[data-go="${id}"]`)?.focus({ preventScroll: true }); } else if (id) { $('#addr').textContent = T(id).url; $('#view').innerHTML = page(T(id), true); $('#view').scrollTop = 0; if (focus) $('#view').focus(); } else show(true); }
+  function open(id) { const was = pile.at(-1); if (was !== id && seenAt[was] === 'Now') seenAt[was] = '1 min'; pile = [...pile.filter((x) => x !== id), id]; seenAt[id] = 'Now'; show(false, true); }
+  function close(id, dir) {
+    const at = pile.indexOf(id), el = $(`.card[data-t="${id}"]`); if (at < 0 || el.dataset.off) return; el.dataset.off = 1; el.style.transform = `translateX(${(dir || 1) * 110}%)`; const keep = document.activeElement && el.contains(document.activeElement);
+    setTimeout(() => { const y = box.scrollTop; pile.splice(at, 1); draw(); box.scrollTop = y; if (keep) $(`[data-go="${pile[at] || pile[at - 1]}"]`)?.focus({ preventScroll: true }); ui.toast(`${T(id).title} closed`, { action: 'Undo', onAction() { pile.splice(at, 0, id); const yy = box.scrollTop; draw(); box.scrollTop = yy; $(`[data-go="${id}"]`)?.focus({ preventScroll: true }); } }); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 170);
+  }
+  let moved = 0;
+  document.addEventListener('click', (e) => { if (Date.now() - moved < 120) return; const b = e.target.closest('[data-x],[data-go],#done,#show,#again'); if (!b) return; if (b.dataset.x) close(b.dataset.x); else if (b.dataset.go) open(b.dataset.go); else if (b.id === 'done') show(false, true); else if (b.id === 'show') show(true, true); else { pile = [...ORDER]; draw('front'); } });
+  /* pull a card sideways to close it */
+  $('#pile').addEventListener('pointerdown', (e) => { const c = e.target.closest('.card'); if (!c || e.button || e.target.closest('.x')) return; const x0 = e.clientX, y0 = e.clientY, t0 = e.timeStamp; let go = false, dx = 0;
+    const move = (m) => { dx = m.clientX - x0; if (!go) { if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(m.clientY - y0)) return; go = true; c.setPointerCapture(e.pointerId); c.classList.add('is-drag'); } c.style.transform = `translateX(${dx}px) rotate(${dx / 90}deg)`; };
+    const up = (u) => { c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up); if (!go) return; c.classList.remove('is-drag'); moved = Date.now(); if (u.type === 'pointerup' && (Math.abs(dx) > c.clientWidth * .35 || Math.abs(dx) / (u.timeStamp - t0) > .8 && Math.abs(dx) > 50)) close(c.dataset.t, Math.sign(dx)); else c.style.transform = ''; };
+    c.addEventListener('pointermove', move); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); });
+  box.addEventListener('keydown', (e) => { const all = $$('.go', box), i = all.indexOf(e.target); if (i < 0) return; const to = { ArrowUp: i - 1, ArrowDown: i + 1, Home: 0, End: all.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); const b = all[Math.max(0, Math.min(to, all.length - 1))]; b.focus({ preventScroll: true }); const c = b.closest('.card'), top = c.offsetTop - box.offsetTop, y = box.scrollTop; if (top - 40 < y) box.scrollTop = top - 40; else if (top + 90 > y + box.clientHeight) box.scrollTop = top + 90 - box.clientHeight; } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); close(e.target.dataset.go); } else if (e.key === 'Escape') show(false, true); });
+  document.addEventListener('ui:state', () => { pile = [...ORDER]; seenAt = Object.fromEntries(ORDER.map((id, i) => [id, AGO[14 - i]])); if (ui.state === 'three-tabs') pile = pile.slice(-3); if (ui.state === 'none-open') pile = []; show(ui.state !== 'one-page-open'); });
+  addEventListener('load', () => { box.scrollTop = box.scrollHeight; });
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your own words for things</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); } [tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1080px; margin-inline: auto; } .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 40px; align-items: start; }
+.r { display: grid; grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1fr) 40px; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .r.is-head { border: 0; padding: 0 0 6px; color: var(--text-muted); font-size: var(--fs-13); } .r > b { font-weight: var(--fw-medium); } .r .ui-error { grid-column: 2 / -1; } .r > .ui-btn { justify-self: end; } .r:focus-within > b { color: var(--accent); }
+.see h2 { font-size: var(--fs-14); line-height: 20px; } .see { position: sticky; top: 20px; } .app { display: grid; grid-template-columns: 148px minmax(0, 1fr); margin-top: 10px; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; min-height: 400px; } .app nav { padding: 14px 8px; background: var(--surface-2); } .app nav li { display: flex; gap: 8px; align-items: center; min-height: 36px; padding: 6px 8px; border-radius: var(--r-md); overflow-wrap: anywhere; } .app nav li.is-on { background: var(--surface); font-weight: var(--fw-medium); } .app nav .ui-icon { flex: none; color: var(--text-muted); } .app nav span { min-width: 0; }
+.pg { padding: 16px; display: grid; gap: 14px; align-content: start; min-width: 0; } .pg h3 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .pg .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; } .fake { display: inline-block; padding: 6px 12px; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); font-weight: var(--fw-medium); overflow-wrap: anywhere; } .fake mark { color: inherit; background: none; text-decoration: underline; text-underline-offset: 3px; } .box { padding: 7px 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); color: var(--text-muted); } .mail { padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); }
+mark { background: var(--wash-accent); color: inherit; border-radius: 3px; padding: 0 2px; margin: 0 -2px; } mark.is-now { box-shadow: 0 0 0 2px var(--accent); }
+@media (max-width: 960px) { .work { grid-template-columns: minmax(0, 1fr); gap: 28px; } .see { position: static; } }
+@media (max-width: 640px) { .r { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; } .r.is-head { display: none; } .r > b { grid-column: 1 / -1; } .r .ui-error { grid-column: 1 / -1; } .app { grid-template-columns: minmax(0, 1fr); } .app nav ul { display: grid; grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <header class="ui-stack ui-stack--sm"><h1 id="t" tabindex="-1">Your own words</h1><p class="ui-muted">Call things what your company calls them. Everybody in the workspace sees the new word.</p></header>
+  <form id="f" novalidate><div class="work"><section aria-label="Words"><div class="r is-head" aria-hidden="true"><span>We say</span><span>One</span><span>Many</span><span></span></div><div id="rows"></div><p class="sub" style="margin-top:12px">Customers see your words too, in emails and on invoices. Exports and connected apps keep ours, so nothing breaks.</p></section>
+    <section class="see" aria-labelledby="sh"><h2 class="ui-label" id="sh">Where your words appear</h2><div class="app" id="app"></div></section></div>
+  <div class="ui-savebar" id="bar" hidden><p id="count"></p><button class="ui-btn" type="button" id="no">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div></form>
+</main>
+<script>
+{
+  const $ = (s) => document.querySelector(s), esc = ui.escape, I = ui.icon, low = (s) => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
+  const W = [['cust', 'Customer', 'Customers', 'users'], ['ord', 'Order', 'Orders', 'inbox'], ['prod', 'Product', 'Products', 'tag'], ['ware', 'Warehouse', 'Warehouses', 'store'], ['sup', 'Supplier', 'Suppliers', 'truck'], ['quo', 'Quote', 'Quotes', 'file']];
+  let saved, now, focus = '', shown = new Set();
+  const many = (w) => /[^aeiou]y$/i.test(w) ? w.slice(0, -1) + 'ies' : /(s|x|z|ch|sh)$/i.test(w) ? w + 'es' : w ? w + 's' : '';
+  const word = (k, n) => { const d = W.find((x) => x[0] === k); return now[k]?.[n]?.trim() || (now[k]?.[0]?.trim() && n ? many(now[k][0].trim()) : d[n + 1]); }, own = (k) => !!now[k]?.[0]?.trim() || !!now[k]?.[1]?.trim();
+  const T = (k, n = 0, small) => { const t = esc(small ? low(word(k, n)) : word(k, n)); return own(k) ? `<mark class="${focus === k ? 'is-now' : ''}">${t}</mark>` : t; }, an = (k) => /^[aeiou]/i.test(word(k, 0)) ? 'an' : 'a';
+  const clash = (k) => { for (const n of [0, 1]) { const v = now[k]?.[n]?.trim().toLowerCase(); if (!v) continue; const o = W.find(([j]) => j !== k && [0, 1].some((m) => word(j, m).toLowerCase() === v)); if (o) return [now[k][n].trim(), o]; } };
+  const same = () => W.every(([k]) => [0, 1].every((n) => (saved[k]?.[n] || '') === (now[k]?.[n] || '')));
+  const see = () => { $('#app').innerHTML = `<nav aria-label="Example menu"><ul>${['ord', 'quo', 'cust', 'prod', 'ware', 'sup'].map((k) => `<li class="${k === 'cust' ? 'is-on' : ''}">${I(W.find((x) => x[0] === k)[3], 'sm')}<span>${T(k, 1)}</span></li>`).join('')}</ul></nav><div class="pg"><div class="top"><h3>${T('cust', 1)}</h3><span class="fake">New ${T('cust', 0, 1)}</span></div><p class="box">Find ${an('cust')} ${T('cust', 0, 1)}</p><p>3 ${T('cust', 1, 1)} have an open ${T('quo', 0, 1)}</p><p class="sub">No ${T('ord', 1, 1)} for this ${T('prod', 0, 1)} in the ${T('ware', 0, 1)}. Ask ${an('sup')} ${T('sup', 0, 1)}?</p><div class="mail"><p class="sub">Email to Café Lumen</p><p>Your ${T('ord', 0, 1)} 20418 has left our ${T('ware', 0, 1)}.</p></div></div>`; };
+  const check = () => { W.forEach(([k]) => { const c = clash(k), on = shown.has(k) && c, e = $('#e-' + k); e.hidden = !on; if (on) e.innerHTML = `${I('alert', 'sm')}<span>“${esc(c[0])}” is already used for ${c[1][2].toLowerCase()}. Nobody could tell them apart.</span>`; ['a', 'b'].forEach((x) => on ? $(`#${x}-${k}`).setAttribute('aria-invalid', 'true') : $(`#${x}-${k}`).removeAttribute('aria-invalid')); const r = $('#x-' + k); r.style.visibility = own(k) ? '' : 'hidden'; }); };
+  const draw = () => { see(); check(); W.forEach(([k, , b]) => { $('#b-' + k).placeholder = now[k]?.[0]?.trim() ? many(now[k][0].trim()) : b; }); const n = W.filter(([k]) => [0, 1].some((i) => (saved[k]?.[i] || '') !== (now[k]?.[i] || ''))).length; $('#bar').hidden = same(); const t = `${n} ${n === 1 ? 'word' : 'words'} changed, for all 48 people`; if ($('#count').textContent !== t) $('#count').textContent = t; };
+  const fill = () => W.forEach(([k]) => { $('#a-' + k).value = now[k]?.[0] || ''; $('#b-' + k).value = now[k]?.[1] || ''; });
+  $('#rows').innerHTML = W.map(([k, a, b]) => `<div class="r" data-k="${k}"><b>${a}</b><input class="ui-input" id="a-${k}" maxlength="24" placeholder="${a}" aria-label="One ${a.toLowerCase()} is called" aria-describedby="e-${k}"><input class="ui-input" id="b-${k}" maxlength="26" aria-label="Many ${b.toLowerCase()} are called"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="x-${k}" data-ui-tip="Back to “${a}”">${I('undo')}</button><p class="ui-error" id="e-${k}" hidden></p></div>`).join('');
+  $('#rows').addEventListener('input', (e) => { const [p, k] = e.target.id.split('-'); (now[k] ||= ['', ''])[p === 'a' ? 0 : 1] = e.target.value; if (shown.has(k) && !clash(k)) shown.delete(k); draw(); });
+  $('#rows').addEventListener('focusin', (e) => { const k = e.target.closest('.r').dataset.k; if (k !== focus) { focus = k; see(); } }); $('#rows').addEventListener('focusout', (e) => { const k = e.target.closest('.r').dataset.k; setTimeout(() => { if (clash(k)) { shown.add(k); check(); } if (!$('#rows').contains(document.activeElement)) { focus = ''; see(); } }, 250); });
+  $('#rows').addEventListener('click', (e) => { const b = e.target.closest('[id^="x-"]'); if (!b) return; const k = b.id.slice(2); now[k] = ['', '']; shown.delete(k); fill(); $('#a-' + k).focus(); draw(); });
+  $('#no').addEventListener('click', () => { now = structuredClone(saved); shown.clear(); fill(); draw(); $('#t').focus(); });
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); const c = W.find(([k]) => clash(k)); if (c) { shown.add(c[0]); check(); return $('#a-' + c[0]).focus(); } if (same()) return; const was = saved; saved = structuredClone(now); draw(); $('#t').focus({ preventScroll: true }); ui.toast('Saved. Everybody sees the new words now.', { action: 'Undo', onAction() { saved = was; now = structuredClone(was); fill(); draw(); } }); });
+  document.addEventListener('ui:state', () => { const s = ui.state; shown.clear(); focus = ''; saved = s === 'nothing-changed' ? {} : { cust: ['Client', ''], ware: ['Studio', ''] }; now = structuredClone(saved); if (s === 'not-saved') now.quo = ['Proposal', '']; if (s === 'word-used-twice') { now.quo = ['Order', '']; shown.add('quo'); } if (s === 'long-word') now.cust = ['Participating household', '']; fill(); draw(); });
+}
+</script>
+</body>
+</html>

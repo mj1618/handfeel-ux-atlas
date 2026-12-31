@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blank out a person but keep the records</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; } h2 small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+[tabindex="-1"]:focus { outline: 0; }
+.page { max-width: 888px; margin-inline: auto; padding: 32px 32px 0; } .page .ui-crumbs { margin-bottom: 8px; }
+.sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.turn { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 24px; }
+.who { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 14px; align-items: center; padding: 16px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); min-height: 92px; } .who b { display: block; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .who .sub { overflow-wrap: anywhere; } .who.is-new { background: var(--surface-2); border-color: var(--line); }
+.gone { display: inline-block; vertical-align: -1px; height: 11px; border-radius: 2px; background: var(--text-muted); }
+.grp { margin-top: 28px; } .grp ul { margin-top: 8px; border-top: 1px solid var(--line-press); }
+.grp li { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(0, 300px); gap: 2px 14px; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--line); } .grp li > .ui-icon { color: var(--text-muted); } .grp li b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .grp li b + .sub { display: block; } .grp li > .sub { overflow-wrap: anywhere; }
+.grp .ui-error { margin-top: 4px; } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; } .two .grp li { grid-template-columns: 20px minmax(0, 1fr); align-items: start; align-content: center; min-height: 60px; } .two .grp li > .ui-icon { margin-top: 2px; }
+.all { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; align-items: end; }
+.end { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; margin-top: 28px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line-press); } .end p { flex: 1 1 260px; }
+.done { margin-block: 24px 40px; } .done .ui-dl { margin-top: 16px; } .hold { margin-top: 20px; }
+@media (max-width: 640px) { .two { grid-template-columns: minmax(0, 1fr); } .page { padding: 16px 16px 0; } h1 { font-size: 22px; line-height: 28px; } .turn { grid-template-columns: minmax(0, 1fr); gap: 6px; } .turn > .ui-icon { rotate: 90deg; justify-self: center; } .who { padding: 12px 14px; min-height: 0; } .grp li { grid-template-columns: 20px minmax(0, 1fr); } .grp li > :nth-child(n+3) { grid-column: 2; } .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">People</a></li><li><a href="#x">Left the company</a></li></ol></nav>
+  <h1 id="t" tabindex="-1">Blank out Tom Whitfield</h1>
+  <p class="sub" id="lead">Takes away who he was. The orders, refunds and hours he worked on stay as they are.</p>
+  <div class="turn" id="turn"><div class="who"><span class="ui-avatar ui-avatar--lg ui-avatar--3">TW</span><div><b>Tom Whitfield</b><p class="sub">tom.whitfield@northfield.example<br>Customer care, left on 18 December</p></div></div><i data-ui-icon="arrow-right"></i>
+    <div class="who is-new"><span class="ui-avatar ui-avatar--lg ui-avatar--none"><i data-ui-icon="user"></i></span><div><b>Person 4182</b><p class="sub"><span class="gone" style="width:132px" role="img" aria-label="Email blanked out"></span><br>Customer care, left in 2026</p></div></div></div>
+  <div id="body"></div>
+</main>
+<dialog class="ui-dialog" id="sure" aria-labelledby="sure-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t">Blank out Tom Whitfield for good?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p>Nobody can bring the name back, not even we. 1,204 records will say “Person 4182”.</p><p class="ui-muted" id="sure-o"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep the name</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Blank out for good</button></div></dialog>
+<script>
+{
+  const $ = (s) => document.querySelector(s), I = ui.icon, STAFF = ['Mei Tan', 'Priya Raman', 'Marcus Hale'];
+  const BLANK = [['Name and picture', 'In 1,204 records'], ['Email and phone', 'In his profile and 212 messages'], ['Address and birthday', 'In his profile'], ['His name in other people’s notes', '9 notes, such as “Tom called back”']];
+  const STAY = [['receipt', 'Orders he handled', '1,143, worth $86,410.20'], ['refresh', 'Refunds he approved', '61, worth $2,318.75'], ['clock', 'Hours worked', '2023 to 2026, totals the same'], ['lock', 'Payslips, with his name', 'The law makes us keep them. Only payroll sees them.']];
+  const DROP = [['Sign-in and devices', 'He cannot sign in again'], ['Private filters and drafts', '14, nobody else used them']];
+  const OWN = [['ret', 'Returns inbox', '6 people read it'], ['week', 'Report “Refunds by week”', 'Goes to 4 people on Mondays'], ['stock', 'Weekly order for Carlton', 'Next one on 4 January']];
+  let to, tried;
+  const row = (icon, a, c) => `<li>${I(icon, 'sm')}<div><b>${a}</b><span class="sub">${c}</span></div></li>`;
+  const missing = () => OWN.filter((o) => !to[o[0]]);
+  const err = () => { OWN.forEach(([k]) => { const bad = tried && !to[k], s = $('#o-' + k); s.toggleAttribute('aria-invalid', false); if (bad) s.setAttribute('aria-invalid', 'true'); $('#e-' + k).hidden = !bad; }); const n = missing().length; $('#why').innerHTML = n ? `<b>${n === 1 ? 'One thing still needs' : `${n} things still need`} a new owner.</b>` : 'Everything has an owner. This cannot be undone.'; };
+  const form = (hold) => { $('#body').innerHTML = `${hold ? `<div class="ui-alert ui-alert--warn hold">${I('lock')}<div class="ui-alert__body"><p class="ui-alert__title">Not possible yet: a complaint is open</p><p>Complaint 318 is about a call he took. His name has to stay until it is closed. We tell you on that day.</p></div><a class="ui-btn ui-btn--sm" href="#x">Open the complaint</a></div>` : ''}
+    <div class="two"><section class="grp" aria-labelledby="g1"><h2 id="g1">Blanked out <small>who he was</small></h2><ul>${BLANK.map(([a, c]) => row('eye-off', a, c)).join('')}</ul></section>
+    <section class="grp" aria-labelledby="g2"><h2 id="g2">Stays <small>what was done</small></h2><ul>${STAY.map(([i, a, c]) => row(i, a, c)).join('')}</ul></section></div>
+    <section class="grp" aria-labelledby="g4"><div class="all"><h2 id="g4">Needs a new owner</h2><button class="ui-btn ui-btn--sm" id="give">Give all to Mei Tan</button></div><ul>${OWN.map(([k, a, b]) => `<li>${I('users', 'sm')}<div><b>${a}</b><span class="sub">${b}</span></div><div><span class="ui-select"><select id="o-${k}" data-k="${k}" aria-label="New owner of ${a.replace(/“|”/g, '')}" aria-describedby="e-${k}"><option value="">Choose a person</option>${STAFF.map((n) => `<option${to[k] === n ? ' selected' : ''}>${n}</option>`).join('')}</select></span><p class="ui-error" id="e-${k}" hidden>${I('alert', 'sm')}<span>Without an owner it stops working</span></p></div></li>`).join('')}</ul></section>
+    <section class="grp" aria-labelledby="g3"><h2 id="g3">Deleted <small>only he used it</small></h2><ul>${DROP.map(([a, c]) => row('trash', a, c)).join('')}</ul></section>
+    <div class="end"><p id="why" role="status"></p><button class="ui-btn ui-btn--danger" id="go"${hold ? ' disabled' : ''}>Blank out Tom Whitfield</button></div>`; err(); if (hold) $('#why').textContent = 'Possible when complaint 318 is closed.'; };
+  const done = () => { $('#t').textContent = 'Tom Whitfield is now Person 4182'; $('#lead').textContent = 'Blanked out today at 2:14 pm by Mei Tan.'; $('#turn').hidden = true;
+    $('#body').innerHTML = `<section class="done"><div class="ui-alert ui-alert--good">${I('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">1,204 records checked, his name is in none of them</p><p>Totals are the same as before: $86,410.20 in orders, $2,318.75 in refunds.</p></div></div><dl class="ui-dl ui-dl--rows"><div><dt>Blanked out</dt><dd>Profile, 212 messages, 9 notes</dd></div><div><dt>New owners</dt><dd>${[...new Set(Object.values(to))].join(', ')}</dd></div><div><dt>Backups</dt><dd>Still hold the name until 27 January 2027</dd></div><div><dt>Payslips</dt><dd>Keep the name, only payroll sees them</dd></div></dl><p style="margin-top:20px"><button class="ui-btn" data-ui-copy="Tom Whitfield’s request of 21 December 2026: personal data blanked out on 28 December 2026 in 1,204 records.">${I('copy')}Copy the confirmation for him</button></p></section>`; };
+  document.addEventListener('change', (e) => { const k = e.target.dataset?.k; if (k) { to[k] = e.target.value; err(); } });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'give') { OWN.forEach(([k]) => { to[k] = 'Mei Tan'; $('#o-' + k).value = 'Mei Tan'; }); err(); }
+    if (b.id === 'go') { tried = true; err(); const m = missing()[0]; if (m) return $('#o-' + m[0]).focus(); $('#sure-o').textContent = `${[...new Set(Object.values(to))].join(' and ')} will be told what they now own.`; ui.open('sure', b); } });
+  $('#sure').addEventListener('close', () => { if ($('#sure').returnValue !== 'yes') return; const b = $('#go'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { done(); $('#t').focus(); scrollTo(0, 0); ui.say('Blanked out'); }, 900); });
+  document.addEventListener('ui:state', () => { const s = ui.state; tried = s === 'owner-missing'; to = { ret: 'Mei Tan', week: s === 'done' ? 'Priya Raman' : '', stock: s === 'done' ? 'Marcus Hale' : '' }; $('#turn').hidden = false; s === 'done' ? done() : form(s === 'on-hold'); if (tried) queueMicrotask(() => { const el = $('#o-week'); el.scrollIntoView({ block: 'nearest' }); }); });
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 A slim bar offers the app from the third visit on, and never again after a no.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web apps and shops with people who come back but do not know that the site can be installed.

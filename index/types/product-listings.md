@@ -3,8 +3,8 @@
 
 Let shoppers get from many products to the few worth opening or buying.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: product-listings/deliver-to-bar, product-listings/pick-from-customer-photos, product-listings/one-product-at-a-time.
-12 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: product listing page, PLP, category page, collection page, product grid, catalogue, catalog page, shop filters, faceted navigation, product finder, quick order, shop the look, online menu, guided selling, bulk order form, lookbook, quick shop, shop by vehicle, year make model search, fitment finder, parts finder, my garage, find ink for my printer, compatible products, deliver to, delivery location selector, ship-to bar, postcode checker, delivery area check, location selector, swipe to shop, swipe shopping, like or skip, product card swipe, discovery feed, customer photos wall, shoppable feed, shoppable Instagram, UGC gallery, user generated content gallery, social commerce feed, shop by photos.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: product-listings/deliver-to-bar, product-listings/pick-from-customer-photos, product-listings/size-from-the-old-part, product-listings/one-product-at-a-time.
+13 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: product listing page, PLP, category page, collection page, product grid, catalogue, catalog page, shop filters, faceted navigation, product finder, quick order, shop the look, online menu, guided selling, bulk order form, lookbook, quick shop, shop by vehicle, year make model search, fitment finder, parts finder, my garage, find ink for my printer, compatible products, deliver to, delivery location selector, ship-to bar, postcode checker, delivery area check, location selector, swipe to shop, swipe shopping, like or skip, product card swipe, discovery feed, customer photos wall, shoppable feed, shoppable Instagram, UGC gallery, user generated content gallery, social commerce feed, shop by photos, tyre finder, tire finder, tyre size search, search by size, sidewall size, parts by dimensions, replacement part finder.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If stock, days or prices depend on where the customer is: **Deliver-to bar** (`deliver-to-bar`). The place is set once in the header, and every product then shows a day that is true. It goes on top of any of the other lists.
 - If people come to look around on a phone, not to find one thing: **One product at a time** (`one-product-at-a-time`). Each product gets the whole screen and one small decision. What they like is kept. Keep the grid for everybody who searches.
 - If people doubt how it looks in a normal home, and buyers send you photos: **Pick from photos of other buyers** (`pick-from-customer-photos`). Real rooms, narrowed to homes like theirs, with everything in the picture ready to buy. Keep a normal grid beside it.
+- If you sell spares whose size is printed on the old part: tyres, filters, belts, batteries: **Tyre finder (size from the old part)** (`size-from-the-old-part`). They copy the numbers from the part in front of them. A drawing shows where these stand.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quick order form | Code or name | None until typed | Yes, many lines | Any, if codes are known | Works, better at a desk | Low |
 | Pick from photos of other buyers | Homes like yours | 6 to 12 photos | Yes, from the photo | 20 to 500 | Very good, two columns | High: consent, checks, tags |
 | Shop the look page | A room you like | 2 or 3 in place | Yes, one or all | 5 to 30 looks | Good, picture then list | High: photos and stock |
+| Tyre finder (size from the old part) | Numbers on the old part | 4 to 6 | Yes, four at once | 20 to thousands | Drawing, lists, then rows | Exact sizes, one drawing per part |
 | One product at a time | One yes or no each | 1 | Yes, on the card | 10 to 50 per round | Made for it | Low: good pictures |
 | Size line-up | Your space, in centimetres | 9 to 20 | No, product page first | 10 to 100 | Three on a shelf | Exact sizes, cut-out pictures |
 
@@ -91,12 +93,17 @@ Browse the homes of people who bought, narrow to one like yours, and buy what is
 A furnished room with numbers on it. Buy one thing in it, or all of them. Best for: Furniture, lighting, clothes and gifts: things that sell better together. Avoid when: Spare parts and other goods bought for a purpose, or when you cannot keep pictures current. In the test: Pleasant to look at and quick to buy from, as long as one of the rooms is yours.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/shop-the-look-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/shop-the-look-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/shop-the-look-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/shop-the-look-page.html)
 
-### 11. One product at a time (`one-product-at-a-time`)
+### 11. Tyre finder (size from the old part) (`size-from-the-old-part`)
+
+A picture shows where the numbers stand on the old part, and those numbers find what fits. Best for: Tyres, filters, belts, batteries and other spares whose size is printed on the old part. Avoid when: The size is not on the part, or people only know the machine: ask what they own.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/size-from-the-old-part.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/size-from-the-old-part.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/size-from-the-old-part-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/size-from-the-old-part.html)
+
+### 12. One product at a time (`one-product-at-a-time`)
 
 One large product card. Swipe or press Like, Skip or Add; liked ones gather in a list. Best for: Clothes, lamps, gifts and art, where taste decides and people browse on a phone without a plan. Avoid when: People know what they want, compare numbers, or the range has hundreds of products and no way to narrow it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/one-product-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/one-product-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/one-product-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/one-product-at-a-time.html)
 
-### 12. Size line-up (`size-line-up`)
+### 13. Size line-up (`size-line-up`)
 
 New idea, not seen in a product yet. All products at one scale on a ruled shelf. Set your space to see what fits. Best for: Lamps, furniture, plants, luggage, screens and bags, where size decides and pictures mislead. Avoid when: Size does not matter, sizes differ a hundredfold, or you have no cut-out pictures and exact measurements. In the test: The only one that answers "what fits in 32 cm?" exactly, and you see how much room is left.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/size-line-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/size-line-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/size-line-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/size-line-up.html)

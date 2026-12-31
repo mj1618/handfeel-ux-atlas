@@ -4,7 +4,7 @@
 See how furniture, paint or flooring looks in a room before you buy it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: room planner, room designer, furnish a room, room furnishing planner, desk planner, colour visualiser, paint visualizer, paint colour app, colour on my wall, room visualizer, floor visualizer, AR furniture, view in your room, AI room redesign, virtual staging.
+6 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: room planner, room designer, furnish a room, room furnishing planner, desk planner, colour visualiser, paint visualizer, paint colour app, colour on my wall, room visualizer, floor visualizer, AR furniture, view in your room, AI room redesign, virtual staging, kitchen planner, kitchen designer, cabinet planner, wardrobe planner, unit planner, modular furniture planner, elevation view.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people have narrowed it down to a few colours: **Paint on your own photo** (`photo-visualiser`). Their own light, floor and sofa decide, not a show room.
 - If they shop on a phone, standing in the room: **Live camera preview (AR)** (`live-camera-preview`). One piece stands there at real size within seconds.
 - If they have no idea what they want yet: **Photo redesign by style** (`photo-makeover`). It proposes a whole look and names the products in it.
+- If you sell units of fixed widths: kitchens, wardrobes or shelving: **Kitchen planner with units and price** (`kitchen-with-units-and-price`). They snap along the walls, gaps are marked, and the parts list with its price is ready to order.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | 2D floor plan planner | Does it all fit? | Room width and length | Exact | Not its job | Some minutes | High |
 | Sample room visualiser | Do I like this colour? | Nothing | None | Roughly, in good light | One press | Medium |
 | Paint on your own photo | Does it suit my room? | A daylight photo | None | Close, with their light | Under a minute | High |
+| Kitchen planner with units and price | What fits, what does it cost? | The walls, door and water | Exact, in fixed widths | Roughly, in 3D | Some minutes, then an evening | Very high: rules, 3D, prices |
 | Live camera preview (AR) | How big is it here? | A phone, in the room | Real size, a few cm off | Roughly | Some seconds | Very high |
 | Photo redesign by style | What could it look like? | A photo | Guessed | For the mood only | Half a minute | Very high |
 
@@ -42,12 +44,17 @@ Pick a ready room and press a paint, floor or fabric to see it there at once. Be
 Take a photo of your room and press a wall. The wall takes the colour, the shadows stay. Best for: Paint, wallpaper and flooring, once people are down to a few colours. Avoid when: Photos will mostly be dark or full of furniture, or a rough idea is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/photo-visualiser.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/photo-visualiser.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/photo-visualiser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/photo-visualiser.html)
 
-### 4. Live camera preview (AR) (`live-camera-preview`)
+### 4. Kitchen planner with units and price (`kitchen-with-units-and-price`)
+
+Units of fixed widths snap along the walls, and the parts list and price are always right beside them. Best for: Kitchens, wardrobes, shelving and offices built from units of fixed widths. Avoid when: Pieces stand free in the room, or people only want to see a colour.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/kitchen-with-units-and-price.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/kitchen-with-units-and-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/kitchen-with-units-and-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/kitchen-with-units-and-price.html)
+
+### 5. Live camera preview (AR) (`live-camera-preview`)
 
 Point your phone at the room: the sofa stands there at real size, or the wall takes a colour. Best for: Shoppers on a phone at home, wondering about one large piece or one wall. Avoid when: Most people shop on a computer, or several pieces have to fit together.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/live-camera-preview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/live-camera-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/live-camera-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/live-camera-preview.html)
 
-### 5. Photo redesign by style (`photo-makeover`)
+### 6. Photo redesign by style (`photo-makeover`)
 
 Upload a photo, pick a style, and get your room redone with products you can buy. Best for: Shops with a wide range, and people who know the mood but not the pieces. Avoid when: Fit matters most, or your range is too small to fill a picture.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/photo-makeover.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/photo-makeover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/photo-makeover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/photo-makeover.html)
@@ -67,6 +74,6 @@ Upload a photo, pick a style, and get your room redone with products you can buy
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shop categories: menu and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Beauty, furniture, flower and jewellery shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shop categories: menu and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Beauty, furniture, flower and jewellery shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=room-planners. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.json

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waffle chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > * { min-width: 0; max-width: 100%; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  .demo { max-width: 960px; }
+  .both { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: var(--sp-10); align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5%; gap: clamp(2px, .9cqi, 4px); } .wrap { container-type: inline-size; }
+  .grid i { display: block; aspect-ratio: 1; border-radius: 12%; background: var(--g); } .g0 { --g: color-mix(in oklab, var(--text) 13%, var(--surface)); }
+  .g1 { --g: var(--c1); } .g2 { --g: var(--c2); } .g3 { --g: var(--c3); } .g4 { --g: var(--c4); } .g5 { --g: var(--c5); }
+  .big .grid i { cursor: pointer; }
+  .key { display: grid; } .key button { width: 100%; display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; min-height: 48px; padding: 6px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 22px; text-align: left; cursor: pointer; }
+  .key button:hover { background: var(--wash-1); } .key button[aria-pressed="true"] { background: var(--wash-2); } .key b { font-variant-numeric: tabular-nums; } .key small { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sw { width: 16px; height: 16px; border-radius: 3px; background: var(--g); }
+  .shops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-6); } .shops li { display: grid; gap: var(--sp-2); } .shops p { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; } .shops b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) { .both { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .big { max-width: 400px; } .shops { grid-template-columns: repeat(2, minmax(0, 1fr)); } .key button { min-height: 44px; padding-inline: 0; } .key button[aria-pressed="true"] { padding-inline: var(--sp-2); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1 id="t">How customers paid</h1><p>1 square = 1% of orders in 2026</p></div><div class="tools">
+    <span class="ui-segment" id="view" role="group" aria-label="View"><button type="button" data-value="all" aria-pressed="true">All shops</button><button type="button" data-value="shops" aria-pressed="false">Shop by shop</button></span>
+    <span class="ui-select" id="pickbox" hidden><select id="pick" aria-label="Way to pay"></select></span></div></header>
+  <div class="both" id="all"><div class="wrap big"><div class="grid" id="grid" aria-hidden="true"></div></div><ul class="key" id="key" aria-label="Ways to pay"></ul></div>
+  <ul class="shops" id="shops" hidden></ul>
+</main>
+<script>
+/* An invented clothing shop with five branches. Every option of this type uses this shop. */
+  const $ = id => document.getElementById(id);
+  const WAYS = [['Card', 52.4], ['Pay later', 24.6], ['Digital wallet', 17.8], ['Bank transfer', 4.9], ['Gift card', .3]];
+  const SHOPS = [['Melbourne', 48, 28, 20, 4, 0], ['Sydney', 50, 26, 20, 4, 0], ['Brisbane', 56, 22, 15, 6, 1], ['Perth', 62, 18, 12, 7, 1], ['Hobart', 71, 10, 8, 11, 0]];
+  let view = 'all', one = -1, over = -1;
+
+  /* Whole squares that always add up to 100: round down, then the largest remainders get the squares that are left. */
+  function squares(shares) {
+    const n = shares.map(Math.floor); let left = 100 - n.reduce((a, b) => a + b, 0);
+    shares.map((v, i) => [v - n[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { n[i]++; left--; } });
+    return n;
+  }
+  const COUNT = squares(WAYS.map(w => w[1])), OWNER = COUNT.flatMap((n, i) => Array(n).fill(i));
+  $('grid').innerHTML = OWNER.map(i => `<i data-i="${i}"></i>`).join('');
+  $('key').innerHTML = WAYS.map(([name, v], i) => `<li><button type="button" class="g${i + 1}" data-i="${i}" aria-pressed="false"><span class="sw"></span><span>${name}</span><b>${v}%</b>${COUNT[i] ? '' : '<small>Too few for a square</small>'}</button></li>`).join('');
+  $('pick').innerHTML = WAYS.map(([name], i) => `<option value="${i}">${name}</option>`).join('');
+
+  function paint() {
+    const on = over >= 0 ? over : one;
+    $('grid').querySelectorAll('i').forEach(el => { el.className = on < 0 || +el.dataset.i === on ? 'g' + (+el.dataset.i + 1) : 'g0'; });
+    $('key').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === one));
+  }
+  function show() {
+    const w = Math.max(0, one);
+    $('all').hidden = view !== 'all'; $('shops').hidden = $('pickbox').hidden = view === 'all'; $('pick').value = w;
+    $('t').textContent = view === 'all' ? 'How customers paid' : `Paid by ${WAYS[w][0].toLowerCase()}, by shop`;
+    if (view === 'shops') $('shops').innerHTML = SHOPS.map(s => `<li><p><span>${s[0]}</span><b>${s[w + 1]}%</b></p><div class="wrap" aria-hidden="true"><div class="grid">${`<i class="g${w + 1}"></i>`.repeat(s[w + 1])}${'<i class="g0"></i>'.repeat(100 - s[w + 1])}</div></div></li>`).join('');
+    paint();
+  }
+  const choose = i => { one = one === i ? -1 : i; over = -1; paint(); };
+  const at = e => { const el = e.target.closest('[data-i]'); return el ? +el.dataset.i : -1; };
+  $('key').onclick = e => { if (at(e) >= 0) choose(at(e)); };
+  $('grid').onclick = e => { if (at(e) >= 0) choose(at(e)); };
+  for (const el of [$('key'), $('grid')]) { el.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && at(e) !== over) { over = at(e); paint(); } }); el.addEventListener('pointerleave', () => { over = -1; paint(); }); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && one >= 0 && view === 'all') { one = -1; paint(); } });
+  $('view').addEventListener('ui:change', e => { view = e.detail.value; show(); });
+  $('pick').onchange = e => { one = +e.target.value; show(); };
+  document.addEventListener('ui:state', () => { view = ui.state === 'shop-by-shop' ? 'shops' : 'all'; one = ui.state === 'one-marked' ? 1 : -1; $('view').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view)); show(); });
+</script>
+</body>
+</html>

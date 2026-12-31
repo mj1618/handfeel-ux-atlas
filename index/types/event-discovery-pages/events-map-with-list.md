@@ -100,6 +100,7 @@ Map on top, 320 px high, list below on the same page. A press on a pin filters t
 - [Event list by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
 - [Search by free time](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/search-by-free-time.md): Say when you are free and see only the events you can reach and be back from in time.
 - Alternative to [Events on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/events-on-a-map.md) in Calendars: Every event with an address is a pin that says its next date; press one to see what is on there.
+- Alternative to [Exhibitor list beside a stand map](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-fair-guides/exhibitor-list-with-map.md) in Trade fair and conference guides: Search the list and see the stands light up on the map. Press a stand to see who is there.
 
 ## Tested by agents, not by people
 

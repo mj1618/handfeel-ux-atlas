@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renumber draft invoices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; } .two { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 48px; align-items: start; } .two > * { min-width: 0; } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .form { display: grid; gap: 24px; position: sticky; top: 24px; } .form .ui-segment { display: flex; } .form .ui-segment button { flex: 1; } .lg { display: block; margin-bottom: 6px; font-weight: var(--fw-medium); } .start .ui-input { font-variant-numeric: tabular-nums; }
+  .t { font-variant-numeric: tabular-nums; } td.t { white-space: nowrap; } .old { color: var(--text-muted); } .is-new .old { text-decoration: line-through; } .is-new .new { font-weight: var(--fw-strong); } .is-same .new, .is-out td { color: var(--text-muted); } .arrow { width: 24px; color: var(--text-muted); } .twice { margin-left: 8px; color: var(--warn); font-size: var(--fs-13); text-decoration: none; white-space: nowrap; }
+  .skip td { background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); } .skip b { font-weight: var(--fw-medium); color: var(--text); }
+  .tophead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 12px; } .tophead p { margin: 0; }
+  .go { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 24px; padding: 12px 0; border-top: 1px solid var(--line); background: var(--bg); } .go p { margin: 0; flex: 1; min-width: 0; } main.ui-page { padding-bottom: 0; } .done { max-width: 760px; padding-bottom: 48px; } .hist { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .hist li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .hist li > :first-child { min-width: 0; } .hist li > :last-child { text-align: right; white-space: nowrap; } .hist b { font-weight: var(--fw-strong); } .hist small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } .form { position: static; } }
+  @media (max-width: 640px) { .go { flex-wrap: wrap; margin-inline: -16px; padding: 10px 16px; } .go .ui-btn { flex: 1 1 100%; } .go p { flex-basis: 100%; } .rows .arrow { display: none; } .rows .hide { display: none; } .rows td[data-m='end'], .rows td[data-m='meta-end'] { text-align: right; justify-self: end; } .old::before { content: 'was '; } .is-same .old, .is-out .old { visibility: hidden; } .skip td { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#drafts" data-soon>Draft invoices</a></li><li aria-current="page">Renumber</li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1" id="h">Renumber draft invoices</h1></div></header>
+  <div id="work"><div class="two">
+    <form class="form" id="form" novalidate>
+      <div><span class="lg" id="wl">Which ones</span><span class="ui-segment" role="group" aria-labelledby="wl" id="which"><button type="button" data-value="all" aria-pressed="true"></button><button type="button" data-value="some" aria-pressed="false">Only ticked</button></span></div>
+      <div class="ui-field"><label class="ui-label" for="by">In the order of</label><span class="ui-select"><select id="by"><option value="date">Date, oldest first</option><option value="now">The number they have now</option><option value="cust">Customer, A to Z</option></select></span></div>
+      <div class="ui-field start"><label class="ui-label" for="first">First number</label><input class="ui-input" id="first" autocomplete="off" spellcheck="false" aria-describedby="fh"><p class="ui-help" id="fh"></p><p class="ui-error" id="fe" hidden><i data-ui-icon="alert sm"></i><span></span></p><button type="button" class="ui-btn ui-btn--sm" id="fix" style="justify-self:start" hidden></button></div>
+    </form>
+    <section aria-labelledby="ph"><div class="tophead"><h2 id="ph">What changes</h2><p class="ui-small ui-muted" id="sum" role="status"></p></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow rows"><thead><tr><th class="ck" scope="col" id="ckh"><input class="ui-check" type="checkbox" id="every" aria-label="Tick all"></th><th scope="col">Now</th><th class="arrow"><span class="ui-sr">becomes</span></th><th scope="col">New</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col" class="ui-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+  </div><div class="go" data-ui-foot><p class="ui-small ui-muted" id="note"></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go"></button></div></div>
+  <div class="done ui-stack ui-stack--lg" id="done" hidden></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, { fromIso, DAYS, MONTHS } = ui.date, count = (n) => `${n} invoice${n === 1 ? '' : 's'}`;
+const day = (iso) => { const d = fromIso(iso); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+/* INV-2230 is the last one of the row that went out. INV-2236 was sent early, so that number is gone as well. */
+const SENT = (n) => n <= 2230 || n === 2236, SENT_TO = { 2236: 'City Gym' };
+const DRAFTS = () => [['2231', 'Harbour Cafe', '2026-12-21', 214.5], ['2232', 'Lake Road Medical Centre', '2026-12-21', 388], ['2234', 'Green Street Bakery', '2026-12-22', 126.4], ['2234', 'Northside Dental', '2026-12-22', 95.2], ['2241', 'Riverside Property Management', '2026-12-23', 612.75], ['2237', 'Brightside Childcare', '2026-12-24', 178], ['2240', 'St Mary’s Primary School Parents and Friends Association', '2026-12-24', 301.6], ['2238', 'Harbour Cafe', '2026-12-28', 240.1], ['2243', 'Green Street Bakery', '2026-12-28', 84.9]].map(([no, who, date, total], i) => ({ i, no: 'INV-' + no, who, date, total, on: false }));
+let D, which, by, first, was;
+const read = (s) => { const m = /^(.*?)(\d+)$/.exec(s.trim()); return m && { pre: m[1], n: Number(m[2]), pad: m[2].length }; }, make = (f, n) => f.pre + String(n).padStart(f.pad, '0'), val = (no) => read(no).n, mine = (f) => f.pre.toUpperCase() === 'INV-';
+const picked = () => D.filter((x) => which === 'all' || x.on);
+const SORT = { date: (a, b) => a.date.localeCompare(b.date) || a.i - b.i, now: (a, b) => val(a.no) - val(b.no) || a.i - b.i, cust: (a, b) => a.who.localeCompare(b.who) || a.date.localeCompare(b.date) };
+/* counts on from the first number, and steps over those that are on another invoice already */
+function plan() { const f = read(first); if (!f) return { bad: 'End it with a number, such as INV-2231.' }; const stay = which === 'all' ? [] : D.filter((x) => !x.on), taken = (n) => (mine(f) && SENT(n) ? 'sent' : stay.some((x) => x.no === make(f, n)) ? 'stay' : ''); if (taken(f.n)) { let n = f.n; while (taken(n)) n++; return { bad: taken(f.n) === 'sent' ? `${make(f, f.n)} is on a sent invoice.` : `${make(f, f.n)} stays with ${stay.find((x) => x.no === make(f, f.n)).who}.`, use: make(f, n) }; }
+  let n = f.n; const list = []; for (const x of [...picked()].sort(SORT[by])) { while (taken(n)) { list.push({ skip: make(f, n), why: taken(n), n }); n++; } list.push({ x, to: make(f, n) }); n++; } return { list }; }
+const twice = (x) => D.filter((y) => y.no === x.no).length > 1;
+function draw() {
+  const p = plan(), some = which === 'some', ch = (p.list || []).filter((r) => r.x && r.to !== r.x.no), f = document.activeElement?.dataset?.i;
+  $('which').firstElementChild.textContent = `All ${D.length}`; [...$('which').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === which)); $('by').value = by; $('ckh').hidden = !some; const on = D.filter((x) => x.on).length; $('every').checked = on === D.length; $('every').indeterminate = on > 0 && on < D.length;
+  const row = (x, to) => { const same = to === x.no; return `<tr class="${to && !same ? 'is-new' : to ? 'is-same' : 'is-out'}">${some ? `<td class="ck" data-m="check"><input class="ui-check" type="checkbox" data-i="${x.i}" aria-label="${esc(x.who)}, ${x.no}"${x.on ? ' checked' : ''}></td>` : ''}<td class="t" data-m="meta-end"><span class="old">${x.no}</span>${twice(x) ? '<span class="twice">twice</span>' : ''}</td><td class="arrow" aria-hidden="true">${to && !same ? ui.icon('arrow-right', 'sm') : ''}</td><td class="t new" data-m="end">${to ? (same ? `<span class="ui-sr">stays </span>${to}` : to) : some ? x.no : ''}</td><td data-m="title">${esc(x.who)}</td><td class="t" data-m="meta">${day(x.date)}</td><td class="ui-num hide">${ui.money(x.total)}</td></tr>`; };
+  const skip = (r) => `<tr class="skip"><td colspan="${some ? 7 : 6}"><b>${r.skip}</b> is left out: ${r.why === 'sent' ? `sent to ${SENT_TO[r.n] || 'a customer'} already` : `it stays with ${esc(D.find((x) => !x.on && x.no === r.skip).who)}`}</td></tr>`;
+  if (some) { const to = new Map((p.list || []).filter((r) => r.x).map((r) => [r.x.i, r.to])); $('rows').innerHTML = [...D].sort(SORT[by]).map((x) => row(x, to.get(x.i))).join(''); } else $('rows').innerHTML = p.list ? p.list.map((r) => (r.x ? row(r.x, r.to) : skip(r))).join('') : [...D].sort(SORT[by]).map((x) => row(x)).join('');
+  if (f) document.querySelector(`[data-i="${f}"]`)?.focus();
+  $('fe').hidden = !p.bad; $('fe').lastElementChild.textContent = p.bad || ''; p.bad ? $('first').setAttribute('aria-invalid', 'true') : $('first').removeAttribute('aria-invalid'); $('fix').hidden = !p.use; $('fix').textContent = p.use ? `Start at ${p.use}` : ''; $('fix').dataset.v = p.use || ''; $('fh').hidden = !!p.bad; $('fh').textContent = 'The first free one is INV-2231.';
+  const rs = (p.list || []).filter((r) => r.x), left = (p.list || []).filter((r) => r.skip); $('sum').textContent = p.bad ? 'Nothing yet' : !rs.length ? 'Tick the ones to renumber' : `${ch.length} new, ${rs.length - ch.length === 1 ? '1 stays as it is' : `${rs.length - ch.length} stay as they are`}`; $('note').textContent = rs.length ? `${rs[0].to}${rs.length > 1 ? ` to ${rs.at(-1).to}` : ''}${some && left.length ? `, without ${left.map((r) => r.skip).join(', ')}` : ''}. Sent invoices never change.` : 'Sent invoices never change.';
+  $('go').textContent = ch.length ? `Renumber ${count(ch.length)}` : 'Renumber'; $('go').disabled = !ch.length;
+}
+function finish() { const ch = plan().list.filter((r) => r.x && r.to !== r.x.no); was = D.map((x) => x.no); ch.forEach((r) => { r.old = r.x.no; r.x.no = r.to; }); $('work').hidden = true; $('done').hidden = false; $('h').textContent = `${count(ch.length)} renumbered`;
+  $('done').innerHTML = `<div class="ui-row ui-row--wrap"><a class="ui-btn ui-btn--primary" href="#drafts" data-soon>See the drafts</a><button class="ui-btn" type="button" id="undo">Undo</button></div><p class="ui-muted">The old number stays in the history of each invoice, so a search for it still finds it.</p><ul class="hist">${ch.map((r) => `<li><span>${esc(r.x.who)}<small>${day(r.x.date)}</small></span><span class="t"><b>${r.to}</b><small>was ${r.old}</small></span></li>`).join('')}</ul>`; $('h').focus(); scrollTo(0, 0); }
+function back() { D.forEach((x, i) => (x.no = was[i])); $('work').hidden = false; $('done').hidden = true; $('h').textContent = 'Renumber draft invoices'; draw(); $('go').focus(); ui.say('The old numbers are back'); }
+$('which').addEventListener('ui:change', (e) => { which = e.detail.value; draw(); }); $('by').addEventListener('change', () => { by = $('by').value; draw(); }); $('first').addEventListener('input', () => { first = $('first').value; draw(); }); $('fix').addEventListener('click', () => { first = $('fix').dataset.v; ui.write($('first'), first); draw(); $('first').focus(); });
+$('rows').addEventListener('change', (e) => { const x = D.find((y) => y.i === Number(e.target.dataset.i)); if (x) { x.on = e.target.checked; draw(); } }); $('every').addEventListener('change', () => { D.forEach((x) => (x.on = $('every').checked)); draw(); }); $('form').addEventListener('submit', (e) => { e.preventDefault(); if (!$('go').disabled) finish(); }); $('go').addEventListener('click', finish); document.addEventListener('click', (e) => { if (e.target.closest('#undo')) back(); });
+document.addEventListener('ui:state', () => { const s = ui.state; D = DRAFTS(); by = 'date'; which = s === 'only-ticked' ? 'some' : 'all'; first = s === 'number-taken' ? 'INV-2228' : s === 'new-series' ? '2027-001' : 'INV-2231'; if (s === 'only-ticked') { [3, 4, 5].forEach((i) => (D[i].on = true)); first = 'INV-2233'; } $('first').value = first; $('work').hidden = false; $('done').hidden = true; $('h').textContent = 'Renumber draft invoices'; draw(); if (s === 'done') finish(); });
+</script>
+</body>
+</html>

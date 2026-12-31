@@ -3,7 +3,7 @@
 
 Before it runs, it shows which records will go, which will not, and why.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Actions with rules that depend on the state of each record: ship, invoice, pay, refund, archive.

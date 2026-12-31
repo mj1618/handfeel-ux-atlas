@@ -3,7 +3,7 @@
 
 The first few people, tags or links, then a button such as +4 that opens the full list.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team members, tags, linked invoices, categories: values with one to twenty items.

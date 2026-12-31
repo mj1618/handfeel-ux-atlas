@@ -4,7 +4,7 @@
 See the goal and the story, and back it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: crowdfunding page, crowdfunding campaign, campaign page, Kickstarter-like page, GoFundMe-like page, peer fundraiser, peer-to-peer fundraising page, fundraiser, crowdfunding card, micro loan page, pledge page, backers.
+7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: crowdfunding page, crowdfunding campaign, campaign page, Kickstarter-like page, GoFundMe-like page, peer fundraiser, peer-to-peer fundraising page, fundraiser, crowdfunding card, micro loan page, pledge page, backers, donor wall, wall of givers, supporter roll, supporters list, recent donations, donor recognition, thank you wall.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the goal is reached and people wait for their rewards: **Campaign updates and backers** (`campaign-updates-and-backers`). It answers the only question left: when do I get it?
 - If you show many campaigns and people have to choose one: **Crowdfunding cards** (`crowdfunding-cards`). The same four facts on every card, soonest end first.
 - If the money will be earned back: **Small loan page** (`small-loan-crowdfunding-page`). It says what comes back and when, before anybody lends.
+- If you want to thank everybody by name, for years: **Wall of givers** (`wall-of-givers`). Each name has its place, and people choose themselves how they appear.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Crowdfunding cards | A choice | At the end, if reached | Pictures | Yes, new ones appear | Medium: check each campaign |
 | Supporter’s own fundraising page | Thanks from a friend | At once | The person | Until the event | Low for each person |
 | Campaign updates and backers | News and a date | Already taken | The newest news | Yes, for months | Medium: write each month |
+| Wall of givers | Their name on the wall | At once | Names, largest gifts first | A little: to find the name | Low |
 | Small loan page | The money back | At once | Total and amounts | Yes, each payment | High: money rules apply |
 
 ## Options
@@ -54,7 +56,12 @@ A person you know, what they do for the cause, their own goal, and words from fr
 News, newest first, with your own reward and its date beside it; backers in a second tab. Best for: Campaigns that have their money and still owe people something. Avoid when: The campaign is running and has two updates. Put them on the main page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/campaign-updates-and-backers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/fundraising-pages/previews/campaign-updates-and-backers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/fundraising-pages/previews/campaign-updates-and-backers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/fundraising-pages/campaign-updates-and-backers.html)
 
-### 6. Small loan page (`small-loan-crowdfunding-page`)
+### 6. Wall of givers (`wall-of-givers`)
+
+Every giver is a brick with a name, by level or newest first. Find your own and change it. Best for: Clubs, schools, museums and projects that thank many people in public. Avoid when: Fewer than about ten people gave, or many want to stay unknown.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/wall-of-givers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/fundraising-pages/previews/wall-of-givers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/fundraising-pages/previews/wall-of-givers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/fundraising-pages/wall-of-givers.html)
+
+### 7. Small loan page (`small-loan-crowdfunding-page`)
 
 Choose what to lend and see what you get back each month, before you lend it. Best for: Shops, farms and clubs that will earn the money back. Avoid when: You have no licence to take loans, or there is no plan to pay back.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/small-loan-crowdfunding-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/fundraising-pages/previews/small-loan-crowdfunding-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/fundraising-pages/previews/small-loan-crowdfunding-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/fundraising-pages/small-loan-crowdfunding-page.html)
@@ -73,6 +80,6 @@ Choose what to lend and see what you get back each month, before you lend it. Be
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Paying in person with a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person.md), [Auction houses and live auctions](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Paying in person with a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person.md), [Auction houses and live auctions](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=fundraising-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.json

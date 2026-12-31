@@ -3,7 +3,7 @@
 
 Rows sit under group headings that show a count and totals and can be collapsed.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Work by status, category, month or person, where the total per group matters

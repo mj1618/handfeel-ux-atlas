@@ -3,7 +3,7 @@
 
 Every design is a small picture with its name; choosing it changes the large picture.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prints, patterns, materials and two-colour designs.
@@ -78,3 +78,4 @@ Four in a row at 390 px. The large picture stays at the top while the pictures s
 - [Picture choice](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/picture-choice.md) in Radio groups and choice cards: Each answer is a picture with its name below. Select one, or several.
 - [Size buttons and colour swatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/size-buttons-and-swatches.md): One button per size and one dot per colour, all in view; sold-out ones are crossed out.
 - Alternative to [Ready-made designs with your name](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/ready-made-designs.md) in Personalised products: Type your name once and see it in eight designs. Pick the one you like.
+- Alternative to [Condition picker for used goods](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/how-worn-it-is.md): Grades of wear are the options, and each shows the same spot in a photo, its faults and its price.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back up chosen parts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, ul { margin: 0; text-wrap: pretty; } .ui-page { margin-inline: auto; } fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } [tabindex="-1"]:focus { outline: none; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 328px; gap: 24px 40px; align-items: start; }
+.parts { width: 100%; border-collapse: collapse; } .parts th { padding: 0 0 8px; text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); border-bottom: 1px solid var(--line-press); vertical-align: bottom; } .parts td { height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); } .parts .c { width: 92px; text-align: center; } .parts .s { width: 84px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .parts label { display: inline-flex; gap: 12px; align-items: center; min-height: 44px; cursor: pointer; } .parts td b { font-weight: var(--fw-medium); } .parts .c label { justify-content: center; min-width: 44px; } .parts tr.is-no .s { color: var(--text-muted); } .parts .sub { display: block; }
+.side { position: sticky; top: 24px; display: grid; gap: 20px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .size { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .size b { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; }
+.side .ui-choices { gap: 4px; } .side legend { padding: 0; font-weight: var(--fw-medium); margin-bottom: 4px; } .miss { margin-top: 16px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .side { position: static; } } @media (max-width: 640px) { .side { padding: 16px; } .parts .c { width: 68px; } .parts .s { width: 72px; } .parts label { gap: 10px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1000px">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Backups</a></li><li aria-current="page">Back up now</li></ol></nav><div class="ui-pagehead__title"><h1 id="t" tabindex="-1">Back up chosen parts</h1></div><p class="ui-pagehead__lead">A copy made by hand, for example before a move. The nightly backup goes on as always.</p></header>
+  <div id="view"><form class="cols" id="f"><section aria-labelledby="ph"><h2 class="ui-sr" id="ph">What goes in</h2>
+      <table class="parts"><thead><tr><th scope="col"><label><input class="ui-check" type="checkbox" id="all"><span>All parts</span></label></th><th scope="col" class="c">With records</th><th scope="col" class="s">Size</th></tr></thead><tbody id="rows"></tbody></table><div id="miss" aria-live="polite"></div></section>
+    <section class="side" aria-label="The copy"><div><div class="size"><b id="size"></b><span class="sub" id="time"></span></div><p class="sub" id="what"></p></div>
+      <fieldset><legend>Format</legend><div class="ui-choices">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="fo" value="zip" checked><span class="ui-choice__text"><span>Backup file</span><span class="ui-small ui-muted">Packed. Can be restored here, all or in parts.</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="fo" value="sql"><span class="ui-choice__text"><span>SQL script</span><span class="ui-small ui-muted">Plain text, for another database. Not packed.</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="fo" value="csv"><span class="ui-choice__text"><span>CSV files</span><span class="ui-small ui-muted">One spreadsheet per part. Cannot be restored.</span></span></label></div></fieldset>
+      <div class="ui-field"><label class="ui-label" for="pl">Keep it in</label><span class="ui-select"><select id="pl" aria-describedby="pl-e"><option value="here">Your backups, for 30 days</option><option value="own">Your bucket “marlow-files”</option><option value="dl">This computer</option></select></span><p class="ui-error" id="pl-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" value="By hand, 28 December 2026"></div>
+      <button class="ui-btn ui-btn--primary ui-btn--block" id="go"></button></section></form></div>
+  <section id="run" hidden><div class="ui-stack" style="max-width:560px"><h2 class="h2" id="rh" tabindex="-1"></h2><progress class="ui-progress ui-progress--thick" id="pr" max="100" aria-label="Backing up"></progress><p id="rt" class="sub" role="status"></p><div class="ui-row ui-row--wrap" id="ra"></div></div></section>
+</main>
+<script>
+{
+  /* The same workspace in every option of this type: Marlow Supply, on a Monday afternoon. Sizes in MB, packed */
+  const $ = (s) => document.querySelector(s), I = ui.icon;
+  const P = [['cust', 'Customers', '1,908 records', 14], ['prod', 'Products and prices', '1,284 records', 9], ['ord', 'Orders and invoices', '12,444 records', 212], ['sup', 'Suppliers', '86 records', 1], ['log', 'Change history', '1.9 million entries', 1400], ['set', 'Settings and people', '48 people, roles, templates', 2], ['file', 'Files', '18,206 pictures and documents', 91400]];
+  let on, rec, timer, nameTouched;
+  const fmt = () => $('[name=fo]:checked').value, can = (k) => !(fmt() !== 'zip' && k === 'file') && !(fmt() === 'csv' && k === 'set'), split = (k) => k !== 'file' && k !== 'set', picked = () => P.filter(([k]) => on.has(k) && can(k)), one = ([k, , , mb]) => (split(k) && !rec.has(k) ? 0.1 : mb * (fmt() === 'zip' ? 1 : fmt() === 'sql' ? 4 : 3));
+  const gb = (m) => m >= 1000 ? `${(m / 1000).toFixed(1)} GB` : m < 1 ? 'under 1 MB' : `${Math.round(m)} MB`, time = (m) => { const s = Math.max(5, m / 45); return s < 60 ? 'under a minute' : `about ${Math.round(s / 60)} minute${Math.round(s / 60) === 1 ? '' : 's'}`; };
+  const sum = () => picked().reduce((s, p) => s + one(p), 0);
+  const rows = () => { $('#rows').innerHTML = P.map(([k, n, d]) => `<tr data-k="${k}"><td><label><input class="ui-check" type="checkbox" data-on="${k}"><span><b>${n}</b><span class="sub">${d}</span></span></label></td><td class="c">${split(k) ? `<label><input class="ui-check" type="checkbox" data-rec="${k}" aria-label="${n} with records"></label>` : ''}</td><td class="s"></td></tr>`).join(''); };
+  const draw = () => { P.forEach((p) => { const [k, , d] = p, tr = $(`[data-k=${k}]`), ok = can(k), a = $(`[data-on=${k}]`), r = $(`[data-rec=${k}]`); a.checked = on.has(k) && ok; a.disabled = !ok; if (r) { r.checked = rec.has(k); r.disabled = !on.has(k); } tr.classList.toggle('is-no', !a.checked); tr.querySelector('.sub').textContent = !ok ? `Not possible as ${fmt() === 'csv' ? 'CSV' : 'SQL'}` : a.checked && r && !r.checked ? 'Only the empty table with its fields' : d; tr.querySelector('.s').textContent = a.checked ? gb(one(p)) : '–'; });
+    const l = picked(), av = P.filter(([k]) => can(k)); $('#all').checked = l.length === av.length; $('#all').indeterminate = l.length > 0 && l.length < av.length;
+    const lost = on.has('ord') && rec.has('ord') && !(on.has('cust') && rec.has('cust')); $('#miss').innerHTML = lost ? `<div class="ui-alert ui-alert--warn miss">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Orders without their customers</p><p>12,444 orders would come back without a name on them.</p></div><button class="ui-btn ui-btn--sm" type="button" id="add">Add customers</button></div>` : '';
+    const m = sum(), big = $('#pl').value === 'dl' && m > 10000, e = $('#pl-e'); $('#size').textContent = l.length ? gb(m) : 'Nothing yet'; $('#time').textContent = l.length ? time(m) : ''; $('#what').textContent = l.length ? `${l.length} of ${P.length} parts. You can go on working.` : 'Tick at least one part.'; e.hidden = !big; e.innerHTML = big ? `${I('alert', 'sm')}<span>Downloads go up to 10 GB. Leave out Files, or keep it in your backups.</span>` : ''; big ? $('#pl').setAttribute('aria-invalid', 'true') : $('#pl').removeAttribute('aria-invalid'); $('#go').disabled = !l.length || big; $('#go').textContent = $('#pl').value === 'dl' ? 'Make the file and download it' : 'Back up'; };
+  const run = (at) => { const l = picked(), m = sum(), name = ui.escape($('#nm').value.trim() || 'By hand'), ends = { zip: 'zip', sql: 'sql', csv: 'csv.zip' }[fmt()]; $('#view').hidden = true; $('#run').hidden = false; $('#t').textContent = 'Back up chosen parts'; let n = at; const step = () => { clearTimeout(timer); const done = n >= 100; $('#pr').value = n; $('#pr').hidden = done; $('#rh').textContent = done ? 'The backup is made and was opened once to check it' : `Backing up ${l.length} parts`; $('#rt').innerHTML = done ? `“${name}”, ${gb(m)}, .${ends}. ${{ here: 'In your backups until 27 January 2027.', own: 'In your bucket “marlow-files”.', dl: 'In the downloads of this computer.' }[$('#pl').value]}` : `${l[Math.min(l.length - 1, Math.floor(n / 100 * l.length))][1]}. ${gb(m * n / 100)} of ${gb(m)}. You can leave this page.`; const h = done ? '<button class="ui-btn" id="again">Make another one</button><a class="ui-btn ui-btn--ghost" href="#x">See all backups</a>' : '<button class="ui-btn" id="stop">Stop</button>'; if ($('#ra').dataset.d !== String(done)) { $('#ra').innerHTML = h; $('#ra').dataset.d = done; } if (!done && ui.state !== 'running') timer = setTimeout(() => { n = Math.min(100, n + 9); step(); }, 260); }; $('#ra').dataset.d = ''; step(); };
+  const back = () => { clearTimeout(timer); $('#run').hidden = true; $('#view').hidden = false; draw(); };
+  document.addEventListener('change', (e) => { const t = e.target, d = t.dataset; if (d.on) { t.checked ? on.add(d.on) : on.delete(d.on); } if (d.rec) { t.checked ? rec.add(d.rec) : rec.delete(d.rec); } if (t.id === 'all') { P.forEach(([k]) => t.checked ? on.add(k) : on.delete(k)); } if (t.closest('#f')) draw(); });
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); if ($('#go').disabled) return; run(0); $('#rh').focus(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); const id = e.target.closest('button')?.id; if (id === 'add') { on.add('cust'); rec.add('cust'); draw(); $('[data-on=cust]').focus(); } if (id === 'stop') { ui.setState('default'); $('#t').focus(); ui.toast('Stopped. Nothing was kept.'); } if (id === 'again') { back(); $('#t').focus(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; on = new Set(['cust', 'prod', 'ord', 'log', 'set']); rec = new Set(['cust', 'prod', 'ord', 'sup']); $('[name=fo][value=zip]').checked = true; $('#pl').value = 'here'; if (s === 'orders-without-customers') on.delete('cust'); if (s === 'nothing-chosen') on.clear(); if (s === 'too-large-to-download') { on.add('file'); $('#pl').value = 'dl'; } rows(); back(); if (s === 'running') run(46); if (s === 'done') run(100); });
+}
+</script>
+</body>
+</html>

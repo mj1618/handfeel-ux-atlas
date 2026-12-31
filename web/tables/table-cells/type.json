@@ -3,7 +3,7 @@
   "name": "Table cells",
   "section": "tables",
   "job": "Show each kind of value in a table so that it can be read and compared at a glance.",
-  "summary": "Names, people, statuses, dates, amounts, lists, bars, long text and empty values in a cell.",
+  "summary": "Names, people, statuses, dates, amounts, lists, bars, long text, whole values and empty values in a cell.",
   "usefulness": 84,
   "aka": [
     "table cell types",
@@ -23,7 +23,16 @@
     "truncated cell",
     "empty value",
     "null value",
-    "overflow count"
+    "overflow count",
+    "cell value panel",
+    "value viewer",
+    "large value viewer",
+    "cell detail panel",
+    "long text viewer",
+    "JSON in cell",
+    "cell inspector",
+    "picture in a cell",
+    "expand cell"
   ],
   "tags": [
     "table",
@@ -64,6 +73,11 @@
       "if": "People look for the largest, the smallest or what is over a limit",
       "use": "number-with-a-bar",
       "because": "Lengths are compared faster than digits, and the exact number stays."
+    },
+    {
+      "if": "Cells hold whole pages of text, code or pictures, and people read one after the other",
+      "use": "whole-value-in-a-panel",
+      "because": "The panel stays open and follows from cell to cell, with room for paragraphs, folded code and a large picture."
     }
   ],
   "compare": {
@@ -123,6 +137,14 @@
         "None",
         "Turns into a chart",
         "Bars stand under labels"
+      ],
+      "whole-value-in-a-panel": [
+        "Very long text, code, pictures",
+        "Yes, in the panel",
+        "One line",
+        "One, then it follows",
+        "Rarely useful",
+        "Panel from the bottom"
       ]
     }
   },
@@ -136,7 +158,8 @@
     "A code or reference with a copy button that shows on hover and on focus",
     "Yes and no as a check and a word, or only the word",
     "Row actions as one three-dot button, or one named button when there is a single action",
-    "Lines between rows, or stripes"
+    "Lines between rows, or stripes",
+    "The panel at the side or below the table; its width can be dragged and is remembered"
   ],
   "pitfalls": [
     "Numbers on the left or centred. Put them on the right with equal decimals and tabular digits, and the heading on the right too.",
@@ -149,7 +172,8 @@
     "Bars on a scale that does not start at zero, or a different scale in each row.",
     "Icons without words. A red dot does not say late.",
     "Wrapping some cells of a column and cutting others.",
-    "Making the whole row a link and putting buttons in it: one press then has two meanings."
+    "Making the whole row a link and putting buttons in it: one press then has two meanings.",
+    "A panel that takes the focus when it opens, so the arrow keys no longer move through the table."
   ],
   "usedIn": [
     "shop-orders-screen",
@@ -168,7 +192,9 @@
     "date-time-text",
     "editable-grids",
     "small-screen-tables",
-    "popovers-tooltips"
+    "popovers-tooltips",
+    "side-panels",
+    "code-blocks"
   ],
   "sources": [
     {
@@ -238,6 +264,22 @@
       "publisher": "Nielsen Norman Group",
       "howUsed": "The first column holds a name people recognise, not a generated number.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Value Panel",
+      "url": "https://dbeaver.com/docs/dbeaver/Value-Panel/",
+      "publisher": "DBeaver",
+      "howUsed": "A panel beside the rows for long text, JSON, binary data and pictures, shown by the kind of value. Used for whole-value-in-a-panel.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Querying data using worksheets: automatic contextual statistics",
+      "url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-query",
+      "publisher": "Snowflake",
+      "howUsed": "An inspector pane at the right of the results that follows what is selected. Used for whole-value-in-a-panel.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -839,6 +881,119 @@
         "accounting",
         "commerce",
         "projects"
+      ]
+    },
+    {
+      "id": "whole-value-in-a-panel",
+      "name": "Whole value of a cell in a panel",
+      "usefulness": 50,
+      "idea": "A side panel shows the whole text, code or picture of the cell, and follows as you move.",
+      "bestFor": "Columns with long texts, JSON, logs, code or pictures: query results, imports, support tools, content lists",
+      "avoidWhen": "The text has two or three sentences: let it open in place, that costs no room",
+      "tradeoffs": {
+        "gains": [
+          "Each kind of value is laid out as it should be read",
+          "Reading ten cells takes ten arrow keys, not twenty presses",
+          "The rows stay one height and in view"
+        ],
+        "costs": [
+          "The table loses a third of its width",
+          "Short values look lost in a large panel",
+          "People must notice that the panel follows"
+        ]
+      },
+      "seenIn": [
+        "DBeaver (Value panel)",
+        "Airtable (a long text cell opens larger)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Table at the left: long text and code in one line that ends in dots, pictures 52 by 36 px",
+          "The chosen cell has a firm frame",
+          "Panel at the right, 440 px: name of the column, name of the row under it, arrows to the row above and below, close",
+          "A line with the size (164 words, JSON with 337 characters, 2,400 by 1,650) and Copy; for code the switch Laid out or As stored, for a picture Fit or Full size",
+          "The value, with its own scrolling"
+        ],
+        "flow": [
+          "Press a cell: it gets the frame, and the panel opens with the whole value",
+          "Press another cell, or an arrow key: the panel shows that one",
+          "The arrows in the panel go down the column, from brief to brief",
+          "Press Copy: the whole value is copied, not what was cut off",
+          "Escape closes the panel, and the cell keeps the focus"
+        ],
+        "behaviour": [
+          "The focus stays in the table while the panel follows. Enter goes into the panel to scroll, Escape comes back",
+          "Text keeps its paragraphs, 440 px wide",
+          "JSON is laid out with 16 px per level. Lists of four or more start folded and say how many items they have",
+          "Laid out or As stored is remembered while people move on",
+          "Each new cell starts at the top",
+          "Short values are shown in full form: \"Thursday 24 December 2026\"",
+          "An empty cell says so, with the reason if it is known",
+          "Very large values: the first 100 KB, then \"Show all, 4 MB\"",
+          "The table gets narrower, it is never covered"
+        ],
+        "states": [
+          "Text",
+          "Code, laid out",
+          "Code, as stored",
+          "Picture",
+          "Empty: \"Empty. Nobody has written a brief yet.\"",
+          "Closed: the table has the full width"
+        ],
+        "keyboard": [
+          "Arrow keys: from cell to cell; Home and End: first and last column",
+          "Space: opens and closes the panel. Enter: opens it, then goes into it",
+          "Escape: from the panel to the cell, then closes",
+          "Command or Ctrl and C: copies the whole value of the cell"
+        ],
+        "phone": "Each record is a block with labels over its values. The panel comes up from the bottom over 62% of the screen, the chosen value stays in view above it, and the arrows go to the next record.",
+        "a11y": [
+          "A grid with one stop for Tab. The chosen cell has aria-selected",
+          "The panel is named after the column, and its text can take the focus to be scrolled with keys",
+          "Pictures in the panel need a text of their own",
+          "Folding uses real buttons that say open or closed"
+        ],
+        "copy": [
+          "Column first, then the record: \"Brief\", \"Website redesign\"",
+          "\"Laid out\" and \"As stored\", not \"Pretty\" and \"Raw\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The value from the bottom, with arrows to the next record"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The panel as a second window on another screen"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Reads the first paragraph and offers the rest"
+        }
+      ],
+      "alternatives": [
+        "long-text-cut-off",
+        "data-tables/opens-in-the-row",
+        "code-blocks/json-viewer",
+        "side-panels"
+      ],
+      "states": [
+        "text",
+        "code",
+        "as-stored",
+        "picture",
+        "empty",
+        "closed"
+      ],
+      "height": 560,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     }
   ],

@@ -3,7 +3,7 @@
   "name": "Parts of a spreadsheet",
   "section": "tables",
   "job": "Calculate, tidy and draw charts in a sheet of cells inside your product.",
-  "summary": "Formula bar, formula help, function dialog, sheet tabs, chart data range, chart data sheet, remove duplicates.",
+  "summary": "Formula bar, formula help, function dialog, sheet tabs, picking cells, chart data range and sheet, remove duplicates.",
   "usefulness": 30,
   "aka": [
     "spreadsheet components",
@@ -14,7 +14,15 @@
     "select data",
     "dedupe",
     "formula hint",
-    "workbook"
+    "workbook",
+    "cell range picker",
+    "range selector",
+    "range picker",
+    "reference field",
+    "collapse dialog button",
+    "shrink dialog",
+    "select cells for a field",
+    "refedit"
   ],
   "tags": [
     "spreadsheet",
@@ -60,6 +68,11 @@
       "if": "Lists are pasted together from several places",
       "use": "remove-duplicate-rows",
       "because": "It shows which rows go before they go."
+    },
+    {
+      "if": "A dialog or a panel asks for cells: what to add up, the choices of a list, where the result goes",
+      "use": "pick-cells-for-a-field",
+      "because": "People point at cells faster than they write addresses, and nothing covers the sheet while they do."
     }
   ],
   "compare": {
@@ -119,6 +132,13 @@
         "Imported and joined lists",
         "Double emails, wrong totals",
         "Low to medium"
+      ],
+      "pick-cells-for-a-field": [
+        "Fill a field with cells",
+        "A line above the sheet",
+        "Every dialog that needs cells",
+        "People type C2:C11 from memory",
+        "Medium: ranges, keys, touch"
       ]
     }
   },
@@ -129,7 +149,8 @@
     "Tabs above the sheet instead of below",
     "Chart type beside the data settings",
     "Doubles marked with a colour, a line through, or both",
-    "Which functions are listed: 20 that matter beat 400"
+    "Which functions are listed: 20 that matter beat 400",
+    "Picking on another sheet: its tabs stay usable, and its name is put in front of the address"
   ],
   "pitfalls": [
     "Showing #DIV/0! without saying which cell is empty.",
@@ -139,7 +160,8 @@
     "A total row inside the chart range, which makes all other points tiny.",
     "Removing rows and reporting the number only afterwards.",
     "Treating \"Imogen Kerr\" and \"imogen kerr \" as two people.",
-    "Redrawing the text field at each key, which breaks undo and moves the cursor."
+    "Redrawing the text field at each key, which breaks undo and moves the cursor.",
+    "A dialog that covers the very cells it asks for, or that forgets the other fields while one is picked."
   ],
   "usedIn": [
     "editable-grids/like-a-spreadsheet",
@@ -152,7 +174,8 @@
     "chart-tools",
     "imports-exports",
     "trend-charts",
-    "data-tables"
+    "data-tables",
+    "dialogs"
   ],
   "sources": [
     {
@@ -216,6 +239,30 @@
       "url": "https://support.microsoft.com/en-us/office/find-and-remove-duplicates-00e35bea-b46a-4d5d-b28e-66a552dc138d",
       "publisher": "Microsoft",
       "howUsed": "Advice to highlight the doubles and look at them before removing, because removing is final.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Frequently used buttons: Shrink and Expand",
+      "url": "https://help.libreoffice.org/latest/en-US/text/shared/00/00000001.html",
+      "publisher": "LibreOffice",
+      "howUsed": "The dialog shrinks to its input field, the range picked with the mouse is framed in the sheet, and the dialog comes back. Used for pick-cells-for-a-field.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Create a drop-down list",
+      "url": "https://support.microsoft.com/en-us/office/create-a-drop-down-list-7693307a-59ef-400a-b769-c5402dce407b",
+      "publisher": "Microsoft",
+      "howUsed": "The Source field: the dialog gets small while the cells are selected, Return brings it back, typing works as well. Used for pick-cells-for-a-field.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Create an in-cell dropdown list",
+      "url": "https://support.google.com/docs/answer/139705?hl=en",
+      "publisher": "Google",
+      "howUsed": "Dropdown from a range: the cells are chosen for a field in a side panel. Used for pick-cells-for-a-field.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -924,6 +971,119 @@
         "removed"
       ],
       "height": 680,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "pick-cells-for-a-field",
+      "name": "Pick cells to fill a field",
+      "usefulness": 25,
+      "idea": "The dialog shrinks to one line while you mark cells in the sheet, and comes back with the range filled in.",
+      "bestFor": "Any dialog over a sheet that asks for cells: totals, choices of a list, coloured cells, print area, a chart",
+      "avoidWhen": "One range is all it needs: let people mark the cells first and take what is marked",
+      "tradeoffs": {
+        "gains": [
+          "The whole sheet is free while people pick",
+          "What is marked is said in words, so a wrong row is noticed",
+          "Nobody has to know how a range is written, and those who do can type it"
+        ],
+        "costs": [
+          "The dialog goes away and comes back for each field",
+          "People have to find the small grid button",
+          "Two ways to confirm: the line first, then the dialog"
+        ]
+      },
+      "seenIn": [
+        "LibreOffice Calc (Shrink)",
+        "Microsoft Excel (collapse dialog)",
+        "Google Sheets (select a data range)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Dialog \"Totals by group\", 400 px, at the right so that the data stays in view, without a shade over the sheet",
+          "Three fields: Group by, Add up, Put the totals at. Each has a coloured mark, the range, a grid button at its end and a line that says what is in the cells",
+          "While picking: a dark line above the sheet with the name of the dialog and the field, the range, \"10 cells, 2,765 together\", Cancel and Use these cells",
+          "In the sheet: the cells of each field framed in its colour, the one being picked with a dashed frame"
+        ],
+        "flow": [
+          "Press Totals by group. The fields are filled with a guess, and their cells are framed",
+          "Press the grid button of Add up: the dialog shrinks to the line above the sheet",
+          "Drag over the cells. Range, number of cells and sum follow at once",
+          "Press Enter or Use these cells: the dialog is back as it was, with the new range, and the field has the focus",
+          "Press Add totals: the result stands where it was asked for, with Undo"
+        ],
+        "behaviour": [
+          "The line takes the place of the toolbar, so it never covers a cell",
+          "A press on a column letter takes the filled cells below its heading",
+          "A field for one place takes one cell only, and its button says \"Use this cell\"",
+          "Typing works in the dialog and in the line, with or without $, and the frame follows",
+          "Cancel or Escape brings back the range from before. The other fields are never lost",
+          "The sheet scrolls when the pointer is held at its lower or right edge",
+          "Checked on Add totals: both ranges have the same number of cells, there are numbers to add, and the target is empty",
+          "Shrinking takes 180 ms and points to where the dialog went. With less motion it changes at once"
+        ],
+        "states": [
+          "Picking: the line and the dashed frame",
+          "Dialog with three fields",
+          "One cell: the place for the result",
+          "Different size: \"8 cells here, but 10 in Group by. They must be the same number.\"",
+          "Not a range: \"“Channel” is no place in this sheet. Write it like C2:C11.\"",
+          "Closed: the sheet alone"
+        ],
+        "keyboard": [
+          "F2 in a field: pick its cells",
+          "Arrow keys: move. Shift and arrow keys: mark more",
+          "Enter: use the cells. Escape: back without a change",
+          "Tab from the sheet reaches the line, where the range can be typed"
+        ],
+        "phone": "The dialog is a sheet from the bottom. The line is three rows high: field and range, what is marked, two wide buttons. Press the first cell, then the last one; a column letter takes the whole column.",
+        "a11y": [
+          "The line is a form with a label. When it opens, it says how to finish and how to go back",
+          "Each cell is read with its address and value",
+          "Frames have the same colour as the mark beside the field, and the address says the same in words",
+          "After picking, the focus is back in the field"
+        ],
+        "copy": [
+          "\"Use these cells\", not \"OK\"",
+          "Say what is in the cells: \"10 cells: Wholesale, Online, Shop\"",
+          "Errors name both numbers"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Press the first and the last cell, or a column letter"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Drag the two round handles of the frame"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Add up the Total column by Channel\" names columns instead of cells"
+        }
+      ],
+      "alternatives": [
+        "chart-data-range",
+        "insert-function",
+        "formula-autocomplete",
+        "report-builders"
+      ],
+      "states": [
+        "picking",
+        "dialog",
+        "one-cell",
+        "different-size",
+        "not-a-range",
+        "closed"
+      ],
+      "height": 640,
       "width": "full",
       "apps": [
         "any"

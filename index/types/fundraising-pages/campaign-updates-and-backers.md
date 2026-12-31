@@ -3,7 +3,7 @@
 
 News, newest first, with your own reward and its date beside it; backers in a second tab.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Campaigns that have their money and still owe people something.
@@ -76,3 +76,4 @@ Your reward comes first, then the tabs with the news.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
 - [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md): Look up one past order: where it is, what it cost, and what can still be done.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- Alternative to [Wall of givers](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/wall-of-givers.md): Every giver is a brick with a name, by level or newest first. Find your own and change it.

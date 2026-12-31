@@ -3,7 +3,7 @@
 
 Every fact kept about you in a row: why, who sees it, and Correct or Delete.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with sensitive facts, or that draw conclusions about people: health, insurance, shops with suggestions, HR.

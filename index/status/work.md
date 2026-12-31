@@ -300,12 +300,12 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Cycle time chart `cycle-time-chart` | component | 24 | built | `pattern-charts` | 1 of 4 | How many days items take, and which take too long |
 | Dock and gate schedule `dock-schedule` | screen | 24 | reviewed | `logistics-screen` | 1 of 3 | Trucks by door or gate and hour |
 | Medicine schedule `dose-schedule` | component | 24 | mapped |  | 0 of 4 | Set days, times, cycles or as needed for a medicine |
-| Exhibitor list and stand map `exhibitor-map` | screen | 24 | mapped |  | 0 of 4 | Find a stand at a fair and plan a round |
+| Exhibitor list and stand map `exhibitor-map` | screen | 24 | built | `trade-fair-guides` | 4 of 4 | Find a stand at a fair and plan a round |
 | Extras for an appointment `extras-for-an-appointment` | component | 24 | built | `booking-extras` | 1 of 1 | Small add-ons with minutes and price |
 | Festival line-up by stage `festival-timetable` | component | 24 | built | `event-page-designs` | 1 of 3 | Stages side by side by the hour, with my picks |
 | Hill chart `hill-chart` | component | 24 | built | `gantt` | 1 of 1 | Shows if work is still being figured out or being finished |
 | Join a call from a page `meeting-embed` | component | 24 | mapped |  | 0 of 2 | Name and join a video meeting without leaving the site |
-| Renumber records `renumber-records` | component | 24 | mapped |  | 0 of 2 | Gives a list new running numbers from a chosen start |
+| Renumber records `renumber-records` | component | 24 | built | `bulk-actions` | 1 of 2 | Gives a list new running numbers from a chosen start |
 | Ask for people `resource-request` | flow | 24 | built | `team-schedulers` | 1 of 2 | A project asks for a role and weeks; somebody gives a person |
 | Review stages set-up `review-stages-set-up` | screen | 24 | mapped |  | 0 of 3 | Line up rounds of review, each with own reviewers and either a vote, a score form or no review |
 | Pick your spot in the room `spot-map` | component | 24 | reviewed | `slot-pickers` | 1 of 2 | Room plan with free bikes, mats or machines |

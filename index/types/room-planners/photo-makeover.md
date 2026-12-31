@@ -3,7 +3,7 @@
 
 Upload a photo, pick a style, and get your room redone with products you can buy.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with a wide range, and people who know the mood but not the pieces
@@ -81,3 +81,4 @@ The picture stays on top at 40 % of the height. Styles, what to keep and the lis
 - [2D floor plan planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/floor-plan-planner.md): Drag furniture on a measured plan of your room and see every gap in centimetres.
 - [Sample room visualiser](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/sample-room-visualiser.md): Pick a ready room and press a paint, floor or fabric to see it there at once.
 - [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md): Show what goes with a product, or could replace it, without getting in the way.
+- Alternative to [Kitchen planner with units and price](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/kitchen-with-units-and-price.md): Units of fixed widths snap along the walls, and the parts list and price are always right beside them.

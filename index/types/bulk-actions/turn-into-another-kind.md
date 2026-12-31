@@ -3,7 +3,7 @@
 
 Orders become quotes: say where each field goes, and see what would be lost first.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records made as the wrong kind, or work that moves to another project with other fields and steps

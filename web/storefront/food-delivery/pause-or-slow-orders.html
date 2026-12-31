@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pause or slow orders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } ul { list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+.shell { max-width: 1120px; margin: 0 auto; padding: 24px 32px 48px; display: grid; gap: 20px; } .shell > * { min-width: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; } .top h1 { font-size: 30px; line-height: 38px; letter-spacing: -.02em; font-weight: var(--fw-strong); } .top p { color: var(--text-muted); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: 48px; align-items: start; } .cols > * { min-width: 0; } .left { display: grid; gap: 24px; }
+.modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .mode { position: relative; display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .mode input { position: absolute; inset: -1px; appearance: none; margin: 0; border-radius: inherit; cursor: pointer; } .mode b { font-size: 18px; line-height: 26px; } .mode:hover { background: var(--wash-1); } .mode:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .mode input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .mode .ui-icon { margin-bottom: 4px; }
+.set { display: grid; gap: 16px; } .set legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); } .pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .pick button { display: grid; place-items: center; align-content: center; min-height: 56px; padding: 6px 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; text-align: center; font-variant-numeric: tabular-nums; } .pick b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .pick button:hover { background: var(--wash-1); } .pick [aria-pressed="true"] { background: var(--strong); color: var(--on-strong); border-color: var(--strong); } .pick [aria-pressed="true"] small { color: inherit; } .pick small { color: var(--text-muted); font-size: var(--fs-13); }
+.st { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 32px; margin-top: 8px; } .st section { padding-block: 8px; } .st header { display: flex; justify-content: space-between; align-items: center; min-height: 36px; border-bottom: 1px solid var(--line); } .st h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); } .dish { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; } .dish .ui-two { min-width: 0; }
+.see { position: sticky; top: 20px; display: grid; gap: 10px; } .see > h2 { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); } .ph { border: 1px solid var(--line-press); border-radius: 24px; overflow: hidden; } .ph__in { padding: 16px; display: grid; gap: 12px; } .ph__pic { display: block; width: 100%; height: 104px; } .ph h3 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .ph__time { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .ph__say { padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); } .ph li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); } .ph li.off { color: var(--text-muted); }
+.now { font-weight: var(--fw-strong); }
+@media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } .see { position: static; max-width: 420px; } }
+@media (max-width: 640px) { .shell { padding: 16px 16px 32px; gap: 16px; } .top h1 { font-size: 24px; line-height: 30px; } .top .ui-btn { width: 100%; } .modes { gap: 8px; } .mode { padding: 10px; } .mode b { font-size: var(--fs-16); line-height: 22px; } .mode small { font-size: var(--fs-12); } .pick { grid-template-columns: 1fr 1fr; } .st { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top"><div><h1 id="h" role="status"></h1><p id="sub"></p></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="normal" hidden></button></header>
+  <div class="ui-alert ui-alert--warn" id="auto" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Paused by itself at 7:08 pm</p><p>Three orders in a row were not accepted. They were cancelled and paid back.</p></div></div>
+  <div class="cols"><div class="left">
+    <div class="modes" role="radiogroup" aria-label="Online orders">
+      <label class="mode"><input type="radio" name="m" value="normal"><i data-ui-icon="check"></i><b>Normal</b><small class="ui-muted">20 to 30 min</small></label>
+      <label class="mode"><input type="radio" name="m" value="busy"><i data-ui-icon="clock"></i><b>Busy</b><small class="ui-muted">Longer wait</small></label>
+      <label class="mode"><input type="radio" name="m" value="paused"><i data-ui-icon="pause"></i><b>Paused</b><small class="ui-muted">No new orders</small></label></div>
+    <div class="set" id="busy" hidden><fieldset><legend>Add to the waiting time</legend><div class="pick" id="add"></div></fieldset><fieldset><legend>Until</legend><div class="pick" id="until"></div></fieldset></div>
+    <div class="set" id="paused" hidden><fieldset><legend>Take orders again at</legend><div class="pick" id="again"></div></fieldset></div>
+    <section><h2>Or stop only some dishes</h2><p class="ui-small ui-muted">They come back tomorrow when you open, unless you switch them on before.</p><div class="st" id="st"></div></section>
+  </div>
+  <aside class="see" aria-labelledby="see-h"><h2 id="see-h">What customers see now</h2><div class="ph"><svg class="ph__pic" viewBox="0 0 344 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="color-mix(in oklab, var(--c2) 24%, var(--surface))" d="M0 0h344v104H0z"/><path fill="oklch(.72 .12 62)" d="M112 52c0-26 26-36 60-36s60 10 60 36z"/><path fill="oklch(.93 .05 85)" d="M136 32h7v3h-7zM160 25h7v3h-7zM186 28h7v3h-7zM206 36h7v3h-7z"/><path fill="oklch(.66 .14 142)" d="M106 54q8-6 17 0t17 0 17 0 17 0 17 0 17 0 17 0 13 0v8H106z"/><path fill="oklch(.84 .14 88)" d="M112 61h120l-16 9-14-7H112z"/><rect fill="oklch(.42 .07 45)" x="110" y="65" width="124" height="12" rx="6"/><path fill="oklch(.72 .12 62)" d="M112 79h120c0 11-8 15-18 15h-84c-10 0-18-4-18-15z"/></svg><div class="ph__in" id="ph"></div></div></aside></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, NOW = 19 * 60 + 10;
+const clock = (m) => { const h = Math.floor(m / 60) % 24, x = m % 60; return `${h % 12 || 12}${x ? `:${String(x).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`; }, many = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`;
+const ST = [['Grill', [['Cheeseburger', 24], ['Steak and chips', 36], ['Grilled barramundi', 32]]], ['Fryer', [['Chicken schnitzel', 26], ['Crispy squid', 17], ['Bowl of chips', 9]]], ['Oven', [['Slow-roasted lamb shoulder', 38], ['Sticky date pudding', 14]]], ['Cold', [['Chicken Caesar salad', 22], ['Falafel bowl', 21]]]];
+const UNTIL = [[30, '30 min'], [60, '1 hour'], [120, '2 hours'], [0, 'I change it']], AGAIN = [[15, '15 min'], [30, '30 min'], [60, '1 hour'], [-1, 'Tomorrow']], TOM = '11:30 am';
+let S, auto = false; const off = new Set();
+const base = { mode: 'normal', add: 20, until: 60, again: 30 }, copy = () => ({ ...S, off: [...off] });
+const back = (s) => { S = { mode: s.mode, add: s.add, until: s.until, again: s.again }; off.clear(); s.off.forEach((x) => off.add(x)); draw(); };
+const wait = () => { const a = S.mode === 'busy' ? S.add : 0; return `${20 + a} to ${30 + a} min`; }, opens = () => (S.again < 0 ? `tomorrow at ${TOM}` : `at ${clock(NOW + S.again)}`);
+const btn = (v, on, big, small) => `<button type="button" data-v="${v}" aria-pressed="${on}"><b>${big}</b><small>${small}</small></button>`;
+function draw() {
+  const m = S.mode; $('#h').textContent = m === 'normal' ? 'Taking orders' : m === 'busy' ? (S.until ? `Busy until ${clock(NOW + S.until)}` : 'Busy until you change it') : `Paused until ${S.again < 0 ? `tomorrow, ${TOM}` : clock(NOW + S.again)}`;
+  $('#sub').textContent = m === 'paused' ? '9 orders are in the kitchen. They are not cancelled.' : `Ready in ${wait()}. 9 orders are in the kitchen${m === 'busy' ? ' and keep their time' : ''}.`;
+  const n = $('#normal'); n.hidden = m === 'normal'; n.textContent = m === 'paused' ? 'Take orders again now' : 'Back to normal'; $('#auto').hidden = !(auto && m === 'paused');
+  $$('[name=m]').forEach((r) => { r.checked = r.value === m; }); $('#busy').hidden = m !== 'busy'; $('#paused').hidden = m !== 'paused';
+  $('#add').innerHTML = [10, 20, 30, 45].map((a) => btn(a, a === S.add, `+${a} min`, `${20 + a} to ${30 + a}`)).join(''); $('#until').innerHTML = UNTIL.map(([v, t]) => btn(v, v === S.until, v ? clock(NOW + v) : 'No end', v ? t : 'Until I change it')).join(''); $('#again').innerHTML = AGAIN.map(([v, t]) => btn(v, v === S.again, v < 0 ? TOM : clock(NOW + v), v < 0 ? t : `in ${t}`)).join('');
+  $('#st').innerHTML = ST.map(([t, d], i) => { const o = d.filter(([x]) => off.has(x)).length, all = o === d.length; return `<section aria-label="${t}"><header><h3>${t}</h3><button class="ui-btn ui-btn--ghost ui-btn--sm" data-st="${i}">${all ? 'Bring all back' : `Stop all ${d.length}`}</button></header>${d.map(([x]) => `<label class="dish"><span class="ui-two"><span>${x}</span>${off.has(x) ? '<small>Stopped until tomorrow</small>' : ''}</span><input class="ui-switch" type="checkbox" role="switch" data-dish="${x}" aria-label="${x}"${off.has(x) ? '' : ' checked'}></label>`).join('')}</section>`; }).join('');
+  const shown = ['Cheeseburger', 'Chicken schnitzel', 'Crispy squid', 'Falafel bowl'], price = Object.fromEntries(ST.flatMap(([, d]) => d)), rest = [...off].filter((x) => !shown.includes(x)).slice(0, 2);
+  $('#ph').innerHTML = `<div><h3>Corner Burger Room</h3><p class="ph__time">${m === 'paused' ? `Orders again ${opens()}` : wait()}</p></div>${m === 'busy' ? `<p class="ph__say">Busy tonight. Orders take about ${S.add} min longer.</p>` : m === 'paused' ? '<p class="ph__say">The kitchen is full right now. You can order for later.</p>' : ''}<ul>${[...shown, ...rest].map((x) => `<li class="${off.has(x) ? 'off' : ''}"><span>${x}</span><span class="ui-num">${off.has(x) ? 'Sold out today' : `$${price[x]}`}</span></li>`).join('')}</ul>`;
+}
+/* One press counts at once, and can be taken back */
+function change(f, text, focus) { const was = copy(); f(); draw(); if (focus) $(focus)?.focus(); ui.toast(typeof text === 'function' ? text() : text, { action: 'Undo', onAction: () => back(was) }); }
+const told = () => (S.mode === 'normal' ? 'Back to normal. Customers see 20 to 30 min' : S.mode === 'busy' ? `Customers now see ${wait()}` : `No new orders. We take them again ${opens()}`);
+document.addEventListener('change', (e) => { if (e.target.name === 'm') { const v = e.target.value; change(() => { S.mode = v; }, told, `[name=m][value=${v}]`); } const d = e.target.dataset?.dish; if (d) change(() => { off.has(d) ? off.delete(d) : off.add(d); }, () => (off.has(d) ? `${d} is sold out until tomorrow` : `${d} is back`), `[data-dish="${d}"]`); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'normal') { change(() => { S.mode = 'normal'; auto = false; }, told, '[name=m][value=normal]'); ui.settle($('.modes')); }
+  if (b.dataset.v) { const g = b.closest('.pick').id, v = +b.dataset.v; if (S[g] !== v) change(() => { S[g] = v; }, told, `#${g} [data-v="${v}"]`); }
+  if (b.dataset.st) { const [t, d] = ST[+b.dataset.st], all = d.every(([x]) => off.has(x)); change(() => d.forEach(([x]) => (all ? off.delete(x) : off.add(x))), `${t}: ${many(d.length, 'dish', 'dishes')} ${all ? 'back' : 'stopped until tomorrow'}`, `[data-st="${b.dataset.st}"]`); } });
+document.addEventListener('ui:state', () => { const s = ui.state; off.clear(); S = { ...base, mode: { normal: 'normal', paused: 'paused', 'paused-by-itself': 'paused', 'some-dishes': 'normal' }[s] || 'busy' }; auto = s === 'paused-by-itself'; if (s === 'some-dishes') ST[1][1].forEach(([x]) => off.add(x)); draw(); });
+</script>
+</body>
+</html>

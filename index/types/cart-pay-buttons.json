@@ -4,7 +4,7 @@
  "section": "storefront",
  "usefulness": 72,
  "job": "Put a thing in the cart or pay for it, and be sure that it worked.",
- "summary": "Add to cart, add that becomes a stepper, cart icon with count, buy now, pay with the amount, sticky buy bar.",
+ "summary": "Add to cart, stepper, by weight or piece, cart icon with count, buy now, pay with the amount, sticky bar.",
  "aka": [
   "add to cart button",
   "add to basket",
@@ -24,7 +24,12 @@
   "checkout button",
   "add to cart stepper",
   "sticky add to cart",
-  "sticky buy bar"
+  "sticky buy bar",
+  "sold by weight",
+  "variable weight item",
+  "catch weight",
+  "add by grams",
+  "weighed item"
  ],
  "tags": [
   "cart",
@@ -32,7 +37,8 @@
   "buy",
   "checkout",
   "button",
-  "shop"
+  "shop",
+  "weight"
  ],
  "decide": [
   {
@@ -64,6 +70,11 @@
    "if": "The product page is longer than two screens, above all on a phone",
    "use": "sticky-add-to-cart-bar",
    "because": "People decide while they read further down, where the normal button is gone."
+  },
+  {
+   "if": "You sell cheese, meat, fruit or cable, and the exact price is known after weighing",
+   "use": "by-weight-or-by-piece",
+   "because": "It says \"about\" and the most it can cost, so the final price is no surprise."
   }
  ],
  "compare": {
@@ -116,6 +127,13 @@
     "In the bar and the main button",
     "Nothing, take it out again",
     "Fixed at the bottom"
+   ],
+   "by-weight-or-by-piece": [
+    "Adds a weight or some pieces",
+    "2: amount, then add",
+    "In the button, then the cart",
+    "A few grams more or less",
+    "Full width under the amount"
    ]
   }
  },
@@ -161,7 +179,8 @@
   "product-option-pickers",
   "number-fields",
   "toasts",
-  "order-confirmation-pages"
+  "order-confirmation-pages",
+  "ingredients-and-nutrition"
  ],
  "sources": [
   {
@@ -210,6 +229,14 @@
    "publisher": "Shopify",
    "howUsed": "Why the button follows on a long page: people decide while reading and then have to look for it.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Pricing and fees",
+   "url": "https://instacart.com/help/section/pricing",
+   "publisher": "Instacart",
+   "howUsed": "The receipt can differ from the estimate when an item is weighed, and the card is held for a little more. Basis for the words \"about\" and \"never more than\" in by-weight-or-by-piece.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -689,7 +716,12 @@
    "apps": [
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "cart-pay-buttons/by-weight-or-by-piece",
+     "as": "alternative"
+    }
+   ],
    "path": "web/storefront/cart-pay-buttons/add-button-to-stepper.html",
    "preview": "web/storefront/cart-pay-buttons/previews/add-button-to-stepper.jpg",
    "previewSize": [
@@ -928,6 +960,119 @@
     688
    ],
    "previewPhone": "web/storefront/cart-pay-buttons/previews/sticky-add-to-cart-bar-phone.jpg"
+  },
+  {
+   "id": "by-weight-or-by-piece",
+   "name": "Add by weight or by piece",
+   "usefulness": 44,
+   "idea": "Choose grams or pieces and see about what it costs. The scale decides the exact price.",
+   "bestFor": "Food counters, fruit, fabric, cable: everything that is cut or weighed for the order.",
+   "avoidWhen": "The packs have a fixed weight and price: then use the normal button or a stepper.",
+   "tradeoffs": {
+    "gains": [
+     "People say \"six slices\" or \"three apples\" and need not know grams",
+     "The highest price is known before paying",
+     "The same control works for ham, apples and cheese"
+    ],
+    "costs": [
+     "The price is not final, and some people distrust that",
+     "The shop must weigh and correct each order",
+     "Takes more room than one button"
+    ]
+   },
+   "seenIn": [
+    "Instacart",
+    "Supermarkets that deliver"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Picture, name and price per kilo or per 100 g",
+     "The amount: steps of 50 g, or a switch Pieces and Weight, or a slider that moves the knife on a drawn block",
+     "What it is about, such as how many slices",
+     "Button: Add, with about what it costs",
+     "In the cart: \"about\" at each weighed thing and \"Never more than\" at the total"
+    ],
+    "flow": [
+     "Set the amount with plus and minus, by typing or with the slider",
+     "Read about how much and about what price",
+     "Press Add. The button now says that it is in the cart",
+     "Change the amount: the button turns to Change",
+     "After weighing, the cart shows the exact weight and price"
+    ],
+    "behaviour": [
+     "Accepts 420, 420 g and 0.42 kg",
+     "Steps fit the thing: 50 g for ham, one piece for apples",
+     "Outside the limits the field says the nearest amount that is possible",
+     "The highest price is 10 percent above the estimate; the shop never takes more",
+     "When less is left than asked for, the button offers what there is"
+    ],
+    "states": [
+     "In the cart: the amount and a way to change it",
+     "Weighed: exact weight, exact price, and the difference",
+     "Too little left: how much there still is",
+     "Empty: the cart has nothing in it"
+    ],
+    "keyboard": [
+     "Up and Down in the field: one step",
+     "Left and Right on the slider: one step",
+     "Enter in the field: add"
+    ],
+    "phone": "The amount and the button stand under each other over the full width. Plus and minus are 44 px.",
+    "a11y": [
+     "The slider says its value in grams with about the price",
+     "A new price is announced after the change ends, not on every step",
+     "The message about limits belongs to the field"
+    ],
+    "copy": [
+     "\"About $8.40\"",
+     "\"Never more than $9.24\" (10 percent on top)",
+     "\"Take 180 g\", when only that is left"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Full width, with a light tap felt at each step"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Large plus and minus, or put it on the scale beside the screen"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Six slices of ham\": it repeats the grams and about the price"
+    }
+   ],
+   "alternatives": [
+    "cart-pay-buttons/add-button-to-stepper",
+    "number-fields",
+    "price-displays"
+   ],
+   "states": [
+    "default",
+    "by-weight",
+    "in-the-cart",
+    "weighed",
+    "too-little",
+    "empty"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/storefront/cart-pay-buttons/by-weight-or-by-piece.html",
+   "preview": "web/storefront/cart-pay-buttons/previews/by-weight-or-by-piece.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/storefront/cart-pay-buttons/previews/by-weight-or-by-piece-phone.jpg"
   }
  ],
  "created": "2026-12-29",

@@ -3,7 +3,7 @@
 
 After the first press the button turns into minus, number and plus.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists where people add many things and several of each: food, office supplies, trade orders
@@ -80,3 +80,4 @@ The card becomes a row with the picture on the left. Every button is at least 44
 - [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
 - [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
 - [Variant order table](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
+- Alternative to [Add by weight or by piece](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/by-weight-or-by-piece.md): Choose grams or pieces and see about what it costs. The scale decides the exact price.

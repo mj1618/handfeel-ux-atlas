@@ -3,7 +3,7 @@
 
 One switch sends new photos from the phone by itself, and shows how many are left.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone apps in which people take photos that must not get lost: field work, deliveries, personal photos.

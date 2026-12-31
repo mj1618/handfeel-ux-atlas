@@ -240,14 +240,14 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Deal ageing report `deal-ageing-report` | page | 24 | built | `turnaround-reports` | 3 of 3 | How long deals stand still, and where |
 | Goals and conversions list `goals-and-conversions-list` | screen | 24 | built | `event-tracking` | 2 of 2 | What counts as a success on the site, and how often it happens |
 | Half donut `half-donut` | component | 24 | built | `bar-share-charts` | 1 of 2 | Shares in a half ring |
-| Pictogram chart `pictogram-chart` | component | 24 | mapped |  | 0 of 3 | Amounts as repeated small pictures |
+| Pictogram chart `pictogram-chart` | component | 24 | built | `pictogram-charts` | 3 of 3 | Amounts as repeated small pictures |
 | Postmortem `postmortem` | page | 24 | built | `incident-response` | 3 of 3 | What happened, why, and what will change |
 | Restaurant dashboard `restaurant-dashboard` | page | 24 | built | `daily-operations-dashboards` | 3 of 3 | Covers, sales and labour, now and by day |
 | Ribbon chart `ribbon-chart` | component | 24 | built | `trend-charts` | 1 of 2 | Stacked bands that swap order as ranks change |
-| Sunburst chart `sunburst-chart` | component | 24 | mapped |  | 0 of 3 | Rings of parts and their parts |
+| Sunburst chart `sunburst-chart` | component | 24 | built | `hierarchy-charts` | 4 of 4 | Rings of parts and their parts |
 | Time playback control `time-playback-control` | element | 24 | built | `chart-controls` | 1 of 4 | Play or step through the years of a chart or map |
-| Tree diagram `tree-diagram` | component | 24 | mapped |  | 0 of 4 | Branches from one root |
-| Waffle chart `waffle-chart` | component | 24 | mapped |  | 0 of 3 | A grid of 100 squares, so shares can be counted |
+| Tree diagram `tree-diagram` | component | 24 | built | `hierarchy-charts` | 3 of 5 | Branches from one root |
+| Waffle chart `waffle-chart` | component | 24 | built | `pictogram-charts` | 2 of 4 | A grid of 100 squares, so shares can be counted |
 | Control chart `control-chart` | component | 23 | mapped |  | 0 of 4 | Is a process steady? Values against limits, breaks marked |
 | Energy use chart `energy-use-chart` | component | 23 | mapped |  | 0 of 3 | Use and price by hour, day and month |
 | Correlation matrix `correlation-matrix` | component | 22 | built | `pattern-charts` | 0 of 3 | How strongly each pair of measures goes together |

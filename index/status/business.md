@@ -688,7 +688,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Bin collection days `bin-collection-days` | screen | 24 | mapped |  | 0 of 5 | Address to days and colours |
 | Blood pressure log `blood-pressure-log` | flow | 24 | built | `home-health-readings` | 5 of 5 | Enter upper, lower and pulse with time and arm |
 | Bookkeeper question to the client `bookkeeper-question-to-the-client` | component | 24 | built | `correct-transactions` | 1 of 1 | A question tied to one transaction, answered without logging in |
-| Pause or slow orders `busy-mode` | component | 24 | mapped |  | 0 of 3 | Stop or stretch waiting times when it is too busy |
+| Pause or slow orders `busy-mode` | component | 24 | built | `food-delivery` | 1 of 4 | Stop or stretch waiting times when it is too busy |
 | Card reader connect `card-reader-connect` | flow | 24 | built | `till-setup` | 1 of 1 | Find reader, match code, update |
 | Change or cancel approved leave `change-approved-leave` | flow | 24 | mapped |  | 0 of 3 | Drop or shorten days off already agreed, with days given back |
 | Class waitlist `class-waitlist` | screen | 24 | built | `group-bookings` | 1 of 1 | Place in line and auto join |
@@ -712,8 +712,8 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Housekeeping board `housekeeping-board` | screen | 24 | built | `hotel-housekeeping-and-guests` | 4 of 5 | Dirty, clean, checked, out of order |
 | Insurance agent home `insurance-agent-home` | page | 24 | built | `insurance-agent-tools` | 2 of 2 | First page of an insurance agent: clients, policies and work that need attention |
 | Insurance card capture `insurance-card-capture` | screen | 24 | built | `camera-capture` | 1 of 1 | Photo both sides, read the numbers |
-| Job feed for providers `job-feed-for-providers` | page | 24 | mapped |  | 0 of 0 | New jobs near to bid on |
-| Kitchen and cabinet planner `kitchen-and-cabinet-planner` | screen | 24 | mapped |  | 0 of 3 | Place units in a room, see price |
+| Job feed for providers `job-feed-for-providers` | page | 24 | built | `freelance-hiring` | 1 of 1 | New jobs near to bid on |
+| Kitchen and cabinet planner `kitchen-and-cabinet-planner` | screen | 24 | built | `room-planners` | 1 of 3 | Place units in a room, see price |
 | Label print station `label-print-station` | screen | 24 | reviewed | `order-handling` | 1 of 2 | Scan order, weigh, label prints |
 | Landed cost split `landed-cost-split` | screen | 24 | built | `stock-control` | 1 of 1 | Spread freight and duty on items |
 | Leave accrual calculator `leave-accrual-calculator` | component | 24 | reviewed | `leave` | 1 of 1 | Balance on a future day |
@@ -765,7 +765,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Tableside pay handheld `tableside-pay-handheld` | flow | 24 | built | `restaurant-bills` | 1 of 1 | Bill, split, tip, pay and leave |
 | Transfer or merge tables `transfer-or-merge-tables` | component | 24 | built | `restaurant-bills` | 2 of 2 | Move or join bills between tables |
 | Treatment ordered by questionnaire `treatment-by-questionnaire` | flow | 24 | mapped |  | 0 of 3 | Health questions, a prescriber says yes, no or asks more, then delivery and regular reviews |
-| Tyre finder `tyre-finder` | screen | 24 | mapped |  | 0 of 2 | Width, ratio, rim or car |
+| Tyre finder `tyre-finder` | screen | 24 | built | `product-listings` | 1 of 2 | Width, ratio, rim or car |
 | Vehicle walk-round check `vehicle-walk-round-check` | screen | 24 | built | `inspections` | 1 of 1 | Walk round, tick, photo a fault |
 | Work instructions player `work-instructions-player` | screen | 24 | built | `production-orders` | 1 of 6 | Step with picture, tools, value to enter and done |
 | Account plan `account-plan` | screen | 23 | mapped |  | 0 of 0 | Goals, people and white space for one big customer |

@@ -3,7 +3,7 @@
 
 One list down, another across, and a number or tick where they cross. Both headings stay in view.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stock per shop, roles and rights, plans and features, people and skills, courses and dates: two lists of up to about 200 by 30

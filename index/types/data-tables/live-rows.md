@@ -3,7 +3,7 @@
 
 Figures change by themselves and are marked; rows only move when you press Sort again.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Sales today, support queues, deliveries, prices: figures that change every few seconds

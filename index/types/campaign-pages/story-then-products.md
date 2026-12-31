@@ -3,7 +3,7 @@
 
 A short story in four parts. Under each picture stand the things in it, ready to add.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A season, a new collection, a maker, a journey, where using it is the reason to buy.

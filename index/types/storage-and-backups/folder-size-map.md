@@ -3,7 +3,7 @@
 
 Folders as blocks: the larger, the more space. Press one to look inside.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Admins of shared drives and servers with deep folders.
@@ -79,3 +79,4 @@ A lower map with fewer names, and the list below does the work.
 - [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/blocks-you-enter.md) in Bar and share charts: Larger share, larger block. Press a block to see what is inside it.
 - [Storage by kind](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/storage-by-kind.md): One bar shows what fills the space. Open a kind to see its largest files first.
 - [Column browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/column-browser.md) in File managers: Each folder opens as a new column to the right, so the whole way stays in view.
+- Alternative to [Choose where files are kept](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/choose-where-files-are-kept.md): Our storage, your bucket or your server. A real file tests it before anything changes.

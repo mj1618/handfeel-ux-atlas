@@ -3,7 +3,7 @@
 
 Two prices side by side: yours today, and what members pay.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with a loyalty programme, paid membership or agreed prices for companies
@@ -77,4 +77,5 @@ The two boxes stay side by side. The window is a sheet from the bottom.
 - [Membership tiers with a benefits table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/membership-tiers.md) in Loyalty points, referrals and delivery pass: Your level and its last day, what is missing for the next one, and all levels side by side.
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
 - Alternative to [Subscribe or buy once](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-or-once.md) in Subscribe, offer, bid, name a price and ask on a product: Two choices with their prices: only this time, or again by itself for less.
+- Alternative to [Regional price (purchasing power parity)](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/lower-price-for-your-country.md): A bar says that people in this country pay less, and one press puts the lower price everywhere.
 - Alternative to [Trade prices after sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/prices-after-sign-in.md) in Wholesale and trade accounts: Guests see shop prices and a lock. After sign-in each price turns into the trade price.

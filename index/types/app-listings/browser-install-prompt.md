@@ -3,7 +3,7 @@
 
 Your own Install button, or the sign in the address bar, opens the browser's small dialog.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web apps people use often on Chrome, Edge or Android, where the browser can install.

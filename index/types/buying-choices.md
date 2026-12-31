@@ -4,7 +4,7 @@
 Buy in another way than once at the full price, and ask before buying.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: subscribe and save, repeat delivery, purchase options, selling plans, best offer, haggle, counter offer, offers inbox, auction page, place a bid, proxy bidding, sealed bid, dutch auction, descending price, clock auction, product q&a, ask a question, ask the seller, offer to likers, offer to watchers, send offer to buyers, private discount, price drop for people who saved it, my bids, my offers, bid history, auction history, outbid list, bids and offers page, pay what you want, name your price, name your own price, choose your price, pwyw, sliding scale pricing.
+12 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: subscribe and save, repeat delivery, purchase options, selling plans, best offer, haggle, counter offer, offers inbox, auction page, place a bid, proxy bidding, sealed bid, dutch auction, descending price, clock auction, product q&a, ask a question, ask the seller, offer to likers, offer to watchers, send offer to buyers, private discount, price drop for people who saved it, my bids, my offers, bid history, auction history, outbid list, bids and offers page, pay what you want, name your price, name your own price, choose your price, pwyw, sliding scale pricing, try before you buy, home try-on, try at home, deferred purchase, pay later for what you keep, keep or return, try-on box, styling box, tbyb.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If many people saved a thing and nobody buys it: **Offer to people who saved it** (`lower-price-to-those-who-saved-it`). The seller starts the talk with a price, instead of waiting for an offer.
 - If people bid or make offers on several things at a time: **My bids and offers** (`my-bids`). One page says where they lead, where they were outbid and what they have to pay.
 - If you sell files, classes or tickets, and would rather have a small payment than none: **Name your price** (`name-your-own-price`). The buyer decides and has it at once. The usual price in the field sets the level.
+- If people must touch, wear or use a thing before they can decide: clothes, glasses, kitchen things: **Try at home, pay for what you keep** (`keep-some-pay-for-those`). They choose at home and pay only for what stays.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Offers inbox for the seller | The seller decides | Until answered | 1 per offer | Yes, every day or two | Sellers with many offers |
 | Offer to people who saved it | The seller, for a few | 1 to 4 days | 1 | No, the message comes | Saved often, not sold |
 | My bids and offers | Not here, it only follows | Days, until all end | 1, for what you won | Yes, it is the place | Many bids at a time |
+| Try at home, pay for what you keep | The shop, one price | 7 to 14 days | 3, one per thing | Yes, to mark each thing | Things you must try |
 | Name your price | The buyer, above a lowest | At once | 1 | No | Files, classes, tickets |
 | Sealed bid | Each buyer, in secret | Days, one moment | 3 | Only for the result | Experts, tenders, property |
 | Falling price auction | Time, then the first press | Seconds to minutes | 1 | No, or set a limit | Fresh goods, many lots |
@@ -79,17 +81,22 @@ The seller sends everyone who saved a thing a lower price, for a few days. Best 
 All your bids and offers on one page, sorted by what you have to do next. Best for: Auction sites and marketplaces where people bid or make offers on several things at once. Avoid when: People bid once a year. Then a message and the product page are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/my-bids.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/my-bids.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/my-bids-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/my-bids.html)
 
-### 9. Name your price (`name-your-own-price`)
+### 9. Try at home, pay for what you keep (`keep-some-pay-for-those`)
+
+The box comes first. Mark each thing Keep or Return by a date, and pay only for what stays. Best for: Clothes, shoes, glasses and home things where size, feel or look decides, and returns are common anyway. Avoid when: Cheap things, things that spoil or cannot be sold again, or a shop that cannot wait for its money.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/keep-some-pay-for-those.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/keep-some-pay-for-those.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/keep-some-pay-for-those-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/keep-some-pay-for-those.html)
+
+### 10. Name your price (`name-your-own-price`)
 
 The buyer types what to pay, sees the lowest and the usual price, and gets it at once. Best for: Files, music, guides, classes and events, where one more buyer costs you almost nothing. Avoid when: Each piece costs you money, or the seller has to agree. Then use an offer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/name-your-own-price.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/name-your-own-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/name-your-own-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/name-your-own-price.html)
 
-### 10. Sealed bid (`sealed-bid`)
+### 11. Sealed bid (`sealed-bid`)
 
 You hand in one secret bid. All are opened together, and the highest wins. Best for: Property, tenders, whole lots and buyers who know the value. Avoid when: People who are new to it, or cheap things.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/sealed-bid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/sealed-bid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/sealed-bid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/sealed-bid.html)
 
-### 11. Falling price auction (`falling-price`)
+### 12. Falling price auction (`falling-price`)
 
 The price starts high and drops every few seconds. The first person to press buys. Best for: Flowers, fish, last tickets, and clearing several equal things fast. Avoid when: Dear things people have to think about, or slow connections.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/falling-price.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/falling-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/falling-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/falling-price.html)
@@ -109,9 +116,10 @@ The price starts high and drops every few seconds. The first person to press buy
 - A "private" lower price sent again every few days. People learn to save and wait.
 - A list of bids by date, with the one that needs payment somewhere in the middle.
 - A field for the price with no hint what others pay.
+- Charging for a trial box without a warning. Write two days before, with the amount.
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Answering the reviews you receive](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md), [Subscription boxes and standing orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md), [Price history and price advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md), [Auction houses and live auctions](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Virtual try-on and saved sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-try-on.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Answering the reviews you receive](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md), [Subscription boxes and standing orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md), [Price history and price advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md), [Auction houses and live auctions](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=buying-choices. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.json
