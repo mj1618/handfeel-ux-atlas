@@ -3,7 +3,7 @@
 
 Loops in a grid. Press one and it joins in on the next bar; press a row to start a whole part.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trying out orders before the song is fixed, playing live, and workshops with children.

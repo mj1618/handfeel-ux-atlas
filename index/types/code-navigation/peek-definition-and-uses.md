@@ -3,7 +3,7 @@
 
 Press a name: its code, or every place that uses it, opens in a strip under the line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reviewing or changing a function, when you must see who depends on it.
@@ -75,3 +75,4 @@ The list of uses stands above the code instead of beside it, with rows of 44 px.
 
 - [Hover card with documentation](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/hover-documentation.md): Point at a name or tap it: a card says what it does, what it wants, and links to its source.
 - [Code search page with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/code-search-page.md): Type a name: where it is made comes first, then each file with its lines and one line around.
+- Alternative to [Notes inside the code](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/notes-inside-the-code.md): Small grey notes in and above the code say who uses it, who changed it and what a value means.

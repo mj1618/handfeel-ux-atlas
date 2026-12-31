@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofing language of a passage</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the writing field: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { box-sizing: border-box; max-width: 768px; margin: 0 auto; padding: 40px 24px; }
+  .wf { border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); }
+  .wf:has(> .wf__text > textarea:focus) { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .wf__text { position: relative; min-width: 0; }
+  .wf__text > textarea, .wf__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 16px 20px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wf__text > textarea { position: absolute; inset: 0; height: 100%; resize: none; overflow: hidden; outline: 0; border-radius: 12px; background: none; color: var(--text); }
+  .wf__text > textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wf__back { min-height: var(--min, 140px); color: transparent; }
+  .wf__back mark { padding: 3px 0; margin: 0; border-radius: 3px; font: inherit; color: transparent; background: none; box-shadow: none; text-decoration: none; }
+  .wf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 48px; box-sizing: border-box; padding: 7px 8px; border-top: 1px solid var(--line); }
+  .wf__foot p { margin: 0; min-width: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .wf__foot > p:first-child, .wf__foot > [hidden] + p { padding-left: 12px; } .wf__foot .is-end { margin-left: auto; }
+  .steps { display: inline-flex; align-items: center; gap: 0; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .steps[hidden] { display: none; }
+  /* a panel that stands under the words it is about; on a phone it stands at the bottom edge */
+  .float { position: absolute; z-index: 4; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .float[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .float { position: fixed; inset: auto 8px 8px !important; width: auto !important; max-height: 60vh; overflow: auto; }
+    .stage:has(.float:not([hidden])) { padding-bottom: 60vh; }
+  }
+  #undo { margin-right: 6px; }
+  @media (pointer: coarse), (max-width: 640px) { .wf__foot .ui-kbd { display: none; } }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } .wf__text > textarea, .wf__back { padding: 14px 16px; line-height: 26px; } }
+  /* ---- this option ---- */
+  .stage { padding-bottom: 40px; } .wf { position: relative; } .wf__text > textarea, .wf__back { padding-left: 60px; }
+  .wf__back mark { text-decoration: none; } .wf__back .is-sel { background: var(--wash-accent); } .wf__back .is-off { background: repeating-linear-gradient(-45deg, transparent 0 5px, var(--wash-1) 5px 7px); } .wf__back .is-slip { text-decoration: underline wavy 1.5px var(--bad); text-underline-offset: 4px; text-decoration-skip-ink: none; }
+  .tags { position: absolute; inset: 0 auto 0 0; width: 52px; } .tags button { position: absolute; left: 8px; min-width: 40px; min-height: 26px; padding: 0 6px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-12); font-weight: var(--fw-medium); cursor: pointer; } .tags button:hover { background: var(--wash-1); } .tags button::after { content: ""; position: absolute; inset: -9px -6px; }
+  .bar { position: relative; } .pick { left: 8px; top: calc(100% + 6px); width: 340px; padding: 14px 8px 8px; } .pick h2 { margin: 0 8px 10px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .pick .ui-segment { margin: 0 8px 10px; display: grid; grid-template-columns: 1fr 1fr; } .pick ul { list-style: none; margin: 0; padding: 0; } .pick li button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .pick li button:hover { background: var(--wash-1); } .pick li button > span:first-of-type { flex: 1; } .pick li .ui-icon { flex: none; } .pick li i.no { width: 16px; } .pick li small { color: var(--text-muted); font-size: var(--fs-13); } .pick .is-off-row { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .guess { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px 8px 20px; border-top: 1px solid var(--line); background: var(--wash-accent); } .guess p { margin: 0 auto 0 0; }
+  @media (max-width: 640px) { .wf__text > textarea, .wf__back { padding-left: 54px; } .tags button { left: 6px; } .pick li button { min-height: 44px; } .bar .float { max-height: 74vh; } .stage:has(.float:not([hidden])) { padding-bottom: 74vh; } }
+</style>
+</head>
+<body>
+<main>
+<div class="stage">
+  <div class="ui-field">
+    <label class="ui-label" for="text">Description <span class="ui-label__hint">Flat 5, 14 Alder Street</span></label>
+    <div class="wf">
+      <div class="wf__text"><div class="wf__back" id="back" aria-hidden="true"></div><textarea id="text" spellcheck="false" aria-describedby="count"></textarea><div class="tags" id="tags"></div></div>
+      <div class="guess" id="guess" hidden></div>
+      <div class="wf__foot bar"><button class="ui-btn ui-btn--ghost" type="button" id="lang" aria-haspopup="dialog" aria-expanded="false" aria-controls="pick"></button><p id="count" role="status"></p><div class="float pick" id="pick" role="dialog" aria-labelledby="pt" hidden></div></div>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+/* ---- the writing field: a real text area, with a copy of its words behind it that carries the marks. Your typing and its undo are never touched. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const text = $('#text'), back = $('#back');
+let marks = []; // [{ from, to, cls, id }]
+function paint() {
+  const t = text.value; let at = 0, h = '';
+  for (const m of [...marks].sort((a, b) => a.from - b.from)) { if (m.from < at || m.to > t.length || m.from >= m.to) continue; h += `${esc(t.slice(at, m.from))}<mark class="${m.cls}" data-m="${m.id ?? ''}">${esc(t.slice(m.from, m.to))}</mark>`; at = m.to; }
+  back.innerHTML = `${h}${esc(t.slice(at))}\u200b`;
+}
+/* Puts words in as if they were typed, so one undo takes them out again. */
+let byMe = false;
+function put(from, to, words) {
+  byMe = true; text.focus({ preventScroll: true }); text.setSelectionRange(from, to);
+  if (!document.execCommand(words ? 'insertText' : 'delete', false, words)) { text.setRangeText(words, from, to, 'end'); text.dispatchEvent(new Event('input', { bubbles: true })); }
+  byMe = false;
+}
+const words = (s) => (s.match(/\S+/g) ?? []).length;
+/* Stands the panel under the marked words, and on a phone brings the words above it. */
+function seat(el, id, wide) {
+  const parts = $$(`mark[data-m="${id}"]`, back).flatMap((m) => [...m.getClientRects()]); if (!parts.length) return;
+  const box = back.getBoundingClientRect(), last = parts.at(-1), left = Math.min(...parts.map((p) => p.left)) - box.left;
+  el.style.top = `${last.bottom - box.top + 6}px`; el.style.width = wide ? `${box.width - 24}px` : ''; el.style.left = wide ? '12px' : `${Math.max(8, Math.min(left - 8, box.width - el.offsetWidth - 8))}px`;
+  if (innerWidth <= 640) { const top = parts[0].top, room = innerHeight - el.offsetHeight - 24; if (last.bottom > room || top < 0) scrollBy({ top: top - 72 }); }
+}
+/* ---- this option: every stretch of the text has a language, or none ---- */
+const EN = `This flat is on the second floor of a quiet brick building. The living room recieves sun for most of the day.`, DE = `Diese Wohnung liegt im zweiten Stock eines ruhigen Hauses. Das Wohnzimer hat fast den ganzen Tag Sonne, und der Balkon geht zum Garten.`, CODE = `Ref. AS14-5, 2bdrm, blt-in robes, Hs. 14 / Whg. 5`;
+const DRAFT = `${EN}\n\n${DE}\n\n${CODE}\n\nViewings are on Thursdays from 4 pm.`;
+const LANG = { en: ['English (Australia)', 'EN'], us: ['English (United States)', 'US'], de: ['German', 'DE'], fr: ['French', 'FR'], it: ['Italian', 'IT'], es: ['Spanish', 'ES'], no: ['Do not check', 'Off'] };
+const list = s => new Set(s.toLowerCase().split(' '));
+/* Small word lists. A real checker has the whole dictionary of each language. */
+const LEX = { en: list('this flat is on the second floor of a quiet brick building living room receives sun for most day viewings are thursdays from pm and with near tram garden balcony kitchen in to it has colour neighbour'), de: list('diese wohnung liegt im zweiten stock eines ruhigen hauses das wohnzimmer hat fast den ganzen tag sonne und der balkon geht zum garten die küche ist neu mit ein eine von bis ab nahe bahn besichtigung donnerstags uhr'), fr: list('cet appartement est au deuxième étage d’un immeuble calme le salon la cuisine les visites jeudi à partir de heures avec un balcon sur jardin et'), it: list('questo appartamento è al secondo piano di un edificio tranquillo il soggiorno la cucina con balcone sul giardino visite giovedì dalle'), es: list('este piso está en la segunda planta de un edificio tranquilo el salón cocina con balcón al jardín visitas los jueves desde las') };
+LEX.us = LEX.en; const SLIP = { en: list('recieves bulding teh kichen garten bdrm blt-in'), de: list('wohnzimer besichtgung küchhe strasse'), us: list('recieves bulding teh colour neighbour') }; const SHORT = list('ref bdrm blt hs whg robes');
+const WORD = /[\p{L}\p{M}’]+/gu, pick = $('#pick'), count = $('#count'), langBtn = $('#lang');
+let base, spans, sel, scope, was, timer = 0, hushed, old = null; // spans: [{ from, to, l }] where the language is not that of the whole text
+const at = i => spans.find(s => i >= s.from && i < s.to)?.l ?? base;
+const slip = (w, l, i) => { if (l === 'no') return false; const x = w.toLowerCase(); if (SLIP[l]?.has(x)) return true; if (SHORT.has(x)) return i !== undefined; if (LEX[l].has(x)) return false; return Object.keys(LEX).some(k => k !== l && LEX[k].has(x)) || Object.keys(SLIP).some(k => k !== l && SLIP[k].has(x)); };
+const slips = () => [...text.value.matchAll(WORD)].filter(m => slip(m[0], at(m.index), m.index)).map(m => ({ from: m.index, to: m.index + m[0].length, w: m[0], l: at(m.index) }));
+function draw() {
+  const t = text.value, bad = slips(), cut = new Set([0, t.length]); [...spans, ...bad, ...(sel ? [sel] : [])].forEach(s => { cut.add(s.from); cut.add(s.to); }); const c = [...cut].sort((a, b) => a - b); let h = '';
+  for (let i = 0; i < c.length - 1; i++) { const a = c[i], b = c[i + 1], k = [sel && a >= sel.from && a < sel.to && 'is-sel', at(a) === 'no' && 'is-off', bad.some(s => a >= s.from && a < s.to) && 'is-slip'].filter(Boolean).join(' '), first = spans.findIndex(s => s.from === a); h += `${first >= 0 ? `<span data-first="${first}"></span>` : ''}${k ? `<mark class="${k}">${esc(t.slice(a, b))}</mark>` : esc(t.slice(a, b))}`; }
+  back.innerHTML = h + '\u200b'; const box = back.getBoundingClientRect();
+  $('#tags').innerHTML = spans.map((s, i) => { const p = $(`[data-first="${i}"]`, back)?.getBoundingClientRect(); return p ? `<button type="button" data-t="${i}" style="top:${p.top - box.top - 3}px" aria-label="${LANG[s.l][0]}: ${esc(t.slice(s.from, s.from + 30))}. Change the language">${LANG[s.l][1]}</button>` : ''; }).join('');
+  return bad;
+}
+function tell(done = '', undo) {
+  const bad = slips(), i = text.selectionStart, on = bad.find(b => i >= b.from && i <= b.to), l = at(sel ? sel.from : i), n = bad.length; old = undo ?? null;
+  const b = `${icon('globe', 'sm')}<span>${LANG[l][0]}</span>${icon('chevron-down', 'sm')}`; if (langBtn.dataset.h !== b) { langBtn.innerHTML = b; langBtn.dataset.h = b; langBtn.setAttribute('aria-label', `Language here: ${LANG[l][0]}. Change it`); }
+  const h = done ? `${esc(done)}${undo ? ' <button class="ui-btn ui-btn--link" type="button" id="undo">Undo</button>' : ''}` : on && document.activeElement === text ? `“${esc(on.w)}” is not a word in ${LANG[on.l][0].replace(/ \(.*/, '')}` : n ? `${n} ${n === 1 ? 'word' : 'words'} underlined` : 'Nothing underlined'; if (count.dataset.h !== h) { count.innerHTML = h; count.dataset.h = h; }
+}
+/* Which language has most of these words? At least four, and more than half. */
+function guess(a, b) { const w = [...text.value.slice(a, b).matchAll(WORD)].map(m => m[0].toLowerCase()); let best = null, top = 3; for (const k of ['en', 'de', 'fr', 'it', 'es']) { const n = w.filter(x => LEX[k].has(x)).length; if (n > top) { top = n; best = k; } } return best && top > w.length / 2 ? best : null; }
+const paras = () => { const out = []; let i = 0; for (const p of text.value.split('\n')) { if (p.trim()) out.push({ from: i, to: i + p.length }); i += p.length + 1; } return out; };
+function offer() { const p = paras().find(p => { const l = at(p.from), g = guess(p.from, p.to); return l !== 'no' && g && g !== l && !(g === 'en' && l === 'us') && !hushed.has(text.value.slice(p.from, p.from + 20)); }), g = $('#guess'); g.hidden = !p || !pick.hidden; if (!p || g.hidden) return; const l = guess(p.from, p.to), n = LANG[l][0].replace(/ \(.*/, ''), h = `<p>“${esc(text.value.slice(p.from, p.from + 24).replace(/\s\S*$/, ''))} …” looks like ${n}</p><button class="ui-btn ui-btn--sm" type="button" data-yes="${l}" data-a="${p.from}" data-b="${p.to}">Check it as ${n}</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-hush="${p.from}">Leave it</button>`; if (g.dataset.h !== h) { g.innerHTML = h; g.dataset.h = h; } }
+/* Setting a stretch cuts what lay there before. The same language as the whole text needs no stretch of its own. */
+function set(l, a, b) {
+  const before = { base, spans: spans.map(s => ({ ...s })) }, whole = a === undefined; if (whole) { base = l; spans = spans.filter(s => s.l === 'no' && l !== 'no'); } else { spans = spans.flatMap(s => s.to <= a || s.from >= b ? [s] : [{ ...s, to: a }, { ...s, from: b }].filter(x => x.to > x.from)); if (l !== base) spans.push({ from: a, to: b, l }); spans.sort((x, y) => x.from - y.from); }
+  const n = whole ? 0 : words(text.value.slice(a, b)); sel = null; shut(); draw(); tell(whole ? l === 'no' ? 'The whole text is not checked.' : `The whole text is ${LANG[l][0]} now.` : l === 'no' ? `${n} words are left alone.` : `${n} words are ${LANG[l][0].replace(/ \(.*/, '')} now.`, before); offer();
+}
+function open_(s, focus) {
+  sel = s && s.to > s.from ? s : null; scope = sel ? 'sel' : 'all'; pick.hidden = false; langBtn.setAttribute('aria-expanded', 'true'); $('#guess').hidden = true; body_(); draw(); tell(); if (focus) ($('[aria-checked="true"]', pick) ?? $('li button', pick)).focus({ preventScroll: true }); }
+function body_() {
+  const cur = sel && scope === 'sel' ? at(sel.from) : base, g = sel && scope === 'sel' ? guess(sel.from, sel.to) : null, ids = ['en', 'us', 'de', 'fr', 'it', 'es'].sort((a, b) => (b === g) - (a === g)), n = sel ? words(text.value.slice(sel.from, sel.to)) : 0;
+  const row = (k, note) => `<li${k === 'no' ? ' class="is-off-row"' : ''} role="none"><button type="button" role="radio" aria-checked="${k === cur}" data-l="${k}" tabindex="${k === cur ? 0 : -1}">${k === cur ? icon('check', 'sm') : '<i class="no"></i>'}<span>${LANG[k][0]}</span>${note ? `<small>${note}</small>` : ''}</button></li>`;
+  pick.innerHTML = `<h2 id="pt">Which language is this?</h2>${sel ? `<span class="ui-segment" role="group" aria-label="For"><button type="button" data-value="sel" aria-pressed="${scope === 'sel'}">${n === 1 ? 'This word' : `These ${n} words`}</button><button type="button" data-value="all" aria-pressed="${scope === 'all'}">Whole text</button></span>` : ''}<ul role="radiogroup" aria-label="Language">${ids.map(k => row(k, k === g && k !== cur ? 'Looks like it' : '')).join('')}${row('no', 'Names, codes, short forms')}</ul>`;
+}
+function shut(back_) { if (pick.hidden) return; pick.hidden = true; langBtn.setAttribute('aria-expanded', 'false'); if (back_) { const s = sel; sel = null; text.focus({ preventScroll: true }); if (s) text.setSelectionRange(s.from, s.to); draw(); tell(); offer(); } }
+const chosen = () => { const { selectionStart: a, selectionEnd: b, value: v } = text; let x = a, y = b; while (x < y && /\s/.test(v[x])) x++; while (y > x && /\s/.test(v[y - 1])) y--; return { from: x, to: y }; };
+/* No words selected, but the cursor stands in a stretch of its own: that stretch is meant. */
+const here = () => { const c = chosen(); if (c.to > c.from) return c; const s = spans.find(s => c.from >= s.from && c.from <= s.to); return s ? { ...s } : null; };
+langBtn.addEventListener('mousedown', e => e.preventDefault()); langBtn.onclick = () => pick.hidden ? open_(here(), true) : shut(true);
+pick.addEventListener('click', e => { const l = e.target.closest('[data-l]')?.dataset.l; if (!l) return; const s = sel, all = scope === 'all'; all ? set(l) : set(l, s.from, s.to); text.focus({ preventScroll: true }); if (s) text.setSelectionRange(s.to, s.to); });
+pick.addEventListener('ui:change', e => { scope = e.detail.value; body_(); $(`.ui-segment [data-value="${scope}"]`, pick).focus(); });
+pick.addEventListener('keydown', e => { const r = $$('li button', pick), i = r.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (i >= 0 && d) { e.preventDefault(); r[(i + d + r.length) % r.length].focus(); } });
+$('#tags').onclick = e => { const b = e.target.closest('[data-t]'); if (b) open_({ ...spans[b.dataset.t] }, true); };
+$('#guess').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+$('#guess').onclick = e => { const y = e.target.closest('[data-yes]'), h = e.target.closest('[data-hush]'); if (y) { set(y.dataset.yes, +y.dataset.a, +y.dataset.b); text.focus({ preventScroll: true }); } if (h) { hushed.add(text.value.slice(+h.dataset.hush, +h.dataset.hush + 20)); offer(); text.focus({ preventScroll: true }); } };
+count.addEventListener('mousedown', e => { if (e.target.id === 'undo') e.preventDefault(); }); count.addEventListener('click', e => { if (e.target.id !== 'undo' || !old) return; base = old.base; spans = old.spans; draw(); tell(); offer(); text.focus({ preventScroll: true }); });
+/* The stretches move along with what is typed. Typing inside one, or right behind it, belongs to it. */
+text.addEventListener('input', () => { const a = was, b = text.value, most = Math.min(a.length, b.length); let s = 0, e = 0; while (s < most && a[s] === b[s]) s++; while (e < most - s && a.at(-1 - e) === b.at(-1 - e)) e++; const by = b.length - a.length, end = a.length - e; spans = spans.map(x => x.to < s ? x : x.from >= end && x.from > s || (x.from >= end && s < x.from) ? { ...x, from: x.from + by, to: x.to + by } : { ...x, from: Math.min(x.from, x.from > s ? s : x.from), to: Math.max(x.from > s ? s : x.from, x.to >= end ? x.to + by : s) }).filter(x => x.to > x.from); was = b; shut(); sel = null; draw(); tell(); clearTimeout(timer); timer = setTimeout(offer, 500); });
+document.addEventListener('selectionchange', () => { if (document.activeElement === text && pick.hidden && !old) tell(); }); text.addEventListener('click', () => { if (!pick.hidden) { shut(); sel = null; draw(); } tell(); offer(); }); text.addEventListener('keyup', e => { if (/^Arrow|Home|End/.test(e.key)) tell(); });
+document.addEventListener('pointerdown', e => { if (!pick.hidden && !e.target.closest('.wf')) { shut(); sel = null; draw(); tell(); offer(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pick.hidden) { e.preventDefault(); shut(true); } if (ui.isKey(e, 'mod+shift+l')) { e.preventDefault(); open_(here(), true); } });
+addEventListener('resize', draw);
+document.addEventListener('ui:state', () => { const s = ui.state, a = EN.length + 2, b = a + DE.length, c = b + 2, d = c + CODE.length; clearTimeout(timer); base = 'en'; spans = []; sel = null; hushed = new Set(); pick.hidden = true; $('#guess').hidden = true; text.value = was = DRAFT; old = null;
+  if (s !== 'default' && s !== 'guessed') spans = [{ from: a, to: b, l: 'de' }]; if (s === 'left-alone' || s === 'whole-text') spans.push({ from: c, to: d, l: 'no' });
+  if (s === 'default') open_({ from: a, to: b }); else if (s === 'whole-text') open_(null); else { draw(); tell(s === 'german' ? `${words(DE)} words are German now.` : s === 'left-alone' ? `${words(CODE)} words are left alone.` : '', s === 'guessed' ? undefined : { base: 'en', spans: s === 'german' ? [] : [{ from: a, to: b, l: 'de' }] }); offer(); } });
+</script>
+</body>
+</html>

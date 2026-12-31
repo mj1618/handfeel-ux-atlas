@@ -1,9 +1,9 @@
 {
   "id": "browser-warning-pages",
-  "name": "Connection error and unsafe site warnings",
+  "name": "Connection error, unsafe site and unsafe program warnings",
   "section": "feedback",
-  "job": "Tell people that a page cannot be reached or is not safe to open, and what they can do now.",
-  "summary": "No connection, a crashed tab, a form sent twice, a dangerous site, a look-alike site and a broken certificate.",
+  "job": "Tell people that a page cannot be reached, or that a site or program is not safe to open, and what they can do now.",
+  "summary": "No connection, crashed tab, form sent twice, dangerous or look-alike site, broken certificate, unknown program.",
   "usefulness": 23,
   "aka": [
     "browser error page",
@@ -25,7 +25,13 @@
     "did you mean",
     "certificate warning",
     "your connection is not private",
-    "not secure warning page"
+    "not secure warning page",
+    "unverified app warning",
+    "unknown publisher",
+    "unidentified developer",
+    "open anyway",
+    "unknown sources",
+    "sideload warning"
   ],
   "tags": [
     "browser",
@@ -34,7 +40,9 @@
     "phishing",
     "certificate",
     "crash",
-    "interstitial"
+    "interstitial",
+    "download",
+    "program"
   ],
   "decide": [
     {
@@ -66,6 +74,11 @@
       "if": "The certificate is out of date, for another name, or missing",
       "use": "connection-not-private",
       "because": "Often a mistake of the site or a wrong clock, so it explains and lets people read on."
+    },
+    {
+      "if": "Somebody opens a downloaded program that nobody has checked",
+      "use": "program-from-an-unknown-maker",
+      "because": "It stops before the first start. Going on takes a deliberate trip to Settings."
     }
   ],
   "compare": {
@@ -118,6 +131,13 @@
         "Go back",
         "Under Details, unless the site forbids",
         "Sure, but often harmless"
+      ],
+      "program-from-an-unknown-maker": [
+        "Nobody knows who made it",
+        "The program was not opened",
+        "Do not open",
+        "In Settings, for this one",
+        "Not known, so careful"
       ]
     }
   },
@@ -194,6 +214,22 @@
       "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/",
       "publisher": "Microsoft",
       "howUsed": "A warning page when a site is on the list of reported ones, a milder one when it only looks suspicious.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Open a Mac app from an unknown developer",
+      "url": "https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac",
+      "publisher": "Apple",
+      "howUsed": "The app is stopped; Open Anyway stands in Privacy and Security for about an hour, then the app is an exception.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Safely open apps on your Mac",
+      "url": "https://support.apple.com/en-us/102445",
+      "publisher": "Apple",
+      "howUsed": "Different words for a known maker, an unknown one, and known malware, which cannot be opened.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -305,199 +341,6 @@
       ]
     },
     {
-      "id": "crashed-tab",
-      "name": "Crashed tab page",
-      "usefulness": 23,
-      "idea": "The page stopped. Says what happened to your text, and one button reloads it.",
-      "bestFor": "Browsers, desktop apps with web pages inside, heavy editors and maps",
-      "avoidWhen": "Only one part of the page failed. Show the fault in that part",
-      "tradeoffs": {
-        "gains": [
-          "Answers the first fear: is my work gone?",
-          "The second crash gets other help than the first"
-        ],
-        "costs": [
-          "You need a copy of what was typed, made while typing",
-          "Memory figures mean little to some people"
-        ]
-      },
-      "seenIn": [
-        "Google Chrome: “Aw, Snap!”"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "Browser window with the address of the page",
-          "Drawing of a sad page",
-          "Heading: This page stopped working",
-          "One line: what you typed is kept, or up to when",
-          "Reload the page",
-          "Small: other tabs are fine, code for support"
-        ],
-        "flow": [
-          "Press Reload. The form comes back with what was typed, and a line says up to what time.",
-          "If it stops again, the page lists the two tabs that use the most memory, each with Close tab.",
-          "Close one, then reload.",
-          "A page that only hangs is greyed out with a question: Wait or Close the page."
-        ],
-        "behaviour": [
-          "Copy typed text every few seconds, never passwords or card numbers.",
-          "If a part is missing, the line says from what time, before the reload.",
-          "Ask Wait or Close after about 20 seconds without an answer. Wait is the main button.",
-          "Never close another tab without a press. A closed one can be opened again in the same row.",
-          "Reloading a second time without closing anything says why it will stop again."
-        ],
-        "states": [
-          "default: stopped once, text kept",
-          "not-responding: hangs, Wait or Close the page",
-          "stopped-again: which tabs use the memory",
-          "draft-back: reloaded, with the text",
-          "draft-lost: a part could not be kept"
-        ],
-        "keyboard": [
-          "Tab: Back, Reload, then the buttons",
-          "Enter on Reload the page"
-        ],
-        "phone": "Buttons over the full width. The list of tabs keeps its buttons at the right.",
-        "a11y": [
-          "Heading takes the focus",
-          "The question on a hanging page is an alertdialog and what lies behind is inert",
-          "Closing a tab is announced"
-        ],
-        "copy": [
-          "“What you typed is kept” only if it is",
-          "No jokes when work is lost",
-          "“It stopped again”, then what is different this time"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "",
-          "how": "The app opens again where it was, with one line: “Closed unexpectedly. Your text is here.”"
-        },
-        {
-          "formFactor": "desktop",
-          "ref": "",
-          "how": "A window over the app: Open again, or send a report."
-        }
-      ],
-      "alternatives": [
-        "error-pages/one-part-failed",
-        "saving-changes/saves-itself",
-        "site-cannot-be-reached"
-      ],
-      "states": [
-        "default",
-        "not-responding",
-        "stopped-again",
-        "draft-back",
-        "draft-lost"
-      ],
-      "height": 660,
-      "width": "container",
-      "apps": [
-        "any"
-      ]
-    },
-    {
-      "id": "send-form-again",
-      "name": "Confirm form resubmission page",
-      "usefulness": 21,
-      "idea": "Before a form goes a second time you see what you sent. The main button does not send it.",
-      "bestFor": "Reload or Back after paying, ordering, booking or sending",
-      "avoidWhen": "Your own site can answer a form with a new address. Then the question never comes",
-      "tradeoffs": {
-        "gains": [
-          "Nobody pays twice by habit",
-          "Says how to find out whether it arrived"
-        ],
-        "costs": [
-          "The browser must know a few values of the form",
-          "One more page in the way of a harmless search"
-        ]
-      },
-      "seenIn": [
-        "Google Chrome: Confirm Form Resubmission"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "Browser window",
-          "Drawing of a sheet with a turning arrow",
-          "Heading: Send the form again?",
-          "One line: when it was sent and what a second time does",
-          "Up to three values that were sent: to whom, how much, for what",
-          "Do not send again, then Send a second time"
-        ],
-        "flow": [
-          "Press Reload on the page after a payment. The question comes instead.",
-          "“Do not send again” opens the list of payments: paid once.",
-          "“Send a second time” sends it, and the list says that it was paid twice and offers to cancel the second.",
-          "If no answer came the first time, the main button is “Look in payments”."
-        ],
-        "behaviour": [
-          "Show at most three values, never passwords or full card numbers.",
-          "A form that only looks something up gets a mild question with “Show the results” as the main button.",
-          "Sites should avoid this page: after a form, send people on to a new address, and give every form a number so that a second copy is refused.",
-          "After a double payment, the way back stands in the first line for as long as it works."
-        ],
-        "states": [
-          "default: sent before, a second time costs money",
-          "no-answer: nobody knows whether it arrived",
-          "just-a-search: harmless",
-          "not-sent-again: the list, paid once",
-          "sent-twice: the list, with Cancel the second",
-          "not-arrived: no payment found, pay now"
-        ],
-        "keyboard": [
-          "Tab: Back, Reload, the safe button, the other one",
-          "Enter does nothing until a button has the focus"
-        ],
-        "phone": "Values under their names, buttons over the full width, the safe one on top.",
-        "a11y": [
-          "Heading takes the focus, not a button",
-          "What was sent is a description list"
-        ],
-        "copy": [
-          "“Do not send again”, not “Cancel”: cancel what?",
-          "Say the amount and the time, not “the information you entered”",
-          "“can pay twice” only for forms that pay"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "",
-          "how": "A sheet over the page with the same two buttons."
-        },
-        {
-          "formFactor": "voice",
-          "ref": "",
-          "how": "“You already paid Harbour Bakery $1,284 at 2:41. Pay again?” Only a clear yes sends it."
-        }
-      ],
-      "alternatives": [
-        "result-messages",
-        "saving-changes"
-      ],
-      "states": [
-        "default",
-        "no-answer",
-        "just-a-search",
-        "not-sent-again",
-        "sent-twice",
-        "not-arrived"
-      ],
-      "height": 660,
-      "width": "container",
-      "apps": [
-        "any",
-        "commerce",
-        "banking"
-      ]
-    },
-    {
       "id": "dangerous-site-warning",
       "name": "Dangerous site warning",
       "usefulness": 26,
@@ -599,98 +442,6 @@
       ]
     },
     {
-      "id": "look-alike-site-warning",
-      "name": "Look-alike site warning: did you mean?",
-      "usefulness": 20,
-      "idea": "The site you know and the one you got, one above the other, with the odd letters marked.",
-      "bestFor": "Addresses one or two letters away from one the person uses, in browsers and mail apps",
-      "avoidWhen": "The site is reported as dangerous. Then do not ask, stop",
-      "tradeoffs": {
-        "gains": [
-          "People see the trick themselves",
-          "The right site is one press away",
-          "Honest: the browser only guesses"
-        ],
-        "costs": [
-          "Needs to know which sites somebody uses",
-          "New honest sites with similar names are asked about once"
-        ]
-      },
-      "seenIn": [
-        "Google Chrome: “Did you mean [site name]?” and “Fake site ahead”"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "Address bar with the address that was opened",
-          "Heading: Did you mean tallyroad.example?",
-          "One line: which letters differ",
-          "Two rows, each with a caption, the address in large letters with the odd ones marked, how often you were there, and a button",
-          "The known site first, with the filled button"
-        ],
-        "flow": [
-          "A link leads to an address that looks like a known one. The page asks before it loads.",
-          "“Go to this one” opens the known site.",
-          "“Open anyway” opens the other. A line on top says that it is not the known site, with a way over.",
-          "“Do not ask again” remembers the site, with Undo."
-        ],
-        "behaviour": [
-          "Compare with sites the person opened often, and with the best-known ones.",
-          "Compare how letters look: cl and d, rn and m, 1 and l, and letters of other alphabets.",
-          "Show how often and when somebody was there, and how old the site is.",
-          "Asked once for each site."
-        ],
-        "states": [
-          "default: two letters for one",
-          "foreign-letter: a letter of another alphabet",
-          "real-site: the known site opened",
-          "opened-anyway: the other one, with a note",
-          "do-not-ask-again: remembered"
-        ],
-        "keyboard": [
-          "Tab: known site, other site",
-          "Enter: open it"
-        ],
-        "phone": "Rows under each other, the button below its address. Addresses break anywhere.",
-        "a11y": [
-          "The difference is also said in words: “The letters c and l stand where a d should be”",
-          "Marks are underlined, not only coloured"
-        ],
-        "copy": [
-          "“The site you know” and “Where the link goes”",
-          "Ask, do not accuse: “Did you mean”"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "",
-          "how": "A sheet when a link in a message is pressed, with the two addresses."
-        },
-        {
-          "formFactor": "desktop",
-          "ref": "",
-          "how": "The same check in a mail program, before the link opens."
-        }
-      ],
-      "alternatives": [
-        "dangerous-site-warning",
-        "in-between-pages"
-      ],
-      "states": [
-        "default",
-        "foreign-letter",
-        "real-site",
-        "opened-anyway",
-        "do-not-ask-again"
-      ],
-      "height": 660,
-      "width": "container",
-      "apps": [
-        "any"
-      ]
-    },
-    {
       "id": "connection-not-private",
       "name": "Connection not private warning",
       "usefulness": 24,
@@ -784,6 +535,407 @@
         "no-encryption",
         "no-way-on",
         "opened-anyway"
+      ],
+      "height": 660,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "crashed-tab",
+      "name": "Crashed tab page",
+      "usefulness": 23,
+      "idea": "The page stopped. Says what happened to your text, and one button reloads it.",
+      "bestFor": "Browsers, desktop apps with web pages inside, heavy editors and maps",
+      "avoidWhen": "Only one part of the page failed. Show the fault in that part",
+      "tradeoffs": {
+        "gains": [
+          "Answers the first fear: is my work gone?",
+          "The second crash gets other help than the first"
+        ],
+        "costs": [
+          "You need a copy of what was typed, made while typing",
+          "Memory figures mean little to some people"
+        ]
+      },
+      "seenIn": [
+        "Google Chrome: “Aw, Snap!”"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Browser window with the address of the page",
+          "Drawing of a sad page",
+          "Heading: This page stopped working",
+          "One line: what you typed is kept, or up to when",
+          "Reload the page",
+          "Small: other tabs are fine, code for support"
+        ],
+        "flow": [
+          "Press Reload. The form comes back with what was typed, and a line says up to what time.",
+          "If it stops again, the page lists the two tabs that use the most memory, each with Close tab.",
+          "Close one, then reload.",
+          "A page that only hangs is greyed out with a question: Wait or Close the page."
+        ],
+        "behaviour": [
+          "Copy typed text every few seconds, never passwords or card numbers.",
+          "If a part is missing, the line says from what time, before the reload.",
+          "Ask Wait or Close after about 20 seconds without an answer. Wait is the main button.",
+          "Never close another tab without a press. A closed one can be opened again in the same row.",
+          "Reloading a second time without closing anything says why it will stop again."
+        ],
+        "states": [
+          "default: stopped once, text kept",
+          "not-responding: hangs, Wait or Close the page",
+          "stopped-again: which tabs use the memory",
+          "draft-back: reloaded, with the text",
+          "draft-lost: a part could not be kept"
+        ],
+        "keyboard": [
+          "Tab: Back, Reload, then the buttons",
+          "Enter on Reload the page"
+        ],
+        "phone": "Buttons over the full width. The list of tabs keeps its buttons at the right.",
+        "a11y": [
+          "Heading takes the focus",
+          "The question on a hanging page is an alertdialog and what lies behind is inert",
+          "Closing a tab is announced"
+        ],
+        "copy": [
+          "“What you typed is kept” only if it is",
+          "No jokes when work is lost",
+          "“It stopped again”, then what is different this time"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The app opens again where it was, with one line: “Closed unexpectedly. Your text is here.”"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A window over the app: Open again, or send a report."
+        }
+      ],
+      "alternatives": [
+        "error-pages/one-part-failed",
+        "saving-changes/saves-itself",
+        "site-cannot-be-reached"
+      ],
+      "states": [
+        "default",
+        "not-responding",
+        "stopped-again",
+        "draft-back",
+        "draft-lost"
+      ],
+      "height": 660,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "program-from-an-unknown-maker",
+      "name": "Unknown program warning (unverified app)",
+      "usefulness": 22,
+      "idea": "A downloaded program is stopped before its first start. The way on leads through Settings.",
+      "bestFor": "Operating systems, app stores, and work tools that let people add programs, plug-ins or scripts",
+      "avoidWhen": "The program is known to be harmful. Then there is no way on at all.",
+      "tradeoffs": {
+        "gains": [
+          "Nothing runs by a careless press",
+          "Says what is not known, instead of only \"unsafe\"",
+          "Allows this one program, not all of them"
+        ],
+        "costs": [
+          "Small honest makers get stopped too",
+          "Four presses for those who are sure"
+        ]
+      },
+      "seenIn": [
+        "macOS",
+        "Windows (SmartScreen)",
+        "Android"
+      ],
+      "width": "container",
+      "apps": [
+        "any"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "A question over the folder, with the name of the program: \"“Receipt Scanner” was not opened\"",
+          "One sentence: nobody knows the maker, nobody has checked it",
+          "Main button Do not open, beside it Move to the bin",
+          "Details, closed: maker, where it came from and when, checked or not, what it could do, and how to allow it",
+          "Settings, Security: the stopped program with \"Allow this program\"",
+          "Last question: \"Open it now?\" with Do not open as the main button"
+        ],
+        "flow": [
+          "Open the program: the question comes instead",
+          "Do not open: back to the folder, nothing has run",
+          "Details, Go to Settings, Allow this program, Open it: it starts",
+          "From then on it opens without a question. Stop allowing it, in Settings, brings the question back"
+        ],
+        "behaviour": [
+          "Only before the first start, and only for programs. Documents open as usual",
+          "The way on is never a button in the first question",
+          "The line in Settings goes away an hour after the try",
+          "Allowing counts for this one program in this version",
+          "With \"Only from the store\" chosen, the line stays but cannot be allowed",
+          "Known maker and checked: a mild question with Open as the main button",
+          "Known to be harmful: only Move to the bin",
+          "On a work computer the IT team decides",
+          "From a browser on a phone: Allow this once, and the browser is blocked again afterwards"
+        ],
+        "states": [
+          "Default: not opened",
+          "Details open: what is known, and the way on",
+          "Allow in settings: the stopped program",
+          "Last question: before the first start",
+          "Opened: how to take it back",
+          "Known maker: Open or Cancel",
+          "Harmful: no way on",
+          "Work computer: ask the IT team",
+          "Outside the store: allow this source once"
+        ],
+        "keyboard": [
+          "The focus starts on the safe button",
+          "Escape: does not open it",
+          "Tab stays inside the question"
+        ],
+        "phone": "The question comes up from the bottom with buttons over the full width. The ordinary form there is \"Allow this once\" for the source.",
+        "a11y": [
+          "alertdialog with title and sentence",
+          "The folder behind it cannot be reached while it is open",
+          "After closing, the focus is back on the program"
+        ],
+        "copy": [
+          "Say what happened, then what is not known: \"was not opened\", \"nobody has checked it\"",
+          "No \"virus\" unless one was found"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A sheet: programs from the browser are blocked, allow this once"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The same with the remote; the way on only in the settings"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The question of the system itself, before the first start"
+        }
+      ],
+      "alternatives": [
+        "dangerous-site-warning",
+        "connection-not-private",
+        "blocked-by-the-browser"
+      ],
+      "states": [
+        "default",
+        "details-open",
+        "allow-in-settings",
+        "last-question",
+        "opened",
+        "known-maker",
+        "harmful",
+        "work-computer",
+        "outside-the-store"
+      ],
+      "height": 680
+    },
+    {
+      "id": "send-form-again",
+      "name": "Confirm form resubmission page",
+      "usefulness": 21,
+      "idea": "Before a form goes a second time you see what you sent. The main button does not send it.",
+      "bestFor": "Reload or Back after paying, ordering, booking or sending",
+      "avoidWhen": "Your own site can answer a form with a new address. Then the question never comes",
+      "tradeoffs": {
+        "gains": [
+          "Nobody pays twice by habit",
+          "Says how to find out whether it arrived"
+        ],
+        "costs": [
+          "The browser must know a few values of the form",
+          "One more page in the way of a harmless search"
+        ]
+      },
+      "seenIn": [
+        "Google Chrome: Confirm Form Resubmission"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Browser window",
+          "Drawing of a sheet with a turning arrow",
+          "Heading: Send the form again?",
+          "One line: when it was sent and what a second time does",
+          "Up to three values that were sent: to whom, how much, for what",
+          "Do not send again, then Send a second time"
+        ],
+        "flow": [
+          "Press Reload on the page after a payment. The question comes instead.",
+          "“Do not send again” opens the list of payments: paid once.",
+          "“Send a second time” sends it, and the list says that it was paid twice and offers to cancel the second.",
+          "If no answer came the first time, the main button is “Look in payments”."
+        ],
+        "behaviour": [
+          "Show at most three values, never passwords or full card numbers.",
+          "A form that only looks something up gets a mild question with “Show the results” as the main button.",
+          "Sites should avoid this page: after a form, send people on to a new address, and give every form a number so that a second copy is refused.",
+          "After a double payment, the way back stands in the first line for as long as it works."
+        ],
+        "states": [
+          "default: sent before, a second time costs money",
+          "no-answer: nobody knows whether it arrived",
+          "just-a-search: harmless",
+          "not-sent-again: the list, paid once",
+          "sent-twice: the list, with Cancel the second",
+          "not-arrived: no payment found, pay now"
+        ],
+        "keyboard": [
+          "Tab: Back, Reload, the safe button, the other one",
+          "Enter does nothing until a button has the focus"
+        ],
+        "phone": "Values under their names, buttons over the full width, the safe one on top.",
+        "a11y": [
+          "Heading takes the focus, not a button",
+          "What was sent is a description list"
+        ],
+        "copy": [
+          "“Do not send again”, not “Cancel”: cancel what?",
+          "Say the amount and the time, not “the information you entered”",
+          "“can pay twice” only for forms that pay"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A sheet over the page with the same two buttons."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“You already paid Harbour Bakery $1,284 at 2:41. Pay again?” Only a clear yes sends it."
+        }
+      ],
+      "alternatives": [
+        "result-messages",
+        "saving-changes"
+      ],
+      "states": [
+        "default",
+        "no-answer",
+        "just-a-search",
+        "not-sent-again",
+        "sent-twice",
+        "not-arrived"
+      ],
+      "height": 660,
+      "width": "container",
+      "apps": [
+        "any",
+        "commerce",
+        "banking"
+      ]
+    },
+    {
+      "id": "look-alike-site-warning",
+      "name": "Look-alike site warning: did you mean?",
+      "usefulness": 20,
+      "idea": "The site you know and the one you got, one above the other, with the odd letters marked.",
+      "bestFor": "Addresses one or two letters away from one the person uses, in browsers and mail apps",
+      "avoidWhen": "The site is reported as dangerous. Then do not ask, stop",
+      "tradeoffs": {
+        "gains": [
+          "People see the trick themselves",
+          "The right site is one press away",
+          "Honest: the browser only guesses"
+        ],
+        "costs": [
+          "Needs to know which sites somebody uses",
+          "New honest sites with similar names are asked about once"
+        ]
+      },
+      "seenIn": [
+        "Google Chrome: “Did you mean [site name]?” and “Fake site ahead”"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Address bar with the address that was opened",
+          "Heading: Did you mean tallyroad.example?",
+          "One line: which letters differ",
+          "Two rows, each with a caption, the address in large letters with the odd ones marked, how often you were there, and a button",
+          "The known site first, with the filled button"
+        ],
+        "flow": [
+          "A link leads to an address that looks like a known one. The page asks before it loads.",
+          "“Go to this one” opens the known site.",
+          "“Open anyway” opens the other. A line on top says that it is not the known site, with a way over.",
+          "“Do not ask again” remembers the site, with Undo."
+        ],
+        "behaviour": [
+          "Compare with sites the person opened often, and with the best-known ones.",
+          "Compare how letters look: cl and d, rn and m, 1 and l, and letters of other alphabets.",
+          "Show how often and when somebody was there, and how old the site is.",
+          "Asked once for each site."
+        ],
+        "states": [
+          "default: two letters for one",
+          "foreign-letter: a letter of another alphabet",
+          "real-site: the known site opened",
+          "opened-anyway: the other one, with a note",
+          "do-not-ask-again: remembered"
+        ],
+        "keyboard": [
+          "Tab: known site, other site",
+          "Enter: open it"
+        ],
+        "phone": "Rows under each other, the button below its address. Addresses break anywhere.",
+        "a11y": [
+          "The difference is also said in words: “The letters c and l stand where a d should be”",
+          "Marks are underlined, not only coloured"
+        ],
+        "copy": [
+          "“The site you know” and “Where the link goes”",
+          "Ask, do not accuse: “Did you mean”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A sheet when a link in a message is pressed, with the two addresses."
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same check in a mail program, before the link opens."
+        }
+      ],
+      "alternatives": [
+        "dangerous-site-warning",
+        "in-between-pages"
+      ],
+      "states": [
+        "default",
+        "foreign-letter",
+        "real-site",
+        "opened-anyway",
+        "do-not-ask-again"
       ],
       "height": 660,
       "width": "container",

@@ -3,7 +3,7 @@
 
 A document with fixed parts. The timeline is filled in, and empty parts ask what belongs there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every incident that customers noticed, written within a few days.
@@ -80,3 +80,4 @@ No side list. The bar with Share stays at the top, texts of the timeline wrap.
 - [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md): Know what was decided and who does what by when, without listening to the meeting again.
 - [Follow-up actions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/follow-up-actions.md): All promised changes from all incidents, late ones first, each with a person and a date.
 - [Write a status update (editor)](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/write-an-update.md) in Service status pages: For the team: choose the stage, adapt the ready text, and see the page as readers will.
+- Alternative to [Five whys (root cause chain)](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/ask-why-five-times.md): Each answer becomes the next question, until the last cause gets an action.

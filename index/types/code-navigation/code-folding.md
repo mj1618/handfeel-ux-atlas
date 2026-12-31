@@ -3,7 +3,7 @@
 
 Arrows in the margin hide the inside of a block. One button folds everything down to the names.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long files, settings and data with many levels, and reading code for the first time.
@@ -78,3 +78,4 @@ Arrows get a larger target than they show. The level buttons and the find field 
 - [Code outline beside the code](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/symbol-outline.md): A list of all functions and classes in the file. It marks where you are; press one to go there.
 - [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md): Let people skim what there is and open only what they need.
 - [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
+- Alternative to [Block heads stay on top (sticky scroll)](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/block-heads-stay-on-top.md): The first lines of the class, function and loop you are in stay at the top while you scroll.

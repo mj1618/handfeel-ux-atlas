@@ -80,4 +80,4 @@ Choices, button, then the preview below. The shown view fills the screen, photo 
 
 - [Share from a digital ID](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/digital-id-wallet.md) in Identity verification (ID and selfie): Your ID app sends only the facts asked for, after you agree with face or PIN.
 - [Digital ID card](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-id-cards/whole-id-card.md): The whole card on the screen: photo, name, birth date, and a clock that proves it is live.
-- [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md): Ask the one thing that must be known before a person can go in.
+- [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md): Ask or say the one thing that must be known before a person can go in.

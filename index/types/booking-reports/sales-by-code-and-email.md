@@ -3,7 +3,7 @@
 
 Every discount code and every email with the tickets it brought and what it cost you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Organisers who sell through partners, newsletters and offers to earlier guests.

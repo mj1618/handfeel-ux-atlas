@@ -3,7 +3,7 @@
 
 Every open deal is a dot in its stage. The higher it stands, the longer it has not moved.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales teams with 20 to 200 open deals who go through the pipeline together.

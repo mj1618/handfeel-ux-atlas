@@ -3,7 +3,7 @@
 
 The mix by kind, country, sector or currency, beside the mix you wanted, with drift marked.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who set themselves a mix, such as 70% shares and 30% bonds, and look a few times a year if it still holds.
@@ -90,3 +90,4 @@ The bar goes under the name, over the full width. Target and difference stand on
 - [Bar chart with targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
 - [Pie and donut chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/pie-and-donut.md) in Bar and share charts: A circle cut into slices: each has its name and share beside it, the total is in the middle.
 - [Net worth overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/net-worth-overview.md): Everything you have less everything you owe, month by month, with each part below.
+- Alternative to [Rebalancing: trades back to your target](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/trades-back-to-target.md): What to sell and buy to get back to your mix, with fee, tax and the mix after it.

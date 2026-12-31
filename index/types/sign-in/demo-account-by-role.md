@@ -3,7 +3,7 @@
 
 One button per role lets you straight into a shared example. It is wiped every night, and says so.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Business software with roles: tills, booking, school, accounting. Buyers want to see it as owner and as staff.
@@ -83,3 +83,4 @@ The same list, full width. Inside, the bar takes two lines and stays above the p
 - [Sample workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
 - [Account chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- Alternative to [Browser login box (HTTP basic auth)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/browser-login-box.md): The browser itself asks for a name and password before the page loads. You design nothing.

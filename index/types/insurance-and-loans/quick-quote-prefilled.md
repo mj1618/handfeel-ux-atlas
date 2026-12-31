@@ -3,7 +3,7 @@
 
 Three answers give a price. The rest is looked up or guessed, and you correct it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a register to look things up in, and visitors who compare several insurers
@@ -75,3 +75,4 @@ The price box comes first, the answers below it.
 - [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md): Turn an email, a list or a scan into filled fields, and check them.
 - [Autofill from a chosen record](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/autofill-from-record.md) in Fields that depend on other fields: Choose a customer and their email, terms and address fill in, each still open to change.
 - Alternative to [Insurance website, quote first](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites/insurance-website-quote-first.md) in Bank and insurance websites: Pick the kind of insurance, answer two questions and see the price on the start page.
+- Alternative to [Renewal offer: last year beside this year](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/renewal-beside-last-year.md): Last year’s price and cover beside the new ones. Only what changed is shown, each with its reason.

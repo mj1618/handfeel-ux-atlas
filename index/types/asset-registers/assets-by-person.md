@@ -3,7 +3,7 @@
 
 Pick a person and see all they have. For somebody leaving it becomes a list to tick off.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: HR and IT when somebody joins or leaves, and for a yearly "is this still what you have?".

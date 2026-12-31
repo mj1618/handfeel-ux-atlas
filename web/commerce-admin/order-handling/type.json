@@ -3,7 +3,7 @@
   "name": "Orders and dispatch",
   "section": "commerce-admin",
   "job": "Get every order packed, sent and settled on time, and notice the few that need a decision.",
-  "summary": "Work through new orders: reserved money, who sends, combining, packing, serial numbers, labels, changes and stuck ones.",
+  "summary": "New orders to the end: reserved money, packing, labels, serial numbers, changes, delays, and rests that never come.",
   "usefulness": 68,
   "aka": [
     "order management",
@@ -60,7 +60,18 @@
     "serial number capture",
     "serial number scan",
     "lot number at packing",
-    "batch number capture"
+    "batch number capture",
+    "extend delivery date",
+    "delivery extension request",
+    "deadline extension for an order",
+    "ask for a later delivery date",
+    "delay notice",
+    "short close",
+    "close order short",
+    "close the rest of an order",
+    "cancel backorder",
+    "cancel remaining quantity",
+    "under-delivery tolerance"
   ],
   "tags": [
     "orders",
@@ -72,7 +83,9 @@
     "labels",
     "packing",
     "routing",
-    "serial numbers"
+    "serial numbers",
+    "delays",
+    "backorders"
   ],
   "decide": [
     {
@@ -144,6 +157,16 @@
       "if": "You must know who got which piece or batch, for guarantees or recalls",
       "use": "serial-number-per-piece",
       "because": "Each number is tied to the order, and the label waits for the last one."
+    },
+    {
+      "if": "An order cannot go out on the promised day",
+      "use": "ask-the-buyer-for-more-days",
+      "because": "The buyer agrees or takes the money back, and both know what silence means."
+    },
+    {
+      "if": "Orders went out or arrived in part, and the rest will never come",
+      "use": "close-the-rest",
+      "because": "Reports, stock and money stop waiting for it, with a reason on every line."
     }
   ],
   "compare": {
@@ -267,6 +290,22 @@
         "Numbers on goods, a scanner",
         "Works with the camera",
         "Medium: number records"
+      ],
+      "ask-the-buyer-for-more-days": [
+        "One late order",
+        "Agreeing on a new day",
+        "A few late ones",
+        "Email or messages, refunds",
+        "Very good, two buttons",
+        "Medium: two sides, end date"
+      ],
+      "close-the-rest": [
+        "Open lines of many orders",
+        "Ending what will not follow",
+        "Any, looked at weekly",
+        "Counts of sent and arrived",
+        "Good, button stays in reach",
+        "Medium: refunds, stock, purchase"
       ]
     }
   },
@@ -282,7 +321,9 @@
     "Preview of an order under its row, or in a small window from an eye icon",
     "Taking reserved money from the order page, from the list, or by itself when the parcel leaves",
     "Rules moved with arrows, by dragging, or with a number to type",
-    "Combining offered in its own page, or as a hint in the row of an order"
+    "Combining offered in its own page, or as a hint in the row of an order",
+    "The limit for small rests in percent, in pieces or as an amount",
+    "The buyer’s answer by link, in the shop account or in a chat"
   ],
   "pitfalls": [
     "One status for everything. Payment, parcels and returns change on their own, so an order can be paid, half sent and part refunded.",
@@ -300,7 +341,9 @@
     "Money that is only reserved shown as paid. The hold ends after some days, so show until when.",
     "Rules for sending that nobody can try. One wrong order of rules sends a week of parcels from the wrong place.",
     "Joining two orders because the name is the same. Compare the address too, and let a person decide when it is written differently.",
-    "Asking for serial numbers after the box is closed."
+    "Asking for serial numbers after the box is closed.",
+    "Asking for more time without saying what happens when nobody answers.",
+    "Rests of old orders that stay open for years, so stock, purchasing and open value are all wrong."
   ],
   "usedIn": [
     "logistics-screen",
@@ -319,7 +362,8 @@
     "drawers",
     "line-items",
     "stock-control/which-place-sends-first",
-    "shipments/suggested-split"
+    "shipments/suggested-split",
+    "stock-delivery-messages"
   ],
   "sources": [
     {
@@ -592,6 +636,38 @@
       "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_27093732538.html",
       "publisher": "Oracle NetSuite",
       "howUsed": "The number of serial numbers must equal the quantity packed; lots are scanned or chosen",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "16 CFR 435.2, Mail, internet, or telephone order sales",
+      "url": "https://www.law.cornell.edu/cfr/text/16/435.2",
+      "publisher": "Cornell Legal Information Institute",
+      "howUsed": "What silence means: consent for a first delay of 30 days or less, cancelled when it is longer, has no date or is a further delay.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "I can’t send the item on time",
+      "url": "https://www.vinted.com/help/4/740",
+      "publisher": "Vinted",
+      "howUsed": "The seller asks for 3 or 5 more business days; the buyer accepts or declines.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to short close multiple orders",
+      "url": "https://docs.frappe.io/erpnext/how-to-short-close-multiple-orders-in-erpnext",
+      "publisher": "Frappe",
+      "howUsed": "Tick several orders and close them; only the open rest goes, sent goods stay, and they can be opened again.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Applying tolerances and the delivery complete indicator",
+      "url": "https://learning.sap.com/courses/inventory-management-in-sap-cloud-erp/applying-tolerances-and-the-delivery-complete-indicator-1",
+      "publisher": "SAP",
+      "howUsed": "The open quantity becomes zero although not everything came, and planning no longer waits for it.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2137,6 +2213,237 @@
       "apps": [
         "commerce",
         "health"
+      ]
+    },
+    {
+      "id": "ask-the-buyer-for-more-days",
+      "name": "Ask the buyer for more days",
+      "usefulness": 36,
+      "idea": "Propose a later date with a reason. The buyer says yes or cancels, and both see what silence means.",
+      "bestFor": "Goods that come late when the buyer was promised a day, handmade work, services with a delivery date",
+      "avoidWhen": "Hundreds of orders are late for the same reason: write to all of them at once, with the same two buttons",
+      "tradeoffs": {
+        "gains": [
+          "The buyer decides, and there is proof of it",
+          "Everybody knows what happens without an answer",
+          "The new date reaches the order and the packing list by itself"
+        ],
+        "costs": [
+          "Some buyers cancel who would have waited quietly",
+          "One question and one wait for each order",
+          "What silence may mean depends on local law"
+        ]
+      },
+      "seenIn": [
+        "Vinted (the seller asks for 3 or 5 more business days, the buyer accepts or declines)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title that names the buyer, with order number and promised day",
+          "The late item with its price, and what goes out on time",
+          "New delivery date: 3 more days, 1 more week, 2 more weeks, a date field, and “I do not know the date yet”",
+          "Reason from a list, and a message that is filled in from it",
+          "Answer by: tomorrow, in two days or in three",
+          "A grey box that says what happens if nobody answers, and why",
+          "One button with the number of days in it",
+          "Beside it, live: what the buyer gets, with the old day struck out, the new day, the message, two equal buttons and the rule for silence"
+        ],
+        "flow": [
+          "Choose the new day",
+          "Choose the reason and change the message if you like",
+          "Read what silence will mean",
+          "Press “Ask for 7 more days”",
+          "The buyer says yes or cancels the late item, or the time runs out",
+          "The order takes the new day, or the money for the item goes back"
+        ],
+        "behaviour": [
+          "Silence counts as yes when it is the first time, there is a date, and the delay is 30 days or less",
+          "Silence cancels the item when the delay is longer, has no date, or it is the second time you ask",
+          "This follows the US rule for mail orders. Check the rule where you sell",
+          "Extra days count from the day that was agreed last, not from today",
+          "The new day must be later than the promised one",
+          "A message of your own is kept when the reason changes",
+          "While you wait you can remind once, or take the question back. The buyer’s link then stops working",
+          "A buyer who said yes can still cancel until the parcel leaves",
+          "Only the late item is asked about. The rest goes out as planned",
+          "Enter in the date field sets the date and does not send"
+        ],
+        "states": [
+          "Default: one more week, silence counts as yes",
+          "no-date: the day is not known, silence cancels",
+          "long-delay: 42 more days, silence cancels",
+          "second-time: asked before, silence cancels",
+          "waiting: sent, with both of the buyer’s buttons live",
+          "agreed: the buyer waits, the order has the new day",
+          "cancelled: the buyer took the money back",
+          "no-answer: the time ran out and the new day counts"
+        ],
+        "keyboard": [
+          "Tab: days, date, reason, message, answer by, button",
+          "Type a day such as “fri” or “7 jan” in the date field",
+          "Space: “I do not know the date yet”"
+        ],
+        "phone": "One column: first your question, then what the buyer gets. The buyer’s own page is one short screen with two large buttons.",
+        "a11y": [
+          "The rule for silence is announced when it changes",
+          "After sending, the focus goes to the title that says who has to act",
+          "The three quick choices are buttons with aria-pressed"
+        ],
+        "copy": [
+          "“Ask for 7 more days”, not “Submit”",
+          "“If you do not answer by Wednesday 30 December, 6 pm, we take it as yes.”",
+          "“Cancel the lamp, $139.00 back”: the amount is in the button"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The buyer gets both days, the reason and two buttons that work without signing in"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A message with two answers: wait, or money back"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Question and preview beside each other, as on a desk"
+        }
+      ],
+      "alternatives": [
+        "order-handling/change-goods-after-the-sale",
+        "returns-refunds/part-refund-the-buyer-accepts",
+        "order-handling/close-the-rest"
+      ],
+      "states": [
+        "default",
+        "no-date",
+        "long-delay",
+        "second-time",
+        "waiting",
+        "agreed",
+        "cancelled",
+        "no-answer"
+      ],
+      "height": 880,
+      "width": "full",
+      "apps": [
+        "commerce"
+      ]
+    },
+    {
+      "id": "close-the-rest",
+      "name": "Close the rest of an order",
+      "usefulness": 35,
+      "idea": "Tick lines that will never be complete and give a reason. What is open stops counting everywhere.",
+      "bestFor": "Shops and wholesalers with orders that went out or arrived only in part",
+      "avoidWhen": "Nothing has been sent yet: cancel the order instead",
+      "tradeoffs": {
+        "gains": [
+          "Lists show only what will really be sent or paid",
+          "One reason for many lines at once",
+          "Small rests need nobody at all"
+        ],
+        "costs": [
+          "A line closed too early has to be opened again",
+          "Paid lines need a refund, so payments must be connected",
+          "The limit for small rests takes some trying out"
+        ]
+      },
+      "seenIn": [
+        "ERPNext (tick orders, Close, open again later)",
+        "SAP S/4HANA Cloud (a mark “delivery completed” sets the open quantity to zero)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the number of pieces that are still open",
+          "Open or Closed at the right",
+          "Tabs: customer orders, purchase orders",
+          "A switch: close small rests by themselves, up to a percentage of the line, with how many lines that is now",
+          "A table: tick, item with order and name, ordered, sent or arrived, open, and what is known about the rest",
+          "A panel for the ticked lines: reason, tell them by email, open pieces before and after, open value before and after, money that goes back, and one button"
+        ],
+        "flow": [
+          "Read what is known about each rest",
+          "Tick the lines that will not follow, also from several orders",
+          "Choose why",
+          "Look at the pieces, the value and the money that goes back",
+          "Press “Close 2 lines”",
+          "Find them under Closed, and open one again if the goods turn up"
+        ],
+        "behaviour": [
+          "Only the rest is closed. What was sent or billed stays as it is",
+          "A reason is a must. It stands under Closed and in the email",
+          "The rest no longer counts in what is to send, reserved stock, purchase needs and open value",
+          "A customer who has paid gets the price of the rest back. For the others only the open value falls",
+          "For purchase orders the supplier can no longer bill the rest",
+          "A rest is small when open pieces divided by ordered pieces is at or under the limit. The switch is set for each kind of order, closes what fits now, and later ones as they come",
+          "Undo for 10 seconds, and “Open again” at any time",
+          "The panel is there only when something is ticked"
+        ],
+        "states": [
+          "Default: ten pieces open in customer orders, two lines ticked",
+          "nothing-ticked: the list alone",
+          "purchases: orders to suppliers that arrived in part",
+          "closed: three closed lines with their reasons",
+          "all-complete: nothing is open"
+        ],
+        "keyboard": [
+          "Tab and Space: tick lines",
+          "Arrow keys: change the tab",
+          "Enter in the panel: close the lines, or go to the missing reason"
+        ],
+        "phone": "Each line is a block with “2 of 6” at the right. Reason and button stay at the bottom of the screen while lines are ticked.",
+        "a11y": [
+          "Each tick box names the item and the order",
+          "A missing reason is said at the field, which gets the focus",
+          "After closing, the focus goes to the title with the new number"
+        ],
+        "copy": [
+          "“10 pieces are still open”",
+          "“$36.00 goes back to Theo Murphy, who has paid.”",
+          "“Close 2 lines”, never “Short close”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Blocks to tick, with the reason and the button at the bottom"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At goods-in: “The rest will not come” beside the line that was just counted"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The customer reads what will not come, why, and which amount goes back"
+        }
+      ],
+      "alternatives": [
+        "shipments/partial-fulfilment",
+        "order-handling/change-goods-after-the-sale",
+        "order-handling/ask-the-buyer-for-more-days"
+      ],
+      "states": [
+        "default",
+        "nothing-ticked",
+        "purchases",
+        "closed",
+        "all-complete"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics",
+        "accounting"
       ]
     }
   ],

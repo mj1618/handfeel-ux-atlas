@@ -3,7 +3,7 @@
 
 A tile per machine: colour, state and how long. Stopped ones stand first.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A screen on the wall and the first page for a shift lead: up to about 60 machines
@@ -81,5 +81,6 @@ Tiles become rows over the full width: name and state on the first line, reason 
 - [Floor plan with live status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/floor-plan-with-live-status.md): Machines stand where they stand in the hall, coloured by state. Press one to send somebody.
 - [Machine state timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/machine-state-timeline.md): A bar per machine across the shift shows when it ran, waited or stopped. Press a stop to say why.
 - [Status cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/status-cards.md) in Servers and services: One card per service and server, with its state, one figure and one action. Trouble comes first.
+- Alternative to [Asset tree: site, line, machine, part](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/plant-line-machine-part.md) in Asset registers: Open a site, line and machine down to the part. Faults and costs add up at every level.
 - Alternative to [Charge point status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/charge-point-status.md): Bays by site: free, in use, broken or not reachable, with power, and restart beside the broken one.
-- Alternative to [Fault with steps to fix it](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/fault-with-steps-to-fix.md): One stopped machine: what is wrong, what to try first, and who to call when it does not help.
+- Alternative to [Plant drawing with live values (process mimic)](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/plant-drawing-with-live-values.md): Tanks, pumps, valves and pipes as they are joined, each with its value. Follow a fault back to its cause.

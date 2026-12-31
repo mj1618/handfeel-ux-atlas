@@ -3,7 +3,7 @@
 
 Pick solid, gradient, picture or pattern as a small tile, and see only its settings.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Slides, diagrams, page builders and drawing tools: anywhere a shape has one fill.
@@ -82,3 +82,4 @@ The drawing stays at the top while the panel scrolls below it. Tiles and swatche
 - [Style bar at the shape](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/style-bar-at-the-shape.md): Select a shape and a small bar appears beside it: fill, line and width.
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md) in Colour pickers: Type or paste a colour code, or press the square and drag to a colour.
 - [Gradient editor with stops on a bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/gradient-stop-bar.md) in Fields for design values: The gradient lies on a bar. Press it to add a colour, drag to move one, pull it off to remove.
+- Alternative to [Swap all colours of a drawing](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/swap-all-colours.md): Every colour in the drawing stands in one list, and changing it there changes it everywhere.

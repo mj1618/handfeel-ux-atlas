@@ -3,7 +3,7 @@
 
 Names are checked against old cases first; fee, letter and first dates follow on the same page.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Law firms, agencies and advisers who must not work for both sides, and want nothing forgotten on the first day.

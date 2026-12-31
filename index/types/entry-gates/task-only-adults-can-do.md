@@ -3,7 +3,7 @@
 
 Before a shop or a link in a children’s app: a sum in words, or two buttons held at once.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps for children up to about eight, before a purchase, a link out or the settings.

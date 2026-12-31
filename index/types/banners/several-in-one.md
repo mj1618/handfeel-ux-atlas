@@ -3,7 +3,7 @@
 
 Shows only the most urgent notice. "2 more" opens the rest underneath.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where several teams or systems put up notices: payments, bank links, storage, maintenance, news.

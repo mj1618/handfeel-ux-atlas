@@ -3,7 +3,7 @@
 
 Parts down, product versions across: every difference stands out in one grid.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A product in colours, sizes or models that share most parts.

@@ -3,8 +3,8 @@
 
 Take something back, send a new one, or return the right amount of money.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: returns-refunds/return-without-an-account, returns-refunds/send-a-new-one-free, returns-refunds/refund-everyone-at-once, returns-refunds/part-refund-the-buyer-accepts, returns-refunds/new-one-before-the-old-is-back.
-12 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: refund form, refund dialog, partial refund, return request, returns portal, RMA, exchange, store credit, return label, returns processing, credit note, refund status, refund tracker, where is my refund, guest return, return without login, order lookup, withdrawal request, right of withdrawal form, partial refund offer, refund proposal, return by order number and email, settlement offer, replacement order, reship, free replacement, no-charge order, resend lost order, advance replacement, advanced exchange, instant exchange, cross-shipping, exchange now, return later, card hold, cancelled event refund, cancelled show refund, event refund, bulk refund, mass refund, postponed event, refund all orders.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: returns-refunds/return-without-an-account, returns-refunds/send-a-new-one-free, returns-refunds/refund-everyone-at-once, returns-refunds/part-refund-the-buyer-accepts, returns-refunds/pay-back-only-those-hit, returns-refunds/new-one-before-the-old-is-back.
+13 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: refund form, refund dialog, partial refund, return request, returns portal, RMA, exchange, store credit, return label, returns processing, credit note, refund status, refund tracker, where is my refund, guest return, return without login, order lookup, withdrawal request, right of withdrawal form, partial refund offer, refund proposal, return by order number and email, settlement offer, replacement order, reship, free replacement, no-charge order, resend lost order, advance replacement, advanced exchange, instant exchange, cross-shipping, exchange now, return later, card hold, cancelled event refund, cancelled show refund, event refund, bulk refund, mass refund, postponed event, refund all orders, customer remediation, bulk refund after a billing error, refund affected customers, make good affected customers, redress programme, mass correction of charges, overcharge refund.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If something was lost or broken and the customer wants it again, not the money: **Replacement order (send it again free)** (`send-a-new-one-free`). Only those lines go out again at no charge, with the reason and who pays for it.
 - If people should not wait for an exchange, and the item is worth protecting: **Advance exchange with a card hold** (`new-one-before-the-old-is-back`). The new one leaves today, and a hold on the card covers you if the old one never comes.
 - If an event or a whole date is cancelled and hundreds of buyers are waiting: **Refund or move everybody after a cancelled event** (`refund-everyone-at-once`). One offer reaches all of them, and only failed refunds need a person.
+- If your own mistake charged many customers too much: **Pay back everyone hit by an error** (`pay-back-only-those-hit`). It finds who was hit and how much each is owed, and tells only them.
 
 ## Compare
 
@@ -37,6 +38,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Return inspection | Returns desk | The parcel on the table | Yes: shelf, outlet, bin | Goods that can be worn or broken | Good, with the camera | Medium: photos, stock |
 | Refund or move everybody after a cancelled event | The organiser, then the buyers | All orders of one event | No, seats at most | Cancelled or moved events | Good, one column | High: many refunds, two sides |
 | Partial refund offer | Seller, then the buyer | An amount both agree on | No | Small faults, late work | Very good, two buttons | Medium: two sides, end date |
+| Pay back everyone hit by an error | Finance, support | A rule that finds them | No | Wrong prices, double charges | Good, better at a desk | High: many refunds, odd cases |
 | Advance exchange with a card hold | The customer, and staff | One item to exchange | Yes, at once | Exchanges that cannot wait | Very good, one decision | High: card holds, reminders |
 
 ## Options
@@ -96,7 +98,12 @@ One offer to all buyers: new date, credit or money back. Then see who answered a
 You offer part of the money. It is paid only when the buyer accepts. Best for: Small faults and late work, where the buyer might keep the goods for less: marketplaces, freelance jobs, furniture. Avoid when: You have decided to give the money anyway: refund-by-amount pays at once. To answer many requests a day, return-request-review has the same offer as one of its answers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/part-refund-the-buyer-accepts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/part-refund-the-buyer-accepts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/part-refund-the-buyer-accepts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/part-refund-the-buyer-accepts.html)
 
-### 12. Advance exchange with a card hold (`new-one-before-the-old-is-back`)
+### 12. Pay back everyone hit by an error (`pay-back-only-those-hit`)
+
+Find who was wrongly charged and by how much, settle odd cases, pay in one run, then write to them. Best for: A wrong price, a double charge, a missing discount or a fee that should not have been there. Avoid when: A few people are hit: refund them one by one.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/pay-back-only-those-hit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/pay-back-only-those-hit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/pay-back-only-those-hit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/pay-back-only-those-hit.html)
+
+### 13. Advance exchange with a card hold (`new-one-before-the-old-is-back`)
 
 The new one leaves today; a hold on the card is charged only if the old one does not come back. Best for: Wrong sizes, faulty devices and anything people need every day, from shops that can hold money on a card. Avoid when: The item is cheap enough to send without a hold, or your payment service cannot hold money long enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/new-one-before-the-old-is-back.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/new-one-before-the-old-is-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/new-one-before-the-old-is-back-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/new-one-before-the-old-is-back.html)
@@ -119,6 +126,8 @@ The new one leaves today; a hold on the card is charged only if the old one does
 - Sending something again without a link to the first order. Nobody sees that it is the third time.
 - A hold on a card that runs out before the last day to return. Ask your payment service how long it stands, and renew it or shorten the time.
 - A refund for hundreds of buyers without looking at the balance first, or without a list of those that failed.
+- Announcing a mistake before the refunds are out. Everybody asks, and nobody can answer.
+- Paying back somebody whose bank is already taking the money back.
 
 ## Test results
 

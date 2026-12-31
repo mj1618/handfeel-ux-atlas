@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danger level today: fire and avalanche</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; }
+  .wp { max-width: 1000px; margin: 0 auto; padding: 24px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .top .ui-field { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; } .top .ui-select { min-width: 190px; }
+  .now { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 56px; align-items: start; }
+  .sign { display: grid; justify-items: center; text-align: center; } .sign svg { width: 100%; max-width: 440px; height: auto; } .sign text { font-size: 13px; font-weight: 600; text-anchor: middle; } .sign .hand { transform-origin: 200px 200px; transition: rotate 500ms var(--ease-out); } .sign h1 { font-size: 40px; line-height: 48px; letter-spacing: -.02em; font-weight: var(--fw-strong); margin-top: 6px; } .sign .day { font-size: var(--fs-14); color: var(--text-muted); } .sign .msg { font-size: var(--fs-16); line-height: 24px; max-width: 40ch; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin-bottom: 8px; }
+  .may { padding: 0; list-style: none; border-top: 1px solid var(--line); } .may li { display: grid; grid-template-columns: minmax(0, 1fr) 136px; gap: 12px; align-items: center; min-height: 46px; padding: 8px 0; border-bottom: 1px solid var(--line); } .may span:last-child { display: flex; gap: 6px; align-items: center; justify-content: flex-start; font-weight: var(--fw-medium); max-width: 160px; } .may .ui-icon { flex: none; } .may .no { color: var(--bad); }
+  .days { display: grid; gap: 4px; } .d { display: grid; grid-template-columns: 32px 108px minmax(0, 1fr); align-items: center; min-height: 44px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; min-width: 0; } .d i { align-self: stretch; background: var(--l); border-right: 1px solid var(--line-press); } .d b, .d span { padding-inline: 10px; } .d b { font-weight: var(--fw-strong); overflow-wrap: anywhere; grid-column: 3; padding-left: 0; } .d span { font-size: var(--fs-13); color: var(--text-muted); } .d:hover { background: var(--wash-1); } .d[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); } .d:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .low { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; } .map { width: 100%; height: auto; display: block; } .map g { cursor: pointer; } .map path { stroke: var(--surface); stroke-width: 3; fill: var(--l); } .map g.is-on path { stroke: var(--text); } .map text { font-size: 13px; font-weight: 600; text-anchor: middle; fill: var(--ink); } .map .l4 text { fill: var(--paper); }
+  .l0 { --l: var(--g0); } .l1 { --l: var(--g1); } .l2 { --l: var(--g2); } .l3 { --l: var(--g3); } .l4 { --l: var(--g4); } .l5 { --l: var(--g5); }
+  .say { font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 760px) { .wp { padding: 16px 16px 32px; gap: 20px; } .now, .low { grid-template-columns: minmax(0, 1fr); } .top .ui-segment, .top .ui-field, .top .ui-select { width: 100%; } .top .ui-segment button { flex: 1; } .sign h1 { font-size: 34px; line-height: 42px; } }
+  @media (prefers-reduced-motion: reduce) { .sign .hand { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wp">
+  <header class="top"><span class="ui-segment" role="group" aria-label="Danger" id="kind"><button type="button" aria-pressed="true" data-value="fire">Bushfire</button><button type="button" aria-pressed="false" data-value="snow">Avalanche</button></span><div class="ui-field"><label class="ui-label" for="area">District</label><span class="ui-select"><select id="area"></select></span></div></header>
+  <div id="note" hidden></div>
+  <div class="now"><section class="sign" aria-live="polite"><div id="dial"></div><p class="day" id="day"></p><h1 id="word"></h1><p class="msg" id="msg"></p><p class="msg ui-muted" id="todo"></p></section><section aria-labelledby="mh"><h2 id="mh"></h2><ul class="may" id="may"></ul></section></div>
+  <div class="low"><section aria-labelledby="dh"><h2 id="dh">Next days</h2><div class="days" id="days" role="group" aria-label="Day"></div></section><section aria-labelledby="gh"><h2 id="gh"></h2><div id="map"></div></section></div>
+  <p class="say" id="say"></p>
+</main>
+<script>
+/* The colours of the levels mean the same in every theme, so they do not come from the theme. */
+const RGB = { fire: [[255, 255, 255], [122, 190, 92], [252, 214, 72], [244, 142, 50], [150, 20, 36]], snow: [[255, 255, 255], [190, 226, 110], [252, 234, 80], [250, 156, 50], [204, 44, 34], [96, 16, 28]] };
+const root = document.documentElement.style; for (const [k, c] of [['--ink', [30, 24, 12]], ['--paper', [255, 255, 255]]]) root.setProperty(k, `rgb(${c})`);
+const $ = (id) => document.getElementById(id), st = ui.state, today = ui.date.today(), Y = 'Allowed', N = 'Banned', P = 'With a permit';
+const K = {
+  fire: { who: 'What is allowed', words: ['No rating', 'Moderate', 'High', 'Extreme', 'Catastrophic'], msg: ['No special care needed. Fires can still happen.', 'Plan and prepare.', 'Be ready to act.', 'Take action now to protect your life and property.', 'For your survival, leave bushfire risk areas.'],
+    todo: ['Check back before you light a fire. A new rating comes every day at 4 pm.', 'Stay up to date and know what you will do if there is a fire.', 'Decide now what you will do if a fire starts, and where you will go. Keep your phone charged.', 'Check your bushfire plan. If your home is not ready for the worst, go to a safer place before a fire comes near.', 'Go to a safer place early in the morning or the night before. Do not wait until you see smoke.'],
+    may: [['Gas barbecue at home', [Y, Y, Y, N, N]], ['Campfire or charcoal', [Y, Y, P, N, N]], ['Burning garden waste', [P, P, N, N, N]], ['Welding and grinding outdoors', [Y, Y, P, N, N]], ['Walks in the forest', [Y, Y, Y, 'Better not', 'Forest closed']]],
+    areas: [['Harrow Bay', [2, 0, 1, 2, 3, 4], 'M150 168 L262 150 L330 176 L318 214 L236 236 L160 226Z', 240, 192], ['Northfield plains', [3, 1, 1, 2, 4, 4], 'M70 18 L230 10 L250 74 L150 96 L62 84Z', 156, 52], ['Pellrowe', [1, 0, 1, 2, 3, 3], 'M62 84 L150 96 L150 168 L160 226 L58 214 L40 140Z', 98, 152], ['Hollis valley', [2, 0, 1, 2, 3, 4], 'M250 74 L230 10 L380 22 L392 92 L330 176 L262 150Z', 312, 86], ['Middle ranges', [2, 0, 1, 2, 3, 4], 'M150 96 L250 74 L262 150 L150 168Z', 203, 122]], src: 'Ratings are for a whole district and run from midnight to midnight.' },
+  snow: { who: 'Where you can go', words: ['No rating', 'Low', 'Moderate', 'Considerable', 'High', 'Very high'], msg: ['No snow report today.', 'Generally stable conditions.', 'Danger on certain steep slopes.', 'Dangerous. One person can be enough to set off an avalanche.', 'Very dangerous. Avalanches come down by themselves.', 'Extraordinary danger. Stay in the valley.'],
+    todo: ['Ask at the valley station before you go up.', 'Watch out on very steep slopes and take your safety gear.', 'Choose your slopes with care. Often there are no signs of danger, but that does not mean it is safe.', 'Look for new avalanches, cracks and a dull “whumpf” in the snow. Stay off steep slopes unless you can judge them.', 'Stay on open runs. Keep away from steep slopes and from the ground below them.', 'Do not go up. Follow the instructions in the village.'],
+    may: [['Open, marked runs', [Y, Y, Y, Y, 'Only some', 'Closed']], ['Signed winter paths', [Y, Y, Y, 'Ask first', 'Only some', 'Closed']], ['Off the marked runs', [Y, 'With care', 'With care', 'With a guide', 'Better not', 'Better not']], ['Road to Upper Varn', [Y, Y, Y, Y, 'May close', 'Closed']]],
+    areas: [['Varn valley', [3, 3, 4, 3, 2, 2], 'M120 90 L260 70 L300 150 L240 216 L110 200Z', 200, 146], ['Upper Varn', [4, 4, 5, 4, 3, 2], 'M60 20 L250 12 L260 70 L120 90 L50 84Z', 158, 50], ['Sella ridge', [3, 3, 3, 3, 2, 2], 'M250 12 L384 30 L390 160 L300 150 L260 70Z', 326, 88]], src: 'Ratings run until 5 pm. The next report comes at 5 pm.' } };
+let kind = st === 'avalanche' ? 'snow' : 'fire', area = 0, day = { 'worst-day': 5, 'no-rating': 1 }[st] || 0;
+const name = (i) => { const d = ui.date.addDays(today, i); return i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : ui.date.DAYS[d.getDay()]; }, md = (i) => { const d = ui.date.addDays(today, i); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const pt = (r, a) => { const t = Math.PI * (1 - a); return [200 + r * Math.cos(t), 200 - r * Math.sin(t)].map((x) => x.toFixed(1)).join(' '); };
+/* the half circle: one part for each level, the hand in the middle of today's */
+function dial() { const w = K[kind].words, n = w.length - 1; $('dial').innerHTML = `<svg viewBox="0 0 400 236" role="img" id="dialsvg">${Array.from({ length: n }, (_, i) => { const a = i / n, b = (i + 1) / n, mid = (a + b) / 2, [x, y] = pt(142, mid).split(' '), rot = (mid - .5) * 180, dark = kind === 'fire' ? i === 3 : i >= 3; return `<path class="l${i + 1}" d="M${pt(192, a)}A192 192 0 0 1 ${pt(192, b)}L${pt(92, b)}A92 92 0 0 0 ${pt(92, a)}Z" fill="var(--l)" stroke="var(--surface)" stroke-width="4"/><text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" dy="4" fill="var(${dark ? '--paper' : '--ink'})">${kind === 'snow' ? `<tspan style="font-size:26px">${i + 1}</tspan>` : w[i + 1]}</text>`; }).join('')}<rect x="10" y="208" width="98" height="24" rx="4" fill="var(--paper)" stroke="var(--line-field)"/><text x="59" y="225" fill="var(--ink)">No rating</text><g class="hand" id="hand"><path d="M192 200L200 78l8 122z" fill="var(--text)"/></g><circle cx="200" cy="200" r="13" fill="var(--text)"/></svg>`; }
+function areas() { $('area').innerHTML = K[kind].areas.map(([n], i) => `<option value="${i}">${n}</option>`).join(''); $('area').value = area; RGB[kind].forEach((c, i) => root.setProperty('--g' + i, `rgb(${c})`)); document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === kind)); dial(); }
+function draw() { const k = K[kind], a = k.areas[area], l = a[1][day], n = k.words.length - 1, bad = (x) => [N, 'Closed', 'Forest closed'].includes(x);
+  $('hand').style.rotate = l ? `${((l - .5) / n - .5) * 180}deg` : '-102deg'; $('dialsvg').setAttribute('aria-label', `Scale from ${k.words[1]} to ${k.words[n]}. The hand points to ${k.words[l]}.`);
+  $('day').textContent = `${a[0]}, ${name(day).replace('To', 'to')} ${md(day)}`; $('word').textContent = (kind === 'snow' && l ? `${l} ` : '') + k.words[l]; $('msg').textContent = k.msg[l]; $('todo').textContent = k.todo[l]; $('mh').textContent = `${k.who} ${day < 2 ? name(day).toLowerCase() : 'on ' + name(day)}`;
+  $('may').innerHTML = k.may.map(([t, v]) => { const x = v[l]; return `<li><span>${t}</span><span class="${bad(x) ? 'no' : ''}">${ui.icon(bad(x) ? 'x-circle' : x === Y ? 'check' : 'alert', 'sm')}${x}</span></li>`; }).join('');
+  $('days').innerHTML = a[1].map((v, i) => `<button class="d l${v}" type="button" data-d="${i}" aria-pressed="${i === day}"><i></i><span>${i < 2 ? name(i) : name(i).slice(0, 3) + ' ' + md(i)}</span><b>${kind === 'snow' ? v + ' ' : ''}${k.words[v]}</b></button>`).join('');
+  $('gh').textContent = `All districts ${day < 2 ? name(day).toLowerCase() : 'on ' + name(day)}`; const order = k.areas.map((x, i) => [x, i]).sort((x, y) => (x[1] === area) - (y[1] === area));
+  $('map').innerHTML = `<svg class="map" viewBox="30 0 372 244" role="img" aria-label="${k.areas.map((x) => `${x[0]}: ${k.words[x[1][day]]}`).join('. ')}">${order.map(([x, i]) => { const v = x[1][day], dark = kind === 'fire' ? v === 4 : v >= 4; return `<g class="l${v} ${i === area ? 'is-on' : ''}" data-a="${i}"><path d="${x[2]}"/><text x="${x[3]}" y="${x[4]}" style="fill:var(${dark ? '--paper' : '--ink'})">${x[0]}<tspan x="${x[3]}" dy="17" style="font-weight:400">${k.words[v]}</tspan></text></g>`; }).join('')}</svg>`;
+  $('say').textContent = `${k.src} Later days may still change. Example data for invented districts. What is banned is set by your own fire or snow service.`; }
+$('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; area = 0; day = 0; $('note').hidden = true; areas(); draw(); }); $('area').addEventListener('change', (e) => { area = +e.target.value; draw(); });
+$('days').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; day = +b.dataset.d; draw(); document.querySelector(`[data-d="${day}"]`).focus({ preventScroll: true }); });
+$('map').addEventListener('click', (e) => { const g = e.target.closest('[data-a]'); if (!g) return; area = +g.dataset.a; $('area').value = area; draw(); });
+const note = { 'got-worse': ['bad', 'trend-up', 'Raised from Moderate to High at 9:10 am', 'The wind turned to the north earlier than expected. Campfires now need a permit.'], offline: ['warn', 'offline', 'No connection since 7 am', 'The level may have gone up. Ask your fire service before you light a fire.'] }[st];
+if (note) { $('note').hidden = false; $('note').innerHTML = `<div class="ui-alert ui-alert--${note[0]}">${ui.icon(note[1])}<div class="ui-alert__body"><p class="ui-alert__title">${note[2]}</p><p>${note[3]}</p></div></div>`; }
+areas(); draw();
+</script>
+</body>
+</html>

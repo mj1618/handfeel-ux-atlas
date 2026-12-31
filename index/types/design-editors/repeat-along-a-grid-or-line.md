@@ -3,7 +3,7 @@
 
 Make one, get many: in rows and columns, round a circle or along a line. Change one, all change.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Labels on a sheet, seats, patterns, fence posts, dials, product walls.
@@ -78,4 +78,5 @@ The sheet on top, the choice and the fields below. Grips have 44 px to press.
 
 - [Spacing handles (smart selection)](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/spacing-handles.md): Drag the bar between two pictures and all gaps change. Drag a dot to swap places.
 - [Flip and mirror](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/flip-and-mirror.md): Two buttons turn a picture left to right or top to bottom. A drawn line makes a mirrored copy.
+- Alternative to [Text along a curve](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/text-along-a-curve.md): Text follows an arc, a ring or a wave; one grip bends the line, one slides the words along it.
 - Alternative to [Seamless pattern editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/tile-that-repeats.md): Draw on one tile while its copies change around it. What crosses an edge comes in at the other side.

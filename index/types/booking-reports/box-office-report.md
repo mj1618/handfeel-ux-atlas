@@ -3,7 +3,7 @@
 
 One row for each date: sold, seats left and takings with a running total. Open it for each price.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Theatres, course providers and venues with many dates and the same few prices.

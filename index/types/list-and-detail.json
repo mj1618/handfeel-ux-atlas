@@ -3,7 +3,7 @@
  "name": "List with detail and split views",
  "section": "app-shells",
  "job": "Go through many items and look closely at one, without going back and forth.",
- "summary": "Two or three panes, a side peek over a table, movable dividers, docked windows, a card that grows into its page.",
+ "summary": "Two or three panes, panels that slide left, side peek, movable dividers, docked windows, a card that grows.",
  "usefulness": 86,
  "aka": [
   "master-detail",
@@ -27,7 +27,18 @@
   "container transform",
   "zoom transition",
   "hero animation",
-  "expanding card"
+  "expanding card",
+  "sliding panels",
+  "panel set",
+  "stacked panels",
+  "blades",
+  "blade navigation",
+  "drill-in panels",
+  "drill-down columns",
+  "Miller columns",
+  "stacked notes",
+  "sliding panes",
+  "push panels"
  ],
  "tags": [
   "layout",
@@ -35,7 +46,9 @@
   "list",
   "record details",
   "inbox",
-  "multitasking"
+  "multitasking",
+  "drill-down",
+  "linked records"
  ],
  "decide": [
   {
@@ -67,6 +80,11 @@
    "if": "Items are chosen by their picture and then need the whole page",
    "use": "grows-into-its-page",
    "because": "The movement shows where the page came from, and going back lands on the same card."
+  },
+  {
+   "if": "Records lead to other records, and people go several steps deep",
+   "use": "lists-that-slide-left",
+   "because": "Each step opens beside the last one, so the way back is always in sight."
   },
   {
    "if": "You are not sure",
@@ -131,6 +149,14 @@
     "Any",
     "Very good, one card wide",
     "Movement that is slow or everywhere"
+   ],
+   "lists-that-slide-left": [
+    "The last few steps",
+    "1, in the panel before",
+    "Two lines a row",
+    "720 px for two panels",
+    "One panel, named way back",
+    "Many strips after five steps"
    ]
   }
  },
@@ -142,7 +168,8 @@
   "Lines, a tint or a gap between the panes",
   "Look of the divider: a line, a grip, or only on hover",
   "Open the first item, or open nothing until somebody chooses",
-  "Mark as read at once, after a second, or by hand"
+  "Mark as read at once, after a second, or by hand",
+  "Older panels as strips, or simply out of sight to the left"
  ],
  "pitfalls": [
   "The list jumps back to the top or loses its filter after closing an item. Keep scroll, filter and selection.",
@@ -158,7 +185,8 @@
   "On a phone the browser's Back leaves the app instead of closing the open item. Make opening an item a step in the history.",
   "Coming back to a half-written reply puts the cursor before the first word, and the next words land in the wrong place. Put it after the last word.",
   "A table loses its sorting on a phone together with its column heads. Offer the order as a menu.",
-  "A movement on every change of page. Keep it for a card and its own page, about 300 ms, and drop it when less motion is asked for."
+  "A movement on every change of page. Keep it for a card and its own page, about 300 ms, and drop it when less motion is asked for.",
+  "Panels that open further and further right until people scroll sideways through a row of half-cut ones. Show whole panels, and strips for the rest."
  ],
  "usedIn": [
   "page-examples/help-desk-screen",
@@ -178,7 +206,8 @@
   "app-shells",
   "cards",
   "card-grids",
-  "back-and-history"
+  "back-and-history",
+  "side-panels"
  ],
  "sources": [
   {
@@ -274,6 +303,33 @@
    "url": "https://developer.chrome.com/docs/web-platform/view-transitions/same-document",
    "publisher": "Chrome for Developers",
    "howUsed": "Parts with the same name travel, the rest fades. A name may exist only once at a time.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Announcing Azure Portal general availability",
+   "url": "https://azure.microsoft.com/en-us/blog/announcing-azure-portal-general-availability/",
+   "publisher": "Microsoft",
+   "product": "Azure portal",
+   "howUsed": "Panels called blades open one beside the other; scrolling sideways through them was named as something to improve.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Tabs",
+   "url": "https://obsidian.md/help/tabs",
+   "publisher": "Obsidian",
+   "product": "Obsidian",
+   "howUsed": "Stacked tabs: notes slide over each other and leave their names in sight.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Change how folders are displayed in the Finder",
+   "url": "https://support.apple.com/guide/mac-help/change-how-folders-are-displayed-in-the-finder-mchldaafb302/mac",
+   "publisher": "Apple",
+   "product": "macOS Finder",
+   "howUsed": "Column view: each level in a column of its own, with a preview at the end.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1136,6 +1192,135 @@
     646
    ],
    "previewPhone": "web/app-shells/list-and-detail/previews/docked-side-work-phone.jpg"
+  },
+  {
+   "id": "lists-that-slide-left",
+   "name": "Panels that slide left as you go deeper",
+   "usefulness": 24,
+   "idea": "Each press opens a panel at the right. Older ones slide left and stay as thin strips.",
+   "bestFor": "Records that lead to other records, several steps deep: enquiry, cottage, booking, guest.",
+   "avoidWhen": "People go only one step deep, or work mostly on a phone. Two panes are easier there.",
+   "tradeoffs": {
+    "gains": [
+     "The way you came stays in sight, so nobody gets lost",
+     "Any depth, with the same panel each time",
+     "The one before stays open beside the new one, for comparing"
+    ],
+    "costs": [
+     "Needs a wide window to show more than one panel",
+     "After five steps the strips are hard to tell apart",
+     "Everything moves with each press, and some people dislike that"
+    ]
+   },
+   "seenIn": [
+    "Azure portal (blades)",
+    "Obsidian (stacked tabs)",
+    "macOS Finder (columns)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Panels of the same width, as many as fit: three at 1280 px",
+     "Head of a panel: name, one line about it, and a close button",
+     "The pressed row stays marked in the panel it is in",
+     "Strips 44 px wide for panels that have slid aside, with their name written downwards",
+     "On a phone one panel, with “‹ Millrace Cottage” on top"
+    ],
+    "flow": [
+     "Press Ines Carvalho in the list. Her enquiry opens beside it",
+     "Press Millrace Cottage, then the booking of 18 August. The list becomes a strip",
+     "Press the strip “Enquiries”. The list is back, with the row still marked",
+     "Press another row. Everything to the right of it closes, and the new panel opens"
+    ],
+    "behaviour": [
+     "A new panel opens at the right of the one it was pressed in, and closes all that stood there",
+     "No panel is ever cut in half: the number that fits decides the width",
+     "At most five strips. The first panel always has one",
+     "Something that is already open further left is shown there, not opened twice",
+     "A change in one panel shows in all others at once",
+     "Each open panel is a step in the browser’s history and stands in the address, so Back closes the last one and a link opens them all",
+     "Closing a panel closes those that came from it",
+     "Scroll and typed notes stay in each panel, also as a strip",
+     "The movement takes under a third of a second, and there is none when less motion is asked for"
+    ],
+    "states": [
+     "Four open, one of them a strip",
+     "Only the list",
+     "Five deep",
+     "Slid back to the start",
+     "Deleted meanwhile",
+     "Nothing found"
+    ],
+    "keyboard": [
+     "Up and Down go through the rows of a panel",
+     "Right or Enter opens the row and goes into the new panel",
+     "Left goes back to the row it came from",
+     "Escape closes the last panel"
+    ],
+    "phone": "One panel at a time. The way back names the panel before it, and the browser’s Back does the same.",
+    "a11y": [
+     "Each panel is a region named by its heading",
+     "Rows say whether their panel is open",
+     "A new panel is announced with its name. The focus goes there only with the keyboard or on a phone",
+     "The strips are buttons: “Show Enquiries”"
+    ],
+    "copy": [
+     "Panels are named after the thing, not “Details”",
+     "“Millrace Cottage is already open, further left”",
+     "“Idris Pell has deleted this enquiry”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One screen after another; swiping back closes the last"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Two panels upright, three across"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Columns as in a file window, each one level deeper"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Columns moved with left and right on the remote"
+    }
+   ],
+   "alternatives": [
+    "two-panes",
+    "three-panes",
+    "back-and-history"
+   ],
+   "states": [
+    "default",
+    "list-only",
+    "five-deep",
+    "slid-back",
+    "deleted-meanwhile",
+    "nothing-found"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any",
+    "commerce",
+    "property",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/app-shells/list-and-detail/lists-that-slide-left.html",
+   "preview": "web/app-shells/list-and-detail/previews/lists-that-slide-left.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/app-shells/list-and-detail/previews/lists-that-slide-left-phone.jpg"
   }
  ],
  "created": "2026-12-28",

@@ -4,7 +4,7 @@
 Name places and people the way a carrier needs them, without mistakes that cost money.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-12 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: airport picker, airport autocomplete, where to field, airport or city picker, autosuggest place field, station picker, passenger details, passenger details form, guest details, travel booking form, lead guest, travel companions, passport scan, event checkout, ticket booking, ticket purchase, buy tickets, special assistance, passenger assistance, wheelchair request, accessibility support for a trip, travel assistance request, assistance request form, pet travel booking, add a pet to a booking, travel with a pet, animal in cabin, dog on a plane, pet carrier size check, pet request.
+13 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: airport picker, airport autocomplete, where to field, airport or city picker, autosuggest place field, station picker, passenger details, passenger details form, guest details, travel booking form, lead guest, travel companions, passport scan, event checkout, ticket booking, ticket purchase, buy tickets, special assistance, passenger assistance, wheelchair request, accessibility support for a trip, travel assistance request, assistance request form, pet travel booking, add a pet to a booking, travel with a pet, animal in cabin, dog on a plane, pet carrier size check, pet request, infant booking, lap infant, infant on lap, bassinet request, travel with a baby, add an infant to a booking, baby cot request, flying with a baby.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If which seat it is matters, as in a theatre or cinema: **Seats first, then pay on one page** (`seats-first-then-pay`). The plan is the page. Everything else is one short sheet.
 - If the event is free: **Free ticket in one step** (`free-ticket-in-one-step`). No basket, card or clock. Name, email, done.
 - If somebody wants to bring a dog, a cat or a bird: **Take an animal along** (`take-an-animal-along`). Size and weight answer first, and a request is never mistaken for a place.
+- If somebody travels with a baby under 2: **Travel with a baby** (`travel-with-a-baby`). The age on the day of each flight decides between lap and seat, and the cot is shown as a request.
 
 ## Compare
 
@@ -38,6 +39,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Several airports in one field | Several places | One city | Finding a lower price | Yes, as a sheet | Too much to read |
 | Special assistance request | Help at each place | None, only ticks | Needing help on the way | Yes | A place that never answers |
 | Take an animal along | Animal, weight, carrier | Four numbers | Saying what fits, and why | Yes | Taking a request for a place |
+| Travel with a baby | Birth date, lap or seat, cot | Birth date and weight | Lap or seat, flight by flight | Yes | Second birthday during the trip |
 
 ## Options
 
@@ -101,6 +103,11 @@ Go through the trip place by place, tick the help you need, then see who confirm
 Weight and carrier size decide between cabin, hold or not at all; then price, papers and an answer from staff. Best for: Airlines, coaches, ferries and hotels that take animals by request. Avoid when: Animals always travel free and need no place, as on many local trains.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/take-an-animal-along.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/take-an-animal-along.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/take-an-animal-along-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/take-an-animal-along.html)
 
+### 13. Travel with a baby (`travel-with-a-baby`)
+
+The birth date says for each flight: lap or own seat. Then cot, pram and food, and what is confirmed. Best for: Airlines, coaches and trains where the smallest travel without a seat. Avoid when: Babies are free and need nothing, as on local trains. One line in the passenger list is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/travel-with-a-baby.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/travel-with-a-baby.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/travel-with-a-baby-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/travel-with-a-baby.html)
+
 ## Pitfalls
 
 - A place that was typed but not chosen, and is taken for something else. Choose the only match, or ask.
@@ -116,6 +123,8 @@ Weight and carrier size decide between cabin, hold or not at all; then price, pa
 - Asking for details of every guest when one name will do.
 - Fees that appear on the last page.
 - One field “Special needs” at the end. Nobody knows what to write, and nobody confirms it.
+- Asking “Is it a baby?” instead of the birth date. Who is 1 on the way out can be 2 on the way back.
+- A cot shown as booked while it is only asked for.
 
 ## Often used with it
 

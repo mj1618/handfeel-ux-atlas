@@ -218,15 +218,15 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Bring a copy up to date with its original `sync-copy-with-original` | component | 22 | built | `versions-suggestions` | 1 of 3 | A copy or fork lags behind its source: see what is new there and take it in |
 | Ask for a record to be handed to you `ask-for-record-handover` | flow | 21 | mapped |  | 0 of 2 | You find a case somebody else owns and ask for it with a note; the owner hands it over or says no |
 | Invert selection `invert-selection` | element | 21 | mapped |  | 0 of 0 | Swap what is chosen and what is not |
-| Line-up on the pitch `line-up` | component | 21 | mapped |  | 0 of 2 | Players in their places, with ratings |
-| Air, pollen and UV levels `air-and-sun` | component | 20 | mapped |  | 0 of 8 | Today's level in a word and colour, with advice by group and the days ahead |
+| Line-up on the pitch `line-up` | component | 21 | built | `sports-fixtures` | 1 of 2 | Players in their places, with ratings |
+| Air, pollen and UV levels `air-and-sun` | component | 20 | built | `weather-forecasts` | 1 of 8 | Today's level in a word and colour, with advice by group and the days ahead |
 | Consolidate ranges `consolidate-ranges` | component | 20 | mapped |  | 0 of 0 | Sum tables of the same shape from several sheets into one |
 | Statistical analysis dialog `data-analysis-dialog` | component | 20 | mapped |  | 0 of 0 | Choose a test, the data and a place, and get a table of results |
 | Picture difference `image-diff` | component | 20 | built | `software-testing` | 1 of 4 | Shows where two versions of a picture differ. Hides near the before and after slider |
 | Links to other workbooks `linked-workbook-links` | component | 20 | built | `linked-project-files` | 1 of 3 | See which other files feed this sheet, then refresh, change or cut a link |
 | Record over several lines `multi-line-record` | component | 20 | mapped |  | 1 of 2 | Each record takes two or three lines of a wide table |
-| Table at an earlier time `table-time-travel` | component | 20 | mapped |  | 0 of 3 | See all rows as they were on a chosen day. Hides near versions of one record |
-| Weather of several places `weather-places` | screen | 20 | mapped |  | 0 of 2 | Each saved place with now, high and low |
+| Table at an earlier time `table-time-travel` | component | 20 | built | `change-history` | 1 of 4 | See all rows as they were on a chosen day. Hides near versions of one record |
+| Weather of several places `weather-places` | screen | 20 | built | `weather-forecasts` | 1 of 2 | Each saved place with now, high and low |
 | Biggest movers `market-movers` | component | 18 | mapped |  | 0 of 2 | Those that rose, fell or traded most today |
 | Take data offline and sync back `offline-editing-checkout` | flow | 18 | mapped |  | 0 of 2 | Copy a part of shared data to work without a connection, then send the changes back |
 | Paste options `paste-special` | component | 18 | mapped |  | 0 of 2 | Choose what of the copied cells to keep |

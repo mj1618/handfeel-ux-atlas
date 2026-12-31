@@ -3,7 +3,7 @@
 
 Everything useful gives points; a bar shows how many are left to the next level.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with several useful actions of different size, where one badge each would be too much.

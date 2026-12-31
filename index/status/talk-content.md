@@ -615,7 +615,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Press kit builder `press-kit-builder` | screen | 21 | mapped |  | 0 of 0 | Photos, facts, quotes |
 | Cook with what I have `recipe-finder` | flow | 21 | built | `meal-planners` | 1 of 4 | Find a recipe from what is in the house |
 | Screen playlist planner `signage-scheduler` | screen | 21 | mapped |  | 0 of 0 | Decide what public screens show and when |
-| Audio description track switch `audio-description-track-switch` | element | 20 | mapped |  | 0 of 0 | Turns on a spoken description of scenes |
+| Audio description track switch `audio-description-track-switch` | element | 20 | built | `media-players` | 1 of 1 | Turns on a spoken description of scenes |
 | Numbered captions `automatic-captions-with-numbers` | component | 20 | mapped |  | 0 of 2 | Gives figures and tables a caption whose number stays right when things move |
 | Radio or show schedule `broadcast-schedule` | page | 20 | mapped |  | 0 of 1 | When each show is on |
 | Call forwarding settings `call-forwarding` | component | 20 | mapped |  | 0 of 3 | Send incoming calls to another number: always, when busy or when nobody answers |
@@ -625,7 +625,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | File check report `file-validation-report` | component | 20 | mapped |  | 0 of 2 | Checks one file against its format and lists what is broken, to read or save |
 | Heading numbering `heading-numbering` | component | 20 | mapped |  | 0 of 2 | Give each heading level its own number pattern that counts by itself through the document |
 | Help page fault finder `help-page-fault-finder` | page | 20 | built | `content-screen` | 1 of 3 | Lists help pages that are outdated, wrong or incomplete, worst first, with the proof |
-| My teams `live-sport-feed` | page | 20 | mapped |  | 0 of 0 | Scores and news of teams you follow |
+| My teams `live-sport-feed` | page | 20 | built | `sports-fixtures` | 1 of 1 | Scores and news of teams you follow |
 | Highlights reel `match-highlights` | screen | 20 | mapped |  | 0 of 0 | Go through the key moments of a match |
 | Review found details `metadata-match-review` | component | 20 | mapped |  | 0 of 3 | Shows details found online for a book or song beside your own, to take or keep field by field |
 | Moderator team and rights `moderator-team-list` | screen | 20 | mapped |  | 0 of 2 | Who looks after a community, and what each of them may do |
@@ -633,11 +633,11 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Peer review `peer-review` | flow | 20 | mapped |  | 0 of 1 | Learners read and mark each other's work |
 | Pick your own roles `pick-your-own-roles` | component | 20 | mapped |  | 0 of 2 | Members choose interests or topics and get the matching label and rooms |
 | Podcast episode manager `podcast-manager` | screen | 20 | mapped |  | 0 of 0 | Upload episodes, write notes, see plays |
-| Proofing language for a text `proofing-language-picker` | element | 20 | mapped |  | 0 of 3 | Say which language a passage is in, so spelling and hyphens follow it |
+| Proofing language for a text `proofing-language-picker` | element | 20 | built | `writing-help` | 1 of 3 | Say which language a passage is in, so spelling and hyphens follow it |
 | Section break ornament `section-break-ornament` | component | 20 | built | `dividers` | 1 of 1 | Small mark between scenes or parts of a text |
 | Text encoding picker `text-encoding-picker` | component | 20 | built | `imports-exports` | 1 of 3 | Choose the character set when text shows wrong signs |
 | Translation word count and cost `translation-cost-report` | screen | 20 | mapped |  | 0 of 2 | Counts new, similar and repeated words of a job and what they cost |
-| Two-pane file transfer `two-pane-file-transfer` | screen | 20 | mapped |  | 0 of 0 | Local and far files side by side |
+| Two-pane file transfer `two-pane-file-transfer` | screen | 20 | built | `file-managers` | 1 of 1 | Local and far files side by side |
 | Calls from unknown numbers `unknown-caller-settings` | component | 20 | mapped |  | 0 of 3 | Decide what happens when a number is not in the contacts: ring, stay silent or be asked first |
 | Virtual office map `virtual-office` | screen | 20 | reviewed | `proximity-audio-floor` | 0 of 0 | Walk up to somebody to start talking |
 | Certificate and key manager `certificate-manager` | screen | 19 | mapped |  | 0 of 0 | Own and other people's keys for signed and secret mail, with trust and expiry |

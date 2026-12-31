@@ -3,7 +3,7 @@
 
 Questions from before the purchase, oldest first, each with an answer drafted from the facts.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, rentals and hotels whose pages let people ask before they buy or book

@@ -3,7 +3,7 @@
 
 Mistakes are underlined as you write; press one to see the fix and change or ignore it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
 Rebuild it with the product's own components. 
 
 - Best for: Text that customers will read, written by people who know what they want to say.

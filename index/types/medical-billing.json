@@ -3,7 +3,7 @@
  "name": "Medical bills and insurance claims",
  "section": "billing",
  "job": "Find out what the insurer covers, claim it, and show the patient what is left to pay.",
- "summary": "Eligibility, permission first, plan, cost estimate, charges, claim editor, form or photo, refused claims, statement.",
+ "summary": "Eligibility, permission, plan, estimate, charges, coding, claims by editor, form or photo, payment, refusal, statement.",
  "usefulness": 29,
  "aka": [
   "eligibility check",
@@ -55,7 +55,19 @@
   "visit charges",
   "visit bill",
   "fee sheet",
-  "missed charges"
+  "missed charges",
+  "medical coding",
+  "coding worklist",
+  "clinical coding",
+  "coder view",
+  "coding queue",
+  "coding query",
+  "ERA",
+  "electronic remittance advice",
+  "remittance posting",
+  "payment posting",
+  "EOB posting",
+  "835 file"
  ],
  "tags": [
   "health",
@@ -121,6 +133,16 @@
    "if": "The person who treats also decides what is charged, and charges get forgotten",
    "use": "charges-from-the-visit",
    "because": "Ticks from a short list take seconds, and visits without a charge stay on top."
+  },
+  {
+   "if": "Coders, not the people who treat, decide what goes on the claim",
+   "use": "codes-from-the-visit-note",
+   "because": "Note and codes stand side by side, and each code shows the words that prove it."
+  },
+  {
+   "if": "An insurer pays many visits in one sum",
+   "use": "post-insurer-payments",
+   "because": "Lines that fit are done already. People only answer the odd ones, until nothing is left over."
   }
  ],
  "compare": {
@@ -208,6 +230,20 @@
     "A few ticks per visit",
     "Forgotten visits, too many minutes",
     "Good, one visit at a time"
+   ],
+   "codes-from-the-visit-note": [
+    "Coders",
+    "The note and its codes",
+    "Read, tie codes to words",
+    "A code without proof",
+    "Works, best on a computer"
+   ],
+   "post-insurer-payments": [
+    "Billers",
+    "What is left to place",
+    "Two answers per odd line",
+    "Short, refused and unknown lines",
+    "Works, one block per line"
    ]
   }
  },
@@ -237,7 +273,9 @@
   "An insurer’s share that ignores the yearly limit. The last visit then costs far more than the plan said.",
   "A first visit booked before the insurer has answered. Say so on the page.",
   "An estimate with one total and no word that a second company sends its own bill.",
-  "Ticking charges by itself from the note. A person has to say what was done."
+  "Ticking charges by itself from the note. A person has to say what was done.",
+  "A code nobody can find in the note. The insurer asks for the proof a year later, when nobody remembers.",
+  "Posting a payment as one sum. Nobody sees that one line was paid too low."
  ],
  "usedIn": [
   "health-screen",
@@ -443,6 +481,54 @@
    "howUsed": "Charges taken on site and added to the invoice; charges are lost when field notes do not reach the office.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Inside a medical coder’s workday",
+   "url": "https://www.aapc.com/resources/inside-a-medical-coders-workday",
+   "publisher": "AAPC",
+   "howUsed": "The day starts with a list of visits; read the note, assign codes, ask the doctor when the note is not clear, send on to billing.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "athenaOne Medical Coding user guide",
+   "url": "https://help.athenahealth.com/ohelp/Content/Features/UG_Medical_Coding_Service_Ambulatory_A.htm",
+   "publisher": "athenahealth",
+   "howUsed": "A list of visits that miss something, and coder questions that go back to the clinic and hold the visit.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "ERA",
+   "url": "https://www.opendental.com/manual243/era.html",
+   "publisher": "Open Dental",
+   "howUsed": "One payment with its claims, matched by itself where possible, a claim picked by hand where not, and Finalize Payment when all are received.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Process ERA",
+   "url": "https://www.opendental.com/manual243/eraprocess.html",
+   "publisher": "Open Dental",
+   "howUsed": "Per treatment: paid, write-off and reasons, checked before it is entered.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "View Claim Details (ERAs) in Healthie",
+   "url": "https://help.gethealthie.com/article/1306-view-claim-details-eras",
+   "publisher": "Healthie",
+   "howUsed": "Lines with paid amounts, adjustments and remark codes for each service.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Claim Adjustment Reason Codes",
+   "url": "https://x12.org/codes/claim-adjustment-reason-codes",
+   "publisher": "X12",
+   "howUsed": "Reason 197, permission missing; also 45 for the contract price and 3 for the part of the patient.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -550,15 +636,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "medical-billing/post-insurer-payments",
+     "as": "alternative"
+    },
+    {
      "ref": "medical-billing/treatment-plan-by-visit",
      "as": "alternative"
     },
     {
      "ref": "medical-billing/estimate-before-the-visit",
-     "as": "alternative"
-    },
-    {
-     "ref": "utility-and-phone-bills/bill-breakdown",
      "as": "alternative"
     }
    ],
@@ -569,6 +655,116 @@
     820
    ],
    "previewPhone": "web/billing/medical-billing/previews/patient-statement-phone.jpg"
+  },
+  {
+   "id": "post-insurer-payments",
+   "name": "Post insurer payments",
+   "usefulness": 35,
+   "idea": "One payment spread over many charges. Odd lines come first, and nothing may be left over.",
+   "bestFor": "Any clinic or billing firm that is paid by insurers in one sum for many visits.",
+   "avoidWhen": "Patients pay you themselves and claim the money back.",
+   "tradeoffs": {
+    "gains": [
+     "Lines that fit need no work at all",
+     "Nothing is lost: payment, charges and bank agree",
+     "Short and refused lines go straight on to be objected"
+    ],
+    "costs": [
+     "Needs the insurer’s file, or somebody types the letter in",
+     "You must know the contract prices to see a short payment"
+    ]
+   },
+   "seenIn": [
+    "Open Dental",
+    "Healthie"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: who paid, on which day, how many lines",
+     "Three figures: they paid, placed on charges, left to place",
+     "Table: patient, treatment, charged, insurer paid, reduced, patient pays",
+     "On top: lines to look at. Below each one stands what is odd and two answers",
+     "Then the lines that fit, and one row of totals",
+     "Post payment, which stays in view"
+    ],
+    "flow": [
+     "Open the payment. 8 of 11 lines fit already.",
+     "First odd line: nobody has this number. It offers the likely patient and says why. Press It is Jonas Whitfield: left to place goes to zero.",
+     "Second: not paid, with the reason in words. Object, or write off.",
+     "Third: less than the contract says. Ask for the rest, or write off.",
+     "Press Post payment. The next page says how many patients get a statement and what goes to refused claims."
+    ],
+    "behaviour": [
+     "In every line: charged = paid + reduced + patient pays. A line where that is not so comes on top.",
+     "A line fits when the patient is found and the sum is what the contract says.",
+     "Left to place = payment minus what is placed. Zero before posting, or the rest goes to the unplaced list by name.",
+     "A guess about the patient is never placed by itself. It says what agrees: day, treatment, sum.",
+     "A sum the insurer takes back is a line with a minus and gets its own question.",
+     "Reduced by contract is written off by itself and never billed to the patient.",
+     "The reason comes in words with its number behind it, such as 197.",
+     "Each answer can be changed until posting. Posting can be undone as long as no statement was sent."
+    ],
+    "states": [
+     "three lines to look at (default)",
+     "ready: nothing left over",
+     "one line left unplaced",
+     "money taken back",
+     "posted"
+    ],
+    "keyboard": [
+     "Tab: the two answers of each odd line, then Post payment",
+     "Enter: answers and goes to the next odd line"
+    ],
+    "phone": "Each line becomes a block: patient and treatment, then the four sums in a row with their names. Left to place stands on top, Post payment at the bottom.",
+    "a11y": [
+     "A real table with column heads; on a phone each sum has its name",
+     "The three figures are a live region",
+     "After an answer the focus goes to the next odd line"
+    ],
+    "copy": [
+     "“Left to place”, not “Unapplied”",
+     "“Not paid: nobody asked for permission first (reason 197)”",
+     "“Reduced”, not “Contractual adjustment”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same table; good for going through the odd lines"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "The insurer’s letter, with the lines in the same order"
+    }
+   ],
+   "alternatives": [
+    "medical-billing/denied-claims-worklist",
+    "medical-billing/patient-statement"
+   ],
+   "states": [
+    "default",
+    "ready",
+    "one-unplaced",
+    "taken-back",
+    "posted"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "health",
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/billing/medical-billing/post-insurer-payments.html",
+   "preview": "web/billing/medical-billing/previews/post-insurer-payments.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/billing/medical-billing/previews/post-insurer-payments-phone.jpg"
   },
   {
    "id": "insurance-eligibility-check",
@@ -797,7 +993,12 @@
     "health",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "medical-billing/post-insurer-payments",
+     "as": "alternative"
+    }
+   ],
    "path": "web/billing/medical-billing/denied-claims-worklist.html",
    "preview": "web/billing/medical-billing/previews/denied-claims-worklist.jpg",
    "previewSize": [
@@ -1031,6 +1232,10 @@
     },
     {
      "ref": "medical-billing/charges-from-the-visit",
+     "as": "alternative"
+    },
+    {
+     "ref": "medical-billing/codes-from-the-visit-note",
      "as": "alternative"
     }
    ],
@@ -1590,7 +1795,12 @@
     "health",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "medical-billing/codes-from-the-visit-note",
+     "as": "alternative"
+    }
+   ],
    "path": "web/billing/medical-billing/charges-from-the-visit.html",
    "preview": "web/billing/medical-billing/previews/charges-from-the-visit.jpg",
    "previewSize": [
@@ -1699,6 +1909,118 @@
     680
    ],
    "previewPhone": "web/billing/medical-billing/previews/claim-form-look-alike-phone.jpg"
+  },
+  {
+   "id": "codes-from-the-visit-note",
+   "name": "Coding worklist beside the note",
+   "usefulness": 24,
+   "idea": "A list of visits, the note, and the codes beside it, each tied to the words that prove it.",
+   "bestFor": "Clinics and billing firms with coders who turn finished visits into codes for the claim.",
+   "avoidWhen": "The person who treats also ticks the charges: a short list is quicker.",
+   "tradeoffs": {
+    "gains": [
+     "Every code can be proved before the insurer asks",
+     "Missing proof is found on the same day",
+     "The question to the doctor stays with the visit"
+    ],
+    "costs": [
+     "Somebody has to read each note",
+     "Needs notes that are written in sentences, on time"
+    ]
+   },
+   "seenIn": [
+    "athenaOne",
+    "AAPC’s description of a coder’s day"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: visits to code, oldest first, with the days since the visit. Below: waiting for an answer, coded today",
+     "Head: patient, day, length, who treated, insurer",
+     "Middle: the note as it was written. Words that prove a code are underlined and carry its number",
+     "Right: Why she came (diagnosis) and What was done (treatment). Each code with its name, minutes, units and the quoted words",
+     "A code without words: “The note does not show this”, Show the words, Ask Dana",
+     "Add a code, and Finish and open the next"
+    ],
+    "flow": [
+     "Open the oldest visit.",
+     "Go over a code: its words light up. Go over the words: the code lights up.",
+     "A code has no words. Press Show the words, then press the sentence. The two are tied.",
+     "Or press Ask Dana: a question is written for you and can be changed. The visit moves to Waiting, the next one opens.",
+     "Press Finish and open the next. The visit goes to billing."
+    ],
+    "behaviour": [
+     "Order: longest waiting first. A visit with an answer comes back to its old place.",
+     "Finish works only when every code has words. Otherwise it goes to the first one without, and says so.",
+     "The question asks what happened and names no answer: a leading question is worth nothing to an insurer.",
+     "The doctor’s answer is added to the note with name and time. The first text is never changed.",
+     "Adding a code asks for its words at once.",
+     "Taking a code off can be undone.",
+     "Suggested codes, by a computer or from the charges, look the same and need words like all others.",
+     "Finished visits can be opened again until the claim is sent."
+    ],
+    "states": [
+     "one code without proof (default)",
+     "show the words: sentences can be pressed",
+     "waiting for the answer",
+     "answered: the new sentence is in the note",
+     "all coded"
+    ],
+    "keyboard": [
+     "Tab: visits, words in the note, codes",
+     "Enter on words: goes to the code",
+     "Escape: stops Show the words",
+     "Type in Add a code: number or words, arrows and Enter"
+    ],
+    "phone": "First the list, then one visit: note above, codes below with the quoted words, so nobody has to scroll back. Show the words jumps up to the note.",
+    "a11y": [
+     "Words in the note are buttons that read the text and the code",
+     "Tied words are quoted under the code, so colour is not needed",
+     "After Finish the focus is on the name of the next patient"
+    ],
+    "copy": [
+     "“The note does not show this”, not “Unsupported code”",
+     "Question: “The note does not mention it. What was done in those minutes?”",
+     "Code number and its name always together"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "list-and-detail-on-tablet",
+     "how": "Note and codes side by side, the list slides in"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "For the doctor: the question with the sentence it is about, and a field to answer"
+    }
+   ],
+   "alternatives": [
+    "medical-billing/charges-from-the-visit",
+    "medical-billing/medical-claim-editor",
+    "diagnosis-lists"
+   ],
+   "states": [
+    "default",
+    "show-the-words",
+    "waiting",
+    "answered",
+    "all-coded"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/billing/medical-billing/codes-from-the-visit-note.html",
+   "preview": "web/billing/medical-billing/previews/codes-from-the-visit-note.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/billing/medical-billing/previews/codes-from-the-visit-note-phone.jpg"
   }
  ],
  "created": "2026-12-31",

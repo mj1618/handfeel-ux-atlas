@@ -3,7 +3,7 @@
  "name": "Chart controls: type, time step, breakdown and records",
  "section": "charts",
  "job": "Ask the next question of a chart without leaving it.",
- "summary": "Choose the chart type, step and time zone, play through the years, break a figure down, open its records.",
+ "summary": "Choose chart type, step and time zone, play through years, break a figure down, open records, drag a plan.",
  "usefulness": 46,
  "aka": [
   "chart type switcher",
@@ -43,7 +43,14 @@
   "animated chart",
   "motion chart",
   "bubble chart over time",
-  "bar chart race"
+  "bar chart race",
+  "draggable chart point",
+  "draggable data point",
+  "edit on the chart",
+  "drag to forecast",
+  "plan by dragging",
+  "editable chart",
+  "budget by dragging"
  ],
  "tags": [
   "chart",
@@ -58,7 +65,10 @@
   "analytics",
   "time zone",
   "animation",
-  "time"
+  "time",
+  "planning",
+  "drag",
+  "forecast"
  ],
  "decide": [
   {
@@ -115,6 +125,11 @@
    "if": "You present how a whole picture changed over many years",
    "use": "play-through-the-years",
    "because": "Playing tells the story, and the slider stops at any year."
+  },
+  {
+   "if": "The chart is a plan or a forecast that people change",
+   "use": "drag-the-plan-on-the-chart",
+   "because": "They pull a month where they want it and see the total at once. An exact number can be typed at the point."
   }
  ],
  "compare": {
@@ -202,6 +217,13 @@
     "One, then watch",
     "Drag back, or play again",
     "Player under the chart"
+   ],
+   "drag-the-plan-on-the-chart": [
+    "What if March were higher?",
+    "The point itself",
+    "One pull",
+    "Undo, or the first plan",
+    "Pull with a finger, press to type"
    ]
   }
  },
@@ -216,7 +238,10 @@
   "Period and step in one control: 30 days by day",
   "Tiles without tick boxes when only one line can be shown",
   "Play through a map, ranked bars or a scatter plot instead of circles",
-  "Play button without a slider, or a slider alone"
+  "Play button without a slider, or a slider alone",
+  "Slices of a pie pulled larger or smaller, when the total is always 100%",
+  "Pull a whole stretch of months at once",
+  "Steps of $500, $1,000 or 1%"
  ],
  "pitfalls": [
   "Changing the type loses the period, the filter or the chosen month",
@@ -231,14 +256,17 @@
   "No way back but to start again",
   "Bars that can be pressed but do not look or say so",
   "Days cut by the time zone of each reader’s computer. Two people then quote different figures for the same Tuesday.",
-  "Scales that change while the years play. Fix them for the whole time."
+  "Scales that change while the years play. Fix them for the whole time.",
+  "A chart that can be dragged but does not look like it, or one that changes by accident while scrolling.",
+  "Dragging without a way to type the number."
  ],
  "usedIn": [
   "dashboards",
   "analytics-report-pages",
   "report-builders",
   "financial-reports",
-  "dashboard-designs"
+  "dashboard-designs",
+  "budgets-forecasts"
  ],
  "goesWith": [
   "trend-charts",
@@ -246,7 +274,9 @@
   "chart-legends-tooltips",
   "chart-parts",
   "chart-cards",
-  "stat-tiles"
+  "stat-tiles",
+  "budgets-forecasts",
+  "sliders-and-pads"
  ],
  "sources": [
   {
@@ -366,6 +396,14 @@
    "url": "https://jmp.com/support/help/en/15.0/jmp/control-animation-for-dynamic-bubble-plots.shtml",
    "publisher": "JMP",
    "howUsed": "Play and pause, one step back or on, speed, and the time shown in the plot.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "series.line.dragDrop",
+   "url": "https://api.highcharts.com/highcharts/series.line.dragDrop",
+   "publisher": "Highcharts",
+   "howUsed": "Limits, steps and sensitivity of dragged points",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1656,6 +1694,123 @@
     628
    ],
    "previewPhone": "web/charts/chart-controls/previews/play-through-the-years-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "drag-the-plan-on-the-chart",
+   "name": "Drag points on the chart to change a plan",
+   "usefulness": 30,
+   "idea": "Pull a month up or down to change the plan. Press it to type the exact number.",
+   "bestFor": "Sales plans, budgets, staffing and forecasts of up to about 24 values.",
+   "avoidWhen": "The chart shows what has happened, or people work from exact figures. Then take a table of fields.",
+   "tradeoffs": {
+    "gains": [
+     "The shape of the year is planned, not twelve separate numbers",
+     "Last year stays in view while planning",
+     "Total stays: moving sales between months needs no sums"
+    ],
+    "costs": [
+     "Fine steps are hard with a finger",
+     "Needs undo and typing as well",
+     "Can be changed without meaning to"
+    ]
+   },
+   "seenIn": [
+    "Highcharts",
+    "ECharts"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title. Right: Points or Bars, and Total follows or Total stays",
+     "The total in large figures, with the difference to the first plan and to last year",
+     "Undo and Back to the first plan",
+     "The chart: the plan with a handle at each month, last year as a dashed line, or as a mark across each bar",
+     "A small box above the point: month, value, change on last year",
+     "Key: plan, set by you, last year"
+    ],
+    "flow": [
+     "Point at a month: the handle grows and shows two small arrows.",
+     "Pull it. Value and total follow on the way, in steps of $500.",
+     "Let go. The month is filled in as \"set by you\".",
+     "Press a handle without pulling: a field opens above it with the number marked. Type 70.5k and press Enter.",
+     "Switch to Total stays and pull: the other months shrink or grow to make up for it."
+    ],
+    "behaviour": [
+     "Only up and down. The scale does not move while a point is pulled",
+     "From $0 to $120,000 a month, in steps of $500",
+     "A pull starts after 4 px. Less is a press and opens the field",
+     "Total stays: months not set by you share the difference by their size, in whole steps. Months set by you stay put",
+     "When the others have no more to give, the point stops and the box says so",
+     "The field takes 70500, 70,500 and 70.5k, rounds to the step and says so. A larger number than the limit becomes the limit",
+     "Each pull, each typed number and the reset are one step of Undo, up to 50",
+     "A finger that scrolls beside a handle scrolls the page"
+    ],
+    "states": [
+     "Default: the first plan, one month pointed at",
+     "total-stays: March set, the others made up for it",
+     "type-a-number: the field at the point",
+     "as-bars: handles on top of the bars"
+    ],
+    "keyboard": [
+     "Tab: the months as one stop. Left and Right: month before, month after",
+     "Up and Down: $500. Page Up and Page Down: $5,000",
+     "Enter or Space: type the number. Enter takes it, Escape leaves it",
+     "Mod+Z: undo"
+    ],
+    "phone": "Handles are as wide as a month and 52 px high. Every second month is named. Pressing a point opens the number keys.",
+    "a11y": [
+     "Each month is a slider that says its value and last year’s",
+     "The new total is read out after a change",
+     "Set by you is a filled mark, not only a colour"
+    ],
+    "copy": [
+     "Total follows / Total stays",
+     "+$19,000 on the first plan, 12% more than 2026",
+     "The other months are at $0"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same with a finger, or a pencil drawn across all months"
+    },
+    {
+     "formFactor": "spreadsheet",
+     "ref": "",
+     "how": "A row of twelve cells beside a chart that follows"
+    },
+    {
+     "formFactor": "desk knob",
+     "ref": "",
+     "how": "Turn for the value, press for the next month"
+    }
+   ],
+   "alternatives": [
+    "budgets-forecasts",
+    "sliders-and-pads",
+    "bar-share-charts/against-the-plan"
+   ],
+   "states": [
+    "default",
+    "total-stays",
+    "type-a-number",
+    "as-bars"
+   ],
+   "height": 600,
+   "width": "container",
+   "apps": [
+    "analytics",
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/chart-controls/drag-the-plan-on-the-chart.html",
+   "preview": "web/charts/chart-controls/previews/drag-the-plan-on-the-chart.jpg",
+   "previewSize": [
+    1024,
+    570
+   ],
+   "previewPhone": "web/charts/chart-controls/previews/drag-the-plan-on-the-chart-phone.jpg"
   }
  ],
  "created": "2026-12-29",

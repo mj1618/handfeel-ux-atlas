@@ -3,7 +3,7 @@
 
 A grid of product groups and places, shaded by value; press a cell to see its products.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses with two or more places, and anybody who has to explain the stock figure in the accounts

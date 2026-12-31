@@ -3,7 +3,7 @@
 
 One project in a card: name, one sentence, language, stars and last change.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Profiles, lists of projects, posts and docs that mention a project.

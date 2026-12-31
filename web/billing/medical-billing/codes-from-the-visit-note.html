@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding worklist beside the note</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; } h2, h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .end { font-size: var(--fs-13); color: var(--text-muted); } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .wrap { width: min(1240px, 100% - 64px); margin-inline: auto; padding: 28px 0 40px; display: grid; grid-template-columns: 230px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 20px 40px; align-items: start; }
+  .day { grid-row: 1 / span 3; display: grid; gap: 12px; } .day h3 { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-medium); margin: 8px 0 4px; } .day button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 52px; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; } .day button:hover { background: var(--wash-1); } .day button[aria-current] { background: var(--wash-2); } .day .ui-two { flex: 1; min-width: 0; }
+  .hd { grid-column: 2 / -1; } .back { display: none; }
+  .note { display: grid; gap: 14px; padding: 18px 20px; border-radius: var(--r-lg); background: var(--surface-2); } .note h3 { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-medium); } .s { margin-top: 6px; line-height: 28px; }
+  /* Words that prove a code carry its number. The code you are at lights its words up */
+  .w { font: inherit; color: inherit; text-align: start; } mark.w { padding: 4px; margin-inline: -4px; border-radius: 4px; background: none; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; } mark.w.on { background: color-mix(in oklab, var(--accent) 26%, var(--surface)); } .tag { margin-left: 6px; font: var(--fw-medium) 12px/18px var(--font-mono); color: var(--text-muted); white-space: nowrap; }
+  button.w { display: block; width: 100%; min-height: 36px; padding: 4px 8px; margin: 0 -8px; width: calc(100% + 16px); border: 1px dashed var(--line-press); border-radius: var(--r-md); background: var(--surface); cursor: pointer; } button.w:hover { border-style: solid; border-color: var(--accent); background: var(--wash-accent); } .new { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .link { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; font-weight: var(--fw-medium); }
+  .codes { display: grid; gap: 24px; } .cl { margin-top: 6px; border-top: 1px solid var(--line-press); } .c { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto auto; gap: 2px 12px; align-items: center; padding: 10px 8px; margin-inline: -8px; border-bottom: 1px solid var(--line); border-radius: 2px; } .c.on { background: var(--wash-accent); } .c > button.go { grid-column: 1 / 3; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 2px 12px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; } .c code { padding: 0; background: none; font: var(--fw-medium) 14px/20px var(--font-mono); } .c small { grid-column: 2; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .c .miss { grid-column: 1 / -1; display: grid; gap: 8px; padding: 4px 0 6px; } .miss p { display: flex; gap: 6px; color: var(--warn); font-weight: var(--fw-medium); } .miss .ui-icon { flex: none; margin-top: 2px; }
+  .add { margin-top: 12px; max-width: 360px; } .foot { display: grid; gap: 10px; justify-items: start; } .end { grid-column: 1 / -1; }
+  @media (max-width: 1080px) { .wrap { grid-template-columns: 200px minmax(0, 1fr); } .hd, .note, .codes { grid-column: 2; } .wrap { grid-template-rows: none; } }
+  @media (max-width: 720px) { .wrap { width: calc(100% - 32px); grid-template-columns: minmax(0, 1fr); padding: 16px 0 32px; } .day { grid-row: auto; } .hd, .note, .codes { grid-column: 1; } h1 { font-size: 22px; line-height: 28px; } .back { display: inline-flex; margin-bottom: 8px; } .wrap.is-one .day, .wrap:not(.is-one) :is(.hd, .note, .codes) { display: none; } button.w { min-height: 44px; } .foot { width: 100%; justify-items: stretch; } .miss .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap"><nav class="day" id="day" aria-label="Visits to code"></nav><header class="hd" id="hd"></header><section class="note" id="note" aria-label="Note of the visit"></section><section class="codes" id="codes" aria-label="Codes"></section><p class="end">Example data, not medical advice. Codes follow the pages named in the sources.</p></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" data-ui-strict aria-labelledby="ask-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">Ask Dana Whitlock</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="q">Your question</label><textarea class="ui-textarea" id="q" rows="4"></textarea><p class="ui-help">Ask what happened. Do not name the answer you hope for.</p></div><p class="ui-small muted">Dana answers in the note itself, with her name and the time. The visit waits until then.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send question</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const T = { 'M54.50': 'Low back pain, unspecified', 'M54.51': 'Vertebrogenic low back pain', 'M54.59': 'Other low back pain', 97110: 'Therapeutic exercise', 97112: 'Neuromuscular re-education', 97140: 'Manual therapy', 97161: 'Evaluation, low complexity', 97530: 'Therapeutic activities', 97010: 'Hot or cold pack' };
+const dx = (c) => c[0] === 'M';
+/* note: what the therapist wrote, sentence by sentence. codes: each with the sentences that prove it */
+const NEW = () => [
+  { id: 'g', n: 'Grace Ballantyne', on: '22 December', age: 6, info: '45 minutes with Dana Whitlock, Northway Health', note: [['What she says', [['a', 'Low back pain since October, no pain in the legs.'], ['b', 'Sleeps through the night again.']]], ['What was done', [['c', '25 min exercises for the trunk and hips.'], ['d', '12 min manual therapy to the lower back.']]], ['Next', [['e', 'Goes on at home, twice a day. Again in two weeks.']]]], codes: [['M54.50', ['a']], ['97110', ['c'], '25 min, 1 unit'], ['97140', ['d'], '12 min, 1 unit'], ['97530', [], '10 min, 1 unit']] },
+  { id: 'h', n: 'Henry Castellanos', on: '23 December', age: 5, info: '60 minutes with Dana Whitlock, Harbour Care', note: [['What he says', [['a', 'First visit. Back pain after moving house, imaging shows nothing new.']]], ['What was done', [['b', 'Examined: one body region, stable, low complexity.'], ['c', '15 min exercises shown and practised.']]]], codes: [['M54.59', ['a']], ['97161', ['b'], 'Once'], ['97110', ['c'], '15 min, 1 unit']] },
+  { id: 'm', n: 'Margaret Oyelaran-Whitcombe', on: '28 December', age: 0, info: '45 minutes with Dana Whitlock, Calder Mutual', note: [['What she says', [['a', 'Low back pain, worse when she stands up.'], ['b', 'Her daughter was there.']]], ['What was done', [['c', '18 min balance on one leg, with a rail.'], ['d', '20 min exercises for hips and trunk.']]]], codes: [['M54.50', ['a']], ['97110', ['d'], '20 min, 1 unit']] }];
+let V, at, hot, linking, told;
+const v = () => V.find((x) => x.id === at), open = () => V.filter((x) => !x.done && !x.asked), miss = (x) => x.codes.filter((c) => !c[1].length);
+const words = (x, id) => x.note.flatMap((s) => s[1]).find((w) => w[0] === id)[1];
+function day() {
+  const b = (x) => `<li><button type="button" data-v="${x.id}" ${x.id === at ? 'aria-current="true"' : ''}><span class="ui-two"><span>${x.n}</span><small>${x.done ? 'Coded' : x.asked ? 'Asked today' : x.answered ? 'Dana answered' : x.age ? `Visit ${x.age} days ago` : 'Visit today'}</small></span>${x.done ? ui.icon('check', 'sm') : ''}</button></li>`, g = (t, l) => l.length ? `<div>${t ? `<h3>${t}</h3>` : ''}<ul>${l.map(b).join('')}</ul></div>` : '';
+  const o = open(); $('#day').innerHTML = `<h2 tabindex="-1">${o.length ? `${o.length} ${o.length === 1 ? 'visit' : 'visits'} to code` : 'Nothing left to code'}</h2>${g('', o)}${g('Waiting for an answer', V.filter((x) => x.asked))}${g('Coded today', V.filter((x) => x.done))}`;
+}
+function note() {
+  const x = v(); $('#note').innerHTML = `${linking ? `<div class="link" role="status"><span>Press the words that show ${T[linking].toLowerCase()}</span><button class="ui-btn ui-btn--sm" type="button" id="stop">Cancel</button></div>` : '<h2>Note</h2>'}${x.note.map(([h, ws]) => `<div><h3>${h}</h3>${ws.map(([id, t, by]) => { const cs = x.codes.filter((c) => c[1].includes(id)).map((c) => c[0]); return `<p class="s">${by ? `<span class="new">${by}</span><br>` : ''}${linking ? `<button type="button" class="w" data-pick="${id}">${t}</button>` : cs.length ? `<mark class="w" role="button" tabindex="0" data-w="${id}" data-cs="${cs}">${t}</mark><span class="tag">${cs.join(' ')}</span>` : `<span>${t}</span>`}</p>`; }).join('')}</div>`).join('')}`; light();
+}
+function light() { const c = v().codes.find((k) => k[0] === hot); $$('.c').forEach((r) => r.classList.toggle('on', r.dataset.c === hot)); $$('mark.w').forEach((m) => m.classList.toggle('on', !!c && c[1].includes(m.dataset.w))); }
+function codes() {
+  const x = v(), fixed = x.done || x.asked, row = (c) => `<li class="c" data-c="${c[0]}"><button type="button" class="go" data-hot="${c[0]}"><code>${c[0]}</code><span>${T[c[0]]}</span><small>${c[2] ? c[2] : ''}${c[2] && c[1].length ? '. ' : ''}${c[1].map((w) => `“${words(x, w)}”`).join(' ')}</small></button><span></span>${fixed ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-off="${c[0]}" aria-label="Take off ${c[0]}">${ui.icon('x', 'sm')}</button>`}${c[1].length || x.done ? '' : `<div class="miss"><p>${ui.icon('alert', 'sm')}<span>${x.asked ? 'Dana has been asked about this' : x.answered ? 'Dana has added to the note' : 'The note does not show this'}</span></p>${x.asked ? '' : `<div class="acts"><button class="ui-btn ui-btn--sm" type="button" data-link="${c[0]}">Show the words</button>${x.answered ? '' : `<button class="ui-btn ui-btn--sm" type="button" data-ask="${c[0]}">Ask Dana</button>`}</div>`}</div>`}</li>`;
+  const part = (h, l) => `<div><h2>${h}</h2><ul class="cl">${l.map(row).join('')}</ul></div>`, m = miss(x);
+  $('#codes').innerHTML = `${part('Why she came', x.codes.filter((c) => dx(c[0]))).replace('she', x.id === 'h' ? 'he' : 'she')}<div>${part('What was done', x.codes.filter((c) => !dx(c[0]))).slice(5, -6)}${fixed ? '' : `<div class="add ui-combo" data-ui-combo id="add"><div class="ui-control"><i data-ui-icon="plus"></i><input class="ui-input" aria-label="Add a code" placeholder="Add a code: number or words"></div><div class="ui-listbox" role="listbox" aria-label="Codes">${Object.entries(T).filter(([c]) => !x.codes.some((k) => k[0] === c)).map(([c, t]) => `<div class="ui-option" role="option" data-value="${c}" data-label="${c} ${t}"><span class="ui-two"><span>${t}</span><small>${c}</small></span></div>`).join('')}</div></div>`}</div>
+  <div class="foot">${x.done ? '<p>Sent to billing.</p><button class="ui-btn" type="button" id="again">Open it again</button>' : x.asked ? `<p class="muted">You asked: “${esc(x.asked)}”</p><button class="ui-btn" type="button" id="unask">Take the question back</button>` : `<p class="ui-error" id="err" role="alert" ${told && m.length ? '' : 'hidden'}>${ui.icon('alert', 'sm')}<span>${m.length === 1 ? 'One code has' : `${m.length} codes have`} no words in the note. Show them, ask, or take the code off.</span></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="fin">Finish and open the next</button>`}</div>`;
+}
+function draw(focus) {
+  day(); const x = v(), none = !x; $('#note').hidden = $('#codes').hidden = none; if (focus) $('#wrap').classList.add('is-one');
+  if (none) { $('#wrap').classList.remove('is-one'); $('#hd').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h1 tabindex="-1">Every visit is coded</h1><p>${V.some((k) => k.asked) ? 'One waits for an answer and comes back by itself.' : 'New visits come in when a note is signed.'}</p></div>`; if (innerWidth <= 720) $('#day h2').focus(); return; }
+  $('#hd').innerHTML = `<button class="ui-btn ui-btn--link back" type="button" id="back">${ui.icon('chevron-left', 'sm')}All visits</button><h1 tabindex="-1">${x.n}</h1><p class="muted">Visit on ${x.on}, ${x.info}</p>`; note(); codes(); light();
+  if (focus === true) { scrollTo(0, 0); $('#hd h1').focus({ preventScroll: true }); } else if (focus) $(focus)?.focus();
+}
+const go = (id, focus) => { at = id; hot = null; linking = null; told = false; draw(focus); };
+const next = (text, undo) => { const id = at, n = open()[0]; go(n?.id, true); ui.settle($('#wrap')); ui.toast(text, { kind: 'good', action: 'Undo', onAction() { undo(); go(id, true); } }); };
+const link = (c) => { linking = c; hot = c; draw(); const b = $('[data-pick]'); $('#note').scrollIntoView({ block: 'nearest' }); b.focus({ preventScroll: innerWidth > 720 }); };
+document.addEventListener('click', (e) => {
+  const m = e.target.closest('mark.w'); if (m) { hot = m.dataset.cs.split(',')[0]; light(); return; } const b = e.target.closest('button'); if (!b) return; const x = v(), d = b.dataset;
+  if (d.v) go(d.v, true); if (b.id === 'back') { $('#wrap').classList.remove('is-one'); $('.day [aria-current]').focus(); }
+  if (d.hot) { hot = d.hot; light(); } if (d.link) link(d.link); if (b.id === 'stop') { const c = linking; linking = null; draw(`[data-link="${c}"]`); }
+  if (d.pick) { const c = linking; x.codes.find((k) => k[0] === c)[1].push(d.pick); linking = null; draw(`[data-hot="${c}"]`); ui.say(`${c} is tied to these words`); }
+  if (d.off) { const i = x.codes.findIndex((k) => k[0] === d.off), [c] = x.codes.splice(i, 1); draw('#add input'); ui.toast(`${c[0]} taken off`, { action: 'Undo', onAction() { x.codes.splice(i, 0, c); draw(`[data-hot="${c[0]}"]`); } }); }
+  if (d.ask) { $('#ask').dataset.c = d.ask; $('#q').value = `The charges list ${T[d.ask].toLowerCase()} (${x.codes.find((k) => k[0] === d.ask)[2]}). The note does not mention it. What was done in those minutes?`; ui.open('ask'); }
+  if (b.id === 'send') { const q = $('#q').value.trim(); if (!q) { $('#q').focus(); return; } x.asked = q; ui.close('ask'); next(`Question sent. ${x.n} waits`, () => { delete x.asked; }); }
+  if (b.id === 'unask') { delete x.asked; draw('[data-link]'); } if (b.id === 'again') { delete x.done; draw(true); }
+  if (b.id === 'fin') { if (miss(x).length) { told = true; hot = miss(x)[0][0]; draw(`[data-link="${hot}"]`); } else { x.done = 1; next(`${x.n} is coded`, () => { delete x.done; }); } }
+});
+for (const t of ['focusin', 'pointerover']) document.addEventListener(t, (e) => { const g = e.target.closest?.('[data-hot]'), m = e.target.closest?.('mark.w'); if (linking || !(g || m)) return; hot = g ? g.dataset.hot : m.dataset.cs.split(',')[0]; light(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && linking && !$('dialog[open]')) $('#stop').click(); if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('mark.w')) { e.preventDefault(); const c = e.target.dataset.cs.split(',')[0]; $(`[data-hot="${c}"]`).focus(); } });
+document.addEventListener('ui:change', (e) => { if (e.target.id !== 'add' || !e.detail.value) return; const c = e.detail.value; v().codes.push([c, [], dx(c) ? '' : c === '97161' || c === '97010' ? 'Once' : '15 min, 1 unit']); setTimeout(() => link(c), 60); });
+document.addEventListener('ui:state', () => { const s = ui.state; V = NEW(); at = 'g'; hot = '97110'; linking = null; told = false; $('#wrap').classList.toggle('is-one', s !== 'all-coded');
+  if (s === 'show-the-words') linking = hot = '97530'; if (s === 'waiting') V[0].asked = 'The charges list therapeutic activities (10 min, 1 unit). The note does not mention it. What was done in those minutes?';
+  if (s === 'answered') { V[0].answered = 1; hot = '97530'; V[0].note[1][1].push(['f', '10 min lifting a box from the floor, for her work in the warehouse.', 'Added by Dana Whitlock, 28 December, 4:10 pm']); } if (s === 'all-coded') { V[0].codes.pop(); V.forEach((x) => { x.done = 1; }); at = null; } draw(); });
+</script>
+</body>
+</html>

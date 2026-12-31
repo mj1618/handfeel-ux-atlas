@@ -3,7 +3,7 @@
 
 A grey band shows what is usual for this weekday and hour, behind today’s line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Today’s sales, visits, calls or energy: figures with a daily or weekly rhythm
@@ -81,3 +81,4 @@ The same picture, 290 px high. The key wraps to a second line.
 - [Forecast chart with range](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
 - [Anomaly markers on a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools/anomaly-markers.md): Odd days are marked on the line; press a mark to see what may be behind it.
 - [Threshold coloured line](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/threshold-coloured-line.md) in Chart axes, gaps, limits and marked periods: The line changes colour exactly where it goes past a limit, or below zero.
+- Alternative to [Where the level changed (run chart)](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools/where-the-level-changed.md): A middle line for each stretch, a mark where it jumps, and the difference in words.

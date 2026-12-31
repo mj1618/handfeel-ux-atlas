@@ -3,7 +3,7 @@
 
 Scroll through the layers of a body, drag to change contrast, measure, and compare an older scan.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, hospitals, radiology, animal clinics, and portals where doctors look at CT and MRI
@@ -87,3 +87,4 @@ One picture fills the screen, tools in two rows above it. Two scans stand one ab
 - [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/image-gallery-with-thumbnails.md): One large picture in the page with small ones below it; press a small one to swap.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
 - [One file in two panes](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/one-file-in-two-panes.md): The same file twice, side by side: each half has its own page and zoom.
+- Alternative to [Zoom into a huge picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/zoom-into-a-huge-picture.md): A picture far too large to load is shown in tiles, from the whole down to the smallest detail.

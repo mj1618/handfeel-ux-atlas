@@ -3,7 +3,7 @@
 
 Opens before the internet does: agree, give a room number or a code, and see the time left.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels, cafés, offices, trains, clinics and libraries with a network for visitors.

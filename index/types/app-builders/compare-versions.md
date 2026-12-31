@@ -3,7 +3,7 @@
 
 One request gives three working versions side by side. Choose one and add parts of the others.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The very start, when people know the job but not the form it should take.

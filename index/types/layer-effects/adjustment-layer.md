@@ -3,7 +3,7 @@
 
 A colour change as its own row in the stack: it changes all below it and can be moved or hidden.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photo and banner editors with layers, and any change that must stay changeable for weeks.

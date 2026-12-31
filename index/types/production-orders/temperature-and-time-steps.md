@@ -3,7 +3,7 @@
 
 Set each step in a table or drag it on the curve; both always show the same program.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Ovens, kilns, brewing, drying and curing: a machine that goes through several temperatures.

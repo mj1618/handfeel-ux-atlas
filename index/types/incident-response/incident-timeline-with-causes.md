@@ -3,7 +3,7 @@
 
 The outage is cut into stretches of time. Beside each stand its causes and what will change.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Review meetings, and incidents where the repair took longer than it should.
@@ -74,3 +74,4 @@ The blocks take the full width and the parts are stacked: what happened, then wh
 - [Postmortem template](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/postmortem-template.md): A document with fixed parts. The timeline is filled in, and empty parts ask what belongs there.
 - [Timeline with waiting times](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/waiting-times.md) in Activity and timelines: Between events it says how long nothing happened, and who it was waiting for.
 - [Annotated line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
+- Alternative to [Five whys (root cause chain)](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/ask-why-five-times.md): Each answer becomes the next question, until the last cause gets an action.

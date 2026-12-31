@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old leads that fit new stock</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div { flex: 1 1 260px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.panes { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .panes > * { min-width: 0; }
+.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .items button { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; width: 100%; padding: var(--sp-3); border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .items button:hover { background: var(--wash-1); } .items [aria-current] { background: var(--wash-accent); } .items b { font-weight: var(--fw-medium); } .items small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); } .ico svg { width: 24px; height: 24px; }
+.det { display: grid; gap: var(--sp-5); } .was { color: var(--text-muted); font-weight: var(--fw-regular); }
+.ppl { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .ppl > li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px var(--sp-3); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); align-items: start; }
+.ppl h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .fit { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); } .fit li { display: flex; gap: 6px; align-items: center; } .fit svg { color: var(--good); }
+.msg { grid-column: 2 / -1; padding-top: var(--sp-2); } .msg textarea { min-height: 132px; }
+.held > li { grid-template-columns: 20px minmax(0, 1fr); color: var(--text-muted); padding: var(--sp-3) 0; } .held h3 { color: var(--text); font-weight: var(--fw-regular); }
+@media (max-width: 859px) { .panes { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+@media (max-width: 640px) { .ppl > li { grid-template-columns: 20px minmax(0, 1fr); } .ppl > li > .ui-btn { grid-column: 2; justify-self: start; } #send { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="quiet" id="lead">People who asked before and bought nothing. Checked last night against what came in or got cheaper.</p></div><span class="ui-segment" role="group" aria-label="List by" id="by"><button aria-pressed="true" data-value="item">By item</button><button aria-pressed="false" data-value="person">By customer</button></span></header>
+  <div class="panes" id="panes"><ul class="items" id="items"></ul><section class="det" id="det" aria-live="polite"></section></div>
+  <div class="ui-empty" id="none" hidden><h3>Nothing new last night</h3><p>We look again tonight, after the stock list is updated. The last new things came on Thursday.</p><div class="ui-empty__actions"><button class="ui-btn" id="prev">See Thursday’s list</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, cash = (n) => '$' + n.toLocaleString('en-AU');
+const thing = (kind) => ({ 'Sit-stand desk': '<path d="M3 5h14M6 5v11M14 5v11M4 16h4M12 16h4"/>', 'Meeting table': '<path d="M2 7h16M5 7l-1 9M15 7l1 9"/>', 'Office chair': '<path d="M6 3h8v7H6zM5 12h10M10 12v4M6 17l4-1.5L14 17"/>', Lockers: '<path d="M4 3h12v14H4zM10 3v14M8 9v2M12 9v2"/>' })[kind];
+const pic = (kind) => `<span class="ico"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${thing(kind)}</svg></span>`;
+/* what came in or got cheaper, and who once asked for such a thing */
+const ITEMS = [
+  { id: 'desk', name: 'Sit-stand desk with drawers, 180 cm', kind: 'Sit-stand desk', price: 640, n: 6, news: 'Came in this morning', facts: 'Used, oak, 6 here', say: 'six used oak desks with drawers have come in, 180 cm wide and height adjustable, at $640 each' },
+  { id: 'table', name: 'Meeting table for 8', kind: 'Meeting table', price: 600, was: 750, n: 2, news: 'Cheaper since yesterday', facts: 'Used, oak, 2 here', say: 'the oak meeting table for 8 is now $600 instead of $750. We have two' },
+  { id: 'chair', name: 'Office chair with armrests', kind: 'Office chair', price: 180, n: 26, news: '20 more came in', facts: 'Used, black, 26 here', say: 'we now have 26 of the black office chairs with armrests, at $180 each' }];
+const P = { mei: ['Mei Tanaka', 'Harbour Physio'], daniel: ['Daniel Brandt', 'Castellan Freight'], sofia: ['Sofia Marchetti-Oduya', 'Northgate Community Health Network'], ravi: ['Ravi Menon', 'Lumen Dental Group'], jo: ['Jo Whitcombe', 'Bellbird Logistics'], amy: ['Amy Lin', 'Tallow Architects'], ken: ['Ken Doyle', 'Quayside Hotels'] };
+/* customer, item, when and why they went away, why it fits now. `held`: why nobody writes to them */
+const M = [
+  { p: 'sofia', i: 'desk', gone: 'Asked for 6 in September. We had only 3', fit: ['6 here', 'Oak', '$640, wanted up to $700'], on: 1 },
+  { p: 'ravi', i: 'desk', gone: 'Asked in July. Wanted drawers, we had none', fit: ['Has drawers', '$640, wanted up to $650'], on: 1 },
+  { p: 'amy', i: 'desk', gone: 'Bought elsewhere in March. Said to ask again next year', fit: ['180 cm wide', 'Oak'], on: 0 },
+  { p: 'mei', i: 'desk', held: 'Spoke to us 3 days ago' }, { p: 'ken', i: 'desk', held: 'Does not want emails from us' },
+  { p: 'jo', i: 'table', gone: 'Got a quote for $750 in October. Too dear', fit: ['$150 less than the quote', 'Same table'], on: 1 },
+  { p: 'ravi', i: 'table', gone: 'Looked at it in the shop in August', fit: ['$600, wanted up to $650'], on: 1 },
+  { p: 'daniel', i: 'chair', gone: 'Asked for 24 in November. We had only 6', fit: ['26 here', '$180, wanted up to $200'], on: 1 }].map((m, k) => ({ ...m, k, item: ITEMS.find((x) => x.id === m.i), text: null, sent: false }));
+const S = ui.state; let by = S === 'by-customer' ? 'person' : 'item', cur = { item: S === 'price-drop' ? 'table' : 'desk', person: 'ravi' }, open = S === 'message-open' ? 0 : -1;
+if (S === 'sent') M.filter((m) => m.i === 'desk' && m.on).forEach((m) => { m.sent = true; });
+const first = (m) => P[m.p][0].split(' ')[0], live = () => M.filter((m) => !m.held && !m.sent), key = () => by === 'item' ? 'i' : 'p';
+const letter = (m) => m.text ?? `Hello ${first(m)},\n\n${m.gone.startsWith('Got a quote') ? 'in October I sent you a quote. Good news: ' : 'some time ago you asked us, and we did not have the right thing. Now '}${m.item.say}.\n\nShall I keep ${m.item.n > 2 && /\d+/.test(m.gone) ? m.gone.match(/\d+/)[0] : 'one'} for you until Friday?\n\nImogen, Harrow Office Furniture`;
+function side() {
+  $('#h').textContent = live().length ? (() => { const n = new Set(live().map((m) => m.p)).size; return `${n} old ${n === 1 ? 'lead fits' : 'leads fit'} new stock`; })() : 'All old leads are written to';
+  const row = (id, icon, name, small, n) => `<li><button data-pick="${id}" ${cur[by] === id ? 'aria-current="true"' : ''}>${icon}<span><b>${name}</b><small>${small}</small></span>${n ? `<span class="ui-count" aria-label="${n} to write to">${n}</span>` : `<i data-ui-icon="check"></i>`}</button></li>`;
+  $('#items').innerHTML = by === 'item' ? ITEMS.map((x) => row(x.id, pic(x.kind), x.name, `${x.news}, ${cash(x.price)}`, live().filter((m) => m.i === x.id).length)).join('')
+    : [...new Set(M.filter((m) => !m.held).map((m) => m.p))].map((p) => { const l = M.filter((m) => m.p === p && !m.held); return row(p, `<span class="ui-avatar ui-avatar--${'mdsrjak'.indexOf(p[0]) % 6 + 1}">${P[p][0].split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>`, P[p][0], P[p][1], l.filter((m) => !m.sent).length); }).join('');
+}
+function det() {
+  const l = M.filter((m) => m[key()] === cur[by]), go = l.filter((m) => !m.held), held = l.filter((m) => m.held), x = ITEMS.find((i) => i.id === cur.item);
+  const head = by === 'item' ? `<div><h2 class="h2" id="dh" tabindex="-1">${x.name}</h2><p style="margin:0">${x.was ? `<b>${cash(x.price)}</b> <s class="was">${cash(x.was)}</s>` : `<b>${cash(x.price)}</b>`} <span class="ui-muted">${x.facts}</span></p></div>` : `<div><h2 class="h2" id="dh" tabindex="-1">${P[cur.person][0]}</h2><p class="quiet">${P[cur.person][1]}</p></div>`;
+  $('#det').innerHTML = head + `<ul class="ppl">${go.map((m) => { const nm = by === 'item' ? P[m.p][0] : m.item.name; return `<li><input class="ui-check" type="checkbox" data-k="${m.k}" aria-label="Write to ${P[m.p][0]} about ${m.item.name}" ${m.sent ? 'checked disabled' : m.on ? 'checked' : ''}><div><h3>${nm}</h3><p class="quiet">${by === 'item' ? P[m.p][1] + '. ' : ''}${m.gone}</p><ul class="fit" aria-label="Why it fits now">${m.fit.map((f) => `<li>${ui.icon('check', 'sm')}${f}</li>`).join('')}</ul></div>${m.sent ? '<span class="ui-status ui-status--done">Sent today</span>' : `<button class="ui-btn ui-btn--sm ui-btn--fold" data-msg="${m.k}" aria-expanded="${open === m.k}">${open === m.k ? 'Close message' : 'Read message'}</button>`}${open === m.k && !m.sent ? `<div class="msg"><textarea class="ui-textarea" data-t="${m.k}" aria-label="Message to ${P[m.p][0]}" rows="8"></textarea></div>` : ''}</li>`; }).join('')}</ul><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button></div>${held.length ? `<section><h3 class="ui-strong" style="margin:0 0 8px">Fits too, but we do not write</h3><ul class="ppl held">${held.map((m) => `<li>${ui.icon('bell-off', 'sm')}<div><h3>${P[m.p][0]}, ${P[m.p][1]}</h3><p class="quiet">${m.held}</p></div></li>`).join('')}</ul></section>` : ''}`;
+  const t = $('[data-t]'); if (t) t.value = letter(M[t.dataset.t]); btn();
+}
+const picked = () => M.filter((m) => m[key()] === cur[by] && !m.held && !m.sent && m.on);
+/* two things for one customer go into one email */
+function btn() { const b = $('#send'), n = picked().length, left = M.some((m) => m[key()] === cur[by] && !m.held && !m.sent); b.hidden = !left; b.disabled = !n; b.textContent = !n ? 'Tick who to write to' : by === 'person' ? `Send ${first(picked()[0])} one email${n > 1 ? ` with ${n} things` : ''}` : `Send ${n} ${n === 1 ? 'email' : 'emails'}`; }
+const draw = () => { side(); det(); };
+$('#items').addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (!b) return; cur[by] = b.dataset.pick; open = -1; draw(); if (innerWidth < 860) { $('#dh').focus(); $('#dh').scrollIntoView({ block: 'start' }); } else $(`[data-pick="${cur[by]}"]`).focus(); });
+$('#by').addEventListener('ui:change', (e) => { by = e.detail.value; open = -1; draw(); });
+$('#det').addEventListener('change', (e) => { if (e.target.dataset.k) { M[e.target.dataset.k].on = e.target.checked; btn(); } });
+$('#det').addEventListener('input', (e) => { if (e.target.dataset.t) M[e.target.dataset.t].text = e.target.value; });
+$('#det').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-msg]'); if (b) { const k = +b.dataset.msg; open = open === k ? -1 : k; det(); $(`[data-msg="${k}"]`).focus(); }
+  if (e.target.closest('#send')) { const l = picked(), n = by === 'person' ? 1 : l.length; l.forEach((m) => { m.sent = true; }); open = -1; draw(); $('#dh').focus(); ui.toast(`${n} ${n === 1 ? 'email' : 'emails'} sent`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { l.forEach((m) => { m.sent = false; }); draw(); } }); }
+});
+function show(none) { $('#panes').hidden = none; $('#none').hidden = !none; $('#by').hidden = none; if (none) $('#h').textContent = 'No old lead to write to'; else draw(); }
+$('#prev').onclick = () => { show(false); $('#lead').textContent = 'From Thursday 24 December.'; $('#h').focus(); };
+$$('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by));
+show(S === 'nothing-new');
+</script>
+</body>
+</html>

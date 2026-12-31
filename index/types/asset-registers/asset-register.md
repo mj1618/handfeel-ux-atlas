@@ -3,7 +3,7 @@
 
 A list of everything you own with who has it and where. Press one to hand it over.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Office managers and IT teams who track laptops, phones, vans and tools for ten to a few thousand things.
@@ -88,4 +88,4 @@ Figures scroll sideways. Each asset is a card: name and tag, place and date, the
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - Alternative to [Fixed asset register](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/fixed-asset-register.md): Every asset with its cost, depreciation so far and book value, with a total per class.
 - Alternative to [Home inventory by room](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/home-inventory-by-room.md) in Belongings and important papers: Photos of your things, sorted by room, with what you paid. Tick some to make a list for the insurer.
-- Alternative to [Customer equipment record](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans/customer-equipment-record.md) in Customer equipment and service agreements: All machines at one address with their age. Press one for its details and history.
+- Alternative to [Asset tree: site, line, machine, part](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/plant-line-machine-part.md): Open a site, line and machine down to the part. Faults and costs add up at every level.

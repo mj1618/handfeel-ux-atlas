@@ -3,7 +3,7 @@
  "name": "Asset registers",
  "section": "accounting",
  "job": "Know what the business owns, where it is, who has it and what it is worth.",
- "summary": "Fixed asset register, asset list, value by year, depreciation run, sale or scrapping, check-out, by person, audit.",
+ "summary": "Asset register, asset tree, machines on site, value by year, depreciation, disposal, check-out, by person, audit.",
  "usefulness": 41,
  "aka": [
   "asset register",
@@ -25,7 +25,17 @@
   "dispose of an asset",
   "retire an asset",
   "write off an asset",
-  "gain or loss on sale"
+  "gain or loss on sale",
+  "asset tree",
+  "asset hierarchy",
+  "equipment hierarchy",
+  "functional locations",
+  "plant tree",
+  "equipment on site log",
+  "plant register",
+  "plant log",
+  "construction equipment log",
+  "hired equipment"
  ],
  "tags": [
   "assets",
@@ -33,7 +43,10 @@
   "depreciation",
   "custody",
   "barcode",
-  "audit"
+  "audit",
+  "machines",
+  "maintenance",
+  "construction"
  ],
  "decide": [
   {
@@ -75,6 +88,16 @@
    "if": "An asset is sold, scrapped or lost and the books must follow",
    "use": "sell-or-scrap-an-asset",
    "because": "It counts depreciation to that day and shows gain or loss and the entry before anything is booked."
+  },
+  {
+   "if": "A fault sits in a part, and its cost should count for the machine and the line",
+   "use": "plant-line-machine-part",
+   "because": "Every level adds up what is below it, and a machine moves with all its parts."
+  },
+  {
+   "if": "Machines, own and hired, work on several building sites",
+   "use": "machines-on-each-site",
+   "because": "It asks per site and day what ran and what stood, and locks what is due for service."
   }
  ],
  "compare": {
@@ -150,6 +173,22 @@
     "A few times a year",
     "Good: form, result, entry",
     "Medium: posting and undoing"
+   ],
+   "plant-line-machine-part": [
+    "Which line has the trouble?",
+    "Maintenance",
+    "The site, then downwards",
+    "Daily",
+    "Good: tree, then one page",
+    "High: levels, sums, moves"
+   ],
+   "machines-on-each-site": [
+    "What ran here today?",
+    "Site manager",
+    "A site and a day",
+    "Every evening",
+    "Good: made at the gate",
+    "Medium: meters, limits, sign-off"
    ]
   }
  },
@@ -162,7 +201,9 @@
   "Depreciation by units used, such as kilometres or hours",
   "Import from a spreadsheet, export for the accountant",
   "A reminder by email the day before something is due back",
-  "Depreciation in the last month by days, by the full month, or not at all"
+  "Depreciation in the last month by days, by the full month, or not at all",
+  "Tree with a picture or drawing of each line",
+  "Hours read from the machine itself in place of typed ones"
  ],
  "pitfalls": [
   "One list for the accountant and the office manager, with fifteen columns. They ask different questions: share the data, not the screen.",
@@ -176,7 +217,9 @@
   "Calling everything that was not scanned missing. It may be on the road: let people choose.",
   "A leaver whose list closes while a laptop is still out.",
   "Choosing a depreciation method by its name. Show the first years and what is left at the end for each.",
-  "Booking the sale and forgetting the depreciation since the last run. The gain or loss is then wrong: count to the day of the sale."
+  "Booking the sale and forgetting the depreciation since the last run. The gain or loss is then wrong: count to the day of the sale.",
+  "Losing the past when a machine moves. What was spent stays with the line it stood on, the history goes along.",
+  "Letting people type hours for a machine that is past its service. Lock it, and put Record service in the same place."
  ],
  "usedIn": [
   "accounting-screen",
@@ -191,7 +234,10 @@
   "data-tables",
   "imports-exports",
   "trend-charts",
-  "line-items"
+  "line-items",
+  "equipment-status",
+  "equipment-service-plans",
+  "job-costing"
  ],
  "sources": [
   {
@@ -247,6 +293,22 @@
    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-dispose-retire",
    "publisher": "Microsoft",
    "howUsed": "The disposal value, the gain or loss worked out from it, and disposing of a part of an asset",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Introduction to functional locations",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/asset-management/functional-locations/introduction-to-functional-locations",
+   "publisher": "Microsoft",
+   "howUsed": "Levels, faults and costs per location, costs stay with the place an asset stood at",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Project Equipment",
+   "url": "https://support.procore.com/products/online/user-guide/project-level/equipment",
+   "publisher": "Procore",
+   "howUsed": "Own and hired equipment per project, on-site status, daily log, inspections",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -508,7 +570,7 @@
      "as": "alternative"
     },
     {
-     "ref": "equipment-service-plans/customer-equipment-record",
+     "ref": "asset-registers/plant-line-machine-part",
      "as": "alternative"
     }
    ],
@@ -1250,6 +1312,256 @@
     620
    ],
    "previewPhone": "web/accounting/asset-registers/previews/asset-audit-scan-phone.jpg"
+  },
+  {
+   "id": "plant-line-machine-part",
+   "name": "Asset tree: site, line, machine, part",
+   "usefulness": 30,
+   "idea": "Open a site, line and machine down to the part. Faults and costs add up at every level.",
+   "bestFor": "Plants, workshops and buildings where a fault belongs to a part and the cost belongs to a line.",
+   "avoidWhen": "Things stand alone, such as laptops and vans. A flat list with a search is quicker.",
+   "tradeoffs": {
+    "gains": [
+     "One look says which line has the trouble, and one press more says which part",
+     "Costs answer “which machine eats the money?” without a report",
+     "A machine moves with its parts, faults and history in one step"
+    ],
+    "costs": [
+     "Somebody has to build the tree and keep it true",
+     "Deep trees are slow to walk, so search has to be good",
+     "Two people cut the same plant into different levels"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Dynamics 365 Supply Chain Management"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: the title, a search field, and the tree with four levels: site, line or area, machine, part. A machine shows its number behind the name",
+     "At the end of each row the number of open faults in it and in everything below it. Red when one of them has stopped a machine, grey otherwise, nothing at zero",
+     "Right: the way down to the chosen thing as links, its name, its level and number, Move (machines only) and Report a fault",
+     "Three figures: open faults, spent this year, what is inside",
+     "Open faults: what is wrong, where as a link, since when, “Stopped” if so, and Fixed",
+     "What stands one level below: name, faults, spent this year",
+     "For a machine and a part: what was done this year, newest first, with cost"
+    ],
+    "flow": [
+     "Open the site and the line. The numbers lead to the fault",
+     "Press a name: the right side shows that thing with everything below it added up",
+     "Press a fault’s place to go straight to the part",
+     "Report a fault: choose the part, say what is wrong, tick if the machine has stopped. All numbers above it go up",
+     "Move: choose another line. Parts, open faults and history go along",
+     "Fixed takes the fault away, with Undo"
+    ],
+    "behaviour": [
+     "Pressing the arrow only opens or closes. Pressing the name chooses it and opens it",
+     "Faults that stop a machine come first",
+     "The list one level below is sorted by money spent, highest first",
+     "Every level counts what is below it, so nobody has to add up",
+     "Money spent until the move stays with the old line. The machine keeps its own sum",
+     "Search looks at names and numbers, with or without the dash, and shows each hit with the way to it open",
+     "Closing a branch that holds the chosen thing chooses the branch",
+     "Moving, reporting and Fixed can be undone"
+    ],
+    "states": [
+     "Default: a line with three faults",
+     "Machine open and part open",
+     "Search: only hits and the way to them",
+     "Nothing found: suggests the number on the label",
+     "Move: the panel with all lines, the present one greyed",
+     "Moved: the machine in its new place",
+     "Nothing wrong: no fault list, only figures and machines"
+    ],
+    "keyboard": [
+     "Up and Down: from row to row",
+     "Right: open, then go in. Left: close, then go up",
+     "Home and End: first and last row",
+     "Enter or Space: show it on the right",
+     "Tab: search, tree, then the right side"
+    ],
+    "phone": "The tree fills the screen. Pressing a name opens its page, with “All equipment” to go back to the same row. Rows are 44 px high.",
+    "a11y": [
+     "role tree with treeitem, aria-expanded and aria-selected",
+     "Each row is read with its number of faults and whether one has stopped it",
+     "After a move the focus stays on the machine",
+     "Red always comes with the word Stopped on the right"
+    ],
+    "copy": [
+     "“Spent until today, $1,210, stays with Packing line 2”",
+     "Levels are called what the people there call them: line, area, room"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Tree first, then one page per thing. A scan of the label goes straight to it"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Tree and page side by side when turned, for a walk through the plant"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "A sheet per line with machines, parts and numbers"
+    }
+   ],
+   "alternatives": [
+    "asset-registers/asset-register",
+    "equipment-status/machine-status-board",
+    "tree-tables",
+    "equipment-service-plans/customer-equipment-record"
+   ],
+   "states": [
+    "default",
+    "machine-open",
+    "part-open",
+    "search",
+    "nothing-found",
+    "move",
+    "moved",
+    "nothing-wrong"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/asset-registers/plant-line-machine-part.html",
+   "preview": "web/accounting/asset-registers/previews/plant-line-machine-part.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/accounting/asset-registers/previews/plant-line-machine-part-phone.jpg"
+  },
+  {
+   "id": "machines-on-each-site",
+   "name": "Equipment on site log (plant register)",
+   "usefulness": 27,
+   "idea": "One site, one day: hours run and stood idle per machine. One due for service cannot be used.",
+   "bestFor": "Builders and civil works with their own and hired machines on several sites.",
+   "avoidWhen": "Things have no hours and no hire cost. Then the plain register by place is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Shows the hire that is paid for a machine nobody uses",
+     "Service is found before the machine runs, not after",
+     "One signed page per site and day, for the bill and the argument later"
+    ],
+    "costs": [
+     "Somebody types it every day",
+     "Hours are only as good as the person at the gate",
+     "Needs hire prices and service limits per machine"
+    ]
+   },
+   "seenIn": [
+    "Procore"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, and a switch Day or Week",
+     "Site with the number of machines there, and the day with arrows",
+     "Four figures: on site, hours run, hours stood idle, hire paid for nothing today",
+     "A row per machine: name, number, “Our own” or the hire firm with price and last day; hours run; stood idle; meter and service limit, why it stood, warnings; a menu",
+     "A machine due for service has no hours fields. In their place: “Service due, not to be used”, the meter, and Record service",
+     "At the foot: how many machines have no hours yet, and Sign off the day"
+    ],
+    "flow": [
+     "Choose the site. Today is open",
+     "Type hours run and hours idle, Tab to the next. “Stood all day” fills 0 and 8",
+     "Say why it stood: waiting for work, no driver, weather, broken down",
+     "Record a service: who did it. The next limit is set and the fields come back",
+     "Menu: send to another site from tomorrow, end the hire today, record a service",
+     "Sign off. The day is locked and can be opened again with “Change this day”"
+    ],
+    "behaviour": [
+     "The meter goes up with the hours typed. When it passes the limit today the row says so, and tomorrow the machine is locked",
+     "Hours: 7.5, 7,5 and 7:30 all work, rounded to a quarter. Run and idle together are 24 at most",
+     "Hired and idle for two days or more in a row: the days and the money are named",
+     "Signing off with empty rows marks them and goes to the first. Locked machines do not need hours",
+     "A machine sent away stays in today’s list; the other site shows it as coming tomorrow",
+     "Week: hours per day, then run, idle and hire for the week",
+     "Sending, ending a hire, a service and signing can be undone"
+    ],
+    "states": [
+     "Default: two rows open, one machine locked",
+     "Hours missing: both rows marked",
+     "All filled: ready to sign",
+     "Signed: figures only, name and time",
+     "Day before: read only",
+     "Week: the table",
+     "Record service: the panel",
+     "Nothing here: how to bring a machine"
+    ],
+    "keyboard": [
+     "Tab: hours run, idle, reason, next machine",
+     "Enter in a panel: save",
+     "Escape: close the panel or the menu"
+    ],
+    "phone": "Each machine is a block with the two hours side by side and everything else below. Sign off is a full-width button at the end. Week scrolls sideways with the names fixed.",
+    "a11y": [
+     "Every field is named with its machine",
+     "Missing hours are said in words and marked invalid",
+     "The day and the number still open are announced"
+    ],
+    "copy": [
+     "“Hired and idle for 3 days, $855”",
+     "“Service due, not to be used”, never a colour alone",
+     "Site people say “stood”, so the page does"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The usual device: filled in at the gate, also without a signal"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "In the site office, with the whole list in view"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "The day sheet for the client, with the signature"
+    }
+   ],
+   "alternatives": [
+    "asset-registers/asset-register",
+    "asset-registers/equipment-check-out",
+    "equipment-status/machine-state-timeline",
+    "fleet-vehicles",
+    "hire-shop-admin"
+   ],
+   "states": [
+    "default",
+    "hours-missing",
+    "all-filled",
+    "signed",
+    "day-before",
+    "week",
+    "record-service",
+    "nothing-here"
+   ],
+   "height": 940,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/asset-registers/machines-on-each-site.html",
+   "preview": "web/accounting/asset-registers/previews/machines-on-each-site.jpg",
+   "previewSize": [
+    1020,
+    799
+   ],
+   "previewPhone": "web/accounting/asset-registers/previews/machines-on-each-site-phone.jpg"
   }
  ],
  "created": "2026-12-31",
@@ -1259,7 +1571,7 @@
   "camera-capture",
   "court-and-equipment-booking",
   "risk-and-compliance",
-  "equipment-service-plans"
+  "fleet-vehicles"
  ],
  "path": "web/accounting/asset-registers",
  "doc": "index/types/asset-registers.md",

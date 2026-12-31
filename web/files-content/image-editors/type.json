@@ -3,7 +3,7 @@
   "name": "Image editors",
   "section": "files-content",
   "job": "Make a photo, or several, fit for its place without leaving the app.",
-  "summary": "Nineteen ways: crop, filters, enlarge, trim, leaning lines, histogram, faces, cut out, prompt, batch, collage, sizes.",
+  "summary": "Twenty ways: crop, filters, enlarge, trim, retouch flaws, histogram, faces, cut out, prompt, batch, collage, sizes.",
   "usefulness": 49,
   "aka": [
     "image editor",
@@ -94,7 +94,15 @@
     "trim transparent pixels",
     "trim whitespace",
     "crop to content",
-    "zealous crop"
+    "zealous crop",
+    "clone stamp",
+    "healing brush",
+    "clone tool",
+    "heal tool",
+    "spot removal",
+    "spot healing",
+    "remove dust",
+    "retouch"
   ],
   "tags": [
     "photos",
@@ -116,7 +124,10 @@
     "upscaling",
     "perspective",
     "histogram",
-    "trim"
+    "trim",
+    "retouching",
+    "brush",
+    "dust"
   ],
   "decide": [
     {
@@ -213,6 +224,11 @@
       "if": "People judge light by eye and prints come out with empty white patches",
       "use": "histogram-while-you-edit",
       "because": "The graph shows lost white that a bright screen hides, and can be dragged."
+    },
+    {
+      "if": "Dust, a stain or a socket has to go, and nothing may be made up",
+      "use": "paint-over-flaws",
+      "because": "You paint with another place of the same photo and see it in the brush first. Not tested yet."
     }
   ],
   "compare": {
@@ -356,6 +372,13 @@
         "2 to 5 drags",
         "Yes",
         "Medium: counts every pixel"
+      ],
+      "paint-over-flaws": [
+        "Small flaws",
+        "Choosing the clean place",
+        "5 seconds per flaw",
+        "Yes, seen in the brush",
+        "Medium: brush and matching light"
       ]
     }
   },
@@ -644,6 +667,30 @@
       "url": "https://docs.gimp.org/3.0/en/gimp-layer-crop-to-content.html",
       "publisher": "GIMP",
       "howUsed": "How the empty edge is found: line by line up to the first pixel of another colour.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Clone",
+      "url": "https://docs.gimp.org/3.0/en/gimp-tool-clone.html",
+      "publisher": "GIMP",
+      "howUsed": "Ctrl and a press set the place to copy from. Painting is not possible before that.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Heal",
+      "url": "https://docs.gimp.org/3.0/en/gimp-tool-heal.html",
+      "publisher": "GIMP",
+      "howUsed": "Like Clone, but it takes the surroundings into account.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Retouch",
+      "url": "https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/retouch/",
+      "publisher": "darktable",
+      "howUsed": "Clone and heal side by side, with the original left as it is.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2773,6 +2820,104 @@
       "width": "container",
       "apps": [
         "content",
+        "any"
+      ]
+    },
+    {
+      "id": "paint-over-flaws",
+      "name": "Paint over flaws from another place",
+      "usefulness": 34,
+      "idea": "You choose a clean place in the photo and paint with it over a stain, a scratch or a socket.",
+      "bestFor": "Dust, stains, cables and small things in the way, when the result must be exact.",
+      "avoidWhen": "The thing in the way is large, or people have never edited a photo.",
+      "tradeoffs": {
+        "gains": [
+          "Only takes what is in the photo, nothing is made up",
+          "Exact: you see beforehand what will be painted",
+          "Works without a server"
+        ],
+        "costs": [
+          "The clean place has to be understood first",
+          "Patterns repeat when you take too much from one place"
+        ]
+      },
+      "seenIn": [
+        "Adobe Photoshop",
+        "GIMP",
+        "darktable"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The photo with two rings: a dashed one at the clean place, a plain one as brush",
+          "The brush shows the picture it would paint",
+          "Heal or Clone",
+          "Size, soft edge and strength",
+          "Show original"
+        ],
+        "flow": [
+          "Hold Alt and press a clean place, or press Choose a clean place first",
+          "Paint over the flaw. The clean place moves along",
+          "Choose a new clean place for the next surface",
+          "Save a copy"
+        ],
+        "behaviour": [
+          "Heal keeps the surface of the clean place and takes light and colour from around the flaw. Clone copies exactly",
+          "Painting before a clean place is chosen starts the choice instead of doing nothing",
+          "With “moves along” off, every stroke starts at the same place",
+          "One stroke is one step for Undo",
+          "The original file is never changed"
+        ],
+        "states": [
+          "Default: the clean place is chosen",
+          "No clean place yet",
+          "All clean: every flaw is gone",
+          "Clone: the copy shows its edge"
+        ],
+        "keyboard": [
+          "Arrows: move the brush. With Shift in small steps",
+          "S: take the clean place here",
+          "Space held: paint",
+          "[ and ]: smaller and larger brush",
+          "Mod+Z: undo"
+        ],
+        "phone": "Press Choose, touch the clean place, then paint with a finger. A round magnifier shows what is under it.",
+        "a11y": [
+          "The photo takes the focus and says its keys",
+          "What to do next is written below the photo and spoken",
+          "The rings are black and white, so they show on every photo"
+        ],
+        "copy": [
+          "“Clean place”, not “source point”",
+          "“Takes the surface from the clean place and the light from around the flaw.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Two touches: the clean place, then the flaw, with a magnifier"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "With a pen, pressure as strength"
+        }
+      ],
+      "alternatives": [
+        "old-photo-repair",
+        "ai-edit-prompt",
+        "face-retouch"
+      ],
+      "states": [
+        "default",
+        "no-place-yet",
+        "all-clean",
+        "clone"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
         "any"
       ]
     }

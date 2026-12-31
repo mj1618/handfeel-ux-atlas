@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimate with a low and a high sum</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p, h1, h2, h3, dl, dd { margin: 0; } p { text-wrap: pretty; }
+[tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); } .top .ui-btn { margin-left: auto; }
+.pg { max-width: 1160px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+.hd { display: grid; gap: var(--sp-1); } .hd h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; } .hd p, .quiet { color: var(--text-muted); max-width: 68ch; } .quiet { font-size: var(--fs-13); line-height: 20px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-12); align-items: start; } .cols > * { min-width: 0; }
+.side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); }
+.est { width: 100%; border-collapse: collapse; } .est :is(th, td) { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); } .est thead th { color: var(--text-muted); font-size: var(--fs-13); padding-top: 0; }
+.est .m { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 96px; } .est .a { width: 104px; text-align: right; padding-block: 6px; } .est small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.est .fix { color: var(--text-muted); font-size: var(--fs-13); } .est .a .quiet { display: inline-block; padding: 4px 0; } .est .same { width: 192px; } .est tr.no :is(th, .m) { color: var(--text-muted); text-decoration: line-through; } .est tr.no small { text-decoration: none; display: inline-block; width: 100%; }
+.est tfoot :is(th, td) { font-weight: var(--fw-strong); border-top: 1px solid var(--text); border-bottom: 3px double var(--text); }
+.two { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--sp-2); align-items: end; } .two > span { line-height: 34px; } .two b { display: block; font: var(--fw-strong) 28px/36px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .two span { color: var(--text-muted); font-size: var(--fs-13); } .two > :last-child { text-align: right; }
+.line { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); margin: 4px 0; } .line i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--primary); } .line u { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--text); }
+.line s { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: color-mix(in oklab, var(--primary) 35%, var(--surface)); }
+.line.over s { background: var(--bad); }
+.dock { display: none; }
+.big { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ask { display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .ask h2 { font-size: var(--fs-20); line-height: 28px; }
+@media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { position: static; } }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); min-height: 56px; } .hd h1 { font-size: 22px; line-height: 28px; } html { --bar-bottom: 76px; } .side .go { display: none; }
+  .dock { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 10px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); } .dock > div { display: grid; min-width: 0; } .dock b { font-variant-numeric: tabular-nums; } .dock small { color: var(--text-muted); font-size: var(--fs-13); } .dock[hidden] { display: none; } }
+@media (max-width: 640px) { .top .ui-btn span { display: none; } .est thead { position: absolute; clip-path: inset(50%); } .est, .est tbody, .est tfoot { display: block; } .est tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .est :is(th, td) { border: 0 !important; padding: 0 !important; } .est th { grid-column: 1 / -1; } .est .m, .est .same { width: auto; text-align: left; grid-row: 2; align-self: center; } .est .m:not(.fix) + .m::before { content: 'to '; } .est .fix { font-weight: var(--fw-regular) !important; } .est tr:has(.m + .m) { grid-template-columns: auto minmax(0, 1fr) auto; } .est .a { grid-row: 2; width: auto; } .est tfoot tr { border-bottom: 3px double var(--text); } .est .m { font-weight: var(--fw-medium); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northside Bathrooms</span><a class="ui-btn" href="tel:+61355500148" aria-label="Call Marco Bellini, (03) 5550 0148"><i data-ui-icon="phone"></i><span>(03) 5550 0148</span></a></header>
+<main class="ui-page pg" id="app"></main>
+<div class="dock" id="dock"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="yes" aria-labelledby="yt"><form id="yf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="yt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="yx"></p><div class="ui-field"><label class="ui-label" for="nm">Your full name</label><input class="ui-input" id="nm" autocomplete="name" autofocus><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Write your full name</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="yb"></button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), { icon, money, state } = ui, is = (...s) => s.includes(state), cash = (n) => money(n).replace(/\.00$/, '');
+/* low and high, GST included. `free`: the customer may refuse it. The note says what moves the price */
+const L = [
+  { id: 'strip', n: 'Strip-out and disposal', lo: 1400, hi: 1900, why: 'Depends on how many layers of tiles we find' },
+  { id: 'plumb', n: 'Plumbing', lo: 2400, hi: 4100, why: 'Depends on the old pipes behind the wall' },
+  { id: 'seal', n: 'Waterproofing', lo: 1078, hi: 1078, why: 'With certificate' },
+  { id: 'elec', n: 'Electrical', lo: 1150, hi: 1650, why: 'Depends on whether the wiring can stay' },
+  { id: 'tiles', n: 'Wall and floor tiles', lo: 4200, hi: 4700, why: '28 to 31 m², matt white' },
+  { id: 'shower', n: 'Walk-in shower', lo: 2255, hi: 2255, why: 'Fixed glass 1,200 mm, rain shower' },
+  { id: 'vanity', n: 'Vanity with basin', lo: 1364, hi: 1364, free: 1, why: 'Oak, 900 mm. Without it, your old one goes back' },
+  { id: 'rail', n: 'Heated towel rail', lo: 390, hi: 560, free: 1, why: 'Depends on where the cable can run' },
+  { id: 'paint', n: 'Painting', lo: 430, hi: 520, free: 1, why: 'Ceiling, door and frame' }];
+const no = new Set(is('line-refused') ? ['rail'] : []);
+let step = is('work-running', 'over-the-limit', 'more-agreed') ? 'run' : is('approved') ? 'approved' : 'open', limit = null, bad = '', used = 9240, over = is('over-the-limit') ? 'ask' : is('more-agreed') ? 'yes' : '';
+const on = () => L.filter((l) => !no.has(l.id)), lo = () => on().reduce((s, l) => s + l.lo, 0), hi = () => on().reduce((s, l) => s + l.hi, 0), lim = () => limit ?? hi();
+if (is('lower-limit')) limit = 15500;
+if (is('over-the-limit', 'more-agreed')) { used = 12250; limit = 17000; }
+const EXTRA = 1850, END = 16750;
+const hd = (h, p) => `<header class="hd"><h1 tabindex="-1" id="h">${h}</h1><p>${p}</p></header>`;
+const table = (live) => `<table class="est"><caption class="ui-sr">Lines of the estimate, lowest and highest price</caption><thead><tr><th scope="col">Work</th><th scope="col" class="m">Lowest</th><th scope="col" class="m">Highest</th>${live ? '<th scope="col" class="a"><span class="ui-sr">Refuse</span></th>' : ''}</tr></thead><tbody>${L.map((l) => row(l, live)).join('')}</tbody><tfoot>${foot(live)}</tfoot></table>`;
+const row = (l, live) => { const x = no.has(l.id); return `<tr data-l="${l.id}" class="${x ? 'no' : ''}"><th scope="row">${l.n}<small>${x ? 'You do not want this' : l.why}</small></th>${l.lo === l.hi ? `<td class="m fix">Fixed</td><td class="m">${cash(l.hi)}</td>` : `<td class="m">${cash(l.lo)}</td><td class="m">${cash(l.hi)}</td>`}${live ? `<td class="a">${l.free ? `<button class="ui-btn ui-btn--sm" data-no="${l.id}">${x ? 'Take it back' : 'Refuse'}<span class="ui-sr"> ${l.n}</span></button>` : '<span class="quiet">Needed</span>'}</td>` : ''}</tr>`; };
+const foot = (live) => `<tr><th scope="row">Total with GST</th><td class="m">${cash(lo())}</td><td class="m">${cash(hi())}</td>${live ? '<td class="a"></td>' : ''}</tr>`;
+const verdict = () => { const a = lo(), b = hi(), m = lim(); return m >= b ? 'Covers the highest price. We ask again only if something unforeseen comes up.' : m >= a ? `We stop and ask you before the work costs more than ${cash(m)}. That can happen, as the highest price is ${cash(b)}.` : `Too low: the work costs at least ${cash(a)}.`; };
+const side = () => `<div class="two" aria-live="polite" aria-atomic="true"><div><span>Lowest</span><b>${cash(lo())}</b></div><span>to</span><div><span>Highest</span><b>${cash(hi())}</b></div></div>
+  <div class="ui-field"><label class="ui-label" for="lim">You approve up to</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="lim" inputmode="numeric" value="${lim().toLocaleString('en-AU')}" aria-describedby="lv"></div><p class="ui-help" id="lv">${verdict()}</p></div>
+  <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-yes></button></div><p class="quiet">You pay what the work really costs, and never more than your limit without your yes. Prices hold until Wed 20 Jan.</p>`;
+function run() {
+  const m = lim() + (over === 'yes' ? EXTRA : 0), end = END - L.filter((l) => no.has(l.id)).reduce((s, l) => s + l.hi, 0) + (over ? EXTRA : 0), tight = !over && end > m, top = Math.max(m, end) * 1.04, at = (n) => n / top * 100;
+  return hd(over === 'ask' ? 'Marco needs your answer' : tight ? 'The work may pass your limit' : 'The work is within your limit', `Bathroom renovation, 14 Banksia Street, Thornbury. Day ${over ? 9 : 5} of 12.`) + `<div class="cols"><div class="ui-stack ui-stack--lg">${over === 'ask' ? `<section class="ask" aria-labelledby="q"><div><h2 id="q">The floor drain is cracked: ${cash(EXTRA)} more</h2><p class="ui-muted">Found today at 10:20 am. It has to be replaced before we can tile the floor.</p></div><p>With it the finished bathroom comes to about <b class="ui-num">${cash(end)}</b>. You approved up to <b class="ui-num">${cash(lim())}</b>, so we have stopped.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" data-more>Approve ${cash(EXTRA)} more</button><button class="ui-btn ui-btn--lg" data-call>Call me first</button><button class="ui-btn ui-btn--lg" data-less>What if I say no?</button></div><p id="less" hidden>We close the floor as it is and leave out the walk-in shower, ${cash(2255)}. It cannot be used until the drain is repaired.</p></section>` : ''}
+    <section><h2 class="ui-strong">Done so far</h2><table class="est"><tbody>${[['Strip-out and disposal', 1760, 'Estimated 1,400 to 1,900'], ['Plumbing', 3950, 'Estimated 2,400 to 4,100'], ['Electrical', 1480, 'Estimated 1,150 to 1,650'], ['Waterproofing', 1078, 'As estimated'], ['Tiles, delivered', 972, 'Part of 4,200 to 4,700']].concat(over ? [['Wall tiles, laid', 3010, 'Part of 4,200 to 4,700']] : []).map((r) => `<tr><th scope="row">${r[0]}<small>${r[2]}</small></th><td class="m same">${cash(r[1])}</td></tr>`).join('')}</tbody></table></section></div>
+    <aside class="side"><div><p class="quiet">Cost so far</p><p class="big">${cash(used)}</p><div class="line ${over === 'ask' || tight ? 'over' : ''}" role="img" aria-label="${cash(used)} so far, about ${cash(end)} when finished, limit ${cash(m)}"><s style="width:${at(end)}%"></s><i style="width:${at(used)}%"></i><u style="left:${at(m)}%"></u></div></div><dl class="ui-dl"><dt>Finished, about</dt><dd class="ui-num">${cash(end)}</dd><dt>Your limit</dt><dd class="ui-num">${cash(m)}</dd></dl>${over === 'yes' ? `<p>You raised the limit by ${cash(EXTRA)} today at 10:42 am.</p>` : over ? '' : tight ? `<p>We stop at ${cash(m)} and ask you. To let the work go on, raise the limit now.</p><div><button class="ui-btn ui-btn--primary" data-raise="${end}">Raise limit to ${cash(end)}</button></div>` : '<p>You do not need to do anything. We ask you before the limit is passed.</p>'}</aside></div>`;
+}
+function draw() {
+  $('#app').innerHTML = step === 'open' ? hd('Bathroom renovation, 14 Banksia Street, Thornbury', 'Estimate E-1048 for Sarah Whitfield. We cannot see behind the walls yet, so some lines have a lowest and a highest price.') + `<div class="cols"><section>${table(true)}</section><aside class="side" id="side" aria-label="Your limit"></aside></div>`
+    : step === 'approved' ? hd(`Approved up to ${cash(lim())}`, 'By Sarah Whitfield, Mon 28 Dec, 10:42 am. A copy is on its way to sarah@whitfield.example.') + `<div class="cols"><section>${table(false)}</section><aside class="side"><p>Work starts on <b>Mon 8 Feb</b>. You see the cost here every day.</p><p>If it would go above ${cash(lim())}, we stop and ask you first.</p><div><button class="ui-btn" data-day>See day 5 of the work</button></div></aside></div>` : run();
+  if (step === 'open') { $('#side').innerHTML = side(); } dock();
+}
+function dock() { const d = $('#dock'); d.hidden = step !== 'open'; if (d.hidden) return; const t = `Approve up to ${cash(lim())}`; if (!$('button', d)) d.innerHTML = '<div><b></b><small></small></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-yes>Approve</button>'; $('b', d).textContent = `${cash(lo())} to ${cash(hi())}`; $('small', d).textContent = `Your limit ${cash(lim())}`; $('#side [data-yes]').textContent = t; }
+function sums() { $('.est tfoot').innerHTML = foot(true); const t = $('.two'); t.children[0].lastChild.textContent = cash(lo()); t.children[2].lastChild.textContent = cash(hi()); if (limit === null) $('#lim').value = hi().toLocaleString('en-AU'); check(); dock(); }
+function check() { const low = lim() < lo(), h = $('#lv'); h.textContent = verdict(); h.className = low ? 'ui-error' : 'ui-help'; low ? $('#lim').setAttribute('aria-invalid', 'true') : $('#lim').removeAttribute('aria-invalid'); return !low; }
+$('#app').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.dataset.no;
+  if (id) { no.has(id) ? no.delete(id) : no.add(id); $(`[data-l="${id}"]`).outerHTML = row(L.find((l) => l.id === id), true); $(`[data-no="${id}"]`).focus(); sums(); }
+  if ('day' in b.dataset) { step = 'run'; draw(); scrollTo(0, 0); $('#h').focus(); }
+  if (b.dataset.raise) { const old = limit; limit = +b.dataset.raise; draw(); $('#h').focus(); ui.toast(`Your limit is now ${cash(limit)}`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { limit = old; draw(); } }); }
+  if ('more' in b.dataset) { over = 'yes'; draw(); $('#h').focus(); ui.toast('Approved. Marco goes on today', { kind: 'good', ms: 10000, action: 'Undo', onAction() { over = 'ask'; draw(); } }); }
+  if ('call' in b.dataset) { b.className = 'ui-btn ui-btn--lg ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${icon('check')}Marco calls you today`; }
+  if ('less' in b.dataset) { $('#less').hidden = false; b.hidden = true; $('#less').tabIndex = -1; $('#less').focus(); }
+});
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-yes]'); if (!b) return; if (!check()) { $('#lim').focus(); return; } $('#yt').textContent = `Approve up to ${cash(lim())}`; $('#yx').textContent = `${no.size ? `Refused: ${L.filter((l) => no.has(l.id)).map((l) => l.n.toLowerCase()).join(', ')}. ` : ''}We may not go above this sum without asking you again. The deposit of ${cash(Math.round(lo() * .2))} is due 7 days from now.`; $('#yb').textContent = `Approve up to ${cash(lim())}`; ui.open('yes', b); });
+/* read while typing, tidied on leaving */
+$('#app').addEventListener('input', (e) => { if (e.target.id !== 'lim') return; const v = +e.target.value.replace(/[^\d.]/g, ''); limit = v || null; check(); dock(); });
+$('#app').addEventListener('change', (e) => { if (e.target.id === 'lim') { limit = +e.target.value.replace(/[^\d.]/g, '') || null; ui.write(e.target, lim().toLocaleString('en-AU')); if (limit === hi()) limit = null; check(); dock(); } });
+$('#yf').addEventListener('submit', (e) => { e.preventDefault(); const ok = $('#nm').value.trim().split(/\s+/).length > 1; $('#nm-e').hidden = ok; if (!ok) { $('#nm').setAttribute('aria-invalid', 'true'); $('#nm').focus(); return; } ui.close('yes'); setTimeout(() => { step = 'approved'; draw(); scrollTo(0, 0); $('#h').focus(); }); });
+$('#nm').addEventListener('input', () => { $('#nm-e').hidden = true; $('#nm').removeAttribute('aria-invalid'); });
+draw(); if (step === 'open') check();
+}
+</script>
+</body>
+</html>

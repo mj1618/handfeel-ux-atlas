@@ -3,7 +3,7 @@
  "name": "Response time and ageing reports",
  "section": "dashboards",
  "job": "See how long work takes against what was promised, where it stands still, and which cases are late.",
- "summary": "SLA report as share kept, missed list or by team; deal ageing by stage or person; sales cycle; work by step.",
+ "summary": "SLA report, missed list, teams, deal ageing, sales cycle, work by step, and how safely changes go live.",
  "usefulness": 26,
  "aka": [
   "SLA report",
@@ -27,7 +27,16 @@
   "bottleneck chart",
   "work in progress chart",
   "flow report",
-  "lead time and WIP"
+  "lead time and WIP",
+  "DORA metrics",
+  "four key metrics",
+  "delivery metrics of a team",
+  "software delivery performance",
+  "deployment frequency",
+  "change failure rate",
+  "time to restore",
+  "cycle time report",
+  "value stream"
  ],
  "tags": [
   "sla",
@@ -39,7 +48,10 @@
   "pipeline",
   "flow",
   "bottleneck",
-  "kanban"
+  "kanban",
+  "software",
+  "releases",
+  "engineering"
  ],
  "decide": [
   {
@@ -76,6 +88,11 @@
    "if": "Work passes through steps and you want to see early where it piles up",
    "use": "cumulative-flow",
    "because": "A widening band shows the jam weeks before the cases count as late."
+  },
+  {
+   "if": "A team ships software and wants to get faster without breaking more",
+   "use": "how-often-and-how-safely",
+   "because": "Speed and safety stand in one row, so one cannot be praised without the other. Not tested yet."
   }
  ],
  "compare": {
@@ -135,6 +152,13 @@
     "The band that gets wider",
     "Follow a day, open a step",
     "Weekly, in the team"
+   ],
+   "how-often-and-how-safely": [
+    "Do we ship fast and safely?",
+    "Changes that went live",
+    "Four figures, speed and safety",
+    "Open repairs, stages, waiting changes",
+    "Monthly, in the team"
    ]
   }
  },
@@ -156,7 +180,8 @@
   "A share without the number of cases. 86% of 58 is another matter than 86% of 5,000.",
   "A list of names in red. Show what the person had to do and how many cases, or people start closing them too early.",
   "A reason field with 20 choices. Five or six, or everybody takes “Other”.",
-  "Changing the promise and drawing one line through it. Mark the week when the promise changed."
+  "Changing the promise and drawing one line through it. Mark the week when the promise changed.",
+  "Ranking teams by how often they ship. They split their work into crumbs. Compare a team with itself."
  ],
  "usedIn": [
   "report-library-pages",
@@ -169,7 +194,9 @@
   "date-ranges",
   "dashboard-filters",
   "digests",
-  "kanban"
+  "kanban",
+  "releases",
+  "pull-requests"
  ],
  "sources": [
   {
@@ -233,6 +260,30 @@
    "url": "https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cumulative-flow",
    "publisher": "Microsoft",
    "howUsed": "How to read work in progress and lead time from the bands. Informed the waiting time in cumulative-flow.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "DORA's software delivery performance metrics",
+   "url": "https://dora.dev/guides/dora-metrics-four-keys/",
+   "publisher": "DORA",
+   "howUsed": "What is measured: how often, how fast, how many fail and how long the recovery takes, and why speed and stability belong together",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "DevOps Research and Assessment (DORA) metrics",
+   "url": "https://docs.gitlab.com/user/analytics/dora_metrics/",
+   "publisher": "GitLab",
+   "howUsed": "How a product shows the four figures and what each one counts",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Value stream analytics",
+   "url": "https://docs.gitlab.com/user/group/value_stream_analytics/",
+   "publisher": "GitLab",
+   "howUsed": "Time per stage of a change, and the median as the figure to show",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -983,6 +1034,117 @@
     "support",
     "projects",
     "logistics"
+   ]
+  },
+  {
+   "id": "how-often-and-how-safely",
+   "name": "Delivery metrics of a team (DORA metrics)",
+   "usefulness": 29,
+   "idea": "Four figures, how often, how fast, how many failed, how long to repair, and where a change waits.",
+   "bestFor": "Software teams that send changes live every week and want to see speed and safety together.",
+   "avoidWhen": "Fewer than about 10 changes went live in the period, or somebody wants to compare people or teams.",
+   "tradeoffs": {
+    "gains": [
+     "Speed and safety are seen together",
+     "Names the stage where time is lost",
+     "Every figure opens the changes behind it"
+    ],
+    "costs": [
+     "Somebody must mark which changes failed",
+     "Says how the team ships, not if it ships the right thing",
+     "Easily misused to rank teams"
+    ]
+   },
+   "seenIn": [
+    "GitLab DORA metrics and value stream analytics",
+    "The four key metrics of DORA"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name of the report and the period",
+     "The answer as a large sentence, and one line with the counts",
+     "Four figures in one row: went live, from start to live (Speed); had to be repaired, until repaired (Safety). Each with the quarter before under it",
+     "A chart of 12 weeks for the chosen figure",
+     "One bar cut into the stages of a change, waiting dark and work pale, with the days of each",
+     "A list: the slowest changes, the ones that were repaired, or what stands in a stage now",
+     "A line that says what counts as repaired and that times are the middle one"
+    ],
+    "flow": [
+     "Read the sentence: faster, slower, safer or not",
+     "Press a figure: chart and list follow",
+     "Press a stage: the list shows which changes stand there today, the longest first",
+     "Press it again to go back to the list of the figure"
+    ],
+    "behaviour": [
+     "A figure is red when it got worse by a fifth or more. Better has no colour",
+     "The headline always speaks of both sides, speed and safety",
+     "Times are the median, so one bad week does not change them",
+     "Waiting and work have two shades, so the question “who are we waiting for?” is answered by the eye",
+     "Under 10 changes there are counts instead of shares, no chart, and the sentence says it is too early",
+     "Lists show 5, then all. Longest or newest first, as the heading says",
+     "No figures for single people"
+    ],
+    "states": [
+     "Default: how often, 12 weeks",
+     "Repairs: the share that failed, and its list",
+     "Stage chosen: what waits for a review now",
+     "Few changes: counts and a warning",
+     "Not loaded: what is missing, and Try again"
+    ],
+    "keyboard": [
+     "Left and right, Home, End: move between the four figures and choose",
+     "Left and right on the bar: move between stages",
+     "Enter or Space: choose a stage, show all"
+    ],
+    "phone": "The figures stand two by two under Speed and Safety. The stages become a list with their colour, because names do not fit in the bar.",
+    "a11y": [
+     "The figures and stages are buttons that say if they are pressed",
+     "The chart has a table for screen readers",
+     "The list is announced when it changes",
+     "Waiting and work are also told apart in words"
+    ],
+    "copy": [
+     "“Had to be repaired”, not “change failure rate”",
+     "“More changes go live, and more of them break”",
+     "“4 days so far” for what is still waiting"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The sentence and the four figures; the rest is for the meeting"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "Each month in the channel of the team: the four figures and the longest wait"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The four figures on the screen in the team room, without names"
+    }
+   ],
+   "alternatives": [
+    "turnaround-reports/cumulative-flow",
+    "releases",
+    "pull-requests",
+    "turnaround-reports/sales-cycle-by-stage"
+   ],
+   "states": [
+    "default",
+    "repairs",
+    "stage-chosen",
+    "few-changes",
+    "not-loaded"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "projects",
+    "analytics"
    ]
   }
  ],

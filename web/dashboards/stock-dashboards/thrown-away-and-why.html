@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waste and loss report by reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; }
+  .ui-page { max-width: 1160px; margin-inline: auto; } .ui-page > *, .duo > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); justify-content: space-between; align-items: flex-start; } .head > div:first-child { flex: 1 1 420px; min-width: 0; } h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; text-wrap: balance; } .lead { margin-top: var(--sp-1); color: var(--text-muted); text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+  .place { display: flex; align-items: center; gap: var(--sp-2); } .place label { color: var(--text-muted); font-size: var(--fs-13); }
+  h2 { font-size: var(--fs-16); line-height: 24px; } .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: 36px; margin-bottom: var(--sp-2); }
+  .duo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-10); align-items: start; }
+  .row { display: grid; grid-template-columns: 172px minmax(0, 1fr) 148px; gap: 2px var(--sp-3); align-items: center; width: calc(100% + 16px); min-height: 44px; margin: 0 -8px; padding: 5px 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .row > span:first-child { line-height: 18px; } .row .n { text-align: right; font-variant-numeric: tabular-nums; } .n b { font-weight: var(--fw-strong); } .n small { display: block; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .n .up { color: var(--bad); }
+  .track { position: relative; height: 18px; } .track i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 1%); min-width: 2px; border-radius: 0 3px 3px 0; background: var(--c1); } .track u { position: absolute; top: -4px; bottom: -4px; left: calc(var(--w) * 1%); width: 2px; background: var(--text); box-shadow: 0 0 0 1.5px var(--surface); }
+  .key { display: flex; gap: var(--sp-4); margin-top: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .key span::before { content: ""; display: inline-block; vertical-align: -2px; margin-right: 6px; width: 12px; height: 12px; border-radius: 2px; background: var(--c1); } .key span + span::before { width: 2px; border-radius: 0; background: var(--text); }
+  .weeks { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; height: 172px; align-items: end; border-bottom: 1px solid var(--line-field); } .weeks i { display: block; height: calc(var(--v) * 1%); min-height: 1px; border-radius: 2px 2px 0 0; background: color-mix(in oklab, var(--text-muted) 38%, var(--surface)); } .weeks i.now { background: var(--c1); } .weeks div { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; } .weeks small { font-size: var(--fs-12); line-height: 18px; text-align: center; color: var(--text-muted); white-space: nowrap; }
+  .axis { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 6px; font-size: var(--fs-12); color: var(--text-muted); } .axis b { color: var(--text); font-weight: var(--fw-medium); }
+  .li { display: grid; grid-template-columns: minmax(0, 1fr) 84px 110px 120px 20px; gap: 0 var(--sp-4); align-items: center; padding: 9px 0; } .li > span:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; } .lh { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); border-bottom: 1px solid var(--line); padding: 6px 0; }
+  details { border-bottom: 1px solid var(--line); } summary { list-style: none; cursor: pointer; } summary::-webkit-details-marker { display: none; } summary:hover { background: var(--wash-1); } summary .ui-icon { transition: rotate var(--dur-1); color: var(--text-muted); } details[open] summary .ui-icon { rotate: 90deg; }
+  .notes { list-style: none; margin: 0 0 12px; padding: 4px 16px; border-radius: var(--r-md); background: var(--bg); } .notes li { display: grid; grid-template-columns: 96px 96px 104px minmax(0, 1fr); gap: 0 var(--sp-3); padding: 7px 0; font-size: var(--fs-13); line-height: 20px; } .notes li + li { border-top: 1px solid var(--line); } .m { display: none; }
+  @media (max-width: 860px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } .place { width: 100%; } .place .ui-select { flex: 1; } .row { grid-template-columns: minmax(0, 1fr) auto; } .row .track { grid-column: 1 / -1; grid-row: 2; height: 12px; margin-bottom: 6px; } .n small { display: inline; margin-left: 6px; }
+    .lh { display: none; } .li { grid-template-columns: minmax(0, 1fr) auto 20px; } .li .un, .li .be { display: none; } .m { display: inline; } .notes { padding: 4px 12px; } .notes li { grid-template-columns: minmax(0, 1fr) auto; } .notes li span:last-child { grid-column: 1 / -1; } .notes li span:nth-child(3) { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><div><h1 id="title"></h1><p class="lead" id="lead"></p></div><div class="place"><label for="place">Place</label><span class="ui-select"><select id="place"><option value="-1">All places</option><option value="0">Warehouse</option><option value="1">City shop</option><option value="2">Harbour shop</option></select></span></div></header>
+  <div id="none" class="ui-empty" hidden><i data-ui-icon="check-circle"></i><h3>Nothing was written off here</h3><p>Breakage, theft and count differences turn up here as soon as somebody books them.</p></div>
+  <div class="duo" id="all">
+    <section aria-label="Lost in the last 4 weeks"><div class="hd"><h2>Lost in 4 weeks, at cost</h2><span class="ui-segment" role="group" aria-label="Show" id="by"><button type="button" aria-pressed="true" data-value="why">By reason</button><button type="button" aria-pressed="false" data-value="what">By product</button></span></div><div id="bars" role="group" aria-label="Press one to see what is in it"></div><p class="key"><span>Last 4 weeks</span><span>4 weeks before</span></p></section>
+    <section aria-label="12 weeks"><div class="hd"><h2 id="w-h"></h2></div><div class="weeks" id="weeks" role="img"></div><div class="axis" aria-hidden="true" id="axis"></div></section>
+  </div>
+  <section id="below" aria-live="polite"><div class="hd"><h2 id="l-h"></h2><button class="ui-btn ui-btn--sm" id="reset" type="button" hidden>Show all</button></div><div id="list"></div></section>
+</main>
+<script>
+  /* Harrow Homewares: one warehouse and two shops, Monday 28 December 2026, 2:10 pm. The same products in every option; every figure is added up from these rows. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+  const sum = (list, f = (v) => v) => list.reduce((t, v) => t + f(v), 0), clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const TODAY = D.today(), dayIn = (n) => D.addDays(TODAY, n), DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = D.MONTHS.map((m) => m.slice(0, 3));
+  const day = (n) => { const d = dayIn(n); return `${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`; };
+  const num = (n) => Math.round(n).toLocaleString('en-AU'), cash = (n) => `$${num(n)}`, many = (n, one, more = `${one}s`) => `${num(n)} ${n === 1 ? one : more}`;
+  const PLACES = ['Warehouse', 'City shop', 'Harbour shop'], SELLS = [.66, .2, .14];
+  const GROUPS = ['Bedding', 'Lighting', 'Tableware', 'Rugs', 'Storage', 'Candles and gifts'];
+  // one supplier per group: name, days until a delivery is here, units in a box
+  const SUPPLIERS = [['Larkfield Linen', 9, 6], ['Brightwater Lighting', 14, 2], ['Oakhand Ceramics', 21, 12], ['Tidewater Rugs', 28, 1], ['Fieldway Storage', 10, 6], ['Wren Candles', 5, 12]].map(([name, days, box]) => ({ name, days, box }));
+  // code, name, group, cost, price, [stock per place], sold a week, [units on the way, in days], [share that is old, its age, age of the rest], days since the last sale
+  const P = [
+    ['BD-101', 'Linen quilt cover, queen, oat', 0, 68, 189, [42, 6, 4], 9, 0, [0, 0, 24], 0],
+    ['BD-102', 'Linen quilt cover, king, oat', 0, 76, 219, [5, 1, 0], 7, 0, [0, 0, 51], 0],
+    ['BD-103', 'Linen quilt cover set with two pillowcases, super king, stonewashed blue', 0, 92, 259, [18, 2, 1], 2, 0, [.4, 133, 40], 3],
+    ['BD-110', 'Cotton sheet set, queen, white', 0, 39, 119, [88, 10, 8], 14, 0, [0, 0, 31], 0],
+    ['BD-111', 'Cotton sheet set, king, white', 0, 44, 129, [0, 0, 0], 8, [48, 3], [0, 0, 0], 4],
+    ['BD-120', 'Wool blanket, grey', 0, 58, 165, [96, 9, 7], 3, 0, [.6, 290, 84], 2],
+    ['BD-130', 'Down pillow, pair', 0, 31, 89, [40, 6, 5], 10, 0, [0, 0, 19], 0],
+    ['LT-201', 'Table lamp, brass', 1, 54, 149, [8, 2, 1], 6, 0, [0, 0, 47], 0],
+    ['LT-202', 'Floor lamp, black', 1, 88, 249, [22, 3, 2], 3, 0, [.2, 128, 36], 1],
+    ['LT-203', 'Pendant light, opal glass, 30 cm', 1, 47, 139, [0, 1, 0], 5, [30, 8], [0, 0, 58], 1],
+    ['LT-204', 'Reading lamp with clamp', 1, 23, 69, [64, 8, 6], 4, 0, [.5, 141, 62], 2],
+    ['LT-205', 'Wall light, brushed steel', 1, 39, 115, [57, 0, 2], .5, 0, [.9, 410, 190], 61],
+    ['TW-301', 'Dinner plate, speckled white', 2, 7.5, 24, [310, 40, 28], 46, 0, [0, 0, 33], 0],
+    ['TW-302', 'Cereal bowl, speckled white', 2, 6.2, 19, [52, 14, 10], 38, 0, [0, 0, 45], 0],
+    ['TW-303', 'Mug, speckled white', 2, 4.9, 16, [240, 36, 30], 52, 0, [0, 0, 28], 0],
+    ['TW-304', 'Serving platter, large', 2, 16, 49, [0, 0, 0], 4, 0, [0, 0, 0], 9],
+    ['TW-305', 'Water jug, clear glass', 2, 9.8, 32, [75, 11, 6], 7, 0, [.3, 124, 55], 1],
+    ['TW-306', 'Espresso cups, set of 4', 2, 12, 38, [118, 4, 6], 1.5, 0, [.8, 330, 150], 19],
+    ['RG-401', 'Wool rug, 160 × 230 cm, natural', 3, 210, 595, [14, 2, 1], 2, 0, [0, 0, 49], 2],
+    ['RG-402', 'Wool rug, 200 × 300 cm, natural', 3, 335, 895, [7, 1, 1], 2, 0, [0, 0, 56], 3],
+    ['RG-403', 'Jute rug, round, 150 cm', 3, 74, 199, [31, 2, 2], 1, 0, [.5, 240, 97], 12],
+    ['RG-404', 'Hallway runner, striped, 80 × 300 cm', 3, 66, 179, [24, 0, 1], .3, 0, [1, 455, 0], 94],
+    ['RG-405', 'Cotton bath mat, white', 3, 8, 26, [130, 22, 14], 18, 0, [0, 0, 41], 0],
+    ['ST-501', 'Seagrass basket, medium', 4, 14, 42, [12, 3, 2], 15, [40, 2], [0, 0, 39], 0],
+    ['ST-502', 'Seagrass basket, large', 4, 19, 56, [46, 5, 4], 9, 0, [0, 0, 26], 0],
+    ['ST-503', 'Linen laundry hamper', 4, 27, 79, [36, 4, 3], 5, 0, [.1, 122, 44], 1],
+    ['ST-504', 'Wooden crates, set of 3', 4, 22, 65, [83, 2, 4], 2, 0, [.7, 260, 110], 6],
+    ['ST-505', 'Wall hooks, oak, set of 5', 4, 8.5, 28, [140, 18, 12], 11, 0, [.2, 139, 52], 0],
+    ['ST-506', 'Shoe rack, bamboo', 4, 24, 69, [2, 0, 1], 6, 0, [0, 0, 57], 1],
+    ['CG-601', 'Soy candle, fig', 5, 6.8, 29, [150, 30, 22], 34, 0, [0, 0, 17], 0],
+    ['CG-602', 'Soy candle, cedar', 5, 6.8, 29, [8, 3, 2], 28, 0, [0, 0, 38], 0],
+    ['CG-603', 'Soy candle, winter spice', 5, 6.8, 29, [214, 26, 19], 6, 0, [.75, 95, 46], 2],
+    ['CG-604', 'Reed diffuser, citrus', 5, 9.5, 39, [0, 0, 0], 12, [36, -2], [0, 0, 0], 6],
+    ['CG-605', 'Gift box, empty, large', 5, 2.1, 8, [260, 40, 30], 21, [120, 6], [.3, 151, 60], 0],
+    ['CG-606', 'Taper candles, box of 12', 5, 5.4, 22, [97, 14, 10], 9, 0, [.2, 127, 48], 1],
+  ].map(([code, name, g, cost, price, at, week, way, old, sold]) => {
+    const all = sum(at), lead = SUPPLIERS[g].days, p = { code, name, g, cost, price, at, week, sold, lead, box: SUPPLIERS[g].box, supplier: SUPPLIERS[g].name, way: way ? { n: way[0], in: way[1] } : null };
+    const n = Math.round(all * old[0]); p.layers = [[n, old[1]], [all - n, old[2]]].filter(([k]) => k > 0); return p;
+  });
+  const left = (p, place = -1) => (place < 0 ? sum(p.at) : p.at[place]);
+  /* How many days the stock lasts at the pace of the last 28 days. */
+  const lasts = (p, place = -1) => { const n = left(p, place); return n ? Math.floor(n / (p.week * (place < 0 ? 1 : SELLS[place]) / 7)) : 0; };
+  const isOut = (p, place = -1) => left(p, place) === 0, isLow = (p, place = -1) => lasts(p, place) < p.lead;
+  const covered = (p) => !!p.way && (p.way.in >= 0 ? p.way.in <= p.lead : true);
+  /* Enough for four weeks after the delivery, in whole boxes. */
+  const suggest = (p) => Math.max(1, Math.ceil((p.week * (p.lead / 7 + 4) - left(p)) / p.box)) * p.box;
+  const lastsText = (d) => (d === 0 ? 'Out' : d < 14 ? many(d, 'day') : d < 84 ? `${Math.floor(d / 7)} weeks` : d < 730 ? `${Math.round(d / 30.4)} months` : `${Math.round(d / 365)} years`);
+  const wayText = (p) => (!p.way ? '' : p.way.in < 0 ? `${p.way.n} due ${day(p.way.in)}, late` : `${p.way.n} on ${day(p.way.in)}`);
+
+  /* This option: what was written off. Days ago, product, units, reason, place, note. Every figure is added up from these lines. */
+  const WHY = ['Broken here', 'Arrived damaged', 'Returned, not sellable', 'Missing at the count', 'Stolen'];
+  const LOST = [
+    [2, 'TW-301', 18, 0, 0, 'Shelf 4 gave way'], [3, 'CG-602', 5, 4, 1, 'Seen on the camera'], [4, 'TW-302', 12, 0, 0, 'Shelf 4 again'], [5, 'BD-110', 3, 2, 0, 'Stained'], [6, 'TW-301', 24, 0, 0, 'Shelf 4 again'], [8, 'LT-201', 3, 1, 0, 'Box crushed. Claimed from Brightwater Lighting'], [9, 'TW-303', 22, 0, 0, 'Box dropped while packing'],
+    [11, 'RG-403', 1, 3, 0, 'Yearly count'], [11, 'CG-601', 14, 3, 1, 'Yearly count'], [11, 'ST-505', 6, 3, 0, 'Yearly count'], [12, 'LT-203', 3, 0, 0, 'Broke while packing'], [14, 'BD-101', 1, 2, 0, 'Torn'], [16, 'TW-301', 16, 0, 0, 'Stacked too high'], [17, 'TW-306', 3, 4, 2, 'Empty boxes on the shelf'], [19, 'TW-305', 6, 0, 1, 'Table pushed over'], [21, 'CG-604', 6, 1, 0, 'Leaked. Claimed from Wren Candles'], [23, 'BD-130', 2, 2, 0, 'Used'], [25, 'CG-601', 8, 4, 1, 'No note'],
+    [31, 'BD-111', 3, 2, 0, 'Washed'], [33, 'TW-303', 10, 0, 1, 'Fell in the shop'], [35, 'CG-602', 4, 4, 1, 'No note'], [36, 'LT-202', 2, 1, 0, 'Bent foot. Claimed'], [39, 'CG-601', 21, 3, 2, 'Quarterly count'], [39, 'ST-504', 3, 3, 0, 'Quarterly count'], [39, 'RG-405', 6, 3, 2, 'Quarterly count'], [41, 'TW-301', 8, 0, 0, 'Dropped'], [44, 'TW-304', 6, 1, 0, 'Chipped. Claimed'], [46, 'CG-604', 5, 4, 2, 'No note'], [47, 'TW-305', 5, 0, 2, 'Fell in the shop'], [49, 'BD-102', 1, 2, 0, 'Pet hair'], [52, 'LT-203', 2, 0, 0, 'Broke while packing'], [53, 'TW-306', 2, 4, 1, 'No note'],
+    [58, 'BD-120', 1, 2, 0, 'Moth holes'], [60, 'TW-303', 14, 0, 0, 'Box dropped'], [61, 'CG-601', 7, 4, 1, 'No note'], [63, 'TW-301', 24, 1, 0, 'Two boxes broken. Claimed'], [66, 'TW-301', 9, 0, 0, 'Dropped'], [67, 'CG-603', 18, 3, 1, 'Count'], [70, 'BD-130', 2, 2, 0, 'Used'], [72, 'TW-302', 10, 0, 0, 'Dropped'], [75, 'ST-505', 5, 4, 2, 'No note'], [77, 'LT-204', 3, 1, 0, 'Broken clamp'], [79, 'LT-201', 1, 0, 1, 'Fell in the shop'], [81, 'BD-110', 2, 2, 0, 'Stained']
+  ].map(([d, code, n, why, at, note]) => { const p = P.find((x) => x.code === code); return { d, p, n, why, at, note, $: n * p.cost }; });
+  let by = 'why', pick = null, place = -1, clean = false;
+  const TOP = 6, dim = (x) => (by === 'why' ? x.why : x.p.code), other = (x) => (by === 'why' ? x.p.code : x.why), money = (l) => sum(l, (x) => x.$), called = (k) => (typeof k === 'number' ? WHY[k] : P.find((p) => p.code === k).name);
+  const here = () => (clean ? [] : LOST.filter((x) => place < 0 || x.at === place)), now = (l) => l.filter((x) => x.d <= 28), then = (l) => l.filter((x) => x.d > 28 && x.d <= 56);
+  const group = (l, f) => [...new Set(l.map(f))].map((k) => { const m = l.filter((x) => f(x) === k); return { k, now: money(now(m)), was: money(then(m)), n: sum(now(m), (x) => x.n), items: now(m) }; });
+  const jump = (g) => g.now > g.was * 1.5 && g.now - g.was > 100, change = (g) => (jump(g) ? (g.was ? `up from ${cash(g.was)}` : 'nothing before') : g.was ? `${cash(g.was)} before` : 'nothing before');
+  function draw() {
+    const all = here(), T = money(now(all)), B = money(then(all)), R = group(all, (x) => x.why).sort((a, b) => (b.now - b.was) - (a.now - a.was)), worst = R[0], sold = sum(P, (p) => p.week * 4 * p.cost * (place < 0 ? 1 : SELLS[place]));
+    const name = place < 0 ? '' : ` in the ${PLACES[place].toLowerCase().replace('city', 'City').replace('harbour', 'Harbour')}`; $('#none').hidden = !!T; $('#all').hidden = $('#below').hidden = !T;
+    $('#title').textContent = T ? `${cash(T)} of stock was lost${name} in 4 weeks` : `No stock was lost${name} in 4 weeks`; $('.lead').hidden = !T; if (!T) return;
+    const top = worst && group(all.filter((x) => x.why === worst.k), (x) => x.p.code).sort((a, b) => b.now - a.now)[0];
+    $('#lead').innerHTML = `<b>${T === B ? 'As much as' : `${cash(Math.abs(T - B))} ${T > B ? 'more' : 'less'} than`} in the 4 weeks before.</b> ${T > B && worst.now > worst.was ? `“${WHY[worst.k]}” grew the most, by ${cash(worst.now - worst.was)}, above all ${esc(called(top.k).toLowerCase())}. ` : ''}The loss is ${(100 * T / sold).toFixed(1)}% of what was sold.`;
+    let G = group(all, dim).filter((g) => g.now || (by === 'why' && g.was)).sort((a, b) => b.now - a.now); const rest = by === 'what' ? G.length - TOP : 0; if (rest > 0) G = G.slice(0, TOP);
+    const most = Math.max(...G.map((g) => Math.max(g.now, g.was)));
+    $('#bars').innerHTML = G.map((g) => `<button class="row" type="button" data-k="${g.k}" aria-pressed="${pick === g.k}"><span>${esc(called(g.k))}</span><span class="track" aria-hidden="true"><i style="--v:${100 * g.now / most}"></i><u style="--w:${100 * g.was / most}"></u></span><span class="n"><b>${cash(g.now)}</b><small class="${jump(g) ? 'up' : ''}">${change(g)}</small></span></button>`).join('') + (rest > 0 ? `<p class="lead">and ${many(rest, 'more product')} for ${cash(T - sum(G, (g) => g.now))}</p>` : '');
+    const S = pick === null ? all : all.filter((x) => dim(x) === pick), W = Array.from({ length: 12 }, (_, i) => money(S.filter((x) => 11 - Math.floor((x.d - 1) / 7) === i))), m = Math.max(...W);
+    $('#w-h').textContent = pick === null ? 'Week by week' : `Week by week: ${called(pick)}`; $('#weeks').innerHTML = W.map((v, i) => `<div>${v && v === m ? `<small>${cash(v)}</small>` : ''}<i class="${i > 7 ? 'now' : ''}" style="--v:${88 * v / m}"></i></div>`).join(''); $('#weeks').setAttribute('aria-label', `Lost in each of 12 weeks: ${W.map(cash).join(', ')}`);
+    $('#axis').innerHTML = `<span>${day(-84).slice(4)}</span><span>${day(-56).slice(4)}</span><b>Last 4 weeks</b>`;
+    const D2 = group(S, other).filter((g) => g.now).sort((a, b) => b.now - a.now); $('#reset').hidden = pick === null;
+    $('#l-h').textContent = pick === null ? (by === 'why' ? `${many(D2.length, 'product')}, dearest loss first` : 'All reasons') : `${called(pick)}: ${by === 'why' ? many(D2.length, 'product') : many(D2.length, 'reason')}`;
+    $('#list').innerHTML = `<div class="li lh" aria-hidden="true"><span>${by === 'why' ? 'Product' : 'Reason'}</span><span>Units</span><span>Lost</span><span>4 weeks before</span><span></span></div>` + D2.map((g, i) => `<details${pick !== null && !i ? ' open' : ''}><summary class="li"><span class="ui-two ui-two--wrap"><span>${esc(called(g.k))}</span><small>${by === 'why' ? [...new Set(g.items.map((x) => (pick === null ? WHY[x.why] : PLACES[x.at])))].join(', ') : [...new Set(g.items.map((x) => x.p.name))].slice(0, 2).map(esc).join(', ')}<span class="m">, ${many(g.n, 'unit')}</span></small></span><span class="un">${num(g.n)}</span><span><b class="ui-strong">${cash(g.now)}</b></span><span class="be ui-muted">${cash(g.was)}</span>${ui.icon('chevron-right', 'sm')}</summary><ul class="notes">${g.items.map((x) => `<li><span>${day(-x.d)}</span><span>${by === 'why' ? many(x.n, 'unit') : `${x.n} × ${cash(x.p.cost)}`}</span><span>${PLACES[x.at]}</span><span>${by === 'why' ? (pick === null && D2.length ? `${WHY[x.why]}. ` : '') : `${esc(x.p.name)}. `}${esc(x.note)}</span></li>`).join('')}</ul></details>`).join('');
+  }
+  $('#bars').addEventListener('click', (e) => { const b = e.target.closest('.row'); if (!b) return; const k = by === 'why' ? +b.dataset.k : b.dataset.k; pick = pick === k ? null : k; draw(); $(`.row[data-k="${k}"]`).focus({ preventScroll: true }); });
+  $('#bars').addEventListener('keydown', (e) => { const b = e.target.closest('.row'), n = b && { ArrowDown: b.nextElementSibling, ArrowUp: b.previousElementSibling }[e.key]; if (n?.matches('.row')) { e.preventDefault(); n.focus(); } });
+  $('#by').addEventListener('ui:change', (e) => { by = e.detail.value; pick = null; draw(); }); $('#place').addEventListener('change', (e) => { place = +e.target.value; pick = null; draw(); });
+  $('#reset').addEventListener('click', () => { pick = null; draw(); $('.row').focus({ preventScroll: true }); });
+  document.addEventListener('ui:state', () => { const s = ui.state; clean = s === 'nothing-lost'; by = s === 'by-product' ? 'what' : 'why'; pick = s === 'one-reason' ? 0 : null; place = s === 'one-shop' ? 1 : -1; $('#place').value = place; $$('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); draw(); });
+</script>
+</body>
+</html>

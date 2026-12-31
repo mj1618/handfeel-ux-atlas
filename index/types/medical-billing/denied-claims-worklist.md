@@ -3,7 +3,7 @@
 
 Claims that came back, grouped by reason, with their worth, last day and one next step in each row.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics and billing services with more than a few refused claims a week.
@@ -83,3 +83,4 @@ Each row becomes a block of its own: name and worth, insurer and last day, then 
 - [Medical claim editor with checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/medical-claim-editor.md): Diagnoses, treatments and charges in plain rows, with a list of what is still wrong.
 - [Claim and dispute status](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/claim-status-tracker.md) in Claims, disputes and incident reports: The title says whose turn it is; below it stand the steps, the days and the money.
 - [Order list by next action](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
+- Alternative to [Post insurer payments](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/post-insurer-payments.md): One payment spread over many charges. Odd lines come first, and nothing may be left over.

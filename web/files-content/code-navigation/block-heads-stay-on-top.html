@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block heads stay on top (sticky scroll)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--bg); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 24px; }
+.win { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+.win-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 48px; padding: 6px 12px 6px 16px; border-bottom: 1px solid var(--line); }
+.win-head h1 { margin: 0 auto 0 0; min-width: 0; font: 600 14px/20px var(--font-mono); overflow-wrap: anywhere; }
+/* code */
+.code { --lh: 24px; position: relative; font: 13px/var(--lh) var(--font-mono); tab-size: 2; overflow: auto; overscroll-behavior-x: contain; outline-offset: -2px; }
+.lines { min-width: max-content; padding: 8px 0; }
+.ln { display: flex; min-height: var(--lh); }
+.no { position: sticky; left: 0; z-index: 1; flex: none; box-sizing: border-box; width: 52px; padding: 0 12px 0 4px; border: 0; background: var(--surface); color: var(--text-muted); font: inherit; text-align: right; user-select: none; }
+.code code, .mono code { background: none; border-radius: 0; } .ln > code { flex: 1; padding: 0 24px 0 4px; font: inherit; white-space: pre; }
+.ln.is-on > code { background: var(--wash-accent); } .ln.is-on > .no { color: var(--text); font-weight: 600; background: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+@keyframes flash { from { background: color-mix(in oklab, var(--accent) 28%, var(--surface)); } }
+.ln.is-flash > code { animation: flash 1.4s var(--ease-out); }
+.t-k { color: var(--info); } .t-s { color: var(--good); } .t-n { color: var(--accent-2); } .t-c { color: var(--text-muted); } .t-f { color: var(--accent); }
+.mono { font-family: var(--font-mono); font-size: 13px; }
+@media (max-width: 640px) { .wrap { padding: 12px; } .win-head { padding-left: 12px; } .no { width: 40px; padding: 0 8px 0 2px; } .code { --lh: 26px; } }
+.box { position: relative; } .code { height: min(600px, calc(100vh - 110px)); min-height: 320px; } .lines { padding-bottom: 180px; } .no { width: 48px; }
+@media (min-width: 641px) { .code { --lh: 27px; font-size: 15px; line-height: 27px; } }
+/* the pinned heads lie over the code, one row each, as high as a line of code */
+.pins { --lh: 27px; position: absolute; left: 0; right: 0; top: 0; z-index: 4; overflow: hidden; background: var(--surface); font: 15px/27px var(--font-mono); } .pins:not(:empty) { box-shadow: 0 1px 0 var(--line-press), 0 6px 10px -8px color-mix(in oklab, var(--text) 45%, transparent); }
+.pin { position: relative; display: flex; width: 100%; height: var(--lh); padding: 0; border: 0; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .pin > span:first-child { flex: none; box-sizing: border-box; width: 48px; padding: 0 12px 0 4px; text-align: right; color: var(--text-muted); } .pin code { flex: 1; min-width: 0; padding: 0 16px 0 4px; font: inherit; white-space: pre; overflow: hidden; text-overflow: ellipsis; background: none; }
+.pin:hover { background: var(--surface-2); } .pin:hover code { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 4px; } .pin:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.one { display: flex; align-items: center; min-height: 36px; padding: 0 12px 0 14px; overflow-x: auto; scrollbar-width: none; font: 13px/20px var(--font-mono); } .one button { flex: none; min-height: 32px; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: var(--text); font: inherit; cursor: pointer; } .one button:hover { background: var(--wash-2); } .one button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .one .ui-icon { flex: none; color: var(--text-muted); }
+@media (max-width: 640px) { .pins { --lh: 26px; font-size: 13px; line-height: 26px; } .no, .pin > span:first-child { width: 40px; padding: 0 8px 0 2px; } .one { padding: 0 6px; } .one button { min-height: 44px; } .code { height: calc(100vh - 150px); } .win-head h1 { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="win">
+  <div class="win-head"><h1>nightly.js</h1><button class="ui-btn ui-btn--ghost" id="back" hidden><i data-ui-icon="arrow-left"></i><span></span></button><span class="ui-segment" role="group" aria-label="Block heads" id="how"><button aria-pressed="true" data-value="rows">Whole lines</button><button aria-pressed="false" data-value="one">One line</button><button aria-pressed="false" data-value="off">Off</button></span></div>
+  <div class="box"><div class="code" id="code" tabindex="0" role="region" aria-label="Code"></div><div class="pins" id="pins" role="navigation" aria-label="Blocks you are in"></div></div>
+</div></main>
+<script>
+const FILES = {"shop-api/src/jobs/nightly.js": "import { RefundBatch } from '../orders/refunds.js';\nimport { dayTotal } from '../payments/ledger.js';\nimport { formatMoney } from '../lib/money.js';\nimport { sendMail } from '../mail/send.js';\nimport { db } from '../lib/db.js';\nimport { log } from '../lib/log.js';\n\n/** Most returns one shop can have in one night. */\nexport const MOST_PER_SHOP = 200;\n\n/** Everything that runs while the shops are closed. */\nexport class NightJobs {\n  constructor(shops, today) {\n    this.shops = shops;\n    this.today = today;\n    this.report = [];\n  }\n\n  /**\n   * Pays back every return that somebody has checked.\n   * @param {string} reason  Why. Every customer sees these words.\n   * @returns {Promise<number>} How many were paid.\n   */\n  async payReturns(reason) {\n    let paid = 0;\n    for (const shop of this.shops) {\n      const batch = new RefundBatch(shop.name);\n      const items = await db.returns.approved(shop.id);\n      if (items.length > MOST_PER_SHOP) {\n        log(`${shop.name}: ${items.length} returns, stopped`);\n        await sendMail(shop.email, 'too-many-returns', { shop, items });\n        continue;\n      }\n      for (const item of items) {\n        const order = await db.orders.get(item.orderId);\n        if (!order) {\n          this.report.push({ shop: shop.id, item, why: 'No order' });\n          continue;\n        }\n        if (item.kind === 'exchange') {\n          const next = await db.orders.copy(order, item.wants);\n          const open = next.total - order.total;\n          if (open < 0) {\n            batch.add(order.id, -open);\n          } else if (open > 0) {\n            await sendMail(order.email, 'pay-the-rest', { next, open });\n          }\n          await db.returns.close(item.id, next.id);\n          log(`${shop.name}: ${order.id} exchanged for ${next.id}`);\n          continue;\n        }\n        if (item.damaged && !item.photo) {\n          await sendMail(order.email, 'send-a-photo', { order });\n          await db.returns.wait(item.id, 'photo');\n          continue;\n        }\n        batch.add(order.id, item.cents);\n        await db.returns.close(item.id);\n      }\n      paid += await batch.send(reason);\n      for (const { orderId, error } of batch.failed) {\n        this.report.push({ shop: shop.id, orderId, why: error.message });\n      }\n      log(`${shop.name}: ${formatMoney(batch.total())} paid back`);\n    }\n    return paid;\n  }\n\n  /**\n   * Tells each shop what happened in the night.\n   * @returns {Promise<void>}\n   */\n  async sendReports() {\n    for (const shop of this.shops) {\n      const lines = this.report.filter((x) => x.shop === shop.id);\n      const total = await dayTotal(this.today, shop.id);\n      if (lines.length) {\n        await sendMail(shop.email, 'night-report', { lines, total });\n      } else {\n        log(`${shop.name}: nothing to report`);\n      }\n    }\n  }\n}\n\n/** Runs every night at 2 am. */\nexport async function nightly() {\n  const shops = await db.shops.open();\n  const jobs = new NightJobs(shops, new Date());\n  const paid = await jobs.payReturns('Your return has arrived');\n  await jobs.sendReports();\n  log(`${paid} refunds in ${shops.length} shops`);\n}\n"};
+/* ---- the code, and what can be read out of it ---- */
+const esc = ui.escape, base = (p) => p.split('/').pop();
+const KEY = /^(import|from|export|const|let|class|extends|constructor|super|this|new|return|if|else|for|of|in|while|break|throw|try|catch|async|await|function|true|false|null|def|and|not)$/;
+const RE = /(\/\*\*?.*?\*\/|\/\/.*|"""[^]*?""")|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(\d[\d.]*)\b|([A-Za-z_]\w*)|([^\sA-Za-z_])/g;
+/* one line in pieces: c comment, s text, n number, k word of the language, f name before a bracket, i name, p sign */
+function lex(line, inNote, plain) {
+  if (inNote || plain) return [{ t: 'c', v: line, a: 0 }];
+  return [...line.matchAll(RE)].map((m) => ({ t: m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : m[4] ? (KEY.test(m[4]) ? 'k' : line[m.index + m[0].length] === '(' ? 'f' : 'i') : 'p', v: m[0], a: m.index }));
+}
+const DOCS = {};
+function read(path) {
+  if (DOCS[path]) return DOCS[path];
+  const text = FILES[path].replace(/\n$/, ''), lines = text.split('\n'), isText = /\.(md|txt)$/.test(path), out = { path, lines, isText, toks: [], syms: [] };
+  let note = false;
+  lines.forEach((l) => {
+    const start = !isText && /^\s*\/\*\*/.test(l), oneLine = start && /\*\/\s*$/.test(l);
+    out.toks.push(isText ? [{ t: /^#/.test(l) ? 'k' : 'i', v: l, a: 0, plain: 1 }] : lex(l, note || start));
+    if (start && !oneLine) note = true; else if (/\*\/\s*$/.test(l)) note = false;
+  });
+  const indent = (l) => l.match(/^ */)[0].length;
+  let owner = null;
+  lines.forEach((l, i) => {
+    let m, s;
+    if (isText) { if ((m = l.match(/^(#+) (.+)/))) s = { name: m[2], kind: 'heading', level: m[1].length - 1 }; }
+    else if (/^\s/.test(l) && (m = l.match(/^  (?:async )?(\w+)\(([^)]*)\) \{$/)) && owner && !KEY.test(m[1].replace('constructor', '')) ) s = { name: m[1], kind: 'method', level: 1, parent: owner, args: m[2] };
+    else if ((m = l.match(/^(?:export )?(?:async )?function (\w+)\(([^)]*)\)/)) || (m = l.match(/^def (\w+)\(([^)]*)\)/))) s = { name: m[1], kind: 'function', level: 0, args: m[2] };
+    else if ((m = l.match(/^(?:export )?class (\w+)/))) s = { name: m[1], kind: 'class', level: 0 };
+    else if ((m = l.match(/^(?:export )?const (\w+) = (.+?);?$/))) s = { name: m[1], kind: 'constant', level: 0, value: m[2] };
+    if (!s) return;
+    s.line = i + 1; s.path = path;
+    if (isText) { let e = i + 1; while (e < lines.length && !(lines[e].match(/^#+ /) && lines[e].match(/^#+/)[0].length <= s.level + 1)) e++; s.end = e; }
+    else { let e = i; if (/[{:]$/.test(l)) { e++; while (e < lines.length && (!lines[e].trim() || indent(lines[e]) > indent(l))) e++; if (!/^\s*\}/.test(lines[e] || '')) e--; } s.end = e + 1; }
+    if (s.kind === 'class') owner = s; else if (s.level === 0) owner = null;
+    /* the note above it */
+    let a = i - 1; s.from = i + 1;
+    if (!isText && /\*\/\s*$/.test(lines[a] || '')) {
+      while (a > 0 && !/^\s*\/\*\*/.test(lines[a])) a--;
+      s.from = a + 1;
+      const raw = lines.slice(a, i).map((x) => x.replace(/^\s*\/?\*+\/?\s?/, '').replace(/\s*\*\/\s*$/, '')).filter(Boolean);
+      s.doc = raw.filter((x) => x[0] !== '@').join(' ');
+      s.params = raw.map((x) => x.match(/^@param \{(.+?)\} (\w+)\s+(.+)/)).filter(Boolean).map((x) => ({ type: x[1], name: x[2], text: x[3] }));
+      const r = raw.map((x) => x.match(/^@returns \{(.+?)\} (.+)/)).find(Boolean); if (r) s.returns = { type: r[1], text: r[2] };
+      const d = raw.map((x) => x.match(/^@deprecated (.+)/)).find(Boolean); if (d) s.old = d[1];
+    }
+    out.syms.push(s);
+  });
+  return (DOCS[path] = out);
+}
+const codeHtml = (toks, line, wrap) => {
+  let at = 0, h = '';
+  toks.forEach((k, i) => { h += esc(line.slice(at, k.a)); const inner = esc(k.v), own = wrap && wrap(k, i); h += own || (k.t === 'p' || k.t === 'i' ? inner : `<span class="t-${k.t}">${inner}</span>`); at = k.a + k.v.length; });
+  return h + esc(line.slice(at));
+};
+/* the innermost part a line belongs to, with the parts around it */
+const pathAt = (doc, n) => doc.syms.filter((s) => s.from <= n && n <= s.end);
+const KIND = { function: ['ƒ', 'Function'], method: ['ƒ', 'Function in a class'], class: ['C', 'Class'], constant: ['=', 'Fixed value'], heading: ['#', 'Heading'] };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flash = (el) => { if (!el) return; el.classList.remove('is-flash'); void el.offsetWidth; el.classList.add('is-flash'); };
+const lineHtml = (doc, n, wrap) => `<div class="ln" data-l="${n}"><span class="no">${n}</span><code>${codeHtml(doc.toks[n - 1], doc.lines[n - 1], wrap && ((k, i) => wrap(k, i, n)))}</code></div>`;
+const allLines = (doc, wrap) => `<div class="lines">${doc.lines.map((_, i) => lineHtml(doc, i + 1, wrap)).join('')}</div>`;
+const lineEl = (root, n) => root.querySelector(`.ln[data-l="${n}"]`);
+/* brings a line near the top of its own pane, never the page */
+const toLine = (pane, n, gap = 24, smooth = true) => { const el = lineEl(pane, n); if (el) pane.scrollTo({ top: el.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop - gap, left: 0, behavior: smooth && !calm ? 'smooth' : 'auto' }); return el; };
+
+
+const $ = (s) => document.querySelector(s), code = $('#code'), pins = $('#pins'), thin = innerWidth <= 640, st = ui.state, doc = read(Object.keys(FILES)[0]), L = doc.lines, PAD = 8, ind = (l) => l.match(/^ */)[0].length;
+/* a block runs from the line that ends in { to the line that closes it. Objects and notes do not count */
+const blocks = []; L.forEach((l, i) => { if (!/\{$/.test(l) || /^\s*\*|=\s*\{$/.test(l)) return; let e = i + 1; while (e < L.length && (!L[e].trim() || ind(L[e]) > ind(l))) e++; blocks.push({ a: i + 1, b: e + 1, deep: ind(l) }); });
+const around = (n) => blocks.filter((b) => b.a < n && n < b.b);
+code.innerHTML = allLines(doc); const rows = [...code.querySelectorAll('.ln')], lh = () => rows[0].offsetHeight;
+let how = thin ? 'one' : 'rows', from = null, was = '';
+const MOST = 5, most = () => Math.max(1, Math.min(MOST, Math.floor(code.clientHeight / lh() / 3)));
+/* each pinned row is a real line. The last one is pushed up by the end of its block, as a heading in a list would be */
+function pinned() {
+  const top = code.scrollTop - PAD, h = lh(), list = [];
+  for (let k = 0; k < most(); k++) { const y = top + k * h; if (y <= 0) break; const n = Math.floor(y / h) + 1, b = blocks.filter((x) => x.a <= n && n < x.b && !list.some((o) => o.a === x.a) && (!list.length || (x.a > list.at(-1).a && x.b <= list.at(-1).b)))[0]; if (!b || (b.a - 1) * h >= y) break; list.push(b); }
+  const last = list.at(-1), push = last ? Math.min(0, (last.b - 1) * h - top - list.length * h) : 0; return { list, push };
+}
+const brief = (n) => { const l = L[n - 1].trim().replace(/\s*\{$/, '').replace(/^export (async )?/, '').replace(/^\} /, ''), m = l.match(/^(?:async )?(?:function )?(\w+)\(.*\)$/); return /^(if|for|while|else|try|catch)\b/.test(l) ? l.replace(/^for \(const (.+?) of .+\)$/, 'for $1').replace(/^if \((.+)\)$/, 'if $1') : m ? m[1] : l.replace(/^class /, ''); };
+function draw() {
+  const { list, push } = how === 'off' ? { list: [], push: 0 } : pinned(), one = how === 'one', chain = one ? around(Math.max(1, Math.ceil((code.scrollTop + 36) / lh()) + 0)).filter((b) => (b.a - 1) * lh() + PAD < code.scrollTop) : list;
+  const key = how + chain.map((b) => b.a); if (key !== was) { const f = document.activeElement?.dataset?.a; was = key;
+    pins.innerHTML = !chain.length ? '' : one ? `<div class="one">${chain.map((b, i) => `${i ? ui.icon('chevron-right', 'sm') : ''}<button data-a="${b.a}" aria-label="Go to line ${b.a}: ${esc(brief(b.a))}">${esc(brief(b.a))}</button>`).join('')}</div>` : chain.map((b, i) => `<button class="pin" data-a="${b.a}" style="z-index:${9 - i}" title="Go to line ${b.a}"><span>${b.a}</span><code>${codeHtml(doc.toks[b.a - 1], L[b.a - 1])}</code></button>`).join('');
+    if (one) { const o = pins.querySelector('.one'); if (o) o.scrollLeft = 9999; } if (f) (pins.querySelector(`[data-a="${f}"]`) || pins.querySelector('button:last-of-type') || code).focus({ preventScroll: true }); }
+  if (!one) { pins.style.height = chain.length ? `${chain.length * lh() + push}px` : ''; const p = pins.lastElementChild; if (p) p.style.translate = push ? `0 ${push}px` : ''; } else pins.style.height = '';
+}
+/* the first line of a block lands right under the heads it belongs to */
+function go(n) { from = { top: code.scrollTop, line: Math.floor((code.scrollTop - PAD) / lh()) + 1 + pins.children.length }; const over = how === 'rows' ? Math.min(most(), around(n).length) * lh() : how === 'one' && around(n).length ? 40 : 0; code.scrollTo({ top: (n - 1) * lh() + PAD - over - 2, behavior: calm ? 'auto' : 'smooth' }); flash(rows[n - 1]); $('#back').hidden = false; $('#back span').textContent = `Back to line ${from.line}`; code.focus({ preventScroll: true }); ui.say(`Line ${n}`); }
+pins.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) go(+b.dataset.a); });
+pins.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) code.scrollTop += e.deltaY; }, { passive: true });
+pins.addEventListener('keydown', (e) => { const l = [...pins.querySelectorAll('button')], i = l.indexOf(document.activeElement), by = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (by) { e.preventDefault(); l[Math.max(0, Math.min(l.length - 1, i + by))].focus(); } if (e.key === 'Escape') { e.preventDefault(); code.focus({ preventScroll: true }); } });
+$('#back').addEventListener('click', () => { code.scrollTo({ top: from.top, behavior: calm ? 'auto' : 'smooth' }); $('#back').hidden = true; code.focus({ preventScroll: true }); });
+/* Alt and up: the start of the block around, step by step, without leaving the keys */
+code.addEventListener('keydown', (e) => { if (e.altKey && e.key === 'ArrowUp') { e.preventDefault(); const l = pins.querySelectorAll('button'); if (l.length) go(+l[l.length - 1].dataset.a); } });
+code.addEventListener('scroll', draw, { passive: true }); addEventListener('resize', () => { was = ''; draw(); });
+function mode(v) { how = v; $('#how').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); draw(); }
+$('#how').addEventListener('ui:change', (e) => mode(e.detail.value));
+if (st === 'one-line') how = 'one'; if (st === 'whole-lines-on-a-phone') how = 'rows'; if (st === 'off') how = 'off';
+code.scrollTop = st === 'top-of-the-file' ? 0 : st === 'one-ends' ? 45 * lh() + PAD + 13 : 41 * lh() + PAD - 1 * lh(); mode(how);
+</script>
+</body>
+</html>

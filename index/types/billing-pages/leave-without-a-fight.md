@@ -3,7 +3,7 @@
 
 One page with the end date, what changes, a pause as the other choice, and the button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Every subscription that is sold online. In many countries leaving must be as easy as joining.

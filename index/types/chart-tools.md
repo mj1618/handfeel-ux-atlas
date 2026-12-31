@@ -4,7 +4,7 @@
 Change how a chart is read, and see what is unusual in it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: chart toolbar, modebar, chart actions, percent or absolute toggle, normalise toggle, metric selector, anomaly detection chart, outlier marker, table legend, expected range, baseline band, confidence band, expand chart, focus mode, chart in focus.
+8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: chart toolbar, modebar, chart actions, percent or absolute toggle, normalise toggle, metric selector, anomaly detection chart, outlier marker, table legend, expected range, baseline band, confidence band, expand chart, focus mode, chart in focus, run chart, change point marker, change point detection, trend shift, level shift, step change, improvement chart, median line chart, before and after chart.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If four to twelve lines, and people quote last, lowest and highest: **Legend with values** (`legend-with-values`). The key holds the figures, sorts, and hides lines.
 - If the question is “is this normal for a Monday at this hour?”: **Normal range behind a line** (`normal-range-behind-a-line`). A grey band answers without anybody knowing the usual figures.
 - If small charts on a dashboard need a closer look or a meeting room: **Full-screen chart** (`full-screen-chart`). The page stays calm, and one press gives a chart the whole screen.
+- If you changed something, or suspect it, and ask if the figures run higher or lower since: **Where the level changed (run chart)** (`where-the-level-changed`). It finds the week, draws a middle line for each stretch and says the difference in words.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Legend with values | Which line is which, how high? | 40 px per line | A name or a head | Nothing more | Yes | Three figures per line |
 | Normal range behind a line | Is this normal? | None | Nothing to press | 5 weeks or more | Needs the key | The same |
 | Full-screen chart | What are the details? | None until opened | The corner button | Nothing more | Yes | Can be turned sideways |
+| Where the level changed (run chart) | Since when is it different? | A card | A mark to move | 12 values or more | Yes | Card below |
 
 ## Options
 
@@ -66,6 +68,11 @@ A grey band shows what is usual for this weekday and hour, behind today’s line
 A button in the corner opens one chart over the whole window, with more tools. Best for: Dashboards of small charts, meetings on a shared screen, and phones. Avoid when: The page has only one chart: make it large to begin with.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools/full-screen-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-tools/previews/full-screen-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-tools/previews/full-screen-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-tools/full-screen-chart.html)
 
+### 8. Where the level changed (run chart) (`where-the-level-changed`)
+
+A middle line for each stretch, a mark where it jumps, and the difference in words. Best for: Weekly or monthly figures before and after a change: a new supplier, price or rule. Avoid when: The figures climb slowly, or follow the season. Then a jump is the wrong picture.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools/where-the-level-changed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-tools/previews/where-the-level-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-tools/previews/where-the-level-changed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-tools/where-the-level-changed.html)
+
 ## Pitfalls
 
 - Tools that exist only on hover: a finger and a keyboard never find them
@@ -80,6 +87,8 @@ A button in the corner opens one chart over the whole window, with more tools. B
 - A band from three days of data
 - A band that is widened by the very day it should show as odd
 - A full screen that forgets where people were on the page, or that Back does not close
+- One line of best fit through a jump. It shows a slow change that never happened.
+- Calling two or three good weeks a change.
 
 ## Often used with it
 

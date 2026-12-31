@@ -3,7 +3,7 @@
 
 Start from what people should be able to do. Each needs a lesson and a check.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Schools, compliance and staff training, and courses that lead to a certificate.
@@ -76,3 +76,4 @@ Each outcome is a card: sentence, lessons, checks. The figures scroll sideways.
 - [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-outline.md): Sections and lessons in one list. Type to add, drag to move, publish what is ready.
 - [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
 - [Checklist grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
+- Alternative to [Curriculum map by term](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/units-across-the-year.md): Units of all subjects as bars across the terms, with a list of what is taught twice or never.

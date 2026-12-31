@@ -3,7 +3,7 @@
 
 Width, dashes, ends, corners and arrows, each shown as a small picture of the line.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Diagrams, maps, icons, floor plans and signs, where the line carries meaning.

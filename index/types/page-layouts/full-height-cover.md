@@ -82,5 +82,5 @@ Words at the top, picture below them, the strip at the lower edge. The two doors
 - [Hero designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs.md): Give the first screen of a website a look people recognise and remember.
 - [Full-width sections (bands)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/full-width-sections.md): Bands with their own background run edge to edge, the content keeps one width.
 - [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
-- [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md): Ask the one thing that must be known before a person can go in.
+- [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md): Ask or say the one thing that must be known before a person can go in.
 - Alternative to [Floating navbar (pill header)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/floating-bar.md) in Navbars: A rounded bar with space around it; the page runs on behind and beside it.

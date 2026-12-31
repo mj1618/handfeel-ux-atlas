@@ -3,7 +3,7 @@
 
 A row per machine with its day as a strip; the stopped one is on top and asks why.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shift leads with three to thirty machines
@@ -74,3 +74,4 @@ The strip goes under the name over the full width, OEE stays at the right. The t
 - [OEE dashboard with three rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/oee-dashboard.md): One large OEE figure = available × speed × quality, each a ring you can open.
 - [Clinic and restaurant dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards.md): See while the day runs if there are enough staff, tables or beds, and what the day brings in.
 - [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
+- Alternative to [Made against plan by now (production counter)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/made-against-plan-by-now.md): Two huge numbers for the hall: how many are made, how many should be by now, and how far behind.

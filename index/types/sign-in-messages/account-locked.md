@@ -3,7 +3,7 @@
 
 Says until when it is locked, and offers a link by email instead of waiting.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-in with passwords or PINs, where guessing has to be stopped.

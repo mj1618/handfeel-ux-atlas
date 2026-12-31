@@ -3,7 +3,7 @@
 
 A line in the packing queue shows which orders will still make today's van.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. New: the pick-up time is drawn as a line inside the packing queue, from pace, people and minutes left, and orders can be moved over it. Closest: ShipBob's critical pull time and Oracle's predicted leaving times, neither shown as a line in a queue on the pages read, and fixed-date planning in software teams, which splits a backlog into will, might and won't. It could fail when the pace is guessed wrongly or a few huge orders make the line jump.

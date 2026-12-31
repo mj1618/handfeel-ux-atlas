@@ -3,7 +3,7 @@
 
 A locked list of papers by kind, each with its end date and where the original lies.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One person who keeps passports, policies, deeds and notes for the household.

@@ -3,7 +3,7 @@
 
 Parts sit inside groups you can open; change a quantity and the cost adds up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with more than about ten parts, or with groups that are built separately.
@@ -81,4 +81,5 @@ Part, Quantity and For 40 stay. A shortage moves under the part name, stock and 
 - [Tree table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
 - [Flat parts list with shortages](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/flat-parts-list.md): Type how many to make: each part stands once with its total, missing ones first.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- Alternative to [Part record (item master)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/one-part-with-everything.md): Starts from one part: stock, suppliers, drawings with versions, and every product that needs it.
 - Alternative to [Exploded view with parts list](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/exploded-view-parts-list.md): Press a part in the drawing or in the list; both mark it together.

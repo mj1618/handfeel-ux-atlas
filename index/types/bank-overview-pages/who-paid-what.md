@@ -3,7 +3,7 @@
 
 Each payment shows who made it. The top says what each put in and how far apart you are.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Couples and flatmates with one shared account.

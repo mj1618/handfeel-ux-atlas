@@ -3,7 +3,7 @@
 
 Shares, funds and gold you follow, in your own groups, with price, today's change and a small line.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who look at prices every day and wait for the right one before they buy or sell.
@@ -85,3 +85,5 @@ Each row shows name, price and change, with the small line between. The panel op
 ## Also consider
 
 - [Investments with gain and share](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/holdings-with-gain.md): Every fund and share with what you paid, what it is worth, its gain and its share of the whole.
+- Alternative to [Open orders (working orders)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/open-orders.md): Orders to buy or sell that still wait: limit, part filled, how far the price is. Change or cancel.
+- Alternative to [Earnings calendar (results days of your shares)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/results-days-of-my-shares.md): Which companies report on which day, before or after trading. Yours, those you follow, or all.

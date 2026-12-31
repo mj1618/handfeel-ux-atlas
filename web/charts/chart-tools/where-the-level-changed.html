@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the level changed (run chart)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 320px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .mark { font: var(--fw-medium) 13px var(--font-ui); fill: var(--text); } .cross { stroke: var(--text); shape-rendering: crispEdges; } .is-now { fill: var(--text); font-weight: 600; }
+  .ui-chart__tip { z-index: 3; max-width: calc(100% - 8px); } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } }
+
+
+  /* this option */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-8); align-items: start; } .plot { height: 360px; } .run { fill: none; stroke: var(--c1); stroke-width: 1.5; stroke-opacity: .55; } .pt { fill: var(--c1); stroke: var(--surface); stroke-width: 1.5; } .mid { stroke: var(--text); stroke-width: 2.5; } .old { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 2 5; } .lvl { font: var(--fw-strong) 14px var(--font-ui); fill: var(--text); } .cutline { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .mk { position: absolute; top: 0; translate: -50% 0; height: 28px; padding: 0 10px; border: 0; border-radius: 14px; background: var(--primary); color: var(--on-primary); font: var(--fw-medium) 13px/28px var(--font-ui); white-space: nowrap; cursor: ew-resize; touch-action: none; } .mk::after { content: ""; position: absolute; inset: -8px -4px; } .mk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .mk.is-low { top: 32px; }
+  .card { border-top: 1px solid var(--line); } .ch { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); } .ch h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; } .ch p { margin: 0; } .ch .fromto { font-variant-numeric: tabular-nums; } .ch .sure { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .ch .ui-field { margin-top: 8px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } } @media (max-width: 640px) { .plot { height: 290px; } .tools, .tools > * { width: 100%; } .tools .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="tools"><span class="ui-select ui-select--sm"><select id="what" aria-label="Measure"><option value="days">Days from order to delivery</option><option value="mail">Support messages for 100 orders</option><option value="back">Orders sent back</option><option value="new">Days to deliver, New Zealand</option></select></span><span class="ui-segment" id="mode" role="group" aria-label="Middle line"><button type="button" data-value="parts" aria-pressed="true">Mark changes</button><button type="button" data-value="one" aria-pressed="false">One middle line</button></span></div></header>
+  <div class="two"><div class="plot" id="plot"><svg role="img" aria-labelledby="t"></svg><div id="mks"></div><div class="ui-chart__tip" hidden></div></div><section class="card" id="card" aria-label="What changed"></section></div>
+  <p class="foot" id="foot"></p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0);
+  const whole = (n) => Math.abs(Math.round(n)).toLocaleString('en-AU'), dollars = (n) => `${Math.round(n) < 0 ? '−' : ''}$${whole(n)}`;
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+  const M3 = ui.date.MONTHS.map((m) => m.slice(0, 3)), D3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], TODAY = ui.date.today(), ago = (n) => ui.date.addDays(TODAY, -n);
+  const short = (d) => `${d.getDate()} ${M3[d.getMonth()]}`, long = (d) => `${D3[d.getDay()]} ${short(d)}`;
+  function dice(seed) { return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const tick = (n) => `${n < 0 ? '−' : ''}$${Math.abs(n) >= 1000 ? `${+(Math.abs(n) / 1000).toFixed(1)}k` : Math.abs(n)}`;
+  /* Round steps for the scale: 1, 2, 2.5 or 5 times a power of ten. */
+  function scale(lo, hi, parts = 4) { const raw = Math.max(1e-9, hi - lo) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .82) * m, r = (v) => +v.toFixed(6); return { step, bottom: r(Math.floor(lo / step + .001) * step), top: r(Math.ceil(hi / step - .001) * step) }; }
+  const path = (p) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}` : '');
+  /* Scale, grid and dates. The marks are drawn on top. */
+  function frame(plot, { n, lo = 0, hi, label, now = null, fmt = tick, parts = 4, L = 48, R = 8, T = 16, B = 30 }) {
+    const W = plot.clientWidth, H = plot.clientHeight, { step, bottom, top } = scale(lo, hi, parts), slot = (W - L - R) / n, x = (i) => L + slot * (i + .5), y = (v) => T + (H - T - B) * (1 - (v - bottom) / (top - bottom)); let s = '';
+    for (let v = bottom; v <= top + step / 9; v += step) { const z = Math.abs(v) < step / 9; s += `<line class="${z ? 'ui-chart__base' : 'ui-chart__grid'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(z ? 0 : +v.toFixed(6))}</text>`; }
+    const names = [...Array(n)].map((_, i) => label(i)), wide = Math.max(...names.map((t) => t.length)) * 6.6 + 14, every = [1, 2, 3, 4, 6, 7, 14, 28, 56].find((k) => k * slot >= wide) ?? n;
+    s += names.map((t, i) => (i === now || (n - 1 - i) % every === 0 && (now === null || Math.abs(now - i) >= every) ? `<text class="ui-chart__tick${i === now ? ' is-now' : ''}" x="${clamp(x(i), L + 4, W - R - t.length * 2)}" y="${H - 8}" text-anchor="middle">${t}</text>` : '')).join('');
+    return { W, H, L, R, T, B, x, y, slot, bottom, top, step, s, at: (px) => clamp(Math.floor((px - L) / slot), 0, n - 1) };
+  }
+  const paint = (plot, g, s) => { const el = $('svg', plot); el.setAttribute('viewBox', `0 0 ${g.W} ${g.H}`); el.innerHTML = s; };
+
+  /* this option: one value a week, the last one for the week of 21 December */
+  const DATA = {
+    days: { t: 'Days from order to delivery', u: ' days', dp: 1, less: 'faster', more: 'slower', unit: 'days', v: [4.7, 4.5, 4.9, 4.4, 4.8, 4.6, 5.1, 4.5, 4.7, 4.3, 4.8, 4.6, 4.9, 4.5, 3.4, 3.2, 3.6, 3.1, 3.5, 3.3, 3.2, 3.9, 3.4, 3.1, 3.3, 3.6], notes: { 14: 'New courier for the east coast' } },
+    mail: { t: 'Support messages for 100 orders', u: '', dp: 0, less: 'fewer', more: 'more', unit: 'messages', v: [11, 12, 10, 13, 11, 12, 11, 10, 12, 17, 19, 18, 16, 18, 20, 17, 18, 17, 9, 8, 10, 7, 9, 8, 9, 8], notes: { 9: 'New checkout went live', 18: 'Order page shows the delivery day' } },
+    back: { t: 'Orders sent back', u: '%', dp: 1, less: 'lower', more: 'higher', unit: 'points', v: [6.2, 5.4, 6.8, 5.9, 7.1, 5.2, 6.4, 6.0, 5.1, 6.9, 5.8, 6.6, 5.5, 6.3, 7.0, 5.6, 6.1, 5.3, 6.7, 6.5, 5.7, 5.0, 6.4, 7.2, 5.8, 6.2], notes: {} },
+    new: { t: 'Days to deliver, New Zealand', u: ' days', dp: 1, less: 'faster', more: 'slower', unit: 'days', v: [7.8, 8.4, 7.1, 8.0, 7.6, 6.9, 7.3], notes: {} } };
+  const plot = $('#plot'), tip = $('.ui-chart__tip'), NEED = 12, MIN = 6; let key = 'days', mode = 'parts', cuts = [], notes = {}, moved = false, seen = null, g;
+  const med = (l) => { const s = [...l].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }, off = (l) => { const m = med(l); return sum(l.map((v) => Math.abs(v - m))); }, V = () => DATA[key].v, week = (i) => ago(7 + (V().length - 1 - i) * 7), fx = (v) => (+v.toFixed(DATA[key].dp)).toFixed(DATA[key].dp), val = (v) => fx(v) + DATA[key].u;
+  /* The longest row of values on one side of a line. A value on the line neither counts nor breaks the row. */
+  const longest = (l, m) => { let best = 0, n = 0, side = 0; for (const v of l) { const s = Math.sign(v - m); if (!s) continue; n = s === side ? n + 1 : 1; side = s; best = Math.max(best, n); } return best; }, rule = () => (V().length > 20 ? 8 : 6);
+  /* Split where two middle lines fit best. It counts only when enough values in a row lie beyond the old middle. */
+  function find(a, b) { const l = V(); let best = null; for (let c = a + MIN; c <= b - MIN; c++) { const e = off(l.slice(a, c)) + off(l.slice(c, b)); if (!best || e < best.e) best = { c, e }; } if (!best) return []; const whole0 = off(l.slice(a, b)); if (best.e > whole0 * .6) { let two = null; for (let c = a + MIN; c <= b - 2 * MIN; c++) for (let d = c + MIN; d <= b - MIN; d++) { const e = off(l.slice(a, c)) + off(l.slice(c, d)) + off(l.slice(d, b)); if (!two || e < two.e) two = { c, d, e }; } if (two && two.e < whole0 * .5 && longest(l.slice(two.c, two.d), med(l.slice(a, two.c))) >= rule() && longest(l.slice(two.d, b), med(l.slice(two.c, two.d))) >= rule()) return [two.c, two.d]; } const m = med(l.slice(a, best.c)), row = longest(l.slice(best.c, b), m); if (row < Math.min(rule(), b - best.c) || best.e > whole0 * .7) return []; return [...find(a, best.c), best.c, ...find(best.c, b)]; }
+  const parts = () => [0, ...(mode === 'parts' ? cuts : []), V().length].slice(0, -1).map((a, k, all) => { const b = all[k + 1] ?? V().length; return { a, b, m: med(V().slice(a, b)) }; });
+  function load() { cuts = V().length >= NEED ? find(0, V().length) : []; notes = { ...DATA[key].notes }; moved = false; seen = null; draw(); card(); }
+  function draw() {
+    if (!plot.clientWidth) return; const d = DATA[key], l = V(), P = parts(); $('#t').textContent = d.t; $('#sub').textContent = `${key === 'back' ? 'Share of all orders' : 'Middle value'} per week, the last ${l.length} weeks`; pick('mode', mode); $('#what').value = key;
+    g = frame(plot, { n: l.length, lo: 0, hi: Math.max(...l) * 1.08, label: (i) => short(week(i)), fmt: (v) => String(v), T: mode === 'parts' && cuts.length ? 56 : 28, L: 32, now: seen }); const y0 = g.H - g.B; let s = g.s; s += `<path class="run" d="${path(l.map((v, i) => [g.x(i), g.y(v)]))}"/>`;
+    P.forEach((p, k) => { const x1 = g.x(p.a) - g.slot / 2, x2 = g.x(p.b - 1) + g.slot / 2, y = g.y(p.m); if (P[k + 1]) { const e = g.x(P[k + 1].b - 1) + g.slot / 2; s += `<line class="old" x1="${x2}" x2="${e}" y1="${y}" y2="${y}"/><line class="cutline" x1="${x2}" x2="${x2}" y1="28" y2="${y0}"/>`; } s += `<line class="mid" x1="${x1 + 1}" x2="${x2 - 1}" y1="${y}" y2="${y}"/>`; });
+    s += l.map((v, i) => `<circle class="pt" cx="${g.x(i)}" cy="${g.y(v)}" r="${i === seen ? 6 : 4}"/>`).join('');
+    P.forEach((p) => { const lo = Math.max(...l.slice(p.a, Math.min(p.b, p.a + 4))), y = g.y(lo) - 12; s += `<text class="lvl halo" x="${g.x(p.a) - g.slot / 2 + 4}" y="${y}">${val(p.m)}</text>`; }); paint(plot, g, s);
+    const box = $('#mks'); if (box.children.length !== (mode === 'parts' ? cuts.length : 0)) box.innerHTML = mode === 'parts' ? cuts.map((c, k) => `<button type="button" class="mk" role="slider" data-k="${k}" aria-orientation="horizontal"></button>`).join('') : '';
+    $$('.mk').forEach((b, k) => { const c = cuts[k], x = g.x(c) - g.slot / 2; b.textContent = `From ${short(week(c))}`; b.style.left = `${clamp(x, 48, g.W - 48)}px`; b.classList.toggle('is-low', k > 0 && x - (g.x(cuts[k - 1]) - g.slot / 2) < 110); b.setAttribute('aria-label', 'The level changed from the week of'); b.setAttribute('aria-valuemin', 1); b.setAttribute('aria-valuemax', l.length); b.setAttribute('aria-valuenow', c + 1); b.setAttribute('aria-valuetext', short(week(c))); });
+    if (seen === null) tip.hidden = true; else { const p = P.find((q) => seen < q.b), x = g.x(seen); tip.hidden = false; tip.innerHTML = `<b>Week of ${short(week(seen))}</b><div>${val(l[seen])}</div><p>Middle of this stretch: ${val(p.m)}</p>`; const w = tip.offsetWidth; tip.style.top = '4px'; tip.style.left = `${clamp(x > g.W / 2 ? x - w - 14 : x + 14, 0, g.W - w)}px`; }
+  }
+  function words(k) { const P = parts(), d = DATA[key], a = P[k], b = P[k + 1], diff = +fx(b.m) - +fx(a.m), n = Math.abs(diff).toFixed(d.dp), row = V().slice(b.a, b.b), side = Math.sign(b.m - a.m), far = row.filter((v) => Math.sign(v - a.m) === side).length; return { h: diff === 0 ? 'The same level' : `${n} ${d.unit} ${diff < 0 ? d.less : d.more}`, p: `${val(a.m)} before, ${val(b.m)} from ${short(week(b.a))}`, sure: `${far} of ${row.length} weeks since then are ${side < 0 ? 'under' : 'over'} the old middle.` }; }
+  function card() {
+    const el = $('#card'), l = V(), m = med(l), row = longest(l, m), need = rule(); $('#foot').textContent = mode === 'one' ? '' : cuts.length ? `${moved ? 'You moved a mark. ' : ''}Lines are the middle value of each stretch. Drag a mark if you know the day.` : '';
+    if (l.length < NEED) { el.innerHTML = `<div class="ch"><h2>Too early to say</h2><p>${l.length} weeks so far. From ${NEED} weeks on, a change can be told from chance.</p></div>`; return; }
+    if (mode === 'one') { el.innerHTML = `<div class="ch"><h2>${row >= need ? `${row} weeks in a row on one side` : 'Up and down by chance'}</h2><p>${row >= need ? 'Chance alone hardly does that. Something changed.' : `Never more than ${row} weeks in a row on one side of the middle.`}</p><p class="sure">${need} or more in a row count as a change.</p>${row >= need ? '<button class="ui-btn" type="button" id="show">Show where</button>' : ''}</div>`; return; }
+    if (!cuts.length) { el.innerHTML = `<div class="ch"><h2>No change</h2><p>${val(m)} is the middle of all ${l.length} weeks. The weeks go up and down around it.</p><p class="sure">At most ${row} in a row on one side. ${need} would count as a change.</p></div>`; return; }
+    el.innerHTML = cuts.map((c, k) => { const w = words(k); return `<div class="ch" data-c="${k}"><h2>${w.h}</h2><p class="fromto">${w.p}</p><p class="sure">${w.sure}</p><div class="ui-field"><label class="ui-label" for="n${k}">What happened?</label><input class="ui-input" id="n${k}" data-n="${k}" value="${esc(notes[c] ?? '')}" placeholder="A new price, a new supplier" autocomplete="off"></div></div>`; }).join('');
+  }
+  const refresh = () => cuts.forEach((c, k) => { const w = words(k), e = $(`[data-c="${k}"]`); if (!e) return; $('h2', e).textContent = w.h; $('.fromto', e).textContent = w.p; $('.sure', e).textContent = w.sure; });
+  function move(k, to) { to = clamp(to, (cuts[k - 1] ?? 0) + 2, (cuts[k + 1] ?? V().length) - 2); if (to === cuts[k]) return; const n = notes[cuts[k]]; delete notes[cuts[k]]; cuts[k] = to; if (n) notes[to] = n; moved = true; draw(); refresh(); $('#foot').textContent = 'You moved a mark. Lines are the middle value of each stretch.'; }
+  $('#mks').addEventListener('pointerdown', (e) => { const b = e.target.closest('.mk'); if (!b) return; b.setPointerCapture(e.pointerId); const k = +b.dataset.k, r = plot.getBoundingClientRect(), on = (v) => move(k, Math.round((v.clientX - r.left - g.L) / g.slot)), x0 = e.clientX; let live = false; const mv = (v) => { if (live ||= Math.abs(v.clientX - x0) > 4) on(v); }; b.addEventListener('pointermove', mv); const end = () => b.removeEventListener('pointermove', mv); b.addEventListener('pointerup', end, { once: true }); b.addEventListener('pointercancel', end, { once: true }); });
+  $('#mks').addEventListener('keydown', (e) => { const b = e.target.closest('.mk'), d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (!b || !d) return; e.preventDefault(); move(+b.dataset.k, cuts[+b.dataset.k] + d); });
+  plot.addEventListener('pointermove', (e) => { const i = e.target.closest('.mk') ? null : g.at(e.clientX - plot.getBoundingClientRect().left); if (i !== seen) { seen = i; draw(); } }); plot.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('.mk')) { seen = g.at(e.clientX - plot.getBoundingClientRect().left); draw(); } }); plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { seen = null; draw(); } });
+  $('#card').addEventListener('input', (e) => { const k = e.target.dataset.n; if (k !== undefined) notes[cuts[k]] = e.target.value; }); $('#card').addEventListener('click', (e) => { if (e.target.closest('#show')) { mode = 'parts'; draw(); card(); $('.mk')?.focus(); } });
+  $('#what').addEventListener('change', (e) => { key = e.target.value; load(); }); $('#mode').addEventListener('ui:change', (e) => { mode = e.detail.value; draw(); card(); });
+  key = { 'two-changes': 'mail', 'no-change': 'back', 'too-few-weeks': 'new' }[ui.state] ?? 'days'; if (ui.state === 'one-middle-line') mode = 'one'; load(); new ResizeObserver(draw).observe(plot);
+</script>
+</body>
+</html>

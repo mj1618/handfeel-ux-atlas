@@ -3,7 +3,7 @@
 
 Boxes joined by lines: the total on top, its parts below, all figures written out.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two or three levels with up to about 25 parts: departments, budgets, cost groups, and which part moved the total.
@@ -75,3 +75,4 @@ Under 860 px it becomes an indented list with the lines at the left: name at the
 - [Collapsible tree, left to right](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/collapsible-tree.md): Branches open to the right when you press them and close again.
 - [Org chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.
 - [Decomposition tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/decomposition-tree.md) in Tree and pivot tables: Press a part and it splits into the next column. You choose the field for each split.
+- Alternative to [Family tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/family-tree.md): One person in the middle, parents above, children below. Press anybody to put them in the middle.

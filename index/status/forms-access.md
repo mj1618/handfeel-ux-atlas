@@ -228,9 +228,9 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Best and worst question `best-worst-question` | component | 20 | mapped |  | 0 of 1 | Choose the most and least liked of a few |
 | Braille or screen reader route `braille-or-screen-reader-route` | layout | 20 | mapped |  | 0 of 0 | Page heard or felt in order |
 | Career interest test `career-interest-test` | flow | 20 | mapped |  | 0 of 3 | Like or dislike many tasks; shows your types and jobs that fit |
-| Guest mode on a device `guest-mode-device` | flow | 20 | mapped |  | 0 of 2 | Let someone use a device for now and wipe it after |
+| Guest mode on a device `guest-mode-device` | flow | 20 | built | `entry-gates` | 1 of 2 | Let someone use a device for now and wipe it after |
 | Tree of forms `hierarchical-form` | section | 20 | mapped |  | 0 of 2 | Move through a tree of parts, each with its own form |
-| Browser login box `http-auth-box` | component | 20 | mapped |  | 0 of 2 | Plain system box that asks for a name and password |
+| Browser login box `http-auth-box` | component | 20 | built | `sign-in` | 1 of 2 | Plain system box that asks for a name and password |
 | Rounding rule for results `result-rounding-rule` | element | 20 | mapped |  | 0 of 1 | Set how many decimals a result keeps and whether it goes half, up or down, with examples |
 | Aptitude test `aptitude-test` | flow | 19 | mapped |  | 0 of 3 | Timed puzzles with shapes, numbers and words, with a practice round first |
 | Card sorting `card-sort-question` | component | 18 | mapped |  | 0 of 3 | Let people put cards into groups to learn how they think |

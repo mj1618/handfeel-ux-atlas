@@ -3,7 +3,7 @@
 
 One stopped machine: what is wrong, what to try first, and who to call when it does not help.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The person who stands at the machine and wants it to run again
@@ -78,3 +78,4 @@ One column: title, call, steps, drawing. The two buttons stand side by side at t
 
 - [Charge point status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/charge-point-status.md): Bays by site: free, in use, broken or not reachable, with power, and restart beside the broken one.
 - [Machine status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/machine-status-board.md): A tile per machine: colour, state and how long. Stopped ones stand first.
+- Alternative to [3D print in progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/print-job-with-camera.md): One long print: camera picture, time left, layer and heat, with Pause and Stop when it goes wrong.

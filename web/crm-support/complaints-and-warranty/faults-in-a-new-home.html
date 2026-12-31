@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a fault in a new home</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+.t, .g { align-content: start; }
+/* this option */
+body { background: var(--bg); } .wc { max-width: 760px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 12px; } .wc > h1 { margin-bottom: 4px; } .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px 24px 24px; display: grid; gap: 16px; } .step h2 { font-size: var(--fs-20); line-height: 28px; } .step.is-answered { padding: 12px 24px; }
+.plan { display: grid; grid-template-columns: 5fr 3fr 4fr; grid-template-rows: repeat(3, 72px); gap: 4px; background: var(--line-field); padding: 4px; border-radius: var(--r-md); } .plan button { border: 0; background: var(--surface); color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; padding: 8px; min-width: 0; overflow-wrap: anywhere; border-radius: 2px; } .plan button:hover { background: var(--wash-accent); } .plan button[aria-pressed=true] { background: var(--primary); color: var(--on-primary); }
+.ans { display: flex; gap: 12px; align-items: center; justify-content: space-between; } .ans p { min-width: 0; }
+.faults { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.who { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 12px; } .who > .ui-icon { width: 24px; height: 24px; margin-top: 2px; } .who > div { display: grid; gap: 6px; } .step.urgent { border-color: var(--bad); } .urgent .who > .ui-icon { color: var(--bad); }
+.ph { display: flex; flex-wrap: wrap; gap: 8px; } .ph li { position: relative; width: 104px; height: 78px; border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); } .ph img, .ph svg:not(.ui-icon) { width: 100%; height: 100%; object-fit: cover; display: block; } .ph .ui-btn { position: absolute; right: 4px; top: 4px; background: var(--surface); }
+.slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .end { font-size: var(--fs-13); color: var(--text-muted); margin-top: 16px; } .mine li { padding: 12px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; }
+@media (max-width: 640px) { .wc { padding: 16px 16px 40px; } .step { padding: 16px; } .step.is-answered { padding: 10px 16px; } .faults, .slots { grid-template-columns: minmax(0, 1fr); } .plan { grid-template-rows: repeat(3, 64px); } .plan button { font-size: var(--fs-13); padding: 4px; } .step > .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wc"><h1 id="title" tabindex="-1">Report a fault in your home</h1><p class="q" id="home">12 Fernhill Way. You got the keys on Monday 2 November 2026</p><div id="steps" style="display:grid;gap:12px"></div><p class="end">Invented builder, home and terms.</p></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const err = (id, text) => `<p class="ui-error" id="${id}" hidden>${icon('alert', 'sm')}<span>${text}</span></p>`;
+const bad = (input, on) => { $('#' + input.id + '-e').hidden = !on; if (on) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', input.id + '-e'); input.focus(); } else input.removeAttribute('aria-invalid'); return on; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+/* the plan of the home: name, column, row */
+const ROOMS = [['Living room', '1', '1 / 3'], ['Hall', '2', '1 / 3'], ['Kitchen', '3', '1'], ['Bathroom', '3', '2'], ['Bedroom', '1', '3'], ['Laundry', '2', '3'], ['Outside', '3', '3']];
+const DRY = { n: 'Crack in a wall or ceiling', who: 'later', t: 'We look at it at the one-year visit', d: 'Thin cracks come while the house dries, in the first year. We fill all of them together in November 2027. Is it wider than 2 mm? Then we come now.', wide: 1 }, POWER = { n: 'No power or light', who: 'you', t: 'Try this first', d: 'Open the fuse box in the hall. If one switch is down, push it up. If it falls again, do not push it a second time: we come.', no: 1 }, DOOR = { n: 'Door or window sticks', who: 'us', t: 'We repair it', d: 'Covered until 2 November 2028. We set it right in one visit.', when: 'Within 10 working days' };
+const LEAK = { n: 'Water runs and does not stop', who: 'now', t: 'Turn off the water, then call us', d: 'The main tap is in the laundry, behind the white door. Turn it to the right until it stops.', when: 'Somebody comes today' };
+const DRIP = { n: 'Water drips under the sink', who: 'us', t: 'We repair it', d: 'Pipes are covered until 2 November 2028. Put a bowl under it and close the small tap below the sink.', when: 'Within 3 working days' };
+const MAKER = { n: 'Oven, hob or fridge does not work', who: 'maker', t: 'The maker repairs it', d: 'Kitchen machines have a warranty from Fennick, until 2 November 2028. They ask for the serial number: it is in your home papers.', num: 'FB6-2610-00482' }, HEAT = { n: 'No heating or warm water', who: 'us', t: 'We repair it', d: 'Covered until 2 November 2028. In winter this goes first.', when: 'Tomorrow, Tuesday 29 December' };
+const F = { Kitchen: [DRIP, LEAK, MAKER, POWER, DOOR, DRY], Bathroom: [DRIP, LEAK, HEAT, { n: 'Mould in a corner', who: 'you', t: 'Air the room first', d: 'A new house gives off water. Open the window for ten minutes, three times a day. Not better in two weeks? Then we come and measure.', no: 1 }, DOOR, DRY], Laundry: [LEAK, POWER, DOOR, DRY], Hall: [POWER, DOOR, DRY], Outside: [{ n: 'Water stands beside the house', who: 'us', t: 'We look at it', d: 'The ground beside the house must fall away from it. Take a photo while the water is there.', when: 'Within 10 working days' }, { n: 'Roof or gutter leaks', who: 'us', t: 'We repair it', d: 'The roof is covered until 2 November 2032.', when: 'Within 3 working days' }, { n: 'Garden or fence', who: 'you', t: 'This is yours to look after', d: 'Plants and fences are not covered after the day you got the keys. We can give you the name of the gardener.' }], Bedroom: [HEAT, POWER, DOOR, DRY] };
+F['Living room'] = F.Bedroom;
+const ICON = { us: 'truck', now: 'alert', maker: 'phone', you: 'home', later: 'calendar' }, SLOTS = [['2026-12-30', '8 am to 12 pm'], ['2026-12-30', '1 to 5 pm'], ['2026-12-31', '8 am to 12 pm'], ['', 'None of these: call me']];
+const drip = '<svg viewBox="0 0 104 78" role="img" aria-label="Photo of a pipe that drips"><path fill="oklch(.9 .01 80)" d="M0 0h104v78H0z"/><path fill="oklch(.8 .02 80)" d="M0 60h104v18H0z"/><path fill="none" stroke="oklch(.72 .008 240)" stroke-width="11" d="M34-4v28q0 14 14 14h8q14 0 14 14v8"/><path stroke="oklch(.55 .01 240)" stroke-width="15" d="M34 14v7M70 46v7"/><path fill="oklch(.65 .1 235)" d="M36 30q7 10 0 14-7-4 0-14z"/><ellipse cx="38" cy="66" rx="18" ry="4" fill="oklch(.7 .08 235)"/></svg>';
+let V;
+const fault = () => (F[V.room] || [])[V.f], comes = () => { const f = fault(); return f && (f.who === 'us' || V.come); };
+const slot = () => V.slot < 0 ? null : SLOTS[V.slot];
+function verdict(f) {
+  const say = { us: 'We, Alder Homes', now: 'Urgent', maker: 'The maker, not us', you: 'You can do this', later: 'We, but later' }[f.who], c = V.come && f.who !== 'us';
+  return `<section class="step ${f.who === 'now' ? 'urgent' : ''}" id="s3"><div class="who">${icon(c ? 'truck' : ICON[f.who])}<div><p class="q">${c ? 'We, Alder Homes' : say}</p><h2 tabindex="-1" id="v">${c ? 'We come and look' : f.t}</h2><p>${c ? 'Thank you for trying. It is covered until 2 November 2028.' : f.d}</p>${f.when || c ? `<p><b class="ui-strong">${c ? 'Within 10 working days' : f.when}</b></p>` : ''}${c ? '' : f.who === 'now' ? `<div class="acts"><a class="ui-btn ui-btn--primary" href="#x" data-demo>${icon('phone')}Call (02) 5550 0177</a><span class="q">Day and night. No form needed</span></div>` : f.num ? `<div class="acts"><button class="ui-btn ui-btn--primary" id="maker">Go to Fennick with these details</button><button class="ui-btn" data-ui-copy="${f.num}">Copy ${f.num}</button></div>` : f.wide || f.no ? `<div class="acts"><button class="ui-btn" id="come">${f.wide ? 'It is wider than 2 mm' : 'Did not help'}</button><button class="ui-btn ui-btn--ghost" id="fine">${f.wide ? 'Put it on the list for November' : 'It works again'}</button></div>` : ''}</div></div></section>`;
+}
+function form() {
+  return `<section class="step" id="s4"><h2>Show us</h2><div class="g"><ul class="ph" id="ph">${V.photos.map((p, i) => `<li>${p ? `<img src="${p}" alt="Your photo ${i + 1}">` : drip}<button class="ui-btn ui-btn--sm ui-btn--icon" type="button" data-rm="${i}" aria-label="Remove photo ${i + 1}">${icon('x', 'sm')}</button></li>`).join('')}</ul><label class="ui-drop ui-drop--sm"><i data-ui-icon="image"></i><b>Add photos</b><span>One from near, one of the whole wall</span><input type="file" multiple accept="image/*" aria-label="Add photos"></label></div>
+  <div class="ui-field"><label class="ui-label" for="tx">Since when, and what do you see? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="tx">${h(V.text)}</textarea></div></section>
+  <section class="step" id="s5"><h2 id="q5">When can we come?</h2><div class="slots" role="radiogroup" aria-labelledby="q5">${SLOTS.map(([d, t], i) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="sl" value="${i}" ${V.slot === i ? 'checked' : ''}><span class="ui-choice__text"><span>${d ? longDay(d) : t}</span>${d ? `<span class="ui-small ui-muted">${t}</span>` : ''}</span></label>`).join('')}</div>${err('sl-e', 'Choose a time, or let us call you')}<label class="ui-choice"><input class="ui-check" type="checkbox" id="key" ${V.key ? 'checked' : ''}><span>You may go in with the key from the office if I am out</span></label><button class="ui-btn ui-btn--primary ui-btn--lg" id="send" style="justify-self:start">Send the report</button></section>`;
+}
+const answered = (l, v, id) => `<section class="step is-answered"><div class="ans"><p><span class="ui-muted">${l}</span> <b class="ui-strong">${v}</b></p><button class="ui-btn ui-btn--ghost ui-btn--sm" data-back="${id}">Change</button></div></section>`;
+function draw(f) {
+  const x = fault(), out = [];
+  if (V.sent) { done(); return; }
+  out.push(V.room ? answered('Where', V.room, 'room') : `<section class="step"><h2 id="q1" tabindex="-1">Where is it?</h2><div class="plan" role="group" aria-labelledby="q1">${ROOMS.map(([n, c, r]) => `<button aria-pressed="false" data-room="${n}" style="grid-column:${c};grid-row:${r}">${n}</button>`).join('')}</div></section>`);
+  if (V.room) out.push(x ? answered('What', x.n, 'fault') : `<section class="step"><h2 id="q2" tabindex="-1">What is wrong in the ${V.room.toLowerCase().replace('outside', 'garden or outside')}?</h2><div class="faults" role="group" aria-labelledby="q2">${F[V.room].map((y, i) => `<button class="ui-btn ui-btn--lg ui-btn--wrap" style="justify-content:flex-start;text-align:left" data-f="${i}">${y.n}</button>`).join('')}<button class="ui-btn ui-btn--lg ui-btn--wrap" style="justify-content:flex-start;text-align:left" id="other">Something else</button></div></section>`);
+  if (x) out.push(verdict(x)); if (comes()) out.push(form());
+  $('#steps').innerHTML = out.join(''); if (f) { const t = $(f); t?.focus({ preventScroll: true }); t?.closest('.step')?.scrollIntoView({ block: 'nearest' }); ui.settle($('#steps')); }
+}
+const BEFORE = [['Bedroom window sticks', 'Repaired on Thu 10 Dec', 'done'], ['Crack above the hall door', 'At the one-year visit, November 2027', '']];
+function done(f) {
+  const x = fault(), s = slot(); $('#title').textContent = V.sent === 'list' ? 'It is on your list' : 'Your report is sent';
+  $('#steps').innerHTML = `<section class="step">${V.sent === 'list' ? `<p>We look at the ${x.n.toLowerCase().replace(' in a wall or ceiling', '')} at the one-year visit. You get two dates to choose from in October 2027.</p>` : `<div class="t"><h2>${s && s[0] ? `Sam Ortiz comes on ${longDay(s[0])}, ${s[1]}` : 'We call you tomorrow before noon'}</h2><p>${V.room}: ${x.n.toLowerCase()}. ${x.who === 'us' ? 'It costs you nothing.' : 'If it is covered, it costs you nothing.'}</p><p class="q">Report A-3107. You get a message when he is on his way.</p></div><div class="acts">${s && s[0] ? '<button class="ui-btn" id="redo">Change the time</button>' : ''}</div>`}</section>
+  <section class="step"><h2>All faults you reported</h2><ul class="mine"><li><span class="t"><b class="ui-strong">${V.room}: ${x.n.toLowerCase()}</b><span class="q">Reported today</span></span><span class="ui-status ui-status--part">${V.sent === 'list' ? 'November 2027' : s && s[0] ? day(s[0]) : 'We call you'}</span></li>${BEFORE.map(([a, b, c]) => `<li><span class="t"><b class="ui-strong">${a}</b><span class="q">${b}</span></span><span class="ui-status ${c ? 'ui-status--done' : ''}">${c ? 'Repaired' : 'Planned'}</span></li>`).join('')}</ul><div><button class="ui-btn" id="more">Report another fault</button></div></section>`; if (f) { $('#title').focus(); scrollTo(0, 0); ui.settle($('#steps')); }
+}
+const wipe = () => { V = { ...V, room: '', f: -1, come: 0, photos: [], text: '', slot: -1, sent: '' }; $('#title').textContent = 'Report a fault in your home'; };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, id = b.id;
+  if (d.room) { V.room = d.room; draw('#q2'); } if (d.f) { V.f = +d.f; V.come = 0; draw('#v'); }
+  if (id === 'other') { F[V.room] = [...F[V.room], { n: 'Something else', who: 'us', t: 'We look at it', d: 'Tell us below what you see. We say within a day who repairs it.', when: 'Within 10 working days' }]; V.f = F[V.room].length - 1; draw('#v'); }
+  if (d.back) { V.f = -1; V.come = 0; if (d.back === 'room') V.room = ''; draw(d.back === 'room' ? '#q1' : '#q2'); }
+  if (id === 'come') { V.come = 1; draw('#v'); } if (id === 'fine') { if (fault().wide) { V.sent = 'list'; done(true); } else { wipe(); draw(); $('#title').focus(); ui.toast('Good. Nothing was sent', { kind: 'good' }); } }
+  if (id === 'maker') ui.toast('That page is not part of this demo', { kind: 'info' }); if (d.rm) { V.photos.splice(+d.rm, 1); V.text = $('#tx').value; draw('.ui-drop input'); }
+  if (id === 'send') { $('#sl-e').hidden = V.slot >= 0; if (V.slot < 0) return $('[name=sl]').focus(); V.text = $('#tx').value; V.sent = 'yes'; done(true); }
+  if (id === 'redo') { V.sent = ''; $('#title').textContent = 'Report a fault in your home'; draw(); $('[name=sl]:checked').focus(); $('#s5').scrollIntoView(); } if (id === 'more') { wipe(); draw('#q1'); scrollTo(0, 0); }
+});
+document.addEventListener('change', (e) => { if (e.target.name === 'sl') { V.slot = +e.target.value; $('#sl-e').hidden = true; } if (e.target.id === 'key') V.key = e.target.checked; });
+document.addEventListener('ui:files', (e) => { V.photos.push(...[...e.detail.files].filter((f) => /^image/.test(f.type)).map((f) => URL.createObjectURL(f))); V.text = $('#tx').value; draw('.ui-drop input'); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; V = { room: 'Kitchen', f: 0, come: 0, photos: [0], text: '', slot: -1, sent: '', key: false }; const at = { 'choose-the-room': ['', -1], 'choose-the-fault': ['Kitchen', -1], urgent: ['Bathroom', 1], 'the-maker': ['Kitchen', 2], 'try-first': ['Kitchen', 3], 'one-year-visit': ['Hall', 2] }[s];
+  if (at) { [V.room, V.f] = at; V.photos = []; } if (s === 'sent') { V.slot = 0; V.sent = 'yes'; } draw();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection runner with a data file</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+code, .mono { font-family: var(--font-mono); }
+.verb { flex: none; font: 600 12px/20px var(--font-mono); color: var(--text-muted); } .verb--write { color: var(--text); }
+.path { font: 13px/20px var(--font-mono); overflow-wrap: anywhere; }
+.ui-code code { font: inherit; padding: 0; background: none; } .ui-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); } .t-k { color: var(--accent); }
+.ans__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 40px; padding: 4px 6px 4px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.ans__head b { color: var(--text); font-weight: var(--fw-strong); } .ans__head .ui-icon { flex: none; } .ans__head .is-good { color: var(--good); } .ans__head .is-bad { color: var(--bad); } .ans__state { display: inline-flex; align-items: center; gap: 6px; } .ans__end { margin-left: auto; }
+.ans__why { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; background: var(--surface); }
+.ui-segment { max-width: 100%; }
+@media (max-width: 640px) { .ui-code__head { min-height: 52px; } }
+/* ---- this option ---- */
+h1, h2, p, ol { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+.run { display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 100dvh; } .run > * { min-width: 0; }
+.set { display: flex; flex-direction: column; gap: var(--sp-5); padding: var(--sp-5); border-right: 1px solid var(--line); background: var(--bg); } h1 { font-size: var(--fs-20); line-height: var(--lh-20); } h2 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); }
+.steps { list-style: none; padding: 0; margin-top: var(--sp-1); } .steps li { display: grid; grid-template-columns: 20px minmax(0, 1fr) 36px; gap: 2px 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .steps label { display: contents; cursor: pointer; } .steps .nm { display: flex; gap: 8px; align-items: baseline; } .steps small { grid-column: 2; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .steps code { font-size: inherit; background: none; padding: 0; } .steps .ui-btn { grid-column: 3; grid-row: 1 / 3; }
+.csv { width: 100%; margin-top: var(--sp-2); border-collapse: collapse; table-layout: fixed; font: 12px/18px var(--font-mono); } .csv :is(th, td) { padding: 3px 8px 3px 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; } .csv th { color: var(--text-muted); } .csv :is(th, td):last-child { width: 48px; padding: 0; text-align: right; }
+.res { display: flex; flex-direction: column; gap: var(--sp-5); padding: var(--sp-5) var(--sp-6); } .hd { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; min-height: 36px; } .hd h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } .hd p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.mx { width: 100%; border-collapse: collapse; table-layout: fixed; } .mx th { text-align: left; font-weight: var(--fw-regular); padding: 6px 8px 6px 0; overflow-wrap: anywhere; } .mx thead th { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-medium); vertical-align: bottom; } .mx thead th:first-child { width: 32%; } .mx tr { border-bottom: 1px solid var(--line); } .mx td { padding: 3px 4px 3px 0; }
+.c { display: flex; gap: 6px; align-items: center; width: 100%; min-height: 38px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; font-size: var(--fs-13); color: var(--text-muted); text-align: left; font-variant-numeric: tabular-nums; } button.c { cursor: pointer; } button.c:hover { background: var(--wash-1); } .c .ui-icon { flex: none; } .c.ok .ui-icon { color: var(--good); } .c.no { color: var(--bad); font-weight: var(--fw-strong); } .c[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.det { border-top: 1px solid var(--line-field); padding-top: var(--sp-4); display: grid; gap: var(--sp-3); } .det h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .fix { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: end; } .fix .ui-field { flex: 0 1 300px; } .io { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-4); } .io .ui-code pre { max-height: 190px; overflow: auto; }
+@media (max-width: 860px) { .run { grid-template-columns: minmax(0, 1fr); min-height: 0; } .set { border-right: 0; border-bottom: 1px solid var(--line); padding: var(--sp-4); } .res { padding: var(--sp-4); } }
+@media (max-width: 640px) { .mx thead th { font-size: var(--fs-12); line-height: 16px; } .mx thead th:first-child { display: none; } .mx tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 0; } .mx tbody th { grid-column: 1 / -1; padding: 2px 8px; } .mx tbody th small { display: inline !important; margin-left: 8px; } .c { min-height: 44px; padding: 0 6px; } .mx .ms { display: none; } .io { grid-template-columns: minmax(0, 1fr); } .fix .ui-btn, .hd .ui-btn { width: 100%; } .fix .ui-field { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="run">
+  <form class="set" id="set" aria-label="What to run">
+    <h1>Run “Invoicing”</h1>
+    <section><h2 id="s-h">Requests, in this order</h2><ol class="steps" id="steps" aria-labelledby="s-h"></ol></section>
+    <section><div class="ui-field"><label class="ui-label" for="file">Data file</label><span class="ui-select"><select id="file"><option value="customers">customers.csv, 5 rows</option><option value="newyear">new-year.csv, 3 rows</option><option value="none">No file, run once</option></select></span></div><table class="csv" id="csv" aria-label="First rows of the file"></table></section>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="halt"><span>Stop at the first failure</span></label>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button><p class="ui-small ui-muted" style="margin-top:8px">Runs in the sandbox. No real customer gets an invoice.</p></div>
+  </form>
+  <section class="res" aria-label="Results"><div class="hd"><div><h2 id="sum" tabindex="-1"></h2><p id="sub"></p></div><button class="ui-btn" type="button" id="again" hidden></button></div>
+    <progress class="ui-progress" id="prog" aria-label="Requests done" hidden></progress>
+    <table class="mx" id="mx" hidden></table><div class="det" id="det" hidden></div>
+    <div class="ui-empty" id="idle" hidden><i data-ui-icon="play"></i><h3>Nothing has run yet</h3><p>Each row of the file goes through all the requests. The results stand here, one line for each row.</p></div></section>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const NODE_CALL = 'fetch'; // only a word in the example code: nothing here goes to a network
+const BASE = 'https://api.harrow.example/v1';
+const SAYS = { 200: 'OK', 201: 'Created', 400: 'Not valid', 401: 'No valid key', 402: 'Payment failed', 404: 'Not found', 409: 'Already done', 429: 'Too many requests', 503: 'Not available' };
+/* The calls of an invented invoicing service, with the words that explain them. */
+const CALLS = [
+  { id: 'create-invoice', group: 'Invoices', method: 'POST', path: '/invoices', name: 'Create an invoice', text: 'Makes a draft invoice for a customer. Nothing is sent until you send it.', params: [
+    { name: 'customer', type: 'string', need: true, value: 'cus_2841', text: 'The id of the customer who pays.' },
+    { name: 'amount', type: 'number', need: true, value: '480', text: 'Before tax, in dollars.' },
+    { name: 'due_days', type: 'number', value: '30', text: 'Days until it is due. 14 when left out.' },
+    { name: 'note', type: 'string', value: '', eg: 'Website care, January', text: 'Printed under the total.' }] },
+  { id: 'list-invoices', group: 'Invoices', method: 'GET', path: '/invoices', name: 'List invoices', text: 'Gives your invoices, the newest first.', params: [
+    { name: 'status', type: 'string', value: 'open', of: ['', 'draft', 'open', 'paid'], text: 'Only invoices in this state.' },
+    { name: 'limit', type: 'number', value: '2', text: 'How many to give, 1 to 100.' }] },
+  { id: 'get-invoice', group: 'Invoices', method: 'GET', path: '/invoices/{id}', name: 'Get one invoice', text: 'Gives one invoice by its id.', params: [
+    { name: 'id', in: 'path', type: 'string', need: true, value: 'inv_2046', text: 'The id of the invoice.' }] },
+  { id: 'pay-invoice', group: 'Invoices', method: 'POST', path: '/invoices/{id}/payments', name: 'Record a payment', text: 'Marks all or part of an invoice as paid.', params: [
+    { name: 'id', in: 'path', type: 'string', need: true, value: 'inv_2046', text: 'The invoice that is paid.' },
+    { name: 'amount', type: 'number', need: true, value: '528', text: 'What was paid, in dollars.' },
+    { name: 'method', type: 'string', value: 'bank_transfer', of: ['bank_transfer', 'card', 'cash'], text: 'How it was paid.' }] },
+  { id: 'list-customers', group: 'Customers', method: 'GET', path: '/customers', name: 'List customers', text: 'Gives your customers in order of name.', params: [
+    { name: 'limit', type: 'number', value: '3', text: 'How many to give, 1 to 100.' }] },
+  { id: 'create-customer', group: 'Customers', method: 'POST', path: '/customers', name: 'Create a customer', text: 'Adds somebody you can invoice.', params: [
+    { name: 'name', type: 'string', need: true, value: 'Marlow Street Dental', text: 'Company or person, as printed on invoices.' },
+    { name: 'email', type: 'string', need: true, value: 'accounts@marlow.example', text: 'Where invoices are sent.' }] }];
+const callOf = (id) => CALLS.find((c) => c.id === id);
+const invoice = (n, customer, amount, status, due) => ({ id: `inv_${n}`, status, customer, subtotal: amount, tax: Math.round(amount * 10) / 100, total: Math.round(amount * 110) / 100, due });
+let db; function fresh() { db = { next: 2048, nextCustomer: 3107,
+  customers: [{ id: 'cus_2841', name: 'Bellbird Primary School', email: 'office@bellbird.example' }, { id: 'cus_1926', name: 'Northgate Community Health Partnership', email: 'accounts@northgate.example' }, { id: 'cus_0417', name: 'Okafor and Daughters', email: 'hello@okafor.example' }],
+  invoices: [invoice(2047, 'cus_1926', 1950, 'open', '2027-01-21'), invoice(2046, 'cus_2841', 480, 'open', '2027-01-14'), invoice(2045, 'cus_0417', 220, 'paid', '2026-12-18'), invoice(2044, 'cus_2841', 480, 'draft', '2027-01-27')] }; } fresh();
+/** A call and what was filled in become one request. Empty values are left out. */
+function request(call, values = Object.fromEntries(call.params.map((p) => [p.name, p.value]))) {
+  const r = { method: call.method, path: call.path, query: {}, body: call.method === 'GET' ? null : {} };
+  for (const p of call.params) { const raw = String(values[p.name] ?? '').trim();
+    if (p.in === 'path') { r.path = r.path.replace(`{${p.name}}`, raw ? encodeURIComponent(raw) : `{${p.name}}`); continue; }
+    if (raw) (r.body ?? r.query)[p.name] = p.type === 'number' && !Number.isNaN(+raw) ? +raw : raw; }
+  return r;
+}
+const queryOf = (r) => { const q = new URLSearchParams(r.query ?? {}).toString(); return q ? `?${q}` : ''; };
+/** The practice service. It checks as a real one would and says which value is wrong. */
+function answerTo({ method, path, query = {}, body, key = true }) {
+  const no = (status, code, message, param) => ({ status, json: { error: { code, message, ...(param && { param }) } } });
+  if (!key) return no(401, 'key_missing', 'Send your key in the Authorization header.');
+  const find = (id) => db.invoices.find((i) => i.id === id), at = `${method} ${path}`; let m;
+  const some = (list) => { const n = query.limit === undefined ? 10 : +query.limit; return n >= 1 && n <= 100 ? { status: 200, json: { data: list.slice(0, n), more: list.length > n } } : no(400, 'out_of_range', 'limit must be a number from 1 to 100.', 'limit'); };
+  const amount = () => body?.amount === undefined ? no(400, 'missing', 'amount is needed.', 'amount') : typeof body.amount !== 'number' || body.amount <= 0 ? no(400, 'not_a_number', 'amount must be a number above 0, such as 480.', 'amount') : null;
+  if (at === 'GET /invoices') return some(db.invoices.filter((i) => !query.status || i.status === query.status));
+  if (at === 'GET /customers') return some(db.customers);
+  if (at === 'POST /customers') { if (!body?.name) return no(400, 'missing', 'name is needed.', 'name'); if (!/^\S+@\S+\.\S+$/.test(body.email ?? '')) return no(400, 'not_an_email', 'email must be an address, such as name@company.example.', 'email');
+    const c = { id: `cus_${db.nextCustomer++}`, name: body.name, email: body.email }; db.customers.push(c); return { status: 201, json: c }; }
+  if (at === 'POST /invoices') { if (!body?.customer) return no(400, 'missing', 'customer is needed.', 'customer'); if (!db.customers.some((c) => c.id === body.customer)) return no(404, 'no_customer', `There is no customer ${body.customer}. Try cus_2841.`, 'customer'); const bad = amount(); if (bad) return bad;
+    const days = body.due_days ?? 14; if (typeof days !== 'number' || days < 0 || days > 365) return no(400, 'out_of_range', 'due_days must be a number from 0 to 365.', 'due_days');
+    const i = { ...invoice(db.next++, body.customer, body.amount, body.status === 'open' || body.send ? 'open' : 'draft', ui.date.iso(ui.date.addDays(ui.date.today(), days))), ...(body.note && { note: body.note }), ...(body.reminders && { reminders: body.reminders }), ...(body.pay_by && { pay_by: body.pay_by }) }; db.invoices.unshift(i); return { status: 201, json: i }; }
+  if ((m = /^\/invoices\/([^/]+)(\/payments)?$/.exec(path))) { const i = find(decodeURIComponent(m[1])); if (!i) return no(404, 'no_invoice', m[1].includes('{') || m[1].includes('%7B') ? 'id is needed.' : `There is no invoice ${decodeURIComponent(m[1])}. Try inv_2046.`, 'id');
+    if (method === 'GET' && !m[2]) return { status: 200, json: i };
+    if (method === 'POST' && m[2]) { const bad = amount(); if (bad) return bad; if (i.status === 'paid') return no(409, 'already_paid', `${i.id} is already paid.`, 'id'); const left = Math.max(0, Math.round((i.total - (i.paid ?? 0) - body.amount) * 100) / 100); i.paid = i.total - left; if (!left) i.status = 'paid'; return { status: 201, json: { invoice: i.id, amount: body.amount, method: body.method ?? 'bank_transfer', left_to_pay: left, invoice_status: i.status } }; } }
+  return no(404, 'no_such_call', `${method} ${path} does not exist.`);
+}
+/** Sends it. Takes about as long as a real call, and fails as one does without a connection. */
+function send(r) { const ms = 180 + Math.round(Math.random() * 160); return new Promise((ok, fail) => setTimeout(() => ui.state === 'offline' ? fail(new Error('offline')) : ok({ ...answerTo(r), ms }), ms + 180)); }
+const pretty = (v) => JSON.stringify(v, null, 2);
+function codeFor(lang, r) {
+  const url = `${BASE}${r.path}${queryOf(r)}`, deep = (v, pad) => pretty(v).split('\n').join(`\n${pad}`);
+  if (lang === 'node') return `const answer = await ${NODE_CALL}("${url}", {\n  method: "${r.method}",\n  headers: {\n    Authorization: \`Bearer \${process.env.HARROW_KEY}\`,${r.body ? '\n    "Content-Type": "application/json",' : ''}\n  },${r.body ? `\n  body: JSON.stringify(${deep(r.body, '  ')}),` : ''}\n});\nconsole.log(await answer.json());`;
+  if (lang === 'python') return `import os, requests\n\nanswer = requests.${r.method.toLowerCase()}(\n    "${url}",\n    headers={"Authorization": f"Bearer {os.environ['HARROW_KEY']}"},${r.body ? `\n    json=${deep(r.body, '    ').replace(/: true/g, ': True').replace(/: false/g, ': False')},` : ''}\n)\nprint(answer.json())`;
+  return `curl ${r.method === 'GET' ? '' : `-X ${r.method} `}"${url}" \\\n  -H "Authorization: Bearer $HARROW_KEY"${r.body ? ` \\\n  -H "Content-Type: application/json" \\\n  -d '${deep(r.body, '  ').replace(/'/g, "'\\''")}'` : ''}`;
+}
+/** Quiet colours: texts, keywords. The words before a colon stay black. */
+function paint(code) { let out = '', at = 0; for (const m of code.matchAll(/("(?:[^"\\\n]|\\.)*")(?!\s*:)|\b(const|await|import|true|false|null|True|False)\b/g)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; } return out + ui.escape(code.slice(at)); }
+const LANGS = [['curl', 'cURL'], ['node', 'Node'], ['python', 'Python']]; let lang = 'curl';
+const langs = () => `<span class="ui-segment" role="group" aria-label="Language">${LANGS.map(([v, n]) => `<button type="button" data-value="${v}" aria-pressed="${v === lang}">${n}</button>`).join('')}</span>`;
+/** The field that fits a value. Its name in the page is the name of the value. */
+const fieldFor = (p, id) => p.of ? `<span class="ui-select"><select id="${id}" data-param="${p.name}">${p.of.map((o) => `<option value="${o}"${o === p.value ? ' selected' : ''}>${o || 'any'}</option>`).join('')}</select></span>` : `<input class="ui-input mono" id="${id}" data-param="${p.name}" value="${ui.escape(p.value)}"${p.eg ? ` placeholder="${p.eg}"` : ''}${p.type === 'number' ? ' inputmode="decimal"' : ''} autocomplete="off" autocapitalize="off" spellcheck="false">`;
+const valuesIn = (at) => Object.fromEntries($$('[data-param]', at).map((f) => [f.dataset.param, f.value]));
+/** What came back: state in words, time, the text. Errors name the value that caused them. */
+const answerHead = (a, end = '') => a.off ? `<span class="ans__state is-bad">${ui.icon('x-circle', 'sm')}<b>No answer</b></span>${end}` : `<span class="ans__state"><span class="${a.status < 300 ? 'is-good' : 'is-bad'}">${ui.icon(a.status < 300 ? 'check-circle' : 'x-circle', 'sm')}</span><b>${a.status} ${SAYS[a.status]}</b></span><span class="ui-num">${a.ms} ms</span>${end}`;
+const whyOff = 'The request did not reach the service. Check your connection, then send it again. Nothing was created.';
+/** Marks the field an error is about, and clears the others. */
+function markFields(at, a) { $$('[data-param]', at).forEach((f) => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); $(`#${f.id}-e`)?.remove(); }); const e = a?.json?.error, f = e?.param && $(`[data-param="${e.param}"]`, at); if (!f) return; f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', `${f.id}-e`); (f.closest('.ui-select') ?? f).insertAdjacentHTML('afterend', `<p class="ui-error" id="${f.id}-e">${ui.icon('alert', 'sm')}<span>${ui.escape(e.message)}</span></p>`); }
+const spoken = (a) => a.off ? 'No answer. Check your connection.' : `${a.status} ${SAYS[a.status]}${a.json.error ? `. ${a.json.error.message}` : ''}`;
+
+/* ---- this option: the saved folder. {{word}} is a value from the file or from an earlier answer. ---- */
+const STEPS = [
+  { id: 'cus', n: 'New customer', m: 'POST', u: '/customers', b: { name: '{{name}}', email: '{{email}}' }, want: 201, keep: { customer: 'id' } },
+  { id: 'inv', n: 'New invoice', m: 'POST', u: '/invoices', b: { customer: '{{customer}}', amount: '{{amount}}', due_days: 30 }, want: 201, keep: { invoice: 'id', total: 'total' } },
+  { id: 'pay', n: 'Record payment', m: 'POST', u: '/invoices/{{invoice}}/payments', b: { amount: '{{total}}', method: 'bank_transfer' }, want: 201 },
+  { id: 'chk', n: 'Check it is paid', m: 'GET', u: '/invoices/{{invoice}}', want: 200, test: ['status', 'paid'] }];
+const FILES = { customers: [['Marlow Street Dental', 'accounts@marlow.example', '480'], ['Ridgeway Church Hall', 'office@ridgeway', '220'], ['Pellrowe and Daughters Removals and Storage', 'bills@pellrowe.example', '1950'], ['Copper Kettle Cafe', 'hello@copperkettle.example', 'free'], ['Westfield Vets', 'accounts@westfield.example', '640']], newyear: [['Finch Accounting', 'office@finch.example', '300'], ['Southbank Gym', 'team@southbank.example', '890'], ['Foxglove Florist', 'post@foxglove.example', '145']], none: [['Marlow Street Dental', 'accounts@marlow.example', '480']] };
+const COLS = ['name', 'email', 'amount'], many = (n, w, p = w + 's') => `${n} ${n === 1 ? w : p}`, esc = ui.escape, nap = (ms) => new Promise((r) => setTimeout(r, ms));
+let order, on, rows, out, sel, runId = 0, busy = false, took = 0;
+const used = () => order.filter((s) => on.has(s.id));
+/** Puts the values in. Says which one is missing. A value that is all of a field keeps its kind: 480 stays a number. */
+function fill(v, bag) { let miss = null; const put = (t) => { const whole = /^\{\{(\w+)\}\}$/.exec(t); if (whole) { const x = bag[whole[1]]; if (x === undefined) miss ??= whole[1]; return whole[1] === 'amount' && x !== undefined && !Number.isNaN(+x) ? +x : x; } return t.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (bag[k] === undefined) miss ??= k; return bag[k]; }); }; const w = (x) => typeof x === 'string' ? put(x) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, w(y)])) : x; const r = w(v); return { r, miss }; }
+function one(i, s, bag, ms) {
+  const { r, miss } = fill({ path: s.u, body: s.b ?? null }, bag);
+  if (miss) { const by = STEPS.find((x) => x.keep?.[miss]); return { skip: true, why: `It needs ${miss} from “${by?.n ?? 'the file'}”, which has not given one.` }; }
+  const req = { method: s.m, path: r.path, body: r.body }; if (ui.state === 'offline') return { req, off: true, bad: true, why: 'No answer. Check your connection.' };
+  const a = { ...answerTo(req), ms }; for (const [k, f] of Object.entries(s.keep ?? {})) if (a.status < 300) bag[k] = a.json[f];
+  const why = a.status !== s.want ? (a.json.error?.message ?? `Expected ${s.want}.`) : s.test && a.json[s.test[0]] !== s.test[1] ? `${s.test[0]} is “${a.json[s.test[0]]}”, expected “${s.test[1]}”.` : '';
+  return { req, a, bad: !!why, why };
+}
+async function run(list, slow) {
+  const me = ++runId, S = used(); if (!S.length) return; busy = !!slow; sel = null; took = 0; if (slow && innerWidth < 861) $('.res').scrollIntoView({ block: 'start' }); if (list.length === rows.length) { out = rows.map(() => ({})); } else list.forEach((i) => { out[i] = {}; });
+  let done = 0; const total = list.length * S.length; draw(); if (slow) { $('#prog').max = total; $('#prog').value = 0; ui.say(`Running ${many(total, 'request')}`); }
+  stop: for (const i of list) { const bag = Object.fromEntries(COLS.map((c, k) => [c, rows[i][k]]));
+    for (const s of S) { const ms = 74 + (i * 37 + s.id.charCodeAt(1) * 7) % 140; if (slow) { out[i][s.id] = { wait: true }; cells(); await nap(ms + 60); if (me !== runId) return; } const x = out[i][s.id] = one(i, s, bag, ms); if (!x.skip) took += ms; done++; if (slow) { $('#prog').value = done; $('#sub').textContent = `${done} of ${total} requests`; cells(); } if (x.bad && $('#halt').checked) break stop; } }
+  busy = false; const bad = firstBad(); sel = bad; draw(); if (slow) { ui.say($('#sum').textContent); }
+}
+const firstBad = () => { for (let i = 0; i < rows.length; i++) for (const s of used()) if (out?.[i]?.[s.id]?.bad) return [i, s.id]; return null; };
+const broke = (i) => used().some((s) => out[i][s.id]?.bad), good = (i) => used().every((s) => out[i][s.id] && !out[i][s.id].bad && !out[i][s.id].skip), failed = () => rows.map((_, i) => i).filter((i) => !good(i));
+function setup() {
+  $('#steps').innerHTML = order.map((s, i) => { const need = [...JSON.stringify([s.u, s.b ?? '']).matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]).filter((k) => !COLS.includes(k)); return `<li><label><input class="ui-check" type="checkbox" data-id="${s.id}"${on.has(s.id) ? ' checked' : ''}><span class="nm">${verb(s.m)}<span>${s.n}</span></span></label><small>${s.keep ? `keeps <code>${Object.keys(s.keep).join('</code>, <code>')}</code> for later` : `uses <code>${[...new Set(need)].join('</code>, <code>')}</code>`}</small>${i ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-up="${i}" aria-label="Move ${s.n} up"><i data-ui-icon="arrow-up sm"></i></button>` : ''}</li>`; }).join(''); go();
+}
+const verb = (m) => `<span class="verb ${m === 'GET' ? '' : 'verb--write'}">${m}</span>`;
+function go() { const n = used().length, b = $('#go'); b.textContent = busy ? 'Stop' : !n ? 'Choose a request' : `Run ${many(n, 'request')}${rows.length > 1 ? ` for ${rows.length} rows` : ''}`; b.disabled = !n; b.classList.toggle('ui-btn--primary', !busy); $('#csv').innerHTML = $('#file').value === 'none' ? '' : `<tr>${COLS.map((c) => `<th scope="col">${c}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((v) => `<td title="${esc(v)}">${esc(v)}</td>`).join('')}</tr>`).join('')}`; }
+function cells() {
+  const S = used(); $('#mx').innerHTML = `<thead><tr><th scope="col">Row</th>${S.map((s) => `<th scope="col">${s.n}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr><th scope="row">${esc(r[0])}<small class="ui-small ui-muted" style="display:block">${rows.length > 1 ? `Row ${i + 1}` : 'Saved values'}</small></th>${S.map((s) => { const x = out[i][s.id]; if (!x) return `<td><span class="c">${busy ? '' : 'Not run'}</span></td>`; if (x.wait) return '<td><span class="c"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span></span></td>'; const t = x.skip ? 'Not run' : x.off ? 'No answer' : `<span>${x.a.status}</span><span class="ms">${x.bad ? '' : `${x.a.ms} ms`}</span>`; return `<td><button class="c ${x.skip ? '' : x.bad ? 'no' : 'ok'}" type="button" data-i="${i}" data-s="${s.id}" aria-pressed="${sel?.[0] === i && sel[1] === s.id}" aria-label="Row ${i + 1}, ${s.n}: ${x.skip ? 'not run' : x.bad ? `failed, ${x.off ? 'no answer' : x.a.status}` : 'passed'}">${x.skip ? '' : ui.icon(x.bad ? 'x-circle' : 'check-circle', 'sm')}${t}</button></td>`; }).join('')}</tr>`).join('')}</tbody>`;
+}
+function draw() {
+  const idle = !out; $('#idle').hidden = !idle; $('#mx').hidden = idle; $('#prog').hidden = !busy; go(); $('#det').hidden = true; $('#again').hidden = true;
+  if (idle) { $('#sum').textContent = 'Results'; $('#sub').textContent = ''; return; }
+  cells(); if (busy) { $('#sum').textContent = 'Running'; $('#sub').textContent = ''; return; }
+  const F = failed(), B = rows.filter((_, i) => broke(i)).length, open = F.length - B, all = out.flatMap((o) => used().map((s) => o[s.id])), ran = all.filter((x) => x && !x.skip), bad = ran.filter((x) => x.bad).length;
+  $('#sum').textContent = F.length ? `${B} of ${many(rows.length, 'row')} failed${open ? `, ${open} not finished` : ''}` : rows.length > 1 ? `All ${rows.length} rows passed` : 'All requests passed'; $('#sub').textContent = `${ran.length - bad} requests passed, ${bad} failed, ${all.length - ran.length} not run. ${(took / 1000).toFixed(1)} seconds.`;
+  $('#again').hidden = !F.length || F.length === rows.length; $('#again').textContent = open ? `Run the other ${many(F.length, 'row')}` : `Run the ${many(F.length, 'failed row')} again`; detail();
+}
+const code = (t, body, id) => `<div class="ui-code"><div class="ui-code__head">${t}<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-copy="#${id}">Copy</button></div><pre id="${id}" tabindex="0"><code>${paint(body)}</code></pre></div>`;
+function detail() {
+  const d = $('#det'); d.hidden = !sel; if (!sel) return; const [i, id] = sel, x = out[i][id], s = STEPS.find((q) => q.id === id), p = x.a?.json?.error?.param, k = COLS.indexOf(p);
+  d.innerHTML = `<div><h2>Row ${i + 1}, ${s.n}: ${x.skip ? 'not run' : x.off ? 'no answer' : `${x.a.status} ${SAYS[x.a.status]}`}</h2><p class="ui-muted">${x.why ? esc(x.why) : s.test ? `${s.test[0]} is “${s.test[1]}”, as expected.` : `Expected ${s.want}, got ${s.want}.`}${x.bad && !x.off && x.a.status !== s.want ? ` Expected ${s.want} ${SAYS[s.want]}.` : ''}</p></div>`
+    + (x.bad && k >= 0 ? `<form class="fix" id="fix"><div class="ui-field"><label class="ui-label" for="val"><span><code>${p}</code> in row ${i + 1}</span></label><input class="ui-input mono" id="val" value="${esc(rows[i][k])}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-invalid="true"></div><button class="ui-btn ui-btn--lg">Run row ${i + 1} again</button></form>` : '')
+    + (x.skip ? '' : `<div class="io">${code('Sent', `${x.req.method} ${x.req.path}${x.req.body ? `\n\n${pretty(x.req.body)}` : ''}`, 'sent')}${x.off ? '' : code('Answer', pretty(x.a.json), 'got')}</div>`);
+}
+$('#mx').addEventListener('click', (e) => { const b = e.target.closest('button.c'); if (!b || busy) return; sel = [+b.dataset.i, b.dataset.s]; cells(); detail(); $(`[data-i="${sel[0]}"][data-s="${sel[1]}"]`).focus({ preventScroll: true }); if (innerWidth < 861) $('#det').scrollIntoView({ block: 'nearest' }); });
+$('#mx').addEventListener('keydown', (e) => { const b = e.target.closest('button.c'), m = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!b || !m) return; e.preventDefault(); const S = used().map((s) => s.id); $(`[data-i="${+b.dataset.i + m[0]}"][data-s="${S[S.indexOf(b.dataset.s) + m[1]]}"]`)?.focus(); });
+$('#det').addEventListener('submit', (e) => { e.preventDefault(); const [i, id] = sel, k = COLS.indexOf(out[i][id].a.json.error.param); rows[i][k] = $('#val').value.trim(); $('#sum').focus({ preventScroll: true }); run([i], true); });
+$('#set').addEventListener('submit', (e) => { e.preventDefault(); if (busy) { runId++; busy = false; out.forEach((o) => { for (const k in o) if (o[k].wait) delete o[k]; }); sel = firstBad(); draw(); return; } fresh(); run(rows.map((_, i) => i), true); });
+$('#again').addEventListener('click', () => { const F = failed(); $('#sum').focus({ preventScroll: true }); run(F, true); });
+const forget = () => { runId++; busy = false; out = null; sel = null; draw(); };
+$('#steps').addEventListener('change', (e) => { on[e.target.checked ? 'add' : 'delete'](e.target.dataset.id); forget(); });
+$('#steps').addEventListener('click', (e) => { const b = e.target.closest('[data-up]'); if (!b) return; const i = +b.dataset.up; [order[i - 1], order[i]] = [order[i], order[i - 1]]; setup(); forget(); ($(`[data-up="${i - 1}"]`) ?? $(`[data-up="${i}"]`)).focus(); ui.say(`${order[i - 1].n} is now number ${i}`); });
+$('#file').addEventListener('change', () => { rows = structuredClone(FILES[$('#file').value]); forget(); });
+document.addEventListener('ui:state', () => { const s = ui.state; fresh(); order = STEPS.slice(); on = new Set(STEPS.map((x) => x.id)); $('#file').value = s === 'all-passed' ? 'newyear' : 'customers'; $('#halt').checked = s === 'stopped-early'; rows = structuredClone(FILES[$('#file').value]); out = null; busy = false; sel = null; setup(); if (s === 'not-run') draw(); else run(rows.map((_, i) => i), false); });
+</script>
+</body>
+</html>

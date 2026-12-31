@@ -3,7 +3,7 @@
 
 Choose the day, then an entry time with places left, then how many people.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Museums, exhibitions, pools, zoos, tours and escape rooms with a limit for each time.
@@ -79,3 +79,4 @@ The three questions stand under each other and the page moves to the next one af
 - [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/rows-with-counters.md): One row for each kind: who it is for, the price, and minus and plus. The total follows.
 - [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.
 - [Seat map picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/place-on-a-plan.md) in Booking pages and time slots: Pick a numbered seat, table or desk on a plan of the room, or from a list.
+- Alternative to [Dinner ticket: set menu paid ahead](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/set-menu-paid-ahead.md): Choose guests, evening and time of a set menu, add drinks and diets, and pay it all now.

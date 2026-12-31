@@ -3,7 +3,7 @@
  "name": "Parts lists and production orders",
  "section": "commerce-admin",
  "job": "Know which parts go into a product, and get the right number of it made.",
- "summary": "Bill of materials as tree, flat list, picture or grid, work orders from planning to the bench, and oven programs.",
+ "summary": "Parts lists as tree, list, picture or grid, the record of one part, work orders, oven programs and kitchen prep lists.",
  "usefulness": 30,
  "aka": [
   "bill of materials",
@@ -30,7 +30,19 @@
   "mash profile",
   "oven program",
   "process recipe",
-  "heat curve"
+  "heat curve",
+  "item master",
+  "part record",
+  "part master",
+  "where used",
+  "part detail page",
+  "part revisions",
+  "kitchen prep list",
+  "prep list",
+  "mise en place",
+  "par list",
+  "par sheet",
+  "par level"
  ],
  "tags": [
   "manufacturing",
@@ -38,7 +50,10 @@
   "inventory",
   "assembly",
   "workshop",
-  "purchasing"
+  "purchasing",
+  "kitchen",
+  "suppliers",
+  "versions"
  ],
  "decide": [
   {
@@ -80,6 +95,16 @@
    "if": "A machine or oven runs through temperatures and times",
    "use": "temperature-and-time-steps",
    "because": "The table gives exact numbers and the curve shows a wrong one at once."
+  },
+  {
+   "if": "One part changes, runs out or gets dearer, and you must know what it touches",
+   "use": "one-part-with-everything",
+   "because": "It starts from the part and lists every product, order and supplier."
+  },
+  {
+   "if": "A kitchen prepares the same things every day, in amounts that change",
+   "use": "what-to-prepare-by-station",
+   "because": "What is needed less what is there gives the amount, for each station."
   }
  ],
  "compare": {
@@ -146,6 +171,20 @@
     "Not shown, only time and heat",
     "Good, small curve, step cards",
     "Medium: draggable curve"
+   ],
+   "one-part-with-everything": [
+    "What happens with this part?",
+    "Buyers, designers, store",
+    "In stock, promised, coming",
+    "Good, one long page",
+    "High: links to everything"
+   ],
+   "what-to-prepare-by-station": [
+    "What do we prepare today?",
+    "Cooks, by station",
+    "Needed less what is there",
+    "Very good, for counting too",
+    "Low"
    ]
   }
  },
@@ -157,7 +196,9 @@
   "Steps with or without planned minutes",
   "Recipes: the same tree with grams and litres and a batch size",
   "A coloured dot beside the words for part status",
-  "For a machine program: speed, pressure or humidity in place of the fan, and °F in place of °C"
+  "For a machine program: speed, pressure or humidity in place of the fan, and °F in place of °C",
+  "Prep amounts by guests, by day of the week, or as one fixed number",
+  "Parts of the record as tabs or one below the other"
  ],
  "pitfalls": [
   "The same part in three groups, and nobody adds it up. The buyer orders for one of them.",
@@ -169,7 +210,9 @@
   "Two orders that both count the same parts in stock as theirs.",
   "A workshop screen with the office table on it. At the bench people need the step, the picture and a counter.",
   "Starting an order that cannot be finished without saying for how many the parts are enough.",
-  "A program the oven cannot follow. Check each step against how fast it can heat and cool, and offer the number that works."
+  "A program the oven cannot follow. Check each step against how fast it can heat and cool, and offer the number that works.",
+  "Changing a part without looking where else it goes.",
+  "A prep list without a count: it is the same every day, and the bins fill up."
  ],
  "usedIn": [
   "logistics-screen",
@@ -183,7 +226,8 @@
   "editable-grids",
   "order-handling",
   "job-sheets",
-  "change-history"
+  "change-history",
+  "working-with-suppliers"
  ],
  "sources": [
   {
@@ -263,6 +307,30 @@
    "url": "https://docs.brewfather.app/profiles/mash",
    "publisher": "Brewfather",
    "howUsed": "Named steps with temperature, hold time and optional ramp time, saved as a profile and chosen in a recipe. Basis for temperature-and-time-steps.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Part views",
+   "url": "https://docs.inventree.org/en/stable/part/views/",
+   "publisher": "InvenTree",
+   "howUsed": "What a part page shows: stock, allocations, suppliers, used in, attachments and a revision.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Prep item record",
+   "url": "https://docs.restaurant365.com/docs/prep-item-details",
+   "publisher": "Restaurant365",
+   "howUsed": "The amount to prepare comes from what is there and a par value; each recipe has a station.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Kitchen prep lists",
+   "url": "https://www.webstaurantstore.com/article/583/kitchen-prep-lists.html",
+   "publisher": "WebstaurantStore",
+   "howUsed": "Columns of a prep sheet: item, par, on hand, prep; sheets divided by station.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -373,6 +441,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "production-orders/one-part-with-everything",
+     "as": "alternative"
+    },
+    {
      "ref": "production-orders/exploded-view-parts-list",
      "as": "alternative"
     }
@@ -480,7 +552,16 @@
     "commerce",
     "logistics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "production-orders/one-part-with-everything",
+     "as": "alternative"
+    },
+    {
+     "ref": "production-orders/what-to-prepare-by-station",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/production-orders/flat-parts-list.html",
    "preview": "web/commerce-admin/production-orders/previews/flat-parts-list.jpg",
    "previewSize": [
@@ -608,6 +689,238 @@
     780
    ],
    "previewPhone": "web/commerce-admin/production-orders/previews/production-order-page-phone.jpg"
+  },
+  {
+   "id": "one-part-with-everything",
+   "name": "Part record (item master)",
+   "usefulness": 31,
+   "idea": "Starts from one part: stock, suppliers, drawings with versions, and every product that needs it.",
+   "bestFor": "Workshops and makers where one part goes into several products",
+   "avoidWhen": "You only buy and sell finished goods: a product page with stock is enough",
+   "tradeoffs": {
+    "gains": [
+     "One place answers what a part costs, where it is and who needs it",
+     "Shows which orders stop when it runs out",
+     "A new version reaches each product at the right time"
+    ],
+    "costs": [
+     "Only as good as the parts lists behind it",
+     "Much on one page",
+     "Versions need somebody who looks after them"
+    ]
+   },
+   "seenIn": [
+    "InvenTree (tabs for stock, suppliers, used in, allocations and attachments of a part)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Picture, number, name, and one sentence: enough, or which order it runs out for",
+     "New version, Order more",
+     "Four figures: in stock with its shelf, promised, on the way, left after that or missing",
+     "Goes into: product, how many each needs, open order with its day, how many it takes, version",
+     "Suppliers: price, smallest order, days, first choice",
+     "At the side: drawings and versions, newest first, and the last movements in and out"
+    ],
+    "flow": [
+     "Read the sentence",
+     "Look which orders take how many",
+     "Order more: choose the supplier, see day and sum",
+     "Or make a new version: write what is different, and choose for each product when it changes"
+    ],
+    "behaviour": [
+     "Left = in stock plus on the way less promised",
+     "The sentence goes through the open orders by day and counts only what has arrived by then, so it can run out although the sum is right",
+     "Orders that would stop are marked “not enough” in the list",
+     "Order more suggests what is missing, rounded up to 50, or the supplier’s smallest number",
+     "Too few for a supplier: the field says the smallest number, and the button is off",
+     "Orders that are open keep their version. A product changes when the stock is used up, with the next order, or not at all",
+     "The version used now stays marked until the new one is in use",
+     "No press deletes a version. Old ones stay with their drawing"
+    ],
+    "states": [
+     "Default: enough for all four open orders",
+     "short: nothing on the way, three orders would stop",
+     "new-version: the form for version D, with all five products",
+     "new-part: no product, no supplier, no drawing yet"
+    ],
+    "keyboard": [
+     "Tab: actions, products, suppliers, drawings",
+     "Arrow keys: supplier in the order form",
+     "Escape: closes a form"
+    ],
+    "phone": "One column: sentence, buttons, four figures in two rows, then products, suppliers, versions and movements. Tables become blocks.",
+    "a11y": [
+     "The figures are a list of names and values",
+     "“Not enough” is written, not only red",
+     "Each “Make first choice” names its supplier"
+    ],
+    "copy": [
+     "“Runs out for MO-1043, due 12 Jan. 3 orders would stop.”",
+     "“When the stock is used up”",
+     "“Goes into”, not “Where used”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Scan the code on the shelf: stock, shelf and what needs it"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "In the store room, with the drawing large"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "A shelf card with number, picture and code"
+    }
+   ],
+   "alternatives": [
+    "production-orders/flat-parts-list",
+    "production-orders/bom-tree-table",
+    "stock-control"
+   ],
+   "states": [
+    "default",
+    "short",
+    "new-version",
+    "new-part"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/production-orders/one-part-with-everything.html",
+   "preview": "web/commerce-admin/production-orders/previews/one-part-with-everything.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/commerce-admin/production-orders/previews/one-part-with-everything-phone.jpg"
+  },
+  {
+   "id": "what-to-prepare-by-station",
+   "name": "Kitchen prep list by station",
+   "usefulness": 30,
+   "idea": "For each station: needed less what is there gives how much to prepare. Cooks tick it off.",
+   "bestFor": "Restaurants, cafes, canteens and caterers that cook ahead every day",
+   "avoidWhen": "Every order is made from fresh, with nothing prepared before",
+   "tradeoffs": {
+    "gains": [
+     "Nobody cooks too much or runs out",
+     "Each station sees only its own work",
+     "One number for guests changes the whole list"
+    ],
+    "costs": [
+     "Somebody has to count first, every day",
+     "Amounts for each guest need some weeks to be right",
+     "Wet hands and screens: print it, or use a large tablet"
+    ]
+   },
+   "seenIn": [
+    "Restaurant365 (prep amount from what is there and the par value, with a station for each recipe)",
+    "Paper prep sheets with par, on hand and prep, divided by station"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the day and how much is done",
+     "Guests expected, who you are, Print",
+     "Stations as figures: how many items are still to prepare",
+     "One list for each station: tick, item with its batches, needed, there is, prepare in large"
+    ],
+    "flow": [
+     "Count what is there and type it",
+     "Set the guests that are expected",
+     "Choose your station",
+     "Prepare the amount in large and tick it",
+     "When more guests are booked, ticked items come back with only the difference"
+    ],
+    "behaviour": [
+     "Needed = amount for 100 guests, times the guests expected",
+     "Prepare = needed less what is there, rounded up to whole batches, never below zero",
+     "Enough: no tick, and “Enough for today”",
+     "Not counted: a question mark, and “Count what is there first”",
+     "A tick keeps name and time. Taking it off clears the amount that was made",
+     "The order never changes, so that people find things where they were",
+     "Enter in a count goes to the next one",
+     "Print gives one sheet for each station"
+    ],
+    "states": [
+     "Default: all stations, counted, nothing done",
+     "not-counted: no amounts before the count",
+     "one-station: only Hot",
+     "half-done: three items ticked",
+     "more-guests: 190 guests: ticked items need a little more",
+     "all-done: everything is ready"
+    ],
+    "keyboard": [
+     "Tab: from the tick to the count and on",
+     "Space: tick",
+     "Enter in a count: the next count",
+     "Arrow keys: change the station"
+    ],
+    "phone": "Each item is a block: tick, name, amount to prepare in large, and below it what is needed and the field for the count.",
+    "a11y": [
+     "The tick is named after the item",
+     "Each count field says what it counts",
+     "The title says how much is done, and announces it"
+    ],
+    "copy": [
+     "“Prepare 16 L”, with “4 pots of 4 L” below the name",
+     "“16 L is made already” when more is needed",
+     "“Needed”, not “Par”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "On the wall of the station: only its own list, with large ticks"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "One sheet for each station, with a column to tick"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "For counting in the cold room"
+    }
+   ],
+   "alternatives": [
+    "production-orders/shop-floor-work-order",
+    "production-orders/flat-parts-list",
+    "stock-control"
+   ],
+   "states": [
+    "default",
+    "not-counted",
+    "one-station",
+    "half-done",
+    "more-guests",
+    "all-done"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/production-orders/what-to-prepare-by-station.html",
+   "preview": "web/commerce-admin/production-orders/previews/what-to-prepare-by-station.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/commerce-admin/production-orders/previews/what-to-prepare-by-station-phone.jpg"
   },
   {
    "id": "production-order-queue",
@@ -915,6 +1228,10 @@
     "commerce"
    ],
    "linkedFrom": [
+    {
+     "ref": "production-orders/what-to-prepare-by-station",
+     "as": "alternative"
+    },
     {
      "ref": "production-orders/temperature-and-time-steps",
      "as": "alternative"

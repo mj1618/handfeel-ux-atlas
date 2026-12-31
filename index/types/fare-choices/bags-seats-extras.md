@@ -75,7 +75,7 @@ Each person is a block with one list for each flight. The total and Next stay at
 ## Also consider
 
 - [Add-ons with a running total](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/add-ons-with-total.md) in Booking payment, extras and rules: A step with longer time, add-ons and things to take. The total and end time follow.
-- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk or room and hold it.
+- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.
 - [Add bags after booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/add-bags-after-booking.md): Today’s price for a bag, the later prices beside it, and plus and minus for each person.
 - Alternative to [Fare upgrade offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/fare-upgrade-offer.md): Your fare with extras beside the next fare: what each costs, and what you would gain.
 - Alternative to [Cabin bag size check](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/cabin-bag-size-check.md): Type the size of your bag and see it drawn over the limits, with a plain yes or no.

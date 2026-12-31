@@ -3,7 +3,7 @@
 
 Drag the items into parcels. Each shows its weight and gets its own label.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Big, heavy or fragile orders that need more than one box.

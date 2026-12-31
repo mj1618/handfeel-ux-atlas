@@ -3,7 +3,7 @@
 
 The wrong figure stays, struck through, beside the new one, with the reason under it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Timesheets, stock counts, cash books, inspections and care notes after approval.

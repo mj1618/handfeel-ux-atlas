@@ -3,7 +3,7 @@
  "name": "Live values in documents",
  "section": "files-content",
  "job": "Put a date, a figure, a list of pages or a reference into a text so that it keeps itself right when things change.",
- "summary": "Date chips, sums, database tables, lists of subpages and cross-references that stay up to date inside a text.",
+ "summary": "Date chips, linked cases, sums, database tables, lists of subpages and cross-references that stay right in a text.",
  "usefulness": 26,
  "aka": [
   "smart chips",
@@ -24,14 +24,25 @@
   "cross-reference",
   "reference to a heading",
   "see page link",
-  "fields in a document"
+  "fields in a document",
+  "issue reference",
+  "ticket reference",
+  "case link",
+  "smart link",
+  "link preview chip",
+  "issue mention",
+  "autolinked reference",
+  "ticket mention"
  ],
  "tags": [
   "documents",
   "notes",
   "editor",
   "wiki",
-  "fields"
+  "fields",
+  "links",
+  "cases",
+  "status"
  ],
  "decide": [
   {
@@ -63,6 +74,11 @@
    "if": "The same plan is used again and again with another date",
    "use": "template-dates",
    "because": "One question sets all dates, and they move together later."
+  },
+  {
+   "if": "A text speaks about cases, tickets or orders that are kept elsewhere",
+   "use": "record-with-its-state",
+   "because": "The number shows its name and how far it is, and only to those who may see it. Not tested yet."
   }
  ],
  "compare": {
@@ -115,6 +131,13 @@
     "Set once in the template",
     "Chip says 3 weeks before",
     "Good"
+   ],
+   "record-with-its-state": [
+    "Name and state of a case",
+    "A case in another system",
+    "Paste a link, or type #",
+    "Mark and word beside the name",
+    "Good, card from the bottom"
    ]
   }
  },
@@ -137,7 +160,8 @@
   "A deleted value counts as zero in a sum. Show the sum as missing.",
   "Figures jump without a sign. Let changed places light up for a moment.",
   "People see an empty table and think nothing is there, when they only have no access. Say which it is.",
-  "Backspace beside a chip deletes it at once. Mark it first."
+  "Backspace beside a chip deletes it at once. Mark it first.",
+  "A linked case shows its name to people who may not open it. Show only the number and a lock."
  ],
  "usedIn": [
   "notes-apps",
@@ -150,7 +174,10 @@
   "team-wiki-pages",
   "date-time-text",
   "date-time-fields",
-  "content-freshness"
+  "content-freshness",
+  "linked-tasks",
+  "text-links",
+  "case-files"
  ],
  "sources": [
   {
@@ -222,6 +249,30 @@
    "product": "LibreOffice Writer",
    "publisher": "The Document Foundation",
    "howUsed": "Kinds of target, and a list of ways to refer: page, number, text, above or below. Updated with F9.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Autolinked references and URLs",
+   "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls",
+   "publisher": "GitHub",
+   "howUsed": "A pasted address of an issue is shortened to its number. Basis for pasting.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Insert links and anchors",
+   "url": "https://support.atlassian.com/confluence-cloud/docs/insert-links-and-anchors/",
+   "publisher": "Atlassian",
+   "howUsed": "A pasted link becomes a Smart Link that shows what is behind it.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Embed and connect other apps",
+   "url": "https://www.notion.com/help/embed-and-connect-other-apps",
+   "publisher": "Notion",
+   "howUsed": "A pasted link can be kept as address, or shown as mention or preview.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -797,6 +848,108 @@
    ],
    "height": 700,
    "width": "container",
+   "apps": [
+    "any"
+   ]
+  },
+  {
+   "id": "record-with-its-state",
+   "name": "Linked case that shows its state",
+   "usefulness": 22,
+   "idea": "A pasted number or link becomes the name of the case with its present state, in the middle of the text.",
+   "bestFor": "Notes, plans and reports that speak about cases, tickets, orders or tasks kept elsewhere.",
+   "avoidWhen": "The text is a record of one day and must stay as it was written.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to ask how far it is",
+     "Owner and next date without leaving the page",
+     "No access means no name either"
+    ],
+    "costs": [
+     "Needs a connection to the other system",
+     "Many of them make a paragraph restless"
+    ]
+   },
+   "seenIn": [
+    "GitHub",
+    "Atlassian Jira and Confluence",
+    "Notion"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "In the text: number, name, and the state as mark and word",
+     "A card: state, who looks after it, next date and the last note",
+     "Name and state, or number and state",
+     "Open case, and Turn into a link",
+     "The case beside the note, to change its state"
+    ],
+    "flow": [
+     "Paste a link, or type # and a number or word",
+     "It becomes the case at once. Keep the link gives the address back",
+     "Point at it or press it for the card",
+     "Open the case and change the state: the text follows"
+    ],
+    "behaviour": [
+     "The state is read when the page opens and changes while it is open. The changed place lights up",
+     "Undo after pasting gives the plain link back",
+     "No access: only the number and a lock, never the name",
+     "Not found: it says so at the place, and offers another case",
+     "No connection: the last known states stay, with their time",
+     "Backspace marks it first, the second press removes it"
+    ],
+    "states": [
+     "Default: four cases in a note",
+     "Card open",
+     "Just pasted",
+     "No access",
+     "Not found",
+     "No connection"
+    ],
+    "keyboard": [
+     "#: the list of cases, with arrows and Enter",
+     "Arrows in the text: stop at the case. Enter opens the card",
+     "Backspace: mark, then remove",
+     "Escape: close the card"
+    ],
+    "phone": "The card comes up from the bottom. Link a case is a button, because # is hard to find on a phone.",
+    "a11y": [
+     "Each is a button: “Case 2048, Goods lift for the move, Waiting”",
+     "Every state has its own mark and its word, not only a colour",
+     "The card opens on pressing too, not only on pointing"
+    ],
+    "copy": [
+     "“Waiting”, not a code",
+     "“You have no access, so its name and state stay hidden.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A press opens the card from the bottom"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "Number, name and the state on the day of sending, as plain text with a link"
+    }
+   ],
+   "alternatives": [
+    "linked-table",
+    "cross-reference",
+    "text-links"
+   ],
+   "states": [
+    "default",
+    "card-open",
+    "just-pasted",
+    "no-access",
+    "not-found",
+    "offline"
+   ],
+   "height": 720,
+   "width": "full",
    "apps": [
     "any"
    ]

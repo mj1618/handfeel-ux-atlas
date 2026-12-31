@@ -3,7 +3,7 @@
 
 Play button, time line and time. In a page, on one line in a list, or as a voice message.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Podcasts, recorded calls, voicemail, voice messages, text read aloud

@@ -3,7 +3,7 @@
 
 Scan items one after another; the newest shows large on top and the list fills the screen.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with hundreds or thousands of labelled goods: grocery, books, hardware, pharmacy, gifts.
@@ -92,6 +92,7 @@ Name, quantity and amount in one row per item. Taking one off at quantity 1 remo
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
 - [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
 - Alternative to [Scan the label or the pack](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/scan-medicine-label.md) in Medicines and interaction warnings: Hold the box to the camera. Name, strength and plan are filled in, and unclear print is asked about.
+- Alternative to [Weigh it at the till](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/weigh-at-the-till.md): The scale fills in the amount. The price follows the live weight, less the box, once it is steady.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
   "name": "Beat and song makers",
   "section": "files-content",
   "job": "Build a song from tracks, notes and ready sounds, and hear it while you change it.",
-  "summary": "Step sequencer, song view with tracks, piano roll, sound browser, loop launcher, list of notes.",
+  "summary": "Step sequencer, song view, piano roll, sound browser, loop launcher, list of notes, recording pulled into time.",
   "usefulness": 23,
   "aka": [
     "digital audio workstation",
@@ -21,7 +21,14 @@
     "sound browser",
     "clip launcher",
     "session view",
-    "event list"
+    "event list",
+    "beat detection",
+    "warp markers",
+    "flex time",
+    "Quantise control",
+    "quantize audio",
+    "fix timing of a recording",
+    "time stretching"
   ],
   "tags": [
     "music",
@@ -63,6 +70,11 @@
       "if": "Many notes were played in, and a few are slightly wrong",
       "use": "note-event-list",
       "because": "Exact numbers, and the odd ones can be listed alone."
+    },
+    {
+      "if": "A recording was played well but not quite in time",
+      "use": "pull-beats-into-time",
+      "because": "The hits are found for you, and each one is pulled to the beat. Not tested yet."
     }
   ],
   "compare": {
@@ -122,6 +134,14 @@
         "Knows the terms",
         "Good",
         "Low"
+      ],
+      "pull-beats-into-time": [
+        "Wave with a pin per beat",
+        "Pull a pin",
+        "Putting a recording in time",
+        "Some",
+        "Fair, pins are close",
+        "High: sound is stretched"
       ]
     }
   },
@@ -135,7 +155,8 @@
     "A click while recording",
     "Swing for all, or for one row",
     "Sounds with a small wave, or names only",
-    "Section names above the tracks"
+    "Section names above the tracks",
+    "Pins moved fully to the beat, or only part of the way"
   ],
   "pitfalls": [
     "Sound that waits for the picture. Set each sound ahead of time on the sound clock; the picture only follows.",
@@ -222,6 +243,14 @@
       "url": "https://manual.ardour.org/midi/midi-editing/midi-list-editor/",
       "publisher": "Ardour",
       "howUsed": "A table of all notes with start, name, strength and length, edited in place. Basis for note-event-list.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Audio Clips, Tempo, and Warping",
+      "url": "https://www.ableton.com/en/manual/audio-clips-tempo-and-warping/",
+      "publisher": "Ableton",
+      "howUsed": "Beats found by the program, markers that are pulled, all put in time at once",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -812,6 +841,103 @@
       "apps": [
         "content",
         "education"
+      ]
+    },
+    {
+      "id": "pull-beats-into-time",
+      "name": "Pull recorded beats into time",
+      "usefulness": 20,
+      "idea": "Pins mark the beats found in a recording. Pull one, or all, onto the lines of the bar.",
+      "bestFor": "Guitar, drums or singing recorded without a click, or slightly early and late.",
+      "avoidWhen": "The notes are MIDI: move those directly. Or a new take is quicker than ten repairs.",
+      "tradeoffs": {
+        "gains": [
+          "A good take is kept and only its timing changes",
+          "One press puts all in time",
+          "Each pin says how early or late it is"
+        ],
+        "costs": [
+          "Pulling far makes the sound blurred",
+          "Soft starts are not found, and noise is",
+          "Everything exactly in time can sound dead"
+        ]
+      },
+      "seenIn": [
+        "Ableton Live"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Play, a switch for the drums, how many beats are out of time, “Pull all into time”, Undo",
+          "Ruler with bars and beats",
+          "Wave with one pin for each beat found, the late and early ones in another colour",
+          "For the chosen pin: how far off, Pull to the beat, Remove, Pin at the line",
+          "Slider “Beats found”"
+        ],
+        "flow": [
+          "Record or open a sound: the beats are found",
+          "Listen with the drums",
+          "Pull the worst pins, or all",
+          "Listen again"
+        ],
+        "behaviour": [
+          "Only the sound between the pins on both sides is stretched, the rest stays",
+          "A pin snaps when it comes close to a line",
+          "A dashed line shows where the beat was",
+          "A warning when a part is stretched to more than double",
+          "More beats found adds pins and keeps the ones you moved"
+        ],
+        "states": [
+          "Default: 6 of 12 beats out of time",
+          "All in time",
+          "Too many beats found",
+          "Pulled too far",
+          "No beats found"
+        ],
+        "keyboard": [
+          "Arrow left and right move a pin by 5 ms, with Shift by 20 ms",
+          "Enter pulls it to the beat, Delete removes it",
+          "Space plays, Cmd or Ctrl + Z undoes"
+        ],
+        "phone": "Two beats fill the width. The wave moves sideways, the pins are 44 px wide to touch.",
+        "a11y": [
+          "Each pin is a slider that says its bar, beat and distance",
+          "Late and early are said in words, not only in colour",
+          "Everything can be done without pulling"
+        ],
+        "copy": [
+          "“74 ms late”",
+          "“Stretched to 211%: may sound blurred”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Two beats at a time, and “Pull all into time” first"
+        },
+        {
+          "formFactor": "controller",
+          "ref": "",
+          "how": "Turn a knob to move the chosen beat"
+        }
+      ],
+      "alternatives": [
+        "piano-roll",
+        "note-event-list",
+        "arrangement-view"
+      ],
+      "states": [
+        "default",
+        "in-time",
+        "too-many",
+        "pulled-too-far",
+        "no-beats"
+      ],
+      "height": 480,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

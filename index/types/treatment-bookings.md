@@ -4,7 +4,7 @@
 Book a visit with several treatments or people, and use visits you have already paid for.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: multi-service booking, combine treatments, combo services, parallel booking, back-to-back appointments, salon booking, spa booking, couples booking, couples massage, group booking, bridal party booking, book together, visit pack, package of sessions, ten visits, punch card, prepaid visits, packages and series, membership with credits, monthly facial, rollover credits, redeem a session, course of treatments.
+9 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: multi-service booking, combine treatments, combo services, parallel booking, back-to-back appointments, salon booking, spa booking, couples booking, couples massage, group booking, bridal party booking, book together, visit pack, package of sessions, ten visits, punch card, prepaid visits, packages and series, membership with credits, monthly facial, rollover credits, redeem a session, course of treatments, consultation form, patch test, patch test record, skin test, allergy test before colour, health questionnaire before treatment, client consultation, intake form for a salon.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If clients with a pack or a membership book online: **Pay with a prepaid visit** (`use-a-prepaid-visit`). The visit they have paid for is offered before the price is asked for again.
 - If clients pay each month and get a visit for it: **Monthly membership with credits** (`monthly-membership-credits`). Each month is a box, so people see which visit ends first and what comes next.
 - If a pack only works when the visits are regular: **Book a series of visits at once** (`book-the-whole-series`). All dates are made in a minute, and only the ones that clash need a thought.
+- If a treatment can harm somebody, such as hair colour, lash tint or a peel: **Health questions and patch test before a treatment** (`health-questions-and-patch-test`). The answers decide if the visit can happen, and the skin test is booked with it, early enough.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Visit pack balance | The next prepaid visit | Nothing, it is a balance | One, or give away | Paid before | Visits run out unused |
 | Pay with a prepaid visit | One visit | What pays for it | One person | Nothing, or a part | Wrong pack is used up |
 | Book a series of visits at once | Six visits at once | First visit and rhythm | One person | Paid before | Dates forgotten weeks later |
+| Health questions and patch test before a treatment | The treatment and its skin test | Four yes or no answers | One person | To pay after | Answers given without thinking |
 | Treatments at once or in a row | Same services, three ways | How they fit together | One person | To pay after | Two people at once feels rushed |
 | Book for two | One visit, two people | Each person’s treatment | Two | One sum, split later | Few times with two free |
 | Monthly membership with credits | A visit from a month | Nothing, it is a balance | One person | Paid each month | Rules of saving are unclear |
@@ -53,22 +55,27 @@ The last step of booking offers the visits you have paid for first, and says wha
 Choose the first visit and the rhythm. All dates appear, and only those that clash need a change. Best for: Packs and courses of 4 to 12 visits that work best at regular times. Avoid when: People cannot plan ahead. Then let them book one visit at a time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/book-the-whole-series.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/book-the-whole-series.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/book-the-whole-series-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/book-the-whole-series.html)
 
-### 5. Treatments at once or in a row (`at-once-or-one-after-another`)
+### 5. Health questions and patch test before a treatment (`health-questions-and-patch-test`)
+
+A few yes or no answers decide: come as planned, a skin test first, or talk to us. Best for: Hair colour, lash and brow tint, peels, laser and massage, where the salon must ask first. Avoid when: The treatment has no risk. Every question costs bookings.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/health-questions-and-patch-test.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/health-questions-and-patch-test.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/health-questions-and-patch-test-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/health-questions-and-patch-test.html)
+
+### 6. Treatments at once or in a row (`at-once-or-one-after-another`)
 
 The same treatments drawn in three ways: at the same time, in the waiting time, or one after another. Best for: Nails, colour and spa visits where two people can work on one client, or a treatment has a wait in it. Avoid when: Treatments that cannot share a room or a chair. Then the order is given.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/at-once-or-one-after-another.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/at-once-or-one-after-another.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/at-once-or-one-after-another-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/at-once-or-one-after-another.html)
 
-### 6. Book for two (`book-for-two`)
+### 7. Book for two (`book-for-two`)
 
 Two columns, you and a second person. Each picks a treatment, and only times for both are shown. Best for: Couples, friends, or a parent and child who want to be treated together. Avoid when: More than two people, or people who do not mind different times.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/book-for-two.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/book-for-two.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/book-for-two-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/book-for-two.html)
 
-### 7. Monthly membership with credits (`monthly-membership-credits`)
+### 8. Monthly membership with credits (`monthly-membership-credits`)
 
 A box for each month: used, still yours until a date, or coming. Skip a month with one press. Best for: Memberships such as one facial, wash or class a month, where unused ones wait for a while. Avoid when: Unlimited visits, or credits that are money. Then show a plain balance.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/monthly-membership-credits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/monthly-membership-credits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/monthly-membership-credits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/monthly-membership-credits.html)
 
-### 8. Group booking with a ready-by time (`group-ready-by-a-time`)
+### 9. Group booking with a ready-by time (`group-ready-by-a-time`)
 
 Say when everybody has to be ready. Each person gets their own start, counted back from that. Best for: Wedding parties, school balls, photo days and teams before an event. Avoid when: Everybody should begin at the same time. Then book places in a class or a room.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/group-ready-by-a-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/group-ready-by-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/group-ready-by-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/group-ready-by-a-time.html)
@@ -87,9 +94,12 @@ Say when everybody has to be ready. Each person gets their own start, counted ba
 - A cancelled visit that does not come back to the pack.
 - A series that stops at the first date that clashes.
 - Expired visits with no way to ask.
+- A health form by email after the booking. Half of the clients come without an answer or a test.
+- Asking everything again at every visit. Show the old answers and ask what has changed.
+- “Patch test required” without a time to book it.
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Yoga studio, music, language and driving school websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites.md), [Clinic, hospital, vet and pharmacy websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Changed trips and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md), [Gift cards and vouchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Yoga studio, music, language and driving school websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites.md), [Clinic, hospital, vet and pharmacy websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Changed trips and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md), [Gift cards and vouchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md), [Household and work questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=treatment-bookings. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.json

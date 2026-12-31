@@ -337,10 +337,10 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Public meeting page `public-meeting-page` | page | 21 | mapped |  | 0 of 3 | Agenda, papers, place and minutes of a council meeting |
 | Event and wedding planner `wedding-planner` | screen | 21 | mapped |  | 0 of 2 | Tasks by months left, with budget, guests and suppliers |
 | Embedded board or task `board-embed` | section | 20 | built | `standalone-web-apps` | 1 of 3 | Shows a board or one task inside another page |
-| Crew builder `crew-builder` | component | 20 | mapped |  | 0 of 2 | Put people, vehicles, a phone number and an area together as one crew that jobs can be given to |
+| Crew builder `crew-builder` | component | 20 | built | `team-schedulers` | 1 of 2 | Put people, vehicles, a phone number and an area together as one crew that jobs can be given to |
 | Parenting time schedule `parenting-schedule` | screen | 20 | mapped |  | 0 of 4 | Which parent has the child on which nights, with holidays, swaps and the share of time |
 | Pet sitter booking `pet-sitter-booking` | flow | 20 | mapped |  | 0 of 1 | Dates, pet facts and a first meeting |
-| Kitchen prep list `prep-list` | screen | 20 | mapped |  | 0 of 1 | What to prepare by station, from what is there and needed |
+| Kitchen prep list `prep-list` | screen | 20 | built | `production-orders` | 1 of 1 | What to prepare by station, from what is there and needed |
 | Booking inside a processing gap `processing-gap` | component | 20 | mapped |  | 0 of 2 | Uses the waiting time in one job to fit in another customer |
 | Research project and supervisor finder `research-project-finder` | page | 20 | mapped |  | 0 of 3 | Find an open research project by field, supervisor and funding |
 | Hotel activity booking `resort-activity-booking` | screen | 20 | mapped |  | 0 of 2 | Guests book spa, tours and tables and charge the room |
@@ -348,7 +348,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | School timetable builder `timetable-builder` | screen | 20 | mapped |  | 0 of 2 | Place teachers, rooms and groups with clash marks |
 | Create a habit `create-habit` | flow | 19 | mapped |  | 0 of 2 | Name, how often, when and why |
 | Earned value chart `earned-value` | component | 19 | mapped |  | 0 of 2 | Planned, earned and spent as three lines |
-| Earnings calendar `earnings-calendar` | component | 19 | mapped |  | 0 of 4 | Company results by day, before or after trading |
+| Earnings calendar `earnings-calendar` | component | 19 | built | `bank-overview-pages` | 1 of 5 | Company results by day, before or after trading |
 | Home maintenance planner `home-maintenance` | screen | 19 | mapped |  | 0 of 2 | House jobs by season with when they were last done |
 | Plant care plan `plant-care` | screen | 19 | mapped |  | 0 of 3 | Which plant or lawn needs what this week |
 | Questions and documents for approval on a build `rfi-log` | screen | 19 | mapped |  | 0 of 2 | Who must answer what by when, with drawings |

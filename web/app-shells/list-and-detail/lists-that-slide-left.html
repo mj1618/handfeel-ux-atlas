@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panels that slide left as you go deeper</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { background: var(--surface); } h2, h3, p, ul, dl, dd, ol { margin: 0; } h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .desk { display: flex; flex-direction: column; height: 100dvh; } .deck { flex: 1; } .desk > .ui-navbar { display: flex; } .navlink { white-space: nowrap; }
+  .path { padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  /* the deck: a whole number of open panels, and a thin strip for each one that has slid aside */
+  .deck { display: flex; overflow: hidden; min-height: 0; background: var(--surface-2); }
+  .panel { position: relative; flex: 0 0 var(--w); box-sizing: border-box; min-width: 0; min-height: 0; overflow: hidden; border-right: 1px solid var(--line); background: var(--surface); transition: flex-basis var(--dur-3) var(--ease-out); } .panel.is-new { animation: in var(--dur-3) var(--ease-out); } @keyframes in { from { translate: 60px 0; opacity: 0; } } .still .panel { transition: none; animation: none; }
+  .panel.is-strip { flex-basis: 44px; } .panel.is-out { display: none; } .panel__all { display: flex; flex-direction: column; width: calc(var(--w) - 1px); height: 100%; } .is-strip .panel__all { visibility: hidden; }
+  .spine { position: absolute; inset: 0; z-index: 1; display: none; align-items: center; gap: 8px; width: 100%; padding: 16px 0; border: 0; background: var(--surface-2); color: var(--text); font: inherit; font-weight: var(--fw-medium); writing-mode: vertical-rl; cursor: pointer; white-space: nowrap; overflow: hidden; } .is-strip .spine { display: flex; } .spine:hover { background: var(--wash-2); } .spine:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } .spine .ui-icon { flex: none; color: var(--text-muted); }
+  .panel__head { flex: none; display: flex; align-items: flex-start; gap: 8px; padding: 14px 10px 12px 20px; border-bottom: 1px solid var(--line); min-height: 44px; } .panel__head > div { flex: 1; min-width: 0; } .panel__head h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .panel__head p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .panel__in { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 24px; } .sec { padding: 16px 20px 0; } .sec h3, .grp { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .grp { padding: 18px 20px 6px; } .sec .ui-dl { margin-top: 4px; } .msg { line-height: 22px; display: grid; gap: 8px; }
+  .row { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 14px 8px 20px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } li:last-child > .row { border-bottom: 1px solid var(--line); } .rows { list-style: none; padding: 0; } .row:hover { background: var(--wash-1); } .row[aria-expanded="true"] { background: var(--wash-accent); box-shadow: inset 3px 0 var(--accent); } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .row .ui-two { flex: 1; min-width: 0; } .row > .ui-icon { flex: none; color: var(--text-muted); } .row .ui-status { flex: none; font-size: var(--fs-13); }
+  .find { padding: 12px 20px; } .none { padding: 24px 20px; color: var(--text-muted); display: grid; gap: 12px; justify-items: start; }
+  @media (max-width: 719px) { .desk > .ui-navbar { display: none; } .panel { border: 0; } .row { min-height: 60px; } }
+</style>
+</head>
+<body>
+<div class="desk"><header class="ui-navbar"><a class="ui-navbar__brand" href="#" data-home><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">Sw</span>Swallowtail Lettings</a><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Maren Holt">MH</span></div></header>
+  <div class="path" id="path" hidden><button class="ui-btn ui-btn--ghost" id="back"></button></div>
+  <main class="deck" id="deck"></main></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, deck = $('#deck'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* ---- the lettings desk: the same cottages, guests and enquiries as in every option of this type ---- */
+const COT = { tide: ['Tidewrack', 'Harbour', 6, '£186', 'One bedroom and a shower room on the ground floor'], quin: ['Quince House', 'Valley', 12, '£396', 'Long dining room, two kitchens'], mill: ['Millrace Cottage', 'Valley', 4, '£146', 'Open water by the garden'], peat: ['Peat Cutter’s', 'Moor', 4, '£128', 'Wood burner, no mobile signal'], salt: ['Saltpan House', 'Harbour', 10, '£342', 'Table for twelve, five bathrooms'], curl: ['Curlew Barn', 'Moor', 8, '£264', 'Fenced garden, half a mile of track'] };
+const STAGE = { new: ['New', '--info'], waiting: ['Waiting for guest', '--part'], booked: ['Booked', '--done'], closed: ['Not going ahead', '--stopped'] };
+const ENQ = [
+  ['priya', 'Priya Raman', 'tide', '12–19 Jun 2027', '4 adults, 2 children', '£1,327', 'Ground-floor bedroom for my mother', '2:52 pm', 'new', 'My mother cannot manage stairs since her operation. Is there a bedroom downstairs, and is the shower next to it?'],
+  ['annelise', 'Annelise Vandenbroucke-Fitzgerald and Tomasz Wierzbicki', 'quin', '3–7 Sep 2027', '12 adults', '£1,584', 'Small wedding, twelve people, four nights', '2:31 pm', 'new', 'Can twelve people eat at one table? We would bring a cook.'],
+  ['theo', 'Theo Brannigan', 'curl', '6–10 Apr 2027', '2 adults, 2 children', '£1,056', 'Rainy days with children', '1:28 pm', 'waiting', 'Our two are six and nine. Is there anything to do inside or close by?'],
+  ['ines', 'Ines Carvalho', 'mill', '21–26 Aug 2027', '2 adults, 2 children', '£730', 'Is the stream safe for small children?', '12:51 pm', 'new', 'The pictures show a stream right by the garden. Our girls are three and five. Is there a fence between the lawn and the water?'],
+  ['rowan', 'Rowan Achterberg', 'peat', '13–20 Feb 2027', '2 adults', '£896', 'Charging an electric car', '12:02 pm', 'new', 'Is there a socket we may use overnight?'],
+  ['sunita', 'Sunita Bhandari', 'quin', '26–29 Aug 2027', '9 adults, 3 children', '£1,188', 'What does the price include?', '11:17 am', 'waiting', 'Are heating, logs and towels part of the price?'],
+  ['callum', 'Callum Strachan', 'salt', '19–26 May 2027', '8 adults', '£2,394', 'Food for the first evening', '10:25 am', 'new', 'We arrive late. Could a few things be in the fridge?'],
+  ['winifred', 'Winifred Stopes', 'mill', '18–25 Aug 2027', '2 adults', '£1,022', 'Same week as every year', '6 Dec', 'booked', 'We would like our usual week again, please.'],
+  ['winifred', 'Winifred Stopes', 'peat', '9–12 Apr 2027', '2 adults', '£384', 'A few days with my sister', '2 Dec', 'booked', 'Three nights would be enough. Is the wood burner easy to light?'],
+  ['ines', 'Ines Carvalho', 'tide', '4–11 Apr 2026', '2 adults, 2 children', '£1,302', 'Easter by the harbour', '9 Jan', 'closed', 'Are the shops open over Easter?'],
+].map(([g, who, cot, dates, party, quote, about, at, stage, msg], i) => ({ id: 'e' + (i + 1), g, who, cot, dates, party, quote, about, at, stage, msg, note: '' }));
+const mail = g => `${g}@post.example`, enq = id => ENQ.find(e => e.id === id), first = s => s.split(' ')[0];
+let path = [], start = 0, q = '', gone = ''; // path: 'list', 'e:e4', 'c:mill', 'g:ines'
+const title = k => { const [t, id] = k.split(':'); return t === 'list' ? 'Enquiries' : t === 'e' ? enq(id).who.length > 34 ? enq(id).who.split(' and ')[0] : enq(id).who : t === 'c' ? COT[id][0] : `Guest: ${first(ENQ.find(e => e.g === id).who)}`; };
+const st = e => `<span class="ui-status ui-status${STAGE[e.stage][1]}">${STAGE[e.stage][0].replace(' for guest', '').replace(' ahead', '')}</span>`;
+const row = (k, a, b, end = '') => `<li><button class="row" type="button" data-k="${k}" aria-expanded="false"><span class="ui-two"><span>${esc(a)}</span><small>${esc(b)}</small></span>${end}${icon('chevron-right', 'sm')}</button></li>`;
+const rows = h => `<ul class="rows">${h}</ul>`;
+const listRows = () => { const l = ENQ.slice(0, 7).filter(e => ui.matches(`${e.who} ${COT[e.cot][0]} ${e.about}`, q)); return l.length ? rows(l.map(e => row('e:' + e.id, e.who, `${COT[e.cot][0]}, ${e.dates}`, st(e))).join('')) : `<div class="none"><p>No enquiry has “${esc(q)}” in it.</p><button class="ui-btn ui-btn--sm" data-clear>Clear the search</button></div>`; };
+function fill(k) {
+  const [t, id] = k.split(':'); let sub = '', body = '';
+  if (t === 'list') { sub = '7 open today'; body = `<div class="find"><div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find an enquiry" placeholder="Name, cottage or words" value="${esc(q)}"></div></div><div id="list">${listRows()}</div>`; }
+  if (t === 'e') { const e = enq(id); sub = `${e.about}`; body = gone === id ? `<div class="none"><p><b style="color:var(--text)">Idris Pell has deleted this enquiry</b><br>It was a double of another one.</p><button class="ui-btn ui-btn--sm" data-shut="${k}">Close this panel</button></div>` : `<div class="sec msg"><p>${esc(e.msg)}</p></div><div class="sec"><dl class="ui-dl ui-dl--start"><dt>Dates</dt><dd>${e.dates}</dd><dt>Party</dt><dd>${e.party}</dd><dt>Quote</dt><dd class="ui-num">${e.quote}</dd></dl></div><div class="sec"><div class="ui-field"><label class="ui-label" for="s-${id}">Stage</label><span class="ui-select"><select id="s-${id}" data-stage="${id}">${Object.entries(STAGE).map(([v, n]) => `<option value="${v}"${v === e.stage ? ' selected' : ''}>${n[0]}</option>`).join('')}</select></span></div></div><h3 class="grp">Belongs to it</h3>${rows(row('c:' + e.cot, COT[e.cot][0], `Cottage, sleeps ${COT[e.cot][2]}`) + row('g:' + e.g, e.who, 'Guest'))}<div class="sec"><div class="ui-field"><label class="ui-label" for="n-${id}">Note for the team</label><textarea class="ui-textarea" id="n-${id}" data-note="${id}" rows="2">${esc(e.note)}</textarea></div></div>`; }
+  if (t === 'c') { const c = COT[id], l = ENQ.filter(e => e.cot === id && e.stage !== 'closed'); sub = `${c[1]}, sleeps ${c[2]}`; body = `<div class="sec msg"><p>${c[4]}</p></div><div class="sec"><dl class="ui-dl ui-dl--start"><dt>A night</dt><dd class="ui-num">${c[3]}</dd><dt>Arrival</dt><dd>From 4 pm</dd></dl></div><h3 class="grp">Asked for or booked</h3>${rows(l.map(e => row('e:' + e.id, e.dates, e.who, st(e))).join(''))}`; }
+  if (t === 'g') { const l = ENQ.filter(e => e.g === id); sub = l.length > 1 ? `${l.length} enquiries so far` : 'First enquiry'; body = `<div class="sec"><dl class="ui-dl ui-dl--start"><dt>Email</dt><dd>${mail(id)}</dd><dt>Phone</dt><dd class="ui-num">0117 496 0${(l[0].quote.length * 137 + id.length * 31) % 900 + 100}</dd></dl></div><h3 class="grp">Enquiries and stays</h3>${rows(l.map(e => row('e:' + e.id, COT[e.cot][0], e.dates, st(e))).join(''))}`; }
+  const name = t === 'g' ? ENQ.find(e => e.g === id).who : t === 'e' ? enq(id).who : title(k);
+  return `<header class="panel__head"><div><h2 tabindex="-1" id="h-${k.replace(':', '-')}">${esc(name)}</h2><p>${esc(sub)}</p></div>${t === 'list' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-shut="${k}" aria-label="Close ${esc(title(k))}">${icon('x', 'sm')}</button>`}</header><div class="panel__in">${body}</div>`;
+}
+const fit = () => Math.max(1, Math.floor((deck.clientWidth - (deck.clientWidth < 720 ? 0 : 88)) / 340)), panels = () => $$('.panel', deck), MOST = 5;
+function add(k, fresh) { const p = document.createElement('section'); p.className = `panel${fresh ? ' is-new' : ''}`; p.dataset.p = k; p.setAttribute('aria-labelledby', `h-${k.replace(':', '-')}`); p.innerHTML = `<button class="spine" type="button" aria-label="Show ${esc(title(k))}">${icon('chevrons-left', 'sm')}${esc(title(k))}</button><div class="panel__all">${fill(k)}</div>`; deck.append(p); }
+/* Marks in every panel the row that the next panel came from */
+function mark() { panels().forEach((p, i) => { $$('.row', p).forEach(r => r.setAttribute('aria-expanded', String(r.dataset.k === path[i + 1]))); }); }
+/* Shows as many panels as fit, from number i on. The others become strips: at most five, the first panel always among them. */
+function slide(i, now) {
+  const n = fit(), phone = deck.clientWidth < 720; start = Math.max(0, Math.min(i, path.length - n)); const end = start + n, out = [...path.keys()].filter(x => x < start || x >= end), keep = phone ? [] : out.length > MOST ? [out[0], ...out.slice(-MOST + 1)] : out;
+  deck.classList.toggle('still', !!now || calm.matches); deck.style.setProperty('--w', `${(deck.clientWidth - keep.length * 44) / n}px`);
+  panels().forEach((p, x) => { const o = out.includes(x); p.classList.toggle('is-strip', keep.includes(x)); p.classList.toggle('is-out', o && !keep.includes(x)); const g = $('.spine > .ui-icon', p); if (g) g.outerHTML = icon(x < start ? 'chevrons-left' : 'chevrons-right', 'sm'); });
+  $('#path').hidden = !(phone && start > 0); if (start > 0) $('#back').innerHTML = icon('chevron-left') + esc(title(path[start - 1]));
+}
+/* The last panel stands at the right edge, its parent beside it */
+const toEnd = now => slide(path.length, now);
+/* Opening a panel is a step in the browser’s history, so Back closes it. Closing it here takes the same step back. */
+const close_ = n => { if (n === path.length - 1 && history.state?.opened === path[n]) history.back(); else { cut(n); save(true); } };
+const save = (push, opened) => { const h = '#' + path.slice(1).map(k => k.replace(':', '-')).join('/'); history[push ? 'pushState' : 'replaceState']({ path: [...path], opened }, '', h === '#' ? location.pathname + location.search : h); };
+function open_(from, k, focus) {
+  const twice = path.indexOf(k); if (twice >= 0 && twice <= from) { slide(twice); const h = $('h2', panels()[twice]); h.focus({ preventScroll: true }); ui.toast(`${title(k)} is already open, further left`); return; }
+  if (path[from + 1] === k) { if (focus) into(from + 1); else if (from + 1 >= start + fit()) slide(from + 2 - fit()); return; }
+  path = [...path.slice(0, from + 1), k]; panels().slice(from + 1).forEach(p => p.remove()); add(k, true); mark(); toEnd(); save(true, k); if (focus || fit() === 1) into(from + 1); ui.say(`${title(k)}, panel ${path.length}`); }
+const into = i => { const p = panels()[i]; if (!p) return; $('h2', p).focus({ preventScroll: true }); if (i < start || i >= start + fit()) slide(i - fit() + 1); };
+function cut(n) { const from = path[n]; path = path.slice(0, n); panels().slice(n).forEach(p => p.remove()); mark(); toEnd(); const p = panels()[n - 1], r = p && $(`[data-k="${from}"]`, p); (r ?? $('h2', p)).focus({ preventScroll: true }); }
+function draw() { deck.innerHTML = ''; path.forEach(k => add(k)); mark(); toEnd(true); }
+deck.addEventListener('click', e => { const p = e.target.closest('.panel'), r = e.target.closest('[data-k]'), s = e.target.closest('[data-shut]'); if (r) open_(panels().indexOf(p), r.dataset.k, e.detail === 0); if (s) { const n = path.indexOf(s.dataset.shut); close_(n); } if (e.target.closest('[data-clear]')) { q = ''; $('#q').value = ''; $('#list').innerHTML = listRows(); mark(); $('#q').focus(); } });
+deck.addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value.trim(); $('#list').innerHTML = listRows(); mark(); } if (e.target.dataset.note) enq(e.target.dataset.note).note = e.target.value; });
+/* A change in one panel shows in all the others at once */
+deck.addEventListener('change', e => { const id = e.target.dataset.stage; if (!id) return; const en = enq(id); en.stage = e.target.value; $$(`[data-k="e:${id}"] .ui-status`, deck).forEach(x => { x.outerHTML = st(en); }); });
+deck.addEventListener('keydown', e => {
+  const p = e.target.closest('.panel'); if (!p || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { if (e.key === 'ArrowDown' && e.target.id === 'q') { e.preventDefault(); $('.row', p)?.focus(); } return; } const i = panels().indexOf(p), all = $$('.row', p), at = all.indexOf(e.target);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!all.length) return; e.preventDefault(); all[Math.max(0, Math.min(all.length - 1, at < 0 ? 0 : at + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); if (at >= 0) open_(i, e.target.dataset.k, true); else if (path[i + 1]) into(i + 1); }
+  if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); if (i - 1 < start) slide(i - 1); ($(`[data-k="${path[i]}"]`, panels()[i - 1]) ?? $('h2', panels()[i - 1])).focus({ preventScroll: true }); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && path.length > 1 && !e.target.closest('.ui-toasts')) { e.preventDefault(); close_(path.length - 1); } });
+deck.addEventListener('click', e => { const b = e.target.closest('.spine'); if (!b) return; const i = panels().indexOf(b.parentElement); slide(i < start ? i : i - fit() + 1); ($(`[data-k="${path[i + 1]}"]`, panels()[i]) ?? $('h2', panels()[i])).focus({ preventScroll: true }); });
+$('#back').onclick = () => close_(path.length - 1); $('[data-home]').onclick = e => { e.preventDefault(); if (path.length > 1) close_(1) };
+addEventListener('popstate', e => { const to = e.state?.path ?? ['list']; if (to.length < path.length && to.every((k, i) => k === path[i])) return cut(to.length); path = to; draw(); });
+/* The address names the open panels, so a link or a reload brings them back */
+const fromAddress = () => { const l = location.hash.slice(1).split('/').filter(Boolean).map(x => x.replace('-', ':')), ok = l.length && l.every(k => { const [t, id] = k.split(':'); return t === 'e' ? enq(id) : t === 'c' ? COT[id] : t === 'g' && ENQ.some(e => e.g === id); }); return ok ? ['list', ...l] : null; };
+let wide = 0; new ResizeObserver(() => { if (deck.clientWidth === wide) return; const first_ = !wide; wide = deck.clientWidth; slide(first_ ? start : path.length, true); }).observe(deck);
+document.addEventListener('ui:state', () => { const s = ui.state; q = s === 'nothing-found' ? 'lighthouse' : ''; gone = s === 'deleted-meanwhile' ? 'e4' : ''; path = { 'list-only': ['list'], 'nothing-found': ['list'], 'deleted-meanwhile': ['list', 'e:e4'], 'five-deep': ['list', 'e:e4', 'c:mill', 'e:e8', 'g:winifred'], 'slid-back': ['list', 'e:e4', 'c:mill', 'e:e8', 'g:winifred'] }[s] ?? fromAddress() ?? ['list', 'e:e4', 'c:mill', 'e:e8']; draw(); history.replaceState({ path: [...path] }, ''); if (s === 'slid-back') slide(0, true); });
+</script>
+</body>
+</html>

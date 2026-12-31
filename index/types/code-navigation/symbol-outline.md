@@ -3,7 +3,7 @@
 
 A list of all functions and classes in the file. It marks where you are; press one to go there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Files of more than two screens that people come back to: code, long queries, settings, documents.
@@ -75,3 +75,5 @@ No column. A bar at the bottom shows the name of the part you are in; press it a
 
 - [Breadcrumb path above the code](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/breadcrumb-to-symbol.md): One line from folder to function shows where you are. Press any part to see its neighbours.
 - [Code folding with levels](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/code-folding.md): Arrows in the margin hide the inside of a block. One button folds everything down to the names.
+- Alternative to [Small map of the file (minimap)](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/small-map-of-the-file.md): The whole file stands tiny at the right edge, with hits, changes and mistakes marked on it.
+- Alternative to [Block heads stay on top (sticky scroll)](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/block-heads-stay-on-top.md): The first lines of the class, function and loop you are in stay at the top while you scroll.

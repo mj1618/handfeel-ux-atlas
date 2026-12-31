@@ -3,7 +3,7 @@
 
 Say what happened, when and for how much. The gain or loss and its entry are shown before you book.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants who take an asset off the books and want to check the entry first.

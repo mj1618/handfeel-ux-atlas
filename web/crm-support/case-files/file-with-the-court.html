@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File papers with a court</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+.t, .g { align-content: start; }
+/* this option */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px 48px; align-items: start; } .main { display: grid; gap: 32px; min-width: 0; }
+.ok { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; } .ok > span { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; } .sec { display: grid; gap: 14px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; align-items: start; }
+.papers { border-top: 1px solid var(--line-press); } .papers > li { display: grid; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.pt { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; } .pt .t b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; padding-left: 32px; align-items: end; } .pc .wide { grid-column: 1 / -1; } .pc .ui-segment { height: 36px; }
+.sum { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; position: sticky; top: 24px; } .sum li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 4px 0; } .sum li .ui-icon { margin-top: 0; } .sum li.no { color: var(--warn); } .sum .ui-totals { margin: 0; }
+.stamp { border: 2px solid var(--good); color: var(--good); border-radius: var(--r-md); padding: 10px 16px; display: inline-grid; justify-self: start; rotate: -1.5deg; font-variant-numeric: tabular-nums; } .stamp b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; }
+.wait { max-width: 720px; display: grid; gap: 28px; } .back { border: 1px solid var(--bad); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 14px; }
+.try { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: var(--surface-2); border-radius: var(--r-md); }
+@media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } .sum { position: static; } }
+@media (max-width: 640px) { .two, .pc { grid-template-columns: minmax(0, 1fr); } .pc { padding-left: 0; } .pc .ui-segment { justify-self: start; height: auto; } .sum { padding: 16px; } .wait .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="pg"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay" aria-labelledby="pay-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pay-h">File with the court?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body g" id="pay-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--primary" id="send"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const err = (id, text) => `<p class="ui-error" id="${id}" hidden>${icon('alert', 'sm')}<span>${text}</span></p>`;
+const bad = (input, on) => { $('#' + input.id + '-e').hidden = !on; if (on) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', input.id + '-e'); input.focus(); } else input.removeAttribute('aria-invalid'); return on; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+const COURTS = ['Work Tribunal, Harbour City', 'Work Tribunal, Northern District', 'Housing Tribunal, Harbour City', 'Local Court, Harbour City'];
+const KINDS = { claim: 'Claim form', state: 'Statement', proof: 'Proof, such as letters and rosters', motion: 'Request to the judge', order: 'Draft order for the judge' };
+const WHY = ['Health of a person', 'Address must stay secret', 'A child is named', 'Business secret'], FEE = 74.5, NO = 'HC-W-26-00418';
+let V, up;
+const day2 = (iso) => `${longDay(iso)}`, nm = 'Nadia Ferreira v Brightline Cleaning';
+/* what is still missing, in the order of the page */
+function checks() {
+  const p = V.papers, has = (k) => p.some((x) => x.kind === k), seal = p.filter((x) => x.sealed && !x.why), kind = p.filter((x) => !x.kind), ord = p.find((x) => x.kind === 'order');
+  const c = [[!!V.court && (V.known !== 'yes' || V.found), V.known === 'yes' && !V.found ? 'Find the case by its number' : 'Court and case']];
+  if (V.known === 'no') c.push([has('claim'), has('claim') ? 'A claim form is there' : 'A new case needs a claim form']);
+  c.push([p.length && !kind.length, p.length ? kind.length ? `Say what ${kind.length === 1 ? 'one paper is' : kind.length + ' papers are'}` : 'Every paper has a kind' : 'Add the papers']);
+  if (seal.length) c.push([false, 'Give a reason for the sealed paper']); if (ord) c.push([has('motion') && /\.docx$/.test(ord.f), !has('motion') ? 'A draft order needs a request to the judge' : /\.docx$/.test(ord.f) ? 'The judge can edit the draft order' : 'Send the draft order as a Word file']);
+  return c;
+}
+const fee = () => V.free || V.known === 'yes' ? 0 : FEE;
+function side() {
+  const c = checks(), ok = c.every((x) => x[0]), s = V.papers.filter((x) => x.sealed).length;
+  return `<h2>Before you file</h2><ul>${c.map(([y, t]) => `<li class="${y ? '' : 'no'}">${icon(y ? 'check' : 'alert')}<span>${t}</span></li>`).join('')}</ul><dl class="ui-totals"><dt>${V.known === 'yes' ? 'Papers in an open case' : 'Fee for a new case'}</dt><dd>${ui.money(V.known === 'yes' ? 0 : FEE)}</dd>${V.free && V.known === 'no' ? `<dt>No fee asked for</dt><dd>${ui.money(-FEE)}</dd>` : ''}<div class="ui-totals__sum"><dt>To pay</dt><dd>${ui.money(fee())}</dd></div></dl>${V.known === 'no' ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="free" ${V.free ? 'checked' : ''}><span class="ui-choice__text"><span>Ask to pay no fee</span><span class="ui-small ui-muted">For people with a low income. The court decides</span></span></label>` : ''}<button class="ui-btn ui-btn--primary ui-btn--block" id="go">${fee() ? `File and pay ${ui.money(fee())}` : 'File with the court'}</button><p class="q">${V.known === 'no' ? 'Last day is Thursday 31 December, 11:59 pm. It counts when it is sent, not when it is stamped.' : 'The other side gets the open papers when they are stamped.'}${s ? ` ${s === 1 ? 'One paper goes' : s + ' papers go'} to the court only.` : ''}</p>`;
+}
+const paper = (x, i) => `<li data-p="${i}"><div class="pt">${icon('file')}<span class="t"><b>${h(x.f)}</b><span class="q">${x.n}</span></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-off="${i}" aria-label="Take ${h(x.f)} out"><i data-ui-icon="x"></i></button></div>
+  <div class="pc"><div class="ui-field"><label class="ui-label" for="k${i}">What it is</label><span class="ui-select"><select id="k${i}" data-kind="${i}"><option value="">Choose</option>${Object.entries(KINDS).map(([k, t]) => `<option value="${k}" ${k === x.kind ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
+  ${x.kind === 'order' ? '' : `<span class="ui-segment" role="group" aria-label="Who may read ${h(x.f)}"><button type="button" aria-pressed="${!x.sealed}" data-value="open">Open</button><button type="button" aria-pressed="${!!x.sealed}" data-value="sealed">Sealed</button></span>`}
+  ${x.sealed ? `<div class="ui-field wide"><label class="ui-label" for="w${i}">Why only the court may read it</label><span class="ui-select"><select id="w${i}" data-why="${i}"><option value="">Choose a reason</option>${WHY.map((w) => `<option ${w === x.why ? 'selected' : ''}>${w}</option>`).join('')}</select></span><p class="ui-help">The title can still be seen, so keep names out of it. If the court says no, it asks you before the paper is opened.</p></div>` : ''}
+  ${x.kind === 'order' ? '<p class="q wide">Goes to the judge, not into the open file. The judge changes and signs it, then it comes back stamped.</p>' : ''}</div></li>`;
+function form() {
+  $('#pg').innerHTML = `<header class="t"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-demo>Cases</a></li><li><a href="#x" data-demo>${nm}</a></li></ol></nav><h1 tabindex="-1">File with the court</h1></header>
+  <div class="cols"><div class="main"><section class="sec"><h2>1. Court and case</h2><div class="two"><div class="ui-field"><label class="ui-label" for="court">Court</label><span class="ui-select"><select id="court">${COURTS.map((c) => `<option ${c === V.court ? 'selected' : ''}>${c}</option>`).join('')}</select></span></div>
+      <div class="ui-field"><span class="ui-label">Case</span><span class="ui-segment" role="group" aria-label="Case" id="known" style="justify-self:start"><button type="button" aria-pressed="${V.known === 'no'}" data-value="no">New case</button><button type="button" aria-pressed="${V.known === 'yes'}" data-value="yes">Case is open</button></span></div></div>
+      ${V.known === 'yes' ? V.found ? `<p class="ok">${icon('check', 'sm')}<span><b class="ui-strong">${NO}</b>, ${nm}</span><button class="ui-link" id="else">Another case</button></p>` : `<form id="look" class="two" novalidate><div class="ui-field"><label class="ui-label" for="num">Case number of the court</label><div class="acts" style="flex-wrap:nowrap"><input class="ui-input" id="num" autocomplete="off" placeholder="${NO}"><button class="ui-btn ui-btn--lg">Find</button></div>${err('num-e', `No case with this number at this court. It looks like ${NO}`)}</div></form>` : `<p>${nm}</p>`}</section>
+    <section class="sec"><h2>2. Papers</h2><ul class="papers">${V.papers.map(paper).join('')}</ul><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b>Add papers</b><span>PDF, or Word for a draft order</span><input type="file" multiple aria-label="Add papers"></label></section></div>
+    <aside class="sum" id="sum" aria-label="Before you file"></aside></div><p class="q">Invented court, fee and time limits. Not legal advice.</p>`; $('#sum').innerHTML = side();
+}
+const steps = (n, bad2) => `<ol class="ui-timeline"><li class="is-done"><span>Sent and ${fee() || V.known === 'yes' ? (fee() ? `${ui.money(fee())} paid` : 'nothing to pay') : 'no fee asked for'}</span><time>Today, 2:14 pm. This is your filing date</time></li><li class="${n > 1 ? 'is-done' : 'is-now'}">${n > 1 ? '<span>Checked by the court office</span>' : '<b>The court office checks the papers</b>'}<time>${n > 1 ? 'Today, 4:40 pm' : 'Usually within one working day'}</time></li>${bad2 ? '' : `<li class="${n > 1 ? 'is-done' : 'is-next'}"><span>Stamped${n > 1 ? ' and sent to Brightline Cleaning' : ', and the other side gets a copy'}</span>${n > 1 ? '<time>Today, 4:41 pm</time>' : ''}</li>`}</ol>`;
+const list = (s) => `<section class="sec"><h2>Papers</h2><ul class="ui-list ui-list--flush">${V.papers.map((x) => `<li class="ui-list__row">${icon(x.sealed ? 'lock' : 'file')}<span class="ui-two ui-two--wrap"><span>${h(x.f)}</span><small>${KINDS[x.kind]}, ${x.sealed ? 'sealed, only the court' : x.kind === 'order' ? 'with the judge' : 'open'}</small></span>${s && x.kind !== 'order' ? `<span class="ui-list__end"><button class="ui-btn ui-btn--sm" data-get>Stamped copy</button></span>` : ''}</li>`).join('')}</ul></section>`;
+function result(f) {
+  const s = V.at, top = `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-demo>Cases</a></li><li><a href="#x" data-demo>${nm}</a></li></ol></nav>`;
+  $('#pg').innerHTML = `${top}<div class="wait">${s === 'sent' ? `<header class="t"><h1 tabindex="-1">Sent to the court</h1><p>Your filing date is today, Monday 28 December. Number F-90217 until the court gives one.</p></header>${steps(1)}<div class="try"><span class="q">Try what the court answers:</span><button class="ui-btn ui-btn--sm" data-ans="stamped">Stamped</button><button class="ui-btn ui-btn--sm" data-ans="back">Sent back</button></div>${list()}` : s === 'stamped' ? `<header class="g"><h1 tabindex="-1">Filed and stamped</h1><div class="stamp"><b>FILED 28 DEC 2026</b><span>${COURTS[0]}</span><span>${NO}</span></div></header><div class="acts"><button class="ui-btn ui-btn--primary" data-get>Download all stamped papers</button><button class="ui-btn" data-ui-copy="${NO}">Copy the case number</button></div>${steps(2)}${list(1)}` : `<header class="t"><h1 tabindex="-1">The court sent one paper back</h1><p>Send it again by <b class="ui-strong">Monday 4 January</b> and your filing date stays 28 December. You pay nothing more.</p></header>
+    <section class="back"><div class="t"><h2>${h(V.papers[1].f)}</h2><p>Not signed on page 5. Every statement needs a signature and a date.</p><p class="q">From the court office, today at 4:40 pm</p></div>${V.fixed ? `<p class="ok">${icon('check', 'sm')}<span>New file: <b class="ui-strong">${h(V.fixed)}</b></span></p>` : `<label class="ui-drop ui-drop--sm" id="fix"><i data-ui-icon="upload"></i><b>Choose the signed statement</b><span>PDF</span><input type="file" aria-label="Choose the signed statement"></label><div><button class="ui-btn ui-btn--sm" id="fromcase">Take it from the case: Statement, signed 28 Dec</button></div>`}<p class="ui-error" id="again-e" hidden>${icon('alert', 'sm')}<span>Choose the signed statement first</span></p><div><button class="ui-btn ui-btn--primary" id="again">Send it again</button></div></section><p>The ${V.papers.length - 1} other papers were fine and wait at the court.</p>${steps(2, 1)}`}<p class="q">Invented court, fee and time limits. Not legal advice.</p></div>`;
+  if (f) { $('#pg h1').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('#pg')); }
+}
+const redo = (sel) => { form(); if (sel) $(sel)?.focus({ preventScroll: true }); };
+document.addEventListener('change', (e) => { const d = e.target.dataset; if (d.kind) { const x = V.papers[d.kind]; x.kind = e.target.value; if (x.kind === 'order') x.sealed = false; redo(`#k${d.kind}`); } if (d.why) { V.papers[d.why].why = e.target.value; $('#sum').innerHTML = side(); } if (e.target.id === 'free') { V.free = e.target.checked; $('#sum').innerHTML = side(); $('#free').focus(); } if (e.target.id === 'court') V.court = e.target.value; });
+document.addEventListener('ui:change', (e) => { const p = e.target.closest('[data-p]'); if (e.target.closest('#known')) { V.known = e.detail.value; V.found = false; redo('#known [aria-pressed=true]'); } else if (p) { const x = V.papers[+p.dataset.p]; x.sealed = e.detail.value === 'sealed'; redo(`[data-p="${p.dataset.p}"] .ui-segment [aria-pressed=true]`); } });
+document.addEventListener('ui:files', (e) => { const f = [...e.detail.files]; if (!f.length) return; if (e.target.closest('#fix')) { V.fixed = f[0].name; result(); $('#again').focus(); } else { f.forEach((x) => V.papers.push({ f: x.name, n: `${Math.max(1, Math.round(x.size / 1024))} KB, just added`, kind: '' })); redo(`#k${V.papers.length - 1}`); } });
+document.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'look') { const ok = $('#num').value.replace(/[\s-]/g, '').toUpperCase() === NO.replace(/-/g, ''); if (bad($('#num'), !ok)) return; V.found = true; redo('#else'); } });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.off) { const i = +d.off, x = V.papers.splice(i, 1)[0]; redo('#drop input'); ui.toast(`${x.f} taken out`, { action: 'Undo', onAction() { V.papers.splice(i, 0, x); redo(); } }); }
+  if (b.id === 'else') { V.found = false; redo('#num'); }
+  if (b.id === 'go') { const miss = checks().find((c) => !c[0]); if (miss) { ui.toast(miss[1], { kind: 'warn' }); const k = V.papers.findIndex((x) => !x.kind), w = V.papers.findIndex((x) => x.sealed && !x.why); const t = $(V.known === 'yes' && !V.found ? '#num' : k >= 0 ? `#k${k}` : w >= 0 ? `#w${w}` : '#drop input'); t.focus(); t.scrollIntoView({ block: 'center' }); return; }
+    const s = V.papers.filter((x) => x.sealed).length; $('#pay-b').innerHTML = `<p><b class="ui-strong">${nm}</b><br>${h(V.court)}</p><p>${V.papers.length} papers${s ? `, ${s} of them sealed` : ''}. A paper that is filed cannot be taken back, only added to.</p>${fee() ? `<p>${ui.money(fee())} from the office card ending 4471.</p>` : ''}`; $('#send').textContent = fee() ? `File and pay ${ui.money(fee())}` : 'File now'; ui.open('pay', b); }
+  if (b.id === 'send') { ui.close('pay'); V.at = 'sent'; result(true); }
+  if (d.ans) { V.at = d.ans; result(true); } if (b.id === 'fromcase') { V.fixed = 'Statement, signed 28 Dec.pdf'; result(); $('#again').focus(); }
+  if (b.id === 'again') { if (!V.fixed) { $('#again-e').hidden = false; return $('#fix input').focus(); } V.papers[1].f = V.fixed; V.fixed = ''; V.at = 'sent'; result(true); }
+  if ('get' in d) ui.toast('Stamped papers saved in the case', { kind: 'good' });
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; V = { court: COURTS[0], known: 'no', found: false, free: false, at: '', fixed: '', papers: [{ f: 'Claim form Ferreira.pdf', n: '6 pages', kind: 'claim' }, { f: 'Statement of N Ferreira.pdf', n: '5 pages', kind: 'state' }, { f: 'Letter, rosters and text message.pdf', n: '14 pages', kind: 'proof' }, { f: 'Letter from the doctor.pdf', n: '1 page', kind: '', sealed: false }] };
+  if (s !== 'default') Object.assign(V.papers[3], { kind: 'proof', sealed: true, why: s === 'sealed-paper' ? '' : WHY[0] });
+  if (s === 'draft-order') { V.known = 'yes'; V.found = true; V.papers = [{ f: 'Request for the November payslips.pdf', n: '2 pages', kind: 'motion' }, { f: 'Draft order, payslips.docx', n: '1 page', kind: 'order' }]; }
+  if (['sent', 'stamped', 'sent-back'].includes(s)) { V.at = s === 'sent-back' ? 'back' : s; result(); } else form();
+});
+</script>
+</body>
+</html>

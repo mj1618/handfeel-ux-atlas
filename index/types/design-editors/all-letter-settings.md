@@ -3,7 +3,7 @@
 
 Font, size, line height, spacing, capitals and digits for the whole text or only some words.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors where text is designed: posters, price lists, packaging, brand material.
@@ -79,4 +79,5 @@ The text stays on top, the panel scrolls below it. Fields are 44 px high, names 
 
 - [On-canvas text editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/on-canvas-text-editing.md): Press a text in the picture and type right there: on one line, or in a box that wraps.
 - [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md): Let someone find a font by its name, its look or its use.
+- Alternative to [Text along a curve](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/text-along-a-curve.md): Text follows an arc, a ring or a wave; one grip bends the line, one slides the words along it.
 - Alternative to [Caption style panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/caption-style-panel.md) in Video titles and caption styles: Set font, box, place and spoken word yourself, tested on the hardest pictures of the film.

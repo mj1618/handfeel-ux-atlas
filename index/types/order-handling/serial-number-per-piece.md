@@ -3,7 +3,7 @@
 
 Scan the number on every piece, or type a range. The label waits until none is missing.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Electronics, tools, medical goods, food and cosmetics: anything with a guarantee or a recall.

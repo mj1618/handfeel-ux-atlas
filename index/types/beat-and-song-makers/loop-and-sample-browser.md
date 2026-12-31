@@ -3,7 +3,7 @@
 
 Go down a list of loops and hear each one in the key and speed of your song. Add what fits.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Making music from ready loops, sound effects for film, and any large collection of sounds.

@@ -3,7 +3,7 @@
 
 Fields that changed since you last opened the record are highlighted, with the old value.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, staff, projects and tickets that several people keep up to date.

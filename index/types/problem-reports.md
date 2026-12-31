@@ -4,7 +4,7 @@
 Say what is wrong, check before you send, and send it again.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: report a problem, issue report, fix my street, fault report, maintenance request, report a street problem, report a missed collection, 311 request, pothole report, report an issue, correct and resubmit, returned application, request for changes, resubmit, preflight checks, readiness check, requirements check, launch check, action alert, crash report, crash reporter, send report dialog, error report, error report consent, send diagnostics, app stopped working.
+11 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: report a problem, issue report, fix my street, fault report, maintenance request, report a street problem, report a missed collection, 311 request, pothole report, report an issue, correct and resubmit, returned application, request for changes, resubmit, preflight checks, readiness check, requirements check, launch check, action alert, crash report, crash reporter, send report dialog, error report, error report consent, send diagnostics, app stopped working, report an outage, no power report, no power, I have this problem too, me too button, outage page, public report page, problem page with updates, report status page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several things must be right before a big step: **Preflight checklist** (`preflight-checklist`). People see all of it early, and what may wait.
 - If an action is mostly fine and is stopped now and then: **Inline alert that fixes itself** (`blocked-button-alert`). Nothing extra until it is needed, then the fix is one press away.
 - If your app or page crashed, and you want to know why: **Send details after a crash** (`send-details-after-a-crash`). The report is written already. People only look at it and say yes. Not tested yet.
+- If many homes lose the same thing at once: power, water, internet: **I have this too** (`i-have-this-too`). The fault is known already, so one press is a whole report. Not tested yet.
+- If everybody may see what became of a report: **Public page of one report** (`public-page-of-a-report`). One address holds the photo, each answer and a button to be told. Not tested yet.
 
 ## Compare
 
@@ -32,6 +34,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Notes beside the answers | Sending again | Form with remarks beside it | Answers or replies | Shows what is left | Fair, long page |
 | QR code on the thing | Reporting a fault | The broken thing by name | None | Says when it is known | Made for it |
 | Send details after a crash | Reporting a crash | What happened, and that work is safe | None, one line if you like | Shows all before sending | Good, buttons full width |
+| I have this too | A fault many people have | What is broken at your address | An address | Adds you to the same fault | Made for it |
+| Public page of one report | Following one report | What happens next, and when | None, or one line | New facts join the same page | Very good |
 
 ## Options
 
@@ -80,6 +84,16 @@ Scan the label on a broken lift or printer. The page already knows which one it 
 The app stopped, and the report is already written. See what is in it, send it, or do not. Best for: Apps, desktop programs and long web forms that can stop in the middle of work. Avoid when: A page only failed to load. Then an error page with Try again is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/send-details-after-a-crash.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/problem-reports/previews/send-details-after-a-crash.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/problem-reports/previews/send-details-after-a-crash-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/problem-reports/send-details-after-a-crash.html)
 
+### 10. I have this too (`i-have-this-too`)
+
+The page shows the known faults at an address. One press says that you have it too. Best for: Power, water, internet and street light faults, where hundreds of people report the same thing in one evening. Avoid when: Each fault is a case of its own, or nobody watches the reports as they come in.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/i-have-this-too.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/problem-reports/previews/i-have-this-too.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/problem-reports/previews/i-have-this-too-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/problem-reports/i-have-this-too.html)
+
+### 11. Public page of one report (`public-page-of-a-report`)
+
+One page for one fault: photo, place, every answer from the office, and a way to follow it. Best for: Street and building faults where neighbours see the same thing and ask what became of it. Avoid when: Reports hold private matters, or nobody will answer them: a page with no answer looks worse than none.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/public-page-of-a-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/problem-reports/previews/public-page-of-a-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/problem-reports/previews/public-page-of-a-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/problem-reports/public-page-of-a-report.html)
+
 ## Pitfalls
 
 - Asking for name, phone and account before the problem. Ask for an email last, and say what it is for.
@@ -95,6 +109,6 @@ The app stopped, and the report is already written. See what is in it, send it, 
 
 ## Often used with it
 
-[Section landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Marking places on a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md)
+[Section landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Answering the reviews you receive](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md), [Marking places on a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=problem-reports. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.json

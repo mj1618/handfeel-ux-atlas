@@ -3,7 +3,7 @@
 
 How full the week was in one figure, a bar for each day, what brings most and who did not come.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, salons, studios and workshops where one person looks back at the week.

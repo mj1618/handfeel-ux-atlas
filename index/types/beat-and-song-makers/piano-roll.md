@@ -3,7 +3,7 @@
 
 Notes as bars: higher is higher, longer is longer. Bars below show how hard each is played.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tunes, chords and bass lines, and putting right what was played in.
@@ -83,3 +83,4 @@ A tap adds a note, a tap on a note chooses it, and only the chosen one can be dr
 - [Step sequencer](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/step-sequencer.md): Six sounds, sixteen steps. Press a step and that sound plays there on every round.
 - [Score editor with note palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/click-on-the-staff.md) in Sheet music and practice: Choose a note length above, then press the line or space where the note goes.
 - Alternative to [On-screen piano](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-instruments/on-screen-piano.md) in Playable piano, drums and DJ decks: A row of piano keys. Press them with fingers, the mouse or the letters of your keyboard.
+- Alternative to [Pull recorded beats into time](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/pull-beats-into-time.md): Pins mark the beats found in a recording. Pull one, or all, onto the lines of the bar.

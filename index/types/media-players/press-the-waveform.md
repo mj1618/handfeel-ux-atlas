@@ -3,7 +3,7 @@
 
 The sound is drawn as a wave. Press anywhere to play from there, and pin notes to a moment.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Recorded calls, interviews and voice notes that people go back into: to find a pause, a loud part or a moment they noted.
@@ -85,3 +85,4 @@ The wave takes the full width at 96 px height, with about 90 bars. The names of 
 - [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
 - Alternative to [Slider that slows down](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-that-slows-down.md) in Number, money and slider fields: Drag as usual, then pull away from the line: the handle creeps, second by second.
 - Alternative to [Text to song](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/text-to-song.md) in AI video and music makers: One line about the song gives two takes with words and tune. Play them and keep one.
+- Alternative to [Sensor graph in step with a video](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/measured-lines-under-the-film.md): Graphs of what was measured lie under the film. One marker runs through all of them.

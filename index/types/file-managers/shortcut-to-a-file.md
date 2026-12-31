@@ -3,7 +3,7 @@
 
 One file, reached from several folders. The shortcut shows it points elsewhere and leads there.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team drives where a contract, a price list or a folder of photos is needed in several projects.

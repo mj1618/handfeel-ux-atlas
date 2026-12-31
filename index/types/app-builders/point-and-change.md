@@ -3,7 +3,7 @@
 
 Press a part of the running app, type new words or say what to change, and send all changes at once.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last tenth of the work: words, sizes, colours, and things that should go.
@@ -81,3 +81,4 @@ The box is a sheet at the bottom. The chosen part keeps its frame above it.
 - [Chat beside a live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders/chat-with-live-preview.md): Say what you want at the left and use the working app at the right. Each request makes a version.
 - [Properties panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/properties-panel.md) in Properties and side panels: A panel at the side shows the settings of whatever you select.
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md): Make a web page without code, and put it online.
+- Alternative to [Import a design file and match its parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders/bring-in-a-design-file.md): Paste a link to the design, pick frames, and match each drawn part to one of yours.

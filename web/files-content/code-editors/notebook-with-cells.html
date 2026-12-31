@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook with cells to run</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 24px; min-height: 52px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar h1 { margin: 0; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .bar p { margin: 0 auto 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+.nb { max-width: 900px; margin: 0 auto; padding: 8px 24px 64px; }
+.cell { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); border-radius: var(--r-lg); } .side { padding-top: 5px; display: grid; justify-items: center; align-content: start; gap: 2px; }
+.side output { font: 12px/18px var(--font-mono); color: var(--text-muted); font-variant-numeric: tabular-nums; } .body { min-width: 0; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); } .cell:focus-within .body { border-color: var(--line-field); } .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .cell.is-old .body { border-color: color-mix(in oklab, var(--warn) 60%, var(--surface)); } .cell.is-bad .body { border-color: color-mix(in oklab, var(--bad) 60%, var(--surface)); }
+.kind { display: flex; align-items: center; gap: 8px; padding: 2px 4px 2px 14px; min-height: 34px; font-size: var(--fs-13); color: var(--text-muted); } .kind .to { display: flex; align-items: center; gap: 6px; } .kind .to input { width: 12ch; min-height: 26px; padding: 0 6px; border: 1px solid transparent; border-radius: 5px; background: none; color: var(--text); font: 500 13px/20px var(--font-mono); } .kind .to input:hover, .kind .to input:focus { border-color: var(--line-field); } .kind .st { margin-left: auto; } .old { color: var(--text); display: inline-flex; align-items: center; gap: 6px; } .old .ui-icon { color: var(--warn); }
+.cell .ed { background: var(--bg); border-block: 1px solid var(--line); } .cell .ed-in > :is(pre, textarea) { padding-block: 10px; } .cell.no-out .ed { border-bottom: 0; border-radius: 0 0 var(--r-md) var(--r-md); }
+.res { padding: 12px 14px; } .res[hidden] { display: none; } .is-old .res > .v { color: var(--text-muted); } .res .grid { overflow-x: auto; } .res .grid th { background: var(--surface); position: static; } .res .grid th button { padding-inline: 0 16px; } .res .grid :is(td, th) { padding-left: 0; } .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; font-variant-numeric: tabular-nums; } .more { margin-top: 8px; } .err b { color: var(--bad); }
+.bars { display: grid; grid-template-columns: minmax(80px, max-content) minmax(0, 1fr) max-content; gap: 6px 12px; align-items: center; margin: 0; } .bars span { min-width: 0; overflow-wrap: anywhere; } .bars i { height: 18px; background: var(--c1); border-radius: 0 3px 3px 0; min-width: 2px; } .is-old .bars i { background: var(--line-field); } .bars b { font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
+.text .body { border-color: transparent; } .text .read { padding: 6px 14px; cursor: text; border-radius: var(--r-md); } .text .read:hover { background: var(--wash-1); } .read h2 { margin: 0 0 4px; font-size: var(--fs-20); line-height: var(--lh-20); } .read p { margin: 0 0 6px; } .text textarea { width: 100%; }
+.gap { position: relative; height: 32px; margin-left: 52px; display: flex; align-items: center; justify-content: center; gap: 4px; } .gap::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--line); opacity: 0; } .gap .ui-btn { position: relative; opacity: 0; background: var(--surface); } .gap:hover::before, .gap:focus-within::before, .gap:last-child::before { opacity: 1; } .gap:hover .ui-btn, .gap:focus-within .ui-btn, .gap:last-child .ui-btn { opacity: 1; } .gap:last-child { height: 56px; } .gap .plus { display: none; }
+/* code editor: a real text area with a coloured copy of its text underneath */
+.ed { --lh: 20px; background: var(--surface); font: 13px/var(--lh) var(--font-mono); overflow: auto; overscroll-behavior: contain; }
+.ed-row { display: flex; min-width: max-content; min-height: 100%; }
+.ed-gutter { position: sticky; left: 0; z-index: 2; flex: none; min-width: 44px; padding: 10px 10px 10px 8px; text-align: right; color: var(--text-muted); background: var(--surface); border-right: 1px solid var(--line); user-select: none; }
+.ed-gutter span { display: block; height: var(--lh); border-radius: 4px; padding: 0 4px; margin: 0 -4px; }
+.ed-gutter .is-now { color: var(--text); font-weight: 600; }
+.ed-gutter .is-bad { background: var(--bad); color: var(--surface); font-weight: 600; }
+.ed-gutter .is-warn { background: var(--warn); color: var(--surface); font-weight: 600; }
+.ed-in { position: relative; flex: 1; display: grid; }
+.ed-in > pre, .ed-in > textarea { grid-area: 1 / 1; margin: 0; padding: 10px 14px; border: 0; font: inherit; white-space: pre; tab-size: 2; letter-spacing: 0; }
+.ed-in > pre { pointer-events: none; }
+.ed-in > textarea { position: relative; width: 100%; height: 100%; min-height: 0; resize: none; overflow: hidden; background: none; color: var(--text); -webkit-text-fill-color: transparent; caret-color: var(--text); outline: none; }
+.ed-in > textarea::placeholder { color: var(--text-muted); -webkit-text-fill-color: var(--text-muted); }
+.ed-in > textarea::selection { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+.ed-marks { position: absolute; left: 14px; top: 10px; pointer-events: none; }
+.ed-marks i { position: absolute; height: var(--lh); border-bottom: 2px dotted var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); border-radius: 2px; }
+.ed-marks i.is-warn { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.ed-marks i.is-glow { border: 0; background: color-mix(in srgb, var(--accent) 13%, transparent); }
+.ed:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+.t-k { color: var(--info); font-weight: 600; } .t-s { color: var(--good); } .t-n { color: var(--accent-2); } .t-c { color: var(--text-muted); font-style: italic; } .t-f { color: var(--accent); } .t-v { color: var(--accent); }
+.ed-pop { position: fixed; margin: 0; inset: auto; padding: 4px; border: 0; width: min(380px, calc(100vw - 16px)); border-radius: var(--r-md); background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); font: 13px/18px var(--font-ui); }
+.ed-pop [role=listbox] { max-height: 212px; overflow: auto; }
+.ed-pop [role=option] { display: flex; align-items: center; gap: 12px; min-height: 30px; padding: 4px 8px; border-radius: 6px; cursor: default; }
+.ed-pop [role=option] b { font: 500 13px/18px var(--font-mono); } .ed-pop [role=option] small { margin-left: auto; color: var(--text-muted); font-size: 12px; text-align: right; }
+.ed-pop [aria-selected=true] { background: var(--wash-accent); }
+.ed-pop p { margin: 4px 0 0; padding: 8px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: 12px; } .ed-pop p code { display: block; color: var(--text); font: 12px/18px var(--font-mono); }
+@media (max-width: 640px) { .ed { --lh: 24px; font-size: 16px; } .ed-pop [role=option] { min-height: 44px; } }
+.grid { overflow: auto; } .grid table { border-collapse: separate; border-spacing: 0; min-width: 100%; font-size: 13px; line-height: 20px; }
+.grid th, .grid td { padding: 6px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; max-width: 280px; overflow: hidden; text-overflow: ellipsis; } .grid .n { text-align: right; font-variant-numeric: tabular-nums; }
+.grid th { position: sticky; top: 0; z-index: 1; background: var(--bg); font-weight: 600; padding: 0; } .grid th button { width: 100%; min-height: 32px; padding: 0 12px; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; } .grid th span { color: var(--text-muted); font-weight: 400; }
+.grid tr:hover td { background: var(--wash-1); } .grid td .ui-link { min-height: 24px; min-width: 24px; font: inherit; }
+@media (max-width: 640px) { .grid th button { min-height: 44px; } }
+
+@media (max-width: 640px) { .bar { padding: 8px 12px; } .bar p { order: 3; width: 100%; } .bar h1 { margin-right: auto; } .nb { padding: 8px 12px 48px; } .cell { grid-template-columns: minmax(0, 1fr); } .side { position: absolute; z-index: 1; right: 48px; top: 0; display: flex; align-items: center; } .side output { order: -1; } .kind { min-height: 48px; padding-left: 12px; } .kind { flex-wrap: wrap; } .kind .ui-btn { margin-left: auto; } .kind .st { display: none; } .is-old .kind .st { display: block; order: 5; width: 100%; margin: 0 0 6px; } .gap .ui-btn { display: none; } .gap .plus, .gap.is-open .ui-btn, .gap.is-only .ui-btn { display: inline-flex; } .gap.is-open .plus, .gap.is-only .plus { display: none; } .gap { margin-left: 0; height: 44px; } .gap .ui-btn { opacity: 1; } .kind .to input { width: 9ch; font-size: 16px; min-height: 36px; } }
+@media (hover: none) { .gap .ui-btn { opacity: 1; } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Late invoices</h1><p id="sum" aria-live="polite"></p><button class="ui-btn" id="olds" type="button" hidden></button><button class="ui-btn ui-btn--primary" id="all" type="button"><i data-ui-icon="play"></i>Run all</button></header>
+<main class="nb" id="nb"></main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="Cell"><button class="ui-menu__item" type="button" data-m="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" type="button" data-m="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><button class="ui-menu__item" type="button" data-m="copy"><i data-ui-icon="copy"></i><span>Duplicate</span></button><button class="ui-menu__item" type="button" data-m="fold"><i data-ui-icon="eye-off"></i><span id="fold-t">Fold the result</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" type="button" data-m="del"><i data-ui-icon="trash"></i><span>Delete cell</span></button></div>
+<script>
+/* ---- code editor: colours, suggestions, marks; the browser's own undo keeps working ---- */
+const LANG = {
+  js: /(\/\/.*)|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?|`[^`]*`?)|\b(function|const|let|if|else|return|for|of|true|false|null|new|async|await)\b|\b(\d[\d.]*)\b|([A-Za-z_]\w*)(?=\()/g,
+  json: /(\/\/.*)|("(?:[^"\\\n]|\\.)*(?:"(?!\s*:)|(?=\n|$)))|\b(true|false|null)\b|(-?\b\d[\d.]*)\b|($^)|("(?:[^"\\\n]|\\.)*")/g,
+  sql: /(--.*)|('(?:[^']|'')*'?)|\b(select|from|where|and|or|not|in|is|null|like|between|join|left|on|group|by|order|asc|desc|limit|as|update|set|delete|insert|into|values|having|distinct)\b|\b(\d[\d.]*)\b|([A-Za-z_]\w*)(?=\()|(:\w+)/gi,
+  fx: /($^)|("[^"]*"?|'[^']*'?)|\b(and|or|not)\b|\b(\d[\d.]*)\b|([A-Za-z_]\w*)(?=\s*\()|(\[[^\]]*\]?)/gi,
+  yaml: /(#.*)|("(?:[^"\\\n])*"?)|\b(true|false|null)\b|\b(\d[\d.]*)\b|($^)|([\w-]+)(?=:)/g
+};
+const colour = (text, lang) => {
+  let out = '', at = 0;
+  for (const m of text.matchAll(LANG[lang])) {
+    const i = [1, 2, 3, 4, 5, 6].find((n) => m[n] !== undefined);
+    out += ui.escape(text.slice(at, m.index)) + `<span class="t-${'csknfv'[[1, 2, 3, 4, 5, 6].indexOf(i)]}">${ui.escape(m[0])}</span>`;
+    at = m.index + m[0].length;
+  }
+  return out + ui.escape(text.slice(at));
+};
+let edCount = 0;
+function codeEditor(host, o) {
+  const id = 'ed' + (++edCount);
+  host.classList.add('ed');
+  host.innerHTML = `<div class="ed-row">${o.lines === false ? '' : '<div class="ed-gutter" aria-hidden="true"></div>'}<div class="ed-in"><pre aria-hidden="true"></pre><div class="ed-marks" aria-hidden="true"></div><textarea rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>`;
+  const $ = (s) => host.querySelector(s), ta = $('textarea'), pre = $('pre'), gut = $('.ed-gutter'), marks = $('.ed-marks');
+  ta.id = o.id || id; ta.setAttribute('aria-label', o.label); ta.value = o.value || ''; ta.readOnly = !!o.readOnly;
+  if (o.placeholder) ta.placeholder = o.placeholder;
+  if (o.describedby) ta.setAttribute('aria-describedby', o.describedby);
+  const pop = document.createElement('div');
+  pop.className = 'ed-pop'; pop.popover = 'manual'; pop.innerHTML = `<div role="listbox" id="${id}l" aria-label="Suggestions"></div><p hidden></p>`;
+  document.body.append(pop);
+  const list = pop.firstChild, info = pop.lastChild;
+  let issues = [], glow = [], items = [], from = 0, at = 0, free = false, timer, cw = 0;
+  const lineOf = (p) => ta.value.slice(0, p).split('\n').length - 1;
+  const place = (p) => { const l = ta.value.slice(0, p).split('\n'); return { l: l.length - 1, c: l.at(-1).length }; };
+  const lh = () => parseFloat(getComputedStyle(pre).lineHeight);
+  const wide = () => { const s = document.createElement('span'); s.textContent = '0'.repeat(50); pre.append(s); cw = s.getBoundingClientRect().width / 50; s.remove(); return cw; };
+  const paint = () => {
+    pre.innerHTML = colour(ta.value, o.lang) + (o.one ? ' ' : '\n');
+    const now = document.activeElement === ta ? lineOf(ta.selectionStart) : -1, bad = {};
+    for (const i of issues) bad[lineOf(i.a)] = i.kind || 'bad';
+    if (gut) gut.innerHTML = ta.value.split('\n').map((_, n) => `<span class="${bad[n] ? 'is-' + bad[n] : n === now ? 'is-now' : ''}">${n + 1}</span>`).join('');
+    wide(); const h = lh();
+    marks.innerHTML = [...glow.map((g) => ({ ...g, kind: 'glow' })), ...issues].map((i) => { const p = place(i.a); return `<i class="is-${i.kind || 'bad'}" style="left:${p.c * cw}px;top:${p.l * h}px;width:${Math.max(1, i.b - i.a) * cw}px"></i>`; }).join('');
+    ta.toggleAttribute('aria-invalid', issues.some((i) => i.kind !== 'warn')); if (ta.hasAttribute('aria-invalid')) ta.setAttribute('aria-invalid', 'true');
+  };
+  const lint = () => { issues = o.lint ? o.lint(ta.value) : []; paint(); o.onIssues && o.onIssues(issues); };
+  const shut = () => { if (pop.matches(':popover-open')) pop.hidePopover(); ta.removeAttribute('aria-activedescendant'); ta.setAttribute('aria-expanded', 'false'); };
+  const isOpen = () => pop.matches(':popover-open');
+  const pick = (n) => {
+    at = (n + items.length) % items.length;
+    [...list.children].forEach((x, i) => x.setAttribute('aria-selected', i === at));
+    list.children[at].scrollIntoView({ block: 'nearest' }); ta.setAttribute('aria-activedescendant', id + 'o' + at);
+    const t = items[at]; info.hidden = !t.info; info.innerHTML = t.info ? (t.sig ? `<code>${ui.escape(t.sig)}</code>` : '') + ui.escape(t.info) : '';
+  };
+  const suggest = (asked) => {
+    const r = !ta.readOnly && o.complete && ta.selectionStart === ta.selectionEnd && o.complete(ta.value, ta.selectionStart, asked);
+    if (!r || !r.items.length) return shut();
+    items = r.items.slice(0, 40); from = r.from;
+    list.innerHTML = items.map((t, i) => `<div role="option" id="${id}o${i}" aria-selected="false"><b>${ui.escape(t.label)}</b><small>${ui.escape(t.detail || '')}</small></div>`).join('');
+    if (!isOpen()) pop.showPopover();
+    ta.setAttribute('aria-expanded', 'true'); pick(0); stand();
+  };
+  const stand = () => {
+    if (!isOpen()) return;
+    const p = place(from), b = pre.getBoundingClientRect(), y = b.top + 10 + (p.l + 1) * lh() + 4, h = pop.offsetHeight;
+    pop.style.left = Math.max(8, Math.min(b.left + 14 + p.c * cw - 12, innerWidth - pop.offsetWidth - 8)) + 'px';
+    pop.style.top = (y + h > innerHeight - 8 && y - h - lh() > 8 ? y - h - lh() - 8 : y) + 'px';
+  };
+  const insert = (text, a = ta.selectionStart, b = ta.selectionEnd) => {
+    ta.focus(); ta.setSelectionRange(a, b);
+    if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) { ta.setRangeText(text, a, b, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
+  };
+  const take = (n) => { const t = items[n], text = t.insert ?? t.label; shut(); insert(text, from, ta.selectionStart); if (t.back) { const p = ta.selectionStart - t.back; ta.setSelectionRange(p, p); } shut(); if (t.again) suggest(true); };
+  list.addEventListener('pointerdown', (e) => { e.preventDefault(); const x = e.target.closest('[role=option]'); if (x) take([...list.children].indexOf(x)); });
+  ta.setAttribute('aria-haspopup', 'listbox'); ta.setAttribute('aria-controls', id + 'l');
+  ta.addEventListener('input', (e) => { free = false; glow = []; if (o.keepIssues !== true) issues = []; paint(); o.onInput && o.onInput(ta.value); clearTimeout(timer); timer = setTimeout(lint, 350); if (e.inputType && e.inputType.startsWith('insert') && !/Paste|LineBreak/.test(e.inputType) || isOpen()) suggest(); });
+  ta.addEventListener('keydown', (e) => {
+    if (isOpen()) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); return pick(at + (e.key === 'ArrowDown' ? 1 : -1)); }
+      if ((e.key === 'Enter' && !e.metaKey && !e.ctrlKey) || e.key === 'Tab') { e.preventDefault(); return take(at); }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return shut(); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') shut();
+    }
+    if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); shut(); return o.onRun && o.onRun(); }
+    if (e.key === ' ' && e.ctrlKey) { e.preventDefault(); return suggest(true); }
+    if (e.key === 'Escape') { free = true; ui.say('Tab now leaves the editor'); return; }
+    if (ta.readOnly) return;
+    const v = ta.value, a = ta.selectionStart, start = v.lastIndexOf('\n', a - 1) + 1;
+    if (e.key === 'Tab' && o.tab && !free) {
+      if (!e.shiftKey) { e.preventDefault(); insert('  '); }
+      else if (v.startsWith('  ', start)) { e.preventDefault(); insert('', start, start + 2); }
+    } else if (e.key === 'Enter' && !e.shiftKey && o.lang !== 'fx') {
+      const pad = v.slice(start).match(/^ */)[0].slice(0, a - start), open = /[{[(]\s*$/.test(v.slice(start, a));
+      e.preventDefault(); insert('\n' + pad + (open ? '  ' : ''));
+      host.scrollTop = Math.max(host.scrollTop, (lineOf(ta.selectionStart) + 2) * lh() - host.clientHeight + 14);
+    }
+  });
+  ta.addEventListener('blur', () => { setTimeout(() => document.activeElement !== ta && shut(), 0); free = false; paint(); o.onBlur && o.onBlur(); });
+  ta.addEventListener('focus', paint);
+  for (const k of ['keyup', 'pointerup']) ta.addEventListener(k, () => { if (gut) [...gut.children].forEach((s, n) => s.classList.toggle('is-now', n === lineOf(ta.selectionStart))); });
+  host.addEventListener('pointerdown', (e) => { if (e.target !== ta && !e.target.closest('textarea')) { e.preventDefault(); ta.focus(); } });
+  addEventListener('resize', () => { shut(); paint(); });
+  host.addEventListener('scroll', stand);
+  lint();
+  return {
+    ta, lint, insert, shut, place,
+    get value() { return ta.value; }, get issues() { return issues; },
+    set(v) { ta.value = v; shut(); lint(); },
+    replaceAll(v) { insert(v, 0, ta.value.length); },
+    issue(l) { issues = l; paint(); },
+    glow(l) { glow = l; paint(); },
+    go(a, b = a) { ta.focus(); ta.setSelectionRange(a, b); const p = place(a); host.scrollTop = Math.max(0, p.l * lh() - host.clientHeight / 2); host.scrollLeft = Math.max(0, p.c * cw - host.clientWidth + 120); paint(); }
+  };
+}
+
+/* ---- reads and works out expressions: used for formulas and for SQL ---- */
+class Oops extends Error { constructor(text, a, b, fix) { super(text); Object.assign(this, { a, b: Math.max(b, a + 1), fix }); } }
+const nearest = (word, words) => {
+  const far = (x, y) => { const d = [...Array(y.length + 1).keys()]; for (let i = 1; i <= x.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= y.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (x[i - 1] === y[j - 1] ? 0 : 1)); p = t; } } return d[y.length]; };
+  const w = word.toLowerCase(), best = words.map((x) => [far(w, x.toLowerCase()), x]).sort((a, b) => a[0] - b[0])[0];
+  return best && (best[0] <= Math.max(1, Math.round(w.length / 3)) || best[1].toLowerCase().startsWith(w)) ? best[1] : '';
+};
+const lexer = (s) => {
+  const out = [], re = /(\s+|--[^\n]*)|('(?:[^']|'')*'|"[^"]*")|(\[[^\]\n]*\])|(:\w+)|(\d+(?:\.\d+)?)|([A-Za-z_]\w*)|(<=|>=|<>|!=|[-+*/=<>(),.&;])|([\s\S])/g;
+  for (const m of s.matchAll(re)) {
+    if (m[1]) continue;
+    const a = m.index, b = a + m[0].length;
+    if (m[8]) throw /['"]/.test(m[8]) ? new Oops('This text has no closing quote mark.', a, s.length) : m[8] === '[' ? new Oops('This field name has no closing bracket.', a, s.length) : new Oops(`“${m[8]}” does not belong here.`, a, b);
+    out.push(m[2] ? { t: 'str', v: m[2].slice(1, -1).replace(/''/g, "'"), a, b } : m[3] ? { t: 'col', v: m[3].slice(1, -1), a, b } : m[4] ? { t: 'par', v: m[4].slice(1), a, b } : m[5] ? { t: 'num', v: +m[5], a, b } : m[6] ? { t: 'id', v: m[6], low: m[6].toLowerCase(), a, b } : { t: 'op', v: m[7], a, b });
+  }
+  return out;
+};
+const STOP = /^(from|where|group|order|limit|join|on|as|asc|desc|and|or|set|by|left|having)$/;
+class Reader {
+  constructor(s) { this.s = s; this.k = lexer(s); this.i = 0; }
+  get p() { return this.k[this.i]; }
+  is(v) { const p = this.p; return !!p && (p.t === 'op' ? p.v === v : p.t === 'id' && p.low === v); }
+  eat(v) { return this.is(v) ? this.k[this.i++] : null; }
+  need(v, why) { return this.eat(v) || this.fail(why || `Expected “${v}”`); }
+  fail(why) { const p = this.p, n = this.s.trimEnd().length; throw p ? new Oops(`${why || 'Did not expect this'} before “${this.s.slice(p.a, p.b)}”.`, p.a, p.b) : new Oops(`${why || 'Something is missing'} at the end.`, Math.max(0, n - 1), n); }
+  expr() { let l = this.and(); while (this.eat('or')) l = { k: 'or', l, r: this.and(), a: l.a }; return l; }
+  and() { let l = this.not(); while (this.eat('and')) l = { k: 'and', l, r: this.not(), a: l.a }; return l; }
+  not() { const t = this.eat('not'); return t ? { k: 'not', l: this.not(), a: t.a } : this.cmp(); }
+  cmp() {
+    const l = this.add(), a = l.a;
+    for (const o of ['<=', '>=', '<>', '!=', '=', '<', '>']) if (this.eat(o)) return { k: 'bin', o: o === '!=' ? '<>' : o, l, r: this.add(), a };
+    if (this.eat('is')) { const no = this.eat('not'); this.need('null', 'After IS comes NULL or NOT NULL, not something else,'); return { k: 'isnull', l, no: !!no, a }; }
+    const no = this.eat('not');
+    if (this.eat('in')) { this.need('('); const r = [this.expr()]; while (this.eat(',')) r.push(this.expr()); this.need(')'); return { k: 'in', l, r, no: !!no, a }; }
+    if (this.eat('like')) return { k: 'like', l, r: this.add(), no: !!no, a };
+    if (this.eat('between')) { const x = this.add(); this.need('and'); return { k: 'between', l, r: x, z: this.add(), no: !!no, a }; }
+    return no ? this.fail() : l;
+  }
+  add() { let l = this.mul(), t; while ((t = this.eat('+') || this.eat('-') || this.eat('&'))) l = { k: 'bin', o: t.v, l, r: this.mul(), a: l.a }; return l; }
+  mul() { let l = this.un(), t; while ((t = this.eat('*') || this.eat('/'))) l = { k: 'bin', o: t.v, l, r: this.un(), a: l.a }; return l; }
+  un() { const t = this.eat('-'); return t ? { k: 'neg', l: this.un(), a: t.a } : this.one(); }
+  one() {
+    const t = this.p;
+    if (!t || (t.t === 'op' && t.v !== '(') || (t.t === 'id' && STOP.test(t.low))) this.fail('A value is missing');
+    this.i++;
+    if (t.t === 'op') { const e = this.expr(); this.need(')', 'A closing bracket is missing'); return { ...e, a: t.a }; }
+    if (t.t !== 'id') return { k: t.t, v: t.v, a: t.a, b: t.b };
+    if (t.low === 'null') return { k: 'null', a: t.a, b: t.b };
+    if (t.low === 'true' || t.low === 'false') return { k: 'num', v: t.low === 'true', a: t.a, b: t.b };
+    if (this.eat('(')) {
+      const args = [];
+      if (this.is('*') ) { this.i++; args.push({ k: 'star' }); } else if (!this.is(')')) { args.push(this.expr()); while (this.eat(',')) args.push(this.expr()); }
+      const e = this.need(')', `A closing bracket is missing for ${t.v}(`);
+      return { k: 'fn', v: t.low, args, a: t.a, b: t.b, end: e.b };
+    }
+    if (this.is('.')) { this.i++; const c = this.p; if (!c || (c.t !== 'id' && c.v !== '*')) this.fail('A column name is missing'); this.i++; return { k: 'col', t: t.v, v: c.v, a: t.a, b: c.b, ca: c.a }; }
+    return { k: 'col', v: t.v, bare: true, a: t.a, b: t.b };
+  }
+}
+const isDay = (x) => typeof x === 'string' && /^\d{4}-\d\d-\d\d$/.test(x), dayNo = (x) => Date.parse(x + 'T00:00:00Z') / 864e5, dayOf = (n) => new Date(n * 864e5).toISOString().slice(0, 10);
+const walk = (n, f) => { if (!n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach((x) => walk(x, f)); if (n.k) f(n); for (const x of [n.l, n.r, n.z, n.args]) if (x) walk(x, f); };
+const work = (n, c) => {
+  const v = (x) => work(x, c);
+  switch (n.k) {
+    case 'num': case 'str': return n.v;
+    case 'null': return null;
+    case 'col': return c.col(n);
+    case 'par': return c.par(n);
+    case 'fn': return c.fn(n, v);
+    case 'neg': return -v(n.l);
+    case 'and': return !!v(n.l) && !!v(n.r);
+    case 'or': return !!v(n.l) || !!v(n.r);
+    case 'not': return !v(n.l);
+    case 'isnull': return (v(n.l) == null) !== n.no;
+    case 'in': { const x = v(n.l); return n.r.some((y) => v(y) === x) !== n.no; }
+    case 'between': { const x = v(n.l); return (x >= v(n.r) && x <= v(n.z)) !== n.no; }
+    case 'like': return new RegExp('^' + String(v(n.r)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.') + '$', 'i').test(String(v(n.l) ?? '')) !== n.no;
+  }
+  const x = v(n.l), y = v(n.r);
+  if (n.o === '=') return x === y; if (n.o === '<>') return x !== y;
+  if (n.o === '&') return String(x ?? '') + String(y ?? '');
+  if (x == null || y == null) return /[<>]/.test(n.o) ? false : null;
+  switch (n.o) {
+    case '<': return x < y; case '>': return x > y; case '<=': return x <= y; case '>=': return x >= y;
+    case '+': return isDay(x) ? dayOf(dayNo(x) + y) : x + y;
+    case '-': return isDay(x) ? (isDay(y) ? dayNo(x) - dayNo(y) : dayOf(dayNo(x) - y)) : x - y;
+    case '*': return x * y;
+    case '/': if (y === 0) return null; return x / y;
+  }
+};
+/* ---- a small shop database in memory, and the part of SQL this demo understands ---- */
+const DB = (() => {
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, of = (a) => a[Math.floor(r() * a.length)];
+  const names = 'Alder & Finch Interiors|Bayside Physio|Brightwater Early Learning Centre|Calloway Joinery|Cedar Lane Veterinary Clinic|Coastal Legal|Dunmore Dental|Eastgate Medical|Fernhill Accounting|Glasshouse Studio|Hartwell Property Management|Kestrel Coffee Roasters|Larkspur Florists|Mason Road Primary School|Northcote Bakehouse|Orchard Street Pharmacy|Pellrowe Architects|Quayside Hotel|Redgum Building Supplies|Thornbury Print'.split('|');
+  const customers = names.map((name, i) => ({ id: 101 + i, name, city: of(['Melbourne', 'Sydney', 'Brisbane', 'Geelong', 'Hobart']), email: 'accounts@' + name.toLowerCase().replace(/[^a-z]+/g, '').slice(0, 14) + '.example', terms_days: of([7, 14, 30, 30]), phone: i % 6 === 4 ? null : '03 5550 0' + (110 + i) }));
+  const orders = Array.from({ length: 180 }, (_, i) => {
+    const c = of(customers), day = dayNo('2026-08-03') + Math.floor(i * 0.81), late = dayNo('2026-12-28') - day > 45, st = of(late ? ['paid', 'paid', 'paid', 'paid', 'paid', 'sent', 'cancelled'] : ['paid', 'paid', 'sent', 'sent', 'draft']);
+    return { id: 4001 + i, number: 'INV-' + (1867 + i), customer_id: c.id, status: st, placed_on: dayOf(day), due_on: dayOf(day + c.terms_days), total: Math.round((60 + r() * r() * 3900) * 20) / 20, ship_to: of(['standard', 'standard', 'express', 'pick up']) };
+  });
+  const products = 'Desk lamp, brass|Oak side table|Linen cushion, sand|Wool throw|Stoneware mug, set of 4|Wall clock|Cork notice board|Steel shelf, 90 cm|Coat stand|Door mat, coir'.split('|').map((name, i) => ({ id: 501 + i, name, sku: 'HS-' + (1040 + i * 7), price: [89, 240, 45, 129, 64, 75, 39.5, 155, 110, 34][i], stock: [14, 3, 60, 22, 0, 9, 41, 6, 12, 80][i] }));
+  return { orders, customers, products };
+})();
+const KINDS = { id: 'number', number: 'text', customer_id: 'number → customers', status: 'text', placed_on: 'date', due_on: 'date', total: 'money', ship_to: 'text', name: 'text', city: 'text', email: 'text', terms_days: 'number', phone: 'text', sku: 'text', price: 'money', stock: 'number' };
+const AGG = ['count', 'sum', 'avg', 'min', 'max'], SCALAR = { round: 'round(value, places)', lower: 'lower(text)', upper: 'upper(text)', month: 'month(date)', coalesce: 'coalesce(a, b)', today: 'today()' };
+function runSql(text, params = {}, cap = 100) {
+  const R = new Reader(text), src = [];
+  const name = (t) => { const p = R.p; if (!p || p.t !== 'id' || STOP.test(p.low)) R.fail(`${t} is missing`); R.i++; return p; };
+  const table = () => { const p = name('A table name'), k = Object.keys(DB).find((x) => x === p.low); if (!k) { const n = nearest(p.v, Object.keys(DB)); throw new Oops(`There is no table “${p.v}”.${n ? ` Did you mean ${n}?` : ''}`, p.a, p.b, n); } R.eat('as'); const al = R.p && R.p.t === 'id' && !STOP.test(R.p.low) ? R.k[R.i++].v : k; src.push({ al, k }); return k; };
+  const colsOf = (k) => Object.keys(DB[k][0]);
+  const check = (n) => walk(n, (x) => {
+    if (x.k === 'col' && x.v !== '*') {
+      const s = x.t ? src.filter((y) => y.al === x.t || y.k === x.t) : src;
+      if (!s.length) throw new Oops(`“${x.t}” is not one of the tables in this query.`, x.a, x.b);
+      x.at = s.find((y) => colsOf(y.k).includes(x.v.toLowerCase()));
+      if (!x.at) { const n = nearest(x.v, s.flatMap((y) => colsOf(y.k))); throw new Oops(`${s.map((y) => y.k).join(' and ')} ${s.length > 1 ? 'have' : 'has'} no column “${x.v}”.${n ? ` Did you mean ${n}?` : ''}`, x.ca ?? x.a, x.b, n); }
+      x.v = x.v.toLowerCase();
+    }
+    if (x.k === 'fn' && !AGG.includes(x.v) && !SCALAR[x.v]) { const n = nearest(x.v, [...AGG, ...Object.keys(SCALAR)]); throw new Oops(`There is no function “${x.v}”.${n ? ` Did you mean ${n}?` : ''}`, x.a, x.b, n); }
+    if (x.k === 'par' && !(x.v in params)) throw new Oops(`:${x.v} has no value yet.`, x.a, x.b);
+  });
+  const cx = (row, group) => ({
+    col: (n) => row[n.at.al][n.v], par: (n) => params[n.v],
+    fn: (n, v) => {
+      if (AGG.includes(n.v) && group) {
+        if (n.args[0]?.k === 'star') return group.length;
+        const l = group.map((g) => work(n.args[0], cx(g))).filter((y) => y != null);
+        if (n.v === 'count') return l.length; if (!l.length) return null;
+        const sum = () => Math.round(l.reduce((p, q) => p + q, 0) * 100) / 100;
+        return n.v === 'sum' ? sum() : n.v === 'avg' ? Math.round(sum() / l.length * 100) / 100 : l.reduce((p, q) => (n.v === 'min' ? q < p : q > p) ? q : p);
+      }
+      if (AGG.includes(n.v)) throw new Oops(`${n.v}() cannot be used in WHERE.`, n.a, n.b);
+      const [a, b] = n.args.map(v);
+      return { round: () => a == null ? null : Math.round(a * 10 ** (b || 0)) / 10 ** (b || 0), lower: () => String(a).toLowerCase(), upper: () => String(a).toUpperCase(), month: () => String(a).slice(0, 7), coalesce: () => a ?? b, today: () => '2026-12-28' }[n.v]();
+    }
+  });
+  const end = () => { R.eat(';'); if (R.p) R.fail(); };
+  if (!R.p) throw new Oops('Write a query first.', 0, 1);
+  if (R.is('update') || R.is('delete')) {
+    const del = R.k[R.i++].low === 'delete'; if (del) R.need('from'); const k = table(), set = [];
+    if (!del) { R.need('set', 'SET is missing'); do { const c = name('A column name'), n = { k: 'col', v: c.v, a: c.a, b: c.b }; check(n); R.need('='); const e = R.expr(); check(e); set.push([n.v, e]); } while (R.eat(',')); }
+    const wh = R.eat('where') ? R.expr() : null; end(); check(wh);
+    const hits = DB[k].filter((x) => !wh || work(wh, cx({ [src[0].al]: x }))).map((x) => ({ row: x, next: Object.fromEntries(set.map(([c, e]) => [c, work(e, cx({ [src[0].al]: x }))])) }));
+    return { kind: 'change', del, table: k, set: set.map((x) => x[0]), hits, whole: !wh };
+  }
+  const first = R.k[0]; if (!R.eat('select')) throw new Oops(`A query starts with SELECT, UPDATE or DELETE${nearest(first.v + '', ['select']) ? '. Did you mean SELECT?' : '.'}`, first.a, first.b, nearest(first.v + '', ['select']));
+  const list = []; do { if (R.eat('*')) { list.push({ star: true }); continue; } const a = R.p?.a, e = R.expr(), as = R.eat('as') || (R.p?.t === 'id' && !STOP.test(R.p.low)) ? name('A name').v : ''; list.push({ e, as: as || (e.k === 'col' ? e.v : text.slice(a, R.k[R.i - 1].b)), star: e.v === '*' && e.k === 'col' ? e.t : false }); } while (R.eat(','));
+  R.need('from', 'FROM and a table are missing'); table();
+  let rows = DB[src[0].k].map((x) => ({ [src[0].al]: x }));
+  while (R.is('join') || R.is('left')) { const left = R.eat('left'); R.need('join'); const k = table(), al = src.at(-1).al; R.need('on', 'ON is missing'); const on = R.expr(); check(on); rows = rows.flatMap((x) => { const m = DB[k].filter((y) => work(on, cx({ ...x, [al]: y }))).map((y) => ({ ...x, [al]: y })); return m.length || !left ? m : [{ ...x, [al]: {} }]; }); }
+  const cols = list.flatMap((c) => c.star ? src.filter((y) => c.star === true || y.al === c.star).flatMap((y) => colsOf(y.k).map((v) => ({ as: v, e: { k: 'col', v, at: y } }))) : [c]);
+  const aliased = (e) => e.k === 'col' && !e.t && cols.find((c) => c.as.toLowerCase() === e.v.toLowerCase() && c.e.k !== 'col')?.e || e;
+  cols.forEach((c) => check(c.e));
+  if (R.eat('where')) { const w = R.expr(); check(w); rows = rows.filter((x) => work(w, cx(x))); }
+  let group = null; if (R.eat('group')) { R.need('by', 'BY is missing'); group = []; do { const g = aliased(R.expr()); check(g); group.push(g); } while (R.eat(',')); }
+  const order = []; if (R.eat('order')) { R.need('by', 'BY is missing'); do { const e = aliased(R.expr()); check(e); order.push([e, R.eat('desc') ? -1 : (R.eat('asc'), 1)]); } while (R.eat(',')); }
+  let limit = null; if (R.eat('limit')) { const t = R.p; if (t?.t !== 'num') R.fail('A number is missing'); R.i++; limit = t.v; } end();
+  let agg = false; cols.forEach((c) => walk(c.e, (x) => { if (x.k === 'fn' && AGG.includes(x.v)) agg = true; }));
+  let sets = rows.map((x) => [x, null]);
+  if (group || agg) { const m = new Map(); for (const x of rows) { const k = JSON.stringify((group || []).map((g) => work(g, cx(x)))); m.has(k) ? m.get(k).push(x) : m.set(k, [x]); } sets = [...m.values()].map((g) => [g[0], g]); if (!group && !sets.length) sets = [[Object.fromEntries(src.map((y) => [y.al, {}])), []]]; }
+  sets.sort((p, q) => { for (const [e, d] of order) { const x = work(e, cx(...p)), y = work(e, cx(...q)); if (x !== y) return (x == null ? 1 : y == null ? -1 : x < y ? -1 : 1) * d; } return 0; });
+  const all = sets.length, cut = limit ?? cap; sets = sets.slice(0, cut);
+  const kind = (e) => e.k === 'col' ? KINDS[e.v] : e.k === 'fn' ? (e.v === 'count' ? 'number' : ['sum', 'avg', 'min', 'max', 'round'].includes(e.v) ? (e.args[0].k === 'col' ? KINDS[e.args[0].v] : 'money') : 'text') : 'number';
+  return { kind: 'rows', cols: cols.map((c) => ({ name: c.as, kind: kind(c.e) || 'text', key: c.e.k === 'col' ? c.e.v : '' })), rows: sets.map((x) => cols.map((c) => work(c.e, cx(...x)))), all, cut: limit == null && all > cap };
+}
+const show = (v, kind) => v == null ? '<span class="ui-muted">empty</span>' : kind === 'money' ? ui.money(v, '') : ui.escape(String(v));
+const isNum = (kind) => /money|number/.test(kind);
+/* ---- the rows a query gives back: press a heading to sort what is shown ---- */
+function grid(host, res, o = {}) {
+  let by = -1, dir = 1;
+  const draw = () => {
+    const rows = by < 0 ? res.rows : [...res.rows].sort((a, b) => (a[by] == null) - (b[by] == null) || (a[by] < b[by] ? -dir : a[by] > b[by] ? dir : 0));
+    host.innerHTML = `<table><thead><tr>${res.cols.map((c, i) => `<th scope="col" class="${isNum(c.kind) ? 'n' : ''}" ${i === by ? `aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" data-c="${i}">${ui.escape(c.name)}${i === by ? `<span aria-hidden="true"> ${dir > 0 ? '↑' : '↓'}</span>` : ''}</button></th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v, i) => { const c = res.cols[i], l = o.link && v != null && o.link(c, v); return `<td class="${isNum(c.kind) ? 'n' : ''}">${l ? `<button type="button" class="ui-link" data-q="${ui.escape(l)}" title="Open this customer">${show(v, c.kind)}</button>` : show(v, c.kind)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+  };
+  host.onclick = (e) => { const b = e.target.closest('[data-c]'), l = e.target.closest('[data-q]'); if (b) { const c = +b.dataset.c; if (c === by) dir = -dir; else { by = c; dir = 1; } draw(); host.querySelector(`[data-c="${c}"]`).focus(); } if (l) o.follow(l.dataset.q); };
+  draw();
+}
+
+const $ = (id) => document.getElementById(id), NB = $('nb');
+/* ---- the notebook: text, query and code cells. A query or a code cell gives its result a name that cells below can use ---- */
+const START = () => [
+  { kind: 'text', src: '# Who pays late?\nEverything that was sent and is past its due date. Look at it before the reminders go out on Monday.' },
+  { kind: 'sql', name: 'late', src: "select c.name, o.number, o.due_on, o.total\nfrom orders o\njoin customers c on c.id = o.customer_id\nwhere o.status = 'sent'\n  and o.due_on < today()\norder by o.total desc" },
+  { kind: 'code', src: "const owed = sumBy(late, 'name', 'total');\nbars(owed.slice(0, 6), 'name', 'total')" },
+  { kind: 'code', src: "const all = late.reduce((sum, row) => sum + row.total, 0);\nmoney(all)" }];
+let cells = [], id = 0, count = 0, busy = false, ask = 0;
+const cell = (o) => ({ id: ++id, n: 0, old: '', gives: {}, uses: [], out: null, open: false, fold: false, ms: 0, ...o });
+const NAMES = (c) => c.kind === 'sql' ? (c.name ? [c.name] : []) : c.kind === 'code' ? [...c.src.matchAll(/^(?:const|let)\s+([A-Za-z_]\w*)/gm)].map((m) => m[1]) : [];
+const reads = (c) => c.kind === 'code' ? new Set(c.src.replace(/\/\/.*|'[^'\n]*'|"[^"\n]*"/g, '').match(/(?<![.\w])[A-Za-z_]\w*/g) || []) : new Set();
+/* what stands above and gives this name; the nearest one counts */
+const above = (c) => { const o = {}; for (const x of cells) { if (x === c) break; for (const n of NAMES(x)) o[n] = x; } return o; };
+/* a change makes this result old, and with it every result below that was made from it */
+function spoil(c, why) { const lost = new Map([[c.id, why]]); if (c.n) c.old = why; for (const x of cells.slice(cells.indexOf(c) + 1)) { const up = above(x), from = [...reads(x)].find((n) => up[n] && lost.has(up[n].id)); if (from) { lost.set(x.id, 1); if (x.n) x.old = `${from} has changed since`; } } }
+const sumBy = (rows, key, val) => { const m = new Map(); for (const r of rows) m.set(r[key], (m.get(r[key]) || 0) + r[val]); return [...m].map(([k, v]) => ({ [key]: k, [val]: Math.round(v * 100) / 100 })).sort((a, b) => b[val] - a[val]); };
+const barsOf = (rows, label, val) => ({ bars: rows.map((r) => [r[label], r[val]]) });
+function work1(c) { if (c.kind === 'sql') { const r = runSql(c.src, {}, 1000); if (r.kind === 'change') throw new Error('A notebook only reads. Change data in the SQL editor.'); c.gives = c.name ? { [c.name]: r.rows.map((x) => Object.fromEntries(r.cols.map((k, i) => [k.name, x[i]]))) } : {}; return { table: r }; }
+  const up = above(c), env = {}; for (const [n, x] of Object.entries(up)) { if (!(n in x.gives)) { if (reads(c).has(n)) throw new Error(`“${n}” is not there yet. Run the cell above first.`); } else env[n] = x.gives[n]; }
+  const own = NAMES(c), lines = c.src.trimEnd().split('\n'); let at = lines.length - 1; while (at > 0 && /^[\s})\]]/.test(lines[at])) at--; const last = lines[at] || '', expr = last && !/^(const|let|for|if|while|function|return|\/\/|class)\b|^\/\//.test(last);
+  const body = expr ? `${lines.slice(0, at).join('\n')}\nconst __v = (${lines.slice(at).join('\n').replace(/;\s*$/, '')}\n);` : c.src + '\nconst __v = undefined;';
+  const args = { sumBy, bars: barsOf, money: (v) => ui.money(v), window: undefined, document: undefined, fetch: undefined, ...env }; for (const n of own) delete args[n]; let r; try { r = new Function(...Object.keys(args), `"use strict";${body}\nreturn { v: __v, g: { ${own.join(', ')} } };`)(...Object.values(args)); } catch (e) { throw e instanceof ReferenceError ? new Error(`Nothing above gives “${e.message.split(' ')[0]}”.${nearest(e.message.split(' ')[0], [...Object.keys(env), 'sumBy', 'bars', 'money']) ? ` Did you mean ${nearest(e.message.split(' ')[0], [...Object.keys(env), 'sumBy', 'bars', 'money'])}?` : ''}`) : e instanceof SyntaxError ? new Error('This cannot be read as code. Look for a missing bracket or quote mark.') : e; }
+  c.gives = r.g; return r.v === undefined ? null : r.v?.bars ? r.v : Array.isArray(r.v) && r.v[0] && typeof r.v[0] === 'object' ? { table: { cols: Object.keys(r.v[0]).map((name) => ({ name, kind: typeof r.v[0][name] === 'number' ? (KINDS[name] === 'money' ? 'money' : 'number') : 'text' })), rows: r.v.map((x) => Object.values(x)), all: r.v.length } } : { value: typeof r.v === 'object' ? JSON.stringify(r.v) : String(r.v) }; }
+function finish(c) { const t = performance.now(); try { c.out = work1(c); c.err = ''; } catch (e) { c.err = e.message; c.out = null; c.gives = {}; } c.ms = Math.max(1, Math.round(performance.now() - t)); c.n = ++count; c.old = ''; c.run = ''; return !c.err; }
+async function run(list) { if (busy) return; busy = true; const me = ++ask; list = list.filter((c) => c.kind !== 'text'); for (const c of list) { c.run = 'wait'; state(c); } sum();
+  for (const c of list) { if (me !== ask) break; c.run = 'now'; state(c); sum(); await new Promise((r) => setTimeout(r, 450)); if (me !== ask || !cells.includes(c)) { c.run = ''; continue; } const ok = finish(c); spoil(c, ''); c.old = ''; result(c); state(c); for (const x of cells) state(x); if (!ok) { for (const x of list) if (x.run) { x.run = ''; state(x); } ui.say('Stopped at a mistake'); break; } }
+  for (const c of cells) if (c.run) { c.run = ''; state(c); } busy = false; sum(); }
+const stop = () => { ask++; };
+/* ---- drawing. A cell is made once and stays, so that typing, undo and the cursor are never touched ---- */
+const btn = (a, icon, label, x = '') => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-a="${a}" aria-label="${label}" ${x}>${ui.icon(icon, 'sm')}</button>`;
+const md = (s) => s.split('\n').map((l) => l.startsWith('# ') ? `<h2>${ui.escape(l.slice(2))}</h2>` : l.trim() ? `<p>${ui.escape(l)}</p>` : '').join('') || '<p class="ui-muted">Empty text. Press to write.</p>';
+const gap = (after) => { const g = document.createElement('div'); g.className = 'gap'; g.dataset.after = after; g.innerHTML = [['text', 'Text'], ['sql', 'Query'], ['code', 'Code']].map(([k, t]) => `<button class="ui-btn ui-btn--sm" type="button" data-add="${k}" aria-label="Add ${t.toLowerCase()} here">${ui.icon('plus', 'sm')}${t}</button>`).join('') + `<button class="ui-btn ui-btn--sm plus" type="button" data-plus>${ui.icon('plus', 'sm')}Add a cell</button>`; return g; };
+function make(c) { const el = c.el = document.createElement('section'); el.className = 'cell ' + c.kind; el.dataset.id = c.id; el.tabIndex = -1;
+  if (c.kind === 'text') { el.innerHTML = `<div class="side"></div><div class="body"><div class="kind"><span>Text</span><span class="st"></span>${btn('menu', 'more', 'More for this cell')}</div><div class="read" tabindex="0" role="button" aria-label="Change this text"></div><textarea class="ui-textarea" rows="4" aria-label="Text" hidden></textarea></div>`; const r = el.querySelector('.read'), t = el.querySelector('textarea'), k = el.querySelector('.kind'); k.hidden = true; k.style.display = 'none'; r.innerHTML = md(c.src);
+    c.edit = () => { r.hidden = true; t.hidden = false; k.style.display = ''; t.value = c.src; t.focus(); }; const shut = () => { c.src = t.value; r.innerHTML = md(c.src); r.hidden = false; t.hidden = true; k.style.display = 'none'; }; r.onclick = c.edit; r.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); c.edit(); } }; t.onblur = () => setTimeout(() => { if (!el.contains(document.activeElement) && !$('menu').matches(':popover-open')) shut(); }, 0); t.onkeydown = (e) => { if (e.key === 'Escape' || (e.key === 'Enter' && (e.shiftKey || e.metaKey || e.ctrlKey))) { e.preventDefault(); shut(); r.focus(); } }; return el; }
+  el.innerHTML = `<div class="side">${btn('run', 'play', 'Run this cell', 'data-ui-tip="Run" data-ui-tip-key="shift+enter" data-ui-tip-side="right"')}<output></output></div><div class="body"><div class="kind"><span>${c.kind === 'sql' ? 'Query' : 'Code'}</span>${c.kind === 'sql' ? `<label class="to">gives <input value="${ui.escape(c.name || '')}" aria-label="Name of the result" spellcheck="false" autocapitalize="off"></label>` : ''}<span class="st" role="status"></span>${btn('menu', 'more', 'More for this cell')}</div><div class="host"></div><div class="res" hidden></div></div>`;
+  c.ed = codeEditor(el.querySelector('.host'), { value: c.src, lang: c.kind === 'sql' ? 'sql' : 'js', label: c.kind === 'sql' ? 'Query' : 'Code', lines: false, tab: true, onRun: () => run([c]), onInput: (v) => { const was = c.src; c.src = v; if (was !== v) { spoil(c, 'Changed since it ran'); for (const x of cells) state(x); sum(); } } });
+  c.ed.ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); e.stopImmediatePropagation(); c.ed.shut(); run([c]); go(c, 1); } }, true);
+  const nm = el.querySelector('.to input'); if (nm) nm.onchange = () => { const v = nm.value.trim().replace(/\W/g, '_'); nm.value = v; spoil(c, 'Name changed since it ran'); c.name = v; for (const x of cells) state(x); sum(); };
+  result(c); state(c); return el; }
+function result(c) { const r = c.el.querySelector('.res'), o = c.out; if (!r) return; r.hidden = !(c.err || o); c.el.classList.toggle('no-out', r.hidden); if (r.hidden) return; if (c.fold) { r.innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-a="fold">${ui.icon('chevron-right', 'sm')}Show the result</button>`; return; }
+  if (c.err) { r.innerHTML = `<div class="err"><b>This cell did not finish.</b> ${ui.escape(c.err)}</div>`; return; }
+  if (o.table) { const t = o.table, cut = c.open ? t.rows : t.rows.slice(0, 5); r.innerHTML = '<div class="v"><div class="grid"></div></div>' + (t.rows.length > 5 ? `<button class="ui-btn ui-btn--sm more" type="button" data-a="more" aria-expanded="${c.open}">${c.open ? 'Show 5 rows' : `Show all ${t.rows.length} rows`}</button>` : t.rows.length ? '' : '<p class="ui-muted" style="margin:8px 0 0">No rows fit.</p>'); grid(r.querySelector('.grid'), { ...t, rows: cut }); }
+  else if (o.bars) { const m = Math.max(...o.bars.map((b) => b[1]), 1); r.innerHTML = `<div class="v bars">${o.bars.map(([k, v]) => `<span>${ui.escape(k)}</span><i style="width:${v / m * 100}%"></i><b>${ui.money(v)}</b>`).join('')}</div>`; } else r.innerHTML = `<div class="v big">${ui.escape(o.value)}</div>`; }
+function state(c) { const el = c.el; if (c.kind === 'text' || !el) return; el.classList.toggle('is-old', !!c.old && !c.run); el.classList.toggle('is-bad', !!c.err && !c.run && !c.old); const b = el.querySelector('.side button'), o = el.querySelector('output'), now = c.run === 'now'; if (b.dataset.now !== String(now)) { b.dataset.now = now; b.innerHTML = now ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : ui.icon('play', 'sm'); b.setAttribute('aria-label', now ? 'Stop' : 'Run this cell'); }
+  o.textContent = c.run ? '[*]' : c.n ? `[${c.n}]` : '[ ]'; const t = c.run === 'now' ? 'Running' : c.run === 'wait' ? 'Waits' : c.old ? `<span class="old">${ui.icon('clock', 'sm')}Old: ${ui.escape(c.old)}</span>` : c.n ? `${c.ms} ms` : 'Not run yet', s = el.querySelector('.st'); if (s.innerHTML !== t) s.innerHTML = t; }
+function sum() { const r = cells.filter((c) => c.kind !== 'text'), old = r.filter((c) => c.old).length, none = r.filter((c) => !c.n).length; $('sum').textContent = !cells.length ? '' : busy ? 'Running' : r.some((c) => c.err && !c.old) ? 'Stopped at a mistake' : none === r.length ? 'Nothing has run yet' : old ? '' : none ? `${none} not run yet` : 'All results are up to date'; $('olds').hidden = !old || busy; $('olds').innerHTML = old === 1 ? 'Run the old one' : `Run the ${old} old ones`; $('all').innerHTML = busy ? 'Stop' : `${ui.icon('play')}Run all`; $('all').disabled = !r.length; }
+function lay() { NB.replaceChildren(gap(0), ...cells.flatMap((c) => [c.el || make(c), gap(c.id)])); if (!cells.length) { const e = document.createElement('div'); e.className = 'ui-empty'; e.innerHTML = '<h2>An empty notebook</h2><p>Start with a question in words, or with a query.</p>'; NB.prepend(e); NB.querySelector('.gap').classList.add('is-only'); } sum(); }
+const go = (c, d) => { const n = cells[cells.indexOf(c) + d]; if (n) n.kind === 'text' ? n.el.querySelector('.read').focus() : n.ed.ta.focus(); };
+function add(kind, after) { const c = cell({ kind, src: '', name: kind === 'sql' ? `rows${cells.filter((x) => x.kind === 'sql').length + 1}` : undefined }); cells.splice(after ? cells.findIndex((x) => x.id === after) + 1 : 0, 0, c); lay(); kind === 'text' ? c.edit() : c.ed.ta.focus(); }
+let picked = null;
+NB.onclick = (e) => { const pl = e.target.closest('[data-plus]'); if (pl) { const g = pl.parentElement; g.classList.add('is-open'); return g.querySelector('[data-add]').focus(); } const a = e.target.closest('[data-add]'); if (a) return add(a.dataset.add, +a.closest('.gap').dataset.after); const b = e.target.closest('[data-a]'); if (!b) return; const c = cells.find((x) => x.id === +b.closest('.cell').dataset.id), k = b.dataset.a;
+  if (k === 'run') c.run === 'now' ? stop() : run([c]); if (k === 'more') { c.open = !c.open; result(c); c.el.querySelector('[data-a=more]').focus(); } if (k === 'fold') { c.fold = false; result(c); } if (k === 'menu') { picked = c; $('fold-t').textContent = c.fold ? 'Show the result' : 'Fold the result'; $('menu').querySelector('[data-m=fold]').hidden = !c.out; const i = cells.indexOf(c); $('menu').querySelector('[data-m=up]').disabled = !i; $('menu').querySelector('[data-m=down]').disabled = i === cells.length - 1; ui.show($('menu'), b, { align: 'end' }); $('menu').querySelector('button:not([disabled])').focus(); } };
+$('menu').onclick = (e) => { const b = e.target.closest('[data-m]'), c = picked; if (!b || !c) return; const i = cells.indexOf(c), k = b.dataset.m; ui.hide($('menu'));
+  if (k === 'up' || k === 'down') { spoil(c, 'Moved since it ran'); cells.splice(i, 1); cells.splice(i + (k === 'up' ? -1 : 1), 0, c); spoil(c, 'Moved since it ran'); lay(); cells.forEach(state); } if (k === 'copy') { cells.splice(i + 1, 0, cell({ kind: c.kind, src: c.src, name: c.name && c.name + '_2' })); lay(); } if (k === 'fold') { c.fold = !c.fold; result(c); }
+  if (k === 'del') { spoil(c, ''); cells.splice(i, 1); lay(); cells.forEach(state); ui.toast('Cell deleted', { action: 'Undo', onAction() { cells.splice(i, 0, c); lay(); } }); } if (k !== 'del') c.el.querySelector('[data-a=menu]')?.focus(); };
+$('all').onclick = () => busy ? stop() : run(cells); $('olds').onclick = () => run(cells.filter((c) => c.old));
+/* states */
+const S = ui.state; cells = S === 'empty' ? [] : START().map(cell); if (S === 'mistake') cells[2].src = cells[2].src.replace('sumBy(late,', 'sumBy(lat,');
+if (S !== 'empty' && S !== 'not-run') for (const c of cells) if (c.kind !== 'text' && !finish(c)) break; if (S === 'default') cells[1].src = cells[1].src.replace("and o.due_on < today()", "and o.due_on < today() - 14");
+lay(); if (S === 'default') { spoil(cells[1], 'Changed since it ran'); cells.forEach(state); sum(); } if (S === 'running') run(cells);
+</script>
+</body>
+</html>

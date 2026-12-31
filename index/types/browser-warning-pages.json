@@ -1,9 +1,9 @@
 {
  "id": "browser-warning-pages",
- "name": "Connection error and unsafe site warnings",
+ "name": "Connection error, unsafe site and unsafe program warnings",
  "section": "feedback",
- "job": "Tell people that a page cannot be reached or is not safe to open, and what they can do now.",
- "summary": "No connection, a crashed tab, a form sent twice, a dangerous site, a look-alike site and a broken certificate.",
+ "job": "Tell people that a page cannot be reached, or that a site or program is not safe to open, and what they can do now.",
+ "summary": "No connection, crashed tab, form sent twice, dangerous or look-alike site, broken certificate, unknown program.",
  "usefulness": 23,
  "aka": [
   "browser error page",
@@ -25,7 +25,13 @@
   "did you mean",
   "certificate warning",
   "your connection is not private",
-  "not secure warning page"
+  "not secure warning page",
+  "unverified app warning",
+  "unknown publisher",
+  "unidentified developer",
+  "open anyway",
+  "unknown sources",
+  "sideload warning"
  ],
  "tags": [
   "browser",
@@ -34,7 +40,9 @@
   "phishing",
   "certificate",
   "crash",
-  "interstitial"
+  "interstitial",
+  "download",
+  "program"
  ],
  "decide": [
   {
@@ -66,6 +74,11 @@
    "if": "The certificate is out of date, for another name, or missing",
    "use": "connection-not-private",
    "because": "Often a mistake of the site or a wrong clock, so it explains and lets people read on."
+  },
+  {
+   "if": "Somebody opens a downloaded program that nobody has checked",
+   "use": "program-from-an-unknown-maker",
+   "because": "It stops before the first start. Going on takes a deliberate trip to Settings."
   }
  ],
  "compare": {
@@ -118,6 +131,13 @@
     "Go back",
     "Under Details, unless the site forbids",
     "Sure, but often harmless"
+   ],
+   "program-from-an-unknown-maker": [
+    "Nobody knows who made it",
+    "The program was not opened",
+    "Do not open",
+    "In Settings, for this one",
+    "Not known, so careful"
    ]
   }
  },
@@ -194,6 +214,22 @@
    "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/",
    "publisher": "Microsoft",
    "howUsed": "A warning page when a site is on the list of reported ones, a milder one when it only looks suspicious.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Open a Mac app from an unknown developer",
+   "url": "https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac",
+   "publisher": "Apple",
+   "howUsed": "The app is stopped; Open Anyway stands in Privacy and Security for about an hour, then the app is an exception.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Safely open apps on your Mac",
+   "url": "https://support.apple.com/en-us/102445",
+   "publisher": "Apple",
+   "howUsed": "Different words for a known maker, an unknown one, and known malware, which cannot be opened.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -417,7 +453,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "browser-warning-pages/program-from-an-unknown-maker",
+     "as": "alternative"
+    }
+   ],
    "path": "web/feedback/browser-warning-pages/dangerous-site-warning.html",
    "preview": "web/feedback/browser-warning-pages/previews/dangerous-site-warning.jpg",
    "previewSize": [
@@ -526,7 +567,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "browser-warning-pages/program-from-an-unknown-maker",
+     "as": "alternative"
+    }
+   ],
    "path": "web/feedback/browser-warning-pages/connection-not-private.html",
    "preview": "web/feedback/browser-warning-pages/previews/connection-not-private.jpg",
    "previewSize": [
@@ -638,6 +684,130 @@
     668
    ],
    "previewPhone": "web/feedback/browser-warning-pages/previews/crashed-tab-phone.jpg"
+  },
+  {
+   "id": "program-from-an-unknown-maker",
+   "name": "Unknown program warning (unverified app)",
+   "usefulness": 22,
+   "idea": "A downloaded program is stopped before its first start. The way on leads through Settings.",
+   "bestFor": "Operating systems, app stores, and work tools that let people add programs, plug-ins or scripts",
+   "avoidWhen": "The program is known to be harmful. Then there is no way on at all.",
+   "tradeoffs": {
+    "gains": [
+     "Nothing runs by a careless press",
+     "Says what is not known, instead of only \"unsafe\"",
+     "Allows this one program, not all of them"
+    ],
+    "costs": [
+     "Small honest makers get stopped too",
+     "Four presses for those who are sure"
+    ]
+   },
+   "seenIn": [
+    "macOS",
+    "Windows (SmartScreen)",
+    "Android"
+   ],
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A question over the folder, with the name of the program: \"“Receipt Scanner” was not opened\"",
+     "One sentence: nobody knows the maker, nobody has checked it",
+     "Main button Do not open, beside it Move to the bin",
+     "Details, closed: maker, where it came from and when, checked or not, what it could do, and how to allow it",
+     "Settings, Security: the stopped program with \"Allow this program\"",
+     "Last question: \"Open it now?\" with Do not open as the main button"
+    ],
+    "flow": [
+     "Open the program: the question comes instead",
+     "Do not open: back to the folder, nothing has run",
+     "Details, Go to Settings, Allow this program, Open it: it starts",
+     "From then on it opens without a question. Stop allowing it, in Settings, brings the question back"
+    ],
+    "behaviour": [
+     "Only before the first start, and only for programs. Documents open as usual",
+     "The way on is never a button in the first question",
+     "The line in Settings goes away an hour after the try",
+     "Allowing counts for this one program in this version",
+     "With \"Only from the store\" chosen, the line stays but cannot be allowed",
+     "Known maker and checked: a mild question with Open as the main button",
+     "Known to be harmful: only Move to the bin",
+     "On a work computer the IT team decides",
+     "From a browser on a phone: Allow this once, and the browser is blocked again afterwards"
+    ],
+    "states": [
+     "Default: not opened",
+     "Details open: what is known, and the way on",
+     "Allow in settings: the stopped program",
+     "Last question: before the first start",
+     "Opened: how to take it back",
+     "Known maker: Open or Cancel",
+     "Harmful: no way on",
+     "Work computer: ask the IT team",
+     "Outside the store: allow this source once"
+    ],
+    "keyboard": [
+     "The focus starts on the safe button",
+     "Escape: does not open it",
+     "Tab stays inside the question"
+    ],
+    "phone": "The question comes up from the bottom with buttons over the full width. The ordinary form there is \"Allow this once\" for the source.",
+    "a11y": [
+     "alertdialog with title and sentence",
+     "The folder behind it cannot be reached while it is open",
+     "After closing, the focus is back on the program"
+    ],
+    "copy": [
+     "Say what happened, then what is not known: \"was not opened\", \"nobody has checked it\"",
+     "No \"virus\" unless one was found"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A sheet: programs from the browser are blocked, allow this once"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The same with the remote; the way on only in the settings"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The question of the system itself, before the first start"
+    }
+   ],
+   "alternatives": [
+    "dangerous-site-warning",
+    "connection-not-private",
+    "blocked-by-the-browser"
+   ],
+   "states": [
+    "default",
+    "details-open",
+    "allow-in-settings",
+    "last-question",
+    "opened",
+    "known-maker",
+    "harmful",
+    "work-computer",
+    "outside-the-store"
+   ],
+   "height": 680,
+   "linkedFrom": [],
+   "path": "web/feedback/browser-warning-pages/program-from-an-unknown-maker.html",
+   "preview": "web/feedback/browser-warning-pages/previews/program-from-an-unknown-maker.jpg",
+   "previewSize": [
+    1088,
+    648
+   ],
+   "previewPhone": "web/feedback/browser-warning-pages/previews/program-from-an-unknown-maker-phone.jpg"
   },
   {
    "id": "send-form-again",

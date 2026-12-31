@@ -3,7 +3,7 @@
 
 Diagnoses, treatments and charges in plain rows, with a list of what is still wrong.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics that write their own claims with staff who are not trained billers
@@ -78,3 +78,4 @@ Things to fix come first, then one column. Each treatment is a block with units 
 - [Diagnosis code search](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists/code-search.md) in Diagnoses and medical codes: Type an everyday word such as "heart attack" and the right code comes up.
 - Alternative to [Refused and unpaid claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/denied-claims-worklist.md): Claims that came back, grouped by reason, with their worth, last day and one next step in each row.
 - Alternative to [Charges picked from the visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/charges-from-the-visit.md): Right after a visit, tick what was done from a short list. Your note suggests the charges.
+- Alternative to [Coding worklist beside the note](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/codes-from-the-visit-note.md): A list of visits, the note, and the codes beside it, each tied to the words that prove it.

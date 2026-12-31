@@ -3,7 +3,7 @@
 
 Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that drive from customer to customer: repairs, deliveries, home care, cleaning, inspections.
@@ -102,5 +102,6 @@ The map stays at the top, 290 px high, and the lists scroll under it. Vans are o
 - [Route planner with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
 - [Live team map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/live-fleet.md) in Maps and locations: Vans move on the map as they drive. Type an address to see who is closest in minutes.
 - [Suggested staff and times](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/suggested-people-and-times.md): Choose a job and get a short ranked list: this person, at this time, for these reasons.
+- Alternative to [Put a crew together](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/put-a-crew-together.md): Make a crew from people, a vehicle, a phone and an area, lasting or for some days, with missing skills shown.
 - Alternative to [Dispatch board with map](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
 - Alternative to [Events on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/events-on-a-map.md) in Calendars: Every event with an address is a pin that says its next date; press one to see what is on there.

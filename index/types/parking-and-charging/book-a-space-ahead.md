@@ -84,6 +84,6 @@ One column of fields, the list below, the bar with price and button stays at the
 ## Also consider
 
 - [Parking finder with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/find-a-free-space.md): Car parks as price pins and streets as coloured lines around a goal, priced for your hours.
-- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk or room and hold it.
+- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Zone, plate and time form](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/zone-plate-and-time.md): Zone number, number plate, and six times that each say when they end and what they cost.

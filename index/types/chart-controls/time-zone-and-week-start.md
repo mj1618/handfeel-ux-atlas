@@ -3,7 +3,7 @@
 
 Under the title: where the day ends and when the week starts. Change it and see what moves.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports read in several countries, or compared with a till, a bank or an advertising account.

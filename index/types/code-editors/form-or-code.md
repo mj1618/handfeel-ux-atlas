@@ -3,7 +3,7 @@
 
 The same settings as a form and as a file, each following the other.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings that newcomers fill in and developers paste, review or keep in their own files.

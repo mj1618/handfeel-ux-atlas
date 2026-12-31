@@ -3,7 +3,7 @@
 
 Every field in one searchable table: type, required, what it holds and an example.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Analysts, support and new developers who ask “what is in this field?”

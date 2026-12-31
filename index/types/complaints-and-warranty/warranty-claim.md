@@ -3,7 +3,7 @@
 
 The serial number says if it is covered; then the fault, and you get a claim number.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Makers and shops of machines, electronics, tools and furniture.
@@ -86,3 +86,4 @@ Same order in one column. Check and Send fill the width. The number can be typed
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - Alternative to [Repair request with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings/repair-request.md) in Repair bookings: Tick what is broken, see the price of each fault, then bring it, post it or have us come.
 - Alternative to [Register a product and see its warranty](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/register-and-see-cover.md) in Product support and safety pages: Scan or type the serial number, or pick an order. Then see how long it is covered, and start a claim.
+- Alternative to [Report a fault in a new home](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/faults-in-a-new-home.md): Say the room and the fault; it tells you who repairs it, how fast, and offers a visit.

@@ -3,7 +3,7 @@
 
 How many visits are left and until when, with a mark for each visit used, booked and left.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Salons, massage, physio and studios that sell 5, 10 or 20 visits at a lower price.

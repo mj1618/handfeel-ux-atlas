@@ -4,7 +4,7 @@
 Make a clip slower or faster, move inside its picture, and change softly to the next clip.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: clip speed control, retime, time remapping, slow motion, fast motion, timelapse speed, speed ramp, speed curve editor, freeze frame, reverse clip, transition picker, transition library, dissolves, crossfade, transition length handle, apply to all clips, stinger, track matte transition, branded wipe, reframe control, ken burns, pan and zoom, smart crop, auto reframe, vertical video from wide.
+8 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: clip speed control, retime, time remapping, slow motion, fast motion, timelapse speed, speed ramp, speed curve editor, freeze frame, reverse clip, transition picker, transition library, dissolves, crossfade, transition length handle, apply to all clips, stinger, track matte transition, branded wipe, reframe control, ken burns, pan and zoom, smart crop, auto reframe, vertical video from wide, cinematic focus editor, rack focus, change focus after recording, focus track, depth of field in video, blur background in video.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one moment should slow down or stand still: **Speed ramp in parts on the clip** (`speed-ramp-parts`). Only that part of the clip gets another speed
 - If the speed should flow with music: **Speed curve** (`speed-curve`). A line changes smoothly where parts would step
 - If every scene change should show the brand: **Stinger: a short clip hides the cut** (`stinger-transition`). An own clip covers the picture while the cut happens
+- If the film was recorded with depth, and the wrong person is sharp: **Who is sharp, and when** (`who-is-sharp-when`). Press the right one at that moment, and it stays sharp from there. Not tested yet.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Auto reframe that follows a person | Which part is seen | One press, then check | Person, shape, corrections | Little | Good |
 | Speed ramp in parts on the clip | Speed inside the clip | Two splits, one pull | Each part | Some | Works, small parts |
 | Speed curve | Speed inside the clip | One press or many points | Every moment | Most | Ready-made curves |
+| Who is sharp, and when | Who is sharp | One press on a person | Who, when and how soft | Little | Made for it |
 | Stinger: a short clip hides the cut | The cut, covered by a clip | One press, own clip needed | Moment of the cut | Some | Good |
 
 ## Options
@@ -61,7 +63,12 @@ The clip is split into parts, each with its speed. Pull a part longer and it pla
 A line over the clip shows its speed. Lift a point to go faster, or start from a ready-made curve. Best for: Films cut to music or sport, where the speed should flow and not step. Avoid when: People only want slow motion. Buttons do it in one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/speed-curve.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/clip-speed-and-transitions/previews/speed-curve.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/clip-speed-and-transitions/previews/speed-curve-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/clip-speed-and-transitions/speed-curve.html)
 
-### 7. Stinger: a short clip hides the cut (`stinger-transition`)
+### 7. Who is sharp, and when (`who-is-sharp-when`)
+
+Press a person in the picture to make them sharp from here on. Points below keep the moments. Best for: Films from phones that save the depth: talks between two people, weddings, short stories. Avoid when: The film has no depth data: a guessed edge looks cut out. Or everything should be sharp.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/who-is-sharp-when.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/clip-speed-and-transitions/previews/who-is-sharp-when.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/clip-speed-and-transitions/previews/who-is-sharp-when-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/clip-speed-and-transitions/who-is-sharp-when.html)
+
+### 8. Stinger: a short clip hides the cut (`stinger-transition`)
 
 A short clip of your own sweeps over the picture. The cut happens while it covers everything. Best for: Live streams and series with their own look, where every change of scene should show it. Avoid when: Quiet films, or when nobody has a clip made for it. A dissolve is enough then.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/stinger-transition.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/clip-speed-and-transitions/previews/stinger-transition.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/clip-speed-and-transitions/previews/stinger-transition-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/clip-speed-and-transitions/stinger-transition.html)

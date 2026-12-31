@@ -3,7 +3,7 @@
 
 A few round buttons float on the picture itself and fade when nobody uses them.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pictures, slides, maps, live video and short silent clips that need two to six buttons and no time line.
@@ -87,3 +87,4 @@ Tap to show, tap again to hide. Buttons are 44 px. Smaller and larger go, becaus
 - [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
 - Alternative to [Live camera picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/live-camera-picture.md): A live view with its age on it. On a weak line a new still comes every 10 seconds instead.
 - Alternative to [360° video player](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view/360-video-player.md) in Panoramas and street view: The film plays and you look around in it. A button at the edge points to what is being shown.
+- Alternative to [Video wall of many cameras](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/many-cameras-at-once.md): All cameras at once, one of them large. Press another to swap, an alarm brings its own forward.

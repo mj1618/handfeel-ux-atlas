@@ -3,7 +3,7 @@
 
 Press the spot on a map and see what others reported there before you write.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Streets, parks and campuses, where the exact spot matters and many people see the same fault.
@@ -82,6 +82,6 @@ The map takes the upper 46% of the screen, the panel stands under it. Pins are 4
 - [Photo first](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/photo-first-report.md): Take a photo. What it shows and where it is are filled in for you to check.
 - [Map pin](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-pins.md) in Markers, pop-ups and map controls: A pin marks each place, with a dot, number, icon, picture or name.
 - [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/duplicate-check.md) in Validation and errors: Existing records that match appear beside the form as you type. Pick one instead.
+- Alternative to [I have this too](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/i-have-this-too.md): The page shows the known faults at an address. One press says that you have it too.
+- Alternative to [Public page of one report](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/public-page-of-a-report.md): One page for one fault: photo, place, every answer from the office, and a way to follow it.
 - Alternative to [Comments on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations/comments-on-a-map.md) in Public consultations and planning notices: Mark a place, say if it is a problem, an idea or fine, and see what others marked.
-- Alternative to [Local incident map](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/local-incident-map.md) in Hazard, air quality and crime maps: A circle around your home with what happened in it, by kind and time. What is going on now is red.
-- Alternative to [Note on the map](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/note-on-the-map.md) in Map corrections: Leave a sentence on the exact spot. Others can reply and mark it as solved.

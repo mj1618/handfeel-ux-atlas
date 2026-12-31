@@ -3,7 +3,7 @@
 
 One big button under the card stops it. It can be undone, and it asks later whether you found it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cards that are probably in another coat
@@ -77,3 +77,4 @@ Made for it: one column, buttons of 48 px or more, the question as a sheet from 
 - [Lost or stolen card report](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help/lost-or-stolen-report.md): Three short questions: what happened, were these payments yours, where does the new card go.
 - [Card controls page](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/card-controls-page.md) in Banking: accounts, payments and cards: One card with a Freeze button, and switches for online, abroad, tapping and cash.
 - [Card page for the holder](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/my-card.md) in Company cards: Your own card: what is left, a Freeze button, and the receipts you still owe.
+- Alternative to [See, change or unlock the card PIN](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help/see-or-change-pin.md): Prove it is you, see the PIN for ten seconds, or change it here or at a cash machine.

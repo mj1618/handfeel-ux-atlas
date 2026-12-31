@@ -4,7 +4,7 @@
 Understand or plan which tables and fields a database has and how they belong together.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: database schema, ERD, ER diagram, entity relationship diagram, schema diagram, schema explorer, data model, data model view, tables and links, table designer, database schema designer, data model editor, create table, edit columns, types and fields, data dictionary, schema viewer, data schema viewer, schema display, schema and columns, type viewer, API shape, migration preview.
+8 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: database schema, ERD, ER diagram, entity relationship diagram, schema diagram, schema explorer, data model, data model view, tables and links, table designer, database schema designer, data model editor, create table, edit columns, types and fields, data dictionary, schema viewer, data schema viewer, schema display, schema and columns, type viewer, API shape, migration preview, index and constraint editor, constraints, unique constraint, check constraint, database indexes, keys and checks, index advisor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a change goes to a database that people are using: **Schema change preview (migration review)** (`schema-change-preview`). It says what breaks and what is lost before anything runs.
 - If a new database is planned together, with links as the main topic: **Visual table designer on a diagram** (`design-on-diagram`). Dragging from table to table is planning, and the words prevent wrong links.
 - If developers keep the plan next to their code: **Diagram from text (schema as code)** (`diagram-from-text`). Typing is fast, the text can be compared and reviewed, and the picture is free.
+- If wrong rows must be kept out, or a list has become slow: **Indexes and rules of a table** (`indexes-and-rules`). It shows which rows break a rule before it is added, and what an index speeds up and costs. Not tested yet.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Table designer form | Making and changing tables | A column “Links to” | Yes, one table | Any number | Works, long |
 | Data dictionary table | Looking up a field | A link in the row | Only descriptions | Thousands of fields | Good |
 | Nested fields beside an example | Reading an API answer | Fields inside fields | No | About 100 fields | Fields or example |
+| Indexes and rules of a table | Keeping data right and fast | A rule: exists in customers | Yes, rules and indexes | Any number, one table each | Good |
 | Schema change preview (migration review) | Checking before it runs | Not shown | Yes, runs the change | About 20 changes | Good |
 | Visual table designer on a diagram | Planning together | Lines you draw | Yes, all tables | About 25 tables | Links by menu, not dragging |
 | Diagram from text (schema as code) | Planning by typing | An arrow in the text | Yes, as text | About 60 tables | Text or diagram |
@@ -51,17 +53,22 @@ Every field in one searchable table: type, required, what it holds and an exampl
 Fields that open to show the fields inside, with a real example lit up beside them. Best for: API references, webhooks, import formats and settings files. Avoid when: The data is flat, like most database tables. Use the plain table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/nested-fields.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/previews/nested-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/previews/nested-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/nested-fields.html)
 
-### 5. Schema change preview (migration review) (`schema-change-preview`)
+### 5. Indexes and rules of a table (`indexes-and-rules`)
+
+Add what must be unique or true, see the rows that break it, and see what an index speeds up and costs. Best for: Internal tools, app builders and database consoles where the people who own the data also look after it. Avoid when: Rules live in code and are reviewed there. Then a schema change preview is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/indexes-and-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/previews/indexes-and-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/previews/indexes-and-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/indexes-and-rules.html)
+
+### 6. Schema change preview (migration review) (`schema-change-preview`)
 
 Each change in words: what breaks, what is lost, then one button to run them all. Best for: Any change to tables that are in use. Avoid when: The database is empty or only on your own computer. Just run it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/schema-change-preview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/previews/schema-change-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/previews/schema-change-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/schema-change-preview.html)
 
-### 6. Visual table designer on a diagram (`design-on-diagram`)
+### 7. Visual table designer on a diagram (`design-on-diagram`)
 
 Drag from one table to another to link them; it asks in words how they belong. Best for: Planning a new database with others, and people who think in pictures. Avoid when: Changing one column in a table that is already in use. Use the form and the preview.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/design-on-diagram.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/previews/design-on-diagram.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/previews/design-on-diagram-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/design-on-diagram.html)
 
-### 7. Diagram from text (schema as code) (`diagram-from-text`)
+### 8. Diagram from text (schema as code) (`diagram-from-text`)
 
 Type tables and fields as short lines; the diagram beside them draws itself. Best for: Developers who plan fast, keep the plan with the code and review changes to it. Avoid when: People who do not write code have to change it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/diagram-from-text.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/previews/diagram-from-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/previews/diagram-from-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/database-schema/diagram-from-text.html)
@@ -76,9 +83,10 @@ Type tables and fields as short lines; the diagram beside them draws itself. Bes
 - Making a column required without saying how many rows have nothing in it.
 - Type names cut off in a narrow column, so text and text list look the same.
 - Showing optional fields with a red star or a colour. The word is enough.
+- An index for every column. Each one takes space and makes saving slower: show which are not used.
 
 ## Often used with it
 
-[App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Software catalogues and service maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md), [Data catalogues and dataset pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md)
+[App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Data catalogues and dataset pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Software catalogues and service maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=database-schema. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.json

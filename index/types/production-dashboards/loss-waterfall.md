@@ -3,7 +3,7 @@
 
 From planned time down to good boxes, each loss a falling step you can open.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Morning meetings, reports, people who see OEE for the first time

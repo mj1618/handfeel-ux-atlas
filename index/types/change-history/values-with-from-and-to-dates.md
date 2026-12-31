@@ -3,7 +3,7 @@
 
 Each value has a first and a last day, so the record can be shown as it was on any date.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Jobs, pay, addresses, prices, contracts and licences that change on a set day
@@ -81,3 +81,4 @@ The facts come first and the periods open below them. Each period is a block wit
 - [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+- Alternative to [Table as it was on a chosen day](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/whole-table-on-a-chosen-day.md): Pick a day or slide back: the list shows the rows and values of then, or marks what changed since.

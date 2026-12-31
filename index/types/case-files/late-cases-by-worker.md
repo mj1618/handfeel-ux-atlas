@@ -3,7 +3,7 @@
 
 Each worker with open cases, late ones and room left; tick cases and move them to somebody else.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Heads of teams with about 4 to 30 workers and dates that must not be missed.

@@ -3,7 +3,7 @@
 
 Go through the travellers one by one and give each a seat, for every flight.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planes, trains and coaches with named passengers.
@@ -78,3 +78,4 @@ The travellers become a row that stays on top, with first name and seat. The cab
 
 - [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
 - [Attendee names on each ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/name-on-each-ticket.md) in Ticket type and quantity pickers: Each ticket is a line for a name. Fill it in now, later, or send a link.
+- Alternative to [Cruise cabin on a deck plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/cabin-on-a-deck-plan.md): Choose the kind of cabin, then a deck, then a cabin, and see what lies above, below and beside it.

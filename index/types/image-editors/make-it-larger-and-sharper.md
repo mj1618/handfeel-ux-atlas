@@ -3,7 +3,7 @@
 
 Two or four times the pixels, with a line to compare and a switch for detail that was made up.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and print shops that get small photos from suppliers or customers

@@ -3,7 +3,7 @@
 
 One press mends scratches and adds colour; compare with the original and refuse any repair.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Family albums, company anniversaries, archives, museums, local newspapers
@@ -83,4 +83,5 @@ The photo stays on top while the list scrolls below, so every switch shows its e
 - [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
 - [Edit history of a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks/picture-edit-history.md) in Checks for AI-made text and pictures: Go through every change to a picture, step by step, and see it before and after.
 - Alternative to [Make it larger and sharper (image upscaler)](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/make-it-larger-and-sharper.md): Two or four times the pixels, with a line to compare and a switch for detail that was made up.
+- Alternative to [Paint over flaws from another place](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/paint-over-flaws.md): You choose a clean place in the photo and paint with it over a stain, a scratch or a socket.
 - Alternative to [Remove stains and fingers](https://mj1618.github.io/handfeel-ux-atlas/index/types/scan-clean-up/remove-marks.md) in Scan clean-up: Found stains, holes and fingers are outlined. Press one to remove it, or paint over others.

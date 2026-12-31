@@ -71,6 +71,6 @@ Age, repair price and new price give the cost for each year, and one clear answe
 
 ## Often used with it
 
-[Parcel tracking and missing parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Complaints, disputes and warranty cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md), [Damage diagrams](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams.md)
+[Parcel tracking and missing parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Complaints, disputes and warranty cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Damage diagrams](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=repair-bookings. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings.json

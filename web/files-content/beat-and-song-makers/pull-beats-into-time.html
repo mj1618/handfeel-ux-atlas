@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull beats into time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 20px 24px; } main { max-width: 1240px; margin: 0 auto; display: grid; gap: 14px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .tools .end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .playbtn { min-width: 96px; } .playbtn svg { fill: currentColor; }
+  .wave { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); user-select: none; -webkit-user-select: none; overscroll-behavior-x: contain; } .in { position: relative; height: 300px; min-width: 100%; }
+  .rule { position: absolute; inset: 0 0 auto; height: 32px; background: var(--surface-2); border-bottom: 1px solid var(--line); } .rule span { position: absolute; top: 7px; padding-left: 6px; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .rule .is-bar { color: var(--text); font-weight: 600; }
+  .in canvas { position: absolute; left: 0; top: 32px; height: 268px; width: 100%; cursor: text; }
+  .pin { position: absolute; top: 34px; bottom: 0; width: 44px; margin-left: -22px; padding: 0; border: 0; background: none; cursor: ew-resize; touch-action: pan-x; z-index: 2; } .pin::before { content: ""; position: absolute; left: 21px; top: 20px; bottom: 0; width: 2px; background: var(--text-muted); } .pin::after { content: ""; position: absolute; left: 14px; top: 4px; width: 16px; height: 20px; background: var(--text-muted); clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); }
+  .pin.is-off::before, .pin.is-off::after { background: var(--warn); } .pin.is-on { z-index: 4; touch-action: none; } .pin.is-on::before, .pin.is-on::after { background: var(--accent); } .pin.is-on::before { width: 3px; } .pin:focus-visible { outline: none; } .pin:focus-visible::after { outline: 0; } .pin:focus-visible b { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pin b { display: none; position: absolute; left: 22px; bottom: 10px; translate: -50% 0; padding: 3px 9px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font: 500 13px/18px var(--font-ui); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; } .pin.is-on b { display: block; } .pin.is-start b { left: 6px; translate: 0 0; } .pin.is-stop b { left: auto; right: 6px; translate: 0 0; }
+  .was { position: absolute; top: 56px; bottom: 0; width: 0; border-left: 2px dashed var(--text-muted); z-index: 1; pointer-events: none; }
+  .now { position: absolute; top: 32px; bottom: 0; width: 2px; margin-left: -1px; background: var(--text); z-index: 5; pointer-events: none; }
+  .low { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; } .one { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .one p .ui-icon { display: inline-block; vertical-align: -3px; } .one p { margin: 0; min-width: 170px; font-variant-numeric: tabular-nums; } .sl { display: flex; align-items: center; gap: 10px; margin-left: auto; } .sl .ui-range { width: 150px; } .sl output { min-width: 5ch; font-variant-numeric: tabular-nums; }
+  .none { position: absolute; inset: 32px 0 0; z-index: 3; display: grid; place-content: center; pointer-events: none; } .none p { margin: 0; padding: 10px 16px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); text-align: center; } .none[hidden] { display: none; }
+  @media (max-width: 700px) { body { padding: 12px 16px 24px; } .wave { margin-inline: -16px; border-radius: 0; border-inline: 0; } .tools .end { margin-left: 0; } .sl { margin-left: 0; width: 100%; } .sl .ui-range { flex: 1; } .one p { min-width: 100%; } .one .ui-btn { flex: 1; } #tidy { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Guitar recording: pull the beats into time</h1>
+  <div class="tools">
+    <button class="ui-btn ui-btn--primary ui-btn--lg playbtn" id="play" type="button"></button>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="drums" checked><span>With the drums</span></label>
+    <span class="end"><span class="ui-muted ui-small" id="sum" aria-live="polite"></span><button class="ui-btn" id="tidy" type="button">Pull all into time</button><button class="ui-btn ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z"><i data-ui-icon="undo"></i></button></span>
+  </div>
+  <div class="wave" id="wave"><div class="in" id="in"><div class="rule" id="rule"></div><canvas id="cv" aria-hidden="true"></canvas><div id="pins" role="group" aria-label="Beats found"></div><div class="now" id="now"></div><div class="none" id="none" hidden><p><b>No clear beats in this recording.</b><br>Double-click where a pin should stand.</p></div></div></div>
+  <div class="low">
+    <div class="one"><p id="one"></p><button class="ui-btn" id="snap" type="button">Pull to the beat</button><button class="ui-btn ui-btn--ghost" id="del" type="button"><i data-ui-icon="trash"></i>Remove pin</button><button class="ui-btn ui-btn--ghost" id="add" type="button"><i data-ui-icon="plus"></i>Pin at the line</button></div>
+    <div class="sl"><label for="sens">Beats found</label><input class="ui-range" type="range" id="sens" min="1" max="100" value="55"><output id="sens-t"></output></div>
+  </div>
+</main>
+<script>
+/* ---- a recording made here: a guitar part of two bars, played by hand and a little out of time. No files are loaded. ---- */
+const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const RATE = 22050, BEAT = 60 / 96, HALF = BEAT / 2, LEN = BEAT * 8, N = Math.round(LEN * RATE);
+const CHORDS = { Am: [45, 52, 57, 60, 64], F: [41, 48, 53, 57, 60], C: [48, 52, 55, 60, 64], G: [43, 50, 55, 59, 62] };
+/* [eighth, how late in ms, chord, strength] */
+const PLAYED = [[0, 0, 'Am', 1], [2, 18, 'Am', .55], [3, 52, 'Am', .8], [4, -8, 'F', 1], [6, -46, 'F', .6], [7, 12, 'F', .75], [8, 64, 'C', 1], [10, 9, 'C', .5], [11, -34, 'C', .8], [12, 5, 'G', 1], [14, 58, 'G', .65], [15, -11, 'G', .85]];
+let seed = 5; const rnd = () => ((seed = seed * 16807 % 2147483647) / 2147483647) * 2 - 1;
+function guitar(soft) {
+  const out = new Float32Array(N); PLAYED.forEach(([e, late, ch, v], n) => { const from = Math.max(0, Math.round((e * HALF + late / 1000) * RATE)), next = PLAYED[n + 1], stop = next ? Math.round((next[0] * HALF + next[1] / 1000) * RATE) : N;
+    CHORDS[ch].forEach((note, s) => { const p = Math.round(RATE / (440 * 2 ** ((note - 69) / 12))), str = Float32Array.from({ length: p }, rnd), at = from + Math.round(s * .0035 * RATE); let old = 0;
+      for (let i = 0; at + i < N && at + i < stop + 400; i++) { const k = i % p, a = str[k]; str[k] = (a + old) * .4925; old = a; const g = (at + i > stop ? 1 - (at + i - stop) / 400 : 1) * (soft ? Math.min(1, i / 9000) : Math.min(1, i / 20)); out[at + i] += a * v * .2 * g; } }); });
+  return out; }
+function drums() { const o = new Float32Array(N), put = (t, len, f) => { const a = Math.round(t * RATE); for (let i = 0; i < len * RATE && a + i < N; i++) o[a + i] += f(i / RATE); };
+  for (let b = 0; b < 2; b++) { const at = (e) => (b * 8 + e) * HALF; for (const e of [0, 5]) put(at(e), .3, (t) => Math.sin(2 * Math.PI * (46 * t + 5.5 * (1 - Math.exp(-t * 26)))) * Math.exp(-t * 11) * .75); for (const e of [2, 6]) put(at(e), .18, (t) => (rnd() * .5 + Math.sin(2 * Math.PI * 185 * t) * .3) * Math.exp(-t * 24)); for (let e = 0; e < 8; e++) put(at(e), .05, (t) => rnd() * .16 * Math.exp(-t * 80)); } return o; }
+const PAD = ui.state === 'no-beats', src = guitar(PAD), beat = drums();
+/* ---- finding beats: where the sound gets much louder within a hundredth of a second ---- */
+const HOP = 110; const FOUND = (() => { const n = Math.floor(N / HOP), e = Array.from({ length: n }, (_, i) => { let s = 0; for (let k = 0; k < 220; k++) s += (src[i * HOP + k] || 0) ** 2; return Math.log10(1e-4 + s / 220); }), rise = e.map((v, i) => v - Math.min(e[Math.max(0, i - 2)], e[Math.max(0, i - 4)] ?? v, i < 3 ? -4 : 9)), out = [];
+  /* the clearest first; nothing else within 90 ms of it */
+  for (const [k, i] of rise.map((v, i) => [v, i]).filter(([v]) => v > .08).sort((p, q) => q[0] - p[0])) { const t = i * HOP / RATE; if (out.every((o) => Math.abs(o.src - t) > .09)) out.push({ src: t, k }); } return out.sort((p, q) => p.src - q.src); })();
+const rise1 = Math.max(.1, ...FOUND.slice(1).map((f) => f.k));
+/* ---- pins: src is the place in the recording, at the place where it is heard now ---- */
+let pins = [], on = null, no = 0, sens = ui.state === 'too-many' ? 100 : 55, C = null;
+const mk = (s, at = s, own) => ({ id: ++no, src: s, at, own }), sorted = () => pins.sort((a, b) => a.src - b.src);
+const grid = (t) => Math.round(t / HALF) * HALF, off = (p) => Math.round((p.at - grid(p.at)) * 1000), moved = (p) => Math.abs(p.at - p.src) > .002, isOff = (p) => Math.abs(off(p)) > 20;
+function find() { const lim = PAD ? 9 : rise1 * (1 - sens / 100) * .9 + .06, keep = pins.filter((p) => moved(p) || p.own), old = pins; pins = keep.concat(FOUND.filter((f, i) => (i === 0 && !PAD || f.k > lim) && !keep.some((p) => Math.abs(p.src - f.src) < .05)).map((f) => old.find((p) => p.src === f.src) || mk(f.src)));
+  sorted(); pins = pins.filter((p, i) => moved(p) || p.own || (!i || p.at > pins[i - 1].at + .03) && (!pins[i + 1] || p.at < pins[i + 1].at - .03)); if (!pins.some((p) => p.id === on)) on = null; }
+const ends = () => [{ src: 0, at: 0 }, ...pins.filter((p) => p.src > .004), { src: LEN, at: LEN }];
+/* where a place in the result comes from in the recording */
+const back = (t) => { const e = ends(); let i = 0; while (i < e.length - 2 && t >= e[i + 1].at) i++; return e[i].src + (t - e[i].at) / (e[i + 1].at - e[i].at) * (e[i + 1].src - e[i].src); };
+const near = (p) => { const e = ends(), i = e.findIndex((x) => x === p); return i < 0 ? [{ src: 0, at: 0 }, ends()[1]] : [e[i - 1], e[i + 1]]; };
+const worst = (p) => { const [a, b] = near(p); return Math.max((p.at - a.at) / (p.src - a.src || 1), (b.at - p.at) / (b.src - p.src || 1)); };
+/* ---- stretching: small overlapping pieces, the attack of each beat kept as it was played, so that the pitch stays ---- */
+function stretch() { const out = new Float32Array(N), sum = new Float32Array(N), W = 1024, H = 256, e = ends(), win = Float32Array.from({ length: W }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / W)); let last = null;
+  for (let o = -W / 2; o < N; o += H) { const mid = clamp((o + W / 2) / RATE, 0, LEN - .001); let i = 0; while (i < e.length - 2 && mid >= e[i + 1].at) i++; const a = e[i], b = e[i + 1], in1 = mid - a.at, held = Math.min(.045, (b.src - a.src) * .4, (b.at - a.at) * .4), s = in1 < held ? a.src + in1 : a.src + held + (in1 - held) / (b.at - a.at - held) * (b.src - a.src - held); let q = Math.round(s * RATE - W / 2);
+    if (last !== null && in1 >= held && Math.abs((b.at - b.src) - (a.at - a.src)) > .001) { let best = -1e9, bq = q; for (let d = -170; d <= 170; d += 5) { let c = 0; for (let k = 0; k < W - H; k += 12) c += (src[last + H + k] || 0) * (src[q + d + k] || 0); if (c > best) { best = c; bq = q + d; } } q = bq; }
+    last = q; for (let k = 0; k < W; k++) { const x = o + k; if (x < 0 || x >= N) continue; out[x] += (src[q + k] || 0) * win[k]; sum[x] += win[k]; } }
+  for (let i = 0; i < N; i++) out[i] /= Math.max(.2, sum[i]); return out; }
+/* ---- playing: one round of two bars, again and again ---- */
+let playing = false, t0 = 0, at = 0, node = null, dnode = null, dg = null, raf = 0;
+const pos = () => playing ? ((performance.now() - t0) / 1000) % LEN : at;
+const buf = (d) => { const b = C.createBuffer(1, N, RATE); b.copyToChannel(d, 0); return b; };
+function start(p) { if (!C) try { C = new (window.AudioContext || window.webkitAudioContext)(); dg = C.createGain(); dg.connect(C.destination); } catch { return; } C.resume?.(); node?.stop(); dnode?.stop(); node = C.createBufferSource(); node.buffer = buf(stretch()); dnode = C.createBufferSource(); dnode.buffer = buf(beat); dg.gain.value = $('drums').checked ? 1 : 0; node.connect(C.destination); dnode.connect(dg); for (const n of [node, dnode]) { n.loop = true; n.start(0, p); } }
+function play() { playing = true; t0 = performance.now() - at * 1000; start(at); face(); tick(); }
+function pause() { at = pos(); playing = false; node?.stop(); dnode?.stop(); node = dnode = null; cancelAnimationFrame(raf); face(); line(); }
+const tick = () => { if (!playing) return; line(); raf = requestAnimationFrame(tick); };
+let wait = 0; const heard = () => { if (!playing) return; clearTimeout(wait); wait = setTimeout(() => playing && start(pos()), 60); };
+const PAUSE = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3" height="12" rx=".5"/><rect x="12" y="4" width="3" height="12" rx=".5"/></svg>';
+const face = () => { $('play').innerHTML = `${playing ? PAUSE : ui.icon('play')}<span>${playing ? 'Pause' : 'Play'}</span>`; };
+$('play').onclick = () => playing ? pause() : play(); $('drums').onchange = () => { if (dg) dg.gain.value = $('drums').checked ? 1 : 0; };
+/* ---- drawing ---- */
+let wide = 1000; const x = (t) => t / LEN * wide;
+const line = () => { const p = pos(); $('now').style.left = x(p) + 'px'; if (playing) { const w = $('wave'), v = x(p) - w.scrollLeft; if (v < 0 || v > w.clientWidth * .95) w.scrollLeft = x(p) - 30; } };
+function paint() { const cv = $('cv'), d = Math.min(2, devicePixelRatio || 1), w = Math.round(wide), h = 268, g = cv.getContext('2d'), css = getComputedStyle(document.documentElement), col = (v) => { const s = document.createElement('i'); s.style.color = v; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; };
+  if (cv.width !== w * d) { cv.width = w * d; cv.height = h * d; } g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
+  for (let e = 0; e < 16; e++) { g.fillStyle = col(e % 2 ? 'var(--line)' : 'var(--line-field)'); g.fillRect(Math.round(x(e * HALF)), e % 2 ? 26 : 0, 1, h); }
+  /* a part that is stretched is drawn over a tint, so that it is seen what one pull touches */
+  const e = ends(); for (let i = 0; i < e.length - 1; i++) { const r = (e[i + 1].at - e[i].at) / (e[i + 1].src - e[i].src); if (Math.abs(r - 1) > .02) { g.fillStyle = col('var(--wash-accent)'); g.fillRect(x(e[i].at), 26, x(e[i + 1].at) - x(e[i].at), h); } }
+  g.fillStyle = col('var(--c2)'); const mid = 140; for (let i = 0; i < w; i++) { const a = Math.floor(back(i / w * LEN) * RATE), b = Math.max(a + 24, Math.floor(back((i + 1) / w * LEN) * RATE)); let lo = 0, hi = 0; for (let k = a; k < b; k += 2) { const v = src[k] || 0; if (v < lo) lo = v; if (v > hi) hi = v; } g.fillRect(i, mid - hi * 118, 1, Math.max(1, (hi - lo) * 118)); } }
+const late = (p) => { const o = off(p); return Math.abs(o) <= 3 ? 'On the beat' : `${Math.abs(o)} ms ${o > 0 ? 'late' : 'early'}`; }, where = (t) => { const e = Math.round(t / HALF); return `bar ${Math.floor(e / 8) % 2 + 1}, beat ${Math.floor(e % 8 / 2) + 1}${e % 2 ? ' and' : ''}`; };
+function draw(focus) { const fo = focus || $('pins').contains(document.activeElement);
+  $('pins').innerHTML = pins.map((p, i) => `<button type="button" class="pin${p.id === on ? ' is-on' : ''}${isOff(p) ? ' is-off' : ''}${x(p.at) < 60 ? ' is-start' : x(p.at) > wide - 60 ? ' is-stop' : ''}" data-i="${p.id}" role="slider" aria-label="Pin ${i + 1}, ${where(p.at)}" aria-valuenow="${off(p)}" aria-valuemin="-150" aria-valuemax="150" aria-valuetext="${late(p)}" style="left:${x(p.at)}px"><b>${late(p)}</b></button>`).join('') + pins.filter((p) => p.id === on && moved(p)).map((p) => `<i class="was" style="left:${x(p.src)}px"></i>`).join('');
+  const p = pins.find((q) => q.id === on), n = pins.filter(isOff).length, w = p && worst(p);
+  $('sum').textContent = !pins.length ? '' : n ? `${n} of ${pins.length} beats are out of time` : `All ${pins.length} beats are in time`; $('tidy').disabled = !n; $('none').hidden = pins.length > 0; $('sens-t').textContent = pins.length; $('sens').disabled = PAD;
+  $('one').innerHTML = p ? `<b>${late(p)}</b><br><span class="ui-small ${w > 1.5 ? '' : 'ui-muted'}">${w > 1.5 ? ui.icon('alert', 'sm') + ` Stretched to ${Math.round(w * 100)}%: may sound blurred` : moved(p) ? `Moved by ${Math.abs(Math.round((p.at - p.src) * 1000))} ms` : where(p.at)[0].toUpperCase() + where(p.at).slice(1)}</span>` : '<span class="ui-muted">Choose a pin, or pull one</span>';
+  $('snap').disabled = !p || Math.abs(off(p)) <= 1; $('del').disabled = !p; paint(); line(); if (fo && p) $('pins').querySelector(`[data-i="${on}"]`)?.focus({ preventScroll: true }); }
+const past = []; const keep = (s = JSON.stringify(pins)) => { past.push(s); $('undo').disabled = false; }; $('undo').disabled = true;
+$('undo').onclick = () => { if (!past.length) return; pins = JSON.parse(past.pop()); if (!pins.some((p) => p.id === on)) on = null; $('undo').disabled = !past.length; draw(); heard(); ui.say('Undone'); };
+/* a pin stops 30 ms before its neighbour; near a beat it holds on to it */
+function put(p, t, hold) { const [a, b] = near(p); if (hold && Math.abs(t - grid(t)) < 9 / wide * LEN) t = grid(t); p.at = clamp(t, a.at + (a.src === 0 && !pins.includes(a) ? 0 : .03), b.at - .03); }
+let D = null; const pins$ = $('pins');
+pins$.addEventListener('pointerdown', (e) => { const b = e.target.closest('.pin'); if (!b || e.button) return; const p = pins.find((q) => q.id === +b.dataset.i), first = on !== p.id; on = p.id; D = { p, x: e.clientX, o: p.at, was: JSON.stringify(pins) }; draw(); const n = pins$.querySelector(`[data-i="${on}"]`); n.focus({ preventScroll: true }); if (e.pointerType === 'touch' && first) { D = null; return; } $('in').setPointerCapture(e.pointerId); e.preventDefault(); });
+$('in').addEventListener('pointermove', (e) => { if (!D) return; const dx = e.clientX - D.x; if (!D.go && Math.abs(dx) < 3) return; D.go = true; put(D.p, D.o + dx / wide * LEN, !e.altKey); draw(); });
+const drop = () => { if (D?.go) { keep(D.was); heard(); ui.say(late(D.p)); } D = null; }; $('in').addEventListener('pointerup', drop); $('in').addEventListener('pointercancel', () => { if (D?.go) { pins = JSON.parse(D.was); draw(); } D = null; });
+const timeAt = (e) => clamp((e.clientX - $('cv').getBoundingClientRect().left) / wide * LEN, 0, LEN - .01);
+$('cv').onclick = (e) => { at = timeAt(e); if (playing) { t0 = performance.now() - at * 1000; start(at); } line(); }; $('cv').ondblclick = (e) => addAt(timeAt(e));
+function addAt(t) { if (pins.some((p) => Math.abs(p.at - t) < .035)) return ui.toast('There is a pin here already'); keep(); const p = mk(back(t), t, true); pins.push(p); sorted(); on = p.id; draw(true); }
+$('add').onclick = () => addAt(clamp(pos(), .02, LEN - .04));
+function remove() { const p = pins.find((q) => q.id === on), i = pins.indexOf(p); if (!p) return; keep(); pins.splice(i, 1); on = pins[Math.min(i, pins.length - 1)]?.id ?? null; draw(true); heard(); ui.say('Pin removed. The sound there goes back to how it was played.'); }
+$('del').onclick = remove; $('snap').onclick = () => { const p = pins.find((q) => q.id === on); keep(); put(p, grid(p.at)); draw(); heard(); };
+$('tidy').onclick = () => { const n = pins.filter(isOff).length; keep(); const used = new Set(); for (const p of pins) { const g = grid(p.at); if (!used.has(Math.round(g / HALF)) && g < LEN - .01 && Math.abs(p.at - g) < HALF * .42) { used.add(Math.round(g / HALF)); p.at = g; } } for (let i = 1; i < pins.length; i++) if (pins[i].at <= pins[i - 1].at + .02) pins[i].at = pins[i - 1].at + .03; draw(); heard(); ui.toast(`${n} beats pulled into time`, { action: 'Undo', onAction: () => $('undo').click() }); };
+$('sens').oninput = () => { sens = +$('sens').value; find(); draw(); };
+pins$.addEventListener('keydown', (e) => { const p = pins.find((q) => q.id === +e.target.closest('.pin')?.dataset.i); if (!p) return; const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && !e.metaKey && !e.ctrlKey) { e.preventDefault(); if (!e.repeat) keep(); on = p.id; put(p, p.at + d * (e.shiftKey ? .02 : .005)); draw(); heard(); } if (e.key === 'Enter') { e.preventDefault(); on = p.id; draw(); $('snap').click(); draw(true); } if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); on = p.id; remove(); } });
+pins$.addEventListener('focusin', (e) => { const i = +e.target.dataset.i; if (i && i !== on && !D) { on = i; draw(); const w = $('wave'), v = x(pins.find((p) => p.id === i).at); if (v < w.scrollLeft + 40 || v > w.scrollLeft + w.clientWidth - 40) w.scrollLeft = v - w.clientWidth / 2; } });
+document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.target.closest('input, button:not(.pin), .ui-popover')) { e.preventDefault(); $('play').click(); } });
+$('rule').innerHTML = '';
+const size = () => { wide = Math.max($('wave').clientWidth, 860); $('in').style.width = wide + 'px'; $('rule').innerHTML = Array.from({ length: 8 }, (_, i) => `<span class="${i % 4 ? '' : 'is-bar'}" style="left:${x(i * BEAT)}px">${i % 4 ? `${Math.floor(i / 4) + 1}.${i % 4 + 1}` : `Bar ${i / 4 + 1}`}</span>`).join(''); draw(); };
+find(); $('sens').value = sens; const pick = (e) => pins.find((p) => Math.abs(p.src - e * HALF) < .1);
+if (ui.state === 'default') on = pick(8)?.id; if (ui.state === 'in-time') { for (const p of pins) p.at = grid(p.at); on = pick(3)?.id; } if (ui.state === 'pulled-too-far') { const p = pick(8); on = p.id; p.at = 9.55 * HALF; } if (ui.state === 'too-many') on = null;
+face(); let last = 0; new ResizeObserver(() => { if ($('wave').clientWidth !== last) { last = $('wave').clientWidth; size(); if (last < 700 && on) $('wave').scrollLeft = x(pins.find((p) => p.id === on).at) - last / 2; } }).observe($('wave')); hf?.on?.('theme', paint);
+</script>
+</body>
+</html>

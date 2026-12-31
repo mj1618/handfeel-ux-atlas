@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-02-15">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earnings calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1120px; width: 100%; margin-inline: auto; gap: var(--sp-6); } .page > * { min-width: 0; }
+  h1, h2, h3, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  /* this option */
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); } .top > * { max-width: 100%; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; }
+  .wk { display: flex; align-items: center; gap: var(--sp-2); } .wk b { min-width: 10.5em; text-align: center; }
+  .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line-press); } .grid > section { padding: var(--sp-3) var(--sp-3) var(--sp-5); border-left: 1px solid var(--line); min-width: 0; min-height: 420px; } .grid > section:first-child { border-left: 0; } .grid h2 { font-size: var(--fs-14); line-height: 24px; margin-bottom: var(--sp-2); } .grid .is-today h2 { color: var(--accent); }
+  .when { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-regular); margin-top: var(--sp-3); }
+  .co { display: grid; width: 100%; padding: 8px 10px; margin-top: 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; } .co:hover { background: var(--wash-1); } .co b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .co small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .co.is-mine { background: var(--wash-accent); } .co .bad { color: var(--bad); } .co .good { color: var(--good); }
+  .list { display: grid; gap: var(--sp-5); } .list h2 { font-size: var(--fs-16); line-height: 24px; } .list .co { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-3); align-items: center; } .list .co .end { grid-column: 2; grid-row: 1 / span 2; text-align: right; } .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); } .key i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 1px solid var(--line-press); } .key i.m { background: var(--wash-accent); }
+  .dr { display: grid; gap: var(--sp-5); } .dr > * { min-width: 0; } .dr h3 { font-size: var(--fs-14); line-height: 20px; margin-bottom: 4px; }
+  .top .ui-segment button { white-space: nowrap; }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .grid > section { border-left: 0; min-height: 0; border-top: 1px solid var(--line); padding-inline: 0; } #as { display: none; } .wk { width: 100%; justify-content: space-between; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#page"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">P</span>Priya, personal</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x">Payments</a><a class="ui-tab" href="#x">Cards</a><a class="ui-tab" href="#page" aria-current="page">Investments</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">PN</span><span>Priya</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">P</span><span class="ui-truncate">Priya, personal</span><span class="ui-avatar ui-avatar--sm ui-avatar--3" style="margin-right:8px">PN</span></div>
+<main class="ui-page page" id="page">
+  <div class="top"><div><h1>Results calendar</h1><p class="ui-muted" id="next"></p></div><button class="ui-btn" type="button" id="cal"><i data-ui-icon="calendar"></i>Add to my calendar</button></div>
+  <div class="top"><span class="ui-segment" role="group" aria-label="Whose results" id="who"></span><div class="wk"><button class="ui-btn ui-btn--icon" type="button" id="prev" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><b id="wk" aria-live="polite"></b><button class="ui-btn ui-btn--icon" type="button" id="nextw" aria-label="Week after"><i data-ui-icon="chevron-right"></i></button></div><span class="ui-segment" role="group" aria-label="Show as" id="as"><button type="button" aria-pressed="true" data-value="week">Week</button><button type="button" aria-pressed="false" data-value="list">List</button></span></div>
+  <div id="out"></div>
+  <p class="ui-small ui-muted key"><span><i class="m"></i>You hold it</span><span>Times are Sydney time. Funds do not report results. Example data, not financial advice.</span></p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body dr" id="one-b"></div></dialog>
+<script>
+const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, S = ui.state, T0 = ui.date.today(), D = n => ui.date.addDays(T0, n), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MO = ui.date.MONTHS, dm = d => `${d.getDate()} ${MO[d.getMonth()].slice(0, 3)}`, full = d => `${DAY[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}`, c = n => n >= 100 ? '$' + (n / 100).toFixed(2) : n.toFixed(n % 1 ? 1 : 0) + 'c';
+/* name, code, day from today (Monday), time, hold (units) or 1 for followed, date is certain, expected profit per share in cents, last time, reported [profit, price move], price */
+const L = [
+  ['Copperline Mining', 'CPB', 0, '8:30 am', 'f', 1, 71, 84, [68.5, -3.4], 27.6], ['Oakhurst Property Trust', 'OAK', 0, '9:15 am', 'f', 1, 6.2, 6, [6.4, 1.2], 2.31], ['Bellweather Telecommunications and Media Holdings', 'BWT', 0, '4:30 pm', '', 1, 11, 10.5, null, 4.07],
+  ['Coastline Bank', 'CLB', 1, '7:30 am', 150, 1, 118, 112, null, 31.2], ['Brightwater Foods', 'BWF', 1, '8:45 am', '', 1, 23, 25, null, 9.1], ['Harlan Insurance', 'HIN', 1, '4:15 pm', '', 1, 44, 41, null, 18.75],
+  ['Ridgeway Energy', 'REN', 2, '4:20 pm', 300, 1, 27, 31, null, 9.85], ['Tallow Creek Foods', 'TCF', 2, '8:15 am', 'f', 1, 52, 49, null, 18.42], ['Pinnacle Rail', 'PNR', 2, '9:00 am', '', 1, 36, 33, null, 12.4], ['Lakeside Retail Group', 'LRG', 2, '9:30 am', '', 0, 15, 17, null, 5.65],
+  ['Meridian Freight', 'MDF', 3, '8:20 am', 'f', 1, 19, 22, null, 6.48], ['Sunfield Solar', 'SFS', 3, '5:00 pm', 'f', 0, 4, 2.5, null, 3.94], ['Corvane Health', 'CVH', 3, '8:30 am', '', 1, 61, 55, null, 24.8],
+  ['Harbour Gas Networks', 'HGN', 4, '8:00 am', 'f', 1, 33, 32, null, 11.26], ['Summit Timber', 'SMT', 4, '4:45 pm', '', 0, 12, 14, null, 3.3],
+  ['Northlight Software', 'NLS', 8, '4:30 pm', 2100, 0, 164, 141, null, 14.2], ['Warehouse and office property trust, Australia and New Zealand', 'WOP', 10, '8:30 am', 90, 1, 41, 40, null, 17.4], ['Greyfield Water', 'GFW', 9, '8:30 am', '', 1, 17, 16, null, 6.2], ['Tern Airlines', 'TRN', 10, '9:00 am', '', 0, 29, 12, null, 7.7],
+  ['Alderton Mills', 'ALM', 15, '8:30 am', '', 1, 8, 7.5, null, 1.95], ['Kestrel Bank', 'KSB', -4, '7:30 am', '', 1, 97, 95, [101, 2.2], 28.9], ['Dunmore Steel', 'DMS', -5, '8:30 am', '', 1, 38, 45, [33, -5.1], 13.6]
+].map(([n, k, d, t, own, sure, exp, last, got, p]) => ({ n, k, d, t, hold: +own || 0, follow: own === 'f', sure, exp, last, got, p, late: t.endsWith('pm') }));
+const bell = new Set(['CLB', 'REN']); let who = S === 'all-companies' ? 'all' : S === 'only-held' ? 'hold' : 'mine', wk = S === 'quiet-week' ? 2 : S === 'next-week' ? 1 : 0, as = S === 'as-list' ? 'list' : 'week';
+const mine = x => who === 'all' || x.hold || who === 'mine' && x.follow, mins = t => { const [, h, m, p] = t.match(/(\d+):(\d+) (\w)/); return (h % 12 + (p === 'p' ? 12 : 0)) * 60 + +m; };
+const WHO = [['hold', 'Held'], ['mine', 'Held or followed'], ['all', 'All']];
+const beat = x => { const d = (x.got[0] / x.exp - 1) * 100; return Math.abs(d) < 1 ? 'As expected' : d > 0 ? 'Above expected' : 'Below expected'; }, move = n => `${n > 0 ? '+' : '−'}${Math.abs(n).toFixed(1)}%`;
+const card = x => { const sub = [x.hold ? `You hold ${x.hold.toLocaleString('en-AU')}` : x.follow && who === 'all' ? 'You follow' : ''].filter(Boolean).join(), end = x.got ? `<span class="${x.got[0] < x.exp ? 'bad' : 'good'}">${beat(x)}</span>, share ${move(x.got[1])}` : x.sure ? x.t : 'Day not certain'; return `<button class="co${x.hold ? ' is-mine' : ''}" type="button" data-k="${x.k}"><b>${E(x.n)}</b>${as === 'list' ? `${sub ? `<small>${sub}</small>` : ''}<small class="end">${end}</small>` : `${sub ? `<small>${sub}</small>` : ''}<small>${end}</small>`}</button>`; };
+function draw() {
+  $('#who').innerHTML = WHO.map(([k, t]) => `<button type="button" data-value="${k}" aria-pressed="${k === who}">${t}</button>`).join(''); $$('#as button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === as));
+  const a = D(wk * 7), z = D(wk * 7 + 4), l = L.filter(x => mine(x) && x.d >= wk * 7 && x.d < wk * 7 + 5).sort((p, q) => p.d - q.d || mins(p.t) - mins(q.t)); $('#wk').textContent = wk ? `${dm(a)} to ${dm(z)}` : `This week, ${a.getDate()} to ${dm(z)}`; $('#prev').disabled = wk === -1; $('#nextw').disabled = wk === 2;
+  const nx = L.filter(x => x.hold && !x.got && x.d >= 0).sort((p, q) => p.d - q.d)[0]; $('#next').innerHTML = `Next of yours: <b>${E(nx.n)}</b>, ${nx.d === 1 ? 'tomorrow' : full(D(nx.d))}, ${nx.late ? 'after' : 'before'} trading`;
+  const day = i => { const d = wk * 7 + i, t = l.filter(x => x.d === d), part = (late, w) => { const p = t.filter(x => x.late === late); return p.length ? `<h3 class="when">${w}</h3>${p.map(card).join('')}` : ''; }; if (as === 'list' && !t.length) return ''; return `<section${d === 0 ? ' class="is-today"' : ''}><h2>${as === 'list' ? full(D(d)) : `${DAY[i + 1].slice(0, 3)} ${dm(D(d))}`}${d === 0 ? ', today' : ''}</h2>${part(false, 'Before trading') + part(true, 'After trading') || '<p class="ui-small ui-muted">None</p>'}</section>`; };
+  if (!l.length) { const f = L.filter(x => mine(x) && x.d > wk * 7 + 4).sort((p, q) => p.d - q.d)[0]; $('#out').innerHTML = `<div class="ui-empty">${ui.icon('calendar')}<h3>No results this week${who === 'all' ? '' : ' from yours'}</h3><p>${f ? `The next is ${E(f.n)} on ${full(D(f.d))}.` : who === 'all' ? 'Most companies report in February and August.' : 'Look at all companies, or go back a week.'}</p><div class="ui-empty__actions">${who === 'all' ? '' : '<button class="ui-btn" type="button" data-all>Show all companies</button>'}<button class="ui-btn" type="button" data-now>This week</button></div></div>`; }
+  else $('#out').innerHTML = `<div class="${as === 'list' ? 'list' : 'grid'}">${[0, 1, 2, 3, 4].map(day).join('')}</div>`;
+}
+function one(k, by) { const x = L.find(y => y.k === k), past = [x.last, x.last * .94, x.last * .97, x.last * .9], was = [2.1, -1.4, .3, 3.2], when = ['Aug 2026', 'Feb 2026', 'Aug 2025', 'Feb 2025']; $('#one-t').textContent = x.n;
+  $('#one-b').innerHTML = `<dl class="ui-dl ui-dl--start"><dt>Results</dt><dd><b>${full(D(x.d))}</b><br>${x.t}, ${x.late ? 'after' : 'before'} trading</dd><dt>Date</dt><dd>${x.sure ? 'Confirmed by the company' : 'Not confirmed. Guessed from last year'}</dd>${x.hold ? `<dt>You hold</dt><dd>${x.hold.toLocaleString('en-AU')}, worth ${ui.money(x.hold * x.p)}</dd>` : ''}${x.got ? `<dt>Profit per share</dt><dd><b>${c(x.got[0])}</b>, expected ${c(x.exp)}</dd><dt>Share after it</dt><dd>${move(x.got[1])}</dd>` : `<dt>Expected profit</dt><dd>${c(x.exp)} a share, last time ${c(x.last)}</dd>`}</dl>
+    ${x.got ? '' : `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="bell"${bell.has(k) ? ' checked' : ''}><span class="ui-choice__text"><span>Tell me</span><span class="ui-small ui-muted">The evening before, and when the results are out</span></span></label>`}
+    <div><h3>The last four</h3><table class="ui-table ui-table--compact"><thead><tr><th>Results</th><th class="is-num">Profit per share</th><th class="is-num">Share that day</th></tr></thead><tbody>${past.map((p, i) => `<tr><td>${when[i]}</td><td class="is-num">${c(+p.toFixed(1))}</td><td class="is-num">${move(was[i])}</td></tr>`).join('')}</tbody></table></div>`;
+  const b = $('#bell'); if (b) b.onchange = () => { b.checked ? bell.add(k) : bell.delete(k); ui.toast(b.checked ? `We tell you on ${full(D(x.d - 1))}` : 'No message for this one'); }; ui.open('one', by); }
+$('#out').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) one(b.dataset.k, b); if (e.target.closest('[data-all]')) { who = 'all'; draw(); $('#who [aria-pressed="true"]').focus(); } if (e.target.closest('[data-now]')) { wk = 0; draw(); $('#nextw').focus(); } });
+$('#who').addEventListener('ui:change', e => { who = e.detail.value; draw(); $('#who [aria-pressed="true"]').focus(); }); $('#as').addEventListener('ui:change', e => { as = e.detail.value; draw(); });
+$('#prev').onclick = () => { wk--; draw(); if (wk === -1) $('#nextw').focus(); }; $('#nextw').onclick = () => { wk++; draw(); if (wk === 2) $('#prev').focus(); };
+$('#cal').onclick = () => ui.toast(`${L.filter(x => x.hold).length} dates of shares you hold go into your calendar and move with the company’s date`, { kind: 'good' });
+draw(); if (S === 'company-open') setTimeout(() => one('CLB', $('[data-k="CLB"]')), 80);
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#x"]'); if (a) { e.preventDefault(); ui.toast('Only Investments is built in this example'); } });
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 See whether the machines make good parts at the right speed, and what costs the most time or quality.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: OEE dashboard, overall equipment effectiveness, manufacturing dashboard, shop floor dashboard, downtime dashboard, SPC chart, control chart, Shewhart chart, process behaviour chart, Levey-Jennings chart, quality dashboard.
+8 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: OEE dashboard, overall equipment effectiveness, manufacturing dashboard, shop floor dashboard, downtime dashboard, SPC chart, control chart, Shewhart chart, process behaviour chart, Levey-Jennings chart, quality dashboard, production counter, target against actual, target vs actual, production scoreboard, plan versus actual board, hourly production board, shift counter.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,11 +16,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you measure parts: height, weight, temperature: **Control chart, average and spread** (`control-chart`). It tells chance from a real change, for the average and for the spread.
 - If you count good and faulty parts: **Share faulty chart (p chart)** (`faulty-share-chart`). The limits follow the number checked, so a small day does not raise a false alarm.
 - If a slow drift costs you money before a limit is broken: **Running sum chart (CUSUM)** (`running-sum-chart`). Small differences add up, and it names the time the drift began.
+- If the people at the line should see during the shift how it is going: **Made against plan by now (production counter)** (`made-against-plan-by-now`). Made and should-be stand side by side, large enough for the whole hall.
 
 ## Compare
 
 | Option | Question it answers | Looked at | Needs | You act by | On a phone |
 |---|---|---|---|---|---|
+| Made against plan by now (production counter) | Are we on plan right now? | All day, from afar | A counter and a plan | Speeding up, adding scrap | Very good: two numbers |
 | OEE dashboard with three rings | How good was the shift? | After each shift | Time, count, faults | Opening the weakest part | Good: rings in a row |
 | Control chart, average and spread | Is the process steady? | At every sample | Five measured parts | Stopping, noting the cause | Fair: 23 points fit |
 | Machine status board, OEE by machine | What stands still now? | All day | A signal per machine | Giving the reason | Good: strip under the name |
@@ -31,37 +33,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. OEE dashboard with three rings (`oee-dashboard`)
+### 1. Made against plan by now (production counter) (`made-against-plan-by-now`)
+
+Two huge numbers for the hall: how many are made, how many should be by now, and how far behind. Best for: A screen above one line, read from 20 metres away by the people who work there, during the shift. Avoid when: Every order has another speed and nobody keeps the plan up to date. A wrong target is worse than none.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/made-against-plan-by-now.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/made-against-plan-by-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/made-against-plan-by-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/made-against-plan-by-now.html)
+
+### 2. OEE dashboard with three rings (`oee-dashboard`)
 
 One large OEE figure = available × speed × quality, each a ring you can open. Best for: Shift leads and plant managers, at the end of a shift and for one line. Avoid when: Several machines need watching at once, or stops have no reasons yet.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/oee-dashboard.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/oee-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/oee-dashboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/oee-dashboard.html)
 
-### 2. Control chart, average and spread (`control-chart`)
+### 3. Control chart, average and spread (`control-chart`)
 
 Each sample as a point between limits; a point outside, or eight on one side, is marked. Best for: Measured values with samples through the shift: height, weight, temperature, torque. Avoid when: You count faults instead of measuring, or drifts are tiny.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/control-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/control-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/control-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/control-chart.html)
 
-### 3. Machine status board, OEE by machine (`machine-status-board`)
+### 4. Machine status board, OEE by machine (`machine-status-board`)
 
 A row per machine with its day as a strip; the stopped one is on top and asks why. Best for: Shift leads with three to thirty machines. Avoid when: Only one machine, or no live signal.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/machine-status-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/machine-status-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/machine-status-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/machine-status-board.html)
 
-### 4. Top losses ranked (Pareto) (`top-losses-ranked`)
+### 5. Top losses ranked (Pareto) (`top-losses-ranked`)
 
 Reasons for lost time, longest first, with a line under the three that matter. Best for: Weekly improvement meetings, maintenance, team leads. Avoid when: Most stops have no reason, then ask for those first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/top-losses-ranked.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/top-losses-ranked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/top-losses-ranked-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/top-losses-ranked.html)
 
-### 5. Loss waterfall (`loss-waterfall`)
+### 6. Loss waterfall (`loss-waterfall`)
 
 From planned time down to good boxes, each loss a falling step you can open. Best for: Morning meetings, reports, people who see OEE for the first time. Avoid when: Losses are tiny against the plan, then the steps cannot be compared.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/loss-waterfall.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/loss-waterfall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/loss-waterfall-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/loss-waterfall.html)
 
-### 6. Share faulty chart (p chart) (`faulty-share-chart`)
+### 7. Share faulty chart (p chart) (`faulty-share-chart`)
 
 Percent faulty each day between limits that widen when few parts were checked. Best for: Parts are only good or faulty, and the number checked changes. Avoid when: You can measure the part: a control chart sees trouble sooner.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/faulty-share-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/faulty-share-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/faulty-share-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/faulty-share-chart.html)
 
-### 7. Running sum chart (CUSUM) (`running-sum-chart`)
+### 8. Running sum chart (CUSUM) (`running-sum-chart`)
 
 Adds up small differences from the target, so a slow drift shows early and with its start. Best for: Tool wear, filling, dosing: small drifts that cost material. Avoid when: Nobody knows a target, or big sudden jumps are the only trouble.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/running-sum-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/running-sum-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/previews/running-sum-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/production-dashboards/running-sum-chart.html)
@@ -80,9 +87,10 @@ Adds up small differences from the target, so a slow drift shows early and with 
 - Too many alarm rules at once: each one adds false alarms.
 - Ranking people by the figures of their machine.
 - A large slice called Other. Ask for the reason while the crew is still there.
+- A target that counts on through the break. People then start the second half behind.
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Clinic and restaurant dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md)
+[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Clinic and restaurant dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=production-dashboards. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards.json

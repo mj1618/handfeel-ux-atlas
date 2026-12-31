@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cruise cabin on a deck plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; } :is(h1, h2, h3, p, ul) { margin: 0; } [tabindex="-1"]:is(h2):focus { outline: none; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 100vh; }
+  .main { min-width: 0; padding: var(--sp-5) var(--sp-6); display: grid; align-content: start; gap: var(--sp-5); }
+  .main h1 { font-size: var(--fs-20); line-height: 28px; } .main h2 { font-size: var(--fs-14); margin-bottom: var(--sp-2); }
+  .kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+  .kind { display: grid; gap: 2px; align-content: start; min-width: 0; padding: var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-float); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .kind:hover { background: var(--wash-1); } .kind[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .kind b { font-weight: var(--fw-strong); } .kind small { font-size: var(--fs-13); color: var(--text-muted); } .kind span { font-variant-numeric: tabular-nums; }
+  .ship { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: var(--sp-5); align-items: start; }
+  .decks { display: grid; gap: 3px; } .decks > * { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--sp-2); box-sizing: border-box; min-height: 44px; padding: 5px var(--sp-3); font: inherit; text-align: left; border-radius: 6px; }
+  .decks button { border: 1px solid var(--line-press); background: var(--surface-float); color: var(--text); cursor: pointer; font-weight: var(--fw-medium); } .decks button:hover { background: var(--wash-1); } .decks button[aria-pressed="true"] { background: var(--strong); color: var(--on-strong); border-color: var(--strong); }
+  .decks small { font-size: var(--fs-13); font-weight: 400; font-variant-numeric: tabular-nums; } .decks p { background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .planhead { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); justify-content: space-between; align-items: center; margin-bottom: var(--sp-2); } .planhead h2 { margin: 0; } .want { display: flex; flex-wrap: wrap; gap: 6px; }
+  .scroll { overflow-x: auto; padding: 2px; } .hull { display: grid; grid-template-columns: repeat(20, minmax(25px, 1fr)); grid-template-rows: 48px 14px 40px 40px 14px 48px; gap: 2px; padding: 10px 12px 10px 20px; border: 1.5px solid var(--line-field); border-radius: 130px 22px 22px 130px / 50% 22px 22px 50%; background: var(--surface); }
+  .cab, .lift { grid-column: var(--a) / span var(--w, 1); grid-row: var(--s); } .lift { display: grid; place-items: center; background: var(--surface-2); color: var(--text-muted); border-radius: 4px; font-size: var(--fs-12); }
+  .cab { min-width: 0; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--text-muted); font: 500 var(--fs-12)/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .cab.is-taken { background: var(--surface-2); border-color: transparent; cursor: default; } .cab.is-fit { background: var(--surface-float); border-color: var(--accent); color: var(--text); } .cab.is-fit:hover { background: var(--wash-accent); } .cab.is-on, .cab.is-on:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .cab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 1; }
+  .ends { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); padding: 6px 4px 0; } .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); margin-top: var(--sp-3); padding: 0; list-style: none; font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 6px; } .key i { width: 18px; height: 18px; border-radius: 4px; border: 1px solid var(--line); box-sizing: border-box; } .key .k1 { border-color: var(--accent); background: var(--surface-float); } .key .k2 { background: var(--primary); border-color: var(--primary); } .key .k3 { background: var(--surface-2); border-color: transparent; }
+  .side { border-left: 1px solid var(--line); padding: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-4); } .side h2 { font-size: var(--fs-20); line-height: 28px; } .side h3 { font-size: var(--fs-14); margin-bottom: 6px; }
+  .cut { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 3px var(--sp-2); font-size: var(--fs-13); align-items: stretch; } .cut > span { align-self: center; color: var(--text-muted); } .cut > div { min-height: 40px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 6px; background: var(--surface-2); } .cut > div.is-loud { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); } .cut .row { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 3px; padding: 0; background: none; } .row > span { display: grid; place-items: center; min-height: 40px; border-radius: 6px; background: var(--surface-2); color: var(--text-muted); text-align: center; line-height: 1.25; font-variant-numeric: tabular-nums; } .row > .me { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+  .sum { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); border-top: 1px solid var(--line); padding-top: var(--sp-3); } .sum b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
+  @media (max-width: 1080px) { .page { grid-template-columns: minmax(0, 1fr) 280px; } .main { padding: var(--sp-4); } .ship { grid-template-columns: minmax(0, 1fr); } .decks { grid-template-columns: repeat(4, minmax(0, 1fr)); } .decks p { display: none; } }
+  @media (max-width: 859px) {
+    .page { display: block; padding-bottom: 230px; } .main { gap: var(--sp-4); } .kinds { grid-template-columns: 1fr 1fr; } .kind .size { display: none; } .decks > * { padding: 5px 8px; min-height: 52px; flex-direction: column; align-items: flex-start; justify-content: center; }
+    .hull { grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1fr) minmax(0, 1fr) 12px minmax(0, 1fr); grid-template-rows: repeat(20, 44px); padding: 26px 10px 12px; border-radius: 50% 50% 22px 22px / 120px 120px 22px 22px; } .cab, .lift { grid-row: var(--a) / span var(--w, 1); grid-column: var(--p); } .cab { font-size: var(--fs-14); }
+    .ends { display: block; } .ends span + span { display: none; }
+    .side { position: fixed; z-index: 5; inset: auto 0 0; border: 0; border-top: 1px solid var(--line); background: var(--surface-float); box-shadow: var(--shadow); padding: var(--sp-3) var(--sp-4) var(--sp-4); gap: var(--sp-2); } .side h2 { font-size: var(--fs-16); line-height: 24px; } .side .wide { display: none; } .cut { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cut > span, .cut .row { display: none; } .cut > div { min-height: 36px; padding: 4px 8px; line-height: 1.25; } .sum { border: 0; padding: 0; } .sum b { font-size: var(--fs-16); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <main class="main">
+    <header><h1>Choose your cabin</h1><p class="ui-muted">Northern islands, 7 nights from Sat 16 January, 2 people</p></header>
+    <section><h2 id="h1">Kind of cabin, price for each person</h2><div class="kinds" id="kinds" role="radiogroup" aria-labelledby="h1"></div></section>
+    <div class="ship">
+      <section><h2>Deck</h2><div class="decks" id="decks"></div></section>
+      <section>
+        <div class="planhead"><h2 id="ph"></h2><div class="want" role="group" aria-label="Only show cabins"><button class="ui-btn ui-btn--sm ui-btn--toggle" data-w="quiet" aria-pressed="false">Cabins above and below</button><button class="ui-btn ui-btn--sm ui-btn--toggle" data-w="lift" aria-pressed="false">Near a lift</button></div></div>
+        <div class="scroll"><div class="hull" id="hull" role="group" aria-label="Deck plan. Arrow keys go to the next cabin."></div></div>
+        <div class="ends"><span>Front of the ship</span><span>Back</span></div>
+        <ul class="key"><li><i class="k1"></i><span id="k1"></span></li><li><i class="k2"></i>Your cabin</li><li><i></i>Free, another kind</li><li><i class="k3"></i>Taken</li></ul>
+      </section>
+    </div>
+  </main>
+  <aside class="side" id="side" aria-label="Your cabin"></aside>
+</div>
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], ic = ui.icon, money = (n) => `$${n.toLocaleString('en-AU')}`, phone = matchMedia('(max-width: 859px)');
+const KIND = { inside: ['Inside', 1190, '15 m², no window'], sea: ['Sea view', 1480, '17 m², window'], balcony: ['Balcony', 1940, '20 m², with 5 m² outside'], suite: ['Suite', 3260, '42 m², two rooms'] };
+/* What lies on the decks without cabins: from, to, name, may be loud. */
+const PLACES = { 10: [[1, 5, 'Gym, from 6 am', 1], [6, 13, 'Pool deck, until 10 pm', 1], [14, 20, 'Buffet, from 6:30 am', 1]], 5: [[1, 7, 'Theatre, until 11 pm', 1], [8, 13, 'Reception and shops', 0], [14, 20, 'Restaurant, until 10 pm', 1]] };
+const LIFTS = [6, 14], AWAY = 120;
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const CABINS = [9, 8, 7, 6].flatMap((d) => { const out = []; for (const s of [1, 3, 4, 6]) for (let a = 3; a <= 20; a++) { const outer = s === 1 || s === 6; if (!outer && LIFTS.includes(a)) continue; const suite = outer && d === 9 && a > 16; if (suite && a % 2 === 0) continue; const kind = !outer ? 'inside' : suite ? 'suite' : d === 6 || (d === 7 && a < 7) ? 'sea' : 'balcony'; out.push({ n: d * 1000 + (outer ? 100 : 200) + a * 2 + (s > 3 ? 1 : 0), d, s, a, w: suite ? 2 : 1, kind, free: rnd() < (kind === 'suite' ? .5 : .42) }); } return out; });
+const cab = (n) => CABINS.find((c) => c.n === n); [8122, 8124].forEach((n) => (cab(n).free = true)); cab(8126).free = false; cab(9120).free = true;
+let kind, deck, on, want, held, gone, any, cur = 8124;
+const over = (c, d) => { const p = PLACES[d]?.find(([a, b]) => c.a >= a && c.a <= b); return p ? { t: p[2], loud: p[3] } : { t: 'Cabins', loud: 0 }; };
+const doors = (c) => Math.min(...LIFTS.map((l) => Math.abs(l - c.a))), quiet = (c) => c.d < 9 && c.d > 6, okay = (c) => (!want.has('quiet') || quiet(c)) && (!want.has('lift') || doors(c) <= 3);
+const fits = (c) => c.free && c.kind === kind && okay(c), left = (k, d) => CABINS.filter((c) => c.free && c.kind === k && (!d || c.d === d) && okay(c)).length;
+const where = (c) => `${c.a < 7 ? 'front' : c.a < 15 ? 'middle' : 'back'} of the ship, ${c.s < 4 ? 'right' : 'left'} side`;
+function draw() {
+  $('#kinds').innerHTML = Object.entries(KIND).map(([k, [n, p, s]]) => `<button class="kind" role="radio" data-k="${k}" aria-checked="${k === kind}" tabindex="${k === kind ? 0 : -1}"><b>${n}</b><span>${money(p)}</span><small class="size">${s}</small><small>${left(k) ? `${left(k)} free` : 'None left'}</small></button>`).join('');
+  $('#decks').innerHTML = '<p>Deck 10<small>Pool, gym, buffet</small></p>' + [9, 8, 7, 6].map((d) => `<button data-d="${d}" aria-pressed="${d === deck}">Deck ${d}<small>${left(kind, d) || 'None'} free</small></button>`).join('') + '<p>Deck 5<small>Theatre, restaurant</small></p>';
+  $('#ph').textContent = `Deck ${deck}`; $('#k1').textContent = `Free, ${KIND[kind][0].toLowerCase()}`; $$('[data-w]').forEach((b) => b.setAttribute('aria-pressed', want.has(b.dataset.w)));
+  const here = CABINS.filter((c) => c.d === deck); if (!here.some((c) => c.n === cur)) cur = (here.find(fits) || here[0]).n;
+  $('#hull').innerHTML = here.map((c) => { const f = fits(c), me = c.n === on; return `<button class="cab ${me ? 'is-on' : !c.free ? 'is-taken' : f ? 'is-fit' : ''}" data-n="${c.n}" style="--a:${c.a};--s:${c.s};--p:${7 - c.s};--w:${c.w}" tabindex="${c.n === cur ? 0 : -1}" ${c.free ? `aria-pressed="${me}"` : 'aria-disabled="true"'} aria-label="Cabin ${c.n}, ${KIND[c.kind][0]}, ${me ? 'yours' : c.free ? 'free' : 'taken'}, ${where(c)}">${me || f ? c.n % 1000 : c.free ? '' : '×'}</button>`; }).join('') + LIFTS.map((a) => `<span class="lift" style="--a:${a};--s:3 / span 2;--p:3 / span 2" aria-hidden="true">Lift</span>`).join('');
+  side();
+}
+function side() {
+  const c = on && cab(on), note = gone ? `<div class="ui-alert ui-alert--warn" role="alert">${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Cabin ${gone} has just been taken</p><p>${on} is the nearest free one like it.</p></div></div>` : '';
+  if (any) { $('#side').innerHTML = `<div><h2 id="t" tabindex="-1">We choose your cabin</h2><p class="ui-muted">A ${KIND[kind][0].toLowerCase()} cabin on any deck. You get its number 3 days before you leave, and cannot change it.</p></div><div class="sum"><span>7 nights, 2 people</span><b>${money((KIND[kind][1] - AWAY) * 2)}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="names">Continue to names</button><button class="ui-btn ui-btn--link" data-go="self">Choose it myself</button>`; return; }
+  if (!c) { $('#side').innerHTML = `<div><h2 id="t" tabindex="-1">${left(kind, deck) ? 'Press a cabin on the plan' : `No ${KIND[kind][0].toLowerCase()} cabin ${left(kind) ? `on Deck ${deck}` : 'left'}`}</h2><p class="ui-muted">${left(kind, deck) ? 'You see what is above, below and beside it before you take it.' : left(kind) ? 'Look at a deck with free ones, or at another kind.' : want.size ? 'Take away a filter, or look at another kind.' : 'Another kind still has free cabins.'}</p></div>${left(kind) ? `<div class="wide"><h3>No favourite?</h3><p class="ui-small ui-muted" style="margin-bottom:8px">Let us choose one, for ${money(AWAY)} less each.</p><button class="ui-btn" data-go="any">Choose for me</button></div>` : want.size ? '<button class="ui-btn" data-go="clear">Clear filters</button>' : '<button class="ui-btn" data-go="balcony">Show balcony cabins</button>'}`; return; }
+  const up = over(c, c.d + 1), down = over(c, c.d - 1), next = (k) => CABINS.find((x) => x.d === c.d && x.s === c.s && x.a === c.a + k * c.w), n2 = (x, k) => (x ? `<span>${x.n}${x.free ? '' : '<br>Taken'}</span>` : `<span>${LIFTS.includes(c.a + k) && c.s > 1 && c.s < 6 ? 'Lift' : k < 0 ? 'Front' : 'Back'}</span>`), box = (o, t) => `<div class="${o.loud ? 'is-loud' : ''}">${o.loud ? ic('alert', 'sm') : ''}<span>${phone.matches ? `${t}: ` : ''}${o.t}</span></div>`;
+  $('#side').innerHTML = `${note}<div><h2 id="t" tabindex="-1">Cabin ${c.n}${held ? ' is held for you' : ''}</h2><p class="ui-muted">${held ? `Until 3:00 pm, while you fill in the names.` : `${KIND[c.kind][0]}, Deck ${c.d}, ${where(c)}.`}</p></div>
+  <section><h3 class="wide">What is around it</h3><div class="cut"><span>Deck ${c.d + 1}</span>${box(up, 'Above')}<span>Deck ${c.d}</span><div class="row">${n2(next(-1), -1)}<span class="me">${c.n}</span>${n2(next(1), 1)}</div><span>Deck ${c.d - 1}</span>${box(down, 'Below')}</div><p class="ui-small ui-muted wide" style="margin-top:8px">${up.loud || down.loud ? `You may hear the ${(up.loud ? up : down).t.split(',')[0].toLowerCase()} ${up.loud ? 'above' : 'below'}. ` : 'Cabins above and below: a quiet place. '}Lift ${doors(c) < 2 ? 'next door' : `${doors(c)} doors away`}.</p></section>
+  <div class="sum"><span>7 nights, 2 people</span><b>${money(KIND[c.kind][1] * 2)}</b></div>${held ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-go="names">Continue to names</button><button class="ui-btn ui-btn--link wide" data-go="free">Give it back</button>' : `<button class="ui-btn ui-btn--primary ui-btn--lg" data-go="hold">Hold cabin ${c.n}</button><p class="ui-small ui-muted wide">Kept for 20 minutes. Nothing to pay yet.</p>`}`;
+}
+function setKind(k) { kind = k; any = false; if (on && cab(on).kind !== k) on = null; if (!left(k, deck)) deck = [8, 7, 9, 6].find((d) => left(k, d)) || deck; held = false; gone = 0; draw(); }
+function pick(n) { const c = cab(n); cur = n; if (!c.free) { ui.toast(`Cabin ${n} is taken`); return; } const was = kind; kind = c.kind; on = n; held = false; gone = 0; any = false; draw(); $(`[data-n="${n}"]`).focus({ preventScroll: true }); ui.say(`Cabin ${n}. Above: ${over(c, c.d + 1).t}. Below: ${over(c, c.d - 1).t}. ${money(KIND[c.kind][1] * 2)}.`); if (was !== kind) ui.toast(`${n} is a ${KIND[kind][0].toLowerCase()} cabin, ${money(KIND[kind][1])} each`); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.k) { setKind(d.k); $(`[data-k="${d.k}"]`).focus(); } else if (d.d) { deck = +d.d; if (on && cab(on).d !== deck && !held) on = null; draw(); $(`[data-d="${d.d}"]`).focus(); } else if (d.w) { want.has(d.w) ? want.delete(d.w) : want.add(d.w); if (on && !okay(cab(on)) && !held) on = null; draw(); } else if (d.n) pick(+d.n);
+  else if (d.go === 'hold') { held = true; gone = 0; side(); $('#t').focus(); ui.settle($('#side')); } else if (d.go === 'free') { held = false; side(); $('#t').focus(); } else if (d.go === 'any') { any = true; on = null; draw(); $('#t').focus(); } else if (d.go === 'self') { any = false; draw(); $('#t').focus(); } else if (d.go === 'clear') { want.clear(); draw(); $('#t').focus(); } else if (d.go === 'balcony') { setKind('balcony'); $('#t').focus(); } else if (d.go === 'names') ui.toast('Next come the names of the travellers'); });
+$('#kinds').addEventListener('keydown', (e) => { const v = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!v) return; e.preventDefault(); const ks = Object.keys(KIND), k = ks[(ks.indexOf(kind) + v + 4) % 4]; setKind(k); $(`[data-k="${k}"]`).focus(); });
+$('#hull').addEventListener('keydown', (e) => { const v = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!v) return; e.preventDefault(); const mid = (x) => { const r = x.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, me = document.activeElement, [x, y] = mid(me); let best, score = 1e9; $$('.cab').forEach((c) => { if (c === me) return; const [a, b] = mid(c), f = (a - x) * v[0] + (b - y) * v[1], s = Math.abs((a - x) * v[1]) + Math.abs((b - y) * v[0]); if (f > 4 && f + s * 3 < score) { score = f + s * 3; best = c; } }); if (best) { me.tabIndex = -1; best.tabIndex = 0; cur = +best.dataset.n; best.focus(); } });
+phone.addEventListener('change', side);
+document.addEventListener('ui:state', () => { const s = ui.state; kind = 'balcony'; deck = 8; on = 8124; want = new Set(); held = s === 'held'; gone = 0; any = s === 'we-choose'; CABINS.forEach((c) => { if (c.kind === 'suite') c.free = s !== 'none-left' && c.a !== 19; }); cab(8124).free = true;
+  if (s === 'nothing-chosen' || any) on = null; if (s === 'under-the-pool') { deck = 9; on = 9120; } if (s === 'just-taken') { cab(8124).free = false; gone = 8124; on = 8122; } if (s === 'none-left') { kind = 'suite'; deck = 9; on = null; } if (s === 'quiet') { want.add('quiet').add('lift'); } draw(); });
+</script>
+</body>
+</html>

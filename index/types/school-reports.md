@@ -4,7 +4,7 @@
 See how a pupil, a class or the whole school is doing, and who needs help now.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: school admin dashboard, student performance report, report card, grade report, mastery grid, standards mastery grid, parent portal, early warning system, fee collection report, class progress, degree audit, degree progress, graduation requirements, what-if audit, credit check, student portfolio, e-portfolio, learning portfolio, showcase portfolio.
+9 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: school admin dashboard, student performance report, report card, grade report, mastery grid, standards mastery grid, parent portal, early warning system, fee collection report, class progress, degree audit, degree progress, graduation requirements, what-if audit, credit check, student portfolio, e-portfolio, learning portfolio, showcase portfolio, cohort analysis, course analytics, at-risk learners, drop-out report, learner retention report.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If parents have an app or a portal: **Parent dashboard** (`parent-dashboard`). What they must do comes first, then how the child is doing in words.
 - If students collect credits towards a degree or certificate: **What is still missing for the degree (degree audit)** (`what-is-missing-for-the-degree`). It counts every course against the rules and names what would fill the gaps.
 - If progress shows in the work itself, such as drawing, writing or projects: **Portfolio of student work** (`portfolio-of-student-work`). Early and late work side by side says more than two marks.
+- If courses run again and again, and people drop out of them: **Learners falling behind, by course and start group** (`learners-falling-behind`). It compares start groups, shows what came before people left, and who shows the same now. Not tested yet.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Parent dashboard | Parents | What do I have to do | One child, right now | Sign, pay, reply | Made for it |
 | What is still missing for the degree (degree audit) | Student and advisor | What is missing, until when | One student, whole degree | Plan courses, try another subject | Good: one column |
 | Portfolio of student work | Student, parents, teacher | What got better, seen in work | One student, chosen works | Choose, say why, comment | Good: works stay side by side |
+| Learners falling behind, by course and start group | Course leads, student support | Which group loses people, and why | All courses, all start groups | Write to those at risk | Good: grid, then one group |
 
 ## Options
 
@@ -73,6 +75,11 @@ The credits still missing in one figure, then each requirement with the courses 
 Works the student chose, early beside late, with why they chose them and what the teacher says. Best for: Art, writing, projects, primary school, and talks between parents and teachers. Avoid when: You need marks to compare. Use the report card.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/portfolio-of-student-work.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/previews/portfolio-of-student-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/previews/portfolio-of-student-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/portfolio-of-student-work.html)
 
+### 9. Learners falling behind, by course and start group (`learners-falling-behind`)
+
+Courses down, start groups across. Press one to see when people left, what came before, and whom to write to. Best for: Evening classes, online courses, training firms and colleges that start the same course several times a year. Avoid when: There is one class and one teacher. The teacher dashboard says whom to help this week without any comparing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/learners-falling-behind.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/previews/learners-falling-behind.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/previews/learners-falling-behind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/learners-falling-behind.html)
+
 ## Pitfalls
 
 - Showing 94% attendance without the nine nobody has heard from. The average hides the ones who matter.
@@ -85,9 +92,10 @@ Works the student chose, early beside late, with why they chose them and what th
 - Comments with praise only. Each one needs a next step a family can do.
 - Showing parents the marks or names of other children.
 - Ranking students against each other on a screen the class can see.
+- Comparing a group in week 10 with one that has finished. Compare all of them at the same week.
 
 ## Often used with it
 
-[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md)
+[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md), [Funnels and retention](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=school-reports. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.json

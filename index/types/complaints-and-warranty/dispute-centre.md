@@ -3,7 +3,7 @@
 
 All your cases in a list; each one says who must answer by when, with the messages below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces, booking sites and platforms where strangers pay each other.

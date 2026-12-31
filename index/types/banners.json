@@ -3,7 +3,7 @@
  "name": "Banners and site-wide notices",
  "section": "feedback",
  "job": "Tell everyone about something that concerns the whole product or account.",
- "summary": "A line across the page: outages, deadlines, maintenance, news, cookies, a new version, proof, or the next service.",
+ "summary": "A line across the page: outages, deadlines, news, cookies, a new version, whose site it is, or how secret a page is.",
  "usefulness": 77,
  "aka": [
   "announcement bar",
@@ -42,7 +42,12 @@
   "next step prompt",
   "health campaign card",
   "related service",
-  "sticky bottom banner"
+  "sticky bottom banner",
+  "security marking",
+  "classification marking",
+  "classification banner",
+  "sensitivity label",
+  "confidential label"
  ],
  "tags": [
   "alert",
@@ -52,7 +57,8 @@
   "consent",
   "privacy",
   "outage",
-  "suggestion"
+  "suggestion",
+  "security"
  ],
  "decide": [
   {
@@ -99,6 +105,11 @@
    "if": "People finish a page and do not know that there is a next step",
    "use": "next-service-that-fits",
    "because": "It names the one service that follows from this page. Not tested yet."
+  },
+  {
+   "if": "Pages hold things that only some people may see",
+   "use": "how-secret-this-is",
+   "because": "It stays on screen, print and copy, and stops a wrong share. Not tested yet."
   }
  ],
  "compare": {
@@ -182,6 +193,14 @@
     "Yes, until the text ends",
     "3 lines and button",
     "Yes, from the page foot"
+   ],
+   "how-secret-this-is": [
+    "No",
+    "Never, only the level changes",
+    "Know who may see it",
+    "Yes, top and bottom",
+    "2 lines, one at each end",
+    "Yes, on every page"
    ]
   }
  },
@@ -207,7 +226,8 @@
   "Telling everybody to pay when only the owner can.",
   "A maintenance notice with a time but no time zone, or one that is still there a day later.",
   "Text cut off with dots, with no way to read the rest.",
-  "Offering the same service on every page. If nothing fits this page, show nothing."
+  "Offering the same service on every page. If nothing fits this page, show nothing.",
+  "A security marking on everything. If all pages say Confidential, nobody looks at it any more."
  ],
  "usedIn": [
   "app-shells",
@@ -227,7 +247,8 @@
   "status-pages",
   "switchers",
   "policy-pages",
-  "article-pages"
+  "article-pages",
+  "share-dialogs"
  ],
  "sources": [
   {
@@ -323,6 +344,30 @@
    "url": "https://design-system.nhsapp.service.nhs.uk/patterns/learn-about-health-campaigns/",
    "publisher": "NHS",
    "howUsed": "A card for a campaign, only when it concerns most people and leads on to something they can do.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Classification marking",
+   "url": "https://cdn.jsdelivr.net/npm/@astrouxds/astro-web-components@8.0.1/dist/collection/components/rux-classification-marking/rux-classification-marking.js",
+   "publisher": "Astro UXDS",
+   "howUsed": "One part in three forms: a banner on top, a small tag, and a header with a footer around the content.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Learn about sensitivity labels",
+   "url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels",
+   "publisher": "Microsoft",
+   "howUsed": "Levels in an order, headers, footers and watermarks, limits on who can open it, and a reason for a lower level.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Government security classifications policy",
+   "url": "https://www.gov.uk/government/publications/government-security-classifications/government-security-classifications-policy-html",
+   "publisher": "UK Government",
+   "howUsed": "Every asset has one level, and extra markings limit who may see it.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1437,6 +1482,10 @@
     {
      "ref": "footers/who-is-behind-this-site",
      "as": "alternative"
+    },
+    {
+     "ref": "banners/how-secret-this-is",
+     "as": "alternative"
     }
    ],
    "path": "web/feedback/banners/how-to-know-it-is-official.html",
@@ -1446,6 +1495,127 @@
     560
    ],
    "previewPhone": "web/feedback/banners/previews/how-to-know-it-is-official-phone.jpg"
+  },
+  {
+   "id": "how-secret-this-is",
+   "name": "Security marking banner (how secret this page is)",
+   "usefulness": 32,
+   "idea": "A coloured line at the top and bottom names the level and who may see the page.",
+   "bestFor": "Government, defence, health, banks, law firms, and any team with papers that must not leave the house",
+   "avoidWhen": "Everybody in the account may see everything. Rights on the page are enough then.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody can say they did not know",
+     "Goes along on print and in copied text",
+     "Stops a wrong address before anything is sent"
+    ],
+    "costs": [
+     "Takes two lines from every page",
+     "People must choose the level well"
+    ]
+   },
+   "seenIn": [
+    "Astro UXDS (US Space Force)",
+    "Microsoft Purview sensitivity labels",
+    "UK government security classifications"
+   ],
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "First line of the window: level in bold, who may see it, Change",
+     "The same line at the bottom, without Change",
+     "Highest level: a frame around the whole page as well",
+     "In lists: a small tag with the level at each entry",
+     "On paper: the line at the top and bottom of every page, with who printed it and when"
+    ],
+    "flow": [
+     "Open a page: the marking is there, nothing to press",
+     "Change: choose one of four levels. Higher works at once; lower asks why",
+     "Share with somebody who may not see it: nothing is sent, the reason stands under the address, and one button asks the owner",
+     "Copy: the first and last line of the copied text name the level"
+    ],
+    "behaviour": [
+     "Both lines stay in sight while scrolling and cannot be closed",
+     "A page has the level of the most secret thing on it",
+     "Levels in a fixed order: Public, Internal, Confidential, Strictly confidential. Each has one colour, the same in every theme, and its word",
+     "Internal stops addresses outside the company. Confidential stops everybody outside the team. Strictly confidential allows only the people named",
+     "A lower level is kept in the history with name and reason",
+     "Use the names and colours your organisation already has"
+    ],
+    "states": [
+     "Default: Confidential",
+     "Internal: blue",
+     "Strictly confidential: red with a frame",
+     "Tags in a list: each invoice has its own level",
+     "Sharing stopped: an address outside the company",
+     "Printing: what the paper looks like",
+     "Changing the level: a lower one asks for the reason"
+    ],
+    "keyboard": [
+     "Tab: Change is the first stop on the page",
+     "Arrows: between the levels",
+     "Escape: closes without a change"
+    ],
+    "phone": "Both lines stay, with level and team in one row. Tags go under the name.",
+    "a11y": [
+     "The line is a region called \"How secret this page is\", read first",
+     "The level is always a word, never only a colour",
+     "The stop on sharing is read out at once"
+    ],
+    "copy": [
+     "Level, then who: \"Confidential. Finance team only\"",
+     "\"Not shared: Confidential pages stay in the finance team\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same two lines; the picture of the app in the switcher is hidden"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The level in front of the subject and as the first line of the message"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "A line at the top and bottom of each sheet, or a watermark"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The line stays on the wall screen of a control room"
+    }
+   ],
+   "alternatives": [
+    "must-act",
+    "how-to-know-it-is-official",
+    "share-dialogs"
+   ],
+   "states": [
+    "default",
+    "internal",
+    "strictly-confidential",
+    "tags-in-a-list",
+    "sharing-stopped",
+    "printing",
+    "changing-the-level"
+   ],
+   "height": 560,
+   "linkedFrom": [],
+   "path": "web/feedback/banners/how-secret-this-is.html",
+   "preview": "web/feedback/banners/previews/how-secret-this-is.jpg",
+   "previewSize": [
+    1200,
+    560
+   ],
+   "previewPhone": "web/feedback/banners/previews/how-secret-this-is-phone.jpg"
   }
  ],
  "created": "2026-12-28",

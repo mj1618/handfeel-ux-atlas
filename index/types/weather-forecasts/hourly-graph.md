@@ -3,7 +3,7 @@
 
 Temperature line, rain bars and wind arrows on one time line; point at an hour to read it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who plan to the hour and read charts: sailing, farming, building, energy, sport.
@@ -80,3 +80,4 @@ Starts with 24 hours. A drag sideways reads the hours, a drag up or down scrolls
 - [Weather page (now, hours, days)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/weather-page.md): Large temperature and one sentence on top, then the next 24 hours, then ten days.
 - [Best time finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/best-time.md): Say how long, how warm and how much wind; it names the best slot and shades all that fit.
 - Alternative to [Air quality map](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/air-quality-map.md) in Hazard, air quality and crime maps: Numbered dots show air, pollen or noise. Your place gets one number, one word and advice.
+- Alternative to [Rain in the next hour, minute by minute](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/rain-in-the-next-hour.md): A sentence says in how many minutes rain starts or stops, above one bar for each minute.

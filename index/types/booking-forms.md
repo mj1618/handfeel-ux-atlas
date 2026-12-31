@@ -4,7 +4,7 @@
 Give the last details and finish a booking, also from somebody else’s website.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: booking form, booking details form, appointment form, reservation form, booking widget, booking embed, embedded scheduler, inline embed, popup widget, book now button, floating booking button, book on behalf of someone, returning customer booking, hold timer, group booking form, party booking, book for others, private group, car hire booking, rent a car form, rental checkout, rental car booking, vehicle rental booking, young driver fee, add a driver.
+8 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: booking form, booking details form, appointment form, reservation form, booking widget, booking embed, embedded scheduler, inline embed, popup widget, book now button, floating booking button, book on behalf of someone, returning customer booking, hold timer, group booking form, party booking, book for others, private group, car hire booking, rent a car form, rental checkout, rental car booking, vehicle rental booking, young driver fee, add a driver, laundry pickup, laundry booking, dry cleaning booking, pickup and delivery, pick-up and return, collection and delivery slots, repair pick-up.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people should be able to book from every page: **Pop-up booking widget** (`widget-from-a-button`). One button opens it, and the page they were reading stays.
 - If one person books for a team, a family or a party: **Group booking: number first, names later** (`group-number-first`). They know the number, not the names. Hold the places first, collect the rest by link.
 - If age or a licence decides what can be hired, and at what price: **Driver first, then the car** (`driver-first`). Asked first, it takes away wrong prices and a refusal at the desk.
+- If you fetch something, work on it and bring it back: **Pick-up and return times** (`fetch-and-bring-back`). The return depends on the pick-up and the service. One form keeps the two in step.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Returning customer: check and confirm | Its own page, after the time | Nothing | 1 | Old details nobody checks | Medium: must know who it is |
 | Booking for someone else | Its own page, after the time | Two people, one or two numbers | About 9 | A longer form | Medium: who gets what |
 | Group booking: number first, names later | Its own page, after the time | A number, name, mobile, email | About 6 | Names that never come | Medium: link, list, last day |
+| Pick-up and return times | Its own page, with both times | An amount, no names | 1 to 5 | A price that is only estimated | Medium: working days, two routes |
 | Driver first, then the car | Its own page, before the choice | Age, licence, then name, mobile, email | About 9 | Questions before the first car | Medium: rules for each car |
 
 ## Options
@@ -61,7 +63,12 @@ Who comes and who books are asked apart, and you choose who gets the reminder. B
 Say how many are coming and hold the places. Names and needs come later by a link. Best for: Workshops, tours, tables and classes booked by one person for 4 or more. Avoid when: Tickets carry a name, or each person pays alone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/group-number-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/group-number-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/group-number-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/group-number-first.html)
 
-### 7. Driver first, then the car (`driver-first`)
+### 7. Pick-up and return times (`fetch-and-bring-back`)
+
+Two times in one booking: fetched and brought back. The service sets the earliest return. Best for: Laundry, dry cleaning, repairs, bike and phone service, car washes that fetch, hire with delivery. Avoid when: People bring it themselves, or nobody can say when it will be ready: then send a message when it is.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/fetch-and-bring-back.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/fetch-and-bring-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/fetch-and-bring-back-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/fetch-and-bring-back.html)
+
+### 8. Driver first, then the car (`driver-first`)
 
 Age and licence come first, so you see only cars you can take, at your real daily price. Best for: Car, van, boat and equipment hire, where age or a licence decides what is possible. Avoid when: Nothing depends on the person. Then ask for details last.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/driver-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/driver-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/driver-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/driver-first.html)
@@ -81,6 +88,8 @@ Age and licence come first, so you see only cars you can take, at your real dail
 - Rules about cancelling shown only after booking. Put price and rule under the button.
 - Asking for all names of a group before the places are held. Nobody has them yet, so nobody books.
 - A daily price that grows at the last step because the driver is 23. Ask the age before the first price.
+- A return time that silently moves when the service is changed. Say from when, to when and why.
+- One exact price before anything is weighed. Give a range, and ask before going over it.
 
 ## Often used with it
 

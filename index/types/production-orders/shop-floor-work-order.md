@@ -3,7 +3,7 @@
 
 One step fills the screen: picture, three lines, and a large button for each piece done.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A tablet at the workbench, new staff and work with many steps.
@@ -76,4 +76,5 @@ Small drawing on top, lines below, count and large button near the thumb. Only t
 - [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md): Take a job on site or in the workshop, do it, write down what was done, and have it signed off.
 - [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md): Go through the same checks on the spot, record what is wrong with proof, and get it put right.
 - [Production order](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/production-order-page.md): One batch on a page: how many are made, which parts are missing, what to do next.
+- Alternative to [Kitchen prep list by station](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/what-to-prepare-by-station.md): For each station: needed less what is there gives how much to prepare. Cooks tick it off.
 - Alternative to [Temperature and time steps (ramp and hold)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/temperature-and-time-steps.md): Set each step in a table or drag it on the curve; both always show the same program.

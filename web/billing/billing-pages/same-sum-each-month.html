@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same sum each month</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } p { text-wrap: pretty; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } [tabindex="-1"]:focus { outline: 0; }
+  .ui-crumbs { margin-bottom: 4px; } .ui-crumbs a { display: inline-block; padding: 2px 0; } .ui-page { max-width: 1104px; margin-inline: auto; width: 100%; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sums { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid var(--line); border-radius: var(--r-lg); } .sums > div { padding: var(--sp-5) var(--sp-6); display: grid; align-content: start; gap: 2px; min-width: 0; } .sums > div + div { border-left: 1px solid var(--line); }
+  .sums dt { color: var(--text-muted); } .sums dd { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; font-variant-numeric: tabular-nums; } .sums > :first-child dd { font-size: 32px; line-height: 40px; } .sums small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
+  /* The question of the moment: a new sum, the settling, or nothing */
+  .ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 20px 56px; align-items: center; padding: 24px; border-radius: var(--r-lg); background: var(--surface-2); } .ask p { margin-top: 4px; color: var(--text-muted); max-width: 56ch; } .ask .pick { display: grid; gap: 12px; } .hold { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: var(--fw-medium); } .hold b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .ask .out { margin: 0; min-height: 40px; color: var(--text); } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .ask .ui-choice { width: 100%; }
+  /* Use as bars, the sum you pay as one level line across them */
+  .bars { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; height: 200px; margin-top: 16px; border-bottom: 1px solid var(--line-press); } .bars i { align-self: end; border-radius: 3px 3px 0 0; background: var(--c1); min-height: 2px; } .bars i.next { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--c1) 34%, var(--surface)) 0 4px, color-mix(in oklab, var(--c1) 14%, var(--surface)) 4px 8px); }
+  .level { position: absolute; height: 0; border-top: 2px solid var(--text); transition: bottom var(--dur-2) var(--ease-out); } .level span { position: absolute; left: 0; bottom: 4px; padding: 0 6px; border-radius: 4px; background: var(--surface); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; }  .level.to { border-top-style: dashed; } .level.to span { left: auto; right: 0; }
+  .names { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; margin-top: 6px; font-size: var(--fs-12); text-align: center; color: var(--text-muted); } .names span b { display: none; font-weight: inherit; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 12px; height: 12px; border-radius: 3px; background: var(--c1); } .key .next { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--c1) 34%, var(--surface)) 0 3px, color-mix(in oklab, var(--c1) 14%, var(--surface)) 3px 6px); } .key .ln { height: 2px; border-radius: 0; background: var(--text); }
+  .led td.is-num, .led th.is-num { white-space: nowrap; } .led tfoot td { font-weight: var(--fw-strong); border-bottom: 0; } .rule { display: grid; gap: 4px; max-width: 72ch; color: var(--text-muted); } .rule h2 { color: var(--text); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .ui-crumbs { margin: -12px 0 0; } .ui-crumbs a { padding: 12px 0; } .sums { grid-template-columns: 1fr 1fr; } .sums > div { padding: var(--sp-4); } .sums > :first-child { grid-column: 1 / -1; } .sums > :nth-child(2) { border-left: 0; } .sums > div + div { border-top: 1px solid var(--line); } .ask { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; } }
+  @media (max-width: 640px) { .bars, .names { gap: 4px; } .bars { height: 160px; } .names span { font-size: 0; } .names span b { display: inline; font-size: var(--fs-12); } .acts .ui-btn { flex: 1 1 auto; } .led .ui-table { font-size: var(--fs-13); } .led :is(th, td) { padding-inline: 6px; } .led .more { display: none; } } @media (max-width: 480px) { .top__who { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#billing">Billing</a></li><li aria-current="page">Same sum each month</li></ol></nav><h1 id="t" tabindex="-1"></h1></header>
+  <dl class="sums" id="sums"></dl>
+  <section class="ask" id="ask" aria-label="What to decide" hidden></section>
+  <section aria-label="Used and paid"><h2 id="ch"></h2><div class="bars" id="bars" role="img"></div><div class="names" id="names" aria-hidden="true"></div><p class="key" id="key"></p></section>
+  <section class="led" id="led"><div class="ui-tablewrap"><table class="ui-table"><thead><tr><th>Month from</th><th class="is-num">Used</th><th class="is-num">Paid</th><th class="is-num">Balance</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+  <section class="rule" id="rule"></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), M = ui.money, W = (n) => '$' + Math.round(n), D = ui.date;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+/* What each month really cost, 9 July 2026 to 8 July 2027. The first five are billed, the rest is expected. */
+const YEAR = [['Jul', 61.05], ['Aug', 67.74], ['Sep', 75.22], ['Oct', 74.60], ['Nov', 89.68], ['Dec', 106], ['Jan', 96], ['Feb', 92], ['Mar', 95], ['Apr', 90], ['May', 88], ['Jun', 85]];
+const LOW = [['Jul', 61.05], ['Aug', 58.10], ['Sep', 55.40], ['Oct', 52.75], ['Nov', 49.90], ['Dec', 54], ['Jan', 50], ['Feb', 52], ['Mar', 55], ['Apr', 56], ['May', 58], ['Jun', 60]];
+const DONE = YEAR.map(([m, n], i) => [m, i < 5 ? n : n + [.40, -3.15, 1.90, -.60, 2.25, -1.10, .75][i - 5]]);
+const sum = (a) => a.reduce((x, y) => x + y, 0), round = (n) => Math.round(n * 100) / 100;
+let S;
+const used = () => round(sum(S.data.slice(0, S.at).map((x) => x[1]))), paid = () => round(sum(Array.from({ length: S.at }, () => S.sum))), bal = () => round(paid() - used());
+/* What is left over on the last day when the rest is paid at this sum. Minus: still to pay */
+const end = (each) => round(paid() + each * (12 - S.at) - sum(S.data.map((x) => x[1])));
+const word = (n) => n === 0 ? 'even' : `${M(Math.abs(n))} ${n < 0 ? 'behind' : 'ahead'}`;
+const outcome = (n) => Math.abs(n) < 6 ? 'By July you are about even.' : n < 0 ? `By July about <b>${W(-n)} is left to pay</b>.` : `By July you get about <b>${W(n)} back</b>.`;
+function sums() {
+  const b = bal(), at = S.next || S.sum;
+  $('#t').textContent = S.off ? 'Pay the same sum each month' : 'Same sum each month';
+  $('#sums').innerHTML = S.off ? `<div><dt>You would pay</dt><dd>$84.00</dd><small>every month, from 9 January</small></div><div><dt>Now you pay</dt><dd>$49.90 to $106.00</dd><small>as you use it, a different sum each month</small></div><div><dt>In a year</dt><dd>The same</dd><small>You pay for what you use. It costs nothing extra</small></div>`
+    : `<div><dt>You pay every month</dt><dd>${M(S.sum)}</dd><small>${S.at === 12 ? 'Last on 9 July with Visa ending 4471' : S.next ? `${M(at)} from 9 January, with Visa ending 4471` : 'Next on 9 January with Visa ending 4471'}</small></div><div><dt>Balance now</dt><dd>${word(b)}</dd><small>Used ${M(used())}, paid ${M(paid())}</small></div><div><dt>Settled on</dt><dd>9 July</dd><small>${S.at === 12 ? 'The year is over' : 'Then the balance goes back to zero'}</small></div>`;
+}
+function chart(trial) {
+  const max = Math.max(130, ...S.data.map((x) => x[1])) * 1.05, k = (n) => n / max * 100, cur = S.off ? 84 : S.sum, to = trial ?? S.next, cut = S.at / 12 * 100;
+  $('#ch').textContent = S.off ? 'Your last 12 months' : 'What you used, and what you pay';
+  $('#bars').setAttribute('aria-label', `Use in each month, between ${W(Math.min(...S.data.map((x) => x[1])))} and ${W(Math.max(...S.data.map((x) => x[1])))}. You pay ${M(cur)} each month${to ? `, ${M(to)} from January` : ''}. The table below has all figures.`);
+  if (!$('#bars i')) { $('#bars').innerHTML = S.data.map(([, n], i) => `<i class="${i >= S.at ? 'next' : ''}" style="height:${k(n)}%"></i>`).join('') + '<div class="level"><span></span></div><div class="level to" hidden><span></span></div>'; $('#names').innerHTML = S.data.map(([m]) => `<span>${m}<b>${m[0]}</b></span>`).join(''); }
+  const [a, b] = document.querySelectorAll('.level'), split = to && to !== cur; a.style.cssText = `left:0;right:${split ? 100 - cut : 0}%;bottom:${k(cur)}%`; $('span', a).textContent = `You ${S.off ? 'would ' : ''}pay ${W(cur)}`; b.hidden = !split; if (split) { b.style.cssText = `left:${cut}%;right:0;bottom:${k(to)}%`; $('span', b).textContent = `${W(to)} from January`; }
+  $('#key').innerHTML = `<span><i></i>Used</span>${S.at < 12 ? '<span><i class="next"></i>Expected</span>' : ''}<span><i class="ln"></i>What you pay</span>`;
+}
+function rows() { let b = 0; $('#led').hidden = !!S.off; if (S.off) return; $('#rows').innerHTML = S.data.slice(0, S.at).map(([m, n], i) => { b = round(b + S.sum - n); return `<tr><td>9 ${m} ${i < 6 ? 2026 : 2027}</td><td class="is-num num">${M(n)}</td><td class="is-num num">${M(S.sum)}</td><td class="is-num num">${word(b)}</td></tr>`; }).reverse().join(''); }
+function ask() {
+  const el = $('#ask'), b = bal(); el.hidden = false;
+  if (S.off) { el.innerHTML = `<div><h2>$84.00 is your last 12 months, divided by 12</h2><p>We look at it every three months, and tell you 14 days before it changes. You can stop at any time.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="join">Pay $84.00 each month</button></div>`; $('#join').onclick = () => { const n = S; S = { ...MODES.default(), data: YEAR, sum: 84, at: 0, joined: 1 }; draw(true); ui.toast('From 9 January you pay $84.00 each month', { kind: 'good', action: 'Undo', onAction() { S = n; draw(true); } }); }; return; }
+  if (S.at === 12) return settle(el, b);
+  if (S.next || S.kept || S.joined) { el.innerHTML = S.joined ? '<div><h2>You start on 9 January</h2><p>December is still paid as you used it. After three months you see here whether the sum fits.</p></div>' : S.next ? `<div><h2>You pay ${M(S.next)} from 9 January</h2><p>${outcome(end(S.next)).replace(/<\/?b>/g, '')} We look again on 9 April.</p></div><div class="acts"><button class="ui-btn" type="button" id="re">Change it</button></div>` : `<div><h2>You stay at ${M(S.sum)}</h2><p>${outcome(end(S.sum)).replace(/<\/?b>/g, '')} We look again on 9 April.</p></div><div class="acts"><button class="ui-btn" type="button" id="re">Change it</button></div>`; if ($('#re')) $('#re').onclick = () => { S.next = S.kept = 0; draw(); $('#each').focus(); }; return; }
+  const low = b < 0, best = S.best; let v = best;
+  el.innerHTML = `<div><h2>${low ? `${W(S.sum)} no longer covers what you use` : `You pay more than you use`}</h2><p>${low ? `Text reminders and automation runs went up since September. You now use about $93 a month.` : `Two projects ended in August. You now use about $55 a month.`} We suggest ${W(best)} from 9 January.</p></div><div class="pick"><label class="hold" for="each"><span>Each month from January</span><b id="each-o"></b></label><input class="ui-range" type="range" id="each" min="${S.range[0]}" max="${S.range[1]}" step="1" value="${best}"><p class="out" id="out" aria-live="polite"></p><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="ok"></button><button class="ui-btn" type="button" id="stay">Stay at ${W(S.sum)}</button></div></div>`;
+  const move = () => { v = +$('#each').value; $('#each-o').textContent = M(v); $('#each').setAttribute('aria-valuetext', M(v)); $('#out').innerHTML = outcome(end(v)); $('#ok').textContent = `Pay ${W(v)} from January`; $('#ok').disabled = v === S.sum; chart(v); };
+  $('#each').oninput = move; move();
+  const done = (key, val, text) => { S[key] = val; draw(true); ui.toast(text, { kind: 'good', action: 'Undo', onAction() { S[key] = 0; draw(true); } }); };
+  $('#ok').onclick = () => done('next', v, `${M(v)} from 9 January`); $('#stay').onclick = () => done('kept', 1, `You stay at ${M(S.sum)}`);
+}
+/* The last day of the year: used against paid, once, in one sum */
+function settle(el, b) {
+  const owe = b < 0, x = Math.abs(b);
+  if (S.settled) { el.innerHTML = `<div><h2>${S.settled === 'once' ? `${M(x)} is paid` : `${M(x)} is spread over the new year`}</h2><p>${S.settled === 'once' ? 'With Visa ending 4471. ' : ''}The new year starts at zero. You pay ${S.settled === 'once' ? M(S.new) : M(S.new + Math.ceil(x / 12))} from 9 August.</p></div>`; return; }
+  el.innerHTML = `<div><h2>The year is over: ${M(x)} ${owe ? 'to pay' : 'comes back'}</h2><p>You used ${M(used())} and paid ${M(paid())}. For the new year we suggest ${M(S.new)} each month, because that is what you use now.</p></div><div class="pick"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How to settle"><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="once" checked><span class="ui-choice__text"><span>Pay ${M(x)} once</span><span class="ui-small ui-muted">Then ${M(S.new)} each month</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="spread"><span class="ui-choice__text"><span>Spread it over 12 months</span><span class="ui-small ui-muted">${M(S.new + Math.ceil(x / 12))} each month, no fee</span></span></label></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="set">Pay ${M(x)}</button></div></div>`;
+  el.onchange = (e) => { if (e.target.name === 'how') $('#set').textContent = e.target.value === 'once' ? `Pay ${M(x)}` : 'Spread it over the year'; };
+  $('#set').onclick = () => { const b = $('#set'), how = $('[name=how]:checked').value; b.setAttribute('aria-busy', 'true'); setTimeout(() => { S.settled = how; draw(true); }, 700); };
+}
+function draw(focus) { $('#bars').innerHTML = ''; sums(); chart(); rows(); ask(); $('#led').hidden = !!S.off || !S.at; $('#rule').innerHTML = S.off ? '' : '<h2>How it works</h2><p>You pay for what you use, only evenly. Every three months we look whether the sum still fits, and write to you 14 days before it changes. On 9 July we compare: too much paid comes back, too little is paid once or spread. You can stop at any time and pay the balance.</p>'; if (focus) { ui.settle($('#ask')); const h = $('#ask h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } }
+const MODES = { default: () => ({ data: YEAR, at: 5, sum: 70, best: 96, range: [70, 120] }), ahead: () => ({ data: LOW, at: 5, sum: 70, best: 45, range: [30, 80] }), settling: () => ({ data: DONE, at: 12, sum: 78, new: 92 }), 'not-on-it-yet': () => ({ off: 1, data: [['Jan', 98], ['Feb', 106], ['Mar', 101], ['Apr', 94], ['May', 88], ['Jun', 62], ['Jul', 61.05], ['Aug', 67.74], ['Sep', 75.22], ['Oct', 74.60], ['Nov', 89.68], ['Dec', 90.71]], at: 12, sum: 84 }) };
+document.addEventListener('ui:state', () => { S = (MODES[ui.state] || MODES.default)(); draw(); });
+</script>
+</body>
+</html>

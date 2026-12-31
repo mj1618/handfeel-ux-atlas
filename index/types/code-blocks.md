@@ -4,7 +4,7 @@
 Let someone read, copy and adapt code.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: code snippet, code block, syntax highlighting, copy code, copy to clipboard, code tabs, code group, terminal command, diff viewer, code diff, annotated code, code playground, live code editor, json viewer, json tree, api example, terminal replay, terminal recording, terminal session player, asciinema, animated terminal, typed terminal demo, replay session.
+9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: code snippet, code block, syntax highlighting, copy code, copy to clipboard, code tabs, code group, terminal command, diff viewer, code diff, annotated code, code playground, live code editor, json viewer, json tree, api example, terminal replay, terminal recording, terminal session player, asciinema, animated terminal, typed terminal demo, replay session, code walkthrough, code steps, animated code, code morph, magic move, animated diff, code story, stepper for code.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people must understand a whole file before they change it: **Annotated code** (`annotated-code`). Each explanation stands beside its lines, not in a paragraph below.
 - If people learn by trying, and a mistake does no harm: **Runnable code example** (`runnable-code`). They change a value and see the result without setting anything up.
 - If you show how a command line tool feels: what is typed, and what answers: **Terminal session that plays** (`terminal-replay`). People see order and waiting time, and each command can still be copied. Not tested yet.
+- If you teach how a piece of code is built up: **Code that changes step by step** (`code-that-changes-step-by-step`). Each step adds one idea, and the lines that stay move along, so nobody has to compare. Not tested yet.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Code with your values filled in | Follow a set-up guide | Code with your values in it | 1, after filling in | Good: values open in a sheet | Medium: checks and secrets |
 | Annotated code | Understand a whole file | The code, notes if you want | 1, then edit by hand | Good: notes above their lines | Low, but notes need upkeep |
 | Runnable code example | Try it and see | Your changed code | 1, already tried | Fair: typing code is slow | High: a safe place to run |
+| Code that changes step by step | Learn how code grows | The code of this step | 1, at the last step | Good: text above the code | Medium: one version per step |
 | Terminal session that plays | See a session happen | One command, or marked text | 1 for each command | Good: controls below, steps under it | Medium: a recording with times |
 
 ## Options
@@ -68,7 +70,12 @@ Numbered notes stand right beside the lines they explain. Best for: One whole ex
 Change the code on the page, press Run, and see the result beside it. Best for: Teaching a language, an API or formulas, where one changed value shows what it does. Avoid when: Running it needs a server, real data or money, or most readers are on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/runnable-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/runnable-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/runnable-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/runnable-code.html)
 
-### 8. Terminal session that plays (`terminal-replay`)
+### 8. Code that changes step by step (`code-that-changes-step-by-step`)
+
+One code block grows as you press Next: lines that stay move along, new ones come in marked. Best for: Tutorials, lessons and talks that build a function up in 3 to 7 steps. Avoid when: People only want the finished code, or have to check a real change. Use a plain block or a diff.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/code-that-changes-step-by-step.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/code-that-changes-step-by-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/code-that-changes-step-by-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/code-that-changes-step-by-step.html)
+
+### 9. Terminal session that plays (`terminal-replay`)
 
 Commands type themselves and answer, as real text. Pause, go step by step, copy any command. Best for: The home page or first guide of a command line tool, where people want to see it work before they install it. Avoid when: There is one command only, or people come to look something up. Then a code block they can copy is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/terminal-replay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/terminal-replay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/terminal-replay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/terminal-replay.html)
@@ -85,6 +92,7 @@ Commands type themselves and answer, as real text. Pause, go step by step, copy 
 - A page that jumps when the language changes, because the examples above have another height.
 - Meaning by red and green alone in a diff. Keep the plus and minus signs and say Added and Removed to screen readers.
 - Curly quotes and long dashes that the text editor put into the code: the command then fails.
+- Eight changes in one step. One idea for each step, or nobody follows.
 
 ## Often used with it
 

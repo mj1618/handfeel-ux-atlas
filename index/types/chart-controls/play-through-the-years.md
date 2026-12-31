@@ -3,7 +3,7 @@
 
 Press play or drag through the years. The whole chart moves, and one item leaves a trail.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks, teaching and public data: many years, where the way matters more than the figures.

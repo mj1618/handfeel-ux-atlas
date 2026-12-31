@@ -3,7 +3,7 @@
 
 Larger share, larger block. Press a block to see what is inside it.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Two or three levels with many parts: costs, storage, products in categories, pages in sections.

@@ -4,7 +4,7 @@
 Say what is needed in plain words and get a working page or tool.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: AI app builder, vibe coding, prompt to app, build an app from a prompt, text to app, AI code generator, code maker, AI website builder, no-code AI builder, generative UI.
+8 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: AI app builder, vibe coding, prompt to app, build an app from a prompt, text to app, AI code generator, code maker, AI website builder, no-code AI builder, generative UI, clone a website, website cloner, import a website by URL, copy a site from its address, rebuild a site from its URL, website to app, design to code, import from a design file, import from Figma, match design components to code, mobile app preview, mobile app builder preview, preview on a real device, scan QR code to preview, phone frame preview.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the app exists and people want small changes: **Select an element and change it** (`point-and-change`). Pointing replaces describing which button they mean.
 - If people do not know yet what it should look like: **Compare several versions** (`compare-versions`). Choosing between three is easier than describing one.
 - If the people asking are developers: **AI code generator** (`code-generator`). They need to read each changed line and keep or undo it by file.
+- If there is a website already, and it should become the new one: **Import a website from its address** (`start-from-a-website-address`). Words, prices and pictures come along, and the old page stands beside the new one.
+- If a designer has drawn it, and you have parts of your own: **Import a design file and match its parts** (`bring-in-a-design-file`). Each drawn part becomes one you already have, so nothing is built twice.
+- If it will be used on a phone, with camera or keyboard: **Try the app on your phone with a QR code** (`try-it-on-your-own-phone`). Only a real phone shows what the thumb reaches and what the keyboard covers.
 
 ## Compare
 
@@ -24,6 +27,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Select an element and change it | An app that exists | One part of the page | Very high | High for looks and words | Good, with a sheet | High: knows every part |
 | AI code generator | A sentence | Lines of code | Low | Very high | Reading only | High: tests and files |
 | Compare several versions | A sentence | Three running apps | High | Low at first | One at a time | Medium, costs three times |
+| Import a website from its address | A website that exists | Old and new side by side | Very high | High: look, words, pictures | One side at a time | High: reading any site |
+| Import a design file and match its parts | A drawing | Each part and its match | Medium: needs own parts | Very high | List, then preview | High: matching the parts |
+| Try the app on your phone with a QR code | An app that exists | The app in your hand | High | Same as in the chat | Made for it | High: a link to devices |
 
 ## Options
 
@@ -52,6 +58,21 @@ Say what to change, read the changed lines file by file, and keep or undo them. 
 One request gives three working versions side by side. Choose one and add parts of the others. Best for: The very start, when people know the job but not the form it should take. Avoid when: Builds are slow or expensive, or the design is already fixed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders/compare-versions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/app-builders/previews/compare-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/app-builders/previews/compare-versions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/app-builders/compare-versions.html)
 
+### 6. Import a website from its address (`start-from-a-website-address`)
+
+Paste the address of a site. It is read, rebuilt, and shown beside the old one. Best for: Somebody has a website already and wants a newer one with the same content. Avoid when: The site belongs to somebody else, or most of it is behind a sign-in. Then describe what you want.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders/start-from-a-website-address.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/app-builders/previews/start-from-a-website-address.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/app-builders/previews/start-from-a-website-address-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/app-builders/start-from-a-website-address.html)
+
+### 7. Import a design file and match its parts (`bring-in-a-design-file`)
+
+Paste a link to the design, pick frames, and match each drawn part to one of yours. Best for: Teams with a designer’s drawing and a set of their own buttons, fields and rows. Avoid when: There is only a photo or a sketch. Attach it to the request instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders/bring-in-a-design-file.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/app-builders/previews/bring-in-a-design-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/app-builders/previews/bring-in-a-design-file-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/app-builders/bring-in-a-design-file.html)
+
+### 8. Try the app on your phone with a QR code (`try-it-on-your-own-phone`)
+
+A drawn phone on the page, and a code that opens the same app on the real one. Best for: Apps people will use on a phone, above all with camera, keyboard, or touch. Avoid when: The app is for a desk only. A narrow preview is enough there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders/try-it-on-your-own-phone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/app-builders/previews/try-it-on-your-own-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/app-builders/previews/try-it-on-your-own-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/app-builders/try-it-on-your-own-phone.html)
+
 ## Pitfalls
 
 - The preview goes blank while the next version is built. Keep the last one that worked, and usable.
@@ -63,6 +84,7 @@ One request gives three working versions side by side. Choose one and add parts 
 - A paid build for a changed word. Let people type into the page.
 - Repeating the same repair after it failed. After two tries, offer to go back.
 - Asking ten questions first. Two that change the result, with an answer already chosen.
+- A site that is copied from its address without asking whose it is. Say that only your own, or one you may use, is fine.
 
 ## Often used with it
 

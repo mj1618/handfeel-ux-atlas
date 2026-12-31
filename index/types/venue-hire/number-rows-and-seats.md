@@ -84,4 +84,4 @@ The plan on top shows only the first and last number of a row. Rows are drawn wi
 
 - [Event floor plan with tables and chairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/place-tables-and-chairs.md): Drag tables, rows and a stage into the room. Seats and the way between them are counted.
 - [Seat plan with price colours](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/seat-plan-with-prices.md): Choose a price and paint seats or whole rows with it. The income adds up beside it.
-- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk or room and hold it.
+- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.

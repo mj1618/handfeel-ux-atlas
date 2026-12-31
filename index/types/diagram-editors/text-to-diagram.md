@@ -3,7 +3,7 @@
 
 Type lines such as “Order -> Pack” and the diagram draws itself beside them.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Developers, technical writers, and documents kept as text.
@@ -74,4 +74,5 @@ Two tabs, Text and Diagram, the diagram first. Long lines scroll sideways.
 - [Code editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/code-editor.md) in Code, query and formula editors: A script in your product, with suggestions, marked problems and a safe test run beside it.
 - [Flow chart from a description](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/describe-in-words.md): Write how it works in a few sentences; the app draws it and asks what is missing.
 - Alternative to [Flow chart from a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/table-to-diagram.md): One row per step with its next step; the flow chart is drawn from the rows.
+- Alternative to [Sequence diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/sequence-diagram.md): Who tells whom, and in what order: a column for each, time runs down, arrows go across.
 - Alternative to [Diagram from text (schema as code)](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/diagram-from-text.md) in Database tables and how they link: Type tables and fields as short lines; the diagram beside them draws itself.

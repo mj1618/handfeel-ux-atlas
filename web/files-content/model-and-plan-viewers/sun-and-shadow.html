@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun and shadow by day and hour</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); } h1, h2, p { margin: 0; }
+  .page { height: 100vh; height: 100dvh; min-height: 600px; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .v { position: relative; overflow: hidden; background: linear-gradient(var(--sky1, var(--surface-2)), var(--surface)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; } .v:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); } .v.is-turning { cursor: grabbing; } .v canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .card { position: absolute; left: 24px; top: 20px; width: 288px; padding: 16px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); cursor: default; } .card .big { margin-top: 12px; font-size: 32px; line-height: 38px; font-weight: 600; font-variant-numeric: tabular-nums; } .card .big span { font-size: 16px; } .card .ui-segment { display: flex; width: 100%; } .card .ui-segment button { flex: 1; } .card p + p { margin-top: 4px; }
+  .rose { position: absolute; right: 24px; top: 20px; width: 92px; height: 92px; pointer-events: none; } .rose circle { fill: color-mix(in oklab, var(--surface-float) 88%, transparent); stroke: var(--line-press); } .rose text { font: 600 13px var(--font-ui); fill: var(--text); text-anchor: middle; dominant-baseline: central; } .rose .sun { fill: oklch(0.8 0.16 80); stroke: oklch(0.5 0.1 70); stroke-width: 1; } .rose line { stroke: var(--line-press); }
+  .dock { position: relative; border-top: 1px solid var(--line); background: var(--surface); padding: 14px 24px 18px; display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 10px 20px; align-items: center; } .dock > b { font-size: 20px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; } .hour { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: end; }
+  .strip { position: relative; height: 34px; margin: 0 9px; border-bottom: 1px solid var(--line); } .strip svg { position: absolute; inset: 0; width: 100%; height: 100%; } .strip .nt { fill: var(--surface-2); } .strip .sn { fill: oklch(0.82 0.14 82); } .strip span { position: absolute; top: 0; font: 400 12px/16px var(--font-ui); color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tk { position: relative; height: 16px; margin: 0 9px; font: 400 12px/16px var(--font-ui); color: var(--text-muted); font-variant-numeric: tabular-nums; } .tk i { position: absolute; font-style: normal; translate: -50% 0; } .dock .ui-range { width: 100%; display: block; } .quick { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 2; }
+  @media (max-width: 860px) { .page { min-height: 700px; } .card { left: 12px; top: 12px; width: 216px; padding: 12px; } .card .big { font-size: 24px; line-height: 30px; margin-top: 8px; } .card .big span { font-size: 14px; } .rose { right: 12px; top: 12px; width: 76px; height: 76px; } .dock { padding: 10px 16px 14px; grid-template-columns: minmax(0, 1fr); gap: 4px; } .hour { grid-template-columns: minmax(0, 1fr); } #play { position: absolute; right: 16px; top: 8px; } .strip { margin-top: 18px; } .quick { grid-column: 1; margin-top: 6px; } .quick .ui-btn { flex: 1 1 40%; } }
+  @media (max-width: 480px) { .tk i:nth-child(even) { display: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="v" id="v" tabindex="0" role="application" aria-roledescription="3D model" aria-label="Office with terrace and garden. Arrow keys turn it, plus and minus zoom, zero goes back to the start."><canvas id="c" aria-hidden="true"></canvas>
+    <div class="card"><h1 class="ui-sr">Sun and shadow, 14 Harrow Street</h1><span class="ui-segment" role="group" aria-label="Place" id="place"><button aria-pressed="true" data-value="terrace">Terrace</button><button aria-pressed="false" data-value="lawn">Lawn</button><button aria-pressed="false" data-value="roof">Roof</button></span><p class="big" id="pct"></p><p class="ui-small" id="when"></p></div>
+    <svg class="rose" id="rose" viewBox="-50 -50 100 100" role="img"></svg></section>
+  <section class="dock" aria-label="Day and hour"><b id="hh"></b>
+    <div class="hour"><button class="ui-btn ui-btn--primary" id="play"></button><div><div class="strip" id="strip"></div><input class="ui-range" type="range" id="h" min="300" max="1260" step="5" aria-label="Hour"><div class="tk" id="ht"></div></div></div>
+    <b id="dd"></b><div><input class="ui-range" type="range" id="d" min="1" max="365" step="1" aria-label="Day"><div class="tk" id="dt"></div></div>
+    <div class="quick" id="quick"><button class="ui-btn ui-btn--sm" data-d="2027-06-21">Shortest day</button><button class="ui-btn ui-btn--sm" data-d="2027-09-23">Day and night equal</button><button class="ui-btn ui-btn--sm" data-d="2027-12-22">Longest day</button><button class="ui-btn ui-btn--sm" data-d="today">Today</button></div></section>
+</main>
+<script>
+/* ---- a small 3D engine: rounded boxes and cylinders in metres, one sun with soft shadows. Your product would load a glTF file instead ---- */
+function space3d(canvas) {
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true }); if (!gl) return null;
+  const VS = `#version 300 es
+  in vec3 p; in vec3 n; uniform mat4 M, V, S; out vec3 vN, vP, vL; out vec4 vS;
+  void main(){ vec4 w = M * vec4(p, 1.); vP = w.xyz; vL = p; vN = mat3(M) * n; vS = S * w; gl_Position = V * w; }`;
+  const FS = `#version 300 es
+  precision highp float; precision highp sampler2DShadow; in vec3 vN, vP, vL; in vec4 vS; uniform vec3 C, L, E, sky, low, sun, G; uniform float A, grain, gloss, glow, soft; uniform int mode, R; uniform sampler2DShadow D; out vec4 o;
+  float h(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
+  float nz(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+  float lit(vec3 N){ vec3 q = vS.xyz / vS.w * .5 + .5; if (q.x < 0. || q.x > 1. || q.y < 0. || q.y > 1. || q.z > 1.) return 1.; float b = (.0008 + .0040 * (1. - max(dot(N, L), 0.))) * max(1., soft * .5), s = 0.; for (int x = -R; x <= R; x++) for (int y = -R; y <= R; y++) s += texture(D, vec3(q.xy + vec2(x, y) * soft * 3. / float(R) / 2048., q.z - b)); return s / float((2 * R + 1) * (2 * R + 1)); }
+  void main(){ vec3 N = normalize(vN); if (mode == 1) { o = vec4(1); return; }
+    if (mode == 2) { float a = (1. - lit(N)) * A * smoothstep(3.2, .8, length(vP.xz)); o = vec4(0, 0, 0, a); return; }
+    vec3 c = C; if (grain > 0.) { float g = nz(vec2(vL.x * 1.6, vL.z * 34. + nz(vL.xz * vec2(1.4, 5.)) * 5.)) * .65 + nz(vec2(vL.x * 9., vL.z * 160.)) * .35; c *= 1. - grain * g; }
+    float d = max(dot(N, L), 0.) * lit(N); vec3 H = normalize(L + normalize(E - vP)); vec3 k = c * (mix(low, sky, N.y * .5 + .5) * (1. + .09 * N.x - .06 * N.z) + sun * d) + gloss * pow(max(dot(N, H), 0.), 40.) * d;
+    k = mix(pow(k, vec3(1. / 2.2)), G, glow); o = vec4(k * A, A); }`;
+  const prog = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(prog, x); }
+  gl.bindAttribLocation(prog, 0, 'p'); gl.bindAttribLocation(prog, 1, 'n'); gl.linkProgram(prog); gl.useProgram(prog);
+  const U = {}; for (let i = 0; i < gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i++) { const a = gl.getActiveUniform(prog, i); U[a.name] = gl.getUniformLocation(prog, a.name); }
+  const SM = 2048, tex = gl.createTexture(), fb = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SM, SM, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const info = gl.getExtension('WEBGL_debug_renderer_info'), slow = /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); /* no graphics chip: fewer samples */
+  /* shapes */
+  const cache = new Map(), sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); };
+  function box([w, h, d], r) {
+    const H = [w / 2, h / 2, d / 2], v = [], n = [], ix = []; r = Math.min(r, ...H); const st = [0, 0.29, 0.62, 1];
+    for (let a = 0; a < 3; a++) for (const s of [-1, 1]) { const u = (a + 1) % 3, q = (a + 2) % 3, t = (m) => r < 0.0006 ? [-H[m], H[m]] : [...st.map((k) => -H[m] + r * k), ...st.map((k) => H[m] - r * (1 - k))], tu = t(u), tq = t(q), at = v.length / 3;
+      for (const x of tu) for (const y of tq) { const p = []; p[a] = s * H[a]; p[u] = x; p[q] = y; if (r < 0.0006) { const m = [0, 0, 0]; m[a] = s; v.push(...p); n.push(...m); } else { const c = p.map((k, i) => Math.max(-(H[i] - r), Math.min(H[i] - r, k))), m = unit(sub(p, c)); v.push(...c.map((k, i) => k + m[i] * r)); n.push(...m); } }
+      const Q = tq.length; for (let i = 0; i < tu.length - 1; i++) for (let j = 0; j < Q - 1; j++) { const k = at + i * Q + j, f = s > 0 ? [k, k + Q, k + 1, k + 1, k + Q, k + Q + 1] : [k, k + 1, k + Q, k + 1, k + Q + 1, k + Q]; ix.push(...f); } }
+    return { v, n, ix };
+  }
+  function cyl([d1, h, d2], ax) {
+    const v = [], n = [], ix = [], N = 40, a = d1 / 2, b = (d2 || d1) / 2, turn = (p) => ax === 'x' ? [p[1], -p[0], p[2]] : ax === 'z' ? [p[0], -p[2], p[1]] : p, sl = (b - a) / h;
+    for (let i = 0; i <= N; i++) { const t = i / N * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), m = unit([c, sl, s]); v.push(...turn([a * c, h / 2, a * s]), ...turn([b * c, -h / 2, b * s])); n.push(...turn(m), ...turn(m)); if (i < N) { const k = i * 2; ix.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
+    for (const [y, r, m] of [[h / 2, a, 1], [-h / 2, b, -1]]) { const at = v.length / 3; v.push(...turn([0, y, 0])); n.push(...turn([0, m, 0])); for (let i = 0; i <= N; i++) { const t = i / N * Math.PI * 2; v.push(...turn([r * Math.cos(t), y, r * Math.sin(t)])); n.push(...turn([0, m, 0])); if (i < N) ix.push(at, ...(m > 0 ? [at + i + 2, at + i + 1] : [at + i + 1, at + i + 2])); } }
+    return { v, n, ix };
+  }
+  function mesh(o) {
+    const key = [o.cyl ? 'c' + (o.ax || 'y') : 'b', ...o.size.map((v) => v.toFixed(4)), o.r ?? 0.006].join(); if (cache.has(key)) return cache.get(key);
+    if (cache.size > 400) { for (const m of cache.values()) { gl.deleteVertexArray(m.vao); m.b.forEach((b) => gl.deleteBuffer(b)); } cache.clear(); }
+    const g = o.cyl ? cyl(o.size, o.ax) : box(o.size, o.r ?? 0.006), vao = gl.createVertexArray(); gl.bindVertexArray(vao); const b = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
+    [g.v, g.n].forEach((a, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, b[i]); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 0, 0); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(g.ix), gl.STATIC_DRAW);
+    const m = { vao, b, count: g.ix.length }; cache.set(key, m); return m;
+  }
+  /* cameras */
+  const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+  const look = (e, t, up = [0, 1, 0]) => { const z = unit(sub(e, t)), x = unit(cross(up, z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); };
+  const persp = (f, a, n, r) => { const t = 1 / Math.tan(f / 2); return new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0]); };
+  const ortho = (s, n, f) => new Float32Array([1 / s, 0, 0, 0, 0, 1 / s, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]);
+  const place = (o) => { const c = Math.cos(o.turn || 0), s = Math.sin(o.turn || 0), ct = Math.cos(o.tilt || 0), st = Math.sin(o.tilt || 0); return new Float32Array([c, 0, -s, 0, s * st, ct, c * st, 0, s * ct, -st, c * ct, 0, ...o.at, 1]); };
+  const T = { gl, eye: [0, 0, 0], vp: null, items: [] };
+  /* o: { items, eye, target, fov, light, span (half the width the shadows cover), ground (0 to 1), sky, low, sun, accent, soft } */
+  T.draw = (o) => {
+    const dpr = Math.min(slow ? 1 : 2, devicePixelRatio || 1), cw = o.w || canvas.clientWidth, ch = o.h || canvas.clientHeight, W = Math.max(1, Math.round(cw * dpr)), H = Math.max(1, Math.round(ch * dpr)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const L = unit(o.light || [0.45, 1, 0.55]), t = o.shadowAt || [0, 0.3, 0], sp = o.span || 2, S = mul(ortho(sp, 0.1, 40), look(t.map((v, i) => v + L[i] * 20), t, Math.abs(L[1]) > 0.98 ? [0, 0, 1] : [0, 1, 0]));
+    T.vp = mul(persp((o.fov || 32) * Math.PI / 180, W / H, o.near || 0.05, 60), look(o.eye, o.target)); T.eye = o.eye; T.target = o.target; T.cw = cw; T.ch = ch; T.items = o.items;
+    gl.useProgram(prog); gl.enable(gl.DEPTH_TEST); gl.uniformMatrix4fv(U.S, false, S); const draw = (it) => { const m = mesh(it); gl.uniformMatrix4fv(U.M, false, place(it)); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0); };
+    if (T.shadowOf !== o.items || T.shadowKey !== S.join()) { T.shadowOf = o.items; T.shadowKey = S.join(); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniform1i(U.mode, 1); gl.uniformMatrix4fv(U.V, false, S); gl.disable(gl.BLEND); for (const it of o.items) if (!it.noShadow && (it.a ?? 1) > 0.5) draw(it); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, tex); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(U.V, false, T.vp);
+    gl.uniform3fv(U.L, L); gl.uniform3fv(U.E, o.eye); gl.uniform3fv(U.sky, o.sky || [0.62, 0.64, 0.68]); gl.uniform3fv(U.low, o.low || [0.3, 0.29, 0.28]); gl.uniform3fv(U.sun, o.sun || [0.62, 0.6, 0.56]); gl.uniform3fv(U.G, o.accent || [0, 0.4, 0.6]); gl.uniform1f(U.soft, o.soft || 1.6); gl.uniform1i(U.R, slow ? 2 : 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const mid = (it) => Math.hypot(...sub(it.at, o.eye)), solid = o.items.filter((i) => (i.a ?? 1) >= 1).sort((a, b) => mid(a) - mid(b)), glass = o.items.filter((i) => (i.a ?? 1) < 1 && (i.a ?? 1) > 0.01).sort((a, b) => mid(b) - mid(a));
+    const paint = (it) => { gl.uniform1i(U.mode, 0); gl.uniform3fv(U.C, it.c); gl.uniform1f(U.A, it.a ?? 1); gl.uniform1f(U.grain, it.grain || 0); gl.uniform1f(U.gloss, it.gloss || 0); gl.uniform1f(U.glow, it.glow || 0); draw(it); };
+    solid.forEach(paint); if (o.ground) { gl.uniform1i(U.mode, 2); gl.uniform1f(U.A, o.ground); gl.depthMask(false); draw({ at: [0, -0.001, 0], size: [8, 0.0002, 8], r: 0 }); gl.depthMask(true); } gl.depthMask(false); glass.forEach(paint); gl.depthMask(true);
+  };
+  /* a point in the room to a point on the screen, and back to the thing under the pointer */
+  T.project = ([x, y, z]) => { const m = T.vp, w = m[3] * x + m[7] * y + m[11] * z + m[15]; return { x: ((m[0] * x + m[4] * y + m[8] * z + m[12]) / w * 0.5 + 0.5) * T.cw, y: (0.5 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w * 0.5) * T.ch, front: w > 0 }; };
+  T.hit = (from, dir, skip) => { let best = null; for (const it of T.items) { if (skip && skip(it) || (it.a ?? 1) < 0.3) continue; const c = Math.cos(-(it.turn || 0)), s = Math.sin(-(it.turn || 0)), r = (v) => [c * v[0] + s * v[2], v[1], -s * v[0] + c * v[2]], e = r(sub(from, it.at)), d = r(dir), sz = it.cyl ? (it.ax === 'x' ? [it.size[1], it.size[0], it.size[0]] : it.ax === 'z' ? [it.size[0], it.size[0], it.size[1]] : [it.size[0], it.size[1], it.size[0]]) : it.size; let a = -1e9, b = 1e9; for (let i = 0; i < 3; i++) { const p = (-sz[i] / 2 - e[i]) / d[i], q = (sz[i] / 2 - e[i]) / d[i]; a = Math.max(a, Math.min(p, q)); b = Math.min(b, Math.max(p, q)); } if (a <= b && b > 0 && a > 0.0001 && (!best || a < best.t)) best = { t: a, it }; } return best; };
+  T.ray = (px, py, fov) => { const f = unit(sub(T.target, T.eye)), x = unit(cross(f, [0, 1, 0])), y = cross(x, f), k = Math.tan((fov || 32) * Math.PI / 360), u = (px / T.cw * 2 - 1) * k * T.cw / T.ch, v = (1 - py / T.ch * 2) * k; return unit(f.map((q, i) => q + x[i] * u + y[i] * v)); };
+  return T;
+}
+/* ---- turning and zooming: drag, arrows, two fingers, wheel once the model has the focus ---- */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function orbit(el, o) {
+  const at = { yaw: o.yaw, pitch: o.pitch, dist: o.dist }, home = { ...at }, lim = { low: o.low ?? 0.02, high: o.high ?? 1.5, near: o.near, far: o.far }, fingers = new Map(); let vx = 0, vy = 0, go = null, raf = 0, moved = 0, pinch = 0;
+  const keep = () => { at.pitch = Math.max(lim.low, Math.min(lim.high, at.pitch)); at.dist = Math.max(lim.near, Math.min(lim.far, at.dist)); };
+  const O = { at, home, lim, busy: () => fingers.size > 0, eye: (t) => [t[0] + Math.sin(at.yaw) * Math.cos(at.pitch) * at.dist, t[1] + Math.sin(at.pitch) * at.dist, t[2] + Math.cos(at.yaw) * Math.cos(at.pitch) * at.dist], draw: () => { if (!raf) raf = requestAnimationFrame(step); } };
+  function step() {
+    raf = 0; let more = false;
+    if (go) { const k = Math.min(1, (performance.now() - go.t) / (calm ? 1 : 520)), e = 1 - (1 - k) ** 3; for (const a of Object.keys(go.to)) at[a] = go.from[a] + (go.to[a] - go.from[a]) * e; if (k < 1) more = true; else go = null; }
+    else if (!fingers.size && Math.hypot(vx, vy) > 0.0004 && !calm) { at.yaw += vx; at.pitch += vy; vx *= 0.9; vy *= 0.9; keep(); more = true; }
+    o.draw(); if (more) O.draw();
+  }
+  O.to = (v) => { const to = { ...v }; if ('yaw' in to) { const T = Math.PI * 2; to.yaw = at.yaw + ((((to.yaw - at.yaw) % T) + T * 1.5) % T) - Math.PI; } vx = vy = 0; go = { from: { ...at }, to, t: performance.now() }; O.draw(); };
+  O.zoom = (k) => O.to({ dist: Math.max(lim.near, Math.min(lim.far, (go?.to.dist ?? at.dist) * k)) }); O.reset = () => O.to({ ...O.home });
+  el.addEventListener('pointerdown', (e) => { if (e.target.closest('button, a, input, select, .ui-popover') || e.button) return; fingers.set(e.pointerId, [e.clientX, e.clientY]); el.setPointerCapture(e.pointerId); moved = 0; vx = vy = 0; go = null; el.classList.add('is-turning'); });
+  el.addEventListener('pointermove', (e) => { const p = fingers.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (fingers.size === 2) { const [a, b] = [...fingers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) at.dist *= pinch / d; pinch = d; } else { vx = -dx * 0.0075; vy = dy * 0.0065; at.yaw += vx; at.pitch += vy; moved += Math.abs(dx) + Math.abs(dy); if (moved > 6) o.turned?.(); } keep(); O.draw(); });
+  const up = (e) => { if (!fingers.delete(e.pointerId)) return; pinch = 0; vx = Math.max(-0.05, Math.min(0.05, vx)); vy = Math.max(-0.02, Math.min(0.02, vy)); if (!fingers.size) { el.classList.remove('is-turning'); if (e.type === 'pointerup' && moved < 6) { vx = vy = 0; o.press?.(e); } O.draw(); } }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey && !el.contains(document.activeElement)) return; e.preventDefault(); go = null; at.dist *= Math.exp(e.deltaY * (e.ctrlKey ? 0.01 : 0.0012)); keep(); O.draw(); }, { passive: false });
+  el.addEventListener('keydown', (e) => { if (e.target !== el || e.metaKey || e.ctrlKey || e.altKey) return; const s = Math.PI / 12, now = go?.to || {}, y = now.yaw ?? at.yaw, p = now.pitch ?? at.pitch; const k = { ArrowLeft: () => O.to({ yaw: y - s }), ArrowRight: () => O.to({ yaw: y + s }), ArrowUp: () => O.to({ pitch: Math.min(lim.high, p + s) }), ArrowDown: () => O.to({ pitch: Math.max(lim.low, p - s) }), '+': () => O.zoom(0.8), '=': () => O.zoom(0.8), '-': () => O.zoom(1.25), 0: () => O.reset() }[e.key]; if (k) { e.preventDefault(); k(); o.turned?.(); } });
+  new ResizeObserver(() => { o.fit?.(O); o.draw(); }).observe(el);
+  return O;
+}
+const colour = (name) => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); };
+const $ = (s) => document.querySelector(s), v = $('#v'), T = space3d($('#c')), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), rad = Math.PI / 180;
+/* ---- the site as a model: 1 unit is 4 metres. East is +x, north is -z. In a product: your own model with its place on earth ---- */
+const P = [], add = (at, size, c, m) => P.push({ at, size, c, r: 0.01, ...m }), white = [0.84, 0.83, 0.80], glass = [0.10, 0.15, 0.19], wood = [0.52, 0.35, 0.20], pale = [0.66, 0.66, 0.66], grass = [0.24, 0.36, 0.14], leaf = [0.13, 0.26, 0.09];
+const windows = (x, z, w, d, h, floors, side) => { const L = side === 'n' || side === 's' ? w : d, n = Math.max(1, Math.round(L / 0.62)), fh = h / floors; for (let f = 0; f < floors; f++) for (let i = 0; i < n; i++) { const a = -L / 2 + (i + 0.5) * L / n, y = f * fh + fh * 0.55, s = side === 'n' || side === 'w' ? -1 : 1; add(side === 'n' || side === 's' ? [x + a, y, z + s * d / 2] : [x + s * w / 2, y, z + a], side === 'n' || side === 's' ? [L / n * 0.62, fh * 0.52, 0.03] : [0.03, fh * 0.52, L / n * 0.62], glass, { gloss: 0.3, r: 0, thin: true }); } };
+const block = (x, z, w, d, h, floors, c, sides = 'nsew') => { add([x, h / 2, z], [w, h, d], c); add([x, h + 0.04, z], [w + 0.08, 0.08, d + 0.08], c.map((k) => k * 0.92)); for (const s of sides) windows(x, z, w, d, h, floors, s); };
+const tree = (x, z, s) => { add([x, 0.35 * s, z], [0.1 * s, 0.7 * s, 0.14 * s], [0.24, 0.16, 0.10], { cyl: true, thin: true }); for (const [a, b, c, d] of [[0, 1.1, 0, 1], [0.3, 0.86, 0.12, 0.7], [-0.27, 0.9, -0.14, 0.72], [0.02, 1.42, 0.05, 0.66]]) add([x + a * s, b * s, z + c * s], [d * s, d * s * 0.92, d * s], leaf.map((k) => k * (0.85 + b * 0.22)), { r: d * s / 2, ball: d * s * 0.46 }); };
+add([0, -0.12, 0], [13, 0.24, 10], [0.42, 0.42, 0.41], { r: 0.03, base: true }); add([0, 0.005, 4.3], [13, 0.012, 1.4], [0.20, 0.20, 0.21], { base: true, r: 0 }); add([-0.4, 0.01, 0.2], [8.2, 0.022, 6.4], [0.60, 0.58, 0.54], { base: true, r: 0 });
+add([-2.65, 0.02, -1.5], [3.1, 0.04, 2.8], grass, { base: true, r: 0 }); add([1.5, 0.03, -0.75], [3.4, 0.07, 1.9], wood, { base: true, grain: 0.35, r: 0 });
+block(0.2, 2.25, 6.2, 1.9, 1.8, 2, white); block(-1.95, 0.72, 1.9, 1.3, 1.8, 2, white, 'nw'); for (const x of [-0.6, 0.4, 1.4, 2.4]) add([x, 1.95, 2.1], [0.8, 0.03, 1.1], [0.05, 0.08, 0.16], { tilt: -0.22, gloss: 0.5, thin: true });
+block(1.6, -4.0, 5.4, 1.5, 1.5, 2, pale, 'nsew'); block(5.35, 0.4, 1.6, 4.4, 2.3, 3, [0.62, 0.50, 0.42], 'nsew'); block(-5.55, 1.4, 1.5, 3.6, 1.5, 2, [0.72, 0.68, 0.60], 'nsew');
+for (const [x, z] of [[0.6, -1.1], [1.6, -0.55], [2.6, -1.1]]) { add([x, 0.27, z], [0.34, 0.03, 0.34], [0.86, 0.86, 0.84], { cyl: true, thin: true }); add([x, 0.16, z], [0.04, 0.2, 0.04], glass, { cyl: true, thin: true }); for (const [a, b] of [[-0.26, 0], [0.26, 0], [0, 0.26], [0, -0.26]]) add([x + a, 0.13, z + b], [0.13, 0.14, 0.13], glass, { thin: true }); }
+add([2.6, 0.6, -1.1], [0.04, 0.66, 0.04], [0.8, 0.8, 0.8], { cyl: true, thin: true }); add([2.6, 0.95, -1.1], [0.06, 0.16, 1.0], [0.78, 0.32, 0.20], { cyl: true, flat: 0.5 });
+tree(-3.6, -2.3, 1.15); tree(-1.75, -2.55, 0.9); tree(-3.75, -0.5, 0.8); tree(4.1, 3.65, 0.8); tree(-1.4, 3.7, 0.75); tree(-3.6, 3.7, 0.75);
+for (let i = 0; i < 5; i++) add([-0.42, 0.1, -1.55 + i * 0.4], [0.24, 0.18, 0.32], leaf, { r: 0.08 });
+const PLACES = { terrace: { name: 'the terrace', x: 1.5, z: -0.75, w: 3.4, d: 1.9, y: 0.07 }, lawn: { name: 'the lawn', x: -2.65, z: -1.5, w: 3.1, d: 2.8, y: 0.05 }, roof: { name: 'the roof', x: 0.2, z: 2.25, w: 6.2, d: 1.9, y: 1.89 } };
+/* ---- where the sun stands: the usual formulas, good to about a minute. 34° south, clock one hour ahead from October to April ---- */
+const LAT = -33.9 * rad, LON = 151.2, iso = (n) => new Date(Date.UTC(2027, 0, n)), summer = (n) => n < 94 || n >= 276;
+function sunAt(n, min) { const g = 2 * Math.PI / 365 * (n - 1 + (min / 60 - 12) / 24), eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)), dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const ha = ((min + eq + 4 * LON - 60 * (summer(n) ? 11 : 10)) / 4 - 180) * rad, up = Math.asin(Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(ha)), az = Math.atan2(-Math.sin(ha) * Math.cos(dec), Math.sin(dec) * Math.cos(LAT) - Math.cos(dec) * Math.sin(LAT) * Math.cos(ha)); return { up, az, dir: [Math.sin(az) * Math.cos(up), Math.sin(up), -Math.cos(az) * Math.cos(up)] }; }
+/* how much of a place is in the sun: rays from a grid of points towards the sun */
+const WALLS = P.filter((p) => !p.base && !p.thin).map((p) => p.ball ? { ball: p.ball, c: p.at } : { a: p.at.map((k, i) => k - (p.cyl ? [0.42, p.size[1] / 2, 0.42][i] : p.size[i] / 2)), b: p.at.map((k, i) => k + (p.cyl ? [0.42, p.size[1] / 2, 0.42][i] : p.size[i] / 2)) });
+function blocked(p, d) { for (const w of WALLS) { if (w.ball) { const x = w.c[0] - p[0], y = w.c[1] - p[1], z = w.c[2] - p[2], t = x * d[0] + y * d[1] + z * d[2]; if (t > 0 && x * x + y * y + z * z - t * t < w.ball * w.ball) return true; continue; } let lo = 0.002, hi = 99; for (let i = 0; i < 3 && lo <= hi; i++) { const a = (w.a[i] - p[i]) / d[i], b = (w.b[i] - p[i]) / d[i]; lo = Math.max(lo, Math.min(a, b)); hi = Math.min(hi, Math.max(a, b)); } if (lo <= hi) return true; } return false; }
+function share(id, s, nx = 10, nz = 6) { if (s.up < 0.01) return 0; const q = PLACES[id]; let n = 0; for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if (!blocked([q.x + ((i + 0.5) / nx - 0.5) * q.w * 0.98, q.y + 0.01, q.z + ((j + 0.5) / nz - 0.5) * q.d * 0.98], s.dir)) n++; return n / nx / nz; }
+const clock = (m) => { m = Math.round(m); const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, long = (m) => `${Math.floor(m / 60) ? `${Math.floor(m / 60)} h` : ''}${m % 60 ? ` ${m % 60} min` : ''}`.trim(), H0 = 300, H1 = 1260;
+let n = 172, min = 780, place = 'terrace', playing = false, day = null, last = 0;
+function measure() { let up = null, down = null; for (let m = 200; m < 1380; m++) { const s = sunAt(n, m).up > -0.0145; if (s && up === null) up = m; if (s) down = m; } const bars = []; for (let m = H0; m < H1; m += 10) bars.push({ m, k: share(place, sunAt(n, m), 8, 5) }); const runs = []; let from = null; for (const b of [...bars, { m: H1, k: 0 }]) { if (b.k >= 0.5 && from === null) from = b.m; if (b.k < 0.5 && from !== null) { runs.push([from, b.m]); from = null; } } day = { up, down, bars, runs }; }
+const X = (m) => (m - H0) / (H1 - H0) * 100;
+function strip() { const w = 1000 / day.bars.length; $('#strip').innerHTML = `<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><rect class="nt" x="0" y="0" width="${X(day.up) * 10}" height="100"/><rect class="nt" x="${X(day.down) * 10}" y="0" width="${1000 - X(day.down) * 10}" height="100"/>${day.bars.map((b, i) => b.k ? `<rect class="sn" x="${(i * w).toFixed(1)}" y="${(100 - b.k * 100).toFixed(1)}" width="${(w + 0.4).toFixed(1)}" height="${(b.k * 100).toFixed(1)}"/>` : '').join('')}</svg><span style="right:calc(${100 - X(day.up)}% + 6px)">${X(day.up) > 9 ? clock(day.up) : ''}</span><span style="left:calc(${X(day.down)}% + 6px)">${X(day.down) < 91 ? clock(day.down) : ''}</span>`; }
+const cam = T && orbit(v, { yaw: 0.42, pitch: 0.8, dist: 21, near: 8, far: 46, low: 0.12, draw: () => draw(), press, fit(O) { const a = v.clientWidth / v.clientHeight, was = O.home.dist, d = Math.max(21, 25 / Math.min(a, 1.3)); O.lim.far = d * 1.6; O.home.dist = d; O.at.dist *= d / was; } });
+function press(e) { const r = v.getBoundingClientRect(), dir = T.ray(e.clientX - r.left, e.clientY - r.top); let best = null; for (const k in PLACES) { const q = PLACES[k], t = (q.y - T.eye[1]) / dir[1], x = T.eye[0] + dir[0] * t, z = T.eye[2] + dir[2] * t; if (t > 0 && Math.abs(x - q.x) < q.w / 2 && Math.abs(z - q.z) < q.d / 2 && (!best || t < best.t)) best = { k, t }; } if (best) { const hit = T.hit(T.eye, dir, (i) => i.base || i.thin); if (hit && hit.t < best.t - 0.3) return; $(`#place [data-value="${best.k}"]`).click(); } }
+let frames = {}; const frameOf = (k) => { if (frames[k]) return frames[k]; const q = PLACES[k], t = 0.05, m = { glow: 1, noShadow: true, r: 0 }, y = q.y + 0.02; return frames[k] = [...P, { at: [q.x, y, q.z - q.d / 2], size: [q.w + t, 0.03, t], c: white, ...m }, { at: [q.x, y, q.z + q.d / 2], size: [q.w + t, 0.03, t], c: white, ...m }, { at: [q.x - q.w / 2, y, q.z], size: [t, 0.03, q.d], c: white, ...m }, { at: [q.x + q.w / 2, y, q.z], size: [t, 0.03, q.d], c: white, ...m }]; };
+const mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
+function draw() {
+  if (!T || !v.clientWidth) return; const s = sunAt(n, min), k = clamp(Math.sin(s.up) / 0.45), day_ = clamp((s.up + 0.1) / 0.2), aim = [0, v.clientWidth < 700 ? 1.7 : -0.5, 0.2]; const up = Math.max(s.up, 0.02), dir = [Math.sin(s.az) * Math.cos(up), Math.sin(up), -Math.cos(s.az) * Math.cos(up)];
+  T.draw({ items: frameOf(place), eye: cam.eye(aim), target: aim, fov: 32, near: 1, span: 8.4, shadowAt: [0, 0.5, 0], soft: 1.2, light: dir, sun: mix([1.0, 0.52, 0.26], [1.12, 1.06, 0.95], k).map((x) => x * clamp(s.up / 0.06)), sky: mix([0.10, 0.12, 0.20], [0.50, 0.55, 0.64], day_), low: mix([0.06, 0.07, 0.10], [0.30, 0.30, 0.31], day_), accent: colour('--accent') });
+  const y = cam.at.yaw, at = (a, r) => [Math.sin(a) * r, -Math.cos(a) * r], N = at(y, 38), q = at(y + s.az, 24 * Math.cos(Math.max(0, s.up)) + 0.01); $('#rose').innerHTML = `<circle r="47"/>${[1, 2, 3].map((i) => { const p = at(y + i * Math.PI / 2, 38); return `<circle cx="${p[0]}" cy="${p[1]}" r="1.500"/>`; }).join('')}<text x="${N[0]}" y="${N[1]}">N</text>${s.up > 0 ? `<line x2="${q[0]}" y2="${q[1]}"/><circle class="sun" cx="${q[0]}" cy="${q[1]}" r="8"/>` : ''}`; $('#rose').setAttribute('aria-label', s.up > 0 ? `Sun in the ${['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(((s.az / rad + 360) % 360) / 45) % 8]}, ${Math.round(s.up / rad)} degrees high` : 'The sun is not up');
+}
+function text() {
+  const s = sunAt(n, min), p = Math.round(share(place, s) * 100), d = iso(n), D = `${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()]}`; $('#hh').textContent = clock(min); $('#dd').textContent = D; $('#h').value = min; $('#d').value = n; $('#h').setAttribute('aria-valuetext', `${clock(min)}, ${p}% in the sun`); $('#d').setAttribute('aria-valuetext', D);
+  $('#pct').innerHTML = s.up <= 0 ? '<span>The sun is not up</span>' : `${p}% <span>in the sun</span>`; const tot = day.runs.reduce((a, [x, y]) => a + y - x, 0); $('#when').innerHTML = tot ? `Mostly sunny for <b>${long(tot)}</b> on ${D}: ${day.runs.map(([a, b]) => `${clock(a)} to ${clock(b)}`).join(', ')}` : `On ${D} ${PLACES[place].name} is never more than half in the sun`;
+  for (const b of $('#quick').children) b.setAttribute('aria-pressed', num(b.dataset.d) === n); if ($('#play').dataset.k !== String(playing)) { $('#play').dataset.k = playing; $('#play').innerHTML = `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">${playing ? '<path d="M6.500 4v12M13.500 4v12" stroke-width="3.200"/>' : '<path d="M6 3.500v13l10.500-6.500z" fill="currentColor"/>'}</svg>${playing ? 'Stop' : 'Play the day'}`; }
+}
+const num = (s) => { const d = s === 'today' ? new Date(Date.UTC(2027, ui.date.today().getMonth(), ui.date.today().getDate())) : new Date(s + 'T00:00:00Z'); return Math.round((d - Date.UTC(2027, 0, 1)) / 864e5) + 1; };
+const all = (m) => { if (m) { measure(); strip(); } text(); draw(); };
+function run(t) { if (!playing) return; const d = Math.min(80, t - (last || t)); last = t; if (!(window.hf && hf.paused)) { min += d / 1000 * 62; if (min >= Math.min(H1, day.down + 15)) { min = Math.min(H1, day.down + 15); playing = false; text(); ui.say(`End of the day. ${$('#when').textContent}`); } } all(); if (playing) requestAnimationFrame(run); }
+$('#play').addEventListener('click', () => { playing = !playing; last = 0; if (playing) { if (min >= day.down - 5) min = Math.max(H0, day.up - 10); requestAnimationFrame(run); } text(); });
+$('#h').addEventListener('input', (e) => { playing = false; min = +e.target.value; all(); }); $('#d').addEventListener('input', (e) => { n = +e.target.value; all(true); }); $('#place').addEventListener('ui:change', (e) => { place = e.detail.value; all(true); }); $('#quick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { n = num(b.dataset.d); all(true); ui.say($('#when').textContent); } });
+$('#ht').innerHTML = [360, 480, 600, 720, 840, 960, 1080, 1200].map((m) => `<i style="left:${X(m)}%">${clock(m).replace(':00', '')}</i>`).join(''); $('#dt').innerHTML = ui.date.MONTHS.map((m, i) => `<i style="left:${(num(`2027-${String(i + 1).padStart(2, '0')}-01`) - 1) / 364 * 100}%;${i ? '' : 'translate:0 0'}">${m.slice(0, 3)}</i>`).join('');
+document.addEventListener('keydown', (e) => { if (e.key === ' ' && e.target === v) { e.preventDefault(); $('#play').click(); } });
+function show(s) { playing = false; place = 'terrace'; n = num('2027-06-21'); min = 780; if (s === 'longest-day') { n = num('2027-12-22'); min = 960; } if (s === 'before-sunrise') min = 395; if (s === 'lawn') place = 'lawn'; if (s === 'evening') { n = num('2027-12-22'); min = 1170; } for (const b of $('#place').children) b.setAttribute('aria-pressed', b.dataset.value === place); all(true); if (s === 'playing') { min = day.up; $('#play').click(); } }
+if (!T) $('#c').outerHTML = '<p class="ui-empty">This browser cannot show 3D. The hours of sun are worked out all the same.</p>'; show(ui.state); document.addEventListener('ui:state', () => show(ui.state)); window.hf?.on?.('theme', () => all());
+</script>
+</body>
+</html>

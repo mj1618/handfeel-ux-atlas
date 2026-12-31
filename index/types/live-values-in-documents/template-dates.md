@@ -3,7 +3,7 @@
 
 A template says 3 weeks before. When it is used, it asks for one day and fills in all dates.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checklists that come back with another date: a move, a new colleague, an event, a month end

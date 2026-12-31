@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where you get on and off</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; } p { text-wrap: pretty; }
+  .page { width: min(1080px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 260px; gap: 32px; align-items: start; } .town { display: grid; gap: 12px; } .from { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+  /* The stops hang on the line the coach drives */
+  .stops { padding: 0; list-style: none; } .stop { position: relative; display: grid; grid-template-columns: 20px 66px minmax(0, 1fr) auto; gap: 0 10px; align-items: start; padding: 12px 12px 12px 10px; border-radius: var(--r-md); cursor: pointer; } .stop::before { content: ""; position: absolute; left: 19px; top: 0; bottom: 0; width: 2px; background: var(--line-press); } li:first-child > .stop::before { top: 22px; } li:last-child > .stop::before { bottom: calc(100% - 22px); } .is-near .stop::before { display: none; }
+  .stop .ui-radio { position: relative; margin-top: 1px; } .stop .ui-radio:not(:checked) { background-color: var(--surface); } .stop:hover { background: var(--wash-1); } .stop:has(:checked) { background: var(--wash-accent); } .stop:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .stop time { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 20px; } .stop b { display: block; line-height: 20px; font-weight: var(--fw-medium); } .stop small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .stop .km { text-align: right; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; } .stop .near { color: var(--accent); font-weight: var(--fw-medium); } .stop:has(:disabled) { cursor: default; color: var(--text-muted); background: none; } .stop:has(:disabled) time { font-weight: var(--fw-regular); } .only { cursor: default; } .only:hover { background: var(--wash-accent); } .only { background: var(--wash-accent); }
+  .redo { display: none; } .sum { position: sticky; top: 24px; display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .trip { display: grid; gap: 12px; padding: 0; list-style: none; } .trip small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .trip b { font-weight: var(--fw-strong); } .price { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+  .tools { display: flex; margin-bottom: 20px; } .done { max-width: 560px; margin: 24px auto; display: grid; gap: 16px; justify-items: start; } .done > h2 { font-size: 24px; line-height: 32px; } .done .ui-dl { width: 100%; }
+  @media (max-width: 1000px) { .sides { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .sum { grid-column: 1 / -1; position: static; } }
+  @media (max-width: 720px) { .page { width: calc(100% - 32px); padding-block: 20px 0; } .top { margin-bottom: 16px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 28px; } .stop { padding-inline: 4px; margin-inline: -4px; grid-template-columns: 20px 62px minmax(0, 1fr) auto; } .stop::before { left: 13px; }
+    /* A chosen town folds to its one stop, so the next list is in view */
+    .town.is-set li:not(:has(:checked)) { display: none; } .town.is-set .stop::before { display: none; } .town.is-set .redo { display: inline-flex; justify-self: start; } .town.is-set .from { display: none; }
+    .sum { position: sticky; top: auto; bottom: 0; z-index: 2; margin-inline: -16px; gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; background: var(--surface); } .sum .not-phone { display: none; } .price { padding: 0; border: 0; } html { --bar-bottom: 120px; } }
+</style>
+</head>
+<body>
+<main class="page"><div id="pick"><header class="top"><h1>Where do you get on and off?</h1><p>Coach 412 on Tuesday 5 January, Melbourne to Ballarat, 1 adult</p></header>
+  <div class="tools"><span class="ui-segment" role="group" aria-label="Order of the stops" id="order"><button aria-pressed="true" data-value="route">Along the route</button><button aria-pressed="false" data-value="near">Nearest first</button></span></div>
+  <div class="sides"><fieldset class="town" id="on"></fieldset><fieldset class="town" id="off"></fieldset><aside class="sum" aria-label="Your trip" id="sum"></aside></div></div>
+  <section class="done" id="done" hidden></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], M = ui.money;
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}\u00a0${m < 720 ? 'am' : 'pm'}`, km = (n) => n < 1 ? `${Math.round(n * 1000)} m` : `${n < 10 ? n.toFixed(1) : Math.round(n)} km`;
+/* m: minutes of the day, km: from each of the two places, p: price from here */
+const ON = [{ id: 'sc', n: 'Southern Cross', w: 'Coach station, bay 62', m: 450, km: [3.4, .9], p: 24 }, { id: 'pv', n: 'Parkville', w: 'Royal Parade, beside tram stop 11', m: 465, km: [2.1, 3.2], p: 24 }, { id: 'su', n: 'Sunshine station', w: 'Hampshire Road, bus bay 4', m: 485, km: [15, 12], p: 22 }, { id: 'cs', n: 'Caroline Springs', w: 'Not served on 5 January: road works', m: 505, km: [27, 23], no: 1 }, { id: 'me', n: 'Melton', w: 'High Street, outside the library', m: 525, km: [42, 38], p: 18 }];
+const OFF = [{ id: 'mh', n: 'Mount Helen', w: 'University, main gate', m: 565, km: [8.6, .2] }, { id: 'st', n: 'Ballarat station', w: 'Lydiard Street North, in front of the clock tower', m: 585, km: [.6, 9.1] }, { id: 'ho', n: 'Hospital, Drummond Street', w: 'Stops only if you book it', m: 592, km: [1.4, 8.4] }, { id: 'we', n: 'Wendouree station', w: 'Bus bay 2', m: 605, km: [4.1, 12] }];
+const PLACE = { on: ['14 Elm Street, Fitzroy', 'Work, Collins Street'], off: ['Sturt Street, city centre', 'University, Mount Helen'] }, TOWN = { on: 'Melbourne', off: 'Ballarat' };
+let S;
+const list = (k) => k === 'on' ? ON : S.one ? OFF.slice(1, 2) : OFF, at = (k) => list(k).find((x) => x.id === S[k]), far = (k, x) => S.p[k] == null ? null : x.km[S.p[k]];
+function town(k, focus) {
+  const all = list(k), here = S.p[k] != null, open = all.filter((x) => !x.no), near = here && open.length > 1 ? open.reduce((a, x) => far(k, x) < far(k, a) ? x : a) : null, order = S.near && here ? [...all].sort((a, b) => !!a.no - !!b.no || far(k, a) - far(k, b)) : all, one = all.length === 1, el = $('#' + k);
+  el.classList.toggle('is-near', S.near && here); el.classList.toggle('is-set', !!S[k] && !one && !S.wide[k]);
+  el.innerHTML = `<legend class="ui-sr">Get ${k} in ${TOWN[k]}</legend><h2 tabindex="-1">Get ${k} in ${TOWN[k]}</h2>${one ? '<p class="fine">There is only one stop in Ballarat for this coach.</p>' : `<label class="from"><span>Distance from</span><span class="ui-select ui-select--sm"><select data-p="${k}">${PLACE[k].map((t, i) => `<option value="${i}" ${S.p[k] === i ? 'selected' : ''}>${t}</option>`).join('')}<option value="" ${here ? '' : 'selected'}>No address</option></select></span></label>`}
+  <ul class="stops">${order.map((x) => { const d = far(k, x), less = k === 'on' && x.p < 24; return `<li><label class="stop${one ? ' only' : ''}"><input class="ui-radio" type="radio" name="${k}" value="${x.id}" ${S[k] === x.id ? 'checked' : ''} ${x.no ? 'disabled' : ''}><time>${x.no ? 'No stop' : clock(x.m)}</time><span><b>${x.n}</b><small>${x.w}</small></span><span class="km">${d == null || x.no ? '' : km(d)}${x === near ? '<small class="near">Nearest</small>' : ''}${less ? `<small>${M(24 - x.p).replace('.00', '')} less</small>` : ''}</span></label></li>`; }).join('')}</ul><button class="ui-btn redo" type="button" data-redo="${k}">Choose another stop</button><p class="ui-error" id="${k}-e" ${S.told && !S[k] ? '' : 'hidden'}>${ui.icon('alert', 'sm')}<span>Choose where you get ${k}</span></p>`;
+  if (focus) $(focus, el)?.focus({ preventScroll: true });
+}
+function sum() {
+  const a = at('on'), b = at('off'), t = a && b ? b.m - a.m : 0;
+  $('#sum').innerHTML = `<ul class="trip not-phone"><li>${a ? `<b>On ${clock(a.m)}, ${a.n}</b><small>${a.w}. Be there by ${clock(a.m - 10)}</small>` : '<span class="ui-muted">Get on: not chosen yet</span>'}</li><li>${b ? `<b>Off ${clock(b.m)}, ${b.n}</b><small>${b.w}</small>` : '<span class="ui-muted">Get off: not chosen yet</span>'}</li></ul><p class="price"><span>${t ? `${Math.floor(t / 60)} h ${t % 60} min` : a ? 'Price' : 'From'}</span><span>${a ? M(a.p) : '$18.00'}</span></p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="go">Choose a seat</button>`;
+}
+const draw = () => { town('on'); town('off'); sum(); };
+document.addEventListener('change', (e) => { const t = e.target; if (t.matches('.stops input')) { const k = t.name, phone = innerWidth <= 720; S[k] = t.value; S.wide[k] = false; if (phone) { town(k); if (k === 'on' && !S.off) { ui.settle($('#off')); $('#off h2').focus({ preventScroll: true }); $('#off').scrollIntoView({ block: 'center' }); } else $(`#${k} input:checked`).focus({ preventScroll: true }); } else { $(`#${k}-e`).hidden = true; $(`#${k}`).classList.add('is-set'); } sum(); } if (t.dataset.p) { const k = t.dataset.p; S.p[k] = t.value === '' ? null : +t.value; town(k, 'select'); } });
+$('#order').addEventListener('ui:change', (e) => { S.near = e.detail.value === 'near'; draw(); });
+function next() { const a = at('on'), b = at('off'), d = $('#done'); $('#pick').hidden = true; d.hidden = false; d.innerHTML = `<h2 tabindex="-1">Now choose a seat</h2><p class="ui-muted">Seats that are free all the way from ${a.n} to ${b.n}.</p><dl class="ui-dl ui-dl--start"><dt>On</dt><dd>${clock(a.m)}, ${a.n}. ${a.w}</dd><dt>Off</dt><dd>${clock(b.m)}, ${b.n}. ${b.w}</dd><dt>Price</dt><dd>${M(a.p)}</dd></dl><button class="ui-btn" type="button" id="back">Change the stops</button>`; ui.settle(d); scrollTo(0, 0); $('h2', d).focus(); $('#back').onclick = () => { d.hidden = true; $('#pick').hidden = false; $('#go').focus(); }; }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.redo) { const k = b.dataset.redo; S.wide[k] = true; town(k, 'input:checked'); } if (b.id === 'go') { const k = ['on', 'off'].find((x) => !S[x]); if (k) { S.told = true; draw(); $(`#${k} input:not(:disabled)`).focus(); } else next(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; S = { on: '', off: '', p: { on: 0, off: 0 }, near: false, wide: {}, told: false }; if (s === 'chosen') Object.assign(S, { on: 'pv', off: 'st' }); if (s === 'only-one-stop') Object.assign(S, { one: 1, off: 'st' }); if (s === 'no-address') S.p = { on: null, off: null }; if (s === 'nothing-chosen') S.told = true; $('#pick').hidden = false; $('#done').hidden = true; draw(); });
+</script>
+</body>
+</html>

@@ -444,7 +444,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Travel credit and vouchers `travel-credit` | component | 22 | built | `gift-vouchers` | 1 of 3 | Money kept after a cancelled trip and until when |
 | Travel with a pet request `travel-with-pet-request` | flow | 22 | built | `traveller-details` | 1 of 3 | Ask for a place for an animal: kind, weight, carrier and papers |
 | View from seat preview `view-from-seat` | component | 22 | built | `seat-maps` | 1 of 3 | What you see of the stage or field from there |
-| Ask for a later delivery date `ask-for-later-delivery` | component | 21 | mapped |  | 0 of 2 | The seller proposes more days with a reason; the buyer agrees or refuses before a deadline |
+| Ask for a later delivery date `ask-for-later-delivery` | component | 21 | built | `order-handling` | 1 of 2 | The seller proposes more days with a reason; the buyer agrees or refuses before a deadline |
 | Meal account and pre-order `school-lunch` | screen | 21 | mapped |  | 0 of 3 | Choose meals for days ahead and top up the balance |
 | Tap list `tap-list` | component | 21 | mapped |  | 0 of 3 | Beers on now with style, strength, glass sizes, price and how full the keg is |
 | Award chart `award-chart` | section | 20 | mapped |  | 0 of 3 | Table of what a reward costs in points by distance, zone or class |
@@ -453,11 +453,11 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Campsite pitch map `campsite-map` | component | 20 | built | `holiday-rental-websites` | 2 of 3 | Choose a pitch on a map by size and power |
 | Cooking time by weight `cooking-time-by-weight` | component | 20 | mapped |  | 0 of 3 | Oven or water time and inside heat from the kind, weight and wish for rare or done |
 | What may be sent to a country `country-sending-rules` | page | 20 | mapped |  | 0 of 2 | Pick a country and see banned goods, size limits and papers for a parcel there |
-| Cruise and cabin choice `cruise-cabin` | flow | 20 | mapped |  | 0 of 3 | Pick ship, deck and cabin |
+| Cruise and cabin choice `cruise-cabin` | flow | 20 | built | `seat-maps` | 1 of 3 | Pick ship, deck and cabin |
 | Font or asset licence chooser `font-or-asset-licence-chooser` | component | 20 | built | `digital-downloads` | 1 of 1 | Uses and sizes set the price |
 | Borrow or lend request `lend-or-share` | flow | 20 | mapped |  | 0 of 3 | Ask for a thing for some days, with deposit and handover |
 | Book with points `points-booking` | flow | 20 | mapped |  | 0 of 3 | Pay for travel or stays with points |
-| Prepaid dinner ticket `prepaid-dining` | flow | 20 | mapped |  | 0 of 2 | Buy a seat at a set menu, paid ahead |
+| Prepaid dinner ticket `prepaid-dining` | flow | 20 | built | `ticket-pickers` | 1 of 2 | Buy a seat at a set menu, paid ahead |
 | Range and buying plan `range-planning` | screen | 20 | mapped |  | 0 of 3 | Decide what each shop sells and how much money is left to buy |
 | Ride code check `ride-code-check` | component | 20 | mapped |  | 0 of 2 | Prove it is the right car |
 | Sample order `sample-order` | flow | 20 | mapped |  | 0 of 2 | Order fabric, paint or paper samples first |
@@ -465,15 +465,15 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Shopping challenges `shopping-challenges` | section | 20 | mapped |  | 0 of 2 | Do a few things in a month for extra points |
 | Product sourcing finder `sourcing-finder` | page | 20 | mapped |  | 0 of 2 | Find goods to sell without holding stock |
 | Sponsor a child or animal `sponsor-someone` | flow | 20 | mapped |  | 0 of 3 | Monthly support for one person, animal or place with letters back |
-| Weigh at the till `till-scale` | component | 20 | mapped |  | 0 of 3 | Price by weight from a scale |
+| Weigh at the till `till-scale` | component | 20 | built | `point-of-sale` | 1 of 3 | Price by weight from a scale |
 | Train carriage position `train-formation` | component | 20 | mapped |  | 0 of 2 | Where to stand for your seat, bikes or a quiet car |
 | Virtual currency shop `virtual-currency` | screen | 20 | built | `skill-trees-and-game-shops` | 1 of 4 | Buy packs of coins or credits used inside an app |
-| Cancel a shipping label `void-shipping-label` | component | 20 | mapped |  | 0 of 4 | Label made but not used: cancel in time and get the money back |
-| Wardrobe and outfit planner `wardrobe-planner` | screen | 20 | mapped |  | 0 of 3 | Keep pictures of your clothes and put outfits together |
+| Cancel a shipping label `void-shipping-label` | component | 20 | built | `shipments` | 1 of 4 | Label made but not used: cancel in time and get the money back |
+| Wardrobe and outfit planner `wardrobe-planner` | screen | 20 | built | `home-inventory` | 1 of 3 | Keep pictures of your clothes and put outfits together |
 | Which stock leaves first `which-stock-leaves-first` | component | 20 | mapped |  | 0 of 4 | Choose per product the rule that picks outgoing stock: earliest expiry, oldest, newest or fewest stops |
-| Boarding and drop-off point choice `boarding-and-drop-off-point-choice` | component | 19 | mapped |  | 0 of 1 | Pick which of a coach's stops in each town you get on and off at, as part of booking a seat |
+| Boarding and drop-off point choice `boarding-and-drop-off-point-choice` | component | 19 | built | `booking-extras` | 1 of 1 | Pick which of a coach's stops in each town you get on and off at, as part of booking a seat |
 | Ethical product rating `ethical-rating` | component | 19 | mapped |  | 0 of 3 | How a brand or product treats people and nature |
-| Travel with a baby request `travel-with-baby-request` | component | 19 | mapped |  | 0 of 2 | Adds a baby to a booking: on a lap or own seat, cot, pram and meals |
+| Travel with a baby request `travel-with-baby-request` | component | 19 | built | `traveller-details` | 1 of 2 | Adds a baby to a booking: on a lap or own seat, cot, pram and meals |
 | Wine or drinks list `wine-list` | page | 19 | mapped |  | 0 of 3 | Long list by region, grape and price |
 | Authenticity check status `authenticity-check` | component | 18 | mapped |  | 0 of 2 | Shows steps of proof that a costly item is real |
 | Stand booking on a floor plan `booth-sales` | flow | 18 | mapped |  | 1 of 3 | Exhibitors choose and pay for a place in a hall |

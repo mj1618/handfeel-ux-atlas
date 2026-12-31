@@ -3,7 +3,7 @@
 
 Say how light red, green or blue becomes in grey, or drag on the photo to change that grey.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photographers, magazines and print, where the photo itself has to be good in grey

@@ -3,7 +3,7 @@
 
 Choose several things and press Left, Middle or Bottom to line them up, or space them out.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things of different sizes that have to stand in line, exactly.

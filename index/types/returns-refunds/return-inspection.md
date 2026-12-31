@@ -3,7 +3,7 @@
 
 Check each item as it arrives. Its condition sets the refund and the shelf.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: A returns desk or stock room where parcels are opened and somebody decides what they are worth.

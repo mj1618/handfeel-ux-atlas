@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post insurer payments</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; } h2, h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .end { font-size: var(--fs-13); color: var(--text-muted); } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding: 28px 0 48px; display: grid; gap: 20px; } .wrap > * { min-width: 0; }
+  .sums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); } .sums > div { padding: 14px 20px; } .sums > div + div { border-left: 1px solid var(--line); } .sums dt { color: var(--text-muted); } .sums dd { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; font-variant-numeric: tabular-nums; } .sums small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .sums .open dd { color: var(--warn); }
+  table { width: 100%; border-collapse: collapse; } :is(th, td) { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); } thead th { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); vertical-align: bottom; border-bottom-color: var(--line-press); } :is(th, td).n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; padding-left: 16px; } td small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } td.n small { white-space: normal; }
+  .grp td { padding: 24px 0 8px; border-bottom-color: var(--line-press); } .grp:first-child td { padding-top: 16px; } .grp p { font-size: var(--fs-13); color: var(--text-muted); }
+  /* An odd line carries its question right below it, in the same row of figures */
+  .odd td { border-bottom: 0; } .q td { padding: 0 0 16px; } .q > td > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); } .q p { flex: 1 1 320px; } .q.ok > td > div { background: none; padding: 0; color: var(--text-muted); justify-content: flex-start; } .q.ok p { flex: 0 1 auto; display: flex; gap: 6px; } .q.ok .ui-icon { flex: none; margin-top: 2px; }
+  tfoot td { border-bottom: 0; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); } html { --bar-bottom: 84px; } .done { max-width: 600px; display: grid; gap: 16px; justify-items: start; } .done .ui-dl { width: 100%; }
+  @media (max-width: 760px) { .wrap { width: calc(100% - 32px); padding: 20px 0 32px; } h1 { font-size: 22px; line-height: 28px; } .sums { grid-template-columns: 1fr 1fr; } .sums > div { padding: 12px 16px; } .sums .open { grid-column: 1 / -1; order: -1; border: 0; border-bottom: 1px solid var(--line); } .sums > :nth-child(2) { border-left: 1px solid var(--line); }
+    table, tbody, tfoot { display: block; } thead { display: none; } tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 8px; padding: 12px 0; border-bottom: 1px solid var(--line); } td, .grp td, .q td { padding: 0; border: 0; } td.who, td.what, .grp td, .q td, tfoot td.who { grid-column: 1 / -1; } tfoot td.what { display: none; } td.what small { display: inline; } td.n { text-align: left; padding: 2px 0 0; } td.n::before { content: attr(data-l); display: block; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); } .grp { padding: 20px 0 10px; } .odd { border-bottom: 0; padding-bottom: 4px; } .q { padding-top: 6px; } .q .acts { width: 100%; } .q:not(.ok) .acts .ui-btn { flex: 1 1 auto; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div id="job" class="wrap" style="width:100%;padding:0"><header><h1 tabindex="-1">Payment from Northway Health</h1><p class="muted" id="sub"></p></header><dl class="sums" id="sums" aria-live="polite"></dl>
+<table><thead><tr><th>Patient</th><th>Treatment</th><th class="n">Charged</th><th class="n">Insurer paid</th><th class="n">Reduced</th><th class="n">Patient pays</th></tr></thead><tbody id="rows"></tbody><tfoot id="tot"></tfoot></table>
+<div class="foot" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="post">Post payment</button><p id="msg" role="status"></p></div></div>
+<section class="done" id="done" hidden></section><p class="end">Example data, not medical advice. Reasons follow the public list of adjustment codes named in the sources.</p></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), M = ui.money, sum = (l, k) => l.reduce((a, x) => a + (x[k] || 0), 0);
+/* c charged = p paid + r reduced by contract + y left for the patient, in every line */
+const FIT = [['Grace Ballantyne', '14 December', 'Evaluation', '97161', 180, 130, 30, 20], ['Grace Ballantyne', '14 December', 'Therapeutic exercise, 2 units', '97110', 110, 90, 20, 0], ['Henry Castellanos', '10 December', 'Therapeutic exercise', '97110', 55, 45, 10, 0], ['Henry Castellanos', '10 December', 'Manual therapy', '97140', 60, 28, 12, 20], ['Margaret Oyelaran-Whitcombe', '11 December', 'Gait training', '97116', 50, 40, 10, 0], ['Margaret Oyelaran-Whitcombe', '11 December', 'Neuromuscular re-education', '97112', 58, 28, 10, 20], ['Sunita Rao', '9 December', 'Manual therapy', '97140', 60, 48, 12, 0], ['Sunita Rao', '9 December', 'Therapeutic exercise', '97110', 55, 25, 10, 20]].map(([n, d, t, k, c, p, r, y]) => ({ n, d, t, k, c, p, r, y }));
+const ODD = () => [
+  { id: 'who', n: 'Nobody by this number', d: 'ID NW 4471 9031, visit 8 December', t: 'Therapeutic exercise, 2 units', k: '97110', c: 110, p: 70, r: 20, y: 20, q: 'Jonas Whitfield had this treatment that day for $110.00. His ID is NW 4471 <b>9013</b>: two digits changed places.', a: [['match', 'It is Jonas Whitfield'], ['hold', 'Leave it unplaced']], ok: { match: 'Placed on Jonas Whitfield, 8 December', hold: '$70.00 stays on the unplaced list' } },
+  { id: 'no', n: 'Malik Osei', d: '3 December', t: 'Manual therapy', k: '97140', c: 60, p: 0, r: 0, y: 0, q: 'Not paid: nobody asked for permission first (reason 197). $60.00 is open.', a: [['object', 'Object'], ['off', 'Write off $60.00']], ok: { object: '$60.00 goes to refused claims, to object', off: '$60.00 written off' }, open: 60 },
+  { id: 'short', n: 'Ailsa McKinnon', d: '12 December', t: 'Evaluation', k: '97161', c: 180, p: 104, r: 30, y: 20, q: 'The contract says $130.00, they paid $104.00. $26.00 is missing.', a: [['object', 'Ask for $26.00'], ['off', 'Write off $26.00']], ok: { object: '$26.00 goes to refused claims, to ask for it', off: '$26.00 written off' }, open: 26 }];
+const BACK = { id: 'back', n: 'Sunita Rao', d: '6 October', t: 'Taken back by the insurer', k: '97140', c: 0, p: -48, r: 0, y: 0, q: 'They say this visit was paid twice, and kept $48.00 of this payment. Your books show two payments, on 20 October and 3 November.', a: [['yes', 'That is right'], ['object', 'Object']], ok: { yes: '$48.00 taken off the second payment', object: '$48.00 goes to refused claims, to object' } };
+let L, paid, warned;
+const placed = () => sum(FIT, 'p') + L.reduce((a, x) => a + (x.id === 'who' && x.is !== 'match' ? 0 : x.p), 0), todo = () => L.filter((x) => !x.is);
+const cells = (x) => `<td class="n" data-l="Charged">${x.c ? M(x.c) : ''}</td><td class="n" data-l="Paid">${M(x.p)}</td><td class="n" data-l="Reduced">${M(x.r + (x.is === 'off' ? x.open : 0))}</td><td class="n" data-l="Patient">${M(x.y)}</td>`;
+const line = (x, cls = '') => `<tr class="${cls}"><td class="who">${x.is === 'match' ? 'Jonas Whitfield' : x.n}<small>${x.is === 'match' ? '8 December' : x.d}</small></td><td class="what">${x.t}<small> ${x.k}</small></td>${cells(x)}</tr>`;
+const ask = (x) => x.is ? `<tr class="q ok" data-q="${x.id}"><td colspan="6"><div><p>${ui.icon('check', 'sm')}<span>${x.ok[x.is]}</span></p><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-undo="${x.id}">Change</button></div></td></tr>` : `<tr class="q" data-q="${x.id}"><td colspan="6"><div><p>${x.q}</p><span class="acts">${x.a.map(([k, t]) => `<button class="ui-btn" type="button" data-a="${x.id}/${k}">${t}</button>`).join('')}</span></div></td></tr>`;
+function draw(focus) {
+  const n = todo().length, left = paid - placed(), hold = L.find((x) => x.id === 'who').is === 'hold';
+  $('#sub').textContent = `Bank transfer on 24 December, ${FIT.length + L.length} lines`;
+  $('#sums').innerHTML = `<div><dt>They paid</dt><dd>${M(paid)}</dd><small>In the bank since 24 December</small></div><div><dt>Placed on charges</dt><dd>${M(placed())}</dd><small>${FIT.length + L.filter((x) => x.is && x.is !== 'hold').length} of ${FIT.length + L.length} lines are settled</small></div><div class="${left ? 'open' : ''}"><dt>Left to place</dt><dd>${M(left)}</dd><small>${left ? (hold ? 'Kept on the unplaced list' : 'Belongs to nobody yet') : 'Every dollar has a place'}</small></div>`;
+  $('#rows').innerHTML = `<tr class="grp"><td colspan="6"><h2>${n ? `${n} to look at` : 'All looked at'}</h2></td></tr>${L.map((x) => line(x, 'odd') + ask(x)).join('')}<tr class="grp"><td colspan="6"><h2>${FIT.length} lines that fit</h2><p>Paid, reduced and the patient’s part add up to the charge, as the contract says.</p></td></tr>${FIT.map((x) => line(x)).join('')}`;
+  const all = [...FIT, ...L], off = sum(L.filter((x) => x.is === 'off'), 'open'); $('#tot').innerHTML = `<tr><td class="who">Together</td><td class="what"></td><td class="n" data-l="Charged">${M(sum(all, 'c'))}</td><td class="n" data-l="Paid">${M(sum(all, 'p'))}</td><td class="n" data-l="Reduced">${M(sum(all, 'r') + off)}</td><td class="n" data-l="Patient">${M(sum(all, 'y'))}</td></tr>`;
+  $('#msg').innerHTML = warned && n ? `<span class="ui-error">${ui.icon('alert', 'sm')}<span>Answer the ${n === 1 ? 'open line' : `${n} open lines`} first</span></span>` : n ? '' : left ? `<span class="muted">${M(left)} stays on the unplaced list</span>` : '<span class="muted">Nothing is left over</span>';
+  if (focus) $(focus)?.focus();
+}
+function post(quiet) {
+  const y = [...FIT, ...L.filter((x) => x.is !== 'hold')].filter((x) => x.y), who = new Set(y.map((x) => x.is === 'match' ? 'Jonas' : x.n)).size, ob = L.filter((x) => x.is === 'object'), left = paid - placed(), d = $('#done');
+  $('#job').hidden = true; d.hidden = false; d.innerHTML = `<div><h1 tabindex="-1">${M(paid)} is posted</h1><p class="muted">Northway Health, 24 December. It now matches the bank.</p></div><dl class="ui-dl ui-dl--start"><dt>Patients</dt><dd>${who} get a statement, ${M(sum(y, 'y'))} together</dd><dt>To object</dt><dd>${ob.length ? `${ob.length} ${ob.length === 1 ? 'line' : 'lines'} in refused claims, ${M(ob.reduce((a, x) => a + (x.open || 48), 0))}` : 'Nothing'}</dd>${left ? `<dt>Unplaced</dt><dd>${M(left)}, until you find the patient</dd>` : ''}</dl><div class="acts"><button class="ui-btn" type="button" id="undo">Undo posting</button></div>`;
+  $('#undo').onclick = () => { d.hidden = true; $('#job').hidden = false; $('#job h1').focus(); }; if (!quiet) { ui.settle(d); scrollTo(0, 0); $('h1', d).focus({ preventScroll: true }); }
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.a) { const [i, k] = b.dataset.a.split('/'), x = L.find((q) => q.id === i); x.is = k; const n = todo()[0]; draw(n ? `[data-q="${n.id}"] [data-a]` : '#post'); ui.say(x.ok[k]); if (n) ui.settle($(`[data-q="${n.id}"]`)); }
+  if (b.dataset.undo) { delete L.find((q) => q.id === b.dataset.undo).is; draw(`[data-q="${b.dataset.undo}"] [data-a]`); }
+  if (b.id === 'post') { if (todo().length) { warned = true; draw(`[data-q="${todo()[0].id}"] [data-a]`); return; } b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); post(); }, 700); } });
+document.addEventListener('ui:state', () => { const s = ui.state; L = ODD(); paid = 608; warned = false; $('#job').hidden = false; $('#done').hidden = true; if (s === 'taken-back') { L.unshift({ ...BACK }); paid = 560; } if (s === 'ready' || s === 'posted') { L[0].is = 'match'; L[1].is = 'object'; L[2].is = 'object'; } if (s === 'one-unplaced') { L[0].is = 'hold'; L[1].is = 'object'; L[2].is = 'off'; } draw(); if (s === 'posted') post(1); });
+</script>
+</body>
+</html>

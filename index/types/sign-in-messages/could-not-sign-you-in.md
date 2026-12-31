@@ -3,7 +3,7 @@
 
 Says why the sign-in did not work and whose turn it is, with one button that helps.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-in through a company or provider, invited workspaces, and a "Trouble signing in?" link under every form.

@@ -4,7 +4,7 @@
 Tell people at the door what happened and give them the way on.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: check your email page, verify your email, email confirmation page, magic link sent, link expired page, invalid link, account locked, too many attempts, account suspended, account disabled, signed out page, logged out page, suspicious sign-in alert, new device sign-in, was this you, sign-in failed, login failed page, auth error page, SSO error, sign-up denied, access denied at sign-in, wrong account, not in directory, trouble signing in, sign-in help, cannot log in, login problems, account already exists, email already registered, use another sign-in method, account linking, account conflict, popup blocked, concurrent session, one session only, already signed in elsewhere, signed in on another device, session limit, use here, take over session, all seats in use, you were signed out.
+10 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: check your email page, verify your email, email confirmation page, magic link sent, link expired page, invalid link, account locked, too many attempts, account suspended, account disabled, signed out page, logged out page, suspicious sign-in alert, new device sign-in, was this you, sign-in failed, login failed page, auth error page, SSO error, sign-up denied, access denied at sign-in, wrong account, not in directory, trouble signing in, sign-in help, cannot log in, login problems, account already exists, email already registered, use another sign-in method, account linking, account conflict, popup blocked, concurrent session, one session only, already signed in elsewhere, signed in on another device, session limit, use here, take over session, all seats in use, you were signed out, timed out page, session expired page, session timeout page, your session has expired, answers deleted for your security, start again page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you notice a sign-in from a new device or place: **Was this you? (new sign-in check)** (`was-this-you`). Only the owner knows. One question with facts is quicker than a forced reset.
 - If an unpaid bill or a broken rule closes the account: **Account suspended** (`account-suspended`). People need the reason, what still works, until when their data is safe, and a way to object.
 - If an account may be used in one place at a time, or a team has a fixed number of seats: **In use on another device** (`in-use-on-another-device`). People move over in one press, and the work on the other screen is saved first.
+- If people fill in something long, also without an account, and are away when the time runs out: **Timed out: what was kept** (`timed-out-what-was-kept`). The first question is whether the work is lost. It says so part by part and goes on from there.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Link expired or already used | After pressing an old link | Expired, used, or replaced | Email me a new link | Time, or an earlier press | Sign in with a password |
 | Sign-in failed | Back from a provider or company | Whose turn it is, and why | Ask, switch account, or email link | A rule, the provider, the browser | Choose the problem, write to support |
 | Account locked (too many tries) | After five wrong tries | Until when, and why | Email me a link | You, or an attacker | Ask an admin |
+| Timed out: what was kept | After quiet time in a form | What was kept, what was sent | Go on where I stopped | A timer, while you were away | Start again, with what you need |
 | Signed out | After signing out, or quiet time | That it worked, and the reason | Sign in again | You, a timer, another device | Secure the account |
 | Account already exists | Signing up twice, or another button | Which way was used before | Go on the old way | You, by forgetting | Email me a link |
 | Was this you? (new sign-in check) | After a sign-in elsewhere | When, device, place | Yes or No, equal | Maybe a stranger | Undo a wrong answer |
@@ -55,27 +57,32 @@ Says why the sign-in did not work and whose turn it is, with one button that hel
 Says until when it is locked, and offers a link by email instead of waiting. Best for: Sign-in with passwords or PINs, where guessing has to be stopped. Avoid when: You can slow down guesses quietly, or ask for a second step. Then no real person ever sees a lock.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/account-locked.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/account-locked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/account-locked-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/account-locked.html)
 
-### 5. Signed out (`signed-out`)
+### 5. Timed out: what was kept (`timed-out-what-was-kept`)
+
+The visit has ended. It says which answers were kept or deleted, and lets you go on or start again. Best for: Long forms and applications, above all those people fill in without an account. Avoid when: Nothing was typed, or people can sign in over the open page: then nothing has to end.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/timed-out-what-was-kept.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/timed-out-what-was-kept.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/timed-out-what-was-kept-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/timed-out-what-was-kept.html)
+
+### 6. Signed out (`signed-out`)
 
 Confirms that you are out, says why, and offers Sign in again. Best for: Banks, health, staff systems, shared computers, and every sign-out people did not ask for. Avoid when: It is a shop or a content site: go to the home page and show a short message.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/signed-out.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/signed-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/signed-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/signed-out.html)
 
-### 6. Account already exists (`account-exists-already`)
+### 7. Account already exists (`account-exists-already`)
 
 Says this email signs in another way, takes you there, and can join both ways. Best for: Products with two or more sign-in buttons beside a password, and sign-up forms people fill in twice. Avoid when: Only one way of signing in exists: the message under the email field is enough. Where having an account is private, tell it by email only.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/account-exists-already.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/account-exists-already.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/account-exists-already-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/account-exists-already.html)
 
-### 7. Was this you? (new sign-in check) (`was-this-you`)
+### 8. Was this you? (new sign-in check) (`was-this-you`)
 
 Shows when, where and on what device. No signs it out and helps you secure the account. Best for: Accounts with money, customers or messages in them, after a sign-in from a new device or place. Avoid when: It would come at every sign-in. People learn to press Yes without reading.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/was-this-you.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/was-this-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/was-this-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/was-this-you.html)
 
-### 8. In use on another device (`in-use-on-another-device`)
+### 9. In use on another device (`in-use-on-another-device`)
 
 Says where the account is open and what is unsaved there, then lets you go on here. Best for: Licences for one place at a time: accounting, tills, medical records, streaming. Avoid when: Several places at once do no harm. Let people in and list their devices in the profile.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/in-use-on-another-device.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/in-use-on-another-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/in-use-on-another-device-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/in-use-on-another-device.html)
 
-### 9. Account suspended (`account-suspended`)
+### 10. Account suspended (`account-suspended`)
 
 Says which bill or rule is behind it, what still works, until when, and how to object. Best for: Subscriptions with unpaid bills, and platforms with rules on what people may send, sell or post. Avoid when: A card has just failed. Warn for some weeks first and keep everything working.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/account-suspended.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/account-suspended.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/previews/account-suspended-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in-messages/account-suspended.html)
@@ -99,9 +106,10 @@ Says which bill or rule is behind it, what still works, until when, and how to o
 - Joining two accounts because the addresses look the same, without proof that both are one person.
 - A help page for people who cannot sign in, behind the sign-in.
 - Ending the other session without saving there, or without telling that screen why.
+- “Your session has expired” with no word about the answers. People start again although everything was saved, or wait for an answer to something that was never sent.
 
 ## Often used with it
 
-[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Allow an app to use your account (OAuth consent)](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md), [Seats and licences](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md), [Bot checks (CAPTCHA)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md)
+[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Allow an app to use your account (OAuth consent)](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md), [Seats and licences](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Bot checks (CAPTCHA)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=sign-in-messages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.json

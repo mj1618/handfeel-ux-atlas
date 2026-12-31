@@ -3,7 +3,7 @@
 
 What fills your storage, largest first. Tick files and see how much space you win.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with a storage limit that people reach: shared drives, media libraries, mail, design and video tools

@@ -3,7 +3,7 @@
 
 Draw walls with typed lengths, drop in doors and furniture, and see the floor area as you go.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Moving, renovating, planning a shop or office, showing a flat for rent.
@@ -80,4 +80,4 @@ Tools in a row at the foot. A wall is drawn in one drag, and its length typed af
 ## Also consider
 
 - [Drag-and-drop diagram editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/shape-editor.md): Drag shapes from a list onto a surface and draw lines between them.
-- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk or room and hold it.
+- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.

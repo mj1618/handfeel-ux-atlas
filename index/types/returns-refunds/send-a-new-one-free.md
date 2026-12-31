@@ -3,7 +3,7 @@
 
 Pick the items that go out again at no charge, say what went wrong and who pays for it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parcels that were lost, broken, incomplete or wrong, when the customer still wants the goods.

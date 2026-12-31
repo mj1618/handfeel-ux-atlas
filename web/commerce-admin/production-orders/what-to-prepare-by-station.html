@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen prep list by station</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); } [tabindex="-1"]:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .bad { color: var(--bad); } .warn { color: var(--warn); } .n { font-variant-numeric: tabular-nums; }
+.demo { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } h1 { font-size: 22px; } }
+.tools { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; } .tools .ui-stepper { width: 148px; } .tools .ui-select { min-width: 130px; }
+.st { display: grid; } .st > h2 { display: flex; gap: 12px; align-items: baseline; padding: 16px 0 8px; } .st > h2 span { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.r { display: grid; grid-template-columns: 32px minmax(0, 1fr) 110px 150px 170px; gap: 4px 16px; align-items: center; min-height: 56px; padding: 6px 0; border-top: 1px solid var(--line); } .r--h { min-height: 32px; font-size: var(--fs-13); color: var(--text-muted); border-top-color: var(--line-press); } .r--h > :nth-child(n+3) { text-align: right; } .r > .num { text-align: right; font-variant-numeric: tabular-nums; } .r small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.r label.nm { cursor: pointer; min-width: 0; padding: 4px 0; overflow-wrap: anywhere; } .r .ui-check { width: 24px; height: 24px; } .r .ui-control { width: 118px; justify-self: end; } .r .mk { text-align: right; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.r.is-done .nm > span, .r.is-done .mk { color: var(--text-muted); font-weight: var(--fw-regular); } .r.is-done .nm > span { text-decoration: line-through; } .r.is-ok .mk { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); } .lab { display: none; }
+@media (max-width: 720px) { .r--h { display: none; } .r { grid-template-columns: 32px minmax(0, 1fr) auto; padding: 10px 0; } .r .nm { grid-column: 2; } .r .mk { grid-column: 3; grid-row: 1; } .r .need { grid-column: 2; grid-row: 2; text-align: left; font-size: var(--fs-13); color: var(--text-muted); } .r .ui-control { grid-column: 3; grid-row: 2; width: 112px; } .lab { display: inline; } .st > h2 { padding-top: 8px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="h" tabindex="-1">To prepare today</h1><p class="mute" id="lead" role="status"></p></div>
+<div class="tools"><div class="ui-field"><label class="ui-label" for="guests">Guests expected</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-10" aria-label="Ten fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="guests" type="number" min="0" max="900" step="10" value="140"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="10" aria-label="Ten more"><i data-ui-icon="plus sm"></i></button></div></div>
+<div class="ui-field"><label class="ui-label" for="who">You are</label><span class="ui-select"><select id="who"><option>Priya</option><option>Malik</option><option>Dev</option></select></span></div><button class="ui-btn ui-btn--lg" type="button" id="print"><i data-ui-icon="printer"></i>Print</button></div></header>
+<div class="ui-figs" id="figs" role="tablist" aria-label="Station"></div>
+<div id="list"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, st = ui.state;
+/* name, unit, needed for 100 guests, what is there, one batch, the word for a batch */
+const S = { Cold: [['Washed salad leaves', 'kg', 3, .5, .5, ''], ['Sliced tomatoes', 'kg', 4, 1.5, .5, ''], ['Avocado mash', 'kg', 2.5, 0, .5, ''], ['Herb dressing', 'L', 1.5, 2.4, 1, 'bottle']], Hot: [['Tomato soup', 'L', 12, 4, 4, 'pot'], ['Poached chicken', 'kg', 5, 1, 1, ''], ['Roast pumpkin', 'kg', 4, 0, 2, 'tray'], ['Slow-cooked onions for burgers and toasties', 'kg', 1.2, 1.8, 1, '']], Pastry: [['Scones', '', 40, 0, 12, 'tray'], ['Almond croissants', '', 24, 6, 12, 'tray'], ['Banana bread', 'loaves', 5, 2, 1, ''], ['Cookie dough', 'kg', 2, 3, 1, '']] };
+const L = Object.entries(S).flatMap(([s, a]) => a.map((x, i) => ({ id: s + i, s, n: x[0], u: x[1], per: x[2], have: x[3], batch: x[4], word: x[5], made: 0, by: '' })));
+const r1 = (n) => Math.round(n * 10) / 10, q = (n, u) => `${r1(n).toLocaleString('en-AU')}${u ? ' ' + (u === 'loaves' && r1(n) === 1 ? 'loaf' : u) : ''}`, clock = '9:12 am';
+let only = 'All', guests = 140;
+const need = (l) => { const n = l.per * guests / 100; return l.u && l.u !== 'loaves' ? r1(n) : Math.ceil(n); }, todo = (l) => l.have === null ? null : Math.max(0, r1(Math.ceil(r1(need(l) - l.have - l.made) / l.batch) * l.batch)), state = (l) => { const t = todo(l); return t === null ? 'count' : t > 0 ? 'todo' : l.made ? 'done' : 'ok'; };
+const how = (l) => { const t = todo(l), b = t / l.batch; return state(l) === 'done' ? `${l.by}, ${clock}` : state(l) === 'ok' ? 'Enough for today' : state(l) === 'count' ? 'Count what is there first' : `${l.word ? `${b} ${l.word}${b > 1 ? 's' : ''} of ${q(l.batch, l.u)}` : ''}${l.made ? `${l.word ? ', ' : ''}${q(l.made, l.u)} is made already` : ''}`; };
+const face = (l) => ({ todo: () => q(todo(l), l.u), done: () => q(l.made, l.u), ok: () => 'None', count: () => '?' })[state(l)]();
+function row(l) { const x = state(l); return `<li class="r is-${x}" data-id="${l.id}"><input class="ui-check" type="checkbox" id="c-${l.id}" ${x === 'done' ? 'checked' : ''} ${x === 'ok' || x === 'count' ? 'disabled' : ''}><label class="nm" for="c-${l.id}"><span>${esc(l.n)}</span><small data-how>${how(l)}</small></label><span class="num need"><span class="lab">Needed </span><span data-need>${q(need(l), l.u)}</span><span class="lab">, there is</span></span><div class="ui-control"><input class="ui-input ui-input--num" inputmode="decimal" data-have="${l.id}" value="${l.have ?? ''}" aria-label="${esc(l.n)}: there is">${l.u ? `<span class="ui-control__affix">${l.u}</span>` : ''}</div><b class="mk" data-mk>${face(l)}</b></li>`; }
+function draw() { $('list').innerHTML = Object.keys(S).filter((s) => only === 'All' || s === only).map((s) => `<section class="st" aria-labelledby="t-${s}"><h2 id="t-${s}">${s} <span data-n="${s}"></span></h2><div class="r r--h" aria-hidden="true"><span></span><span>Item</span><span>Needed</span><span>There is</span><span>Prepare</span></div><ul>${L.filter((l) => l.s === s).map(row).join('')}</ul></section>`).join(''); tell(); }
+/* Only words change while somebody types: the fields are never drawn again */
+function refresh() { document.querySelectorAll('.r[data-id]').forEach((el) => { const l = L.find((x) => x.id === el.dataset.id), x = state(l), c = el.querySelector('.ui-check'); el.className = `r is-${x}`; c.checked = x === 'done'; c.disabled = x === 'ok' || x === 'count'; el.querySelector('[data-how]').textContent = how(l); el.querySelector('[data-need]').textContent = q(need(l), l.u); el.querySelector('[data-mk]').textContent = face(l); }); tell(); }
+function tell() { const c = (a) => { const w = a.filter((l) => state(l) !== 'ok'), d = w.filter((l) => state(l) === 'done'); return [d.length, w.length]; }, [d, w] = c(L), nc = L.filter((l) => l.have === null).length;
+  $('lead').textContent = `Monday 28 December. ${nc ? `${nc} items are not counted yet.` : !w ? 'Nothing to prepare.' : d === w ? 'Everything is ready.' : `${d} of ${w} done.`}`; Object.keys(S).forEach((s) => { const e = document.querySelector(`[data-n=${s}]`), [a, b] = c(L.filter((l) => l.s === s)); if (e) e.textContent = !b ? 'nothing to do' : a === b ? 'all done' : `${a} of ${b} done`; const f = $('figs').querySelector(`[data-value=${s}] b`); if (f) f.textContent = b - a; }); const all = $('figs').querySelector('[data-value=All] b'); if (all) all.textContent = w - d; }
+$('figs').innerHTML = ['All', ...Object.keys(S)].map((s) => `<button class="ui-fig" role="tab" type="button" data-value="${s}" aria-controls="list" aria-selected="${s === (st === 'one-station' ? 'Hot' : 'All')}"><b></b><span>${s === 'All' ? 'All stations' : s}</span></button>`).join('');
+$('figs').addEventListener('ui:change', (e) => { if (only !== e.detail.value) { only = e.detail.value; draw(); } });
+$('list').addEventListener('change', (e) => { if (!e.target.matches('.ui-check')) return; const l = L.find((x) => x.id === e.target.id.slice(2)); if (e.target.checked) { l.made = r1(l.made + todo(l)); l.by = $('who').value; } else l.made = 0; refresh(); });
+$('list').addEventListener('input', (e) => { const i = e.target.dataset.have; if (!i) return; const l = L.find((x) => x.id === i), v = e.target.value.trim().replace(',', '.'), n = Number(v), bad = v !== '' && !(n >= 0); e.target.setAttribute('aria-invalid', bad); if (!bad) { l.have = v === '' ? null : n; refresh(); } });
+$('list').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.have) { const F = [...document.querySelectorAll('[data-have]')]; (F[F.indexOf(e.target) + 1] || e.target).focus(); } });
+['input', 'change'].forEach((t) => $('guests').addEventListener(t, () => { const g = Math.max(0, Math.round(+$('guests').value || 0)); if (g !== guests) { guests = g; refresh(); } }));
+$('print').addEventListener('click', () => ui.toast(only === 'All' ? 'Three sheets, one for each station, are printing' : `The sheet for ${only} is printing`));
+if (st === 'not-counted') L.forEach((l) => { l.have = null; }); if (st === 'one-station') only = 'Hot'; if (st === 'all-done') L.forEach((l) => { const t = todo(l); if (t) { l.made = t; l.by = l.s === 'Hot' ? 'Malik' : 'Priya'; } }); if (st === 'half-done' || st === 'more-guests') { ['Cold0', 'Hot0', 'Pastry0'].forEach((i) => { const l = L.find((x) => x.id === i); l.made = todo(l); l.by = 'Dev'; }); } if (st === 'more-guests') { guests = 190; $('guests').value = 190; }
+draw();
+</script>
+</body>
+</html>

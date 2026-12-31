@@ -3,7 +3,7 @@
 
 Thin lines on bars, or a band on a line, show how sure each value is. Compare two in words.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Surveys, tests and samples: anything measured on some people and said about all.

@@ -4,7 +4,7 @@
 Settle a problem between a customer and a seller, from the first message to a fair decision.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: complaint management, complaint handling, grievance, dispute, resolution centre, claims, open a case, buyer and seller dispute, mediation, arbitration, settlement, counter-offer, evidence, appeal, warranty check, RMA, return for repair, return merchandise authorisation, guarantee claim, final response letter.
+7 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: complaint management, complaint handling, grievance, dispute, resolution centre, claims, open a case, buyer and seller dispute, mediation, arbitration, settlement, counter-offer, evidence, appeal, warranty check, RMA, return for repair, return merchandise authorisation, guarantee claim, final response letter, new home warranty, report a defect, home defect report, snagging, snag list, aftercare request, homeowner warranty claim, builder warranty, defects liability, maintenance request.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If both sides accept that some money is due but not how much: **Settlement offers on a line** (`settlement-offers`). Two marks move towards each other on one line, so the gap is plain.
 - If somebody has to judge who is right: **Evidence from both sides** (`evidence-from-both-sides`). Proof from both stands side by side under one question at a time.
 - If a case is decided and both sides must understand and accept it: **Dispute decision page** (`dispute-decision`). The result comes first, then what to do, then why, then how to object.
+- If you build or let homes and people report faults after moving in: **Report a fault in a new home** (`faults-in-a-new-home`). Room and fault are enough to say who repairs it, how fast, and when somebody can come.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Dispute centre | Buyer, seller | Who must answer by when | The two, then you | Agreement or your decision | Very good | Medium: deadlines, messages |
 | Complaint case with reply letter | Your support team | Points of the complaint | Your team | A reply with a remedy | Fair: letter below the case | Medium: texts and approval |
 | Warranty claim with cover check | The customer | Covered or not | The serial number | A claim number and label | Very good | Medium: serial numbers, labels |
+| Report a fault in a new home | The person who lives there | Rooms of the home | Fault and age of the home | A visit, or who else to ask | Very good: camera at hand | Medium: faults, terms, calendar |
 | Settlement offers on a line | Buyer, seller | How far apart they are | The two themselves | A sum both accept | Good | Low to medium |
 | Evidence from both sides | The person who judges | Two proofs, one question | A neutral person | A judgement per question | Works, a computer is better | Medium: files, requests |
 | Dispute decision page | Buyer and seller | The result in one line | Already decided | Money moved, or an objection | Very good | Low |
@@ -44,17 +46,22 @@ Decide each point of the complaint and the remedy; the reply writes itself besid
 The serial number says if it is covered; then the fault, and you get a claim number. Best for: Makers and shops of machines, electronics, tools and furniture. Avoid when: Within the days for free returns: a return is quicker for everybody.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/warranty-claim.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/previews/warranty-claim.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/previews/warranty-claim-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/warranty-claim.html)
 
-### 4. Settlement offers on a line (`settlement-offers`)
+### 4. Report a fault in a new home (`faults-in-a-new-home`)
+
+Say the room and the fault; it tells you who repairs it, how fast, and offers a visit. Best for: Home builders, housing associations, landlords and fitters of kitchens or solar panels. Avoid when: The thing can be sent in: use the claim with a serial number.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/faults-in-a-new-home.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/previews/faults-in-a-new-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/previews/faults-in-a-new-home-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/faults-in-a-new-home.html)
+
+### 5. Settlement offers on a line (`settlement-offers`)
 
 Both offers are marks on one line of money; move yours closer until you agree. Best for: Part refunds, damage, deposits and unpaid work, when only the sum is open. Avoid when: The facts are in dispute, or one side has far more power: let somebody decide.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/settlement-offers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/previews/settlement-offers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/previews/settlement-offers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/settlement-offers.html)
 
-### 5. Evidence from both sides (`evidence-from-both-sides`)
+### 6. Evidence from both sides (`evidence-from-both-sides`)
 
 One question at a time, with the buyer’s proof left and the seller’s right. Best for: The person at a marketplace, insurer or landlord body who has to judge. Avoid when: The two still talk to each other: leave them time to agree.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/evidence-from-both-sides.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/previews/evidence-from-both-sides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/previews/evidence-from-both-sides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/evidence-from-both-sides.html)
 
-### 6. Dispute decision page (`dispute-decision`)
+### 7. Dispute decision page (`dispute-decision`)
 
 Who gets what in one line, then what to do, why, and how to object. Best for: The end of any case that somebody else decided: marketplace, insurance, bank, club. Avoid when: The two agreed by themselves: a short confirmation is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/dispute-decision.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/previews/dispute-decision.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/previews/dispute-decision-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/complaints-and-warranty/dispute-decision.html)
@@ -72,9 +79,12 @@ Who gets what in one line, then what to do, why, and how to object. Best for: Th
 - A decision page that begins with the history. People look for the sum first.
 - No way to object, or one that is hidden.
 - Promising a refund date before the machine has arrived.
+- Asking the owner to rate how urgent it is. Ask what they see, and work it out.
+- A form for a burst pipe. Say how to stop the water and give a phone number first.
+- Sending somebody to the maker of the oven without the serial number.
 
 ## Often used with it
 
-[My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Shop promises: delivery, returns, warranty](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md), [Follow-up on feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-follow-up.md), [Belongings and important papers](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md), [Repair bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings.md)
+[My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Shop promises: delivery, returns, warranty](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md), [Follow-up on feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-follow-up.md), [Belongings and important papers](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md), [Repair bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=complaints-and-warranty. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.json

@@ -4,7 +4,7 @@
 Add what a booking needs beside the time: how, with what, what it costs and what a late change costs.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: booking deposit, prepay appointment, card guarantee, card on file, add-ons, upsell step, optional extras, appointment mode, telehealth choice, meeting location, late cancel fee, no-show fee, deposit rules, card hold, booking policy.
+8 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: booking deposit, prepay appointment, card guarantee, card on file, add-ons, upsell step, optional extras, appointment mode, telehealth choice, meeting location, late cancel fee, no-show fee, deposit rules, card hold, booking policy, boarding point, dropping point, drop-off point, pick-up stop, boarding stop picker, coach stop choice, bus stop selection.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If phone, video and in person differ in length, price or what the client has to prepare: **In person, phone or video** (`visit-type-cards`). What each one needs is said before a time is chosen.
 - If the time matters more to people than how they are seen: **Visit type that changes the free times** (`visit-type-filters-times`). They see at once which times each way opens or closes.
 - If you are building the business side, where the rules are set: **Cancellation and no-show policy settings** (`cancellation-policy-editor`). Steps, card or deposit are set beside the exact words clients will read.
+- If the trip has several stops in the same town: **Where you get on and off** (`where-you-get-on-and-off`). The stop decides when to leave home. Time and distance stand beside each other, before the seat.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Cancellation and no-show policy settings | Owner or manager | Decides it | Set once | Read and save | Rules nobody can explain |
 | Extras offered after booking | Client | Nothing, added to the bill | After booking | 1 for each extra | Easy to overlook |
 | Visit type that changes the free times | Client | Nothing | Together with the time | 2 or 3 | Icons people must learn |
+| Where you get on and off | Traveller | Nothing, but sets the price | Before the seat | 3 | The wrong stop on the day |
 
 ## Options
 
@@ -66,6 +68,11 @@ You are booked. Below that, up to three extras, each added with one press until 
 A switch above the times: any way, in person, phone or video. Times come and go with it. Best for: People with little time, and services where any way will do: follow-ups, advice, tutoring, interviews. Avoid when: Each way needs explaining or preparing. Use cards before the time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/visit-type-filters-times.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/previews/visit-type-filters-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/previews/visit-type-filters-times-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/visit-type-filters-times.html)
 
+### 8. Where you get on and off (`where-you-get-on-and-off`)
+
+Two lists of stops, one for each town, each with its time and distance from you. Best for: Coaches, shuttles, tours and airport buses with several stops in the same town. Avoid when: There is one stop at each end: write it on the ticket and ask nothing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/where-you-get-on-and-off.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/previews/where-you-get-on-and-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/previews/where-you-get-on-and-off-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-extras/where-you-get-on-and-off.html)
+
 ## Pitfalls
 
 - A policy behind a link. Say what cancelling costs, with the date and the amount, where the card is asked for.
@@ -78,9 +85,10 @@ A switch above the times: any way, in person, phone or video. Times come and go 
 - Asking for a phone number for a video call, or for an address for a phone call.
 - New rules that apply to old bookings.
 - A deposit that is smaller than the fee, so the rest has to be chased by hand.
+- Taking the first stop for granted. People wait at the station they know while the coach leaves from another one.
 
 ## Often used with it
 
-[Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md), [Changed trips and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md), [Hotel websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Salon, spa and treatment bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md)
+[Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Airline, airport, train and bus websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md), [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md), [Changed trips and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md), [Hotel websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Salon, spa and treatment bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=booking-extras. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.json

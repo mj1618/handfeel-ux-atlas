@@ -3,7 +3,7 @@
  "name": "Coding in the browser",
  "section": "files-content",
  "job": "Write, search, run and test the code of a whole project in one browser window.",
- "summary": "Code editor window, search and replace in all files, terminal, test results and a coding agent, side by side.",
+ "summary": "Code editor window, search and replace in all files, terminal, running commands, test results and a coding agent.",
  "usefulness": 34,
  "aka": [
   "IDE",
@@ -24,7 +24,14 @@
   "UI mode",
   "failed assertion view",
   "vibe coding",
-  "cloud IDE"
+  "cloud IDE",
+  "process runner",
+  "multi-log view",
+  "process manager",
+  "dev server list",
+  "many processes in one window",
+  "service logs",
+  "tasks panel"
  ],
  "tags": [
   "code",
@@ -71,6 +78,11 @@
    "if": "People write tests and code together",
    "use": "test-explorer-with-watch",
    "because": "Saving a file runs only the tests it touches, so the answer comes without asking."
+  },
+  {
+   "if": "A project needs several commands running at once",
+   "use": "running-commands-list",
+   "because": "One list shows which one failed, and its log is one press away. Not tested yet."
   }
  ],
  "compare": {
@@ -138,6 +150,14 @@
     "Medium",
     "List, then result",
     "High: watching files"
+   ],
+   "running-commands-list": [
+    "Commands and one log",
+    "“Start all”",
+    "No",
+    "High",
+    "List, then log",
+    "Medium, needs a local helper"
    ]
   }
  },
@@ -149,7 +169,8 @@
   "Minimap, breadcrumbs and split editors",
   "Prompt with folder, branch or time in it",
   "Slowest tests first as another order",
-  "Changes in one column or side by side"
+  "Changes in one column or side by side",
+  "Commands listed at the left or as tabs above the log"
  ],
  "pitfalls": [
   "Every pane open at the start. Begin with files, code and terminal, and let each fold with one key.",
@@ -234,6 +255,30 @@
    "product": "Google Cloud Shell",
    "publisher": "Google",
    "howUsed": "A terminal window inside the console page, with several sessions as tabs on one machine. Informed the tabs in terminal-in-a-page and the panel in code-editor-window.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Process Compose: terminal interface",
+   "url": "https://f1bonacc1.github.io/process-compose/tui/",
+   "publisher": "Process Compose",
+   "howUsed": "List of processes with state, log of the chosen one, start and stop",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "The Tilt UI",
+   "url": "https://docs.tilt.dev/tutorial/3-tilt-ui.html",
+   "publisher": "Tilt",
+   "howUsed": "Overview of all resources and one log for all or for one",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "mprocs",
+   "url": "https://github.com/pvolok/mprocs",
+   "publisher": "pvolok",
+   "howUsed": "Several commands in one window, each with its own output",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -705,6 +750,10 @@
     {
      "ref": "browser-dev-tools/browser-console",
      "as": "equivalent"
+    },
+    {
+     "ref": "browser-ide/running-commands-list",
+     "as": "alternative"
     }
    ],
    "path": "web/files-content/browser-ide/terminal-in-a-page.html",
@@ -1038,6 +1087,111 @@
     820
    ],
    "previewPhone": "web/files-content/browser-ide/previews/find-and-replace-preview-phone.jpg"
+  },
+  {
+   "id": "running-commands-list",
+   "name": "Running commands with their logs",
+   "usefulness": 28,
+   "idea": "Every command the project needs in one list, with its state. The chosen one shows its log.",
+   "bestFor": "Projects with a server, a database, a worker and tests that all run at the same time.",
+   "avoidWhen": "There is only one command: a terminal is enough. Or the servers of customers are meant: that is monitoring.",
+   "tradeoffs": {
+    "gains": [
+     "The failed one stands out among six",
+     "One is started again without touching the others",
+     "Nobody opens six terminals in the morning"
+    ],
+    "costs": [
+     "Commands that ask questions need a real terminal",
+     "The list has to be written down once",
+     "Colours and progress bars of a terminal get lost"
+    ]
+   },
+   "seenIn": [
+    "Process Compose",
+    "Tilt",
+    "mprocs"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: “1 of 6 commands failed”, All logs together, Stop all",
+     "List: state, name, command, port, time running, and a button to start again",
+     "The failed row shows its last error",
+     "Log of the chosen command with time, search, Stop and Restart"
+    ],
+    "flow": [
+     "Start all",
+     "Look at the head line only",
+     "One fails: choose it, read the end of its log",
+     "Start what it needs, or start it again"
+    ],
+    "behaviour": [
+     "The order of the list never changes",
+     "The log follows the newest line until you scroll up, then says how many new lines there are",
+     "A command that needs another one waits for it",
+     "If it failed because the other one is stopped, one button starts both in the right order",
+     "Stop all can be taken back"
+    ],
+    "states": [
+     "Default: one failed",
+     "All running",
+     "All logs together, with the name before each line",
+     "Starting",
+     "Nothing running"
+    ],
+    "keyboard": [
+     "Arrow up and down go through the list, and the log follows",
+     "R starts the chosen one again, S stops or starts it",
+     "A shows all logs, / goes to the search"
+    ],
+    "phone": "The list fills the screen. A command opens its log full size, with Back.",
+    "a11y": [
+     "The state is a word as well as a mark",
+     "The head line is announced when something fails",
+     "The log can be scrolled with the keyboard"
+    ],
+    "copy": [
+     "“worker needs queue, and queue is stopped.”",
+     "“Start queue, then worker”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The same list and log in one window, moved with the arrow keys"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A message when one fails"
+    }
+   ],
+   "alternatives": [
+    "terminal-in-a-page",
+    "code-editor-window"
+   ],
+   "states": [
+    "default",
+    "all-running",
+    "all-logs",
+    "starting",
+    "nothing-running"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/browser-ide/running-commands-list.html",
+   "preview": "web/files-content/browser-ide/previews/running-commands-list.jpg",
+   "previewSize": [
+    1020,
+    612
+   ],
+   "previewPhone": "web/files-content/browser-ide/previews/running-commands-list-phone.jpg"
   }
  ],
  "created": "2026-12-31",

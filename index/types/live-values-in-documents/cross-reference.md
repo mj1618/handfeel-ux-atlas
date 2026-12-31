@@ -3,7 +3,7 @@
 
 “See Figure 2” that points to the figure itself, and changes when the figure moves.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports, contracts, manuals, theses: long text with numbers
@@ -78,3 +78,4 @@ Contents stand above the text. The window is a sheet at the bottom.
 
 - [Add or edit a link](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/add-a-link.md) in Text and block editors: Mark words, then find a page by name or paste an address. A small bubble shows where a link goes.
 - [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Linked case that shows its state](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents/record-with-its-state.md): A pasted number or link becomes the name of the case with its present state, in the middle of the text.

@@ -4,7 +4,7 @@
 Play sound or film, with controls, captions and a way back to where you stopped.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-12 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: video player, audio player, media player, player controls, playback controls, transport bar, player overlay, controls row, scrubber, seek bar, subtitles, captions, closed captions, continue watching, resume playback, resume shelf, TV player controls, podcast player, voice message player, overlay controls, on-media controls, overlaid controls, floating controls, picture controls, auto-hide controls, waveform player, scrubbable waveform, waveform view, wave player, audio waveform, sound wave display, timeline scrubber, waveform seek, now playing card, media keys, lock screen controls, media keys and lock screen controls, system media controls, media notification, media session, headphone buttons, skip intro, skip recap, skip credits, next episode, up next countdown, autoplay next, skip ahead, skip back and ahead seconds, video chapter and skip buttons, camera viewer, live view, camera feed, IP camera, webcam, security camera, CCTV view, snapshot camera.
+16 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: video player, audio player, media player, player controls, playback controls, transport bar, player overlay, controls row, scrubber, seek bar, subtitles, captions, closed captions, continue watching, resume playback, resume shelf, TV player controls, podcast player, voice message player, overlay controls, on-media controls, overlaid controls, floating controls, picture controls, auto-hide controls, waveform player, scrubbable waveform, waveform view, wave player, audio waveform, sound wave display, timeline scrubber, waveform seek, now playing card, media keys, lock screen controls, media keys and lock screen controls, system media controls, media notification, media session, headphone buttons, skip intro, skip recap, skip credits, next episode, up next countdown, autoplay next, skip ahead, skip back and ahead seconds, video chapter and skip buttons, camera viewer, live view, camera feed, IP camera, webcam, security camera, CCTV view, snapshot camera, buffering, video buffering, video loading, rebuffering, loading spinner on video, buffered range, loaded part, quality menu, video quality, adaptive bitrate, stalled video, audio description, AD, audio description track, described video, descriptive audio, video description, text description, audio track menu, video wall, camera grid, camera wall, CCTV wall, CCTV operator wall, video matrix, multi-camera view, surveillance dashboard, control room, camera tour, alarm video, NVR, sensor graph with video, time series viewer, data synced to video, video with motion data, video with telemetry, synchronized graphs, motion analysis, video analysis, linked cursor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people listen while they do other things, or with a locked phone: **Controls on the lock screen and keys** (`controls-outside-the-page`). It costs a few lines, and pausing works from the keyboard, the headphones and the lock screen.
 - If every episode or lesson has the same intro, a recap or credits: **Skip intro and next episode** (`skip-this-part`). One button at the right moment saves dragging, and the next one starts by itself.
 - If it is a camera: a door, a site, a machine, seen live: **Live camera picture** (`live-camera-picture`). The sign says how old the picture is, and stills take over when the line is weak.
+- If the film comes over the network and the line can be slow: **Buffering: the film waits for data** (`waiting-for-data`). People see why it stopped and when it goes on, and can choose a smaller picture.
+- If the film shows things that nobody says aloud: **Audio description of the scenes** (`scenes-described-aloud`). A second voice describes them in the pauses, for people who cannot see the picture.
+- If somebody watches several cameras at the same time: **Video wall of many cameras** (`many-cameras-at-once`). All stay in view, and the one that matters becomes large.
+- If something was measured while you filmed: **Sensor graph in step with a video** (`measured-lines-under-the-film`). Press a peak in the graph, and the film shows what happened.
 
 ## Compare
 
@@ -35,9 +39,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Controls over a picture or video | Buttons on a picture | Corners only, then nothing | None: no time line | Shown on tap, swipe instead | Low; fading needs care |
 | Resume card on top | Way back to one video | No player until pressed | Goes on where you stopped | Card fills the width | Medium: store positions |
 | Press the waveform | A wave to press | No picture, sound only | Best for sound: pauses are visible | Full width, fewer bars | Medium: peaks from the server |
+| Buffering: the film waits for data | What to show while it waits | A ring, then a short text | Loaded part plays at once | Same, starts lower | Medium: several qualities per film |
 | Controls on the lock screen and keys | The player, outside your page | No picture | Steps or tracks, time line | Made for it: lock screen | Low: the system draws it |
 | Skip intro and next episode | A button over a video | One button, some seconds | Jumps past a marked part | Button above the time line | Medium: parts need marks |
 | Live camera picture | Picture from a camera | A sign and a few buttons | Not its job: only now | Full width, stills save data | High: a server for live video |
+| Audio description of the scenes | A second voice | Nothing, or its words | Marks show described places | Panel under the film | High: texts must be written |
+| Video wall of many cameras | Many camera pictures | Signs and one row | Last 30 minutes, with alarm marks | One large, others two abreast | High: many live streams |
+| Sensor graph in step with a video | Graphs tied to a film | Nothing, they lie below | Best: peaks can be seen | Film on top, graphs below | High: one clock for both |
 
 ## Options
 
@@ -86,20 +94,40 @@ One large card with the last lesson, where you stopped, and a Continue button. B
 The sound is drawn as a wave. Press anywhere to play from there, and pin notes to a moment. Best for: Recorded calls, interviews and voice notes that people go back into: to find a pause, a loud part or a moment they noted. Avoid when: People listen from start to end, or search for words. Then a plain player or a transcript is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/press-the-waveform.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/press-the-waveform.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/press-the-waveform-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/press-the-waveform.html)
 
-### 10. Controls on the lock screen and keys (`controls-outside-the-page`)
+### 10. Buffering: the film waits for data (`waiting-for-data`)
+
+A ring over the picture after half a second, the loaded part on the time bar, then a lower quality. Best for: Every player that streams video or sound over lines you do not control. Avoid when: The file is small or already on the device. Then nothing has to be waited for.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/waiting-for-data.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/waiting-for-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/waiting-for-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/waiting-for-data.html)
+
+### 11. Controls on the lock screen and keys (`controls-outside-the-page`)
 
 The song also shows on the lock screen and in the browser, and the play keys and headphones move it. Best for: Anything people listen to while they do something else: podcasts, music, lessons, long recordings, radio. Avoid when: Short clips and sounds of the interface. A media card for a two-second sound only gets in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/controls-outside-the-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/controls-outside-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/controls-outside-the-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/controls-outside-the-page.html)
 
-### 11. Skip intro and next episode (`skip-this-part`)
+### 12. Skip intro and next episode (`skip-this-part`)
 
 A button appears when the intro or recap starts and jumps past it. At the end, the next one counts down. Best for: Series, courses and shows whose parts repeat: the same intro, a recap, credits at the end. Avoid when: Single videos, or parts that differ in every film. Chapters on the time line do more there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/skip-this-part.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/skip-this-part.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/skip-this-part-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/skip-this-part.html)
 
-### 12. Live camera picture (`live-camera-picture`)
+### 13. Live camera picture (`live-camera-picture`)
 
 A live view with its age on it. On a weak line a new still comes every 10 seconds instead. Best for: Cameras at a door, a site, a loading bay or a stable, and machines watched from far away. Avoid when: Broadcasts with sound and an audience. That is a video with live chat, not a camera.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/live-camera-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/live-camera-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/live-camera-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/live-camera-picture.html)
+
+### 14. Audio description of the scenes (`scenes-described-aloud`)
+
+A second voice says what is seen, in the pauses. The AD button turns it on and off. Best for: Films, lessons and training videos where things are shown that nobody says aloud. Avoid when: The speaker already says everything that is shown. Write the next film that way and you need no second voice.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/scenes-described-aloud.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/scenes-described-aloud.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/scenes-described-aloud-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/scenes-described-aloud.html)
+
+### 15. Video wall of many cameras (`many-cameras-at-once`)
+
+All cameras at once, one of them large. Press another to swap, an alarm brings its own forward. Best for: People who watch a shop, a yard, a station or a building all day. Avoid when: There are one or two cameras, or people look only now and then. Then one picture with small ones below is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/many-cameras-at-once.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/many-cameras-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/many-cameras-at-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/many-cameras-at-once.html)
+
+### 16. Sensor graph in step with a video (`measured-lines-under-the-film`)
+
+Graphs of what was measured lie under the film. One marker runs through all of them. Best for: Sport, physiotherapy, research, machine tests: anything filmed while something was measured. Avoid when: Only sound was recorded. Then press the waveform.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/measured-lines-under-the-film.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/measured-lines-under-the-film.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/measured-lines-under-the-film-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/measured-lines-under-the-film.html)
 
 ## Pitfalls
 
@@ -115,6 +143,8 @@ A live view with its age on it. On a weak line a new still comes every 10 second
 - Keys that work only after a click on the picture, without saying so.
 - Menus that stand outside the player in the page: in full screen they show but cannot be pressed. Put them inside it.
 - A live sign on a picture that stands still. Show the age and count it.
+- A ring that comes for every tiny stop. Wait half a second before showing it.
+- An alarm that takes the picture away while somebody looks at another moment.
 
 ## Often used with it
 

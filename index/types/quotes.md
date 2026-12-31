@@ -3,8 +3,8 @@
 
 Price a job for a customer, and let them ask, choose, accept and sign.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: quotes/numbered-revisions, quotes/discount-needs-a-yes, quotes/parts-that-fit, quotes/price-from-an-uploaded-file.
-11 options, most useful first. Usefulness 59 of 100, which is how likely a normal product needs this. Also called: proposal, estimate, quotation, e-signature, contract signing, quote builder, quote approval page, online quote, CPQ, sign and accept, request changes, instant estimate, pricing options, product configurator, CPQ configurator, product configurator with rules, configure price quote, compatibility rules, discount approval, margin approval, quote approval, discount approval log, quote revision, revise quote, quote version, estimate revision, quote version history, instant quote from a file, upload for quote, 3D print quote, CAD quote, laser cutting quote, quote from a drawing.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: quotes/numbered-revisions, quotes/discount-needs-a-yes, quotes/parts-that-fit, quotes/low-and-high-estimate, quotes/price-from-an-uploaded-file, quotes/priced-per-guest.
+13 options, most useful first. Usefulness 59 of 100, which is how likely a normal product needs this. Also called: proposal, estimate, quotation, e-signature, contract signing, quote builder, quote approval page, online quote, CPQ, sign and accept, request changes, instant estimate, pricing options, product configurator, CPQ configurator, product configurator with rules, configure price quote, compatibility rules, discount approval, margin approval, quote approval, discount approval log, quote revision, revise quote, quote version, estimate revision, quote version history, instant quote from a file, upload for quote, 3D print quote, CAD quote, laser cutting quote, quote from a drawing, event proposal, catering proposal, menu quote, venue offer, price per head, price per guest, final guest count, treatment estimate, estimate range, low and high estimate, not to exceed, approve up to a limit.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If what you sell is put together from parts that do not all go together: **Product configurator with rules (CPQ)** (`parts-that-fit`). Choices that do not fit are blocked with the reason, so a quote that cannot be built never goes out.
 - If sellers may give discounts, but only up to a limit: **Discount approval with margin** (`discount-needs-a-yes`). The manager sees the margin before and after, and can allow a smaller discount in one step.
 - If customers send drawings of parts they want made: **Price from an uploaded drawing** (`price-from-an-uploaded-file`). The file gives size and shape, so the price is there at once and faults are marked on the drawing.
+- If nobody can know the price before the work has begun: **Estimate with a low and a high sum** (`low-and-high-estimate`). The customer approves up to a limit and is asked again only above it.
+- If the price depends on how many people come: **Event proposal priced per guest** (`priced-per-guest`). The client changes the number and the menu alone, and gives the final count later.
 
 ## Compare
 
@@ -34,8 +36,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quote with change requests | Customer, then seller | Which lines should differ | Yes, in a new version | Two or more | An answer per request | Good: one line at a time |
 | Discount approval with margin | Manager, then seller | Nothing: it is decided inside | Yes, by the discount | Before the first round | One look, one press | Good: answers stay below |
 | Product configurator with rules (CPQ) | Seller, or customer in showroom | Which parts, among those that fit | Yes, with each part | Before the first round | None, once rules are written | Good: price and button stay |
+| Estimate with a low and a high sum | Customer | A limit, and lines to refuse | Yes, between two sums | One, more above the limit | Two prices per line | Good: limit and button stay |
 | Quote that fits a budget | Customer | How much, and what to drop | Yes, by typing a budget | One | A cheaper choice per line | Good: total stays below |
 | Price from an uploaded drawing | Visitor or customer | Material and number | Yes, with each choice | None, unless a fault is marked | None, once rules are written | Good: Order stays below |
+| Event proposal priced per guest | Customer | Guests, dishes and extras | Yes, with each guest | One, then the final number | None, once dishes have prices | Long: price and button stay |
 
 ## Options
 
@@ -84,15 +88,25 @@ A big discount goes to the manager, who sees the margin before and after and agr
 Pick part after part. What does not fit is crossed out with the reason, and the price follows. Best for: Things made of parts with rules: showers, kitchens, doors, machines, computers, vehicles, service bundles. Avoid when: Any line can stand beside any other: then a plain list of lines is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/parts-that-fit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/parts-that-fit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/parts-that-fit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/parts-that-fit.html)
 
-### 10. Quote that fits a budget (`fit-to-budget`)
+### 10. Estimate with a low and a high sum (`low-and-high-estimate`)
+
+Each line has a lowest and a highest price. You approve up to a limit, and are asked again above it. Best for: Work whose price shows only on the way: old houses, car and phone repairs, vets, dental work, projects by the hour. Avoid when: You can see everything beforehand. Then one price is easier to say yes to.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/low-and-high-estimate.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/low-and-high-estimate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/low-and-high-estimate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/low-and-high-estimate.html)
+
+### 11. Quote that fits a budget (`fit-to-budget`)
 
 New idea, not seen in a product yet. Type what you can spend, and see which lines change and what you give up. Best for: Jobs over a few thousand dollars where parts can be simpler or done by the customer. Avoid when: Nothing can be left out, or the seller would rather talk about money in person. In the test: The only page that answers "two thousand too much" by itself, with a firm price and what it costs you. Keeping one thing can change many others.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/fit-to-budget.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/fit-to-budget.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/fit-to-budget-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/fit-to-budget.html)
 
-### 11. Price from an uploaded drawing (`price-from-an-uploaded-file`)
+### 12. Price from an uploaded drawing (`price-from-an-uploaded-file`)
 
 Upload a drawing, choose material and number, and see the price. What cannot be made is marked on it. Best for: Workshops that cut, print or mill to size: tops, glass, sheet metal, signs, 3D prints. Avoid when: Customers have no drawing: ask questions instead. Or the price depends on a visit.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/price-from-an-uploaded-file.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/price-from-an-uploaded-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/price-from-an-uploaded-file-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/price-from-an-uploaded-file.html)
+
+### 13. Event proposal priced per guest (`priced-per-guest`)
+
+Change the number of guests and pick the dishes. Price per guest and total follow, with staff and drinks. Best for: Caterers, venues and event planners: everything where the number of people is not known at the start. Avoid when: The number does not change the price, or there is one fixed menu. A normal quote is shorter then.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/priced-per-guest.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/priced-per-guest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/priced-per-guest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/priced-per-guest.html)
 
 ## Pitfalls
 
@@ -108,6 +122,9 @@ Upload a drawing, choose material and number, and see the price. What cannot be 
 - A choice that does not fit is only grey, or gone. Say why, and what would have to change.
 - Changing a sent quote under the same number. Then two people hold two papers called Q-1048.
 - A part that cannot be made, and only “Error” says so. Show the place, the measure and what would help.
+- A low and a high sum without a reason. Then only the low one is remembered, and the last bill is an argument.
+- Asking for more money after it is spent. Ask when the expected end passes the limit, and stop until there is an answer.
+- A price per guest that hides the fixed part. Say what stays the same, and from which number more staff comes.
 
 ## Test results
 
@@ -140,6 +157,6 @@ Goals:
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md)
+[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Job costing and estimates](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md), [Venue hire, linked bookings and event tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md), [Repair bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=quotes. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.json

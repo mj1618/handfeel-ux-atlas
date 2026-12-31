@@ -3,7 +3,7 @@
 
 Rings around a total: each ring divides the one inside it, and larger means more.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three levels of shares where the first impression counts: sales, budgets, storage, time.

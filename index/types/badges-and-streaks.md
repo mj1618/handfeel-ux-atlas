@@ -4,7 +4,7 @@
 Let people see what they have earned, and what comes next if they keep going.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: achievements, award, medal, trophy, badge collection, trophy case, gamification, XP, experience points, karma, reputation, trust level, rank, role tag, daily streak, habit chain, streak calendar, personal record, new best, points and badges, leaderboard and achievements, daily goals, daily quests, quests, quest tracker, quest progress, daily challenge, daily check-in, check-in badge, daily reward, missions, goals for today.
+9 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: achievements, award, medal, trophy, badge collection, trophy case, gamification, XP, experience points, karma, reputation, trust level, rank, role tag, daily streak, habit chain, streak calendar, personal record, new best, points and badges, leaderboard and achievements, daily goals, daily quests, quests, quest tracker, quest progress, daily challenge, daily check-in, check-in badge, daily reward, missions, goals for today, log-in bonus, daily login reward, daily login calendar, check-in coins, reward chest, claim reward.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a community should look after itself, with rights that are earned: **Reputation that unlocks rights** (`reputation-privileges`). Each right has a price in points, so trust comes before power.
 - If readers must know at once whose answer to trust: **Role tag beside a name** (`role-tags`). One word beside the name answers it where it is asked.
 - If people come daily and do not know what to do next: **Goals for today (daily quests)** (`small-goals-for-today`). Three small goals name it, and a missed day costs nothing.
+- If a short visit each day should pay off, without a task: **Daily reward calendar (a gift for each day)** (`gift-for-each-day`). People see what every day brings and collect it with one press.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Reputation that unlocks rights | Being useful to others | Score and next right | Nothing is lost | Medium | Chasing votes | High: rights everywhere |
 | Goals for today (daily quests) | Two or three different things today | What is left to do today | Nothing, new goals come | High | Busywork for a reward | Medium: goals, midnight, rewards |
 | Weekly goal streak | Enough days a week | How far this week is | Nothing, until Sunday | High | Weaker daily pull | Medium |
+| Daily reward calendar (a gift for each day) | Opening the app each day | Seven gifts, today's marked | Nothing, the gift waits | High | People come only for gifts | Low to medium |
 
 ## Options
 
@@ -73,6 +75,11 @@ Three small jobs for today, each with a progress bar, and a chest that opens whe
 Pick how many days a week; a ring fills up and whole weeks count in a row. Best for: Sport, reviews, courses beside a job: things done two to five times a week. Avoid when: It only works when done daily, such as medicine or vocabulary.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/weekly-goal-streak.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/weekly-goal-streak.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/weekly-goal-streak-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/weekly-goal-streak.html)
 
+### 9. Daily reward calendar (a gift for each day) (`gift-for-each-day`)
+
+A row of days shows what each one brings; collect today's gift with one press. Best for: Games, learning, shop and loyalty apps where a short daily visit is worth something to both sides. Avoid when: Coming every day does people no good, or the gift is all they come for.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/gift-for-each-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/gift-for-each-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/gift-for-each-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/gift-for-each-day.html)
+
 ## Pitfalls
 
 - Rewarding what is easy to count instead of what helps: people then open the app, press once and leave.
@@ -86,6 +93,7 @@ Pick how many days a week; a ring fills up and whole weeks count in a row. Best 
 - Role colours that look like status colours, so that a moderator looks like an error.
 - Changing old rules without a word. Whoever earned a badge keeps it.
 - Goals for today that nobody can reach in a normal day. Three small ones that take ten minutes in all are enough.
+- A row of gifts that starts again at day 1 after one missed day. People who lose it once do not come back for it.
 
 ## Often used with it
 

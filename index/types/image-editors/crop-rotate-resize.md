@@ -3,7 +3,7 @@
 
 Drag a frame over the photo, turn it straight, and save it at the size you need.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any app where people upload photos: products, listings, articles, profiles

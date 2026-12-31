@@ -3,7 +3,7 @@
 
 Stand in the room, drag to look around, and press a circle on the floor to walk on.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Property, venues, hotels and museums, for people who decide from far away.
@@ -77,3 +77,4 @@ The room takes the upper 62 % of the screen, the plan stands under it in full wi
 - [Floor plan with rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/floor-plan-with-rooms.md): Press a room on the plan to see its photo and size, and where the photo was taken.
 - [Video galleries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md): Choose from many clips, and play them in an order.
 - Alternative to [Virtual tour with points to go on](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view/virtual-tour.md) in Panoramas and street view: Press a point on the floor to walk into the next room. A plan shows where you are.
+- Alternative to [Building model by floors and systems](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/building-by-floors-and-systems.md): A tree with a tick for each floor and system. Tick water only, and the rest goes away.

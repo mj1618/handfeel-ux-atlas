@@ -4,7 +4,7 @@
 See how a whole divides into parts, and those parts into smaller ones.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 24 of 100, which is how likely a normal product needs this. Also called: hierarchy chart, tree chart, KPI tree, driver tree, multi-level pie chart, nested donut, nested pie, ring chart, partition chart, flame chart, dendrogram, node-link diagram, hierarchical data visualization.
+8 options, most useful first. Usefulness 24 of 100, which is how likely a normal product needs this. Also called: hierarchy chart, tree chart, KPI tree, driver tree, multi-level pie chart, nested donut, nested pie, ring chart, partition chart, flame chart, dendrogram, node-link diagram, hierarchical data visualization, family tree, pedigree chart, ancestor chart, ancestry chart, pedigree, genealogy, family history, genogram.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there are exactly two levels, or it will be printed: **Two-ring pie chart** (`two-ring-pie`). All names and shares stand beside the ring.
 - If names must stay readable and sizes comparable: **Icicle chart** (`icicle-chart`). Straight blocks compare better than rings and hold text.
 - If the shape of a structure with 30 to 150 ends is the point: **Radial tree** (`radial-tree`). A circle holds the most ends in a square space.
+- If the parts are people or animals with two parents each: **Family tree** (`family-tree`). Couples stand together, and anybody can be put in the middle. The other trees know only one parent.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Collapsible tree, left to right | Structure and figures | Any | As many as opened | All | Yes | Indented list |
 | Zoomable sunburst | Shares | 2 of any number | Up to 30 | Most, all in the list | Yes | Ring above list |
 | Two-ring pie chart | Shares | 2 | Up to 20 | All | No | Names in a list |
+| Family tree | Who belongs to whom | 4 generations | About 15 round one person | All | To see further | Smaller cards, same order |
 | Icicle chart | Shares | 4 | Up to 60 | Most | For small parts | Good, names stay level |
 | Radial tree | Structure | 3 to 4 | 30 to 150 | All, but turned | No | One branch at a time |
 
@@ -56,12 +58,17 @@ Press a part and it fills the whole circle. The middle leads back. Best for: Exp
 A donut with a second ring that splits each slice, and all names beside it. Best for: Exactly two levels with up to 20 outer parts, in reports, slides and print. Avoid when: There is a third level, or many parts under 1%.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/two-ring-pie.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/hierarchy-charts/previews/two-ring-pie.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/hierarchy-charts/previews/two-ring-pie-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/hierarchy-charts/two-ring-pie.html)
 
-### 6. Icicle chart (`icicle-chart`)
+### 6. Family tree (`family-tree`)
+
+One person in the middle, parents above, children below. Press anybody to put them in the middle. Best for: Family history, breeding records and family medicine. Avoid when: Everybody has one manager or one parent part. Take a tree diagram or an org chart.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/family-tree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/hierarchy-charts/previews/family-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/hierarchy-charts/previews/family-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/hierarchy-charts/family-tree.html)
+
+### 7. Icicle chart (`icicle-chart`)
 
 Columns from left to right: each block is as high as its share and splits to the right. Best for: Three to five levels of shares with real names: costs, storage, time, sales. Avoid when: Readers have never seen one and get no introduction.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/icicle-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/hierarchy-charts/previews/icicle-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/hierarchy-charts/previews/icicle-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/hierarchy-charts/icicle-chart.html)
 
-### 7. Radial tree (`radial-tree`)
+### 8. Radial tree (`radial-tree`)
 
 A tree in the round: the root in the middle, all ends on the outer circle. Best for: Showing the shape of a structure with 30 to 150 ends: product ranges, families, topics, site maps. Avoid when: People look for one name, or compare figures.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/radial-tree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/hierarchy-charts/previews/radial-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/hierarchy-charts/previews/radial-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/hierarchy-charts/radial-tree.html)
@@ -75,6 +82,8 @@ A tree in the round: the root in the middle, all ends on the outer circle. Best 
 - A tree that jumps when a branch opens. What was pressed has to stay under the pointer.
 - Children that do not add up to the parent, without saying why.
 - A way in without a visible way back.
+- Trying to show a whole family at once. After four generations nobody finds anybody.
+- A tree that allows one mother and one father together only. People marry twice, and some parents are not known.
 
 ## Often used with it
 

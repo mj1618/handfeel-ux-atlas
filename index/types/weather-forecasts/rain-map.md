@@ -3,7 +3,7 @@
 
 Play the rain across the map; a card says when it reaches your place and for how long.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short decisions outdoors: leave now or wait, cover the stock, stop the game.
@@ -86,3 +86,4 @@ The map fills the screen, card on top, time bar at the bottom under the thumb. T
 - [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md): Choose what a map shows: streets or satellite, which kinds of things, and where there is much or little of something.
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - Alternative to [Weather warnings by level and time](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/warnings-by-level-and-time.md): One row per warning, worst first: its level, a bar from start to end, and what to do.
+- Alternative to [Rain in the next hour, minute by minute](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/rain-in-the-next-hour.md): A sentence says in how many minutes rain starts or stops, above one bar for each minute.

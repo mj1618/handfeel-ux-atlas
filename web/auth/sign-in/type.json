@@ -4,7 +4,7 @@
   "section": "auth",
   "usefulness": 97,
   "job": "Let someone get back into their account.",
-  "summary": "Password, email link, code, social, passkey, SSO, national ID, account chooser, QR, number, wallet, demo account.",
+  "summary": "Password, email link, code, social, passkey, SSO, national ID, chooser, QR, number, wallet, demo, browser box.",
   "aka": [
     "login",
     "log in",
@@ -74,7 +74,14 @@
     "sandbox login",
     "try without signing up",
     "live demo",
-    "guest login"
+    "guest login",
+    "HTTP basic auth",
+    "basic authentication",
+    "browser login box",
+    "browser auth dialog",
+    "password-protected staging site",
+    "proxy login",
+    "401 page"
   ],
   "tags": [
     "password manager",
@@ -167,6 +174,11 @@
       "if": "Your product is about crypto, and people come with a wallet",
       "use": "crypto-wallet",
       "because": "The wallet is their account already. For everybody else it is a wall, so keep email open."
+    },
+    {
+      "if": "A test site or an internal tool should be closed to strangers, today and with no work",
+      "use": "browser-login-box",
+      "because": "The server asks and the browser draws the box. Design only the page behind Cancel, and never use it for customers."
     }
   ],
   "compare": {
@@ -332,6 +344,15 @@
         "Bad: never use a wallet there",
         "Fear of signing something costly",
         "Medium, with a ready kit"
+      ],
+      "browser-login-box": [
+        "1 press when filled in",
+        "Ask whoever gave it out",
+        "No, nothing has loaded",
+        "401 page says whom to ask",
+        "Bad: no way to sign out",
+        "Wrong password, and no word",
+        "Lowest: server settings"
       ]
     }
   },
@@ -369,7 +390,8 @@
     "A national ID as the only way in. Newcomers, visitors and people without the phone are locked out.",
     "Asking a wallet to sign a line of numbers. Write what it does in plain words, and that it costs nothing.",
     "Signing out without ending the link to the wallet, or the other way round, without saying so. They are two things.",
-    "A demo that does not say it is shared. Somebody types a real customer into it."
+    "A demo that does not say it is shared. Somebody types a real customer into it.",
+    "The browser’s login box with no page behind Cancel. People see “401” and do not know whom to ask."
   ],
   "usedIn": [
     "customer-account-pages",
@@ -587,6 +609,22 @@
       "url": "https://sandbox.moodledemo.net/",
       "publisher": "Moodle",
       "howUsed": "A shared demo with one account each for admin, manager, teacher and student, wiped every hour.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "HTTP authentication",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication",
+      "publisher": "MDN",
+      "howUsed": "401 with WWW-Authenticate for a site, 407 with Proxy-Authenticate for a proxy, what realm is for, and that basic auth is encoded, not encrypted.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Restricting Access with HTTP Basic Authentication",
+      "url": "https://docs.nginx.com/nginx/admin-guide/security-controls/configuring-http-basic-authentication/",
+      "publisher": "F5 NGINX",
+      "howUsed": "How little it takes: a password file and two lines, public paths left open, and joining it with allowed addresses.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2618,6 +2656,111 @@
       ],
       "height": 780,
       "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "browser-login-box",
+      "name": "Browser login box (HTTP basic auth)",
+      "usefulness": 28,
+      "idea": "The browser itself asks for a name and password before the page loads. You design nothing.",
+      "bestFor": "Test sites, internal tools and devices that a few people open with one shared password.",
+      "avoidWhen": "Customers sign in here, people have accounts of their own, or anybody must be able to sign out or reset a password.",
+      "tradeoffs": {
+        "gains": [
+          "No page to build: a few lines in the server settings",
+          "Nothing of the site is seen before the password, also not by search engines",
+          "Browsers and password managers fill it in"
+        ],
+        "costs": [
+          "No “Forgot password?”, no help and no word after a mistake",
+          "No real Sign out: the browser remembers until all its windows are closed",
+          "Looks like a system message, so people hesitate to type a password"
+        ]
+      },
+      "seenIn": [
+        "Test sites behind a web server such as NGINX",
+        "Company networks with a proxy"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The empty window: nothing of the page has loaded",
+          "The box of the browser, hanging from its bar: “Sign in”, then the address of the site, or the name of the proxy",
+          "Two fields, Username and Password",
+          "Cancel and Sign in",
+          "Behind it, only seen after Cancel: your own page for answer 401. It says what this is, who gives out the password, and where customers should go"
+        ],
+        "flow": [
+          "Open the address. The server answers 401 with “WWW-Authenticate: Basic realm=…”, and the browser shows its box.",
+          "Type name and password, press Sign in. The page loads.",
+          "From then on the browser sends both by itself, also after a reload.",
+          "Press Cancel: your 401 page. Try again, or reload, brings the box back."
+        ],
+        "behaviour": [
+          "A wrong answer brings the box back empty, without a word. It goes on like that for as long as somebody tries.",
+          "Do not count on the realm text: not every browser shows it. Say on the 401 page what the site is.",
+          "Signed in lasts until all windows of the browser are closed. There is no button for signing out.",
+          "A proxy asks with 407 instead of 401, before any site opens, and the box names the proxy and its port.",
+          "Use it over https only: name and password go with every request, encoded and not encrypted.",
+          "A session of your own site is a second thing: people may meet this box and then your sign-in page.",
+          "Leave out the paths that machines call, such as webhooks and health checks, or they stop working."
+        ],
+        "states": [
+          "asked (default)",
+          "wrong: the box comes back empty",
+          "cancelled: the 401 page",
+          "signed in: the page, and no question after a reload",
+          "proxy: the network asks before any site"
+        ],
+        "keyboard": [
+          "Tab: name, password, Cancel, Sign in, and round again",
+          "Enter: signs in",
+          "Escape: Cancel"
+        ],
+        "phone": "The browser of the phone shows the same box in the middle or from the top. Your 401 page has to be readable there.",
+        "a11y": [
+          "The browser takes care of focus, names and reading out",
+          "On your 401 page the title takes the focus and says what the site is, not “401”"
+        ],
+        "copy": [
+          "401 page: “This is the test site of Plainbook. It opens only with a name and password. Ask Imogen Karlsson.”",
+          "Send customers who came by mistake to the real address",
+          "The words in the box belong to the browser and its language"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same box, drawn by the phone’s browser"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The Wi-Fi settings ask for the proxy’s name and password once and keep them"
+        },
+        {
+          "formFactor": "desktop app",
+          "ref": "",
+          "how": "The system asks for the proxy password in its own window"
+        }
+      ],
+      "alternatives": [
+        "sign-in/email-and-password",
+        "sign-in/company-sign-in",
+        "sign-in/demo-account-by-role"
+      ],
+      "states": [
+        "default",
+        "wrong",
+        "cancelled",
+        "signed-in",
+        "proxy"
+      ],
+      "height": 600,
+      "width": "full",
       "apps": [
         "any"
       ]

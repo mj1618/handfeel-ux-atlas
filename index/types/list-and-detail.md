@@ -3,8 +3,8 @@
 
 Go through many items and look closely at one, without going back and forth.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: list-and-detail/grows-into-its-page.
-6 options, most useful first. Usefulness 86 of 100, which is how likely a normal product needs this. Also called: master-detail, split view, list-detail layout, three-pane layout, preview pane, reading pane, resizable panels, splitter, side peek, docked windows, inspector, email client layout, docked composer, shared element transition, view transition, page transition, animated transition, route transition, container transform, zoom transition, hero animation, expanding card.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: list-and-detail/grows-into-its-page, list-and-detail/lists-that-slide-left.
+7 options, most useful first. Usefulness 86 of 100, which is how likely a normal product needs this. Also called: master-detail, split view, list-detail layout, three-pane layout, preview pane, reading pane, resizable panels, splitter, side peek, docked windows, inspector, email client layout, docked composer, shared element transition, view transition, page transition, animated transition, route transition, container transform, zoom transition, hero animation, expanding card, sliding panels, panel set, stacked panels, blades, blade navigation, drill-in panels, drill-down columns, Miller columns, stacked notes, sliding panes, push panels.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people work here all day and need another split for each job: **Resizable split panes** (`dividers-you-can-move`). They can give half the window to the calendar now and to the list later.
 - If a call or a half-written reply has to go on while people look things up: **Docked windows** (`docked-side-work`). The window stays open on every page, and nothing written is lost.
 - If items are chosen by their picture and then need the whole page: **The card grows into its page** (`grows-into-its-page`). The movement shows where the page came from, and going back lands on the same card.
+- If records lead to other records, and people go several steps deep: **Panels that slide left as you go deeper** (`lists-that-slide-left`). Each step opens beside the last one, so the way back is always in sight.
 - If you are not sure: **Master-detail** (`two-panes`). It is the best known, works from 720 px, and turns into two plain screens on a phone.
 
 ## Compare
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Resizable split panes | Three panes, any widths | 1, or an arrow key | Wider list, more columns | About 1000 px | List, then item with tabs | People lose a hidden pane |
 | The card grows into its page | Cards, or one full page | Next: 1. By list: 2 | None, cards | Any | Very good, one card wide | Movement that is slow or everywhere |
 | Docked windows | Any page plus small windows | Back, then open: 2 | The whole page | 720 px, one window | One full-screen window | Windows cover the page |
+| Panels that slide left as you go deeper | The last few steps | 1, in the panel before | Two lines a row | 720 px for two panels | One panel, named way back | Many strips after five steps |
 
 ## Options
 
@@ -60,6 +62,11 @@ The pressed card grows into its page, and shrinks back to its place in the list.
 Small windows at the bottom edge stay open while you go from page to page. Best for: Call notes and replies written while looking things up on other pages. Avoid when: The side job is the main job, people read many items in a row, or most work on phones. In the test: The reply simply stays while you look at anything else. Going through a pile is a chore.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/docked-side-work.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/previews/docked-side-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/previews/docked-side-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/docked-side-work.html)
 
+### 7. Panels that slide left as you go deeper (`lists-that-slide-left`)
+
+Each press opens a panel at the right. Older ones slide left and stay as thin strips. Best for: Records that lead to other records, several steps deep: enquiry, cottage, booking, guest. Avoid when: People go only one step deep, or work mostly on a phone. Two panes are easier there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/lists-that-slide-left.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/previews/lists-that-slide-left.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/previews/lists-that-slide-left-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/list-and-detail/lists-that-slide-left.html)
+
 ## Pitfalls
 
 - The list jumps back to the top or loses its filter after closing an item. Keep scroll, filter and selection.
@@ -76,6 +83,7 @@ Small windows at the bottom edge stay open while you go from page to page. Best 
 - Coming back to a half-written reply puts the cursor before the first word, and the next words land in the wrong place. Put it after the last word.
 - A table loses its sorting on a phone together with its column heads. Offer the order as a menu.
 - A movement on every change of page. Keep it for a card and its own page, about 300 ms, and drop it when less motion is asked for.
+- Panels that open further and further right until people scroll sideways through a row of half-cut ones. Show whole panels, and strips for the rest.
 
 ## Test results
 
@@ -109,6 +117,6 @@ Goals:
 
 ## Often used with it
 
-[Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Back, forward and history](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md)
+[Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Back, forward and history](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=list-and-detail. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.json

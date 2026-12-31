@@ -3,7 +3,7 @@
 
 Text set in pages that fit the screen, with your own letter size and your place kept.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Books, manuals, course texts, long leaflets such as those for medicines

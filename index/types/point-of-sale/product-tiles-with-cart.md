@@ -3,7 +3,7 @@
 
 Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Cafes, bakeries, salons and small shops with up to about 150 products that staff know by sight.

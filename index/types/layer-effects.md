@@ -4,7 +4,7 @@
 Change how one layer of a picture looks or mixes with those below, and take it back at any time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: layer styles, layer effects dialog, drop shadow settings, shadow glow stroke, adjustment layer, fill or filter layer, filter layer, blend mode picker, blending modes, transfer modes, multiply screen overlay, fx panel, non-destructive editing, layer mask, transparency mask, mask thumbnail, mask overlay, show mask, reveal and hide brush, clipping mask, masking.
+8 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: layer styles, layer effects dialog, drop shadow settings, shadow glow stroke, adjustment layer, fill or filter layer, filter layer, blend mode picker, blending modes, transfer modes, multiply screen overlay, fx panel, non-destructive editing, layer mask, transparency mask, mask thumbnail, mask overlay, show mask, reveal and hide brush, clipping mask, masking, clip group, clipping path, use as mask, photo in a shape, picture in text, image inside letters.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If most people only want the thing to stand out: **Ready-made shadows and outlines** (`effect-presets`). They choose by look, and one slider makes it stronger or weaker.
 - If people do not know what Multiply does, or work with a finger: **Blend modes as thumbnails** (`blend-mode-thumbnails`). All results can be seen side by side, without pointing at each.
 - If only a part of a layer should show, or an adjustment should spare something: **Layer mask with a brush** (`layer-mask`). You paint it away and back, soft or hard, and the picture stays whole.
+- If a photo should fill a shape or big letters, with a clean edge: **Show a picture only inside a shape** (`clip-into-a-shape`). The layer below cuts it, and both can still be moved and changed. Not tested yet.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Adjustment layer | Colours of all layers below | Name, then sliders | Changes at once | Hide, move or remove it | A row in the stack | Needs the idea of layers |
 | Blend mode menu with preview | How a layer mixes | Name | While pointing | Leave the menu | One button | Hard names, preview helps |
 | Ready-made shadows and outlines | Edges of one layer | Look of a tile | On the tiles | Press None | Six tiles | Very good |
+| Show a picture only inside a shape | Where a layer shows | The layer below | Changes at once | One press | One button per row | Good: words say it |
 | Blend modes as thumbnails | How a layer mixes | Look of a tile | All at once | Press Normal | Sixteen tiles | Good, no names needed |
 
 ## Options
@@ -61,7 +63,12 @@ Point at a name in the menu and the picture shows it; click to keep it. Best for
 Pick a finished look, such as Soft shadow or Sticker, and set how strong it is. Best for: Apps for everybody: shop pictures, posts, cards, thumbnails, slides. Avoid when: Designers need an exact shadow from a design system.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/effect-presets.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/effect-presets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/effect-presets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/effect-presets.html)
 
-### 7. Blend modes as thumbnails (`blend-mode-thumbnails`)
+### 7. Show a picture only inside a shape (`clip-into-a-shape`)
+
+The picture is cut to the outline of the layer below, and can still be moved inside it. Best for: Photos in an arch, a circle or big letters, on banners, cards and covers. Avoid when: The edge must be soft or irregular. Paint a mask.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/clip-into-a-shape.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/clip-into-a-shape.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/clip-into-a-shape-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/clip-into-a-shape.html)
+
+### 8. Blend modes as thumbnails (`blend-mode-thumbnails`)
 
 New idea, not seen in a product yet. All sixteen modes at once, each as a small version of your own picture. Best for: People who choose by eye, touch screens, and learning what the modes do. Avoid when: Space is short, or documents are so large that sixteen previews take seconds.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/blend-mode-thumbnails.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/blend-mode-thumbnails.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/blend-mode-thumbnails-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/blend-mode-thumbnails.html)

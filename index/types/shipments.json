@@ -3,7 +3,7 @@
  "name": "Shipments and transfers",
  "section": "commerce-admin",
  "job": "Send goods to a customer or to another shop, in one or more parcels.",
- "summary": "Shipping label, partial fulfilment, parcels, transfers, duties, refusals at the door, and an outside warehouse.",
+ "summary": "Shipping labels and cancelling them, part shipments, parcels, transfers, duties, refusals and an outside warehouse.",
  "usefulness": 37,
  "aka": [
   "create shipment",
@@ -32,7 +32,13 @@
   "fulfilment partner",
   "fulfilment service",
   "warehouse partner",
-  "outsourced fulfilment"
+  "outsourced fulfilment",
+  "void label",
+  "void shipping label",
+  "cancel shipping label",
+  "label refund",
+  "unused labels",
+  "refund a label"
  ],
  "tags": [
   "shipping",
@@ -41,7 +47,9 @@
   "stock",
   "warehouse",
   "customs",
-  "checkout"
+  "checkout",
+  "labels",
+  "refund"
  ],
  "decide": [
   {
@@ -98,6 +106,11 @@
    "if": "Customers check the goods at the door and may refuse some",
    "use": "refused-at-the-door",
    "because": "Reason and photo are taken on the spot, and bill, credit and stock follow."
+  },
+  {
+   "if": "Labels are bought and then not used",
+   "use": "cancel-a-label",
+   "because": "It shows the days left for each, and makes the right one in the same step."
   }
  ],
  "compare": {
@@ -185,6 +198,13 @@
     "One",
     "Phone with a camera",
     "Made for it"
+   ],
+   "cancel-a-label": [
+    "Which labels to take back",
+    "Scans and the courier’s days",
+    "Two",
+    "A courier that takes labels back",
+    "Good"
    ]
   }
  },
@@ -196,7 +216,8 @@
   "Weight in kilograms or pounds",
   "A map line between the two places",
   "Items with or without a photo",
-  "The duties line called \"Import duties and taxes\" or \"Customs charges\""
+  "The duties line called \"Import duties and taxes\" or \"Customs charges\"",
+  "Days left as a number, a date or both"
  ],
  "pitfalls": [
   "Closing the order when one parcel has gone. What is left must stay on a list with a date.",
@@ -212,7 +233,9 @@
   "Dragging as the only way. Every item needs a Move button too.",
   "Putting refused goods straight back on sale. Broken ones go to checking first.",
   "Comparing your count with the partner's from another hour. Compare both at the same time of day.",
-  "\"Handed over\" shown as \"sent\". The partner can still refuse."
+  "\"Handed over\" shown as \"sent\". The partner can still refuse.",
+  "Cancelling a label and sending the parcel with it anyway. Say that the printed one has to go.",
+  "Paying for labels that nobody used, because the last day to cancel is shown nowhere."
  ],
  "usedIn": [
   "shop-orders-screen",
@@ -228,7 +251,8 @@
   "status-trackers",
   "order-detail-pages",
   "returns-refunds",
-  "stock-delivery-messages"
+  "stock-delivery-messages",
+  "label-printing"
  ],
  "sources": [
   {
@@ -316,6 +340,38 @@
    "url": "https://www.houseblend.io/articles/netsuite-3pl-inventory-reconciliation-controls",
    "publisher": "Houseblend",
    "howUsed": "Compare both counts at the same cutoff, and explain a difference before correcting it.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Void a shipping label",
+   "url": "https://support.aftership.com/en/articles/16520424-void-a-shipping-label",
+   "publisher": "AfterShip",
+   "howUsed": "Only before the first scan and within the courier’s days; the states voided and refunded; destroy the printed label.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Void labels",
+   "url": "https://docs.shipstation.com/void-labels",
+   "publisher": "ShipStation",
+   "howUsed": "28 or 30 days by courier; a voided label cannot be brought back, but a new one can be made.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Refund Assist",
+   "url": "https://docs.shipstation.com/refund-assist",
+   "publisher": "ShipStation",
+   "howUsed": "Labels without a scan are voided and claimed back by themselves, after days in which they can be left out.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Managing shipping labels",
+   "url": "https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/managing-labels",
+   "publisher": "Shopify",
+   "howUsed": "Unused labels can be voided for a refund.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -427,6 +483,10 @@
    "linkedFrom": [
     {
      "ref": "shipments/sent-by-an-outside-warehouse",
+     "as": "alternative"
+    },
+    {
+     "ref": "shipments/cancel-a-label",
      "as": "alternative"
     },
     {
@@ -552,7 +612,7 @@
      "as": "alternative"
     },
     {
-     "ref": "shipments/refused-at-the-door",
+     "ref": "order-handling/close-the-rest",
      "as": "alternative"
     }
    ],
@@ -1265,6 +1325,127 @@
    "previewPhone": "web/commerce-admin/shipments/previews/suggested-split-phone.jpg"
   },
   {
+   "id": "cancel-a-label",
+   "name": "Cancel a shipping label",
+   "usefulness": 29,
+   "idea": "Unused labels with the days left to cancel. The money comes back, and a new label is made at once.",
+   "bestFor": "Shops that buy labels in advance and sometimes print the wrong one",
+   "avoidWhen": "Your courier charges only when a parcel is scanned",
+   "tradeoffs": {
+    "gains": [
+     "Money for unused labels is not forgotten",
+     "You see until which day it works",
+     "The right label is made in the same step"
+    ],
+    "costs": [
+     "Refunds take days or weeks",
+     "A label that was scanned cannot be cancelled",
+     "Each courier has its own days"
+    ]
+   },
+   "seenIn": [
+    "AfterShip (Void label while the parcel is not scanned; the state goes from voided to refunded)",
+    "ShipStation (28 or 30 days, and unused labels claimed back by themselves)",
+    "Shopify (void unused labels for a refund)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the number of unused labels, and how much can come back",
+     "Figures that filter: not used, refunds, all of the last 30 days",
+     "A table: order, courier and day, price, time left with the last day, Cancel label",
+     "A switch: cancel labels by themselves after a number of days without a scan",
+     "The dialog: amount and day it comes back, why, make a new label at once, the address if that was wrong, and a warning about the printed one"
+    ],
+    "flow": [
+     "Look at the label with the least time left",
+     "Press Cancel label",
+     "Say why. For a wrong address, put it right there",
+     "Press “Cancel and make a new one”",
+     "Print the new label",
+     "Follow the refund: courier is checking, money is back"
+    ],
+    "behaviour": [
+     "Sorted by days left, fewest first. Under 4 days the text is in the warning colour",
+     "Days left = the days this courier gives, less the days since it was made",
+     "Wrong address and wrong box tick the new label by themselves. Printed twice and a cancelled order do not",
+     "The new label is on the list at once, with Print. After that it can be cancelled like the others",
+     "The refund has three ends: money back, no money because it was scanned, or too late",
+     "A cancelled label cannot be brought back, so there is no Undo for a single one. Make a new one instead",
+     "The switch cancels what is old enough now, with Undo for 10 seconds before it goes to the couriers",
+     "When the courier does not answer, the label stays as it was and the row says so"
+    ],
+    "states": [
+     "Default: three labels nobody used",
+     "cancelling: the dialog for a wrong postcode",
+     "refunds: checking, paid back, refused",
+     "all: every label of 30 days, one too late",
+     "courier-busy: the courier did not answer",
+     "nothing-unused: nothing to cancel"
+    ],
+    "keyboard": [
+     "Tab: figures, then Cancel label in each row",
+     "Arrow keys: why, in the dialog",
+     "Escape: keeps the label"
+    ],
+    "phone": "Each label is a block with the time left and its button. The dialog comes up from the bottom.",
+    "a11y": [
+     "Each button names its order",
+     "Time left is written as days and as a date",
+     "After cancelling, the focus goes to Print for the new label, or to the title"
+    ],
+    "copy": [
+     "“2 days left. Until 30 Dec, not scanned yet”",
+     "“Comes back by Monday 11 January”",
+     "“Cancel label” and “Keep label”, never “Cancel” alone"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A message two days before the last day, with Cancel label in it"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At the packing table: Cancel beside the label that was just printed"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "Once a week: labels nobody used, and what they are worth"
+    }
+   ],
+   "alternatives": [
+    "shipments/create-shipment",
+    "label-printing",
+    "order-handling/bulk-labels"
+   ],
+   "states": [
+    "default",
+    "cancelling",
+    "refunds",
+    "all",
+    "courier-busy",
+    "nothing-unused"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/shipments/cancel-a-label.html",
+   "preview": "web/commerce-admin/shipments/previews/cancel-a-label.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/commerce-admin/shipments/previews/cancel-a-label-phone.jpg"
+  },
+  {
    "id": "suggested-transfers",
    "name": "Suggested stock transfers",
    "usefulness": 28,
@@ -1594,8 +1775,7 @@
  "linkedFrom": [
   "freight-shipping",
   "supplier-returns",
-  "customs-declarations",
-  "label-printing"
+  "customs-declarations"
  ],
  "path": "web/commerce-admin/shipments",
  "doc": "index/types/shipments.md",

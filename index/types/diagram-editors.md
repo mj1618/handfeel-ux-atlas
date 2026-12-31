@@ -4,7 +4,7 @@
 Let someone explain how something works, with shapes, lines and few words.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: flowchart maker, flow chart maker, flowchart, flow chart editor, process map, process flow diagram, decision flow, BPMN editor, process modelling, org chart maker, systems model diagram, SysML, diagram as code, room planner, wall drawing, floor plan editor, floor planner, room layout editor, business process diagram, process map editor, BPMN, idea tree, mind map editor, mind mapping, brainstorm map, concept map, replace shape, change shape type, swap shape, change node, swap symbol, swap instance, replace all shapes of a kind.
+13 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: flowchart maker, flow chart maker, flowchart, flow chart editor, process map, process flow diagram, decision flow, BPMN editor, process modelling, org chart maker, systems model diagram, SysML, diagram as code, room planner, wall drawing, floor plan editor, floor planner, room layout editor, business process diagram, process map editor, BPMN, idea tree, mind map editor, mind mapping, brainstorm map, concept map, replace shape, change shape type, swap shape, change node, swap symbol, swap instance, replace all shapes of a kind, sequence diagram, UML sequence diagram, interaction diagram, message sequence chart, message flow, sequence flow graph, message ladder, ladder diagram, fishbone diagram, Ishikawa diagram, cause and effect diagram, root cause analysis, 5 whys, 6M.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a system runs the process, or partners expect BPMN: **Process in the standard signs (BPMN)** (`standard-process-drawing`). Only the standard signs, checked, in a file other tools open.
 - If it is about real space: rooms, furniture, a shop: **Draw rooms to scale (floor plan)** (`draw-rooms-to-scale`). Lengths are typed, and areas follow.
 - If finished diagrams change: an email becomes a text message, one app replaces another: **Change a shape, keep its lines** (`change-a-shape-keep-its-lines`). Words, place and lines stay, and all alike change in one go. Add it to any of the editors.
+- If several systems or people send each other messages, and the order matters: **Sequence diagram** (`sequence-diagram`). Time runs down, so everybody sees who waits for whom. Not tested yet.
+- If something went wrong, and a team looks for the reason: **Fishbone diagram (cause and effect)** (`fishbone-causes`). Headings make people look on every side, and the likely causes get checked. Not tested yet.
 
 ## Compare
 
@@ -36,6 +38,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Change a shape, keep its lines | A finished diagram | Nothing moves | Not for a first chart | Changing one shape or all alike | Very good | Good, panel below |
 | Flow chart from a table | Rows | The app | Medium | Long lists of steps | Very good | Fair |
 | Draw rooms to scale (floor plan) | Walls, doors, furniture | You, to scale | Medium: measure first | Rooms and their sizes | Possible, slower | Fair |
+| Sequence diagram | Messages, or lines of text | The app | Short | Who asks whom, when | Very good | Good, narrow columns |
+| Fishbone diagram (cause and effect) | Causes under headings | The app | Very short | Reasons of one problem | Very good | Good, as a list |
 
 ## Options
 
@@ -94,6 +98,16 @@ One row per step with its next step; the flow chart is drawn from the rows. Best
 Draw walls with typed lengths, drop in doors and furniture, and see the floor area as you go. Best for: Moving, renovating, planning a shop or office, showing a flat for rent. Avoid when: Building permits and work on the structure. That takes a drawing program and a professional.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/draw-rooms-to-scale.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/draw-rooms-to-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/draw-rooms-to-scale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/draw-rooms-to-scale.html)
 
+### 12. Sequence diagram (`sequence-diagram`)
+
+Who tells whom, and in what order: a column for each, time runs down, arrows go across. Best for: Systems and people that ask each other things, step after step. Avoid when: There are many decisions, or only one person acts. Draw a flow chart.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/sequence-diagram.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/sequence-diagram.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/sequence-diagram-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/sequence-diagram.html)
+
+### 13. Fishbone diagram (cause and effect) (`fishbone-causes`)
+
+The problem is the head; possible causes hang on bones by kind, and the likely ones get checked. Best for: A team that looks for the reason of one problem, together. Avoid when: The cause is known, or causes feed each other in circles.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/fishbone-causes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/fishbone-causes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/fishbone-causes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/fishbone-causes.html)
+
 ## Pitfalls
 
 - Lines that stay behind when a box moves. A line belongs to two boxes and follows both.
@@ -110,6 +124,7 @@ Draw walls with typed lengths, drop in doors and furniture, and see the floor ar
 - Refusing to save a process drawing with a mistake in it. Name the mistake and save.
 - Deleting a shape to replace it, so that its lines and words are lost. Offer Change into.
 - Changing all shapes of a kind without saying how many, and in which diagrams.
+- A fishbone that ends as a picture. Mark the likely causes and say what the check found.
 
 ## Often used with it
 

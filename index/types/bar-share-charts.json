@@ -3,7 +3,7 @@
  "name": "Bar and share charts",
  "section": "charts",
  "job": "Let someone compare a handful of things, or see what makes up a whole.",
- "summary": "Ranked bars, top N, Pareto, pie, stacks, targets, cash flow, NPS, waterfall, drill-down, dot plot, cap table.",
+ "summary": "Ranked bars, top N, Pareto, pie, stacks, targets, cash flow, NPS, waterfall, dot plot, cap table, packed bubbles.",
  "usefulness": 68,
  "aka": [
   "bar chart",
@@ -62,7 +62,13 @@
   "ownership table",
   "share ownership",
   "dilution",
-  "funding round"
+  "funding round",
+  "packed bubble chart",
+  "bubble cloud",
+  "circular bubble chart",
+  "circle packing",
+  "split packed bubbles",
+  "bubble groups"
  ],
  "tags": [
   "chart",
@@ -82,7 +88,9 @@
   "causes",
   "rates",
   "ownership",
-  "equity"
+  "equity",
+  "bubbles",
+  "grouping"
  ],
  "decide": [
   {
@@ -164,6 +172,11 @@
    "if": "You show who owns a company, and what a new investor changes",
    "use": "shares-round-by-round",
    "because": "One bar per round shows every part shrink, and a planned round can be tried."
+  },
+  {
+   "if": "There are 20 to 80 things, and you want to show how the same things fall into groups",
+   "use": "packed-bubbles",
+   "because": "Every thing stays one circle and moves, so people can follow it. For exact order take ranked bars."
   }
  ],
  "compare": {
@@ -303,6 +316,14 @@
     "Some: new shares",
     "Name above bar, shorter table",
     "High: needs the share sums"
+   ],
+   "packed-bubbles": [
+    "Which are large, and where do they belong?",
+    "20 to 80",
+    "Poor: areas are hard to judge",
+    "Some: area is the value",
+    "Groups below one another",
+    "High: placing the circles"
    ]
   }
  },
@@ -316,7 +337,8 @@
   "Thickness, gaps, rounded ends, with or without grid lines when every bar has its figure",
   "A pie or a donut: the ring leaves room for the total, the pie shows a quarter or a half a little better",
   "A cap table as a pie or as a table alone, without the rounds",
-  "Dots with their value inside instead of in a column"
+  "Dots with their value inside instead of in a column",
+  "Circles in one colour, with the group only as a place"
  ],
  "pitfalls": [
   "A bar that does not start at zero. Twice as long must mean twice as much. Only steps between two totals may be zoomed, and then it says so.",
@@ -334,7 +356,8 @@
   "A drill-down with no sign that the bars can be pressed, or no way back except starting again.",
   "A bar called \"Other\" without a number of things in it or a way to open it. It is often the largest one.",
   "A satisfaction score without the number of answers. A change of 5 points from 40 answers means nothing.",
-  "A Pareto line on its own scale. 100% has to be as high as the total, or the line says nothing about the columns."
+  "A Pareto line on its own scale. 100% has to be as high as the total, or the line says nothing about the columns.",
+  "Circles drawn by width instead of area. Twice the value then looks four times as large."
  ],
  "usedIn": [
   "dashboards",
@@ -618,6 +641,22 @@
    "url": "https://en.wikipedia.org/wiki/Stock_dilution",
    "publisher": "Wikipedia",
    "howUsed": "New shares lower the percentage of the owners so far.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Packed bubble",
+   "url": "https://www.highcharts.com/docs/chart-and-series-types/packed-bubble",
+   "publisher": "Highcharts",
+   "howUsed": "Data as one list of sizes, series as groups",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Split packed bubble chart",
+   "url": "https://www.highcharts.com/demo/highcharts/packed-bubble-split",
+   "publisher": "Highcharts",
+   "howUsed": "The same circles split into groups",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1633,6 +1672,10 @@
     {
      "ref": "bar-share-charts/the-few-that-matter",
      "as": "alternative"
+    },
+    {
+     "ref": "bar-share-charts/packed-bubbles",
+     "as": "alternative"
     }
    ],
    "path": "web/charts/bar-share-charts/top-few-and-the-rest.html",
@@ -2480,7 +2523,12 @@
     "crm",
     "analytics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "chart-parts/broken-axis",
+     "as": "alternative"
+    }
+   ],
    "path": "web/charts/bar-share-charts/one-off-orders-apart.html",
    "preview": "web/charts/bar-share-charts/previews/one-off-orders-apart.jpg",
    "previewSize": [
@@ -2867,6 +2915,116 @@
     666
    ],
    "previewPhone": "web/charts/bar-share-charts/previews/shares-round-by-round-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "packed-bubbles",
+   "name": "Packed bubble chart that regroups",
+   "usefulness": 29,
+   "idea": "One circle for each thing, sized by value. Press a grouping, and the same circles move into groups.",
+   "bestFor": "A first look at many things, talks, and showing one set of things from two sides.",
+   "avoidWhen": "People need the order or exact differences. Ranked bars do that better.",
+   "tradeoffs": {
+    "gains": [
+     "50 things in one view",
+     "The same circle can be followed from group to group",
+     "Groups of different size show at once"
+    ],
+    "costs": [
+     "Areas are hard to compare",
+     "Small circles have no name",
+     "The place inside a group means nothing"
+    ]
+   },
+   "seenIn": [
+    "Highcharts"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title, how many things, their sum, and \"A larger circle sold more\"",
+     "Three buttons: All together, By room, Grew or fell",
+     "Key: colour for the room",
+     "The circles, with name and figure where they fit",
+     "Under them one line about the pressed circle, and two circles as a key for size"
+    ],
+    "flow": [
+     "See all circles as one heap, the largest in the middle.",
+     "Press By room: the circles move into four heaps, each with its name, sum and number.",
+     "Press a circle. It gets a dark ring and its figures stand below.",
+     "Press Grew or fell: the ringed circle moves with the others, and can be followed.",
+     "Press it again to let go."
+    ],
+    "behaviour": [
+     "Area stands for the value: radius = square root of the value",
+     "One scale for all views, set by the tightest one, so no circle changes its size on the way",
+     "Placing: largest first in the middle, each next one in the free place nearest the middle that touches two others. No chance in it, so it looks the same every time",
+     "Moving takes 0.7 seconds. With less motion they jump",
+     "Colour stays with the room in every view",
+     "A name is written only when it fits whole. The figure goes first",
+     "Pointing shows name, value and change",
+     "Values below zero have no circle: say so under the chart",
+     "More than 80 things: put the smallest together as Other"
+    ],
+    "states": [
+     "Default: all together",
+     "by-room: four groups",
+     "grew-or-fell: three groups against last year",
+     "one-followed: a circle with a ring, and its line"
+    ],
+    "keyboard": [
+     "Tab: the buttons, then the circles as one stop",
+     "Arrow keys: next smaller, next larger. Home and End: largest, smallest",
+     "Enter or Space: follow. Escape: let go"
+    ],
+    "phone": "Groups stand below one another at full width. Fewer names fit, so press a circle to read it.",
+    "a11y": [
+     "Each circle is a button with name, value, change and room",
+     "The line about the pressed circle is read out",
+     "Groups have their sums as text"
+    ],
+    "copy": [
+     "\"A larger circle sold more\", not \"size encodes value\"",
+     "Group: name, sum, number of products"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same, with a finger on a circle for its figures"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Says the three largest of each group"
+    }
+   ],
+   "alternatives": [
+    "ranked-bars",
+    "blocks-you-enter",
+    "top-few-and-the-rest",
+    "relationship-charts"
+   ],
+   "states": [
+    "default",
+    "by-room",
+    "grew-or-fell",
+    "one-followed"
+   ],
+   "height": 700,
+   "width": "container",
+   "apps": [
+    "analytics",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/bar-share-charts/packed-bubbles.html",
+   "preview": "web/charts/bar-share-charts/previews/packed-bubbles.jpg",
+   "previewSize": [
+    1024,
+    697
+   ],
+   "previewPhone": "web/charts/bar-share-charts/previews/packed-bubbles-phone.jpg"
   }
  ],
  "created": "2026-12-28",

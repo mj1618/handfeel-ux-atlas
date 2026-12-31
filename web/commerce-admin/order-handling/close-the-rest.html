@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close the rest of an order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); } [tabindex="-1"]:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .bad { color: var(--bad); } .warn { color: var(--warn); } .n { font-variant-numeric: tabular-nums; }
+.demo { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } h1 { font-size: 22px; } }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; } .cols.one { grid-template-columns: minmax(0, 1fr); } .cols > * { min-width: 0; }
+.side { position: sticky; top: 24px; display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .side[hidden] { display: none; } .side > * { min-width: 0; } .side .ui-totals { width: 100%; }
+.rule { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px 0; border-block: 1px solid var(--line); } .rule .ui-control { width: 88px; } .rule .ui-choice { min-width: 0; }
+@media (min-width: 861px) { .only { display: none; } } .open { font-weight: var(--fw-strong); } .bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .side { position: sticky; top: auto; bottom: 0; z-index: 3; margin-inline: -16px; padding: 14px 16px; gap: 10px; border-width: 1px 0 0; border-radius: 0; } .side h2, .side .long { display: none; } html { --bar-bottom: 190px; } }
+.only { font-weight: var(--fw-regular); color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="h" tabindex="-1"></h1><p class="mute" id="lead"></p></div><div class="ui-segment" id="view" role="group" aria-label="Show"><button type="button" data-value="open" aria-pressed="true">Open</button><button type="button" data-value="closed" aria-pressed="false">Closed</button></div></header>
+<div class="ui-tabs" id="tabs" role="tablist" aria-label="Kind of order"><button class="ui-tab" role="tab" type="button" aria-controls="cols" data-value="out">Customer orders</button><button class="ui-tab" role="tab" type="button" aria-controls="cols" data-value="in">Purchase orders</button></div>
+<div class="cols" id="cols"><div class="ui-stack">
+<div class="rule" id="rule"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span>Close small rests by themselves, up to</span></label><div class="ui-control"><input class="ui-input ui-input--num" id="pc" inputmode="numeric" value="5" aria-label="Small rest, percent of the line"><span class="ui-control__affix">%</span></div><span class="mute small" id="autoSay"></span></div>
+<div id="list"></div></div>
+<form class="side" id="side" novalidate aria-labelledby="sh"><h2 id="sh"></h2>
+<div class="ui-field"><label class="ui-label" for="why">Why does no more come?</label><span class="ui-select"><select id="why" aria-describedby="why-e"></select></span><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a reason</span></p></div>
+<label class="ui-choice long"><input class="ui-check" type="checkbox" id="tell" checked><span id="tellT"></span></label>
+<dl class="ui-totals long" id="sum"></dl><p class="small" id="back"></p>
+<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button></form>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, m = ui.money, st = ui.state;
+/* order, who, paid, item, ordered, sent, price, what is known about the rest */
+const mk = (a) => a.map((x, i) => ({ id: x[0] + '-' + i, no: x[0], who: x[1], paid: x[2], item: x[3], all: x[4], done: x[5], price: x[6], note: x[7] }));
+const DATA = { out: mk([['4790', 'Bayside Dental Rooms', 0, 'Serving bowl, slate', 6, 4, 72, 'No longer made'], ['4803', 'Harbour View Hotel', 0, 'Ribbed vase, tall', 24, 23, 64, 'None expected'], ['4803', 'Harbour View Hotel', 0, 'Oak tray, medium', 12, 9, 68, 'Expected 5 Jan'], ['4811', 'Theo Murphy', 1, 'Tea towels, set of 3', 3, 2, 36, 'No longer made'], ['4822', 'Grace Okonkwo', 1, 'Desk lamp, brass', 2, 1, 139, 'Expected 7 Jan'], ['4829', 'Oscar Tanaka and Partners, Interior Design', 0, 'Cushion cover, rust', 40, 38, 42, 'None expected']]),
+  in: mk([['P-318', 'Brunswick Linen Mill', 0, 'Linen bath towel, white', 100, 97, 24, 'Sent as complete'], ['P-321', 'Hearth and Clay', 0, 'Stoneware mug, oat', 60, 48, 9.5, 'Expected 11 Jan'], ['P-321', 'Hearth and Clay', 0, 'Stoneware jug, oat', 20, 14, 21, 'Supplier stopped making it'], ['P-326', 'Voltis Electric', 0, 'Desk lamp, brass', 30, 22, 58, 'No date yet']]) };
+const WHY = { out: ['No longer made', 'We cannot get any more', 'The customer does not want the rest', 'Too little to send'], in: ['The supplier cannot deliver', 'We do not need the rest', 'Counted as complete', 'Bought somewhere else'] };
+let side = 'out', view = 'open', ticked = new Set(['4790-0', '4811-3']), auto = { out: false, in: false };
+const rest = (l) => l.all - l.done, L = (closed) => DATA[side].filter((l) => !!l.why === closed), chosen = () => L(false).filter((l) => ticked.has(l.id)), sum = (a, f) => a.reduce((s, l) => s + f(l), 0), pcs = (n) => `${n} ${n === 1 ? 'piece' : 'pieces'}`, lines = (n) => `${n} ${n === 1 ? 'line' : 'lines'}`;
+const limit = () => Math.min(100, Math.max(0, parseFloat($('pc').value) || 0)), small = () => L(false).filter((l) => rest(l) / l.all * 100 <= limit());
+function aside() { const c = chosen(), o = L(false), back = c.filter((l) => l.paid); $('side').hidden = view !== 'open' || !c.length; $('cols').classList.toggle('one', $('side').hidden); if (!c.length) return;
+  $('sh').textContent = `Close ${lines(c.length)}`; $('go').textContent = `Close ${lines(c.length)}`; const names = new Set(c.map((l) => l.who)); $('tellT').textContent = side === 'out' ? `Tell ${names.size === 1 ? 'the customer' : `${names.size} customers`} by email` : `Tell ${names.size === 1 ? 'the supplier' : `${names.size} suppliers`} by email`;
+  const p = sum(o, rest), v = sum(o, (l) => rest(l) * l.price), cv = sum(c, (l) => rest(l) * l.price); $('sum').innerHTML = `<dt>${side === 'out' ? 'Still to send' : 'Still to come'}</dt><dd>${p} → ${p - sum(c, rest)}</dd><dt>${side === 'out' ? 'Open value' : 'Still to pay'}</dt><dd>${m(v)}</dd><div class="ui-totals__sum"><dt>After closing</dt><dd>${m(v - cv)}</dd></div>`;
+  $('back').innerHTML = back.length ? `${back.map((l) => `<b>${m(rest(l) * l.price)}</b> goes back to ${esc(l.who)}, who has paid.`).join('<br>')}` : side === 'out' ? 'Nobody has paid for these, so no money goes back.' : 'The supplier can no longer bill the rest.'; }
+function reasons() { $('why').innerHTML = `<option value="">Choose a reason</option>${WHY[side].map((w) => `<option>${w}</option>`).join('')}<option>Another reason</option>`; }
+function say() { const s = small().length; $('autoSay').textContent = auto[side] ? `On for ${side === 'out' ? 'customer' : 'purchase'} orders` : s ? `Would close ${lines(s)} now` : 'Would close nothing now'; }
+function draw(focus) { const o = L(false), k = L(true), n = sum(o, rest); $('h').textContent = view === 'open' ? (n ? `${pcs(n)} ${n === 1 ? 'is' : 'are'} still open` : 'Nothing is open') : `${lines(k.length)} closed`; $('lead').textContent = view === 'open' ? (side === 'out' ? 'Orders that went out only in part. Close what will never follow.' : 'Orders that arrived only in part. Close what will never follow.') : 'Sent goods stay as they are. A closed rest can be opened again.';
+  $('rule').hidden = view !== 'open'; $('auto').checked = auto[side]; say();
+  const word = side === 'out' ? 'Sent' : 'Arrived';
+  if (view === 'open') $('list').innerHTML = o.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th class="is-check"></th><th>Item</th><th class="is-num">Ordered</th><th class="is-num">${word}</th><th class="is-num">Open</th><th>What we know</th></tr></thead><tbody>${o.map((l) => `<tr ${ticked.has(l.id) ? 'aria-selected="true"' : ''}><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-id="${l.id}" ${ticked.has(l.id) ? 'checked' : ''} aria-label="Close the rest of ${esc(l.item)}, order ${l.no}"></td><td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(l.item)}</span><small>${l.no}, ${esc(l.who)}</small></span></td><td class="is-num">${l.all}</td><td class="is-num">${l.done}</td><td class="is-num open" data-m="end">${rest(l)}<span class="only"> of ${l.all}</span></td><td data-m="meta">${l.note}</td></tr>`).join('')}</tbody></table></div>` : `<div class="ui-empty"><i data-ui-art="done"></i><h3>Every order is complete</h3><p>Rests that will not follow stand under Closed.</p></div>`;
+  else $('list').innerHTML = k.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Item</th><th class="is-num">Closed</th><th>Reason</th><th></th></tr></thead><tbody>${k.map((l) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(l.item)}</span><small>${l.no}, ${esc(l.who)}</small></span></td><td class="is-num" data-m="end">${rest(l)}<span class="only"> of ${l.all}</span></td><td data-m="meta">${esc(l.why)}</td><td data-m="status-end"><button class="ui-btn ui-btn--sm" type="button" data-open="${l.id}" aria-label="Open again: ${esc(l.item)}">Open again</button></td></tr>`).join('')}</tbody></table></div>` : `<div class="ui-empty"><h3>Nothing has been closed</h3><p>Tick lines under Open and give a reason.</p></div>`;
+  aside(); if (focus) $('h').focus(); }
+function close(a, why) { a.forEach((l) => { l.why = why; ticked.delete(l.id); }); draw(true); const paid = sum(a.filter((l) => l.paid), (l) => rest(l) * l.price); ui.toast(`${lines(a.length)} closed${paid ? `, ${m(paid)} goes back` : ''}`, { action: 'Undo', ms: 10000, onAction() { a.forEach((l) => { delete l.why; }); auto[side] = false; draw(true); } }); }
+$('list').addEventListener('change', (e) => { const i = e.target.dataset.id; if (!i) return; ticked[e.target.checked ? 'add' : 'delete'](i); e.target.closest('tr').toggleAttribute('aria-selected', e.target.checked); if (e.target.checked) e.target.closest('tr').setAttribute('aria-selected', 'true'); aside(); });
+$('list').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const l = DATA[side].find((x) => x.id === b.dataset.open); delete l.why; draw(true); ui.toast(`${l.item}: ${pcs(rest(l))} open again`); });
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); }); $('tabs').addEventListener('ui:change', (e) => { if (side === e.detail.value) return; side = e.detail.value; ticked.clear(); reasons(); draw(); });
+$('why').addEventListener('change', () => { $('why-e').hidden = true; $('why').removeAttribute('aria-invalid'); });
+$('side').addEventListener('submit', (e) => { e.preventDefault(); if (!$('why').value) { $('why-e').hidden = false; $('why').setAttribute('aria-invalid', 'true'); return $('why').focus(); } const w = $('why').value; $('why').value = ''; close(chosen(), w); });
+$('auto').addEventListener('change', () => { const s = small(); auto[side] = $('auto').checked; if (auto[side] && s.length) close(s, 'Small rest, closed by itself'); else draw(); $('auto').focus(); }); $('pc').addEventListener('input', say); $('pc').addEventListener('change', () => { const s = small(); if (auto[side] && s.length) close(s, 'Small rest, closed by itself'); });
+if (st === 'purchases') { side = 'in'; ticked = new Set(['P-321-2']); document.querySelector('[data-value=in]').setAttribute('aria-selected', 'true'); } if (st === 'closed') { [0, 3].forEach((i) => { DATA.out[i].why = 'No longer made'; }); DATA.out[1].why = 'Small rest, closed by itself'; view = 'closed'; document.querySelectorAll('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'closed')); } if (st === 'nothing-ticked') ticked.clear(); if (st === 'all-complete') DATA.out.forEach((l) => { l.why = 'No longer made'; });
+reasons(); draw();
+</script>
+</body>
+</html>

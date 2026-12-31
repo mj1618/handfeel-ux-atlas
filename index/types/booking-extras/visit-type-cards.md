@@ -3,7 +3,7 @@
 
 Three cards with length, price and first free time. What you need for the chosen one is below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, advisers, tutors and support teams where the way of meeting changes length, price or preparation.
@@ -80,3 +80,4 @@ Cards become rows with the icon at the left. The button stays at the bottom.
 - [Visit type that changes the free times](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/visit-type-filters-times.md): A switch above the times: any way, in person, phone or video. Times come and go with it.
 - [Service, staff, then time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
+- Alternative to [Where you get on and off](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/where-you-get-on-and-off.md): Two lists of stops, one for each town, each with its time and distance from you.

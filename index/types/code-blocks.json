@@ -3,7 +3,7 @@
  "name": "Code blocks and snippets",
  "section": "data-display",
  "job": "Let someone read, copy and adapt code.",
- "summary": "Copy button, language tabs, your own values, diffs, notes, running code, a JSON tree and a session that plays.",
+ "summary": "Copy button, language tabs, your values, diffs, notes, running code, JSON tree, sessions, code in steps.",
  "usefulness": 46,
  "aka": [
   "code snippet",
@@ -28,7 +28,15 @@
   "asciinema",
   "animated terminal",
   "typed terminal demo",
-  "replay session"
+  "replay session",
+  "code walkthrough",
+  "code steps",
+  "animated code",
+  "code morph",
+  "magic move",
+  "animated diff",
+  "code story",
+  "stepper for code"
  ],
  "tags": [
   "code",
@@ -37,7 +45,9 @@
   "api",
   "copy",
   "json",
-  "diff"
+  "diff",
+  "steps",
+  "animation"
  ],
  "decide": [
   {
@@ -79,6 +89,11 @@
    "if": "You show how a command line tool feels: what is typed, and what answers",
    "use": "terminal-replay",
    "because": "People see order and waiting time, and each command can still be copied. Not tested yet."
+  },
+  {
+   "if": "You teach how a piece of code is built up",
+   "use": "code-that-changes-step-by-step",
+   "because": "Each step adds one idea, and the lines that stay move along, so nobody has to compare. Not tested yet."
   }
  ],
  "compare": {
@@ -145,6 +160,13 @@
     "1 for each command",
     "Good: controls below, steps under it",
     "Medium: a recording with times"
+   ],
+   "code-that-changes-step-by-step": [
+    "Learn how code grows",
+    "The code of this step",
+    "1, at the last step",
+    "Good: text above the code",
+    "Medium: one version per step"
    ]
   }
  },
@@ -169,7 +191,8 @@
   "Colours that are readable in light and not in dark. Comments are usually the first to fail.",
   "A page that jumps when the language changes, because the examples above have another height.",
   "Meaning by red and green alone in a diff. Keep the plus and minus signs and say Added and Removed to screen readers.",
-  "Curly quotes and long dashes that the text editor put into the code: the command then fails."
+  "Curly quotes and long dashes that the text editor put into the code: the command then fails.",
+  "Eight changes in one step. One idea for each step, or nobody follows."
  ],
  "usedIn": [
   "docs-pages",
@@ -321,6 +344,22 @@
    "url": "https://docs.asciinema.org/manual/player/shortcuts/",
    "publisher": "asciinema",
    "howUsed": "Space to pause, arrows for 5 seconds, [ and ] for the marker before and after.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Shiki Magic Move",
+   "url": "https://sli.dev/features/shiki-magic-move",
+   "publisher": "Slidev",
+   "howUsed": "Several versions of one code block, each press turns it into the next",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "@shikijs/magic-move",
+   "url": "https://shiki.style/packages/magic-move",
+   "publisher": "Shiki",
+   "howUsed": "How moving, entering and leaving pieces are worked out and shown between two versions",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -679,6 +718,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "code-blocks/code-that-changes-step-by-step",
+     "as": "alternative"
+    },
+    {
      "ref": "browser-ide/find-and-replace-preview",
      "as": "alternative"
     },
@@ -1035,15 +1078,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "code-blocks/code-that-changes-step-by-step",
+     "as": "alternative"
+    },
+    {
      "ref": "component-previews/preview-beside-code",
      "as": "alternative"
     },
     {
      "ref": "code-blocks/terminal-replay",
-     "as": "alternative"
-    },
-    {
-     "ref": "picture-frame-makers/code-screenshot",
      "as": "alternative"
     }
    ],
@@ -1176,6 +1219,120 @@
     428
    ],
    "previewPhone": "web/data-display/code-blocks/previews/runnable-code-phone.jpg"
+  },
+  {
+   "id": "code-that-changes-step-by-step",
+   "name": "Code that changes step by step",
+   "usefulness": 30,
+   "idea": "One code block grows as you press Next: lines that stay move along, new ones come in marked.",
+   "bestFor": "Tutorials, lessons and talks that build a function up in 3 to 7 steps.",
+   "avoidWhen": "People only want the finished code, or have to check a real change. Use a plain block or a diff.",
+   "tradeoffs": {
+    "gains": [
+     "The eye follows each line to its new place",
+     "Every step is short enough to understand",
+     "The code of each step can be copied"
+    ],
+    "costs": [
+     "Each version must be written and kept correct",
+     "People who scan do not see the finished code at once",
+     "Less use on paper, where only one step prints"
+    ]
+   },
+   "seenIn": [
+    "Slidev (Shiki Magic Move)",
+    "Code Hike",
+    "Interactive lessons of programming courses"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: the numbered steps. The current one shows its explanation of one or two sentences, the others only their title",
+     "Below them: Back, Next, and “3 of 5”",
+     "Right: one code block with file name, line numbers and Copy"
+    ],
+    "flow": [
+     "Press Next: old lines slide to their new place, removed ones fade out, then the new ones appear, marked with a background",
+     "Read the sentence beside it",
+     "Press a step to jump to it, also backwards",
+     "Copy takes the code of the step that is shown"
+    ],
+    "behaviour": [
+     "Lines are matched by their text without the spaces in front, so a line that is only moved in is the same line",
+     "A line that begins with the same name counts as changed: only its new words are marked",
+     "What is marked is always new against the step before, also after a jump or on the way back",
+     "Removed lines go in 140 ms, lines move for 380 ms, new ones come after 300 ms. A press during it finishes it at once",
+     "The block has the height of the longest step from the start, so nothing jumps",
+     "With reduced motion the next version simply stands there, with the marks",
+     "Copy never takes line numbers or marks"
+    ],
+    "states": [
+     "Default: step 3, with four new lines and one changed value",
+     "First step: nothing marked, Back is off",
+     "Moved in: step 2, the same lines inside a function",
+     "Last step: the finished code, Next is off",
+     "Copied: the button says so"
+    ],
+    "keyboard": [
+     "Left and right: step before, next step",
+     "Tab: steps, Back, Next, Copy, and the code when it is wider than its box",
+     "Enter: go to a step"
+    ],
+    "phone": "The current step stands above the code, the others are hidden. Back and Next are fixed at the bottom, and the code scrolls sideways.",
+    "a11y": [
+     "The current step has aria-current, and its title and sentence are announced",
+     "The code is ordinary text and can be selected at every step",
+     "Marks are a background behind text of full contrast"
+    ],
+    "copy": [
+     "Titles say what the step does: “Find the customer”",
+     "One or two sentences for each step, about the why",
+     "“3 of 5”, not only dots"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Text above, code below, Next at the thumb"
+    },
+    {
+     "formFactor": "slides",
+     "ref": "",
+     "how": "One press of the remote for each step"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "The finished code, with the steps as numbered notes"
+    }
+   ],
+   "alternatives": [
+    "docs-pages/step-by-step-tutorial-with-code-pane",
+    "code-blocks/code-diff",
+    "code-blocks/annotated-code"
+   ],
+   "states": [
+    "default",
+    "first-step",
+    "moved-in",
+    "last-step",
+    "copied"
+   ],
+   "height": 660,
+   "width": "container",
+   "apps": [
+    "any",
+    "education"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/code-blocks/code-that-changes-step-by-step.html",
+   "preview": "web/data-display/code-blocks/previews/code-that-changes-step-by-step.jpg",
+   "previewSize": [
+    1120,
+    614
+   ],
+   "previewPhone": "web/data-display/code-blocks/previews/code-that-changes-step-by-step-phone.jpg"
   },
   {
    "id": "terminal-replay",

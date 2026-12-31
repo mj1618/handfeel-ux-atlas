@@ -3,7 +3,7 @@
   "name": "Weather forecasts",
   "section": "data-display",
   "job": "Show what the weather will do in the next hours and days, so people can decide what to do and when.",
-  "summary": "Weather page, ten-day list, hourly graph, warnings, rain map, day columns, cards and a best time finder.",
+  "summary": "Weather page, days, hours, next hour, warnings, rain map, saved places, air and pollen, danger level, best time.",
   "usefulness": 28,
   "aka": [
     "weather page",
@@ -32,7 +32,27 @@
     "severe weather",
     "storm warning",
     "heat warning",
-    "weather alerts"
+    "weather alerts",
+    "minute forecast",
+    "rain nowcast",
+    "next-hour rain",
+    "air quality index",
+    "AQI",
+    "air quality page",
+    "pollen count",
+    "pollen forecast",
+    "UV and pollen level",
+    "pollution index",
+    "saved locations",
+    "city weather list",
+    "weather for several places",
+    "fire danger rating",
+    "bushfire danger",
+    "burn ban",
+    "total fire ban",
+    "avalanche danger scale",
+    "danger rating dial",
+    "risk level gauge"
   ],
   "tags": [
     "weather",
@@ -42,7 +62,11 @@
     "wind",
     "map",
     "time",
-    "warnings"
+    "warnings",
+    "air quality",
+    "pollen",
+    "fire",
+    "avalanche"
   ],
   "decide": [
     {
@@ -84,6 +108,26 @@
       "if": "Weather can be dangerous, and people must know when and what to do",
       "use": "warnings-by-level-and-time",
       "because": "Level, hours and advice stand in one row, the worst on top."
+    },
+    {
+      "if": "People ask whether to leave now or wait",
+      "use": "rain-in-the-next-hour",
+      "because": "It counts in minutes and says the last dry moment to leave."
+    },
+    {
+      "if": "People care about more than one place: home, work, family, sites",
+      "use": "several-places",
+      "because": "All places stand in one list, and a warning shows without opening any."
+    },
+    {
+      "if": "Air, pollen or sun decides whether somebody can go out",
+      "use": "air-pollen-and-uv",
+      "because": "The level is a word, and the advice fits asthma, children or fair skin."
+    },
+    {
+      "if": "A danger is there all season, and rules depend on its level",
+      "use": "danger-level-today",
+      "because": "One fixed scale has a level every day and says what is banned."
     }
   ],
   "compare": {
@@ -159,6 +203,38 @@
         "Very fast: level first",
         "Good, bars under titles",
         "Low: official warnings feed"
+      ],
+      "rain-in-the-next-hour": [
+        "Leave now or wait?",
+        "One hour",
+        "Every minute",
+        "Very fast: one sentence",
+        "Made for it",
+        "High: radar every 5 minutes"
+      ],
+      "several-places": [
+        "How is it there?",
+        "Today, next hours inside",
+        "Low, place opens",
+        "Very fast: scan a column",
+        "Made for it, swipe",
+        "Low"
+      ],
+      "air-pollen-and-uv": [
+        "Is it healthy outside?",
+        "Today by hour, five days",
+        "Three levels, by kind",
+        "Fast: words on scales",
+        "Good, one column",
+        "Medium: three data sources"
+      ],
+      "danger-level-today": [
+        "May I light a fire today?",
+        "Six days",
+        "One level per district",
+        "Very fast: a sign",
+        "Good, one column",
+        "Low: official daily rating"
       ]
     }
   },
@@ -168,8 +244,9 @@
     "Low before high, or high before low",
     "Chance of rain, amount of rain, or both",
     "Five, seven or ten days",
-    "Air quality, pollen, tides or snow as extra lines where they matter",
-    "A drawn or photographed sky behind the current temperature, if text stays readable"
+    "Tides or snow as extra lines where they matter",
+    "A drawn or photographed sky behind the current temperature, if text stays readable",
+    "Air, pollen and UV levels as a dial or a coloured map instead of a scale"
   ],
   "pitfalls": [
     "Only a picture for a whole day. \"Rain\" can mean ten minutes at night: say when.",
@@ -181,7 +258,8 @@
     "Meaning only by colour on the rain map. Add light, steady, heavy in words.",
     "A warning that looks like an advert. Put it above the temperature and say from when to when.",
     "Asking for the location before showing anything. Let people type a town.",
-    "A warning with a level but without what to do. Say what may happen and what to do now."
+    "A warning with a level but without what to do. Say what may happen and what to do now.",
+    "A level such as \"Index 112\" without a word and without what to do. Most people do not know the scale."
   ],
   "usedIn": [
     "dashboards",
@@ -301,6 +379,54 @@
       "url": "https://www.weather.gov/help-map",
       "publisher": "US National Weather Service",
       "howUsed": "A zone can have several warnings at once; the map shows only the most serious one and the page lists all.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Nowcast",
+      "url": "https://api.met.no/weatherapi/nowcast/2.0/documentation",
+      "publisher": "MET Norway",
+      "howUsed": "Rain for the next two hours, new every 5 minutes, only where a radar covers the place. Basis for rain-in-the-next-hour and its no-radar state.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Air Quality Index (AQI) basics",
+      "url": "https://www.airnow.gov/aqi/aqi-basics/",
+      "publisher": "AirNow, US EPA",
+      "howUsed": "The six levels with their numbers, words and who is affected. Basis for the air scale of air-pollen-and-uv.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Radiation: the ultraviolet (UV) index",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-(uv)-index",
+      "publisher": "World Health Organization",
+      "howUsed": "No protection up to 2, shade, shirt, hat and sunscreen from 3, avoid midday from 8. Basis for the UV advice and the better hours.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Pollen count",
+      "url": "https://en.wikipedia.org/wiki/Pollen_count",
+      "publisher": "Wikipedia",
+      "howUsed": "Counts are given by plant family, because people react to certain plants. Basis for the days by plant.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Australian Fire Danger Rating System",
+      "url": "https://afdrs.com.au/",
+      "publisher": "AFDRS",
+      "howUsed": "Four levels, each with one message, and a white bar for no rating. Basis for danger-level-today.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Avalanche danger scale",
+      "url": "https://www.avalanches.org/standards/avalanche-danger-scale/",
+      "publisher": "European Avalanche Warning Services",
+      "howUsed": "Five numbered levels with their words and signs of danger. Basis for the avalanche form.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -668,6 +794,335 @@
       "apps": [
         "any"
       ]
+    },
+    {
+      "id": "rain-in-the-next-hour",
+      "name": "Rain in the next hour, minute by minute",
+      "usefulness": 25,
+      "idea": "A sentence says in how many minutes rain starts or stops, above one bar for each minute.",
+      "bestFor": "Weather, cycling, delivery and event apps, where people decide now whether to leave or wait",
+      "avoidWhen": "There is no rain radar for the area. Then hours are the finest you can honestly show.",
+      "tradeoffs": {
+        "gains": [
+          "Answers \"leave now or wait\" without reading a chart",
+          "The last dry moment to leave is worked out",
+          "Fits in one line of a weather page"
+        ],
+        "costs": [
+          "Needs radar data that is new every few minutes",
+          "Says nothing about later today"
+        ]
+      },
+      "seenIn": [
+        "Apple Weather",
+        "Google Weather",
+        "Yr (MET Norway nowcast)"
+      ],
+      "width": "container",
+      "apps": [
+        "any"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Place and time now",
+          "The sentence as the title: \"Rain starts in 18 minutes\"",
+          "One line: from when, when it is heaviest, when it ends",
+          "\"Tell me before it starts\", or \"when it stops\" while it rains",
+          "60 bars, one per minute, with lines for light, steady and heavy. Under them Now, 15, 30, 45 and 60 min",
+          "\"How long will you be outside?\" 10, 20 or 30 min, and the answer: \"Leave by 4:10 pm and you stay dry\""
+        ],
+        "flow": [
+          "Open: the sentence answers at once",
+          "Point at a bar, or drag over them: time and strength of that minute",
+          "Choose how long you are outside: a band shows the dry stretch, the line beside it says when to leave",
+          "Short form: one line in the weather page with small bars. Press it and the rest opens below"
+        ],
+        "behaviour": [
+          "The sentence names the next change only: starts, stops, or none in the hour",
+          "A second change stands in the line below: \"It starts again at 5:22 pm\"",
+          "Every minute all bars move one place to the left and the sentence counts down. New radar data every 5 minutes",
+          "Dry now: the last moment to leave. Wet now: the first moment that gives enough dry minutes. None: \"Take an umbrella\"",
+          "Strength is the height and a word, never only a colour",
+          "\"Tell me\" sends one message, 10 minutes before rain, or when it stops"
+        ],
+        "states": [
+          "Default: starts in 18 minutes",
+          "Raining: stops in 23 minutes",
+          "On and off: stops, then starts again",
+          "Dry: no rain in the next hour, and when the next rain comes",
+          "Short: one line inside a weather page",
+          "No radar: says so and gives the hours instead",
+          "Offline: old picture with its time"
+        ],
+        "keyboard": [
+          "Tab: Tell me, bars, minutes outside",
+          "Left and Right on the bars: one minute; Page Up and Page Down: ten; Home and End"
+        ],
+        "phone": "The same order in one column. Drag a finger over the bars; up and down still scrolls the page. The three choices fill the width.",
+        "a11y": [
+          "The bars are one slider that says \"4:25 pm, in 23 minutes: steady rain\"",
+          "The sentence is a live region and is only written again when it changes"
+        ],
+        "copy": [
+          "\"Rain starts in 18 minutes\", \"Rain stops in 8 minutes\", \"No rain in the next hour\"",
+          "Minutes in the title, clock times below"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A message 10 minutes before it starts, and the line on the lock screen with the bars"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Minutes and small bars on the watch face"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Rain starts in 18 minutes. Leave by ten past four.\""
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "One line, for the place where you will be"
+        }
+      ],
+      "alternatives": [
+        "rain-map",
+        "hourly-graph",
+        "weather-page"
+      ],
+      "states": [
+        "default",
+        "raining",
+        "on-and-off",
+        "dry",
+        "short",
+        "no-radar",
+        "offline"
+      ],
+      "height": 560
+    },
+    {
+      "id": "several-places",
+      "name": "Weather of several saved places",
+      "usefulness": 24,
+      "idea": "Home, work and the holiday town in one list with now, high, low and any warning.",
+      "bestFor": "Weather apps, and tools for teams with several sites, crews or shops",
+      "avoidWhen": "People only ever look at one place. A place name with a menu on the weather page is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Compare places in one look",
+          "A warning elsewhere is not missed",
+          "One swipe from place to place"
+        ],
+        "costs": [
+          "One more step to the details of a place",
+          "A list to look after"
+        ]
+      },
+      "seenIn": [
+        "Apple Weather",
+        "Google Weather"
+      ],
+      "width": "container",
+      "apps": [
+        "any"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, Add a place, Edit",
+          "A row per place: name, what it is to you (Work, Parents), the next change or a warning in red, picture, temperature now, high and low",
+          "Place page: way back to the list, now, warning, one line, next hours, and arrows with a dot for each place",
+          "Add: a search box with the towns that fit and their temperature"
+        ],
+        "flow": [
+          "Press a row: its page opens",
+          "Swipe, press an arrow or a dot: the next place, in the order of the list",
+          "Add a place: type, choose, and it stands at the end of the list",
+          "Edit: drag the handle to change the order, or remove. Done ends it"
+        ],
+        "behaviour": [
+          "The place where you are comes first until you move it. The order is yours and is never sorted by temperature",
+          "A warning takes the line of the next change",
+          "A place in another time zone shows its own day and time",
+          "A place that is in the list already can be seen in the search but not added twice",
+          "Removing works at once, with Undo"
+        ],
+        "states": [
+          "Default: four places, one with a warning",
+          "One place: its page, second of four",
+          "Editing: handles and bins",
+          "Adding: \"north\" finds two towns",
+          "None: what belongs here and one button",
+          "Offline: the time of the data on top"
+        ],
+        "keyboard": [
+          "Enter on a row: opens it",
+          "Left and Right on the place page: the place before or next",
+          "Up and Down on a handle: moves the row",
+          "Arrows and Enter in the search"
+        ],
+        "phone": "High and low stand under the temperature. Adding is a sheet from the bottom. Swiping is the main way between places.",
+        "a11y": [
+          "Rows are buttons that read name, warning, now, high and low",
+          "Pages out of view cannot be reached with Tab",
+          "Moving a row says \"Eastmere, 2 of 4\""
+        ],
+        "copy": [
+          "\"Holiday from 9 Jan\" instead of a second place name",
+          "\"No town called “Norhtfield”. Check the spelling or try the postcode.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list; each place can be a widget"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "List at the left, the chosen place at the right"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "One place per screen, turn the crown for the next"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Up to six places as a slow round on an idle screen"
+        }
+      ],
+      "alternatives": [
+        "weather-page",
+        "weather-cards",
+        "switchers"
+      ],
+      "states": [
+        "default",
+        "one-place",
+        "editing",
+        "adding",
+        "none",
+        "offline"
+      ],
+      "height": 620
+    },
+    {
+      "id": "air-pollen-and-uv",
+      "name": "Air quality, pollen and UV with advice",
+      "usefulness": 23,
+      "idea": "Each level is a word on a coloured scale, with advice for your group and the better hours today.",
+      "bestFor": "Weather, health, school, sports and outdoor work apps",
+      "avoidWhen": "People only want one figure beside the temperature. Use a weather card.",
+      "tradeoffs": {
+        "gains": [
+          "A word and advice instead of a number to look up",
+          "Shows the hours when it is better outside",
+          "Names the plant or the pollutant"
+        ],
+        "costs": [
+          "Three scales with different steps",
+          "Advice needs a trustworthy source and care with the words"
+        ]
+      },
+      "seenIn": [
+        "AirNow",
+        "Apple Weather",
+        "SunSmart Global UV"
+      ],
+      "width": "full",
+      "apps": [
+        "any"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Three large tabs: Air quality, Pollen, UV index. Each has the word for today's highest level, the scale with a mark on it, the number and when it is highest",
+          "What to do: groups to choose from (Everyone, Asthma, Children, Over 65) and two or three lines",
+          "Better hours today: a sentence, and a bar for each hour with a black line under the good ones",
+          "Next days: a row per day, a column per pollutant or plant. For UV the highest value and the hours to protect yourself",
+          "Line at the end: not medical advice"
+        ],
+        "flow": [
+          "Open: the first tab is chosen",
+          "Press another tab: advice, hours and days change together",
+          "Choose a group: only the advice changes. The group is kept, also for the next tab if it exists there"
+        ],
+        "behaviour": [
+          "The word is today's highest level, not the level now",
+          "Air: 0 to 50 good, to 100 moderate, to 150 unhealthy for sensitive groups, to 200 unhealthy, to 300 very unhealthy, above that hazardous. This is the US scale: use the one of your country",
+          "UV: up to 2 low, to 5 moderate, to 7 high, to 10 very high, 11 and more extreme",
+          "Better hours: UV below 3, air up to 100, pollen up to moderate",
+          "The level of the day is the worst pollutant or plant",
+          "Level colours are the same in every theme and always come with the word"
+        ],
+        "states": [
+          "Default: air, everyone",
+          "Pollen: hay fever, days by plant",
+          "UV: fair skin, hours to protect yourself",
+          "Asthma: advice for air",
+          "All low: \"Nothing to do today\", no groups",
+          "No station: says so and gives the nearest one, with a warning that it may differ"
+        ],
+        "keyboard": [
+          "Left and Right: between the three tabs",
+          "Arrows: between the groups"
+        ],
+        "phone": "The three tabs stand under each other, each with its scale at the right. Everything below is one column.",
+        "a11y": [
+          "Tabs with a panel, groups are radio buttons",
+          "The bars are one picture whose name says the better hours"
+        ],
+        "copy": [
+          "Advice starts with a verb: \"Do sport before noon, or indoors\"",
+          "\"Before 9 am and after 7 pm\", not \"UV below 3\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A message in the morning when a level is high for your group"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The word and the scale, one screen for each"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Grass pollen is high. Better after 4 pm.\""
+        },
+        {
+          "formFactor": "home",
+          "ref": "",
+          "how": "A line on the hall display before leaving"
+        }
+      ],
+      "alternatives": [
+        "weather-cards",
+        "danger-level-today",
+        "stat-tiles"
+      ],
+      "states": [
+        "default",
+        "pollen",
+        "uv",
+        "asthma",
+        "all-low",
+        "no-station"
+      ],
+      "height": 760
     },
     {
       "origin": "sourced",
@@ -1138,6 +1593,113 @@
         "one-missing",
         "loading"
       ]
+    },
+    {
+      "id": "danger-level-today",
+      "name": "Danger level today (fire, avalanche)",
+      "usefulness": 18,
+      "idea": "A half-round sign points to today's level, with what is banned and the days ahead.",
+      "bestFor": "Fire and snow services, councils, parks, farms, ski areas and anybody who works outdoors",
+      "avoidWhen": "The danger is a single event with a start and an end. Use weather warnings.",
+      "tradeoffs": {
+        "gains": [
+          "Always has an answer, also on a quiet day",
+          "People know the sign from the roadside",
+          "Says what is banned, not only how bad it is"
+        ],
+        "costs": [
+          "One level for a whole district is coarse",
+          "The scale and the bans differ from country to country"
+        ]
+      },
+      "seenIn": [
+        "Australian Fire Danger Rating System",
+        "European Avalanche Warning Services"
+      ],
+      "width": "full",
+      "apps": [
+        "any"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Bushfire or avalanche, and the district",
+          "Half circle with one part for each level, a hand, and a white field for \"No rating\"",
+          "Day, level in large letters, one official sentence, one line on what to do",
+          "What is allowed: always the same rows in the same order (gas barbecue, campfire, garden waste, welding, forest) with Allowed, With a permit or Banned",
+          "Next days: a row per day with colour and word",
+          "Map of all districts with their level"
+        ],
+        "flow": [
+          "Open: today, own district",
+          "Press a day: hand, level, what is allowed and the map change to that day",
+          "Press a district on the map, or choose it in the list"
+        ],
+        "behaviour": [
+          "Fire has four levels and \"No rating\". Avalanche has five, with their numbers, because people say \"a three\"",
+          "A level is for a whole district and a whole day, or until the next report",
+          "Rows of the list never move, so people see what changed",
+          "Colours are those of the official sign and the same in every theme. The word is always there",
+          "Later days may still change, and the page says so"
+        ],
+        "states": [
+          "Default: High, some things need a permit",
+          "Worst day: Saturday, everything is banned",
+          "No rating: tomorrow, after rain",
+          "Avalanche: five steps with numbers",
+          "Got worse: from which level, and when",
+          "Offline: the level may have gone up"
+        ],
+        "keyboard": [
+          "Tab: kind, district, days",
+          "Enter or Space on a day: shows it. The map needs no keyboard, the list of districts does the same"
+        ],
+        "phone": "One column: sign, what is allowed, days, map. The sign fills the width.",
+        "a11y": [
+          "The sign has a name: \"Scale from Moderate to Catastrophic. The hand points to High.\"",
+          "The map reads every district with its level"
+        ],
+        "copy": [
+          "Use the words of the official scale, never your own",
+          "\"Banned\", not \"not recommended\", when it is banned"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A message when the level of tomorrow is one of the two highest"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The sign with the word in the corner during the news"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "The sign at the entrance of the park, set each morning"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "The level when you enter a district, read aloud"
+        }
+      ],
+      "alternatives": [
+        "warnings-by-level-and-time",
+        "air-pollen-and-uv",
+        "banners/must-act"
+      ],
+      "states": [
+        "default",
+        "worst-day",
+        "no-rating",
+        "avalanche",
+        "got-worse",
+        "offline"
+      ],
+      "height": 760
     },
     {
       "origin": "sourced",

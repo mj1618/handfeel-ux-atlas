@@ -3,7 +3,7 @@
 
 Removed lines in red, added lines in green, in one column or side by side.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Code review, history of settings and templates, showing what an update or an AI assistant will change.
@@ -82,5 +82,6 @@ Always one column with one number: the old one on removed lines, the new one on 
 - [Side-by-side diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
 - [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - [Compare versions side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
+- Alternative to [Code that changes step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/code-that-changes-step-by-step.md): One code block grows as you press Next: lines that stay move along, new ones come in marked.
 - Alternative to [Find and replace with preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide/find-and-replace-preview.md) in Coding in the browser: See every change as before and after, untick what should stay, then replace all.
 - Alternative to [File history](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches/file-history.md) in Code history and branches: All versions of one file on the left, what the chosen one changed on the right.

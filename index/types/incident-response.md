@@ -4,7 +4,7 @@
 Follow the right steps while something is broken, and write down afterwards why it happened and what will change.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: runbook, playbook, incident playbook, operations procedure, response guide, runbook automation, terminal notebook, postmortem, post-mortem, post-incident report, incident review, retrospective, root cause analysis, incident follow-ups.
+7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: runbook, playbook, incident playbook, operations procedure, response guide, runbook automation, terminal notebook, postmortem, post-mortem, post-incident report, incident review, retrospective, root cause analysis, incident follow-ups, five whys, 5 whys, root cause form, root cause chain.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you write up an incident and nothing should be forgotten: **Postmortem template** (`postmortem-template`). The times are filled in already, and empty parts ask the right question
 - If a team meets to understand why it took so long: **Incident timeline with causes** (`incident-timeline-with-causes`). Every stretch of lost time stands beside its cause and the change
 - If reviews get written, but the promised changes do not happen: **Follow-up actions list** (`follow-up-actions`). All open changes from all incidents are in one list, late ones first
+- If the first answer is never the real cause, and the team is small: **Five whys (root cause chain)** (`ask-why-five-times`). Every answer is asked why again, and the last one must get an action
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Runbook checklist | While it is broken | The step to do now | Anybody on duty | Write the steps | Who did what, and when |
 | Postmortem template | In the days after | The title and what happened | Whoever led the repair | Nothing, times come in alone | A document to share |
 | Follow-up actions list | Every week after | How many are late | Owners and team leads | Enter each change once | Changes that really happen |
+| Five whys (root cause chain) | In the days after | The next “why” | Anybody who was there | Nothing, one sentence to start | A chain that ends in actions |
 | Executable runbook | While it is broken | The next Run button | People who may change systems | Commands and rights for each step | Commands with their answers |
 | Incident timeline with causes | In the review meeting | Where the minutes went | The whole team | Split the time into stretches | Causes tied to changes |
 | Troubleshooting decision tree | While the cause is unknown | One question, large answers | Anybody, also support | Think through all branches | The path of answers |
@@ -44,17 +46,22 @@ A document with fixed parts. The timeline is filled in, and empty parts ask what
 All promised changes from all incidents, late ones first, each with a person and a date. Best for: Teams with more than one incident a month, and leads who want to see what really changes. Avoid when: All work is already in one task tool. Then send the actions there and link back.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/follow-up-actions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/previews/follow-up-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/previews/follow-up-actions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/follow-up-actions.html)
 
-### 4. Executable runbook (`executable-runbook`)
+### 4. Five whys (root cause chain) (`ask-why-five-times`)
+
+Each answer becomes the next question, until the last cause gets an action. Best for: Small teams that want to get from what broke to what to change in half an hour. Avoid when: Many things went wrong together over hours. A timeline with causes shows that better.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/ask-why-five-times.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/previews/ask-why-five-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/previews/ask-why-five-times-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/ask-why-five-times.html)
+
+### 5. Executable runbook (`executable-runbook`)
 
 Each step holds its command and a Run button. The answer appears below, with what it means. Best for: Technical teams whose steps are commands or calls to other systems. Avoid when: Steps are done by hand, or people on duty may not change the systems.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/executable-runbook.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/previews/executable-runbook.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/previews/executable-runbook-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/executable-runbook.html)
 
-### 5. Incident timeline with causes (`incident-timeline-with-causes`)
+### 6. Incident timeline with causes (`incident-timeline-with-causes`)
 
 The outage is cut into stretches of time. Beside each stand its causes and what will change. Best for: Review meetings, and incidents where the repair took longer than it should. Avoid when: It was over in a few minutes, or nobody knows the times.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/incident-timeline-with-causes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/previews/incident-timeline-with-causes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/previews/incident-timeline-with-causes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/incident-timeline-with-causes.html)
 
-### 6. Troubleshooting decision tree (`troubleshooting-questions`)
+### 7. Troubleshooting decision tree (`troubleshooting-questions`)
 
 One question at a time. Your answers lead to the one repair that fits. Best for: Support and duty staff who hear a complaint but do not know the cause. Avoid when: There is only one way to repair it. Then the questions are in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/troubleshooting-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/previews/troubleshooting-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/previews/troubleshooting-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/incident-response/troubleshooting-questions.html)
@@ -69,6 +76,7 @@ One question at a time. Your answers lead to the one repair that fits. Best for:
 - Reviews that name a guilty person. Next time nobody will tell what happened
 - “Be more careful” as an action. It has no owner, no date and nothing to check
 - Actions that stay inside the document, where nobody sees that they are late
+- Stopping at the first “why”, or at a person. Ask on until the answer is something you can change
 
 ## Often used with it
 

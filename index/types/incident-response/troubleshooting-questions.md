@@ -3,7 +3,7 @@
 
 One question at a time. Your answers lead to the one repair that fits.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support and duty staff who hear a complaint but do not know the cause.
@@ -80,3 +80,4 @@ The question comes first, the path moves below the answers.
 - [Runbook checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/runbook-checklist.md): Steps to tick off. The current one is open and says what to do and what you should see.
 - [Eligibility checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [Five whys (root cause chain)](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/ask-why-five-times.md): Each answer becomes the next question, until the last cause gets an action.

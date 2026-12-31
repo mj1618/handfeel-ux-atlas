@@ -3,7 +3,7 @@
 
 Drag a frame around the odd points: bars show what they have in common and the others do not.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding the cause of late orders, slow pages or returns when each record has many fields.

@@ -3,7 +3,7 @@
 
 Every note as a row: start, note, length, strength. Type the value, or list only the odd ones.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Repairing a recording, exact timing, and people who work by keyboard or with a screen reader.
@@ -75,3 +75,4 @@ Four short columns, no sideways scrolling. The reason goes below the row.
 
 - [Piano roll with strength bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/piano-roll.md): Notes as bars: higher is higher, longer is longer. Bars below show how hard each is played.
 - [Type notes by letter](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/type-notes-by-letter.md) in Sheet music and practice: A cursor stands in the score. Type A to G for the note and a number for its length.
+- Alternative to [Pull recorded beats into time](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/pull-beats-into-time.md): Pins mark the beats found in a recording. Pull one, or all, onto the lines of the bar.

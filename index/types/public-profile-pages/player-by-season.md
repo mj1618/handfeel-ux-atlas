@@ -80,5 +80,5 @@ Games become rows. The table drops shots, they are in the comparison. In the com
 ## Also consider
 
 - [Profile header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/profile-header-with-tabs.md): Name and picture on top; projects, services, reviews and more in tabs below.
-- [Sports fixtures and who can play](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md): See when and where your team plays and how it ended, and say whether you can come.
+- [Sports fixtures and who can play](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md): See when your team plays and how it ended, say who can come, and get the team ready for the game.
 - [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md): See how you are doing in a game and what you have won, then play on or stop.

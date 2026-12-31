@@ -3,7 +3,7 @@
   "name": "Quotes and approvals by customers",
   "section": "crm-support",
   "job": "Price a job for a customer, and let them ask, choose, accept and sign.",
-  "summary": "Building a quote, its revisions, prices from a form or a drawing, discounts, and the page where a customer signs.",
+  "summary": "Quotes, estimates with a low and a high sum, prices per guest, revisions, discounts, and the page to sign.",
   "usefulness": 59,
   "aka": [
     "proposal",
@@ -38,7 +38,19 @@
     "3D print quote",
     "CAD quote",
     "laser cutting quote",
-    "quote from a drawing"
+    "quote from a drawing",
+    "event proposal",
+    "catering proposal",
+    "menu quote",
+    "venue offer",
+    "price per head",
+    "price per guest",
+    "final guest count",
+    "treatment estimate",
+    "estimate range",
+    "low and high estimate",
+    "not to exceed",
+    "approve up to a limit"
   ],
   "tags": [
     "quote",
@@ -54,7 +66,12 @@
     "configurator",
     "rules",
     "discount",
-    "manager"
+    "manager",
+    "event",
+    "catering",
+    "guests",
+    "range",
+    "limit"
   ],
   "decide": [
     {
@@ -111,6 +128,16 @@
       "if": "Customers send drawings of parts they want made",
       "use": "price-from-an-uploaded-file",
       "because": "The file gives size and shape, so the price is there at once and faults are marked on the drawing."
+    },
+    {
+      "if": "Nobody can know the price before the work has begun",
+      "use": "low-and-high-estimate",
+      "because": "The customer approves up to a limit and is asked again only above it."
+    },
+    {
+      "if": "The price depends on how many people come",
+      "use": "priced-per-guest",
+      "because": "The client changes the number and the menu alone, and gives the final count later."
     }
   ],
   "compare": {
@@ -210,6 +237,22 @@
         "None, unless a fault is marked",
         "None, once rules are written",
         "Good: Order stays below"
+      ],
+      "low-and-high-estimate": [
+        "Customer",
+        "A limit, and lines to refuse",
+        "Yes, between two sums",
+        "One, more above the limit",
+        "Two prices per line",
+        "Good: limit and button stay"
+      ],
+      "priced-per-guest": [
+        "Customer",
+        "Guests, dishes and extras",
+        "Yes, with each guest",
+        "One, then the final number",
+        "None, once dishes have prices",
+        "Long: price and button stay"
       ]
     }
   },
@@ -224,7 +267,9 @@
     "Monthly and one-off sums kept apart",
     "A note to the seller when the quote is opened",
     "Revisions as R1, as version 1 or as Q-1048-2",
-    "A 3D model that turns instead of a flat drawing"
+    "A 3D model that turns instead of a flat drawing",
+    "Children at a lower price per guest",
+    "A span as a percentage on top of one price, instead of two sums per line"
   ],
   "pitfalls": [
     "The date until which the price holds is missing, or hidden in the terms. Put it beside the total.",
@@ -238,7 +283,10 @@
     "Silence after sending. Tell the seller when it was opened, and never write \"delivered\" or \"read\" when you only know \"sent\".",
     "A choice that does not fit is only grey, or gone. Say why, and what would have to change.",
     "Changing a sent quote under the same number. Then two people hold two papers called Q-1048.",
-    "A part that cannot be made, and only “Error” says so. Show the place, the measure and what would help."
+    "A part that cannot be made, and only “Error” says so. Show the place, the measure and what would help.",
+    "A low and a high sum without a reason. Then only the low one is remembered, and the last bill is an argument.",
+    "Asking for more money after it is spent. Ask when the expected end passes the limit, and stop until there is an answer.",
+    "A price per guest that hides the fixed part. Say what stays the same, and from which number more staff comes."
   ],
   "usedIn": [
     "crm-screen",
@@ -259,7 +307,10 @@
     "approvals",
     "price-lists",
     "versions-suggestions",
-    "uploads"
+    "uploads",
+    "job-costing",
+    "venue-hire",
+    "repair-bookings"
   ],
   "sources": [
     {
@@ -459,6 +510,46 @@
       "url": "https://sendcutsend.com/faq/why-cant-i-get-a-quote/",
       "publisher": "SendCutSend",
       "howUsed": "Kinds of file, 1 to 1 scale, wrong units, and pieces too small to cut, which also rule out some materials.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Proposal software for caterers",
+      "url": "https://www.offorte.com/for-caterers",
+      "publisher": "Offorte",
+      "howUsed": "Price tables that follow the number of guests; clients add or remove courses and choose drinks. Basis for priced-per-guest.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Catering CRM",
+      "url": "https://www.checkcherry.com/catering-crm",
+      "publisher": "Check Cherry",
+      "howUsed": "Price per head, extras for staff and rentals, and a total that follows the final number of guests.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Event proposals",
+      "url": "https://planningpod.com/proposals",
+      "publisher": "Planning Pod",
+      "howUsed": "Event proposals with lines in groups, a signature online and change orders after it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "About Estimates (Billing)",
+      "url": "https://manual.vetspire.com/vetspire-user-manual/ok/Commercial/patient-estimates",
+      "publisher": "Vetspire",
+      "howUsed": "Low and high amount on each line, both totals, and lines that the client declines. Basis for low-and-high-estimate.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Estimate Report",
+      "url": "https://help.shepherd.vet/en/articles/10288787-estimate-report",
+      "publisher": "Shepherd",
+      "howUsed": "Estimates have a price range, a status, an end date, and declined items with their own range.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1819,6 +1910,235 @@
       "apps": [
         "commerce",
         "logistics",
+        "crm"
+      ]
+    },
+    {
+      "id": "low-and-high-estimate",
+      "name": "Estimate with a low and a high sum",
+      "usefulness": 40,
+      "origin": "sourced",
+      "idea": "Each line has a lowest and a highest price. You approve up to a limit, and are asked again above it.",
+      "bestFor": "Work whose price shows only on the way: old houses, car and phone repairs, vets, dental work, projects by the hour.",
+      "avoidWhen": "You can see everything beforehand. Then one price is easier to say yes to.",
+      "tradeoffs": {
+        "gains": [
+          "Honest about what nobody can know yet",
+          "No argument over the last bill: the limit was agreed",
+          "The customer can refuse single lines"
+        ],
+        "costs": [
+          "People remember the lower sum",
+          "Somebody has to keep the cost up to date while working",
+          "Work stops until the customer answers"
+        ]
+      },
+      "seenIn": [
+        "Vetspire",
+        "Shepherd"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title with the job, and one sentence on why the price is not fixed",
+          "Table: work with a note on what moves its price, lowest, highest, and at the end \"Refuse\" or \"Needed\"",
+          "A line with one price says \"Fixed\" in place of the lowest",
+          "Total: lowest and highest",
+          "Beside it: both sums in large, the field \"You approve up to\", a sentence on what this limit means, the button that repeats the limit",
+          "While the work runs: cost so far in large, a bar with cost, expected end and a mark for the limit, and what each finished line really cost",
+          "When more is needed: a box on top with the reason, the sum, and three answers"
+        ],
+        "flow": [
+          "Read the lines and refuse what you do not want. Both sums drop at once, the line stays, crossed out, with \"Take it back\"",
+          "Leave the limit at the highest sum, or type a lower one. The sentence below says whether you may be asked again",
+          "Press \"Approve up to $18,127\", type your full name, approve",
+          "During the work the page shows the cost so far and the expected end",
+          "If the expected end creeps past the limit, the page offers to raise it. If something new is found, work stops. The page says what was found, how much more it is, and offers \"Approve $1,850 more\", \"Call me first\" and \"What if I say no?\"",
+          "Approving raises the limit by exactly this sum"
+        ],
+        "behaviour": [
+          "The limit starts at the highest sum and follows it until the customer types an own one",
+          "A limit under the lowest sum cannot be approved: the field says what the work costs at least",
+          "Lines that the job cannot do without say \"Needed\" and have no button",
+          "The customer is asked when the expected end passes the limit, not when the money is already spent",
+          "Finished lines show the real cost beside the estimate",
+          "Raising the limit can be undone for 10 seconds",
+          "The deposit is worked out from the lowest sum"
+        ],
+        "states": [
+          "Open: all lines, limit at the highest sum",
+          "A line refused",
+          "A lower limit, with the sentence that you may be asked again",
+          "Approved: sum, name, time, when work starts",
+          "Work running, within the limit",
+          "Over the limit: the question on top",
+          "More agreed: new limit"
+        ],
+        "keyboard": [
+          "Tab: from Refuse to Refuse, then the limit, then approve",
+          "Enter in the name field: approve",
+          "Escape: closes the window, nothing is approved"
+        ],
+        "phone": "Each line is a small block: name, reason, then \"$1,400 to $1,900\" with Refuse at the right. The bar at the bottom shows both sums, your limit and Approve.",
+        "a11y": [
+          "Both sums are read out together when a line is refused",
+          "The sentence under the limit belongs to the field",
+          "The bar has its three figures in its name",
+          "Refused lines say \"You do not want this\", they are not only crossed out"
+        ],
+        "copy": [
+          "\"Depends on the old pipes behind the wall\": every span has a reason",
+          "\"You approve up to\", not \"Maximum budget\"",
+          "\"The floor drain is cracked: $1,850 more\": the thing first, then the sum"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A message with the reason, the sum and Approve or Call me. A photo of what was found helps"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the counter: go through the lines together, then type the name"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "A call reads the reason and the sum. The yes is written down and sent as a message"
+        }
+      ],
+      "alternatives": [
+        "quotes/instant-quote-form",
+        "quotes/read-and-sign",
+        "quotes/fit-to-budget",
+        "repair-bookings/repair-tracker"
+      ],
+      "states": [
+        "default",
+        "line-refused",
+        "lower-limit",
+        "approved",
+        "work-running",
+        "over-the-limit",
+        "more-agreed"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "crm",
+        "projects",
+        "health",
+        "property"
+      ]
+    },
+    {
+      "id": "priced-per-guest",
+      "name": "Event proposal priced per guest",
+      "usefulness": 33,
+      "origin": "sourced",
+      "idea": "Change the number of guests and pick the dishes. Price per guest and total follow, with staff and drinks.",
+      "bestFor": "Caterers, venues and event planners: everything where the number of people is not known at the start.",
+      "avoidWhen": "The number does not change the price, or there is one fixed menu. A normal quote is shorter then.",
+      "tradeoffs": {
+        "gains": [
+          "The client tries out numbers and menus without a call",
+          "Nobody has to guess the final number on day one",
+          "Shows what one more guest costs"
+        ],
+        "costs": [
+          "Every dish and every step in staff needs a price beforehand",
+          "Long to read on a phone",
+          "The total moves until the final number is given"
+        ]
+      },
+      "seenIn": [
+        "Offorte",
+        "Check Cherry",
+        "Planning Pod"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title with event, day, time, place and who it is for",
+          "Box with the number of guests, large, with minus and plus, and until when the final number is due",
+          "A block per course: name, how many to choose, price per guest, dishes with what they cost on top, \"Leave out\"",
+          "Extras, each marked \"Per guest\" or \"One price\"",
+          "Beside it: price per guest in large, total for how many, then food, drinks, staff, extras, transport",
+          "A line on what one more guest adds and from which number more staff comes",
+          "Accept, and until when the proposal holds"
+        ],
+        "flow": [
+          "Set the number of guests. All sums follow",
+          "Choose the dishes of each course. When a course is full, the other dishes wait until you untick one",
+          "Leave out a whole course, or add extras",
+          "Press Accept, type your name. The number may still change",
+          "Until the set day, open the page again, give the final number and how many eat vegetarian or gluten-free",
+          "After that the number is fixed, and the page says to call"
+        ],
+        "behaviour": [
+          "Food, drinks and some extras count per guest. Transport is the same for any number. Staff goes up in steps: a waiter for every 20 guests, a chef for every 40",
+          "Below the smallest number you pay for that number, and the page says how many more guests cost nothing",
+          "Above what the room holds the number goes back to the most that fit, with a message",
+          "A course that needs a choice holds up Accept: the page goes there and says how many are missing",
+          "Dishes without a sign cost nothing extra",
+          "More guests with a diet than guests at all is refused at the field",
+          "The final number can be changed back right after sending"
+        ],
+        "states": [
+          "Open: 70 guests, everything chosen",
+          "Few guests: below the smallest number",
+          "A dish is missing in a course",
+          "Accepted: what happens until the day",
+          "Final number: guests and diets",
+          "Number closed: only to read"
+        ],
+        "keyboard": [
+          "Arrow up and down in the number: one more or fewer",
+          "Space: tick a dish. Arrow keys: between dishes where one is chosen",
+          "Enter in the name field: accept"
+        ],
+        "phone": "One column: number, courses, extras, then all sums. The bar at the bottom always shows price per guest, total and Accept.",
+        "a11y": [
+          "Every course is a group with a name that says how many to choose",
+          "Price per guest and total are read out together after a change",
+          "Minus and plus say what they count",
+          "A dish that cannot be ticked is off, and the count says \"3 of 3 chosen\""
+        ],
+        "copy": [
+          "\"One more guest adds $98. From 81 guests we bring more staff, $670.\"",
+          "\"A good guess is enough. You give the final number by Mon 1 Feb.\"",
+          "\"Leave out\", not \"Remove\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page with the price in a bar at the bottom. A reminder comes before the last day for the number"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At a tasting: tick dishes together, the price stands beside them"
+        }
+      ],
+      "alternatives": [
+        "quotes/good-better-best",
+        "venue-hire/by-number-of-people",
+        "quotes/fit-to-budget"
+      ],
+      "states": [
+        "default",
+        "few-guests",
+        "dish-missing",
+        "accepted",
+        "final-number",
+        "number-closed"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "booking",
         "crm"
       ]
     }

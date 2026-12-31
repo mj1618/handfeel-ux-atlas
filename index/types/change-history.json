@@ -3,7 +3,7 @@
  "name": "Change history and audit logs",
  "section": "data-display",
  "job": "Find out who changed what and when, see the old value, and go back if needed.",
- "summary": "History panel, field popover, audit log, own changes, versions, undo steps, import undo, corrections, dated values.",
+ "summary": "History panel, field popover, audit log, own changes, versions, undo, import undo, dated values, a past table.",
  "usefulness": 60,
  "aka": [
   "audit log",
@@ -37,7 +37,15 @@
   "as of date",
   "bitemporal",
   "date-effective records",
-  "future-dated changes"
+  "future-dated changes",
+  "time travel",
+  "table time travel",
+  "as-of view",
+  "history slider",
+  "query as of",
+  "point-in-time view",
+  "table snapshot",
+  "table at an earlier time"
  ],
  "tags": [
   "history",
@@ -50,7 +58,9 @@
   "before and after",
   "redo",
   "effective date",
-  "periods"
+  "periods",
+  "time travel",
+  "snapshot"
  ],
  "decide": [
   {
@@ -107,6 +117,11 @@
    "if": "Values change on a set day, such as a job, pay or a price, also in the future",
    "use": "values-with-from-and-to-dates",
    "because": "It shows what is true on any day. The others show when somebody typed it. It has not been tested yet."
+  },
+  {
+   "if": "Somebody asks what a whole list looked like on a day, such as stock or staff at the end of the year",
+   "use": "whole-table-on-a-chosen-day",
+   "because": "All rows go back together, also those that are gone today. Not tested yet."
   }
  ],
  "compare": {
@@ -206,6 +221,14 @@
     "Dates and values, by editing",
     "Good, periods as blocks",
     "High: dates everywhere"
+   ],
+   "whole-table-on-a-chosen-day": [
+    "How was the list that day?",
+    "Every row of one table",
+    "In the table itself",
+    "Nothing, read only",
+    "Fair: the table scrolls sideways",
+    "Large: keep every old row"
    ]
   }
  },
@@ -236,7 +259,8 @@
   "Searching for a person finds an import, but not that person's old and new values.",
   "One save with six fields shown as six separate events.",
   "Putting back your own value over what a colleague set after you. Name the colleague and their value first.",
-  "Stepping back and then changing one thing throws away every later step without a word. Set them aside and offer them back."
+  "Stepping back and then changing one thing throws away every later step without a word. Set them aside and offer them back.",
+  "A past table that looks like the one of today. Say the day in the title and change the background."
  ],
  "usedIn": [
   "record-pages",
@@ -429,6 +453,22 @@
    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables",
    "publisher": "Microsoft",
    "howUsed": "Asking for data as it was at a point in time. Informed “Show the record on”.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Understanding and using Time Travel",
+   "url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+   "publisher": "Snowflake",
+   "howUsed": "Reading a table as it was at an earlier moment, with rows that were changed or deleted since, within a fixed period",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Access historical data",
+   "url": "https://cloud.google.com/bigquery/docs/access-historical-data",
+   "publisher": "Google Cloud",
+   "howUsed": "Asking for a table at a point in time",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1091,7 +1131,12 @@
     "commerce",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "change-history/whole-table-on-a-chosen-day",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/change-history/values-with-from-and-to-dates.html",
    "preview": "web/data-display/change-history/previews/values-with-from-and-to-dates.jpg",
    "previewSize": [
@@ -1764,6 +1809,120 @@
     702
    ],
    "previewPhone": "web/data-display/change-history/previews/compare-versions-phone.jpg"
+  },
+  {
+   "id": "whole-table-on-a-chosen-day",
+   "name": "Table as it was on a chosen day",
+   "usefulness": 42,
+   "idea": "Pick a day or slide back: the list shows the rows and values of then, or marks what changed since.",
+   "bestFor": "Staff, stock, prices and customer lists where somebody asks “how was it on 1 October?”.",
+   "avoidWhen": "The question is about one record, or something has to be put back. Use its history panel or its versions.",
+   "tradeoffs": {
+    "gains": [
+     "Answers for the whole list at once, with rows that no longer exist",
+     "Two views: then, or today with the changes marked",
+     "Sliding shows when things changed"
+    ],
+    "costs": [
+     "Every old value and removed row must be kept",
+     "Does not say who made a change",
+     "Nothing can be put back here"
+    ]
+   },
+   "seenIn": [
+    "Snowflake Time Travel (by query)",
+    "BigQuery historical data (by query)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the day: “Staff on 1 October 2026”, and how many rows there were",
+     "A bar with a tinted background when the day is in the past: date field, Change before, Next change, Today, and a note that it is read only",
+     "A slider from the first day kept until today, with a mark on each day with changes and the months below",
+     "A switch: As it was, or Changes since then. In the second, a tick box for Only rows that changed. At the right the count: “2 changed, 2 added, 1 removed since”",
+     "The table with the same columns as today"
+    ],
+    "flow": [
+     "Pick a day, or slide. The table follows at once",
+     "The arrows go from one day with changes to the next",
+     "Switch to Changes since then: the table of today, with old values struck through before the new ones, new rows marked “Added 12 Oct”, removed rows struck through and marked “Removed 14 Dec”",
+     "Press Today to leave"
+    ],
+    "behaviour": [
+     "A day means how the table was saved at the end of that day",
+     "Rows that were added later are missing in As it was, and rows removed later are there",
+     "A value that changed and changed back counts as not changed",
+     "The view stays when the day changes",
+     "Sorted by name, the same in both views, so a row is found again",
+     "Nothing before the first day kept or after today can be chosen",
+     "Nothing can be edited while the day is in the past"
+    ],
+    "states": [
+     "Default: 1 October, as it was",
+     "Changes since: today, with everything since 1 October marked",
+     "Today: the ordinary table, bar without a tint",
+     "First day: the oldest day kept",
+     "Nothing since: says so"
+    ],
+    "keyboard": [
+     "Slider: arrow keys go one day, Page Up and Page Down go further",
+     "Date field: type “3 aug” or open the calendar",
+     "Left and right: the two views"
+    ],
+    "phone": "The date and arrows stay above, every second month is named under the slider, and the table scrolls sideways with the name fixed.",
+    "a11y": [
+     "The title is announced when the day changes, and the slider speaks the date",
+     "Old values are read as “was”",
+     "Added and removed are said in words, not only by colour"
+    ],
+    "copy": [
+     "The day stands in the title",
+     "“Read only. Nothing here changes the table of today.”",
+     "“Nothing has changed since”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The date field and the count of changes; long tables are for a desk"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A query that ends in “as of” and a date"
+    }
+   ],
+   "alternatives": [
+    "change-history/values-with-from-and-to-dates",
+    "change-history/restore-previous-version",
+    "change-history/log-for-everyone",
+    "database-browsers"
+   ],
+   "states": [
+    "default",
+    "changes-since",
+    "today",
+    "first-day",
+    "nothing-since"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "hr",
+    "commerce",
+    "accounting",
+    "logistics",
+    "analytics"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/change-history/whole-table-on-a-chosen-day.html",
+   "preview": "web/data-display/change-history/previews/whole-table-on-a-chosen-day.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/data-display/change-history/previews/whole-table-on-a-chosen-day-phone.jpg"
   },
   {
    "id": "visible-corrections",

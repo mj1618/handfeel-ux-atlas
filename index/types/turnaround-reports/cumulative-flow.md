@@ -3,7 +3,7 @@
 
 Stacked areas of all cases by step. A band that gets wider is where work piles up.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support, repairs, returns, software teams: steady work that passes through the same steps
@@ -79,3 +79,4 @@ The chart takes the full width, the steps with their numbers stand below it, and
 - [Deal ageing by stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/deal-ageing-by-stage.md): Every open deal is a dot in its stage. The higher it stands, the longer it has not moved.
 - [SLA report, share met](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/sla-report.md): The share kept for each promise as a large figure, a line of 12 weeks, and the cases that were late.
 - [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- Alternative to [Delivery metrics of a team (DORA metrics)](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/how-often-and-how-safely.md): Four figures, how often, how fast, how many failed, how long to repair, and where a change waits.

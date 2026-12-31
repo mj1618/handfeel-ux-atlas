@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learners falling behind, by course and start group</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; }
+.ui-page { max-width: 1160px; margin-inline: auto; } .ui-page > *, .duo > * { min-width: 0; }
+[tabindex="-1"]:focus { outline: 0; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); } h2 { font-size: var(--fs-16); line-height: 24px; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8) var(--sp-10); align-items: start; }
+.grid { width: 100%; border-collapse: collapse; margin-top: var(--sp-2); table-layout: fixed; } .grid th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: right; padding: 6px 10px 6px 0; } .grid thead th:first-child, .grid tbody th { text-align: left; width: 30%; }
+.grid tbody th { font-size: var(--fs-14); color: var(--text); padding-right: 8px; } .grid tr { border-bottom: 1px solid var(--line); } .grid td { padding: 3px 2px; }
+.cell { display: grid; width: 100%; min-height: 50px; align-content: center; justify-items: end; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; cursor: pointer; font-variant-numeric: tabular-nums; } .cell b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); } .cell small { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+.cell:hover { background: var(--wash-1); } .cell.low b { color: var(--bad); font-weight: var(--fw-strong); } .cell[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 1.5px var(--accent); } .none { padding-right: 8px !important; text-align: right; color: var(--text-muted); font-size: var(--fs-13); }
+.big { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .why { margin-top: var(--sp-1); color: var(--text-muted); text-wrap: pretty; } .ui-chart { margin: var(--sp-3) 0 0; }
+.signs { list-style: none; padding: 0; margin-top: var(--sp-2); } .signs li { border-bottom: 1px solid var(--line); } .sign { display: grid; gap: 4px; width: calc(100% + 16px); margin: 0 -8px; padding: 10px 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .sign:is(button):hover { background: var(--wash-1); } .sign[aria-pressed="true"] { background: var(--wash-accent); } div.sign { cursor: auto; }
+.pair { display: grid; grid-template-columns: 74px minmax(0, 1fr) 74px; gap: 10px; align-items: center; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .pair i { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .pair i::before { content: ""; display: block; height: 100%; width: calc(var(--v) * 1%); background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); border-radius: inherit; } .pair.gone i::before { background: var(--c1); } .pair span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.hd { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; min-height: 36px; } .who { list-style: none; padding: 0; margin-top: var(--sp-2); } .who li { border-bottom: 1px solid var(--line); } .who label { display: flex; gap: 12px; align-items: center; padding: 9px 0; cursor: pointer; } .who .ui-two { flex: 1; min-width: 0; } .foot { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+@media (max-width: 860px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .grid thead th { font-size: var(--fs-12); padding-right: 4px; } .grid thead th:first-child { width: 0; padding: 0; } .grid tbody tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 0 4px; } .grid thead tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid thead th:first-child { display: none; } .grid tbody th { grid-column: 1 / -1; width: auto; padding: 0; } .cell { padding: 4px; } .none { align-self: center; } .big { font-size: 24px; line-height: 32px; } .hd .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><h1>Evening courses: who is falling behind</h1></header>
+  <div class="duo">
+    <section aria-labelledby="g-h"><h2 id="g-h">Still learning in week 10</h2><table class="grid"><thead><tr><th scope="col">Course</th><th scope="col">February</th><th scope="col">May</th><th scope="col">August</th><th scope="col">October</th></tr></thead><tbody id="grid"></tbody></table></section>
+    <section aria-live="polite" aria-label="Chosen group"><p class="big" id="big"></p><p class="why" id="why"></p><figure class="ui-chart" id="line"></figure></section>
+    <section aria-labelledby="s-h"><h2 id="s-h">What came before they left</h2><ul class="signs" id="signs"></ul></section>
+    <section aria-labelledby="p-h"><div class="hd"><h2 id="p-h" tabindex="-1"></h2><button class="ui-btn ui-btn--primary" id="write"></button></div><div id="who"></div></section>
+  </div>
+  <p class="foot">All groups are compared at week 10, which is how far October has come. Groups under 10 people show no share.</p>
+</main>
+<dialog class="ui-dialog" id="mail"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="m-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="ui-small ui-muted" id="m-to"></p><div class="ui-field"><label class="ui-label" for="m-t">Message</label><textarea class="ui-textarea" id="m-t" rows="7"></textarea><p class="ui-help">Each person gets their own message. {name} becomes the first name.</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="send"></button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], sum = (a) => a.reduce((t, x) => t + x, 0), many = (n, w, p = w + 's') => `${n} ${n === 1 ? w : p}`;
+const START = ['February', 'May', 'August', 'October'], NOW = 3, SMALL = 10;
+/* For each start group: how many began, and how many left in each of the first ten weeks. Everything on the page is counted from this. */
+const COURSES = [
+  { name: 'Bookkeeping', test: 5, g: [[42, [0, 1, 2, 1, 2, 1, 0, 1, 0, 0]], [45, [0, 1, 1, 2, 3, 1, 1, 0, 1, 0]], [46, [1, 1, 1, 2, 4, 2, 1, 0, 1, 0]], [48, [0, 1, 1, 2, 9, 3, 2, 1, 1, 0]]], rate: [[.85, .11], [.75, .11], [.55, .18], [.2, .18]] },
+  { name: 'English for work', test: 6, g: [[52, [1, 1, 2, 1, 2, 1, 1, 1, 1, 0]], [49, [0, 1, 2, 1, 1, 2, 1, 0, 1, 0]], [55, [1, 2, 1, 2, 1, 1, 1, 1, 1, 0]], [57, [1, 2, 2, 1, 2, 2, 1, 1, 1, 0]]], rate: [[.6, .09], [.7, .07], [.75, .11], [.3, .16]] },
+  { name: 'Photography', test: 7, g: [[8, [0, 0, 1, 0, 0, 0, 0, 0, 0, 0]], [19, [0, 0, 1, 0, 1, 0, 0, 0, 0, 0]], [23, [0, 1, 0, 1, 0, 0, 1, 0, 0, 0]], null], rate: [[.5, .1], [.67, .1], [.5, .1], [.3, .1]] },
+  { name: 'Spanish for beginners', test: 6, g: [[36, [0, 1, 1, 1, 0, 1, 0, 1, 0, 0]], [31, [0, 1, 0, 1, 1, 1, 0, 0, 1, 0]], [40, [1, 1, 1, 0, 1, 1, 0, 1, 0, 0]], [41, [0, 1, 1, 1, 2, 0, 1, 1, 0, 0]]], rate: [[.6, 0], [.7, 0], [.7, 0], [.2, .15]] },
+  { name: 'Web design', test: 4, g: [[27, [0, 1, 1, 1, 1, 1, 1, 0, 1, 0]], [29, [0, 1, 1, 2, 1, 0, 1, 1, 0, 0]], [31, [0, 1, 2, 1, 1, 2, 1, 0, 1, 0]], [33, [0, 1, 1, 2, 1, 1, 1, 1, 1, 0]]], rate: [[.78, .08], [.67, .12], [.44, .12], [.22, .2]] }];
+const SIGNS = ['First task not handed in', 'No sign-in for 7 days', 'Missed two evenings in a row', 'Started after the first week'];
+const PEOPLE = ['Marcus Whitfield', 'Nkechi Obiora', 'Daniela Fuentes', 'Peter Lindholm-Castellanos', 'Amrita Sehgal', 'Joel Tanaka', 'Rhea Constantinou', 'Callum Byrne', 'Hodan Warsame', 'Elif Demir'];
+const left = (g) => sum(g[1]), stay = (g) => g[0] - left(g), share = (g) => Math.round(100 * stay(g) / g[0]);
+const before = (c) => Math.round(sum(c.g.slice(0, NOW).filter((g) => g && g[0] >= SMALL).map(share)) / c.g.slice(0, NOW).filter((g) => g && g[0] >= SMALL).length);
+const low = (c, i) => c.g[i] && c.g[i][0] >= SMALL && share(c.g[i]) <= before(c) - 10;
+const curve = (g) => { let n = g[0]; return g[1].map((x) => Math.round(100 * (n -= x) / g[0])); };
+let ci, gi, only, off, sent;
+const key = (n) => `${ci}-${gi}-${n}`;
+/* The signs of this group, the one that separates best first. The last kind of row is kept to show what does NOT matter. */
+function signs() { const c = COURSES[ci], g = c.g[gi], L = left(g), S = stay(g); return SIGNS.map((n, i) => ({ i, n, a: Math.round(L * c.rate[i][0]), b: Math.round(S * c.rate[i][1]), L, S })).sort((x, y) => (y.a / y.L - y.b / y.S) - (x.a / x.L - x.b / x.S)); }
+const tells = (s) => s.a / s.L - s.b / s.S > .2;
+/* Who is still here and shows a sign that tells something. */
+function people() { if (gi !== NOW) return []; const out = PEOPLE.map((n) => ({ n: PEOPLE[(PEOPLE.indexOf(n) + ci * 3) % PEOPLE.length], s: [] })); signs().filter(tells).sort((a, b) => a.i - b.i).forEach((s, k) => { for (let j = 0; j < s.b; j++) out[j + k]?.s.push(s.i); }); return out.filter((p) => p.s.length).sort((a, b) => b.s.length - a.s.length); }
+function drawGrid() { $('#grid').innerHTML = COURSES.map((c, i) => `<tr><th scope="row">${c.name}</th>${c.g.map((g, j) => g ? `<td><button class="cell${low(c, j) ? ' low' : ''}" type="button" data-c="${i}" data-g="${j}" aria-pressed="${i === ci && j === gi}" aria-label="${c.name}, ${START[j]}: ${stay(g)} of ${g[0]} still learning${low(c, j) ? ', far fewer than before' : ''}">${g[0] < SMALL ? '' : `<b>${share(g)}%</b>`}<small>${stay(g)} of ${g[0]}</small></button></td>` : '<td class="none">No group</td>').join('')}</tr>`).join(''); }
+function draw() {
+  const c = COURSES[ci], g = c.g[gi], L = left(g), most = Math.max(...g[1]), wk = g[1].indexOf(most) + 1, P = people(), T = signs();
+  $('#big').textContent = `${c.name}, ${START[gi]}: ${L} of ${g[0]} have left`;
+  $('#why').textContent = `${most >= 4 ? `${most} of them left in week ${wk}${wk === c.test ? ', the week of the first test' : ''}.` : 'They left one by one, in no special week.'} ${gi === NOW ? (P.length ? `${P.length} who are still here show the same signs.` : 'Nobody who is still here shows the signs.') : 'This group has finished.'}`;
+  const others = c.g.filter((x, j) => x && x[0] >= SMALL && j !== gi).map(curve); $('#line').replaceChildren();
+  ui.chart($('#line'), { type: 'line', format: 'percent', height: 190, labels: g[1].map((_, i) => (i ? '' : 'Week ') + (i + 1)), series: [{ name: START[gi], values: curve(g), colour: 1 }, { name: 'Other groups of this course', values: g[1].map((_, w) => Math.round(sum(others.map((o) => o[w])) / others.length)), colour: 4 }] });
+  $('#signs').innerHTML = T.map((s) => { const t = gi === NOW && tells(s) && s.b, tag = t ? 'button' : 'div'; return `<li><${tag} class="sign"${t ? ` type="button" data-s="${s.i}" aria-pressed="${only === s.i}"` : ''}><b class="ui-strong">${s.n}${tells(s) ? '' : ' <span class="ui-muted" style="font-weight:400">makes little difference</span>'}</b><span class="pair gone"><span>Left</span><i style="--v:${100 * s.a / s.L}"></i><span>${s.a} of ${s.L}</span></span><span class="pair"><span>Still here</span><i style="--v:${100 * s.b / s.S}"></i><span>${s.b} of ${s.S}</span></span></${tag}></li>`; }).join('');
+  list();
+}
+const shown = () => people().filter((p) => only === null || p.s.includes(only)), ticked = () => shown().filter((p) => !off.has(key(p.n)) && !sent.has(key(p.n)));
+function list() {
+  const P = shown(), done = P.filter((p) => sent.has(key(p.n))).length;
+  $('#p-h').textContent = gi !== NOW ? 'Nobody to write to' : !P.length ? 'Nobody shows these signs' : only === null ? `${many(P.length, 'learner')} to write to` : `${many(P.length, 'learner')} with this sign`;
+  $('#who').innerHTML = gi !== NOW ? `<p class="why">These learners have finished. Use the signs to watch the next group.</p>` : !P.length ? '<p class="why">All of them hand in, sign in and come. Look again next week.</p>' : `<ul class="who">${P.map((p) => { const s = sent.has(key(p.n)); return `<li><label>${s ? '' : `<input class="ui-check" type="checkbox" data-n="${p.n}"${off.has(key(p.n)) ? '' : ' checked'}>`}<span class="ui-two ui-two--wrap"><span>${p.n}</span><small>${p.s.map((i) => SIGNS[i]).join(', ')}</small></span>${s ? '<span class="ui-status ui-status--done">Written today</span>' : ''}</label></li>`; }).join('')}</ul>`;
+  count(); if (done && done === P.length) $('#write').hidden = true;
+}
+function count() { const n = ticked().length; $('#write').hidden = !shown().length; $('#write').textContent = n ? `Write to ${many(n, 'learner')}` : 'Choose who to write to'; $('#write').disabled = !n; }
+const choose = (c, g) => { ci = c; gi = g; only = null; drawGrid(); draw(); };
+$('#grid').addEventListener('click', (e) => { const b = e.target.closest('.cell'); if (!b) return; choose(+b.dataset.c, +b.dataset.g); $(`[data-c="${ci}"][data-g="${gi}"]`).focus({ preventScroll: true }); });
+$('#grid').addEventListener('keydown', (e) => { const b = e.target.closest('.cell'), m = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!b || !m) return; e.preventDefault(); $(`[data-c="${+b.dataset.c + m[0]}"][data-g="${+b.dataset.g + m[1]}"]`)?.focus(); });
+$('#signs').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const s = +b.dataset.s; only = only === s ? null : s; $$('[data-s]').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === only)); list(); ui.say($('#p-h').textContent); });
+$('#who').addEventListener('change', (e) => { const n = e.target.dataset.n; if (!n) return; off[e.target.checked ? 'delete' : 'add'](key(n)); count(); });
+$('#write').addEventListener('click', () => { const t = ticked(); $('#m-h').textContent = `Write to ${many(t.length, 'learner')}`; $('#m-to').textContent = `To ${t.map((p) => p.n).join(', ')}`; $('#m-t').value = `Hello {name},\n\nwe have missed you in ${COURSES[ci].name}. Is something in the way? Your teacher keeps half an hour free on Thursday at 6 pm to catch up with you, on site or by phone.\n\nJust answer this message.`; $('#send').textContent = `Send ${many(t.length, 'message')}`; ui.open('mail', $('#write')); });
+$('#send').addEventListener('click', () => { const t = ticked().map((p) => key(p.n)); t.forEach((k) => sent.add(k)); ui.close('mail'); list(); if ($('#write').hidden) setTimeout(() => $('#p-h').focus(), 0); ui.toast(`${many(t.length, 'message')} sent`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { t.forEach((k) => sent.delete(k)); list(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; off = new Set(); sent = new Set(); if (s === 'going-well') choose(3, NOW); else if (s === 'finished-group') choose(0, 2); else choose(0, NOW); if (s === 'one-sign') { only = 1; draw(); } if (s === 'written') { people().slice(0, 5).forEach((p) => sent.add(key(p.n))); list(); } });
+</script>
+</body>
+</html>

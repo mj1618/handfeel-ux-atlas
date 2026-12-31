@@ -3,7 +3,7 @@
 
 Commands type themselves and answer, as real text. Pause, go step by step, copy any command.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The home page or first guide of a command line tool, where people want to see it work before they install it

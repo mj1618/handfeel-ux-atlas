@@ -3,7 +3,7 @@
 
 One shared page before the sale: dated steps for both sides, price, papers and who decides.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales to businesses with two to eight people who decide, and more than about three weeks to a yes.

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broken axis for one giant bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 320px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .mark { font: var(--fw-medium) 13px var(--font-ui); fill: var(--text); } .cross { stroke: var(--text); shape-rendering: crispEdges; } .is-now { fill: var(--text); font-weight: 600; }
+  .ui-chart__tip { z-index: 3; max-width: calc(100% - 8px); } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } }
+
+
+  /* this option */
+  .rows { --name: 128px; position: relative; display: grid; gap: 10px; padding-bottom: 30px; } .row { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); gap: 0 12px; align-items: center; position: relative; z-index: 1; } .row > span { text-align: right; } .track { position: relative; height: 34px; } .bar { position: absolute; inset: 0 auto 0 0; border-radius: 0 3px 3px 0; background: var(--c1); transition: width var(--dur-3) var(--ease-out); } .fig { position: absolute; top: 0; line-height: 34px; padding-left: 8px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; transition: left var(--dur-3) var(--ease-out); } .fig small { font-weight: 400; font-size: var(--fs-13); color: var(--text-muted); }
+  .grid { position: absolute; inset: 0 0 0 calc(var(--name) + 12px); } .grid i { position: absolute; top: 0; bottom: 26px; border-left: 1px solid var(--line); } .grid i:first-child { border-color: var(--line-field); } .grid span { position: absolute; bottom: 0; translate: -50%; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .grid span.is-0 { translate: 0; }
+  .cut { position: absolute; top: 0; bottom: 26px; width: 20px; translate: -50%; z-index: 2; pointer-events: none; } .cut svg { display: block; width: 100%; height: 100%; } .cutbtn { position: absolute; top: -5px; height: 44px; width: 44px; translate: -50%; z-index: 3; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--r-md); } .cutbtn:hover { background: color-mix(in oklab, var(--text) 14%, transparent); }
+  .foot .ui-btn--link { vertical-align: baseline; } .two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); gap: var(--sp-8); } .two h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-14); line-height: 20px; } .two h2 small { font-weight: 400; font-size: var(--fs-13); color: var(--text-muted); } .two .rows { --name: 104px; } .two .second .rows { --name: 104px; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } } @media (max-width: 520px) { .rows, .two .rows, .two .second .rows { --name: 88px; gap: 8px; } .row { gap: 0 8px; } .row > span { font-size: var(--fs-13); line-height: 17px; } .grid { inset-inline-start: calc(var(--name) + 8px); } .tools { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="tools"><span class="ui-segment" id="what" role="group" aria-label="Show"><button type="button" data-value="visits" aria-pressed="true">Visitors</button><button type="button" data-value="orders" aria-pressed="false">Orders</button></span><span class="ui-segment" id="how" role="group" aria-label="Long bar"><button type="button" data-value="cut" aria-pressed="true">Cut the long bar</button><button type="button" data-value="two" aria-pressed="false">Two charts</button></span></div></header>
+  <div id="chart"></div>
+  <p class="foot" id="foot"></p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0);
+  const whole = (n) => Math.abs(Math.round(n)).toLocaleString('en-AU'), dollars = (n) => `${Math.round(n) < 0 ? '−' : ''}$${whole(n)}`;
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+  function scale(lo, hi, parts = 4) { const raw = Math.max(1e-9, hi - lo) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .82) * m, r = (v) => +v.toFixed(6); return { step, bottom: r(Math.floor(lo / step + .001) * step), top: r(Math.ceil(hi / step - .001) * step) }; }
+  /* Where visitors and orders of December 2026 came from. The first three are the figures of the log scale option. */
+  const DATA = { visits: ['Visitors by source', [['Search', 59700], ['Video channel', 7900], ['Social posts', 6480], ['Newsletter', 5250], ['Paid adverts', 4350], ['Partner sites', 3120], ['Marketplaces', 1860]]], orders: ['Orders by source', [['Search', 418], ['Newsletter', 291], ['Paid adverts', 164], ['Marketplaces', 142], ['Social posts', 118], ['Partner sites', 87], ['Video channel', 63]]] };
+  const S = { what: 'visits', how: 'cut', full: false }, num = (n) => n.toLocaleString('en-AU'), k = (n) => (n >= 1000 ? `${+(n / 1000).toFixed(1)}k` : String(n)), chart = $('#chart');
+  /* Only when the longest bar is at least 3 times the second. */
+  const giant = (l) => l[0][1] >= l[1][1] * 3;
+  const row = ([name, v], w, x = '') => `<div class="row" role="listitem" aria-label="${name}, ${num(v)}"><span>${name}</span><div class="track"><div class="bar" style="width:${w}%"></div><b class="fig" style="left:${w}%">${num(v)}${x}</b></div></div>`;
+  const grid = (ticks) => `<div class="grid" aria-hidden="true">${ticks.map(([v, p]) => `<i style="left:${p}%"></i>`).join('')}${ticks.map(([v, p]) => `<span class="${p ? '' : 'is-0'}" style="left:${p}%">${k(v)}</span>`).join('')}</div>`;
+  /* A plain bar chart; the last sixth of the width stays free for the figure at the tip */
+  const plain = (list, room = 84, parts = 5) => { const { step, top } = scale(0, list[0][1], parts), t = []; for (let v = 0; v <= top; v += step) t.push([v, v / top * room]); return `<div class="rows" role="list">${grid(t.filter((x) => x[1] <= 88))}${list.map((d) => row(d, d[1] / top * room)).join('')}</div>`; };
+  const ZIG = '<svg viewBox="0 0 20 100" preserveAspectRatio="none"><path d="M4 0 L10 10 L4 20 L10 30 L4 40 L10 50 L4 60 L10 70 L4 80 L10 90 L4 100 L14 100 L20 90 L14 80 L20 70 L14 60 L20 50 L14 40 L20 30 L14 20 L20 10 L14 0Z" fill="var(--surface)"/><path d="M4 0 L10 10 L4 20 L10 30 L4 40 L10 50 L4 60 L10 70 L4 80 L10 90 L4 100 M14 0 L20 10 L14 20 L20 30 L14 40 L20 50 L14 60 L20 70 L14 80 L20 90 L14 100" fill="none" stroke="var(--text-muted)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
+  function draw() {
+    const [title, list] = DATA[S.what], big = giant(list), narrow = chart.clientWidth < 520; $('#t').textContent = title; $('#sub').textContent = 'December 2026'; $('#how').hidden = !big; pick('what', S.what); pick('how', S.how); const foot = $('#foot'), times = Math.round(list[0][1] / list[1][1] * 10) / 10;
+    if (!big) { chart.innerHTML = plain(list); foot.innerHTML = 'The longest bar is less than 3 times the second, so nothing needs a cut.'; return; }
+    if (S.how === 'two') { const rest = list.slice(1); chart.innerHTML = `<div class="two"><section><h2>All sources</h2>${plain(list, narrow ? 76 : 68, 3)}</section><section class="second"><h2>Without ${list[0][0].toLowerCase()} <small>its own scale</small></h2>${plain(rest, 80, 4)}</section></div>`; foot.innerHTML = 'Both charts start at zero and nothing is cut. Compare bars inside one chart, not across the two.'; return; }
+    if (S.full) { chart.innerHTML = plain(list, narrow ? 76 : 84); foot.innerHTML = `<b>True proportions.</b> ${list[0][0]} brings ${times} times as many as ${list[1][0].toLowerCase()}. <button class="ui-btn ui-btn--link" type="button" id="back">Cut the bar again</button>`; return; }
+    /* The cut: up to it the normal scale from zero; after it a short end with the last two steps of the giant */
+    const { step, top } = scale(0, list[1][1], 4), cutAt = narrow ? 68 : 74, px = (v) => v / (top + step * .35) * cutAt, end = narrow ? 80 : 88, t = []; for (let v = 0; v <= top; v += step) t.push([v, px(v)]);
+    chart.innerHTML = `<div class="rows" role="list">${grid(t)}${list.map((d, i) => row(d, i ? px(d[1]) : end)).join('')}<div class="cut" style="left:calc(var(--name) + 12px + (100% - var(--name) - 12px) * ${(cutAt + 1.5) / 100});height:46px;bottom:auto;top:-6px">${ZIG.replace('0 0 20 100', '0 0 20 60')}</div><button class="cutbtn" type="button" id="cut" style="left:calc(var(--name) + 12px + (100% - var(--name) - 12px) * ${(cutAt + 1.5) / 100})" aria-label="Bar is cut here. Show true proportions" data-ui-tip="Show true proportions"></button></div>`;
+    foot.innerHTML = `<b>${list[0][0]} is cut.</b> In full it would be ${times} times as long as ${list[1][0].toLowerCase()}. All other bars keep one scale from zero. <button class="ui-btn ui-btn--link" type="button" id="open">Show true proportions</button>`;
+  }
+  /* The same bars grow or shrink, so the eye sees what the cut had hidden */
+  function turn(full, focus) { const old = $$('.bar').map((b) => b.offsetWidth); S.full = full; draw(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $$('.bar').forEach((b, i) => { const n = b.offsetWidth, f = b.nextElementSibling; b.animate([{ width: `${old[i]}px` }, { width: `${n}px` }], { duration: 480, easing: 'cubic-bezier(.2, .8, .2, 1)' }); f.animate([{ transform: `translateX(${old[i] - n}px)` }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2, .8, .2, 1)' }); }); $(focus)?.focus({ preventScroll: true }); ui.say($('#foot').textContent); }
+  document.addEventListener('click', (e) => { if (e.target.closest('#cut, #open')) turn(true, '#back'); if (e.target.closest('#back')) turn(false, '#open'); });
+  $('#what').addEventListener('ui:change', (e) => { S.what = e.detail.value; draw(); }); $('#how').addEventListener('ui:change', (e) => { S.how = e.detail.value; S.full = false; draw(); });
+  if (ui.state === 'true-proportions') S.full = true; if (ui.state === 'two-charts') S.how = 'two'; if (ui.state === 'no-cut-needed') S.what = 'orders'; let w0 = 0; new ResizeObserver(() => { if (chart.clientWidth !== w0) { w0 = chart.clientWidth; draw(); } }).observe(chart);
+</script>
+</body>
+</html>

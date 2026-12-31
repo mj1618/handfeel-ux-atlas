@@ -3,8 +3,8 @@
 
 See what you pay, fix a failed payment, get the invoice right, or leave.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: billing-pages/billing-details.
-7 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: subscription management, invoices, payment method, card on file, failed payment, dunning, past due, cancel subscription, customer portal, billing history, usage billing, statement of account, update payment method, invoice history, usage-based billing, billing details, billing address, billing information, tax ID, VAT number, ABN, billing email, billing contact, company details on invoice.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: billing-pages/billing-details, billing-pages/same-sum-each-month.
+8 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: subscription management, invoices, payment method, card on file, failed payment, dunning, past due, cancel subscription, customer portal, billing history, usage billing, statement of account, update payment method, invoice history, usage-based billing, billing details, billing address, billing information, tax ID, VAT number, ABN, billing email, billing contact, company details on invoice, budget billing, level pay, level billing, balanced billing, equal payment plan, even monthly payments, monthly direct debit balance.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody can subscribe, so somebody must be able to leave: **Cancel subscription flow** (`leave-without-a-fight`). It shows the end date, what is kept and a pause, on one page.
 - If the amount changes with use: **Itemised usage bill** (`bill-so-far`). People need to see why the bill is this much before it is charged.
 - If customers are businesses that pay by invoice: **Account statement** (`several-to-pay`). They pay several at once, in part, or less a credit, and must match their books.
+- If use swings through the year, and customers want to know what leaves their account: **Same sum each month (level pay)** (`same-sum-each-month`). One even sum is easy to plan with, and the balance shows early whether it still fits.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Cancel subscription flow | What ends, and when? | Once | Cancel or pause | No | Good: one short column | Medium: end dates, refunds |
 | Itemised usage bill | Why is it this much? | Monthly, or after a jump | Open an item | Usually | Fair: five facts per row | High: metering, estimates |
 | Account statement | What do we still owe? | Monthly, by bookkeepers | Pay several at once | No, transfer works | Fair: long list | High: part payments, credit |
+| Same sum each month (level pay) | Does my even sum still fit? | Every three months, and at settling | Keep or change the sum | Yes, or a bank debit | Good: bars and table stay | High: forecast, balance, settling |
 
 ## Options
 
@@ -66,6 +68,11 @@ The bill of the running month, item by item, with an estimate of where it will e
 All open invoices to tick and pay together, and a running balance of everything below. Best for: Business customers who pay by invoice: wholesale, agencies, schools, property. Avoid when: A card is charged by itself each month. There is never anything open, and the overview is shorter. Take pay-invoice-pages/statement-pick-invoices when they open a link from an email and only want to pay; this one when the customer is signed in and also needs the history with a running balance. In the test: A tidy ledger. The title is the answer, and the pay box recounts with every tick.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/several-to-pay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/billing-pages/previews/several-to-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/billing-pages/previews/several-to-pay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/billing-pages/several-to-pay.html)
 
+### 8. Same sum each month (level pay) (`same-sum-each-month`)
+
+One even sum while use goes up and down. The balance shows what builds up. Best for: Energy, water, heating and usage-based services whose bills swing through the year. Avoid when: The bill hardly changes, or people stay less than a year.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/same-sum-each-month.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/billing-pages/previews/same-sum-each-month.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/billing-pages/previews/same-sum-each-month-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/billing-pages/same-sum-each-month.html)
+
 ## Pitfalls
 
 - The next payment shown without its date, or the date without its amount
@@ -83,6 +90,7 @@ All open invoices to tick and pay together, and a running balance of everything 
 - A second card typed after a refusal that silently keeps the old expiry date and code
 - Refusing to save a tax number because the register does not answer. Save it, print it and look again later
 - A tax number that belongs to another company name, found by the tax office and not by the form
+- An even monthly sum without the balance beside it. The debt is found on the last day, as one large bill
 
 ## Test results
 
@@ -113,6 +121,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Utility bills and phone plan usage](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=billing-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.json

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant drawing with live values (process mimic)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1.ui-title { font-size: var(--fs-24); line-height: 32px; text-wrap: balance; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 1240px; margin-inline: auto; gap: var(--sp-5); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-8); align-items: start; } .cols > * { min-width: 0; }
+.plant { position: relative; height: 560px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+.plant > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .plant path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.pipe { stroke: color-mix(in oklab, var(--text) 58%, var(--surface)); stroke-width: 6; } .dry { stroke: var(--line-field); stroke-width: 2; stroke-dasharray: 5 5; } .path { stroke: var(--accent); stroke-width: 14; opacity: .28; }
+.go { position: absolute; width: 0; height: 0; border: 7px solid transparent; border-left: 11px solid color-mix(in oklab, var(--text) 80%, var(--surface)); transform: translate(-4px, -7px) rotate(var(--r, 0deg)); transform-origin: 6px 7px; pointer-events: none; }
+.eq { position: absolute; transform: translate(-50%, -50%); width: 88px; display: grid; justify-items: center; gap: 2px; padding: 6px 4px; border: 0; border-radius: var(--r-md); background: color-mix(in oklab, var(--text) 5%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 17px; text-align: center; cursor: pointer; } .eq:hover { background: var(--wash-2); }
+.eq b { font-size: var(--fs-16); line-height: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; } .eq svg { width: 46px; height: 46px; overflow: visible; } .eq.tank svg { width: 64px; height: 76px; }
+.sh { fill: var(--surface); stroke: color-mix(in oklab, var(--text) 70%, var(--surface)); stroke-width: 2; } .on { fill: color-mix(in oklab, var(--text) 62%, var(--surface)); stroke: color-mix(in oklab, var(--text) 70%, var(--surface)); stroke-width: 2; } .lv { fill: color-mix(in oklab, var(--text) 34%, var(--surface)); } .mk { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.eq.bad { background: var(--surface); box-shadow: 0 0 0 2px var(--bad); } .eq.bad b { color: var(--bad); } .eq.first { background: var(--bad); color: var(--surface); } .eq.first b { color: var(--surface); } .eq.none { box-shadow: inset 0 0 0 2px var(--line-field); }
+.eq[aria-pressed="true"] { outline: 3px solid var(--text); outline-offset: 2px; }
+.key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: var(--sp-3) 0 0; padding: 0; list-style: none; font-size: var(--fs-13); } .key li { display: flex; gap: 6px; align-items: center; } .key i { width: 22px; border-top: 5px solid color-mix(in oklab, var(--text) 58%, var(--surface)); } .key .d { border-top: 2px dashed var(--line-field); } .key .f { height: 14px; width: 14px; border: 0; border-radius: 4px; background: var(--bad); } .key .a { height: 14px; width: 14px; border: 2px solid var(--bad); border-radius: 4px; }
+.side { display: grid; gap: var(--sp-4); } .side h2 { font-size: var(--fs-16); line-height: 24px; }
+.al { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .al button { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 0 var(--sp-2); width: 100%; padding: var(--sp-3) 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .al button:hover { background: var(--wash-1); } .al time { color: var(--text-muted); font-variant-numeric: tabular-nums; } .al small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .al .one b { color: var(--bad); }
+.trend { width: 100%; height: 72px; display: block; } .trend .ln { fill: none; stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; } .trend .li { stroke: var(--bad); stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.nb { display: grid; gap: var(--sp-2); } .nb .ui-btn { justify-content: flex-start; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } h1.ui-title { font-size: 22px; line-height: 28px; } }
+@media (max-width: 640px) { .plant { height: 760px; } .eq { width: 92px; } .side .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page"><header><h1 class="ui-title" id="h" tabindex="-1"></h1><p class="ui-muted" id="sub"></p></header>
+<div class="cols"><div><div class="plant" id="plant" role="group" aria-label="Drawing of the filling plant, from the tanks to the fillers"></div>
+<ul class="key" aria-label="What the marks mean"><li><i></i>Flows</li><li><i class="d"></i>Nothing flows</li><li><i class="f"></i>Where it began</li><li><i class="a"></i>Outside its limits</li></ul></div>
+<aside class="side" id="side" aria-live="polite"></aside></div></main>
+<dialog class="ui-dialog" id="ask" aria-labelledby="aq"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="aq">Start Pump 1?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>It pumps 42 litres a minute through the heater into the buffer tank. Its motor stopped because it was too hot, 81°. Now it is 54°. Make sure nobody works on it.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="go">Start pump</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon } = ui;
+let mode = { 'all-normal': 'ok', 'pump-started': 'back', 'no-signal': 'mute' }[ui.state] || 'fault', cur = null, trail = false;
+/* id, name, kind, place in the wide drawing, place in the tall one (percent), what feeds it */
+const E = { water: ['Water tank', 'tank', [9, 21], [21, 9], []], syrup: ['Syrup tank', 'tank', [9, 73], [79, 9], []], v1: ['Valve 1', 'valve', [26, 21], [21, 26], ['water']], v2: ['Valve 2', 'valve', [26, 73], [79, 26], ['syrup']], mix: ['Mixer', 'mixer', [26, 47], [50, 39], ['v1', 'v2']], pump: ['Pump 1', 'pump', [44, 47], [50, 56], ['mix']], heat: ['Heater', 'heater', [61, 47], [21, 74], ['pump']], buf: ['Buffer tank', 'tank', [80, 47], [70, 75], ['heat']], f1: ['Filler 1', 'filler', [66, 87], [30, 93], ['buf']], f2: ['Filler 2', 'filler', [91, 87], [79, 93], ['buf']] };
+const ids = Object.keys(E), kids = (id) => ids.filter((k) => E[k][4].includes(id)), nm = (id) => E[id][0];
+/* value, limits in words, and the last hour as a line; mode decides */
+const VAL = {
+  water: ['72%', 'Level, should be over 20%', [80, 79, 78, 77, 76, 75, 74, 73, 72, 72, 72, 72], 20], syrup: ['58%', 'Level, should be over 20%', [62, 62, 61, 61, 60, 60, 59, 59, 58, 58, 58, 58], 20],
+  v1: ['Open'], v2: ['Open'], mix: ['64%', 'Level, should be 30 to 80%', [52, 53, 52, 54, 53, 52, 53, 52, 53, 57, 61, 64], 30],
+  pump: ['0 l/min', 'Flow, should be 38 to 46', [42, 42, 41, 42, 43, 42, 42, 41, 42, 0, 0, 0], 38], heat: ['31°', 'Temperature, should be over 68°', [72, 72, 71, 72, 72, 72, 71, 72, 72, 64, 45, 31], 68], buf: ['24%', 'Level, should be over 30%', [62, 61, 62, 62, 61, 62, 62, 61, 62, 51, 37, 24], 30],
+  f1: ['96 / min', 'Bottles, should be 90 to 100', [96, 95, 96, 96, 97, 96, 96, 95, 96, 96, 96, 96], 90], f2: ['94 / min', 'Bottles, should be 90 to 100', [94, 95, 94, 94, 95, 94, 94, 95, 94, 94, 94, 94], 90] };
+const OK = { mix: ['53%', [52, 53, 52, 54, 53, 52, 53, 52, 53, 53, 52, 53]], pump: ['42 l/min', [42, 42, 41, 42, 43, 42, 42, 41, 42, 42, 41, 42]], heat: ['72°', [72, 72, 71, 72, 72, 72, 71, 72, 72, 72, 72, 72]], buf: ['62%', [62, 61, 62, 62, 61, 62, 62, 61, 62, 61, 62, 62]] };
+const BACK = { pump: ['41 l/min', [42, 42, 41, 42, 43, 42, 42, 41, 0, 0, 0, 41]], heat: ['49°', [72, 72, 72, 72, 72, 71, 72, 72, 64, 45, 31, 49]], buf: ['25%', [62, 61, 62, 62, 61, 62, 62, 51, 37, 26, 24, 25]] };
+const val = (id) => { const o = (mode === 'ok' ? OK : mode === 'back' ? BACK : {})[id]; return mode === 'mute' && id === 'heat' ? ['No signal', VAL.heat[1], null] : mode === 'mute' && OK[id] ? [OK[id][0], VAL[id][1], OK[id][1], VAL[id][3]] : o ? [o[0], VAL[id][1], o[1], VAL[id][3]] : VAL[id]; };
+const WHY = { pump: ['10:31 am', 'Stopped, motor too hot'], heat: ['10:33 am', 'Colder than 68°, nothing flows through'], buf: ['10:38 am', 'Under 30%, empty in 9 min'] };
+const off = () => mode === 'fault' ? ['pump', 'heat', 'buf'] : mode === 'back' ? ['heat', 'buf'] : [], cls = (id) => mode === 'fault' && id === 'pump' ? 'first bad' : off().includes(id) ? 'bad' : mode === 'mute' && id === 'heat' ? 'none' : '';
+const up = (id) => [id, ...E[id][4].flatMap(up)];
+/* the way back stops at the first fault: what lies before it is fine */
+const trace = () => trail ? ['buf', 'heat', 'pump'] : [];
+const flows = (a) => !(mode === 'fault' && ['pump', 'heat', 'mix'].includes(a) || mode === 'fault' && ['v1', 'v2', 'water', 'syrup'].includes(a) && false);
+const tall = () => innerWidth <= 640, at = (id) => E[id][tall() ? 3 : 2];
+function line(a, b) { const [x, y] = at(a), [u, v] = at(b), t = tall(); if (x === u || y === v) return [[x, y], [u, v]]; if (a === 'buf') { const m = t ? 85 : 69; return [[x, y], [x, m], [u, m], [u, v]]; } return t ? (b === 'heat' ? [[x, y], [x, 64.500], [u, 64.500], [u, v]] : [[x, y], [x, v], [u, v]]) : [[x, y], [u, y], [u, v]]; }
+function sym(id) {
+  const k = E[id][1], v = val(id)[0], n = parseFloat(v), bad = cls(id).includes('first');
+  if (k === 'tank' || k === 'mixer') { const H = 60, l = isNaN(n) ? 0 : n / 100 * H, lim = val(id)[3]; return `<svg viewBox="0 0 56 68" aria-hidden="true"><rect class="sh" x="4" y="4" width="48" height="${H}" rx="6"/><rect class="lv" x="6" y="${64 - l}" width="44" height="${Math.max(0, l - 2)}" rx="3"/><path class="mk" d="M4 ${64 - lim / 100 * H}h48"/>${k === 'mixer' ? '<path class="mk" style="stroke-dasharray:none" d="M28 0v44M18 44h20"/>' : ''}</svg>`; }
+  if (k === 'valve') return `<svg viewBox="0 0 44 44" aria-hidden="true"><path class="on" d="M4 12l36 22V12L4 34z"/><path class="sh" d="M22 23V8M14 8h16"/></svg>`;
+  if (k === 'pump') return `<svg viewBox="0 0 44 44" aria-hidden="true"><circle class="${bad ? 'sh' : 'on'}" cx="22" cy="22" r="18"/><path style="fill:${bad ? 'color-mix(in oklab, var(--text) 62%, var(--surface))' : 'var(--surface)'}" d="M15 11l18 11-18 11z"/></svg>`;
+  if (k === 'heater') return `<svg viewBox="0 0 44 44" aria-hidden="true"><rect class="sh" x="3" y="8" width="38" height="28" rx="3"/><path class="sh" style="fill:none" d="M3 22h7l4-9 7 18 7-18 4 9h9"/></svg>`;
+  return `<svg viewBox="0 0 44 44" aria-hidden="true"><path class="on" d="M6 6h32v12H6z"/><path class="sh" d="M12 18v5M22 18v5M32 18v5M9 27h6v12H9zM19 27h6v12h-6zM29 27h6v12h-6z"/></svg>`;
+}
+function plant() {
+  const foc = document.activeElement?.dataset?.id, inPlant = document.activeElement?.closest?.('#plant'), pipes = ids.flatMap((b) => E[b][4].map((a) => [a, b])), tr = trace(), d = (p) => 'M' + p.map((q) => q.join(' ')).join('L');
+  $('#plant').innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${pipes.filter(([a, b]) => tr.includes(a) && tr.includes(b)).map(([a, b]) => `<path class="path" d="${d(line(a, b))}"/>`).join('')}${pipes.map(([a, b]) => `<path class="${flows(a) ? 'pipe' : 'dry'}" d="${d(line(a, b))}"/>`).join('')}</svg>${pipes.filter(([a]) => flows(a)).map(([a, b]) => { const p = line(a, b), long = a === 'buf' ? p.slice(-2) : p.slice(1).map((q, i) => [p[i], q]).sort((m, n) => Math.hypot(n[1][0] - n[0][0], n[1][1] - n[0][1]) - Math.hypot(m[1][0] - m[0][0], m[1][1] - m[0][1]))[0], [[x, y], [u, v]] = long; return `<span class="go" style="left:${(x + u) / 2}%;top:${(y + v) / 2}%;--r:${u > x ? 0 : u < x ? 180 : v > y ? 90 : 270}deg"></span>`; }).join('')}${ids.map((id) => { const [x, y] = at(id), v = val(id); return `<button class="eq ${E[id][1] === 'mixer' ? 'tank' : E[id][1]} ${cls(id)}" data-id="${id}" aria-pressed="${cur === id}" aria-label="${nm(id)}, ${v[0]}${off().includes(id) ? ', ' + WHY[id][1] : ''}" style="left:${x}%;top:${y}%">${sym(id)}<span>${nm(id)}</span><b>${v[0]}</b></button>`; }).join('')}`;
+  if (inPlant && foc) $(`#plant [data-id="${foc}"]`).focus();
+}
+function trend(v, lim) { const top = Math.max(...v, lim) * 1.08 || 1, y = (n) => 70 - n / top * 66; return `<svg class="trend" viewBox="0 0 110 72" preserveAspectRatio="none" role="img" aria-label="Last hour, from ${v[0]} to ${v.at(-1)}"><path class="li" d="M0 ${y(lim)}H110"/><path class="ln" d="M${v.map((n, i) => `${i * 10} ${y(n)}`).join('L')}"/></svg><div class="ui-spread ui-small ui-muted"><span>9:42 am</span><span>Dashed: lowest allowed, ${lim}</span></div>`; }
+function side() {
+  $('#h').textContent = { fault: 'Both fillers run dry in 9 minutes', ok: 'Everything flows', back: 'It flows again. The buffer tank is filling', mute: 'The heater sends no signal' }[mode]; $('#sub').textContent = { fault: 'Pump 1 stopped at 10:31 am. The rest follows from that.', ok: 'Filling plant, line 1 and 2. All values are within their limits.', back: 'Pump 1 has run since 10:43 am. Back to normal in about 15 minutes.', mute: 'Last value 72° at 10:29 am. The tank after it is still fine.' }[mode];
+  if (!cur) { const o = off(); $('#side').innerHTML = o.length ? `<h2>In the order it happened</h2><ol class="al">${o.map((id, i) => `<li><button data-id="${id}" class="${mode === 'fault' && !i ? 'one' : ''}"><time>${WHY[id][0]}</time><span><b>${nm(id)}</b><small>${WHY[id][1]}</small></span></button></li>`).join('')}</ol>` : `<p class="ui-muted">Press a tank, a pump or a valve to see its last hour, and what comes before and after it.</p>`; return; }
+  const id = cur, v = val(id), o = off().includes(id), from = E[id][4], to = kids(id);
+  $('#side').innerHTML = `<button class="ui-btn ui-btn--ghost" style="justify-self:start;margin-left:-12px" data-back>${icon('arrow-left')}${off().length ? 'All faults' : 'Back'}</button><div><h2 tabindex="-1" id="who">${nm(id)}</h2><p>${o ? `<b>${v[0]}</b>, since ${WHY[id][0]}<br>${WHY[id][1]}` : `<b>${v[0]}</b>`}</p>${v[1] ? `<p class="ui-small ui-muted">${v[1]}</p>` : ''}</div>${v[2] ? `<div>${trend(v[2], v[3])}</div>` : ''}${id === 'pump' && mode === 'fault' ? '<button class="ui-btn ui-btn--primary" data-ui-dialog="ask">Start pump</button>' : o && mode === 'fault' ? (trail ? '<p>The marked way leads to <b>Pump 1</b>. It stopped first.</p><button class="ui-btn ui-btn--primary" data-id="pump">Go to Pump 1</button>' : '<button class="ui-btn ui-btn--primary" data-trail>Follow it back to the cause</button>') : ''}<div class="nb">${from.length ? `<p class="ui-small ui-muted">Comes from</p>${from.map((k) => `<button class="ui-btn" data-id="${k}">${icon('arrow-left', 'sm')}${nm(k)}, ${val(k)[0]}</button>`).join('')}` : ''}${to.length ? `<p class="ui-small ui-muted">Goes to</p>${to.map((k) => `<button class="ui-btn" data-id="${k}">${icon('arrow-right', 'sm')}${nm(k)}, ${val(k)[0]}</button>`).join('')}` : ''}</div>`;
+}
+const draw = () => { plant(); side(); };
+$('#plant').addEventListener('click', (e) => { const b = e.target.closest('.eq'); if (!b) return; cur = b.dataset.id; if (!trace().includes(cur)) trail = false; draw(); if (innerWidth <= 860) { $('#who').focus({ preventScroll: true }); $('#who').scrollIntoView({ block: 'center' }); } });
+/* arrow keys go to the nearest part in that direction */
+$('#plant').addEventListener('keydown', (e) => { const w = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], b = e.target.closest('.eq'); if (!w || !b) return; const [x, y] = at(b.dataset.id), n = ids.map((k) => { const [u, v] = at(k), a = (u - x) * w[0] + (v - y) * w[1], c = Math.abs((u - x) * w[1]) + Math.abs((v - y) * w[0]); return [k, a > 1 && a >= c * .7 ? a + c * 2 : 1e9]; }).sort((p, q) => p[1] - q[1])[0]; e.preventDefault(); if (n[1] < 1e9) $(`#plant [data-id="${n[0]}"]`).focus(); });
+$('#side').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('trail' in b.dataset) { trail = true; draw(); $('#side [data-id="pump"]').focus(); if (innerWidth <= 860) $('#plant').scrollIntoView({ block: 'start' }); return; } if (b.dataset.id) { cur = b.dataset.id; if (!trace().includes(cur)) trail = false; draw(); $('#who').focus(); } if ('back' in b.dataset) { cur = null; trail = false; draw(); ($('#side button') || $('#h')).focus(); } });
+$('#ask').addEventListener('close', () => { if ($('#ask').returnValue === 'go') { $('#ask').returnValue = ''; mode = 'back'; cur = null; trail = false; draw(); setTimeout(() => { $('#h').focus(); scrollTo(0, 0); }); ui.toast('Pump 1 is running', { kind: 'good' }); } });
+if (ui.state === 'followed-back') { cur = 'buf'; trail = true; } if (ui.state === 'part-chosen') cur = 'syrup';
+let was = tall(); addEventListener('resize', () => { if (tall() !== was) { was = tall(); plant(); } });
+draw();
+</script>
+</body>
+</html>

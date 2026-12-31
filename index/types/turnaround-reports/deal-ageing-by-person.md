@@ -3,7 +3,7 @@
 
 One bar for each salesperson, cut by age. The oldest money is red and stands at the left.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales leads with 3 to 15 people who talk with each of them about their deals.

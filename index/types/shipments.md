@@ -4,7 +4,7 @@
 Send goods to a customer or to another shop, in one or more parcels.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: create shipment, book a label, shipping label, partial fulfilment, split shipment, ship in parts, part shipment, stock transfer, inventory transfer, store transfer, stock move, landed cost at checkout, delivered duty paid, import duties, DDP, DAP, rejected items, partial rejection, refused delivery, refused at delivery, proof of delivery, 3PL, third-party logistics, fulfilment partner, fulfilment service, warehouse partner, outsourced fulfilment.
+12 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: create shipment, book a label, shipping label, partial fulfilment, split shipment, ship in parts, part shipment, stock transfer, inventory transfer, store transfer, stock move, landed cost at checkout, delivered duty paid, import duties, DDP, DAP, rejected items, partial rejection, refused delivery, refused at delivery, proof of delivery, 3PL, third-party logistics, fulfilment partner, fulfilment service, warehouse partner, outsourced fulfilment, void label, void shipping label, cancel shipping label, label refund, unused labels, refund a label.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If buyers abroad complain about the total, and both ways are possible: **Pay duties now or on delivery** (`choose-when-to-pay-duties`). Both prices stand side by side, with the wait and the courier’s fee.
 - If a partner stores and sends your goods: **Outside warehouse (3PL) orders** (`sent-by-an-outside-warehouse`). You see what they took, sent or refused, and where their count differs from yours.
 - If customers check the goods at the door and may refuse some: **Partly refused delivery** (`refused-at-the-door`). Reason and photo are taken on the spot, and bill, credit and stock follow.
+- If labels are bought and then not used: **Cancel a shipping label** (`cancel-a-label`). It shows the days left for each, and makes the right one in the same step.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Outside warehouse (3PL) orders | Which orders to hand over | The partner's answers | One for all | A connected partner | Good, cards |
 | Request stock from another shop | Who to ask, how many | The other shop | Two | Somebody who answers | Good, one screen |
 | Suggested shipping plan (split by location) | When it arrives | Stock in all places | One | Live stock per place | Good |
+| Cancel a shipping label | Which labels to take back | Scans and the courier’s days | Two | A courier that takes labels back | Good |
 | Suggested stock transfers | Yes or no per product | Sales of the last weeks | One per route | Sales history per place | Good |
 | Pay duties now or on delivery | Pay now or at the door | The buyer | None or one | Both kinds of courier service | Good |
 | Partly refused delivery | What was taken, and why not | The customer at the door | One | Phone with a camera | Made for it |
@@ -79,17 +81,22 @@ See who has one, ask for it, and that shop says yes, fewer or no. Best for: Shop
 Pick an arrival day and a price. Each plan already says which place sends what. Best for: Shops with several places and an honest stock count in each. Avoid when: You ship from one place, or orders rarely need splitting.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/suggested-split.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/suggested-split.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/suggested-split-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/suggested-split.html)
 
-### 9. Suggested stock transfers (`suggested-transfers`)
+### 9. Cancel a shipping label (`cancel-a-label`)
+
+Unused labels with the days left to cancel. The money comes back, and a new label is made at once. Best for: Shops that buy labels in advance and sometimes print the wrong one. Avoid when: Your courier charges only when a parcel is scanned.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/cancel-a-label.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/cancel-a-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/cancel-a-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/cancel-a-label.html)
+
+### 10. Suggested stock transfers (`suggested-transfers`)
 
 It finds what runs out in one shop and lies still in another. You say yes. Best for: Three or more shops with the same products and a few weeks of sales. Avoid when: New shops without sales history, or products that are sold once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/suggested-transfers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/suggested-transfers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/suggested-transfers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/suggested-transfers.html)
 
-### 10. Pay duties now or on delivery (`choose-when-to-pay-duties`)
+### 11. Pay duties now or on delivery (`choose-when-to-pay-duties`)
 
 The buyer chooses: pay import charges now, or pay the courier more at the door. Best for: Countries where both work and buyers know how customs goes. Avoid when: You can always pay customs yourself: then do not ask, put it in the total.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/choose-when-to-pay-duties.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/choose-when-to-pay-duties.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/choose-when-to-pay-duties-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/choose-when-to-pay-duties.html)
 
-### 11. Partly refused delivery (`refused-at-the-door`)
+### 12. Partly refused delivery (`refused-at-the-door`)
 
 Count what the customer takes at the door; the rest gets a reason, a photo and a credit. Best for: Own drivers and deliveries that are checked at the door: furniture, food, building supplies, wholesale. Avoid when: Couriers leave parcels without a check. Then it is a return.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/refused-at-the-door.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/refused-at-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/refused-at-the-door-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/refused-at-the-door.html)
@@ -110,9 +117,11 @@ Count what the customer takes at the door; the rest gets a reason, a photo and a
 - Putting refused goods straight back on sale. Broken ones go to checking first.
 - Comparing your count with the partner's from another hour. Compare both at the same time of day.
 - "Handed over" shown as "sent". The partner can still refuse.
+- Cancelling a label and sending the parcel with it anyway. Say that the printed one has to go.
+- Paying for labels that nobody used, because the last day to cancel is shown nowhere.
 
 ## Often used with it
 
-[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Stock dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Freight quotes and load tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md), [Returns and claims to suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/supplier-returns.md), [Customs declarations, goods codes and import duty](https://mj1618.github.io/handfeel-ux-atlas/index/types/customs-declarations.md), [Barcode and label printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md)
+[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Stock dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Barcode and label printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md), [Freight quotes and load tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md), [Returns and claims to suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/supplier-returns.md), [Customs declarations, goods codes and import duty](https://mj1618.github.io/handfeel-ux-atlas/index/types/customs-declarations.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=shipments. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.json

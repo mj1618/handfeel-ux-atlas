@@ -3,7 +3,7 @@
  "name": "Booking details forms and widgets",
  "section": "calendar-booking",
  "job": "Give the last details and finish a booking, also from somebody else’s website.",
- "summary": "The form after a time was chosen: new, known, for others, for groups, for car hire; and widgets for a website.",
+ "summary": "The form after a time was chosen: new, known, for others, groups, car hire, fetch and return; and website widgets.",
  "usefulness": 54,
  "aka": [
   "booking form",
@@ -30,7 +30,14 @@
   "rental car booking",
   "vehicle rental booking",
   "young driver fee",
-  "add a driver"
+  "add a driver",
+  "laundry pickup",
+  "laundry booking",
+  "dry cleaning booking",
+  "pickup and delivery",
+  "pick-up and return",
+  "collection and delivery slots",
+  "repair pick-up"
  ],
  "tags": [
   "booking",
@@ -76,6 +83,11 @@
    "if": "Age or a licence decides what can be hired, and at what price",
    "use": "driver-first",
    "because": "Asked first, it takes away wrong prices and a refusal at the desk."
+  },
+  {
+   "if": "You fetch something, work on it and bring it back",
+   "use": "fetch-and-bring-back",
+   "because": "The return depends on the pick-up and the service. One form keeps the two in step."
   }
  ],
  "compare": {
@@ -135,6 +147,13 @@
     "About 9",
     "Questions before the first car",
     "Medium: rules for each car"
+   ],
+   "fetch-and-bring-back": [
+    "Its own page, with both times",
+    "An amount, no names",
+    "1 to 5",
+    "A price that is only estimated",
+    "Medium: working days, two routes"
    ]
   }
  },
@@ -162,7 +181,9 @@
   "A pop-up that opens by itself, or that forgets everything when somebody presses beside it.",
   "Rules about cancelling shown only after booking. Put price and rule under the button.",
   "Asking for all names of a group before the places are held. Nobody has them yet, so nobody books.",
-  "A daily price that grows at the last step because the driver is 23. Ask the age before the first price."
+  "A daily price that grows at the last step because the driver is 23. Ask the age before the first price.",
+  "A return time that silently moves when the service is changed. Say from when, to when and why.",
+  "One exact price before anything is weighed. Give a range, and ask before going over it."
  ],
  "usedIn": [
   "booking-screen",
@@ -181,7 +202,8 @@
   "transactional-emails",
   "group-bookings",
   "booking-extras",
-  "traveller-details"
+  "traveller-details",
+  "local-business-pages"
  ],
  "sources": [
   {
@@ -253,6 +275,30 @@
    "url": "https://avis.co.uk/under-25-car-hire",
    "publisher": "Avis",
    "howUsed": "Youngest age, a year with a licence, car groups closed to drivers under 25 and a daily charge that is part of the quoted price.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How Rinse works",
+   "url": "https://www.rinse.com/how-it-works/",
+   "publisher": "Rinse",
+   "howUsed": "Pick-up in a fixed evening window, services with different times, things left at the door.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How Laundryheap works",
+   "url": "https://www.laundryheap.com/how-it-works",
+   "publisher": "Laundryheap",
+   "howUsed": "Choose the times for collection and delivery in one booking, one bag for each service, move either of them later.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How it works",
+   "url": "https://poplin.co/how-it-works/",
+   "publisher": "Poplin",
+   "howUsed": "The time of the order and the service decide the return, prices by weight, large orders take a day longer.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -380,7 +426,7 @@
      "as": "alternative"
     },
     {
-     "ref": "booking-forms/driver-first",
+     "ref": "booking-forms/fetch-and-bring-back",
      "as": "alternative"
     }
    ],
@@ -1014,6 +1060,125 @@
     660
    ],
    "previewPhone": "web/calendar-booking/booking-forms/previews/group-number-first-phone.jpg"
+  },
+  {
+   "id": "fetch-and-bring-back",
+   "name": "Pick-up and return times",
+   "usefulness": 44,
+   "idea": "Two times in one booking: fetched and brought back. The service sets the earliest return.",
+   "bestFor": "Laundry, dry cleaning, repairs, bike and phone service, car washes that fetch, hire with delivery.",
+   "avoidWhen": "People bring it themselves, or nobody can say when it will be ready: then send a message when it is.",
+   "tradeoffs": {
+    "gains": [
+     "Both ends are fixed in one go",
+     "No return time that cannot be kept",
+     "The estimate says how the exact price comes about"
+    ],
+    "costs": [
+     "Two times to choose instead of one",
+     "The price is known only after weighing or counting"
+    ]
+   },
+   "seenIn": [
+    "Rinse",
+    "Laundryheap",
+    "Poplin"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "What is it: three services, each with how long it takes and the price for one",
+     "How much: bags or pieces",
+     "We fetch it: seven days, then three windows of two hours",
+     "We bring it back: one line with the earliest time, then days and windows",
+     "If nobody opens: leave it, ring, or a neighbour",
+     "Panel: both times on a line, the estimate from and to, what happens to the price, Book both times"
+    ],
+    "flow": [
+     "Wash and fold, today 6 to 8 pm and back tomorrow 6 to 8 pm are chosen already.",
+     "Change the service to dry cleaning: the return moves to the first day that works, and the line says from when and why.",
+     "Change the pick-up: the same.",
+     "Press Book both times. The next page has both, the estimate and what the text messages will say.",
+     "At the laundry it is weighed. If it costs more than the estimate, you are asked before they start."
+    ],
+    "behaviour": [
+     "Earliest return = pick-up plus the working days of the service, not before the same window. Closed days do not count.",
+     "As long as nobody touched the return, it follows the first possible one. A return somebody chose stays while it can be kept; if not, it moves and says “Moved from … : …”.",
+     "Days that do not work stay in view and say why: Too soon, Closed, Full.",
+     "The estimate is a range from the amount. It never turns into one false exact figure.",
+     "Above the range nothing starts without a yes. Bringing it back untouched is free.",
+     "Both times can be changed until an hour before the driver comes.",
+     "Windows of two hours, and a text when the driver is 15 minutes away."
+    ],
+    "states": [
+     "wash and fold (default)",
+     "dry cleaning, three pieces",
+     "return moved, with the reason",
+     "over New Year: closed days",
+     "booked",
+     "weighs more: asks first"
+    ],
+    "keyboard": [
+     "Arrows: from service to service",
+     "Tab: amount, days, windows, then the button",
+     "Enter or Space: takes a day or a window"
+    ],
+    "phone": "Services below each other, days in rows of four, windows across the width. Both times and the estimate stand right above the button.",
+    "a11y": [
+     "Days and windows are buttons that say when they are chosen or why they are off",
+     "The line about the return is a live region, so the move is read out",
+     "Both times are written in full in the panel"
+    ],
+    "copy": [
+     "“We fetch it” and “We bring it back”, not “Collection” and “Delivery slot”",
+     "“$27 to $36”, and how the exact price is found",
+     "“Moved from Tue 29 Dec, 6 to 8 pm: dry cleaning takes 2 working days”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The usual place. Book the same again takes one press"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The driver is 15 minutes away"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Fetch my washing tonight.” It answers with both times and asks for a yes"
+    }
+   ],
+   "alternatives": [
+    "slot-pickers",
+    "booking-forms/details-with-time-held",
+    "local-business-pages"
+   ],
+   "states": [
+    "default",
+    "dry-cleaning",
+    "return-moved",
+    "over-new-year",
+    "booked",
+    "weighs-more"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "booking",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/booking-forms/fetch-and-bring-back.html",
+   "preview": "web/calendar-booking/booking-forms/previews/fetch-and-bring-back.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/calendar-booking/booking-forms/previews/fetch-and-bring-back-phone.jpg"
   },
   {
    "id": "driver-first",

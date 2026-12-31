@@ -3,7 +3,7 @@
 
 Three to seven arrows in a row, one word each; press one to read what happens.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Slides, help pages and web pages that show how something goes.
@@ -72,3 +72,4 @@ The arrows stand below each other and point down, at full width. The details fol
 
 - [Numbered stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators/numbered-steps.md) in Step indicators and steppers: Numbered circles in a row, joined by a line: done, current and still to come.
 - [Flowchart maker with plus buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/flowchart-maker.md): Press a plus to add the next step; the chart arranges itself, down or across.
+- Alternative to [Fishbone diagram (cause and effect)](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/fishbone-causes.md): The problem is the head; possible causes hang on bones by kind, and the likely ones get checked.

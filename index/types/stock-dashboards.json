@@ -3,7 +3,7 @@
  "name": "Stock dashboards",
  "section": "dashboards",
  "job": "See what runs out, what lies too long and what to order.",
- "summary": "Overview, low stock, value by place, today in the warehouse and slow stock.",
+ "summary": "Overview, low stock, value by place, today in the warehouse, slow stock, and what was lost and why.",
  "usefulness": 39,
  "aka": [
   "inventory dashboard",
@@ -18,7 +18,15 @@
   "dead stock report",
   "slow-moving stock",
   "days of inventory",
-  "fulfilment dashboard"
+  "fulfilment dashboard",
+  "waste report",
+  "shrinkage report",
+  "stock loss report",
+  "inventory shrinkage",
+  "write-off report",
+  "wastage report",
+  "goods and waste report",
+  "stock adjustments by reason"
  ],
  "tags": [
   "stock",
@@ -30,7 +38,10 @@
   "picking",
   "packing",
   "supplier",
-  "multi-location"
+  "multi-location",
+  "waste",
+  "shrinkage",
+  "loss"
  ],
  "decide": [
   {
@@ -57,6 +68,11 @@
    "if": "The shelves are full but sales are not, or the year is closing",
    "use": "slow-stock-ageing",
    "because": "It finds the money that has not moved for months and asks for one decision per product."
+  },
+  {
+   "if": "Goods break, go off or disappear, and you want to know what to tackle first",
+   "use": "thrown-away-and-why",
+   "because": "It adds up what is gone by reason and by product, beside the weeks before. Not tested yet."
   }
  ],
  "compare": {
@@ -102,6 +118,13 @@
     "The last year and more",
     "Mark down, move, send back",
     "Once a month"
+   ],
+   "thrown-away-and-why": [
+    "What did we lose, and why?",
+    "Money lost, against before",
+    "The last 4 and 12 weeks",
+    "Find the cause, read the notes",
+    "Every week or month"
    ]
   }
  },
@@ -123,7 +146,8 @@
   "Value without saying whether it is cost or sales price",
   "Average days of stock for the whole business: it hides that half is out and half lies for years",
   "Slow stock without a decision, so the same list comes back every month",
-  "Counts that are hours old and do not say so"
+  "Counts that are hours old and do not say so",
+  "“Other” as the largest reason. Offer five or six reasons and ask for a note."
  ],
  "usedIn": [
   "stock-control",
@@ -136,7 +160,8 @@
   "order-handling",
   "trend-charts",
   "stat-tiles",
-  "collection-editors"
+  "collection-editors",
+  "expiring-and-blocked-stock"
  ],
  "sources": [
   {
@@ -184,6 +209,22 @@
    "url": "https://redrock.helpjuice.com/en_US/whs-warehouse/warehouse-dashboard-overview",
    "publisher": "Red Rock",
    "howUsed": "To receive, to pick and to deliver as the scoreboards of a warehouse.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Scrap inventory",
+   "url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/scrap_inventory.html",
+   "publisher": "Odoo",
+   "howUsed": "Writing goods off with a quantity, a place and a scrap reason, and the list of all scrapped products",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Shrinkage (accounting)",
+   "url": "https://en.wikipedia.org/wiki/Shrinkage_(accounting)",
+   "publisher": "Wikipedia",
+   "howUsed": "The usual causes of lost stock, and loss given as a share of sales",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -541,6 +582,118 @@
    "previewPhone": "web/dashboards/stock-dashboards/previews/warehouse-day-phone.jpg"
   },
   {
+   "id": "thrown-away-and-why",
+   "name": "Waste and loss report by reason",
+   "usefulness": 35,
+   "idea": "What was broken, returned, missing or stolen, in money, by reason or product, against the 4 weeks before.",
+   "bestFor": "Shops, warehouses, kitchens and pharmacies that book every loss with a reason.",
+   "avoidWhen": "Losses are only found at the yearly count. Then there is one reason, “missing”, and nothing to compare.",
+   "tradeoffs": {
+    "gains": [
+     "The reason that grew is named in the first sentence",
+     "The same losses by reason and by product, one press apart",
+     "Goes down to the single entry with its note"
+    ],
+    "costs": [
+     "Only as good as the reasons people book",
+     "What is stolen turns up late, as “missing at the count”",
+     "Says nothing about stock that is still there"
+    ]
+   },
+   "seenIn": [
+    "Odoo scrap orders with a scrap reason",
+    "Shopify inventory adjustment reports"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: the sum lost in the last 4 weeks. Under it one line: more or less than before, which reason grew most and by which product, and the loss as a share of what was sold",
+     "Place: all, or one of them",
+     "Left: bars, with a switch By reason or By product. A thin line on each bar marks the 4 weeks before. The sum and the sum before stand at the right",
+     "Right: 12 columns for 12 weeks, the last 4 in colour",
+     "Below: the list of the other kind, products for a reason or reasons for a product, with units, lost, and lost before. Each opens to its entries: day, units, place, note"
+    ],
+    "flow": [
+     "Read the title: what was lost and what grew",
+     "Press a reason: the weeks and the list below keep only that",
+     "Open a product to read the notes, such as “Shelf 4 again”",
+     "Switch to By product to see which goods cost most",
+     "Press the same bar again, or Show all, to go back"
+    ],
+    "behaviour": [
+     "Everything is at cost, and says so",
+     "Dearest first, in the bars and in the list",
+     "A sum is red with “up from” when it grew by half and by more than $100",
+     "By product shows the 6 dearest and one line for the rest",
+     "A choice opens its dearest row by itself",
+     "The place filters everything, the share of sales as well",
+     "The line under the title names a reason only when the sum went up"
+    ],
+    "states": [
+     "Default: all places, by reason",
+     "By product: the 6 dearest products",
+     "One reason: only what broke, dearest product open",
+     "One shop: the City shop",
+     "Nothing lost: what will turn up here"
+    ],
+    "keyboard": [
+     "Up and down: move between the bars",
+     "Enter or Space: choose a bar, open a row",
+     "Left and right: By reason, By product"
+    ],
+    "phone": "Bars go under their names. The list shows product, units and sum; the entry shows day and units, then place and note below.",
+    "a11y": [
+     "Bars are buttons with name and both sums in their text",
+     "The 12 columns have one label with all sums",
+     "The list is announced when the choice changes"
+    ],
+    "copy": [
+     "“$1,628 of stock was lost in 4 weeks”",
+     "Reasons as people say them: “Broken here”, “Missing at the count”",
+     "“up from $252”, never only an arrow"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Book a loss where it happens: scan, count, reason, photo. The report is read later"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "Once a week: the sum, the reason that grew, and its first product"
+    }
+   ],
+   "alternatives": [
+    "stock-control",
+    "expiring-and-blocked-stock",
+    "stock-dashboards/slow-stock-ageing"
+   ],
+   "states": [
+    "default",
+    "by-product",
+    "one-reason",
+    "one-shop",
+    "nothing-lost"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics",
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/stock-dashboards/thrown-away-and-why.html",
+   "preview": "web/dashboards/stock-dashboards/previews/thrown-away-and-why.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/dashboards/stock-dashboards/previews/thrown-away-and-why-phone.jpg"
+  },
+  {
    "id": "slow-stock-ageing",
    "name": "Slow stock and stock ageing",
    "usefulness": 34,
@@ -637,7 +790,12 @@
     "logistics",
     "accounting"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "stock-dashboards/thrown-away-and-why",
+     "as": "alternative"
+    }
+   ],
    "path": "web/dashboards/stock-dashboards/slow-stock-ageing.html",
    "preview": "web/dashboards/stock-dashboards/previews/slow-stock-ageing.jpg",
    "previewSize": [

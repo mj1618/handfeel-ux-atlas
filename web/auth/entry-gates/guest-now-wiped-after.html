@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest session, wiped at the end</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 8px 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar nav { display: flex; gap: 20px; flex: 1; } .bar nav a { color: var(--text-muted); text-decoration: none; padding: 6px 4px; } .bar nav a:hover { color: var(--text); } .bar__end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; white-space: nowrap; } .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .gate { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 24px; padding: 32px 20px; } .gate[hidden] { display: none; }
+  .card { width: 100%; max-width: 440px; padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); display: grid; gap: 20px; } .card > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } h1 + p { margin: 6px 0 0; } p { text-wrap: pretty; } .card p { margin: 0; } .card h1 + p { margin-top: 6px; color: var(--text-muted); }
+  h1:focus-visible { outline: none; }
+  .stack { display: grid; gap: 10px; } .stack .ui-btn { justify-content: center; }
+  @media (max-width: 860px) { .bar nav { display: none; } } @media (max-width: 640px) { .bar { padding: 8px 16px; } .gate { padding: 20px 16px; align-content: start; } .card { padding: 24px 20px; } }
+  .card { max-width: 480px; } .set { display: grid; gap: 20px; } .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 0; border-block: 1px solid var(--line); } .ways h2 { margin: 0 0 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .ways ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; } .ways li { display: flex; gap: 8px; align-items: flex-start; line-height: 20px; } .ways li svg { flex: none; margin-top: 2px; color: var(--text-muted); } .set .ui-segment { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .grp { display: grid; gap: 8px; } .grp > span:first-child { font-weight: var(--fw-medium); }
+  /* the mark that never goes away while a guest is here */
+  .tab { min-height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr); background: var(--surface); } .mark { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 20px; background: var(--strong); color: var(--on-strong); } .mark p { margin: 0 auto 0 0; } .mark b { font-weight: var(--fw-strong); } .mark svg { flex: none; } .mark.is-late { background: color-mix(in oklab, var(--warn) 30%, var(--surface)); color: var(--text); }
+  .in { max-width: 860px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 24px; align-content: start; } .in > p { margin: -16px 0 0; color: var(--text-muted); } .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; } .apps button { display: grid; justify-items: center; gap: 10px; width: 100%; padding: 20px 8px 16px; border: 1px solid var(--line-press); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .apps button:hover { background: var(--wash-1); } .apps .ui-icon { width: 32px; height: 32px; } .apps small { color: var(--text-muted); }
+  .left { margin: 0; padding: 0; list-style: none; } .left li { display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid var(--line); } .left li:first-child { border-top: 1px solid var(--line); } .left li > svg { flex: none; color: var(--text-muted); } .left li > span:nth-child(2) { flex: 1; min-width: 0; }
+  .pin { display: grid; justify-items: center; gap: 14px; } .pin .ui-input--code { width: 190px; height: 56px; font-size: 26px; } .pin p { margin: 0; text-align: center; } .pin .ui-error { min-height: 20px; }
+  @media (max-width: 640px) { .mark { padding: 8px 12px 8px 16px; } .mark.is-late p { flex: 1 0 calc(100% - 40px); } .in { padding: 20px 16px 40px; } .apps { grid-template-columns: 1fr 1fr; } .set .many { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="end" aria-labelledby="et"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="et">End and wipe this session?</h2></div><div class="ui-dialog__body" id="eb"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep using it</button><button class="ui-btn ui-btn--danger" data-ui-close="wipe">End and wipe</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="ask" aria-labelledby="at"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="at">Priya’s PIN</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="pin"><p id="ah"></p><input class="ui-input ui-input--code" id="pp" type="password" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="PIN, 4 digits" aria-describedby="ah pe"><p class="ui-error" id="pe" role="alert"></p><p class="ui-help">In this demo the PIN is 4281</p></div></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('#app');
+const BRAND = '<span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21c4-10 12-10 16 0M12 21c2-5 6-5 8 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Pellmere</span>';
+let timers = []; const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+/* One step at a time. The focus goes to its title, and a double press does not choose on the next step. */
+const go = (html, focus = true) => { timers.forEach(clearTimeout); timers = []; app.innerHTML = html; scrollTo(0, 0); if (focus) { $('h1', app)?.focus(); ui.settle(app); } };
+const E = ui.escape, APPS = { films: ['Films', 'video'], web: ['Web', 'globe'], notes: ['Notes', 'edit'], games: ['Games', 'apps'] };
+let one, only, mins, left, note, ticket, mail, where, sent, clock = 0, late = false;
+const things = () => [ticket && ['file', 'Boarding pass.pdf', 'Downloaded', 'ticket'], note.trim() && ['edit', 'A note', E(note.trim().slice(0, 40)), 'note'], mail && ['mail', 'Your mail', 'Signed in at post.example', '']].filter(Boolean);
+/* the owner sets it up: what is open, what stays shut, and when it ends */
+function start_(focus) {
+  clearInterval(clock); const li = (l, i) => l.map(t => `<li>${ui.icon(i, 'sm')}<span>${t}</span></li>`).join('');
+  go(`<main class="gate">${BRAND}<div class="card"><div><h1 tabindex="-1">Let a guest use this tablet</h1><p>They start with a clean tablet. At the end everything they did is wiped.</p></div><div class="set">
+    <div class="grp"><span id="w1">They may use</span><span class="ui-segment" role="group" aria-labelledby="w1" id="one"><button type="button" data-value="all" aria-pressed="${!one}">All apps</button><button type="button" data-value="one" aria-pressed="${one}">One app only</button></span></div>
+    <div id="what"></div>
+    <div class="grp"><span id="w2">Ends by itself after</span><span class="ui-segment many" role="group" aria-labelledby="w2" id="mins">${[[30, '30 min'], [60, '1 hour'], [180, '3 hours'], [0, 'Never']].map(([v, n]) => `<button type="button" data-value="${v}" aria-pressed="${v === mins}">${n}</button>`).join('')}</span></div>
+    <div class="stack"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="begin">Start guest session</button></div></div></div></main>`, focus);
+  const what = () => { $('#what').innerHTML = one ? `<div class="ui-field"><label class="ui-label" for="oa">App</label><span class="ui-select"><select id="oa">${Object.entries(APPS).map(([k, a]) => `<option value="${k}"${k === only ? ' selected' : ''}>${a[0]}</option>`).join('')}</select></span><p class="ui-help">It fills the screen. Leaving it needs your PIN.</p></div>` : `<div class="ways"><div><h2>Open</h2><ul>${li(['Films and games', 'The web', 'Notes'], 'check')}</ul></div><div><h2>Locked</h2><ul>${li(['Your photos and mail', 'Buying anything', 'Settings'], 'lock')}</ul></div></div>`; const s = $('#oa'); if (s) s.onchange = () => { only = s.value; }; }; what();
+  $('#one').addEventListener('ui:change', e => { one = e.detail.value === 'one'; what(); }); $('#mins').addEventListener('ui:change', e => { mins = +e.detail.value; });
+}
+function begin(focus = true) { left = mins * 60; note = ''; ticket = mail = false; sent = new Set(); late = false; where = one ? only : 'home'; screen_(focus); }
+const span = () => !mins ? 'Everything is wiped when you end it' : `Wiped in ${left > 90 ? Math.ceil(left / 60) + ' min' : left + ' s'}`;
+function mark() { const m = $('.mark', app); if (!m) return; late = !!mins && left <= 300; m.classList.toggle('is-late', late); $('#left').textContent = span(); $('[data-do="more"]', m).hidden = !late; }
+function run() { clearInterval(clock); clock = setInterval(() => { if (!mins || $('dialog[open]')) return; left--; if (left === 300) ui.say('This guest session is wiped in 5 minutes'); if (left <= 0) return wiped('The time was over'); mark(); }, 1000); }
+const VIEW = {
+  home: () => `<h1 tabindex="-1">Hello, guest</h1><p>This is Priya’s tablet. Nothing of hers is open to you, and nothing of yours stays.</p><ul class="apps">${Object.entries(APPS).map(([k, a]) => `<li><button type="button" data-app="${k}">${ui.icon(a[1])}<span>${a[0]}</span></button></li>`).join('')}</ul>${things().length ? `<div class="grp"><span>Yours, until the end</span><ul class="left">${things().map(t => `<li>${ui.icon(t[0])}<span class="ui-two"><span>${t[1]}</span><small>${t[2]}</small></span></li>`).join('')}</ul></div>` : ''}`,
+  films: () => `<h1 tabindex="-1">Films</h1><p>A clean start: no list, no history, and buying is off.</p><ul class="apps">${['Two Trains North', 'Harbour Kitchen', 'Otter School'].map(f => `<li><button type="button" data-film="${f}">${ui.icon('play')}<span>${f}</span></button></li>`).join('')}</ul>`,
+  games: () => `<h1 tabindex="-1">Games</h1><p>Scores are gone at the end.</p><ul class="apps">${['Word Ladder', 'Four in a Row'].map(f => `<li><button type="button" data-film="${f}">${ui.icon('play')}<span>${f}</span></button></li>`).join('')}</ul>`,
+  notes: () => `<h1 tabindex="-1">Notes</h1><div class="ui-field"><label class="ui-label" for="nt">Your note</label><textarea class="ui-textarea" id="nt" rows="6">${E(note)}</textarea></div>`,
+  web: () => `<h1 tabindex="-1">Web</h1><ul class="left"><li>${ui.icon('mail')}<span class="ui-two"><span>post.example</span><small>${mail ? 'Signed in' : 'Your mail'}</small></span><button type="button" class="ui-btn" data-do="mail">${mail ? 'Sign out' : 'Sign in'}</button></li><li>${ui.icon('file')}<span class="ui-two"><span>Boarding pass.pdf</span><small>${ticket ? 'On this tablet until the end' : 'fly.example, 62 KB'}</small></span>${ticket ? '<span class="ui-status ui-status--done">Downloaded</span>' : '<button type="button" class="ui-btn" data-do="ticket">Download</button>'}</li></ul>`,
+};
+function screen_(focus = true) {
+  go(`<div class="tab"><div class="mark" role="region" aria-label="Guest session">${ui.icon('user')}<p><b>Guest session</b> <span id="left"></span></p><button type="button" class="ui-btn" data-do="more" hidden>More time</button><button type="button" class="ui-btn" data-do="end">${one ? 'Leave' : 'End'}</button></div><div class="ui-small">${!one && where !== 'home' ? `<button type="button" class="ui-btn ui-btn--ghost" data-app="home" style="margin:8px 8px 0">${ui.icon('arrow-left')}All apps</button>` : ''}</div><main class="in">${VIEW[where]()}</main></div>`, focus);
+  const n = $('#nt'); if (n) n.oninput = () => { note = n.value; }; mark(); run();
+}
+function ending(by) {
+  const l = things(); $('#eb').innerHTML = l.length ? `<p style="margin:0 0 12px">This goes for good. Send yourself what you need first.</p><ul class="left">${l.map(t => `<li>${ui.icon(t[0])}<span class="ui-two"><span>${t[1]}</span><small>${t[3] ? t[2] : 'You are signed out'}</small></span>${t[3] ? sent.has(t[3]) ? '<span class="ui-status ui-status--done">Sent</span>' : `<button type="button" class="ui-btn ui-btn--sm" data-send="${t[3]}">Send to me</button>` : ''}</li>`).join('')}</ul>` : '<p style="margin:0">You saved nothing. What you opened and searched is forgotten.</p>'; if (!$('#end').open) ui.open('end', by); }
+function wiped(why = '') { clearInterval(clock); $$('dialog[open]').forEach(d => d.close()); const l = things(); note = ''; ticket = mail = false;
+  go(`<main class="gate">${BRAND}<div class="card" style="text-align:center;justify-items:center">${ui.icon('check-circle').replace('ui-icon', 'ui-icon big')}<div><h1 tabindex="-1">Everything is wiped</h1><p>${why ? why + '. ' : ''}${l.length ? `${l.length === 1 ? '1 thing' : l.length + ' things'} and all pages visited are gone from this tablet.` : 'All pages visited are gone from this tablet.'}</p></div><div class="stack" style="justify-self:stretch"><button type="button" class="ui-btn ui-btn--lg" data-do="again">Another guest</button><button type="button" class="ui-btn ui-btn--lg ui-btn--ghost" data-do="owner">${ui.icon('lock')}I am Priya</button></div></div></main>`); $('.big')?.setAttribute('style', 'width:44px;height:44px;color:var(--good)'); }
+/* Ten minutes without a touch: the next person must not find the things of the one before. */
+function still(focus) { clearInterval(clock); go(`<main class="gate">${BRAND}<div class="card"><div><h1 tabindex="-1">Is it still you?</h1><p>Nobody has touched this tablet for 10 minutes.</p></div><div class="stack"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="over">Start over</button><button type="button" class="ui-btn ui-btn--lg" data-do="on">Yes, carry on</button></div><p class="ui-small ui-muted">Starting over wipes what the last guest did.</p></div></main>`, focus); }
+let then = null; const pin = (text, by, fn) => { then = fn; $('#ah').textContent = text; $('#pp').value = ''; $('#pe').textContent = ''; ui.open('ask', by); $('#pp').focus(); };
+$('#pp').addEventListener('input', e => { const p = e.target; p.value = p.value.replace(/\D/g, ''); $('#pe').textContent = ''; if (p.value.length < 4) return; if (p.value === '4281') { ui.close('ask'); setTimeout(then, 0); } else { p.value = ''; $('#pe').textContent = 'Wrong PIN. Try again.'; } });
+$('#end').addEventListener('close', () => { if ($('#end').returnValue === 'wipe') wiped(); $('#end').returnValue = ''; });
+$('#eb').addEventListener('click', e => { const b = e.target.closest('[data-send]'); if (!b) return; sent.add(b.dataset.send); ending(); $('#end .ui-dialog__foot button').focus(); ui.say('Sent to your mail'); });
+app.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.app) { where = d.app; screen_(); } if (d.film) ui.toast(`${d.film} plays. It is not kept in a history.`);
+  ({ begin: () => begin(), mail: () => { mail = !mail; screen_(); }, ticket: () => { ticket = true; screen_(); }, end: () => one ? pin(`To leave ${APPS[only][0]} and wipe the session.`, b, () => wiped()) : ending(b), more: () => pin('For 30 more minutes.', b, () => { left += 1800; mark(); ui.toast('30 more minutes'); $('[data-do="end"]').focus(); }), again: () => start_(true), over: () => { begin(); ui.toast('The last guest’s things are wiped'); }, on: () => screen_(), owner: () => pin('To open your own things.', b, () => { start_(true); ui.toast('Your own tablet, as you left it. In this demo it starts again.'); }) })[d.do]?.(); });
+document.addEventListener('ui:state', () => { const s = ui.state; $$('dialog[open]').forEach(d => d.close()); clearInterval(clock); one = s === 'one-app'; only = 'films'; mins = 60; note = ''; ticket = mail = false; sent = new Set(); if (s === 'default') return start_(false); if (s === 'one-app') return begin(false); begin(false); if (s === 'guest-at-work' || s === 'ending' || s === 'five-minutes-left' || s === 'wiped' || s === 'still-you') { ticket = mail = true; note = 'Gate 14, bus at 4:20'; left = s === 'five-minutes-left' ? 299 : 2520; screen_(false); } if (s === 'still-you') still(false); if (s === 'wiped') { wiped(); document.activeElement.blur(); } if (s === 'ending') setTimeout(() => ending($('[data-do="end"]')), 0); });
+</script>
+</body>
+</html>

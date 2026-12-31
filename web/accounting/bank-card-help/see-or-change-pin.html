@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See, change or unlock the card PIN</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+h1, h2, p { margin: 0; overflow-wrap: anywhere; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; }
+.page { max-width: 420px; width: 100%; margin-inline: auto; gap: var(--sp-5); } .page > * { min-width: 0; } .stack { display: grid; gap: var(--sp-2); } .mid { text-align: center; }
+.plastic { display: grid; align-content: space-between; aspect-ratio: 1.586; padding: 18px 20px; border-radius: 14px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; } .plastic > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; } .plastic .no { font-size: 18px; letter-spacing: 1.2px; } .plastic .no.pin { justify-content: center; font-size: 56px; line-height: 64px; letter-spacing: .3em; margin-right: -.3em; font-weight: var(--fw-strong); }
+.plastic.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.left { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .left i { display: block; height: 100%; background: var(--accent); }
+.how { margin: 0; padding: 0; list-style: none; counter-reset: a; display: grid; gap: var(--sp-3); } .how li { counter-increment: a; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: start; } .how li::before { content: counter(a); font-weight: var(--fw-strong); } .works { display: grid; gap: 4px; } .ui-segment { width: 100%; } .ui-segment button { flex: 1; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+</style>
+</head>
+<body>
+<main class="ui-page page"><div class="stack mid"><h1 id="h" tabindex="-1"></h1><p id="lead" class="ui-muted"></p></div><div id="card" class="stack"></div><div id="part"></div><p class="ui-small ui-muted mid">Example data. Any six digits work as the passcode, except 000000.</p></main>
+<script>
+const $ = s => document.querySelector(s), ic = (n, s) => ui.icon(n, s), SECS = 10;
+let pin = '7305', st = 'home', next = 'show', blocked = false, tries = 0, where = 'app', left = 0, end = 0, tick, proven = 0, byMachine = false;
+const T = { home: () => blocked ? ['Your PIN is blocked', 'It was typed wrong three times. The card itself is fine.'] : ['Card PIN', 'For shops and cash machines'], prove: () => ['Is it you?', { show: 'Type your app passcode to see the PIN.', unlock: 'Type your app passcode to unlock the PIN.', change: 'Type your app passcode to change the PIN.' }[next]], shown: () => ['This is your PIN', 'Look around first. Nobody at the bank will ever ask for it.'], change: () => ['Choose a new PIN', 'For your card ending 4471'], changed: () => ['Your PIN is changed', 'One step is left, so the card learns it too.'], unlocked: () => ['Your PIN is unlocked', 'It is the same PIN as before.'] };
+const steps = l => `<ol class="how">${l.map(x => `<li><span>${x}</span></li>`).join('')}</ol>`;
+const field = (id, label, n, hint) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-control"><input class="ui-input ui-input--code" id="${id}" type="password" inputmode="numeric" autocomplete="off" maxlength="${n}" aria-describedby="${id}-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="${id}" aria-label="Show what you type"><i data-ui-icon="eye"></i></button></div><p class="ui-help" id="${id}-h">${hint || ''}</p><p class="ui-error" id="${id}-e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>`;
+function draw(move) {
+  const [h, l] = T[st](); $('#h').textContent = h; $('#lead').textContent = l; const shown = st === 'shown';
+  $('#card').hidden = st === 'change' || st === 'prove'; $('#card').innerHTML = `<div class="plastic${blocked ? ' is-off' : ''}"><div><b>Everyday card</b><span>${blocked ? 'PIN blocked' : ''}</span></div>${shown ? `<div class="no pin" id="pin" aria-label="PIN ${[...pin].join(' ')}">${pin}</div>` : '<div class="no">•••• 4471</div>'}<div><span>Hannah Cole</span><span>${shown ? 'Ending 4471' : '09/29'}</span></div></div>${shown ? `<div class="left"><i id="bar"></i></div><p class="mid ui-num" id="secs"></p>` : ''}`;
+  $('#part').innerHTML = {
+    home: () => blocked ? `<div class="ui-stack"><div class="stack"><button class="ui-btn ui-btn--primary ui-btn--xl" data-do="unlock">Unlock PIN</button><button class="ui-btn ui-btn--xl" data-do="show">I forgot it, show it to me</button></div><div class="works"><b>Still works</b><p class="ui-muted">Tapping for small amounts, paying online, paying with your phone</p></div></div>` : `<div class="stack"><button class="ui-btn ui-btn--primary ui-btn--xl" data-do="show">${ic('eye')}Show my PIN</button><button class="ui-btn ui-btn--xl" data-do="change">Change PIN</button></div>`,
+    prove: () => `<form class="ui-stack" id="f" novalidate>${field('pass', 'App passcode, 6 digits', 6, 'The one you open this app with, not the card PIN')}<div class="stack"><button class="ui-btn ui-btn--primary ui-btn--xl">Continue</button><button class="ui-btn ui-btn--ghost ui-btn--xl" type="button" data-do="home">Back</button></div></form>`,
+    shown: () => `<div class="stack"><button class="ui-btn ui-btn--primary ui-btn--xl" data-do="hide">Hide now</button><button class="ui-btn ui-btn--xl" data-do="longer">10 more seconds</button></div>`,
+    change: () => `<div class="ui-stack"><span class="ui-segment" role="group" aria-label="Where to change it"><button type="button" aria-pressed="${where === 'app'}" data-value="app">Here</button><button type="button" aria-pressed="${where !== 'app'}" data-value="atm">At a cash machine</button></span>${where === 'app' ? `<form class="ui-stack" id="f" novalidate>${field('p1', 'New PIN, 4 digits', 4, 'Not 1234, not four the same, not your year of birth')}${field('p2', 'The same again', 4)}<div class="stack"><button class="ui-btn ui-btn--primary ui-btn--xl">Change PIN</button><button class="ui-btn ui-btn--ghost ui-btn--xl" type="button" data-do="home">Cancel</button></div></form>` : `${steps(['Put the card into any machine of this bank and type the PIN you have now', 'Choose “PIN services”, then “Change PIN”', 'Type the new one twice. It works at once, everywhere'])}<div class="stack"><button class="ui-btn ui-btn--xl" data-do="show">I do not know the PIN I have now</button><button class="ui-btn ui-btn--ghost ui-btn--xl" data-do="home">Back</button></div>`}</div>`,
+    changed: () => `<div class="ui-stack">${steps(['Go to any cash machine', 'Put the card in and type the <b>new</b> PIN', 'Look at the balance. That is all it takes'])}<p class="ui-muted">Until then, shops may still ask for the old PIN. Tapping and paying online go on as before.</p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-do="home">Done</button></div>`,
+    unlocked: () => `<div class="ui-stack">${steps(['Go to any cash machine', 'Put the card in and type your PIN once', 'After that it works in shops again'])}<div class="stack"><button class="ui-btn ui-btn--primary ui-btn--xl" data-do="home">Done</button><button class="ui-btn ui-btn--xl" data-do="show">Show my PIN first</button></div></div>` }[st]();
+  clearInterval(tick); if (shown) { end = Date.now() + SECS * 1000; time(); tick = setInterval(time, 200); }
+  if (move) { ui.settle($('#part')); const f = $('#f input'); f ? f.focus() : $('#h').focus(); ui.say(`${h}. ${shown ? `It is shown for ${SECS} seconds` : l}`); }
+}
+function time() { left = Math.max(0, (end - Date.now()) / 1000); if (!left) return hide('The PIN is hidden again'); const s = Math.ceil(left); $('#bar').style.width = Math.min(100, left / SECS * 100) + '%'; if ($('#secs').dataset.s !== '' + s) { $('#secs').dataset.s = s; $('#secs').textContent = `Hidden in ${s} ${s === 1 ? 'second' : 'seconds'}`; } }
+const go = s => { st = s; draw(1); }, hide = t => { if (st !== 'shown') return; clearInterval(tick); go('home'); if (t) ui.toast(t); };
+/* the app stays sure that it is you for two minutes */
+const ask = w => { next = w; Date.now() - proven < 12e4 ? done() : go('prove'); };
+function done() { if (next === 'unlock') { blocked = false; go('unlocked'); } else go(next === 'show' ? 'shown' : 'change'); }
+const bad = (id, t) => { const i = $('#' + id), e = $(`#${id}-e`); e.hidden = !t; e.lastElementChild.textContent = t || ''; t ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); if (t) i.focus(); return !!t; };
+$('#part').addEventListener('input', e => { const i = e.target; if (/\D/.test(i.value)) i.value = i.value.replace(/\D/g, ''); bad(i.id, ''); });
+$('#part').addEventListener('ui:change', e => { if (e.detail?.value === 'app' || e.detail?.value === 'atm') { where = e.detail.value; draw(); $('.ui-segment [aria-pressed="true"]').focus(); } });
+$('#part').addEventListener('submit', e => { e.preventDefault(); if (st === 'prove') { const v = $('#pass').value; if (v.length < 6) return bad('pass', `${6 - v.length === 6 ? 'Type the 6 digits' : `${6 - v.length} more ${v.length === 5 ? 'digit' : 'digits'}`}`); if (v === '000000') { tries++; $('#pass').value = ''; return bad('pass', tries < 3 ? `That is not your passcode. ${3 - tries} ${tries === 2 ? 'try' : 'tries'} left` : 'Too many tries. Sign in to the app again'); } tries = 0; proven = Date.now(); return done(); }
+  const a = $('#p1').value, b = $('#p2').value; if (a.length < 4) return bad('p1', 'A PIN has 4 digits'); if (/^(\d)\1{3}$/.test(a) || '01234567890'.includes(a) || '09876543210'.includes(a)) return bad('p1', 'Too easy to guess. Choose digits that are not in a row or the same'); if (a === '1988') return bad('p1', 'That is your year of birth. Choose another'); if (a === pin) return bad('p1', 'That is the PIN you have now'); if (a !== b) return bad('p2', 'The two are not the same'); pin = a; blocked = false; go('changed'); });
+$('#part').addEventListener('click', e => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; if (d === 'home') go('home'); if (d === 'show' || d === 'unlock') ask(d); if (d === 'change') { where = 'app'; ask(d); } if (d === 'hide') hide(); if (d === 'longer') { end += 1e4; ui.say('10 more seconds'); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) hide('The PIN was hidden when you left'); });
+document.addEventListener('ui:state', () => { const s = ui.state; blocked = s === 'blocked'; where = s === 'at-a-machine' ? 'atm' : 'app'; st = { 'prove-it': 'prove', 'wrong-passcode': 'prove', 'pin-shown': 'shown', change: 'change', 'too-easy': 'change', 'at-a-machine': 'change', changed: 'changed', unlocked: 'unlocked' }[s] || 'home'; draw(); if (s === 'too-easy') { $('#p1').value = '1234'; bad('p1', 'Too easy to guess. Choose digits that are not in a row or the same'); } if (s === 'wrong-passcode') { tries = 1; bad('pass', 'That is not your passcode. 2 tries left'); } });
+</script>
+</body>
+</html>

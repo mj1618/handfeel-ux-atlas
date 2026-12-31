@@ -3,7 +3,7 @@
 
 One row per day; a bar from lowest to highest temperature, all on the same scale.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Side columns, travel and event pages, and any place where people ask which day is best.

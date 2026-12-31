@@ -3,7 +3,7 @@
 
 Choose colour, size and extras: the model and the price change while you look.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Furniture, bikes, kitchens, machines: anything made in versions.

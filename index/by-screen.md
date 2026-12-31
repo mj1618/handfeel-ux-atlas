@@ -13,7 +13,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - sign-in-page-designs (login page design; centered login form): extra-checks, landing-page-designs
 - sign-in-walls (Sign in to continue and guest access; login wall): permissions, dialogs
 - bot-checks (CAPTCHA; reCAPTCHA): extra-checks, calls-to-action
-- sign-in-messages (Sign-in messages: link sent, expired, locked, failed; check your email): extra-checks, transactional-emails, seats-licences
+- sign-in-messages (Sign-in messages: link sent, expired, locked, failed; check your email): extra-checks, transactional-emails, seats-licences, multi-step-forms
 - app-authorisation (Allow an app to use your account (OAuth consent); authorise application): integrations, connect-and-verify, permissions, ai-permissions, extra-checks, connected-app-access, send-money
 - entry-gates (Choices before you enter; age gate): switchers, language-region-pickers, identity-checks, id-number-fields, first-run, parental-controls
 
@@ -44,7 +44,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - home-health-readings (blood pressure log; HBPM): trend-charts, reminders, number-fields, stat-tiles
 - standalone-web-apps (Web apps without the browser around them; PWA window): back-and-history, share-dialogs
 - workout-tracking (Start, follow and finish a workout; run tracker): maps, year-in-review, social-posts
-- browser-warning-pages (Connection error and unsafe site warnings; this site can't be reached): in-between-pages, saving-changes, blocked-by-the-browser, sync-presence
+- browser-warning-pages (Connection error, unsafe site and unsafe program warnings; this site can't be reached): in-between-pages, saving-changes, blocked-by-the-browser, sync-presence
 - game-maps (world map; minimap): pan-and-zoom, touch-game-controls, skill-trees-and-game-shops
 
 ## Settings
@@ -73,11 +73,11 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - stock-dashboards (inventory dashboard; low stock report): stock-control, trend-charts, stat-tiles, collection-editors
 - social-dashboards (creator analytics; influencer dashboard): post-composers, social-posts, campaigns, stat-tiles, trend-charts, funnel-retention-charts
 - subscription-metrics (Subscription and sales figures; MRR): stat-tiles, chart-cards, funnel-retention-charts, subscription-changes
-- booking-reports (utilisation report; fill rate): team-schedulers, event-editors, queues-check-in, date-ranges
+- booking-reports (utilisation report; fill rate): team-schedulers, event-editors, queues-check-in, date-ranges, hotel-rates-and-rooms
 - daily-operations-dashboards (Clinic and restaurant dashboards; health care dashboard): rosters, till-and-table, queues-check-in, date-ranges
-- school-reports (school admin dashboard; student performance report): student-records, stat-tiles, trend-charts
+- school-reports (school admin dashboard; student performance report): student-records, stat-tiles, trend-charts, funnel-retention-charts
 - heating-controls (temperature programme; thermostat schedule): repeat-rules, indoor-maps, alert-watch
-- equipment-status (machine status board; shop floor dashboard): production-orders, servers-and-services, asset-registers, parking-and-charging, court-and-equipment-booking
+- equipment-status (machine status board; shop floor dashboard): servers-and-services, asset-registers, parking-and-charging, court-and-equipment-booking, live-charts, long-jobs
 - production-dashboards (OEE dashboard; overall equipment effectiveness): stat-tiles, trend-charts, bar-share-charts, chart-legends-tooltips
 
 ## Marketing pages
@@ -115,7 +115,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - education-screen (LMS page; learning management system): course-home-pages, lesson-pages, quizzes, editable-grids, triage-queues, comments, file-viewers, status-trackers
 - forum-home-pages (discussion board; community page): message-threads, search-boxes
 - community-groups (group page; connections list): post-composers, avatars, first-run, badges-and-streaks
-- call-recordings (recent calls; callback list): meeting-notes, media-players, search-boxes
+- call-recordings (recent calls; callback list): meeting-notes, search-boxes
 - meeting-controls (Waiting room, people, screen sharing and webinar controls; lobby): polls, meeting-notes, emoji-icon-pickers
 - add-friends (Finding and adding friends; friend requests): device-permission-prompts, message-threads
 - moderator-tools (Tools for a team of moderators; removal reasons): change-history, message-threads, triage-queues
@@ -136,7 +136,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 ## Files and content
 
-- uploads (file upload; dropzone): imports-exports, form-validation, editable-grids, media-players, long-jobs
+- uploads (file upload; dropzone): imports-exports, form-validation, editable-grids, long-jobs
 - article-pages (Article and blog post; reading page): wayfinding, navbars, comments, pattern-charts, sharing-charts, maps, footers, share-dialogs
 - docs-pages (Documentation pages; API reference): launchers, wayfinding, sidebars, accordions, tabs, date-time-fields, versions-suggestions, change-history
 - content-freshness (last updated; out of date): date-time-text, change-history, versions-suggestions, status-labels, where-figures-come-from
@@ -150,15 +150,17 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering, data-tables, rule-builders, article-cards
 - article-parts (post header; featured image): text-styles, names-ids-in-text, images, comments, scroll-areas, notes-apps, share-dialogs
 - video-pages (watch page; player page): comments, search-boxes, polls
+- media-players (Audio and video players; player controls): menus, dialogs
 - site-settings (Website settings and menus; menu management): trees-reordering, connect-and-verify, editable-grids
 - draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, design-editors, colour-pickers, share-dialogs
 - course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, stat-tiles, printed-documents, library-catalogues, share-dialogs
-- live-stream-pages (livestream; webinar page): media-players, message-threads, polls
+- live-stream-pages (livestream; webinar page): message-threads, polls
 - presentation-editors (slide editor; slides viewer): versions-suggestions, text-editors, drawing-tools, share-dialogs
 - code-reviews (pull request; change review): versions-suggestions, code-editors, comments, change-history
 - lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, drawers
 - author-pages (writer page; contributor page): avatars, social-posts
 - brand-kits (style guide; styleguide): colour-pickers, font-pickers, icons-logos, share-dialogs
+- course-builders (curriculum builder; lesson editor): quizzes, trees-reordering, text-editors
 - glossary-pages (dictionary; A to Z of terms): names-ids-in-text, search-boxes, shared-lists, trees-reordering
 - embeds (Embedded content and consent; two-click embed): social-posts, proof-sections, integrations
 - support-and-safety-pages (manuals and downloads; serial number lookup): help-blocks, post-composers, complaints-and-warranty
@@ -168,10 +170,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - music-libraries (album grid; song library): music-podcast-players, trees-reordering, bulk-actions, voice-input-fields, menus
 - save-from-the-web (bookmarklet; browser extension): saved-reading, comboboxes, share-dialogs
 - screenshot-tools (Screenshots and drawing on the; snipping tool): toolbars, image-editors
-- transcription (speech to text; transcript editor): media-players, voice-input-fields
 - code-package-pages (npm page; library page): code-blocks, security-vulnerabilities, tabs
 - journals (diary; journal): photo-libraries, text-editors, calendars
-- code-navigation (Find your way in code; source browser): code-history-and-branches, code-hints-and-errors, search-boxes, trees-reordering
+- code-navigation (Find your way in code; source browser): code-history-and-branches, code-hints-and-errors, search-boxes, trees-reordering, code-editors
 - design-system-sites (component docs; component library site): component-previews, design-tokens-and-styles, colour-pickers
 - page-layout-and-typesetting (desktop publishing; DTP): font-pickers, page-setup, rulers-and-guides, paragraph-formatting, printed-documents, export-presets, design-tokens-and-styles, trees-reordering
 - encyclopedia-pages (reference entry; species page): pan-and-zoom, library-catalogues, sync-presence
@@ -184,7 +185,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 ## Plans and billing
 
-- billing-pages (Billing, payment methods and cancelling; subscription management): plan-pickers, usage-limits, data-tables, address-fields, confirmations, inline-messages
+- billing-pages (Billing, payment methods and cancelling; subscription management): plan-pickers, usage-limits, data-tables, address-fields, utility-and-phone-bills, confirmations, inline-messages
 - rates-and-fees-pages (tariffs; fee schedule): plan-pickers, price-setup, checkers-calculators, numbers-as-text
 
 ## Storefront
@@ -224,12 +225,12 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - support-inboxes (help desk; ticket queue): list-and-detail, message-threads, message-composers, chat-widgets, data-tables, bulk-actions, saved-views, status-labels
 - feedback-forms (bug report form; suggestion box): ratings, surveys, proof-sections
 - quotes (Quotes and approvals by customers; proposal): line-items, pipelines, invoice-editors, getting-paid, change-history, comparisons, status-trackers, price-lists
-- client-portal-pages (extranet; customer area): getting-paid, message-threads, status-trackers, timelines, images, data-rooms
+- client-portal-pages (extranet; customer area): getting-paid, message-threads, status-trackers, timelines, images, data-rooms, permissions
 - customer-lists (customers page; contacts list): table-filters, bulk-actions, saved-views, pipelines, campaigns, imports-exports, discounts, rule-builders
 - crm-screen (sales dashboard; contact page): pipelines, customer-profiles, record-pages, timelines, attention-insights, message-composers, quotes, task-lists
 - help-desk-screen (support inbox; ticket page): support-inboxes, message-threads, message-composers, customer-profiles, triage-queues, returns-refunds, dashboards, chat-widgets
-- review-management (Answering the reviews you receive; customer reviews inbox): ratings, triage-queues, transactional-emails, campaigns
-- case-files (matter management; benefit case file): timelines, kanban, multi-step-forms, enquiry-forms, contracts, team-schedulers
+- review-management (Answering the reviews you receive; customer reviews inbox): ratings, triage-queues, transactional-emails, campaigns, problem-reports
+- case-files (matter management; benefit case file): timelines, kanban, multi-step-forms, enquiry-forms, contracts, team-schedulers, permissions
 - insurance-agent-tools (broker dashboard; agency home): insurance-and-loans, sales-targets, claims-and-incidents
 
 ## Calendar and booking
@@ -257,7 +258,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - shop-orders-screen (Shop admin order; fulfilment screen): list-and-detail, order-handling, returns-refunds, stock-control, data-tables, bulk-actions, status-labels, index-pages
 - point-of-sale (POS; till): returns-refunds, stock-control, discounts, payment-fields, number-fields, getting-paid, customer-credit, treatment-bookings
 - logistics-screen (dispatch screen; delivery management): maps, team-schedulers, status-trackers, order-handling, stock-control, triage-queues, alert-watch, sync-presence
-- expiring-and-blocked-stock (expiry dashboard; expired goods list): stock-control, price-lists, discounts, production-orders, inspections
+- production-orders (bill of materials; BOM): stock-control, product-editors, tree-tables, editable-grids, job-sheets, change-history
+- expiring-and-blocked-stock (expiry dashboard; expired goods list): stock-control, price-lists, discounts, inspections
 
 ## Accounting
 
@@ -265,7 +267,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - accounting-screen (bookkeeping screen; bank reconciliation): dashboards, stat-tiles, bank-reconciliation, invoice-editors, getting-paid, trend-charts, bills-expenses, financial-reports
 - transaction-history-pages (transactions page; account activity): bank-reconciliation, bills-expenses, search-boxes, table-filters, pagination, date-ranges, send-money
 - banking-screen (Banking: accounts, payments and cards; account overview): list-and-detail, bank-overview-pages, transaction-history-pages, multi-step-forms, extra-checks, status-trackers, date-ranges, confirmations
-- bank-overview-pages (online banking home; accounts page): stat-tiles, trend-charts, bank-reconciliation, stacked-lists, send-money, alert-watch
+- bank-overview-pages (online banking home; accounts page): stat-tiles, trend-charts, bank-reconciliation, stacked-lists, send-money, start-investing, stock-tickers, alert-watch
 - working-with-suppliers (request for quotation; RFQ): purchase-requests, bills-expenses, stock-control, stat-tiles, contracts
 
 ## AI

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race on the course</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; } :is(h1, h2, h3, p, ul) { margin: 0; }
+  .page { display: grid; grid-template-columns: 384px minmax(0, 1fr); min-height: 100vh; } .panel { padding: var(--sp-5); display: grid; align-content: start; gap: var(--sp-5); border-right: 1px solid var(--line); min-width: 0; }
+  .top { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: start; } .top h1 { font-size: var(--fs-20); line-height: 28px; } .clock { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .run { border-top: 1px solid var(--line); } .run:last-child { border-bottom: 1px solid var(--line); } #runs { padding: 0; list-style: none; }
+  .run__b { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; width: 100%; padding: 12px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .run__b:hover { background: var(--wash-1); } .run__b > b { font-weight: var(--fw-strong); } .run__b small { font-size: var(--fs-13); color: var(--text-muted); } .run__b small.is-warn { color: var(--warn); font-weight: var(--fw-medium); }
+  .when { text-align: right; } .when b { display: block; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; } .when small { white-space: nowrap; }
+  .face { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 var(--fs-13)/1 var(--font-ui); color: var(--surface); background: color-mix(in oklab, var(--c) 82%, var(--text)); }
+  .cuts { width: 100%; border-collapse: collapse; margin: 0 0 var(--sp-3) 48px; max-width: calc(100% - 54px); font-size: var(--fs-13); } .cuts td, .cuts th { padding: 5px 0; text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; } .cuts :first-child { text-align: left; } .cuts .est { color: var(--text-muted); } .cuts tr + tr > * { border-top: 1px solid var(--line); }
+  .acts { margin: 0 0 var(--sp-3) 48px; }
+  .map { position: sticky; top: 0; height: 100vh; max-height: 860px; overflow: hidden; background: color-mix(in oklab, var(--info) 16%, var(--surface)); touch-action: pan-y; } .map__in { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 900 / 720; } .land { fill: color-mix(in oklab, var(--text) 5%, var(--surface)); } .map svg.g { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sea { fill: color-mix(in oklab, var(--info) 16%, var(--surface)); } .park { fill: color-mix(in oklab, var(--good) 14%, var(--surface)); } .st { fill: none; stroke: var(--surface); stroke-width: 9; } .st.is-thin { stroke-width: 5; } .way0 { fill: none; stroke: var(--surface); stroke-width: 15; stroke-linejoin: round; stroke-linecap: round; } .way1 { fill: none; stroke: var(--text); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; } .hit { fill: none; stroke: transparent; stroke-width: 44; cursor: pointer; }
+  .at { position: absolute; transform: translate(-50%, -50%); } .mat { padding: 3px 7px; border-radius: 5px; background: var(--surface-float); border: 1px solid var(--line-field); font-size: var(--fs-12); font-weight: var(--fw-medium); white-space: nowrap; pointer-events: none; }
+  .dot { border: 0; padding: 0; background: none; cursor: pointer; z-index: 3; } .dot .face { box-shadow: 0 0 0 3px var(--surface-float); } .dot.is-lost .face { background: var(--surface-float); color: var(--text); box-shadow: 0 0 0 2px var(--warn); } .dot > span + span { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); padding: 2px 6px; border-radius: 5px; background: var(--surface-float); color: var(--text); font: 500 var(--fs-12)/1.4 var(--font-ui); white-space: nowrap; } .dot[aria-pressed="true"] { z-index: 4; } .dot[aria-pressed="true"] > span + span { background: var(--strong); color: var(--on-strong); }
+  .me { z-index: 2; transform: translate(-50%, -100%); display: grid; justify-items: center; border: 0; padding: 0; background: none; cursor: grab; touch-action: none; } .me span { padding: 6px 10px; border-radius: 8px; background: var(--strong); color: var(--on-strong); font: 600 var(--fs-13)/1.2 var(--font-ui); } .me::after { content: ''; width: 0; height: 0; border: 8px solid transparent; border-top-color: var(--strong); border-bottom: 0; } .me:focus-visible { outline: none; } .me:focus-visible span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hint { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); box-sizing: border-box; padding: 6px 10px; border-radius: 6px; background: var(--surface-float); font-size: var(--fs-13); }
+  @media (max-width: 859px) { .page { display: flex; flex-direction: column; } .map { order: -1; position: sticky; z-index: 4; height: auto; aspect-ratio: 900 / 690; border-bottom: 1px solid var(--line); } .panel { border: 0; padding: var(--sp-4); } .hint, .dot:not([aria-pressed="true"]) > span + span { display: none; } .me { z-index: 4; } .face { width: 32px; height: 32px; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <main class="panel">
+    <header class="top"><div><h1>Harbour Half Marathon</h1><p class="ui-muted" id="sub"></p></div><span class="clock" id="clock"></span></header>
+    <div id="note" hidden></div>
+    <div class="ui-field"><label class="ui-label" for="spot">Where do you stand?</label><span class="ui-select"><select id="spot"></select></span></div>
+    <section><h2 class="ui-sr">Runners you follow</h2><ul id="runs"></ul></section>
+    <div class="ui-field"><label class="ui-label" for="find">Follow another runner</label><div class="ui-combo" data-ui-combo id="more"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" placeholder="Name or race number"></div><div class="ui-listbox" role="listbox" aria-label="Runners" id="opts"></div></div></div>
+  </main>
+  <section class="map" aria-label="Course"><div class="map__in" id="map">
+    <svg class="g" viewBox="0 0 900 720" aria-hidden="true"><path class="land" d="M0 0H900V720H0Z"/><path class="sea" d="M0 560C120 520 190 600 320 590S520 520 640 560 820 640 900 600V720H0Z"/><path class="sea" d="M560 0C540 90 600 150 580 240S500 330 520 420 600 500 600 560L650 565C650 500 570 460 575 410S640 330 640 240 610 90 630 0Z"/><path class="park" d="M90 90H270V230H90ZM690 330H830V470H690Z"/><g><path class="st" d="M0 300H900M0 470H900M330 0V600M470 0V570M740 0V600"/><path class="st is-thin" d="M0 160H900M0 390H900M140 0V570M230 230V590M400 0V600M820 0V330M680 0V560"/></g>
+      <path class="way0" d="M400 520 H180 Q140 520 140 480 V300 H60 V60 H300 V160 H400 V230 H740 V90 H840 V300 H740 V500 H680 V390 H470 V520 H400"/><path class="way1" id="way" d="M400 520 H180 Q140 520 140 480 V300 H60 V60 H300 V160 H400 V230 H740 V90 H840 V300 H740 V500 H680 V390 H470 V520 H400"/><path class="hit" id="hit" d="M400 520 H180 Q140 520 140 480 V300 H60 V60 H300 V160 H400 V230 H740 V90 H840 V300 H740 V500 H680 V390 H470 V520 H400"/></svg>
+    <div id="marks"></div><button class="at me" id="me" role="slider" aria-label="Where you stand on the course" aria-valuemin="0" aria-valuemax="21.1"><span>You</span></button></div>
+    <p class="hint">Between the measuring points the place is an estimate from the pace.</p></section>
+</div>
+<script>
+const $ = (s) => document.querySelector(s), ic = ui.icon, esc = ui.escape, KM = 21.1, MATS = [5, 10, 15, KM], way = $('#way'), LEN = way.getTotalLength();
+const SPOTS = [[3, 'Fish Market'], [8, 'Old Brewery'], [14, 'Mill Bridge'], [18, 'Quay Street'], [KM, 'Finish, Harbour Park']];
+/* name, number, colour, minutes for a km */
+const ALL = { ho: ['Hannah Osei', 862, 1, 4.55], nr: ['Nadia Rahman', 1204, 2, 5.2], gv: ['Georgia Vella', 1377, 3, 5.9], rd: ['Rosa Delgado', 1190, 4, 5], mt: ['Mei Tanaka', 1518, 6, 6.2], ow: ['Oliver Whitlam', 2071, 5, 5.6], cd: ['Claire Dunstan-Whitehead', 1422, 1, 6.5] };
+let now, mine, spot, open, lost, off, timer;
+const at = (km) => { const p = way.getPointAtLength(km / KM * LEN); return `left:${p.x / 9}%;top:${p.y / 7.2}%`; }, time = (m) => { const t = Math.round(540 + m), h = Math.floor(t / 60); return `${(h + 11) % 12 + 1}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, took = (m) => { const s = Math.round(m * 60); return `${s >= 3600 ? `${Math.floor(s / 3600)}:` : ''}${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+const seen = (id) => MATS.filter((k) => k * ALL[id][3] <= now && !(lost === id && k > 10)), last = (id) => seen(id).at(-1) || 0, late = (id) => { const n = MATS[MATS.indexOf(last(id)) + 1]; return n && now > 0 && now > n * ALL[id][3] + 3 ? n : 0; };
+const place = (id) => { const l = last(id), n = MATS[MATS.indexOf(l) + 1] || KM; return now <= 0 ? 0 : Math.min(l + (now - l * ALL[id][3]) / ALL[id][3], n === KM && l === KM ? KM : n - .05); };
+const name = (k) => (k === KM ? 'Finish' : `${k} km`), ini = (id) => ALL[id][0].split(' ').map((w) => w[0]).slice(0, 2).join('');
+function row(id) {
+  const [n, num, c, pace] = ALL[id], l = last(id), gone = late(id), pass = spot * pace, d = pass - now, on = open === id, done = l === KM, there = place(id) >= spot;
+  const when = gone ? `<b>No time</b><small>since ${name(l)}</small>` : done ? `<b>${took(KM * pace)}</b><small>Finished</small>` : there ? `<b>${time(pass)}</b><small>Has passed you</small>` : `<b>${time(pass)}</b><small>${d < 1 ? 'Any moment now' : `${spot === KM ? 'Finishes' : 'Passes you'} in ${Math.round(d)} min`}</small>`;
+  return `<li class="run"><button class="run__b" data-r="${id}" aria-expanded="${on}"><span class="face" style="--c:var(--c${c})">${ini(id)}</span><span><b>${n}</b><br><small class="${gone ? 'is-warn' : ''}">${gone ? `Not seen at ${name(gone)} yet` : l ? `${name(l)} at ${time(l * pace)}` : now > 0 ? 'Started, not measured yet' : `Number ${num}`}</small></span><span class="when">${when}</span></button>${on ? `<table class="cuts"><tbody>${MATS.map((k) => { const s = seen(id).includes(k); return `<tr class="${s ? '' : 'est'}"><th scope="row">${name(k)}</th><td>${s ? took(k * pace) : ''}</td><td>${s ? time(k * pace) : `about ${time(k * pace)}`}</td></tr>`; }).join('')}</tbody></table><p class="acts"><button class="ui-btn ui-btn--sm" data-un="${id}">Stop following</button></p>` : ''}</li>`;
+}
+function draw() {
+  const key = document.activeElement?.closest?.('[data-r],[data-un]')?.dataset; $('#clock').textContent = time(now); $('#sub').textContent = now < 0 ? `21.1 km, starts in ${Math.ceil(-now)} min` : '21.1 km, started 9:00 am';
+  const rank = (id) => (place(id) >= spot ? 1e4 : 0) + spot * ALL[id][3]; $('#runs').innerHTML = [...mine].sort((a, b) => rank(a) - rank(b)).map(row).join('') || '<li class="ui-muted" style="padding:12px 0">You follow nobody yet. Find a runner below.</li>';
+  $('#marks').innerHTML = MATS.map((k) => `<span class="at mat" style="${at(k === KM ? 0 : k)};${k === KM ? 'margin-top:26px' : k === 5 ? 'margin-left:34px' : 'margin-top:-24px'}">${k === KM ? 'Start and finish' : `${k} km`}</span>`).join('') + mine.filter((id) => now > 0 && last(id) !== KM).map((id) => { const p = place(id); return `<button class="at dot ${late(id) ? 'is-lost' : ''}" data-r="${id}" tabindex="-1" aria-pressed="${open === id}" aria-label="${ALL[id][0]}, about ${p.toFixed(1)} km" style="${at(p)}"><span class="face" style="--c:var(--c${ALL[id][2]})">${late(id) ? '?' : ini(id)}</span><span>${ALL[id][0].split(' ')[0]}${open === id && now > 0 ? `, ${p.toFixed(1)} km` : ''}</span></button>`; }).join('');
+  $('#me').style.cssText = at(spot); $('#me').setAttribute('aria-valuenow', spot); $('#me').setAttribute('aria-valuetext', where());
+  $('#note').hidden = !off; $('#note').innerHTML = off ? `<div class="ui-alert ui-alert--warn">${ic('offline')}<div class="ui-alert__body"><p class="ui-alert__title">Times from 6 minutes ago</p><p>No connection. The dots stand still until it is back.</p></div></div>` : '';
+  if (key?.un) $(`[data-un="${key.un}"]`)?.focus(); else if (key?.r) $(`#runs [data-r="${key.r}"]`)?.focus();
+}
+const where = () => SPOTS.find(([k]) => k === spot)?.[1] || `Kilometre ${spot}`;
+function spots() { const l = SPOTS.map(([k, n]) => `<option value="${k}" ${k === spot ? 'selected' : ''}>${n}${k === KM ? '' : `, km ${k}`}</option>`).join(''); $('#spot').innerHTML = (SPOTS.some(([k]) => k === spot) ? '' : `<option value="${spot}" selected>Kilometre ${spot}</option>`) + l; }
+const move = (km) => { const s = SPOTS.find(([k]) => Math.abs(k - km) < .3); spot = s ? s[0] : Math.min(KM, Math.max(0, Math.round(km * 2) / 2)); spots(); draw(); };
+const others = () => { $('#opts').innerHTML = Object.keys(ALL).filter((id) => !mine.includes(id)).map((id) => `<div class="ui-option" role="option" data-value="${id}"><span class="ui-option__text">${ALL[id][0]}</span><span class="ui-option__end">${ALL[id][1]}</span></div>`).join(''); $('#more').uiRefresh?.(); };
+function near(e) { const r = $('#map').getBoundingClientRect(), x = (e.clientX - r.x) / r.width * 900, y = (e.clientY - r.y) / r.height * 720; let best = 0, d = 1e9; for (let k = .5; k <= KM; k += .1) { const p = way.getPointAtLength(k / KM * LEN), q = Math.hypot(p.x - x, p.y - y); if (q < d) { d = q; best = k; } } return best; }
+$('#hit').addEventListener('click', (e) => move(near(e))); let drag = false; $('#me').addEventListener('pointerdown', (e) => { drag = true; $('#me').setPointerCapture(e.pointerId); }); $('#me').addEventListener('pointermove', (e) => { if (drag) move(near({ clientX: e.clientX, clientY: e.clientY + 16 })); }); ['pointerup', 'pointercancel'].forEach((t) => $('#me').addEventListener(t, () => (drag = false)));
+$('#me').addEventListener('keydown', (e) => { const v = { ArrowRight: .5, ArrowUp: .5, ArrowLeft: -.5, ArrowDown: -.5, PageUp: 5, PageDown: -5 }[e.key]; if (e.key === 'Home') move(0); else if (e.key === 'End') move(KM); else if (v) { spot = Math.min(KM, Math.max(0, spot === KM && v < 0 ? 21.5 + v : spot + v)); spots(); draw(); } else return; e.preventDefault(); });
+$('#spot').addEventListener('change', (e) => move(+e.target.value));
+$('#more').addEventListener('ui:change', (e) => { const id = e.detail.value; if (!ALL[id] || mine.includes(id)) return; mine.push(id); open = id; $('#more').uiSet(''); others(); draw(); ui.toast(`You follow ${ALL[id][0]}`); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-r], [data-un]'); if (!b) return; if (b.dataset.un) { const id = b.dataset.un, was = [...mine]; mine = mine.filter((x) => x !== id); open = null; others(); draw(); $('#find').focus(); ui.toast(`You no longer follow ${ALL[id][0]}`, { action: 'Undo', onAction() { mine = was; others(); draw(); } }); return; } open = open === b.dataset.r ? null : b.dataset.r; draw(); });
+function tick() { if (window.hf?.paused || off || drag || lost) return; const was = mine.map(last), by = mine.map((id) => place(id) >= spot); now += .1; if (now > 135) return; draw(); mine.forEach((id, i) => { if (now > 0 && last(id) !== was[i]) ui.say(`${ALL[id][0]}: ${name(last(id))} in ${took(last(id) * ALL[id][3])}`); else if (!by[i] && place(id) >= spot) ui.say(`${ALL[id][0]} is passing you now`); }); }
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); now = { 'not-seen': 95, finished: 128, 'before-start': -20 }[s] ?? 60; mine = ['ho', 'nr', 'gv']; spot = s === 'finished' || s === 'not-seen' ? KM : 14; open = s === 'runner-open' ? 'nr' : null; lost = s === 'not-seen' ? 'gv' : null; off = s === 'no-connection'; spots(); others(); draw(); timer = setInterval(tick, 1000); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 One version: what it brings in plain words, and the right file for your computer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects with files to download, and versions people should read about.
@@ -76,3 +76,4 @@ Version and sentence first, then Download with the other files folded away, then
 - [Version list by change type](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/version-list-with-change-types.md) in Changelog and release pages: Every version has its number, with changes under Added, Changed, Removed and Fixed.
 - [Download button for this device](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/this-device-button.md) in Download pages: One big button already names your system; other devices stand below.
 - [Table of all files](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/all-files-table.md) in Download pages: Every installer in one table with system, kind, size and checksum; pick a version above it.
+- Alternative to [Update with what may break](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/update-with-what-may-break.md): Updates sorted by risk; each one shows the lines of your own code that would break, and fixes them.

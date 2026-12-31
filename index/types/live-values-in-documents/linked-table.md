@@ -3,7 +3,7 @@
 
 A table in the page shows rows from a database, filtered for this page and always current.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Status pages, meeting notes and project pages about tasks, orders or customers
@@ -78,3 +78,4 @@ Each row is a card: tick, name, date, and the person below. What to show is a sh
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Calculated values in text](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents/calculated-values.md): Figures in a sentence are linked. Change one, and every sum in the text follows.
 - [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md): Show a video, map, post or whole tool from another company inside your own page.
+- Alternative to [Linked case that shows its state](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents/record-with-its-state.md): A pasted number or link becomes the name of the case with its present state, in the middle of the text.

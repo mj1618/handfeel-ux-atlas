@@ -3,7 +3,7 @@
 
 One row per warning, worst first: its level, a bar from start to end, and what to do.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weather services, councils, event and field work apps, and any page where a storm changes the plan
@@ -83,3 +83,4 @@ Each row puts its bar under the title, with the days written below it. Effects a
 - [Full-screen alert (takes over until answered)](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/takes-over-the-screen.md) in Alerts and monitoring: A real danger fills the screen with sound and one large button, and rings until somebody answers.
 - Alternative to [Disaster map with warning areas](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/disaster-map.md) in Hazard, air quality and crime maps: Says for your address: leave, get ready or keep watching. The map shows the edge and the levels.
 - Alternative to [Storm path map](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/storm-path-map.md) in Hazard, air quality and crime maps: The path of a storm with a cone for what is not certain. Says when your town must be ready.
+- Alternative to [Danger level today (fire, avalanche)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/danger-level-today.md): A half-round sign points to today's level, with what is banned and the days ahead.

@@ -3,7 +3,7 @@
  "name": "Booking and ticket sales reports",
  "section": "dashboards",
  "job": "See how full your days or events are, who did not come, and what sells.",
- "summary": "Booking report, fill rate, no-shows, event sales, live check-in, sales by code, box office.",
+ "summary": "Booking report, fill rate, no-shows, event sales, live check-in, sales by code, box office, hotel figures.",
  "usefulness": 35,
  "aka": [
   "booking report",
@@ -21,7 +21,15 @@
   "event sales dashboard",
   "box office report",
   "check-in dashboard",
-  "promo code report"
+  "promo code report",
+  "hotel dashboard",
+  "RevPAR report",
+  "occupancy forecast",
+  "booking pace chart",
+  "pick-up report",
+  "pickup report",
+  "ADR",
+  "on the books"
  ],
  "tags": [
   "bookings",
@@ -29,7 +37,10 @@
   "events",
   "tickets",
   "check-in",
-  "occupancy"
+  "occupancy",
+  "hotel",
+  "rooms",
+  "forecast"
  ],
  "decide": [
   {
@@ -66,6 +77,11 @@
    "if": "You sell many dates, such as a season of shows or courses",
    "use": "box-office-report",
    "because": "One row for each date with seats left and takings, ready for the bookkeeping."
+  },
+  {
+   "if": "You run a hotel and set prices for the coming nights",
+   "use": "hotel-key-figures",
+   "because": "It shows each night ahead against the same night last year, and what the last week added."
   }
  ],
  "compare": {
@@ -125,6 +141,13 @@
     "Seats left, then every date",
     "Print, download",
     "Sales by price and date"
+   ],
+   "hotel-key-figures": [
+    "Which nights are behind?",
+    "Every morning",
+    "Four figures, then 14 nights",
+    "Look into a night",
+    "Bookings by day, last year"
    ]
   }
  },
@@ -146,7 +169,8 @@
   "Mixing money before and after fees and refunds. Say which one it is, next to the figure.",
   "Holding the day of the event in the sales page. At the door nobody needs the sales line.",
   "A live number that looks fresh while a scanner is offline. Say which door is missing and since when.",
-  "Counting a ticket twice because it was bought with a code after an email. Put it in one group and say which."
+  "Counting a ticket twice because it was bought with a code after an email. Put it in one group and say which.",
+  "Comparing a night ahead with what last year came to in the end. It always looks bad: compare with last year at the same point."
  ],
  "usedIn": [
   "app-home-pages",
@@ -158,7 +182,8 @@
   "event-editors",
   "venue-hire",
   "queues-check-in",
-  "date-ranges"
+  "date-ranges",
+  "hotel-rates-and-rooms"
  ],
  "sources": [
   {
@@ -206,6 +231,30 @@
    "url": "https://www.tickettailor.com/en-us/reporting-and-analytics",
    "publisher": "Ticket Tailor",
    "howUsed": "Dashboard with tickets sold, revenue and views, heat maps of the time slots that sell best, exports and live check-in data.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Occupancy Report",
+   "url": "https://myfrontdesk.cloudbeds.com/hc/en-us/articles/218511637-Occupancy-Report",
+   "publisher": "Cloudbeds",
+   "howUsed": "Room nights sold in a period against another year, with a graph and results.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "An independent hotelier’s guide to booking pace",
+   "url": "https://webrezpro.com/an-independent-hoteliers-guide-to-booking-pace/",
+   "publisher": "WebRezPro",
+   "howUsed": "Rooms on the books for each night ahead, and what each day added (pick-up).",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Booking pace",
+   "url": "https://www.smartness.com/en/glossary/booking-pace",
+   "publisher": "Smartness",
+   "howUsed": "Why occupancy alone says little, and why it is compared with last year at the same time before arrival.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -449,7 +498,12 @@
    "apps": [
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "booking-reports/hotel-key-figures",
+     "as": "alternative"
+    }
+   ],
    "path": "web/dashboards/booking-reports/event-sales-dashboard.html",
    "preview": "web/dashboards/booking-reports/previews/event-sales-dashboard.jpg",
    "previewSize": [
@@ -679,11 +733,11 @@
      "as": "alternative"
     },
     {
-     "ref": "daily-operations-dashboards/clinic-income-by-doctor",
+     "ref": "booking-reports/hotel-key-figures",
      "as": "alternative"
     },
     {
-     "ref": "turnaround-reports/sla-by-team",
+     "ref": "daily-operations-dashboards/clinic-income-by-doctor",
      "as": "alternative"
     }
    ],
@@ -819,6 +873,125 @@
     800
    ],
    "previewPhone": "web/dashboards/booking-reports/previews/live-check-in-dashboard-phone.jpg"
+  },
+  {
+   "id": "hotel-key-figures",
+   "name": "Hotel key figures: occupancy, rate and pick-up",
+   "usefulness": 33,
+   "origin": "sourced",
+   "idea": "The coming nights: how full, at what rate, income per room, against last year, and what was added in 7 days.",
+   "bestFor": "Hotels, hostels and holiday apartments with about 15 rooms and more, looked at every morning before prices are set.",
+   "avoidWhen": "You rent out a handful of rooms: the calendar shows the same. Or you want to look back: use a normal report.",
+   "tradeoffs": {
+    "gains": [
+     "Shows weak nights while they can still be sold",
+     "Fair comparison: last year at the same point, not in the end",
+     "One look for all figures a hotel talks about"
+    ],
+    "costs": [
+     "Needs a daily copy of all bookings from last year",
+     "Four figures and short names to learn",
+     "Moved holidays make last year misleading"
+    ]
+   },
+   "seenIn": [
+    "Cloudbeds",
+    "WebRezPro",
+    "Smartness"
+   ],
+   "spec": {
+    "anatomy": [
+     "Hotel, number of rooms, the dates, and \"as booked this morning\"",
+     "Tonight, 7 nights, 14 nights",
+     "Four figures in a strip: occupancy, average rate (ADR), income per room (RevPAR), added in 7 days (pick-up). Each with a plain explanation and the gap to last year",
+     "Chart: a bar per night with its figure on top, a lighter part for what was added in 7 days, and a line for the same weekday last year at this point",
+     "One night in detail: rooms free, the gap, and a table with now, last year at this point, last year in the end"
+    ],
+    "flow": [
+     "Read the four figures",
+     "Press a figure: the chart shows this one",
+     "Look for bars that stay under their line: those nights are behind last year",
+     "Press a night: the table below shows what last year came to in the end",
+     "Change to Tonight or 7 nights: the figures count only those nights"
+    ],
+    "behaviour": [
+     "Last year means the same weekday, 52 weeks before, as booked at the same number of days ahead",
+     "Average rate = income divided by rooms sold. Income per room = income divided by all rooms, sold or not",
+     "Over several nights the averages are worked out from the sums, never as an average of averages",
+     "Added = bookings less cancellations. It can be below zero, and is red then",
+     "Only figures below last year are red",
+     "With Tonight the chart keeps the 14 nights, only the figures change",
+     "In the first year there is no line, and the figures say \"No figures from last year\""
+    ],
+    "states": [
+     "14 nights",
+     "Tonight",
+     "Added in 7 days in the chart",
+     "Average rate in the chart",
+     "A night behind last year",
+     "No figures from last year"
+    ],
+    "keyboard": [
+     "Tab: period, figures, nights",
+     "Arrow keys: from night to night, the table follows"
+    ],
+    "phone": "The four figures stand two by two. Each night becomes a row with a lying bar, the line for last year stands across it. The table of the chosen night follows below.",
+    "a11y": [
+     "Every bar is a button that says night, figure and last year",
+     "The table of a night is read out when it changes",
+     "Friday and Saturday are bold as well as named",
+     "Added and earlier bookings differ in lightness, and the key says so"
+    ],
+    "copy": [
+     "\"13% less\" helps nobody: \"6 fewer than last year at this point\"",
+     "Plain name first, the short name hotels use second: \"Income per room, RevPAR\"",
+     "\"Sold out.\" needs no percentage"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A morning message: tonight, and the nights that are behind"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Rooms free tonight, one figure"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Tonight and tomorrow in the back office: arrivals, rooms free"
+    }
+   ],
+   "alternatives": [
+    "booking-reports/fill-rate-by-person-or-room",
+    "booking-reports/event-sales-dashboard",
+    "hotel-rates-and-rooms/bulk-rate-change"
+   ],
+   "states": [
+    "default",
+    "tonight",
+    "added-in-7-days",
+    "average-rate",
+    "night-behind",
+    "no-last-year"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "booking",
+    "property"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/booking-reports/hotel-key-figures.html",
+   "preview": "web/dashboards/booking-reports/previews/hotel-key-figures.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/dashboards/booking-reports/previews/hotel-key-figures-phone.jpg"
   },
   {
    "id": "sales-by-code-and-email",

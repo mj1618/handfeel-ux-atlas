@@ -3,7 +3,7 @@
 
 A slim line on top says whose site it is, and opens to show how to check the address and the lock.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Councils, tax offices, courts, health services, and banks that are often imitated.
@@ -83,3 +83,4 @@ The sentence, and the button under it. Open, the two parts stand below each othe
 - [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md): Read what applies to me, find one point, and see what changed.
 - [Alert box](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - Alternative to [Footer that names the parent body](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/who-is-behind-this-site.md) in Footers: A dark strip at the very end says which body the site belongs to and holds the links the law asks for.
+- Alternative to [Security marking banner (how secret this page is)](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/how-secret-this-is.md): A coloured line at the top and bottom names the level and who may see the page.

@@ -3,7 +3,7 @@
 
 The margin does the work: see what changed and put it back, fold a block, set a line to stop at.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Longer scripts that people change, test and hand on.
@@ -79,3 +79,4 @@ The marks stay beside the numbers. The row at the foot has the same three action
 
 - [Code editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/code-editor.md): A script in your product, with suggestions, marked problems and a safe test run beside it.
 - [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md): See what is wrong in your code, and what could come next, while you type.
+- Alternative to [Small map of the file (minimap)](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/small-map-of-the-file.md) in Find your way in code: The whole file stands tiny at the right edge, with hits, changes and mistakes marked on it.

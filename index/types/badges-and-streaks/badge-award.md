@@ -3,7 +3,7 @@
 
 The moment you earn it: one large badge, what it is for, and Share.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A few moments a month that somebody worked for: a level, a personal best, a finished course.

@@ -3,7 +3,7 @@
 
 Add or take off items after the sale, and choose the old invoice or a new one.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers who ring to add or drop something, above all where every sale has a numbered invoice.
@@ -87,3 +87,5 @@ One column: items with the stepper under the name, search, invoice, papers. Canc
 - [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - [Item-by-item refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/item-by-item-refund.md) in Returns and refunds: Set how many of each item come back, and the refund adds itself up beside them.
 - [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md): Take an order for somebody else quickly and without mistakes.
+- Alternative to [Ask the buyer for more days](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/ask-the-buyer-for-more-days.md): Propose a later date with a reason. The buyer says yes or cancels, and both see what silence means.
+- Alternative to [Close the rest of an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/close-the-rest.md): Tick lines that will never be complete and give a reason. What is open stops counting everywhere.

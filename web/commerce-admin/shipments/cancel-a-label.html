@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancel a shipping label</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); } [tabindex="-1"]:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .bad { color: var(--bad); } .warn { color: var(--warn); } .n { font-variant-numeric: tabular-nums; }
+.demo { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } h1 { font-size: 22px; } }
+body { background: var(--bg); } .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+.auto { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .auto .ui-control { width: 104px; } .auto .ui-choice { min-width: 0; }
+.dlg { display: grid; gap: 18px; } .money { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 12px 16px; background: var(--surface-2); border-radius: var(--r-md); } .money b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
+.ui-table td[data-m="meta"] .ui-two { display: grid; } .st { display: grid; gap: 2px; justify-items: start; } .st small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="h" tabindex="-1"></h1><p class="mute" id="lead"></p></div></header>
+<div class="ui-figs" id="figs" role="tablist" aria-label="Labels"></div>
+<div class="card" id="list" role="tabpanel" aria-label="Labels"></div>
+<div class="auto"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span>Cancel labels by themselves when no courier has scanned them for</span></label><div class="ui-control"><input class="ui-input ui-input--num" id="days" inputmode="numeric" value="20" aria-label="Days without a scan"><span class="ui-control__affix">days</span></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="cancel" aria-labelledby="ct"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ct"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<form id="cf"><div class="ui-dialog__body dlg"><div class="money"><span id="cm"></span><b id="cp"></b></div>
+<fieldset class="ui-choices" id="why"><legend>Why?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="addr" checked autofocus><span>Wrong address</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="box"><span>Wrong box or weight</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="twice"><span>Printed twice</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="gone"><span>The order is cancelled</span></label></fieldset>
+<label class="ui-choice"><input class="ui-check" type="checkbox" id="again" checked><span class="ui-choice__text"><span>Make a new label at once</span><span class="ui-small ui-muted" id="newp"></span></span></label>
+<div class="ui-field" id="af"><label class="ui-label" for="ad">Send it to</label><textarea class="ui-textarea" id="ad" rows="2"></textarea></div>
+<p class="small mute">Throw the printed label away. If a parcel still travels with it, the money does not come back.</p></div>
+<div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Keep label</button><button class="ui-btn ui-btn--primary" id="cg"></button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, m = ui.money, st = ui.state, D = ui.date, T = D.today(), add = (n) => D.iso(D.addDays(T, n));
+const say = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, long = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+/* how many days each courier gives, and how many it takes to pay back */
+const C = { 'Parcelway Standard': [28, 14], 'Swiftline Express': [30, 7], 'Roadfast Economy': [14, 21] };
+const mk = (no, who, where, c, p, ago, s, x = {}) => ({ id: no, no, who, where, c, p, ago, s, ...x });
+let L = [mk('4171', 'Ailsa McKinnon', '9 Harbour Road, Geelong VIC 3220', 'Swiftline Express', 19.05, 28, 'un'), mk('4158', 'Bellbird Primary School', '120 Orchard Avenue, Bendigo VIC 3550', 'Parcelway Standard', 14.8, 24, 'un'), mk('4179', 'Tobias Lindqvist', '14 Banksia Street, Ballarat VIC 3530', 'Parcelway Standard', 12.05, 0, 'un'),
+  mk('4166', 'Elena Petrov', '', 'Parcelway Standard', 11.4, 9, 'ask', { by: add(8) }), mk('4149', 'Jonas Weller', '', 'Swiftline Express', 16.2, 22, 'back', { by: add(-10) }), mk('4131', 'Oscar Tanaka and Partners, Interior Design', '', 'Parcelway Standard', 13.1, 26, 'no', { by: add(-4) }), mk('4120', 'Ruth Castellanos', '', 'Roadfast Economy', 9.9, 20, 'late'),
+  mk('4182', 'Margaux Oyelaran', '', 'Roadfast Economy', 10.05, 1, 'sent'), mk('4176', 'Dev Nair', '', 'Parcelway Standard', 12.05, 3, 'sent')];
+if (st === 'nothing-unused') L = L.filter((l) => l.s !== 'un'); if (st === 'courier-busy') L[0].err = true;
+let tab = ['refunds', 'all'].includes(st) ? st.replace('refunds', 'ref') : 'un', cur, n = 0;
+const left = (l) => C[l.c][0] - l.ago, IN = { un: (l) => l.s === 'un', ref: (l) => ['ask', 'back', 'no'].includes(l.s), all: () => true }, of = (k) => L.filter(IN[k]), sum = (a) => a.reduce((s, l) => s + l.p, 0), lab = (k) => `${k} ${k === 1 ? 'label' : 'labels'}`;
+const days = (l) => { const d = left(l); return d === 0 ? 'Today is the last day' : `${d} ${d === 1 ? 'day' : 'days'} left`; };
+const state = (l) => ({ un: () => `<span class="st"><span class="${left(l) < 4 ? 'warn' : ''}">${days(l)}</span><small>${l.err ? `<span class="bad">${l.c.split(' ')[0]} did not answer. Try again.</span>` : `Until ${say(add(left(l)))}, ${l.fresh ? 'not printed yet' : 'not scanned yet'}`}</small></span>`, ask: () => `<span class="st"><span class="ui-status ui-status--part">Courier is checking</span><small>Money by ${say(l.by)}</small></span>`, back: () => `<span class="st"><span class="ui-status ui-status--done">Money is back</span><small>Since ${say(l.by)}</small></span>`, no: () => `<span class="st"><span class="ui-status ui-status--stopped ui-status--bad">No money back</span><small>It was scanned on ${say(l.by)}</small></span>`, late: () => `<span class="st"><span class="ui-status ui-status--stopped">Too late to cancel</span><small>Last day was ${say(add(left(l)))}</small></span>`, sent: () => '<span class="st"><span class="ui-status ui-status--done">With the courier</span></span>' })[l.s]();
+const act = (l) => l.fresh ? `<button class="ui-btn ui-btn--sm" type="button" data-p="${l.id}" aria-label="Print label for order ${l.no}"><i data-ui-icon="printer sm"></i>Print</button>` : l.s === 'un' ? `<button class="ui-btn ui-btn--sm" type="button" data-c="${l.id}" aria-label="Cancel label for order ${l.no}">Cancel label</button>` : l.s === 'no' ? `<button class="ui-btn ui-btn--sm" type="button" data-q="${l.id}" aria-label="Ask ${l.c} about order ${l.no}">Ask the courier</button>` : '';
+function draw(focus) { const u = L.filter((l) => l.s === 'un'); $('h').textContent = u.length ? `${lab(u.length)} not used` : 'No label left to cancel'; $('lead').textContent = u.length ? `Cancel them in time and ${m(sum(u))} comes back.` : 'Labels nobody uses stand here, with the days left to cancel them.';
+  $('figs').innerHTML = [['un', 'Not used'], ['ref', 'Refunds'], ['all', 'All, 30 days']].map(([k, t]) => `<button class="ui-fig" role="tab" type="button" aria-controls="list" data-value="${k}" aria-selected="${k === tab}"><b>${of(k).length}</b><span>${t}</span></button>`).join('');
+  const R = of(tab).sort((a, b) => tab === 'un' ? left(a) - left(b) : a.ago - b.ago); $('list').innerHTML = R.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow ui-table--card"><thead><tr><th>Order</th><th>Label</th><th class="is-num">Paid</th><th>${tab === 'un' ? 'Time to cancel' : 'State'}</th><th></th></tr></thead><tbody>${R.map((l) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(l.who)}</span><small>Order ${l.no}</small></span></td><td data-m="meta"><span class="ui-two ui-two--wrap"><span>${l.c}</span><small>${l.ago ? `Made ${say(add(-l.ago))}` : 'Made today'}</small></span></td><td class="is-num" data-m="end">${m(l.p)}</td><td data-m="status">${state(l)}</td><td data-m="status-end">${act(l)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing to cancel</h3><p>Every label of the last 30 days is with a courier or cancelled.</p></div>'; if (focus) (typeof focus === 'string' && document.querySelector(focus) || $('h')).focus(); }
+function form() { const w = $('why').querySelector(':checked').value, g = $('again').checked; $('af').hidden = !(g && w === 'addr'); $('newp').textContent = `${cur.c}, ${m(cur.p)}`; $('cg').textContent = g ? 'Cancel and make a new one' : 'Cancel label'; }
+function open(id, by) { cur = L.find((l) => l.id === id); $('ct').textContent = `Cancel label for order ${cur.no}?`; $('cm').textContent = `Comes back by ${long(add(C[cur.c][1]))}`; $('cp').textContent = m(cur.p); $('why').querySelector('[value=addr]').checked = true; $('again').checked = true; $('ad').value = cur.where; form(); ui.open('cancel', by); }
+const ask = (l) => { l.s = 'ask'; l.by = add(C[l.c][1]); l.err = false; };
+$('list').addEventListener('click', (e) => { const g = (k) => e.target.closest(`[data-${k}]`)?.dataset[k]; if (g('c')) { const l = L.find((x) => x.id === g('c')); if (l.err) { l.err = false; draw(`[data-c="${l.id}"]`); return ui.toast('Swiftline answers again'); } open(g('c'), e.target.closest('button')); } if (g('p')) { const l = L.find((x) => x.id === g('p')); l.fresh = false; draw(`[data-c="${l.id}"]`); ui.toast(`Label for order ${l.no} is printing`); } if (g('q')) { e.target.closest('button').disabled = true; ui.toast('Your question is with Parcelway, with the scan attached'); } });
+$('why').addEventListener('change', (e) => { $('again').checked = ['addr', 'box'].includes(e.target.value); form(); }); $('again').addEventListener('change', form);
+$('cf').addEventListener('submit', (e) => { e.preventDefault(); const l = cur, again = $('again').checked; ask(l); if (again) { const x = mk(l.no, l.who, $('af').hidden ? l.where : $('ad').value, l.c, l.p, 0, 'un', { fresh: true }); x.id = `${l.no}-${++n}`; L.unshift(x); } ui.close('cancel'); draw(); setTimeout(() => (document.querySelector(again ? `[data-p="${l.no}-${n}"]` : '#h') || $('h')).focus(), 0); ui.toast(again ? `Old label cancelled. The new one for order ${l.no} is ready to print.` : `Label cancelled. ${m(l.p)} comes back by ${say(l.by)}.`); });
+$('figs').addEventListener('ui:change', (e) => { if (tab !== e.detail.value) { tab = e.detail.value; draw(`#figs [data-value=${tab}]`); } });
+$('auto').addEventListener('change', () => { const lim = Math.max(1, +$('days').value || 20), F = L.filter((l) => l.s === 'un' && l.ago >= lim && left(l) >= 0); if (!$('auto').checked) return ui.toast('Labels wait for you again'); if (!F.length) return ui.toast('On. No label is that old today.'); F.forEach(ask); draw(); ui.toast(`${lab(F.length)} cancelled, ${m(sum(F))} comes back`, { action: 'Undo', ms: 10000, onAction() { F.forEach((l) => { l.s = 'un'; }); $('auto').checked = false; draw(true); } }); });
+draw(); if (st === 'cancelling') addEventListener('load', () => open('4179', document.querySelector('[data-c="4179"]')));
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Two columns, you and a second person. Each picks a treatment, and only times for both are shown.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Couples, friends, or a parent and child who want to be treated together.

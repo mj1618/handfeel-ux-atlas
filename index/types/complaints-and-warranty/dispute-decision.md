@@ -3,7 +3,7 @@
 
 Who gets what in one line, then what to do, why, and how to object.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The end of any case that somebody else decided: marketplace, insurance, bank, club.

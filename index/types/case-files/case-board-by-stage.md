@@ -3,7 +3,7 @@
 
 Cases as cards in columns from New to Hearing; a move asks for the next date.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that talk through their cases together, and firms where every case passes the same stages

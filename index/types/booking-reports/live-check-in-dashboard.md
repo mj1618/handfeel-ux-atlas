@@ -3,7 +3,7 @@
 
 On the day: how many are inside, how many are expected, and what happens at each door.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Events with more than about 100 guests or more than one door, read on a phone while walking.

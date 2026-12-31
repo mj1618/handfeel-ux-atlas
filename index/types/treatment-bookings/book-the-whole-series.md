@@ -3,7 +3,7 @@
 
 Choose the first visit and the rhythm. All dates appear, and only those that clash need a change.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Packs and courses of 4 to 12 visits that work best at regular times.

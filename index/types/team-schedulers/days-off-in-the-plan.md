@@ -3,7 +3,7 @@
 
 Leave and holidays are hatched in the planning grid, and giving work to somebody who is away asks first.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that plan jobs of one or more whole days, where people take leave: workshops, agencies, building, care, projects.
@@ -94,3 +94,4 @@ One week at a time, with a switch to the next. Each name stands above its row, s
 - [Staff day timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/people-across-the-day.md): A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
 - [Overbooking warnings with a list to solve](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/warns-when-too-much.md): Take a job and days turn red where it is too much, green where it fits best. A list keeps the conflicts.
 - Alternative to [Ask for people for a project](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/ask-for-people.md): A project asks for a skill and some weeks, not a name; the team lead answers with somebody free.
+- Alternative to [Put a crew together](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/put-a-crew-together.md): Make a crew from people, a vehicle, a phone and an area, lasting or for some days, with missing skills shown.

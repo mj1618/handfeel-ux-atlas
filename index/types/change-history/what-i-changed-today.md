@@ -3,7 +3,7 @@
 
 A list of your own changes today on every record, with "Put back" in each row.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Office work with many small edits on many records: payroll, stock, prices, bookings, contacts.

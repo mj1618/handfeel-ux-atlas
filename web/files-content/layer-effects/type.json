@@ -3,7 +3,7 @@
   "name": "Layer effects and blending",
   "section": "files-content",
   "job": "Change how one layer of a picture looks or mixes with those below, and take it back at any time.",
-  "summary": "Shadows, glows, outlines, adjustment layers, masks and blend modes, all without touching the picture itself.",
+  "summary": "Shadows, glows, outlines, adjustment layers, masks, clipping and blend modes, without touching the picture itself.",
   "usefulness": 25,
   "aka": [
     "layer styles",
@@ -26,7 +26,13 @@
     "show mask",
     "reveal and hide brush",
     "clipping mask",
-    "masking"
+    "masking",
+    "clip group",
+    "clipping path",
+    "use as mask",
+    "photo in a shape",
+    "picture in text",
+    "image inside letters"
   ],
   "tags": [
     "layers",
@@ -36,7 +42,9 @@
     "canvas",
     "photo",
     "mask",
-    "brush"
+    "brush",
+    "clip",
+    "shape"
   ],
   "decide": [
     {
@@ -73,6 +81,11 @@
       "if": "Only a part of a layer should show, or an adjustment should spare something",
       "use": "layer-mask",
       "because": "You paint it away and back, soft or hard, and the picture stays whole."
+    },
+    {
+      "if": "A photo should fill a shape or big letters, with a clean edge",
+      "use": "clip-into-a-shape",
+      "because": "The layer below cuts it, and both can still be moved and changed. Not tested yet."
     }
   ],
   "compare": {
@@ -140,6 +153,14 @@
         "Paint it back, or remove",
         "A second picture per row",
         "Needs a short try"
+      ],
+      "clip-into-a-shape": [
+        "Where a layer shows",
+        "The layer below",
+        "Changes at once",
+        "One press",
+        "One button per row",
+        "Good: words say it"
       ]
     }
   },
@@ -266,6 +287,22 @@
       "url": "https://docs.gimp.org/3.0/en/gimp-layer-mask-add.html",
       "publisher": "GIMP",
       "howUsed": "The ways to start a mask: white, black, from the selection, inverted.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Masks",
+      "url": "https://help.figma.com/hc/en-us/articles/360040450253-Masks",
+      "publisher": "Figma",
+      "howUsed": "A layer shows only a part of those above it, like a photo in a frame, and nothing is lost.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Clipping and masking",
+      "url": "https://inkscape-manuals.readthedocs.io/en/latest/clipping-and-masking.html",
+      "publisher": "Inkscape",
+      "howUsed": "The outline of an object cuts another one, and it can be released again.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -953,6 +990,106 @@
       ],
       "height": 720,
       "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "clip-into-a-shape",
+      "name": "Show a picture only inside a shape",
+      "usefulness": 24,
+      "idea": "The picture is cut to the outline of the layer below, and can still be moved inside it.",
+      "bestFor": "Photos in an arch, a circle or big letters, on banners, cards and covers.",
+      "avoidWhen": "The edge must be soft or irregular. Paint a mask.",
+      "tradeoffs": {
+        "gains": [
+          "A clean edge without cutting",
+          "Shape and picture can each be changed later",
+          "Works with letters too"
+        ],
+        "costs": [
+          "The order of the layers decides, which surprises new people",
+          "Only the outline of one layer cuts"
+        ]
+      },
+      "seenIn": [
+        "Photopea",
+        "Figma",
+        "Affinity Designer"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Layer list: the picture is moved in, with a bent arrow to the shape below",
+          "A button on the row: show only inside the layer below",
+          "Dragging moves: Picture, Shape or Both",
+          "Size of the picture, Fill the shape, Take out of the shape",
+          "Forms for the shape: arch, circle, rounded, letters"
+        ],
+        "flow": [
+          "Put the picture above the shape",
+          "Press Show only inside Arch",
+          "Drag the picture inside until it sits",
+          "Change the shape at any time"
+        ],
+        "behaviour": [
+          "While the picture is moved, the part outside is seen pale",
+          "Several layers can be inside one shape",
+          "A gap between picture and edge is said, with Fill the shape beside it",
+          "Taking it out brings the whole picture back",
+          "Hiding the shape hides what is inside"
+        ],
+        "states": [
+          "Default: the forest inside an arch",
+          "Not clipped: the photo covers the shape",
+          "Moving inside: the rest is pale",
+          "In letters",
+          "Leaves a gap",
+          "Two layers inside one shape"
+        ],
+        "keyboard": [
+          "Arrows: move, with Shift in larger steps",
+          "Mod+Alt+G: in and out of the shape",
+          "Mod+Z: undo"
+        ],
+        "phone": "The picture stays on top. What dragging moves is chosen first, the layers come below.",
+        "a11y": [
+          "The row says “Forest photo, inside Arch”",
+          "The button says what it does: “Take Forest photo out of Arch”",
+          "Moving works with keys"
+        ],
+        "copy": [
+          "“Show only inside Arch”, not “Create clipping mask”",
+          "“The picture leaves a gap on the left.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Press the shape, choose a photo, move it with a finger"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Alt and a press between two rows of the layer list"
+        }
+      ],
+      "alternatives": [
+        "layer-mask",
+        "image-editors/crop-rotate-resize",
+        "design-editors"
+      ],
+      "states": [
+        "default",
+        "not-clipped",
+        "moving-inside",
+        "in-letters",
+        "leaves-a-gap",
+        "two-inside"
+      ],
+      "height": 760,
+      "width": "full",
       "apps": [
         "any"
       ]

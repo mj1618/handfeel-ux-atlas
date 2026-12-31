@@ -2,8 +2,8 @@
  "id": "bank-card-help",
  "name": "Bank cards: order, lose, share",
  "section": "accounting",
- "job": "Get a bank card, stop and replace one that is gone, or give someone else one.",
- "summary": "Order a card, report a lost one, freeze it, check payments, replace it, add a cardholder and set limits.",
+ "job": "Get a bank card, stop and replace one that is gone, see its PIN, or give someone else one.",
+ "summary": "Order a card, report a lost one, freeze it, see or change its PIN, check payments, replace it, add a cardholder.",
  "usefulness": 29,
  "aka": [
   "lost card",
@@ -27,7 +27,14 @@
   "new card",
   "card design",
   "activate card",
-  "card delivery tracking"
+  "card delivery tracking",
+  "card PIN",
+  "view PIN",
+  "forgot PIN",
+  "change PIN",
+  "PIN reminder",
+  "unlock PIN",
+  "PIN blocked"
  ],
  "tags": [
   "money",
@@ -75,6 +82,11 @@
    "if": "Somebody wants a first card, or an extra one, and nothing is lost",
    "use": "order-a-card",
    "because": "Design, name and address fit one page, the phone pays at once, and the same page follows the post."
+  },
+  {
+   "if": "The card is there, but its PIN is forgotten or blocked",
+   "use": "see-or-change-pin",
+   "because": "Shows it for ten seconds after a proof, and unlocks or changes it from the same page."
   }
  ],
  "compare": {
@@ -141,6 +153,13 @@
     "Order card",
     "A design, a name, an address",
     "Medium: printing, post, activation"
+   ],
+   "see-or-change-pin": [
+    "PIN is forgotten or blocked",
+    "Yes, change it again",
+    "Show my PIN",
+    "Passcode, fingerprint or face",
+    "Medium: safe PIN service"
    ]
   }
  },
@@ -151,7 +170,8 @@
   "Limit per week or per payment instead of per month",
   "Fingerprint, face or passcode before cancelling or unfreezing",
   "Relationship of the cardholder: partner, child, carer",
-  "A nickname for each card"
+  "A nickname for each card",
+  "Press and hold to see the PIN, in place of ten seconds"
  ],
  "pitfalls": [
   "Asking how, where and when it was lost before the card is stopped. Stop it first.",
@@ -164,7 +184,9 @@
   "Adding a cardholder without saying who pays, and what that person can see.",
   "A limit set below what is already spent looks like a stop. Say so, and offer to freeze.",
   "Leaving people without a card for a week. Offer it in the phone the moment it is ordered.",
-  "Cutting a long name without asking. Say how many letters fit and suggest a short form."
+  "Cutting a long name without asking. Say how many letters fit and suggest a short form.",
+  "Changing a PIN in the app without saying that the card has to go into a cash machine once.",
+  "Showing the PIN without a limit, or leaving it in the picture of the app switcher."
  ],
  "usedIn": [
   "banking-screen",
@@ -249,6 +271,14 @@
    "url": "https://wise.com/au/card/",
    "publisher": "Wise",
    "howUsed": "Order for a fee, and pay with the digital card at once while the plastic one travels",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "PIN management",
+   "url": "https://www.santander.co.uk/personal/support/ways-to-bank/pin-management",
+   "publisher": "Santander",
+   "howUsed": "View in the app, unlock and change at a cash machine, blocked after three wrong tries",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -585,7 +615,12 @@
     "banking"
    ],
    "origin": "sourced",
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "bank-card-help/see-or-change-pin",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/bank-card-help/freeze-card.html",
    "preview": "web/accounting/bank-card-help/previews/freeze-card.jpg",
    "previewSize": [
@@ -925,6 +960,10 @@
     {
      "ref": "bank-card-help/order-a-card",
      "as": "alternative"
+    },
+    {
+     "ref": "bank-card-help/see-or-change-pin",
+     "as": "alternative"
     }
    ],
    "path": "web/accounting/bank-card-help/replace-card.html",
@@ -1046,6 +1085,130 @@
     720
    ],
    "previewPhone": "web/accounting/bank-card-help/previews/spending-by-person-phone.jpg"
+  },
+  {
+   "id": "see-or-change-pin",
+   "name": "See, change or unlock the card PIN",
+   "usefulness": 24,
+   "idea": "Prove it is you, see the PIN for ten seconds, or change it here or at a cash machine.",
+   "bestFor": "Every bank app: the card is there, but its PIN is forgotten or blocked after three wrong tries",
+   "avoidWhen": "The card itself is gone, or somebody else may know the PIN. Freeze or replace the card.",
+   "tradeoffs": {
+    "gains": [
+     "Saves a letter by post and a call",
+     "Forgotten, blocked and “I want another one” start at the same place",
+     "Says what still works, so a blocked PIN is no panic"
+    ],
+    "costs": [
+     "The PIN is on a screen that others may see",
+     "A new PIN needs one visit to a cash machine before the chip knows it",
+     "Needs a safe way to fetch the PIN and a second proof"
+    ]
+   },
+   "seenIn": [
+    "Santander"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title “Card PIN” and the card",
+     "Show my PIN as the main button, Change PIN below it",
+     "Blocked: the title says so, the card is grey, Unlock PIN is the main button, “I forgot it, show it to me” below, then what still works",
+     "Proof: one field for the app passcode, or the phone’s own fingerprint or face",
+     "Shown: the four digits large on the card, a bar and the seconds left, Hide now, 10 more seconds",
+     "Change: a switch Here or At a cash machine. Here: the new PIN twice. At a machine: three steps"
+    ],
+    "flow": [
+     "Press Show my PIN",
+     "Prove it is you",
+     "Read it. After ten seconds it hides by itself",
+     "Change here: type the new PIN twice, then put the card into any cash machine once",
+     "Blocked: prove it is you, Unlock, then use the card once in a cash machine"
+    ],
+    "behaviour": [
+     "Shown for 10 seconds, longer on a press. It hides at once when the app goes to the back",
+     "The proof counts for two minutes, so seeing and then changing asks only once",
+     "Three wrong passcodes end it and send people back to sign in",
+     "Refused PINs: four the same, four in a row up or down, the year of birth, the present one",
+     "The PIN is never sent by message, never copied, and left out of screenshots and the app switcher where the phone allows it",
+     "Unlocking keeps the PIN as it is"
+    ],
+    "states": [
+     "Default: show or change",
+     "Prove it: the passcode",
+     "Wrong passcode: tries left",
+     "PIN shown: with the time left",
+     "Change: two fields",
+     "Too easy: says why",
+     "At a machine: three steps, and a way for people who forgot the present PIN",
+     "Changed: what to do once at a cash machine",
+     "Blocked: what still works",
+     "Unlocked: use it once"
+    ],
+    "keyboard": [
+     "Enter: go on",
+     "Tab: field, show what is typed, go on, back"
+    ],
+    "phone": "Made for it: one column, large buttons, number keys. On a computer the same column stands in the middle.",
+    "a11y": [
+     "The digits are text, read one by one; “shown for 10 seconds” is announced, the PIN is not read out by itself",
+     "“10 more seconds” for everybody who reads slowly",
+     "Errors stand under the field and are announced"
+    ],
+    "copy": [
+     "“Look around first. Nobody at the bank will ever ask for it.”",
+     "Say PIN for the card and passcode for the app, and never mix them",
+     "“Not 1234, not four the same, not your year of birth” before typing"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The usual device, with fingerprint or face in place of the passcode"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "The cash machine: PIN services, then Change PIN or Unlock PIN"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "A phone line may unlock it but never says it. It is sent to the app or by post"
+    }
+   ],
+   "alternatives": [
+    "bank-card-help/freeze-card",
+    "bank-card-help/replace-card",
+    "virtual-cards/show-card-details",
+    "extra-checks"
+   ],
+   "states": [
+    "default",
+    "prove-it",
+    "wrong-passcode",
+    "pin-shown",
+    "change",
+    "too-easy",
+    "at-a-machine",
+    "changed",
+    "blocked",
+    "unlocked"
+   ],
+   "height": 720,
+   "width": "container",
+   "apps": [
+    "banking"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/bank-card-help/see-or-change-pin.html",
+   "preview": "web/accounting/bank-card-help/previews/see-or-change-pin.jpg",
+   "previewSize": [
+    404,
+    524
+   ],
+   "previewPhone": "web/accounting/bank-card-help/previews/see-or-change-pin-phone.jpg"
   },
   {
    "id": "pay-from-my-account",

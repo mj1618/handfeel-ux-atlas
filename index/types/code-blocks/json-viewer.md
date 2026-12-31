@@ -3,7 +3,7 @@
 
 Data as a tree: open what you need, press a value, copy it or its path.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: API answers, webhook messages, log details and settings files, read by developers and support staff.

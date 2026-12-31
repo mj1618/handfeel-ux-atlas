@@ -3,7 +3,7 @@
 
 Three levels of cover side by side. One slider moves all three prices.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to four levels of cover, and people who do not know which one they need
@@ -77,4 +77,4 @@ The row name stands on its own line above three narrow cells. Names, prices and 
 - [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
 - Alternative to [Insurance landing page: covered or not](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites/insurance-landing-page-covered-or-not.md) in Bank and insurance websites: Press a mishap in the picture and read yes or no; the price stands beside it.
 - Alternative to [Loan offers side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/loan-offers-side-by-side.md): All offers for the same sum and years. Change either, and costs, fees and the cheapest move with it.
-- Alternative to [Policy page](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools/policy-page.md) in Insurance agent tools: One policy: covered on the left, not covered on the right, then papers and dates.
+- Alternative to [Renewal offer: last year beside this year](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/renewal-beside-last-year.md): Last year’s price and cover beside the new ones. Only what changed is shown, each with its reason.

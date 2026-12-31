@@ -76,5 +76,5 @@ Four doors in a row. The bar becomes a sheet at the foot with the types in two c
 
 - [Room types list with an editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms/room-type-editor.md): Room types on the left. At the right the pictures, beds, guests and room numbers of one.
 - [Bed board](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/bed-board.md) in Ward, bed and theatre boards: All beds as tiles. Pick a waiting patient and only the beds that fit stay lit.
-- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk or room and hold it.
+- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.
 - Alternative to [Housekeeping board by floor](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/room-status-board.md) in Housekeeping and guest requests: Every room as a tile on its floor, with its state in a word and when the next guests come.

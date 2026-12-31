@@ -3,7 +3,7 @@
 
 The whole park as a drawing. Press an animal, the café or the gate to learn more.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Zoos, theme parks, nature trails, festivals and old towns.
@@ -78,3 +78,4 @@ Starts at the entrance and the lake. The choices scroll sideways, the card comes
 
 - [Attraction website with a map of the place](https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites/attraction-website-with-map-of-the-place.md) in Attraction, swimming pool and escape room websites: A drawn map fills the page. Press what you want to see, and it plans the way and the times.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- Alternative to [Waiting times on the map](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/waiting-times-on-the-map.md): Each ride shows its minutes now. A list beside it puts the ride you are on soonest at the top.

@@ -3,7 +3,7 @@
  "name": "API explorers",
  "section": "data-display",
  "job": "Try a request on the page, copy the code, or see what another system sends you.",
- "summary": "Try-it panel, endpoint list, workbench, form that writes code, quickstart, test scenarios and webhook tester.",
+ "summary": "Try-it panel, endpoint list, workbench, form to code, quickstart, scenarios, webhook tester, collection runner.",
  "usefulness": 37,
  "aka": [
   "API playground",
@@ -25,7 +25,13 @@
   "request bin",
   "event replay",
   "webhook debugger",
-  "test webhook address"
+  "test webhook address",
+  "collection runner",
+  "API collections",
+  "run collection",
+  "API test runner",
+  "run all requests",
+  "data-driven requests"
  ],
  "tags": [
   "api",
@@ -35,7 +41,10 @@
   "response",
   "json",
   "sandbox",
-  "code"
+  "code",
+  "test",
+  "collection",
+  "csv"
  ],
  "decide": [
   {
@@ -72,6 +81,11 @@
    "if": "Another system will send messages to your code, and you want to see what they look like",
    "use": "see-what-arrives",
    "because": "Every message that arrives is shown as it came, and can be sent on to your code as often as you like."
+  },
+  {
+   "if": "The same few requests must run in order, for many customers or before each release",
+   "use": "run-a-whole-collection",
+   "because": "One press runs the folder for each row of a file, and shows which row broke at which step. Not tested yet."
   }
  ],
  "compare": {
@@ -139,6 +153,14 @@
     "High while building",
     "Medium: an address that takes everything",
     "Good, list then message"
+   ],
+   "run-a-whole-collection": [
+    "A folder of saved requests",
+    "Many rows, checks, repeats",
+    "Medium: needs values and order",
+    "Very high: one press",
+    "Medium: keep checks up to date",
+    "Results good, setup slow"
    ]
   }
  },
@@ -162,7 +184,8 @@
   "Checking everything in the page and never letting a wrong request through. People come to see the errors too.",
   "Only \"400 Bad request\". Name the value, say what is wrong and give one that works.",
   "Losing typed values when somebody looks at another call and comes back.",
-  "Redrawing the fields at every key, which moves the cursor and breaks undo. Only the code is redrawn."
+  "Redrawing the fields at every key, which moves the cursor and breaks undo. Only the code is redrawn.",
+  "A run that only says “2 failed”. Show the row, the step, the value and the answer."
  ],
  "usedIn": [
   "docs-pages",
@@ -176,7 +199,8 @@
   "integrations",
   "tabs",
   "text-fields",
-  "alert-watch"
+  "alert-watch",
+  "software-testing"
  ],
  "sources": [
   {
@@ -280,6 +304,22 @@
    "url": "https://ngrok.com/docs/obs/traffic-inspection",
    "publisher": "ngrok",
    "howUsed": "List of requests with headers and body, and sending one again",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Test your API using the Collection Runner",
+   "url": "https://learning.postman.com/docs/collections/running-collections/intro-to-collection-runs/",
+   "publisher": "Postman",
+   "howUsed": "Running all or some requests in a chosen order, passing data between them, results for each request",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Run collections using imported data",
+   "url": "https://learning.postman.com/docs/collections/running-collections/working-with-data-files/",
+   "publisher": "Postman",
+   "howUsed": "One run for each row of a CSV or JSON file, with a preview of the file",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -521,6 +561,10 @@
     },
     {
      "ref": "api-explorers/see-what-arrives",
+     "as": "alternative"
+    },
+    {
+     "ref": "api-explorers/run-a-whole-collection",
      "as": "alternative"
     }
    ],
@@ -857,6 +901,10 @@
     {
      "ref": "api-explorers/see-what-arrives",
      "as": "alternative"
+    },
+    {
+     "ref": "api-explorers/run-a-whole-collection",
+     "as": "alternative"
     }
    ],
    "path": "web/data-display/api-explorers/test-scenarios.html",
@@ -1092,6 +1140,118 @@
     760
    ],
    "previewPhone": "web/data-display/api-explorers/previews/see-what-arrives-phone.jpg"
+  },
+  {
+   "id": "run-a-whole-collection",
+   "name": "Collection runner with a data file",
+   "usefulness": 30,
+   "idea": "Runs a folder of requests in order, once for each row of a file, and shows what passed and failed.",
+   "bestFor": "Checking an API before a release, or doing the same few calls for a list of customers.",
+   "avoidWhen": "Somebody wants to try one request. The workbench is quicker.",
+   "tradeoffs": {
+    "gains": [
+     "Twenty requests in one press",
+     "The table shows at a glance if a row or a step is the problem",
+     "A wrong value is put right and run again on the spot"
+    ],
+    "costs": [
+     "Requests need values that are passed on, which takes some learning",
+     "Creates real records, so it belongs in a sandbox",
+     "Checks must be kept up to date"
+    ]
+   },
+   "seenIn": [
+    "Postman Collection Runner"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: the requests of the folder in order, each with a tick box, what it keeps for later, and a button to move it up",
+     "The data file: a choice of file and its first rows",
+     "A switch: Stop at the first failure",
+     "The button with the full count: “Run 4 requests for 5 rows”, and where it runs",
+     "Right: how many rows failed, and one line of counts and time",
+     "The result table: rows of the file down, requests across. Each cell has a tick or a cross and the status",
+     "Below: the chosen cell with the reason, the value to change, what was sent and what came back"
+    ],
+    "flow": [
+     "Choose the file. Its rows stand below",
+     "Press Run. Cells fill one after the other, a bar counts them, and the button says Stop",
+     "The first failure is opened by itself",
+     "Change the wrong value and press “Run row 2 again”",
+     "Or press “Run the 2 failed rows again”"
+    ],
+    "behaviour": [
+     "Each row starts with only its own values. A request can keep a value from its answer, such as the id of the new customer",
+     "A request that needs a value nobody gave is not sent. It says “Not run” and which request should have given it",
+     "After a failure the next row still starts, unless the switch is on",
+     "Passed means the expected status, and the expected value where one is set",
+     "A second run of some rows leaves the results of the others",
+     "Changing file, order or choice clears the results, because they no longer belong together",
+     "A value put right in the table is not written back to the file"
+    ],
+    "states": [
+     "Default: finished, 2 of 5 rows failed",
+     "Not run: what will stand here",
+     "All passed: another file with 3 rows",
+     "Stopped early: the first failure ended the run",
+     "Offline: no answer, with what was sent"
+    ],
+    "keyboard": [
+     "Arrow keys: move in the result table",
+     "Enter: open a cell, or run the row from the value field",
+     "Tab: requests, file, switch, Run, results"
+    ],
+    "phone": "Set-up first, then the results. The name of the row stands above its four cells, without the times. Sent and Answer are below each other.",
+    "a11y": [
+     "Each cell is a button: “Row 2, New customer: failed, 400”",
+     "Start and result are announced, not every request",
+     "The focus goes to the result when the button that was pressed is gone"
+    ],
+    "copy": [
+     "“2 of 5 rows failed”, then the counts of requests",
+     "“Not run” is not a failure and is grey",
+     "Always say where it runs: “Runs in the sandbox”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The same folder with one command, so that it runs before every release"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Only the result: which row failed at which step"
+    }
+   ],
+   "alternatives": [
+    "api-explorers/request-workbench",
+    "api-explorers/test-scenarios",
+    "software-testing",
+    "imports-exports"
+   ],
+   "states": [
+    "default",
+    "not-run",
+    "all-passed",
+    "stopped-early",
+    "offline"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/api-explorers/run-a-whole-collection.html",
+   "preview": "web/data-display/api-explorers/previews/run-a-whole-collection.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/data-display/api-explorers/previews/run-a-whole-collection-phone.jpg"
   }
  ],
  "created": "2026-12-31",

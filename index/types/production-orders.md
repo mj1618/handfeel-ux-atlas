@@ -4,7 +4,7 @@
 Know which parts go into a product, and get the right number of it made.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: bill of materials, BOM, BOM tree, parts tree, parts list, recipe, recipe tree, sub-assembly, multilevel BOM, exploded view, production order, manufacturing order, work order, build order, MRP, shop floor control, spare parts catalogue, temperature profile, ramp and hold editor, ramp soak program, step programme, mash profile, oven program, process recipe, heat curve.
+10 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: bill of materials, BOM, BOM tree, parts tree, parts list, recipe, recipe tree, sub-assembly, multilevel BOM, exploded view, production order, manufacturing order, work order, build order, MRP, shop floor control, spare parts catalogue, temperature profile, ramp and hold editor, ramp soak program, step programme, mash profile, oven program, process recipe, heat curve, item master, part record, part master, where used, part detail page, part revisions, kitchen prep list, prep list, mise en place, par list, par sheet, par level.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several orders need the same scarce parts: **Production order queue** (`production-order-queue`). The order of the list decides who gets the parts, and shows who will be late.
 - If the person building it stands at a workbench: **Step-by-step work order** (`shop-floor-work-order`). One step, one picture and one large button, for busy or gloved hands.
 - If a machine or oven runs through temperatures and times: **Temperature and time steps (ramp and hold)** (`temperature-and-time-steps`). The table gives exact numbers and the curve shows a wrong one at once.
+- If one part changes, runs out or gets dearer, and you must know what it touches: **Part record (item master)** (`one-part-with-everything`). It starts from the part and lists every product, order and supplier.
+- If a kitchen prepares the same things every day, in amounts that change: **Kitchen prep list by station** (`what-to-prepare-by-station`). What is needed less what is there gives the amount, for each station.
 
 ## Compare
 
@@ -25,6 +27,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Bill of materials tree table | What is it made of? | Product and planning people | Per group, and for a batch | Good, fewer columns | Medium |
 | Flat parts list with shortages | What do we have to buy? | Buyers | Added up for the batch | Very good | Low |
 | Production order | How is this batch going? | Office and team leads | Still needed for the batch | Very good | Medium |
+| Part record (item master) | What happens with this part? | Buyers, designers, store | In stock, promised, coming | Good, one long page | High: links to everything |
+| Kitchen prep list by station | What do we prepare today? | Cooks, by station | Needed less what is there | Very good, for counting too | Low |
 | Production order queue | What do we make next? | Planner | Missing per order | Good, drag by the handle | High: sharing out parts |
 | Exploded view with parts list | Which part is this? | Repair, service, new staff | Per product | Good, picture stays on top | High: a drawing per product |
 | Step-by-step work order | What do I do now? | The person at the bench | Per piece | Good, made for tablets | Medium |
@@ -48,27 +52,37 @@ Type how many to make: each part stands once with its total, missing ones first.
 One batch on a page: how many are made, which parts are missing, what to do next. Best for: Every business that makes goods in batches; the page the office opens all day. Avoid when: The worker at the bench: give them one step at a time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/production-order-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/production-order-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/production-order-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/production-order-page.html)
 
-### 4. Production order queue (`production-order-queue`)
+### 4. Part record (item master) (`one-part-with-everything`)
+
+Starts from one part: stock, suppliers, drawings with versions, and every product that needs it. Best for: Workshops and makers where one part goes into several products. Avoid when: You only buy and sell finished goods: a product page with stock is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/one-part-with-everything.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/one-part-with-everything.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/one-part-with-everything-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/one-part-with-everything.html)
+
+### 5. Kitchen prep list by station (`what-to-prepare-by-station`)
+
+For each station: needed less what is there gives how much to prepare. Cooks tick it off. Best for: Restaurants, cafes, canteens and caterers that cook ahead every day. Avoid when: Every order is made from fresh, with nothing prepared before.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/what-to-prepare-by-station.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/what-to-prepare-by-station.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/what-to-prepare-by-station-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/what-to-prepare-by-station.html)
+
+### 6. Production order queue (`production-order-queue`)
 
 Drag orders up or down: parts go to the top first, and you see who will be late. Best for: Several orders at once that share parts and people. Avoid when: One order at a time, or exact hours per machine: use a time plan.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/production-order-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/production-order-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/production-order-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/production-order-queue.html)
 
-### 5. Exploded view with parts list (`exploded-view-parts-list`)
+### 7. Exploded view with parts list (`exploded-view-parts-list`)
 
 Press a part in the drawing or in the list; both mark it together. Best for: Repair, spare parts shops, assembly guides and new staff. Avoid when: You have no drawings, or parts all look alike.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/exploded-view-parts-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/exploded-view-parts-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/exploded-view-parts-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/exploded-view-parts-list.html)
 
-### 6. Step-by-step work order (`shop-floor-work-order`)
+### 8. Step-by-step work order (`shop-floor-work-order`)
 
 One step fills the screen: picture, three lines, and a large button for each piece done. Best for: A tablet at the workbench, new staff and work with many steps. Avoid when: Planning and buying: nothing here shows the whole order.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/shop-floor-work-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/shop-floor-work-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/shop-floor-work-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/shop-floor-work-order.html)
 
-### 7. Parts by version (BOM matrix) (`bom-variant-matrix`)
+### 9. Parts by version (BOM matrix) (`bom-variant-matrix`)
 
 Parts down, product versions across: every difference stands out in one grid. Best for: A product in colours, sizes or models that share most parts. Avoid when: Versions that have little in common, or more than about ten of them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/bom-variant-matrix.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/bom-variant-matrix.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/bom-variant-matrix-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/bom-variant-matrix.html)
 
-### 8. Temperature and time steps (ramp and hold) (`temperature-and-time-steps`)
+### 10. Temperature and time steps (ramp and hold) (`temperature-and-time-steps`)
 
 Set each step in a table or drag it on the curve; both always show the same program. Best for: Ovens, kilns, brewing, drying and curing: a machine that goes through several temperatures. Avoid when: There is one temperature and one time. Two fields on the production order do that.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/temperature-and-time-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/temperature-and-time-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/temperature-and-time-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/temperature-and-time-steps.html)
@@ -85,9 +99,11 @@ Set each step in a table or drag it on the curve; both always show the same prog
 - A workshop screen with the office table on it. At the bench people need the step, the picture and a counter.
 - Starting an order that cannot be finished without saying for how many the parts are enough.
 - A program the oven cannot follow. Check each step against how fast it can heat and cool, and offer the number that works.
+- Changing a part without looking where else it goes.
+- A prep list without a count: it is the same every day, and the bins fill up.
 
 ## Often used with it
 
-[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Expiring and blocked stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md)
+[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Working with suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Expiring and blocked stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=production-orders. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.json

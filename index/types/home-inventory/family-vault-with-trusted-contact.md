@@ -3,7 +3,7 @@
 
 Collections of papers that each show who sees them, and one person who can ask for all of them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Couples and families, and anybody who wants papers to be found if they cannot help.

@@ -3,7 +3,7 @@
 
 Press a row and the items, address and payment open under it, in the list.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Answering short questions about many orders: what is in it, where does it go, is it paid.

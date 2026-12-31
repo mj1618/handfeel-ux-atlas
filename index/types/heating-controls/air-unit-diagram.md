@@ -74,3 +74,4 @@ The duct runs from top to bottom: the sign at the left, name in the middle, valu
 
 - [Building controls screen by floor](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls/building-by-floor.md): Alarms with their cause on top, then every room by floor with its temperature.
 - [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md): See which machines work, which stand still and since when, and get the broken one going again.
+- Alternative to [Plant drawing with live values (process mimic)](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/plant-drawing-with-live-values.md) in Equipment and machine status: Tanks, pumps, valves and pipes as they are joined, each with its value. Follow a fault back to its cause.

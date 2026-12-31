@@ -4,7 +4,7 @@
 Ask the next question of a chart without leaving it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: chart type switcher, chart type picker, view as, visualization picker, granularity picker, time grain, interval switch, group by day week month, break down by, breakdown selector, split by, group by for charts, drill down, drill through, show underlying data, see records, rows behind a number, data tile, tile legend, selectable stat tile, chart toolbar, chart chooser, chart gallery, chart templates, choose a chart, which chart should I use, report time zone, report time zone picker, first day of the week, week starts on, day boundary, time slider, animation player, time playback, animated chart, motion chart, bubble chart over time, bar chart race.
+12 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: chart type switcher, chart type picker, view as, visualization picker, granularity picker, time grain, interval switch, group by day week month, break down by, breakdown selector, split by, group by for charts, drill down, drill through, show underlying data, see records, rows behind a number, data tile, tile legend, selectable stat tile, chart toolbar, chart chooser, chart gallery, chart templates, choose a chart, which chart should I use, report time zone, report time zone picker, first day of the week, week starts on, day boundary, time slider, animation player, time playback, animated chart, motion chart, bubble chart over time, bar chart race, draggable chart point, draggable data point, edit on the chart, drag to forecast, plan by dragging, editable chart, budget by dragging.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people know what they want to say, but not what the charts are called: **Choose a chart by question** (`what-do-you-want-to-show`). A question leads to two or three charts with their own figures.
 - If readers sit in several time zones, or two systems show different days: **Time zone and week start of a report** (`time-zone-and-week-start`). It says which midnight the days are cut by and shows what moves.
 - If you present how a whole picture changed over many years: **Play through time** (`play-through-the-years`). Playing tells the story, and the slider stops at any year.
+- If the chart is a plan or a forecast that people change: **Drag points on the chart to change a plan** (`drag-the-plan-on-the-chart`). They pull a month where they want it and see the total at once. An exact number can be typed at the point.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Choose a chart by question | Which chart says what I mean? | A question, then a chart | Two | Change chart | Questions, then charts below |
 | Time zone and week start of a report | Which midnight ends the day? | Two lists under the title | Two | Back to the shop’s time | Lists under each other |
 | Play through time | How did it get here? | Play, or the slider | One, then watch | Drag back, or play again | Player under the chart |
+| Drag points on the chart to change a plan | What if March were higher? | The point itself | One pull | Undo, or the first plan | Pull with a finger, press to type |
 
 ## Options
 
@@ -94,6 +96,11 @@ Under the title: where the day ends and when the week starts. Change it and see 
 Press play or drag through the years. The whole chart moves, and one item leaves a trail. Best for: Talks, teaching and public data: many years, where the way matters more than the figures. Avoid when: People have to compare exact figures of two years. Nobody remembers the last picture.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/play-through-the-years.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/play-through-the-years.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/play-through-the-years-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/play-through-the-years.html)
 
+### 12. Drag points on the chart to change a plan (`drag-the-plan-on-the-chart`)
+
+Pull a month up or down to change the plan. Press it to type the exact number. Best for: Sales plans, budgets, staffing and forecasts of up to about 24 values. Avoid when: The chart shows what has happened, or people work from exact figures. Then take a table of fields.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/drag-the-plan-on-the-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/drag-the-plan-on-the-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/drag-the-plan-on-the-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/drag-the-plan-on-the-chart.html)
+
 ## Pitfalls
 
 - Changing the type loses the period, the filter or the chosen month
@@ -109,9 +116,11 @@ Press play or drag through the years. The whole chart moves, and one item leaves
 - Bars that can be pressed but do not look or say so
 - Days cut by the time zone of each reader’s computer. Two people then quote different figures for the same Tuesday.
 - Scales that change while the years play. Fix them for the whole time.
+- A chart that can be dragged but does not look like it, or one that changes by accident while scrolling.
+- Dragging without a way to type the number.
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Dashboard designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Chart axes, gaps, limits and marked periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Chart tools and marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md), [Customer paths and attribution](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-paths.md), [Cloud and AI cost reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md)
+[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Dashboard designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Chart axes, gaps, limits and marked periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Sliders and pads that show the effect](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads.md), [Chart tools and marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md), [Customer paths and attribution](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-paths.md), [Cloud and AI cost reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=chart-controls. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.json

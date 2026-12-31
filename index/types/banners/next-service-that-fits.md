@@ -3,7 +3,7 @@
 
 A bar at the foot of the window offers the one service that people need after this page.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Council, health, bank and help sites where people read one page and do not know that a second step exists

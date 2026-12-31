@@ -3,7 +3,7 @@
 
 Name, mobile number and a monthly limit. They get a text message and do the rest.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A card for a partner, a grown-up child or a carer

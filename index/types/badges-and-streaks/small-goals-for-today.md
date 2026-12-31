@@ -3,7 +3,7 @@
 
 Three small jobs for today, each with a progress bar, and a chest that opens when all are done.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Learning, fitness, health and shop apps that want people to do something different and useful each day
@@ -82,3 +82,4 @@ The button goes under the bar, the one for the chest over the full width. The ow
 - [Points and levels (XP)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/points-and-levels.md): Everything useful gives points; a bar shows how many are left to the next level.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - Alternative to [Daily goal and reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/daily-goal-and-reminder.md) in First-run questions and templates: Pick how many minutes a day, then a time; only then the browser asks to send reminders.
+- Alternative to [Daily reward calendar (a gift for each day)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/gift-for-each-day.md): A row of days shows what each one brings; collect today's gift with one press.

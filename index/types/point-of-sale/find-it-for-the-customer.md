@@ -3,7 +3,7 @@
 
 Scan one, see every size here and in other shops, then hold it or send it home.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clothes, shoes and furniture in several shops, with staff who walk around.

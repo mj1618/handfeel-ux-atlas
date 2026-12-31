@@ -3,7 +3,7 @@
 
 One large OEE figure = available × speed × quality, each a ring you can open.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shift leads and plant managers, at the end of a shift and for one line
@@ -76,3 +76,4 @@ The figure on top, the three rings in one row under it without the signs, reason
 - [Machine status board, OEE by machine](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/machine-status-board.md): A row per machine with its day as a strip; the stopped one is on top and asks why.
 - [Loss waterfall](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/loss-waterfall.md): From planned time down to good boxes, each loss a falling step you can open.
 - [Ring with a percentage](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/ring-with-figure.md) in Meters and gauges: A circle fills up around its percentage; small ones stand in front of a name.
+- Alternative to [Made against plan by now (production counter)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards/made-against-plan-by-now.md): Two huge numbers for the hall: how many are made, how many should be by now, and how far behind.

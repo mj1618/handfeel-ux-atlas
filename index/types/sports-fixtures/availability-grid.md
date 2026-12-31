@@ -3,7 +3,7 @@
 
 Players down the side, games across; each column says how many can play and what is missing.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Coaches and team managers with 10 to 40 people and several games ahead.
@@ -78,3 +78,4 @@ Names stay on the left without pictures, two to three games are visible and the 
 - [Can you play? Yes, maybe, no](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/can-you-play.md): Each coming game has three buttons, and says how many can play and how many are needed.
 - [Monthly attendance grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/monthly-attendance-grid.md) in Attendance and staff activity: People down the side, days across; only late, sick, leave and missing days carry a letter.
 - [Open poll with names](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/names-beside-answers.md) in Polls and date polls: Tick your answers and see everybody’s names beside theirs. Anyone can add an answer.
+- Alternative to [Line-up builder on the pitch](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/pick-the-line-up.md): Choose a formation, put players on the pitch and the bench, and send it when nothing is missing.

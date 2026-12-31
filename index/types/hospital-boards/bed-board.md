@@ -80,6 +80,6 @@ Patients first, then beds in two columns. After choosing a patient the page goes
 - [Beds by discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/beds-by-discharge.md): Who leaves when, and what they still wait for. The heading says when there are enough beds.
 - [Ward view with a card per bed](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/ward-view.md): One card for each bed with the next thing to do. Press Done and the next one appears.
 - [Ward list by early warning score](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/ward-list.md) in Patient lists: Everybody on the ward with one score. The sickest is on top, late checks are red.
-- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk or room and hold it.
+- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.
 - Alternative to [Hospital dashboard by ward](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards/hospital-dashboard-by-ward.md) in Clinic and restaurant dashboards: A row for each ward: beds in use, who leaves, who comes, and what is free tonight.
 - Alternative to [Floor map of the emergency department](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/emergency-floor-map.md): Rooms where they really are. Red ones need somebody, green ones are free.

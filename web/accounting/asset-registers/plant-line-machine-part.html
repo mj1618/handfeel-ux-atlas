@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset tree: site, line, machine, part</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  .split { display: grid; grid-template-columns: 384px minmax(0, 1fr); min-height: 100vh; }
+  .side { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-6) var(--sp-4); border-right: 1px solid var(--line); min-width: 0; } .side h1 { font-size: var(--fs-20); line-height: 28px; padding-inline: 8px; }
+  .cols { display: flex; justify-content: space-between; padding: 0 12px 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .ui-tree__row { padding-block: 4px; } .ui-tree__row > .nm { flex: 1; min-width: 0; overflow-wrap: anywhere; } .ui-tree__row > .ui-count { margin-left: auto; flex: none; }
+  .main { padding: var(--sp-6) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-6); align-content: start; min-width: 0; max-width: 900px; } .main > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-5); } .head > div { min-width: 0; } .head h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; overflow-wrap: anywhere; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .sec { display: grid; gap: var(--sp-2); min-width: 0; } .sec h3 { font-size: var(--fs-16); line-height: 24px; }
+  .go { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 24px; overflow-wrap: anywhere; } .go:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-press); }
+  .faults { list-style: none; margin: 0; padding: 0; } .faults li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: 10px 0; border-top: 1px solid var(--line); } .faults li > div { flex: 1 1 240px; min-width: 0; } .faults small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .back { justify-self: start; display: none; }
+  .to { display: grid; gap: var(--sp-4); }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } .side { border: 0; padding-inline: var(--sp-2); } .side > .ui-control { width: auto; } .side > .ui-control, .side > h1 { margin-inline: 8px; } .main { padding: var(--sp-4) var(--sp-4) var(--sp-12); } .split:not(.is-one) .main, .split.is-one .side { display: none; } .back { display: inline-flex; margin-left: -8px; } .ui-tree__row { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="split" id="split">
+  <section class="side" aria-label="All equipment"><h1>Equipment</h1>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find equipment" placeholder="Machine, part or number"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <div class="cols" aria-hidden="true" id="cols"><span>Site, line, machine, part</span><span>Open faults</span></div>
+    <ul class="ui-tree" role="tree" aria-label="Equipment" id="tree"></ul>
+    <div id="none" hidden><p style="padding-inline:8px" id="none-t"></p></div></section>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="move" aria-labelledby="mv-t"><form id="mv-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mv-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body to"><div id="mv-l"></div><p class="ui-error" id="mv-e" hidden><i data-ui-icon="alert sm"></i><span>Choose where it goes</span></p><p id="mv-w" class="ui-muted"></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Move</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="rep" aria-labelledby="rp-t"><form id="rp-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rp-t">Report a fault</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body to"><div class="ui-field"><label class="ui-label" for="rp-n">Where</label><span class="ui-select"><select id="rp-n"></select></span></div><div class="ui-field"><label class="ui-label" for="rp-x">What is wrong?</label><input class="ui-input" id="rp-x" placeholder="Belt slips under load" autofocus><p class="ui-error" id="rp-e" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words what is wrong</span></p></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="rp-s"><span>The machine has stopped</span></label></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Report fault</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, R = n => ui.money(n).replace('.00', '');
+const KIND = ['Site', 'Line or area', 'Machine', 'Part'], KIDS = ['Lines and areas', 'Machines', 'Parts'];
+/* the tree as indented text: id, name, number on the label */
+const N = new Map(); let last = [];
+`wh|Warehouse
+ l1|Packing line 1
+  se1|Carton sealer|MS-0115
+   se1a|Heating bar
+   se1b|Drive belt
+  co1|Conveyor|MS-0112
+   co1a|Drive motor
+   co1b|Belt, 12 m
+   co1c|Emergency stop
+ l2|Packing line 2
+  co2|Conveyor|MS-0113
+   co2a|Drive motor
+   co2b|Belt, 18 m
+   co2c|Rollers, set of 24
+   co2d|Emergency stop
+  se2|Carton sealer|MS-0116
+   se2a|Heating bar
+   se2b|Drive belt
+   se2c|Temperature sensor
+  wr|Pallet wrapper with turntable and film pre-stretch carriage|MS-0117
+   wra|Turntable bearing
+   wrb|Film carriage
+  sc|Floor scale, 1,500 kg|MS-0114
+   sca|Load cells, set of 4
+ dk|Loading dock
+  fo|Electric forklift, 2.5 t|MS-0111
+   foa|Battery
+   fob|Mast chain
+  lv|Dock leveller|MS-0118
+   lva|Hydraulic pump
+bo|Brisbane office
+ b1|Building services
+  ac|Air conditioner, roof unit|MS-0135
+   aca|Compressor
+   acb|Filter set
+  sv|Network server|MS-0134
+so|Sydney office
+ s1|Meeting rooms
+  ms|Meeting room screen, 75 inch|MS-0132`.split('\n').forEach(l => { const d = l.search(/\S/), [id, name, tag = ''] = l.trim().split('|'); last[d] = id; N.set(id, { id, name, tag, d, up: d ? last[d - 1] : null }); });
+/* what was spent this year: node, line it stood on, what for, day, amount. The line keeps what was spent while a machine stood there */
+const COST = [['co2a', 'l2', 'Motor replaced', '3 Nov', 1840], ['co2b', 'l2', 'Belt tightened', '18 Aug', 180], ['co2', 'l2', 'Yearly service', '9 Mar', 620], ['se2a', 'l2', 'Heating bar replaced', '14 Dec', 415], ['se2a', 'l2', 'Heating bar replaced', '22 Jul', 415], ['se2', 'l2', 'Yearly service', '10 Mar', 380], ['wra', 'l2', 'Bearing greased', '5 Oct', 140], ['wr', 'l2', 'Yearly service', '11 Mar', 540], ['sc', 'l2', 'Checked and sealed', '2 Jun', 290],
+  ['co1b', 'l1', 'Belt replaced', '19 May', 960], ['co1', 'l1', 'Yearly service', '9 Mar', 560], ['se1', 'l1', 'Yearly service', '10 Mar', 380], ['foa', 'dk', 'Two cells replaced', '27 Sep', 1290], ['fo', 'dk', 'Safety check', '4 Feb', 310], ['lva', 'dk', 'Seal replaced', '30 Apr', 445], ['acb', 'b1', 'Filters', '12 Oct', 190], ['ac', 'b1', 'Service, twice a year', '12 Oct', 480]];
+let FAULTS = [{ n: 'se2a', t: 'Seal does not close on the left side', d: '27 Dec', stop: true }, { n: 'wrb', t: 'Film tears at the third turn', d: '21 Dec' }, { n: 'co2c', t: 'Two rollers squeak', d: '15 Dec' }, { n: 'fob', t: 'Chain needs adjusting', d: '18 Dec' }];
+const MOVED = {};
+const kids = id => [...N.values()].filter(n => n.up === id), path = id => { const p = []; for (let n = N.get(id); n; n = N.get(n.up)) p.unshift(n); return p; }, inside = (id, top) => path(id).some(n => n.id === top);
+const line = id => path(id)[1]?.id, under = id => [...N.values()].filter(n => n.id !== id && inside(n.id, id));
+const faults = id => FAULTS.filter(f => inside(f.n, id)).sort((a, b) => !!b.stop - !!a.stop), spent = id => { const n = N.get(id); return COST.filter(c => n.d > 1 ? inside(c[0], id) : n.d === 1 ? c[1] === id : N.get(c[1]).up === id); }, cost = id => spent(id).reduce((s, c) => s + c[4], 0);
+const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
+let cur = 'l2', open = new Set(['wh', 'l2']), q = '';
+function tree() {
+  const hit = new Set(); if (q) N.forEach(n => { if (ui.matches(n.name + ' ' + n.tag + ' ' + n.tag.replace('-', ''), q)) path(n.id).forEach(p => hit.add(p.id)); });
+  const shown = n => !q || hit.has(n.id), isOpen = n => q ? kids(n.id).some(shown) : open.has(n.id);
+  const draw = l => l.filter(shown).map(n => { const k = kids(n.id).filter(shown), f = faults(n.id), o = isOpen(n);
+    return `<li role="treeitem" data-id="${n.id}" tabindex="-1" aria-selected="${n.id === cur}"${k.length ? ` aria-expanded="${o}"` : ''} aria-label="${E(n.name)}${n.tag ? ', ' + n.tag : ''}${f.length ? `, ${many(f.length, 'open fault', 'open faults')}${f[0].stop ? ', one has stopped it' : ''}` : ''}"><div class="ui-tree__row"><span class="nm">${ui.mark(n.name, q)}${n.tag ? ` <span class="ui-small ui-muted ui-num">${ui.mark(n.tag, q)}</span>` : ''}</span>${f.length ? `<span class="ui-count${f[0].stop ? ' ui-count--bad' : ''}">${f.length}</span>` : ''}</div>${k.length ? `<ul role="group">${draw(k)}</ul>` : ''}</li>`; }).join('');
+  $('#tree').innerHTML = draw(kids(null)); const none = q && !hit.size; $('#none').hidden = !none; $('#cols').hidden = none; $('#none-t').textContent = `Nothing called “${q}”. Try the number on the label.`;
+  const items = seen(); (items.find(i => i.dataset.id === cur) || items[0])?.setAttribute('tabindex', '0');
+}
+const seen = () => $$('[role="treeitem"]', $('#tree')).filter(n => !n.parentElement.closest('[aria-expanded="false"]'));
+function focusOn(id) { const l = $(`#tree [data-id="${id}"]`); if (!l) return; $$('[role="treeitem"]').forEach(x => x.tabIndex = x === l ? 0 : -1); l.focus({ focusVisible: true }); l.scrollIntoView({ block: 'nearest' }); }
+function fold(id, on = !open.has(id)) { on ? open.add(id) : open.delete(id); if (!on && inside(cur, id) && cur !== id) { cur = id; main(); } tree(); }
+function pick(id, show = true) { cur = id; path(id).slice(0, -1).forEach(p => open.add(p.id)); if (kids(id).length) open.add(id); tree(); main(); if (show) { $('#split').classList.add('is-one'); if (innerWidth <= 860) { scrollTo(0, 0); $('#main').focus(); } } }
+function main() {
+  const n = N.get(cur), f = faults(cur), c = spent(cur), k = kids(cur).map(x => ({ x, f: faults(x.id), c: cost(x.id) })).sort((a, b) => b.c - a.c), rel = id => path(id).slice(n.d + 1).map(p => p.name).join(', '), all = under(cur), mc = all.filter(x => x.d === 2).length, pt = all.filter(x => x.d === 3).length;
+  const inn = n.d < 2 ? [many(mc, 'machine', 'machines'), many(pt, 'part', 'parts')].join(', ') : n.d === 2 ? many(pt, 'part', 'parts') : '';
+  $('#main').innerHTML = `<button class="ui-btn ui-btn--ghost back" type="button" data-do="back">${ui.icon('chevron-left')}All equipment</button>
+    <div class="ui-stack ui-stack--sm">${n.d ? `<nav aria-label="Where it is"><ol class="ui-crumbs">${path(cur).slice(0, -1).map(p => `<li><a href="#${p.id}" data-go="${p.id}">${E(p.name)}</a></li>`).join('')}<li aria-current="page">${E(n.name)}</li></ol></nav>` : ''}
+    <div class="head"><div><h2>${E(n.name)}</h2><p class="ui-muted">${KIND[n.d]}${n.tag ? ', ' + n.tag : ''}</p></div><div class="acts">${n.d === 2 ? '<button class="ui-btn" type="button" data-do="move">Move</button>' : ''}<button class="ui-btn ui-btn--primary" type="button" data-do="report">Report a fault</button></div></div></div>
+    <dl class="ui-stats"><div class="ui-stat"><dt>Open faults</dt><dd>${f.length}</dd></div><div class="ui-stat"><dt>Spent this year</dt><dd>${R(c.reduce((s, x) => s + x[4], 0))}</dd></div>${inn ? `<div class="ui-stat"><dt>Inside</dt><dd style="font-size:var(--fs-16)">${inn}</dd></div>` : ''}</dl>
+    ${f.length ? `<section class="sec"><h3>Open faults</h3><ul class="faults">${f.map(x => `<li><div>${E(x.t)}<small>${x.n === cur ? 'Here' : `<button class="go" type="button" data-go="${x.n}">${E(rel(x.n))}</button>`}, since ${x.d}</small></div>${x.stop ? '<span class="ui-badge ui-badge--bad">Stopped</span>' : ''}<button class="ui-btn ui-btn--sm" type="button" data-fix="${FAULTS.indexOf(x)}" aria-label="Fixed: ${E(x.t)}">Fixed</button></li>`).join('')}</ul></section>` : ''}
+    ${k.length ? `<section class="sec"><h3>${KIDS[n.d]}</h3><div class="ui-tablewrap"><table class="ui-table"><thead><tr><th>Name</th><th class="is-num">Faults</th><th class="is-num">Spent this year</th></tr></thead><tbody>${k.map(({ x, f, c }) => `<tr><td style="white-space:normal"><button class="go" type="button" data-go="${x.id}">${E(x.name)}</button>${x.tag ? `<br><span class="ui-small ui-muted">${x.tag}</span>` : ''}</td><td class="is-num">${f.length || '<span class="ui-muted">0</span>'}</td><td class="is-num">${R(c)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+    ${n.d > 1 ? `<section class="sec"><h3>What was done this year</h3>${c.length || MOVED[cur] ? `<ol class="ui-timeline">${(MOVED[cur] || []).map(m => `<li class="is-done"><span>${E(m)}</span><time>28 Dec</time></li>`).join('')}${c.map(x => `<li class="is-done"><span>${E(x[2])}${x[0] !== cur ? ` <span class="ui-muted">(${E(N.get(x[0]).name)})</span>` : ''}, ${R(x[4])}</span><time>${x[3]}</time></li>`).join('')}</ol>` : '<p class="ui-muted">Nothing yet.</p>'}</section>` : ''}`;
+}
+$('#tree').addEventListener('click', e => { const r = e.target.closest('.ui-tree__row'); if (!r) return; e.stopPropagation(); const li = r.parentElement, id = li.dataset.id, d = N.get(id).d, left = e.clientX - r.getBoundingClientRect().left; if (!q && li.hasAttribute('aria-expanded') && left < 26 + d * 20) { fold(id); focusOn(id); } else { pick(id); if (innerWidth > 860) focusOn(id); } });
+$('#tree').addEventListener('keydown', e => { const li = e.target.closest('[role="treeitem"]'); if (!li || e.metaKey || e.ctrlKey || e.altKey) return; const l = seen(), i = l.indexOf(li), id = li.dataset.id, ex = li.getAttribute('aria-expanded'), to = x => x && focusOn(x.dataset.id);
+  const act = { ArrowDown: () => to(l[i + 1]), ArrowUp: () => to(l[i - 1]), Home: () => to(l[0]), End: () => to(l.at(-1)), ArrowRight: () => ex === 'false' ? (fold(id, true), focusOn(id)) : ex && to(l[i + 1]), ArrowLeft: () => ex === 'true' && !q ? (fold(id, false), focusOn(id)) : N.get(id).up && focusOn(N.get(id).up), Enter: () => { pick(id); if (innerWidth > 860) focusOn(id); }, ' ': () => { pick(id); if (innerWidth > 860) focusOn(id); } }[e.key];
+  if (act) { e.preventDefault(); e.stopPropagation(); act(); } });
+$('#q').addEventListener('input', e => { q = e.target.value.trim(); tree(); });
+const redraw = () => { tree(); main(); };
+$('#main').addEventListener('click', e => { const g = e.target.closest('[data-go]'), x = e.target.closest('[data-fix]'), d = e.target.closest('[data-do]')?.dataset.do;
+  if (g) { e.preventDefault(); if (q) { q = $('#q').value = ''; $('#q').dispatchEvent(new Event('input', { bubbles: true })); } pick(g.dataset.go); $('#main').focus(); scrollTo(0, 0); ui.say(N.get(cur).name); }
+  if (x) { const old = FAULTS, f = FAULTS[x.dataset.fix]; FAULTS = FAULTS.filter(y => y !== f); redraw(); $('#main').focus(); ui.toast(`Fixed: ${f.t}`, { kind: 'good', action: 'Undo', onAction() { FAULTS = old; redraw(); } }); }
+  if (d === 'back') { $('#split').classList.remove('is-one'); focusOn(cur); }
+  if (d === 'move') { const n = N.get(cur), f = faults(cur).length, first = [...N.values()].find(l => l.d === 1 && l.id !== n.up).id; $('#mv-t').textContent = `Move ${n.name}`; $('#mv-e').hidden = true; $('#mv-l').innerHTML = kids(null).map(s => `<fieldset class="ui-choices" style="margin-bottom:16px"><legend>${E(s.name)}</legend>${kids(s.id).map(l => `<label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="${l.id}"${l.id === n.up ? ' disabled' : ''}${l.id === first ? ' autofocus' : ''}><span>${E(l.name)}${l.id === n.up ? ' <span class="ui-muted">(it is here now)</span>' : ''}</span></label>`).join('')}</fieldset>`).join('');
+    $('#mv-w').textContent = `${many(kids(cur).length, 'part', 'parts')}${f ? `, ${many(f, 'open fault', 'open faults')}` : ''} and its history move with it. What was spent until today, ${R(cost(cur))}, stays with ${N.get(n.up).name}.`; ui.open('move', e.target.closest('button')); }
+  if (d === 'report') { $('#rp-n').innerHTML = [N.get(cur), ...under(cur)].map(n => `<option value="${n.id}">${' '.repeat((n.d - N.get(cur).d) * 3)}${E(n.name)}</option>`).join(''); $('#rp-x').value = ''; $('#rp-s').checked = false; $('#rp-e').hidden = true; $('#rp-x').removeAttribute('aria-invalid'); ui.open('rep', e.target.closest('button')); } });
+$('#mv-f').addEventListener('submit', e => { e.preventDefault(); const to = $('#mv-l input:checked')?.value; $('#mv-e').hidden = !!to; if (!to) return $('#mv-l input:not(:disabled)').focus(); moveTo(cur, to); });
+$('#mv-l').addEventListener('change', () => $('#mv-e').hidden = true);
+function moveTo(id, to) { const n = N.get(id), from = n.up; n.up = to; (MOVED[id] ||= []).unshift(`Moved from ${N.get(from).name} to ${N.get(to).name}`); ui.close('move'); pick(id); ui.toast(`${n.name} is now on ${N.get(to).name}`, { kind: 'good', action: 'Undo', onAction() { n.up = from; MOVED[id].shift(); if (!MOVED[id].length) delete MOVED[id]; pick(id); } }); }
+$('#rp-f').addEventListener('submit', e => { e.preventDefault(); const t = $('#rp-x').value.trim(); $('#rp-e').hidden = !!t; if (!t) { $('#rp-x').setAttribute('aria-invalid', 'true'); return $('#rp-x').focus(); } const f = { n: $('#rp-n').value, t, d: '28 Dec', stop: $('#rp-s').checked }; FAULTS = [f, ...FAULTS]; ui.close('rep'); redraw(); ui.toast(`Reported on ${N.get(f.n).name}`, { kind: 'good', action: 'Undo', onAction() { FAULTS = FAULTS.filter(x => x !== f); redraw(); } }); });
+const S = ui.state; if (S === 'machine-open') pick('se2'); else if (S === 'part-open') pick('co2a'); else if (S === 'nothing-wrong') pick('l1'); else redraw();
+if (S === 'search') { $('#q').value = q = 'motor'; tree(); } if (S === 'nothing-found') { $('#q').value = q = 'crane'; tree(); }
+if (S === 'move') { pick('se2'); setTimeout(() => $('[data-do="move"]').click(), 80); } if (S === 'moved') { pick('se2'); setTimeout(() => moveTo('se2', 'l1'), 80); }
+</script>
+</body>
+</html>

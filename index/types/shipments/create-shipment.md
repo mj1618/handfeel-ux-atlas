@@ -3,7 +3,7 @@
 
 Pick a box, type the weight, choose a price, and buy the label.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every shop that packs its own parcels, one order at a time.
@@ -82,4 +82,5 @@ One column: parcel, service, address, price and button. Printing goes to the lab
 - [Bulk shipping labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
 - [Partial fulfilment (send part of an order)](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/partial-fulfilment.md): Say how many of each go out now. The rest stays on the order with a date.
 - Alternative to [Outside warehouse (3PL) orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/sent-by-an-outside-warehouse.md): Hand orders to a partner, see which they took, sent or refused, and compare stock counts.
+- Alternative to [Cancel a shipping label](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/cancel-a-label.md): Unused labels with the days left to cancel. The money comes back, and a new label is made at once.
 - Alternative to [Customs declaration form](https://mj1618.github.io/handfeel-ux-atlas/index/types/customs-declarations/customs-declaration-form.md) in Customs declarations, goods codes and import duty: One line per item: what it is, code, origin, value and weight. Faults show under the line.

@@ -3,7 +3,7 @@
  "name": "Production and machine quality dashboards",
  "section": "dashboards",
  "job": "See whether the machines make good parts at the right speed, and what costs the most time or quality.",
- "summary": "OEE with three rings, machine status board, loss waterfall, ranked losses, control charts for average, share, drift.",
+ "summary": "Made against plan, OEE with three rings, status board, loss waterfall, ranked losses, control charts.",
  "usefulness": 22,
  "aka": [
   "OEE dashboard",
@@ -16,7 +16,14 @@
   "Shewhart chart",
   "process behaviour chart",
   "Levey-Jennings chart",
-  "quality dashboard"
+  "quality dashboard",
+  "production counter",
+  "target against actual",
+  "target vs actual",
+  "production scoreboard",
+  "plan versus actual board",
+  "hourly production board",
+  "shift counter"
  ],
  "tags": [
   "factory",
@@ -26,7 +33,10 @@
   "SPC",
   "charts",
   "shift",
-  "manufacturing"
+  "manufacturing",
+  "counter",
+  "target",
+  "scoreboard"
  ],
  "decide": [
   {
@@ -63,6 +73,11 @@
    "if": "A slow drift costs you money before a limit is broken",
    "use": "running-sum-chart",
    "because": "Small differences add up, and it names the time the drift began."
+  },
+  {
+   "if": "The people at the line should see during the shift how it is going",
+   "use": "made-against-plan-by-now",
+   "because": "Made and should-be stand side by side, large enough for the whole hall."
   }
  ],
  "compare": {
@@ -122,6 +137,13 @@
     "Measured parts, a target",
     "Adjusting, starting again",
     "Fair: 23 points fit"
+   ],
+   "made-against-plan-by-now": [
+    "Are we on plan right now?",
+    "All day, from afar",
+    "A counter and a plan",
+    "Speeding up, adding scrap",
+    "Very good: two numbers"
    ]
   }
  },
@@ -148,7 +170,8 @@
   "Adjusting the machine after every point inside the limits. That makes it worse.",
   "Too many alarm rules at once: each one adds false alarms.",
   "Ranking people by the figures of their machine.",
-  "A large slice called Other. Ask for the reason while the crew is still there."
+  "A large slice called Other. Ask for the reason while the crew is still there.",
+  "A target that counts on through the break. People then start the second half behind."
  ],
  "usedIn": [
   "dashboards",
@@ -159,7 +182,8 @@
   "trend-charts",
   "bar-share-charts",
   "chart-legends-tooltips",
-  "daily-operations-dashboards"
+  "daily-operations-dashboards",
+  "equipment-status"
  ],
  "sources": [
   {
@@ -241,9 +265,140 @@
    "howUsed": "Two running sums, less half the shift to be found, back to zero when negative, a sign at 4 to 5 standard deviations. Basis for running-sum-chart.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Production scoreboards",
+   "url": "https://www.vorne.com/solutions/applications/scoreboards/",
+   "publisher": "Vorne",
+   "howUsed": "Target count that says how many good parts there should be at any moment, beside the actual count and the time a stop has lasted. Basis for made-against-plan-by-now.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "The impact of production display boards on the shop floor",
+   "url": "https://machinemetrics.com/blog/production-display-board",
+   "publisher": "MachineMetrics",
+   "howUsed": "Part counts against the goal of the day, shown to everybody in the hall.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
+  {
+   "id": "made-against-plan-by-now",
+   "name": "Made against plan by now (production counter)",
+   "usefulness": 26,
+   "origin": "sourced",
+   "idea": "Two huge numbers for the hall: how many are made, how many should be by now, and how far behind.",
+   "bestFor": "A screen above one line, read from 20 metres away by the people who work there, during the shift.",
+   "avoidWhen": "Every order has another speed and nobody keeps the plan up to date. A wrong target is worse than none.",
+   "tradeoffs": {
+    "gains": [
+     "Understood in one second, also by visitors",
+     "Says it while something can still be done",
+     "Needs only a counter and a plan"
+    ],
+    "costs": [
+     "Says how far behind, not why",
+     "A plan that cannot be reached makes people stop looking",
+     "One line for each screen"
+    ]
+   },
+   "seenIn": [
+    "Vorne XL",
+    "MachineMetrics"
+   ],
+   "spec": {
+    "anatomy": [
+     "Line, shift, clock",
+     "Two numbers as large as the screen allows: good boxes made, and how many there should be by now, in grey",
+     "A band under them: \"1,080 behind\", and what that is in minutes of work. Red when behind, quiet when on plan",
+     "Each hour as a bar with a line for its plan. Hours that missed it by more than 5% are red",
+     "Scrap with its share, the goal of the shift, and where this pace will end"
+    ],
+    "flow": [
+     "Look up: the two numbers and the band",
+     "Both numbers count on during the shift, each at its own speed",
+     "When the line stops, the band changes to \"Stopped for 4:12\" with the reason. The plan counts on",
+     "In the break the plan waits",
+     "Scrap is added by hand with one press, and comes off the good boxes",
+     "At the end of the shift the band says how many are short, and the share of the goal"
+    ],
+    "behaviour": [
+     "Should be by now = planned minutes so far × planned boxes a minute. Breaks do not count",
+     "Only good boxes count",
+     "Within 3 minutes of work the band says \"On plan\"",
+     "At this pace = good boxes + minutes left × speed now",
+     "If the goal would need more than the line can do, it says that it is out of reach today",
+     "The hour that is running is compared with the part of its plan that has passed",
+     "Added scrap can be undone"
+    ],
+    "states": [
+     "Behind",
+     "Ahead of the plan",
+     "The line has stopped",
+     "Break",
+     "The shift is over"
+    ],
+    "keyboard": [
+     "Tab: other line, add scrap",
+     "Enter in the scrap field: add"
+    ],
+    "phone": "The two numbers stay side by side, the band below them, then the hours and the figures.",
+    "a11y": [
+     "The band is read out when its words change, not at every second",
+     "\"Behind\" is a word, not only red",
+     "Each hour says made and planned"
+    ],
+    "copy": [
+     "\"1,080 behind. That is 36 min of work\": the number, then what it means",
+     "\"Should be by now\", not \"Target\"",
+     "No praise and no blame: the line has a number, people do not"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The main place for it: full screen above the line, without buttons"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "How far behind, for the shift lead"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page, for a lead with several lines"
+    }
+   ],
+   "alternatives": [
+    "production-dashboards/oee-dashboard",
+    "production-dashboards/machine-status-board",
+    "daily-operations-dashboards/sales-and-labour-against-goal"
+   ],
+   "states": [
+    "default",
+    "ahead",
+    "line-stopped",
+    "on-a-break",
+    "shift-over"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/production-dashboards/made-against-plan-by-now.html",
+   "preview": "web/dashboards/production-dashboards/previews/made-against-plan-by-now.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/dashboards/production-dashboards/previews/made-against-plan-by-now-phone.jpg"
+  },
   {
    "id": "oee-dashboard",
    "name": "OEE dashboard with three rings",
@@ -350,7 +505,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "production-dashboards/made-against-plan-by-now",
+     "as": "alternative"
+    }
+   ],
    "path": "web/dashboards/production-dashboards/oee-dashboard.html",
    "preview": "web/dashboards/production-dashboards/previews/oee-dashboard.jpg",
    "previewSize": [
@@ -575,7 +735,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "production-dashboards/made-against-plan-by-now",
+     "as": "alternative"
+    }
+   ],
    "path": "web/dashboards/production-dashboards/machine-status-board.html",
    "preview": "web/dashboards/production-dashboards/previews/machine-status-board.jpg",
    "previewSize": [

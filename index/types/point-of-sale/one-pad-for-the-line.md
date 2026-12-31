@@ -3,7 +3,7 @@
 
 Choose a line, choose what to change, type the number: one pad for quantity, price and discount.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Counters that sell in numbers, bargain or mark down damaged goods all day.
@@ -77,3 +77,4 @@ Lines above, pad below. It keeps its height in all three modes, so the keys do n
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Amount keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/amount-keypad.md): Type each price on a large number pad and charge the sum; no product list needed.
 - Alternative to [Discount with reason and manager code](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/discount-with-reason-and-yes.md): Press a percentage and a reason. Above your limit a manager types a code.
+- Alternative to [Weigh it at the till](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/weigh-at-the-till.md): The scale fills in the amount. The price follows the live weight, less the box, once it is steady.

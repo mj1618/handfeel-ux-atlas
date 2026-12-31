@@ -3,7 +3,7 @@
 
 You offer part of the money. It is paid only when the buyer accepts.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small faults and late work, where the buyer might keep the goods for less: marketplaces, freelance jobs, furniture.
@@ -76,4 +76,5 @@ One side at a time. The demo has a switch between You and Elena; in a product ea
 - [Return request review](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-request-review.md): Requests that fit your rules are approved together; the rest you decide one by one.
 - [Make an offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/make-an-offer.md) in Subscribe, offer, bid, name a price and ask on a product: Press an amount below the price, send it, and the seller says yes, no, or names another.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Ask the buyer for more days](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/ask-the-buyer-for-more-days.md) in Orders and dispatch: Propose a later date with a reason. The buyer says yes or cancels, and both see what silence means.
 - Alternative to [Settlement offers on a line](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/settlement-offers.md) in Complaints, disputes and warranty cases: Both offers are marks on one line of money; move yours closer until you agree.

@@ -3,7 +3,7 @@
 
 Pick part after part. What does not fit is crossed out with the reason, and the price follows.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things made of parts with rules: showers, kitchens, doors, machines, computers, vehicles, service bundles

@@ -3,7 +3,7 @@
 
 Paint a part of a layer away and back again. Nothing is deleted, a small picture shows the mask.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photo, banner and design editors where only a part of a layer should show
@@ -81,3 +81,4 @@ Picture on top, painted with one finger. Hide and Show and the size are right un
 - [Adjustment layer](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/adjustment-layer.md): A colour change as its own row in the stack: it changes all below it and can be moved or hidden.
 - [Background remover](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/background-remover.md) in Image editors: One press cuts the product out. Brush what went wrong, then choose a new background.
 - [Select one thing in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/select-one-thing-in-a-photo.md) in Image editors: Click a thing, scribble over it or name it. Its outline is found and only that part changes.
+- Alternative to [Show a picture only inside a shape](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/clip-into-a-shape.md): The picture is cut to the outline of the layer below, and can still be moved inside it.

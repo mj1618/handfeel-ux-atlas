@@ -3,7 +3,7 @@
 
 One card for rain, wind, UV or sunset, each with its answer; choose and order them yourself.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Regular users with their own question, and start pages where weather is one of several blocks.
@@ -79,3 +79,5 @@ Two columns. While editing, the arrows and the cross stand at the bottom of the 
 - [Weather page (now, hours, days)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/weather-page.md): Large temperature and one sentence on top, then the next 24 hours, then ten days.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md): See how things are going and where to look next.
+- Alternative to [Weather of several saved places](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/several-places.md): Home, work and the holiday town in one list with now, high, low and any warning.
+- Alternative to [Air quality, pollen and UV with advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/air-pollen-and-uv.md): Each level is a word on a coloured scale, with advice for your group and the better hours today.

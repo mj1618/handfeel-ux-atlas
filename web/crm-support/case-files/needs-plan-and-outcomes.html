@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client file with needs, plan and outcomes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+.t, .g { align-content: start; }
+/* this option */
+.head { display: grid; gap: 6px; } .head__row { display: flex; gap: 12px 24px; justify-content: space-between; align-items: start; flex-wrap: wrap; } .head__row > .t { flex: 1 1 320px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px 48px; align-items: start; }
+.need { border-top: 1px solid var(--line); } .need:last-child { border-bottom: 1px solid var(--line); }
+.row, .rowhead { display: grid; grid-template-columns: 180px minmax(0, 1fr) 170px 20px; gap: 6px 28px; align-items: center; }
+.row { width: 100%; padding: 14px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row b { font-weight: var(--fw-strong); } .row > .ui-icon { color: var(--text-muted); } .row[aria-expanded=true] > .ui-icon { rotate: 180deg; }
+.rowhead { padding-bottom: 8px; } .rowhead > span:nth-child(2) { display: flex; justify-content: space-between; gap: 12px; }
+.track { position: relative; height: 28px; margin: 0 14px; display: block; } .track i { position: absolute; top: 50%; translate: -50% -50%; box-sizing: border-box; }
+.track .line { left: 0; right: 0; height: 2px; translate: 0 -50%; background: var(--line-press); } .track .tick { width: 2px; height: 8px; background: var(--line-press); }
+.track .way { translate: 0 -50%; height: 6px; background: var(--text-muted); border-radius: 3px; } .track .way.down { background: var(--warn); }
+.track .from { width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text-muted); }
+.track .now { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font: var(--fw-strong) var(--fs-13)/1 var(--font-ui); }
+.track .goal { width: 28px; height: 28px; border-radius: 50%; border: 2px dashed var(--primary); background: var(--surface); color: var(--primary); display: grid; place-items: center; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; } .key span { display: inline-flex; gap: 8px; align-items: center; } .key .track { width: 20px; height: 20px; margin: 0; } .key .track i { left: 50%; scale: .7; }
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; padding: 4px 0 24px; } .more > div { align-content: start; } .more h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .more .wide { grid-column: 1 / -1; }
+.hist { display: grid; } .hist li { display: grid; grid-template-columns: 84px 20px minmax(0, 1fr); gap: 12px; padding: 6px 0; } .hist b { font-variant-numeric: tabular-nums; }
+.side { display: grid; gap: 28px; } .side li { padding: 8px 0; border-top: 1px solid var(--line); }
+.score { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .score .ui-field { grid-column: 1 / -1; } .score .ui-segment button { min-width: 40px; }
+@media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .rowhead { display: none; } .row { grid-template-columns: minmax(0, 1fr) 20px; } .row .track { grid-column: 1 / -1; grid-row: 2; } .row .t.say { grid-column: 1 / -1; grid-row: 3; } .row > .ui-icon { grid-column: 2; grid-row: 1; } .more { grid-template-columns: minmax(0, 1fr); } .head .ui-btn { width: 100%; } .score { grid-template-columns: minmax(0, 1fr); } .score .ui-segment { justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-demo>People</a></li></ol></nav>
+    <div class="head__row"><div class="t"><h1 tabindex="-1">Grace Adeyemi</h1><p class="ui-muted" id="line"></p></div><div class="acts" id="acts"></div></div></header>
+  <div class="cols"><section class="g" aria-labelledby="h-n"><div class="t"><h2 id="h-n" tabindex="-1">Needs and how they change</h2><p id="sum"></p></div>
+      <p class="q key" aria-hidden="true"><span><span class="track"><i class="from"></i></span>At the start</span><span><span class="track"><i class="now">3</i></span>Now</span><span><span class="track"><i class="goal"></i></span>Goal</span></p>
+      <div><div class="rowhead q" aria-hidden="true"><span>Need</span><span><span>1 Urgent</span><span>5 No help needed</span></span><span>Since the start</span></div><ul id="needs"></ul></div></section>
+    <aside class="side" id="side"></aside></div>
+  <p class="q">Example scale and data, not a tested assessment.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--lg" id="visit" aria-labelledby="v-h" data-ui-strict><form id="vf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="v-h">Visit today</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body g"><p class="ui-muted">Agree each score with Grace. The last one is filled in: change only what has changed.</p><div id="scores"></div>
+  <div class="ui-field"><label class="ui-label" for="nxt">Next visit</label><div class="ui-control" data-ui-date id="nxt-box"><input class="ui-input" id="nxt" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save visit</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="goal" aria-labelledby="g-h"><form id="gf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="g-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="g-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save goal</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const err = (id, text) => `<p class="ui-error" id="${id}" hidden>${icon('alert', 'sm')}<span>${text}</span></p>`;
+const bad = (input, on) => { $('#' + input.id + '-e').hidden = !on; if (on) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', input.id + '-e'); input.focus(); } else input.removeAttribute('aria-invalid'); return on; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+const WORD = ['', 'Urgent', 'Hard', 'Manageable', 'Mostly fine', 'No help needed'], MO = 'Malik Osei';
+const START = '2026-10-05', NEEDS = [
+  { n: 'A home to stay in', s: [[START, 1, 'Notice to leave, and no other place'], ['2026-11-09', 2, 'The notice is being contested'], ['2026-12-07', 3, 'Hearing on 5 January. She can stay until then']], goal: ['Stay in the flat, with a lease for a year', 5, 'End of February'], help: [['Find a lawyer', MO, 1], ['Papers for the hearing', 'Imogen Kerr', 1], ['Go with her to the hearing on 5 January', MO, 0]] },
+  { n: 'Money', s: [[START, 2, 'Two months of rent behind'], ['2026-11-09', 2, 'Rent help applied for'], ['2026-12-07', 3, 'Rent help pays from 1 December. $640 still owed']], goal: ['No rent owed, and a plan for bills', 4, 'End of March'], help: [['Apply for rent help', MO, 1], ['Agree $40 a week with the landlord', MO, 0]] },
+  { n: 'Health', s: [[START, 3, 'Sleeps badly, sees her doctor'], ['2026-11-09', 3, ''], ['2026-12-07', 2, 'Stopped going to the doctor. Afraid of the hearing']], goal: ['Sees her doctor every month', 4, 'End of February'], help: [['Book the doctor and go with her', MO, 0]] },
+  { n: 'Work', s: [[START, 2, 'Lost her shifts in September'], ['2026-11-09', 2, ''], ['2026-12-07', 2, 'Wants to wait until the home is safe']], goal: ['Two days of work a week', 4, 'End of April'], help: [['Meet the job adviser after the hearing', 'Tom Albrecht', 0]] },
+  { n: 'Family and friends', s: [[START, 3, 'Sister lives far away'], ['2026-11-09', 3, ''], ['2026-12-07', 4, 'Goes to the Thursday lunch every week']], goal: ['Sees somebody every week', 4, 'End of December'], help: [['Thursday lunch at the centre', MO, 1]] },
+  { n: 'Daily life', s: [[START, 4, 'Cooks and shops alone'], ['2026-11-09', 4, ''], ['2026-12-07', 5, 'Runs her home alone']], goal: null, help: [] },
+];
+const VISITS = [['2026-12-07', 'Home visit'], ['2026-11-09', 'Home visit'], ['2026-10-05', 'First talk, at the centre']];
+let V, open = 0, cur;
+const last = (n) => n.s.at(-1)[1], first = (n) => n.s[0][1], keep = () => JSON.stringify(V), back = (x) => { V = JSON.parse(x); draw(); }, at = (n) => (n - 1) * 25 + '%';
+function track(n) {
+  const a = first(n), b = last(n), g = n.goal?.[1];
+  return `<span class="track" role="img" aria-label="${n.s.length > 1 ? `${a} at the start, ${b} now` : `${a} at the start`}${g ? `, goal ${g}` : ''}, of 5"><i class="line"></i>${[1, 2, 3, 4, 5].map((x) => `<i class="tick" style="left:${at(x)}"></i>`).join('')}${a !== b ? `<i class="way ${b < a ? 'down' : ''}" style="left:${at(Math.min(a, b))};width:${Math.abs(a - b) * 25}%"></i><i class="from" style="left:${at(a)}"></i>` : ''}${g && g > b ? `<i class="goal" style="left:${at(g)}"></i>` : ''}<i class="now" style="left:${at(b)}">${b}</i></span>`;
+}
+function say(n) {
+  const d = last(n) - first(n), reached = n.goal && last(n) >= n.goal[1];
+  return [n.s.length === 1 ? WORD[last(n)] : d > 0 ? `Better by ${d}` : d < 0 ? `Worse by ${-d}` : 'The same', reached ? 'Goal reached' : n.goal ? `Goal ${n.goal[1]}, ${n.goal[2].toLowerCase().replace(/(january|february|march|april|december)/, (m) => m[0].toUpperCase() + m.slice(1))}` : last(n) === 5 ? 'No goal needed' : 'No goal yet', d < 0];
+}
+function draw(f) {
+  const n = V.needs, up = n.filter((x) => last(x) > first(x)).length, down = n.filter((x) => last(x) < first(x)).length, got = n.filter((x) => x.goal && last(x) >= x.goal[1]).length, goals = n.filter((x) => x.goal).length;
+  $('#line').textContent = V.closed ? `Support ended on ${longDay(V.closed)}. Worker: ${MO}` : `Support since Monday 5 October. Worker: ${MO}`;
+  $('#acts').innerHTML = V.closed ? '<button class="ui-btn" id="reopen">Open again</button>' : '<button class="ui-btn ui-btn--primary" id="rec">Record a visit</button>';
+  $('#sum').textContent = n[0].s.length === 1 ? 'First scores from today. Set a goal for each need that Grace wants to work on.' : `${up} of ${n.length} better since the start${down ? `, ${down} worse` : ''}. ${got} of ${goals} goals reached.`;
+  $('#needs').innerHTML = n.map((x, i) => { const [a, b, worse] = say(x), o = i === open; return `<li class="need"><button class="row" aria-expanded="${o}" data-row="${i}"><b>${x.n}</b>${track(x)}<span class="t say"><span>${worse ? `<span class="ui-badge ui-badge--warn">${a}</span>` : a}</span><span class="q">${b}</span></span>${icon('chevron-down', 'sm')}</button>${o ? `<div class="more"><div class="t"><h3>Goal</h3>${x.goal ? `<p><b class="ui-strong">${h(x.goal[0])}</b></p><p class="q">Score ${x.goal[1]}, ${WORD[x.goal[1]].toLowerCase()}. ${h(x.goal[2])}</p>` : `<p>${last(x) === 5 ? 'Nothing to work on here.' : 'Nothing agreed yet.'}</p>`}${V.closed ? '' : `<div><button class="ui-btn ui-btn--sm" data-goal="${i}" style="margin-top:8px">${x.goal ? 'Change goal' : 'Set a goal'}</button></div>`}</div>
+    <div class="t"><h3>Help</h3>${x.help.length ? x.help.map(([a, w, d], j) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-help="${i} ${j}" ${d ? 'checked' : ''} ${V.closed ? 'disabled' : ''}><span class="ui-choice__text"><span>${h(a)}</span><span class="ui-small ui-muted">${w}</span></span></label>`).join('') : '<p>None planned.</p>'}</div>
+    <div class="wide"><h3>Scores</h3><ol class="hist">${x.s.slice().reverse().map(([d, s, t], k, all) => `<li><time class="q" datetime="${d}">${d === TODAY ? 'Today' : day(d)}</time><b>${s}</b><span>${t ? h(t) : `<span class="ui-muted">${all[k + 1]?.[1] === s ? 'No change' : 'No note'}</span>`}</span></li>`).join('')}</ol></div></div>` : ''}</li>`; }).join('');
+  $('#side').innerHTML = `${V.closed ? '' : `<section class="t"><h2>Next visit</h2><p>${longDay(V.next)}</p><p class="q">At home, 18 Marlin Street, Flat 6</p></section>`}<section class="g"><h2>Visits</h2><ul>${V.visits.map(([d, t]) => `<li class="t"><span>${d === TODAY ? 'Today' : day(d)}</span><span class="q">${t}</span></li>`).join('')}</ul></section><section class="t"><h2>Agreed with Grace</h2><p>She may see this page and gets a copy after each visit.</p></section>`;
+  if (f) $(f)?.focus({ preventScroll: true });
+}
+function visit(by) {
+  $('#scores').innerHTML = V.needs.map((x, i) => `<div class="score" data-i="${i}"><span class="t"><b class="ui-strong">${x.n}</b><span class="q" data-w>${WORD[last(x)]}</span></span><span class="ui-segment" role="group" aria-label="${x.n}, 1 to 5">${[1, 2, 3, 4, 5].map((s) => `<button type="button" aria-pressed="${s === last(x)}" data-value="${s}">${s}</button>`).join('')}</span><div class="ui-field" hidden><label class="ui-label" for="n${i}">What has changed? <span class="ui-label__hint"></span></label><input class="ui-input" id="n${i}" autocomplete="off">${err('n' + i + '-e', 'A lower score needs a reason, so the next person understands it')}</div></div>`).join('');
+  $('#nxt-box').uiSet('2027-01-11'); ui.open('visit', by);
+}
+$('#scores').addEventListener('ui:change', (e) => { const r = e.target.closest('.score'), i = +r.dataset.i, v = +e.detail.value, was = last(V.needs[i]); $('[data-w]', r).textContent = v === was ? WORD[v] : `${WORD[v]}, was ${was}`; $('.ui-field', r).hidden = v === was; $('.ui-label__hint', r).textContent = v < was ? '' : 'Optional'; $('.ui-error', r).hidden = true; });
+$('#vf').addEventListener('submit', (e) => {
+  e.preventDefault(); const rows = $$('.score').map((r) => [+$('[aria-pressed=true]', r).dataset.value, $('input', r)]);
+  for (const [i, [v, inp]] of rows.entries()) { if (bad(inp, v < last(V.needs[i]) && !inp.value.trim())) return; }
+  const n = $('#nxt-box').uiValue; if (!n) return $('#nxt').focus();
+  const was = keep(), before = V.needs.map(last); rows.forEach(([v, inp], i) => V.needs[i].s.push([TODAY, v, v === before[i] ? '' : inp.value.trim()])); V.visits.unshift([TODAY, 'Home visit']); V.next = n;
+  const c = rows.filter(([v], i) => v !== before[i]).length; ui.close('visit'); draw('#h-n'); ui.toast(c ? `Visit saved, ${c} ${c === 1 ? 'score' : 'scores'} changed` : 'Visit saved, no score changed', { action: 'Undo', onAction: () => back(was) });
+});
+function goal(i, by) {
+  cur = i; const x = V.needs[i], g = x.goal || ['', Math.min(5, last(x) + 1), '']; $('#g-h').textContent = `Goal: ${x.n.toLowerCase()}`;
+  $('#g-b').innerHTML = `<div class="ui-field"><label class="ui-label" for="g1">What will be different, in Grace’s words</label><input class="ui-input" id="g1" autocomplete="off" autofocus value="${h(g[0])}">${err('g1-e', 'Write what will be different')}</div><div class="ui-field"><span class="ui-label">Score to reach, now ${last(x)}</span><span class="ui-segment" role="group" aria-label="Score to reach" id="g2" style="justify-self:start">${[1, 2, 3, 4, 5].map((s) => `<button type="button" aria-pressed="${s === g[1]}" data-value="${s}">${s}</button>`).join('')}</span></div><div class="ui-field"><label class="ui-label" for="g3">By</label><span class="ui-select"><select id="g3">${['End of January', 'End of February', 'End of March', 'End of April'].map((m) => `<option ${m === g[2] ? 'selected' : ''}>${m}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="g4">First help <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="g4" autocomplete="off" placeholder="Go with her to the job adviser"></div>`;
+  ui.open('goal', by);
+}
+$('#gf').addEventListener('submit', (e) => { e.preventDefault(); if (bad($('#g1'), !$('#g1').value.trim())) return; const was = keep(), x = V.needs[cur]; x.goal = [$('#g1').value.trim(), +$('#g2 [aria-pressed=true]').dataset.value, $('#g3').value]; if ($('#g4').value.trim()) x.help.push([$('#g4').value.trim(), MO, 0]); ui.close('goal'); open = cur; draw(`[data-goal="${cur}"]`); ui.toast('Goal saved', { action: 'Undo', onAction: () => back(was) }); });
+document.addEventListener('click', (e) => {
+  const r = e.target.closest('[data-row]'), g = e.target.closest('[data-goal]');
+  if (r) { open = open === +r.dataset.row ? -1 : +r.dataset.row; draw(`[data-row="${r.dataset.row}"]`); } if (g) goal(+g.dataset.goal, g);
+  if (e.target.closest('#rec')) visit(e.target.closest('#rec')); if (e.target.closest('#reopen')) { V.closed = ''; V.next = '2027-01-11'; draw('#rec'); }
+});
+document.addEventListener('change', (e) => { const p = e.target.dataset.help; if (p) { const [i, j] = p.split(' '); V.needs[i].help[j][2] = +e.target.checked; } });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; V = JSON.parse(JSON.stringify({ needs: NEEDS, visits: VISITS, next: '2027-01-06', closed: '' })); open = 0;
+  if (s === 'first-scores') { V.needs.forEach((x) => { x.s = [[TODAY, x.s[0][1], x.s[0][2]]]; x.goal = null; x.help = []; }); V.visits = [[TODAY, 'First talk, at the centre']]; }
+  if (s === 'ended') { [5, 4, 4, 3, 4, 5].forEach((v, i) => V.needs[i].s.push(['2026-12-18', v, ['The notice was withdrawn, new lease for a year', 'Nothing owed any more', 'Sees her doctor again', 'One day a week at the bakery', '', ''][i]])); V.closed = '2026-12-18'; V.visits.unshift(['2026-12-18', 'Last talk']); V.needs.forEach((x) => x.help.forEach((y) => { y[2] = 1; })); }
+  draw(); if (s === 'record-a-visit') setTimeout(() => visit($('#rec')), 60);
+});
+</script>
+</body>
+</html>

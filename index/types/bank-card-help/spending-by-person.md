@@ -3,7 +3,7 @@
 
 Everyone with a card, what they spent and what is left. Press one to change the limit or freeze.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Families and small offices with two to eight cards on one account

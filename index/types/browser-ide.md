@@ -4,7 +4,7 @@
 Write, search, run and test the code of a whole project in one browser window.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: IDE, web IDE, workbench layout, editor shell, find in files, global replace, search panel, web terminal, web console, command line, shell, agent terminal, test runner, test report, test explorer, UI mode, failed assertion view, vibe coding, cloud IDE.
+8 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: IDE, web IDE, workbench layout, editor shell, find in files, global replace, search panel, web terminal, web console, command line, shell, agent terminal, test runner, test report, test explorer, UI mode, failed assertion view, vibe coding, cloud IDE, process runner, multi-log view, process manager, dev server list, many processes in one window, service logs, tasks panel.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an AI writes the code and a person decides: **Coding agent chat with changes beside it** (`coding-agent-chat`). The changes and the test result stand beside the talk, and nothing is kept unseen.
 - If somebody opens a link because the tests are red: **Test results, failed first** (`test-report-failed-first`). Expected and got are on the first screen, and what passed is one folded line.
 - If people write tests and code together: **Test explorer that runs on save** (`test-explorer-with-watch`). Saving a file runs only the tests it touches, so the answer comes without asking.
+- If a project needs several commands running at once: **Running commands with their logs** (`running-commands-list`). One list shows which one failed, and its log is one press away. Not tested yet.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Test results, failed first | What failed and why | A finished run | No | High | Very good | Low |
 | Test explorer that runs on save | Tree and code | A test | Yes, runs on save | Medium | List, then result | High: watching files |
 | Find and replace with preview | Before and after | Two words | Yes, all at once | High | Good, with one button | Medium |
+| Running commands with their logs | Commands and one log | “Start all” | No | High | List, then log | Medium, needs a local helper |
 
 ## Options
 
@@ -65,6 +67,11 @@ All tests in a tree. Change the code beside it, and the tests it touches run aga
 
 See every change as before and after, untick what should stay, then replace all. Best for: Renaming, new addresses or prices in many files, for people who must not break anything. Avoid when: The tool understands the language: then “rename” on the name itself is safer than text.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide/find-and-replace-preview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-ide/previews/find-and-replace-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-ide/previews/find-and-replace-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-ide/find-and-replace-preview.html)
+
+### 8. Running commands with their logs (`running-commands-list`)
+
+Every command the project needs in one list, with its state. The chosen one shows its log. Best for: Projects with a server, a database, a worker and tests that all run at the same time. Avoid when: There is only one command: a terminal is enough. Or the servers of customers are meant: that is monitoring.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide/running-commands-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-ide/previews/running-commands-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-ide/previews/running-commands-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-ide/running-commands-list.html)
 
 ## Pitfalls
 

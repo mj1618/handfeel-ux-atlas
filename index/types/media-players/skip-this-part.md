@@ -3,7 +3,7 @@
 
 A button appears when the intro or recap starts and jumps past it. At the end, the next one counts down.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Series, courses and shows whose parts repeat: the same intro, a recap, credits at the end.

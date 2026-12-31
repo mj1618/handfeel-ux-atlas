@@ -3,7 +3,7 @@
 
 A box around the chosen thing: drag a corner to size it, the round grip to turn it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any place where people arrange things freely: posters, slides, labels, plans.

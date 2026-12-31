@@ -3,7 +3,7 @@
 
 All promised changes from all incidents, late ones first, each with a person and a date.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with more than one incident a month, and leads who want to see what really changes.

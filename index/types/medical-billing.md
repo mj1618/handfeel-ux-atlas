@@ -4,7 +4,7 @@
 Find out what the insurer covers, claim it, and show the patient what is left to pay.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: eligibility check, insurance verification, benefits check, batch eligibility, insurance claim form, claim editor, claim form look-alike, CMS-1500, HCFA 1500, UB04, health claim, medical claim, file a claim, make a claim, claims, superbill, medical bill, patient statement, explanation of benefits, denied claims, claim denials, denial worklist, denials management, rejected claims, claim errors, unpaid claims, claim status tracker, claim status, claim scrubber, appeal a claim, prior authorisation, prior authorization, preauthorisation, preapproval, ePA, treatment plan estimate, dental treatment plan, phased treatment plan, proposed treatment, good better best, good faith estimate, cost estimate, GFE, price estimate before treatment, self-pay estimate, charge capture, visit charges, visit bill, fee sheet, missed charges.
+13 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: eligibility check, insurance verification, benefits check, batch eligibility, insurance claim form, claim editor, claim form look-alike, CMS-1500, HCFA 1500, UB04, health claim, medical claim, file a claim, make a claim, claims, superbill, medical bill, patient statement, explanation of benefits, denied claims, claim denials, denial worklist, denials management, rejected claims, claim errors, unpaid claims, claim status tracker, claim status, claim scrubber, appeal a claim, prior authorisation, prior authorization, preauthorisation, preapproval, ePA, treatment plan estimate, dental treatment plan, phased treatment plan, proposed treatment, good better best, good faith estimate, cost estimate, GFE, price estimate before treatment, self-pay estimate, charge capture, visit charges, visit bill, fee sheet, missed charges, medical coding, coding worklist, clinical coding, coder view, coding queue, coding query, ERA, electronic remittance advice, remittance posting, payment posting, EOB posting, 835 file.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,12 +20,15 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the insurer wants to agree before the treatment starts: **Ask the insurer for permission first** (`ask-the-insurer-first`). It asks their questions, finds the evidence in the record and keeps the date of the answer.
 - If somebody without insurance asks what it will cost before the first visit: **Cost estimate before the visit** (`estimate-before-the-visit`). It names each biller and each charge, and later shows whether a bill is too high.
 - If the person who treats also decides what is charged, and charges get forgotten: **Charges picked from the visit** (`charges-from-the-visit`). Ticks from a short list take seconds, and visits without a charge stay on top.
+- If coders, not the people who treat, decide what goes on the claim: **Coding worklist beside the note** (`codes-from-the-visit-note`). Note and codes stand side by side, and each code shows the words that prove it.
+- If an insurer pays many visits in one sum: **Post insurer payments** (`post-insurer-payments`). Lines that fit are done already. People only answer the odd ones, until nothing is left over.
 
 ## Compare
 
 | Option | Who uses it | What you see first | Work for the person | Finds mistakes | On a phone |
 |---|---|---|---|---|---|
 | Patient statement | The patient | What they owe | Read one figure, pay | Compare with the insurer’s letter | Good |
+| Post insurer payments | Billers | What is left to place | Two answers per odd line | Short, refused and unknown lines | Works, one block per line |
 | Insurance eligibility check | Front desk | What to take today | One press per patient | Before the visit | Good |
 | Refused and unpaid claims | Billers | Why money is missing | One step per claim or group | What the insurer refused | Works, one card each |
 | Treatment plan with costs by visit | The patient, with the dentist | Their own part | Tick, choose, sign | Where the yearly limit ends | Good |
@@ -36,6 +39,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ask the insurer for permission first | Therapist or front desk | What is still missing | Check answers, attach papers | Old or missing evidence | Works, long page |
 | Charges picked from the visit | Therapist, doctor or vet | What was done | A few ticks per visit | Forgotten visits, too many minutes | Good, one visit at a time |
 | Claim form look-alike with numbered boxes | Trained billers | The form they know | Type about 40 boxes | Empty boxes, few rules | Only for one box |
+| Coding worklist beside the note | Coders | The note and its codes | Read, tie codes to words | A code without proof | Works, best on a computer |
 
 ## Options
 
@@ -44,55 +48,65 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 What you owe on top, then charge, discount, insurer and copay as steps down to it. Best for: Every bill that goes to a patient after the insurer has paid. Avoid when: No insurer is involved: use a normal invoice.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/patient-statement.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/patient-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/patient-statement-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/patient-statement.html)
 
-### 2. Insurance eligibility check (`insurance-eligibility-check`)
+### 2. Post insurer payments (`post-insurer-payments`)
+
+One payment spread over many charges. Odd lines come first, and nothing may be left over. Best for: Any clinic or billing firm that is paid by insurers in one sum for many visits. Avoid when: Patients pay you themselves and claim the money back.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/post-insurer-payments.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/post-insurer-payments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/post-insurer-payments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/post-insurer-payments.html)
+
+### 3. Insurance eligibility check (`insurance-eligibility-check`)
 
 Ask the insurer live and read what to take from the patient today. Best for: Front desks of clinics, for one patient at a time. Avoid when: Most patients are booked days ahead: check the whole day in one go.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/insurance-eligibility-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/insurance-eligibility-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/insurance-eligibility-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/insurance-eligibility-check.html)
 
-### 3. Refused and unpaid claims (`denied-claims-worklist`)
+### 4. Refused and unpaid claims (`denied-claims-worklist`)
 
 Claims that came back, grouped by reason, with their worth, last day and one next step in each row. Best for: Clinics and billing services with more than a few refused claims a week. Avoid when: You send ten claims a month: open them one by one in the claim editor.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/denied-claims-worklist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/denied-claims-worklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/denied-claims-worklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/denied-claims-worklist.html)
 
-### 4. Treatment plan with costs by visit (`treatment-plan-by-visit`)
+### 5. Treatment plan with costs by visit (`treatment-plan-by-visit`)
 
 Each visit with its fee, the insurer’s part and yours. Tick what you want, then sign. Best for: Dentists, eye clinics, therapy and vets: several visits, a choice of ways, and a part to pay. Avoid when: One visit with one fixed price: a line in the booking is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/treatment-plan-by-visit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/treatment-plan-by-visit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/treatment-plan-by-visit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/treatment-plan-by-visit.html)
 
-### 5. Medical claim editor with checks (`medical-claim-editor`)
+### 6. Medical claim editor with checks (`medical-claim-editor`)
 
 Diagnoses, treatments and charges in plain rows, with a list of what is still wrong. Best for: Clinics that write their own claims with staff who are not trained billers. Avoid when: Somebody types hundreds of paper claims a day.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/medical-claim-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/medical-claim-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/medical-claim-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/medical-claim-editor.html)
 
-### 6. File a claim with a photo of the bill (`claim-from-a-receipt-photo`)
+### 7. File a claim with a photo of the bill (`claim-from-a-receipt-photo`)
 
 Photograph the bill, check what was read, and see about how much comes back. Best for: Patients who paid themselves and claim from their insurer. Avoid when: The clinic sends claims directly.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/claim-from-a-receipt-photo.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/claim-from-a-receipt-photo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/claim-from-a-receipt-photo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/claim-from-a-receipt-photo.html)
 
-### 7. Cost estimate before the visit (`estimate-before-the-visit`)
+### 8. Cost estimate before the visit (`estimate-before-the-visit`)
 
 What the visits will cost, who bills each part, and what to do if a bill is higher. Best for: People who pay without insurance: clinics, dentists, surgery, imaging, and vets. Avoid when: An insurer pays most of it. Then show the patient’s own part, visit by visit.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/estimate-before-the-visit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/estimate-before-the-visit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/estimate-before-the-visit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/estimate-before-the-visit.html)
 
-### 8. Batch eligibility check (`batch-eligibility-check`)
+### 9. Batch eligibility check (`batch-eligibility-check`)
 
 All of tomorrow’s patients are checked overnight. The few with a problem stand on top. Best for: Clinics with many booked visits, worked through the afternoon before. Avoid when: Mostly walk-in patients.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/batch-eligibility-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/batch-eligibility-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/batch-eligibility-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/batch-eligibility-check.html)
 
-### 9. Ask the insurer for permission first (`ask-the-insurer-first`)
+### 10. Ask the insurer for permission first (`ask-the-insurer-first`)
 
 Answer their questions, attach the evidence from the record, then wait with a date and object if needed. Best for: Therapy, scans, operations and dear medicines that insurers pay only after they have agreed. Avoid when: The insurer says at once that no permission is needed: check eligibility first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/ask-the-insurer-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/ask-the-insurer-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/ask-the-insurer-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/ask-the-insurer-first.html)
 
-### 10. Charges picked from the visit (`charges-from-the-visit`)
+### 11. Charges picked from the visit (`charges-from-the-visit`)
 
 Right after a visit, tick what was done from a short list. Your note suggests the charges. Best for: Therapists, doctors and vets who do the same dozen things and charge by visit or by minutes. Avoid when: Trained billers code from the finished record. Give them the claim editor.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/charges-from-the-visit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/charges-from-the-visit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/charges-from-the-visit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/charges-from-the-visit.html)
 
-### 11. Claim form look-alike with numbered boxes (`claim-form-look-alike`)
+### 12. Claim form look-alike with numbered boxes (`claim-form-look-alike`)
 
 The paper form on the screen. Type into the numbered boxes and jump to the empty ones. Best for: Billing services and offices that work from paper or print the form. Avoid when: Staff who have never seen the paper form.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/claim-form-look-alike.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/claim-form-look-alike.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/claim-form-look-alike-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/claim-form-look-alike.html)
+
+### 13. Coding worklist beside the note (`codes-from-the-visit-note`)
+
+A list of visits, the note, and the codes beside it, each tied to the words that prove it. Best for: Clinics and billing firms with coders who turn finished visits into codes for the claim. Avoid when: The person who treats also ticks the charges: a short list is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/codes-from-the-visit-note.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/codes-from-the-visit-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/previews/codes-from-the-visit-note-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/medical-billing/codes-from-the-visit-note.html)
 
 ## Pitfalls
 
@@ -110,6 +124,8 @@ The paper form on the screen. Type into the numbered boxes and jump to the empty
 - A first visit booked before the insurer has answered. Say so on the page.
 - An estimate with one total and no word that a second company sends its own bill.
 - Ticking charges by itself from the note. A person has to say what was done.
+- A code nobody can find in the note. The insurer asks for the proof a year later, when nobody remembers.
+- Posting a payment as one sum. Nobody sees that one line was paid too low.
 
 ## Often used with it
 

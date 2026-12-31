@@ -3,7 +3,7 @@
 
 Amount, name and income show real rates at once. The full credit check comes only with yes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Personal loans, car loans and cards, where people compare lenders and fear for their credit score

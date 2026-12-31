@@ -3,7 +3,7 @@
 
 Says what failed and until when all works, with a box beside it to pay right there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product that charges a card by itself. The email and the banner in the product both lead here.

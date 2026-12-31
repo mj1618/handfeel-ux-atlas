@@ -4,7 +4,7 @@
 Try a request on the page, copy the code, or see what another system sends you.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: API playground, API console, API explorer, API reference with try it, try the API, request builder, try it panel, interactive API docs, API sandbox, REST client, API tester, code generator, API quickstart, webhook tester, webhook inspector, request inbox, request bin, event replay, webhook debugger, test webhook address.
+8 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: API playground, API console, API explorer, API reference with try it, try the API, request builder, try it panel, interactive API docs, API sandbox, REST client, API tester, code generator, API quickstart, webhook tester, webhook inspector, request inbox, request bin, event replay, webhook debugger, test webhook address, collection runner, API collections, run collection, API test runner, run all requests, data-driven requests.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people are new and need several calls in a row to get anywhere: **Step-by-step API quickstart** (`step-by-step-quickstart`). Each answer fills in the next call, and the whole code comes at the end.
 - If most of the work is handling what can go wrong: **Sandbox with test scenarios** (`test-scenarios`). They pick the result, such as a declined card, and get the test value that causes it.
 - If another system will send messages to your code, and you want to see what they look like: **Webhook tester with a live list** (`see-what-arrives`). Every message that arrives is shown as it came, and can be sent on to your code as often as you like.
+- If the same few requests must run in order, for many customers or before each release: **Collection runner with a data file** (`run-a-whole-collection`). One press runs the folder for each row of a file, and shows which row broke at which step. Not tested yet.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Sandbox with test scenarios | The result to handle | Errors and rare cases | High | High while building | Medium: one test value each | Very good, list then case |
 | Step-by-step API quickstart | A goal, such as getting paid | First success in minutes | Very high | None: used once | High: a story to maintain | Very good |
 | Webhook tester with a live list | An address you give away | Seeing what is sent to you | High: copy, paste, wait | High while building | Medium: an address that takes everything | Good, list then message |
+| Collection runner with a data file | A folder of saved requests | Many rows, checks, repeats | Medium: needs values and order | Very high: one press | Medium: keep checks up to date | Results good, setup slow |
 
 ## Options
 
@@ -66,6 +68,11 @@ Three calls that belong together. Run one, and its answer is filled into the nex
 Copy a test address and watch each message arrive. Open one, and send it on to your own code. Best for: Writing the code that receives webhooks, and finding out what another system really sends. Avoid when: You are the one who sends the messages: then people need the delivery log in integrations/what-was-sent.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/see-what-arrives.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/previews/see-what-arrives.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/previews/see-what-arrives-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/see-what-arrives.html)
 
+### 8. Collection runner with a data file (`run-a-whole-collection`)
+
+Runs a folder of requests in order, once for each row of a file, and shows what passed and failed. Best for: Checking an API before a release, or doing the same few calls for a list of customers. Avoid when: Somebody wants to try one request. The workbench is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/run-a-whole-collection.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/previews/run-a-whole-collection.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/previews/run-a-whole-collection-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/run-a-whole-collection.html)
+
 ## Pitfalls
 
 - Empty fields at the start. Nobody knows a valid customer id: fill in one that works.
@@ -77,9 +84,10 @@ Copy a test address and watch each message arrive. Open one, and send it on to y
 - Only "400 Bad request". Name the value, say what is wrong and give one that works.
 - Losing typed values when somebody looks at another call and comes back.
 - Redrawing the fields at every key, which moves the cursor and breaks undo. Only the code is redrawn.
+- A run that only says “2 failed”. Show the row, the step, the value and the answer.
 
 ## Often used with it
 
-[Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Sample data and going live](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md), [Component previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/component-previews.md), [Database tables and how they link](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md)
+[Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Testing a new version by hand and by picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Sample data and going live](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md), [Component previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/component-previews.md), [Database tables and how they link](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=api-explorers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.json

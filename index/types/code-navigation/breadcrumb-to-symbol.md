@@ -3,7 +3,7 @@
 
 One line from folder to function shows where you are. Press any part to see its neighbours.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors and viewers with little room, and projects with deep folders.
@@ -72,3 +72,4 @@ The path scrolls sideways and always shows its end. Parts are 44 px high. Fixed 
 
 - [Code outline beside the code](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/symbol-outline.md): A list of all functions and classes in the file. It marks where you are; press one to go there.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- Alternative to [Block heads stay on top (sticky scroll)](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/block-heads-stay-on-top.md): The first lines of the class, function and loop you are in stay at the top while you scroll.

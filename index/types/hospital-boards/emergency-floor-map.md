@@ -75,4 +75,4 @@ The plan is narrowed to four columns, the waiting room below it. Details come as
 
 - [Emergency department track board](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/emergency-track-board.md): A table of everybody in the emergency room. Who is over the time limit is on top.
 - [Bed board](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/bed-board.md): All beds as tiles. Pick a waiting patient and only the beds that fit stay lit.
-- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk or room and hold it.
+- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.

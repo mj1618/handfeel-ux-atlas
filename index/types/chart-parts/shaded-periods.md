@@ -3,7 +3,7 @@
 
 Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Daily or hourly figures that react to campaigns, outages, holidays or opening hours
@@ -84,3 +84,4 @@ Sliding reads values, so press Mark a period first: the chart gets a frame, then
 - [Goal, limit or average line](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/goal-line.md) in Chart legends, tooltips and goal lines: A named line across the chart shows what reached the goal and what did not.
 - Alternative to [Threshold coloured line](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/threshold-coloured-line.md): The line changes colour exactly where it goes past a limit, or below zero.
 - Alternative to [Live chart you can scroll back](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts/live-chart-scroll-back.md) in Live charts: Drag the live line into the past, read it in peace, then press Back to live.
+- Alternative to [Where the level changed (run chart)](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools/where-the-level-changed.md) in Chart tools and marks: A middle line for each stretch, a mark where it jumps, and the difference in words.

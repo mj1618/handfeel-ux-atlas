@@ -3,7 +3,7 @@
 
 One button lists what may be done at this stage, what it sends out, and why other steps must wait.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cases with fixed stages, where each step sends letters or starts a time limit, and people change often.
@@ -80,3 +80,4 @@ The button is as wide as the screen and the list opens below it in the page. The
 
 - [Case board by stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/case-board-by-stage.md): Cases as cards in columns from New to Hearing; a move asks for the next date.
 - [Case page with summary, tabs and timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/case-page-with-timeline.md): The next date and its button on top, facts at the side, tabs with timeline, papers and people.
+- Alternative to [File papers with a court](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/file-with-the-court.md): Choose court and case, say what each paper is, open or sealed, pay, and get the stamp.

@@ -3,7 +3,7 @@
 
 The bill of the running month, item by item, with an estimate of where it will end.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices by use: messages, storage, runs, orders, seats that come and go.
@@ -87,6 +87,7 @@ Each item is a block: name and amount, then what is included, used and what it w
 - [Pricing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
 - [Billing overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
 - Alternative to [Statement of the fees you paid](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/statement-of-fees-you-paid.md) in Rates and fees pages: Your total for the month, then each fee: how often, at what rate, how much.
+- Alternative to [Same sum each month (level pay)](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/same-sum-each-month.md): One even sum while use goes up and down. The balance shows what builds up.
 
 ## Tested by agents, not by people
 

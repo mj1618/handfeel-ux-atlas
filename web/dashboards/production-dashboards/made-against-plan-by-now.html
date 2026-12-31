@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made against plan by now (production counter)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, p, ul, ol { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+.page { max-width: 1280px; margin-inline: auto; padding: 28px 32px 32px; display: grid; gap: 28px; } .page > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; } .top h1 { font-size: var(--fs-20); line-height: 28px; } .top time { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin-left: auto; }
+.nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; } .num span { display: block; font-size: var(--fs-24); line-height: 32px; } .num b { display: block; font-size: clamp(76px, 15vw, 188px); line-height: 1; font-weight: var(--fw-strong); letter-spacing: -.045em; font-variant-numeric: tabular-nums; } .num + .num b { color: var(--text-muted); }
+.gap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding: 18px 24px; border-radius: var(--r-lg); background: var(--surface-2); font-size: var(--fs-24); line-height: 32px; } .gap b { font-size: clamp(36px, 5vw, 60px); line-height: 1.15; letter-spacing: -.025em; font-variant-numeric: tabular-nums; } .gap.behind { background: var(--bad); color: var(--surface); } .gap.good b { color: var(--good); }
+.gap.stop { background: var(--bad); color: var(--surface); }
+.foot { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px 48px; align-items: start; }
+.hours { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; } .hours li { display: grid; gap: 4px; text-align: center; font-variant-numeric: tabular-nums; min-width: 0; } .hours .t { position: relative; height: 92px; background: var(--surface-2); border-radius: 3px 3px 0 0; } .hours .t i { position: absolute; inset: auto 0 0; background: color-mix(in oklab, var(--text) 45%, var(--surface)); border-radius: 3px 3px 0 0; } .hours .low i { background: var(--bad); } .hours .t u { position: absolute; left: -2px; right: -2px; height: 3px; background: var(--text); } .hours small { color: var(--text-muted); font-size: var(--fs-13); } .hours b { min-height: 20px; }
+.sm { display: grid; } .sm > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-16); line-height: 24px; } .sm button { margin-left: auto; } .sm b { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; white-space: nowrap; } .sm span span { color: var(--text-muted); font-size: var(--fs-13); display: block; } .foot h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 12px; }
+@media (max-width: 860px) { .foot { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .page { padding: 16px 16px 40px; gap: 20px; } .nums { gap: 8px 16px; } .num span { font-size: var(--fs-16); line-height: 24px; } .num b { font-size: clamp(40px, 14vw, 72px); } .gap { padding: 14px 16px; font-size: var(--fs-16); line-height: 24px; display: grid; } .hours { gap: 4px; } .hours b { font-size: var(--fs-12); } .hours small { font-size: var(--fs-12); } .top time { font-size: var(--fs-16); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1><span id="ln"></span>, early shift</h1><button class="ui-btn ui-btn--sm" data-ui-menu="lines">Other line<i data-ui-icon="chevron-down sm"></i></button><time id="clock"></time></header>
+  <div class="ui-menu" id="lines" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-l="2"><i data-ui-icon="check"></i><span>Line 2</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-l="4"><i data-ui-icon="check"></i><span>Line 4</span></button></div>
+  <div class="nums"><div class="num"><span>Good boxes made</span><b id="made"></b></div><div class="num"><span id="pl">Should be by now</span><b id="plan"></b></div></div>
+  <p class="gap" id="gap" role="status"></p>
+  <div class="foot"><section><h2>Each hour against its plan</h2><ol class="hours" id="hours"></ol></section><section class="sm" id="sm"></section></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="add" popover aria-labelledby="ah"><form class="ui-stack ui-stack--sm" id="af"><h2 class="ui-strong" id="ah">Scrap boxes to add</h2><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="sn" type="number" min="1" max="500" value="1" aria-label="Scrap boxes"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><button class="ui-btn ui-btn--primary">Add</button></form></div>
+<script>
+/* The same early shift as in the OEE dashboard: 6 am to 2 pm, 450 planned minutes, a break of 30 from 9:30. Goal 13,500 good boxes, so 30 a planned minute. */
+const $ = (id) => document.getElementById(id), f = (n) => Math.round(n).toLocaleString('en-AU'), GOAL = 13500, RATE = 30, S = ui.state;
+const LINE = { 2: { good: [1640, 980, 1730, 860, 1510], scrap: 280, pace: 25.8 }, 4: { good: [1790, 1850, 1820, 905, 1555], scrap: 118, pace: 30.8 } };
+let line = S === 'ahead' ? 4 : 2, now = { 'on-a-break': 582, 'shift-over': 840 }[S] || 650, stop = S === 'line-stopped' ? 252 : 0, sec = 0, d;
+const mins = (t) => Math.max(0, Math.min(t, 570) - 360) + Math.max(0, Math.min(t, 840) - 600), clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(Math.floor(m) % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, plan = () => mins(now + (S === 'shift-over' || rest() ? 0 : sec / 60)) * RATE, rest = () => now >= 570 && now < 600;
+function load() { const l = LINE[line]; d = { good: [...l.good], scrap: l.scrap, pace: l.pace }; if (S === 'on-a-break') { d.good = d.good.slice(0, 4); d.scrap = 210; } if (S === 'shift-over') { d.good = [1640, 980, 1730, 860, 1790, 1850, 1810, 1745]; d.scrap = 471; } if (stop) d.good[4] -= 126; }
+const sum = () => d.good.reduce((a, b) => a + b, 0), span = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
+const put = (el, t) => { if (el.innerHTML !== t) el.innerHTML = t; };
+let said = '';
+function draw() {
+  const good = sum(), p = Math.floor(plan()), g = good - p, over = S === 'shift-over', left = 450 - mins(now), m = Math.round(Math.abs(g) / RATE), close = Math.abs(g) < RATE * 3, end = good + left * (stop ? 0 : d.pace), need = Math.ceil((GOAL - good) / Math.max(left, 1));
+  put($('ln'), `Line ${line}`); put($('clock'), clock(now + sec / 60)); put($('made'), f(good)); put($('plan'), f(p)); put($('pl'), over ? 'Planned for the shift' : rest() ? 'Should be by now. The plan waits, too' : 'Should be by now');
+  const G = $('gap'); G.className = 'gap ' + (stop ? 'stop' : close ? 'good' : g < 0 ? 'behind' : 'good');
+  const t = stop ? `<b>Stopped for ${Math.floor((stop + sec) / 60)}:${String((stop + sec) % 60).padStart(2, '0')}</b><span>Paper jam. ${f(-g)} boxes behind</span>` : rest() ? `<b>Break until 10:00 am</b><span>${f(Math.abs(g))} boxes ${g < 0 ? 'behind' : 'ahead'}</span>` : close ? '<b>On plan</b>' : `<b>${f(Math.abs(g))} ${g < 0 ? (over ? 'short' : 'behind') : 'ahead'}</b><span>${over ? 'The shift is over' : `That is ${span(m)} of work`}</span>`;
+  /* the seconds tick for the eye; a screen reader hears only when the state changes */
+  if (G.firstElementChild === null || t !== said) { G.setAttribute('aria-live', stop ? 'off' : 'polite'); put(G, t); said = t; }
+  put($('hours'), Array.from({ length: 8 }, (_, i) => { const from = 360 + i * 60, full = mins(from + 60) - mins(from), part = Math.max(0, mins(Math.min(now, from + 60)) - mins(from)), want = part * RATE, v = d.good[i], top = 2100; return `<li class="${v !== undefined && v < want * .95 ? 'low' : ''}"><b>${v === undefined ? '' : f(v)}</b><span class="t" ${v === undefined ? '' : `role="img" aria-label="${f(v)} of ${f(want)} planned"`}>${v === undefined ? '' : `<i style="height:${v / top * 100}%"></i>`}<u style="bottom:${(part && part < full ? want : full * RATE) / top * 100}%"></u></span><small>${(i + 5) % 12 + 1} ${i < 6 ? 'am' : 'pm'}</small></li>`; }).join(''));
+  if (!$('scr')) $('sm').innerHTML = `<div><span>Scrap<span id="sp"></span></span><button class="ui-btn ui-btn--sm" data-ui-popover="add">Add scrap</button><b id="scr"></b></div><div><span>Goal for the shift<span>Until 2:00 pm</span></span><b>${f(GOAL)}</b></div><div id="xe"></div>`;
+  put($('scr'), f(d.scrap)); put($('sp'), `${(d.scrap / (good + d.scrap) * 100).toFixed(1)}% of all boxes`);
+  put($('xe'), over ? `<span>Reached<span>Share of the goal</span></span><b>${Math.round(good / GOAL * 100)}%</b>` : stop ? '<span>At the end<span>Known when the line runs again</span></span><b>?</b>' : `<span>At this pace<span>${end >= GOAL ? 'The goal is reached' : need > 40 ? 'The goal is out of reach today' : `${need} a minute would reach the goal, now ${Math.round(d.pace)}`}</span></span><b>${f(Math.round(end / 10) * 10)}</b>`);
+}
+load(); draw();
+/* counts on by the second: made and plan each at their own speed */
+let part = 0; setInterval(() => { if (window.hf?.paused || S === 'shift-over') return; sec++; if (!stop && !rest()) { part += d.pace / 60; if (part >= 1) { d.good[d.good.length - 1] += 1; part -= 1; } } draw(); }, 1000);
+$('lines').addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (!b) return; line = +b.dataset.l; stop = 0; document.querySelectorAll('[data-l]').forEach((x) => x.setAttribute('aria-checked', x === b)); ui.hide($('lines')); load(); draw(); });
+$('af').addEventListener('submit', (e) => { e.preventDefault(); const n = Math.floor(+$('sn').value); if (!(n > 0)) return; const i = d.good.length - 1; d.scrap += n; d.good[i] -= n; draw(); ui.hide($('add')); $('sn').value = 1; ui.toast(`${n} scrap ${n === 1 ? 'box' : 'boxes'} added`, { action: 'Undo', onAction() { d.scrap -= n; d.good[i] += n; draw(); } }); });
+if (line === 4) document.querySelectorAll('[data-l]').forEach((x) => x.setAttribute('aria-checked', x.dataset.l === '4'));
+</script>
+</body>
+</html>

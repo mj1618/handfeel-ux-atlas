@@ -3,7 +3,7 @@
 
 How many days from first contact to won, as one bar cut into stages, against the quarter before.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that want to sell faster and need to know which step to work on.
@@ -79,3 +79,4 @@ The thick bar has no words. Its stages stand below as a list with days, and each
 - [Deal ageing by stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/deal-ageing-by-stage.md): Every open deal is a dot in its stage. The higher it stands, the longer it has not moved.
 - [Metric tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
 - [Deal ageing by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/deal-ageing-by-person.md): One bar for each salesperson, cut by age. The oldest money is red and stands at the left.
+- Alternative to [Delivery metrics of a team (DORA metrics)](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/how-often-and-how-safely.md): Four figures, how often, how fast, how many failed, how long to repair, and where a change waits.

@@ -3,7 +3,7 @@
 
 Ranked columns with a line that adds up the share, and a cut you drag: 4 of 23 reasons make 80%.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Returns, complaints, faults, delays, costs: many causes, and you want to know which few to work on first

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance against an index</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1120px; width: 100%; margin-inline: auto; gap: var(--sp-6); } .page > * { min-width: 0; }
+  h1, h2, h3, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  /* this option */
+  .say { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; max-width: 32em; margin-block: 4px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3) var(--sp-5); } .bar > * { max-width: 100%; } .bar .ui-field { flex: 0 1 320px; min-width: 0; }
+  .fig { display: grid; gap: var(--sp-4); } .fig .ui-segment { justify-self: start; } #y td, #y th { white-space: nowrap; } #y small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .how p + p { margin-top: var(--sp-2); }
+  @media (max-width: 640px) { .say { font-size: var(--fs-20); line-height: 28px; } .bar .ui-field { flex-basis: 100%; } .hide { display: none; } .ui-table :is(td, th) { padding-inline: 0 var(--sp-3); } .ui-table :is(td, th):last-child { padding-right: 0; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#page"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">P</span>Priya, personal</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x">Payments</a><a class="ui-tab" href="#x">Cards</a><a class="ui-tab" href="#page" aria-current="page">Investments</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">PN</span><span>Priya</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">P</span><span class="ui-truncate">Priya, personal</span><span class="ui-avatar ui-avatar--sm ui-avatar--3" style="margin-right:8px">PN</span></div>
+<main class="ui-page page" id="page">
+  <div id="some" class="ui-stack ui-stack--lg">
+    <header><p class="ui-muted" id="span-t"></p><h1 class="say" id="say" aria-live="polite"></h1><p id="money"></p></header>
+    <div class="bar"><div class="ui-field"><label class="ui-label" for="ix">Compare with</label><span class="ui-select"><select id="ix"></select></span></div><span class="ui-segment" role="group" aria-label="Show as" id="as"><button type="button" aria-pressed="true" data-value="lines">Lines</button><button type="button" aria-pressed="false" data-value="years">By year</button><button type="button" aria-pressed="false" data-value="table">Table</button></span></div>
+    <section class="fig" id="fig"><span class="ui-segment" role="group" aria-label="Period" id="per"><button type="button" aria-pressed="false" data-value="6">6 months</button><button type="button" aria-pressed="true" data-value="12">This year</button><button type="button" aria-pressed="false" data-value="36">3 years</button><button type="button" aria-pressed="false" data-value="45">Since 2023</button></span><div id="out"></div></section>
+    <dl class="ui-stats" id="figs"></dl>
+    <div class="ui-accordion how"><details id="how"><summary>How this is worked out</summary><div id="how-b"></div></details></div>
+  </div>
+  <div id="new" hidden><div class="ui-empty"><i data-ui-art="calendar"></i><h3>Too early to compare</h3><p>You started on 7 December 2026. Three weeks say more about luck than about your choice. The first comparison is here from March.</p><div class="ui-empty__actions"><a class="ui-btn" href="#x">See what you hold</a></div></div></div>
+  <p class="ui-small ui-muted">Example data, not financial advice.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], S = ui.state, R = n => ui.money(Math.round(n)).replace('.00', ''), one = n => Math.abs(n).toFixed(1), pc = n => (n > .049 ? '+' : n < -.049 ? '−' : '') + one(n) + '%';
+/* month ends from March 2023 (0) to today (45). Money paid in, by month: the same purchases as in the list of holdings */
+const PAID = { 0: 30112, 14: 4215, 18: 18088.5, 20: 3660, 23: 13624, 29: 6268, 40: 12000 }, WORTH = 98136.5 + 4565.3, LAST = 45, MON = ui.date.MONTHS.map(m => m.slice(0, 3)), lab = i => { const m = 2 + i; return `${MON[m % 12]} ${23 + Math.floor(m / 12)}`; };
+const wave = (seed, size) => { let s = seed; return Array.from({ length: LAST + 1 }, () => { s = s * 16807 % 2147483647; return (s / 2147483647 - .5) * size; }); }, base = wave(4711, .05), own = wave(977, .022).map((x, i) => x + (i > 33 ? .0025 : 0)), wide = wave(31, .03), calm = wave(58, .012);
+const INDEX = { au: ['Australian shares index', base.map(x => .0067 + x * .95)], gl: ['Global shares index', base.map((x, i) => .0088 + x * .5 + wide[i])], mix: ['A plain mix, 70% shares and 30% bonds', base.map((x, i) => .0028 + x * .55 + calm[i])] };
+const grow = (r, from, to, v, paid = true) => { for (let i = from; i <= to; i++) { if (i > from || !from) { if (i) v *= 1 + r[i]; } if (paid && (i > from || !from)) v += PAID[i] || 0; } return v; };
+/* your own monthly return: fitted so that the purchases above end at what the holdings are worth, payouts included */
+let lo = -.05, hi = .05; for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; grow(base.map((x, i) => m + x * .62 + own[i]), 0, LAST, 0) > WORTH ? hi = m : lo = m; } const ME = base.map((x, i) => lo + x * .62 + own[i]);
+const total = (r, from, to = LAST) => { let v = 1; for (let i = from + 1; i <= to; i++) v *= 1 + r[i]; return (v - 1) * 100; }, paidIn = (from, to) => Object.entries(PAID).reduce((s, [i, v]) => +i > from && +i <= to ? s + v : s, 0);
+let ix = S === 'ahead' ? 'mix' : 'au', per = S === 'since-start' ? 45 : S === 'ahead' ? 36 : 12, as = S === 'by-year' ? 'years' : S === 'table' ? 'table' : 'lines';
+const YEARS = [[2023, 0, 9], [2024, 9, 21], [2025, 21, 33], [2026, 33, 45]];
+$('#ix').innerHTML = Object.entries(INDEX).map(([k, [n]]) => `<option value="${k}"${k === ix ? ' selected' : ''}>${n}</option>`).join('');
+function draw() {
+  const p = as === 'lines' ? per : 45, from = LAST - p, r = INDEX[ix][1], me = total(ME, from), them = total(r, from), d = me - them, v0 = from ? grow(ME, 0, from, 0) : 0, mine = WORTH, other = grow(r, from, LAST, v0), pay = paidIn(from ? from : -1, LAST), even = Math.abs(d) < .05;
+  $('#span-t').textContent = { 6: 'The last 6 months, since 30 June 2026', 12: 'This year, since 31 December 2025', 36: 'The last 3 years, since 31 December 2023', 45: 'Since you started on 14 March 2023' }[p];
+  $('#say').textContent = even ? `You and the index both made ${pc(me)}` : `You are ${one(d)} points ${d > 0 ? 'ahead of' : 'behind'} the index`;
+  $('#money').innerHTML = `Your money made <b class="ui-num">${pc(me)}</b>, the index <b class="ui-num">${pc(them)}</b>. In the index, the same money would now be worth <b class="ui-num">${R(Math.abs(other - mine))} ${other > mine ? 'more' : 'less'}</b>.`;
+  $('#per').hidden = as !== 'lines'; for (const [id, v] of [['as', as], ['per', '' + per]]) $$('button', $('#' + id)).forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v));
+  const y = YEARS.map(([n, a, b]) => ({ n, me: total(ME, a, b), them: total(r, a, b), pay: paidIn(a || -1, b) })), f1 = n => +n.toFixed(1), name = INDEX[ix][0].split(',')[0];
+  if (as === 'table') $('#out').innerHTML = `<table class="ui-table" id="y"><thead><tr><th>Year</th><th class="is-num">You</th><th class="is-num">Index</th><th class="is-num">Difference</th><th class="is-num hide">You paid in</th></tr></thead><tbody>${y.reverse().map(q => `<tr><td>${q.n}${q.n === 2023 ? '<small>from 14 March</small>' : q.n === 2026 ? '<small>so far</small>' : ''}</td><td class="is-num">${pc(q.me)}</td><td class="is-num">${pc(q.them)}</td><td class="is-num">${one(q.me - q.them)} ${q.me > q.them ? 'ahead' : 'behind'}</td><td class="is-num hide">${R(q.pay)}</td></tr>`).join('')}</tbody><tfoot><tr><td><b>Altogether</b></td><td class="is-num"><b>${pc(me)}</b></td><td class="is-num"><b>${pc(them)}</b></td><td class="is-num"><b>${one(d)} ${d > 0 ? 'ahead' : 'behind'}</b></td><td class="is-num hide"><b>${R(pay)}</b></td></tr></tfoot></table>`;
+  else { $('#out').innerHTML = '<figure class="ui-chart" id="c"></figure>'; const pts = Array.from({ length: p + 1 }, (_, i) => from + i);
+    ui.chart($('#c'), as === 'years' ? { type: 'bar', format: 'percent', height: 280, labels: y.map(q => '' + q.n), series: [{ name: 'You', values: y.map(q => f1(q.me)) }, { name, values: y.map(q => f1(q.them)) }] } : { type: 'line', format: 'percent', height: 280, labels: pts.map(lab), series: [{ name: 'You', values: pts.map(i => f1(total(ME, from, i))) }, { name, values: pts.map(i => f1(total(r, from, i))) }] }); }
+  const yr = p / 12, py = n => ((1 + n / 100) ** (1 / yr) - 1) * 100;
+  $('#figs').innerHTML = [['Your return', pc(me), p > 12 ? `${pc(py(me))} a year` : ''], ['Index', pc(them), p > 12 ? `${pc(py(them))} a year` : ''], ['You paid in', R(pay), 'not counted as return']].map(([t, v, s]) => `<div class="ui-stat"><dt>${t}</dt><dd>${v} ${s ? `<span class="ui-delta">${s}</span>` : ''}</dd></div>`).join('');
+  $('#how-b').innerHTML = `<p>Both lines start at 0% on the same day. Each month counts only what the money did in that month, so paying in ${pay ? R(pay) : 'more'} does not lift your line.</p><p>Payouts are in both. Your fees are taken off yours. The index has none, so a fund that follows it ends a little lower.</p><p>For the difference in dollars, every payment goes into the index on the day you made it.</p>`;
+}
+$('#ix').addEventListener('change', e => { ix = e.target.value; draw(); }); $('#as').addEventListener('ui:change', e => { as = e.detail.value; draw(); }); $('#per').addEventListener('ui:change', e => { per = +e.detail.value; draw(); });
+$('#some').hidden = S === 'too-new'; $('#new').hidden = S !== 'too-new'; if (S !== 'too-new') draw(); if (S === 'worked-out') $('#how').open = true;
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#x"]'); if (a) { e.preventDefault(); ui.toast('Only Investments is built in this example'); } });
+</script>
+</body>
+</html>

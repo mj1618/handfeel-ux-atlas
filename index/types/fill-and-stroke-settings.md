@@ -4,7 +4,7 @@
 Set the colour, pattern and outline of a shape, and of the ones you draw next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: fill panel, fill settings, paint list, paint panel, multiple fills, stroke settings, stroke panel, border settings, outline settings, line weight, line style, dashes, caps and joins, line ends, arrowheads, set as default style, default shape, tool defaults, current style, style bar.
+7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: fill panel, fill settings, paint list, paint panel, multiple fills, stroke settings, stroke panel, border settings, outline settings, line weight, line style, dashes, caps and joins, line ends, arrowheads, set as default style, default shape, tool defaults, current style, style bar, recolour artwork, recolor artwork, selection colours, selection colors, replace colours, colour mapping, change all colours at once.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If designers build surfaces from several layers of paint: **Stack of fills** (`fill-stack`). A tint over a photo is two rows, without a second shape.
 - If people draw many shapes in a row that should match: **Style for new shapes with nothing selected** (`style-for-new-shapes`). They set the style first and then only draw.
 - If people make one shape right and want the rest like it: **Set as default style** (`set-as-default-style`). One press on a finished shape, and nothing changes by accident.
+- If a whole icon or diagram should take on other colours: **Swap all colours of a drawing** (`swap-all-colours`). All colours stand in one list, and one change reaches every shape. Not tested yet.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Stroke settings | Panel at the side | Outline or line selected | None, line only | High: each choice is drawn | Good, but long |
 | Style bar at the shape | Beside the shape | What is selected | Colour, gradient, pattern | Very high: three buttons | Very good, bar at the thumb |
 | Style for new shapes with nothing selected | The same panel, nothing selected | What is drawn next | Colour | Medium: needs a clear title | Good, tools on top |
+| Swap all colours of a drawing | A list beside the drawing | Every place with that colour | Plain colours | High: sees it at once | Good, list below the drawing |
 | Set as default style | A button on a finished shape | What is drawn next | As the shape has it | High: says what it does | Good |
 | Stack of fills | Panel at the side | One layer of paint | All, on top of each other | Medium: order matters | Usable, long when open |
 
@@ -49,12 +51,17 @@ Select a shape and a small bar appears beside it: fill, line and width. Best for
 With nothing selected, the panel sets how everything you draw next will look. Best for: Drawing, plan and markup tools where people draw many things in a row. Avoid when: Shapes come ready-made from a library with their own look.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/style-for-new-shapes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/style-for-new-shapes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/style-for-new-shapes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/style-for-new-shapes.html)
 
-### 5. Set as default style (`set-as-default-style`)
+### 5. Swap all colours of a drawing (`swap-all-colours`)
+
+Every colour in the drawing stands in one list, and changing it there changes it everywhere. Best for: Icons, diagrams and illustrations that should take on the colours of a brand. Avoid when: One shape needs another colour. Change it at the shape.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/swap-all-colours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/swap-all-colours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/swap-all-colours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/swap-all-colours.html)
+
+### 6. Set as default style (`set-as-default-style`)
 
 Make one shape look right, press one button, and every new shape starts like it. Best for: Slides and diagrams, where people style first and think about defaults later. Avoid when: People switch styles every few minutes: then set it before drawing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/set-as-default-style.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/set-as-default-style.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/set-as-default-style-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/set-as-default-style.html)
 
-### 6. Stack of fills (`fill-stack`)
+### 7. Stack of fills (`fill-stack`)
 
 A shape has a list of fills. Drag to reorder them, hide one, or set how much shows through. Best for: Design tools for screens, posters and brands, where a surface is built in layers. Avoid when: People make simple diagrams: a list of one fill only adds steps.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/fill-stack.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/fill-stack.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/fill-stack-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/fill-stack.html)
@@ -68,6 +75,7 @@ A shape has a list of fills. Drag to reorder them, hide one, or set how much sho
 - Several shapes with different fills shown as if they had the fill of the first
 - An outline that grows outwards and pushes shapes over their neighbours
 - One undo step for each point of a slider
+- Replacing a colour in the fills and forgetting the lines and texts that have it too
 
 ## Often used with it
 

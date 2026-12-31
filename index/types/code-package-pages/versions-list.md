@@ -3,7 +3,7 @@
 
 All versions by main number, each with its state, its downloads and its own Copy button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who are tied to an older version, or look for the last one that worked.
@@ -74,3 +74,4 @@ Each version is a block: number, date, word, downloads in words, with Copy at th
 - [Package page](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/package-page.md): Readme on the left; install command, downloads and signs of health on the right.
 - [Version list by change type](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/version-list-with-change-types.md) in Changelog and release pages: Every version has its number, with changes under Added, Changed, Removed and Fixed.
 - [Upgrade guide between versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upgrade-guide-between-versions.md) in Changelog and release pages: Pick the version you have and the one you want, and get one checklist for the jump.
+- Alternative to [Update with what may break](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/update-with-what-may-break.md): Updates sorted by risk; each one shows the lines of your own code that would break, and fixes them.

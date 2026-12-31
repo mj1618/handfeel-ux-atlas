@@ -3,7 +3,7 @@
 
 Decide each point of the complaint and the remedy; the reply writes itself beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support, public services, insurance and clinics that must answer complaints in writing.
@@ -80,3 +80,4 @@ One column: complaint, points, remedy, letter. The three answers stand below eac
 - [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 - [Response letter editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/response-letter-editor.md) in Payment disputes and chargebacks: Write the answer on the page the bank will read, with each proof as a numbered page behind it.
 - [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md): Let people tell the makers what is good, wrong or missing, in a few seconds.
+- Alternative to [Private staff case (HR case)](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/private-staff-case.md) in Case files and case intake: Only named people can open it; both sides, evidence, outcome and every look are kept apart.

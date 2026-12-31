@@ -3,7 +3,7 @@
  "name": "Equipment and machine status",
  "section": "dashboards",
  "job": "See which machines work, which stand still and since when, and get the broken one going again.",
- "summary": "Status tiles, charge points, a state timeline with reasons, a live floor plan and steps to fix a fault.",
+ "summary": "Status tiles, charge points, state timeline, floor plan, plant drawing, steps to fix, and one 3D print.",
  "usefulness": 23,
  "aka": [
   "machine status board",
@@ -22,7 +22,20 @@
   "EV charger management",
   "charge point operator",
   "fault page",
-  "troubleshooting steps"
+  "troubleshooting steps",
+  "process mimic",
+  "process graphic",
+  "P&ID display",
+  "P&ID screen",
+  "synoptic",
+  "HMI overview",
+  "SCADA screen",
+  "high performance HMI",
+  "3D printer monitor",
+  "3D printer status",
+  "print farm dashboard",
+  "print progress",
+  "3D print monitor"
  ],
  "tags": [
   "machines",
@@ -30,7 +43,11 @@
   "status",
   "downtime",
   "charging",
-  "maintenance"
+  "maintenance",
+  "process",
+  "pipes",
+  "3D printing",
+  "camera"
  ],
  "decide": [
   {
@@ -57,6 +74,16 @@
    "if": "The hall is large or the staff is new",
    "use": "floor-plan-with-live-status",
    "because": "They see where to walk, not only what it is called."
+  },
+  {
+   "if": "Things flow from one part to the next, and one fault causes others",
+   "use": "plant-drawing-with-live-values",
+   "because": "You see what feeds what, and get from the alarm back to its cause."
+  },
+  {
+   "if": "One long job runs alone, such as a 3D print",
+   "use": "print-job-with-camera",
+   "because": "Picture, time left and Stop are on one page, wherever you are."
   }
  ],
  "compare": {
@@ -108,6 +135,22 @@
     "No",
     "Fair: small boxes",
     "High: drawing the plan"
+   ],
+   "plant-drawing-with-live-values": [
+    "What caused this fault?",
+    "Red part in the drawing",
+    "About 25 parts",
+    "Last hour per part",
+    "Good: drawing turned upright",
+    "High: drawing the plant"
+   ],
+   "print-job-with-camera": [
+    "Is it still going well?",
+    "Picture and time left",
+    "One",
+    "No",
+    "Very good: picture on top",
+    "Medium: camera at the printer"
    ]
   }
  },
@@ -119,7 +162,8 @@
   "Tiles by line, by building or by person",
   "Temperature or speed as a second figure",
   "Tractors, lifts, printers or washing machines instead of machines in a factory",
-  "Four, six or eight reasons to choose from"
+  "Four, six or eight reasons to choose from",
+  "Plant parts drawn flat, slanted or like photos. Flat and grey is the easiest to read"
  ],
  "pitfalls": [
   "Colour alone. One man in twelve cannot tell red from green: always write the state too.",
@@ -130,7 +174,9 @@
   "Asking for the reason at the end of the shift. Nobody remembers: ask when it stops.",
   "Twenty reasons in a list. People take the first one: six are enough.",
   "Two people walking to the same machine. Show who is on it.",
-  "A restart from afar that ends somebody’s charge without a word."
+  "A restart from afar that ends somebody’s charge without a word.",
+  "Moving liquids, shining tanks and green pipes. When everything moves, nobody sees the one part that is wrong.",
+  "Starting the next print before somebody has taken the last part off."
  ],
  "usedIn": [
   "daily-operations-dashboards",
@@ -142,7 +188,10 @@
   "servers-and-services",
   "asset-registers",
   "parking-and-charging",
-  "court-and-equipment-booking"
+  "court-and-equipment-booking",
+  "heating-controls",
+  "live-charts",
+  "long-jobs"
  ],
  "sources": [
   {
@@ -206,6 +255,38 @@
    "url": "https://fuuse.io/blog/resolve-charger-issues-with-remote-maintenance",
    "publisher": "Fuuse",
    "howUsed": "First unlock the cable, then a full restart, with a warning that it ends all running charges. Informed the menu, the question before a restart, and the order of steps in fault-with-steps-to-fix.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "High Performance HMI Techniques",
+   "url": "https://docs.inductiveautomation.com/docs/8.1/ignition-modules/vision/common-tasks-in-vision/high-performance-hmitechniques",
+   "publisher": "Inductive Automation",
+   "howUsed": "Simple shapes for tanks, pumps and meters in grey, colour only for what needs attention. Basis for plant-drawing-with-live-values.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "ISA-101 HMI Compliance How-to",
+   "url": "https://docs.tatsoft.com/display/FX/ISA-101+HMI+Compliance+How-to",
+   "publisher": "Tatsoft",
+   "howUsed": "Abnormal situations obvious at once, important values always visible, light grey background.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Prusa Connect: a network solution for remote control of 3D printers",
+   "url": "https://blog.prusa3d.com/prusa-connect-a-network-solution-for-remote-control-of-3d-printers_90364/",
+   "publisher": "Prusa Research",
+   "howUsed": "Printer page with the latest camera picture, and stopping a print from anywhere to save filament. Basis for print-job-with-camera.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "OctoPrint",
+   "url": "https://octoprint.org/",
+   "publisher": "OctoPrint",
+   "howUsed": "Heat, webcam, progress of the job and a view of the layers in one browser page.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -324,11 +405,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "asset-registers/plant-line-machine-part",
+     "as": "alternative"
+    },
+    {
      "ref": "equipment-status/charge-point-status",
      "as": "alternative"
     },
     {
-     "ref": "equipment-status/fault-with-steps-to-fix",
+     "ref": "equipment-status/plant-drawing-with-live-values",
      "as": "alternative"
     }
    ],
@@ -466,6 +551,124 @@
    "previewPhone": "web/dashboards/equipment-status/previews/charge-point-status-phone.jpg"
   },
   {
+   "id": "plant-drawing-with-live-values",
+   "name": "Plant drawing with live values (process mimic)",
+   "usefulness": 23,
+   "origin": "sourced",
+   "idea": "Tanks, pumps, valves and pipes as they are joined, each with its value. Follow a fault back to its cause.",
+   "bestFor": "Everything that flows: food and drink, water, heating plants, chemicals, cooling. For the people who run it.",
+   "avoidWhen": "Machines work side by side and do not feed each other. A board or a floor plan says more then.",
+   "tradeoffs": {
+    "gains": [
+     "Shows why something is wrong, not only that it is",
+     "One cause instead of five alarms",
+     "New staff learn how the plant works"
+    ],
+    "costs": [
+     "Somebody has to draw it and change it with the plant",
+     "More than about 25 parts need a second page",
+     "Hard to fit on a phone"
+    ]
+   },
+   "seenIn": [
+    "Ignition",
+    "FrameworX"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title that says what will happen: \"Both fillers run dry in 9 minutes\", and under it where it began",
+     "The drawing on a quiet grey: tanks with their level and a dashed line for the lowest, valves, pumps, heater, fillers. Name and value under each",
+     "Pipes: thick with an arrow where something flows, thin and dashed where nothing does",
+     "Key with four marks",
+     "At the right the faults in the order they happened"
+    ],
+    "flow": [
+     "The part where it began is filled red, what follows from it has a red frame",
+     "Press a part: value, limits, the last hour as a line, what it comes from and what it goes to",
+     "On a part that suffers press \"Follow it back to the cause\": the way to the first fault is marked, with a button that goes there",
+     "On the pump press \"Start pump\". A question says what it does and why it had stopped",
+     "After starting, pipes and values change, and the title says that it is filling again"
+    ],
+    "behaviour": [
+     "All parts and pipes are grey. Colour appears only when something is outside its limits",
+     "The faults are sorted by time, the first is the likely cause",
+     "The drawing never moves: only levels, values, pipes and colour change",
+     "Flow goes from left to right, or from top to bottom on a phone",
+     "Without a signal the part says \"No signal\" and keeps no old value. The time of the last value stands in the title line",
+     "Starting a pump always asks first"
+    ],
+    "states": [
+     "A pump has stopped, two parts suffer",
+     "Everything flows",
+     "The way back is marked",
+     "A part without a fault is chosen",
+     "The pump runs again",
+     "The heater sends no signal"
+    ],
+    "keyboard": [
+     "Arrow keys: to the nearest part in that direction",
+     "Enter: opens the part",
+     "Tab: from the drawing to the right side"
+    ],
+    "phone": "The drawing is turned: tanks on top, fillers at the bottom, so it needs no scrolling sideways. The faults, or the chosen part, stand under it.",
+    "a11y": [
+     "Every part is a button with name, value and fault",
+     "The list of faults says the same as the colours",
+     "Comes from and Goes to are buttons, so the plant can be walked without the drawing",
+     "Flow is shown by line and arrow, not by colour"
+    ],
+    "copy": [
+     "\"Stopped, motor too hot\": what and why",
+     "\"Level, should be over 30%\": the limit in words",
+     "No plant codes in the title. They may stand beside the name"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Carried along the pipes: the same drawing, one part opened by its label"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The drawing alone on the control room wall, with the first fault on top"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The faults in order first, the drawing on demand"
+    }
+   ],
+   "alternatives": [
+    "equipment-status/floor-plan-with-live-status",
+    "heating-controls/air-unit-diagram",
+    "equipment-status/machine-status-board"
+   ],
+   "states": [
+    "default",
+    "all-normal",
+    "followed-back",
+    "part-chosen",
+    "pump-started",
+    "no-signal"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "logistics",
+    "analytics"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/equipment-status/plant-drawing-with-live-values.html",
+   "preview": "web/dashboards/equipment-status/previews/plant-drawing-with-live-values.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/dashboards/equipment-status/previews/plant-drawing-with-live-values-phone.jpg"
+  },
+  {
    "origin": "sourced",
    "id": "machine-state-timeline",
    "name": "Machine state timeline",
@@ -568,7 +771,12 @@
     "logistics",
     "analytics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "asset-registers/machines-on-each-site",
+     "as": "alternative"
+    }
+   ],
    "path": "web/dashboards/equipment-status/machine-state-timeline.html",
    "preview": "web/dashboards/equipment-status/previews/machine-state-timeline.jpg",
    "previewSize": [
@@ -682,7 +890,12 @@
     "logistics",
     "support"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "equipment-status/print-job-with-camera",
+     "as": "alternative"
+    }
+   ],
    "path": "web/dashboards/equipment-status/fault-with-steps-to-fix.html",
    "preview": "web/dashboards/equipment-status/previews/fault-with-steps-to-fix.jpg",
    "previewSize": [
@@ -789,7 +1002,12 @@
     "logistics",
     "analytics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "equipment-status/plant-drawing-with-live-values",
+     "as": "alternative"
+    }
+   ],
    "path": "web/dashboards/equipment-status/floor-plan-with-live-status.html",
    "preview": "web/dashboards/equipment-status/previews/floor-plan-with-live-status.jpg",
    "previewSize": [
@@ -797,11 +1015,131 @@
     760
    ],
    "previewPhone": "web/dashboards/equipment-status/previews/floor-plan-with-live-status-phone.jpg"
+  },
+  {
+   "id": "print-job-with-camera",
+   "name": "3D print in progress",
+   "usefulness": 19,
+   "origin": "sourced",
+   "idea": "One long print: camera picture, time left, layer and heat, with Pause and Stop when it goes wrong.",
+   "bestFor": "Workshops, schools and makers who start a print and go away for hours. Also laser cutters and milling machines.",
+   "avoidWhen": "Ten printers and more: start with a board of tiles and open this page from there.",
+   "tradeoffs": {
+    "gains": [
+     "You see from anywhere whether it still looks right",
+     "A failed print is stopped before it wastes a roll",
+     "Says when to come back"
+    ],
+    "costs": [
+     "Needs a camera and light at the printer",
+     "One machine at a time",
+     "A print that was stopped cannot go on"
+    ]
+   },
+   "seenIn": [
+    "Prusa Connect",
+    "OctoPrint"
+   ],
+   "spec": {
+    "anatomy": [
+     "Name of the part, what it is for, which printer, and the state in a word",
+     "Camera picture. The outline of the finished part is dashed over it",
+     "Time left in large, and when it will be ready",
+     "Bar with percent and layer, \"Layer 150 of 240\"",
+     "Pause and Stop",
+     "Nozzle and plate: heat now and heat set. Filament: on the roll and still needed. What prints next"
+    ],
+    "flow": [
+     "Open the page, look at the picture and the time left",
+     "Pause: the head moves aside, the plate stays warm, Go on takes its place",
+     "Stop asks first and says what is lost: percent, grams, hours",
+     "When the camera sees that the part has come loose, the printer pauses itself. The page turns red and offers \"Stop print\" and \"It looks fine, go on\"",
+     "When it is finished: take the part off, then \"Plate is empty, start next\""
+    ],
+    "behaviour": [
+     "Time left is the largest thing, percent comes second",
+     "The picture and the figures change by themselves, the buttons stay where they are",
+     "Nothing is started while a part may still be on the plate: somebody has to say that it is empty",
+     "A lost camera does not stop the print, and the page says since when there is no picture",
+     "Empty roll: it pauses, and goes on at the next layer after the new roll",
+     "Pause needs no question, Stop always does"
+    ],
+    "states": [
+     "Printing",
+     "Heating up",
+     "Paused",
+     "The part has come loose",
+     "The filament has run out",
+     "Camera off",
+     "Finished",
+     "Stopped"
+    ],
+    "keyboard": [
+     "Tab: Pause, Stop",
+     "Escape in the question: keep printing. The safe button has the focus"
+    ],
+    "phone": "Picture on top, then time left, bar and the two buttons side by side, then the figures.",
+    "a11y": [
+     "The picture has a text that says how much is built, or what is wrong",
+     "The state is read out when it changes, not every layer",
+     "Red comes with words: \"Needs you\""
+    ],
+    "copy": [
+     "\"1 h 48 min left\", then \"Ready at 12:30 pm\"",
+     "\"A stopped print cannot go on later: 40 g of filament and 3 h are lost.\"",
+     "\"The part has come loose\", not \"Error 0x12\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A message with the picture when it pauses itself or is finished"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Time left as a ring, and Pause"
+    },
+    {
+     "formFactor": "panel",
+     "ref": "",
+     "how": "The printer’s own screen: the same figures, without the camera"
+    }
+   ],
+   "alternatives": [
+    "equipment-status/fault-with-steps-to-fix",
+    "equipment-status/machine-status-board",
+    "long-jobs"
+   ],
+   "states": [
+    "default",
+    "heating-up",
+    "paused",
+    "come-loose",
+    "filament-out",
+    "camera-off",
+    "finished",
+    "stopped"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/equipment-status/print-job-with-camera.html",
+   "preview": "web/dashboards/equipment-status/previews/print-job-with-camera.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/dashboards/equipment-status/previews/print-job-with-camera-phone.jpg"
   }
  ],
  "created": "2026-12-31",
  "linkedFrom": [
-  "heating-controls"
+  "production-dashboards"
  ],
  "path": "web/dashboards/equipment-status",
  "doc": "index/types/equipment-status.md",

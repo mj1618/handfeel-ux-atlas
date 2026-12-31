@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space planner: teams onto floors</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; } :is(h1, h2, h3, p, ul) { margin: 0; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 100vh; }
+  .main { min-width: 0; padding: var(--sp-5) var(--sp-6); display: grid; align-content: start; gap: var(--sp-5); }
+  .head { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; justify-content: space-between; } .head h1 { font-size: var(--fs-20); line-height: 28px; } .head > div:last-child { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .main h2, .side h2 { font-size: var(--fs-16); line-height: 24px; }
+  .wait { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 64px; padding: var(--sp-3); box-sizing: border-box; border: 1px dashed var(--line-field); border-radius: var(--r-md); } .wait.is-over { border-color: var(--accent); background: var(--wash-accent); } .wait > span { font-size: var(--fs-13); color: var(--text-muted); }
+  .team { position: relative; min-width: 0; box-sizing: border-box; display: grid; align-content: center; gap: 0; min-height: 48px; padding: 4px 10px; border: 1px solid transparent; border-radius: 6px; font: 500 var(--fs-13)/1.3 var(--font-ui); text-align: left; cursor: grab; color: var(--text); background: color-mix(in oklab, var(--c) 24%, var(--surface)); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .team small { font-size: var(--fs-12); font-weight: 400; font-variant-numeric: tabular-nums; } .team > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .team:hover { border-color: var(--line-field); } .team[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); z-index: 1; } .team:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ghost { position: fixed; z-index: 99; pointer-events: none; box-shadow: var(--shadow); cursor: grabbing; } .is-gone { visibility: hidden; }
+  .floor { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 4px var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .floor:last-child { border-bottom: 1px solid var(--line); }
+  .floor__n b { display: block; } .floor__n small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .floor__n small.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .bar { position: relative; display: flex; gap: 3px; min-height: 56px; padding: 4px; box-sizing: border-box; border-radius: var(--r-md); background: var(--surface-2); } .bar .team { flex: 0 1 auto; } .bar.is-over { box-shadow: 0 0 0 2px var(--accent); }
+  .free { flex: 1 1 0; min-width: 0; display: grid; place-items: center; font-size: var(--fs-13); color: var(--text-muted); overflow: hidden; } .put { flex: 1 1 0; min-width: 0; min-height: 44px; border: 1.5px dashed var(--accent); border-radius: 6px; background: var(--surface-float); color: var(--text); font: 500 var(--fs-13)/1.25 var(--font-ui); cursor: pointer; padding: 2px 6px; } .put:hover { background: var(--wash-accent); } .put.is-bad { border-color: var(--bad); color: var(--bad); }
+  .bar.is-choose { flex-wrap: nowrap; } .edge { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px solid var(--bad); }
+  .side { border-left: 1px solid var(--line); padding: var(--sp-5); display: grid; align-content: start; gap: var(--sp-6); } .side section { display: grid; gap: var(--sp-2); }
+  .near { padding: 0; list-style: none; display: grid; } .near li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-2); padding: 8px 0; border-top: 1px solid var(--line); font-size: var(--fs-14); } .near li:first-child { border: 0; } .near small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .near .no small { color: var(--bad); } .near svg { margin-top: 1px; } .near .no svg { color: var(--bad); } .near .yes svg { color: var(--good); }
+  table.two { width: 100%; border-collapse: collapse; font-size: var(--fs-14); } .two th, .two td { padding: 7px 8px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 400; border-top: 1px solid var(--line); } .two th:first-child { text-align: left; padding-left: 0; } .two thead th { border: 0; font-weight: var(--fw-strong); } .two .on { background: var(--wash-accent); } .two b.is-bad { color: var(--bad); }
+  .teamhead { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+  @media (max-width: 1000px) { .page { grid-template-columns: minmax(0, 1fr) 280px; } .main { padding: var(--sp-4); } .floor { grid-template-columns: minmax(0, 1fr); } .floor__n { display: flex; gap: var(--sp-3); align-items: baseline; } }
+  @media (max-width: 859px) { .page { display: block; } .side { border: 0; padding: var(--sp-2) var(--sp-4) var(--sp-8); } .bar { flex-wrap: wrap; } .bar .team { flex: 1 1 calc(50% - 8px) !important; max-width: none !important; } .bar .free { flex-basis: 100%; min-height: 32px; } .put { flex: 1 1 100%; } .edge { display: none; } .head > div:last-child { width: 100%; } .head .ui-segment { width: 100%; } .head .ui-segment button { flex: 1; } .head > div:last-child .ui-btn { flex: 1; } .side .teamsec { position: fixed; z-index: 5; inset: auto 0 0; padding: var(--sp-3) var(--sp-4) var(--sp-4); background: var(--surface-float); border-top: 1px solid var(--line); box-shadow: var(--shadow); } .has-team { padding-bottom: 210px; } }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <main class="main">
+    <header class="head"><div><h1>Who sits on which floor</h1><p class="ui-muted">Move on 1 March 2027</p></div>
+      <div><span class="ui-segment" role="group" aria-label="Plan" id="plans"></span><button class="ui-btn ui-btn--primary" id="send">Send for approval</button></div></header>
+    <section class="wait" id="wait" data-f="0" aria-label="Teams without a floor"></section>
+    <section id="floors" aria-label="Floors, highest first"></section>
+  </main>
+  <aside class="side" id="side" aria-label="Check the plan"></aside>
+</div>
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], ic = ui.icon, copy = (o) => JSON.parse(JSON.stringify(o));
+const FLOORS = { 5: 40, 4: 52, 3: 60, 2: 36 }, ORDER = [5, 4, 3, 2];
+const TEAMS = { sup: ['Support', 34, 1], sal: ['Sales', 28, 2], pro: ['Projects', 22, 3], des: ['Design', 14, 4], fin: ['Finance', 18, 5], peo: ['People and culture', 9, 6], eng: ['Engineering', 46, 3], leg: ['Legal', 8, 5] };
+const WISH = [['sal', 'sup', 'They share customers'], ['pro', 'des', 'They work together every day'], ['fin', 'leg', 'They share a printer room']];
+const BASE = { today: { at: { sup: 3, sal: 2, pro: 3, des: 5, fin: 5, peo: 2, eng: 4, leg: 5 }, per: {} }, a: { at: { sup: 3, sal: 3, pro: 2, des: 0, fin: 5, peo: 5, eng: 4, leg: 5 }, per: {} }, b: { at: { sup: 3, sal: 3, pro: 5, des: 5, fin: 2, peo: 4, eng: 4, leg: 2 }, per: { eng: 9, sup: 9 } } };
+const NAME = { today: 'Today', a: 'Plan A', b: 'Plan B' };
+let plans, plan, on, sent;
+const need = (t, p = plan) => Math.ceil(TEAMS[t][1] * (plans[p].per[t] || 10) / 10), used = (f, p = plan) => Object.keys(TEAMS).filter((t) => plans[p].at[t] === f).reduce((s, t) => s + need(t, p), 0);
+const few = (n) => `${n} ${n === 1 ? 'desk' : 'desks'} too few`;
+const close = (a, b, p = plan) => { const x = plans[p].at[a], y = plans[p].at[b]; return !x || !y ? null : Math.abs(x - y); };
+const sums = (p) => ({ out: Object.values(plans[p].at).filter((f) => !f).length, short: ORDER.reduce((s, f) => s + Math.max(0, used(f, p) - FLOORS[f]), 0), near: WISH.filter(([a, b]) => close(a, b, p) === 0).length, move: Object.keys(TEAMS).filter((t) => plans[p].at[t] && plans[p].at[t] !== BASE.today.at[t]).reduce((s, t) => s + TEAMS[t][1], 0) });
+const block = (t, w) => `<button class="team" data-t="${t}" aria-pressed="${on === t}" style="--c:var(--c${TEAMS[t][2]});${w ? `flex-basis:${w}%;max-width:${w}%` : ''}" ${plan === 'today' ? 'aria-disabled="true"' : ''}><span>${TEAMS[t][0]}</span><small>${need(t)} desks</small></button>`;
+function draw(focus) {
+  const P = plans[plan], fixed = plan === 'today'; $('#page').classList.toggle('has-team', !!on);
+  $('#plans').innerHTML = Object.keys(NAME).map((p) => `<button data-value="${p}" aria-pressed="${p === plan}">${NAME[p]}</button>`).join('');
+  const out = Object.keys(TEAMS).filter((t) => !P.at[t]), s = sums(plan), ok = !s.out && !s.short;
+  $('#wait').hidden = fixed; $('#wait').innerHTML = (out.length ? `<b>No floor yet</b>${out.map((t) => block(t)).join('')}` : '<b>Every team has a floor</b>') + (on ? P.at[on] ? `<button class="ui-btn" data-put="0">Take ${TEAMS[on][0]} off its floor</button>` : '<span>Now choose a floor</span>' : out.length ? '<span>Drag it to a floor, or press it</span>' : '');
+  $('#floors').innerHTML = ORDER.map((f) => { const u = used(f), cap = FLOORS[f], here = Object.keys(TEAMS).filter((t) => P.at[t] === f), over = u - cap, full = Math.max(u, cap), k = on && P.at[on] !== f ? cap - u - need(on) : null;
+    const put = k === null ? '' : `<button class="put ${k < 0 ? 'is-bad' : ''}" data-put="${f}" aria-label="Put ${TEAMS[on][0]} on Level ${f}, ${k < 0 ? few(-k) : `${k} desks left after`}">${k < 0 ? `${-k} too few` : k ? `Put here, ${k} left` : 'Put here, just fits'}</button>`;
+    const share = put ? 80 : 100; return `<div class="floor"><div class="floor__n"><b>Level ${f}</b><small class="${over > 0 ? 'is-bad' : ''}">${over > 0 ? `${few(over)}` : `${u} of ${cap} desks`}</small></div><div class="bar ${put ? 'is-choose' : ''}" data-f="${f}">${here.map((t) => block(t, need(t) / full * share)).join('')}${put || (over < 0 ? `<span class="free">${-over > cap * .07 ? `${-over} free` : ''}</span>` : '')}${over > 0 && !put ? `<span class="edge" style="left:${cap / full * 100}%"></span>` : ''}</div></div>`; }).join('');
+  $('#send').hidden = fixed; $('#send').textContent = sent === plan ? 'Sent for approval' : 'Send for approval'; $('#send').classList.toggle('ui-btn--done', sent === plan); $('#send').classList.toggle('ui-btn--primary', sent !== plan); $('#send').setAttribute('aria-disabled', !ok || sent === plan);
+  const T = on && TEAMS[on], row = (n, k, bad) => `<tr><th scope="row">${n}</th>${['a', 'b'].map((p) => { const v = sums(p)[k]; return `<td class="${p === plan ? 'on' : ''}">${bad && v ? `<b class="is-bad">${v}</b>` : k === 'near' ? `${v} of ${WISH.length}` : v}</td>`; }).join('')}</tr>`;
+  $('#side').innerHTML = (T ? `<section class="teamsec"><div class="teamhead"><div><h2>${T[0]}</h2><p class="ui-muted">${T[1]} people, ${need(on)} desks</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-no aria-label="Close ${T[0]}">${ic('x')}</button></div><p class="ui-label" id="pl">Desks for every 10 people</p><span class="ui-segment" role="group" aria-labelledby="pl" id="per" style="justify-self:start">${[10, 9, 8, 7, 6].map((n) => `<button data-value="${n}" aria-pressed="${(P.per[on] || 10) === n}">${n}</button>`).join('')}</span><p class="ui-small ui-muted">Fewer than 10 when some work from home each day.</p></section>` : '')
+    + `<section><h2>Who should sit together</h2><ul class="near">${WISH.map(([a, b, why]) => { const d = close(a, b); return `<li class="${d === 0 ? 'yes' : d === null ? '' : 'no'}">${ic(d === 0 ? 'check-circle' : d === null ? 'help' : 'x-circle')}<span>${TEAMS[a][0]} and ${TEAMS[b][0]}<small>${d === 0 ? 'Same floor' : d === null ? `${TEAMS[P.at[a] ? b : a][0]} has no floor yet` : `${d} floor${d > 1 ? 's' : ''} apart. ${why}`}</small></span></li>`; }).join('')}</ul></section>`
+    + `<section><h2>Compare the plans</h2><table class="two"><thead><tr><th><span class="ui-sr">What</span></th>${['a', 'b'].map((p) => `<th class="${p === plan ? 'on' : ''}">${NAME[p]}</th>`).join('')}</tr></thead><tbody>${row('Teams without a floor', 'out', 1)}${row('Desks too few', 'short', 1)}${row('Pairs together', 'near')}${row('People who move', 'move')}</tbody></table></section>`;
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+function put(t, f) { const was = copy(plans[plan]), p = plan, P = plans[plan]; if (P.at[t] === f) { on = null; draw(`[data-t="${t}"]`); return; } P.at[t] = f; on = null; sent = null; draw(`[data-t="${t}"]`); const over = f ? used(f) - FLOORS[f] : 0; ui.toast(!f ? `${TEAMS[t][0]} has no floor now` : `${TEAMS[t][0]} is on Level ${f}${over > 0 ? `, ${few(over)}` : ''}`, { kind: over > 0 ? 'warn' : undefined, action: 'Undo', onAction() { plans[p] = was; draw(); } }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || dragged) return; const d = b.dataset;
+  if (d.t) { if (plan === 'today') return ui.toast('This is how it is now. Change Plan A or Plan B.'); on = on === d.t ? null : d.t; draw(`[data-t="${d.t}"]`); if (on) ui.say(`${TEAMS[on][0]}, ${need(on)} desks. Choose a floor.`); }
+  else if (d.put) put(on, +d.put); else if ('no' in d) { const t = on; on = null; draw(`[data-t="${t}"]`); }
+  else if (b.id === 'send' && sent !== plan) { const s = sums(plan); if (s.out || s.short) return ui.toast(s.out ? `${s.out === 1 ? 'One team has' : `${s.out} teams have`} no floor yet` : `${few(s.short)}. Move a team, or share desks.`, { kind: 'warn' }); sent = plan; draw(); ui.toast(`${NAME[plan]} went to Imogen Kerr`, { kind: 'good', action: 'Undo', onAction() { sent = null; draw(); } }); } });
+document.addEventListener('ui:change', (e) => { const v = e.detail.value; if (e.target.closest('#plans')) { plan = v; on = null; setTimeout(() => draw(`#plans [data-value="${v}"]`)); } else if (e.target.closest('#per')) { plans[plan].per[on] = +v; sent = null; setTimeout(() => draw(`#per [data-value="${v}"]`)); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (drag) stop(); else if (on) { const t = on; on = null; draw(`[data-t="${t}"]`); } } });
+/* Drag with a mouse or pen. A finger scrolls the page and uses press, then press. */
+let drag, dragged = false; const zone = (e) => document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-f]');
+const stop = () => { drag?.ghost?.remove(); $$('.is-gone, .is-over').forEach((x) => x.classList.remove('is-gone', 'is-over')); drag = null; };
+document.addEventListener('pointerdown', (e) => { dragged = false; const b = e.target.closest('.team'); if (!b || e.button || e.pointerType === 'touch' || plan === 'today') return; const r = b.getBoundingClientRect(); drag = { t: b.dataset.t, b, x: e.clientX, y: e.clientY, dx: e.clientX - r.x, dy: e.clientY - r.y, w: r.width }; });
+document.addEventListener('pointermove', (e) => { if (!drag) return; if (!drag.ghost) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return; dragged = true; const g = drag.ghost = drag.b.cloneNode(true); g.className = 'team ghost'; g.style.cssText += `;width:${drag.w}px;max-width:none`; document.body.append(g); drag.b.classList.add('is-gone'); } drag.ghost.style.left = `${e.clientX - drag.dx}px`; drag.ghost.style.top = `${e.clientY - drag.dy}px`; $$('.is-over').forEach((x) => x.classList.remove('is-over')); zone(e)?.classList.add('is-over'); });
+document.addEventListener('pointerup', (e) => { if (!drag) return; const d = drag, z = d.ghost && zone(e); stop(); if (z) put(d.t, +z.dataset.f); if (dragged) setTimeout(() => (dragged = false)); });
+document.addEventListener('pointercancel', stop);
+document.addEventListener('ui:state', () => { const s = ui.state; plans = copy(BASE); plan = 'a'; on = null; sent = null; if (s === 'choosing') on = 'des'; if (s === 'too-full') plans.a.at.des = 3; if (s === 'second-plan') plan = 'b'; if (s === 'ready' || s === 'sent') { plans.a.at.des = 2; plans.a.per.sup = 9; } if (s === 'sent') sent = 'a'; if (s === 'today') plan = 'today'; draw(); });
+</script>
+</body>
+</html>

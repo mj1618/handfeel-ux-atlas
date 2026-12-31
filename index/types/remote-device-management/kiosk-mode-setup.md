@@ -84,3 +84,4 @@ Tiles two by two, then PIN and time, the button fixed at the bottom, the tablet 
 
 - [Time limits per app](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/app-time-limits.md) in Parental controls and child accounts: All apps with today’s use; for each one choose minutes a day, always allowed or blocked.
 - [Reading comfort and accessibility reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md): Make text and colours easier to read, keep it that way, and fix what stops people.
+- Alternative to [Guest session, wiped at the end](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/guest-now-wiped-after.md) in Choices before you enter: A clean start for somebody who borrows the device, with a clear mark, an end, and nothing left.

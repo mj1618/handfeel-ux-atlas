@@ -78,3 +78,4 @@ Margin of 60 px, the strip stays. An icon answers to a tap within 40 px. The car
 - [Code problems panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors/problems-panel.md): All errors and warnings of every file in one list. Press one to go to its line.
 - [Code review pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md): Read a change to the code, talk about it and decide if it goes in.
 - Alternative to [Error text at the end of the line](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors/error-text-in-line.md): The reason stands in the same line, after the code, with a button that repairs it.
+- Alternative to [Small map of the file (minimap)](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/small-map-of-the-file.md) in Find your way in code: The whole file stands tiny at the right edge, with hits, changes and mistakes marked on it.

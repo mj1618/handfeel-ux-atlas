@@ -3,7 +3,7 @@
 
 Type a formula with suggestions, read it back in words, and see it work on real rows.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calculated columns in tables and reports, for people who know spreadsheets.
@@ -76,4 +76,4 @@ Formula, sentence and rows in one column. The fields and functions follow below,
 - [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - Alternative to [Formula from words](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-from-words.md): Say what a column should work out; get the formula, each part explained, tried on real rows.
 - Alternative to [Formula in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/formula-in-the-text.md) in Marks on text and rows: An equation in the sentence or on its own line, as text you can hear, copy and make larger.
-- Alternative to [Formula bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/formula-bar.md) in Parts of a spreadsheet: A line above the sheet shows what is really in the chosen cell, and edits it.
+- Alternative to [Script that changes the open document](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/script-for-the-open-document.md): A few lines of code change the document beside them. Every change is listed before it is made.

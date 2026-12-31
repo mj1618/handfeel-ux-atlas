@@ -3,7 +3,7 @@
 
 Press a mark on the plan to open its detail sheet, pin a problem, lay the new version over the old.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Building sites, renovations, fit-outs, facilities and anybody who works with a set of plans
@@ -92,3 +92,4 @@ The sheets are behind a button at the top left. The drawing starts large enough 
 - [Set the scale of a drawing](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans/set-drawing-scale.md) in Measure on maps and plans: Drag a line along a length you know and type it. Then check it on a second length.
 - [Quantity takeoff](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans/quantity-takeoff.md) in Measure on maps and plans: Choose an item, mark it on the plan, and its quantity and price add up beside it.
 - [Floor plan with rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/floor-plan-with-rooms.md) in 3D models and floor plans: Press a room on the plan to see its photo and size, and where the photo was taken.
+- Alternative to [Drawing register with current revisions](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/drawing-register.md) in File managers: A list of drawings by number that says which version to build from, and who still has an old one.

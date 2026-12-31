@@ -3,7 +3,7 @@
 
 One offer to all buyers: new date, credit or money back. Then see who answered and what failed.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Concerts, courses, tours and matches that are cancelled or moved
@@ -86,3 +86,4 @@ One column with the sum under the offer. Buyers are blocks with the reason and t
 - [Refund by amount](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-by-amount.md): Type an amount or pick a common one, give a reason, and see what you keep.
 - [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-exchange-or-store-credit.md): Three cards side by side show what each way out gives, when, and what it costs.
 - [Refund status tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-status-tracker.md): Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
+- Alternative to [Pay back everyone hit by an error](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/pay-back-only-those-hit.md): Find who was wrongly charged and by how much, settle odd cases, pay in one run, then write to them.

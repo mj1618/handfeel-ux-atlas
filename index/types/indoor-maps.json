@@ -3,7 +3,7 @@
  "name": "Indoor and illustrated maps",
  "section": "data-display",
  "job": "Find a shop, a room or a sight inside a building or a park, and the way to it.",
- "summary": "Floor buttons, a shop directory beside the map, directions, stacked floors, exhibitor plans and a drawn park map.",
+ "summary": "Floor buttons, shop directory, directions, stacked floors, exhibitor plan, drawn park map, waiting times.",
  "usefulness": 25,
  "aka": [
   "indoor map",
@@ -22,7 +22,12 @@
   "festival site map",
   "exhibitor map",
   "booth map",
-  "illustrated map"
+  "illustrated map",
+  "ride wait times",
+  "queue times map",
+  "theme park wait times",
+  "ride queue",
+  "live waiting times"
  ],
  "tags": [
   "map",
@@ -30,7 +35,10 @@
   "wayfinding",
   "building",
   "park",
-  "event"
+  "event",
+  "queue",
+  "waiting time",
+  "live"
  ],
  "decide": [
   {
@@ -62,6 +70,11 @@
    "if": "The question is which floor, on a large screen in the building",
    "use": "stacked-floors",
    "because": "All floors show at once, so no floor has to be guessed."
+  },
+  {
+   "if": "Visitors ask where to go first because there are queues",
+   "use": "waiting-times-on-the-map",
+   "because": "It adds the walk to the wait and puts the ride they are on soonest at the top. Not tested yet."
   }
  ],
  "compare": {
@@ -121,6 +134,14 @@
     "No",
     "Plan in the same corners",
     "Good for finding a floor"
+   ],
+   "waiting-times-on-the-map": [
+    "Map and list of rides",
+    "No",
+    "Short list, by kind",
+    "Minutes on foot, no route",
+    "Live times, every few minutes",
+    "Very good: map above the list"
    ]
   }
  },
@@ -142,7 +163,8 @@
   "A list that forgets the map, or a map that forgets the list. Choosing in one marks it in the other.",
   "A drawn map that is only a picture. Every drawing needs a name in text and must open with the keyboard.",
   "A drawing out of proportion without saying how far things are. Give minutes on foot.",
-  "A zoom that takes over the wheel of a long page. Fill the screen with the map, or ask for a press first."
+  "A zoom that takes over the wheel of a long page. Fill the screen with the map, or ask for a press first.",
+  "Old waiting times without the time they are from. Say when they came in, and say when there is no connection."
  ],
  "usedIn": [
   "airline-train-and-bus-websites",
@@ -154,7 +176,8 @@
   "map-parts",
   "store-finders",
   "visit-pages",
-  "ticket-pickers"
+  "ticket-pickers",
+  "queues-check-in"
  ],
  "sources": [
   {
@@ -202,6 +225,30 @@
    "url": "https://www.w3.org/TR/coga-wayfinding/",
    "publisher": "W3C",
    "howUsed": "Directions by landmarks instead of left and right",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Queue Times",
+   "url": "https://queue-times.com/parks",
+   "publisher": "Queue Times",
+   "howUsed": "Waiting times of parks, and rides that are closed or open later",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Live wait times for theme parks",
+   "url": "https://www.themeparks.wiki/",
+   "publisher": "ThemeParks.wiki",
+   "howUsed": "Wait, ride status and opening hours, refreshed every few minutes, with the history",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Queue Times",
+   "url": "https://queue-times.com/",
+   "publisher": "Queue Times",
+   "howUsed": "Waiting times of parks, and rides that are closed or open later",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -540,7 +587,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "indoor-maps/waiting-times-on-the-map",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/indoor-maps/illustrated-map.html",
    "preview": "web/data-display/indoor-maps/previews/illustrated-map.jpg",
    "previewSize": [
@@ -665,6 +717,123 @@
     720
    ],
    "previewPhone": "web/data-display/indoor-maps/previews/step-by-step-directions-phone.jpg"
+  },
+  {
+   "id": "waiting-times-on-the-map",
+   "name": "Waiting times on the map",
+   "usefulness": 22,
+   "idea": "Each ride shows its minutes now. A list beside it puts the ride you are on soonest at the top.",
+   "bestFor": "Theme parks, ski lifts, fairs, food halls and any place with several queues at the same time.",
+   "avoidWhen": "Nobody measures the queues. Old or guessed minutes are worse than none.",
+   "tradeoffs": {
+    "gains": [
+     "Answers “where first?” with one line",
+     "Counts the walk as well as the wait",
+     "Shows if it is worth waiting for a quieter hour"
+    ],
+    "costs": [
+     "Needs live times from every queue",
+     "Everybody goes to the shortest queue at once",
+     "Little space for names on a phone map"
+    ]
+   },
+   "seenIn": [
+    "ThemeParks.wiki and Queue Times",
+    "Apps of large theme parks"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The drawn map. Each ride has a label with its name and minutes: green up to 15, amber from 45, “Closed” in grey. A dot shows where you are",
+     "Beside it: Waiting times, and when they were updated",
+     "Two choices: You are at, and Show (all, thrill, for small children)",
+     "Order: On soonest, Shortest wait, Nearest",
+     "The rides: name, minutes on foot, when you would be on, and the wait as the largest figure",
+     "An open ride: the usual wait for each hour with now in colour, Tell me under 20 min, I am here"
+    ],
+    "flow": [
+     "Look at the top of the list, or at the green labels",
+     "Press a label or a line: both are marked, and the line opens",
+     "Compare now with the later hours",
+     "Press Tell me under 20 min and go for lunch",
+     "Press I am here at the next ride: all walks are counted again"
+    ],
+    "behaviour": [
+     "On soonest adds walk and wait. It is the order at the start",
+     "New times come every minute. The figures change in place, but the order waits while somebody points at the list or has a ride open",
+     "Closed rides stand last and say when they open",
+     "Tell me appears only when the wait is over 20 minutes or the ride is closed",
+     "Kinds that are not shown fade on the map and lose their label",
+     "Without a connection the last times stay, with the time they are from"
+    ],
+    "states": [
+     "Default: all rides, on soonest, from the entrance",
+     "Ride open: Splash Falls with its hours",
+     "Small children: three rides",
+     "Nearest: ordered by the walk",
+     "Old times: no connection, times from 1:05 pm"
+    ],
+    "keyboard": [
+     "Tab: labels on the map, then the choices and the list",
+     "Enter or Space: open or close a ride",
+     "Left and right: the order",
+     "Escape: close the open ride"
+    ],
+    "phone": "The map stays fixed on top with only the minutes on it, the list scrolls below. A press on the map brings its line up.",
+    "a11y": [
+     "Every label is a button: “Sky Wheel, 20 minutes”",
+     "The list says all that the map says, so the map can be skipped",
+     "Colour always comes with the number",
+     "New times are not announced, a reached limit is"
+    ],
+    "copy": [
+     "“3 min walk, on in 8 min”",
+     "“Opens about 2:30 pm”, not only “Closed”",
+     "“These times are from 1:05 pm”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The main place for it: map above, list below"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A tap on the wrist when the queue is short enough"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "A board at the crossings with the waits, longest walk left out"
+    }
+   ],
+   "alternatives": [
+    "indoor-maps/illustrated-map",
+    "queues-check-in",
+    "flight-and-ride-status"
+   ],
+   "states": [
+    "default",
+    "ride-open",
+    "small-children",
+    "nearest",
+    "old-times"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/indoor-maps/waiting-times-on-the-map.html",
+   "preview": "web/data-display/indoor-maps/previews/waiting-times-on-the-map.jpg",
+   "previewSize": [
+    1020,
+    612
+   ],
+   "previewPhone": "web/data-display/indoor-maps/previews/waiting-times-on-the-map-phone.jpg"
   },
   {
    "id": "exhibitor-floor-plan",

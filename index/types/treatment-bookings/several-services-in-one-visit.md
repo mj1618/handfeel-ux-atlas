@@ -3,7 +3,7 @@
 
 Add services like in a basket, choose who does each, and see only times where all of them fit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Salons, spas and clinics where a visit often has two or more parts, one after another.
@@ -82,3 +82,4 @@ Services in one column. Number, length, price and the button stay at the bottom.
 - [Treatments at once or in a row](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/at-once-or-one-after-another.md): The same treatments drawn in three ways: at the same time, in the waiting time, or one after another.
 - [Service, staff, then time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
 - [Add-ons with a running total](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/add-ons-with-total.md) in Booking payment, extras and rules: A step with longer time, add-ons and things to take. The total and end time follow.
+- Alternative to [Health questions and patch test before a treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/health-questions-and-patch-test.md): A few yes or no answers decide: come as planned, a skin test first, or talk to us.

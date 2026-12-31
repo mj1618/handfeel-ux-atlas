@@ -3,7 +3,7 @@
   "name": "Team and resource planners",
   "section": "calendar-booking",
   "job": "Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice",
-  "summary": "Plan work for people, rooms, vehicles or machines: who is free, who is asked for, what is too much or late.",
+  "summary": "Plan work for people, crews, rooms, vehicles or machines: who is free, who is asked for, what is too much or late.",
   "usefulness": 57,
   "aka": [
     "staff scheduler",
@@ -60,7 +60,14 @@
     "request a team member",
     "placeholder role",
     "unfilled role",
-    "skills matching"
+    "skills matching",
+    "crew builder",
+    "crew makeup",
+    "make up a crew",
+    "field team set-up",
+    "temporary crew",
+    "crew management",
+    "team builder for field service"
   ],
   "tags": [
     "calendar",
@@ -77,7 +84,9 @@
     "machines",
     "production",
     "requests",
-    "skills"
+    "skills",
+    "crews",
+    "vehicles"
   ],
   "decide": [
     {
@@ -139,6 +148,11 @@
       "if": "Projects need people from a team that somebody else plans",
       "use": "ask-for-people",
       "because": "They ask for a skill and weeks, and the one who knows the team picks the person."
+    },
+    {
+      "if": "Two or more people go out together, with one van and one phone",
+      "use": "put-a-crew-together",
+      "because": "The crew is made once, jobs go to it, and missing skills show before the first job."
     }
   ],
   "compare": {
@@ -246,6 +260,14 @@
         "Two people, or other weeks",
         "Very good: form, then answer",
         "Medium: two roles, states"
+      ],
+      "put-a-crew-together": [
+        "What each crew can do",
+        "Not here: jobs come after",
+        "Up to about 20 crews",
+        "Names the missing skill, who has it",
+        "Good: cards, sheets to add",
+        "Medium: people, skills, dates"
       ]
     }
   },
@@ -507,6 +529,14 @@
       "url": "https://www.float.com/whats-new/plan-ahead-with-placeholders",
       "publisher": "Float",
       "howUsed": "Planning weeks for a role before anybody is named.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Crew management",
+      "url": "https://docs.oracle.com/en/industries/energy-water/network-management-system/2601/nms-users-guide/NMS/04_WT_CrewMgmt.05.3.html",
+      "publisher": "Oracle",
+      "howUsed": "A crew with people, vehicles, phone, type and control zone; temporary crews are deleted when they are no longer active. Basis for put-a-crew-together.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2084,6 +2114,119 @@
         "projects",
         "hr",
         "support",
+        "any"
+      ]
+    },
+    {
+      "id": "put-a-crew-together",
+      "name": "Put a crew together",
+      "usefulness": 40,
+      "idea": "Make a crew from people, a vehicle, a phone and an area, lasting or for some days, with missing skills shown.",
+      "bestFor": "Field service, building, utilities and events, where jobs go to a crew and not to one person.",
+      "avoidWhen": "Every job is done by one person with their own van.",
+      "tradeoffs": {
+        "gains": [
+          "Jobs go to one name, whoever is in it",
+          "Missing skills show before the first job",
+          "A person can be lent and comes back by the date"
+        ],
+        "costs": [
+          "One more thing to keep up to date",
+          "Skills of people must be true"
+        ]
+      },
+      "seenIn": [
+        "Oracle Utilities"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: how many crews are ready, New crew",
+          "At the left: people without a crew with their skills, free vehicles",
+          "A card for each crew: name, Lasting or its dates, Ready for jobs or what is missing",
+          "In the card: work it must be able to do, each with who can do it or Find; people, the first leads; vehicle, phone, area"
+        ],
+        "flow": [
+          "New crew: name, lasting or from and to, work it must be able to do, phone, area",
+          "Drag people and a vehicle onto the card. Or press one: each card offers “Put Priya here, for high voltage”",
+          "Or press Find beside a missing skill: only people who have it",
+          "The card says Ready for jobs, and planners can give it jobs"
+        ],
+        "behaviour": [
+          "Missing = work nobody in the crew can do, no people, no vehicle, no phone",
+          "A person is in one lasting crew. Dropped on another lasting crew they move; dropped on a crew with dates they are lent and go back by themselves",
+          "A lasting crew says when it lacks a skill because somebody is lent: “4 to 22 Jan: nobody for inspections”",
+          "A vehicle belongs to one crew; giving it to another takes it away from the first",
+          "List to add from: who brings a missing skill, then who is free, then who is in another crew",
+          "A crew with dates ends by itself; its people and vehicle are free again. Splitting one up can be undone"
+        ],
+        "states": [
+          "Default: a crew without high voltage and vehicle",
+          "A person is chosen, crews answer",
+          "Ready",
+          "Somebody is lent from a lasting crew",
+          "New crew",
+          "No crews yet"
+        ],
+        "keyboard": [
+          "Tab: people, vehicles, cards",
+          "Enter on a person, then Enter on “Put … here”",
+          "Escape: let go, or stop the drag"
+        ],
+        "phone": "Cards below each other. Add a person, Find and Add a vehicle open a sheet from below; the list at the left and dragging are left out.",
+        "a11y": [
+          "Every drag has a button that does the same",
+          "Missing is a word and a sign, not only a colour",
+          "“Take Tom Becker out of Fleet checks” is the name of the cross"
+        ],
+        "copy": [
+          "“Missing: high voltage, a vehicle”",
+          "“Lend Marcus until 22 Jan”",
+          "“Lasting crew”, “4 to 22 Jan, then it ends”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Cards one below the other, adding by sheet"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "In the depot in the morning: drag who has come onto the crews"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "“Today: Taxi batteries, with Samuel, LN 302”"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Who can do high voltage?”: free people first"
+        }
+      ],
+      "alternatives": [
+        "people-across-the-day",
+        "days-off-in-the-plan",
+        "ask-for-people",
+        "map-and-rounds"
+      ],
+      "states": [
+        "default",
+        "choosing",
+        "ready",
+        "lent",
+        "new-crew",
+        "no-crews"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "projects",
+        "support",
+        "property",
         "any"
       ]
     }

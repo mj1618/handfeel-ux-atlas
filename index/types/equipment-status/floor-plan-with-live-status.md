@@ -3,7 +3,7 @@
 
 Machines stand where they stand in the hall, coloured by state. Press one to send somebody.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large halls and new staff: the place matters as much as the state
@@ -75,3 +75,4 @@ The plan takes the full width and is higher than wide, names go over two lines. 
 - [Machine status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/machine-status-board.md): A tile per machine: colour, state and how long. Stopped ones stand first.
 - [Indoor and illustrated maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md): Find a shop, a room or a sight inside a building or a park, and the way to it.
 - [Exhibitor floor plan with a visit list](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/exhibitor-floor-plan.md) in Indoor and illustrated maps: Save the stands you want to see. They get numbers and one short round through the hall.
+- Alternative to [Plant drawing with live values (process mimic)](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/plant-drawing-with-live-values.md): Tanks, pumps, valves and pipes as they are joined, each with its value. Follow a fault back to its cause.

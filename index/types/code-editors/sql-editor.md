@@ -3,7 +3,7 @@
 
 Write a query, see the rows under it, and look at any change before it happens.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Admin and analytics products whose people know SQL and want to look things up themselves.
@@ -78,4 +78,4 @@ The tables open as a drawer from the bar. Query on top, rows below, with sideway
 - [Step-by-step query builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/step-by-step-query-builder.md) in Report builders: Stack steps such as keep, summarise and sort; each one shows how many rows are left.
 - Alternative to [Query history and saved queries](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/past-and-saved-queries.md) in Database browsers: Every run is listed by day with time and rows. Press one to open it in a tab, or save and share it.
 - Alternative to [Database tree with all objects](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/tree-of-everything.md) in Database browsers: Servers, databases, tables, columns and keys in one tree, with a search and the right actions on each.
-- Alternative to [Dataset preview and download](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/dataset-preview.md) in Data catalogues and dataset pages: See the rows at once. Bars over each column filter them, then download what is left.
+- Alternative to [Notebook with cells to run](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/notebook-with-cells.md): Text, queries and code in pieces, each with its own run button and its result right below.

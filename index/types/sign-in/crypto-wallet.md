@@ -3,7 +3,7 @@
 
 Pick your wallet, let it show your account, and sign one plain message. It costs nothing.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Exchanges, token shops, on-chain games and tools whose people have a wallet already.

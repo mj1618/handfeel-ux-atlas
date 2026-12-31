@@ -3,7 +3,7 @@
 
 Orders are sorted by what they need next, with one button per row for that step.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 - Best for: The first screen of any shop back office with more than a handful of orders a day.

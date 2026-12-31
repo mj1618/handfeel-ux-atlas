@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I have this problem too</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 680px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 20px; }
+.addr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .addr h1 { margin: 0; flex: 1 1 300px; min-width: 0; text-wrap: balance; } .addr[hidden], #ask[hidden] { display: none; }
+#ask { display: grid; gap: 8px; }
+.list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.p { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 20px; display: grid; gap: 14px; background: var(--surface); }
+.p.is-mine { border-color: var(--accent); }
+.top { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; } .top > svg { width: 24px; height: 24px; align-self: start; margin-top: 2px; }
+.top h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 600; } .top p { margin: 0; } .top .say { color: var(--text); } .top .more { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.in { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 18px; }
+.q { margin: 0; padding: 0; border: 0; min-width: 0; } .q legend, .q h3 { margin: 0 0 8px; padding: 0; font-size: var(--fs-14); font-weight: 600; }
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .opts button { min-height: 44px; white-space: normal; }
+.to { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .to p { margin: 0; flex: 1 1 200px; }
+.bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: 3px; height: 56px; border-bottom: 1px solid var(--line-press); } .bars i { background: color-mix(in oklab, var(--text) 26%, var(--surface)); border-radius: 2px 2px 0 0; min-height: 2px; } .bars i.is-you { background: var(--accent); }
+.hours { display: flex; justify-content: space-between; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-12); }
+.only { border-radius: var(--r-md); background: var(--surface-2); padding: 14px 16px; display: grid; gap: 10px; } .only p { margin: 0; }
+.other { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 4px; }
+.sos { margin: 0; }
+@media (max-width: 560px) { .w { padding: 20px 16px 32px; } .p { padding: 16px; } .top { grid-template-columns: 28px minmax(0, 1fr); } .top .act { grid-column: 1 / -1; margin-top: 8px; } .top .act .ui-btn { width: 100%; } .opts { grid-template-columns: minmax(0, 1fr); } .other .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <div class="addr" id="addr"><h1 class="ui-title" id="h" tabindex="-1"></h1><button class="ui-btn ui-btn--sm" id="change" type="button">Change address</button></div>
+  <form id="ask" hidden novalidate>
+    <label class="ui-label" for="find-in">Where is the problem?</label>
+    <div class="ui-combo" data-ui-combo id="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find-in" placeholder="Street and number" autocomplete="off"></div><div class="ui-listbox" role="listbox" aria-label="Addresses">
+      <div class="ui-option" role="option" data-value="12 Mill Lane"><span>12 Mill Lane</span></div><div class="ui-option" role="option" data-value="38 High Street"><span>38 High Street</span></div><div class="ui-option" role="option" data-value="86 Station Street"><span>86 Station Street</span></div></div></div>
+    <p class="ui-help">You do not need an account.</p>
+  </form>
+  <ul class="list" id="list" aria-label="Known problems"></ul>
+  <div class="other" id="other"><span class="ui-muted" id="other-t"></span><button class="ui-btn" id="new" type="button">Report something else</button></div>
+  <p class="sos ui-small ui-muted">A wire on the ground, or somebody in danger? <a class="ui-link" href="#x" onclick="event.preventDefault();ui.toast('This would call 000')">Call 000</a></p>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const POWER = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M11 2.5 4.5 11.5h5L9 17.5l6.5-9h-5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+const DROP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8c2.6 3.3 5 6 5 9a5 5 0 0 1-10 0c0-3 2.4-5.7 5-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+const LAMP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 14h5M8.2 16.8h3.6M10 3a5 5 0 0 0-3 9c.4.4.5 1 .5 2h5c0-1 .1-1.6.5-2a5 5 0 0 0-3-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+/* what is known, and at which addresses it counts */
+const KNOWN = {
+  power: { icon: POWER, t: 'Power is out', say: 'A crew is working on it. Back at about 11:30 am.', where: 'Mill Lane and Park Road', since: 'since 7:52 am', by: 41, chart: [0, 3, 14, 11, 6, 4, 2, 1], hours: ['7:30 am', 'Now, 9:20 am'], own: 'Is the main switch in your switchboard on? If it is and the power is still off, the fault is at your place and needs its own visit.', part: 'homes' },
+  water: { icon: DROP, t: 'Weak water pressure', say: 'We are looking for the cause. Next news by noon.', where: 'Mill Lane', since: 'since yesterday, 6 pm', by: 6, chart: [1, 0, 2, 1, 0, 0, 1, 1], hours: ['Yesterday, 6 pm', 'Now'], own: 'Is the tap at your water meter fully open? If it is, the fault is at your place and needs its own visit.', part: 'homes' },
+  light: { icon: LAMP, t: 'Street light out', say: 'Waiting for a part. Repair on Tuesday 5 January.', where: '44 High Street', since: 'since 21 December', by: 3, chart: [1, 0, 0, 1, 0, 0, 1, 0], hours: ['21 Dec', 'Today'], part: 'people' } }
+const AT = { '12 Mill Lane': ['power', 'water'], '38 High Street': ['light'], '86 Station Street': [] }
+let where = '12 Mill Lane', mine = {}  /* mine[id] = { scope, back } */
+const btn = (a, id, text, cls = '', extra = '') => `<button class="ui-btn ${cls}" type="button" data-a="${a}" data-id="${id}" ${extra}>${text}</button>`
+function card(id) {
+  const k = KNOWN[id], m = mine[id], n = k.by + (m ? 1 : 0), done = m && m.over
+  const act = m ? `<span class="ui-badge ui-badge--accent"><i data-ui-icon="check sm"></i>You are number ${n}</span>` : btn('add', id, 'I have this too', id === AT[where][0] ? 'ui-btn--primary' : '')
+  const say = done ? `Power is back for 39 of ${n} homes, since 11:12 am.` : k.say
+  let inside = ''
+  if (m && done) inside = m.back === 'yes' ? `<p style="margin:0">Good. We close this for ${where}.</p>` : m.back === 'no' ? `<div class="only" role="status"><p><b>We have told the crew that ${where} is still off.</b></p><p>They are still in Mill Lane. Somebody comes to your door before 1 pm.</p></div>`
+    : `<fieldset class="q"><legend>Is it back at ${where}?</legend><div class="to">${btn('back', id, 'Yes, it is back', 'ui-btn--primary', 'data-v="yes"')}${btn('back', id, 'No, still off', '', 'data-v="no"')}</div></fieldset>`
+  else if (m) {
+    const scope = k.own ? `<fieldset class="q"><legend>Who has it?</legend><div class="opts" role="group">${[['street', 'The whole street'], ['me', 'Only my home'], ['unsure', 'I cannot tell']].map(([v, t]) => btn('scope', id, t, 'ui-btn--toggle', `data-v="${v}" aria-pressed="${m.scope === v}"`)).join('')}</div></fieldset>` : ''
+    const own = m.scope === 'me' ? `<div class="only" role="status">${m.visit ? `<p><b>A visit to ${where} is booked: today, 1 to 3 pm.</b></p><p>You stay on the list for the street as well.</p>` : `<p>${k.own}</p><div>${btn('visit', id, 'It is on. Send somebody')}</div>`}</div>` : ''
+    const max = Math.max(...k.chart), chart = `<div class="q"><h3>Reports ${k.since}</h3><div class="bars" role="img" aria-label="${n} reports ${k.since}. Most came in the first hour.">${k.chart.map((v, i) => `<i style="height:${Math.max(3, v / max * 100)}%"></i>`).join('')}<i class="is-you" style="height:${Math.max(12, 100 / max)}%"></i></div><div class="hours"><span>${k.hours[0]}</span><span>${k.hours[1]}</span></div></div>`
+    const news = `<div class="q"><h3>News by text message</h3><div class="to">${m.edit ? `<label class="ui-sr" for="ph-${id}">Mobile number</label><input class="ui-input" style="flex:1 1 180px" id="ph-${id}" inputmode="tel" autocomplete="tel" value="${ui.escape(phone)}">${btn('save', id, 'Save')}` : `<p>${m.news === false ? 'Off. This page still shows the state.' : `To ${ui.escape(phone)}, when something changes and when it is over.`}</p>${m.news === false ? btn('news', id, 'Turn on', 'ui-btn--sm') : btn('edit', id, 'Change number', 'ui-btn--sm') + btn('news', id, 'Turn off', 'ui-btn--sm ui-btn--ghost')}`}</div></div>`
+    inside = scope + own + news + chart
+  }
+  return `<li class="p${m ? ' is-mine' : ''}" data-p="${id}"><div class="top">${k.icon}<div><h2>${done ? (m.back === 'no' ? 'Power is still out at your place' : 'Power is coming back') : k.t}</h2><p class="say">${say}</p><p class="more">${k.where}, ${k.since}. ${done ? '' : `${n} ${k.part} have it.`}</p></div><div class="act">${act}</div></div>${inside ? `<div class="in">${inside}</div>` : ''}</li>`
+}
+let phone = '0491 570 006'
+function draw(focus) {
+  const l = AT[where]; $('ask').hidden = true; $('addr').hidden = false; $('list').hidden = !l.length; $('other').hidden = false
+  $('h').textContent = l.length ? `Is it one of these at ${where}?` : `Nothing is known at ${where}`
+  $('list').innerHTML = l.map(card).join('')
+  $('other-t').textContent = l.length ? 'None of these?' : 'Then you are the first to tell us.'; $('new').textContent = l.length ? 'Report something else' : 'Report a problem'; $('new').classList.toggle('ui-btn--primary', !l.length)
+  if (focus) document.querySelector(focus)?.focus()
+}
+$('list').onclick = e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const id = b.dataset.id, m = mine[id], a = b.dataset.a, k = KNOWN[id], box = `[data-p="${id}"] `
+  if (a === 'add') { mine[id] = { scope: '' }; draw(box + '.opts button, ' + box + '.to button'); ui.settle(document.querySelector(box + '.in')); ui.say(`Added. You are number ${k.by + 1}.`); ui.toast('You are on the list', { action: 'Undo', onAction() { delete mine[id]; draw(box + '[data-a="add"]') } }) }
+  if (a === 'scope') { m.scope = b.dataset.v; draw(box + `[data-v="${m.scope}"]`); if (m.scope !== 'me') ui.toast('Thank you. That helps the crew find the fault.', { replace: true }) }
+  if (a === 'visit') { m.visit = true; draw(); ui.say('Visit booked for today, 1 to 3 pm') }
+  if (a === 'edit') { m.edit = true; draw(`#ph-${id}`); $(`ph-${id}`).select() }
+  if (a === 'save') { const v = $(`ph-${id}`).value.trim(); if (v.replace(/\D/g, '').length < 8) { $(`ph-${id}`).setAttribute('aria-invalid', 'true'); $(`ph-${id}`).focus(); return ui.toast('Write the whole number', { kind: 'bad' }) } phone = v; m.edit = false; draw(box + '[data-a="edit"]') }
+  if (a === 'news') { m.news = m.news === false; draw(box + '[data-a="news"]') }
+  if (a === 'back') { m.back = b.dataset.v; draw(); $('h').focus() }
+}
+$('list').onkeydown = e => { if (e.key === 'Enter' && e.target.matches('input')) e.target.parentNode.querySelector('[data-a="save"]').click() }
+$('change').onclick = () => { $('addr').hidden = $('list').hidden = $('other').hidden = true; $('ask').hidden = false; $('find').uiSet(''); $('find-in').focus() }
+$('find').addEventListener('ui:change', e => { if (AT[e.detail.value]) { where = e.detail.value; draw('#h') } })
+$('ask').onsubmit = e => { e.preventDefault(); const v = $('find-in').value.trim(); if (!v) return $('find-in').focus(); where = v; AT[where] ??= []; draw('#h') }
+$('new').onclick = () => ui.toast('This opens the report form, with the address filled in')
+function state(s) { mine = {}; where = '12 Mill Lane'
+  if (s === 'added') mine.power = { scope: '' }; if (s === 'only-me') mine.power = { scope: 'me' }; if (s === 'is-it-back') mine.power = { scope: 'street', over: true }; if (s === 'nothing-known') where = '86 Station Street'
+  draw(); if (s === 'no-address') addEventListener('load', () => setTimeout(() => $('change').click())) }
+state(ui.state)
+</script>
+</body>
+</html>

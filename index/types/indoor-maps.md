@@ -4,7 +4,7 @@
 Find a shop, a room or a sight inside a building or a park, and the way to it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: indoor map, building plan, floor plan map, mall map, campus map, building finder, floor picker, floor selector, airport terminal map, hospital wayfinding, store directory, theme park map, zoo map, festival site map, exhibitor map, booth map, illustrated map.
+7 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: indoor map, building plan, floor plan map, mall map, campus map, building finder, floor picker, floor selector, airport terminal map, hospital wayfinding, store directory, theme park map, zoo map, festival site map, exhibitor map, booth map, illustrated map, ride wait times, queue times map, theme park wait times, ride queue, live waiting times.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people get lost between two rooms, as in a hospital: **Indoor directions** (`step-by-step-directions`). One step at a time, told by what one passes, with a way without steps.
 - If one hall, and people want to see many stands in a day: **Exhibitor floor plan with a visit list** (`exhibitor-floor-plan`). They collect stands first and get one short round.
 - If the question is which floor, on a large screen in the building: **All floors stacked (3D)** (`stacked-floors`). All floors show at once, so no floor has to be guessed.
+- If visitors ask where to go first because there are queues: **Waiting times on the map** (`waiting-times-on-the-map`). It adds the walk to the wait and puts the ride they are on soonest at the top. Not tested yet.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Store directory beside the map | The list of shops | Follows the chosen shop | List, search, kind and floor | No | List and plan together | List first, then map |
 | Illustrated map | The whole place, drawn | No | Names on the drawing | Next place on the path | A new drawing for changes | Good, by dragging |
 | Indoor directions | From and to | Changes with the step | Two boxes with suggestions | Yes, step by step | Plan, doors, lifts and landmarks | Very good, one step each |
+| Waiting times on the map | Map and list of rides | No | Short list, by kind | Minutes on foot, no route | Live times, every few minutes | Very good: map above the list |
 | Exhibitor floor plan with a visit list | Hall and list | One hall | Company, product or stand | One round past chosen stands | New plan for each fair | Three views in turn |
 | All floors stacked (3D) | All floors at once | All together | Search with suggestions | No | Plan in the same corners | Good for finding a floor |
 
@@ -49,12 +51,17 @@ The whole park as a drawing. Press an animal, the café or the gate to learn mor
 Say where you are and where to. Each step tells what you pass, floor by floor. Best for: Hospitals, airports, universities and any building where people are late and lost. Avoid when: The whole building can be seen from the door.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/step-by-step-directions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/indoor-maps/previews/step-by-step-directions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/indoor-maps/previews/step-by-step-directions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/indoor-maps/step-by-step-directions.html)
 
-### 5. Exhibitor floor plan with a visit list (`exhibitor-floor-plan`)
+### 5. Waiting times on the map (`waiting-times-on-the-map`)
+
+Each ride shows its minutes now. A list beside it puts the ride you are on soonest at the top. Best for: Theme parks, ski lifts, fairs, food halls and any place with several queues at the same time. Avoid when: Nobody measures the queues. Old or guessed minutes are worse than none.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/waiting-times-on-the-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/indoor-maps/previews/waiting-times-on-the-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/indoor-maps/previews/waiting-times-on-the-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/indoor-maps/waiting-times-on-the-map.html)
+
+### 6. Exhibitor floor plan with a visit list (`exhibitor-floor-plan`)
 
 Save the stands you want to see. They get numbers and one short round through the hall. Best for: Trade fairs, markets, conferences and book fairs with dozens of stands. Avoid when: There are ten stands: people will see them all anyway.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/exhibitor-floor-plan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/indoor-maps/previews/exhibitor-floor-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/indoor-maps/previews/exhibitor-floor-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/indoor-maps/exhibitor-floor-plan.html)
 
-### 6. All floors stacked (3D) (`stacked-floors`)
+### 7. All floors stacked (3D) (`stacked-floors`)
 
 The floors stand above each other. See at once which floor has it, then open that floor. Best for: A large screen in the entrance hall, and the question “which floor?”. Avoid when: More than five floors, or people need the names of the rooms at first sight.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/stacked-floors.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/indoor-maps/previews/stacked-floors.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/indoor-maps/previews/stacked-floors-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/indoor-maps/stacked-floors.html)
@@ -70,9 +77,10 @@ The floors stand above each other. See at once which floor has it, then open tha
 - A drawn map that is only a picture. Every drawing needs a name in text and must open with the keyboard.
 - A drawing out of proportion without saying how far things are. Give minutes on foot.
 - A zoom that takes over the wheel of a long page. Fill the screen with the map, or ask for a press first.
+- Old waiting times without the time they are from. Say when they came in, and say when there is no connection.
 
 ## Often used with it
 
-[Airline, airport, train and bus websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md), [Attraction, swimming pool and escape room websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md), [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md), [Heating and building controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls.md)
+[Airline, airport, train and bus websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md), [Attraction, swimming pool and escape room websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md), [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md), [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md), [Heating and building controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=indoor-maps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.json

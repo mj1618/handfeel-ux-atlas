@@ -3,7 +3,7 @@
 
 Press a room on the plan to see its photo and size, and where the photo was taken.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Homes, offices and holiday houses, shown to people who have not been there.

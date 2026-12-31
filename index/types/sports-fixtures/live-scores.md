@@ -3,7 +3,7 @@
 
 Games being played stand on top with minute and score, then later today, then finished.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Score apps, sports news, clubs with many teams, and tournaments.
@@ -78,3 +78,5 @@ The same list; the days fill the width.
 
 - [Fixtures and results list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/fixture-list.md): The next game stands on top with time and place; the season follows by month.
 - [Fixtures by round with table](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/fixtures-by-round.md): One round at a time with all its games; the league table beside it follows the round.
+- Alternative to [My teams: scores and news in one place](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/teams-you-follow.md): Choose teams across sports once; their scores, next games and news come together on one page.
+- Alternative to [Race on the course](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/race-on-the-course.md): Runners you follow are dots on the course, each with the last measured time and when they pass you.

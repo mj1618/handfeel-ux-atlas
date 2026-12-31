@@ -3,7 +3,7 @@
 
 A panel at the bottom asks about cookies, with equal buttons for yes and no.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
 Rebuild it with the product's own components. 
 
 - Best for: Public sites and shops that count visits, personalise or advertise.

@@ -3,7 +3,7 @@
 
 The share kept for each promise as a large figure, a line of 12 weeks, and the cases that were late.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support, repairs and shipping teams that promise a time and report on it.

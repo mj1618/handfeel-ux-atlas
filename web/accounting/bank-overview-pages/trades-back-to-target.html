@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio rebalancing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1120px; width: 100%; margin-inline: auto; gap: var(--sp-6); } .page > * { min-width: 0; }
+  h1, h2, h3, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  /* this option */
+  .say { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; margin-block: 4px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; } .cols h2 { font-size: var(--fs-16); line-height: 24px; }
+  .rows { list-style: none; margin: 0; padding: 0; } .rows > li, .rhead { display: grid; grid-template-columns: 24px minmax(0, 1fr) 104px 72px 84px; gap: var(--sp-3); align-items: start; } .rows > li { padding: 12px 0; border-top: 1px solid var(--line); } .rhead { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; padding-bottom: var(--sp-2); } .rhead :nth-child(n+3), .r { text-align: right; font-variant-numeric: tabular-nums; }
+  .rows b { font-weight: var(--fw-strong); } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .rows label { overflow-wrap: anywhere; cursor: pointer; } .rows .ui-check { margin-top: 1px; } .rows .is-out :is(b, label, .r) { color: var(--text-muted); text-decoration: line-through; } .rows .ui-select { margin-top: 6px; max-width: 300px; } .rows .cap { display: none; }
+  .sum { display: grid; gap: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line-press); } .sum .ui-btn--primary { justify-self: end; }
+  .mix { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-4); } .mix .top { display: flex; justify-content: space-between; gap: var(--sp-3); } .mix .ui-num { flex: none; } .mix .off { color: var(--warn); font-weight: var(--fw-strong); }
+  .track { position: relative; height: 22px; margin-top: 4px; } .track i { position: absolute; left: 0; } .track .a { top: 2px; height: 11px; background: var(--accent); border-radius: 2px; } .track .n { top: 15px; height: 5px; background: var(--line-field); border-radius: 2px; } .track .m { top: 0; height: 22px; width: 3px; margin-left: -1.5px; background: var(--text); box-shadow: 0 0 0 1.5px var(--surface); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); } .key i { display: inline-block; width: 16px; height: 8px; margin-right: 6px; border-radius: 2px; } .key .m { width: 3px; height: 14px; vertical-align: -3px; }
+  .ends { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: end; justify-content: space-between; } .rate { display: flex; align-items: center; gap: var(--sp-2); } .rate .ui-control { width: 84px; }
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+  @media (max-width: 640px) { .say { font-size: var(--fs-20); line-height: 28px; } .rhead { display: none; } .rows > li { grid-template-columns: 24px minmax(0, 1fr) auto; } .rows .fee, .rows .tax { grid-column: 2; text-align: left; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-top: -8px; } .rows .tax { grid-column: 3; text-align: right; } .rows .cap { display: inline; } .rows .not { display: none; } .sum .ui-btn--primary { justify-self: stretch; } .ends .ui-segment { width: 100%; } .ends .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#page"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">P</span>Priya, personal</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x">Payments</a><a class="ui-tab" href="#x">Cards</a><a class="ui-tab" href="#page" aria-current="page">Investments</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">PN</span><span>Priya</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">P</span><span class="ui-truncate">Priya, personal</span><span class="ui-avatar ui-avatar--sm ui-avatar--3" style="margin-right:8px">PN</span></div>
+<main class="ui-page page" id="page">
+  <header><p class="ui-muted">Investments, $98,136.50</p><h1 class="say" id="say" tabindex="-1" aria-live="polite"></h1><p id="sub"></p></header>
+  <div class="cols" id="cols">
+    <section aria-labelledby="t-h" class="ui-stack"><div class="ends"><h2 id="t-h">Trades</h2><span class="ui-segment" role="group" aria-label="How far back" id="how"><button type="button" data-value="all">All the way</button><button type="button" data-value="band">Only within 5 points</button></span></div><div><div class="rhead" aria-hidden="true"><span></span><span>Trade</span><span>Amount</span><span>Fee</span><span>Tax, about</span></div><ul class="rows" id="rows"></ul></div><div class="sum" id="sum"></div></section>
+    <aside aria-labelledby="m-h"><h2 id="m-h"></h2><ul class="mix" id="mix"></ul><p class="ui-small ui-muted key" style="margin-top:16px"><span><i style="background:var(--accent)"></i>After</span><span><i style="background:var(--line-field)"></i>Now</span><span><i class="m" style="background:var(--text)"></i>Your target</span></p></aside>
+  </div>
+  <div id="fine" hidden><div class="ui-empty"><i data-ui-icon="check-circle"></i><h3>Nothing to trade</h3><p>Every part is within 5 points of your target. We look again on 1 January and tell you when one leaves it.</p><div class="ui-empty__actions"><a class="ui-btn" href="#x">See the mix</a></div></div></div>
+  <p class="ui-small ui-muted">This follows the target you set yourself. Example prices, fees and tax rate, not financial advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ok" aria-labelledby="ok-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ok-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="ok-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Back</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="ok-y"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, S = ui.state, M = n => ui.money(n), R = n => ui.money(Math.round(n)).replace('.00', ''), P = n => n.toFixed(1) + '%', c2 = n => Math.round(n * 100) / 100;
+/* the same holdings and target as in the other options: units you have, price now, lots as [units, paid] */
+const H = { au: ['Australian shares index fund', 98.4, [[260, 82.1], [110, 91.35]]], cb: ['Coastline Bank', 31.2, [[150, 28.1]]], re: ['Ridgeway Energy', 9.85, [[300, 12.2]]], gl: ['Global shares index fund', 132.15, []], td: ['Savings deposit, any amount', 1, []], bo: ['Government bond fund', 49.1, []], pr: ['Warehouse and office property trust, Australia and New Zealand', 17.4, []] };
+const K = [['Australian shares', 48963, 40, 'au'], ['Global shares', 27751.5, 30, 'gl'], ['Deposits', 12000, 15, 'td'], ['Bonds', 7856, 10, 'bo'], ['Property', 1566, 5, 'pr']].map(([n, v, g, h]) => ({ n, v, g, h })), T = 98136.5, BAND = 5, FEE = 9.5;
+let how = S === 'within-the-band' ? 'band' : 'all', from = S === 'sell-another' ? 're' : 'au', rate = 20, out = new Set(S === 'one-left-out' ? [4] : S === 'sale-left-out' ? [0] : []), cut = 1, topup = 0, phase = 'plan', done = new Set();
+function plan() {
+  const over = K.map(k => how === 'all' ? Math.max(0, k.v - k.g / 100 * T) : Math.max(0, k.v - (k.g + BAND - .3) / 100 * T)), need = K.map(k => Math.max(0, k.g / 100 * T - k.v)), sumN = need.reduce((a, b) => a + b, 0), sumO = over.reduce((a, b) => a + b, 0);
+  const l = K.map((k, i) => { if (over[i]) { const [n, p, lots] = H[from], have = lots.reduce((s, x) => s + x[0], 0), u = Math.min(have, how === 'all' ? Math.round(over[i] / p) : Math.ceil(over[i] / p)); let left = u, gain = 0; [...lots].sort((a, b) => b[1] - a[1]).forEach(([q, c]) => { const t = Math.min(q, left); left -= t; gain += t * (p - c); }); return { i, k, n, p, u, sell: 1, v: c2(u * p), fee: FEE, gain: c2(gain), tax: c2(Math.max(0, gain) * rate / 100), all: u === have }; }
+    if (!need[i]) return null; const [n, p] = H[k.h], want = need[i] * Math.min(1, sumO / sumN) * cut, u = k.h === 'td' ? Math.floor(want / 100) * 100 : Math.floor(want / p); return u ? { i, k, n, p, u, v: c2(u * p), fee: k.h === 'td' ? 0 : FEE, tax: 0, cash: k.h === 'td' } : null; }).filter(Boolean).sort((a, b) => (b.sell || 0) - (a.sell || 0));
+  const on = l.filter(t => !out.has(t.i)), add = (f, g) => c2(on.filter(f).reduce((s, t) => s + g(t), 0)), sell = add(t => t.sell, t => t.v), buy = add(t => !t.sell, t => t.v), fee = add(() => 1, t => t.fee), tax = add(() => 1, t => t.tax), cash = c2(sell + topup - buy - fee), sum = T + buy - sell; return { l, on, sell, buy, fee, tax, cash, sum, mix: K.map((k, i) => { const t = on.find(t => t.i === i), v = k.v + (t ? t.sell ? -t.v : t.v : 0); return { k, s: v / sum * 100, d: v / sum * 100 - k.g }; }) };
+}
+const many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const unit = t => t.cash ? 'No fee' : `${t.u.toLocaleString('en-AU')} at ${M(t.p)}`;
+function draw() {
+  const p = plan(), off = p.mix.filter(m => Math.abs(m.d) > BAND + .05).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), n = p.on.length, busy = phase !== 'plan', short = p.cash < 0;
+  const close = p.mix.every(m => Math.abs(m.d) < 1); $('#say').textContent = phase === 'done' ? close ? 'Done. You are back at your target' : 'All trades are done' : phase === 'going' ? 'Your trades are on their way' : !n ? 'No trades chosen' : short ? 'The sale does not pay for all the buys' : off.length ? `${many(n, 'trade')}, and ${off[0].k.n} ${/s$/.test(off[0].k.n) ? 'are' : 'is'} still ${P(Math.abs(off[0].d)).slice(0, -1)} points ${off[0].d > 0 ? 'over' : 'under'}` : `${many(n, 'trade')} bring${n === 1 ? 's' : ''} you ${close ? 'back to your target' : 'within 5 points of your target'}`;
+  $('#sub').textContent = phase === 'done' ? 'Prices moved a little while they went through. The amounts are what you paid.' : busy ? 'Sales go first. A buy starts when the money is there.' : 'Australian shares grew to 49.9% of your money. You wanted 40%.';
+  $('#rows').innerHTML = p.l.filter(t => !busy || !out.has(t.i)).map(t => { const o = out.has(t.i), st = done.has(t.i); return `<li class="${o ? 'is-out' : ''}">${busy ? `<span>${st ? ui.icon('check') : '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Waiting"></span>'}</span>` : `<input class="ui-check" type="checkbox" id="t${t.i}" data-t="${t.i}"${o ? '' : ' checked'}>`}<div><label for="t${t.i}"><b>${t.sell ? st ? 'Sold' : 'Sell' : st ? 'Bought' : 'Buy'}</b> ${E(t.n)}</label><small>${t.sell || !t.cash ? unit(t) : 'Free to take out again'}${t.sell && t.all ? ', all you have' : ''}${t.sell && t.gain < 0 ? `. Sold at a loss of ${R(-t.gain)}` : ''}</small>${t.sell && !busy ? `<span class="ui-select ui-select--sm"><select id="from" aria-label="Which Australian shares to sell">${['au', 'cb', 're'].map(h => `<option value="${h}"${h === from ? ' selected' : ''}>Sell from ${E(H[h][0])}</option>`).join('')}</select></span>` : ''}</div><span class="r">${M(t.v)}</span><span class="r fee">${t.fee ? `<span class="cap">Fee </span>${M(t.fee)}` : '<span class="cap">No fee</span><span class="not">None</span>'}</span><span class="r tax">${t.sell ? t.tax ? `<span class="cap">Tax about </span>${R(t.tax)}` : '<span class="cap">No tax</span><span class="not">None</span>' : ''}</span></li>`; }).join('');
+  $('#sum').innerHTML = `<dl class="ui-totals"><dt>Sales bring in</dt><dd>${M(p.sell)}</dd>${topup ? `<dt>From your everyday account</dt><dd>${M(topup)}</dd>` : ''}<dt>Buys cost</dt><dd>${M(-p.buy)}</dd><dt>Fees</dt><dd>${M(-p.fee)}</dd><div class="ui-totals__sum"><dt>${short ? 'Missing' : 'Cash left'}</dt><dd>${M(Math.abs(p.cash))}</dd></div></dl>
+    ${busy ? phase === 'done' ? '<a class="ui-btn" href="#x" style="justify-self:start">See what you hold</a>' : '' : `${short ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The buys cost ${M(-p.cash)} more than the sale brings in</p><p>Buy less, or pay the rest from your everyday account.</p></div></div><div class="ui-row ui-row--wrap">${p.sell ? '<button class="ui-btn" type="button" data-do="less">Buy less</button>' : ''}<button class="ui-btn" type="button" data-do="pay">Pay ${M(-p.cash)} from my account</button></div>` : ''}<div class="ends"><div class="rate"><label for="rate">Your tax rate on gains</label><div class="ui-control ui-control--sm"><input class="ui-input ui-input--num" id="rate" inputmode="decimal" value="${rate}"><span class="ui-control__affix">%</span></div></div><button class="ui-btn ui-btn--primary" type="button" data-do="place"${short || !n ? ' disabled' : ''}>Review ${many(n, 'trade')}</button></div><p class="ui-small ui-muted">${p.tax ? `Put about ${R(p.tax)} aside for tax. It is not taken from the sale.` : 'No tax on these, by your rate.'}</p>`}`;
+  const max = Math.max(...K.map(k => k.v / T * 100), ...p.mix.map(m => m.s)) * 1.02, w = v => (v / max * 100).toFixed(2) + '%'; $('#m-h').textContent = phase === 'done' ? 'Your mix now' : 'Your mix after it';
+  $('#mix').innerHTML = p.mix.map(m => `<li><div class="top"><span>${E(m.k.n)}</span><span class="ui-num ${Math.abs(m.d) > BAND + .05 ? 'off' : ''}">${P(m.k.v / T * 100)} → <b>${P(m.s)}</b></span></div><div class="track" aria-hidden="true"><i class="a" style="width:${w(m.s)}"></i><i class="n" style="width:${w(m.k.v / T * 100)}"></i><i class="m" style="left:${w(m.k.g)}"></i></div><span class="ui-small ui-muted">Target ${m.k.g}%</span></li>`).join('');
+  $$('#how button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === how)); $('#how').hidden = busy;
+}
+const back = id => $('#' + id)?.focus();
+$('#rows').addEventListener('change', e => { const t = e.target; if (t.dataset.t) { const i = +t.dataset.t; t.checked ? out.delete(i) : out.add(i); cut = 1; topup = 0; draw(); back('t' + i); } if (t.id === 'from') { from = t.value; cut = 1; topup = 0; draw(); back('from'); } });
+$('#how').addEventListener('ui:change', e => { how = e.detail.value; cut = 1; topup = 0; draw(); });
+$('#sum').addEventListener('change', e => { if (e.target.id !== 'rate') return; const v = +e.target.value.replace(/[%\s]/g, '').replace(',', '.'); if (!(v >= 0 && v <= 60)) { e.target.setAttribute('aria-invalid', 'true'); ui.toast('Write a rate from 0 to 60', { kind: 'bad' }); return; } rate = v; setTimeout(() => { const d = document.activeElement?.dataset?.do; draw(); if (d) $(`[data-do="${d}"]`)?.focus(); }, 200); });
+$('#sum').addEventListener('click', e => { const b = e.target.closest('[data-do]'), p = plan(); if (!b) return; const d = b.dataset.do;
+  if (d === 'pay') { topup = c2(topup - p.cash); draw(); $('[data-do="place"]').focus(); }
+  if (d === 'less') { const fee = p.fee; cut = Math.max(0, (p.sell + topup - fee) / p.buy); while (plan().cash < 0 && cut > 0) cut -= .005; draw(); $('[data-do="place"]').focus(); ui.say('Buys are smaller now'); }
+  if (d === 'place') { $('#ok-t').textContent = `Place ${many(p.on.length, 'trade')}?`; $('#ok-y').textContent = `Place ${many(p.on.length, 'trade')}`; $('#ok-b').innerHTML = `<dl class="ui-totals">${p.on.map(t => `<dt>${t.sell ? 'Sell' : 'Buy'} ${E(t.n)}</dt><dd>${M(t.v)}</dd>`).join('')}</dl><p>Prices move. Each trade may go through a little above or below, and is held if the price moves by more than 1%.</p><p class="ui-muted">Done trades cannot be taken back. You can stop the ones still waiting.</p>`; ui.open('ok', b); } });
+$('#ok').addEventListener('close', () => { if ($('#ok').returnValue === 'yes') run(); });
+function run() { phase = 'going'; draw(); $('#say').focus(); const l = plan().on; l.forEach((t, i) => setTimeout(() => { done.add(t.i); if (i === l.length - 1) { phase = 'done'; ui.say('All trades are done'); } draw(); }, 900 + i * 600)); }
+if (S === 'on-target') { $('#cols').hidden = true; $('#fine').hidden = false; $('#say').textContent = 'You are on target'; } else { if (S === 'done') { phase = 'done'; plan().on.forEach(t => done.add(t.i)); } draw(); if (S === 'review') setTimeout(() => $('[data-do="place"]').click(), 80); }
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#x"]'); if (a) { e.preventDefault(); ui.toast('Only Investments is built in this example'); } });
+</script>
+</body>
+</html>

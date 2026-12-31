@@ -3,7 +3,7 @@
 
 The next game stands on top with time and place; the season follows by month.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Club and team pages, school sport, and the home page of a team app.
@@ -80,4 +80,6 @@ Directions and Details side by side under the next game. Details are a sheet fro
 - [Fixtures by round with table](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/fixtures-by-round.md): One round at a time with all its games; the league table beside it follows the round.
 - [Live scores by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/live-scores.md): Games being played stand on top with minute and score, then later today, then finished.
 - [Embedded calendar on a website](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing/embedded-calendar.md) in Sharing calendars and booking links: A month of public dates inside a web page, with buttons to follow it or add one date.
+- Alternative to [My teams: scores and news in one place](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/teams-you-follow.md): Choose teams across sports once; their scores, next games and news come together on one page.
 - Alternative to [Past meetings of two teams (head to head)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/past-meetings-of-two-teams.md): Choose two teams and see who won how often, year by year, at home and away, down to the last games.
+- Alternative to [Team page for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/team-page-for-parents.md): The next game for families: when to be there, which shirt, who brings what, and free seats in cars.

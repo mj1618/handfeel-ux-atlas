@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text along a curve</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; } h1, h2, p { margin: 0; }
+.page { height: 100vh; height: 100dvh; min-height: 560px; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 284px; background: var(--surface); } .top { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; padding: 8px 12px 8px 20px; border-bottom: 1px solid var(--line); } .top h1 { flex: 1; min-width: 0; font-size: 16px; line-height: 22px; }
+.cv { position: relative; overflow: hidden; background: var(--bg); user-select: none; -webkit-user-select: none; touch-action: none; }
+#pic { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .sheet { fill: #fbf7f0; stroke: rgb(0 0 0 / .1); } .word { fill: #24302d; font-family: var(--font-display, var(--font-ui)); font-weight: 700; } .word.is-off { fill: #b3261e; } .line { fill: none; stroke: #02587d; stroke-width: 1.5; vector-effect: non-scaling-stroke; } .plain { fill: #24302d; font-family: var(--font-ui); font-weight: 600; }
+.gr { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; outline: none; touch-action: none; display: grid; place-items: center; cursor: grab; } .gr:active { cursor: grabbing; } .gr i { display: grid; place-items: center; box-sizing: border-box; background: #fff; border: 2px solid #02587d; color: #02587d; } .gr:focus-visible i { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #02587d; }
+.gr.is-bend i { width: 18px; height: 18px; border-radius: 50%; } .gr.is-slide i { width: 12px; height: 34px; border-radius: 6px; background: #02587d; } .gr.is-slide { z-index: 2; } .tag { position: absolute; z-index: 3; translate: -50% 0; padding: 0 9px; border-radius: 5px; background: #24302d; color: #fff; font: 600 13px/24px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.side { border-left: 1px solid var(--line); padding: 16px; overflow: auto; display: grid; gap: 18px; align-content: start; } .side .ui-segment { width: 100%; } .side .ui-segment button { flex: 1; padding-inline: 6px; } .rng { display: grid; gap: 4px; } .rng label { display: flex; justify-content: space-between; font-weight: 500; font-size: 14px; line-height: 20px; } .rng output { color: var(--text-muted); font-weight: 400; font-variant-numeric: tabular-nums; } .rng input { width: 100%; }
+.warn { display: grid; gap: 8px; justify-items: start; font-size: 13px; line-height: 20px; } .warn p { display: flex; gap: 6px; } .warn .ui-icon { flex: none; color: var(--warn); margin-top: 2px; }
+@media (max-width: 760px) { .page { height: auto; min-height: 100dvh; grid-template: auto 50vh auto / minmax(0, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line); padding: 16px 16px 32px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top"><h1>Summer sale sticker</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-key="mod+z" data-ui-tip="Undo" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-key="mod+shift+z" data-ui-tip="Do it again" data-ui-tip-side="bottom" data-ui-align="end"><i data-ui-icon="redo"></i></button></div>
+  <div class="cv" id="cv"><svg id="pic" role="img" aria-label=""></svg><div id="over"></div></div>
+  <aside class="side" aria-label="Text on a line">
+    <span class="ui-segment" role="group" aria-label="Line" id="kind"><button aria-pressed="true" data-value="arc">Arc</button><button aria-pressed="false" data-value="ring">Ring</button><button aria-pressed="false" data-value="wave">Wave</button></span>
+    <div class="ui-field"><label class="ui-label" for="text">Text</label><input class="ui-input" id="text" autocomplete="off"></div>
+    <div class="warn" id="warn" role="status" hidden></div>
+    <div class="rng"><label for="bend"><span id="bendT">Bend</span><output id="bendO"></output></label><input class="ui-range" type="range" id="bend"></div>
+    <div class="rng"><label for="size">Text size<output id="sizeO"></output></label><input class="ui-range" type="range" id="size" min="16" max="96"></div>
+    <div class="rng"><label for="gap">Between letters<output id="gapO"></output></label><input class="ui-range" type="range" id="gap" min="-5" max="60"></div>
+    <div class="ui-field" id="sideF"><span class="ui-label" id="sL">Side of the line</span><span class="ui-segment" role="group" aria-labelledby="sL" id="where"><button aria-pressed="true" data-value="out">Outside</button><button aria-pressed="false" data-value="in">Inside</button></span></div>
+    <button class="ui-btn" id="even" hidden>Fill the ring evenly</button>
+    <label class="ui-choice" id="moveF" hidden><input class="ui-switch" type="checkbox" role="switch" id="move"><span class="ui-choice__text"><span id="moveT">Turn slowly</span><span class="ui-small ui-muted">For web pages. Stands still for people who asked for less movement</span></span></label>
+  </aside>
+</main>
+<script>
+(() => {
+const $ = (s) => document.querySelector(s), st = ui.state, cv = $('#cv'), pic = $('#pic'), thin = innerWidth <= 760, W = thin ? 640 : 960, H = 640, NS = 'http://www.w3.org/2000/svg', calm = matchMedia('(prefers-reduced-motion: reduce)');
+const LAMP = '<rect width="100" height="100" rx="50" fill="#f3e3cf"/><path d="M38 82h28" stroke="#3a3734" stroke-width="4" stroke-linecap="round"/><path d="M52 82L40 52 62 34" fill="none" stroke="#3a3734" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="52" r="3" fill="#3a3734"/><path d="M56 22l22 14-7 12-25-13z" fill="#d9694a"/><path d="M68 47l4 24H34z" fill="#fff6d8" opacity=".55"/>';
+/* each line keeps its own settings: bend is per cent for arc and wave, the radius for the ring. at is where the text begins, 0 to 1 of the line */
+const START = { kind: 'arc', arc: { text: 'Summer sale until 31 January', bend: 60, size: 52, gap: 0, side: 'out', at: .5, mid: true }, ring: { text: 'Summer sale · Up to 40% off · ', bend: 180, size: 50, gap: 0, side: 'out', at: .07 }, wave: { text: 'Summer sale on lamps, desks and chairs ', bend: 34, size: 42, gap: 4, side: 'out', at: .02, move: false } };
+let S = JSON.parse(JSON.stringify(START)), past = [], next = [], s = 1, ox = 0, oy = 0, tag = '', run = 0, held = false;
+const T = () => S[S.kind], CX = W / 2, CY = 325, mark = (w) => { past.push(w || JSON.stringify(S)); next = []; };
+/* the line itself. Inside means: the same line walked the other way round, so that letters still stand on it */
+function line() {
+  const t = T();
+  if (S.kind === 'arc') { const w = W * (thin ? .82 : .68), x0 = (W - w) / 2, h = w * .5 * t.bend / 100, y = 300 + h * .55; if (Math.abs(h) < 2) return { d: `M${x0} ${y}H${x0 + w}`, top: [CX, y] }; const r = (w * w / 4 + h * h) / (2 * Math.abs(h)), big = Math.abs(h) > w / 2 ? 1 : 0; return { d: `M${x0} ${y}A${r} ${r} 0 ${big} ${h > 0 ? 1 : 0} ${x0 + w} ${y}`, top: [CX, y - h] }; }
+  if (S.kind === 'ring') { const r = t.bend, o = t.side === 'out', a = (k) => `A${r} ${r} 0 0 ${o ? 1 : 0} `, once = `${a()}${CX} ${CY + (o ? r : -r)}${a()}${CX} ${CY + (o ? -r : r)}`; return { d: `M${CX} ${CY + (o ? -r : r)}${once}${once}${once}`, top: [CX + r * Math.SQRT1_2, CY + r * Math.SQRT1_2], loop: 3 }; }
+  const run = t.move, n = run ? 3 : 1.5, w = W * (run ? 1.3 : .86) / n, x0 = run ? -W * .15 : W * .07, h = 110 * t.bend / 50; let d = `M${x0} ${CY}`; for (let i = 0; i < n * 2; i++) { const x = x0 + i * w / 2, y = i % 2 ? CY + h : CY - h; d += `C${x + w * .18} ${y} ${x + w * .32} ${y} ${x + w / 2} ${CY}`; } const x = x0 + w * 1.25; return { d, top: [x, CY - h * .75] };
+}
+let path, L = 0, wide = 0, full = '';
+function draw(quiet) {
+  const t = T(), g = line(), k = S.kind, loops = g.loop || 1, dy = t.side === 'in' ? (k === 'ring' ? -t.size * .12 : t.size * .86) : -t.size * .12;
+  if (!pic.children.length) pic.innerHTML = `<rect class="sheet"/><g id="art"></g><path class="line" id="ln"/><clipPath id="cl"><rect class="cl"/></clipPath><g clip-path="url(#cl)"><g id="spin"><text class="word" id="w"><textPath href="#ln"></textPath></text></g></g>`;
+  pic.setAttribute('viewBox', `${-ox / s} ${-oy / s} ${cv.clientWidth / s} ${cv.clientHeight / s}`); const sh = pic.querySelector('.sheet'); sh.setAttribute('width', W); sh.setAttribute('height', H); const cl = pic.querySelector('.cl'); cl.setAttribute('width', W); cl.setAttribute('height', H);
+  $('#art').innerHTML = k === 'wave' ? `<text class="plain" x="${CX}" y="80" text-anchor="middle" font-size="22">In all our shops and online</text>` : k === 'ring' ? `<g transform="translate(${CX - t.bend * .62} ${CY - t.bend * .62}) scale(${t.bend * .0124})">${LAMP}</g>` : `<g transform="translate(${CX - 115} ${thin ? 320 : 300}) scale(2.3)">${LAMP}</g><text class="plain" x="${CX}" y="590" text-anchor="middle" font-size="22">Lamps from $39</text>`;
+  path = $('#ln'); path.setAttribute('d', g.d); L = path.getTotalLength() / loops; path.style.visibility = moving() && !held ? 'hidden' : '';
+  const w = $('#w'), tp = w.firstChild; w.setAttribute('font-size', t.size); w.style.letterSpacing = `${t.gap / 100}em`; w.setAttribute('dy', dy);
+  const one = k === 'ring' || (k === 'wave' && t.move) ? t.text : t.text.trimEnd(); tp.textContent = one.replace(/ /g, '\u00a0'); wide = one ? w.getComputedTextLength() : 0;
+  /* a moving wave needs the words again and again along the whole line */
+  const again = k === 'wave' && t.move && wide > 10 ? Math.ceil(L / wide) + 2 : 1; full = one.repeat(again); if (again > 1) tp.textContent = full.replace(/ /g, '\u00a0');
+  const start = startAt(); tp.setAttribute('startOffset', again > 1 ? run % wide - wide : start + (k === 'ring' ? L : 0));
+  /* letters past the end of the line would vanish: say how many */
+  const room = k === 'ring' ? L : k === 'arc' && t.mid ? L : L - start, over = again > 1 ? 0 : Math.max(0, wide - room), lost = over > 1 ? Math.max(1, Math.round(one.length * over / wide)) : 0; w.classList.toggle('is-off', false);
+  const warn = $('#warn'), key = `${lost}|${k}`; if (warn.dataset.k !== key) { warn.dataset.k = key; warn.hidden = !lost; warn.innerHTML = lost ? `<p>${ui.icon('alert')}<span>${k === 'ring' ? `The end runs over the beginning by ${lost} ${lost === 1 ? 'letter' : 'letters'}.` : `${lost} ${lost === 1 ? 'letter does' : 'letters do'} not fit on the line.`}</span></p><button class="ui-btn ui-btn--sm" id="fit">Make it fit</button>` : ''; }
+  pic.setAttribute('aria-label', `“${one.trim()}” along ${k === 'arc' ? 'an arc' : k === 'ring' ? 'a ring' : 'a wave'}`); grips(g); if (!quiet) panel(); spin();
+}
+const startAt = () => { const t = T(); return S.kind === 'arc' && t.mid ? Math.max(0, (L - wide) / 2) : t.at * L; };
+const moving = () => S.kind !== 'arc' && !!T().move && !calm.matches;
+const px = (x, y) => [ox + x * s, oy + y * s];
+function grips(g) {
+  const b = $('#over'), t = T(); if (!b.children.length) { b.innerHTML = '<button class="gr is-slide" data-k="slide" role="slider" aria-valuemin="0" aria-valuemax="100"><i></i></button><button class="gr is-bend" data-k="bend" role="slider"><i></i></button><span class="tag" hidden></span>'; }
+  const [a, c, tg] = b.children, off = startAt(), p = path.getPointAtLength(off + (S.kind === 'ring' ? L : 0)), q = path.getPointAtLength(off + (S.kind === 'ring' ? L : 0) + 1), ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI, [x, y] = px(p.x, p.y), [u, v] = px(...g.top);
+  a.hidden = moving(); a.style.left = `${x}px`; a.style.top = `${y}px`; a.firstChild.style.rotate = `${ang}deg`; a.setAttribute('aria-label', 'Where the text begins'); a.setAttribute('aria-valuenow', Math.round(off / L * 100)); a.setAttribute('aria-valuetext', `${Math.round(off / L * 100)} per cent along the line`);
+  c.hidden = moving(); c.style.left = `${u}px`; c.style.top = `${v}px`; const r = LIM(); c.setAttribute('aria-label', NAME()); c.setAttribute('aria-valuemin', r[0]); c.setAttribute('aria-valuemax', r[1]); c.setAttribute('aria-valuenow', Math.round(t.bend));
+  tg.hidden = !tag; if (tag) { const at = held === 'slide' ? [x, y] : [u, v]; tg.textContent = tag; tg.style.left = `${Math.max(60, Math.min(cv.clientWidth - 60, at[0]))}px`; tg.style.top = `${Math.max(4, at[1] - 54)}px`; }
+}
+const LIM = () => S.kind === 'ring' ? [90, 230] : S.kind === 'arc' ? [-100, 100] : [0, 100], NAME = () => ({ arc: 'Bend', ring: 'Size of the ring', wave: 'Height of the waves' })[S.kind], unit = () => S.kind === 'ring' ? ' px' : ' %';
+function panel() {
+  const t = T(), k = S.kind, [a, b] = LIM(), f = document.activeElement; $('#kind').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === k)); $('#where').querySelectorAll('button').forEach((x) => { x.setAttribute('aria-pressed', x.dataset.value === t.side); x.textContent = x.dataset.value === 'out' ? (k === 'ring' ? 'Outside' : 'Above') : k === 'ring' ? 'Inside' : 'Below'; });
+  if (f !== $('#text')) $('#text').value = t.text.trim(); $('#bendT').textContent = NAME(); const r = $('#bend'); r.min = a; r.max = b; r.value = t.bend; $('#bendO').textContent = Math.round(t.bend) + unit(); $('#size').value = t.size; $('#sizeO').textContent = Math.round(t.size) + ' px'; $('#gap').value = t.gap; $('#gapO').textContent = Math.round(t.gap) + ' %';
+  $('#even').hidden = k !== 'ring'; $('#moveF').hidden = k === 'arc'; $('#move').checked = !!t.move; $('#moveT').textContent = k === 'ring' ? 'Turn slowly' : 'Run along the wave'; $('#undo').disabled = !past.length; $('#redo').disabled = !next.length;
+}
+function fitAll() { const w = cv.clientWidth, h = cv.clientHeight, m = thin ? 8 : 28; s = Math.min((w - 2 * m) / W, (h - 2 * m) / H); ox = (w - W * s) / 2; oy = (h - H * s) / 2; draw(); }
+/* the closest place on the line to the pointer */
+function along(x, y) { const n = 240, o = S.kind === 'ring' ? L : 0; let best = 0, bd = 1e9; for (let i = 0; i <= n; i++) { const p = path.getPointAtLength(o + L * i / n), d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = i / n; } } return best; }
+/* spaces the letters out until the last one meets the first */
+function even() { const t = T(), n = t.text.length || 1, most = t.side === 'out' ? 300 - t.bend : t.bend * .34; t.gap = 0; draw(true); t.size = Math.max(16, Math.min(96, most, Math.round(t.size * L / (wide + n * t.size * .06)))); draw(true); t.gap = Math.max(-5, Math.min(60, (L - wide) / n / t.size * 100)); draw(); }
+function fit() { const t = T(); mark(); if (S.kind === 'ring') { even(); return; } const room = t.mid ? L : L - startAt(); t.gap = Math.min(0, t.gap); draw(true); t.size = Math.max(16, Math.floor(t.size * Math.min(1, (t.mid ? L : L - startAt()) / wide) * .98)); draw(); }
+$('#warn').addEventListener('click', (e) => { if (e.target.closest('#fit')) { fit(); $('#text').focus(); } });
+cv.addEventListener('pointerdown', (e) => { const b = e.target.closest('.gr'); if (!b || e.button) return; e.preventDefault(); b.focus({ preventScroll: true }); const k = b.dataset.k, r = cv.getBoundingClientRect(), was = JSON.stringify(S), t = T(), here = (ev) => [(ev.clientX - r.left - ox) / s, (ev.clientY - r.top - oy) / s]; let went = false; held = k;
+  const mv = (ev) => { const [x, y] = here(ev); went = true; if (k === 'slide') { let a = along(x, y); t.mid = false; if (S.kind === 'arc') { const m = Math.max(0, (L - wide) / 2 / L); if (Math.abs(a - m) * L * s < 9) { t.mid = true; a = m; } } t.at = a; tag = t.mid ? 'In the middle' : `${Math.round(a * 100)} %`; }
+    else { const [a, z] = LIM(); if (S.kind === 'ring') t.bend = Math.max(a, Math.min(z, Math.hypot(x - CX, y - CY))); else if (S.kind === 'arc') { const w = W * (thin ? .82 : .68); let v = (300 - y) / (w * .5 * .45) * 100; if (Math.abs(v) < 4) v = 0; t.bend = Math.max(a, Math.min(z, v)); } else t.bend = Math.max(a, Math.min(z, (CY - y) / (110 * .75) * 50)); tag = t.bend === 0 && S.kind !== 'ring' ? 'Straight' : Math.round(t.bend) + unit(); } draw(); };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); held = false; tag = ''; if (went) mark(was); draw(); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+let burst = 0; const soon = () => { const n = performance.now(); if (n - burst > 900 || !past.length) mark(); burst = n; };
+cv.addEventListener('keydown', (e) => { const b = e.target.closest('.gr'), d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (!b || !d) return; e.preventDefault(); soon(); const t = T(), n = d * (e.shiftKey ? 10 : 1); if (b.dataset.k === 'slide') { if (t.mid) { t.at = startAt() / L; t.mid = false; } t.at += n / 100; t.at = S.kind === 'ring' ? (t.at + 1) % 1 : Math.max(0, Math.min(1, t.at)); } else { const [a, z] = LIM(); t.bend = Math.max(a, Math.min(z, t.bend + n)); } draw(); });
+$('#kind').addEventListener('ui:change', (e) => { mark(); S.kind = e.detail.value; draw(); });
+$('#where').addEventListener('ui:change', (e) => { mark(); T().side = e.detail.value; draw(); });
+$('#text').addEventListener('input', (e) => { soon(); const t = T(); t.text = e.target.value + (S.kind === 'arc' || !e.target.value ? '' : /[·•*|]\s*$/.test(e.target.value) ? ' ' : ' '); draw(); });
+for (const id of ['bend', 'size', 'gap']) $('#' + id).addEventListener('input', (e) => { soon(); T()[id] = +e.target.value; draw(); });
+$('#even').addEventListener('click', () => { mark(); even(); ui.say('The text fills the ring'); });
+$('#move').addEventListener('change', (e) => { mark(); T().move = e.target.checked; if (e.target.checked && S.kind === 'ring') even(); else draw(); if (calm.matches && e.target.checked) ui.toast('It stands still here, because this computer asks for less movement'); });
+const go = (a, b) => { if (!a.length) return; b.push(JSON.stringify(S)); S = JSON.parse(a.pop()); draw(); }; $('#undo').addEventListener('click', () => go(past, next)); $('#redo').addEventListener('click', () => go(next, past));
+/* the ring turns once in 40 seconds, the wave runs 40 pixels a second. A pointer on it stops it */
+let raf = 0, t0 = 0, turn = 0, over = false; cv.addEventListener('pointerenter', () => { over = true; }); cv.addEventListener('pointerleave', () => { over = false; });
+function spin() { if (!moving()) { cancelAnimationFrame(raf); raf = 0; $('#spin').removeAttribute('transform'); return; } if (raf) return; t0 = 0; const step = (n) => { if (!moving()) { raf = 0; return; } const d = t0 ? Math.min(60, n - t0) : 0; t0 = n; if (!window.hf?.paused && !over && !document.hidden) { if (S.kind === 'ring') { turn = (turn + d * .009) % 360; $('#spin').setAttribute('transform', `rotate(${turn} ${CX} ${CY})`); } else { $('#spin').removeAttribute('transform'); run += d * .04; if (wide) $('#w').firstChild.setAttribute('startOffset', run % wide - wide); } } raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
+if (st === 'ring' || st === 'turning' || st === 'inside') S.kind = 'ring'; if (st === 'wave' || st === 'runs-along') S.kind = 'wave'; if (st === 'does-not-fit') S.arc.text = 'Summer sale on all lamps, desks and chairs until 31 January'; if (st === 'inside') { S.ring.side = 'in'; S.ring.bend = 225; S.ring.size = 44; } if (st === 'runs-along') { S.wave.move = true; S.wave.text = 'Summer sale · '; }
+fitAll(); if (S.kind === 'ring') even(); if (st === 'turning') { S.ring.move = true; draw(); } if (thin && !st.includes('fit')) { S.arc.size = 40; S.wave.size = 27; draw(); } past = []; panel(); addEventListener('resize', fitAll); document.fonts?.ready.then(() => draw());
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Odd days are marked on the line; press a mark to see what may be behind it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales, visits, costs and errors by day, where somebody has to explain the peaks
@@ -78,4 +78,5 @@ The card stands below the chart. Marks have a 40 by 44 px target.
 - [Anomaly insight card](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
 - [Annotated line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
 - [Normal range behind a line](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools/normal-range-behind-a-line.md): A grey band shows what is usual for this weekday and hour, behind today’s line.
+- Alternative to [Where the level changed (run chart)](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools/where-the-level-changed.md): A middle line for each stretch, a mark where it jumps, and the difference in words.
 - Alternative to [Comment on a data point](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/comment-on-a-data-point.md) in Sharing and discussing charts: Press a point on the line and write. A pin stays there with the number of comments.

@@ -3,7 +3,7 @@
 
 Tickets sold in large, a line towards the event day beside last year’s, and seats left by ticket.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Organisers of one event who look every day whether sales are on course.
@@ -83,3 +83,4 @@ Chart 220 px high with four marks on the axis. Each ticket type becomes a block:
 - [Sales by discount code and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/sales-by-code-and-email.md): Every discount code and every email with the tickets it brought and what it cost you.
 - [Live check-in dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/live-check-in-dashboard.md): On the day: how many are inside, how many are expected, and what happens at each door.
 - [Ticket types as rows with limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/ticket-rows-with-limits.md) in Venue hire, linked bookings and event tickets: One row for each kind of ticket with price, number and sale dates. Open a row to change it.
+- Alternative to [Hotel key figures: occupancy, rate and pick-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/hotel-key-figures.md): The coming nights: how full, at what rate, income per room, against last year, and what was added in 7 days.

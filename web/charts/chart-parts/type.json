@@ -3,7 +3,7 @@
   "name": "Chart axes, gaps, limits and marked periods",
   "section": "charts",
   "job": "Make the ruler, limits, gaps and special days of a chart honest and easy to read.",
-  "summary": "Axis, log scale, gaps, unfinished and shaded periods, threshold colours, margin of error and a summary in words.",
+  "summary": "Axis, log scale, broken axis, gaps, unfinished and shaded periods, threshold colours, margin of error, summary.",
   "usefulness": 47,
   "aka": [
     "chart axis",
@@ -38,7 +38,13 @@
     "error band",
     "margin of error",
     "statistical significance",
-    "significance marks"
+    "significance marks",
+    "broken axis",
+    "axis break",
+    "scale break",
+    "bar chart with broken axis",
+    "cut bar",
+    "panel chart"
   ],
   "tags": [
     "chart",
@@ -54,7 +60,8 @@
     "accessibility",
     "narrative",
     "uncertainty",
-    "survey"
+    "survey",
+    "outlier"
   ],
   "decide": [
     {
@@ -96,6 +103,11 @@
       "if": "The figures come from a survey, a test or another sample",
       "use": "margin-of-error",
       "because": "It shows how sure each value is and says if a difference is real."
+    },
+    {
+      "if": "One bar is at least 3 times the next, and the small ones have to be compared",
+      "use": "broken-axis",
+      "because": "The small bars keep an ordinary scale from zero, and one press shows the true proportions."
     }
   ],
   "compare": {
@@ -162,6 +174,13 @@
         "Samples, not full counts",
         "Overlap read as “no difference”",
         "Which one is really higher"
+      ],
+      "broken-axis": [
+        "How do the small ones compare?",
+        "A cut in one bar, its figure",
+        "Bars with one giant",
+        "The giant looks too small",
+        "Order and all figures"
       ]
     }
   },
@@ -175,7 +194,9 @@
     "Working hours as a repeating band, set by days and times",
     "Two limits, so that the good range is a band in the middle",
     "Zero as the limit: profit in one colour, loss in the other",
-    "Summary beside the chart, or as its title when it is one sentence"
+    "Summary beside the chart, or as its title when it is one sentence",
+    "A slanted cut or a wavy one",
+    "Standing columns with the cut near the top"
   ],
   "pitfalls": [
     "Bars that do not start at zero",
@@ -188,7 +209,8 @@
     "Red and green as the only difference between above and below",
     "The colour changes at the next point and not where the line crosses the limit",
     "A written summary that stays when the figures below it have changed",
-    "Alt text that says \"chart\" and nothing about what it shows"
+    "Alt text that says \"chart\" and nothing about what it shows",
+    "A cut axis without a mark, or a cut through all bars. The giant then looks only a little larger."
   ],
   "usedIn": [
     "dashboards",
@@ -307,6 +329,22 @@
       "url": "https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/uncertaintyandhowwemeasureit",
       "publisher": "Office for National Statistics",
       "howUsed": "A confidence interval is a range in which the true value is likely to lie; a test tells whether a change is real.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Broken Y axis in an Excel chart",
+      "url": "https://peltiertech.com/broken-y-axis-in-excel-chart/",
+      "publisher": "Peltier Tech",
+      "howUsed": "Why a cut misleads, and two charts with two scales as the way around it",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Column chart with axis break",
+      "url": "https://amcharts.com/demos-v4/column-chart-with-axis-break-v4",
+      "publisher": "amCharts",
+      "howUsed": "A break that opens to the true scale",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1157,6 +1195,106 @@
       "apps": [
         "analytics",
         "banking"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "broken-axis",
+      "name": "Broken axis for one giant bar",
+      "usefulness": 24,
+      "idea": "Only the giant bar is cut, with a clear mark. Press the cut to see the true proportions.",
+      "bestFor": "One value many times larger than the rest, in a report where the rest matters.",
+      "avoidWhen": "The size of the giant is the message, or two or more bars are giants. Use two charts or a log scale for lines.",
+      "tradeoffs": {
+        "gains": [
+          "Small bars can be compared",
+          "An ordinary scale from zero, nothing to learn",
+          "The true picture is one press away"
+        ],
+        "costs": [
+          "The giant looks far too small at first sight",
+          "Printed or copied, the press is gone",
+          "Needs a sentence that says it"
+        ]
+      },
+      "seenIn": [
+        "amCharts",
+        "ECharts",
+        "Highcharts"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title and period. Right: Cut the long bar, or Two charts",
+          "Bars across, longest first, name at the left, figure at the tip of every bar",
+          "A white zigzag gap through the giant only, a little higher than the bar",
+          "The scale under the bars, up to the round step above the second bar. After the cut there is no scale",
+          "A sentence: Search is cut. In full it would be 7.6 times as long as video channel. Show true proportions"
+        ],
+        "flow": [
+          "Read the small bars against the scale.",
+          "Press the cut, or the words under the chart. The bars shrink and grow to one true scale in half a second.",
+          "Press Cut the bar again to go back.",
+          "Two charts: all bars in full at the left, the small ones on their own scale at the right."
+        ],
+        "behaviour": [
+          "A cut is offered only when the longest value is at least 3 times the second. Otherwise the buttons are gone and a line says why",
+          "Only one bar is ever cut, and always the longest",
+          "The scale starts at zero and stays even up to the cut",
+          "The short end after the cut has a fixed length and means nothing, so the figure is always written",
+          "The cut lies past the end of the second bar, so no other bar reaches it",
+          "Two charts never share grid lines, and each starts at zero",
+          "An export or a print keeps the cut, the figure and the sentence"
+        ],
+        "states": [
+          "Default: the giant is cut",
+          "true-proportions: one scale for all",
+          "two-charts: all, and the rest on its own scale",
+          "no-cut-needed: orders, where the longest is less than 3 times the second"
+        ],
+        "keyboard": [
+          "Tab: the buttons, the cut, the words under the chart",
+          "Enter or Space: show the true proportions, or cut again. The focus goes to the way back"
+        ],
+        "phone": "The same. Names at the left get narrower, and two charts stand below one another.",
+        "a11y": [
+          "Each bar is a list item with name and value",
+          "The cut is a button: \"Bar is cut here. Show true proportions\"",
+          "The sentence is read out after a change"
+        ],
+        "copy": [
+          "\"Search is cut.\" first, in strong",
+          "\"7.6 times as long\", not \"off the scale\"",
+          "Show true proportions / Cut the bar again"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "Two charts side by side, because nobody can press"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A bar of blocks with // in it and the figure at the end"
+        }
+      ],
+      "alternatives": [
+        "log-scale",
+        "bar-share-charts/ranked-bars",
+        "bar-share-charts/one-off-orders-apart",
+        "chart-axis"
+      ],
+      "states": [
+        "default",
+        "true-proportions",
+        "two-charts",
+        "no-cut-needed"
+      ],
+      "height": 480,
+      "width": "container",
+      "apps": [
+        "analytics"
       ]
     }
   ],

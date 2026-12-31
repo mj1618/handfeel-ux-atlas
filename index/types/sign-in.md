@@ -3,8 +3,8 @@
 
 Let someone get back into their account.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: sign-in/remember-this-device, sign-in/phone-number-and-code, sign-in/create-a-passkey, sign-in/one-tap-card, sign-in/national-digital-id, sign-in/match-the-number, sign-in/demo-account-by-role, sign-in/account-number-only, sign-in/crypto-wallet.
-17 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: login, log in, signin form, login page, SSO, magic link, passkey login, social login, account chooser, QR code login, one-time code, log in with Google button, PIN login, switch user, phone number login, remember me, keep me signed in, stay signed in, trust this device, remember this browser, trusted device, don't ask again on this device, create a passkey, passkey setup, passkey enrolment, passkey prompt, add a passkey, mobile number login, SMS login, OTP login, text message code, passwordless phone sign-in, WhatsApp code login, one tap sign-in, Google One Tap, FedCM dialog, account prompt, one-tap sign-in prompt, automatic sign-in, number matching sign-in, enchanted link, cross-device email sign-in, account number login, anonymous login, login without email, numbered account, eID, national ID sign-in, government login, BankID button, bank ID login, digital ID, digital identity, FranceConnect button, single government login, connect wallet, wallet connect, sign in with Ethereum, Web3 login, wallet sign-in, connect wallet dialog, crypto login, demo login, demo account, test account, sandbox login, try without signing up, live demo, guest login.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: sign-in/remember-this-device, sign-in/phone-number-and-code, sign-in/create-a-passkey, sign-in/one-tap-card, sign-in/national-digital-id, sign-in/match-the-number, sign-in/demo-account-by-role, sign-in/account-number-only, sign-in/browser-login-box, sign-in/crypto-wallet.
+18 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: login, log in, signin form, login page, SSO, magic link, passkey login, social login, account chooser, QR code login, one-time code, log in with Google button, PIN login, switch user, phone number login, remember me, keep me signed in, stay signed in, trust this device, remember this browser, trusted device, don't ask again on this device, create a passkey, passkey setup, passkey enrolment, passkey prompt, add a passkey, mobile number login, SMS login, OTP login, text message code, passwordless phone sign-in, WhatsApp code login, one tap sign-in, Google One Tap, FedCM dialog, account prompt, one-tap sign-in prompt, automatic sign-in, number matching sign-in, enchanted link, cross-device email sign-in, account number login, anonymous login, login without email, numbered account, eID, national ID sign-in, government login, BankID button, bank ID login, digital ID, digital identity, FranceConnect button, single government login, connect wallet, wallet connect, sign in with Ethereum, Web3 login, wallet sign-in, connect wallet dialog, crypto login, demo login, demo account, test account, sandbox login, try without signing up, live demo, guest login, HTTP basic auth, basic authentication, browser login box, browser auth dialog, password-protected staging site, proxy login, 401 page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -26,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the law or the risk asks for the real person: public services, health, insurance, contracts: **Sign in with a national ID or bank** (`national-digital-id`). One press gives a confirmed name and signs in, also the first time. Keep a way open for people who have no such ID.
 - If people want to see the real product before they give an email: **Demo account by role** (`demo-account-by-role`). One press and they are inside, as the person they are at work. It is an addition to your real sign-in.
 - If your product is about crypto, and people come with a wallet: **Sign in with a crypto wallet** (`crypto-wallet`). The wallet is their account already. For everybody else it is a wall, so keep email open.
+- If a test site or an internal tool should be closed to strangers, today and with no work: **Browser login box (HTTP basic auth)** (`browser-login-box`). The server asks and the browser draws the box. Design only the page behind Cancel, and never use it for customers.
 
 ## Compare
 
@@ -47,6 +48,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Match the number in the email | One press in the mail | Good, nothing to remember | Yes, to the inbox | New number by mail | Good, nothing stays on it | Wrong number pressed, or a stranger’s | Medium, needs a live page |
 | Demo account by role | 1 press | Best, nothing to remember | No | Another role | Good, no account of yours | Real data typed into it | Medium, plus a nightly wipe |
 | Account number sign-in | 1 press when filled in | Bad if the number is lost | No | None: look for the number | Good, nothing stays on it | Number lost or mistyped | Low |
+| Browser login box (HTTP basic auth) | 1 press when filled in | Ask whoever gave it out | No, nothing has loaded | 401 page says whom to ask | Bad: no way to sign out | Wrong password, and no word | Lowest: server settings |
 | Sign in with a crypto wallet | 3 presses, two in the wallet | Good, if the wallet is there | No, the wallet opens | Another wallet, or email | Bad: never use a wallet there | Fear of signing something costly | Medium, with a ready kit |
 
 ## Options
@@ -131,7 +133,12 @@ One button per role lets you straight into a shared example. It is wiped every n
 One long number is the whole sign-in. No name, email or password. Best for: Products that promise to know nothing about their customers: private networks, anonymous advice, storage for sources. Avoid when: Losing the account would hurt, people share it with a team, or the law wants a name. There is no way to send a lost number.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/account-number-only.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/account-number-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/account-number-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/account-number-only.html)
 
-### 17. Sign in with a crypto wallet (`crypto-wallet`)
+### 17. Browser login box (HTTP basic auth) (`browser-login-box`)
+
+The browser itself asks for a name and password before the page loads. You design nothing. Best for: Test sites, internal tools and devices that a few people open with one shared password. Avoid when: Customers sign in here, people have accounts of their own, or anybody must be able to sign out or reset a password.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/browser-login-box.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/browser-login-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/browser-login-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/browser-login-box.html)
+
+### 18. Sign in with a crypto wallet (`crypto-wallet`)
 
 Pick your wallet, let it show your account, and sign one plain message. It costs nothing. Best for: Exchanges, token shops, on-chain games and tools whose people have a wallet already. Avoid when: People come without a wallet. Use email or social sign-in, and connect the wallet when it is needed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/crypto-wallet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/crypto-wallet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/crypto-wallet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/crypto-wallet.html)
@@ -159,6 +166,7 @@ Pick your wallet, let it show your account, and sign one plain message. It costs
 - Asking a wallet to sign a line of numbers. Write what it does in plain words, and that it costs nothing.
 - Signing out without ending the link to the wallet, or the other way round, without saying so. They are two things.
 - A demo that does not say it is shared. Somebody types a real customer into it.
+- The browser’s login box with no page behind Cancel. People see “401” and do not know whom to ask.
 
 ## Test results
 

@@ -3,8 +3,8 @@
 
 Let someone get help with words or form fields right where they type, and stay in charge of the result.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: writing-help/notes-from-an-ai-reader, writing-help/other-words-for-this, writing-help/fixed-while-you-type, writing-help/my-own-words-list.
-10 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: AI writing assistant, help me write, write with AI, rewrite with AI, grammar checker, autocomplete, smart compose, ghost text, AI autofill, inline suggestions, text generator, AI content label, AI feedback on a draft, AI beta reader, AI editor comments, manuscript feedback, draft critique, writing feedback, thesaurus, synonyms, synonym finder, other words, word choice, word swap, synonym menu, custom dictionary, personal dictionary, user dictionary, add to dictionary, ignored words, learned spellings, learned words, words to avoid, house style word list, forget a suggested word, autocorrect, autocorrect options, auto correct, replace as you type, text replacement, automatic corrections, autocorrect exceptions, smart quotes, smart quotes settings, curly quotes.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: writing-help/notes-from-an-ai-reader, writing-help/other-words-for-this, writing-help/fixed-while-you-type, writing-help/my-own-words-list, writing-help/lines-your-data-does-not-back, writing-help/language-of-this-passage.
+12 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: AI writing assistant, help me write, write with AI, rewrite with AI, grammar checker, autocomplete, smart compose, ghost text, AI autofill, inline suggestions, text generator, AI content label, AI feedback on a draft, AI beta reader, AI editor comments, manuscript feedback, draft critique, writing feedback, thesaurus, synonyms, synonym finder, other words, word choice, word swap, synonym menu, custom dictionary, personal dictionary, user dictionary, add to dictionary, ignored words, learned spellings, learned words, words to avoid, house style word list, forget a suggested word, autocorrect, autocorrect options, auto correct, replace as you type, text replacement, automatic corrections, autocorrect exceptions, smart quotes, smart quotes settings, curly quotes, fact check against data, claim checker, data consistency check, check numbers in text, unsupported claims, proofing language, set text language, set proofing language, spelling language, spell check language, do not check spelling here, language of selected text, mixed language text.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the sentence is right, but one word is dull, repeated or not quite it: **Synonym picker (other words for this one)** (`other-words-for-this`). It offers words by meaning and changes only that one. A rewrite would touch the whole passage.
 - If people keep ignoring the same names and trade terms, or a team has words it does not use: **Personal dictionary (my words)** (`my-own-words-list`). Accepted once is accepted for good, and a word to avoid brings its better one along. Add it to underlined corrections.
 - If people make the same slips all day and do not want to press anything: **Autocorrect list and exceptions** (`fixed-while-you-type`). It replaces them by itself from a list they set, and one press takes a change back.
+- If people write about figures from a table, and the table changes: **Fact check against your own data** (`lines-your-data-does-not-back`). It works the sentence out again and shows the cells. A spelling check sees nothing wrong in “doubled”.
+- If one text holds two languages, or codes the checker trips over: **Proofing language for a passage** (`language-of-this-passage`). The passage gets its own language or none, so only real mistakes stay underlined.
 
 ## Compare
 
@@ -34,6 +36,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Autocorrect list and exceptions | A finished word | It changes by itself | Marked words, when you like | None | It gives no facts | Good: field, then list | Medium: undo must stay right |
 | AI text attribution | A mixed text | It records by itself | Passages nobody has checked | Low: adds no text | Yes, for each passage | Good: list under the text | High: origin of every letter |
 | Personal dictionary (my words) | Words you added | You, once per word | The list, now and then | None | It gives no facts | Good: list, then text | Medium: works in every field |
+| Fact check against your own data | Your text and a table | It marks, you press | Each marked claim | Low: figures from your table | Yes, down to the cell | Fine: table under the text | High: understanding claims |
+| Proofing language for a passage | A passage of yours | You, or it offers | That the marks are gone | None | It gives no facts | Good: card at the bottom | Medium: marks must move along |
 
 ## Options
 
@@ -87,6 +91,16 @@ Marks which passages you typed, AI wrote or you pasted, and which nobody has che
 A list you look after: words to accept, words to avoid with a better one, and what was learned. Best for: People who write names, brands or trade terms every day, and teams with words they never use. Avoid when: Writing is rare, or the checker sits in the browser and keeps its own dictionary.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/my-own-words-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/my-own-words-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/my-own-words-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/my-own-words-list.html)
 
+### 11. Fact check against your own data (`lines-your-data-does-not-back`)
+
+Sentences with figures are compared with your table. Wrong ones are marked, with the right figure. Best for: Reports and updates written about a table: sales, enquiries, a study, a budget. Avoid when: The facts come from outside, such as news or law. Then a check with sources is needed.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/lines-your-data-does-not-back.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/lines-your-data-does-not-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/lines-your-data-does-not-back-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/lines-your-data-does-not-back.html)
+
+### 12. Proofing language for a passage (`language-of-this-passage`)
+
+Say which language the words are in, or that they should not be checked at all. Best for: Texts in two languages, quotes, addresses, product codes. Avoid when: Everybody writes in one language. Then a setting for the whole text is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/language-of-this-passage.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/language-of-this-passage.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/language-of-this-passage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/language-of-this-passage.html)
+
 ## Pitfalls
 
 - Writing over somebody's text with no way back. One step with the usual keys, and a visible Undo for phones.
@@ -103,6 +117,8 @@ A list you look after: words to accept, words to avoid with a better one, and wh
 - Synonyms in one long list. “Quiet” with little noise and “quiet” with few people are two different choices.
 - An “Add to dictionary” with no list behind it. A slip added once is then accepted for ever and nobody can find it.
 - Autocorrect that changes a word again after somebody changed it back.
+- A fact check that calls a sentence wrong because the table is silent about it. Say “not in the table”.
+- Foreign words added one by one to the dictionary. Give the passage its language instead.
 
 ## Test results
 
@@ -133,6 +149,6 @@ Goals:
 
 ## Often used with it
 
-[Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Fields for hard-to-type things](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md), [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md)
+[Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Fields for hard-to-type things](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md), [Checks for AI-made text and pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md), [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=writing-help. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.json

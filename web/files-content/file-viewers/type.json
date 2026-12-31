@@ -3,7 +3,7 @@
   "name": "File viewers, galleries and players",
   "section": "files-content",
   "job": "Let someone look closely at a picture, document or recording without downloading it.",
-  "summary": "Photos, galleries, PDFs to read, mark and arrange, building drawings, medical scans, books, sheets, sound.",
+  "summary": "Photos, huge pictures, galleries, PDFs to read, mark and arrange, drawings, medical scans, books, sheets, sound.",
   "usefulness": 62,
   "aka": [
     "lightbox",
@@ -86,7 +86,15 @@
     "CT viewer",
     "MRI viewer",
     "radiology viewer",
-    "scan viewer"
+    "scan viewer",
+    "deep zoom",
+    "gigapixel viewer",
+    "tiled image viewer",
+    "slide microscope viewer",
+    "whole slide viewer",
+    "microscope slide viewer",
+    "digital pathology",
+    "zoomable picture"
   ],
   "tags": [
     "photos",
@@ -124,7 +132,11 @@
     "medical",
     "radiology",
     "ct",
-    "mri"
+    "mri",
+    "tiles",
+    "microscope",
+    "overview",
+    "scale bar"
   ],
   "decide": [
     {
@@ -201,6 +213,11 @@
       "if": "The file is a CT or MRI scan",
       "use": "medical-scan-slices",
       "because": "One flat picture shows a single layer. Slices, contrast and an older scan show the rest."
+    },
+    {
+      "if": "One picture is so large that it cannot be loaded whole: a slide, a map, a painting",
+      "use": "zoom-into-a-huge-picture",
+      "because": "Only the part in view is fetched, and the overview shows where you are. Not tested yet."
     }
   ],
   "compare": {
@@ -332,6 +349,14 @@
         "No, needs the window",
         "Fair: a first look",
         "High, or a library"
+      ],
+      "zoom-into-a-huge-picture": [
+        "One picture of many gigabytes",
+        "Drag, or press a mark",
+        "Strongest: steps up to 40×",
+        "No, needs the window",
+        "Good: pinch and overview",
+        "High, or a library"
       ]
     }
   },
@@ -363,7 +388,8 @@
     "Showing the first 1,000 rows of a data file without saying that there are more.",
     "A mark so dark that nobody can read the page, or only in a margin that is cut off in a second.",
     "Opening an old version of a plan without saying so.",
-    "A detail that opens on its sheet with no way back to the same spot on the plan."
+    "A detail that opens on its sheet with no way back to the same spot on the plan.",
+    "A huge picture without an overview. After three zooms nobody knows where they are."
   ],
   "usedIn": [
     "file-managers",
@@ -712,6 +738,30 @@
       "url": "https://en.wikipedia.org/wiki/Hounsfield_scale",
       "publisher": "Wikipedia",
       "howUsed": "Density of air, fat, water, soft parts and bone for the drawn example.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "OpenSeadragon",
+      "url": "https://openseadragon.github.io/",
+      "publisher": "OpenSeadragon",
+      "howUsed": "Viewer for pictures of very high resolution, loaded as tiles.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Digital pathology",
+      "url": "https://en.wikipedia.org/wiki/Digital_pathology",
+      "publisher": "Wikipedia",
+      "howUsed": "A slide is stored in several resolutions, and only the needed part is loaded.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "First steps",
+      "url": "https://qupath.readthedocs.io/en/stable/docs/starting/first_steps.html",
+      "publisher": "QuPath",
+      "howUsed": "Magnification in the toolbar, a scale bar that follows it, and an overview to move around.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2541,6 +2591,109 @@
       "width": "full",
       "apps": [
         "health"
+      ]
+    },
+    {
+      "id": "zoom-into-a-huge-picture",
+      "name": "Zoom into a huge picture",
+      "usefulness": 36,
+      "idea": "A picture far too large to load is shown in tiles, from the whole down to the smallest detail.",
+      "bestFor": "Microscope slides, scanned maps, paintings, satellite and factory pictures.",
+      "avoidWhen": "The picture fits on two or three screens. A normal zoom is simpler.",
+      "tradeoffs": {
+        "gains": [
+          "Opens at once, whatever the size",
+          "You never lose the place: the small overview shows it",
+          "A scale bar and fixed steps make sizes comparable"
+        ],
+        "costs": [
+          "The picture has to be cut into tiles first",
+          "Needs a connection, or tiles stored beforehand"
+        ]
+      },
+      "seenIn": [
+        "OpenSeadragon",
+        "QuPath",
+        "Google Arts & Culture"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The picture over the whole page",
+          "Steps: All, 1×, 2×, 5×, 10×, 20×, 40×, and the present zoom",
+          "A small overview with a frame for the part in view",
+          "A scale bar that follows the zoom",
+          "Marked places as numbers in the picture and as a list"
+        ],
+        "flow": [
+          "It opens on the whole, or on the first marked place",
+          "Turn the wheel, pinch or press twice: it grows where you point",
+          "Drag the picture, or the frame in the overview",
+          "Press a marked place in the list to go there",
+          "Mark a place and say what is there"
+        ],
+        "behaviour": [
+          "A coarse version is shown until the sharp tiles arrive, never an empty square",
+          "Zoom keeps the point under the pointer still",
+          "Each mark keeps its zoom, so others see what you saw",
+          "No connection: what is loaded stays, with Try again",
+          "It stops at the real resolution instead of blowing up pixels"
+        ],
+        "states": [
+          "Default: a marked place at 5×",
+          "Whole slide",
+          "Cells at 40×",
+          "Slow connection: coarse first",
+          "No connection",
+          "No marks yet"
+        ],
+        "keyboard": [
+          "Arrows: move. With Shift nearly a whole screen",
+          "+ and −: one step",
+          "0: the whole picture",
+          "Enter: place a mark in the middle",
+          "Escape: leave marking"
+        ],
+        "phone": "Pinch and drag with a finger. The steps are a row below the title, the marked places stand under the picture.",
+        "a11y": [
+          "The zoom is spoken after each step",
+          "Marks are buttons with their text",
+          "Everything the wheel does can be done with buttons and keys"
+        ],
+        "copy": [
+          "Steps have the names of the field: 10×, not “Zoom level 4”",
+          "The scale bar says 100 µm, not pixels"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Pinch, with the overview in a corner"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same, with a pen for marking"
+        }
+      ],
+      "alternatives": [
+        "picture-in-full",
+        "medical-scan-slices",
+        "maps"
+      ],
+      "states": [
+        "default",
+        "whole-slide",
+        "cells-at-40",
+        "slow-connection",
+        "no-connection",
+        "no-marks"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

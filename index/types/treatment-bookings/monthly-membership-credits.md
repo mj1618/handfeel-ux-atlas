@@ -3,7 +3,7 @@
 
 A box for each month: used, still yours until a date, or coming. Skip a month with one press.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Memberships such as one facial, wash or class a month, where unused ones wait for a while.

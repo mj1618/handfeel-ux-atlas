@@ -3,7 +3,7 @@
 
 One lane per person or team; drag a step to another lane to give it to them.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Processes that go through several teams, and finding where work waits.
@@ -74,3 +74,4 @@ A list from top to bottom with a heading each time the work changes hands. Decis
 - [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Flowchart maker with plus buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/flowchart-maker.md): Press a plus to add the next step; the chart arranges itself, down or across.
 - Alternative to [Process in the standard signs (BPMN)](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/standard-process-drawing.md): Only the signs of BPMN can be placed, mistakes are named, and live counts show where cases wait.
+- Alternative to [Sequence diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/sequence-diagram.md): Who tells whom, and in what order: a column for each, time runs down, arrows go across.

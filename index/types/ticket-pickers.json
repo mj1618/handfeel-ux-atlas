@@ -3,7 +3,7 @@
  "name": "Ticket type and quantity pickers",
  "section": "calendar-booking",
  "job": "Choose which tickets and how many for an event, museum or attraction.",
- "summary": "Choosing ticket types and numbers before paying: counters, entry times, levels, codes, groups, passes and names.",
+ "summary": "Choosing tickets before paying: counters, entry times, levels, codes, groups, passes, names and set-menu dinners.",
  "usefulness": 52,
  "aka": [
   "ticket selector",
@@ -33,7 +33,14 @@
   "ten-visit card",
   "punch card",
   "visits left",
-  "pass or single ticket"
+  "pass or single ticket",
+  "prepaid dining",
+  "prepaid dinner ticket",
+  "ticketed dining",
+  "tasting menu booking",
+  "set menu booking",
+  "chef’s table booking",
+  "wine pairing add-on"
  ],
  "tags": [
   "tickets",
@@ -42,7 +49,9 @@
   "booking",
   "codes",
   "presale",
-  "season pass"
+  "season pass",
+  "restaurant",
+  "set menu"
  ],
  "decide": [
   {
@@ -79,6 +88,11 @@
    "if": "People may come again, and you sell a pass or a card for several visits",
    "use": "single-or-season-pass",
    "because": "It says from which visit the pass is cheaper, and later how many visits are left."
+  },
+  {
+   "if": "A ticket is a seat at a dinner with a set menu, and the price depends on the evening",
+   "use": "set-menu-paid-ahead",
+   "because": "Evening, time, drinks and diets are settled and paid at once, so nobody waits for a bill."
   }
  ],
  "compare": {
@@ -138,6 +152,13 @@
     "Easy, all together",
     "Yes, when it saves",
     "People guess their visits"
+   ],
+   "set-menu-paid-ahead": [
+    "How many guests, then the evening",
+    "2 and a diet",
+    "One menu, own diets",
+    "Yes, matched drinks",
+    "Plans change after paying"
    ]
   }
  },
@@ -151,7 +172,10 @@
   "Pay what you can: a price field in the row",
   "Places left shown only when there are ten or fewer",
   "A donation row before paying",
-  "A discount from a code as its own line in the total"
+  "A discount from a code as its own line in the total",
+  "A deposit now and the rest at the table",
+  "Two set menus to choose from, such as five or eight courses",
+  "A gift or a cake for a birthday as one more row"
  ],
  "pitfalls": [
   "Prices without the fee, and a higher total at the end. Show the price people will pay from the start.",
@@ -166,7 +190,9 @@
   "Concession tickets without a word about who gets them and what to bring.",
   "\"Invalid code\" for everything. Say if it has ended, has not started or is used up.",
   "A code whose limit shows only after paying is tried.",
-  "“Pays for itself after a few visits” without the number. Say from which visit."
+  "“Pays for itself after a few visits” without the number. Say from which visit.",
+  "A paid dinner ticket without a word about what happens when plans change. Say until when it can move, and that it can be passed on.",
+  "Asking for diets at the table. The kitchen has to know days before."
  ],
  "usedIn": [
   "event-pages",
@@ -276,6 +302,22 @@
    "url": "https://help.daysmartrecreation.com/en/articles/9301442-passes",
    "publisher": "DaySmart Recreation",
    "howUsed": "Passes with a number of uses: what remains shows in the cart and on the profile.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Acadia transitions to new ticketing system",
+   "url": "https://www.fsrmagazine.com/industry-news/acadia-transitions-new-ticketing-system/",
+   "publisher": "FSR magazine",
+   "howUsed": "Menu, wine pairing and payment before the visit, with prices by weekday and time",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "The French Laundry, Single Thread, Meadowood switch to Tock prepaid reservations",
+   "url": "https://www.northbaybusinessjournal.com/article/industry-news/the-french-laundry-single-thread-meadowood-switch-to-tock-prepaid-reserva/",
+   "publisher": "North Bay Business Journal",
+   "howUsed": "Dinners prepaid like tickets",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -521,7 +563,12 @@
    "apps": [
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "ticket-pickers/set-menu-paid-ahead",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/ticket-pickers/date-and-time-first.html",
    "preview": "web/calendar-booking/ticket-pickers/previews/date-and-time-first.jpg",
    "previewSize": [
@@ -1167,15 +1214,133 @@
     620
    ],
    "previewPhone": "web/calendar-booking/ticket-pickers/previews/single-or-season-pass-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "set-menu-paid-ahead",
+   "name": "Dinner ticket: set menu paid ahead",
+   "usefulness": 28,
+   "idea": "Choose guests, evening and time of a set menu, add drinks and diets, and pay it all now.",
+   "bestFor": "Set menus, chef’s tables, wine dinners and festival dinners with few seats.",
+   "avoidWhen": "Guests choose from a card. Then book a table and take a deposit at most.",
+   "tradeoffs": {
+    "gains": [
+     "Empty tables cost the kitchen nothing",
+     "No bill at the end of the evening",
+     "Quiet evenings can cost less, so people move there",
+     "The kitchen knows numbers and diets days before"
+    ],
+    "costs": [
+     "People pay long before they eat",
+     "A changed plan needs clear rules",
+     "A full evening needs a waiting list"
+    ]
+   },
+   "seenIn": [
+    "Tock",
+    "Acadia",
+    "The French Laundry",
+    "SingleThread"
+   ],
+   "spec": {
+    "anatomy": [
+     "Guests: one counter, 1 to 8",
+     "Evenings: a grid of two weeks. Each shows weekday, date and the price for one guest, or Full",
+     "Times of that evening, each with its own price and the seats left when there are fewer than 5",
+     "The menu in one line, opens to all courses",
+     "Drinks to go with it: matched wines, matched drinks without alcohol, each with a price and a counter",
+     "One field for each guest: what they do not eat",
+     "Summary: evening and time, courses, drinks, diets, Pay now, and At the table $0.00"
+    ],
+    "flow": [
+     "Set how many guests. Evenings without room for them turn to Full.",
+     "Press an evening. Its times appear, and the price in the summary follows.",
+     "Press a time. An early table costs less.",
+     "Add drinks and diets, or leave them.",
+     "Press Buy 2 dinner tickets. The ticket says what was paid and that nothing is left to pay."
+    ],
+    "behaviour": [
+     "Guests come first, because they decide which evenings are free",
+     "Price for one guest = price of the evening, less $10 for the 5:30 table",
+     "Friday $128, Saturday $138, all other evenings $98. Service and tax are in it",
+     "More guests than seats at the chosen time: the time is taken back, and that is said aloud",
+     "Together never more matched drinks than guests. Fewer guests take drinks away again",
+     "A diet says which course changes. One the menu cannot do is refused at that guest, with the nearest that works",
+     "Full evening: join the list, or two evenings beside it with their price",
+     "After paying: change the evening up to 3 days before, pay or get back the difference, or pass the ticket on by link"
+    ],
+    "states": [
+     "Default: an evening is chosen, no time yet",
+     "chosen: time, drinks and one diet",
+     "sold-out-evening: waiting list and the evenings beside it",
+     "diet-not-possible: said at the guest, and the button names it",
+     "paid: the ticket, $0.00 at the table, what can still change"
+    ],
+    "keyboard": [
+     "Tab: guests, evenings, times, menu, drinks, diets, button",
+     "Enter or Space: choose an evening or a time",
+     "Up and Down in a counter: one more, one fewer"
+    ],
+    "phone": "One column. Evenings stay seven across with small prices. Pay now and the button stand in a bar at the bottom.",
+    "a11y": [
+     "Each evening is a button named with its full date and price, or \"no table for 2\"",
+     "The total is read out when it changes",
+     "The button is never dead: pressed too early it goes to what is missing"
+    ],
+    "copy": [
+     "Pay now / At the table $0.00, always both",
+     "Buy 2 dinner tickets, not Reserve",
+     "We cannot cook this menu vegan. Vegetarian works."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same steps in one column, the ticket goes to the wallet"
+    },
+    {
+     "formFactor": "counter",
+     "ref": "",
+     "how": "The host finds the ticket by name and sees diets and drinks already paid"
+    }
+   ],
+   "alternatives": [
+    "date-and-time-first",
+    "ticket-levels-as-cards",
+    "booking-forms",
+    "booking-extras"
+   ],
+   "states": [
+    "default",
+    "chosen",
+    "sold-out-evening",
+    "diet-not-possible",
+    "paid"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "booking",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/ticket-pickers/set-menu-paid-ahead.html",
+   "preview": "web/calendar-booking/ticket-pickers/previews/set-menu-paid-ahead.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/calendar-booking/ticket-pickers/previews/set-menu-paid-ahead-phone.jpg"
   }
  ],
  "linkedFrom": [
+  "point-of-sale",
   "seat-maps",
   "group-bookings",
   "small-marks",
   "traveller-details",
-  "queues-check-in",
-  "mobile-tickets"
+  "queues-check-in"
  ],
  "path": "web/calendar-booking/ticket-pickers",
  "doc": "index/types/ticket-pickers.md",

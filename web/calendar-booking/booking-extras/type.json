@@ -3,7 +3,7 @@
   "name": "Booking payment, extras and rules",
   "section": "calendar-booking",
   "job": "Add what a booking needs beside the time: how, with what, what it costs and what a late change costs.",
-  "summary": "Deposit or full payment, a card held for no-shows, add-ons, in person or video, and the cancellation policy.",
+  "summary": "Deposit or full payment, card for no-shows, add-ons, in person or video, stops to get on and off, cancellation policy.",
   "usefulness": 47,
   "aka": [
     "booking deposit",
@@ -20,7 +20,14 @@
     "no-show fee",
     "deposit rules",
     "card hold",
-    "booking policy"
+    "booking policy",
+    "boarding point",
+    "dropping point",
+    "drop-off point",
+    "pick-up stop",
+    "boarding stop picker",
+    "coach stop choice",
+    "bus stop selection"
   ],
   "tags": [
     "booking",
@@ -65,6 +72,11 @@
       "if": "You are building the business side, where the rules are set",
       "use": "cancellation-policy-editor",
       "because": "Steps, card or deposit are set beside the exact words clients will read."
+    },
+    {
+      "if": "The trip has several stops in the same town",
+      "use": "where-you-get-on-and-off",
+      "because": "The stop decides when to leave home. Time and distance stand beside each other, before the seat."
     }
   ],
   "compare": {
@@ -124,6 +136,13 @@
         "Set once",
         "Read and save",
         "Rules nobody can explain"
+      ],
+      "where-you-get-on-and-off": [
+        "Traveller",
+        "Nothing, but sets the price",
+        "Before the seat",
+        "3",
+        "The wrong stop on the day"
       ]
     }
   },
@@ -149,7 +168,8 @@
     "Changing the visit type and silently dropping the time that was chosen.",
     "Asking for a phone number for a video call, or for an address for a phone call.",
     "New rules that apply to old bookings.",
-    "A deposit that is smaller than the fee, so the rest has to be chased by hand."
+    "A deposit that is smaller than the fee, so the rest has to be chased by hand.",
+    "Taking the first stop for granted. People wait at the station they know while the coach leaves from another one."
   ],
   "usedIn": [
     "slot-pickers",
@@ -164,7 +184,9 @@
     "payment-fields",
     "my-bookings-pages",
     "event-editors",
-    "choice-lists"
+    "choice-lists",
+    "seat-maps",
+    "airline-train-and-bus-websites"
   ],
   "sources": [
     {
@@ -229,6 +251,30 @@
       "publisher": "Chekin",
       "howUsed": "Offers a few days before arrival, with the full price, until when, and only when it is really free. Basis for extras after booking.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "redBus app page",
+      "url": "https://apps.apple.com/app/id733712604",
+      "publisher": "redBus",
+      "howUsed": "The order of the steps: coach, seat, boarding and dropping points, passengers, payment.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Bus booking",
+      "url": "https://www.abhibus.com/online-bus/booking",
+      "publisher": "AbhiBus",
+      "howUsed": "Lists of boarding points and dropping points for each town as a part of booking.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Delhi to Amritsar bus guide",
+      "url": "https://www.zingbus.com/blog/delhi-to-amritsar-by-bus-route-fare-travel-guide/",
+      "publisher": "zingbus",
+      "howUsed": "The boarding point changes the length of the trip, and the exact place has to be checked on the ticket.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -992,6 +1038,112 @@
         "booking",
         "health",
         "commerce"
+      ]
+    },
+    {
+      "id": "where-you-get-on-and-off",
+      "name": "Where you get on and off",
+      "usefulness": 36,
+      "idea": "Two lists of stops, one for each town, each with its time and distance from you.",
+      "bestFor": "Coaches, shuttles, tours and airport buses with several stops in the same town.",
+      "avoidWhen": "There is one stop at each end: write it on the ticket and ask nothing.",
+      "tradeoffs": {
+        "gains": [
+          "People see the real start and end before they pay",
+          "The nearest stop is marked, the earliest is not taken for it",
+          "A stop that is not served says so"
+        ],
+        "costs": [
+          "One more needed step in the booking",
+          "Distances need an address"
+        ]
+      },
+      "seenIn": [
+        "redBus",
+        "AbhiBus"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title “Where do you get on and off?”, the coach, the day, the towns",
+          "Order: along the route, or nearest first",
+          "Get on in Melbourne: distance from which address, then the stops on a line, each with time, name, exact place, distance, and what it costs less",
+          "Get off in Ballarat: the same",
+          "Panel: on, off, when to be there, time on the road, price, Choose a seat"
+        ],
+        "flow": [
+          "The stops stand in the order of the route. The nearest one is marked.",
+          "Choose where to get on: time, price and “Be there by” appear in the panel.",
+          "Choose where to get off: the time on the road is counted.",
+          "Press Choose a seat. The next page only has seats that are free all the way between the two.",
+          "Change the stops leads back with both choices kept."
+        ],
+        "behaviour": [
+          "Nothing is chosen beforehand: a stop taken without looking is a missed coach. Only if a town has one stop is it set.",
+          "Pressing the button too early marks the list that is open and goes there.",
+          "Exact place under the name: bay, street, what it is beside. Stations have several.",
+          "A stop that is not served that day stays in the list, switched off, with the reason.",
+          "Stops that only happen when booked say so.",
+          "A stop further along that costs less shows the difference, not another full price.",
+          "Distance is from a saved address and can be switched. Without an address the column goes and nothing is marked nearest.",
+          "Be there 10 minutes before."
+        ],
+        "states": [
+          "nothing chosen (default)",
+          "chosen",
+          "only one stop at the end",
+          "no address: no distances",
+          "button pressed too early"
+        ],
+        "keyboard": [
+          "Arrows: from stop to stop",
+          "Tab: order, address, first list, address, second list, button"
+        ],
+        "phone": "One list after the other. A chosen town folds to its one stop with Choose another stop, and the next list comes into view. Price and button stay at the bottom.",
+        "a11y": [
+          "Two groups of radio buttons, named “Get on in Melbourne” and “Get off in Ballarat”",
+          "Each stop reads time, name, place, distance",
+          "The line of the route is decoration"
+        ],
+        "copy": [
+          "“Get on” and “Get off”, not “Boarding point” and “Dropping point”",
+          "“Not served on 5 January: road works”",
+          "“$2 less”, not a second price"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same lists; on the day the map leads to the stop"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The time and the stop, and a tap when it is time to leave"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "At the station: getting on is set, only the other end is asked"
+        }
+      ],
+      "alternatives": [
+        "seat-maps/seat-map",
+        "travel-search-forms/full-form-with-trip-type",
+        "booking-extras/visit-type-cards"
+      ],
+      "states": [
+        "default",
+        "chosen",
+        "only-one-stop",
+        "no-address",
+        "nothing-chosen"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "booking"
       ]
     }
   ]

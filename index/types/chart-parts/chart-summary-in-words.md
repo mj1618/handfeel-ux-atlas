@@ -3,7 +3,7 @@
 
 Two sentences say what the chart shows; press a figure to see its bars light up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports for people who do not study charts, emails, and anybody who uses a screen reader

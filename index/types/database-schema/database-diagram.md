@@ -3,7 +3,7 @@
 
 Tables as boxes, links as lines; press a table for its fields and links in words.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New colleagues, planning a report, and finding out what a change touches.

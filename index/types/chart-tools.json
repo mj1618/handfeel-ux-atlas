@@ -3,7 +3,7 @@
  "name": "Chart tools and marks",
  "section": "charts",
  "job": "Change how a chart is read, and see what is unusual in it.",
- "summary": "Toolbar, amount or share, measure menu, unusual days, legend with values, usual range.",
+ "summary": "Toolbar, amount or share, measure menu, unusual days, level changes, legend with values, usual range.",
  "usefulness": 39,
  "aka": [
   "chart toolbar",
@@ -20,7 +20,16 @@
   "confidence band",
   "expand chart",
   "focus mode",
-  "chart in focus"
+  "chart in focus",
+  "run chart",
+  "change point marker",
+  "change point detection",
+  "trend shift",
+  "level shift",
+  "step change",
+  "improvement chart",
+  "median line chart",
+  "before and after chart"
  ],
  "tags": [
   "chart",
@@ -29,7 +38,10 @@
   "anomaly",
   "legend",
   "baseline",
-  "full screen"
+  "full screen",
+  "median",
+  "change point",
+  "quality"
  ],
  "decide": [
   {
@@ -66,6 +78,11 @@
    "if": "Small charts on a dashboard need a closer look or a meeting room",
    "use": "full-screen-chart",
    "because": "The page stays calm, and one press gives a chart the whole screen."
+  },
+  {
+   "if": "You changed something, or suspect it, and ask if the figures run higher or lower since",
+   "use": "where-the-level-changed",
+   "because": "It finds the week, draws a middle line for each stretch and says the difference in words."
   }
  ],
  "compare": {
@@ -133,6 +150,14 @@
     "Nothing more",
     "Yes",
     "Can be turned sideways"
+   ],
+   "where-the-level-changed": [
+    "Since when is it different?",
+    "A card",
+    "A mark to move",
+    "12 values or more",
+    "Yes",
+    "Card below"
    ]
   }
  },
@@ -145,7 +170,10 @@
   "Marks as dots, triangles or numbers",
   "More columns in the legend: change, median, share",
   "A band from the last 4, 8 or 12 weeks",
-  "Full screen as a dialog with a rim or edge to edge"
+  "Full screen as a dialog with a rim or edge to edge",
+  "Average instead of middle value for the lines",
+  "Limits above and below the line, when there are 20 values or more",
+  "A mark set by hand for a known day"
  ],
  "pitfalls": [
   "Tools that exist only on hover: a finger and a keyboard never find them",
@@ -159,7 +187,9 @@
   "Rows of the legend that change places while somebody points at the chart",
   "A band from three days of data",
   "A band that is widened by the very day it should show as odd",
-  "A full screen that forgets where people were on the page, or that Back does not close"
+  "A full screen that forgets where people were on the page, or that Back does not close",
+  "One line of best fit through a jump. It shows a slow change that never happened.",
+  "Calling two or three good weeks a change."
  ],
  "usedIn": [
   "dashboards",
@@ -239,6 +269,38 @@
    "url": "https://learn.microsoft.com/en-us/power-bi/consumer/end-user-focus",
    "publisher": "Microsoft",
    "howUsed": "Focus mode for one chart and full screen for the page, and how to leave them.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Run chart",
+   "url": "https://en.wikipedia.org/wiki/Run_chart",
+   "publisher": "Wikipedia",
+   "howUsed": "Values in time order with a median line, to find shifts",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Run chart rules",
+   "url": "https://saferbirth.org/wp-content/uploads/Run-Chart-Rules.pdf",
+   "publisher": "Safer Births",
+   "howUsed": "6 or more in a row on one side of the median, 8 or more with over 20 points; values on the median do not count",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Run charts",
+   "url": "https://cf.son.umaryland.edu/NRSG795/V2/module11/subtopic4.htm",
+   "publisher": "University of Maryland School of Nursing",
+   "howUsed": "A shift is six or more points in a row above or below the line",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Change point aggregation",
+   "url": "https://www.elastic.co/docs/reference/aggregations/search-aggregations-change-point-aggregation",
+   "publisher": "Elastic",
+   "howUsed": "Kinds of change: step, trend, spike, dip, none",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -577,6 +639,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "chart-tools/where-the-level-changed",
+     "as": "alternative"
+    },
     {
      "ref": "sharing-charts/comment-on-a-data-point",
      "as": "alternative"
@@ -925,7 +991,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "chart-tools/where-the-level-changed",
+     "as": "alternative"
+    }
+   ],
    "path": "web/charts/chart-tools/normal-range-behind-a-line.html",
    "preview": "web/charts/chart-tools/previews/normal-range-behind-a-line.jpg",
    "previewSize": [
@@ -1045,6 +1116,123 @@
     680
    ],
    "previewPhone": "web/charts/chart-tools/previews/full-screen-chart-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "where-the-level-changed",
+   "name": "Where the level changed (run chart)",
+   "usefulness": 32,
+   "idea": "A middle line for each stretch, a mark where it jumps, and the difference in words.",
+   "bestFor": "Weekly or monthly figures before and after a change: a new supplier, price or rule.",
+   "avoidWhen": "The figures climb slowly, or follow the season. Then a jump is the wrong picture.",
+   "tradeoffs": {
+    "gains": [
+     "Answers \"did it help?\" with a date and a number",
+     "Works with 12 values, without limits or statistics to explain",
+     "The old line goes on as dots, so the gain stays visible"
+    ],
+    "costs": [
+     "Finds jumps, not slow drifts",
+     "Shows when, never why",
+     "Needs six weeks after a change before it can say so"
+    ]
+   },
+   "seenIn": [
+    "Kibana"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title, unit and number of weeks. Right: the measure, and Mark changes or One middle line",
+     "Points joined by a thin line",
+     "A strong level line for each stretch at its middle value, with the value written at its start",
+     "The old level goes on as a dotted line",
+     "At each change a dashed upright line with a mark on top: From 5 Oct",
+     "Beside it one card for each change: difference, before and after, how sure, and What happened?"
+    ],
+    "flow": [
+     "The change is marked when the chart opens.",
+     "Read the card: 1.4 days faster, 4.7 days before, 3.3 days from 5 Oct.",
+     "Write what happened. The note stays with the mark.",
+     "You know the day better? Drag the mark. Lines and words follow at once.",
+     "One middle line shows the plain run chart: one line for all, and the longest row on one side."
+    ],
+    "behaviour": [
+     "Middle value (median), not the average, so one odd week does not move the line",
+     "A change counts when enough values in a row lie on the far side of the old line: 6, or 8 when there are more than 20 values",
+     "A value on the line itself neither counts nor breaks the row",
+     "The mark goes where two middle lines fit best, with at least 6 values on each side. Each side is then searched again",
+     "Fewer than 12 values: no search, and the card says how many are missing",
+     "A mark can be moved to 2 values from its neighbour. The page then says that you moved it",
+     "Colour does not say good or bad: the words say faster, slower, more or fewer",
+     "Zero stays on the scale"
+    ],
+    "states": [
+     "Default: one change",
+     "one-middle-line: the plain run chart",
+     "two-changes: up, then down again",
+     "no-change: said in words, with the longest row",
+     "too-few-weeks: 7 of 12"
+    ],
+    "keyboard": [
+     "Tab: measure, buttons, each mark, each note",
+     "Left and Right on a mark: one week earlier or later"
+    ],
+    "phone": "The cards stand under the chart. Marks that would touch stand in two rows.",
+    "a11y": [
+     "Each mark is a slider that says its week",
+     "The cards hold everything as text, so the picture is not needed",
+     "Lines differ by dots and strength, not only by colour"
+    ],
+    "copy": [
+     "1.4 days faster, not −29.8%",
+     "12 of 12 weeks since then are under the old middle",
+     "Too early to say"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "One line: 1.4 days faster since 5 October"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "The same chart by hand: count the points on one side of the line"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Says when it changed, and from what to what"
+    }
+   ],
+   "alternatives": [
+    "anomaly-markers",
+    "normal-range-behind-a-line",
+    "chart-parts/shaded-periods",
+    "trend-charts"
+   ],
+   "states": [
+    "default",
+    "one-middle-line",
+    "two-changes",
+    "no-change",
+    "too-few-weeks"
+   ],
+   "height": 480,
+   "width": "container",
+   "apps": [
+    "analytics",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/chart-tools/where-the-level-changed.html",
+   "preview": "web/charts/chart-tools/previews/where-the-level-changed.jpg",
+   "previewSize": [
+    1024,
+    502
+   ],
+   "previewPhone": "web/charts/chart-tools/previews/where-the-level-changed-phone.jpg"
   }
  ],
  "created": "2026-12-31",

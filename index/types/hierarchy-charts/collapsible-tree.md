@@ -3,7 +3,7 @@
 
 Branches open to the right when you press them and close again.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Deep or large structures that people walk through: categories, accounts, folders, parts lists, reasons.
@@ -82,4 +82,5 @@ Under 860 px the levels are indented instead of standing in columns. Rows are 44
 - [Tree diagram, top down](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/tree-diagram.md): Boxes joined by lines: the total on top, its parts below, all figures written out.
 - [Tree table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
 - [Mind map](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/mind-map.md) in Diagram editors: One idea in the middle. Tab adds a branch, Enter one beside it, and the map arranges itself.
+- Alternative to [Family tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/family-tree.md): One person in the middle, parents above, children below. Press anybody to put them in the middle.
 - Alternative to [Radial tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/radial-tree.md): A tree in the round: the root in the middle, all ends on the outer circle.

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change who is sharp along the clip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; } main { max-width: 1040px; margin: 0 auto; }
+  .film { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); aspect-ratio: 16 / 9; max-height: 480px; margin: 0 auto; max-width: 853px; touch-action: manipulation; } .film svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .film > button { position: absolute; border: 0; background: none; padding: 0; cursor: pointer; } .film .far { inset: 0; width: 100%; height: 100%; } .film .far:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+  .face { translate: -50% -50%; width: 14%; aspect-ratio: 1; min-width: 44px; z-index: 2; --k: oklch(0.99 0 0); filter: drop-shadow(0 0 2px oklch(0.2 0 0 / .8)); } .face::before { content: ""; position: absolute; inset: 6%; border-radius: 10px; border: 2px dashed var(--k); } .face.is-sharp { --k: oklch(0.88 0.17 95); } .face.is-sharp::before { border: 3px solid var(--k); } .face:hover::before { border-style: solid; } .face:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+  .face span { position: absolute; left: 50%; top: 100%; translate: -50% -2px; padding: 1px 8px; border-radius: var(--r-sm); background: oklch(0.2 0 0); color: oklch(0.99 0 0); font: 500 13px/20px var(--font-ui); white-space: nowrap; } .face.is-sharp span { background: oklch(0.88 0.17 95); color: oklch(0.2 0 0); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; } .bar .ui-num { min-width: 112px; } .bar .end { margin-left: auto; display: flex; align-items: center; gap: 8px 12px; } .bar .end .ui-range { width: 120px; }
+  .line { position: relative; margin: 0 10px; user-select: none; -webkit-user-select: none; touch-action: pan-y; } .strip { display: flex; height: 60px; border-radius: var(--r-md) var(--r-md) 0 0; overflow: hidden; pointer-events: none; } .strip svg { flex: 1 1 0; min-width: 0; height: 100%; display: block; }
+  .track { position: relative; height: 56px; border: 1px solid var(--line); border-radius: 0 0 var(--r-md) var(--r-md); background: var(--surface); }
+  .part { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 8px 0 24px; overflow: hidden; font-size: var(--fs-13); font-weight: 500; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; border-right: 0; } .part:nth-child(even) { background: var(--wash-1); } .part.is-now { background: var(--wash-accent); } .part i { position: absolute; bottom: 0; height: 4px; background: var(--warn); }
+  .pt { position: absolute; z-index: 4; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; padding: 0; background: none; cursor: grab; touch-action: none; } .pt::before { content: ""; position: absolute; inset: 14px; rotate: 45deg; border: 2px solid var(--text); background: var(--surface); } .pt.is-mine::before { background: var(--primary); border-color: var(--primary); } .pt.is-on::before { box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 40%, var(--surface)); } .pt:focus-visible { outline: none; } .pt:focus-visible::before { outline: 2px solid var(--accent); outline-offset: 5px; } .pt.is-first { cursor: default; }
+  .head { position: absolute; z-index: 6; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1px var(--surface); pointer-events: none; }
+  .note { margin: 12px 10px 0; min-height: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: var(--fs-14); } .note p { margin: 0; } .note .ui-icon { display: inline-block; vertical-align: -3px; } .face.is-near:not(.is-sharp) span { display: none; } .key { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); } .key::before { content: ""; width: 9px; height: 9px; rotate: 45deg; border: 2px solid var(--text); } .key.is-mine::before { background: var(--primary); border-color: var(--primary); }
+  @media (max-width: 859px) { body { padding: 12px 16px 24px; } .bar .end { margin-left: 0; width: 100%; } .bar .end .ui-range { flex: 1; width: auto; } .face { width: 20%; } .face:not(.is-sharp) span { display: none; } .part { padding: 0 4px 0 20px; font-size: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Who is sharp in the clip “Ride”</h1>
+  <div class="film" id="film"><svg id="far" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bg-ride"/></svg><svg id="mid" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg id="near" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <button class="far" type="button" data-who="far" aria-label="Make the street sharp"></button><button class="face" type="button" data-who="mid"><span>Walker</span></button><button class="face" type="button" data-who="near"><span>Courier</span></button></div>
+  <div class="bar"><button class="ui-btn ui-btn--icon" data-play type="button" aria-label="Play"></button><span class="ui-num ui-muted" id="at"></span><button class="ui-btn ui-btn--ghost" id="del" type="button"><i data-ui-icon="trash"></i>Delete point</button><button class="ui-btn ui-btn--ghost" id="auto" type="button">As recorded</button>
+    <span class="end"><label for="blur">Blur of the rest</label><input class="ui-range" type="range" id="blur" min="0" max="100" value="60"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z"><i data-ui-icon="undo"></i></button></span></div>
+  <div class="line" id="line"><div class="strip" id="strip"></div><div class="track" id="track" role="group" aria-label="Who is sharp, along the clip"></div><div class="head" id="head"></div></div>
+  <div class="note" id="note"></div>
+</main>
+<script>
+/* ---- the film: three clips, drawn for any moment of what was recorded. Nothing here belongs to the control. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, p) => a + (b - a) * p, part = (t, a, b) => { const p = clamp((t - a) / (b - a)); return p * p * (3 - 2 * p); };
+const CLIPS = { pack: { name: 'Packing', len: 6 }, ride: { name: 'Ride', len: 8 }, door: { name: 'Delivery', len: 6 } };
+const K = (l, c, h) => `oklch(${l} ${c} ${h})`;
+const INK = K(.27, .03, 265), CARD = K(.74, .085, 70), CARD2 = K(.66, .09, 65), TAPE = K(.88, .05, 85), PAPER = K(.985, .004, 90), SEA = K(.43, .07, 215), BRASS = K(.72, .1, 85);
+const seg = (a, b, w, c) => `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+function limb(a, b, l1, l2, w, c1, c2, bend) { /* two bones from a to b */
+  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.min(Math.hypot(dx, dy), l1 + l2 - .5) || 1, q = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)) * bend, g = Math.atan2(dy, dx) + q, k = [a[0] + l1 * Math.cos(g), a[1] + l1 * Math.sin(g)];
+  return `<path d="M${a[0]} ${a[1]}L${k[0].toFixed(1)} ${k[1].toFixed(1)}L${b[0]} ${b[1]}" fill="none" stroke="${c1}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${b[0]}" cy="${b[1]}" r="${w * .56}" fill="${c2}"/>`; }
+const parcel = (x, y, w, h) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="3" fill="${CARD}"/><rect x="${w * .42}" width="${w * .16}" height="${h}" fill="${TAPE}"/><rect x="${w * .08}" y="${h * .5}" width="${w * .3}" height="${h * .34}" fill="${PAPER}"/></g>`;
+function head(x, y, o) { const s = o.turn || 0; return `<g transform="translate(${x} ${y})">${o.bun ? `<circle cx="${-s * 22}" cy="-34" r="15" fill="${o.hair}"/>` : ''}${o.long ? `<path d="M-37-6c0-46 74-46 74 0v52q-37 12-74 0z" fill="${o.hair}"/>` : ''}<rect x="-11" y="20" width="22" height="26" fill="${o.skin2}"/><ellipse rx="29" ry="33" fill="${o.skin}"/><path d="M-32 2c-6-52 70-52 64 0-6-16-18-22-34-22s-26 8-30 22z" fill="${o.hair}"/><circle cx="${-10 + s * 9}" cy="2" r="3.2" fill="${INK}"/><circle cx="${11 + s * 9}" cy="2" r="3.2" fill="${INK}"/><path d="M${-8 + s * 9} 15q9 ${o.smile ? 10 : 4} 18 0" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/></g>`; }
+function figure(x, y, k, o) { /* somebody standing or walking; y is the ground */
+  const w = o.walk === undefined ? null : Math.sin(o.walk), hips = [[-13, -150], [13, -150]], feet = w === null ? [[-16, -6], [16, -6]] : [[w * 40, -6 - Math.max(0, Math.cos(o.walk)) * 12], [-w * 40, -6 - Math.max(0, -Math.cos(o.walk)) * 12]];
+  const arm = (i, h) => limb([i ? 31 : -31, -268], h, 62, 60, 21, o.top, o.skin, i ? 1 : -1), hands = o.hands || [[-40 - (w || 0) * 22, -158], [40 + (w || 0) * 22, -158]];
+  return `<g transform="translate(${x.toFixed(1)} ${y}) scale(${k})">${hips.map((h, i) => limb(h, feet[i], 74, 74, 25, o.legs, o.legs, -1) + `<path d="M${feet[i][0] - 14} ${feet[i][1] + 6}h${o.face < 0 ? 28 : 34}v-13h-28z" fill="${INK}"/>`).join('')}${o.under || ''}<path d="M-42-258q2-30 42-30t42 30l-4 118h-76z" fill="${o.top}"/>${o.apron ? `<path d="M-26-246h52l8 110h-68z" fill="${o.apron}"/>` : ''}${head(0, -326, o)}${o.mid || ''}${arm(0, hands[0])}${arm(1, hands[1])}${o.over || ''}</g>`; }
+const RUTH = { skin: K(.72, .07, 55), skin2: K(.64, .07, 50), hair: K(.33, .06, 40), top: K(.93, .02, 90), legs: K(.42, .05, 260), apron: SEA, bun: true, smile: true };
+const COURIER = { skin: K(.55, .07, 50), skin2: K(.48, .07, 45), hair: K(.24, .02, 40), top: K(.68, .15, 55), legs: K(.33, .03, 265), smile: true };
+const BUYER = { skin: K(.78, .05, 60), skin2: K(.7, .055, 55), hair: K(.5, .1, 45), top: K(.55, .1, 330), legs: K(.4, .04, 250), long: true, smile: true };
+const WALKER = { skin: K(.74, .06, 60), skin2: K(.66, .06, 55), hair: K(.8, .02, 90), top: K(.42, .08, 150), legs: K(.5, .03, 75) };
+/* the ride: where rider and walker are, 0 to 1280 across the picture */
+const riderX = t => 130 + 128 * t + 26 * Math.sin(t * .9), walkerX = t => 1120 - 88 * t;
+const helmet = (x, y) => `<path d="M${x - 33} ${y - 4}c0-46 66-46 68-2l8 5q-38-9-76-3z" fill="${PAPER}"/><path d="M${x - 14} ${y - 35}q17-7 32 1M${x - 25} ${y - 22}q26-12 52 2" stroke="${K(.68, .15, 55)}" stroke-width="5" fill="none"/>`;
+function rider(t) {
+  const x = riderX(t), a = x / 34, wheel = cx => `<g transform="translate(${cx} -46) rotate(${(x / 46 * 57.3).toFixed(1)})"><circle r="44" fill="none" stroke="${INK}" stroke-width="7"/><path d="M0-42V42M-42 0H42M-30-30L30 30M-30 30L30-30" stroke="${K(.7, .01, 265)}" stroke-width="2"/></g>`;
+  const foot = p => [Math.round(-2 + 19 * Math.cos(a + p)), Math.round(-50 + 19 * Math.sin(a + p))], wave = part(t, 3.2, 3.7) * (1 - part(t, 4.9, 5.4)), hand = [mix(80, 96, wave), mix(-146, -282 + 10 * Math.sin(t * 14), wave)], leg = (p, c) => limb([-30, -140], foot(p), 58, 57, 22, c, INK, -1);
+  return `<g transform="translate(${x.toFixed(1)} 650) scale(1.2)"><ellipse cy="2" rx="128" ry="8" fill="${INK}" opacity=".22"/>${wheel(-80)}${wheel(80)}${leg(Math.PI, K(.27, .03, 265))}<path d="M-80-46L-4-50 58-122-36-120ZM-4-50L-40-134M80-46L56-138l26-8" fill="none" stroke="${SEA}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M-60-140h42" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M-134-128h72M-124-128L-84-52" stroke="${INK}" stroke-width="5"/>${parcel(-140, -196, 80, 66)}${leg(0, COURIER.legs)}<path d="M-46-138q-8-60 34-98 26-10 38 14-6 48-36 88z" fill="${COURIER.top}"/>${head(26, -262, { ...COURIER, turn: 1 })}${helmet(24, -268)}${limb([12, -216], hand, 48, 46, 19, K(.62, .15, 52), COURIER.skin, wave > .5 ? -1 : 1)}</g>`; }
+const walker = t => `<ellipse cx="${walkerX(t).toFixed(1)}" cy="548" rx="42" ry="6" fill="${INK}" opacity=".2"/>` + figure(walkerX(t), 546, .74, { ...WALKER, walk: t * 5, face: -1, turn: -1 });
+const MOVING = {
+  pack(t) {
+    const low = part(t, .6, 1.7), shut = part(t, 2, 2.9), tape = part(t, 3.1, 4), label = part(t, 4.3, 4.6), ly = mix(236, 470, low);
+    const lamp = `<g transform="translate(640 ${ly.toFixed(1)})"><path d="M-6 80h12v130H-6z" fill="${BRASS}"/><path d="M-46 210q46-18 92 0v12h-92z" fill="${SEA}"/><path d="M-44 0h88l30 96q-74 16-148 0z" fill="${K(.52, .08, 210)}"/><path d="M-44 0h88l3 9h-94z" fill="${BRASS}"/></g>`;
+    const h = low < 1 ? [[640 - 66, ly + 90], [640 + 66, ly + 90]] : shut < 1 ? [[mix(500, 580, shut), mix(400, 418, shut)], [mix(780, 700, shut), mix(400, 418, shut)]] : t < 4.1 ? [[500, 440], [mix(520, 770, tape), 430]] : [[500, 440], [mix(690, 720, label) - 60 * label, mix(430, 520, label)]];
+    const hand = p => [(p[0] - 640) / 1.75, (p[1] - 790) / 1.75], flap = s => `<path d="M${640 + s * 190} 430L${640 + s * mix(290, 2, shut)} ${mix(370, 428, shut)}" stroke="${CARD2}" stroke-width="12" stroke-linecap="round"/>`;
+    return figure(640, 790, 1.75, { ...RUTH, hands: h.map(hand).map(p => p.map(v => Math.round(v))), mid: '' }) + (low < 1 ? lamp : '') + `<ellipse cx="640" cy="640" rx="230" ry="14" fill="${INK}" opacity=".22"/><path d="M450 430h380v208H450z" fill="${CARD}"/><path d="M780 430h50v208h-50z" fill="${CARD2}" opacity=".5"/>${flap(-1)}${flap(1)}<rect x="450" y="424" width="${380 * tape}" height="26" fill="${TAPE}"/>` + (label ? `<g transform="translate(560 ${mix(400, 486, label)}) scale(${mix(1.3, 1, label)})" opacity="${label}"><rect width="170" height="110" rx="4" fill="${PAPER}"/><path d="M16 24h86M16 42h64M16 58h74" stroke="${INK}" stroke-width="7"/><path d="M16 78v20M24 78v20M30 78v20M42 78v20M48 78v20M60 78v20M66 78v20M76 78v20M88 78v20M96 78v20M108 78v20" stroke="${INK}" stroke-width="4"/><circle cx="138" cy="34" r="16" fill="${SEA}"/></g>` : ''); },
+  ride: t => walker(t) + rider(t),
+  door(t) {
+    const open = part(t, .3, 1.3), give = part(t, 2, 3.2), bye = part(t, 4.1, 4.5), px = mix(545, 735, give), py = 420;
+    const c = [mix(520, 560, give) - 60 * part(t, 3.2, 3.8), 440], hc = (p, x) => [Math.round((p[0] - x) / 1.42), Math.round((p[1] - 690) / 1.42)];
+    const wave = [450 + 14 * Math.sin(t * 12), 210];
+    return `<rect x="640" y="130" width="250" height="520" fill="${K(.86, .06, 80)}"/><path d="M640 650h250l-40-70H690z" fill="${K(.6, .06, 60)}"/><rect x="700" y="210" width="70" height="90" fill="${K(.7, .06, 200)}"/>` + (open > .15 ? figure(790, 660, 1.3, { ...BUYER, turn: -1, hands: give > .02 ? [[Math.round((px + 6 - 790) / 1.3), -186], [Math.round((px + 110 - 790) / 1.3), -186]] : [[-40, -158], [40, -158]] }) : '') +
+      `<g transform="translate(890 0) scale(${mix(-1, -.16, open)} 1)"><rect y="130" width="250" height="520" fill="${K(.5, .1, 25)}"/><rect x="34" y="170" width="182" height="190" rx="4" fill="${K(.42, .09, 25)}"/><rect x="34" y="400" width="182" height="200" rx="4" fill="${K(.42, .09, 25)}"/><circle cx="222" cy="400" r="10" fill="${BRASS}"/></g>` +
+      figure(450, 694, 1.42, { ...COURIER, turn: 1, hands: [hc([c[0] - 26, 452], 450), bye ? hc([mix(c[0], wave[0] + 70, bye), mix(c[1], wave[1], bye)], 450) : hc([c[0] + 40, 452], 450)] }).replace('</g></g>', '</g></g>') + parcel(px, py - 40, 118, 92); } };
+function windows(x, y, n, m, w, h, gx, gy) { let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) s += `<rect x="${x + i * gx}" y="${y + j * gy}" width="${w}" height="${h}" rx="2" fill="${K(.55 + (i + j) % 2 * .06, .04, 235)}" stroke="${PAPER}" stroke-width="6"/><path d="M${x + i * gx + w / 2} ${y + j * gy}v${h}" stroke="${PAPER}" stroke-width="4"/>`; return s; }
+const house = (x, w, top, c, d, n) => `<rect x="${x}" y="${top}" width="${w}" height="${490 - top}" fill="${c}"/><rect x="${x - 4}" y="${top - 14}" width="${w + 8}" height="18" fill="${PAPER}" opacity=".8"/>${windows(x + 26, top + 34, n, 2, 44, 70, (w - 96) / Math.max(1, n - 1), 112)}<rect x="${x + w / 2 - 28}" y="394" width="56" height="96" rx="3" fill="${d}"/>`;
+const tree = (x, s) => `<g transform="translate(${x} 520) scale(${s})"><path d="M-7 0h14l-3-150h-8z" fill="${K(.45, .05, 60)}"/><circle cy="-190" r="66" fill="${K(.6, .1, 140)}"/><circle cx="-42" cy="-150" r="44" fill="${K(.56, .1, 142)}"/><circle cx="42" cy="-156" r="48" fill="${K(.64, .1, 136)}"/></g>`;
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="${K(.82, .06, 235)}"/><stop offset="1" stop-color="${K(.95, .03, 85)}"/></linearGradient><linearGradient id="wall" x2="1" y2=".4"><stop stop-color="${K(.93, .02, 85)}"/><stop offset="1" stop-color="${K(.84, .025, 80)}"/></linearGradient>
+<g id="bg-ride"><rect width="1280" height="720" fill="url(#sky)"/>${house(-20, 210, 130, K(.8, .06, 70), SEA, 2)}${house(190, 250, 90, K(.72, .08, 40), K(.35, .05, 150), 3)}${house(440, 200, 150, K(.88, .03, 95), K(.5, .1, 25), 2)}${house(640, 240, 110, K(.7, .05, 220), K(.86, .06, 85), 3)}${house(880, 200, 140, K(.82, .06, 20), INK, 2)}${house(1080, 230, 100, K(.78, .06, 110), SEA, 2)}<rect y="488" width="1280" height="70" fill="${K(.86, .012, 80)}"/><rect y="556" width="1280" height="12" fill="${K(.74, .012, 80)}"/><rect y="568" width="1280" height="152" fill="${K(.55, .012, 265)}"/><path d="M-20 690h1320" stroke="${PAPER}" stroke-width="8" stroke-dasharray="90 70"/>${tree(180, .95)}${tree(872, 1.05)}</g>
+<g id="bg-pack"><rect width="1280" height="720" fill="url(#wall)"/><path d="M120 250h300M880 250h300" stroke="${K(.6, .06, 60)}" stroke-width="14"/>${parcel(150, 166, 100, 78)}${parcel(262, 186, 70, 58)}${parcel(910, 176, 84, 68)}<rect x="1010" y="150" width="60" height="94" fill="${K(.7, .06, 200)}"/><rect x="1080" y="174" width="70" height="70" rx="35" fill="${K(.78, .08, 60)}"/></g><g id="fg-pack"><rect y="600" width="1280" height="120" fill="${K(.68, .07, 65)}"/><rect y="600" width="1280" height="8" fill="${K(.8, .06, 75)}"/></g>
+<g id="bg-door"><rect width="1280" height="720" fill="${K(.88, .03, 95)}"/><path d="M0 100h1280M0 220h1280M0 340h1280M0 460h1280M0 580h1280" stroke="${K(.83, .03, 95)}" stroke-width="5"/>${windows(60, 170, 1, 1, 210, 260, 0, 0)}<rect x="40" y="430" width="250" height="18" fill="${PAPER}"/><rect x="616" y="106" width="298" height="560" fill="${PAPER}"/><rect y="664" width="1280" height="56" fill="${K(.7, .015, 80)}"/><g transform="translate(1060 664)"><path d="M-50-90h100l-14 90h-72z" fill="${K(.6, .1, 40)}"/><path d="M0-90q-80-60-60-150 50 40 60 130 0-120 50-180 40 100-30 200z" fill="${K(.55, .1, 145)}"/></g></g></defs></svg>`);
+/** What the camera saw in clip `id` at second `t`, as SVG markup, 1280 by 720. */
+function pic(id, t) { t = clamp(t, 0, CLIPS[id].len); const m = MOVING[id](t); return id === 'pack' ? `<use href="#bg-pack"/>${m.replace('<ellipse cx="640" cy="640"', '<use href="#fg-pack"/><ellipse cx="640" cy="640"')}` : `<use href="#bg-${id}"/>${m}`; }
+const still = (id, t, box = '0 0 1280 720') => `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pic(id, t)}</svg>`;
+const secs = (s, d = 1) => (Math.round(s * 10 ** d) / 10 ** d).toFixed(d) + ' s', times = v => (Math.round(v * 100) / 100) + '×';
+/* ---- playing: from 0 to len() seconds of the finished film ---- */
+const clock = s => { s = Math.round(s * 10) / 10; const m = Math.floor(s / 60); return m + ':' + (s - m * 60).toFixed(1).padStart(4, '0'); };
+function player(len, draw) {
+  let last = 0, drawn = 0, end = null; const at = $('#at');
+  const p = { u: 0, on: false,
+    face() { $$('[data-play]').forEach(b => { b.innerHTML = ui.icon(p.on ? 'pause' : 'play'); b.setAttribute('aria-label', p.on ? 'Pause' : 'Play'); }); },
+    to(u) { p.u = clamp(u, 0, len()); draw(p.u); if (at) at.textContent = clock(p.u) + ' of ' + clock(len()); },
+    play(a, b) { if (a !== undefined) p.to(a); else if (p.u >= len() - .05) p.to(0); end = b === undefined ? null : b; last = performance.now(); if (!p.on) { p.on = true; requestAnimationFrame(run); } p.face(); },
+    pause() { p.on = false; p.face(); }, toggle() { p.on ? p.pause() : p.play(); } };
+  function run(now) { if (!p.on) return; const stop = Math.min(len(), end === null ? 1e9 : end); let u = p.u + Math.max(0, now - last) / 1000; last = now; if (u >= stop) { p.to(stop); return p.pause(); } p.u = u; if (now - drawn > 30) { drawn = now; p.to(u); } requestAnimationFrame(run); }
+  $$('[data-play]').forEach(b => { b.onclick = p.toggle; });
+  document.addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('input, textarea, button, select, dialog, [role=button], [popover]')) { e.preventDefault(); p.toggle(); } });
+  p.face(); return p;
+}
+/* one step back at a time */
+function history(get, put) { const past = [], b = $('#undo'), h = { keep() { const s = JSON.stringify(get()); if (past[past.length - 1] !== s) past.push(s); b.disabled = false; }, back() { if (!past.length) return; const s = past.pop(); b.disabled = !past.length; put(JSON.parse(s)); ui.say('Undone'); } }; b.disabled = true; b.onclick = h.back; return h; }
+
+/* ---- the control: points in time. From each one on, one of three is sharp ---- */
+const LEN = CLIPS.ride.len, NAME = { near: 'Courier', mid: 'Walker', far: 'Street' }, SOFT = .5;
+const REC = () => [{ t: 0, who: 'near' }, { t: 5.6, who: 'mid' }], pt = (t, who) => ({ t, who, mine: true });
+let pts = REC(), on = 0, drag = null;
+if (ui.state === 'default') pts = [{ t: 0, who: 'near' }, pt(2.4, 'mid'), pt(4.1, 'near')]; if (ui.state === 'one-hides-the-other') pts = [{ t: 0, who: 'near' }, pt(3, 'mid')]; if (ui.state === 'on-the-street') pts = [{ t: 0, who: 'near' }, pt(3.2, 'far')];
+const lastAt = t => { let i = 0; while (i < pts.length - 1 && pts[i + 1].t <= t + .001) i++; return i; };
+/* how sharp each of the three is at t, 0 to 1. The change begins at the point and takes half a second */
+function sharp(t) { const i = lastAt(t), p = i ? part(t, pts[i].t, pts[i].t + SOFT) : 1, o = { near: 0, mid: 0, far: 0 }; o[pts[i].who] += p; if (i) o[pts[i - 1].who] += 1 - p; return o; }
+const deep = { near: { mid: .65, far: 1 }, mid: { near: .8, far: .5 }, far: { near: 1, mid: .5 } };
+const at2 = { near: t => [riderX(t) + 31, 336], mid: t => [walkerX(t), 305] };
+/* the courier rides in front of the walker: for this long the walker cannot be seen */
+const hidden = (() => { let a = null, b = 0; for (let t = 0; t <= LEN; t += .05) if (Math.abs(at2.near(t)[0] - at2.mid(t)[0]) < 66) { a ??= t; b = t; } return [a, b]; })();
+function show(t) {
+  $('#mid').innerHTML = walker(t); $('#near').innerHTML = rider(t); const s = sharp(t), max = +$('#blur').value / 100 * $('#film').clientWidth * .011, i = lastAt(t), now = pts[i].who;
+  for (const k of ['near', 'mid', 'far']) { let b = 0; for (const f of ['near', 'mid', 'far']) if (f !== k) b += s[f] * deep[f][k]; $('#' + k).style.filter = b * max > .15 ? `blur(${(b * max).toFixed(2)}px)` : ''; }
+  for (const f of $$('.face')) { const [x, y] = at2[f.dataset.who](t); f.style.left = x / 12.8 + '%'; f.style.top = y / 7.2 + '%'; const is = f.dataset.who === now; f.classList.toggle('is-sharp', is); f.classList.toggle('is-near', Math.abs(at2.near(t)[0] - at2.mid(t)[0]) < 170); f.style.zIndex = is ? 3 : 2; f.setAttribute('aria-pressed', is); f.setAttribute('aria-label', is ? `${NAME[f.dataset.who]}, sharp now` : `Make ${NAME[f.dataset.who].toLowerCase()} sharp from here`); }
+  $('#head').style.left = t / LEN * 100 + '%'; $$('.part').forEach((b, n) => b.classList.toggle('is-now', n === i)); }
+const P = player(() => LEN, show), H = history(() => pts, s => { pts = s; on = Math.min(on, pts.length - 1); draw(); P.to(P.u); });
+$('#strip').innerHTML = [...Array(innerWidth < 640 ? 6 : 12)].map((_, j, a) => still('ride', LEN * (j + .5) / a.length)).join('');
+function draw() { const foc = $('#track').contains(document.activeElement);
+  $('#track').innerHTML = pts.map((p, i) => { const e = pts[i + 1]?.t ?? LEN, a = Math.max(p.t, hidden[0]), b = Math.min(e, hidden[1]); return `<div class="part" style="left:${p.t / LEN * 100}%;width:${(e - p.t) / LEN * 100}%">${NAME[p.who]}${p.who === 'mid' && b > a ? `<i style="left:${(a - p.t) / (e - p.t) * 100}%;width:${(b - a) / (e - p.t) * 100}%"></i>` : ''}</div>`; }).join('') + pts.map((p, i) => `<button type="button" class="pt${p.mine ? ' is-mine' : ''}${i === on ? ' is-on' : ''}${i ? '' : ' is-first'}" data-i="${i}" role="slider" aria-label="${NAME[p.who]} sharp from here" aria-valuemin="0" aria-valuemax="${LEN}" aria-valuenow="${p.t.toFixed(1)}" aria-valuetext="${secs(p.t)}, ${p.mine ? 'set by you' : 'set by the camera'}" style="left:${p.t / LEN * 100}%"></button>`).join('');
+  if (foc) $(`.pt[data-i="${on}"]`)?.focus({ preventScroll: true }); $('#del').disabled = !on; $('#auto').disabled = JSON.stringify(pts) === JSON.stringify(REC());
+  const lost = pts.some((p, i) => p.who === 'mid' && p.t < hidden[0] && (pts[i + 1]?.t ?? LEN) > hidden[1]);
+  $('#note').innerHTML = lost ? `<p>${ui.icon('alert', 'sm')} <b>The courier rides in front of the walker</b> from ${secs(hidden[0])} to ${secs(hidden[1])}.</p><button class="ui-btn ui-btn--sm" type="button" id="fix">Courier sharp there</button>` : '<span class="key is-mine">Set by you</span><span class="key">Set by the camera</span>'; }
+/* a press on somebody: a point here, or the point that is here already changes. Two equal ones in a row become one */
+function set(who, t = Math.round(P.u * 10) / 10) { const i = lastAt(t); if (pts[i].who === who) { ui.toast(`${NAME[who]} is sharp here already`, { replace: true }); return; }
+  H.keep(); if (Math.abs(pts[i].t - t) < .3) pts[i] = { ...pts[i], who, mine: true }; else if (pts[i + 1] && pts[i + 1].t - t < .3) pts[i + 1] = { ...pts[i + 1], t, who, mine: true }; else pts.push(pt(t, who));
+  pts.sort((a, b) => a.t - b.t); pts = pts.filter((p, n) => !n || p.who !== pts[n - 1].who); on = lastAt(t); draw(); P.to(P.u); ui.say(`${NAME[who]} is sharp from ${secs(t)}`); }
+$('#film').onclick = e => { const b = e.target.closest('[data-who]'); if (!b) return; const was = P.on; set(b.dataset.who); if (!was) { const t = P.u; P.play(t, Math.min(LEN, t + SOFT + .1)); } };
+function del(i) { if (!i) return; H.keep(); pts.splice(i, 1); pts = pts.filter((p, n) => !n || p.who !== pts[n - 1].who); on = Math.min(i - 1, pts.length - 1); draw(); P.to(P.u); ui.say('Point deleted'); }
+$('#del').onclick = () => del(on); $('#auto').onclick = () => { H.keep(); pts = REC(); on = 0; draw(); P.to(P.u); ui.toast('Back to what the camera chose', { action: 'Undo', onAction: H.back }); };
+$('#blur').oninput = () => show(P.u); $('#note').onclick = e => { if (e.target.closest('#fix')) { const u = P.u; H.keep(); const a = Math.round((hidden[0] - .3) * 10) / 10, b = Math.round((hidden[1] + .1) * 10) / 10; pts.push(pt(a, 'near'), pt(b, 'mid')); pts.sort((x, y) => x.t - y.t); on = lastAt(a); draw(); P.to(u); P.play(a - .5, b + 1); } };
+const L = $('#line'), time = e => { const r = L.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width) * LEN; };
+const move = (i, t) => { if (i) pts[i] = { ...pts[i], t: Math.round(clamp(t, pts[i - 1].t + .3, (pts[i + 1]?.t ?? LEN) - .3) * 20) / 20, mine: true }; };
+L.addEventListener('pointerdown', e => { if (e.button) return; const b = e.target.closest('.pt'); P.pause(); L.setPointerCapture(e.pointerId); if (!b) { drag = { scrub: true }; return P.to(time(e)); } e.preventDefault(); on = +b.dataset.i; drag = { d: pts[on].t - time(e), x: e.clientX }; draw(); $(`.pt[data-i="${on}"]`).focus({ preventScroll: true }); P.to(pts[on].t + (on ? SOFT : 0)); });
+L.addEventListener('pointermove', e => { if (!drag) return; if (drag.scrub) return P.to(time(e)); if (!drag.go) { if (!on || Math.abs(e.clientX - drag.x) < 3) return; drag.go = true; H.keep(); } move(on, time(e) + drag.d); draw(); P.to(pts[on].t); });
+const drop = () => { if (drag?.go) ui.say(secs(pts[on].t)); drag = null; }; L.addEventListener('pointerup', drop); L.addEventListener('pointercancel', drop);
+$('#track').addEventListener('focusin', e => { const b = e.target.closest('.pt'); if (b && +b.dataset.i !== on && !drag) { on = +b.dataset.i; draw(); P.pause(); P.to(pts[on].t + (on ? SOFT : 0)); } });
+$('#track').addEventListener('keydown', e => { const b = e.target.closest('.pt'), d = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1 }[e.key]; if (!b) return; if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); return del(on); } if (d && on) { e.preventDefault(); if (!e.repeat) H.keep(); move(on, pts[on].t + d * (e.shiftKey ? .5 : .1)); draw(); P.to(pts[on].t); } });
+document.addEventListener('keydown', e => { const w = { 1: 'near', 2: 'mid', 3: 'far' }[e.key]; if (w && !e.metaKey && !e.ctrlKey && !e.target.closest('.ui-menu')) set(w); });
+on = pts.length > 1 ? 1 : 0; if (ui.state === 'no-blur') $('#blur').value = 0; draw(); P.to(ui.state === 'default' ? 3.3 : ui.state === 'one-hides-the-other' ? (hidden[0] + hidden[1]) / 2 : ui.state === 'on-the-street' ? 4.1 : ui.state === 'as-recorded' ? 1.5 : 3.3); addEventListener('resize', () => show(P.u));
+</script>
+</body>
+</html>

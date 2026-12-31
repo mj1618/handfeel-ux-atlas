@@ -3,7 +3,7 @@
 
 One file at its own address: tree beside it, last change on top, and lines you can link to.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites where people read code and send each other the exact lines.

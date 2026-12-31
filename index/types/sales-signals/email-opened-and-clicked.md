@@ -3,7 +3,7 @@
 
 Each email to a customer shows if a link was clicked, or if it was probably opened.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Quotes and offers sent one by one, where the next call depends on whether they were seen.

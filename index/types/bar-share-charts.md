@@ -3,8 +3,8 @@
 
 Let someone compare a handful of things, or see what makes up a whole.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bar-share-charts/pie-and-donut, bar-share-charts/press-a-bar-to-go-deeper, bar-share-charts/top-few-and-the-rest, bar-share-charts/money-in-and-out, bar-share-charts/satisfaction-score, bar-share-charts/marked-part-against-the-rest, bar-share-charts/the-few-that-matter, bar-share-charts/dots-on-a-shared-line, bar-share-charts/shares-round-by-round.
-16 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: bar chart, column chart, bar list, pie chart, donut, stacked bar, grouped bar, clustered column, 100% stacked, proportion bar, bullet chart, budget vs actual, goal line, waterfall, bridge chart, treemap, outliers, pie and donut chart, doughnut chart, ring chart, drill-down chart, drilldown, drill through, interactive bar chart, top N chart, top 10 with others, other bucket, long tail bar, cash flow chart, cash in and out chart, income and expense chart, diverging bar chart, Sankey diagram, NPS chart, net promoter score, CSAT chart, satisfaction gauge, compare selection to baseline, outlier analysis, explain the difference, selection vs rest, scatter plot selection, pareto chart, 80/20 chart, 80-20 rule, cumulative share, dot plot, Cleveland dot plot, dot chart, cap table, capitalization table, equity table, share register, ownership table, share ownership, dilution, funding round.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bar-share-charts/pie-and-donut, bar-share-charts/press-a-bar-to-go-deeper, bar-share-charts/top-few-and-the-rest, bar-share-charts/money-in-and-out, bar-share-charts/satisfaction-score, bar-share-charts/marked-part-against-the-rest, bar-share-charts/the-few-that-matter, bar-share-charts/dots-on-a-shared-line, bar-share-charts/shares-round-by-round, bar-share-charts/packed-bubbles.
+17 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: bar chart, column chart, bar list, pie chart, donut, stacked bar, grouped bar, clustered column, 100% stacked, proportion bar, bullet chart, budget vs actual, goal line, waterfall, bridge chart, treemap, outliers, pie and donut chart, doughnut chart, ring chart, drill-down chart, drilldown, drill through, interactive bar chart, top N chart, top 10 with others, other bucket, long tail bar, cash flow chart, cash in and out chart, income and expense chart, diverging bar chart, Sankey diagram, NPS chart, net promoter score, CSAT chart, satisfaction gauge, compare selection to baseline, outlier analysis, explain the difference, selection vs rest, scatter plot selection, pareto chart, 80/20 chart, 80-20 rule, cumulative share, dot plot, Cleveland dot plot, dot chart, cap table, capitalization table, equity table, share register, ownership table, share ownership, dilution, funding round, packed bubble chart, bubble cloud, circular bubble chart, circle packing, split packed bubbles, bubble groups.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -25,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there are many causes and you want to know which few to work on first: **Pareto chart** (`the-few-that-matter`). The line adds up the share, so “4 of 23 make 80%” can be read and moved.
 - If scores or rates lie close together, for one to three groups: **Dot plot** (`dots-on-a-shared-line`). Dots need no zero, so 91 and 94 can be told apart. For the gap between two values take a dumbbell chart.
 - If you show who owns a company, and what a new investor changes: **Cap table with rounds** (`shares-round-by-round`). One bar per round shows every part shrink, and a planned round can be tried.
+- If there are 20 to 80 things, and you want to show how the same things fall into groups: **Packed bubble chart that regroups** (`packed-bubbles`). Every thing stays one circle and moves, so people can follow it. For exact order take ranked bars.
 
 ## Compare
 
@@ -46,6 +47,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pareto chart | Which few make up most? | Up to about 25 causes | Good, all is listed | Some: the adding line | Numbers, names in the list | Medium |
 | Dot plot | Who is a little better? | Up to 30, three dots each | Very good, also close values | A little: where it starts | Name and values above dots | Low |
 | Cap table with rounds | Who owns how much now? | About 7 owners, 6 rounds | Good, table below | Some: new shares | Name above bar, shorter table | High: needs the share sums |
+| Packed bubble chart that regroups | Which are large, and where do they belong? | 20 to 80 | Poor: areas are hard to judge | Some: area is the value | Groups below one another | High: placing the circles |
 
 ## Options
 
@@ -129,6 +131,11 @@ A dot on a line marks each value, so 91 and 94 are easy to tell apart, also for 
 One bar per round shows who owns how much; try a new round and watch every part shrink. Best for: Founders, finance and investors who follow or plan who owns the company. Avoid when: Ownership never changes: one bar in parts or a pie is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/shares-round-by-round.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/shares-round-by-round.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/shares-round-by-round-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/shares-round-by-round.html)
 
+### 17. Packed bubble chart that regroups (`packed-bubbles`)
+
+One circle for each thing, sized by value. Press a grouping, and the same circles move into groups. Best for: A first look at many things, talks, and showing one set of things from two sides. Avoid when: People need the order or exact differences. Ranked bars do that better.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/packed-bubbles.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/packed-bubbles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/packed-bubbles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/packed-bubbles.html)
+
 ## Pitfalls
 
 - A bar that does not start at zero. Twice as long must mean twice as much. Only steps between two totals may be zoomed, and then it says so.
@@ -147,6 +154,7 @@ One bar per round shows who owns how much; try a new round and watch every part 
 - A bar called "Other" without a number of things in it or a way to open it. It is often the largest one.
 - A satisfaction score without the number of answers. A change of 5 points from 40 answers means nothing.
 - A Pareto line on its own scale. 100% has to be as high as the total, or the line says nothing about the columns.
+- Circles drawn by width instead of area. Twice the value then looks four times as large.
 
 ## Test results
 

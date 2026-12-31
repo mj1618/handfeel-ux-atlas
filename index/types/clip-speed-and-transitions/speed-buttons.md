@@ -3,7 +3,7 @@
 
 One speed for the whole clip: press 0.5×, 1× or 2×, or type how long it should last.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short films made by people who edit now and then: one clip is too slow, or one should be slow motion.

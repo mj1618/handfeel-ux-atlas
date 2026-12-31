@@ -3,7 +3,7 @@
 
 Both sides review each other; neither sees the other’s until both are in or time is up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Markets where both sides choose each other: stays, rides, freelancers, second-hand.
@@ -76,3 +76,4 @@ Your side first, his below it.
 
 - [Write a review](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/write-a-review.md) in Ratings and reviews: Stars, headline, text and photos in one form, with a preview of what others will see.
 - [Multi-criteria rating](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/several-qualities.md) in Ratings and reviews: A short table: rate each named quality from 1 to 5, or say you are not sure.
+- Alternative to [Tell only the company, not the host](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/tell-only-the-company.md): Before the public review, tell only the company what was wrong. The page shows who reads it and who never does.

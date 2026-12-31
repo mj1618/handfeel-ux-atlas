@@ -3,7 +3,7 @@
 
 Open quotes and invoices with their lines, total and button on one page.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Trades, cleaners, repair and other service firms: a quote, a yes, an invoice.

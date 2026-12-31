@@ -3,7 +3,7 @@
 
 The client marks favourites with a heart, sees how many are included, and sends the choice.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photographers and studios who finish only the pictures the client picks.
@@ -83,3 +83,4 @@ Two photos side by side, the bar stays at the bottom. The large view fills the s
 - [Shared files with document requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/shared-files-portal.md): Missing documents on top, each with its own upload box. Shared folders below.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - Alternative to [Photo report from site](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/photo-report.md) in Inspections and safety checklists: Take many photos first, then sort them by area, draw on them, add a note. The report is ready.
+- Alternative to [Selections sheet with allowance](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/choices-within-an-allowance.md): Each choice has an amount included; pick one and see what it costs above or below it.

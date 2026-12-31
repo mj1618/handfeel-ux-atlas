@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser login box</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } h1, h2, p, dl, dd { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .stage { min-height: 100dvh; display: grid; align-content: start; justify-items: center; gap: 16px; padding: 32px 24px 16px; }
+  /* The browser: only a frame, so that the box is seen where it belongs */
+  .win { width: 100%; max-width: 940px; border: 1px solid var(--line-press); border-radius: calc(var(--r-lg) + 4px); overflow: hidden; background: var(--surface); }
+  .bar { display: flex; align-items: center; gap: 4px; padding: 6px 10px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .addr { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 32px; margin-left: 6px; padding: 0 14px; border-radius: 99px; background: var(--surface); font-size: var(--fs-13); } .addr .ui-icon { flex: none; color: var(--text-muted); }
+  .view { position: relative; min-height: 420px; }
+  /* The box of the browser hangs from its bar, above an empty page */
+  .native { position: absolute; inset: 0 0 auto; margin: 0 auto; width: min(448px, calc(100% - 24px)); padding: 24px; border: 1px solid var(--line-press); border-top: 0; border-radius: 0 0 var(--r-lg) var(--r-lg); background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); }
+  .native h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .native h1 + p { margin-top: 2px; overflow-wrap: anywhere; color: var(--text-muted); }
+  .native form { display: grid; gap: 12px; margin-top: 20px; } .native .f { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 12px; } .native .acts { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .native .acts .ui-btn { min-width: 88px; }
+  .bare { padding: 56px 24px; max-width: 560px; margin-inline: auto; display: grid; gap: 12px; justify-items: start; } .bare h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .bare p { color: var(--text-muted); text-wrap: pretty; } .bare .ui-btn { margin-top: 8px; }
+  .site__note { padding: 8px 20px; text-align: center; font-size: var(--fs-13); font-weight: var(--fw-medium); background: color-mix(in oklab, var(--warn) 14%, var(--surface)); }
+  .site__in { max-width: 620px; margin-inline: auto; padding: 32px 24px 40px; } .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); } .site__in h1 { margin: 24px 0 12px; font-size: 24px; line-height: 32px; letter-spacing: -.015em; }
+  .cap { max-width: 640px; min-height: 40px; text-align: center; text-wrap: balance; color: var(--text-muted); } .cap b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .stage { padding: 12px 12px; } .native { padding: 20px 16px 16px; } .native .f { grid-template-columns: minmax(0, 1fr); gap: 4px; } .native .acts .ui-btn { flex: 1; } .addr { padding: 0 12px; margin-left: 2px; } .addr span { white-space: normal; overflow-wrap: anywhere; line-height: 18px; padding: 4px 0; } .win .old { display: none; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="win" role="group" aria-label="A browser window">
+    <div class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon old" type="button" disabled aria-label="Back"><i data-ui-icon="arrow-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="reload" aria-label="Reload this page"><i data-ui-icon="refresh"></i></button><p class="addr"><i data-ui-icon="lock sm"></i><span id="addr"></span></p></div>
+    <div class="view" id="view"></div>
+  </div>
+  <p class="cap" id="cap" role="status"></p>
+  <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="tries">Things to try in this demo</button><div class="ui-menu" id="tries" popover></div>
+</div>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const NAME = 'plainbook', WORD = 'kettle-42', SITE = 'https://staging.plainbook.example', PROXY = 'proxy.northfield.example:3128';
+let who = '', viaProxy = false, tries = 0;
+const say = (html) => { $('#cap').innerHTML = html; };
+/* The box is drawn by the browser: no logo, no link, no error line. A wrong answer brings it back empty. */
+function ask(focus = true) {
+  tries += 1;
+  $('#view').innerHTML = `<div class="native" role="dialog" aria-modal="true" aria-labelledby="nt" aria-describedby="nd"><h1 id="nt">Sign in</h1><p id="nd">${viaProxy ? `The proxy ${PROXY} requires a username and password.` : SITE}</p>
+    <form novalidate><div class="f"><label for="u">Username</label><input class="ui-input" id="u" autocomplete="username" autocapitalize="none" spellcheck="false"></div><div class="f"><label for="p">Password</label><input class="ui-input" id="p" type="password" autocomplete="current-password"></div><div class="acts"><button class="ui-btn" type="button" id="no">Cancel</button><button class="ui-btn ui-btn--primary" id="yes">Sign in</button></div></form></div>`;
+  $('form').onsubmit = (e) => { e.preventDefault(); const ok = $('#u').value === NAME && $('#p').value === WORD; if (ok) { who = NAME; inside(); } else { ask(); wrong(); } };
+  $('#no').onclick = refused;
+  if (focus) $('#u').focus({ preventScroll: true });
+}
+const first = () => say(viaProxy ? 'The network asks, before <b>any</b> site opens.' : 'The page has not loaded yet. The browser asks <b>first</b>.');
+const wrong = () => say('Wrong name or password: the box comes back <b>empty and says nothing</b>.');
+function refused() {
+  $('#view').innerHTML = viaProxy ? `<div class="bare"><h1 tabindex="-1">You are not online yet</h1><p>The network of Northfield Builders lets nobody out without a name and password. Ask the IT desk on extension 220.</p><button class="ui-btn" type="button" data-again>Try again</button></div>`
+    : `<div class="bare"><h1 tabindex="-1">This is the test site of Plainbook</h1><p>It opens only with a name and password. Ask Imogen Karlsson, imogen@plainbook.example.</p><p>Looking for your invoices? Go to www.plainbook.example.</p><button class="ui-btn" type="button" data-again>Try again</button></div>`;
+  say(viaProxy ? 'Cancel shows the page of the proxy.' : 'Cancel shows your 401 page: <b>the only part you can design</b>.'); ui.settle($('#view')); $('h1').focus({ preventScroll: true });
+}
+function inside() {
+  $('#view').innerHTML = `<p class="site__note">${viaProxy ? 'Through the network of Northfield Builders' : 'Test site. Nothing here is real'}</p><div class="site__in"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11h14M9 16h10M9 21h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Plainbook</div><h1 tabindex="-1">Invoice INV-1042</h1><dl class="ui-dl ui-dl--start"><dt>To</dt><dd>Harbour Bakery</dd><dt>Due</dt><dd>15 January 2027</dd><dt>Total</dt><dd class="ui-num">$1,240.00</dd></dl></div>`;
+  say('The browser sends the password by itself now. <b>There is no Sign out</b>: it forgets when all its windows are closed.'); ui.settle($('#view')); $('h1').focus({ preventScroll: true });
+}
+const open = (proxy, focus) => { viaProxy = proxy; who = ''; $('#addr').textContent = proxy ? 'https://www.plainbook.example/invoices/1042' : SITE.slice(8) + '/invoices/1042'; ask(focus); first(); };
+/* Tab stays in the box, Escape is Cancel */
+$('#view').addEventListener('keydown', (e) => { const box = e.target.closest('.native'); if (!box) return; if (e.key === 'Escape') { e.preventDefault(); refused(); } if (e.key === 'Tab') { const all = [...box.querySelectorAll('input, button')], a = all[0], z = all.at(-1); if (e.shiftKey && e.target === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && e.target === z) { e.preventDefault(); a.focus(); } } });
+$('#reload').onclick = () => { if (who) { inside(); say('Reloaded, and nobody was asked: <b>the browser still knows the password</b>.'); } else { ask(); first(); } };
+$('#view').addEventListener('click', (e) => { if (e.target.closest('[data-again]')) { ask(); first(); } });
+const fill = (u, p) => { if (!$('.native')) ask(); $('#u').value = u; $('#p').value = p; $('#yes').focus(); };
+const LIST = [['The right name and password', 'Fills them in. Press Sign in, then reload', () => { if (who) open(viaProxy); fill(NAME, WORD); }], ['A wrong password', 'The box comes back empty', () => { if (who) open(viaProxy); fill(NAME, 'kettle-24'); }], ['Cancel', 'Shows the page behind it', () => { who = ''; refused(); }], ['Close the browser and come back', 'The only way to sign out', () => open(viaProxy)], ['The proxy of a company network', 'Asks before any site opens', () => open(true)], ['The test site', 'Back to the start', () => open(false)]];
+$('#tries').innerHTML = LIST.map(([a, b], i) => `<button class="ui-menu__item" data-try="${i}"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span></button>`).join('');
+$('#tries').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) { ui.hide($('#tries')); setTimeout(LIST[b.dataset.try][2], 60); } });
+document.addEventListener('ui:state', () => { const s = ui.state; open(s === 'proxy', true); if (s === 'wrong') { ask(); wrong(); } if (s === 'cancelled') refused(); if (s === 'signed-in') { who = NAME; inside(); } });
+</script>
+</body>
+</html>

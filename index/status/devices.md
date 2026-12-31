@@ -500,7 +500,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Resume navigation prompt `resume-navigation-prompt` | component | 21 | mapped |  | 0 of 0 | Offers to restart an unfinished trip |
 | Scan as you shop handset `scan-as-you-shop-handset` | screen | 21 | built | `baskets` | 1 of 1 | Handheld list with running total |
 | Shop floor terminal `shop-floor-terminal` | screen | 21 | reviewed | `kanban-on-panel` | 0 of 3 | Current job, start, stop, count, scrap |
-| Sliding panel set `sliding-panel-set` | layout | 21 | mapped |  | 0 of 0 | Lists slide left as you go deeper, parent stays visible |
+| Sliding panel set `sliding-panel-set` | layout | 21 | built | `list-and-detail` | 1 of 1 | Lists slide left as you go deeper, parent stays visible |
 | Surround view camera `surround-view-camera` | screen | 21 | mapped |  | 0 of 0 | Car seen from above with camera switches |
 | Time text on a watch `time-text-on-a-watch` | element | 21 | mapped |  | 0 of 3 | Clock kept at the top edge of every watch screen |
 | Truck driver hours log `truck-driver-hours-log` | screen | 21 | mapped |  | 0 of 3 | Drive, on duty, rest with time left |
@@ -544,7 +544,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Terminal file picker `terminal-file-picker` | component | 20 | mapped |  | 0 of 0 | Move folders and choose a file |
 | Terminal tabs in an app `terminal-tabs-in-an-app` | component | 20 | mapped |  | 0 of 0 | Row of names switched by keys |
 | Trip computer `trip-computer` | component | 20 | mapped |  | 0 of 3 | Distance, time, average use, with reset |
-| Two-pane file manager `two-pane-file-manager` | page | 20 | mapped |  | 0 of 3 | Copy between two lists with function keys |
+| Two-pane file manager `two-pane-file-manager` | page | 20 | reviewed | `file-managers` | 3 of 3 | Copy between two lists with function keys |
 | Virtual keyboard in space `virtual-keyboard-in-space` | component | 20 | mapped |  | 0 of 4 | Floating keys for poke or ray |
 | Watch alarm `watch-alarm` | screen | 20 | mapped |  | 0 of 0 | Set, see and silence an alarm on the wrist |
 | Watch setup by camera pairing `watch-setup-by-camera-pairing` | flow | 20 | mapped |  | 0 of 3 | Phone scans a pattern or code on the watch to pair |
@@ -574,11 +574,11 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Haptic turn guidance `haptic-turn-guidance` | component | 19 | mapped |  | 0 of 0 | Different taps for left, right and arrived |
 | Hold position message `hold-position-message` | component | 19 | mapped |  | 0 of 0 | Tells place and wait time |
 | Machine state banner `machine-state-banner` | component | 19 | built | `equipment-status` | 1 of 1 | Large word and colour with since when |
-| Many processes in one window `many-processes-in-one-window` | screen | 19 | mapped |  | 0 of 0 | Several running commands with a list, a log each and restart keys |
+| Many processes in one window `many-processes-in-one-window` | screen | 19 | built | `browser-ide` | 1 of 1 | Several running commands with a list, a log each and restart keys |
 | Order list at a machine `order-list-at-a-machine` | component | 19 | reviewed | `stacked-lists-on-panel` | 0 of 0 | Turn a knob to an order, press, and check it beside the list |
-| Page turn zones `page-turn-zones` | component | 19 | mapped |  | 0 of 3 | Invisible areas for next, back and menu |
-| Process mimic `process-mimic` | screen | 19 | mapped |  | 0 of 6 | Drawing of tanks, pipes and valves with live values |
-| Production counter `production-counter` | component | 19 | mapped |  | 0 of 0 | Planned, made, behind, scrap |
+| Page turn zones `page-turn-zones` | component | 19 | built | `article-pages` | 1 of 4 | Invisible areas for next, back and menu |
+| Process mimic `process-mimic` | screen | 19 | built | `equipment-status` | 1 of 7 | Drawing of tanks, pipes and valves with live values |
+| Production counter `production-counter` | component | 19 | built | `production-dashboards` | 1 of 1 | Planned, made, behind, scrap |
 | Reserved train choice `reserved-train-choice` | flow | 19 | mapped |  | 0 of 2 | Date, time, train, seat |
 | Return a parcel at a kiosk `return-a-parcel-at-a-kiosk` | flow | 19 | built | `sending-parcels` | 1 of 1 | Scan the return code, print the label, drop it in |
 | Shortcut cheat sheet `shortcut-cheat-sheet` | screen | 19 | reviewed | `popovers-tooltips` | 1 of 1 | Common commands with examples |

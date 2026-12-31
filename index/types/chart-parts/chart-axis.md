@@ -3,7 +3,7 @@
 
 Round numbers up the side and only as many dates as fit, starting at zero or not.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every line and bar chart that has no value on each point
@@ -83,3 +83,4 @@ The same steps, every second month named. The two switches stand under the title
 - [Log scale switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/log-scale.md): A switch makes each step ten times the last, so small and large lines can be compared.
 - [Value labels on the bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/value-labels.md) in Chart legends, tooltips and goal lines: The number stands on each bar, so nobody has to point or read a scale.
 - [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- Alternative to [Broken axis for one giant bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/broken-axis.md): Only the giant bar is cut, with a clear mark. Press the cut to see the true proportions.

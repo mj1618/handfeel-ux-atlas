@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D print in progress</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, figure, ul { margin: 0; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 1120px; margin-inline: auto; gap: var(--sp-5); }
+.hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2) var(--sp-4); } .hd h1 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .hd > div { min-width: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .cols > * { min-width: 0; }
+.cam { position: relative; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: color-mix(in oklab, var(--text) 12%, var(--surface)); } .cam svg { display: block; width: 100%; aspect-ratio: 4 / 3; } .cam.bad { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); }
+.cam .w { fill: color-mix(in oklab, var(--text) 7%, var(--surface)); } .cam .fr { fill: color-mix(in oklab, var(--text) 62%, var(--surface)); } .cam .rod { fill: color-mix(in oklab, var(--text) 38%, var(--surface)); } .cam .bed { fill: color-mix(in oklab, var(--text) 48%, var(--surface)); } .cam .hot { fill: var(--text); } .cam .part { fill: var(--c1); } .cam .side { fill: color-mix(in oklab, var(--c1) 72%, var(--text)); } .cam .ghost { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--surface)); stroke-dasharray: 4 4; } .cam .lay { stroke: color-mix(in oklab, var(--c1) 70%, var(--text)); stroke-width: .8; opacity: .55; } .cam .mess { fill: none; stroke: var(--c1); stroke-width: 3; stroke-linecap: round; }
+.cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px var(--sp-4); padding-top: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .cap .live::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--bad); }
+.job { display: grid; gap: var(--sp-5); }
+.left { font: var(--fw-strong) 44px/52px var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-wrap: balance; } .left.bad { color: var(--bad); font-size: 32px; line-height: 40px; }
+.pg { display: grid; gap: 8px; } .pg .ui-spread { font-variant-numeric: tabular-nums; }
+.vals { border-top: 1px solid var(--line); } .vals div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .vals dt { color: var(--text-muted); } .vals dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; } .vals .hot { color: var(--bad); font-weight: var(--fw-strong); } dl { margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .left { font-size: 36px; line-height: 44px; } .acts .ui-btn { flex: 1 1 auto; min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="hd"><div><h1>Carton guide, left</h1><p class="ui-muted">Spare part for Case packer 2, on Printer 2 in the workshop</p></div><span id="st" role="status"></span></header>
+  <div class="cols"><figure><div class="cam" id="cam"></div><figcaption class="cap" id="cap"></figcaption></figure><section class="job" id="job" aria-label="Print job"></section></div>
+</main>
+<dialog class="ui-dialog" id="stop" aria-labelledby="sq"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sq">Stop this print?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="sx"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep printing</button><button class="ui-btn ui-btn--danger" data-ui-close="stop">Stop print</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), { icon } = ui, ALL = 240, NOW = 642, PER = 1.2; /* minutes for one layer */
+let s = { 'heating-up': 'heat', paused: 'pause', 'come-loose': 'loose', 'filament-out': 'out', 'camera-off': 'print', finished: 'done', stopped: 'stopped' }[ui.state] || 'print', layer = { heat: 0, loose: 97, out: 176, done: ALL }[s] ?? 150, cam = ui.state !== 'camera-off', noz = s === 'heat' ? 142 : 215, bed = s === 'heat' ? 57 : 60, t = 0;
+const span = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60 ? m % 60 + ' min' : ''}`.trim(), clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, left = () => Math.round((ALL - layer) * PER) + (s === 'heat' ? 4 : 0), gram = () => Math.round(layer * .27);
+/* what the camera sees: a bracket that grows from the plate, and the nozzle on top of it */
+function scene() {
+  if (!cam) return `<svg viewBox="0 0 400 300" role="img" aria-label="No picture"><rect class="w" width="400" height="300"/><text x="200" y="155" text-anchor="middle" font-size="15" style="fill:var(--text)">No picture</text></svg>`;
+  const H = 130, base = 238, h = H * layer / ALL, y = base - h, foot = Math.min(h, 34), up = Math.max(0, h - 34), nx = s === 'print' ? 178 + Math.sin(t * 1.7) * 46 : 60, ny = s === 'print' ? y : y - 26, loose = s === 'loose';
+  const body = `<path class="side" d="M250 ${base}l14-10v-${foot}l-14 10z"/><rect class="part" x="130" y="${base - foot}" width="120" height="${foot}"/>${up ? `<path class="side" d="M172 ${base - 34}l12-9v-${up}l-12 9z"/><rect class="part" x="130" y="${y}" width="42" height="${up}"/>` : ''}${Array.from({ length: Math.floor(h / 6) }, (_, i) => { const q = base - 6 * (i + 1); return `<path class="lay" d="M130 ${q}h${6 * (i + 1) <= 34 ? 120 : 42}"/>`; }).join('')}`;
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="${loose ? 'Camera: the part has tipped over and loose plastic hangs from the nozzle' : s === 'done' ? 'Camera: the finished part on the plate' : `Camera: the part, ${Math.round(layer / ALL * 100)}% built`}"><rect class="w" width="400" height="300"/><rect class="fr" x="28" y="20" width="14" height="262"/><rect class="fr" x="358" y="20" width="14" height="262"/><rect class="fr" x="28" y="16" width="344" height="12"/><path class="bed" d="M76 238h248l22 22H54z"/><rect class="fr" x="54" y="260" width="292" height="8"/>${s === 'done' ? '' : `<path class="ghost" d="M130 ${base}V${base - H}h42v${H - 34}h78v34"/>`}<g ${loose ? 'transform="rotate(24 250 238) translate(8 -2)"' : ''}>${body}</g>${loose ? `<path class="mess" d="M196 ${y - 6}c-24 14 20 20-4 34s26 16 2 30 14 18-12 26 40 10 22 18"/>` : ''}<g transform="translate(${loose ? 196 : nx} ${loose ? y - 8 : ny})"><rect class="rod" x="${-(loose ? 196 : nx) + 42}" y="-46" width="316" height="7"/><rect class="hot" x="-19" y="-58" width="38" height="34" rx="3"/><path class="hot" d="M-9-24H9L3-2h-6z"/></g></svg>`;
+}
+const BIG = { print: () => `${span(left())} left`, heat: () => 'Heating up', pause: () => 'Paused', loose: () => 'The part has come loose', out: () => 'The filament has run out', done: () => 'Ready to take off', stopped: () => 'Stopped' };
+const SAY = { print: () => `Ready at ${clock(NOW + left())}`, heat: () => `Starts in 4 min, ready at ${clock(NOW + left())}`, pause: () => `Since ${clock(NOW)}. ${span(left())} left once it goes on. The plate stays warm.`, loose: () => 'Seen by the camera at 10:39 am. The printer has paused itself, so no more plastic is lost.', out: () => `Paused at 10:36 am. Put in a new roll, and it goes on at layer ${layer + 1}.`, done: () => 'Finished at 10:42 am after 4 h 48 min. The plate is still warm: wait until it is below 30°.', stopped: () => `At layer ${layer}. ${gram()} g of filament were used.` };
+const BTN = { print: () => `<button class="ui-btn ui-btn--lg" data-do="pause">${icon('pause')}Pause</button><button class="ui-btn ui-btn--lg ui-btn--danger-quiet" data-ui-dialog="stop">${icon('stop')}Stop</button>`, heat: () => '<button class="ui-btn ui-btn--lg ui-btn--danger-quiet" data-ui-dialog="stop">Stop</button>', pause: () => `<button class="ui-btn ui-btn--lg ui-btn--primary" data-do="print">${icon('play')}Go on</button><button class="ui-btn ui-btn--lg ui-btn--danger-quiet" data-ui-dialog="stop">${icon('stop')}Stop</button>`, loose: () => `<button class="ui-btn ui-btn--lg ui-btn--danger" data-ui-dialog="stop">${icon('stop')}Stop print</button><button class="ui-btn ui-btn--lg" data-do="print">It looks fine, go on</button>`, out: () => `<button class="ui-btn ui-btn--lg ui-btn--primary" data-do="roll">New roll is in, go on</button><button class="ui-btn ui-btn--lg ui-btn--danger-quiet" data-ui-dialog="stop">Stop</button>`, done: () => `<button class="ui-btn ui-btn--lg ui-btn--primary" data-do="next">Plate is empty, start next</button><button class="ui-btn ui-btn--lg" data-do="again">Print it again</button>`, stopped: () => '<button class="ui-btn ui-btn--lg ui-btn--primary" data-do="again">Start again from the first layer</button>' };
+const STAT = { print: ['Printing', ''], heat: ['Heating', ''], pause: ['Paused', 'warn'], loose: ['Needs you', 'bad'], out: ['Needs you', 'bad'], done: ['Finished', 'good'], stopped: ['Stopped', ''] };
+function live() { /* what changes by itself: the picture and the figures, never the buttons */
+  $('#cam').innerHTML = scene(); const L = $('#left'); if (L.textContent !== BIG[s]()) L.textContent = BIG[s](); $('#say').textContent = SAY[s](); $('#pc').textContent = Math.floor(layer / ALL * 100) + '%'; $('#ly').textContent = `Layer ${layer} of ${ALL}`; $('#pb').value = layer; const off = s === 'done' || s === 'stopped'; $('#noz').textContent = `${noz}°, ${off ? 'cooling down' : 'set to 215°'}`; $('#bed').textContent = `${bed}°, ${off ? 'cooling down' : 'set to 60°'}`; $('#fil').textContent = s === 'out' ? 'Roll is empty' : `${212 - gram()} g on the roll${off ? '' : `, ${Math.round((ALL - layer) * .27)} g needed`}`;
+}
+function draw() {
+  const [w, k] = STAT[s]; $('#st').innerHTML = `<span class="ui-badge ${k ? 'ui-badge--' + k : ''}">${w}</span>`; $('#cam').className = 'cam' + (s === 'loose' ? ' bad' : '');
+  $('#cap').innerHTML = cam ? `<span class="live">Live from Printer 2</span><span>Dashed: the finished part</span>` : `<span>The camera does not answer since 10:21 am. The print goes on.</span><button class="ui-btn ui-btn--sm" data-do="cam">Try again</button>`;
+  $('#job').innerHTML = `<div><p class="left ${s === 'loose' || s === 'out' ? 'bad' : ''}" id="left" tabindex="-1"></p><p id="say"></p></div><div class="pg"><progress class="ui-progress ui-progress--thick ${s === 'loose' || s === 'out' ? 'ui-progress--bad' : ''}" id="pb" max="${ALL}" value="${layer}" aria-label="Layers printed"></progress><div class="ui-spread"><b id="pc"></b><span id="ly"></span></div></div><div class="acts">${BTN[s]()}</div><dl class="vals"><div><dt>Nozzle</dt><dd id="noz"></dd></div><div><dt>Plate</dt><dd id="bed"></dd></div><div><dt>Filament, PETG blue</dt><dd id="fil" class="${s === 'out' ? 'hot' : ''}"></dd></div><div><dt>Next on this printer</dt><dd>Nozzle holder, 4 pieces, 2 h 10 min</dd></div></dl>`; live();
+}
+const set = (n) => { s = n; draw(); $('#left').focus(); ui.settle($('.acts')); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do;
+  if (d === 'pause') { set('pause'); } if (d === 'print') set('print'); if (d === 'roll') set('print'); if (d === 'cam') { cam = true; draw(); $('#left').focus(); ui.toast('The camera is back', { kind: 'good' }); }
+  if (d === 'again' || d === 'next') { layer = 0; noz = 24; bed = 24; if (d === 'next') { $('h1').textContent = 'Nozzle holder, 4 pieces'; $('h1 + p').textContent = 'On Printer 2 in the workshop'; } set('heat'); } });
+$('#stop').addEventListener('ui:open', () => { $('#sx').textContent = layer ? `${Math.floor(layer / ALL * 100)}% is done. A stopped print cannot go on later: ${gram()} g of filament and ${span(Math.round(layer * PER))} are lost.${s === 'print' ? ' To look at it first, press Pause.' : ''}` : 'Nothing has been printed yet.'; $('#stop [autofocus]').textContent = s === 'loose' ? 'Not yet' : s === 'pause' || s === 'out' ? 'Keep it paused' : 'Keep printing'; });
+$('#stop').addEventListener('close', () => { if ($('#stop').returnValue === 'stop') { $('#stop').returnValue = ''; setTimeout(() => set('stopped')); } });
+draw();
+/* one layer every 6 seconds here, so that something is seen to move */
+setInterval(() => { if (window.hf?.paused || matchMedia('(prefers-reduced-motion: reduce)').matches && t % 1) return; t += .3; if (s === 'print' && cam) $('#cam').innerHTML = scene(); }, 700);
+setInterval(() => { if (window.hf?.paused) return; if (s === 'print' && layer < ALL) { layer++; layer === ALL ? set('done') : live(); } if (s === 'heat') { noz = Math.min(215, noz + 18); bed = Math.min(60, bed + 6); live(); if (noz === 215 && bed === 60) { s = 'print'; draw(); } } }, 6000);
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 
 Let someone look closely at a picture, document or recording without downloading it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: file-viewers/spreadsheet-preview, file-viewers/mark-up-a-pdf, file-viewers/arrange-pdf-pages, file-viewers/drawing-set-with-linked-sheets, file-viewers/one-file-in-two-panes, file-viewers/book-reader, file-viewers/name-across-the-page, file-viewers/medical-scan-slices.
-15 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: lightbox, image viewer, image gallery, photo gallery, carousel, slider, slideshow, PDF viewer, document viewer, file preview, quick look, attachment preview, audio player, transcript, call recording player, redaction, redact PDF, black out text, PDF annotation, annotate PDF, PDF markup, document markup, PDF editor, highlight PDF, draw on PDF, PDF stamp, approval stamp, measure on a plan, takeoff tool, fill in PDF form, fillable PDF, fill and sign, PDF form fields, CSV viewer, CSV preview, spreadsheet viewer, data file preview, dataset viewer, table preview, Excel preview, merge PDF, split PDF, PDF page organiser, reorder PDF pages, rotate PDF pages, combine files into one PDF, split view, split editor, two windows on one file, two windows on one image, new view, arrange documents, book view, ebook reader, e-reader page, EPUB reader, paged reading view, medicine leaflet reader, e-ink reader screen, watermark, dynamic watermark, draft stamp, tiled mark, confidential watermark, viewer name on the page, leak tracing, plan viewer, drawing viewer, blueprint viewer, construction drawings, plans with pins, sheet compare, drawing overlay, hyperlinked plans, medical image viewer, DICOM viewer, PACS viewer, CT viewer, MRI viewer, radiology viewer, scan viewer.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: file-viewers/spreadsheet-preview, file-viewers/mark-up-a-pdf, file-viewers/zoom-into-a-huge-picture, file-viewers/arrange-pdf-pages, file-viewers/drawing-set-with-linked-sheets, file-viewers/one-file-in-two-panes, file-viewers/book-reader, file-viewers/name-across-the-page, file-viewers/medical-scan-slices.
+16 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: lightbox, image viewer, image gallery, photo gallery, carousel, slider, slideshow, PDF viewer, document viewer, file preview, quick look, attachment preview, audio player, transcript, call recording player, redaction, redact PDF, black out text, PDF annotation, annotate PDF, PDF markup, document markup, PDF editor, highlight PDF, draw on PDF, PDF stamp, approval stamp, measure on a plan, takeoff tool, fill in PDF form, fillable PDF, fill and sign, PDF form fields, CSV viewer, CSV preview, spreadsheet viewer, data file preview, dataset viewer, table preview, Excel preview, merge PDF, split PDF, PDF page organiser, reorder PDF pages, rotate PDF pages, combine files into one PDF, split view, split editor, two windows on one file, two windows on one image, new view, arrange documents, book view, ebook reader, e-reader page, EPUB reader, paged reading view, medicine leaflet reader, e-ink reader screen, watermark, dynamic watermark, draft stamp, tiled mark, confidential watermark, viewer name on the page, leak tracing, plan viewer, drawing viewer, blueprint viewer, construction drawings, plans with pins, sheet compare, drawing overlay, hyperlinked plans, medical image viewer, DICOM viewer, PACS viewer, CT viewer, MRI viewer, radiology viewer, scan viewer, deep zoom, gigapixel viewer, tiled image viewer, slide microscope viewer, whole slide viewer, microscope slide viewer, digital pathology, zoomable picture.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -24,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people may read it, but a copy must show where it came from: **Watermark with the reader’s name** (`name-across-the-page`). Every page carries the reader’s name, the time and a code that can be traced.
 - If the file is a set of building drawings that point to each other: **Building drawings with linked sheets** (`drawing-set-with-linked-sheets`). Marks open the detail they name, and problems are pinned to their place.
 - If the file is a CT or MRI scan: **Medical scan in slices** (`medical-scan-slices`). One flat picture shows a single layer. Slices, contrast and an older scan show the rest.
+- If one picture is so large that it cannot be loaded whole: a slide, a map, a painting: **Zoom into a huge picture** (`zoom-into-a-huge-picture`). Only the part in view is fetched, and the overview shows where you are. Not tested yet.
 
 ## Compare
 
@@ -37,6 +38,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Mark up and fill in a PDF | Documents with marks and fields | By page, mark or field | Good: zoom, but no search | No, needs the window | Fair: form is good, drawing small | High, or a library |
 | Carousel | Cards or slides | A few at a time | None: press to open | Yes, little height | Good to flick, slow to end | Low |
 | Audio player with transcript | Recorded talk with words | By word, part or speaker | Good: hear one word | Yes, as a page | Good, player at the bottom | High: needs word times |
+| Zoom into a huge picture | One picture of many gigabytes | Drag, or press a mark | Strongest: steps up to 40× | No, needs the window | Good: pinch and overview | High, or a library |
 | Arrange, merge and split PDF pages | All pages, small | All at once, drag or number | One page large | No, needs the window | Good: hold and drag | Medium, with a PDF library |
 | Building drawings with linked sheets | Sheets of one building | By mark, or list of sheets | Strong: zoom anywhere | No, needs the window | Good, pins as a sheet | High: links, versions, pins |
 | One file in two panes | One file, two places | Page number in each pane | Good: own zoom for each | No, needs the window | Fair: two halves, text view | Medium, on top of a viewer |
@@ -87,37 +89,42 @@ A row of cards that slides sideways; the last one is cut off to show there is mo
 The words light up as they are spoken; press a word to hear it, search to jump there. Best for: Phone calls, meetings and interviews without a picture, where somebody looks for one thing that was said. Avoid when: Music, or recordings under a minute: a plain player is enough. With a picture, use a video player with transcript. In the test: Reading a call instead of sitting through it: press a word and you hear it, and the promises are already listed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/sound-with-its-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/sound-with-its-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/sound-with-its-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/sound-with-its-words.html)
 
-### 9. Arrange, merge and split PDF pages (`arrange-pdf-pages`)
+### 9. Zoom into a huge picture (`zoom-into-a-huge-picture`)
+
+A picture far too large to load is shown in tiles, from the whole down to the smallest detail. Best for: Microscope slides, scanned maps, paintings, satellite and factory pictures. Avoid when: The picture fits on two or three screens. A normal zoom is simpler.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/zoom-into-a-huge-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/zoom-into-a-huge-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/zoom-into-a-huge-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/zoom-into-a-huge-picture.html)
+
+### 10. Arrange, merge and split PDF pages (`arrange-pdf-pages`)
 
 All pages as small pictures: drag to reorder, turn, delete, add a file or split. Best for: Scans with a page upside down, contracts with their annexes, one large scan that is really four letters. Avoid when: The words on the page have to change. That needs the file it was made from.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/arrange-pdf-pages.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/arrange-pdf-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/arrange-pdf-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/arrange-pdf-pages.html)
 
-### 10. Building drawings with linked sheets (`drawing-set-with-linked-sheets`)
+### 11. Building drawings with linked sheets (`drawing-set-with-linked-sheets`)
 
 Press a mark on the plan to open its detail sheet, pin a problem, lay the new version over the old. Best for: Building sites, renovations, fit-outs, facilities and anybody who works with a set of plans. Avoid when: There is one plan and nobody needs details: a PDF viewer does.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/drawing-set-with-linked-sheets.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/drawing-set-with-linked-sheets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/drawing-set-with-linked-sheets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/drawing-set-with-linked-sheets.html)
 
-### 11. One file in two panes (`one-file-in-two-panes`)
+### 12. One file in two panes (`one-file-in-two-panes`)
 
 The same file twice, side by side: each half has its own page and zoom. Best for: Contracts, plans, long tables and photos, where one place explains another. Avoid when: Two different versions have to be compared. Then differences should be marked, see versions-suggestions.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/one-file-in-two-panes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/one-file-in-two-panes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/one-file-in-two-panes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/one-file-in-two-panes.html)
 
-### 12. Book reader (`book-reader`)
+### 13. Book reader (`book-reader`)
 
 Text set in pages that fit the screen, with your own letter size and your place kept. Best for: Books, manuals, course texts, long leaflets such as those for medicines. Avoid when: The layout has to stay as printed: forms, plans, contracts with page numbers. Show the PDF.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/book-reader.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/book-reader.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/book-reader-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/book-reader.html)
 
-### 13. Document redaction (`black-out-names`)
+### 14. Document redaction (`black-out-names`)
 
 Personal details are marked for you; untick, add, check the preview, save a copy without them. Best for: Handing documents to others: applications, health and staff records, bank papers, answers to requests for records. Avoid when: You only want to limit who can open the file. Use access rights: a copy without details cannot be put right later. In the test: Careful without being slow. It does the marking, and the last look catches what you would have sent by mistake.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/black-out-names.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/black-out-names.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/black-out-names-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/black-out-names.html)
 
-### 14. Watermark with the reader’s name (`name-across-the-page`)
+### 15. Watermark with the reader’s name (`name-across-the-page`)
 
 The name and time of whoever reads it repeat across the page, or one word such as Draft. Best for: Offers, contracts, price lists, board papers and plans that few people may see; drafts on their way round. Avoid when: Everybody may have it, or the page is read for an hour.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/name-across-the-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/name-across-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/name-across-the-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/name-across-the-page.html)
 
-### 15. Medical scan in slices (`medical-scan-slices`)
+### 16. Medical scan in slices (`medical-scan-slices`)
 
 Scroll through the layers of a body, drag to change contrast, measure, and compare an older scan. Best for: Clinics, hospitals, radiology, animal clinics, and portals where doctors look at CT and MRI. Avoid when: Patients only want the result: show the report and one or two chosen pictures.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/medical-scan-slices.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/medical-scan-slices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/medical-scan-slices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/medical-scan-slices.html)
@@ -140,6 +147,7 @@ Scroll through the layers of a body, drag to change contrast, measure, and compa
 - A mark so dark that nobody can read the page, or only in a margin that is cut off in a second.
 - Opening an old version of a plan without saying so.
 - A detail that opens on its sheet with no way back to the same spot on the plan.
+- A huge picture without an overview. After three zooms nobody knows where they are.
 
 ## Test results
 

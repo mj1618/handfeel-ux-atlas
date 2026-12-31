@@ -3,7 +3,7 @@
 
 One customer at a time, with the reason to call in large words and the number beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who call customers every day and have signals from several places.

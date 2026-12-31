@@ -4,7 +4,7 @@
 See which machines work, which stand still and since when, and get the broken one going again.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: machine status board, machine status tiles, machine state board, machine monitoring, equipment monitor, andon board, shop floor dashboard, factory floor map, downtime tracking, downtime reasons, state timeline, charge point status, charger status panel, EV charger management, charge point operator, fault page, troubleshooting steps.
+7 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: machine status board, machine status tiles, machine state board, machine monitoring, equipment monitor, andon board, shop floor dashboard, factory floor map, downtime tracking, downtime reasons, state timeline, charge point status, charger status panel, EV charger management, charge point operator, fault page, troubleshooting steps, process mimic, process graphic, P&ID display, P&ID screen, synoptic, HMI overview, SCADA screen, high performance HMI, 3D printer monitor, 3D printer status, print farm dashboard, print progress, 3D print monitor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you want to know where the time went: **Machine state timeline** (`machine-state-timeline`). It shows every stop of the shift and collects the reasons.
 - If somebody at the machine has to get it going: **Fault with steps to fix it** (`fault-with-steps-to-fix`). One step at a time, the one that helps most often first.
 - If the hall is large or the staff is new: **Floor plan with live status** (`floor-plan-with-live-status`). They see where to walk, not only what it is called.
+- If things flow from one part to the next, and one fault causes others: **Plant drawing with live values (process mimic)** (`plant-drawing-with-live-values`). You see what feeds what, and get from the alarm back to its cause.
+- If one long job runs alone, such as a 3D print: **3D print in progress** (`print-job-with-camera`). Picture, time left and Stop are on one page, wherever you are.
 
 ## Compare
 
@@ -21,9 +23,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Machine status board | What stands still now? | Red tiles | Up to 60 | No | Good: a list | Low |
 | Charge point status | Which bay is broken? | Free, in use, broken | About 15 bays | No | Good: two lines each | Medium: commands to chargers |
+| Plant drawing with live values (process mimic) | What caused this fault? | Red part in the drawing | About 25 parts | Last hour per part | Good: drawing turned upright | High: drawing the plant |
 | Machine state timeline | Where did the time go? | Red parts in bars | About 15 | Whole shift | Fair: use the list | Medium: clean records |
 | Fault with steps to fix it | How do I get it going? | One step to do | One | What helped last time | Best: used at the machine | Medium: writing the steps |
 | Floor plan with live status | Where do I have to go? | Red boxes in the hall | About 30 | No | Fair: small boxes | High: drawing the plan |
+| 3D print in progress | Is it still going well? | Picture and time left | One | No | Very good: picture on top | Medium: camera at the printer |
 
 ## Options
 
@@ -37,20 +41,30 @@ A tile per machine: colour, state and how long. Stopped ones stand first. Best f
 Bays by site: free, in use, broken or not reachable, with power, and restart beside the broken one. Best for: Whoever runs chargers for cars: car parks, depots, shops, housing. Avoid when: Drivers look for a free charger: they need a map with prices, not this list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/charge-point-status.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/previews/charge-point-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/previews/charge-point-status-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/charge-point-status.html)
 
-### 3. Machine state timeline (`machine-state-timeline`)
+### 3. Plant drawing with live values (process mimic) (`plant-drawing-with-live-values`)
+
+Tanks, pumps, valves and pipes as they are joined, each with its value. Follow a fault back to its cause. Best for: Everything that flows: food and drink, water, heating plants, chemicals, cooling. For the people who run it. Avoid when: Machines work side by side and do not feed each other. A board or a floor plan says more then.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/plant-drawing-with-live-values.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/previews/plant-drawing-with-live-values.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/previews/plant-drawing-with-live-values-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/plant-drawing-with-live-values.html)
+
+### 4. Machine state timeline (`machine-state-timeline`)
 
 A bar per machine across the shift shows when it ran, waited or stopped. Press a stop to say why. Best for: The meeting after the shift, and finding out which stops cost the most. Avoid when: Somebody only needs to know what stands still now: the board is faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/machine-state-timeline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/previews/machine-state-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/previews/machine-state-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/machine-state-timeline.html)
 
-### 4. Fault with steps to fix it (`fault-with-steps-to-fix`)
+### 5. Fault with steps to fix it (`fault-with-steps-to-fix`)
 
 One stopped machine: what is wrong, what to try first, and who to call when it does not help. Best for: The person who stands at the machine and wants it to run again. Avoid when: Every fault needs a technician: go straight to the call.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/fault-with-steps-to-fix.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/previews/fault-with-steps-to-fix.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/previews/fault-with-steps-to-fix-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/fault-with-steps-to-fix.html)
 
-### 5. Floor plan with live status (`floor-plan-with-live-status`)
+### 6. Floor plan with live status (`floor-plan-with-live-status`)
 
 Machines stand where they stand in the hall, coloured by state. Press one to send somebody. Best for: Large halls and new staff: the place matters as much as the state. Avoid when: Machines stand in one row, or the layout changes every month.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/floor-plan-with-live-status.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/previews/floor-plan-with-live-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/previews/floor-plan-with-live-status-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/floor-plan-with-live-status.html)
+
+### 7. 3D print in progress (`print-job-with-camera`)
+
+One long print: camera picture, time left, layer and heat, with Pause and Stop when it goes wrong. Best for: Workshops, schools and makers who start a print and go away for hours. Also laser cutters and milling machines. Avoid when: Ten printers and more: start with a board of tiles and open this page from there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/print-job-with-camera.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/previews/print-job-with-camera.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/previews/print-job-with-camera-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/equipment-status/print-job-with-camera.html)
 
 ## Pitfalls
 
@@ -63,9 +77,11 @@ Machines stand where they stand in the hall, coloured by state. Press one to sen
 - Twenty reasons in a list. People take the first one: six are enough.
 - Two people walking to the same machine. Show who is on it.
 - A restart from afar that ends somebody’s charge without a word.
+- Moving liquids, shining tanks and green pipes. When everything moves, nobody sees the one part that is wrong.
+- Starting the next print before somebody has taken the last part off.
 
 ## Often used with it
 
-[Clinic and restaurant dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards.md), [Parts lists and production orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md), [Servers and services](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Parking and car charging](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Heating and building controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls.md)
+[Clinic and restaurant dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards.md), [Parts lists and production orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md), [Servers and services](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Parking and car charging](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Heating and building controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls.md), [Live charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Production and machine quality dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-dashboards.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=equipment-status. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.json

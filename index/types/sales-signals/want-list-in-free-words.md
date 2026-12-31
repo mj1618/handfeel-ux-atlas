@@ -3,7 +3,7 @@
 
 Write the wish as the customer says it. Kind, price and dates are read out of the text.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wishes noted during a call, by people who type and talk at once.

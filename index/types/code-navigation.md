@@ -4,7 +4,7 @@
 Find the right place in a lot of code and understand it without reading all of it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: code browser, code search, source browser, blob page, file view page for code, symbol list, document outline, structure view, breadcrumbs, sticky scroll, code folding, collapse regions, hover documentation, quick info, peek definition, find all references, go to definition.
+10 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: code browser, code search, source browser, blob page, file view page for code, symbol list, document outline, structure view, breadcrumbs, sticky scroll, code folding, collapse regions, hover documentation, quick info, peek definition, find all references, go to definition, inlay hints, code lens, inline annotations, parameter name hints, reference count above function, run test above function, inline blame, minimap, code map, document map, overview ruler, scrollbar marks, sticky scope headers, pinned scope heads, current function at the top.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people want the shape of a file first and details later: **Code folding with levels** (`code-folding`). One press leaves only the names; each opens in its place.
 - If people ask what a function does or wants: **Hover card with documentation** (`hover-documentation`). The answer comes to the word and goes again. Nobody leaves the line.
 - If people change a function and must know who uses it: **Peek at the definition and all uses** (`peek-definition-and-uses`). Every use can be read in turn under the line they are on.
+- If people change code of others and ask who uses it or what a value means: **Notes inside the code** (`notes-inside-the-code`). The answer stands beside the line before anybody asks. Not tested yet.
+- If files are very long, and people look for hits, changes or mistakes in them: **Small map of the file (minimap)** (`small-map-of-the-file`). All places are in view at once, and one press goes there. Not tested yet.
+- If functions are longer than the screen: **Block heads stay on top (sticky scroll)** (`block-heads-stay-on-top`). The first line of each block around stays in view. Not tested yet.
 
 ## Compare
 
@@ -28,6 +31,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Breadcrumb path above the code | Where am I? | Folders, files and parts | One line | Medium: menus are hidden | Good, path scrolls | Medium |
 | Code folding with levels | What shape has this file? | One file | Nothing, it saves room | High with the level buttons | Good, fewer lines | Low |
 | Peek at the definition and all uses | Who uses this, and how? | One name, all files | Half the pane | Low: press a name | Fair, little code around | High: must know the code |
+| Notes inside the code | Who uses it, what is this value? | One line or function | A line above each function | High | Only notes above functions | High: must know the code |
+| Small map of the file (minimap) | Where in the file are they? | One file | A strip at the edge | High | Marks only | Medium |
+| Block heads stay on top (sticky scroll) | Which block am I in? | The blocks around | One to five lines | High | One line with the path | Medium: needs the blocks |
 
 ## Options
 
@@ -66,6 +72,21 @@ Arrows in the margin hide the inside of a block. One button folds everything dow
 Press a name: its code, or every place that uses it, opens in a strip under the line. Best for: Reviewing or changing a function, when you must see who depends on it. Avoid when: One sentence of explanation is enough. The hover card is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/peek-definition-and-uses.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-navigation/previews/peek-definition-and-uses.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-navigation/previews/peek-definition-and-uses-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-navigation/peek-definition-and-uses.html)
 
+### 8. Notes inside the code (`notes-inside-the-code`)
+
+Small grey notes in and above the code say who uses it, who changed it and what a value means. Best for: Teams that change code of others and ask who uses this, or what the third value is. Avoid when: The code is short, or read once on a website. Then the notes only disturb.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/notes-inside-the-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-navigation/previews/notes-inside-the-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-navigation/previews/notes-inside-the-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-navigation/notes-inside-the-code.html)
+
+### 9. Small map of the file (minimap) (`small-map-of-the-file`)
+
+The whole file stands tiny at the right edge, with hits, changes and mistakes marked on it. Best for: Files of several hundred lines that people know by their shape. Avoid when: Files fit on two screens, or the pane is narrow.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/small-map-of-the-file.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-navigation/previews/small-map-of-the-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-navigation/previews/small-map-of-the-file-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-navigation/small-map-of-the-file.html)
+
+### 10. Block heads stay on top (sticky scroll) (`block-heads-stay-on-top`)
+
+The first lines of the class, function and loop you are in stay at the top while you scroll. Best for: Long functions with loops in loops, where the beginning is off the screen. Avoid when: Functions are short, or the pane shows only ten lines.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/block-heads-stay-on-top.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-navigation/previews/block-heads-stay-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-navigation/previews/block-heads-stay-on-top-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-navigation/block-heads-stay-on-top.html)
+
 ## Pitfalls
 
 - Search that does not find names as they are typed in code. Dots, brackets and capitals inside words count.
@@ -77,6 +98,8 @@ Press a name: its code, or every place that uses it, opens in a strip under the 
 - A jump without a way back. Going there is half of it.
 - Hover as the only way: no finger and no keyboard can hover. The same card opens on a press.
 - Counting the import line as a use. People want the lines where something happens.
+- Notes in the code that get copied along with it. They are not part of the file.
+- Lines that jump when notes are switched on. Keep the current line in its place.
 
 ## Often used with it
 

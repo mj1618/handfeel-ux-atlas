@@ -3,7 +3,7 @@
 
 A bar per machine across the shift shows when it ran, waited or stopped. Press a stop to say why.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The meeting after the shift, and finding out which stops cost the most
@@ -79,3 +79,4 @@ The name stands above its bar, bars are 44 px high. Thin stops are reached throu
 - [Machine status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/machine-status-board.md): A tile per machine: colour, state and how long. Stopped ones stand first.
 - [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
 - [Service overview (golden signals)](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/service-overview.md) in Servers and services: Load, errors and speed on one time line, with a mark for each change. Press a change to find it.
+- Alternative to [Equipment on site log (plant register)](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/machines-on-each-site.md) in Asset registers: One site, one day: hours run and stood idle per machine. One due for service cannot be used.

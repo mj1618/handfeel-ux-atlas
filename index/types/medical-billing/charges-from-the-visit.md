@@ -3,7 +3,7 @@
 
 Right after a visit, tick what was done from a short list. Your note suggests the charges.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Therapists, doctors and vets who do the same dozen things and charge by visit or by minutes.
@@ -83,3 +83,4 @@ The list of visits is a page of its own; a visit opens over it with All visits o
 - [Medical claim editor with checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/medical-claim-editor.md): Diagnoses, treatments and charges in plain rows, with a list of what is still wrong.
 - [AI visit note review](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
 - [Today's patients with open notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/day-list-with-open-notes.md) in Health app screens: The doctor’s day in order; each visit says what is still missing in its note, with a button to finish it.
+- Alternative to [Coding worklist beside the note](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/codes-from-the-visit-note.md): A list of visits, the note, and the codes beside it, each tied to the words that prove it.

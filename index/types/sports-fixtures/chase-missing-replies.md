@@ -3,7 +3,7 @@
 
 Only people without an answer, all ticked; one press reminds them and answers come in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The coach or manager a few days before a game, a shift or an event with a minimum number.
@@ -78,3 +78,4 @@ One column, the button across the full width.
 
 - [Availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/availability-grid.md): Players down the side, games across; each column says how many can play and what is missing.
 - [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guest-list-with-counts.md) in Classes, guest lists and helpers: Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
+- Alternative to [Line-up builder on the pitch](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/pick-the-line-up.md): Choose a formation, put players on the pitch and the bench, and send it when nothing is missing.

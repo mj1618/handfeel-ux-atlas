@@ -4,7 +4,7 @@
 Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-12 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: staff scheduler, resource scheduler, resource calendar, dispatch board, dispatch map, staff calendar, appointment book, rota, roster, capacity planner, workload planner, room planner, fleet planner, tape chart, front desk list, check-in list, waiting list, route planner, field service schedule, crew scheduling, job assignment, time zone planner, world meeting planner, time zone overlap, time zone converter, time zone comparison, world clock, absence overlay, time off in planner, leave in schedule, away days in planning, holiday overlay, vacation conflict, overbooked, over capacity alert, double booking warning, too much work warning, clash management, conflict list, overallocation, production schedule, finite schedule, machine Gantt, shop floor schedule, production schedule board, machine plan, job shop scheduling, resource request, staffing request, ask for resources, resource booking for projects, request a team member, placeholder role, unfilled role, skills matching.
+13 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: staff scheduler, resource scheduler, resource calendar, dispatch board, dispatch map, staff calendar, appointment book, rota, roster, capacity planner, workload planner, room planner, fleet planner, tape chart, front desk list, check-in list, waiting list, route planner, field service schedule, crew scheduling, job assignment, time zone planner, world meeting planner, time zone overlap, time zone converter, time zone comparison, world clock, absence overlay, time off in planner, leave in schedule, away days in planning, holiday overlay, vacation conflict, overbooked, over capacity alert, double booking warning, too much work warning, clash management, conflict list, overallocation, production schedule, finite schedule, machine Gantt, shop floor schedule, production schedule board, machine plan, job shop scheduling, resource request, staffing request, ask for resources, resource booking for projects, request a team member, placeholder role, unfilled role, skills matching, crew builder, crew makeup, make up a crew, field team set-up, temporary crew, crew management, team builder for field service.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the week is already full and jobs move around all day: **Overbooking warnings with a list to solve** (`warns-when-too-much`). Red and green answer while you drag, and the list keeps what is still wrong.
 - If orders go through several machines, one step after the other: **Production schedule by machine** (`jobs-on-machines`). A move pushes everything behind it, and you see at once which order gets late.
 - If projects need people from a team that somebody else plans: **Ask for people for a project** (`ask-for-people`). They ask for a skill and weeks, and the one who knows the team picks the person.
+- If two or more people go out together, with one van and one phone: **Put a crew together** (`put-a-crew-together`). The crew is made once, jobs go to it, and missing skills show before the first job.
 
 ## Compare
 
@@ -37,6 +38,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Dispatch map with routes | Distance and order of visits | Extra driving per van | 3 to 8 vans, 40 stops | Late in red, still allowed | Map on top, list below | High: map, travel times |
 | Ask for people for a project | Who has the skill and time | Ask, the team lead picks | Any team, weeks ahead | Two people, or other weeks | Very good: form, then answer | Medium: two roles, states |
 | Time zone planner | Working hours that overlap | Drag, or take a proposed time | 2 to 8 people, one day | Names who starts early or late | Days stacked, one handle | Medium: zones, clock changes |
+| Put a crew together | What each crew can do | Not here: jobs come after | Up to about 20 crews | Names the missing skill, who has it | Good: cards, sheets to add | Medium: people, skills, dates |
 | Production schedule by machine | Which orders get late | Drag, or take the suggestion | 5 to 15 machines, one week | Pushes the rest, names late orders | Lists by machine or order | Very high: steps, pushing, advice |
 
 ## Options
@@ -96,7 +98,12 @@ A project asks for a skill and some weeks, not a name; the team lead answers wit
 Everyone’s day as a bar of 24 hours, stacked. One handle moves all clocks to find an hour that suits. Best for: Calls with suppliers, customers or colleagues in two to eight time zones. Avoid when: You can read everybody’s calendar: then propose times that are free as well. Or guests choose for themselves: show a booking page in their own time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/hour-that-suits-all-zones.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/previews/hour-that-suits-all-zones.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/previews/hour-that-suits-all-zones-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/hour-that-suits-all-zones.html)
 
-### 12. Production schedule by machine (`jobs-on-machines`)
+### 12. Put a crew together (`put-a-crew-together`)
+
+Make a crew from people, a vehicle, a phone and an area, lasting or for some days, with missing skills shown. Best for: Field service, building, utilities and events, where jobs go to a crew and not to one person. Avoid when: Every job is done by one person with their own van.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/put-a-crew-together.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/previews/put-a-crew-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/previews/put-a-crew-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/put-a-crew-together.html)
+
+### 13. Production schedule by machine (`jobs-on-machines`)
 
 Machines down the side, jobs as bars. Move one, and see which orders get late and what to move. Best for: Workshops and small factories: metal, wood, print, food, labs. Every order goes through several machines in a fixed order. Avoid when: Jobs do not depend on each other: a room or staff timeline is simpler. Or one project is planned: use a Gantt chart.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/jobs-on-machines.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/previews/jobs-on-machines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/previews/jobs-on-machines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/team-schedulers/jobs-on-machines.html)

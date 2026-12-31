@@ -3,7 +3,7 @@
 
 Pick the result you want to see, such as a declined card, and run the request that causes it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payments, identity checks, deliveries: services where most of the work is handling what goes wrong.
@@ -75,3 +75,4 @@ The list fills the screen. Choosing a case opens it as its own page with "All sc
 - [Grouped error list](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/grouped-errors.md) in Logs, errors and traces: The same fault is one line, with how many people it hit, since when, and who has it.
 - Alternative to [Test and live mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/test-live-switch.md) in Sample data and going live: A switch in the top bar shows the same screens with test data or with real data.
 - Alternative to [Webhook tester with a live list](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/see-what-arrives.md): Copy a test address and watch each message arrive. Open one, and send it on to your own code.
+- Alternative to [Collection runner with a data file](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/run-a-whole-collection.md): Runs a folder of requests in order, once for each row of a file, and shows what passed and failed.

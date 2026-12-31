@@ -80,4 +80,4 @@ The plan becomes two columns in number order, with the title and Cancel fixed on
 
 - [Transfer items to another bill](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/transfer-items.md): Two bills side by side: an arrow moves one item across, and both sums follow.
 - [Table plan with open bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md) in Point of sale and till screens: Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
-- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk or room and hold it.
+- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.

@@ -3,7 +3,7 @@
 
 Say what to change, read the changed lines file by file, and keep or undo them.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Developers who own the code and answer for what goes in.
@@ -80,3 +80,4 @@ For reading: files on top, code below with sideways scrolling, the bar with Keep
 - [Chat beside a live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders/chat-with-live-preview.md): Say what you want at the left and use the working app at the right. Each request makes a version.
 - [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md): Let people write code, a database query, a formula or a pattern inside your product, and see what is wrong before it runs.
 - [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md): Let someone read, copy and adapt code.
+- Alternative to [Import a design file and match its parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders/bring-in-a-design-file.md): Paste a link to the design, pick frames, and match each drawn part to one of yours.

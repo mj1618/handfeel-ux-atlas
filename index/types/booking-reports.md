@@ -4,7 +4,7 @@
 See how full your days or events are, who did not come, and what sells.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: booking report, utilisation report, occupancy report, fill rate, no-show rate, no-show report, appointments report, event dashboard, event organiser dashboard, ticket sales report, ticket sales dashboard, ticket sales overview, event sales dashboard, box office report, check-in dashboard, promo code report.
+8 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: booking report, utilisation report, occupancy report, fill rate, no-show rate, no-show report, appointments report, event dashboard, event organiser dashboard, ticket sales report, ticket sales dashboard, ticket sales overview, event sales dashboard, box office report, check-in dashboard, promo code report, hotel dashboard, RevPAR report, occupancy forecast, booking pace chart, pick-up report, pickup report, ADR, on the books.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the doors are open and guests are arriving: **Live check-in dashboard** (`live-check-in-dashboard`). On the day only two figures count: who is inside and who is still to come.
 - If partners, newsletters or adverts bring your guests: **Sales by discount code and email** (`sales-by-code-and-email`). Each code and each email shows the tickets it brought and what the discount cost.
 - If you sell many dates, such as a season of shows or courses: **Box office report** (`box-office-report`). One row for each date with seats left and takings, ready for the bookkeeping.
+- If you run a hotel and set prices for the coming nights: **Hotel key figures: occupancy, rate and pick-up** (`hotel-key-figures`). It shows each night ahead against the same night last year, and what the last week added.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | No-show report | Who misses, and why? | Once a month | The share that missed | Offer a new time | A mark on missed visits |
 | Fill rate by person or room | Who or what has room? | When planning shifts | A grid of percentages | Copy free times | Hours per person and room |
 | Live check-in dashboard | Who is here already? | On the day, all the time | People inside, very large | Check in by name | Scans from every door |
+| Hotel key figures: occupancy, rate and pick-up | Which nights are behind? | Every morning | Four figures, then 14 nights | Look into a night | Bookings by day, last year |
 | Sales by discount code and email | What brings guests? | After a mailing | Share from codes and emails | Stop a code, write | Own code or link each |
 | Box office report | Which dates need help? | Weekly, and at month end | Seats left, then every date | Print, download | Sales by price and date |
 
@@ -56,12 +58,17 @@ A grid of people or rooms by day. Each cell says how full it was, and a press sh
 On the day: how many are inside, how many are expected, and what happens at each door. Best for: Events with more than about 100 guests or more than one door, read on a phone while walking. Avoid when: Before the event, or for a small group where a printed list does the job.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/live-check-in-dashboard.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/booking-reports/previews/live-check-in-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/booking-reports/previews/live-check-in-dashboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/booking-reports/live-check-in-dashboard.html)
 
-### 6. Sales by discount code and email (`sales-by-code-and-email`)
+### 6. Hotel key figures: occupancy, rate and pick-up (`hotel-key-figures`)
+
+The coming nights: how full, at what rate, income per room, against last year, and what was added in 7 days. Best for: Hotels, hostels and holiday apartments with about 15 rooms and more, looked at every morning before prices are set. Avoid when: You rent out a handful of rooms: the calendar shows the same. Or you want to look back: use a normal report.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/hotel-key-figures.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/booking-reports/previews/hotel-key-figures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/booking-reports/previews/hotel-key-figures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/booking-reports/hotel-key-figures.html)
+
+### 7. Sales by discount code and email (`sales-by-code-and-email`)
 
 Every discount code and every email with the tickets it brought and what it cost you. Best for: Organisers who sell through partners, newsletters and offers to earlier guests. Avoid when: You use neither codes nor mailings. A line in the sales page is then enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/sales-by-code-and-email.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/booking-reports/previews/sales-by-code-and-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/booking-reports/previews/sales-by-code-and-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/booking-reports/sales-by-code-and-email.html)
 
-### 7. Box office report (`box-office-report`)
+### 8. Box office report (`box-office-report`)
 
 One row for each date: sold, seats left and takings with a running total. Open it for each price. Best for: Theatres, course providers and venues with many dates and the same few prices. Avoid when: There is one event only: use its sales dashboard.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/box-office-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/booking-reports/previews/box-office-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/booking-reports/previews/box-office-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/booking-reports/box-office-report.html)
@@ -77,9 +84,10 @@ One row for each date: sold, seats left and takings with a running total. Open i
 - Holding the day of the event in the sales page. At the door nobody needs the sales line.
 - A live number that looks fresh while a scanner is offline. Say which door is missing and since when.
 - Counting a ticket twice because it was bought with a code after an email. Put it in one group and say which.
+- Comparing a night ahead with what last year came to in the end. It always looks bad: compare with last year at the same point.
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Venue hire, linked bookings and event tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md), [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Clinic and restaurant dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards.md)
+[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Venue hire, linked bookings and event tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md), [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Hotel room types, rates and channels](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md), [Clinic and restaurant dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=booking-reports. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.json

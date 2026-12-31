@@ -3,7 +3,7 @@
   "name": "Code package and project pages",
   "section": "files-content",
   "job": "Judge whether a ready-made piece of code is worth using, and get the right version.",
-  "summary": "Package page, repository page and card, star button, release page, version list and a comparison.",
+  "summary": "Package and repository page, card, star button, release page, version list, comparison and safe updates.",
   "usefulness": 28,
   "aka": [
     "npm page",
@@ -23,7 +23,15 @@
     "version history",
     "dependency page",
     "embed repo",
-    "gist"
+    "gist",
+    "dependency update",
+    "dependency update pull request",
+    "update bot",
+    "breaking changes",
+    "outdated packages",
+    "upgrade assistant",
+    "version bump",
+    "grouped updates"
   ],
   "tags": [
     "developer tools",
@@ -68,6 +76,11 @@
       "if": "Several packages do the same job",
       "use": "compare-packages",
       "because": "The one bad sign stands out in a row of good ones."
+    },
+    {
+      "if": "A project already uses packages, and new versions keep coming",
+      "use": "update-with-what-may-break",
+      "because": "It names the lines that would break and takes harmless updates together. Not tested yet."
     }
   ],
   "compare": {
@@ -127,6 +140,13 @@
         "A wide page",
         "None: choose first",
         "High: same facts for all"
+      ],
+      "update-with-what-may-break": [
+        "Can I update safely?",
+        "How many places break",
+        "A page",
+        "One button updates the project",
+        "High: reads your code"
       ]
     }
   },
@@ -148,7 +168,8 @@
     "Hiding what breaks at the end of the notes. It goes first.",
     "Guessing the visitor’s system without showing the other files.",
     "A star number that shows 0 because it could not be loaded. Leave the number out.",
-    "The dollar sign or line breaks inside a command that gets copied."
+    "The dollar sign or line breaks inside a command that gets copied.",
+    "An update that only says “major version”. Say which of its changes touch this project."
   ],
   "usedIn": [
     "docs-pages",
@@ -161,7 +182,8 @@
     "download-pages",
     "security-vulnerabilities",
     "tabs",
-    "docs-pages"
+    "docs-pages",
+    "pull-requests"
   ],
   "sources": [
     {
@@ -249,6 +271,38 @@
       "url": "https://blog.openreplay.com/browse-npm-packages-npmx/",
       "publisher": "OpenReplay",
       "howUsed": "Describes packages side by side: install size, format, what they need, known holes and upkeep. Basis for compare-packages.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "About Dependabot security updates",
+      "url": "https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/about-dependabot-security-updates",
+      "publisher": "GitHub",
+      "howUsed": "Share of other projects whose tests passed with the same update. Basis for update-with-what-may-break.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Managing pull requests for dependency updates",
+      "url": "https://docs.github.com/en/code-security/dependabot/working-with-dependabot/managing-pull-requests-for-dependency-updates",
+      "publisher": "GitHub",
+      "howUsed": "Leaving out one version, or a package, from later updates.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Noise reduction",
+      "url": "https://docs.renovatebot.com/noise-reduction/",
+      "publisher": "Renovate",
+      "howUsed": "Updates in groups, and the price: one broken package holds up the others.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Merge confidence",
+      "url": "https://docs.renovatebot.com/merge-confidence/",
+      "publisher": "Renovate",
+      "howUsed": "Age, spread and passed tests as signs that an update is safe.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -920,6 +974,111 @@
         "two",
         "empty",
         "one-failed"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "update-with-what-may-break",
+      "name": "Update with what may break",
+      "usefulness": 33,
+      "idea": "Updates sorted by risk; each one shows the lines of your own code that would break, and fixes them.",
+      "bestFor": "Projects with dozens of packages that get updates every week.",
+      "avoidWhen": "The visitor has no project here. A release page is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Says what breaks for you, not for everybody",
+          "Harmless updates go in together",
+          "Waiting is a choice with a reason"
+        ],
+        "costs": [
+          "Must read the code to know what it uses",
+          "A promise that proves wrong costs trust",
+          "Needs good tests to mean much"
+        ]
+      },
+      "seenIn": [
+        "Dependabot",
+        "Renovate",
+        "Snyk"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "List in three groups: Needs changes in your code, Nothing should break, Better wait",
+          "Verdict in one sentence, and one button below it",
+          "Each breaking change with its places as old and new line",
+          "Folded: breaking changes that do not touch you",
+          "What you get",
+          "Checks: your own tests, and how it went for other projects"
+        ],
+        "flow": [
+          "Open the update that needs work",
+          "Read how many places would break",
+          "Make the changes one by one, or all at once: the tests run again",
+          "Update. It leaves the list, with Undo",
+          "Take the small updates together"
+        ],
+        "behaviour": [
+          "The button says the next step: Make all 3 changes, then Update",
+          "If one of a group breaks a test, it is named and can be left out alone",
+          "Very new versions wait, with the day when they turn old enough",
+          "Not now: remind in two weeks, or leave out this version",
+          "What you lose by staying is said as well"
+        ],
+        "states": [
+          "Default: three places would break",
+          "Small updates as a group",
+          "One of the group makes tests fail",
+          "Changes made, tests pass",
+          "Better wait: two days old",
+          "Everything up to date"
+        ],
+        "keyboard": [
+          "Tab: list, then the update",
+          "Arrow keys in the list: from update to update",
+          "Enter: open",
+          "Cmd or Ctrl + Z: undo the last step"
+        ],
+        "phone": "First the list, then one update on its own page, with “All updates” to return. Code lines scroll sideways in their own box.",
+        "a11y": [
+          "Risk is said in words and as a group heading, not by colour alone",
+          "Old and new lines have a minus and a plus",
+          "The result of the tests is announced"
+        ],
+        "copy": [
+          "“3 places in your code would break”",
+          "“2 breaking changes do not touch you”",
+          "“Leave out csv-read”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "List, then one page per update"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Once a week: how many wait and which one needs work"
+        }
+      ],
+      "alternatives": [
+        "code-package-pages/release-page",
+        "code-package-pages/versions-list",
+        "security-vulnerabilities/fixes-by-update"
+      ],
+      "states": [
+        "default",
+        "group",
+        "group-fails",
+        "changes-made",
+        "wait",
+        "up-to-date"
       ],
       "height": 760,
       "width": "full",

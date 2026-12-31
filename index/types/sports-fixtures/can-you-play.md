@@ -3,7 +3,7 @@
 
 Each coming game has three buttons, and says how many can play and how many are needed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Players and parents of any team, choir or shift group that needs a fixed number of people.
@@ -79,3 +79,5 @@ The same cards. The three buttons are 48 px high and share the width.
 - [Date poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/date-poll.md) in Polls and date polls: Each time is a row: say yes, if needed or no. The time that suits most is marked.
 - [Attendee list inside an event](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/attendees-in-an-event.md) in Classes, guest lists and helpers: Names with their answers inside the event card, with your own answer, adding and reminding.
 - Alternative to [Activity card with Join](https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning/activity-card.md) in Planning a meet-up: One card says when, where, which way and who is coming. Press Join.
+- Alternative to [Line-up builder on the pitch](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/pick-the-line-up.md): Choose a formation, put players on the pitch and the bench, and send it when nothing is missing.
+- Alternative to [Team page for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/team-page-for-parents.md): The next game for families: when to be there, which shirt, who brings what, and free seats in cars.

@@ -3,7 +3,7 @@
 
 Weight and carrier size decide between cabin, hold or not at all; then price, papers and an answer from staff.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines, coaches, ferries and hotels that take animals by request.
@@ -84,3 +84,4 @@ Questions first, the answer directly under them. Number keys open for weight and
 - [Special assistance request](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/say-what-help-you-need.md): Go through the trip place by place, tick the help you need, then see who confirmed it.
 - [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md): Add what a booking needs beside the time: how, with what, what it costs and what a late change costs.
 - [Passenger details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/passenger-details-form.md): One traveller at a time. Under the names you see how they will stand on the ticket.
+- Alternative to [Travel with a baby](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/travel-with-a-baby.md): The birth date says for each flight: lap or own seat. Then cot, pram and food, and what is confirmed.

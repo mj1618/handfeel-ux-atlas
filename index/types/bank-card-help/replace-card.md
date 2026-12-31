@@ -3,7 +3,7 @@
 
 One page: why, how fast, and where to. Then it lists who needs the new number.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A card that is certainly gone, damaged or worn out
@@ -80,3 +80,4 @@ One column with a lower card picture. The button is full width.
 - [Show card details](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-cards/show-card-details.md) in Virtual cards and card numbers: The number is dots until you prove it is you. It hides again after 30 seconds.
 - [Company card list](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/company-card-list.md) in Company cards: All cards in one table with spent and limit. Pick one to freeze it or change its limit.
 - Alternative to [Order a debit card](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help/order-a-card.md): Choose a design and name, check the address, pay by phone at once and follow the post.
+- Alternative to [See, change or unlock the card PIN](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help/see-or-change-pin.md): Prove it is you, see the PIN for ten seconds, or change it here or at a cash machine.

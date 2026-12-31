@@ -4,7 +4,7 @@
 Let people write code, a database query, a formula or a pattern inside your product, and see what is wrong before it runs.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: code editor, script editor, code input, json editor, yaml editor, sql editor, query editor, query console, database browser, formula field, formula bar, expression editor, calculated column, regex tester, pattern field, text to sql, syntax highlighting, config editor, AI formula helper, formula generator, formula from text, editor gutter, gutter, line numbers, code folding, fold arrows, breakpoint, change markers, glyph margin, git gutter.
+13 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: code editor, script editor, code input, json editor, yaml editor, sql editor, query editor, query console, database browser, formula field, formula bar, expression editor, calculated column, regex tester, pattern field, text to sql, syntax highlighting, config editor, AI formula helper, formula generator, formula from text, editor gutter, gutter, line numbers, code folding, fold arrows, breakpoint, change markers, glyph margin, git gutter, notebook, computational notebook, Cell output area, Cell run state, Cell toolbar and add button, SQL cell, code cell, text cell, collapsed output, rich result, running star/stale mark, insert between cells, editor script console, run code in editor, macro editor, script console, document automation.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If someone must describe what a text looks like: **Pattern field with live matches** (`regex-tester`). Matches light up in their own examples while they type.
 - If people can say what a column should show but do not know the functions: **Formula from words** (`formula-from-words`). The sentence becomes a formula, each part is explained, and real rows show whether it is right.
 - If people change longer scripts and need to see, fold, put back or test part by part: **Marks beside the lines** (`marks-beside-the-lines`). What changed, where to stop and what is folded stand beside the line they belong to. Not tested yet.
+- If people explore data step by step and want to show how they got there: **Notebook with cells to run** (`notebook-with-cells`). Text, queries and results stay together, and what is old says so. Not tested yet.
+- If the same change is needed in fifty places of the open document: **Script that changes the open document** (`script-for-the-open-document`). A few lines do it, and every change is seen before it is made. Not tested yet.
 
 ## Compare
 
@@ -36,6 +38,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pattern field with live matches | One pattern | Technical, others with help | Marked matches | Good | Low to medium |
 | Marks beside the lines | Code in a full editor | People who write code | Changes in sight, stops with values | Good, actions at the foot | High |
 | Formula from words | A sentence, then a formula | Anyone, with a check | Parts explained, five real rows | Good | Medium, plus an AI model |
+| Notebook with cells to run | Text, queries and code in pieces | Analysts, developers | Result under each cell | Works, code scrolls sideways | High |
+| Script that changes the open document | A few lines of script | Technical people, others with ready ones | List of changes before they happen | Good, script or document | High: safe place to run |
 
 ## Options
 
@@ -93,6 +97,16 @@ The margin does the work: see what changed and put it back, fold a block, set a 
 
 Say what a column should work out; get the formula, each part explained, tried on real rows. Best for: Calculated columns in tables, sheets and reports, for people who know the question but not the functions. Avoid when: The same five calculations cover nearly everything. Offer those ready-made in a formula builder.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-from-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/formula-from-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/formula-from-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/formula-from-words.html)
+
+### 12. Notebook with cells to run (`notebook-with-cells`)
+
+Text, queries and code in pieces, each with its own run button and its result right below. Best for: Finding something out in data, reports that show how the figures were made, courses. Avoid when: Code that others start every day: that belongs in files. Or people only need the answer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/notebook-with-cells.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/notebook-with-cells.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/notebook-with-cells-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/notebook-with-cells.html)
+
+### 13. Script that changes the open document (`script-for-the-open-document`)
+
+A few lines of code change the document beside them. Every change is listed before it is made. Best for: Editors, design tools and price lists where the same change is needed in many places. Avoid when: One change with search and replace is enough, or people cannot check code and have no ready scripts.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/script-for-the-open-document.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/script-for-the-open-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/script-for-the-open-document-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/script-for-the-open-document.html)
 
 ## Pitfalls
 

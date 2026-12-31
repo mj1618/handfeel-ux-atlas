@@ -76,4 +76,4 @@ The buttons wrap to three rows with 44 px height. Yes and No share the full widt
 
 - [Age field](https://mj1618.github.io/handfeel-ux-atlas/index/types/height-weight-age-fields/age-field.md): A short box for an age in years. It notices when somebody types a year of birth.
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
-- [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md): Ask the one thing that must be known before a person can go in.
+- [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md): Ask or say the one thing that must be known before a person can go in.

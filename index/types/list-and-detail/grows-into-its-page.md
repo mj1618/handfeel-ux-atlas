@@ -3,7 +3,7 @@
 
 The pressed card grows into its page, and shrinks back to its place in the list.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Items people know by their picture: homes, products, recipes, photos, projects.

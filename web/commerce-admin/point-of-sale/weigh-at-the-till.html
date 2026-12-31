@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weigh it at the till</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); } [tabindex="-1"]:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .bad { color: var(--bad); } .warn { color: var(--warn); } .n { font-variant-numeric: tabular-nums; }
+.demo { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } h1 { font-size: 22px; } }
+body { background: var(--bg); }
+.till { min-height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 340px; } .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { font-size: var(--fs-14); line-height: 20px; } .bar span { color: var(--text-muted); }
+.main { min-width: 0; padding: 20px 24px; display: grid; gap: 20px; align-content: start; } .main > * { min-width: 0; }
+.goods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .goods button { min-height: 60px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .goods small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .goods button:hover { background: var(--wash-1); } .goods [aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .goods [aria-pressed="true"] small { color: inherit; }
+.scale { background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px 24px; display: grid; gap: 16px; } .scale > * { min-width: 0; }
+.read { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: end; } .read .w { font-size: 72px; line-height: 80px; letter-spacing: -.03em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .read .w small { font-size: 28px; letter-spacing: 0; font-weight: var(--fw-medium); margin-left: 6px; } .read .is-moving { color: var(--text-muted); } .read .p { text-align: right; } .read .p b { display: block; font-size: 32px; line-height: 40px; font-variant-numeric: tabular-nums; }
+.say { display: flex; gap: 8px; align-items: center; min-height: 24px; } .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--text-muted); } .is-still .dot { background: var(--good); border-color: var(--good); }
+.boxes { display: flex; flex-wrap: wrap; gap: 8px; } .boxes .ui-btn { min-height: 44px; } .hand { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .hand .ui-field { flex: 1 1 200px; max-width: 280px; } .hand[hidden] { display: none; }
+.add { min-height: 60px; font-size: var(--fs-20); font-weight: var(--fw-strong); }
+.sale { border-left: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; min-width: 0; } .sale h2 { padding: 14px 20px; border-bottom: 1px solid var(--line); } .sale ul { flex: 1; } .sale li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto auto; gap: 4px 8px; align-items: center; min-height: 52px; padding: 6px 8px 6px 20px; border-bottom: 1px solid var(--line); } .sale li small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .sale .q { color: var(--text-muted); }
+.foot { padding: 14px 20px 20px; border-top: 1px solid var(--line); display: grid; gap: 12px; } .foot p { display: flex; justify-content: space-between; align-items: baseline; } .foot b { font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums; } .foot .ui-btn { min-height: 52px; font-size: var(--fs-16); }
+@media (max-width: 860px) { .till { display: block; } .sale { border-left: 0; border-top: 1px solid var(--line); } .main { padding: 16px; gap: 16px; } .scale { padding: 16px; } .goods { grid-template-columns: repeat(2, minmax(0, 1fr)); } .read .w { font-size: 52px; line-height: 60px; } .read .p b { font-size: 24px; line-height: 32px; } .read .w small { font-size: 20px; } }
+</style>
+</head>
+<body>
+<main class="till">
+<header class="bar"><h1>Linden Street</h1><span>Till 1</span><span style="margin-left:auto;display:flex;gap:6px;align-items:center"><i data-ui-icon="user sm"></i> Priya</span></header>
+<div class="main">
+<div class="goods" id="goods" role="group" aria-label="Sold by weight"></div>
+<section class="scale" id="scale" aria-label="Scale">
+<div class="ui-alert ui-alert--warn" id="noscale" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The scale does not answer</p><p>Weigh it elsewhere and type the weight.</p></div><button class="ui-btn ui-btn--sm" type="button" id="retry">Try again</button></div>
+<div class="read" id="read"><div><p class="mute" id="what"></p><p class="w" id="w"></p></div><div class="p"><span class="mute" id="per"></span><b id="price"></b></div></div>
+<div class="hand" id="hand" hidden><div class="ui-field"><label class="ui-label" for="g">Weight without the box</label><div class="ui-control ui-control--xl"><input class="ui-input ui-input--num" id="g" inputmode="numeric" autocomplete="off" aria-describedby="g-h"><span class="ui-control__affix">g</span></div><p class="ui-help" id="g-h">The receipt says it was typed.</p></div><p class="n" style="padding-bottom:34px"><b id="hp" class="ui-title"></b></p></div>
+<p class="say" id="say" role="status"><span class="dot" aria-hidden="true"></span><span id="sayT"></span></p>
+<div id="boxwrap"><p class="small mute" style="margin-bottom:6px">Take off the box</p><div class="boxes" id="boxes" role="group" aria-label="Take off the box"></div></div>
+<button class="ui-btn ui-btn--primary ui-btn--block add" type="button" id="add"></button>
+<div><button class="ui-btn" type="button" id="type"></button></div>
+</section>
+<div class="demo" id="demo" role="group" aria-label="What is on the scale, only in this demo"><span class="small mute">On the scale, only in this demo</span><button type="button" class="ui-btn ui-btn--sm" data-put="260">A filled bag</button><button type="button" class="ui-btn ui-btn--sm" data-more="45">A little more</button><button type="button" class="ui-btn ui-btn--sm" data-put="312">The customer’s empty jar</button><button type="button" class="ui-btn ui-btn--sm" data-put="0">Nothing</button></div>
+</div>
+<section class="sale" aria-labelledby="st"><h2 id="st">Sale 1048</h2><ul id="lines"></ul><div class="foot"><p><span>Total</span><b id="tot"></b></p><button class="ui-btn ui-btn--block" type="button" id="pay"></button></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), m = (c) => ui.money(c / 100), st = ui.state, MAX = 15000;
+const GOODS = [['House blend beans', 6200], ['Decaf beans', 6600], ['Granola', 2400], ['Roasted almonds', 3900], ['Dark chocolate pieces', 7800], ['Green olives', 3200]];
+const BOX = [['No box', 0], ['Paper bag', 10], ['Small tub', 18], ['Large tub', 32]];
+let good = 0, tare = 10, own = false, gross = 0, still = true, wait = false, typed = false, dead = false, run = 0, lines = [{ q: 2, n: 'Flat white', d: 'Large, oat', c: 1400 }, { q: 1, n: 'Banana bread', d: 'Toasted', c: 650 }];
+const kg = (g) => g >= 1000 || g <= -1000 ? [(g / 1000).toLocaleString('en-AU', { minimumFractionDigits: 3 }), 'kg'] : [String(g).replace('-', '\u2212'), 'g'], txt = (g) => kg(g).join(' '), hand = () => { const n = Number($('g').value.replace(/[^\d.]/g, '')); return n > 0 ? Math.round(n) : 0; };
+const net = () => typed ? hand() : gross - tare, cost = () => Math.max(0, Math.round(net() * GOODS[good][1] / 1000)), ok = () => typed ? net() > 0 && net() <= MAX : still && !wait && net() >= 5 && gross <= MAX;
+function paint() { const n = net(), [a, u] = kg(gross > MAX ? MAX : n); $('what').textContent = `${GOODS[good][0]}${tare ? `, less ${txt(tare)} for the ${own ? 'jar' : 'box'}` : ''}`; $('w').innerHTML = gross > MAX ? 'Too heavy' : `${a}<small>${u}</small>`; $('w').classList.toggle('is-moving', !still); $('per').textContent = `${m(GOODS[good][1])} a kilo`; $('price').textContent = still && !wait && n >= 5 && gross <= MAX ? m(cost()) : '–';
+  const now = still && !wait && n >= 5 && gross <= MAX; $('scale').classList.toggle('is-still', now && !typed); const t = typed ? (hand() > MAX ? 'More than 15 kg. Is that in grams?' : '') : !still ? 'Still moving' : gross > MAX ? 'This scale goes up to 15 kg. Weigh it in two parts.' : wait ? 'Added. Take it off the scale.' : gross < 3 ? 'Put it on the scale' : n < 5 ? (own && Math.abs(n) < 5 ? 'The jar counts as zero. Now fill it.' : 'Lighter than the box. Choose another box.') : 'Steady'; if ($('sayT').textContent !== t) $('sayT').textContent = t; $('say').hidden = typed && !t;
+  $('add').disabled = !ok(); const label = ok() ? `Add ${txt(n)}, ${m(cost())}` : !typed && wait ? 'Added' : 'Add'; if ($('add').textContent !== label) $('add').textContent = label; $('hp').textContent = typed && hand() ? m(cost()) : ''; }
+function parts() { $('goods').innerHTML = GOODS.map(([n, p], i) => `<button type="button" data-g="${i}" aria-pressed="${i === good}">${n}<small>${m(p)} a kilo</small></button>`).join(''); $('boxes').innerHTML = BOX.map(([n, g]) => `<button type="button" class="ui-btn ui-btn--toggle" data-t="${g}" aria-pressed="${!own && tare === g}">${n}${g ? ` <span class="n" style="font-weight:400">${g} g</span>` : ''}</button>`).join('') + `<button type="button" class="ui-btn ui-btn--toggle" data-t="own" aria-pressed="${own}">${own ? `Own jar <span class="n" style="font-weight:400">${tare} g</span>` : 'What is on it now'}</button>`; mode(); }
+function mode() { $('read').hidden = $('boxwrap').hidden = typed; $('hand').hidden = !typed; $('noscale').hidden = !dead; $('demo').hidden = dead; $('type').textContent = typed ? 'Use the scale' : 'Type the weight'; $('type').hidden = dead; paint(); }
+function sale() { const t = lines.reduce((s, l) => s + l.c, 0); $('lines').innerHTML = lines.map((l, i) => `<li><span class="q">${l.q || ''}</span><span>${l.n}<small>${l.d}</small></span><span class="n">${m(l.c)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-x="${i}" aria-label="Remove ${l.n}"><i data-ui-icon="x sm"></i></button></li>`).join('') || '<li><span></span><span class="mute">Nothing yet</span></li>'; $('tot').textContent = m(t); $('pay').textContent = `Pay ${m(t)}`; $('pay').disabled = !t; }
+/* A real scale sends its reading many times a second and says itself whether it is steady */
+function put(g) { const id = ++run, from = gross; if (g < 3) wait = false; let i = 0; still = false; const tick = () => { if (id !== run) return; i += 1; if (i >= 11) { gross = g; still = true; paint(); return; } gross = Math.max(0, Math.round(from + (g - from) * Math.min(1, i / 5) + (i > 4 ? [9, -6, 5, -3, 2, -1][i - 5] : 0))); paint(); setTimeout(tick, 110); }; tick(); }
+$('goods').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; good = +b.dataset.g; parts(); $('goods').children[good].focus(); });
+$('boxes').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; if (b.dataset.t === 'own') { if (!still) return ui.toast('Wait until the scale is steady'); if (gross < 3) return ui.toast('Put the empty jar on the scale first'); own = true; tare = gross; } else { own = false; tare = +b.dataset.t; } const k = b.dataset.t; parts(); $('boxes').querySelector(`[data-t="${k}"]`).focus(); });
+$('demo').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) put(b.dataset.more ? (gross > 2 ? gross + (own && gross - tare < 5 ? 420 : +b.dataset.more) : +b.dataset.more) : +b.dataset.put); });
+$('type').addEventListener('click', () => { typed = !typed; mode(); (typed ? $('g') : $('type')).focus(); }); $('g').addEventListener('input', paint); $('g').addEventListener('keydown', (e) => { if (e.key === 'Enter' && ok()) $('add').click(); });
+$('retry').addEventListener('click', () => { dead = false; typed = false; mode(); $('type').focus(); ui.toast('The scale is back'); });
+$('add').addEventListener('click', () => { if (!ok()) return; const l = { n: GOODS[good][0], d: `${txt(net())} at ${m(GOODS[good][1])} a kilo${typed ? ', typed' : ''}`, c: cost() }; lines.push(l); ui.say(`${l.n} added, ${m(l.c)}`); if (typed) { $('g').value = ''; $('g').focus(); } else { wait = true; if (own) { own = false; tare = 10; } parts(); $('goods').children[good].focus(); } paint(); sale(); });
+$('lines').addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (!b) return; const [l] = lines.splice(+b.dataset.x, 1), i = +b.dataset.x; sale(); ($('lines').querySelector('button') || $('pay')).focus(); ui.toast(`${l.n} removed`, { action: 'Undo', onAction() { lines.splice(i, 0, l); sale(); } }); });
+$('pay').addEventListener('click', () => ui.toast(`On to the payment screen: ${$('tot').textContent}`));
+gross = { empty: 0, 'own-jar': 312, 'too-heavy': 16200 }[st] ?? 260; if (st === 'own-jar') { own = true; tare = 312; good = 2; } if (st === 'moving') setTimeout(() => { run++; still = false; gross = 188; paint(); }, 0); if (st === 'typed') { typed = true; $('g').value = '340'; } if (st === 'no-scale') { dead = typed = true; }
+parts(); sale();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Put a date, a figure, a list of pages or a reference into a text so that it keeps itself right when things change.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: smart chips, date chip, inline date, smart date, @today, date when duplicated, relative date, computed notes, inline formula, living document, linked database, synced table, child pages list, children block, page index block, cross-reference, reference to a heading, see page link, fields in a document.
+7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: smart chips, date chip, inline date, smart date, @today, date when duplicated, relative date, computed notes, inline formula, living document, linked database, synced table, child pages list, children block, page index block, cross-reference, reference to a heading, see page link, fields in a document, issue reference, ticket reference, case link, smart link, link preview chip, issue mention, autolinked reference, ticket mention.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a page is the way in to other pages: **Subpages block** (`subpages-block`). New pages appear by themselves. A list made by hand is wrong after a week.
 - If reports, contracts and manuals have numbered headings and figures: **Cross-reference to a heading or figure** (`cross-reference`). “See section 4” stays true when section 4 becomes section 3.
 - If the same plan is used again and again with another date: **Relative dates in a template** (`template-dates`). One question sets all dates, and they move together later.
+- If a text speaks about cases, tickets or orders that are kept elsewhere: **Linked case that shows its state** (`record-with-its-state`). The number shows its name and how far it is, and only to those who may see it. Not tested yet.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Calculated values in text | Sums and figures | Values in the text | = and a formula | Box to type, chip for sums | Works, formulas need typing |
 | Subpages block | A list of pages | The page tree | A block, no settings needed | Own heading, new page appears | Good |
 | Cross-reference to a heading or figure | Numbers, pages, titles | Order of the text | Button or #, then search | Underlined like a link | Reading yes, moving is slower |
+| Linked case that shows its state | Name and state of a case | A case in another system | Paste a link, or type # | Mark and word beside the name | Good, card from the bottom |
 | Relative dates in a template | A whole set of dates | One main date | Set once in the template | Chip says 3 weeks before | Good |
 
 ## Options
@@ -54,7 +56,12 @@ A list in the page of all pages under it. New, renamed and deleted pages change 
 “See Figure 2” that points to the figure itself, and changes when the figure moves. Best for: Reports, contracts, manuals, theses: long text with numbers. Avoid when: Short pages without numbers. A link with the title is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents/cross-reference.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/live-values-in-documents/previews/cross-reference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/live-values-in-documents/previews/cross-reference-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/live-values-in-documents/cross-reference.html)
 
-### 6. Relative dates in a template (`template-dates`)
+### 6. Linked case that shows its state (`record-with-its-state`)
+
+A pasted number or link becomes the name of the case with its present state, in the middle of the text. Best for: Notes, plans and reports that speak about cases, tickets, orders or tasks kept elsewhere. Avoid when: The text is a record of one day and must stay as it was written.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents/record-with-its-state.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/live-values-in-documents/previews/record-with-its-state.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/live-values-in-documents/previews/record-with-its-state-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/live-values-in-documents/record-with-its-state.html)
+
+### 7. Relative dates in a template (`template-dates`)
 
 A template says 3 weeks before. When it is used, it asks for one day and fills in all dates. Best for: Checklists that come back with another date: a move, a new colleague, an event, a month end. Avoid when: The plan is made once, or the dates do not hang together.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents/template-dates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/live-values-in-documents/previews/template-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/live-values-in-documents/previews/template-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/live-values-in-documents/template-dates.html)
@@ -70,9 +77,10 @@ A template says 3 weeks before. When it is used, it asks for one day and fills i
 - Figures jump without a sign. Let changed places light up for a moment.
 - People see an empty table and think nothing is there, when they only have no access. Say which it is.
 - Backspace beside a chip deletes it at once. Mark it first.
+- A linked case shows its name to people who may not open it. Show only the number and a lock.
 
 ## Often used with it
 
-[Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md)
+[Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Linked, parent and duplicate tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Case files and case intake](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=live-values-in-documents. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents.json

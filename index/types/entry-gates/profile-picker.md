@@ -3,7 +3,7 @@
 
 Pick your face at the start. Some ask for a PIN, and a child’s cannot be left.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Video, music, games and learning at home, and shared tablets at work.
@@ -95,3 +95,4 @@ Two faces in a row. The PIN field brings up the number keyboard.
 - [PIN keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/pin-keypad.md) in ID, tax, PIN, expiry date and number plate fields: Press four digits on a keypad, or touch the fingerprint sensor.
 - [Workspace picker page](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/picker-page.md) in Account and workspace switchers: After sign-in, a full page asks which company to open.
 - Alternative to [Parental gate: a small task for adults](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/task-only-adults-can-do.md): Before a shop or a link in a children’s app: a sum in words, or two buttons held at once.
+- Alternative to [Guest session, wiped at the end](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/guest-now-wiped-after.md): A clean start for somebody who borrows the device, with a clear mark, an end, and nothing left.

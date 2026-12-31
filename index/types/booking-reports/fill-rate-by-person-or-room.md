@@ -3,7 +3,7 @@
 
 A grid of people or rooms by day. Each cell says how full it was, and a press shows the free times.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Managers with 4 to 30 people or rooms who plan shifts or think about growing.
@@ -82,5 +82,5 @@ No sideways scrolling: name on its own line, below it six days and the week as s
 - [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
 - [Availability rows that show what blocks](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/rows-show-what-blocks.md) in Venue hire, linked bookings and event tickets: A row for each person, room and device. Move a frame and see what is in the way.
 - Alternative to [No-show report](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/no-show-report.md): The share of visits that were missed, where it happens most, and a new time for each person.
+- Alternative to [Hotel key figures: occupancy, rate and pick-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/hotel-key-figures.md): The coming nights: how full, at what rate, income per room, against last year, and what was added in 7 days.
 - Alternative to [Clinic income by doctor](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards/clinic-income-by-doctor.md) in Clinic and restaurant dashboards: Visits, hours and income for each doctor, with a warning for work nobody is credited with.
-- Alternative to [SLA by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/sla-by-team.md) in Response time and ageing reports: Teams down the side, promises across. Each cell says the share in time and how many were late.

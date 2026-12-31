@@ -3,7 +3,7 @@
 
 Who comes and who books are asked apart, and you choose who gets the reminder.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, dentists, classes, tutors, care and travel: anywhere parents, partners, carers or assistants book.

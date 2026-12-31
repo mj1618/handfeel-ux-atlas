@@ -82,6 +82,7 @@ The dialog is a sheet from the bottom with its two buttons side by side. The pag
 - [Step-up authentication](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
 - [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
 - Alternative to [Sign-in dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/sign-in-dialog.md) in Sign in to continue and guest access: A dialog over the page. Sign in, and the button you pressed does its work.
+- Alternative to [Timed out: what was kept](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/timed-out-what-was-kept.md) in Sign-in messages: link sent, expired, locked, failed: The visit has ended. It says which answers were kept or deleted, and lets you go on or start again.
 
 ## Tested by agents, not by people
 

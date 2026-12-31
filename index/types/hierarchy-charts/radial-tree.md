@@ -3,7 +3,7 @@
 
 A tree in the round: the root in the middle, all ends on the outer circle.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Showing the shape of a structure with 30 to 150 ends: product ranges, families, topics, site maps.

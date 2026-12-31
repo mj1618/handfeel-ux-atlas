@@ -4,7 +4,7 @@
 Notice which customer or deal needs a call today, and why.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: rotting deal, stale opportunity, stale deal, deal going cold, website visitors, visitor identification, anonymous visitors, email tracking, open tracking, read receipt, buying signals, intent signals, guided selling, call list, wish list on a lead, buyer requirements, want list, wanted item, match profile.
+7 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: rotting deal, stale opportunity, stale deal, deal going cold, website visitors, visitor identification, anonymous visitors, email tracking, open tracking, read receipt, buying signals, intent signals, guided selling, call list, wish list on a lead, buyer requirements, want list, wanted item, match profile, lead resurrection, stock to buyer match, win-back by inventory, lost lead matching, win back old leads, back in stock for leads.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you send quotes and wait: **Email opened and clicked signs** (`email-opened-and-clicked`). A click on the quote is the best moment to call.
 - If customers wait for a thing you do not have yet: **Customer want list** (`customer-want-list`). It matches exactly, and keeps looking.
 - If wishes come in by phone, in no order: **Want list in free words** (`want-list-in-free-words`). Writing one sentence is faster than a form.
+- If things come in one by one, and people once left without buying: **Old leads that fit new stock** (`new-stock-for-old-leads`). It starts from the new thing and finds those who wanted it, with the email ready.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Companies on your website | Pages visited | Unknown companies | Company only, sometimes wrong | Add as a lead | Code on the website |
 | Email opened and clicked signs | A click or an opening | One person | Clicks yes, openings no | Call while it is fresh | Tracked emails, consent |
 | Customer want list | Something fits a wish | A waiting customer | Exact | Offer it | Stock with the same fields |
+| Old leads that fit new stock | New or cheaper stock | Customers who went away | As good as the notes | Check and send the email | Reasons for lost leads |
 | Want list in free words | Something fits a wish | A waiting customer | Check what was understood | Save the note | Words it knows |
 
 ## Options
@@ -54,7 +56,12 @@ Each email to a customer shows if a link was clicked, or if it was probably open
 Tick kind, features and a price range. What fits in stock shows beside it, and can be offered. Best for: Used cars, homes, furniture, machines: things that come and go, and a customer who waits for the right one. Avoid when: Everything can always be ordered: a basket or a quote does the job.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/customer-want-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-signals/previews/customer-want-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-signals/previews/customer-want-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-signals/customer-want-list.html)
 
-### 6. Want list in free words (`want-list-in-free-words`)
+### 6. Old leads that fit new stock (`new-stock-for-old-leads`)
+
+Something came in or got cheaper: see who once asked for it and went away, why it fits now, and the ready email. Best for: Cars, homes, furniture, machines and other single things, where most who ask leave because the right one is not there. Avoid when: You always have everything in stock, or do not note why somebody did not buy.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/new-stock-for-old-leads.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-signals/previews/new-stock-for-old-leads.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-signals/previews/new-stock-for-old-leads-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-signals/new-stock-for-old-leads.html)
+
+### 7. Want list in free words (`want-list-in-free-words`)
 
 Write the wish as the customer says it. Kind, price and dates are read out of the text. Best for: Wishes noted during a call, by people who type and talk at once. Avoid when: Wrong matches are costly: let people tick instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/want-list-in-free-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-signals/previews/want-list-in-free-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-signals/previews/want-list-in-free-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/sales-signals/want-list-in-free-words.html)
@@ -71,9 +78,10 @@ Write the wish as the customer says it. Kind, price and dates are read out of th
 - So many signals a day that all are ignored.
 - Tracking without consent where the law asks for it, and no way to turn it off for one person.
 - A wish that is noted and never looked at again when new stock arrives.
+- Writing to somebody about a new thing when they said no to all emails, or called yesterday.
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Leads and new enquiries](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md), [Sales targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Target companies and buying signs](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts.md), [Response time and ageing reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md), [Account and success plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-success-plans.md)
+[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Leads and new enquiries](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md), [Sales targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Target companies and buying signs](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts.md), [Response time and ageing reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md), [Account and success plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-success-plans.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=sales-signals. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.json

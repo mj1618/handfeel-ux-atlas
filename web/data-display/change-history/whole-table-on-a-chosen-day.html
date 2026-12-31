@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table as it was on a chosen day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, p { margin: 0; } .ui-page { max-width: 1160px; margin-inline: auto; } .ui-page > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: flex-end; justify-content: space-between; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); text-wrap: balance; } .head p { color: var(--text-muted); margin-top: 2px; }
+  .when { display: grid; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--bg); } .is-past .when { background: var(--wash-accent); } .pick { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; } .pick > label { font-weight: var(--fw-medium); } .pick .ui-control { width: 176px; } .pick p { color: var(--text-muted); flex: 1 1 200px; } .pick .ui-btn-group { flex: none; }
+  .slide { position: relative; } .slide .ui-range { width: 100%; } .marks { position: relative; height: 34px; margin: 0 8px; } .marks i { position: absolute; top: 0; left: calc(var(--x) * 1%); width: 2px; margin-left: -1px; height: 8px; background: var(--text-muted); } .marks span { position: absolute; top: 14px; left: calc(var(--x) * 1%); font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); white-space: nowrap; }
+  .tools { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); align-items: center; min-height: 36px; } .tools p { color: var(--text-muted); margin-left: auto; }
+  .ui-table td { white-space: normal; } .ui-table td b { font-weight: var(--fw-strong); } .ui-table s { position: relative; color: var(--text-muted); margin-right: 6px; } .ui-table td.ch { background: var(--wash-accent); } .nm { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; } tr.gone td:not(:first-child), tr.gone .nm > span:first-child { text-decoration: line-through; color: var(--text-muted); } .ui-table { min-width: 820px; } .is-num s { margin-right: 6px; }
+  @media (max-width: 640px) { .when { padding: var(--sp-3) var(--sp-4); } .pick > label { display: none; } .pick .ui-control { flex: 1 1 150px; width: auto; } .pick p { flex-basis: 100%; } .marks span:nth-of-type(even) { display: none; } .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; } .tools p { margin: 0; } .ui-table th.is-pin, .ui-table td.is-pin { width: 132px; min-width: 132px; max-width: 132px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="head"><div><h1 id="title" aria-live="polite"></h1><p id="n"></p></div></header>
+  <section class="when" aria-label="Choose a day">
+    <div class="pick"><label for="day">Show the table on</label><div class="ui-control" data-ui-date id="box"><input class="ui-input" id="day" data-min="2026-06-01" data-max="2026-12-28" data-value="2026-10-01"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>
+      <span class="ui-btn-group" role="group" aria-label="Days with changes"><button class="ui-btn ui-btn--icon" id="prev" data-ui-tip="Change before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" data-ui-tip="Next change"><i data-ui-icon="chevron-right"></i></button></span><button class="ui-btn" id="now">Today</button><p id="note"></p></div>
+    <div class="slide"><input class="ui-range" type="range" id="range" min="0" aria-label="Day"><div class="marks" id="marks" aria-hidden="true"></div></div>
+  </section>
+  <div class="tools" id="tools"><span class="ui-segment" role="group" aria-label="Show" id="view"><button type="button" aria-pressed="true" data-value="then">As it was</button><button type="button" aria-pressed="false" data-value="since">Changes since then</button></span><label class="ui-choice" id="onlyl"><input class="ui-check" type="checkbox" id="only"><span>Only rows that changed</span></label><p id="sum"></p></div>
+  <div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Staff"><table class="ui-table"><thead><tr><th class="is-pin">Name</th><th>Job</th><th>Team</th><th>Manager</th><th class="is-num">Hours a week</th><th class="is-num">Hourly rate</th></tr></thead><tbody id="body"></tbody></table></div>
+</main>
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, esc = ui.escape, many = (n, w, p = w + 's') => `${n} ${n === 1 ? w : p}`;
+  const COL = ['name', 'job', 'team', 'manager', 'hours', 'rate'], START = '2026-06-01', TODAY = D.iso(D.today()), rate = (n) => `$${n.toFixed(2)}`, show = (k, v) => (k === 'rate' ? rate(v) : esc(String(v)));
+  const row = (...v) => Object.fromEntries(COL.map((k, i) => [k, v[i]]));
+  /* The table on its first day, and every change since: day, person, new values. A whole row is somebody new, null is somebody who left. */
+  const FIRST = { hw: row('Hannah Whitlock', 'Warehouse assistant', 'Night shift', 'Luca Moretti', 30, 27.5), rd: row('Ravi Deshmukh', 'Warehouse assistant', 'Day shift', 'Luca Moretti', 38, 28.1), cp: row('Chloe Papadakis', 'Driver', 'Transport', 'Imogen Clarke', 38, 31.4), tw: row('Tomasz Wieczorek', 'Forklift driver', 'Day shift', 'Luca Moretti', 38, 30.2), ar: row('Aisha Rahimi', 'Packer', 'Day shift', 'Luca Moretti', 24, 26.8), bc: row('Ben Carmody', 'Packer', 'Night shift', 'Luca Moretti', 38, 26.8), mv: row('Maria-Alejandra Villanueva Castellanos', 'Payroll assistant', 'Office', 'Tamsin Ferreira', 32, 33), jt: row('Jun Takeda', 'Driver', 'Transport', 'Luca Moretti', 38, 31.4) };
+  const LOG = [['2026-06-15', 'ar', { hours: 30 }], ...[['rd', 28.9], ['cp', 32.2], ['tw', 31], ['ar', 27.6], ['mv', 33.9], ['jt', 32.2]].map(([id, r]) => ['2026-07-01', id, { rate: r }]), ['2026-08-03', 'sl', row('Sofia Lindgren', 'Packer', 'Night shift', 'Luca Moretti', 38, 27.2)], ['2026-08-24', 'jt', { manager: 'Imogen Clarke' }], ['2026-09-14', 'tw', { job: 'Team leader', rate: 34.2 }], ['2026-09-30', 'bc', null], ['2026-10-12', 'na', row('Noah Abara', 'Packer', 'Day shift', 'Hannah Whitlock', 38, 27.2)], ['2026-11-03', 'hw', { job: 'Warehouse supervisor', team: 'Day shift', manager: 'Imogen Clarke', rate: 31.2, hours: 38 }], ['2026-11-30', 'cp', { hours: 32 }], ['2026-12-02', 'hw', { rate: 32.8, hours: 36 }], ['2026-12-08', 'mh', row('Mei Huang', 'Driver', 'Transport', 'Imogen Clarke', 24, 32.2)], ['2026-12-14', 'sl', null]];
+  /* A day means the end of that day. */
+  const on = (d) => { const t = structuredClone(FIRST); for (const [at, id, v] of LOG) { if (at > d) break; if (v === null) delete t[id]; else t[id] = { ...t[id], ...v }; } return t; };
+  const days = [...new Set(LOG.map((l) => l[0]))], nth = (d) => Math.round((D.fromIso(d) - D.fromIso(START)) / 864e5), LAST = nth(TODAY), dayAt = (i) => D.iso(D.addDays(D.fromIso(START), i)), words = (d, y = true) => { const x = D.fromIso(d); return `${x.getDate()} ${D.MONTHS[x.getMonth()]}${y ? ` ${x.getFullYear()}` : ''}`; }, brief = (d) => { const x = D.fromIso(d); return `${x.getDate()} ${D.MONTHS[x.getMonth()].slice(0, 3)}`; };
+  let day, view;
+  function compare(a, b) { return [...new Set([...Object.keys(a), ...Object.keys(b)])].map((id) => { const x = a[id], y = b[id], fields = x && y ? COL.filter((k) => x[k] !== y[k]) : []; return { id, x, y, fields, kind: !x ? 'added' : !y ? 'gone' : fields.length ? 'changed' : '', at: LOG.filter((l) => l[0] > day && l[1] === id).at(-1)?.[0] }; }).sort((p, q) => (p.y ?? p.x).name.localeCompare((q.y ?? q.x).name)); }
+  function draw(from) {
+    const T = on(day), past = day < TODAY, since = past && view === 'since', L = compare(T, on(TODAY)), c = (k) => L.filter((r) => r.kind === k).length, any = L.some((r) => r.kind);
+    $('#page').classList.toggle('is-past', past); $('#title').textContent = !past ? 'Staff today' : since ? `Staff today, with changes since ${words(day, false)}` : `Staff on ${words(day)}`;
+    $('#n').textContent = `${many(Object.keys(since || !past ? on(TODAY) : T).length, 'person', 'people')}${!past ? '' : since ? '. The old value is struck through' : ', as saved at the end of that day'}`;
+    $('#note').textContent = !past ? 'Move back to see an earlier day.' : since ? '' : 'Read only. Nothing here changes the table of today.';
+    $('#tools').hidden = !past; $('#onlyl').hidden = !since; $('#sum').textContent = !any ? 'Nothing has changed since' : [c('changed') && `${c('changed')} changed`, c('added') && `${c('added')} added`, c('gone') && `${c('gone')} removed`].filter(Boolean).join(', ') + ' since';
+    const R = since ? L.filter((r) => !$('#only').checked || r.kind) : Object.values(past ? T : on(TODAY)).sort((p, q) => p.name.localeCompare(q.name)).map((x) => ({ x, y: x, fields: [], kind: '' }));
+    $('#body').innerHTML = R.map((r) => { const v = r.y ?? r.x, tag = r.kind && { added: `Added ${brief(r.at)}`, gone: `Removed ${brief(r.at)}`, changed: '' }[r.kind]; return `<tr${r.kind === 'gone' ? ' class="gone"' : ''}>${COL.map((k, i) => { const ch = r.fields.includes(k), cl = [i === 0 && 'is-pin', i > 3 && 'is-num', (ch || (r.kind === 'added' && i)) && 'ch'].filter(Boolean).join(' '); return `<td${cl ? ` class="${cl}"` : ''}>${i === 0 ? `<span class="nm"><span>${show(k, v[k])}</span>${tag ? `<span class="ui-badge">${tag}</span>` : ''}</span>` : ch ? `<s><span class="ui-sr">was </span>${show(k, r.x[k])}</s><b>${show(k, v[k])}</b>` : show(k, v[k])}</td>`; }).join('')}</tr>`; }).join('') || '<tr><td colspan="6">Nothing has changed since this day.</td></tr>';
+    if (from !== 'range') $('#range').value = nth(day); $('#range').setAttribute('aria-valuetext', words(day)); $('#prev').disabled = !days.some((d) => d < day) && day === START; $('#next').disabled = !past; $('#now').disabled = !past;
+    if (from !== 'box' && $('#box').uiSet) $('#box').uiSet(day);
+  }
+  $('#range').max = LAST; $('#marks').innerHTML = days.map((d) => `<i style="--x:${100 * nth(d) / LAST}"></i>`).join('') + [6, 7, 8, 9, 10, 11, 12].map((m) => { const d = `2026-${String(m).padStart(2, '0')}-01`; return `<span style="--x:${100 * nth(d) / LAST}">${D.MONTHS[m - 1].slice(0, 3)}</span>`; }).join('');
+  const go = (d, from) => { day = d < START ? START : d > TODAY ? TODAY : d; draw(from); };
+  $('#range').addEventListener('input', (e) => { if (e.isTrusted) go(dayAt(+e.target.value), 'range'); }); $('#box').addEventListener('ui:change', (e) => { if (!e.detail.bad && e.detail.value) go(e.detail.value, 'box'); });
+  /* The day before a change shows what it replaced; the day itself shows the result. The arrows stop at the days with changes, and at the start. */
+  $('#prev').addEventListener('click', () => go(days.filter((d) => d < day).at(-1) ?? START)); $('#next').addEventListener('click', () => go(days.find((d) => d > day) ?? TODAY)); $('#now').addEventListener('click', () => { go(TODAY); $('#range').focus(); });
+  $('#view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); }); $('#only').addEventListener('change', () => draw());
+  document.addEventListener('ui:state', () => { const s = ui.state; view = s === 'changes-since' ? 'since' : 'then'; $('#only').checked = false; $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view)); go(s === 'today' ? TODAY : s === 'first-day' ? START : s === 'nothing-since' ? '2026-12-20' : '2026-10-01'); queueMicrotask(() => $('#box').uiSet?.(day)); });
+  addEventListener('load', () => $('#box').uiSet?.(day));
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update with what may break</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .wrap > *, .cols > * { min-width: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; }
+.cmd { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 6px 6px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-2); } .cmd code { flex: 1; padding: 0; background: none; min-width: 0; font: var(--fs-14)/20px var(--font-mono); overflow-wrap: anywhere; }
+.read { display: grid; gap: 12px; line-height: 22px; max-width: 68ch; } .read h2 { margin-top: 12px; } .read pre { margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: var(--r-md); background: var(--surface-2); font: var(--fs-13)/20px var(--font-mono); } .read ul { display: grid; gap: 4px; padding-left: 20px; list-style: disc; } .read code { font: var(--fs-13)/20px var(--font-mono); }
+.facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); } .facts > div:first-child { border-top: 0; } .facts dt { color: var(--text-muted); } .facts dd { text-align: right; min-width: 0; font-variant-numeric: tabular-nums; }
+a.ui-link, button.ui-link { display: inline-block; min-height: 24px; min-width: 24px; }
+@media (max-width: 860px) { .wrap { padding: 20px 16px 40px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; }
+.nav { display: grid; gap: 20px; } .nav h2 { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--text-muted); padding: 0 12px 4px; }
+.it { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; width: 100%; padding: 9px 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; align-items: center; } .it:hover { background: var(--wash-1); } .it[aria-current=true] { background: var(--wash-accent); } .it b { font-weight: 600; overflow-wrap: anywhere; } .it small { grid-column: 1; color: var(--text-muted); font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums; } .it > .ui-icon { grid-column: 2; grid-row: 1 / 3; } .it .ui-icon.is-warn { color: var(--warn); }
+.de { display: grid; gap: 28px; } .de header { display: grid; gap: 2px; } .de header h2 { font-size: 20px; line-height: 28px; } .ver { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; } .ver .ui-icon { color: var(--text-muted); }
+.sum { font-size: 16px; line-height: 24px; } .sum b { font-weight: 600; } .sum.is-warn .ui-icon { color: var(--warn); } .sum.is-good .ui-icon { color: var(--good); } .sum { display: flex; gap: 8px; } .sum .ui-icon { flex: none; margin-top: 2px; }
+.sec { display: grid; gap: 0; } .sec > h3 { font-size: 16px; line-height: 24px; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); }
+.br { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; } .br h4 { font-size: 14px; line-height: 20px; font-weight: 600; } .pl { margin-top: 8px; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; } .pl > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 40px; padding: 4px 6px 4px 12px; } .pl > div > span:first-child { min-width: 0; font: 13px/20px var(--font-mono); overflow-wrap: anywhere; } .pl pre { margin: 0; padding: 6px 0; overflow-x: auto; background: var(--surface-2); font: 13px/22px var(--font-mono); } .pl pre span { display: block; padding: 0 12px; white-space: pre; width: max-content; min-width: 100%; box-sizing: border-box; } .pl .is-del { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); } .pl .is-add { background: color-mix(in oklab, var(--good) 14%, var(--surface)); } .ok { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; padding-right: 6px; } .ok .ui-icon { color: var(--good); }
+.sec details { border-bottom: 1px solid var(--line); } .sec summary { padding: 12px 0; cursor: pointer; } .sec details .br:last-child { border: 0; }
+.get { display: grid; gap: 6px; padding: 12px 0 0 20px; list-style: disc; } .chk { display: grid; } .chk > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; padding: 10px 0; border-bottom: 1px solid var(--line); } .chk .ui-icon { color: var(--text-muted); } .chk .is-bad .ui-icon { color: var(--bad); } .chk .is-good .ui-icon { color: var(--good); } .chk .is-warn .ui-icon { color: var(--warn); }
+.top { display: grid; gap: 14px; } .act { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .gr { display: grid; } .gr label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; } .gr label .ver { white-space: nowrap; } .gr label > span { min-width: 0; } .gr .is-bad .fine { color: var(--bad); }
+.backb { display: none; justify-self: start; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two[data-v=list] .de, .two[data-v=one] .nav { display: none; } .backb { display: inline-flex; margin-left: -12px; } .wrap[data-v=one] > header { display: none; } .it { padding: 12px 0; } .it:hover, .it[aria-current=true] { background: none; } .nav h2 { padding-inline: 0; } .nav li { border-bottom: 1px solid var(--line); } .act .ui-btn--primary { flex: 1 1 100%; } }
+@media (max-width: 480px) { .gr label { grid-template-columns: 20px minmax(0, 1fr); } .gr label .ver { grid-column: 2; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap"><header><h1>Updates for shop-admin</h1><p class="ui-muted" id="lead"></p></header><div class="two" id="two"><nav class="nav" id="nav" aria-label="Updates"></nav><section class="de" id="de" aria-live="off"></section></div></main>
+<div class="ui-menu ui-menu--sheet" id="later" popover><button class="ui-menu__item" data-w="Reminder set for 11 January"><i data-ui-icon="clock"></i><span>Remind me in 2 weeks</span></button><button class="ui-menu__item" data-w="Version skipped. The next one shows up here again"><i data-ui-icon="x"></i><span>Skip this version</span></button></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape, st = ui.state;
+/* ---- this option ---- */
+const ver = (a, b) => `<span class="ver">${a}${icon('arrow-right', 'sm')}<b>${b}</b></span>`;
+const G = [['date-tools', '2.8.1', '2.8.3', 'Fixes the week number in the first days of January'], ['icon-set', '5.1.0', '5.2.0', '12 new icons. Nothing taken away'], ['csv-read', '1.4.0', '1.5.0', 'Reads files with semicolons'], ['form-check', '3.3.0', '3.3.1', 'Fixes a phone number with a leading zero'], ['lint-rules', '9.0.3', '9.1.0', 'Only on developers’ computers. Not in the shop']];
+const ONE = {
+  'invoice-pdf': { from: '3.9.1', to: '4.2.0', age: 'Newest version, 12 days old', breaks: [
+    { t: 'Saving a file takes a moment', s: '4.0.0', p: 'save() gives back a promise. Without await the file is empty.', at: [['src/invoices/send.js', 24, "  file.save(`${invoice.number}.pdf`);", "  await file.save(`${invoice.number}.pdf`);"], ['src/orders/receipt.js', 41, "  receipt.save('receipt.pdf');", "  await receipt.save('receipt.pdf');"]] },
+    { t: 'The tax rate is a part of one, not per cent', s: '4.0.0', p: '10 per cent is written 0.1. An invoice with tax: 10 would add ten times the price as tax.', at: [['src/invoices/send.js', 18, '    tax: 10,', '    tax: 0.1,']] }],
+    free: [['Node 16 no longer works', 'You use Node 22.'], ['The theme “classic” is gone', 'You do not use it.']], get: ['Two currencies on one invoice, each with its own total', 'Credit notes that name the invoice they belong to', 'Files a third of the size'], fails: 3, others: 94, stay: '3.x gets security fixes until 30 June 2027' },
+  'mail-send': { from: '6.2.0', to: '7.0.0', age: 'Newest version, 5 weeks old', breaks: [{ t: 'The sender needs a name', s: '7.0.0', p: 'An address alone is refused, because many mail services treat it as spam.', at: [['src/mail/setup.js', 9, "  from: 'orders@harrow.example',", "  from: 'Harrow Street <orders@harrow.example>',"]] }], free: [['Only for old servers: SSL 3 is gone', 'You use TLS.']], get: ['Tries again by itself when the mail service is busy'], fails: 1, others: 97, stay: '6.x gets no more fixes' },
+  'chart-kit': { from: '4.0.0', to: '5.0.0', age: 'Newest version, 2 days old', wait: true, breaks: [{ t: 'Charts are drawn by a new engine', s: '5.0.0', p: 'All 6 charts in your reports use it. Nothing to change in the code, but look at each of them.', at: [] }], free: [], get: ['Charts with 100,000 points stay quick'], fails: 0, others: 61, stay: '4.x still gets fixes' } };
+let S = { groups: G.map((g) => g[0]), off: st === 'group-fails' ? [] : [], ones: Object.keys(ONE), done: {} }, on = { group: 'group', 'group-fails': 'group', wait: 'chart-kit' }[st] || 'invoice-pdf', view = st === 'default' ? 'list' : 'one', testing = 0, bad = st === 'group-fails' ? 'csv-read' : null;
+const places = (n) => ONE[n].breaks.flatMap((b, i) => b.at.map((_, j) => `${n}:${i}:${j}`)), left = (n) => places(n).filter((k) => !S.done[k]).length, many = (n, w, p = w + 's') => `${n} ${n === 1 ? w : p}`;
+if (st === 'changes-made') places('invoice-pdf').forEach((k) => { S.done[k] = 1; }); if (st === 'up-to-date') S = { groups: [], off: [], ones: [], done: {} };
+function nav() {
+  const it = (id, name, sub, ic = '') => `<li><button class="it" data-id="${id}" ${id === on ? 'aria-current="true"' : ''}><b>${name}</b>${ic}<small>${sub}</small></button></li>`, n = S.groups.length + S.ones.length, code = S.ones.filter((x) => !ONE[x].wait), wait = S.ones.filter((x) => ONE[x].wait);
+  $('#lead').textContent = n ? `${many(n, 'package has', 'packages have')} a newer version` : 'Last looked today at 6:00 am';
+  $('#nav').innerHTML = `${code.length ? `<div><h2>Needs changes in your code</h2><ul>${code.map((x) => it(x, x, `${ONE[x].from} to ${ONE[x].to}, ${left(x) ? many(left(x), 'place') + ' to change' : 'ready'}`, icon(left(x) ? 'alert' : 'check', left(x) ? '' : ''))).join('')}</ul></div>` : ''}${S.groups.length ? `<div><h2>Nothing should break</h2><ul>${it('group', S.groups.length === 1 ? S.groups[0] : `${S.groups.length} small updates`, S.groups.length === 1 ? 'Fixes only' : 'Together, as one change')}</ul></div>` : ''}${wait.length ? `<div><h2>Better wait</h2><ul>${wait.map((x) => it(x, x, `${ONE[x].from} to ${ONE[x].to}, 2 days old`)).join('')}</ul></div>` : ''}`;
+  $$('#nav .it > .ui-icon').forEach((i) => i.classList.toggle('is-warn', !!i.innerHTML.includes('alert')));
+}
+const check = (kind, ic, a, b) => `<div class="is-${kind}">${icon(ic)}<span>${a}${b ? `<br><span class="fine">${b}</span>` : ''}</span></div>`, backB = '<button class="ui-btn ui-btn--ghost backb" data-back><i data-ui-icon="arrow-left"></i>All updates</button>';
+const running = () => `<div>${'<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span>'}<span>Running your 214 tests</span></div>`;
+function group() {
+  const inn = S.groups.filter((g) => !S.off.includes(g)), hurt = bad && inn.includes(bad);
+  return `${backB}<header><h2>${many(S.groups.length, 'small update')}</h2><p class="ui-muted">Fixes and additions. Nothing you use was changed or taken away.</p></header>
+  ${hurt ? `<p class="sum is-warn">${icon('alert')}<span><b>${bad} makes 2 tests fail.</b> The other ${inn.length - 1} pass without it.</span></p>` : ''}
+  <div class="gr">${G.filter((g) => S.groups.includes(g[0])).map((g) => `<label class="${hurt && g[0] === bad ? 'is-bad' : ''}"><input class="ui-check" type="checkbox" data-g="${g[0]}" ${S.off.includes(g[0]) ? '' : 'checked'}><span><b>${g[0]}</b><br><span class="fine">${hurt && g[0] === bad ? 'Test failed: reads the price list with commas' : g[3]}</span></span>${ver(g[1], g[2])}</label>`).join('')}</div>
+  <div class="sec"><h3>Checks</h3><div class="chk">${testing ? running() : hurt ? check('bad', 'x-circle', '212 of 214 tests pass with these updates') : check('good', 'check-circle', `All 214 tests pass with ${inn.length === 1 ? 'this update' : `these ${inn.length} together`}`)}</div></div>
+  <div class="act">${hurt ? `<button class="ui-btn ui-btn--primary" data-out>Leave out ${bad}</button><button class="ui-btn" data-go>Update all ${inn.length} anyway</button>` : `<button class="ui-btn ui-btn--primary" data-go ${inn.length && !testing ? '' : 'disabled'}>${inn.length === 1 ? `Update ${inn[0]}` : `Update ${inn.length} together`}</button>`}</div>`;
+}
+function one(n) {
+  const o = ONE[n], all = places(n), l = left(n), touch = o.breaks.length, tot = touch + o.free.length;
+  const sum = o.wait ? `<p class="sum is-warn">${icon('clock')}<span><b>Wait a few weeks.</b> It is 2 days old, and only 61 of 100 projects that tried it passed their tests.</span></p>` : l ? `<p class="sum is-warn">${icon('alert')}<span><b>${many(l, 'place')} in your code would break.</b> ${touch} of ${tot} breaking changes touch what you use.</span></p>` : `<p class="sum is-good">${icon('check-circle')}<span><b>Ready.</b> Your code fits version ${o.to}.</span></p>`;
+  return `${backB}<header><h2>${n}</h2><p>${ver(o.from, o.to)}</p><p class="fine">${o.age}</p></header><div class="top">${sum}
+  <div class="act">${o.wait ? `<button class="ui-btn ui-btn--primary" data-w="Reminder set for 25 January">Remind me in 4 weeks</button><button class="ui-btn" data-go>Update now</button>` : `${l ? `<button class="ui-btn ui-btn--primary" data-all>${all.length > 1 ? (l === all.length ? `Make all ${l} changes` : `Make the other ${l === 1 ? 'change' : `${l} changes`}`) : 'Make the change'}</button>` : `<button class="ui-btn ui-btn--primary" data-go ${testing ? 'disabled' : ''}>Update ${n}</button>`}<button class="ui-btn" data-ui-menu="later">Not now<i data-ui-icon="chevron-down sm"></i></button>`}</div></div>
+  <div class="sec"><h3>${o.wait ? 'What to look at' : l ? 'What breaks in your code' : 'Changed in your code'}</h3>${o.breaks.map((b, i) => `<div class="br"><h4>${b.t}</h4><p>${b.p} <span class="ui-muted">Since ${b.s}</span></p>${b.at.map((a, j) => { const k = `${n}:${i}:${j}`, d = S.done[k]; return `<div class="pl"><div><span>${a[0]}, line ${a[1]}</span>${d ? `<span class="ok">${icon('check', 'sm')}Changed <button class="ui-btn ui-btn--ghost ui-btn--sm" data-un="${k}">Undo</button></span>` : `<button class="ui-btn ui-btn--sm" data-do="${k}">Change this</button>`}</div><pre tabindex="0" aria-label="Change in ${a[0]}">${d ? '' : `<span class="is-del">- ${esc(a[2])}</span>`}<span class="${d ? '' : 'is-add'}">${d ? '  ' : '+ '}${esc(a[3])}</span></pre></div>`; }).join('')}</div>`).join('')}
+  ${o.free.length ? `<details><summary>${many(o.free.length, 'breaking change does', 'breaking changes do')} not touch you</summary>${o.free.map((f) => `<div class="br"><h4>${f[0]}</h4><p class="ui-muted">${f[1]}</p></div>`).join('')}</details>` : ''}</div>
+  <div class="sec"><h3>What you get</h3><ul class="get">${o.get.map((g) => `<li>${g}</li>`).join('')}</ul></div>
+  <div class="sec"><h3>Checks</h3><div class="chk">${testing ? running() : l ? check('bad', 'x-circle', `${214 - Math.min(o.fails, l)} of 214 of your tests pass with ${o.to}`, `${l === 1 ? 'The last one waits' : `The other ${Math.min(o.fails, l)} wait`} for the changes above`) : check('good', 'check-circle', `All 214 of your tests pass with ${o.to}`)}${check(o.others < 80 ? 'warn' : '', o.others < 80 ? 'alert' : 'users', `${o.others} of 100 other projects passed their tests after this update`)}${check('', 'shield', `If you stay: ${o.stay}`)}</div></div>`;
+}
+function draw(focus) {
+  const none = !S.groups.length && !S.ones.length; $('#two').dataset.v = $('#wrap').dataset.v = view; nav();
+  if (none) { $('#two').innerHTML = ''; $('#two').className = ''; $('#two').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>Every package is up to date</h3><p>32 packages. New versions turn up here, sorted by what they would break.</p></div>`; return; }
+  $('#de').innerHTML = on === 'group' ? group() : one(on); if (focus) $(focus)?.focus({ preventScroll: true });
+}
+const SHELL = $('#two').innerHTML;
+const pick = (id) => { on = id; view = 'one'; testing = 0; draw(); if (innerWidth <= 860) scrollTo(0, 0); };
+const hold = () => { const a = document.activeElement, d = a?.dataset || {}; return a?.closest?.('.act') ? '.act .ui-btn' : d.un ? `[data-un="${d.un}"]` : d.do ? `[data-do="${d.do}"]` : d.g ? `[data-g="${d.g}"]` : null; };
+/* after a change your own tests run again. Nobody has to believe the notes */
+let t; const retest = (say, focus) => { testing = 1; draw(focus); clearTimeout(t); t = setTimeout(() => { testing = 0; draw(hold()); ui.say(say()); }, 900); };
+function away(text, what) { const was = JSON.stringify([S, on]); if (what === 'group') { S.groups = S.groups.filter((g) => S.off.includes(g)); S.off = []; } else S.ones = S.ones.filter((x) => x !== what); on = S.ones.filter((x) => !ONE[x].wait)[0] || (S.groups.length ? 'group' : S.ones[0]); view = 'list'; draw(); $(innerWidth > 860 ? '#nav .it[aria-current]' : '#nav .it')?.focus({ preventScroll: true }); scrollTo(0, 0); ui.toast(text, { action: 'Undo', onAction() { if (!$('#nav')) { $('#two').className = 'two'; $('#two').innerHTML = SHELL; } [S, on] = JSON.parse(was); view = innerWidth > 860 ? 'list' : 'one'; draw(); } }); }
+$('#two').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.id) { pick(d.id); $(`#nav [data-id="${d.id}"]`)?.focus({ preventScroll: true }); }
+  else if ('back' in d) { view = 'list'; draw(`#nav [data-id="${on}"]`); }
+  else if (d.do) { S.done[d.do] = 1; retest(() => left(on) ? `${many(left(on), 'place')} to change` : 'All tests pass', `[data-un="${d.do}"]`); }
+  else if (d.un) { delete S.done[d.un]; retest(() => `${many(left(on), 'place')} to change`, `[data-do="${d.un}"]`); }
+  else if ('all' in d) { places(on).forEach((k) => { S.done[k] = 1; }); retest(() => 'All tests pass', '.act [data-ui-menu]'); ui.settle($('.act')); }
+  else if ('out' in d) { S.off.push(bad); retest(() => 'All tests pass', '.act .ui-btn'); }
+  else if (d.w) away(d.w, on);
+  else if ('go' in d) { const n = S.groups.filter((g) => !S.off.includes(g)).length; away(on === 'group' ? `${many(n, 'package')} updated in one change` : `${on} updated to ${ONE[on].to}`, on); }
+});
+$('#two').addEventListener('change', (e) => { const g = e.target.dataset.g; if (!g) return; if (e.target.checked) S.off = S.off.filter((x) => x !== g); else S.off.push(g); retest(() => 'Tests finished', `[data-g="${g}"]`); });
+$('#later').addEventListener('click', (e) => { const b = e.target.closest('[data-w]'); if (b) { ui.hide($('#later')); away(b.dataset.w, on); } });
+draw();
+</script>
+</body>
+</html>

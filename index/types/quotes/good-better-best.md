@@ -3,7 +3,7 @@
 
 Three versions side by side, extras to tick, and a total that follows.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 - Best for: Jobs with room for choice: repairs, renovation, events, websites, service plans.

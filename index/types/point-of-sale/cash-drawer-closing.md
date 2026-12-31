@@ -3,7 +3,7 @@
 
 Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: The end of a shift or a day at any till that takes cash.

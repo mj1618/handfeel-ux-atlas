@@ -3,7 +3,7 @@
 
 Set how many days after a stay or delivery everybody is asked, and see the message.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any business that knows when a stay, visit or delivery has ended.

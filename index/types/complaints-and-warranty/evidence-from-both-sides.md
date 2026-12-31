@@ -3,7 +3,7 @@
 
 One question at a time, with the buyer’s proof left and the seller’s right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The person at a marketplace, insurer or landlord body who has to judge.
@@ -77,3 +77,5 @@ Both sides stay next to each other, picture above text. The three answers share 
 
 - [Evidence checklist by reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/evidence-checklist-by-reason.md) in Payment disputes and chargebacks: A list of the proof this reason needs, most important first, filled in from the order.
 - [Dispute decision page](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/dispute-decision.md): Who gets what in one line, then what to do, why, and how to object.
+- Alternative to [Private staff case (HR case)](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/private-staff-case.md) in Case files and case intake: Only named people can open it; both sides, evidence, outcome and every look are kept apart.
+- Alternative to [Case chronology with sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/facts-in-date-order.md) in Case files and case intake: One fact per row: its date, the page that proves it, and whether the other side agrees.

@@ -4,7 +4,7 @@
 Turn a thing round, or walk through a plan.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: 3D viewer, model viewer, orbit view, 3D product view, 3D configurator, exploded view, augmented reality, AR, interactive floor plan, site plan, unit finder, apartment selector, virtual tour.
+11 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: 3D viewer, model viewer, orbit view, 3D product view, 3D configurator, exploded view, augmented reality, AR, interactive floor plan, site plan, unit finder, apartment selector, virtual tour, assembly instructions, 3D assembly instructions, step-by-step 3D instructions, assembly guide, build guide, step navigation, work instructions, interactive manual, animated instructions, BIM viewer, BIM model viewer, BIM levels and views, building model browser, 3D building model viewer, IFC viewer, building explorer, model tree, discipline filter, storeys, section by floor, sun study, shadow study, sun and shadow study, solar study, daylight control, time of day slider, shadow cast, sun path, shadow analysis, sunlight simulation, 3D anatomy, anatomy viewer, 3D anatomy viewer, body model, organ viewer, human body, layer slider, dissection, peel layers, x-ray view.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,8 +14,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the thing comes in colours, sizes or with extras: **3D configurator with versions** (`model-versions`). The version you pay for is the one you see.
 - If many flats, offices or plots are offered in one place: **Site plan with units to rent** (`clickable-units`). Free, price and place are seen in one look.
 - If a buyer doubts if it fits at home: **View in your room (AR)** (`view-in-your-room`). Real size in the real place, with the space left over.
-- If parts have to be explained, sold or put together: **3D model with notes and exploded view** (`model-with-notes`). Each note sits on its part, and the model can be pulled apart.
+- If parts have to be explained or sold: **3D model with notes and exploded view** (`model-with-notes`). Each note sits on its part, and the model can be pulled apart.
 - If people decide from far away, before a visit: **Walk-through tour** (`walk-through`). They feel how rooms follow each other.
+- If people put it together themselves: **Assembly steps in 3D** (`assembly-steps`). Each step shows where the part goes, and which screws belong to it.
+- If people have to find pipes, cables or walls in a building: **Building model by floors and systems** (`building-by-floors-and-systems`). They hide what is in the way, by floor or by system.
+- If somebody asks how much sun a place gets: **Sun and shadow by day and hour** (`sun-and-shadow`). The shadows move with the hour, and the hours of sun are counted.
+- If what matters lies inside, under other layers: **Peel off the layers (3D anatomy)** (`peel-off-the-layers`). One slider takes off layer after layer, and the outline stays.
 
 ## Compare
 
@@ -28,6 +32,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | View in your room (AR) | Does it fit? | Place, move | Sizes as text | Best there | Model in real size | Medium, phones differ |
 | 3D model with notes and exploded view | What is this part? | Press a number | The list of notes | Good | Model and short texts | Medium |
 | Walk-through tour | How does it feel inside? | Look, walk on | Plan and photos | Good | A scan or model | High |
+| Assembly steps in 3D | Where does this part go? | Next, turn, show again | Steps as text | Good | Model in parts, a path each | High |
+| Building model by floors and systems | What is behind this wall? | Tick, turn, press a part | The tree as a list | Usable, tablet is better | Building model with systems | High |
+| Sun and shadow by day and hour | When is it in the sun? | Drag hour and day, play | Hours of sun as text | Good | Model, place and direction | High |
+| Peel off the layers (3D anatomy) | What lies under it? | Slide, turn, press a part | List with short texts | Good | Model in named layers | High |
 
 ## Options
 
@@ -66,6 +74,26 @@ Numbers sit on the parts. Press one to read about it, or pull the whole thing ap
 Stand in the room, drag to look around, and press a circle on the floor to walk on. Best for: Property, venues, hotels and museums, for people who decide from far away. Avoid when: There are only photos, or people need sizes rather than a feeling.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/walk-through.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/previews/walk-through.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/previews/walk-through-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/walk-through.html)
 
+### 8. Assembly steps in 3D (`assembly-steps`)
+
+One step at a time: the new parts fly to their place, the text beside it says how. Best for: Furniture, machines, spare parts, toys: everything that people put together from parts. Avoid when: It has two or three parts, or the order does not matter. A drawing is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/assembly-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/previews/assembly-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/previews/assembly-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/assembly-steps.html)
+
+### 9. Building model by floors and systems (`building-by-floors-and-systems`)
+
+A tree with a tick for each floor and system. Tick water only, and the rest goes away. Best for: Building sites, caretakers and planners who must find a pipe, a cable or a wall. Avoid when: The model is for buyers or guests. They want to walk through it, not take it apart.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/building-by-floors-and-systems.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/previews/building-by-floors-and-systems.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/previews/building-by-floors-and-systems-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/building-by-floors-and-systems.html)
+
+### 10. Sun and shadow by day and hour (`sun-and-shadow`)
+
+Drag the hour and the shadows move. Choose the day, or play the whole day. Best for: Planning a house, a terrace or solar panels, and buyers who ask how much sun a place gets. Avoid when: One sentence answers it, such as “Terrace to the north, sun until six”.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/sun-and-shadow.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/previews/sun-and-shadow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/previews/sun-and-shadow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/sun-and-shadow.html)
+
+### 11. Peel off the layers (3D anatomy) (`peel-off-the-layers`)
+
+A slider takes off skin, then muscles, then bones. Press an organ to read its name. Best for: Anatomy for lessons and patients, and anything built in shells: a machine, a planet, a wall. Avoid when: The parts lie side by side, not inside each other. Then notes on the model are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/peel-off-the-layers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/previews/peel-off-the-layers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/previews/peel-off-the-layers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/model-and-plan-viewers/peel-off-the-layers.html)
+
 ## Pitfalls
 
 - A page that no longer scrolls because the model takes every wheel and finger. Zoom with the wheel only after the model was pressed. One finger sideways turns, up and down scrolls.
@@ -80,9 +108,10 @@ Stand in the room, drag to look around, and press a circle on the floor to walk 
 - A plan that still shows a unit as free after it was let.
 - Nothing for browsers without 3D: show drawings, photos or the list.
 - Rooms or parts that only a mouse can reach.
+- Layers or systems that hide everything, with no way back. Offer “Show everything” in one press.
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Hotel websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Marking places on a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Page setup and print layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Room, garden and paint planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md), [Panoramas and street view](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Hotel websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Marking places on a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Page setup and print layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Room, garden and paint planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=model-and-plan-viewers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.json

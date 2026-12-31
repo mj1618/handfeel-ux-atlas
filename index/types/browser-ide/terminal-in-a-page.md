@@ -3,7 +3,7 @@
 
 Type a command, read the reply. Each command and its reply is one block.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cloud consoles, servers, databases and workspaces whose users already know commands.
@@ -82,3 +82,4 @@ Same blocks, with a row of the keys a phone lacks. Run again is left out; arrow 
 - [Code editor window](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide/code-editor-window.md): Files at the left, code in the middle, terminal below. Each pane folds away.
 - [Coding agent chat with changes beside it](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide/coding-agent-chat.md): Say what should change. Read the changed lines and the test result beside the talk, then keep them.
 - [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- Alternative to [Running commands with their logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide/running-commands-list.md): Every command the project needs in one list, with its state. The chosen one shows its log.

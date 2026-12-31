@@ -4,7 +4,7 @@
 Keep what you own and your important papers in one place, so that you or your family find them when needed.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: home inventory, household items list, contents inventory, what I own, pack-out list, collection cataloguer, collection catalogue, collection tracker, coins, cards, stamps, warranty keeper, receipt keeper, product warranty tracker, gear list, packing list by weight, digital vault, family document safe, secure notes, important papers organiser, digital legacy, emergency access.
+7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: home inventory, household items list, contents inventory, what I own, pack-out list, collection cataloguer, collection catalogue, collection tracker, coins, cards, stamps, warranty keeper, receipt keeper, product warranty tracker, gear list, packing list by weight, digital vault, family document safe, secure notes, important papers organiser, digital legacy, emergency access, wardrobe planner, outfit planner, digital wardrobe, digital closet, virtual closet, capsule wardrobe, what to wear.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If things have to be carried and every gram counts: **Gear list with weights** (`gear-list-with-weights`). The total changes with each thing you add or leave at home.
 - If one person keeps passports, policies and notes and needs them fast: **Personal document vault** (`personal-document-vault`). Sorted by kind, locked, and each says where the original lies.
 - If family should see some papers now and all of them in an emergency: **Shared family vault with trusted contact** (`family-vault-with-trusted-contact`). Each collection says who sees it, and one trusted person can ask for the rest.
+- If the question is what to wear, and the wardrobe is full: **Outfits from your own clothes** (`outfits-from-your-clothes`). Your own clothes are laid out as whole outfits, for the weather of the day. Not tested yet.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Personal document vault | Kind of paper | Where is it, what number? | Scan each paper | Nobody | Very good |
 | Home inventory by room | Room | What do we own? | A photo for each thing | As a list for the insurer | Very good, camera at hand |
 | Shared family vault with trusted contact | Collection | Who can see what? | Scan, then choose people | Per collection, all in an emergency | Good |
+| Outfits from your own clothes | Kind, and day of wearing | What do I wear? | A photo of each piece | No | Good, made for it |
 | Collection checklist with gaps | Number in the set | What is still missing? | Type the numbers you have | Copy the missing list | Very good at a swap |
 | Gear list with weights | Kind of gear | How heavy is it? | Weigh everything once | Not needed | Good, best for packing |
 
@@ -49,12 +51,17 @@ Photos of your things, sorted by room, with what you paid. Tick some to make a l
 Collections of papers that each show who sees them, and one person who can ask for all of them. Best for: Couples and families, and anybody who wants papers to be found if they cannot help. Avoid when: Only one person ever needs the papers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/family-vault-with-trusted-contact.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/family-vault-with-trusted-contact.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/family-vault-with-trusted-contact-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/family-vault-with-trusted-contact.html)
 
-### 5. Collection checklist with gaps (`collection-checklist`)
+### 5. Outfits from your own clothes (`outfits-from-your-clothes`)
+
+Your clothes as cut-out pictures, put together into outfits and planned for the days of the week. Best for: People who want to wear what they have, and choose the evening before. Avoid when: People only want a list of what they own, for the insurance.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/outfits-from-your-clothes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/outfits-from-your-clothes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/outfits-from-your-clothes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/outfits-from-your-clothes.html)
+
+### 6. Collection checklist with gaps (`collection-checklist`)
 
 Every number of a set has a place. What you lack is an empty frame you press when you get it. Best for: Cards, coins, stamps, comics, records: sets with a known list. Avoid when: There is no complete list to compare with. Then use photos in groups.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/collection-checklist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/collection-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/collection-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/collection-checklist.html)
 
-### 6. Gear list with weights (`gear-list-with-weights`)
+### 7. Gear list with weights (`gear-list-with-weights`)
 
 Add things to a trip and watch the total weight. Then switch to Pack and tick them off. Best for: Hiking, cycling, air travel with a weight limit, field crews with cases. Avoid when: Weight does not matter. A plain checklist is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/gear-list-with-weights.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/gear-list-with-weights.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/gear-list-with-weights-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/gear-list-with-weights.html)
@@ -73,6 +80,6 @@ Add things to a trip and watch the total weight. Then switch to Pack and tick th
 
 ## Often used with it
 
-[Bank and insurance websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Password managers and vaults](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Complaints, disputes and warranty cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md)
+[Bank and insurance websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Password managers and vaults](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Complaints, disputes and warranty cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md), [Weather forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=home-inventory. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.json

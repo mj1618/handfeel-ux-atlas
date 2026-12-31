@@ -3,7 +3,7 @@
 
 The chart’s title is a menu: choose another measure, or show it as percent.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Overview pages where one chart should answer for sales, orders, average order and returns

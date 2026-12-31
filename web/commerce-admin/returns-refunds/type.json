@@ -3,7 +3,7 @@
   "name": "Returns and refunds",
   "section": "commerce-admin",
   "job": "Take something back, send a new one, or return the right amount of money.",
-  "summary": "Refund by item, amount, agreement or for everybody, handle returns and exchanges, check goods, and track the money.",
+  "summary": "Refund by item, amount, agreement, for everybody or only those hit, handle returns and exchanges, and track the money.",
   "usefulness": 63,
   "aka": [
     "refund form",
@@ -46,14 +46,22 @@
     "bulk refund",
     "mass refund",
     "postponed event",
-    "refund all orders"
+    "refund all orders",
+    "customer remediation",
+    "bulk refund after a billing error",
+    "refund affected customers",
+    "make good affected customers",
+    "redress programme",
+    "mass correction of charges",
+    "overcharge refund"
   ],
   "tags": [
     "orders",
     "money",
     "stock",
     "customer service",
-    "returns"
+    "returns",
+    "billing error"
   ],
   "decide": [
     {
@@ -115,6 +123,11 @@
       "if": "An event or a whole date is cancelled and hundreds of buyers are waiting",
       "use": "refund-everyone-at-once",
       "because": "One offer reaches all of them, and only failed refunds need a person."
+    },
+    {
+      "if": "Your own mistake charged many customers too much",
+      "use": "pay-back-only-those-hit",
+      "because": "It finds who was hit and how much each is owed, and tells only them."
     }
   ],
   "compare": {
@@ -222,6 +235,14 @@
         "Cancelled or moved events",
         "Good, one column",
         "High: many refunds, two sides"
+      ],
+      "pay-back-only-those-hit": [
+        "Finance, support",
+        "A rule that finds them",
+        "No",
+        "Wrong prices, double charges",
+        "Good, better at a desk",
+        "High: many refunds, odd cases"
       ]
     }
   },
@@ -233,7 +254,8 @@
     "Extra on store credit: a percentage, a fixed sum, or none",
     "Return label free, a flat fee, or free only for exchanges and credit",
     "Photo of a fault optional, or required above a certain price",
-    "Grades for the condition: three words, or letters A to D"
+    "Grades for the condition: three words, or letters A to D",
+    "The people found by a rule, or read in from a file"
   ],
   "pitfalls": [
     "A refund of the full price when a discount code was used. Refund what was paid for that item, not what it costs.",
@@ -251,7 +273,9 @@
     "Paying a part refund before the customer agreed. Many see it as a first step, not as the end.",
     "Sending something again without a link to the first order. Nobody sees that it is the third time.",
     "A hold on a card that runs out before the last day to return. Ask your payment service how long it stands, and renew it or shorten the time.",
-    "A refund for hundreds of buyers without looking at the balance first, or without a list of those that failed."
+    "A refund for hundreds of buyers without looking at the balance first, or without a list of those that failed.",
+    "Announcing a mistake before the refunds are out. Everybody asks, and nobody can answer.",
+    "Paying back somebody whose bank is already taking the money back."
   ],
   "usedIn": [
     "shop-orders-screen",
@@ -464,6 +488,14 @@
       "url": "https://help.humanitix.com/en/articles/8893210-i-need-to-cancel-and-or-refund-my-event",
       "publisher": "Humanitix",
       "howUsed": "Stop sales, write to buyers first, then refund by date and ticket type; refunds cannot be undone.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to tell customers about a billing error",
+      "url": "https://www.eesel.ai/blog/billing-error-customer-communication",
+      "publisher": "eesel",
+      "howUsed": "Order of the steps: stop the cause, one row per customer with wrong and right amount, refund first, then write to each, and give support the list.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1866,6 +1898,122 @@
       "apps": [
         "commerce",
         "booking"
+      ]
+    },
+    {
+      "id": "pay-back-only-those-hit",
+      "name": "Pay back everyone hit by an error",
+      "usefulness": 41,
+      "idea": "Find who was wrongly charged and by how much, settle odd cases, pay in one run, then write to them.",
+      "bestFor": "A wrong price, a double charge, a missing discount or a fee that should not have been there",
+      "avoidWhen": "A few people are hit: refund them one by one",
+      "tradeoffs": {
+        "gains": [
+          "Each person gets the right sum, not a flat one",
+          "The money is on its way before the message arrives",
+          "Support answers “was I hit?” from the same list"
+        ],
+        "costs": [
+          "The rule that finds people has to be right",
+          "Odd cases need a person",
+          "A run of refunds cannot be called back"
+        ]
+      },
+      "seenIn": [
+        "Stripe (many payments ticked and refunded together, full amounts only)",
+        "The steps that advice for billing errors gives: stop, list, refund, then tell"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title that says what went wrong, and since when it is fixed",
+          "Four steps: fault stopped, who was hit, pay back, tell them",
+          "The rule: days, who, and what they paid too much for",
+          "Figures that filter: hit, ready to pay, to look at, left out",
+          "A search: “Was somebody hit?”",
+          "A table: customer, paid, right, owed, and for odd cases the reason with Pay and Leave out",
+          "At the side the next step: the sum, how many people, your balance, one button"
+        ],
+        "flow": [
+          "Set the days and the kind of charge. The list follows",
+          "Look at the odd cases and choose Pay or Leave out",
+          "Press “Pay back 104 people” and confirm",
+          "Watch the run, and see what failed",
+          "Read the message with the first person’s amount",
+          "Press “Write to 104 people”",
+          "Later: search a name when somebody asks"
+        ],
+        "behaviour": [
+          "Owed = paid less what was right. Only people with more than zero are in the list",
+          "The rule can be changed until money moves, and then it is fixed",
+          "Odd cases stay out until somebody decides: a dispute at the bank, a refund that support gave, an order that was sent back, a card that has expired",
+          "Not enough balance: the button is off and says how much is missing",
+          "Confirmed once, because refunds cannot be called back",
+          "Money first, message second. Nobody is told before the run has ended",
+          "Each message has that person’s own amount and order. Other customers get none",
+          "Failed refunds are listed on their own, and those people are asked for a bank account",
+          "The search looks at all orders. For somebody who was not hit it says so, with what they paid and that it was right"
+        ],
+        "states": [
+          "Default: who was hit, with the sum",
+          "odd-cases: six cases that need a decision",
+          "not-enough-money: the balance is too small",
+          "paid: the run has ended, two failed, message ready",
+          "told: everybody has been told",
+          "not-hit: the answer for somebody who was not hit"
+        ],
+        "keyboard": [
+          "Tab: rule, figures, search, list, next step",
+          "Arrow keys: change the figure",
+          "Enter in the dialog: Not yet, the safe one"
+        ],
+        "phone": "One column: the rule, figures to swipe, blocks for each person, and the next step at the end of the list.",
+        "a11y": [
+          "Each Pay and Leave out names its person",
+          "The progress is a progress bar with numbers",
+          "After the run, the focus goes to what was paid"
+        ],
+        "copy": [
+          "“Pay back 104 people”, not “Process”",
+          "“Nobody gets a message yet. That is the next step.”",
+          "“Elena Oyelaran was not hit.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "To those who were hit: what went wrong, the amount, the day, and that they need not do anything"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "For support: search a name and read the answer"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Rule, list and next step side by side"
+        }
+      ],
+      "alternatives": [
+        "returns-refunds/refund-everyone-at-once",
+        "returns-refunds/item-by-item-refund",
+        "returns-refunds/refund-status-tracker"
+      ],
+      "states": [
+        "default",
+        "odd-cases",
+        "not-enough-money",
+        "paid",
+        "told",
+        "not-hit"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "accounting"
       ]
     }
   ],

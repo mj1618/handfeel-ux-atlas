@@ -3,7 +3,7 @@
 
 A map beside the text flies from place to place as you read. Stop, look around, and go back to the story.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stories in which the places matter: a journey, a delivery, an election, a region, a building site

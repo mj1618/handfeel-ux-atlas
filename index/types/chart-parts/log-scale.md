@@ -3,7 +3,7 @@
 
 A switch makes each step ten times the last, so small and large lines can be compared.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Values from tens to tens of thousands in one chart, and growth rates
@@ -74,3 +74,4 @@ Names and latest values stand in a legend above the chart.
 - [Indexed line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/common-start.md) in Line charts and trends: Every line starts at 0% and shows how much it grew since the day you pick.
 - [Small multiples](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
 - [Chart axis with round steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/chart-axis.md): Round numbers up the side and only as many dates as fit, starting at zero or not.
+- Alternative to [Broken axis for one giant bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/broken-axis.md): Only the giant bar is cut, with a clear mark. Press the cut to see the true proportions.

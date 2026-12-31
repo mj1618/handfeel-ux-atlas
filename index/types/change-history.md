@@ -3,8 +3,8 @@
 
 Find out who changed what and when, see the old value, and go back if needed.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: change-history/values-with-from-and-to-dates, change-history/undo-list.
-11 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: audit log, audit trail, version history, revision history, change log, field history, property history, record history, track changes, activity log, who changed this, roll back, restore, undo import, diff, my changes, my activity, undo my changes, undo history, history panel, undo list, undo stack, step history, undo tree, redo, effective dating, effective dates, valid from valid to, as of date, bitemporal, date-effective records, future-dated changes.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: change-history/values-with-from-and-to-dates, change-history/undo-list, change-history/whole-table-on-a-chosen-day.
+12 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: audit log, audit trail, version history, revision history, change log, field history, property history, record history, track changes, activity log, who changed this, roll back, restore, undo import, diff, my changes, my activity, undo my changes, undo history, history panel, undo list, undo stack, step history, undo tree, redo, effective dating, effective dates, valid from valid to, as of date, bitemporal, date-effective records, future-dated changes, time travel, table time travel, as-of view, history slider, query as of, point-in-time view, table snapshot, table at an earlier time.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a figure was already approved, sent or signed: **Visible corrections** (`visible-corrections`). The first figure stays readable next to the new one, with the reason.
 - If people take many steps in an editor before they save: **Undo history** (`undo-list`). They see each step by name and go back to any one with one press. Not tested yet.
 - If values change on a set day, such as a job, pay or a price, also in the future: **Values with from and to dates** (`values-with-from-and-to-dates`). It shows what is true on any day. The others show when somebody typed it. It has not been tested yet.
+- If somebody asks what a whole list looked like on a day, such as stock or staff at the end of the year: **Table as it was on a chosen day** (`whole-table-on-a-chosen-day`). All rows go back together, also those that are gone today. Not tested yet.
 
 ## Compare
 
@@ -35,6 +36,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Undo an import or bulk change | What did that import change? | Hundreds of records | Own page, from imports | Hundreds of values at once | Works, a desk job | Large: later edits, progress |
 | Undo history | What did I just do? | Your steps since opening | Panel beside the editor | Everything after a step | Good, as a sheet | Medium: name every act |
 | Compare versions side by side | Which version said what? | One record, 2 to 5 dates | Own page | Nothing | Two versions at most | Small to medium |
+| Table as it was on a chosen day | How was the list that day? | Every row of one table | In the table itself | Nothing, read only | Fair: the table scrolls sideways | Large: keep every old row |
 | Visible corrections | Was this figure corrected? | Approved or signed figures | In the sheet itself | By another correction | Very good | Small |
 
 ## Options
@@ -89,7 +91,12 @@ A list of every step since you opened the page. Press one to go back to it. Best
 Each version is a column and each field a row, so differences show along the row. Best for: Quotes, contracts, price lists and set-ups with a handful of versions that people argue about. Avoid when: There are dozens of small saves, or long texts: use a list or marked-up text. In the test: Good to argue over, slow to act on. The eye follows a row without effort.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/compare-versions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/compare-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/compare-versions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/compare-versions.html)
 
-### 11. Visible corrections (`visible-corrections`)
+### 11. Table as it was on a chosen day (`whole-table-on-a-chosen-day`)
+
+Pick a day or slide back: the list shows the rows and values of then, or marks what changed since. Best for: Staff, stock, prices and customer lists where somebody asks “how was it on 1 October?”. Avoid when: The question is about one record, or something has to be put back. Use its history panel or its versions.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/whole-table-on-a-chosen-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/whole-table-on-a-chosen-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/whole-table-on-a-chosen-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/whole-table-on-a-chosen-day.html)
+
+### 12. Visible corrections (`visible-corrections`)
 
 The wrong figure stays, struck through, beside the new one, with the reason under it. Best for: Timesheets, stock counts, cash books, inspections and care notes after approval. Avoid when: Drafts, where people should simply edit, or personal data that the law says must be erased. In the test: Honest like a paper ledger. The correction cannot be overlooked.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/visible-corrections.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/visible-corrections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/previews/visible-corrections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/change-history/visible-corrections.html)
@@ -111,6 +118,7 @@ The wrong figure stays, struck through, beside the new one, with the reason unde
 - One save with six fields shown as six separate events.
 - Putting back your own value over what a colleague set after you. Name the colleague and their value first.
 - Stepping back and then changing one thing throws away every later step without a word. Set them aside and offer them back.
+- A past table that looks like the one of today. Say the day in the title and change the background.
 
 ## Test results
 

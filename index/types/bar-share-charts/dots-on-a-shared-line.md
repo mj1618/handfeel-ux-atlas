@@ -3,7 +3,7 @@
 
 A dot on a line marks each value, so 91 and 94 are easy to tell apart, also for three groups in one row.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Scores, rates and ratings that lie close together, for 5 to 30 things and one to three groups

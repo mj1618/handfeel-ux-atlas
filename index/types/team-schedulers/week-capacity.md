@@ -3,7 +3,7 @@
 
 People by days, and each cell says how many hours are left. No start times, only what still fits.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies, workshops and project teams who plan a week or two ahead and think in hours and days.

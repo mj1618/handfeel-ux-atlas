@@ -3,7 +3,7 @@
 
 One question and two buttons: yes, I am 18 or older, or no.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Alcohol, trailers and games where the law asks for a warning and not for proof.
@@ -77,3 +77,4 @@ The same card at full width. Both buttons are under the thumb.
 - [Age check by date of birth](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/age-by-birth-date.md): Asks when you were born, without saying which age is needed.
 - [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/age-by-face-or-id.md): Prove your age with a look at the camera, a photo of your ID or an ID app.
 - [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md): Ask people to sign in when they are in the middle of something, without losing it.
+- Alternative to [Flashing lights warning (photosensitivity)](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/flashing-light-warning.md): Before a film or game: it flashes, where, and a start with softened flashes.

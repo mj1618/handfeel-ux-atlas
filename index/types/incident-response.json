@@ -3,7 +3,7 @@
  "name": "Runbooks and incident reviews",
  "section": "feedback",
  "job": "Follow the right steps while something is broken, and write down afterwards why it happened and what will change.",
- "summary": "Runbook checklist, runnable steps, troubleshooting questions, postmortem, timeline with causes, follow-up actions.",
+ "summary": "Runbook, runnable steps, troubleshooting, postmortem, five whys, timeline with causes, follow-up actions.",
  "usefulness": 26,
  "aka": [
   "runbook",
@@ -19,7 +19,11 @@
   "incident review",
   "retrospective",
   "root cause analysis",
-  "incident follow-ups"
+  "incident follow-ups",
+  "five whys",
+  "5 whys",
+  "root cause form",
+  "root cause chain"
  ],
  "tags": [
   "incident",
@@ -58,6 +62,11 @@
    "if": "Reviews get written, but the promised changes do not happen",
    "use": "follow-up-actions",
    "because": "All open changes from all incidents are in one list, late ones first"
+  },
+  {
+   "if": "The first answer is never the real cause, and the team is small",
+   "use": "ask-why-five-times",
+   "because": "Every answer is asked why again, and the last one must get an action"
   }
  ],
  "compare": {
@@ -110,6 +119,13 @@
     "Owners and team leads",
     "Enter each change once",
     "Changes that really happen"
+   ],
+   "ask-why-five-times": [
+    "In the days after",
+    "The next “why”",
+    "Anybody who was there",
+    "Nothing, one sentence to start",
+    "A chain that ends in actions"
    ]
   }
  },
@@ -117,7 +133,6 @@
   "A clock that counts since the start, or only the time of the start",
   "Notes and pictures added to a step",
   "Runbook opened by the alarm itself, with the right one chosen",
-  "Asking “why” five times in a row in place of free text for the cause",
   "How bad it was as a level, if the company uses levels",
   "Copy of the steps on paper for the day the network is down",
   "Text for the review drafted by an AI from the chat, marked as a draft"
@@ -130,7 +145,8 @@
   "No way out: every step needs “it does not look like that” and somebody to call",
   "Reviews that name a guilty person. Next time nobody will tell what happened",
   "“Be more careful” as an action. It has no owner, no date and nothing to check",
-  "Actions that stay inside the document, where nobody sees that they are late"
+  "Actions that stay inside the document, where nobody sees that they are late",
+  "Stopping at the first “why”, or at a person. Ask on until the answer is something you can change"
  ],
  "usedIn": [
   "servers-and-services",
@@ -257,6 +273,22 @@
    "url": "https://docs.rootly.com/incidents/action-items",
    "publisher": "Rootly",
    "howUsed": "Work that comes out of an incident, with an owner, tracked beside the timeline and the review.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Five whys",
+   "url": "https://en.wikipedia.org/wiki/Five_whys",
+   "publisher": "Wikipedia",
+   "howUsed": "Each why asks about the answer before it. Critics say that it follows one line and stops at a chosen depth: so here a chain can split and be shorter or longer.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "5 Whys analysis",
+   "url": "https://www.atlassian.com/team-playbook/plays/5-whys",
+   "publisher": "Atlassian",
+   "howUsed": "One problem statement, five whys in 30 minutes with 3 to 8 people, then a solution.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -484,7 +516,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "incident-response/ask-why-five-times",
+     "as": "alternative"
+    }
+   ],
    "path": "web/feedback/incident-response/postmortem-template.html",
    "preview": "web/feedback/incident-response/previews/postmortem-template.jpg",
    "previewSize": [
@@ -607,6 +644,122 @@
     716
    ],
    "previewPhone": "web/feedback/incident-response/previews/follow-up-actions-phone.jpg"
+  },
+  {
+   "id": "ask-why-five-times",
+   "name": "Five whys (root cause chain)",
+   "usefulness": 25,
+   "idea": "Each answer becomes the next question, until the last cause gets an action.",
+   "bestFor": "Small teams that want to get from what broke to what to change in half an hour",
+   "avoidWhen": "Many things went wrong together over hours. A timeline with causes shows that better.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody stops at the first answer",
+     "Anybody can do it, without training",
+     "Every last cause ends in an action"
+    ],
+    "costs": [
+     "Leads to one line of thought unless somebody adds a second reason",
+     "Says little about when things happened"
+    ]
+   },
+   "seenIn": [
+    "Atlassian Team Playbook",
+    "Toyota (where the method comes from)"
+   ],
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "What happened, in one sentence",
+     "A chain downwards: number, the answer in bold, a menu",
+     "The open question at the end, with the last answer in it: \"Why? “Our tests pay with the same key”\"",
+     "Next why, and beside it \"Why 3 is the last cause\"",
+     "Under a last cause: what will change, who, by when",
+     "Finish"
+    ],
+    "flow": [
+     "Answer and press Enter: the answer joins the chain and the next question is open",
+     "When the answer is something you can change, press \"is the last cause\" and write the action",
+     "A second reason: menu at an answer, Add a second reason. The chain splits into two columns",
+     "Finish: the chain goes into the review, the actions into the follow-up list"
+    ],
+    "behaviour": [
+     "Five is a habit, not a limit: stop earlier or go on",
+     "An answer that names a person or says \"forgot\" gets a hint: what made it easy to go wrong? It does not stop anybody",
+     "Finish is refused while a question is open or a last cause has no action, and the focus goes there",
+     "Change keeps what follows. Remove takes everything below with it, with Undo"
+    ],
+    "states": [
+     "Default: three answers, the fourth question open",
+     "Just started: the first question",
+     "Two branches: both with an action",
+     "Action missing: Finish was refused",
+     "Complete: five answers and an action",
+     "Names a person: the hint"
+    ],
+    "keyboard": [
+     "Enter: next why. Shift+Enter: a new line",
+     "Escape: leaves a change without saving"
+    ],
+    "phone": "Branches stand under each other, headed First reason and Second reason.",
+    "a11y": [
+     "Nested lists, so the depth is read out",
+     "The label of the field is the whole question",
+     "The message on Finish is an alert"
+    ],
+    "copy": [
+     "Answers are facts in one sentence: \"The alarm waits 10 minutes before it rings\"",
+     "\"What will change?\", not \"corrective action\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Read and answer one question at a time"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "In the meeting: one person writes, all see the chain"
+    },
+    {
+     "formFactor": "wall",
+     "ref": "",
+     "how": "Notes under each other on a board, one colour for each branch"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "A bot that asks why again under each answer"
+    }
+   ],
+   "alternatives": [
+    "incident-timeline-with-causes",
+    "postmortem-template",
+    "troubleshooting-questions"
+   ],
+   "states": [
+    "default",
+    "just-started",
+    "two-branches",
+    "action-missing",
+    "complete",
+    "names-a-person"
+   ],
+   "height": 640,
+   "linkedFrom": [],
+   "path": "web/feedback/incident-response/ask-why-five-times.html",
+   "preview": "web/feedback/incident-response/previews/ask-why-five-times.jpg",
+   "previewSize": [
+    924,
+    571
+   ],
+   "previewPhone": "web/feedback/incident-response/previews/ask-why-five-times-phone.jpg"
   },
   {
    "id": "executable-runbook",
@@ -818,7 +971,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "incident-response/ask-why-five-times",
+     "as": "alternative"
+    }
+   ],
    "path": "web/feedback/incident-response/incident-timeline-with-causes.html",
    "preview": "web/feedback/incident-response/previews/incident-timeline-with-causes.jpg",
    "previewSize": [
@@ -930,7 +1088,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "incident-response/ask-why-five-times",
+     "as": "alternative"
+    }
+   ],
    "path": "web/feedback/incident-response/troubleshooting-questions.html",
    "preview": "web/feedback/incident-response/previews/troubleshooting-questions.jpg",
    "previewSize": [

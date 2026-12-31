@@ -3,7 +3,7 @@
 
 You are booked. Below that, up to three extras, each added with one press until the day before.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels, salons and clinics that want the shortest booking and have two or three extras most people understand.

@@ -3,7 +3,7 @@
 
 A live view with its age on it. On a weak line a new still comes every 10 seconds instead.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cameras at a door, a site, a loading bay or a stable, and machines watched from far away.
@@ -83,3 +83,4 @@ The picture takes the full width, the small ones stand in two columns. On mobile
 
 - [Controls over a picture or video](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/controls-over-the-picture.md): A few round buttons float on the picture itself and fade when nobody uses them.
 - [Video player with one control row](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/video-controls-bar.md): One row over the bottom of the video: play, time line, sound, captions, full screen.
+- Alternative to [Video wall of many cameras](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/many-cameras-at-once.md): All cameras at once, one of them large. Press another to swap, an alarm brings its own forward.

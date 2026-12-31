@@ -3,7 +3,7 @@
 
 An overview lists what is waiting. Each kind of thing has its own tab with a count.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long relations with many kinds of things: property managers, clinics, agencies on retainer, support customers.
@@ -90,6 +90,7 @@ The tabs become a strip that scrolls sideways and is cut in the middle of a word
 - [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - Alternative to [Project timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/project-timeline-portal.md): All steps from start to finish, with dates, photos, today, and what each step needs.
 - Alternative to [Retainer hours left](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/bought-hours-left.md) in Hours reports and unbilled work: Hours bought for the month: how many are left, the day they run out, and what moves on.
+- Alternative to [Family portal of a care home](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/news-for-the-family.md): Relatives read news and book visits; the resident decides who sees what, one person pays.
 
 ## Tested by agents, not by people
 

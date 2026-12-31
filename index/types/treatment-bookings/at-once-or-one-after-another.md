@@ -3,7 +3,7 @@
 
 The same treatments drawn in three ways: at the same time, in the waiting time, or one after another.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nails, colour and spa visits where two people can work on one client, or a treatment has a wait in it.

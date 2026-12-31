@@ -3,7 +3,7 @@
 
 The app stopped, and the report is already written. See what is in it, send it, or do not.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps, desktop programs and long web forms that can stop in the middle of work

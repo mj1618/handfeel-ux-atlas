@@ -91,5 +91,5 @@ The figures, then the room across the full width, and the chosen table under it.
 - [Venue rooms by size and seating plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/rooms-by-size-and-layout.md): A table of rooms and seating plans says how many fit; press a number to see the floor plan.
 - [Seat plan with price colours](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/seat-plan-with-prices.md): Choose a price and paint seats or whole rows with it. The income adds up beside it.
 - [Venue hire enquiry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/venue-enquiry-form.md): Describe the event, see a guide price, send the request and wait for a yes.
-- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk or room and hold it.
+- [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.
 - Alternative to [Draw a hall with numbered rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/number-rows-and-seats.md): Drag out rows of seats, bend them, set how rows and seats are numbered, and be told of double numbers.

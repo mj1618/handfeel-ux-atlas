@@ -3,7 +3,7 @@
 
 Point at a seat and see the stage from there, with a warning when a pillar or a rail is in the way.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Theatres, arenas and halls where the price depends on the view.

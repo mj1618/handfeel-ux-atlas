@@ -81,4 +81,4 @@ Buttons stand under the name in full width; the trainings use the whole width.
 - [Machine booking by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/machine-hours.md): One machine, a week of hours; drag over the free ones and see how many you have left.
 - [Equipment booking by dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/equipment-by-dates.md): Choose the item, the day you pick it up and the day you bring it back; the calendar shows how many are free.
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
-- [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md): Ask the one thing that must be known before a person can go in.
+- [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md): Ask or say the one thing that must be known before a person can go in.

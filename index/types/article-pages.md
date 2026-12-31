@@ -3,8 +3,8 @@
 
 Let someone read an article, or find one part of it, without distraction.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: article-pages/map-that-follows-the-text, article-pages/told-in-pictures.
-8 options, most useful first. Usefulness 71 of 100, which is how likely a normal product needs this. Also called: blog post, blog post layout, article template, reading page, story page, long read, news article, post detail page, scrollytelling, live blog, sidenotes, article layout with table of contents, longform article, footnotes, infographic, visual summary, fact sheet, data story, key figures page, in numbers, story map, scrolling map, map that follows the text, map animation story, animated map, map with moving camera, route playback, map presentation, 3D map tour, map tour.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: article-pages/map-that-follows-the-text, article-pages/told-in-pictures, article-pages/turn-pages-at-the-edges.
+9 options, most useful first. Usefulness 71 of 100, which is how likely a normal product needs this. Also called: blog post, blog post layout, article template, reading page, story page, long read, news article, post detail page, scrollytelling, live blog, sidenotes, article layout with table of contents, longform article, footnotes, infographic, visual summary, fact sheet, data story, key figures page, in numbers, story map, scrolling map, map that follows the text, map animation story, animated map, map with moving camera, route playback, map presentation, 3D map tour, map tour, page turning, tap edges to turn, tap zones, paged reading, e-reader page, reading mode with pages, swipe to turn the page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If readers check sources, or the asides are half the pleasure: essays, law, research, annotated guides: **Article with margin notes (sidenotes)** (`article-with-margin-notes`). A note is read with one move of the eye and the place in the text is never lost. With fewer than about four notes, put them at the end of a single column.
 - If a few figures are the story, and people will pass it on as a picture: **Facts told in pictures (infographic)** (`told-in-pictures`). Six figures with a drawing each are read in a minute and still make sense without the page. Not tested yet.
 - If the story moves from place to place, and where it happens explains it: **Story map** (`map-that-follows-the-text`). The map keeps the reader’s place, and still can be used as a map.
+- If people read for half an hour or more, in one hand, on a phone or an e-reader: **Pages that turn at the edges** (`turn-pages-at-the-edges`). A page stands still, and one thumb turns it. Not tested yet.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Article with margin notes (sidenotes) | 1,000 words and up | Scroll or search | Notes, level with their lines | No press, look right | After the end | Notes open under the paragraph | Short notes to write |
 | Story map | 4 to 10 places, short texts | Step buttons, then scroll | The map, half the screen | None on the map | After the end | Map on top, text below | A place and frame per step |
 | Facts told in pictures (infographic) | 4 to 8 facts, one sentence each | Look: all in one or two screens | Nothing, the page is the picture | One source line at the end | Link to the full story | One fact under the other | A drawing for each fact |
+| Pages that turn at the edges | 2,000 words and up | Contents in the menu | Nothing until you ask | Opens over the page | On the last page | Made for it | Text only, pages build themselves |
 
 ## Options
 
@@ -72,6 +74,11 @@ A map beside the text flies from place to place as you read. Stop, look around, 
 
 Six numbered facts, each with a drawing, a large figure and one sentence. Save it as a picture. Best for: Results, yearly figures, surveys and explanations that people share in slides, chats and posts. Avoid when: The reasons matter more than the figures. Then write the article, and put one of these figures in it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/told-in-pictures.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/told-in-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/told-in-pictures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/told-in-pictures.html)
+
+### 9. Pages that turn at the edges (`turn-pages-at-the-edges`)
+
+The text is cut into pages of the screen. Press the right edge to go on, the left to go back. Best for: Long stories, books, manuals and courses read for a long time, above all on phones and e-readers. Avoid when: People look something up, compare two places, or read for under five minutes.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/turn-pages-at-the-edges.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/turn-pages-at-the-edges.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/turn-pages-at-the-edges-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/turn-pages-at-the-edges.html)
 
 ## Pitfalls
 

@@ -3,7 +3,7 @@
 
 Copy a test address and watch each message arrive. Open one, and send it on to your own code.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Writing the code that receives webhooks, and finding out what another system really sends.

@@ -3,7 +3,7 @@
 
 Everything you have less everything you owe, month by month, with each part below.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Savers, families and owners with money, loans and things in several places, who look once a month
@@ -83,7 +83,7 @@ Figure, chart with every second month named, what changed, then the two lists be
 - [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - Alternative to [Investments with gain and share](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/holdings-with-gain.md): Every fund and share with what you paid, what it is worth, its gain and its share of the whole.
 - Alternative to [Portfolio allocation against target](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/spread-against-target.md): The mix by kind, country, sector or currency, beside the mix you wanted, with drift marked.
-- Alternative to [Vesting schedule (shares earned by staying)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/shares-earned-over-time.md): How many company shares you have earned, the next date, and what you would lose by leaving.
+- Alternative to [Performance against an index (benchmark)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/your-return-against-an-index.md): Your return and an index from the same start, as lines, by year or as a table.
 
 ## Tested by agents, not by people
 

@@ -4,7 +4,7 @@
 Make the ruler, limits, gaps and special days of a chart honest and easy to read.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: chart axis, axis labels, grid lines, chart axes, start at zero, zero line, log scale, logarithmic axis, missing data chart, line with gaps, data gap, partial data, incomplete period, plot band, highlighted period, reference region, working hours shading, threshold line colour, above and below zero line, profit and loss line, chart alt text, text summary of a chart, smart narrative, insight sentence, chart description, error bars, whiskers, confidence interval, confidence band, error band, margin of error, statistical significance, significance marks.
+9 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: chart axis, axis labels, grid lines, chart axes, start at zero, zero line, log scale, logarithmic axis, missing data chart, line with gaps, data gap, partial data, incomplete period, plot band, highlighted period, reference region, working hours shading, threshold line colour, above and below zero line, profit and loss line, chart alt text, text summary of a chart, smart narrative, insight sentence, chart description, error bars, whiskers, confidence interval, confidence band, error band, margin of error, statistical significance, significance marks, broken axis, axis break, scale break, bar chart with broken axis, cut bar, panel chart.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If what matters is how long and how often a value was on the wrong side: **Threshold coloured line** (`threshold-coloured-line`). The colour changes exactly at the crossing, so the bad stretches stand out before any number is read.
 - If many readers never study the chart, or it goes to an email or a screen reader: **Chart summary in words** (`chart-summary-in-words`). Two sentences carry the finding, and each figure in them shows where it is in the chart.
 - If the figures come from a survey, a test or another sample: **Margin of error on a chart** (`margin-of-error`). It shows how sure each value is and says if a difference is real.
+- If one bar is at least 3 times the next, and the small ones have to be compared: **Broken axis for one giant bar** (`broken-axis`). The small bars keep an ordinary scale from zero, and one press shows the true proportions.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Threshold coloured line | How long was it too low? | Second colour, limit line | One line, one limit | Colour as the only sign | Days below, lowest value |
 | Margin of error on a chart | Is the difference real? | Thin lines or a band | Samples, not full counts | Overlap read as “no difference” | Which one is really higher |
 | Log scale switch | Which grows fastest? | Steps of ten times | Lines with very different sizes | Heights read as amounts | Growth, rough values |
+| Broken axis for one giant bar | How do the small ones compare? | A cut in one bar, its figure | Bars with one giant | The giant looks too small | Order and all figures |
 
 ## Options
 
@@ -73,6 +75,11 @@ Thin lines on bars, or a band on a line, show how sure each value is. Compare tw
 A switch makes each step ten times the last, so small and large lines can be compared. Best for: Values from tens to tens of thousands in one chart, and growth rates. Avoid when: Bars, areas and readers who have never seen one. Small charts or an index from 0% are easier.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/log-scale.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/log-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/log-scale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/log-scale.html)
 
+### 9. Broken axis for one giant bar (`broken-axis`)
+
+Only the giant bar is cut, with a clear mark. Press the cut to see the true proportions. Best for: One value many times larger than the rest, in a report where the rest matters. Avoid when: The size of the giant is the message, or two or more bars are giants. Use two charts or a log scale for lines.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/broken-axis.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/broken-axis.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/broken-axis-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/broken-axis.html)
+
 ## Pitfalls
 
 - Bars that do not start at zero
@@ -86,6 +93,7 @@ A switch makes each step ten times the last, so small and large lines can be com
 - The colour changes at the next point and not where the line crosses the limit
 - A written summary that stays when the figures below it have changed
 - Alt text that says "chart" and nothing about what it shows
+- A cut axis without a mark, or a cut through all bars. The giant then looks only a little larger.
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
  "name": "Database tables and how they link",
  "section": "data-display",
  "job": "Understand or plan which tables and fields a database has and how they belong together.",
- "summary": "Database diagrams, table designers, a field list, nested fields with an example, and a check before changes run.",
+ "summary": "Diagrams, table designers, rules and indexes, a field list, nested fields, and a check before changes run.",
  "usefulness": 33,
  "aka": [
   "database schema",
@@ -28,7 +28,14 @@
   "schema and columns",
   "type viewer",
   "API shape",
-  "migration preview"
+  "migration preview",
+  "index and constraint editor",
+  "constraints",
+  "unique constraint",
+  "check constraint",
+  "database indexes",
+  "keys and checks",
+  "index advisor"
  ],
  "tags": [
   "database",
@@ -38,7 +45,9 @@
   "types",
   "relations",
   "diagram",
-  "migration"
+  "migration",
+  "indexes",
+  "constraints"
  ],
  "decide": [
   {
@@ -75,6 +84,11 @@
    "if": "Developers keep the plan next to their code",
    "use": "diagram-from-text",
    "because": "Typing is fast, the text can be compared and reviewed, and the picture is free."
+  },
+  {
+   "if": "Wrong rows must be kept out, or a list has become slow",
+   "use": "indexes-and-rules",
+   "because": "It shows which rows break a rule before it is added, and what an index speeds up and costs. Not tested yet."
   }
  ],
  "compare": {
@@ -134,6 +148,13 @@
     "Yes, as text",
     "About 60 tables",
     "Text or diagram"
+   ],
+   "indexes-and-rules": [
+    "Keeping data right and fast",
+    "A rule: exists in customers",
+    "Yes, rules and indexes",
+    "Any number, one table each",
+    "Good"
    ]
   }
  },
@@ -154,7 +175,8 @@
   "Removing a column at the first press. Strike it through until it is saved.",
   "Making a column required without saying how many rows have nothing in it.",
   "Type names cut off in a narrow column, so text and text list look the same.",
-  "Showing optional fields with a red star or a colour. The word is enough."
+  "Showing optional fields with a red star or a colour. The word is enough.",
+  "An index for every column. Each one takes space and makes saving slower: show which are not used."
  ],
  "usedIn": [
   "app-builders",
@@ -166,7 +188,8 @@
   "api-explorers",
   "diagram-editors",
   "code-editors",
-  "description-lists"
+  "description-lists",
+  "data-catalogues"
  ],
  "sources": [
   {
@@ -238,6 +261,30 @@
    "url": "https://docs.getdbt.com/docs/explore/explore-projects",
    "publisher": "dbt",
    "howUsed": "A Columns tab that can be searched by name or tag. Basis for the data dictionary.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Index Dialog",
+   "url": "https://www.pgadmin.org/docs/pgadmin4/latest/index_dialog.html",
+   "publisher": "pgAdmin",
+   "howUsed": "What an index form asks for",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Check Dialog",
+   "url": "https://www.pgadmin.org/docs/pgadmin4/latest/check_dialog.html",
+   "publisher": "pgAdmin",
+   "howUsed": "A check that can skip the rows that are already there",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "index_advisor: query optimization",
+   "url": "https://supabase.com/docs/guides/database/extensions/index_advisor",
+   "publisher": "Supabase",
+   "howUsed": "Cost of a query before and after an index that does not exist yet",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -456,6 +503,10 @@
    "linkedFrom": [
     {
      "ref": "database-browsers/record-types-and-links",
+     "as": "alternative"
+    },
+    {
+     "ref": "database-schema/indexes-and-rules",
      "as": "alternative"
     },
     {
@@ -682,6 +733,118 @@
    "previewPhone": "web/data-display/database-schema/previews/nested-fields-phone.jpg"
   },
   {
+   "id": "indexes-and-rules",
+   "name": "Indexes and rules of a table",
+   "usefulness": 29,
+   "idea": "Add what must be unique or true, see the rows that break it, and see what an index speeds up and costs.",
+   "bestFor": "Internal tools, app builders and database consoles where the people who own the data also look after it.",
+   "avoidWhen": "Rules live in code and are reviewed there. Then a schema change preview is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Shows the bad rows before the rule fails",
+     "An index is judged by the queries it helps, not by a guess",
+     "Indexes nobody uses stand out"
+    ],
+    "costs": [
+     "Checking a rule reads the whole table",
+     "Query times must be collected for some weeks first",
+     "Rules over several tables do not fit in this form"
+    ]
+   },
+   "seenIn": [
+    "pgAdmin check, unique and index dialogs",
+    "Supabase index advisor"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: the tables. Name and number of rows on top of the page",
+     "Rules: a list of sentences, such as “email is different in every row”. Those that come from a key or a link say so and cannot be removed here",
+     "A form for a new rule: Must be different or Must be true, the column, the check, the value",
+     "Under it the answer: all rows keep it, or how many break it, with the first 5 of them",
+     "Indexes: the columns, the queries that use it, how often in a day, its size, and “Not used” where nothing does",
+     "A form for a new index: Find rows by, Then by, with the queries that get faster and what it costs"
+    ],
+    "flow": [
+     "Press Add rule and choose. The answer is there at once, before anything is saved",
+     "Rows that break it: change them first, or tick to leave old rows alone and check only new ones",
+     "Press Add rule. It joins the list, with Undo",
+     "Press Add index and choose one or two columns. Read the time before and after for each query",
+     "Press Add index. The table stays in use while it is built"
+    ],
+    "behaviour": [
+     "Add stays off while rows break the rule and the box is not ticked",
+     "A rule that values are different cannot leave out old rows, and says so. Empty values do not count as the same",
+     "Only checks that fit the type are offered: more or less for numbers, “not in the future” for dates",
+     "An index on A then B also helps queries for A, not those for B",
+     "An index that is already covered by another one cannot be added",
+     "No query for it in 90 days: it can be added, but the page says so",
+     "Removing takes one press and offers Undo for 10 seconds",
+     "A rule that left out old rows keeps saying how many still break it"
+    ],
+    "states": [
+     "Default: a new rule on orders that 3 rows break",
+     "Must be different: 5 customers share 2 phone numbers",
+     "Rule kept: all rows are fine",
+     "New index: 2 queries get faster",
+     "Index not used: only costs"
+    ],
+    "keyboard": [
+     "Tab: through the form, then Add and Cancel",
+     "Enter: add",
+     "The focus goes back to Add rule or Add index"
+    ],
+    "phone": "The table is chosen from a list on top. Fields stand below each other, and the broken rows show number, value and one more column.",
+    "a11y": [
+     "The answer below a form is announced when it changes",
+     "Good and bad have an icon and a sentence, not only a colour",
+     "Each remove button names its rule or index"
+    ],
+    "copy": [
+     "Rules as sentences: “total is more than 0”",
+     "“3 rows of 48,210 break this rule”",
+     "“Find rows by” and “Then by” instead of index columns"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Look up why saving failed, and remove an index; adding is for a desk"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The same as commands, with the broken rows printed first"
+    }
+   ],
+   "alternatives": [
+    "database-schema/table-designer",
+    "database-schema/schema-change-preview",
+    "database-browsers"
+   ],
+   "states": [
+    "default",
+    "must-be-different",
+    "rule-kept",
+    "new-index",
+    "index-not-used"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/database-schema/indexes-and-rules.html",
+   "preview": "web/data-display/database-schema/previews/indexes-and-rules.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/database-schema/previews/indexes-and-rules-phone.jpg"
+  },
+  {
    "id": "schema-change-preview",
    "name": "Schema change preview (migration review)",
    "usefulness": 28,
@@ -778,7 +941,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "database-schema/indexes-and-rules",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/database-schema/schema-change-preview.html",
    "preview": "web/data-display/database-schema/previews/schema-change-preview.jpg",
    "previewSize": [
@@ -1002,8 +1170,7 @@
  ],
  "linkedFrom": [
   "report-builders",
-  "software-catalogues",
-  "data-catalogues"
+  "software-catalogues"
  ],
  "path": "web/data-display/database-schema",
  "doc": "index/types/database-schema.md",

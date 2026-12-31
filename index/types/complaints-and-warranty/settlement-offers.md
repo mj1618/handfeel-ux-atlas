@@ -3,7 +3,7 @@
 
 Both offers are marks on one line of money; move yours closer until you agree.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Part refunds, damage, deposits and unpaid work, when only the sum is open.

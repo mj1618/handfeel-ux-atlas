@@ -3,7 +3,7 @@
 
 Says this email signs in another way, takes you there, and can join both ways.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with two or more sign-in buttons beside a password, and sign-up forms people fill in twice.

@@ -3,7 +3,7 @@
 
 A wide film becomes upright: the frame follows the chosen person, and marks where it is unsure.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One wide recording that must also work upright or square, with one person or thing to look at.
@@ -77,3 +77,4 @@ Wide film on top, then the unsure line, the time row and the controls. The uprig
 - [Start and end frame (Ken Burns)](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/start-and-end-frame.md): Draw where the picture starts and where it ends. The camera moves slowly from one to the other.
 - [One design in many sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/one-design-many-sizes.md) in Image editors: Tick the sizes you need; text, photo and button are arranged anew in each one.
 - [Export for social platforms](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/export-for-platform.md) in Export in many sizes and formats: Tick where it will be shown. Size, format and crop follow, and you see each one.
+- Alternative to [Who is sharp, and when](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/who-is-sharp-when.md): Press a person in the picture to make them sharp from here on. Points below keep the moments.

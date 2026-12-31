@@ -3,7 +3,7 @@
 
 Columns from left to right: each block is as high as its share and splits to the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three to five levels of shares with real names: costs, storage, time, sales.

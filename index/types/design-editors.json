@@ -3,7 +3,7 @@
  "name": "Design editor tools",
  "section": "files-content",
  "job": "Place, line up and write things on a canvas.",
- "summary": "Selection box, two fingers, pivot point, align, auto layout, flip, copies, pattern, text, page sizes, asset library.",
+ "summary": "Selection box, two fingers, pivot, align, auto layout, flip, copies, pattern, text, curved text, page sizes, library.",
  "usefulness": 38,
  "aka": [
   "transform handles",
@@ -59,7 +59,19 @@
   "reference point grid",
   "nine-point locator",
   "anchor grid",
-  "registration point"
+  "registration point",
+  "type on a path",
+  "text on a path",
+  "curved text",
+  "circular text",
+  "text on a circle",
+  "spinning text",
+  "rotating text badge",
+  "round badge text",
+  "curved loop",
+  "wavy text",
+  "arc text",
+  "textPath"
  ],
  "tags": [
   "canvas",
@@ -141,6 +153,11 @@
    "if": "A shape hangs on one end, such as a clock hand or a door",
    "use": "point-it-turns-around",
    "because": "It turns around the point you choose, so it stays where it is fixed. Not tested yet."
+  },
+  {
+   "if": "Words go around a badge, over a logo or along a wave",
+   "use": "text-along-a-curve",
+   "because": "Two grips bend the line and slide the words, and the text can still be changed. Not tested yet."
   }
  ],
  "compare": {
@@ -255,6 +272,14 @@
     "Yes, per cent and degrees",
     "Everything",
     "Good, nine large places",
+    "Medium"
+   ],
+   "text-along-a-curve": [
+    "Bends words along a line",
+    "In the picture and a panel",
+    "Yes, for bend and size",
+    "Everything",
+    "Good, sliders below",
     "Medium"
    ]
   }
@@ -519,6 +544,30 @@
    "url": "https://docs.blender.org/manual/en/latest/editors/3dview/controls/pivot_point/index.html",
    "publisher": "Blender",
    "howUsed": "One point serves both turning and scaling.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Putting text on a path",
+   "url": "https://inkscape-manuals.readthedocs.io/en/latest/putting-text-on-path.html",
+   "publisher": "Inkscape",
+   "howUsed": "Text stays editable on its line, and moves along when the line changes. Basis for text-along-a-curve.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "textPath",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/textPath",
+   "publisher": "MDN",
+   "howUsed": "Start and side of the text on the line, in plain SVG.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Spinning text",
+   "url": "https://magicui.design/docs/components/spinning-text",
+   "publisher": "Magic UI",
+   "howUsed": "A ring of words that turns, for web pages.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -904,6 +953,10 @@
     {
      "ref": "text-on-photos/text-box-with-handles",
      "as": "alternative"
+    },
+    {
+     "ref": "design-editors/text-along-a-curve",
+     "as": "alternative"
     }
    ],
    "path": "web/files-content/design-editors/on-canvas-text-editing.html",
@@ -1015,6 +1068,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "design-editors/text-along-a-curve",
+     "as": "alternative"
+    },
     {
      "ref": "video-titles-and-captions/caption-style-panel",
      "as": "alternative"
@@ -1947,6 +2004,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "design-editors/text-along-a-curve",
+     "as": "alternative"
+    },
+    {
      "ref": "design-editors/tile-that-repeats",
      "as": "alternative"
     }
@@ -1958,6 +2019,118 @@
     640
    ],
    "previewPhone": "web/files-content/design-editors/previews/repeat-along-a-grid-or-line-phone.jpg"
+  },
+  {
+   "id": "text-along-a-curve",
+   "name": "Text along a curve",
+   "usefulness": 30,
+   "idea": "Text follows an arc, a ring or a wave; one grip bends the line, one slides the words along it.",
+   "bestFor": "Stickers, badges, logos, labels on round things.",
+   "avoidWhen": "The text is longer than a line, or has to be read quickly.",
+   "tradeoffs": {
+    "gains": [
+     "Bend and place in the picture itself",
+     "Text stays text and can be changed",
+     "Says how many letters do not fit"
+    ],
+    "costs": [
+     "Harder to read than a straight line",
+     "Tight curves squeeze letters below the line",
+     "Moving text distracts"
+    ]
+   },
+   "seenIn": [
+    "Canva",
+    "Inkscape",
+    "Adobe Illustrator"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Text on a thin line that shows only while editing",
+     "Bar at the first letter: slides the words",
+     "Round grip on the line: bends it, or sizes the ring",
+     "Panel: Arc, Ring, Wave; text, bend, size, space between letters, side of the line",
+     "Ring and wave: a switch for slow movement"
+    ],
+    "flow": [
+     "Choose Arc, Ring or Wave",
+     "Type the words",
+     "Pull the round grip until the line fits",
+     "Slide the words, or fill the ring evenly"
+    ],
+    "behaviour": [
+     "The grip holds on to straight, the bar to the middle",
+     "Letters that do not fit are counted, with Make it fit",
+     "Fill the ring evenly spreads size and gaps until the ends meet",
+     "Below or inside turns the words over so that they can be read",
+     "Movement stops under the pointer, and never starts for people who asked for less"
+    ],
+    "states": [
+     "Default: arc above a picture",
+     "Ring",
+     "Inside the ring",
+     "Wave",
+     "Runs along the wave",
+     "Letters do not fit",
+     "Ring turns slowly"
+    ],
+    "keyboard": [
+     "Tab: text, bar, round grip",
+     "Arrow keys on a grip: one step, with Shift ten",
+     "Cmd or Ctrl + Z: undo"
+    ],
+    "phone": "Canvas on top, settings below it. Grips are 44 pixels to the touch; every grip has a slider too.",
+    "a11y": [
+     "On the page the text is read as one sentence, not letter by letter",
+     "Grips are sliders with a name and a value",
+     "Moving text can be stopped"
+    ],
+    "copy": [
+     "“Bend”, not “Curvature”",
+     "“26 letters do not fit on the line”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Sliders below the picture"
+    },
+    {
+     "formFactor": "web page",
+     "ref": "",
+     "how": "A finished ring or wave as SVG with real text"
+    }
+   ],
+   "alternatives": [
+    "design-editors/on-canvas-text-editing",
+    "design-editors/all-letter-settings",
+    "design-editors/repeat-along-a-grid-or-line"
+   ],
+   "states": [
+    "default",
+    "ring",
+    "inside",
+    "wave",
+    "runs-along",
+    "does-not-fit",
+    "turning"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "content",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/design-editors/text-along-a-curve.html",
+   "preview": "web/files-content/design-editors/previews/text-along-a-curve.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/files-content/design-editors/previews/text-along-a-curve-phone.jpg"
   },
   {
    "id": "tile-that-repeats",

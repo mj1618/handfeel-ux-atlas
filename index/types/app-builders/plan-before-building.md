@@ -3,7 +3,7 @@
 
 It first writes what it would build, line by line. You change the lines, then it builds.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps with several pages, stored data and different rights, and when each build costs time or money.

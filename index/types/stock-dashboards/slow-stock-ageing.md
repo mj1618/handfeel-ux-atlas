@@ -3,7 +3,7 @@
 
 Stock by how long it has been there, with a decision to take for each old product.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The monthly look at what does not sell, and closing the year
@@ -73,3 +73,4 @@ Five narrow columns with their amounts, products as cards, Decide opens a sheet.
 - [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/ranked-by-what-it-brings.md) in To-do cards and insights: Ideas in order of the money they bring, each ready to accept, with its actual result later.
 - [Sale price list](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/sale-price-list.md) in Discounts and gift cards: A table of products with old price, sale price and what you keep on each.
 - [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots, histograms and risk matrix: Columns count how many values fall in each range, with the middle one marked.
+- Alternative to [Waste and loss report by reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards/thrown-away-and-why.md): What was broken, returned, missing or stolen, in money, by reason or product, against the 4 weeks before.

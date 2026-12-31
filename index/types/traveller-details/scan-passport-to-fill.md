@@ -3,7 +3,7 @@
 
 Take a picture of the passport. The fields fill, and the doubtful sign is shown for you to check.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Check-in and booking on a phone when full passport details are needed.

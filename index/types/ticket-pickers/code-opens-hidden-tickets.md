@@ -3,7 +3,7 @@
 
 A presale or member code shows extra kinds of ticket, how many it still allows, and until when.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Presales, members, staff, sponsors, guests and press: some people may buy what others should not even see.

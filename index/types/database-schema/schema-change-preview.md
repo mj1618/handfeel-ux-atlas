@@ -3,7 +3,7 @@
 
 Each change in words: what breaks, what is lost, then one button to run them all.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any change to tables that are in use.
@@ -79,3 +79,4 @@ The same column. Run fills the width at the end, after everything has been read.
 
 - [Table designer form](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/table-designer.md): One table at a time: a row for each column with name, type, required and link.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Indexes and rules of a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/indexes-and-rules.md): Add what must be unique or true, see the rows that break it, and see what an index speeds up and costs.

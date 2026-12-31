@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check claims against your data</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the writing field: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { box-sizing: border-box; max-width: 768px; margin: 0 auto; padding: 40px 24px; }
+  .wf { border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); }
+  .wf:has(> .wf__text > textarea:focus) { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .wf__text { position: relative; min-width: 0; }
+  .wf__text > textarea, .wf__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 16px 20px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wf__text > textarea { position: absolute; inset: 0; height: 100%; resize: none; overflow: hidden; outline: 0; border-radius: 12px; background: none; color: var(--text); }
+  .wf__text > textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wf__back { min-height: var(--min, 140px); color: transparent; }
+  .wf__back mark { padding: 3px 0; margin: 0; border-radius: 3px; font: inherit; color: transparent; background: none; box-shadow: none; text-decoration: none; }
+  .wf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 48px; box-sizing: border-box; padding: 7px 8px; border-top: 1px solid var(--line); }
+  .wf__foot p { margin: 0; min-width: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .wf__foot > p:first-child, .wf__foot > [hidden] + p { padding-left: 12px; } .wf__foot .is-end { margin-left: auto; }
+  .steps { display: inline-flex; align-items: center; gap: 0; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .steps[hidden] { display: none; }
+  /* a panel that stands under the words it is about; on a phone it stands at the bottom edge */
+  .float { position: absolute; z-index: 4; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .float[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .float { position: fixed; inset: auto 8px 8px !important; width: auto !important; max-height: 60vh; overflow: auto; }
+    .stage:has(.float:not([hidden])) { padding-bottom: 60vh; }
+  }
+  #undo { margin-right: 6px; }
+  @media (pointer: coarse), (max-width: 640px) { .wf__foot .ui-kbd { display: none; } }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } .wf__text > textarea, .wf__back { padding: 14px 16px; line-height: 26px; } }
+  /* ---- this option ---- */
+  .stage { max-width: 1080px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; } h2, h3 { margin: 0; }
+  .wf__back mark { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-skip-ink: none; } .is-bad { text-decoration-color: var(--bad) !important; background: color-mix(in oklab, var(--bad) 10%, transparent) !important; } .is-none { text-decoration-color: var(--warn) !important; text-decoration-style: dotted !important; text-decoration-thickness: 3px !important; } .is-ok { text-decoration-color: var(--good) !important; text-decoration-thickness: 1px !important; } .wf__back mark.is-on { background: var(--wash-accent) !important; }
+  .card { width: 400px; max-width: calc(100% - 16px); padding: 14px 16px 14px; } .card h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -6px -8px 6px 0; min-height: 32px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .card .two { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 16px; margin: 0; font-size: var(--fs-16); line-height: 24px; } .card dt { color: var(--text-muted); } .card dd { margin: 0; } .card dd b { font-weight: var(--fw-strong); } .card p { margin: 8px 0 12px; line-height: 20px; color: var(--text-muted); } .card > div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .data { min-width: 0; } .data h2 { display: flex; align-items: center; justify-content: space-between; min-height: 20px; margin-bottom: 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .data h2 span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); } .data .ui-tablewrap { border: 1px solid var(--line); border-radius: 12px; } .data td.is-src { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); font-weight: var(--fw-strong); } .data td.is-new { text-decoration: underline; text-underline-offset: 4px; } .data .under { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; } .key { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-block; width: 28px; margin-right: 10px; vertical-align: 4px; border-bottom: 2px solid var(--bad); } .key li + li span { border-bottom: 3px dotted var(--warn); }
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } } @media (max-width: 640px) { .card { max-width: none; } .card > div .ui-btn { flex: 1 1 auto; } }
+  .wf__foot .ui-choice { min-height: 36px; align-items: center; padding-block: 0; }
+</style>
+</head>
+<body>
+<main>
+<div class="stage"><div class="cols">
+  <div class="ui-field">
+    <label class="ui-label" for="text">Report to the owner <span class="ui-label__hint">Flat 5, 14 Alder Street</span></label>
+    <div class="wf">
+      <div class="wf__text"><div class="wf__back" id="back" aria-hidden="true"></div><textarea id="text" spellcheck="false" aria-describedby="count"></textarea>
+        <div class="float card" id="card" role="group" aria-labelledby="card-t" hidden></div></div>
+      <div class="wf__foot"><p id="count" role="status"></p><button class="ui-btn ui-btn--ghost" type="button" id="next">Next<kbd class="ui-kbd">F7</kbd></button><label class="ui-choice is-end"><input class="ui-switch" type="checkbox" role="switch" id="oks"><span>Mark what is right too</span></label></div>
+    </div>
+  </div>
+  <section class="data" aria-labelledby="dt"><h2 id="dt">Your table <span id="when"></span></h2><div class="ui-tablewrap"><table class="ui-table ui-table--compact"><thead><tr><th>2026</th><th class="is-num">Enquiries</th><th class="is-num">Viewings</th><th class="is-num">Applied</th></tr></thead><tbody id="rows"></tbody></table></div><div class="under"><button class="ui-btn ui-btn--sm" id="fresh"><i data-ui-icon="refresh sm"></i>Get new figures</button></div><ul class="key"><li><span></span>The table says something else</li><li><span></span>The table says nothing about it</li></ul></section>
+</div></div>
+</main>
+<script>
+/* ---- the writing field: a real text area, with a copy of its words behind it that carries the marks. Your typing and its undo are never touched. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const text = $('#text'), back = $('#back');
+let marks = []; // [{ from, to, cls, id }]
+function paint() {
+  const t = text.value; let at = 0, h = '';
+  for (const m of [...marks].sort((a, b) => a.from - b.from)) { if (m.from < at || m.to > t.length || m.from >= m.to) continue; h += `${esc(t.slice(at, m.from))}<mark class="${m.cls}" data-m="${m.id ?? ''}">${esc(t.slice(m.from, m.to))}</mark>`; at = m.to; }
+  back.innerHTML = `${h}${esc(t.slice(at))}\u200b`;
+}
+/* Puts words in as if they were typed, so one undo takes them out again. */
+let byMe = false;
+function put(from, to, words) {
+  byMe = true; text.focus({ preventScroll: true }); text.setSelectionRange(from, to);
+  if (!document.execCommand(words ? 'insertText' : 'delete', false, words)) { text.setRangeText(words, from, to, 'end'); text.dispatchEvent(new Event('input', { bubbles: true })); }
+  byMe = false;
+}
+const words = (s) => (s.match(/\S+/g) ?? []).length;
+/* Stands the panel under the marked words, and on a phone brings the words above it. */
+function seat(el, id, wide) {
+  const parts = $$(`mark[data-m="${id}"]`, back).flatMap((m) => [...m.getClientRects()]); if (!parts.length) return;
+  const box = back.getBoundingClientRect(), last = parts.at(-1), left = Math.min(...parts.map((p) => p.left)) - box.left;
+  el.style.top = `${last.bottom - box.top + 6}px`; el.style.width = wide ? `${box.width - 24}px` : ''; el.style.left = wide ? '12px' : `${Math.max(8, Math.min(left - 8, box.width - el.offsetWidth - 8))}px`;
+  if (innerWidth <= 640) { const top = parts[0].top, room = innerHeight - el.offsetHeight - 24; if (last.bottom > room || top < 0) scrollBy({ top: top - 72 }); }
+}
+/* ---- this option: each claim is worked out again from the table ---- */
+const DRAFT = `Flat 5 had 31 enquiries in December, the most since we listed it. That is 50% more than in November.
+
+Viewings have doubled since October, and about half of the enquiries led to one. Applications rose every month.
+
+Most visitors came because of the balcony.`;
+const MON = ['September', 'October', 'November', 'December'], COL = ['enquiries', 'viewings', 'applications'], FIRST = { enquiries: [14, 18, 22, 31], viewings: [6, 9, 12, 15], applications: [1, 2, 3, 3] }, NEWER = { enquiries: [14, 18, 22, 33], viewings: [6, 9, 12, 18], applications: [1, 2, 3, 4] };
+let T = FIRST, newer = false, found = [], all = [], now = null, timer = 0, undoTo = null, was = ''; const kept = new Set();
+const card = $('#card'), count = $('#count'), last = 3, cap = s => s[0].toUpperCase() + s.slice(1), like = (a, b) => /^[A-Z]/.test(a) ? cap(b) : b;
+const change = (a, b) => Math.round((b - a) / a * 100);
+/* A claim is [words, right or not, what fits instead, how it was worked out, the cells it used] */
+function check() {
+  const t = text.value, out = [], add = (m, part, ok, fix, why, cells) => { const from = m.index + m[0].indexOf(part), key = part.toLowerCase() + (newer ? '+' : ''); if (out.some(o => from < o.to && from + part.length > o.from)) return; out.push({ from, to: from + part.length, was: part, kind: ok === null ? 'none' : ok ? 'ok' : 'bad', fix, why, cells, key }); };
+  const about = i => { const b = [...t.slice(0, i).matchAll(/enquiries|viewings|applications/gi)].at(-1); return b ? b[0].toLowerCase() : 'enquiries'; }, mon = s => MON.findIndex(m => m.toLowerCase() === s.toLowerCase());
+  for (const m of t.matchAll(/\b(\d+) (enquiries|viewings|applications) in (September|October|November|December)\b/gi)) { const c = m[2].toLowerCase(), i = mon(m[3]), v = T[c][i]; add(m, m[1], +m[1] === v, String(v), `${cap(c)} in ${MON[i]}: ${v}.`, [[c, i]]); }
+  for (const m of t.matchAll(/\b(\d+)% (more|fewer|less) than in (September|October|November)\b/gi)) { const c = about(m.index), i = mon(m[3]), p = change(T[c][i], T[c][last]), up = p >= 0, right = up === (m[2].toLowerCase() === 'more') && Math.abs(Math.abs(p) - m[1]) <= 1; add(m, up === (m[2].toLowerCase() === 'more') ? m[1] + '%' : `${m[1]}% ${m[2]}`, right, up === (m[2].toLowerCase() === 'more') ? Math.abs(p) + '%' : `${Math.abs(p)}% ${up ? 'more' : 'fewer'}`, `${cap(c)}: ${T[c][i]} in ${MON[i]}, ${T[c][last]} in December. That is ${Math.abs(T[c][last] - T[c][i])} ${up ? 'more' : 'fewer'}, or ${Math.abs(p)}%.`, [[c, i], [c, last]]); }
+  for (const m of t.matchAll(/\b(enquiries|viewings|applications) (?:have |has )?(doubled|tripled|risen by (\d+)%) since (September|October|November)\b/gi)) { const c = m[1].toLowerCase(), i = mon(m[4]), a = T[c][i], b = T[c][last], p = change(a, b), want = m[3] ? +m[3] : /doubled/i.test(m[2]) ? 100 : 200; add(m, m[2], Math.abs(p - want) <= (m[3] ? 1 : 5), p >= 0 ? p === 100 ? 'doubled' : `risen by ${p}%` : `fallen by ${-p}%`, `${cap(c)}: ${a} in ${MON[i]}, ${b} in December. ${m[3] ? '' : `${cap(m[2]).replace(/d$/, 'd')} would be ${a * (want / 100 + 1)}.`}`, [[c, i], [c, last]]); }
+  for (const m of t.matchAll(/\b(about half|a third|two thirds|\d+%) of (?:the |all )?enquiries led to/gi)) { const w = m[1].toLowerCase(), want = { 'about half': 50, 'a third': 33, 'two thirds': 67 }[w] ?? parseInt(w), p = Math.round(T.viewings[last] / T.enquiries[last] * 100); add(m, m[1], Math.abs(p - want) <= (/%/.test(w) ? 1 : 5), `${p}%`, `December: ${T.viewings[last]} viewings from ${T.enquiries[last]} enquiries, or ${p}%.`, [['enquiries', last], ['viewings', last]]); }
+  for (const m of t.matchAll(/\b(enquiries|viewings|applications) (rose every month|have not fallen)\b/gi)) { const c = m[1].toLowerCase(), v = T[c], strict = /every/i.test(m[2]), stop = v.findIndex((x, i) => i && (strict ? x <= v[i - 1] : x < v[i - 1])); add(m, m[2], stop < 0, stop > 1 ? `rose until ${MON[stop - 1]}` : 'went up and down', `${cap(c)}: ${v.join(', ')}. ${stop < 0 ? 'Each month has more than the one before.' : `${MON[stop]} has no more than ${MON[stop - 1]}.`}`, v.map((_, i) => [c, i])); }
+  for (const m of t.matchAll(/\bthe most since we listed it\b/gi)) { const c = about(m.index), top = Math.max(...T[c]); add(m, m[0], T[c][last] === top, `fewer than the ${top} in ${MON[T[c].indexOf(top)]}`, `${cap(c)}: ${T[c].join(', ')}. The highest is ${top}.`, T[c].map((_, i) => [c, i])); }
+  for (const m of t.matchAll(/\b(?:most|many|few) (?:visitors|people|callers|tenants)\b[^.\n]*/gi)) add(m, m[0], null, '', 'It counts enquiries, viewings and applications. Who came, and why, is not in it.', []);
+  return out.filter(o => o.kind === 'ok' || !kept.has(o.key)).sort((a, b) => a.from - b.from);
+}
+const seen = () => all.filter(f => f.kind !== 'ok' || $('#oks').checked);
+function table() { $('#when').textContent = newer ? 'Updated just now' : 'Updated today, 9:00 am'; const src = new Set((now?.cells ?? []).map(c => c.join())); $('#rows').innerHTML = MON.map((m, i) => `<tr><td>${m}</td>${COL.map(c => `<td class="is-num${src.has(c + ',' + i) ? ' is-src' : ''}${newer && T[c][i] !== FIRST[c][i] ? ' is-new' : ''}">${T[c][i]}</td>`).join('')}</tr>`).join(''); $('#fresh').disabled = newer; }
+function draw() { found = seen(); marks = found.map(f => ({ from: f.from, to: f.to, cls: `is-${f.kind}${now && now.from === f.from ? ' is-on' : ''}`, id: f.from })); paint(); table(); }
+function tell(done = '', undo = null) {
+  undoTo = undo; const n = k => all.filter(f => f.kind === k).length, bad = n('bad'), none = n('none'), h = `${esc(done)}${undo ? '<button class="ui-btn ui-btn--link" type="button" id="undo">Undo</button> ' : ''}${!all.length ? 'Sentences with figures are checked as you write' : [bad ? `${bad} ${bad === 1 ? 'does' : 'do'} not match` : 'Nothing is wrong', none ? `${none} not in the table` : '', `${n('ok')} right`].filter(Boolean).join(', ')}`;
+  if (count.dataset.h !== h) { count.innerHTML = h; count.dataset.h = h; } $('#next').hidden = !(bad + none);
+}
+function look(done, undo) { was = text.value; all = check(); draw(); tell(done, undo); }
+function show(f, focus) {
+  now = f; draw(); const x = `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-do="close" aria-label="Close">${icon('x', 'sm')}</button>`;
+  card.innerHTML = f.kind === 'none' ? `<h3 id="card-t">Your table says nothing about this${x}</h3><p style="margin-top:0">${esc(f.why)}</p><div><button class="ui-btn ui-btn--primary" type="button" data-do="keep">Keep it, I know this</button><button class="ui-btn" type="button" data-do="cut">Take it out</button></div>` : f.kind === 'ok' ? `<h3 id="card-t">Matches your table${x}</h3><p style="margin:0">${esc(f.why)}</p>` : `<h3 id="card-t">Does not match your table${x}</h3><dl class="two"><dt>You wrote</dt><dd>${esc(f.was)}</dd><dt>It says</dt><dd><b>${esc(f.fix)}</b></dd></dl><p>${esc(f.why)}</p><div><button class="ui-btn ui-btn--primary ui-btn--wrap" type="button" data-do="take">Write “${esc(f.fix)}”</button><button class="ui-btn" type="button" data-do="keep">Keep mine</button></div>`;
+  card.hidden = false; seat(card, f.from); if (focus) $('.ui-btn--primary, button', card).focus({ preventScroll: true }); ui.say($('h3', card).textContent);
+}
+function shut() { if (card.hidden) return; card.hidden = true; now = null; draw(); }
+function next() { const l = all.filter(f => f.kind !== 'ok'); if (!l.length) return; const at = now ? now.from : text.selectionEnd; show(l.find(f => f.from > at || (!now && f.from >= at)) ?? l[0], true); }
+card.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+card.addEventListener('click', e => { const d = e.target.closest('[data-do]')?.dataset.do, f = now; if (!d) return; shut();
+  if (d === 'take') { put(f.from, f.to, like(f.was, f.fix)); look(`Now “${f.fix}”. `, 'words'); }
+  else if (d === 'cut') { let a = f.from, b = f.to; if (text.value[b] === '.') b++; while (/\s/.test(text.value[a - 1] ?? '')) a--; put(a, b, ''); look('Taken out. ', 'words'); }
+  else { if (d === 'keep') { kept.add(f.key); look('Kept yours. ', f.key); } text.focus({ preventScroll: true }); text.setSelectionRange(f.to, f.to); } });
+count.addEventListener('mousedown', e => { if (e.target.id === 'undo') e.preventDefault(); });
+count.addEventListener('click', e => { if (e.target.id !== 'undo') return; text.focus({ preventScroll: true }); if (undoTo === 'words') document.execCommand('undo'); else kept.delete(undoTo); clearTimeout(timer); look(); });
+text.addEventListener('click', () => { const { selectionStart: a, selectionEnd: b } = text; if (a !== b) return shut(); const f = found.find(x => a >= x.from && a <= x.to); f ? show(f) : shut(); });
+/* While you type, the marks of the changed lines go. Half a second after the last key everything is worked out again. */
+text.addEventListener('input', () => { if (byMe) return; shut(); clearTimeout(timer); const a = was, b = text.value; let s = 0; while (s < a.length && a[s] === b[s]) s++; const by = b.length - a.length; all = all.map(f => f.to < s ? f : f.from > s - Math.min(by, 0) ? { ...f, from: f.from + by, to: f.to + by } : null).filter(f => f && b.slice(f.from, f.to) === f.was); was = b; draw(); timer = setTimeout(() => look(), 500); });
+
+$('#next').onmousedown = e => e.preventDefault(); $('#next').onclick = next; $('#oks').onchange = () => { shut(); draw(); };
+$('#fresh').onclick = () => { shut(); const before = all.filter(f => f.kind === 'bad').length; T = NEWER; newer = true; look('New figures are in. '); const n = all.filter(f => f.kind === 'bad').length; ui.say(`New figures. ${n} lines do not match, before it was ${before}`); $('#next').focus(); };
+document.addEventListener('keydown', e => { if (e.key === 'F7') { e.preventDefault(); next(); } if (e.key === 'Escape' && !card.hidden) { e.preventDefault(); const f = now; shut(); text.focus({ preventScroll: true }); text.setSelectionRange(f.to, f.to); } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.wf')) shut(); }); addEventListener('resize', () => { if (now) seat(card, now.from); });
+document.addEventListener('ui:state', () => { const s = ui.state; card.hidden = true; now = null; kept.clear(); newer = s === 'new-figures'; T = newer ? NEWER : FIRST; $('#oks').checked = s === 'right-ones-too'; text.value = s === 'all-right' ? DRAFT.replace('50%', '41%').replace('doubled', 'risen by 67%').replace('rose every month', 'rose until November').replace(/\n\nMost.*/s, '') : s === 'nothing-to-check' ? 'The flat was painted in November, and the photos on the website are new.' : DRAFT; look(newer ? 'New figures are in. ' : '');
+  const w = { default: '50%', 'not-in-the-table': 'Most visitors came because of the balcony', 'right-ones-too': '31' }[s]; if (w) show(all.find(f => f.was === w)); });
+</script>
+</body>
+</html>

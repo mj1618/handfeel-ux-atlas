@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rain in the next hour, minute by minute</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .wp { max-width: 880px; margin: 0 auto; padding: 32px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px 24px; } .top > div { flex: 1 1 320px; min-width: 0; }
+  .place { display: flex; align-items: center; gap: 6px; color: var(--text-muted); margin-bottom: 8px; } .top h1 { font-size: 36px; line-height: 44px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .top h1 + p { font-size: var(--fs-16); line-height: 24px; margin-top: 4px; }
+  .plot { position: relative; padding: 30px 72px 26px 0; touch-action: pan-y; cursor: crosshair; border-radius: var(--r-md); } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .area { position: relative; height: 200px; border-bottom: 1px solid var(--text); } .g { position: absolute; left: 0; right: -72px; border-top: 1px dashed var(--line-press); } .g span { position: absolute; right: 0; top: 4px; width: 64px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(60, minmax(0, 1fr)); align-items: end; } .bars i { height: calc(var(--v) * 1%); margin-inline: 1px; background: var(--c1); border-radius: 2px 2px 0 0; } .bars i.is-on { background: var(--text); }
+  .walk { position: absolute; inset-block: 0; background: var(--wash-accent); border-inline: 2px solid var(--accent); } .walk span { position: absolute; left: 50%; translate: -50% 0; bottom: 100%; font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; }
+  .dry { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; color: var(--text-muted); }
+  .cur { position: absolute; inset-block: -4px 0; width: 0; border-left: 2px solid var(--text); } .tip { position: absolute; bottom: 100%; left: 0; padding: 2px 8px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; white-space: nowrap; }
+  .ax { position: absolute; left: 0; right: 72px; bottom: 0; height: 20px; font-size: var(--fs-13); color: var(--text-muted); } .ax span { position: absolute; translate: -50% 0; white-space: nowrap; } .ax span:first-child { translate: 0 0; color: var(--text); font-weight: var(--fw-medium); }
+  .out { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; align-items: center; padding-top: 20px; border-top: 1px solid var(--line); } .out h2 { font-size: var(--fs-14); font-weight: var(--fw-medium); } .out .ui-segment { grid-column: 1; justify-self: start; } .out__a { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .out h2 { grid-column: 1 / -1; }
+  .foot { font-size: var(--fs-13); color: var(--text-muted); }
+  .short { display: grid; gap: 20px; } .short__n { display: flex; align-items: center; gap: 20px; } .short__n b { font-size: 64px; line-height: 1; font-weight: 300; letter-spacing: -.04em; } .line { display: grid; grid-template-columns: auto minmax(0, 1fr) 160px auto; gap: 14px; align-items: center; width: 100%; min-height: 56px; padding: 8px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .line:hover { background: var(--wash-1); } .line:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .line .bars { position: relative; inset: auto; height: 28px; border-bottom: 1px solid var(--text); } .line .bars i { margin: 0; border-radius: 0; } .line > .ui-icon:last-child { transition: rotate var(--dur-1); } .line[aria-expanded="true"] > .ui-icon:last-child { rotate: 180deg; }
+  @media (max-width: 640px) { .wp { padding: 20px 16px 32px; } .top h1 { font-size: 30px; line-height: 37px; } .plot { padding-right: 56px; } .ax { right: 56px; } .g { right: -56px; } .g span { width: 50px; } .area { height: 180px; } .out { grid-template-columns: minmax(0, 1fr); } .out .ui-segment { justify-self: stretch; } .out .ui-segment button { flex: 1; } .line { grid-template-columns: auto minmax(0, 1fr) auto; } .line .bars { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main class="wp">
+  <div class="short" id="short" hidden><div class="short__n"><b>26°</b><div><h1 class="ui-title">Harrow Bay</h1><p class="ui-muted">Partly cloudy, up to 27° today</p></div></div><button class="line" type="button" id="line" aria-expanded="false" aria-controls="full"><i data-ui-icon="clock"></i><b id="lineT"></b><span class="bars" id="lineB" aria-hidden="true"></span><i data-ui-icon="chevron-down sm"></i></button></div>
+  <div id="full" style="display:contents">
+  <header class="top"><div><p class="place" id="place"><i data-ui-icon="map-pin sm"></i>Harrow Bay, now <span id="now"></span></p><h1 id="h" aria-live="polite"></h1><p class="ui-muted" id="sub"></p></div><button class="ui-btn ui-btn--toggle" id="tell" type="button" data-ui-press aria-pressed="false"><i data-ui-icon="bell"></i><span></span></button></header>
+  <div id="note" hidden></div>
+  <div class="plot" id="plot" tabindex="0" role="slider" aria-label="Rain minute by minute" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0"><div class="area"><div class="g" style="bottom:100%"><span>Heavy</span></div><div class="g" style="bottom:60%"><span>Steady</span></div><div class="g" style="bottom:25%"><span>Light</span></div><div class="walk" id="walk" hidden><span></span></div><div class="bars" id="bars"></div><div class="dry" id="dry" hidden></div><div class="cur" id="cur" hidden><span class="tip" id="tip"></span></div></div><div class="ax" id="ax" aria-hidden="true"></div></div>
+  <section class="out" id="out" aria-labelledby="oh"><h2 id="oh">How long will you be outside?</h2><span class="ui-segment" role="group" aria-label="Minutes outside" id="len"><button type="button" aria-pressed="true" data-value="10">10 min</button><button type="button" aria-pressed="false" data-value="20">20 min</button><button type="button" aria-pressed="false" data-value="30">30 min</button></span><p class="out__a" id="ans" aria-live="polite"></p></section>
+  <p class="foot" id="foot"></p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), st = ui.state;
+/* Rain for each minute from now, 0 to 100. 25 is light, 60 steady, 100 heavy. at: minutes after midnight. */
+const ramp = (pts) => Array.from({ length: 200 }, (_, m) => { let i = pts.findIndex((p) => p[0] > m); if (i < 1) return i ? 0 : pts[0][1]; const [a, u] = pts[i - 1], [b, v] = pts[i], x = u + (v - u) * (m - a) / (b - a); return x < 4 ? 0 : Math.max(8, Math.min(100, x + (x ? 5 * Math.sin(m * 1.7) + 3 * Math.sin(m * 4.1) : 0))); });
+const CASES = {
+  default: { at: 962, rain: ramp([[0, 0], [17.900, 0], [18, 10], [25, 34], [31, 82], [36, 96], [43, 70], [49, 44], [56, 58], [68, 40], [78, 12], [79, 0], [200, 0]]), after: 'Dry from about 5:20 pm.' },
+  raining: { at: 988, rain: ramp([[0, 78], [4, 96], [10, 62], [16, 48], [21, 20], [22.900, 10], [23, 0], [200, 0]]), after: 'Then dry until tonight.' },
+  'on-and-off': { at: 1012, rain: ramp([[0, 40], [5, 24], [7.900, 12], [8, 0], [29.900, 0], [30, 12], [38, 46], [44, 26], [47.900, 10], [48, 0], [200, 0]]), after: 'After that it stays dry.' },
+  dry: { at: 730, rain: ramp([[0, 0], [200, 0]]), after: 'Next rain at about 4 pm.' } };
+CASES.short = CASES.offline = CASES.default;
+const none = st === 'no-radar', C = CASES[st] || CASES.default; let gone = 0, len = 10, at = null;
+const v = (m) => C.rain[m + gone] || 0, clock = (m) => { m += C.at + gone; const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const word = (x) => !x ? 'dry' : x < 42 ? 'light rain' : x < 80 ? 'steady rain' : 'heavy rain', mins = (n) => n === 1 ? '1 minute' : `${n} minutes`;
+/* the changes between dry and wet in the hour: [[18, true], ...] */
+const turns = () => { const l = []; for (let m = 1; m < 60; m++) if (!!v(m) !== !!v(m - 1)) l.push([m, !!v(m)]); return l; };
+function say() { const t = turns(), wet = !!v(0), peak = Math.max(...Array.from({ length: 60 }, (_, m) => v(m))), pm = Array.from({ length: 60 }, (_, m) => v(m)).indexOf(peak);
+  if (!wet && !t.length) return ['No rain in the next hour', C.after, 'No rain in the next hour']; if (wet && !t.length) return ['Rain for the whole hour', `${word(peak)[0].toUpperCase() + word(peak).slice(1)} at ${clock(pm)}. ${C.after}`, 'Rain for the whole hour'];
+  const h = `Rain ${wet ? 'stops' : 'starts'} in ${mins(t[0][0])}`; return [h, t[1] ? `${t[1][1] ? 'It starts again' : 'It stops'} at ${clock(t[1][0])}. ${C.after}` : wet ? `Dry from ${clock(t[0][0])}. ${C.after}` : `From ${clock(t[0][0])}, ${word(peak)} at ${clock(pm)}. ${C.after}`, h]; }
+/* the last moment to leave and stay dry for the whole time outside, or the first when it rains now */
+function leave() { const fits = []; for (let s = 0; s + len <= 60; s++) { let ok = true; for (let m = s; m < s + len; m++) if (v(m)) ok = false; if (ok) fits.push(s); } if (!fits.length) return { t: `No ${len} dry minutes in this hour. Take an umbrella.` }; if (fits[0] === 0) { let e = 0; while (fits.includes(e + 1)) e++; return e + len >= 60 ? { t: 'Leave when you like. You stay dry.', s: 0 } : { t: e ? `Leave by ${clock(e)} and you stay dry.` : 'Leave now and you stay dry.', s: e }; } return { t: `Wait ${mins(fits[0])}. Leave at ${clock(fits[0])} and you stay dry.`, s: fits[0] }; }
+function draw() { const [h, s, l] = say(), a = leave(), dry = !Array.from({ length: 60 }, (_, m) => v(m)).some(Boolean); $('now').textContent = clock(0); if ($('h').textContent !== h) $('h').textContent = h; $('sub').textContent = s; $('lineT').textContent = l;
+  $('bars').innerHTML = $('lineB').innerHTML = Array.from({ length: 60 }, (_, m) => `<i style="--v:${v(m).toFixed(1)}"></i>`).join(''); $('dry').hidden = !dry; $('dry').innerHTML = dry ? `${ui.icon('sun')}<span>Dry until ${clock(60)}</span>` : '';
+  $('ax').innerHTML = [0, 15, 30, 45, 60].map((m) => `<span style="left:${m / .6}%${m === 60 ? ';translate:-100% 0' : ''}">${m ? m + ' min' : 'Now'}</span>`).join('');
+  $('walk').hidden = a.s == null || dry; if (a.s != null) { $('walk').style.left = a.s / .6 + '%'; $('walk').style.width = len / .6 + '%'; $('walk').firstChild.textContent = 'Outside'; }
+  if ($('ans').textContent !== a.t) $('ans').textContent = a.t; bell(); $('foot').textContent = `${st === 'offline' ? 'From the radar picture at 3:41 pm.' : 'New every 5 minutes, from the rain radar.'} Example data for an invented town, not a real forecast.`; if (at != null) mark(at); }
+function bell() { const wet = !!v(0), next = turns().length ? (wet ? 'when it stops' : 'before it starts') : wet ? 'when it stops' : 'before it rains'; $('tell').querySelector('span').textContent = 'Tell me ' + next; }
+function mark(m) { at = Math.max(0, Math.min(59, m)); $('cur').hidden = false; $('walk').firstChild.hidden = true; $('cur').style.left = (at + .5) / .6 + '%'; const x = v(at); $('tip').textContent = `${clock(at)}, ${word(x)}`; $('tip').style.translate = `${-(at / 59) * 100}% 0`; [...$('bars').children].forEach((b, i) => b.classList.toggle('is-on', i === at)); $('plot').setAttribute('aria-valuenow', at); $('plot').setAttribute('aria-valuetext', `${clock(at)}, in ${mins(at)}: ${word(x)}`); }
+function clear() { at = null; $('cur').hidden = true; $('walk').firstChild.hidden = false; $('bars').querySelector('.is-on')?.classList.remove('is-on'); }
+const from = (e) => { const r = $('bars').getBoundingClientRect(); return Math.floor((e.clientX - r.left) / r.width * 60); };
+$('plot').addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) mark(from(e)); }); $('plot').addEventListener('pointerdown', (e) => mark(from(e))); $('plot').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && document.activeElement !== $('plot')) clear(); });
+$('plot').addEventListener('focus', () => { if (at == null) mark(0); }); $('plot').addEventListener('blur', clear);
+$('plot').addEventListener('keydown', (e) => { const s = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key], to = e.key === 'Home' ? 0 : e.key === 'End' ? 59 : s ? (at ?? 0) + s : null; if (to == null) return; e.preventDefault(); mark(to); });
+$('len').addEventListener('ui:change', (e) => { len = +e.detail.value; draw(); });
+$('tell').addEventListener('click', () => setTimeout(() => { const on = $('tell').getAttribute('aria-pressed') === 'true', wet = !!v(0); ui.toast(on ? (wet ? 'We tell you as soon as it stops.' : 'We tell you 10 minutes before it starts.') : 'You get no message about rain.'); }));
+if (st === 'no-radar') { $('h').textContent = 'No minute forecast here now'; $('sub').textContent = 'The rain radar for Harrow Bay is being repaired. By the hour: rain from 4 to 7 pm.'; $('now').textContent = clock(0); ['plot', 'out', 'tell'].forEach((x) => { $(x).hidden = true; }); $('foot').textContent = 'Example data for an invented town, not a real forecast.'; }
+else { if (st === 'offline') { $('note').hidden = false; $('note').innerHTML = '<div class="ui-alert ui-alert--warn"><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">No connection since 3:41 pm</p><p>The times may be off by some minutes. We try again by ourselves.</p></div></div>'; }
+  if (st === 'short') { $('short').hidden = false; $('full').style.display = 'none'; $('h').setAttribute('role', 'heading'); $('place').hidden = true; $('line').onclick = () => { const o = $('line').getAttribute('aria-expanded') !== 'true'; $('line').setAttribute('aria-expanded', o); $('full').style.display = o ? 'contents' : 'none'; }; }
+  draw(); setInterval(() => { if (gone < 70) { gone++; draw(); } }, 60000); }
+</script>
+</body>
+</html>

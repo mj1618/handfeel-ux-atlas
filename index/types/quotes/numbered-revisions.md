@@ -3,7 +3,7 @@
 
 Each new offer gets the next number. Old ones are closed but readable, and only one can be accepted.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Jobs that are talked over for weeks, where both sides later ask what was offered when, and which price counts.

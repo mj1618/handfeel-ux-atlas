@@ -3,7 +3,7 @@
 
 Only the students who need something, each with the reason and a Help button.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teachers with several classes, tutors and year leaders
@@ -80,3 +80,4 @@ Help stands under the reason. The menu and the letter come up from the bottom. T
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
 - Alternative to [School dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/school-dashboard.md): Four figures for today. Press one to see the people behind it and act.
+- Alternative to [Learners falling behind, by course and start group](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/learners-falling-behind.md): Courses down, start groups across. Press one to see when people left, what came before, and whom to write to.

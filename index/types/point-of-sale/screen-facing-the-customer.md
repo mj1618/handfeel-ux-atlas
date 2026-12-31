@@ -3,7 +3,7 @@
 
 A second screen for the buyer: lines and total, then tip, payment and receipt.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Counters where people wait and watch: cafes, food shops, markets, salons.

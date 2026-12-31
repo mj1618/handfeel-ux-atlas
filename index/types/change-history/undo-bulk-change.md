@@ -3,7 +3,7 @@
 
 Choose a past import, see what each record goes back to, and put hundreds back at once.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with imports, bulk edits, syncs or automatic rules.

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air quality, pollen and UV with advice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; }
+  .wp { max-width: 1000px; margin: 0 auto; padding: 28px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; } .top h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .kind { display: grid; grid-template-rows: auto 1fr auto auto; gap: 4px; align-content: start; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; min-width: 0; } .kind:hover { background: var(--wash-1); } .kind[aria-selected="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .kind:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .kind b { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; } .kind small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .scale { position: relative; display: flex; gap: 2px; height: 10px; margin: 12px 0 6px; } .scale i { flex: 1; background: var(--l); } .scale i:first-child { border-radius: 5px 0 0 5px; } .scale i:last-of-type { border-radius: 0 5px 5px 0; } .scale u { position: absolute; top: 50%; width: 18px; height: 18px; translate: -50% -50%; border-radius: 50%; background: var(--surface); border: 4px solid var(--text); }
+  .l0 { --l: var(--q0); } .l1 { --l: var(--q1); } .l2 { --l: var(--q2); } .l3 { --l: var(--q3); } .l4 { --l: var(--q4); } .l5 { --l: var(--q5); }
+  .pan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 48px; } .pan h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin-bottom: 10px; }
+  .who { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; } .who label { position: relative; display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid var(--line-press); border-radius: 16px; cursor: pointer; } .who input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .who label:has(:checked) { background: var(--wash-accent); border-color: var(--accent); font-weight: var(--fw-medium); } .who label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .do { padding: 0; list-style: none; display: grid; gap: 8px; font-size: var(--fs-16); line-height: 24px; } .do li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .do .ui-icon { margin-top: 2px; color: var(--text-muted); }
+  .hrs { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; height: 84px; align-items: end; border-bottom: 1px solid var(--text); } .hrs i { height: calc(var(--v) * 1%); background: var(--l); border-radius: 2px 2px 0 0; } .safe { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; margin-top: 4px; } .safe i { height: 6px; } .safe .is-ok { background: var(--text); } .tick { display: grid; grid-template-columns: 6fr 6fr 4fr; font-size: var(--fs-13); color: var(--text-muted); margin-top: 4px; } .best { font-size: var(--fs-16); line-height: 24px; margin-bottom: 14px; }
+  .days { grid-column: 1 / -1; } .days table { width: 100%; border-collapse: collapse; table-layout: fixed; } .days :is(th, td) { text-align: left; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); overflow-wrap: break-word; vertical-align: top; } .days thead th { font-size: var(--fs-13); color: var(--text-muted); } .days tbody th { font-weight: var(--fw-medium); } .lvl { display: flex; flex-wrap: wrap; gap: 0 8px; } .lvl .ui-num { min-width: 24px; } .lvl i { width: 12px; height: 12px; margin-top: 4px; border-radius: 3px; background: var(--l); }
+  .foot { font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 720px) { .days thead th:first-child { width: 58px; } .lvl { gap: 0 6px; } .lvl .ui-num + span { flex-basis: 100%; } .wp { padding: 16px 16px 32px; gap: 20px; } .kinds { grid-template-columns: minmax(0, 1fr); gap: 8px; } .kind { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; gap: 0 14px; padding: 12px 14px; align-items: center; } .kind span { grid-column: 1; } .kind b { grid-column: 1; font-size: var(--fs-16); line-height: 22px; } .kind .scale { grid-column: 2; grid-row: 1 / span 2; margin: 0; } .kind small { grid-column: 1 / -1; } .pan { grid-template-columns: minmax(0, 1fr); } .who label { min-height: 44px; border-radius: 22px; } }
+</style>
+</head>
+<body>
+<main class="wp">
+  <header class="top"><h1>Air, pollen and sun in Harrow Bay</h1><p class="ui-muted" id="lead"></p></header>
+  <div id="note" hidden></div>
+  <div class="kinds" role="tablist" aria-label="What to look at" id="kinds"></div>
+  <div class="pan" id="pan" role="tabpanel"><section aria-labelledby="ah"><h2 id="ah">What to do</h2><div class="who" id="who" role="radiogroup" aria-label="Advice for"></div><ul class="do" id="do" aria-live="polite"></ul></section><section aria-labelledby="hh"><h2 id="hh">Better hours today</h2><p class="best" id="best"></p><div id="chart" role="img"></div></section><section class="days" aria-labelledby="dh"><h2 id="dh"></h2><table id="days"></table></section></div>
+  <p class="foot">Example data for an invented town, not medical advice.</p>
+</main>
+<script>
+/* The colours of the levels mean the same in every theme, so they do not come from the theme. */
+for (const [k, v] of Object.entries({ '--q0': [92, 168, 92], '--q1': [240, 200, 60], '--q2': [236, 138, 40], '--q3': [206, 52, 52], '--q4': [136, 72, 160], '--q5': [112, 24, 52] })) document.documentElement.style.setProperty(k, `rgb(${v})`);
+const $ = (id) => document.getElementById(id), st = ui.state, low = st === 'all-low', today = ui.date.today(), NOW = 10;
+const uvAt = (top, k) => Math.max(0, Math.round(top * Math.sin(Math.PI * (k - 6) / 14.5) ** 1.6 || 0)), H = Array.from({ length: 16 }, (_, i) => i + 6);
+const clock = (h) => h === 12 ? 'noon' : `${h % 12} ${h < 12 ? 'am' : 'pm'}`;
+/* steps: the highest value of each level and its word. ok: the last level that needs nothing. */
+const K = {
+  air: { name: 'Air quality', steps: [[50, 'Good'], [100, 'Moderate'], [150, 'Unhealthy for sensitive groups', 'Unhealthy for some'], [200, 'Unhealthy'], [300, 'Very unhealthy'], [500, 'Hazardous']], ok: 1, max: 150, hours: low ? H.map((h) => 41 - 2 * Math.abs(h - 13)) : [48, 52, 58, 66, 78, 92, 104, 112, 112, 110, 108, 102, 92, 80, 70, 62], unit: (v) => `Index ${v}`,
+    cols: ['Ozone', 'Fine dust (PM2.5)', 'Nitrogen dioxide'], days: low ? [[41, 30, 18], [38, 28, 20], [44, 31, 19], [47, 33, 22], [49, 36, 24]] : [[112, 64, 31], [42, 38, 28], [55, 41, 30], [96, 58, 33], [134, 92, 40]], title: 'Next days, by pollutant',
+    who: { all: ['Everyone', ['Go out as usual. Most people notice nothing.', 'If you cough or your throat hurts, take it easier.']], asthma: ['Asthma', ['Do sport before noon, or indoors.', 'Keep your reliever with you and follow your asthma plan.', 'Close windows from noon to 6 pm.']], kids: ['Children', ['Play outside in the morning, with breaks.', 'Move sport in the afternoon indoors.']], old: ['Over 65', ['Walk or garden before noon.', 'Rest if you get short of breath.']] } },
+  pollen: { name: 'Pollen', steps: [[1, 'Low'], [2, 'Moderate'], [3, 'High'], [4, 'Very high']], ok: 1, max: 4, hours: low ? H.map(() => .6) : [1.4, 1.9, 2.3, 2.6, 2.8, 2.7, 2.5, 2.4, 2.3, 2.2, 1.2, .8, .7, .8, 1, 1.1], unit: () => low ? 'No plant is high' : 'Mostly grass',
+    cols: ['Grass', 'Plantain', 'Plane tree'], days: low ? [[.6, .3, .2], [.5, .3, .2], [.7, .3, .2], [.8, .4, .2], [.9, .4, .2]] : [[2.8, 1.4, .5], [.8, .6, .4], [1.7, 1.2, .4], [3.4, 1.6, .4], [3.7, 1.8, .3]], title: 'Next days, by plant',
+    who: { all: ['Everyone', ['Nothing to do unless pollen makes you sneeze.', 'Itchy eyes for days? Ask a pharmacist.']], hay: ['Hay fever', ['Take your usual medicine before you go out.', 'Go out after 4 pm. The rain washes pollen away.', 'Dry washing indoors.']], asthma: ['Asthma', ['Keep your reliever with you.', 'Stay inside when the thunderstorm comes on Sunday.']], kids: ['Children', ['Wash face and hands after playing outside.', 'Change clothes before bed.']] } },
+  uv: { name: 'UV index', steps: [[2, 'Low'], [5, 'Moderate'], [7, 'High'], [10, 'Very high'], [15, 'Extreme']], ok: 0, max: 12, hours: H.map((k) => uvAt(low ? 2 : 9, k)), unit: (v) => `UV ${v}`,
+    cols: ['Highest', 'Protect yourself'], days: low ? [2, 2, 1, 2, 2] : [9, 5, 6, 11, 12], title: 'Next days',
+    who: { all: ['Everyone', ['Stay in the shade around midday.', 'Shirt, hat, sunglasses and sunscreen from 9 am to 7 pm.']], fair: ['Fair skin', ['Avoid the sun around midday.', 'Cover arms and legs. Sunscreen alone is not enough.', 'Put sunscreen on again after swimming.']], kids: ['Children', ['Play in the shade around midday.', 'Shirt and hat in the water too.']], work: ['Outdoor work', ['Do jobs in the open before 9 am.', 'Work and take breaks in the shade.']] } } };
+let kind = { pollen: 'pollen', uv: 'uv' }[st] || 'air', who = { asthma: 'asthma', uv: 'fair', pollen: 'hay' }[st] || 'all';
+const lv = (k, v) => K[k].steps.findIndex(([m]) => v <= m), peak = (k) => k === 'uv' ? K.uv.days[0] : Math.max(...K[k].days[0]), word = (k, v) => K[k].steps[lv(k, v)][1];
+const at = (k, v) => { const s = K[k].steps, i = lv(k, v), from = i ? s[i - 1][0] : 0; return (i + Math.max(.08, Math.min(.92, (v - from) / (s[i][0] - from)))) / s.length * 100; };
+/* stretches of hours that need no care */
+const spans = (k) => { const ok = K[k].hours.map((v) => lv(k, v) <= K[k].ok), l = []; ok.forEach((o, i) => { if (o && !ok[i - 1]) l.push([i, i]); if (o) l.at(-1)[1] = i; }); return l; };
+const when = (k) => { const l = spans(k); if (!l.length) return 'No hour today is easier than the others.'; if (l.length === 1 && l[0][0] === 0 && l[0][1] === 15) return 'Any time. Every hour is fine.'; const t = l.map(([a, b]) => a === 0 ? `before ${clock(b + 7)}` : b === 15 ? `after ${clock(a + 6)}` : `${clock(a + 6)} to ${clock(b + 7)}`).join(' and '); return t[0].toUpperCase() + t.slice(1) + '.'; };
+const cell = (k, v) => `<span class="lvl l${lv(k, v)}"><i></i>${k === 'pollen' ? '' : `<span class="ui-num">${v}</span>`}<span>${K[k].steps[lv(k, v)][2] || word(k, v)}</span></span>`;
+const care = (top) => { const h = H.filter((x) => uvAt(top, x) >= 3); return h.length ? `${clock(h[0])} to ${clock(h.at(-1) + 1)}` : 'Not needed'; };
+function tabs() { $('kinds').innerHTML = Object.keys(K).map((k) => { const v = peak(k), gone = st === 'no-station' && k === 'air'; return `<button class="kind" type="button" role="tab" id="t-${k}" data-k="${k}" aria-controls="pan" aria-selected="${k === kind}" tabindex="${k === kind ? 0 : -1}"><span>${K[k].name}</span><b>${gone ? 'Not known' : word(k, v)}</b><span class="scale" aria-hidden="true">${K[k].steps.map((_, i) => `<i class="l${i}"></i>`).join('')}${gone ? '' : `<u style="left:${at(k, v)}%"></u>`}</span><small>${gone ? 'No station within 50 km' : k === 'pollen' ? K[k].unit(v) : `${K[k].unit(v)}, highest at 1 pm`}</small></button>`; }).join(''); }
+function panel() { const p = K[kind]; $('pan').setAttribute('aria-labelledby', 't-' + kind); $('do').parentElement.hidden = $('chart').parentElement.hidden = $('days').parentElement.hidden = false; $('note').hidden = true;
+  if (!p.who[who]) who = 'all';
+  $('who').hidden = low; $('who').innerHTML = Object.entries(p.who).map(([k, [n]]) => `<label><input type="radio" name="who" value="${k}" ${k === who ? 'checked' : ''}>${n}</label>`).join(''); advice();
+  $('best').textContent = when(kind); $('chart').setAttribute('aria-label', `${p.name} by hour from 6 am to 10 pm. Better hours: ${when(kind)}`); $('chart').innerHTML = `<div class="hrs">${p.hours.map((v) => `<i class="l${lv(kind, v)}" style="--v:${Math.max(4, v / p.max * 100)}"></i>`).join('')}</div><div class="safe">${p.hours.map((v) => `<i class="${lv(kind, v) <= p.ok ? 'is-ok' : ''}"></i>`).join('')}</div><div class="tick"><span>6 am</span><span>noon</span><span>6 pm</span></div>`;
+  $('dh').textContent = p.title; $('days').innerHTML = `<thead><tr><th scope="col">Day</th>${p.cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${p.days.map((d, i) => `<tr><th scope="row">${i ? ui.date.DAYS[ui.date.addDays(today, i).getDay()].slice(0, 3) : 'Today'}</th>${kind === 'uv' ? `<td>${cell('uv', d)}</td><td>${care(d)}</td>` : d.map((v) => `<td>${cell(kind, v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  if (st === 'no-station' && kind === 'air') { $('note').hidden = false; $('note').innerHTML = `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Nobody measures the air near Harrow Bay today</p><p>The nearest station that works is Northfield, 64 km away. It says Moderate, 71. The air here may be different.</p></div></div>`; ['do', 'chart', 'days'].forEach((x) => { $(x).parentElement.hidden = true; }); } }
+function advice() { $('do').innerHTML = (low ? ['Nothing to do today. Enjoy being outside.'] : K[kind].who[who][1]).map((t) => `<li>${ui.icon('check')}<span>${t}</span></li>`).join(''); }
+$('kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) pick(b.dataset.k); });
+function pick(k) { kind = k; document.querySelectorAll('.kind').forEach((b) => { const on = b.dataset.k === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); panel(); }
+$('who').addEventListener('change', (e) => { who = e.target.value; advice(); });
+$('lead').textContent = low ? 'All low today. Updated 9:40 am.' : 'Today, Monday 28 December. Updated 9:40 am.';
+tabs(); panel();
+</script>
+</body>
+</html>

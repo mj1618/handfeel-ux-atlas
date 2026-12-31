@@ -3,7 +3,7 @@
 
 The customer picks items, a reason and what they want, and gets a return code at once.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Online shops with more than a few returns a week, above all for clothes, shoes and gifts.

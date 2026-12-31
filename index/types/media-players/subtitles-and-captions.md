@@ -3,7 +3,7 @@
 
 Speech and sounds as words on the video. Choose language, size and background beside it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every video in which somebody speaks
@@ -86,4 +86,4 @@ The panel stands under the picture, so the words stay in view while choosing. In
 - [Audio player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
 - Alternative to [Caption list beside the video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/caption-list.md) in Video editors: All captions as a list of lines with times. Correct the words while the video shows them.
 - Alternative to [Synced lyrics](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/synced-lyrics.md) in Music and podcast players: The words of the song in large type. The line being sung is dark; press any line to jump there.
-- Alternative to [Names and scores over the live picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/names-and-scores-over-the-picture.md) in Publishing a video or live stream: Name strips, a score and viewer messages, ready before the start. One press shows or removes them.
+- Alternative to [Audio description of the scenes](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/scenes-described-aloud.md): A second voice says what is seen, in the pauses. The AD button turns it on and off.

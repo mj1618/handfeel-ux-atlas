@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event proposal priced per guest</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p, h1, h2, h3, dl, dd { margin: 0; } p { text-wrap: pretty; }
+[tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); } .top .ui-btn { margin-left: auto; }
+.pg { max-width: 1160px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+.hd { display: grid; gap: var(--sp-1); } .hd h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; } .hd p, .quiet { color: var(--text-muted); } .quiet { font-size: var(--fs-13); line-height: 20px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-12); align-items: start; }
+.main { display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); min-width: 0; }
+.guests { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3) var(--sp-6); align-items: center; padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.guests label { font-size: var(--fs-16); font-weight: var(--fw-strong); grid-column: 1 / -1; } .guests .ui-stepper { width: 172px; --h-lg: 52px; } .guests .ui-stepper input { font-size: var(--fs-24); font-weight: var(--fw-strong); text-align: center; }
+.course { display: grid; gap: var(--sp-2); border: 0; padding: 0; margin: 0; min-width: 0; } .course__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--sp-3); } .course__h h2 { font-size: var(--fs-16); line-height: 24px; } .course__h .ui-btn { margin-left: auto; }
+.dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-8); border-top: 1px solid var(--line); }
+.dish { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; min-height: 44px; padding: 11px 0; border-bottom: 1px solid var(--line); cursor: pointer; } .dish small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .dish .ui-num { color: var(--text-muted); }
+.dish:has(:disabled) { cursor: default; color: var(--text-muted); }
+.head { font: var(--fw-strong) 40px/48px var(--font-display); letter-spacing: -.025em; font-variant-numeric: tabular-nums; } .head + p { font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; }
+.sums { display: grid; border-top: 1px solid var(--line); } .sums div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); padding: 8px 0; border-bottom: 1px solid var(--line); } .sums dd { font-variant-numeric: tabular-nums; } .sums small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .sums .t { font-weight: var(--fw-strong); border-bottom: 3px double var(--text); }
+.more { padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); } .more b { font-variant-numeric: tabular-nums; }
+.dock { display: none; }
+.plain { margin: 0; padding: 0; list-style: none; display: grid; border-top: 1px solid var(--line); } .plain li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .plain span:first-child { color: var(--text-muted); }
+.diet { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: var(--sp-3); align-items: center; }
+@media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .side { position: static; } }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); min-height: 56px; } .hd h1 { font-size: 22px; line-height: 28px; } html { --bar-bottom: 76px; }
+  .side .go { display: none; } .dock { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 10px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); } .dock > div { display: grid; min-width: 0; } .dock b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .dock small { color: var(--text-muted); font-size: var(--fs-13); } .dock[hidden] { display: none; } }
+@media (max-width: 640px) { .dishes { grid-template-columns: minmax(0, 1fr); } .guests { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .plain li { grid-template-columns: minmax(0, 1fr); gap: 0; } .top .ui-btn span { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><span>Fairfield Catering</span><a class="ui-btn" href="tel:+61355500162" aria-label="Call Ines Carvalho, (03) 5550 0162"><i data-ui-icon="phone"></i><span>(03) 5550 0162</span></a></header>
+<main class="ui-page pg" id="app"></main>
+<div class="dock" id="dock"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="yes" aria-labelledby="yt"><form id="yf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="yt">Accept this proposal</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="yx"></p><div class="ui-field"><label class="ui-label" for="nm">Your full name</label><input class="ui-input" id="nm" autocomplete="name" autofocus><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Write your full name</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary">Accept proposal</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, money, state } = ui;
+const cash = (n) => money(n).replace(/\.00$/, ''), is = (...s) => s.includes(state);
+/* prices for one guest, GST included. The third value of a dish is what it costs on top */
+const COURSES = [
+  { id: 'bites', name: 'On arrival', pick: 3, price: 14, d: [['toast', 'Tomato and basil toasts', 0, 'Vegan'], ['croq', 'Mushroom croquettes', 0, 'Vegetarian'], ['prawn', 'Prawn skewers with lime', 3, 'Gluten-free'], ['trout', 'Smoked trout on rye', 2, ''], ['frit', 'Zucchini fritters with yoghurt', 0, 'Vegetarian']] },
+  { id: 'main', name: 'Main course', pick: 2, price: 32, d: [['chick', 'Roast chicken with lemon', 0, 'Gluten-free'], ['lamb', 'Slow-cooked lamb shoulder', 4, 'Gluten-free'], ['salmon', 'Baked salmon with fennel', 5, 'Gluten-free'], ['egg', 'Baked eggplant with tomato', 0, 'Vegetarian']] },
+  { id: 'sweet', name: 'Dessert', pick: 1, price: 9, d: [['pav', 'Pavlova with berries', 0, 'Gluten-free'], ['tart', 'Lemon tart', 0, 'Vegetarian'], ['mousse', 'Dark chocolate mousse', 2, 'Gluten-free']] },
+  { id: 'drink', name: 'Drinks', pick: 1, price: 0, d: [['soft', 'Soft drinks and coffee', 9, 'All evening'], ['wine', 'Beer, wine and soft drinks', 29, '4 hours'], ['cock', 'The same, and a cocktail on arrival', 38, '4 hours']] }];
+const EXTRAS = [['linen', 'Tables, chairs and linen', 11, 1], ['late', 'Late snack at 10 pm', 8, 1], ['cart', 'Coffee cart with barista', 450, 0], ['cake', 'We bring and cut your cake', 90, 0]];
+const MIN = 50, MAX = 180, ROOM = 'Garden Hall';
+let guests = is('few-guests') ? 38 : 70, step = is('accepted') ? 'accepted' : is('final-number') ? 'final' : is('number-closed') ? 'closed' : 'open', first = 70, diets = { v: 8, g: 3 };
+const chosen = { bites: new Set(['toast', 'prawn', 'frit']), main: new Set(['chick', 'egg']), sweet: new Set(['pav']), drink: new Set(['wine']) }, out = new Set(), extra = new Set(['linen']);
+if (is('dish-missing')) chosen.main.delete('egg');
+if (step === 'closed') guests = 74;
+const per = (c) => out.has(c.id) ? 0 : c.price + c.d.reduce((s, d) => s + (chosen[c.id].has(d[0]) ? d[2] : 0), 0);
+const need = () => COURSES.filter((c) => !out.has(c.id) && chosen[c.id].size < c.pick);
+function calc(n = guests) {
+  const pay = Math.max(n, MIN), food = COURSES.slice(0, 3).reduce((s, c) => s + per(c), 0), drink = per(COURSES[3]), wait = Math.ceil(pay / 20), chef = Math.ceil(pay / 40);
+  const xp = EXTRAS.filter((e) => e[3] && extra.has(e[0])).reduce((s, e) => s + e[2], 0), xf = EXTRAS.filter((e) => !e[3] && extra.has(e[0])).reduce((s, e) => s + e[2], 0), staff = wait * 280 + chef * 390;
+  return { pay, food, drink, wait, chef, staff, xp, xf, one: food + drink + xp, total: pay * (food + drink + xp) + staff + xf + 640 };
+}
+/* what the next guest costs, and where the next step in staff comes */
+function next() { const a = calc(), b = calc(guests + 1); if (guests < MIN) return `You pay for ${MIN} guests at least, so up to ${MIN - guests} more cost nothing.`; let n = guests; while (n < MAX && calc(n + 1).staff === a.staff) n++; const j = calc(n + 1).staff - a.staff; return b.staff > a.staff ? `One more guest adds <b>${cash(b.total - a.total)}</b>, because it takes more staff.` : `One more guest adds <b>${cash(a.one)}</b>.${n < MAX ? ` From ${n + 1} guests we bring more staff, <b>${cash(j)}</b>.` : ''}`; }
+const side = () => { const c = calc(), miss = need(); return `<div aria-live="polite" aria-atomic="true"><p class="head">${cash(Math.round(c.total / Math.max(guests, 1) * 100) / 100)}</p><p>per guest, <b>${cash(c.total)}</b> for ${guests}</p></div>
+  <dl class="sums"><div><dt>Food<small>${c.pay} × ${cash(c.food)}</small></dt><dd>${money(c.pay * c.food)}</dd></div><div><dt>Drinks<small>${c.pay} × ${cash(c.drink)}</small></dt><dd>${money(c.pay * c.drink)}</dd></div><div><dt>Staff<small>${c.wait} waiters, ${c.chef} ${c.chef === 1 ? 'chef' : 'chefs'}, 6 hours</small></dt><dd>${money(c.staff)}</dd></div>${c.xp + c.xf ? `<div><dt>Extras</dt><dd>${money(c.pay * c.xp + c.xf)}</dd></div>` : ''}<div><dt>Kitchen van and transport<small>The same for any number</small></dt><dd>${money(640)}</dd></div><div class="t"><dt>Total</dt><dd>${money(c.total)}</dd></div></dl>
+  <p class="more">${step === 'closed' ? 'The number is fixed. To add a guest, please call us.' : next()}</p>${step === 'open' ? `<div class="go ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-yes>Accept proposal</button>${miss.length ? `<p class="quiet">Still to choose: ${miss.map((m) => m.name.toLowerCase()).join(', ')}</p>` : ''}</div><p class="quiet">Holds until Wed 20 Jan. Includes GST. Nothing is charged today: the deposit of 20% is due 7 days after you accept.</p>` : step === 'final' ? '<div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-fix>Send final number</button></div>' : ''}`; };
+const stepper = (id, v, lo, hi, l) => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One ${l} fewer">${icon('minus', 'sm')}</button><input class="ui-input" id="${id}" type="number" min="${lo}" max="${hi}" value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One ${l} more">${icon('plus', 'sm')}</button></div>`;
+const guestBox = (label, note) => `<section class="guests"><label for="n">${label}</label>${stepper('n', guests, 1, MAX, 'guest')}<div><p id="gn">${note}</p></div></section>`;
+const noteOpen = () => guests < MIN ? `Below our minimum: you pay for ${MIN}.` : 'A good guess is enough. You give the final number by <b>Mon 1 Feb</b>.';
+const course = (c) => { const n = chosen[c.id].size, off = out.has(c.id), one = c.pick === 1; return `<fieldset class="course" data-c="${c.id}"><legend class="ui-sr">${c.name}, choose ${c.pick}</legend><div class="course__h"><h2>${c.name}</h2><span class="quiet" data-count>${off ? 'Left out' : `${one ? 'Choose 1' : `${n} of ${c.pick} chosen`}${c.price ? `, ${cash(c.price)} per guest` : ', per guest'}`}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-out="${c.id}">${off ? 'Put it back' : `Leave out<span class="ui-sr"> ${c.name.toLowerCase()}</span>`}</button></div>${off ? '' : `<div class="dishes">${c.d.map((d) => `<label class="dish"><input class="${one ? 'ui-radio' : 'ui-check'}" type="${one ? 'radio' : 'checkbox'}" name="${c.id}" value="${d[0]}" ${chosen[c.id].has(d[0]) ? 'checked' : !one && n >= c.pick ? 'disabled' : ''}><span>${d[1]}${d[3] ? `<small>${d[3]}</small>` : ''}</span><span class="ui-num">${d[2] ? (c.price ? '+' : '') + cash(d[2]) : ''}</span></label>`).join('')}</div>`}</fieldset>`; };
+const extras = () => `<fieldset class="course"><legend class="ui-sr">Extras</legend><div class="course__h"><h2>Extras</h2><span class="quiet">If you like</span></div><div class="dishes">${EXTRAS.map((e) => `<label class="dish"><input class="ui-check" type="checkbox" name="extra" value="${e[0]}" ${extra.has(e[0]) ? 'checked' : ''}><span>${e[1]}<small>${e[3] ? 'Per guest' : 'One price'}</small></span><span class="ui-num">+${cash(e[2])}</span></label>`).join('')}</div></fieldset>`;
+const list = () => `<ul class="plain">${COURSES.map((c) => `<li><span>${c.name}</span><span>${out.has(c.id) ? 'Left out' : c.d.filter((d) => chosen[c.id].has(d[0])).map((d) => d[1]).join(', ')}</span></li>`).join('')}<li><span>Extras</span><span>${EXTRAS.filter((e) => extra.has(e[0])).map((e) => e[1]).join(', ') || 'None'}</span></li></ul>`;
+const hd = (h, p) => `<header class="hd"><h1 tabindex="-1" id="h">${h}</h1><p>${p}</p></header>`;
+const WHERE = `Sat 13 Feb 2027, 6 pm, ${ROOM}. For Sarah Whitfield, from Ines Carvalho.`;
+function draw() {
+  $('#app').innerHTML = step === 'open' ? hd('Summer party, Whitfield and Lowe', WHERE) + `<div class="cols"><div class="main">${guestBox('How many guests?', noteOpen())}${COURSES.map(course).join('')}${extras()}</div><aside class="side" id="side" aria-label="Price"></aside></div>`
+    : step === 'accepted' ? hd('You have accepted. We are looking forward to it', WHERE) + `<div class="cols"><div class="main"><ul class="plain"><li><span>This week</span><span>Invoice for the deposit, ${money(Math.round(calc().total * 20) / 100)}</span></li><li><span>Until 1 Feb</span><span>You tell us the final number and who eats what</span></li><li><span>Sat 13 Feb</span><span>We arrive at 3 pm and leave at midnight</span></li></ul><div><button class="ui-btn ui-btn--lg" data-num>Give the final number now</button></div><h2 class="ui-strong">What you chose</h2>${list()}</div><aside class="side" id="side" aria-label="Price"></aside></div>`
+    : step === 'final' ? hd('How many are coming?', `The last day to change it is Mon 1 Feb. ${WHERE.split('.')[0]}.`) + `<div class="cols"><div class="main">${guestBox('Final number of guests', `You accepted with ${first}.`)}<section class="ui-stack"><h2 class="ui-strong">Of these</h2><div class="diet"><label for="dv">Vegetarian</label>${stepper('dv', diets.v, 0, MAX, 'vegetarian')}</div><div class="diet"><label for="dg">Gluten-free</label>${stepper('dg', diets.g, 0, MAX, 'gluten-free guest')}</div><p class="ui-error" id="de" hidden>${icon('alert', 'sm')}<span></span></p></section></div><aside class="side" id="side" aria-label="Price"></aside></div>`
+    : hd(`${guests} guests, that is final`, `Sent on Fri 29 Jan. ${WHERE}`) + `<div class="cols"><div class="main"><ul class="plain"><li><span>Vegetarian</span><span>${diets.v}</span></li><li><span>Gluten-free</span><span>${diets.g}</span></li></ul><h2 class="ui-strong">What you chose</h2>${list()}</div><aside class="side" id="side" aria-label="Price"></aside></div>`;
+  price();
+}
+function price() {
+  $('#side').innerHTML = side(); const c = calc(), d = $('#dock'); d.hidden = step === 'accepted' || step === 'closed';
+  d.innerHTML = `<div><b>${cash(Math.round(c.total / Math.max(guests, 1) * 100) / 100)} per guest</b><small>${cash(c.total)} for ${guests}</small></div>${step === 'final' ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-fix>Send number</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" data-yes>Accept</button>'}`;
+}
+/* only the course that changed is touched, so the focus stays where it is */
+function marks(c) { const f = $(`[data-c="${c.id}"]`), n = chosen[c.id].size; if (c.pick > 1) { $$('input', f).forEach((i) => { i.disabled = !i.checked && n >= c.pick; }); $('[data-count]', f).textContent = `${n} of ${c.pick} chosen, ${cash(c.price)} per guest`; } }
+$('#app').addEventListener('change', (e) => {
+  const i = e.target, c = COURSES.find((x) => x.id === i.name);
+  if (c) { if (c.pick === 1) chosen[c.id].clear(); i.checked ? chosen[c.id].add(i.value) : chosen[c.id].delete(i.value); marks(c); price(); }
+  if (i.name === 'extra') { i.checked ? extra.add(i.value) : extra.delete(i.value); price(); }
+});
+$('#app').addEventListener('input', (e) => { const i = e.target, v = Math.floor(+i.value); if (i.id === 'n' && v >= 1 && v <= MAX) { guests = v; if (step === 'open') $('#gn').innerHTML = noteOpen(); price(); } if (i.id === 'dv') diets.v = v || 0; if (i.id === 'dg') diets.g = v || 0; if ($('#de')) $('#de').hidden = true; });
+$('#app').addEventListener('focusout', (e) => { if (e.target.id === 'n') { const v = Math.min(MAX, Math.max(1, Math.floor(+e.target.value) || guests)); if (+e.target.value > MAX) ui.toast(`${ROOM} holds ${MAX} guests`); if (+e.target.value !== v) e.target.value = v; if (guests !== v) { guests = v; price(); } } });
+const go = (s) => { step = s; draw(); scrollTo(0, 0); $('#h').focus(); ui.settle($('#app')); };
+document.addEventListener('click', (e) => {
+  const o = e.target.closest('[data-out]');
+  if (o) { const id = o.dataset.out, c = COURSES.find((x) => x.id === id); out.has(id) ? out.delete(id) : out.add(id); $(`[data-c="${id}"]`).outerHTML = course(c); price(); $(`[data-out="${id}"]`).focus(); }
+  if (e.target.closest('[data-yes]')) { const m = need()[0]; if (m) { const f = $(`[data-c="${m.id}"]`), left = m.pick - chosen[m.id].size; f.scrollIntoView({ block: 'center' }); $('input:not(:checked)', f).focus(); ui.toast(`Choose ${left} more for ${m.name.toLowerCase()}, or leave the course out`, { kind: 'warn' }); return; } const c = calc(); $('#yx').textContent = `${guests} guests, ${money(c.total)} in all. If the number changes before 1 February, the price follows it.`; ui.open('yes', e.target.closest('button')); }
+  if (e.target.closest('[data-num]')) go('final');
+  if (e.target.closest('[data-fix]')) { const m = Math.max(diets.v, diets.g); if (m > guests) { $('#de').hidden = false; $('#de span').textContent = `There are only ${guests} guests`; $(diets.v > guests ? '#dv' : '#dg').focus(); return; } const was = guests; go('closed'); $('#h + p').textContent = `Sent just now. ${WHERE}`; ui.toast(`${was} guests sent to Ines`, { kind: 'good', action: 'Change it', onAction() { go('final'); } }); }
+});
+$('#yf').addEventListener('submit', (e) => { e.preventDefault(); const ok = $('#nm').value.trim().split(/\s+/).length > 1; $('#nm-e').hidden = ok; $('#nm').toggleAttribute('aria-invalid', false); if (!ok) { $('#nm').setAttribute('aria-invalid', 'true'); $('#nm').focus(); return; } first = guests; ui.close('yes'); setTimeout(() => go('accepted')); });
+$('#nm').addEventListener('input', () => { $('#nm-e').hidden = true; $('#nm').removeAttribute('aria-invalid'); });
+draw();
+}
+</script>
+</body>
+</html>

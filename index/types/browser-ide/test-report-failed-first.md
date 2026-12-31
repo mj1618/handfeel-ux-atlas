@@ -3,7 +3,7 @@
 
 What failed, expected next to got, and the line. What passed is one folded line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page behind a red mark on a change: build servers, reviews, messages to the team.

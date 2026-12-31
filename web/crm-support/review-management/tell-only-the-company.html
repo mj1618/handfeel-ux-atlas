@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell only the company, not the host</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul { margin: 0; } h1:focus, h2:focus { outline: 0; } p { text-wrap: pretty; }
+.wrap { width: 100%; max-width: 720px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); align-content: start; } .wrap > * { min-width: 0; }
+.top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-6); min-width: 0; }
+.who { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; } .who li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 8px; padding: 12px var(--sp-3); align-items: start; background: var(--surface-2); color: var(--text-muted); } .who li + li { border-left: 1px solid var(--line); } .who .yes { background: var(--surface); color: var(--text); } .who b { font-weight: var(--fw-strong); display: block; overflow-wrap: anywhere; } .who .yes svg { color: var(--good); }
+.ui-choices legend { font-weight: var(--fw-strong); font-size: var(--fs-16); padding: 0 0 4px; }
+#ser:empty { display: none; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.rate { display: flex; border: 0; margin: 0; padding: 0; } .rate legend { padding: 0 0 4px; font-weight: var(--fw-medium); } .rate label { cursor: pointer; padding: 4px; position: relative; } .rate input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; } .rate svg { width: 28px; height: 28px; display: block; fill: color-mix(in oklab, var(--text) 18%, transparent); } .rate label:has(~ label input:checked) svg, .rate label:has(input:checked) svg { fill: var(--text); } .rate label:has(input:focus-visible) { outline: 2px solid var(--accent); border-radius: var(--r-sm); }
+.said { padding: 12px var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); display: grid; gap: 4px; } .said p { overflow-wrap: anywhere; white-space: pre-line; } .said small { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; gap: var(--sp-5); } .top h1 { font-size: 22px; line-height: 28px; } .card { padding: var(--sp-4); gap: var(--sp-5); } .who { grid-template-columns: minmax(0, 1fr); } .who li + li { border-left: 0; border-top: 1px solid var(--line); } .acts .ui-btn { width: 100%; min-height: 44px; } .rate label { padding: 8px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+/* The same stay as in the other options: Grant Bellamy in Apartment 3 of Harbour Lane Apartments, host Imogen. Here he is the one who writes. */
+const $ = (s, r = document) => r.querySelector(s), { icon, escape: esc } = ui, S = ui.state, CO = 'Larkfield Stays', TEAM = 'our care team';
+const KINDS = [['unsafe', 'I did not feel safe', 1], ['entered', 'Somebody came in without asking', 1], ['cash', 'I was asked to pay outside the website', 1], ['rude', 'Unfriendly or offensive'], ['differs', 'The place was not as described'], ['else', 'Something else']];
+let step = { report: 'report', 'report-sent': 'reported', sent: 'sent', 'public-review': 'public', finished: 'end' }[S] || 'private';
+const me = { kinds: new Set(), text: '', call: 'no', when: '', want: '', stars: 0, pub: '' };
+if (['something-serious', 'report', 'report-sent'].includes(S)) { me.kinds.add('entered'); me.text = 'On Sunday at 9 am a man opened the door with a key while we were asleep. He said he had come for the heating. Nobody had told us.'; }
+if (S === 'sent') { me.kinds.add('rude'); me.text = 'When I called about the heating I was told to put on a jumper.'; }
+if (S === 'finished') { me.kinds.add('rude'); me.text = 'When I called about the heating I was told to put on a jumper.'; me.stars = 3; me.pub = 'Good bed and a lovely view. The heating did not work on the first night.'; }
+const kind = (id) => KINDS.find((k) => k[0] === id)[1], serious = () => KINDS.some((k) => k[2] && me.kinds.has(k[0]));
+const who = (open) => `<ul class="who" aria-label="Who reads this">${[[CO, open ? 'We read it, too' : 'Three people in ' + TEAM + ' read it', 1], ['Imogen, your host', open ? 'Reads it when both are in' : 'Never sees it', open], ['Other guests', open ? 'Read it on her page' : 'Never see it', open]].map(([a, b, y]) => `<li class="${y ? 'yes' : ''}">${icon(y ? 'eye' : 'eye-off')}<span><b>${a}</b><span class="ui-small">${b}</span></span></li>`).join('')}</ul>`;
+const steps = (n) => `<ol class="ui-steps" aria-label="Your feedback"><li class="${n > 1 ? 'is-done' : ''}" ${n === 1 ? 'aria-current="step"' : ''}>Only for us</li><li class="${n > 2 ? 'is-done' : ''}" ${n === 2 ? 'aria-current="step"' : ''}>Public review</li></ol>`;
+const top_ = (h, p) => `<header class="top"><h1 id="h" tabindex="-1">${h}</h1><p>${p}</p></header>`;
+const err = (id, t) => `<p class="ui-error" id="${id}" hidden>${icon('alert', 'sm')}<span>${t}</span></p>`;
+const said = (more = '') => `<div class="said"><small>${[...me.kinds].map(kind).join(', ')}</small>${me.text ? `<p>${esc(me.text)}</p>` : ''}${more}</div>`;
+const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>';
+const V = {
+  private: () => steps(1) + top_('Is there something only we should know?', `Your stay in Apartment 3, 19 to 21 December. This part is private. The public review comes after it.`) + `<form class="card" id="f" novalidate>${who(false)}
+    <fieldset class="ui-choices" id="kinds"><legend>What was wrong?</legend>${KINDS.map((k) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k[0]}" ${me.kinds.has(k[0]) ? 'checked' : ''}><span>${k[1]}</span></label>`).join('')}${err('e1', 'Tick what was wrong, or press “Nothing to tell”')}</fieldset>
+    <div id="ser" aria-live="polite">${ser()}</div>
+    <div class="ui-field"><label class="ui-label" for="t">What happened? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="t" rows="3" maxlength="1000"></textarea></div>
+    <fieldset class="ui-choices"><legend>May we ask you about it?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="c" value="no" ${me.call === 'no' ? 'checked' : ''}><span>No, just take note</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="c" value="yes" ${me.call === 'yes' ? 'checked' : ''}><span>Yes, by email</span></label></fieldset>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Send only to ${CO}</button><button class="ui-btn ui-btn--lg" type="button" data-go="public">Nothing to tell</button></div></form>`,
+  sent: () => steps(2) + top_('Only we can read it', `Imogen is not told that you wrote to us. ${me.call === 'yes' ? 'We write to you within 2 days.' : 'You will not hear from us about it, but we count it.'}`) + `<section class="card">${said('<small>Sent just now. You can take it back until 4 January.</small>')}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="public">Go on to the public review</button><button class="ui-btn ui-btn--lg" data-back>Take it back</button></div></section>`,
+  report: () => top_('Make it a report', 'A report is not only a note: a person looks into it and tells you what was done.') + `<form class="card" id="r" novalidate><div class="ui-alert ui-alert--info">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Now Imogen will hear of it</p><p>We have to ask her what happened. We tell you before we do, and you can still stop it then.</p></div></div>${said()}
+    <div class="ui-field"><label class="ui-label" for="w">When was it?</label><input class="ui-input" id="w" placeholder="Sunday 20 December, about 9 am">${err('e2', 'Write the day, and the time if you know it')}</div>
+    <fieldset class="ui-choices" id="want"><legend>What should happen?</legend>${['Look into it, so that it does not happen again', 'Some of my money back', 'I do not want to be placed with this host again'].map((w, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${i}" ${i ? '' : 'checked'}><span>${w}</span></label>`).join('')}</fieldset>
+    <label class="ui-drop ui-drop--sm" id="drop">${icon('paperclip')}<b>Add photos or messages</b><span>Optional</span><input type="file" multiple aria-label="Add photos or messages"></label><p class="ui-small" id="files" hidden></p>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Send report</button><button class="ui-btn ui-btn--lg" type="button" data-go="private">Back, keep it a private note</button></div></form>`,
+  reported: () => steps(2) + top_('Report R-2291 is with us', 'Dana Whitcombe reads it today and writes to you by tomorrow, 5 pm.') + `<section class="card"><ol class="ui-timeline"><li class="is-done"><span>You sent the report</span><time>Mon 28 Dec, 10:25 am</time></li><li class="is-now"><b>Dana reads it and writes to you</b><time>By Tue 29 Dec, 5 pm</time></li><li class="is-next"><span>We ask Imogen, after you have agreed</span></li><li class="is-next"><span>You hear what we decided</span></li></ol>${said()}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="public">Go on to the public review</button><button class="ui-btn ui-btn--lg" data-go="end">Not now</button></div></section>`,
+  public: () => steps(2) + top_('Now the public review', me.kinds.size ? 'What you told us is not in here. Write it again only if everybody may read it.' : 'This is what other guests read before they book.') + `<form class="card" id="p" novalidate>${who(true)}<fieldset class="rate" id="rate"><legend>How was your stay?</legend>${[1, 2, 3, 4, 5].map((i) => `<label><input type="radio" name="n" value="${i}" aria-label="${i} star${i > 1 ? 's' : ''}" ${me.stars === i ? 'checked' : ''}>${STAR}</label>`).join('')}</fieldset>${err('e3', 'Choose 1 to 5 stars')}
+    <div class="ui-field"><label class="ui-label" for="q">What everybody may read</label><textarea class="ui-textarea" id="q" rows="3" maxlength="600"></textarea></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Publish review</button><button class="ui-btn ui-btn--lg" type="button" data-go="end">Skip the review</button></div></form>`,
+  end: () => steps(3) + top_('Thank you, Grant', me.stars ? 'Your review opens when Imogen has written hers, or on 4 January.' : 'You can still write a review until 4 January.') + `<section class="card">${me.stars ? `<div><h2 class="ui-strong">Everybody can read</h2><div class="said"><small>${me.stars} of 5 stars</small><p>${esc(me.pub) || 'No words'}</p></div></div>` : ''}${me.kinds.size ? `<div><h2 class="ui-strong">Only we can read</h2>${said()}</div>` : ''}${me.stars || me.kinds.size ? '' : '<p>You told us nothing private and wrote no review.</p>'}</section>`
+};
+function ser() { return serious() ? `<div class="ui-alert ui-alert--warn">${icon('shield')}<div class="ui-alert__body"><p class="ui-alert__title">You can make this a report</p><p>A note is only counted. With a report a person looks into it and answers you by tomorrow.${me.kinds.has('unsafe') ? ' If you are in danger now, call 000 first.' : ''}</p></div><button class="ui-btn ui-btn--sm" type="button" data-go="report">Make it a report</button></div>` : ''; }
+function keep() { if ($('#t')) me.text = $('#t').value.trim(); if ($('[name=c]:checked')) me.call = $('[name=c]:checked').value; if ($('#q')) me.pub = $('#q').value.trim(); }
+function go(s, focus = true) { keep(); step = s; $('#app').innerHTML = V[s](); if ($('#t')) $('#t').value = me.text; if ($('#q')) $('#q').value = me.pub; if (focus) { scrollTo(0, 0); $('#h').focus(); ui.settle($('#app')); } }
+$('#app').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { if (b.textContent === 'Nothing to tell') { me.kinds.clear(); $('#t').value = ''; } go(b.dataset.go); } if (e.target.closest('[data-back]')) { const old = { k: [...me.kinds], t: me.text }; me.kinds.clear(); me.text = ''; go('private'); ui.toast('Taken back. Nobody has it any more', { action: 'Undo', onAction() { me.kinds = new Set(old.k); me.text = old.t; go('sent'); } }); } });
+$('#app').addEventListener('change', (e) => { const i = e.target; if (i.closest('#kinds')) { const was = serious(), un = me.kinds.has('unsafe'); i.checked ? me.kinds.add(i.value) : me.kinds.delete(i.value); $('#e1').hidden = true; if (was !== serious() || un !== me.kinds.has('unsafe')) $('#ser').innerHTML = ser(); } if (i.closest('#rate')) $('#e3').hidden = true; });
+$('#app').addEventListener('input', (e) => { if (e.target.id === 'w') { $('#e2').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+$('#app').addEventListener('ui:files', (e) => { const f = [...e.detail.files].map((x) => x.name); $('#files').hidden = !f.length; $('#files').textContent = f.join(', '); });
+$('#app').addEventListener('submit', (e) => { e.preventDefault();
+  if (e.target.id === 'f') { if (!me.kinds.size && !$('#t').value.trim()) { $('#e1').hidden = false; $('#kinds input').focus(); return; } if (!me.kinds.size) me.kinds.add('else'); go('sent'); }
+  if (e.target.id === 'r') { if (!$('#w').value.trim()) { $('#e2').hidden = false; $('#w').setAttribute('aria-invalid', 'true'); $('#w').focus(); return; } go('reported'); }
+  if (e.target.id === 'p') { const n = +($('#rate :checked')?.value || 0); if (!n) { $('#e3').hidden = false; $('#rate input').focus(); return; } me.stars = n; go('end'); } });
+go(step, false);
+</script>
+</body>
+</html>

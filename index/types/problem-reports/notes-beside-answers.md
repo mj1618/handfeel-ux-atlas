@@ -3,7 +3,7 @@
 
 The whole form stays open, with each remark standing beside the answer it is about.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long applications, tax and grant forms, where answers hang together and people talk about them.

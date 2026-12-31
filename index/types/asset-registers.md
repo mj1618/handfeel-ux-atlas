@@ -4,7 +4,7 @@
 Know what the business owns, where it is, who has it and what it is worth.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: asset register, fixed asset register, asset management, asset ledger, asset list, equipment list, equipment tracking, IT asset management, inventory of equipment, assets and requests, depreciation schedule, amortisation table, amortization schedule, depreciation calculator, compare depreciation methods, asset disposal, dispose of an asset, retire an asset, write off an asset, gain or loss on sale.
+10 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: asset register, fixed asset register, asset management, asset ledger, asset list, equipment list, equipment tracking, IT asset management, inventory of equipment, assets and requests, depreciation schedule, amortisation table, amortization schedule, depreciation calculator, compare depreciation methods, asset disposal, dispose of an asset, retire an asset, write off an asset, gain or loss on sale, asset tree, asset hierarchy, equipment hierarchy, functional locations, plant tree, equipment on site log, plant register, plant log, construction equipment log, hired equipment.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody must prove that the things on the list exist: **Asset audit by scanning** (`asset-audit-scan`). You walk through a room and only what was not found is left on the list.
 - If you choose how a new asset loses value, or explain it: **Asset value year by year** (`value-year-by-year`). It shows every coming year and what another method would do, before anything is posted.
 - If an asset is sold, scrapped or lost and the books must follow: **Asset disposal (sell, scrap or write off)** (`sell-or-scrap-an-asset`). It counts depreciation to that day and shows gain or loss and the entry before anything is booked.
+- If a fault sits in a part, and its cost should count for the machine and the line: **Asset tree: site, line, machine, part** (`plant-line-machine-part`). Every level adds up what is below it, and a machine moves with all its parts.
+- If machines, own and hired, work on several building sites: **Equipment on site log (plant register)** (`machines-on-each-site`). It asks per site and day what ran and what stood, and locks what is due for service.
 
 ## Compare
 
@@ -30,6 +32,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Depreciation run | What do we post this month? | Accountant | The total for the month | Once a month | Works, rarely needed | High: posting and undoing |
 | Asset disposal (sell, scrap or write off) | What did we gain or lose? | Accountant | One asset that goes | A few times a year | Good: form, result, entry | Medium: posting and undoing |
 | Asset audit by scanning | Is it really there? | Anybody with a phone | A place | Once or twice a year | Made for it | Medium: camera, no signal |
+| Asset tree: site, line, machine, part | Which line has the trouble? | Maintenance | The site, then downwards | Daily | Good: tree, then one page | High: levels, sums, moves |
+| Equipment on site log (plant register) | What ran here today? | Site manager | A site and a day | Every evening | Good: made at the gate | Medium: meters, limits, sign-off |
 
 ## Options
 
@@ -73,6 +77,16 @@ Say what happened, when and for how much. The gain or loss and its entry are sho
 Walk through a room and scan labels. What is on the list but not found is left at the end. Best for: The yearly check for insurers and auditors, and after a move. One person with a phone per place. Avoid when: You count quantities of the same product: that is a stock count.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/asset-audit-scan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/asset-audit-scan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/asset-audit-scan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/asset-audit-scan.html)
 
+### 9. Asset tree: site, line, machine, part (`plant-line-machine-part`)
+
+Open a site, line and machine down to the part. Faults and costs add up at every level. Best for: Plants, workshops and buildings where a fault belongs to a part and the cost belongs to a line. Avoid when: Things stand alone, such as laptops and vans. A flat list with a search is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/plant-line-machine-part.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/plant-line-machine-part.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/plant-line-machine-part-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/plant-line-machine-part.html)
+
+### 10. Equipment on site log (plant register) (`machines-on-each-site`)
+
+One site, one day: hours run and stood idle per machine. One due for service cannot be used. Best for: Builders and civil works with their own and hired machines on several sites. Avoid when: Things have no hours and no hire cost. Then the plain register by place is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/machines-on-each-site.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/machines-on-each-site.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/machines-on-each-site-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/machines-on-each-site.html)
+
 ## Pitfalls
 
 - One list for the accountant and the office manager, with fifteen columns. They ask different questions: share the data, not the screen.
@@ -87,9 +101,11 @@ Walk through a room and scan labels. What is on the list but not found is left a
 - A leaver whose list closes while a laptop is still out.
 - Choosing a depreciation method by its name. Show the first years and what is left at the end for each.
 - Booking the sale and forgetting the depreciation since the last run. The gain or loss is then wrong: count to the day of the sale.
+- Losing the past when a machine moves. What was spent stays with the line it stood on, the history goes along.
+- Letting people type hours for a machine that is past its service. Lock it, and put Record service in the same place.
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md), [Reporting a problem and putting it right](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md), [Customer equipment and service agreements](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md), [Customer equipment and service agreements](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans.md), [Job costing and estimates](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md), [Reporting a problem and putting it right](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md), [Company vehicles and fuel](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=asset-registers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.json

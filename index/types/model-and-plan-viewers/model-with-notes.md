@@ -3,7 +3,7 @@
 
 Numbers sit on the parts. Press one to read about it, or pull the whole thing apart.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Showing what is special about a product, spare parts, manuals, lessons.
@@ -75,4 +75,5 @@ The model on top, one note at a time below it with back, “2 of 6” and next.
 - [Marking places on a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md): Put marks on a picture and say what each one is.
 - [3D model viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/3d-model-viewer.md): Drag the model to turn it, zoom in, or jump to front, side and top.
 - Alternative to [Faults pinned on a plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pins-on-the-plan.md) in Inspections and safety checklists: Press the exact spot on the floor plan. Each pin is a fault with photo, trade, day and state.
+- Alternative to [Assembly steps in 3D](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/assembly-steps.md): One step at a time: the new parts fly to their place, the text beside it says how.
 - Alternative to [3D CAD viewer with parts list](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers/3d-cad-viewer.md) in CAD viewers with measuring: Turn the model beside a list of its parts. Press a part to name it, hide it or see it alone.

@@ -3,7 +3,7 @@
 
 Draw where the picture starts and where it ends. The camera moves slowly from one to the other.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Still photos in a film, or a slow move towards the thing that matters in a calm shot.
@@ -75,3 +75,4 @@ The picture fills the width with both frames on it, the result stands below. Cor
 - [Auto reframe that follows a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/follow-the-subject.md): A wide film becomes upright: the frame follows the chosen person, and marks where it is unsure.
 - [Focal point with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/focal-point.md) in Image editors: Put one point on what matters. Every shape of the photo is shown beside it.
 - [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
+- Alternative to [Who is sharp, and when](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/who-is-sharp-when.md): Press a person in the picture to make them sharp from here on. Points below keep the moments.

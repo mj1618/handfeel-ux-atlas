@@ -3,7 +3,7 @@
  "name": "Point of sale and till screens",
  "section": "commerce-admin",
  "job": "Ring up a sale for the person at the counter, take the money, and close the cash drawer.",
- "summary": "Till screens: tiles, barcodes, keypad, appointments, customer display, stock lookup, bills, payment, offline, closing.",
+ "summary": "Till screens: tiles, barcodes, scale, keypad, box office, appointments, customer display, bills, payment, closing.",
  "usefulness": 50,
  "aka": [
   "POS",
@@ -66,7 +66,20 @@
   "assisted selling",
   "endless aisle",
   "stock lookup in store",
-  "ship from store to home"
+  "ship from store to home",
+  "scale integration",
+  "weighing scale POS",
+  "price by weight",
+  "sell by weight",
+  "tare",
+  "deli counter",
+  "box office",
+  "box office sale",
+  "ticket window",
+  "door sales",
+  "theatre till",
+  "will call",
+  "ticket counter"
  ],
  "tags": [
   "touch",
@@ -84,7 +97,11 @@
   "tip",
   "appointment",
   "second screen",
-  "stock"
+  "stock",
+  "scale",
+  "weight",
+  "tickets",
+  "seats"
  ],
  "decide": [
   {
@@ -161,6 +178,16 @@
    "if": "Staff on the floor are asked for another size or colour",
    "use": "find-it-for-the-customer",
    "because": "One scan shows every size in every shop, and it can be sent home at once."
+  },
+  {
+   "if": "You sell loose goods by weight",
+   "use": "weigh-at-the-till",
+   "because": "The scale gives weight and price, and a weight that still moves cannot be added."
+  },
+  {
+   "if": "You sell tickets for numbered seats at a counter",
+   "use": "show-seats-and-price-type",
+   "because": "Show, seats and price types are on one screen, and collecting and returning use the same plan."
   }
  ],
  "compare": {
@@ -308,6 +335,24 @@
     "Sales saved, by place",
     "Made for it",
     "No, hands over to till"
+   ],
+   "weigh-at-the-till": [
+    "Ringing up by weight",
+    "Two: goods, then Add",
+    "A connected scale, box weights",
+    "Easy: wait for Steady",
+    "Kilos sold per product",
+    "Good, one column",
+    "No, needs the payment screen"
+   ],
+   "show-seats-and-price-type": [
+    "Ringing up seats",
+    "One per seat",
+    "Seat plans, shows, price types",
+    "Medium: plan and types",
+    "Seats sold, by price type",
+    "Fair, small seats",
+    "No, one way to pay"
    ]
   }
  },
@@ -323,7 +368,9 @@
   "A badge, a card or a yes on the manager’s own phone instead of the code",
   "Reasons with their own limits, such as 100 percent for a spoiled coffee",
   "Adverts between customers, or only the name of the shop",
-  "Tip amounts in percent, in money, or in money for small sales"
+  "Tip amounts in percent, in money, or in money for small sales",
+  "Weight in grams, kilograms or pounds",
+  "Seats as squares or circles, with or without their number"
  ],
  "pitfalls": [
   "A total that is small or out of sight. Cashier and customer both look for it all the time.",
@@ -341,7 +388,10 @@
   "A discount without a reason or a name. At the end of the month nobody knows what it was for.",
   "Showing the credit limit only after the refusal. Show it with the sale already in it.",
   "A tip screen where \"No tip\" is small or grey. People feel tricked, and staff hear about it.",
-  "Telling a customer \"we do not have it\" when another shop does."
+  "Telling a customer \"we do not have it\" when another shop does.",
+  "Adding a weight that is still moving, or the same bag twice. Wait for steady, and for zero in between.",
+  "Weighing the box and charging for it.",
+  "A seat that two counters can sell at the same moment."
  ],
  "usedIn": [
   "shop-orders-screen",
@@ -360,7 +410,9 @@
   "customer-credit",
   "treatment-bookings",
   "paying-in-person",
-  "stock-control/counts-by-place"
+  "stock-control/counts-by-place",
+  "seat-maps",
+  "ticket-pickers"
  ],
  "sources": [
   {
@@ -615,6 +667,46 @@
    "url": "https://www.shopify.com/blog/endless-aisle",
    "publisher": "Shopify",
    "howUsed": "Staff find another size in other places, take payment in the shop, and send it home or to a shop",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Use a scale",
+   "url": "https://support.toasttab.com/en/article/How-do-I-use-a-scale-1493051941341",
+   "publisher": "Toast",
+   "howUsed": "Only a settled weight is taken, the scale is cleared before the next item, and the box weight is set for each product.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Connect a scale",
+   "url": "https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/hardware_network/scale.html",
+   "publisher": "Odoo",
+   "howUsed": "The price follows the weight; Order stays off until the scale was back at zero.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to sell by weight using scales",
+   "url": "https://squareup.com/au/en/townsquare/how-to-sell-by-weight-with-scales",
+   "publisher": "Square",
+   "howUsed": "Choose the item, wait for weight and price, then Add to Cart.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "pretixPOS user manual",
+   "url": "https://download.pretix.eu/pretixpos-en.pdf",
+   "publisher": "pretix",
+   "howUsed": "Seating plan with the chosen seats beside it, or below on narrow screens; choice of price for a seat; tickets printed again; orders returned.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Box office staff",
+   "url": "https://www.spektrix.com/en-us/role-box-office/",
+   "publisher": "Spektrix",
+   "howUsed": "Which jobs a theatre box office does in one system.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1032,6 +1124,10 @@
     {
      "ref": "order-handling/serial-number-per-piece",
      "as": "equivalent"
+    },
+    {
+     "ref": "point-of-sale/weigh-at-the-till",
+     "as": "alternative"
     }
    ],
    "path": "web/commerce-admin/point-of-sale/barcode-first-till.html",
@@ -2400,6 +2496,10 @@
     {
      "ref": "point-of-sale/discount-with-reason-and-yes",
      "as": "alternative"
+    },
+    {
+     "ref": "point-of-sale/weigh-at-the-till",
+     "as": "alternative"
     }
    ],
    "path": "web/commerce-admin/point-of-sale/one-pad-for-the-line.html",
@@ -2525,6 +2625,254 @@
     800
    ],
    "previewPhone": "web/commerce-admin/point-of-sale/previews/find-it-for-the-customer-phone.jpg"
+  },
+  {
+   "id": "weigh-at-the-till",
+   "name": "Weigh it at the till",
+   "usefulness": 30,
+   "idea": "The scale fills in the amount. The price follows the live weight, less the box, once it is steady.",
+   "bestFor": "Loose goods: coffee, cheese, fruit, sweets, delicatessen, refill shops",
+   "avoidWhen": "Goods are packed and labelled before: scan the label",
+   "tradeoffs": {
+    "gains": [
+     "Nobody types a weight, so nobody mistypes it",
+     "The customer sees weight and price at the same time",
+     "Boxes and own jars are taken off fairly"
+    ],
+    "costs": [
+     "Needs a scale that is connected and approved for trade",
+     "A second or two of waiting for each item",
+     "The scale has to be empty between two items"
+    ]
+   },
+   "seenIn": [
+    "Odoo (choose the product, put it on, Order stays off until the scale was back at zero)",
+    "Toast (takes only a weight that has settled, box weight set for each product)",
+    "Square (weight and price appear, then Add to Cart)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Goods sold by weight, each with its price for a kilo",
+     "The scale: product and box, the weight very large, the price beside it",
+     "One line that says: Put it on, Still moving, Steady, Added",
+     "Take off the box: none, bag, small tub, large tub, or what is on it now",
+     "One wide button with weight and price in it",
+     "A button to type the weight",
+     "The sale at the right"
+    ],
+    "flow": [
+     "Press the goods",
+     "Choose the box, or keep the last one",
+     "Put it on the scale and wait for Steady",
+     "Press “Add 250 g, $15.50”",
+     "Take it off, and the scale is ready for the next one"
+    ],
+    "behaviour": [
+     "Price = weight less the box, times the price for a kilo, rounded to the cent",
+     "While the weight moves the price shows a dash and Add is off",
+     "After adding, Add stays off until the scale was at zero, so nothing is added twice",
+     "Own jar: put it on empty, press “What is on it now”, then fill it. This counts for one item only",
+     "Less than 5 g after the box, or more than 15 kg: a sentence says what to do",
+     "A typed weight is without the box, and the line and the receipt say “typed”",
+     "A weighed line cannot be changed, only removed and weighed again. Removing has Undo",
+     "When the scale does not answer, the field to type opens by itself"
+    ],
+    "states": [
+     "Default: a steady weight, ready to add",
+     "empty: nothing on the scale",
+     "moving: the weight has not settled",
+     "own-jar: the customer’s jar counts as zero",
+     "too-heavy: over the limit of the scale",
+     "typed: a weight typed by hand",
+     "no-scale: the scale does not answer"
+    ],
+    "keyboard": [
+     "Tab: goods, boxes, Add, type the weight, sale",
+     "Enter in the weight field: adds it and is ready for the next"
+    ],
+    "phone": "Goods in two columns, then the scale, then the sale below. With a scale on Bluetooth it works the same.",
+    "a11y": [
+     "The line “Steady” or “Still moving” is a status, not only a dot",
+     "The weight itself is not read out while it moves",
+     "The button says weight and price"
+    ],
+    "copy": [
+     "“Still moving”, not “Unstable”",
+     "“Add 250 g, $15.50”",
+     "“Added. Take it off the scale.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Customers press a picture, weigh it themselves and get a label"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Beside the counter scale, large enough to read for both sides"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "For a market stall, with a scale on Bluetooth"
+    }
+   ],
+   "alternatives": [
+    "point-of-sale/barcode-first-till",
+    "point-of-sale/one-pad-for-the-line",
+    "point-of-sale/product-tiles-with-cart"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "moving",
+    "own-jar",
+    "too-heavy",
+    "typed",
+    "no-scale"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/point-of-sale/weigh-at-the-till.html",
+   "preview": "web/commerce-admin/point-of-sale/previews/weigh-at-the-till.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/commerce-admin/point-of-sale/previews/weigh-at-the-till-phone.jpg"
+  },
+  {
+   "id": "show-seats-and-price-type",
+   "name": "Box office sale",
+   "usefulness": 29,
+   "idea": "Pick the show and the seats on the plan, then adult, child or member for each, take money and print.",
+   "bestFor": "Theatres, cinemas, halls, clubs and museums that sell at a counter",
+   "avoidWhen": "No numbered seats: rows with counters for each kind of ticket are faster",
+   "tradeoffs": {
+    "gains": [
+     "Selling, collecting and returning use the same plan",
+     "Each seat has its own price type",
+     "A returned seat can be sold again at once"
+    ],
+    "costs": [
+     "The plan has to be drawn and kept up to date",
+     "Two counters need live updates, or a seat is sold twice",
+     "Small seats on a phone"
+    ]
+   },
+   "seenIn": [
+    "pretixPOS (seating plan beside the chosen seats, price type for each, tickets printed again, orders returned)",
+    "Spektrix (box office sales for theatres)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Two jobs on top: Sell, Collect or return",
+     "Shows as large buttons with day, time and seats that are free",
+     "How many, and Best seats together",
+     "The plan with the stage, rows and an aisle",
+     "At the right: one line for each seat with adult, child, member, its price and a cross",
+     "Total, Card with the amount, Cash",
+     "After paying: tickets are printing, change to give back, Next customer",
+     "Collect or return: a search, then orders with Print and Return"
+    ],
+    "flow": [
+     "Choose the show",
+     "Press seats, or let it find the best ones together",
+     "Change a seat to child or member",
+     "Take the card, or cash with the note that was given",
+     "Tickets print, and the next customer can come",
+     "To collect: type a name, look at the seats on the plan, print",
+     "To return: press Return. The money goes back and the seats are free"
+    ],
+    "behaviour": [
+     "A new seat starts as adult",
+     "Price = price of the row times the type: child half, member five sixths",
+     "Best seats: next to each other in one row, nearest to the middle of the hall. When there are none it says so",
+     "Ten seats at most in one sale",
+     "Another show lets the chosen seats go, and says so",
+     "Cash offers the exact sum and the next notes, and shows the change",
+     "Held seats that are not paid: take the money and print, or let them go",
+     "Returning has Undo for 10 seconds. It is possible until the show starts",
+     "Chosen seats are blocked for other counters and the website while the sale is open"
+    ],
+    "states": [
+     "Default: two adults and a child in row E",
+     "empty: no seat chosen yet",
+     "sold: paid in cash, with change",
+     "sold-out: every seat is taken",
+     "collect: orders to collect, with the seats on the plan",
+     "not-found: no order with that name"
+    ],
+    "keyboard": [
+     "Arrow keys: from seat to seat",
+     "Enter or Space: take a seat or let it go",
+     "Tab: from the plan to the price types and to Card"
+    ],
+    "phone": "Shows, plan and seats in one column, with the total and Card at the bottom of the screen. Seats are small, so Best seats together is the quick way. To collect, the search comes first.",
+    "a11y": [
+     "Each seat says row, number, and price or taken",
+     "Only one seat is in the Tab order",
+     "Seats in and out are announced with the new total",
+     "Taken seats differ in line and fill, not only in colour"
+    ],
+    "copy": [
+     "“3 tickets are printing”",
+     "“Return, $96.00 back”",
+     "“C3, C4 can be sold again”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Customers choose show and seats, pay by card and take the ticket"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same till for a second counter on busy evenings"
+    },
+    {
+     "formFactor": "customer’s phone",
+     "ref": "mobile-tickets",
+     "how": "The ticket on the phone in place of paper"
+    }
+   ],
+   "alternatives": [
+    "seat-maps",
+    "ticket-pickers",
+    "point-of-sale/table-plan-with-open-bills"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "sold",
+    "sold-out",
+    "collect",
+    "not-found"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "booking",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/point-of-sale/show-seats-and-price-type.html",
+   "preview": "web/commerce-admin/point-of-sale/previews/show-seats-and-price-type.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/commerce-admin/point-of-sale/previews/show-seats-and-price-type-phone.jpg"
   }
  ],
  "created": "2026-12-28",
